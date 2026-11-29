@@ -17,9 +17,9 @@
 
 use super::string_helpers;
 use crate::prelude::*;
-use crate::value_type::{Primitive, Value};
+use crate::value_type::Value;
 use core::num::ParseIntError;
-use yap::{types::StrTokens, IntoTokens, TokenLocation, Tokens};
+use yap::{IntoTokens, TokenLocation, Tokens};
 
 /// A struct which will try to parse a string into a [`Value`].
 /// This can be configured with custom parsers to extend what we're able

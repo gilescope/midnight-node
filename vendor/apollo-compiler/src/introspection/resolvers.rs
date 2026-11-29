@@ -44,13 +44,13 @@ pub(crate) fn type_def<'a>(info: &'a ResolveInfo<'a>, name: &str) -> ResolvedVal
 
 }
 
-fn type_def_opt<'a>(info: &'a ResolveInfo<'a>, name: &Option<ComponentName>) -> ResolvedValue<'a> { unreachable!() 
 
 
 
 
 
-}
+
+
 
 fn ty<'a>(info: &'a ResolveInfo<'a>, ty: &'a schema::Type) -> ResolvedValue<'a> { unreachable!() 
 
@@ -62,16 +62,16 @@ fn ty<'a>(info: &'a ResolveInfo<'a>, ty: &'a schema::Type) -> ResolvedValue<'a> 
 
 }
 
-fn deprecation_reason<'a>(
-    info: &'a ResolveInfo<'a>,
-    opt_directive: Option<&Node<schema::Directive>>,
-) -> ResolvedValue<'a> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
 
 impl ObjectValue for SchemaMetaField {
     fn type_name(&self) -> &str { unreachable!() 
@@ -394,11 +394,11 @@ impl ObjectValue for InputValueResolver<'_> {
 }
 }
 
-/// Although it should be non-null, the `includeDeprecated: Boolean = false` argument is nullable
-fn include_deprecated(args: &JsonMap) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
+

@@ -1,4 +1,4 @@
-use proc_macro2::{Group, Span, TokenStream, TokenTree};
+use proc_macro2::{Span, TokenStream, TokenTree};
 
 pub(crate) fn respan(stream: TokenStream, span: Span) -> TokenStream { unreachable!() 
 
@@ -7,10 +7,10 @@ pub(crate) fn respan(stream: TokenStream, span: Span) -> TokenStream { unreachab
 
 }
 
-fn respan_token(mut token: TokenTree, span: Span) -> TokenTree { unreachable!() 
 
 
 
 
 
-}
+
+

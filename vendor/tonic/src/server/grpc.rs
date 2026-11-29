@@ -1,13 +1,13 @@
 use crate::codec::compression::{
-    CompressionEncoding, EnabledCompressionEncodings, SingleMessageCompressionOverride,
+    CompressionEncoding, EnabledCompressionEncodings,
 };
 use crate::codec::EncodeBody;
 use crate::metadata::GRPC_CONTENT_TYPE;
 use crate::{
     body::Body,
-    codec::{Codec, Streaming},
-    server::{ClientStreamingService, ServerStreamingService, StreamingService, UnaryService},
-    Request, Status,
+    codec::Codec,
+    server::{ClientStreamingService, ServerStreamingService, StreamingService, UnaryService}
+,
 };
 use http_body::Body as HttpBody;
 use std::fmt;

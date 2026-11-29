@@ -45,11 +45,11 @@ use crate::verifier::utils::powers;
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::{truncate_off_circuit, truncated_powers};
 use crate::{
-    instructions::{hash::HashCPU, HashInstructions, PublicInputInstructions},
+    instructions::PublicInputInstructions,
     types::{AssignedBit, InnerValue, Instantiable},
     verifier::{
-        msm::{AssignedMsm, Msm},
-        utils::AssignedBoundedScalar,
+        msm::{AssignedMsm, Msm}
+,
         SelfEmulation,
     },
 };

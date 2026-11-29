@@ -10,7 +10,7 @@ use std::io;
 
 use deranged::RangedI64;
 use powerfmt::ext::FormatterExt as _;
-use powerfmt::smart_display::{self, FormatterOptions, Metadata, SmartDisplay};
+use powerfmt::smart_display::{FormatterOptions, Metadata, SmartDisplay};
 
 use crate::convert::*;
 use crate::date::{MAX_YEAR, MIN_YEAR};

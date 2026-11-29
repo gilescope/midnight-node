@@ -25,7 +25,7 @@ pub use ripemd160_chip::{
 };
 
 use crate::{
-    instructions::{hash::HashCPU, DecompositionInstructions, HashInstructions},
+    instructions::{hash::HashCPU, HashInstructions},
     types::AssignedByte,
     CircuitField,
 };

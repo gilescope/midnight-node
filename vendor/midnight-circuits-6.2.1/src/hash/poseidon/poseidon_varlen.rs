@@ -20,12 +20,12 @@ use super::{
 };
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
-    hash::poseidon::{constants::WIDTH, PoseidonState},
+    hash::poseidon::PoseidonState,
     instructions::{
-        hash::{HashCPU, VarHashInstructions},
-        ArithInstructions, AssignmentInstructions, BinaryInstructions, ControlFlowInstructions,
-        DivisionInstructions, EqualityInstructions, RangeCheckInstructions, SpongeCPU,
-        ZeroInstructions,
+        hash::{HashCPU, VarHashInstructions}
+
+, SpongeCPU
+,
     },
     types::{AssignedBit, AssignedNative, AssignedVector},
 };
@@ -75,46 +75,7 @@ impl<F: PoseidonField> HashCPU<F, F> for VarLenPoseidonGadget<F> {
 
 // Implement auxiliary functions for variable length hashing.
 impl<F: PoseidonField> VarLenPoseidonGadget<F> {
-    /// Updates the internal state `register` with the `chunk` if `update` is
-    /// true. Otherwise, `register` is left unchanged.
-    /// `chunk` is expected to have length `RATE`.
-    fn cond_update(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        register: &AssignedRegister<F>,
-        chunk: &[AssignedNative<F>],
-        update: &AssignedBit<F>,
-    ) -> Result<AssignedRegister<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Format the last chunk of data so it is padded and zeroed.
-    /// Given chunk = [x1, x2, ..., xn], with n = RATE, returns [x1, ...,
-    /// x_{offset-1}, len, 0, ..., 0]. If offset = 0, the chunk is returned
-    /// intact.
-    ///
-    /// If `RATE = 2`, no zeros are added after `len`.
-    fn pad_last_chunk(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        chunk: &[AssignedNative<F>],
-        len: &AssignedNative<F>,
-        offset: &AssignedNative<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+    
 
 
 
@@ -137,7 +98,46 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<F: PoseidonField, const MAX_LEN: usize>

@@ -25,13 +25,6 @@ pub(crate) fn vec_with_capacity_cautious<Element>(hint: Option<usize>) -> Vec<El
 
 }
 
-/// Re-Implementation of `serde::private::de::size_hint::from_bounds`
-#[cfg(feature = "alloc")]
-#[inline]
-pub fn size_hint_from_bounds<I>(iter: &I) -> Option<usize>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
@@ -39,15 +32,22 @@ where
 
 
 
-}
 
-pub(crate) const NANOS_PER_SEC: u128 = 1_000_000_000;
-pub(crate) const NANOS_PER_SEC_F64: f64 = 1_000_000_000.0;
+
+
+
+
+
+
+
+
+
+
 // pub(crate) const NANOS_PER_MILLI: u32 = 1_000_000;
 // pub(crate) const NANOS_PER_MICRO: u32 = 1_000;
 // pub(crate) const MILLIS_PER_SEC: u64 = 1_000;
 // pub(crate) const MICROS_PER_SEC: u64 = 1_000_000;
-pub(crate) const U64_MAX: u128 = u64::MAX as u128;
+
 
 pub(crate) struct MapIter<'de, A, K, V> {
     pub(crate) access: A,
@@ -122,7 +122,6 @@ where
 }
 }
 
-pub(crate) fn duration_signed_from_secs_f64(secs: f64) -> Result<DurationSigned, &'static str> { unreachable!() 
 
 
 
@@ -144,7 +143,8 @@ pub(crate) fn duration_signed_from_secs_f64(secs: f64) -> Result<DurationSigned,
 
 
 
-}
+
+
 
 /// Collect an array of a fixed size from an iterator.
 ///

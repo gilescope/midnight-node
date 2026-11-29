@@ -31,7 +31,7 @@
 // Buffer size for the matcher task channels, to backpressure the submission senders.
 // This value is generous to allow for bursts of statements without dropping any or backpressuring
 // too early.
-const MATCHERS_TASK_CHANNEL_BUFFER_SIZE: usize = 80_000;
+
 
 // Buffer size for individual subscriptions.
 const SUBSCRIPTION_BUFFER_SIZE: usize = 128;
@@ -44,21 +44,21 @@ const STOP_RESERVE_CHANNEL_SLOTS: usize = 1;
 pub const MAX_FILTERS_PER_SUBSCRIPTION: usize = 128;
 // Keep replay batches bounded by raw statement bytes. The JSON response is roughly twice this size
 // because statements are hex-encoded.
-pub(crate) const REPLAY_CHUNK_RAW_BYTES: usize = 4 * 1024 * 1024;
-use futures::{Stream, StreamExt};
+
+use futures::Stream;
 use itertools::Itertools;
 use parking_lot::Mutex;
 
 use crate::LOG_TARGET;
 use sc_utils::id_sequence::SeqID;
-use sp_core::{traits::SpawnNamed, Bytes, Encode};
+use sp_core::traits::SpawnNamed;
 pub use sp_statement_store::StatementStore;
 use sp_statement_store::{
 	FilterId, LiveStatementEvent, OptimizedTopicFilter, Result, Statement, StatementEvent, Topic,
 	MAX_TOPICS,
 };
 use std::{
-	collections::{hash_map::Entry, HashMap, HashSet, VecDeque},
+	collections::{HashMap, HashSet, VecDeque},
 	sync::{atomic::AtomicU64, Arc},
 };
 
@@ -214,24 +214,21 @@ impl MultiFilterSubscriptionState {
 
 }
 
-	fn record_filter_added(
-		&mut self,
-		filter_id: FilterId,
-		filter: OptimizedTopicFilter,
-		watermark: u64,
-	) { unreachable!() 
+	
 
 
-}
 
-	fn record_filter_removed(&mut self, filter_id: FilterId) { unreachable!() 
 
-}
 
-	fn next_event(
-		&mut self,
-		snapshot_provider: &dyn ReplaySnapshotProvider,
-	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
+
+
+
+
+	
+
+
+
+	
 
 
 
@@ -243,12 +240,12 @@ impl MultiFilterSubscriptionState {
 
 
 
-}
 
-	fn next_replay_event(
-		&mut self,
-		snapshot_provider: &dyn ReplaySnapshotProvider,
-	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
+
+
+
+
+	
 
 
 
@@ -279,14 +276,12 @@ impl MultiFilterSubscriptionState {
 
 
 
-}
 
-	fn new_statement_event(
-		&mut self,
-		hash: sp_statement_store::Hash,
-		encoded: Vec<u8>,
-		filter_ids: &HashSet<FilterId>,
-	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
+
+
+
+
+	
 
 
 
@@ -298,7 +293,12 @@ impl MultiFilterSubscriptionState {
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// Event emitted by a multi-filter subscription
@@ -462,10 +462,10 @@ impl SubscriptionsHandle {
 }
 
 	// Generate the next unique subscription ID.
-	fn next_id(&self) -> SeqID { unreachable!() 
+	
 
 
-}
+
 
 	/// Subscribe to statements matching the topic filter.
 	pub(crate) fn subscribe(
@@ -1048,7 +1048,7 @@ impl SubscriptionsMatchersHandlers {
 }
 
 	// Send a message to the matcher task responsible for the given subscription ID.
-	fn send_by_seq_id(&self, id: SeqID, message: MatcherMessage) { unreachable!() 
+	
 
 
 
@@ -1057,23 +1057,23 @@ impl SubscriptionsMatchersHandlers {
 
 
 
-}
-
-	fn try_send_by_seq_id(
-		&self,
-		id: SeqID,
-		message: MatcherMessage,
-	) -> std::result::Result<(), async_channel::TrySendError<MatcherMessage>> { unreachable!() 
-
-}
-
-	fn sender_by_seq_id(&self, id: SeqID) -> async_channel::Sender<MatcherMessage> { unreachable!() 
 
 
-}
+	
+
+
+
+
+
+
+
+	
+
+
+
 
 	// Send a new statement, tagged with its store sequence number, to all matcher tasks.
-	fn send_all(&self, seq: u64, statement: Statement) { unreachable!() 
+	
 
 
 
@@ -1084,7 +1084,7 @@ impl SubscriptionsMatchersHandlers {
 
 
 
-}
+
 }
 
 // Stream of statements for a subscription.

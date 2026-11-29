@@ -23,8 +23,8 @@ use num_traits::{One, Zero};
 
 use crate::{
     instructions::{ArithInstructions, RangeCheckInstructions},
-    types::InnerValue,
-    utils::util::big_to_fe,
+    types::InnerValue
+,
     CircuitField,
 };
 

@@ -1,7 +1,7 @@
 //! Query string.
 
 use crate::spec::Spec;
-use crate::validate::{query, Error, ErrorKind};
+use crate::validate::{query, Error};
 
 define_custom_string_slice! {
     /// A borrowed slice of an IRI query (i.e. after the first `?` and before the first `#`).

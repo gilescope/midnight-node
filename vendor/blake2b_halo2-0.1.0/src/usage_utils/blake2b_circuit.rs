@@ -1,10 +1,10 @@
 //! This is an example circuit of how you should use the Blake2b chip
 
-use crate::blake2b::blake2b_chip::{Blake2bChip, Blake2bConfig};
+use crate::blake2b::blake2b_chip::Blake2bConfig;
 use crate::types::AssignedNative;
 use ff::PrimeField;
 use midnight_proofs::circuit::{Layouter, SimpleFloorPlanner, Value};
-use midnight_proofs::plonk::{Advice, Circuit, Column, ConstraintSystem, Error, Instance};
+use midnight_proofs::plonk::{Circuit, Column, ConstraintSystem, Error, Instance};
 use std::array;
 
 /// The struct of the circuit. It contains the input and key that will be hashed. Also

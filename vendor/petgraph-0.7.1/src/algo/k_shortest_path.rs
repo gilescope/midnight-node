@@ -1,10 +1,10 @@
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::HashMap;
 
 use std::hash::Hash;
 
 use crate::algo::Measure;
 use crate::scored::MinScored;
-use crate::visit::{EdgeRef, IntoEdges, NodeCount, NodeIndexable, Visitable};
+use crate::visit::{IntoEdges, NodeCount, NodeIndexable, Visitable};
 
 /// \[Generic\] k'th shortest path algorithm.
 ///

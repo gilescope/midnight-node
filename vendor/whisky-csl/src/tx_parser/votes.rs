@@ -1,12 +1,12 @@
-use whisky_common::{
-    
-Vote, WError,
-};
+use whisky_common::
 
-use super::{
-    context::ParserContext,
-    CSLParser,
-};
+Vote
+;
+
+use super::
+
+CSLParser
+;
 use cardano_serialization_lib as csl;
 
 impl CSLParser {

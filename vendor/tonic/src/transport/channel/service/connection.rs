@@ -1,7 +1,7 @@
 use super::SharedExec;
 use crate::{
     body::Body,
-    transport::{channel::BoxFuture, Endpoint},
+    transport::channel::BoxFuture,
 };
 use http::{Request, Response, Uri};
 use hyper::rt;
@@ -12,12 +12,12 @@ use std::{
     task::{Context, Poll},
 };
 use tower::load::Load;
-use tower::{
-    layer::Layer,
-    limit::{concurrency::ConcurrencyLimitLayer, rate::RateLimitLayer},
-    util::BoxService,
-    ServiceBuilder, ServiceExt,
-};
+use tower::
+
+
+util::BoxService
+
+;
 use tower_service::Service;
 
 pub(crate) struct Connection {

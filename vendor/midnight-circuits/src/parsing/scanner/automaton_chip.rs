@@ -101,11 +101,11 @@ use midnight_proofs::{
 };
 
 use super::{
-    varlen::ScannerVec, NativeAutomaton, ScannerChip, ALPHABET_MAX_SIZE, AUTOMATON_PARALLELISM,
-    NB_AUTOMATON_COLS,
+    varlen::ScannerVec, NativeAutomaton, ScannerChip, ALPHABET_MAX_SIZE
+,
 };
 use crate::{
-    field::AssignedNative, instructions::AssignmentInstructions, parsing::scanner::AutomatonParser,
+    field::AssignedNative, parsing::scanner::AutomatonParser,
     types::AssignedByte, vec::AssignedVector, CircuitField,
 };
 
@@ -113,42 +113,25 @@ impl<F> NativeAutomaton<F>
 where
     F: CircuitField + Ord,
 {
-    /// Computes a transition off-circuit: given the current state and a letter,
-    /// returns `(target, output)`.
-    fn next_transition(
-        &self,
-        state: &AssignedNative<F>,
-        letter: &AssignedNative<F>,
-    ) -> Result<(Value<F>, Value<F>), Error> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<F> ScannerChip<F>
 where
     F: CircuitField + Ord,
 {
-    /// Verifies that an input matches the regular expression represented by the
-    /// given automaton, using parallel lookups
-    /// (`AUTOMATON_PARALLELISM` transitions per row).
-    ///
-    /// Layout per row (q_automaton ON):
-    ///  - Group g: `adv[N*g]`=source, `adv[N*g+1]`=letter, `adv[N*g+2]`=output
-    ///    (N=`NB_AUTOMATON_COLS`).
-    ///  - Target of group g: `adv[N*(g+1)]` (cur) for non-last groups, `adv[0]`
-    ///    (next) for last.
-    ///
-    /// The final row handles remaining bytes (< AUTOMATON_PARALLELISM), the
-    /// final-state check, and zero-padding for unused groups.
-    pub(super) fn parse_automaton(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        automaton: &NativeAutomaton<F>,
-        input: &[AssignedNative<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+    
 
 
 
@@ -197,27 +180,7 @@ where
 
 
 
-}
 
-    #[allow(clippy::too_many_arguments)]
-    /// Applies one automaton transition at position `batch` within the current
-    /// row. Assumes that `state` (the source) is already assigned at the
-    /// correct cell.
-    ///
-    /// Copies the `letter`, assigns the `output` and the next state, then
-    /// updates `state`. When `batch` is the last group in the row, the offset
-    /// is incremented and the next state is placed at adv\[0\] of the following
-    /// row.
-    fn apply_one_transition(
-        &self,
-        region: &mut Region<'_, F>,
-        automaton: &NativeAutomaton<F>,
-        state: &mut AssignedNative<F>,
-        letter: &AssignedNative<F>,
-        batch: usize,
-        outputs: &mut Vec<AssignedNative<F>>,
-        offset: &mut usize,
-    ) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -236,6 +199,7 @@ where
 
 
 
+    
 
 
 
@@ -252,7 +216,43 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Checks that the current state is a final state, by looking up the dummy
     /// transition `(state, 256, 0, 0)`. Fills remaining groups with zeros

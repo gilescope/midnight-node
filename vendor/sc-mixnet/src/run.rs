@@ -22,15 +22,15 @@ use super::{
 	api::ApiBackend,
 	config::{Config, SubstrateConfig},
 	error::RemoteErr,
-	extrinsic_queue::ExtrinsicQueue,
-	maybe_inf_delay::MaybeInfDelay,
-	packet_dispatcher::PacketDispatcher,
-	peer_id::to_core_peer_id,
-	request::{extrinsic_delay, Request, SUBMIT_EXTRINSIC},
-	sync_with_runtime::sync_with_runtime,
+	extrinsic_queue::ExtrinsicQueue
+
+
+,
+	request::Request
+,
 };
 use bytes::Bytes;
-use codec::{Decode, DecodeAll, Encode};
+use codec::Decode;
 use futures::{
 	future::{pending, Either},
 	stream::FuturesUnordered,
@@ -38,53 +38,32 @@ use futures::{
 };
 use log::{debug, error, trace, warn};
 use mixnet::{
-	core::{Events, Message, Mixnet, Packet},
+	core::{Mixnet, Packet},
 	reply_manager::{ReplyContext, ReplyManager},
 	request_manager::RequestManager,
 };
 use sc_client_api::{BlockchainEvents, HeaderBackend};
 use sc_network::{
-	service::traits::{NetworkService, NotificationEvent, ValidationResult},
-	NetworkPeers, NetworkStateInfo, NotificationService, ProtocolName,
+	service::traits::NetworkService
+, NotificationService, ProtocolName,
 };
 use sc_transaction_pool_api::{
-	LocalTransactionPool, OffchainTransactionPoolFactory, TransactionPool,
+	LocalTransactionPool, TransactionPool,
 };
-use sp_api::{ApiExt, ProvideRuntimeApi};
+use sp_api::ProvideRuntimeApi;
 use sp_consensus::SyncOracle;
-use sp_keystore::{KeystoreExt, KeystorePtr};
-use sp_mixnet::{runtime_api::MixnetApi, types::Mixnode};
-use sp_runtime::{
-	traits::{Block, Header},
-	transaction_validity::TransactionSource,
-	Saturating,
-};
+use sp_keystore::KeystorePtr;
+use sp_mixnet::runtime_api::MixnetApi;
+use sp_runtime::
+traits::Block
+
+
+;
 use std::{
 	sync::Arc,
 	time::{Duration, Instant},
 };
 
-const LOG_TARGET: &str = "mixnet";
-
-const MIN_BLOCKS_BETWEEN_REGISTRATION_ATTEMPTS: u32 = 3;
-
-fn complete_submit_extrinsic<X>(
-	reply_manager: &mut ReplyManager,
-	reply_context: ReplyContext,
-	data: Result<(), RemoteErr>,
-	mixnet: &mut Mixnet<X>,
-) { unreachable!() 
-
-}
-
-fn handle_packet<X, E: Decode>(
-	packet: &Packet,
-	mixnet: &mut Mixnet<X>,
-	request_manager: &mut RequestManager<Request>,
-	reply_manager: &mut ReplyManager,
-	extrinsic_queue: &mut ExtrinsicQueue<E>,
-	config: &SubstrateConfig,
-) { unreachable!() 
 
 
 
@@ -138,11 +117,32 @@ fn handle_packet<X, E: Decode>(
 
 
 
-}
 
-fn time_until(instant: Instant) -> Duration { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Run the mixnet service. If `keystore` is `None`, the service will not attempt to register the
 /// local node as a mixnode, even if `config.register` is `true`.

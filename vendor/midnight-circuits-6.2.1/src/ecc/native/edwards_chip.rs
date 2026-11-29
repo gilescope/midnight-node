@@ -37,7 +37,7 @@ use crate::{
     instructions::*,
     types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable},
     utils::{
-        util::{fe_to_le_bits, le_bits_to_field_elem},
+        util::fe_to_le_bits,
         ComposableChip,
     },
 };

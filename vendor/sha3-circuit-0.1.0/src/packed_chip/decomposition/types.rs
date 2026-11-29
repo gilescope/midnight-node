@@ -3,13 +3,13 @@
 use ff::PrimeField;
 
 use super::rotation::{lane_limbs, limb_sizes};
-use crate::{
-    constants::KECCAK_LANE_SIZE,
-    packed_chip::{
-        utils::{AssignedSpreadBits, Bits, DenseBits, SpreadBits},
+use crate::
+
+packed_chip::{
+        utils::{AssignedSpreadBits, DenseBits, SpreadBits},
         NUM_FULL_LIMBS,
-    },
-};
+    }
+;
 
 /// struct representing a dense-decomposed lane
 #[derive(Clone, Debug)]

@@ -13,11 +13,11 @@
 
 //! A gadget for emulating arithmetic over big unsigned integers.
 
-use std::{
-    cmp::{max, min},
-    marker::PhantomData,
-    ops::Rem,
-};
+use std::
+
+marker::PhantomData
+
+;
 
 use ff::PrimeField;
 use midnight_proofs::{
@@ -33,23 +33,23 @@ use {
     midnight_proofs::plonk::{Column, ConstraintSystem, Instance},
 };
 
-use super::{bound_of_addition, AssignedBigUint};
+use super::AssignedBigUint;
 #[cfg(test)]
 use crate::biguint::types::TEST_NB_BITS;
 #[cfg(test)]
 use crate::instructions::AssignmentInstructions;
 use crate::{
-    biguint::{biguint_to_limbs, LOG2_BASE},
-    field::{foreign::util::big_to_limbs, AssignedBounded},
-    instructions::{
+    
+
+instructions::{
         AssertionInstructions, ControlFlowInstructions, EqualityInstructions, NativeInstructions,
         ZeroInstructions,
     },
-    types::{AssignedBit, AssignedByte, AssignedNative},
-    utils::{
-        types::InnerValue,
-        util::{big_to_fe, fe_to_big},
-    },
+    types::{AssignedBit, AssignedByte, AssignedNative}
+
+
+
+,
 };
 
 #[derive(Clone, Debug)]

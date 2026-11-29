@@ -205,12 +205,12 @@ enum Level<'a> {
 }
 
 impl<'a> QsDeserializer<'a> {
-    fn with_map(map: BTreeMap<Cow<'a, str>, Level<'a>>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Returns a new `QsDeserializer<'a>`.
     fn with_config(config: &Config, input: &'a [u8]) -> Result<Self> { unreachable!() 

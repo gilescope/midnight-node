@@ -16,7 +16,7 @@ use base64::DecodeError;
 use ff::Field;
 use group::{Curve, GroupEncoding, UncompressedEncoding};
 use midnight_curves::secp256k1::{
-    Fp as secp256k1Base, Fq as secp256k1Scalar, Secp256k1, Secp256k1Affine,
+    Fq as secp256k1Scalar, Secp256k1,
 };
 use rand::RngCore;
 
@@ -160,9 +160,6 @@ impl FromBase64 for PublicKey {
 }
 }
 
-/// Receives a public key in JWK format: (x, y) coordinates base64 encoded.
-/// Returns the public key as a curve point.
-fn from_jwk(x: &[u8], y: &[u8]) -> Result<PublicKey, DecodeError> { unreachable!() 
 
 
 
@@ -174,4 +171,7 @@ fn from_jwk(x: &[u8], y: &[u8]) -> Result<PublicKey, DecodeError> { unreachable!
 
 
 
-}
+
+
+
+

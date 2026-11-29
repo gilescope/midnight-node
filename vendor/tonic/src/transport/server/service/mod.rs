@@ -1,5 +1,5 @@
 mod io;
-pub(crate) use self::io::{ConnectInfoLayer, ServerIo};
+pub(crate) use self::io::ServerIo;
 
 #[cfg(feature = "_tls-any")]
 mod tls;

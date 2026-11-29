@@ -25,7 +25,7 @@ use alloc::{vec, vec::Vec};
 use core::result;
 use frame_support::{
 	pallet_prelude::*,
-	traits::{defensive_prelude::*, Currency},
+	traits::Currency,
 };
 use frame_system::pallet_prelude::*;
 pub use pallet::*;
@@ -39,7 +39,7 @@ use xcm_executor::traits::TransactAsset;
 use crate::{
 	initializer::{OnNewSession, SessionChangeNotification},
 	on_demand,
-	origin::{ensure_parachain, Origin},
+	origin::Origin,
 	scheduler::{self, PartsOf57600},
 };
 
@@ -364,15 +364,6 @@ impl<T: Config> Pallet<T> {
 }
 }
 
-fn mk_coretime_call<T: Config>(call: crate::coretime::CoretimeCalls) -> Instruction<()> { unreachable!() 
-
-
-
-
-
-}
-
-fn do_notify_revenue<T: Config>(when: BlockNumber, raw_revenue: Balance) -> Result<(), XcmError> { unreachable!() 
 
 
 
@@ -424,4 +415,13 @@ fn do_notify_revenue<T: Config>(when: BlockNumber, raw_revenue: Balance) -> Resu
 
 
 
-}
+
+
+
+
+
+
+
+
+
+

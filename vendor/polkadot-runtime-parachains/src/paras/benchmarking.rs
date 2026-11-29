@@ -34,7 +34,7 @@ use self::pvf_check::{VoteCause, VoteOutcome};
 // round number.
 // Due to the limited number of parachains, the number of pruning, upcoming upgrades and cooldowns
 // shouldn't exceed this number.
-const SAMPLE_SIZE: u32 = 1024;
+
 
 fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
 

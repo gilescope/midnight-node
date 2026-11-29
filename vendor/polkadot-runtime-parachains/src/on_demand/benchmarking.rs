@@ -31,11 +31,11 @@ use frame_system::RawOrigin;
 use sp_runtime::traits::Bounded;
 
 use polkadot_primitives::{
-	HeadData, Id as ParaId, SessionIndex, ValidationCode, ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
+	Id as ParaId, SessionIndex, ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
 };
 
 // Constants for the benchmarking
-const SESSION_INDEX: SessionIndex = 1;
+
 
 // Initialize a parathread for benchmarking.
 pub fn init_parathread<T>(para_id: ParaId)

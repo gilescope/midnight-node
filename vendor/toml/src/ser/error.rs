@@ -13,30 +13,30 @@ impl Error {
 
 }
 
-    pub(crate) fn unsupported_type(t: Option<&'static str>) -> Self { unreachable!() 
+    
 
 
 
-}
-
-    pub(crate) fn unsupported_none() -> Self { unreachable!() 
 
 
-
-}
-
-    pub(crate) fn key_not_string() -> Self { unreachable!() 
+    
 
 
 
-}
-
-    #[cfg(feature = "display")]
-    pub(crate) fn date_invalid() -> Self { unreachable!() 
 
 
+    
 
-}
+
+
+
+
+    
+
+
+
+
+
 }
 
 impl From<core::fmt::Error> for Error {

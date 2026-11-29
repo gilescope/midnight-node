@@ -2,12 +2,12 @@ use std::marker::PhantomData;
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{AssignedCell, Chip, Layouter, Value},
+    circuit::{Chip, Layouter, Value},
     plonk::Error,
 };
 
 use crate::{
-    constants::KECCAK_ABSORB_BYTES, instructions::Keccackf1600Instructions, packed_chip::PackedChip,
+    instructions::Keccackf1600Instructions, packed_chip::PackedChip,
 };
 
 #[derive(Debug, Clone, Copy)]

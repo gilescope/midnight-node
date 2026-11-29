@@ -124,7 +124,7 @@ use frame_support::{
 };
 use frame_system::pallet_prelude::*;
 use polkadot_primitives::{
-	ConsensusLog, HeadData, Id as ParaId, PvfCheckStatement, SessionIndex, UpgradeGoAhead,
+	HeadData, Id as ParaId, PvfCheckStatement, SessionIndex, UpgradeGoAhead,
 	UpgradeRestriction, ValidationCode, ValidationCodeHash, ValidatorSignature, MIN_CODE_SIZE,
 };
 use scale_info::{Type, TypeInfo};
@@ -252,9 +252,9 @@ impl ParaLifecycle {
 
 impl<N: Ord + Copy + PartialEq> ParaPastCodeMeta<N> {
 	// note a replacement has occurred at a given block number.
-	pub(crate) fn note_replacement(&mut self, expected_at: N, activated_at: N) { unreachable!() 
+	
 
-}
+
 
 	/// Returns `true` if the upgrade logs list is empty.
 	fn is_empty(&self) -> bool { unreachable!() 
@@ -278,19 +278,19 @@ impl<N: Ord + Copy + PartialEq> ParaPastCodeMeta<N> {
 	//
 	// returns an iterator of block numbers at which code was replaced, where the replaced
 	// code should be now pruned, in ascending order.
-	fn prune_up_to(&'_ mut self, max: N) -> impl Iterator<Item = N> + '_ {
-		let to_prune = self.upgrade_times.iter().take_while(|t| t.activated_at <= max).count();
-		let drained = if to_prune == 0 {
-			// no-op prune.
-			self.upgrade_times.drain(self.upgrade_times.len()..)
-		} else {
-			// if we are actually pruning something, update the `last_pruned` member.
-			self.last_pruned = Some(self.upgrade_times[to_prune - 1].activated_at);
-			self.upgrade_times.drain(..to_prune)
-		};
+	
 
-		drained.map(|times| times.expected_at)
-	}
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Arguments for initializing a para.
@@ -480,16 +480,16 @@ impl<BlockNumber> PvfCheckActiveVoteState<BlockNumber> {
 
 }
 
-	/// Resets all votes and resizes the votes vectors corresponding to the number of validators
-	/// in the new session.
-	fn reinitialize_ballots(&mut self, n_validators: usize) { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
+
 
 	/// Returns `Some(true)` if the validator at the given index has already cast their vote within
 	/// the ongoing session. Returns `None` in case the index is out of bounds.
@@ -2635,10 +2635,10 @@ impl<T: Config> ParachainsCache<T> {
 
 }
 
-	fn ensure_initialized(&mut self) -> &mut BTreeSet<ParaId> { unreachable!() 
+	
 
 
-}
+
 
 	/// Adds the given para id to the list.
 	pub fn add(&mut self, id: ParaId) { unreachable!() 

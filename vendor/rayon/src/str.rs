@@ -16,17 +16,6 @@ use crate::iter::plumbing::*;
 use crate::iter::*;
 use crate::split_producer::*;
 
-/// Test if a byte is the start of a UTF-8 character.
-/// (extracted from `str::is_char_boundary`)
-#[inline]
-fn is_char_boundary(b: u8) -> bool { unreachable!() 
-
-
-}
-
-/// Find the index of a character boundary near the midpoint.
-#[inline]
-fn find_char_midpoint(chars: &str) -> usize { unreachable!() 
 
 
 
@@ -41,7 +30,18 @@ fn find_char_midpoint(chars: &str) -> usize { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Try to split a string near the midpoint.
 #[inline]

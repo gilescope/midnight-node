@@ -16,12 +16,12 @@
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 use num_bigint::BigUint;
 
-use super::{varlen::ScannerVec, ScannerChip, PARSING_MAX_LEN_BITS};
+use super::{varlen::ScannerVec, ScannerChip};
 use crate::{
     field::AssignedNative,
     instructions::{AssertionInstructions, AssignmentInstructions, RangeCheckInstructions},
-    types::AssignedByte,
-    vec::get_lims,
+    types::AssignedByte
+,
     CircuitField,
 };
 

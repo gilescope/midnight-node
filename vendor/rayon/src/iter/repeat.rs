@@ -1,7 +1,7 @@
 use super::plumbing::*;
 use super::*;
 use std::num::NonZeroUsize;
-use std::{fmt, iter, mem};
+use std::fmt;
 
 /// Iterator adaptor for [the `repeat()` function].
 ///

@@ -1,5 +1,5 @@
 use cardano_serialization_lib as csl;
-use whisky_common::{Metadata, WError};
+use whisky_common::Metadata;
 
 use super::CSLParser;
 

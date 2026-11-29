@@ -13,24 +13,24 @@
 
 //! Import of the blake2b hash implementation from [Eryx](https://github.com/eryxcoop).
 
-use blake2b::{
-    blake2b::{
+use blake2b::
+blake2b::{
         blake2b_chip::{Blake2bChip, Blake2bConfig},
         NB_BLAKE2B_ADVICE_COLS,
-    },
-    types::byte::Byte,
-};
+    }
+
+;
 use ff::PrimeField;
 #[cfg(test)]
 use midnight_proofs::plonk::Instance;
 use midnight_proofs::{
-    circuit::{AssignedCell, Chip, Layouter},
+    circuit::{Chip, Layouter},
     plonk::{Advice, Column, ConstraintSystem, Error, Fixed},
 };
 
 use crate::{
-    external::{convert_to_bytes, NG},
-    field::AssignedNative,
+    external::NG
+,
     types::AssignedByte,
     utils::ComposableChip,
 };

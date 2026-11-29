@@ -15,16 +15,16 @@
 //! analog of file proofs/src/plonk/vanishing/verifier.rs.
 
 use ff::Field;
-use midnight_proofs::{circuit::Layouter, plonk::Error, poly::CommitmentLabel};
+use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
         kzg::VerifierQuery,
         msm::AssignedMsm,
         transcript_gadget::TranscriptGadget,
-        utils::{mul_add, mul_bounded_scalars, try_reduce, AssignedBoundedScalar},
+        utils::AssignedBoundedScalar,
         SelfEmulation,
     },
 };

@@ -1,4 +1,4 @@
-use crate::iter::plumbing::{bridge_unindexed, Folder, UnindexedConsumer, UnindexedProducer};
+use crate::iter::plumbing::{Folder, UnindexedConsumer, UnindexedProducer};
 use crate::prelude::*;
 use std::iter::once;
 
@@ -280,12 +280,6 @@ where
 }
 }
 
-fn consume_rec_postfix<F, S, B, I>(children_of: &B, s: S, mut folder: F) -> F
-where
-    F: Folder<S>,
-    B: Fn(&S) -> I,
-    I: IntoIterator<Item = S>,
-{ unreachable!() 
 
 
 
@@ -294,7 +288,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
 /// ParallelIterator for arbitrary tree-shaped patterns.
 /// Returned by the [`walk_tree_postfix()`] function.
@@ -325,17 +325,17 @@ where
 }
 }
 
-/// Divide given vector in two equally sized vectors.
-/// Return `None` if initial size is <=1.
-/// We return the first half and keep the last half in `v`.
-fn split_vec<T>(v: &mut Vec<T>) -> Option<Vec<T>> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
 
 /// Create a tree like postfix parallel iterator from an initial root node.
 /// The `children_of` function should take a node and iterate on all of its child nodes.

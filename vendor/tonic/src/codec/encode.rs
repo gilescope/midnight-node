@@ -1,7 +1,7 @@
 use super::compression::{
     CompressionEncoding, SingleMessageCompressionOverride,
 };
-use super::{BufferSettings, Encoder};
+use super::Encoder;
 use crate::Status;
 use bytes::{Bytes, BytesMut};
 use http::HeaderMap;

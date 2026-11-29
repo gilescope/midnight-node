@@ -26,7 +26,7 @@
 //!
 //! See [`balance`] for more information.
 
-use crate::{BalancingConfig, Edge, ExtendedBalance, IdentifierT, Voter};
+use crate::{BalancingConfig, ExtendedBalance, IdentifierT, Voter};
 use alloc::vec::Vec;
 use sp_arithmetic::traits::Zero;
 

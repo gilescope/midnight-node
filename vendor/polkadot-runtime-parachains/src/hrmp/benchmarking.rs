@@ -18,8 +18,8 @@
 
 use crate::{
 	configuration::Pallet as Configuration,
-	hrmp::{Pallet as Hrmp, *},
-	paras::{Pallet as Paras, ParaKind, ParachainsCache},
+	hrmp::{Pallet as Hrmp, *}
+,
 	shared::Pallet as Shared,
 };
 use frame_benchmarking::{v2::*, whitelisted_caller};

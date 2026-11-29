@@ -28,8 +28,8 @@ use polkadot_parachain_primitives::primitives::{
 };
 use polkadot_primitives::{
 	ApprovalVotingParams, AsyncBackingParams, Balance, ExecutorParamError, ExecutorParams,
-	NodeFeatures, SessionIndex, LEGACY_MIN_BACKING_VOTES, MAX_COALESCE_APPROVALS, MAX_CODE_SIZE,
-	MAX_HEAD_DATA_SIZE, ON_DEMAND_MAX_QUEUE_MAX_SIZE,
+	NodeFeatures, SessionIndex
+,
 };
 use sp_runtime::{traits::Zero, Perbill, Percent};
 
@@ -51,7 +51,7 @@ const LOG_TARGET: &str = "runtime::configuration";
 const POV_SIZE_HARD_LIMIT: u32 = 16 * 1024 * 1024;
 
 // The maximum compression ratio that we use to compute the maximum uncompressed code size.
-pub(crate) const MAX_VALIDATION_CODE_COMPRESSION_RATIO: u32 = 10;
+
 
 /// All configuration of the runtime with respect to paras.
 #[derive(
@@ -284,11 +284,7 @@ impl<BlockNumber: Default + From<u32>> Default for HostConfiguration<BlockNumber
 
 #[cfg(feature = "runtime-benchmarks")]
 impl<BlockNumber: Default + From<u32>> HostConfiguration<BlockNumber> {
-	/// Mutate the values of self to be good estimates for benchmarking.
-	///
-	/// The values do not need to be worst-case, since the benchmarking logic extrapolates. They
-	/// should be a bit more than usually expected.
-	fn with_benchmarking_default(mut self) -> Self { unreachable!() 
+	
 
 
 
@@ -298,7 +294,11 @@ impl<BlockNumber: Default + From<u32>> HostConfiguration<BlockNumber> {
 
 
 
-}
+
+
+
+
+
 }
 
 /// Enumerates the possible inconsistencies of `HostConfiguration`.

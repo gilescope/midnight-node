@@ -20,10 +20,10 @@ use num_bigint::BigUint;
 #[cfg(any(test, feature = "testing"))]
 use rand::RngCore;
 
-use crate::{
-    types::AssignedNative,
-    utils::util::{big_to_fe, fe_to_big},
-};
+use crate::
+types::AssignedNative
+
+;
 
 /// Trait for dealing with public inputs. `Instantiable` is implemented on
 /// off-circuit types to determine the way these types are transformed into

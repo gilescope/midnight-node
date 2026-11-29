@@ -24,7 +24,7 @@ use tokio::net::windows::named_pipe::NamedPipeClient;
 #[cfg(windows)]
 use tokio::io::{ReadHalf, WriteHalf};
 
-const HEADER_LEN: usize = 8;
+
 
 pub type Timestamp = u32;
 
@@ -80,7 +80,7 @@ pub enum Bearer {
 }
 
 impl Bearer {
-    fn configure_tcp(stream: &tcp::TcpStream) -> IOResult<()> { unreachable!() 
+    
 
 
 
@@ -90,7 +90,7 @@ impl Bearer {
 
 
 
-}
+
 
     pub async fn connect_tcp(addr: impl tcp::ToSocketAddrs) -> Result<Self, tokio::io::Error> { unreachable!() 
 
@@ -170,7 +170,7 @@ pub enum BearerReadHalf {
 }
 
 impl BearerReadHalf {
-    async fn read_exact(&mut self, buf: &mut [u8]) -> IOResult<usize> { unreachable!() 
+    
 
 
 
@@ -180,7 +180,7 @@ impl BearerReadHalf {
 
 
 
-}
+
 }
 
 pub enum BearerWriteHalf {

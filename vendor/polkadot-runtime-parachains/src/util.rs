@@ -17,21 +17,12 @@
 //! Utilities that don't belong to any particular module but may draw
 //! on all modules.
 
-use alloc::{collections::btree_set::BTreeSet, vec::Vec};
+use alloc::vec::Vec;
 use frame_system::pallet_prelude::BlockNumberFor;
 use polkadot_primitives::{HeadData, Id as ParaId, PersistedValidationData, ValidatorIndex};
 
 use crate::{configuration, hrmp, paras};
 
-/// Make the persisted validation data for a particular parachain, a specified relay-parent and it's
-/// storage root.
-///
-/// This ties together the storage of several modules.
-pub fn make_persisted_validation_data<T: paras::Config + hrmp::Config>(
-	para_id: ParaId,
-	relay_parent_number: BlockNumberFor<T>,
-	relay_parent_storage_root: T::Hash,
-) -> Option<PersistedValidationData<T::Hash, BlockNumberFor<T>>> { unreachable!() 
 
 
 
@@ -40,15 +31,6 @@ pub fn make_persisted_validation_data<T: paras::Config + hrmp::Config>(
 
 
 
-}
-
-/// Make the persisted validation data for a particular parachain, a specified relay-parent, its
-/// storage root and parent head data.
-pub fn make_persisted_validation_data_with_parent<T: configuration::Config>(
-	relay_parent_number: BlockNumberFor<T>,
-	relay_parent_storage_root: T::Hash,
-	parent_head: HeadData,
-) -> PersistedValidationData<T::Hash, BlockNumberFor<T>> { unreachable!() 
 
 
 
@@ -57,7 +39,25 @@ pub fn make_persisted_validation_data_with_parent<T: configuration::Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Take an active subset of a set containing all validators.
 ///
@@ -90,16 +90,16 @@ pub fn split_active_subset<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> (V
 
 }
 
-/// Uses `split_active_subset` and concatenates the inactive to the active vec.
-///
-/// ```ignore
-/// 		split_active_subset(active, all)[0..active.len()]) == take_active_subset(active, all)
-/// ```
-pub fn take_active_subset_and_inactive<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> Vec<T> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Take the active subset of a set containing all validators.
 pub fn take_active_subset<T: Clone>(active: &[ValidatorIndex], set: &[T]) -> Vec<T> { unreachable!() 

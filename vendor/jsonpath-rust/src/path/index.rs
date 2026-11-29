@@ -2,7 +2,7 @@ use crate::jsp_idx;
 use crate::parser::model::{FilterExpression, FilterSign, JsonPath};
 use crate::path::json::*;
 use crate::path::top::ObjectField;
-use crate::path::{json_path_instance, process_operand, JsonPathValue, Path, PathInstance};
+use crate::path::{JsonPathValue, Path, PathInstance};
 use crate::JsonPathValue::{NoValue, Slice};
 use serde_json::value::Value::Array;
 use serde_json::Value;
@@ -155,7 +155,7 @@ pub(crate) struct UnionIndex<'a> {
 }
 
 impl<'a> UnionIndex<'a> {
-    pub fn from_indexes(elems: &'a [Value]) -> Self { unreachable!() 
+    
 
 
 
@@ -163,8 +163,8 @@ impl<'a> UnionIndex<'a> {
 
 
 
-}
-    pub fn from_keys(elems: &'a [String]) -> Self { unreachable!() 
+
+    
 
 
 
@@ -172,7 +172,7 @@ impl<'a> UnionIndex<'a> {
 
 
 
-}
+
 
     pub fn new(indexes: Vec<PathInstance<'a>>) -> Self { unreachable!() 
 
@@ -231,20 +231,16 @@ impl<'a> FilterPath<'a> {
 
 
 }
-    fn compound(
-        one: &'a FilterSign,
-        two: &'a FilterSign,
-        left: Vec<JsonPathValue<Value>>,
-        right: Vec<JsonPathValue<Value>>,
-    ) -> bool { unreachable!() 
+    
 
 
-}
-    fn process_atom(
-        op: &'a FilterSign,
-        left: Vec<JsonPathValue<Value>>,
-        right: Vec<JsonPathValue<Value>>,
-    ) -> bool { unreachable!() 
+
+
+
+
+
+
+    
 
 
 
@@ -289,7 +285,11 @@ impl<'a> FilterPath<'a> {
 
 
 
-}
+
+
+
+
+
 
     fn process(&self, curr_el: &'a Value) -> bool { unreachable!() 
 

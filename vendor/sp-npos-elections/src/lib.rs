@@ -76,7 +76,7 @@
 
 extern crate alloc;
 
-use alloc::{collections::btree_map::BTreeMap, rc::Rc, vec, vec::Vec};
+use alloc::{collections::btree_map::BTreeMap, rc::Rc, vec::Vec};
 use codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::{cell::RefCell, cmp::Ordering};
 use scale_info::TypeInfo;
@@ -209,10 +209,10 @@ pub fn pretty_balance<B: Into<u128>>(b: B, token: &str, decimals: u32) -> String
 }
 
 impl ElectionScore {
-	/// Iterate over the inner items, first visiting the most significant one.
-	fn iter_by_significance(self) -> impl Iterator<Item = ExtendedBalance> {
-		[self.minimal_stake, self.sum_stake, self.sum_stake_squared].into_iter()
-	}
+	
+
+
+
 
 	/// Compares two sets of election scores based on desirability, returning true if `self` is
 	/// strictly `threshold` better than `other`. In other words, each element of `self` must be

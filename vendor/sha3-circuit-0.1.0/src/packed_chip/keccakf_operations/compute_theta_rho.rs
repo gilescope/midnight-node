@@ -36,23 +36,23 @@
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Region},
+    circuit::Region,
     plonk::Error,
 };
 
-use super::{
-    types::{AssignedCs, AssignedKeccakState},
-    COMPUTE_C_OFFSET_START,
-};
-use crate::{
-    constants::{KECCAK_LANE_SIZE, KECCAK_NUM_LANES, KECCAK_WIDTH, RHO_ROTATAIONS, ROUND_CST},
-    packed_chip::{
-        bootstrap::assign_bootstrap::BPart,
-        keccakf_operations::{COMPUTE_THETA_OFFSET_START, ROWS_PER_ROUND},
-        utils::SpreadBits,
-        PackedChip,
-    },
-};
+use super::
+types::{AssignedCs, AssignedKeccakState}
+
+;
+use crate::
+
+packed_chip::
+
+
+
+PackedChip
+
+;
 
 impl<F: PrimeField> PackedChip<F> {
     /// Given as input a keccak state, it computes the state after applying the

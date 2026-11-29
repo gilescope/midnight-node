@@ -1,65 +1,16 @@
-use std::{collections::VecDeque, ops::Sub};
+use std::ops::Sub;
 
 use crate::{
     data::DataMap,
     visit::{
-        EdgeCount, EdgeIndexable, IntoEdges, IntoEdgesDirected, NodeCount, NodeIndexable, VisitMap,
+        EdgeCount, EdgeIndexable, IntoEdges, IntoEdgesDirected, NodeCount, NodeIndexable,
         Visitable,
     },
 };
 
-use super::{EdgeRef, PositiveMeasure};
+use super::PositiveMeasure;
 use crate::prelude::Direction;
 
-fn residual_capacity<N>(
-    network: N,
-    edge: N::EdgeRef,
-    vertex: N::NodeId,
-    flow: N::EdgeWeight,
-) -> N::EdgeWeight
-where
-    N: NodeIndexable + IntoEdges,
-    N::EdgeWeight: Sub<Output = N::EdgeWeight> + PositiveMeasure,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Gets the other endpoint of graph edge, if any, otherwise panics.
-fn other_endpoint<N>(network: N, edge: N::EdgeRef, vertex: N::NodeId) -> N::NodeId
-where
-    N: NodeIndexable + IntoEdges,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Tells whether there is an augmented path in the graph
-fn has_augmented_path<N>(
-    network: N,
-    source: N::NodeId,
-    destination: N::NodeId,
-    edge_to: &mut [Option<N::EdgeRef>],
-    flows: &[N::EdgeWeight],
-) -> bool
-where
-    N: NodeCount + IntoEdgesDirected + NodeIndexable + EdgeIndexable + Visitable,
-    N::EdgeWeight: Sub<Output = N::EdgeWeight> + PositiveMeasure,
-{ unreachable!() 
 
 
 
@@ -83,19 +34,6 @@ where
 
 
 
-}
-
-fn adjust_residual_flow<N>(
-    network: N,
-    edge: N::EdgeRef,
-    vertex: N::NodeId,
-    flow: N::EdgeWeight,
-    delta: N::EdgeWeight,
-) -> N::EdgeWeight
-where
-    N: NodeIndexable + IntoEdges,
-    N::EdgeWeight: Sub<Output = N::EdgeWeight> + PositiveMeasure,
-{ unreachable!() 
 
 
 
@@ -106,7 +44,69 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// \[Generic\] Ford-Fulkerson algorithm.
 ///

@@ -28,7 +28,7 @@ use super::graph::IndexType;
 use super::unionfind::UnionFind;
 use super::visit::{
     GraphBase, GraphRef, IntoEdgeReferences, IntoNeighbors, IntoNeighborsDirected,
-    IntoNodeIdentifiers, NodeCompactIndexable, NodeIndexable, Reversed, VisitMap, Visitable,
+    IntoNodeIdentifiers, NodeCompactIndexable, NodeIndexable, VisitMap, Visitable,
 };
 use super::EdgeType;
 use crate::visit::Walker;

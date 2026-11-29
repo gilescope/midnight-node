@@ -1,7 +1,7 @@
 use crate::transport::channel::BoxFuture;
 use http::uri::Authority;
 use http::uri::Scheme;
-use http::{Request, Uri};
+use http::Request;
 use std::task::{Context, Poll};
 use tower_service::Service;
 

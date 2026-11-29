@@ -136,14 +136,6 @@ pub(crate) async fn execute_selection_set<'a>(
 
 }
 
-/// <https://spec.graphql.org/October2021/#CollectFields()>
-fn collect_fields<'a>(
-    ctx: &mut ExecutionContext<'a>,
-    object_type: &ObjectType,
-    selections: impl IntoIterator<Item = &'a Selection>,
-    visited_fragments: &mut HashSet<&'a Name>,
-    grouped_fields: &mut IndexMap<&'a Name, Vec<&'a Field>>,
-) { unreachable!() 
 
 
 
@@ -190,14 +182,7 @@ fn collect_fields<'a>(
 
 
 
-}
 
-/// <https://spec.graphql.org/October2021/#DoesFragmentTypeApply()>
-fn does_fragment_type_apply(
-    schema: &Schema,
-    object_type: &ObjectType,
-    fragment_type: &Name,
-) -> bool { unreachable!() 
 
 
 
@@ -207,13 +192,7 @@ fn does_fragment_type_apply(
 
 
 
-}
 
-fn eval_if_arg(
-    selection: &Selection,
-    directive_name: &str,
-    variable_values: &Valid<JsonMap>,
-) -> Option<bool> { unreachable!() 
 
 
 
@@ -224,22 +203,7 @@ fn eval_if_arg(
 
 
 
-}
 
-/// <https://spec.graphql.org/October2021/#ExecuteField()>
-///
-/// `object_value: None` is a special case for top-level of `introspection::partial_execute`
-///
-/// Return `Ok(None)` for silently skipping that field.
-async fn execute_field<'a>(
-    ctx: &mut ExecutionContext<'a>,
-    path: LinkedPath<'_>,
-    mode: ExecutionMode,
-    object_type: &ObjectType,
-    object_value: MaybeAsyncObject<'_>,
-    field_def: &FieldDefinition,
-    fields: &[&'a Field],
-) -> Result<Option<JsonValue>, PropagateNull> { unreachable!() 
 
 
 
@@ -284,19 +248,10 @@ async fn execute_field<'a>(
 
 
 
-}
 
-fn resolve_schema_meta_field<'a>(
-    ctx: &ExecutionContext<'a>,
-) -> Result<MaybeAsyncResolved<'a>, FieldError> { unreachable!() 
 
 
-}
 
-fn resolve_type_meta_field<'a>(
-    ctx: &ExecutionContext<'a>,
-    info: &'a ResolveInfo<'a>,
-) -> Result<MaybeAsyncResolved<'a>, FieldError> { unreachable!() 
 
 
 
@@ -310,9 +265,7 @@ fn resolve_type_meta_field<'a>(
 
 
 
-}
 
-fn check_schema_introspection_enabled<'a>(ctx: &ExecutionContext<'a>) -> Result<(), FieldError> { unreachable!() 
 
 
 
@@ -322,7 +275,54 @@ fn check_schema_introspection_enabled<'a>(ctx: &ExecutionContext<'a>) -> Result<
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Try to insert a propagated null if possible, or keep propagating it.
 ///
@@ -343,7 +343,6 @@ pub(crate) fn try_nullify(
 
 }
 
-pub(crate) fn path_to_vec(mut link: LinkedPath<'_>) -> Vec<ResponseDataPathSegment> { unreachable!() 
 
 
 
@@ -351,31 +350,32 @@ pub(crate) fn path_to_vec(mut link: LinkedPath<'_>) -> Vec<ResponseDataPathSegme
 
 
 
-}
+
+
 
 impl GraphQLError {
-    pub(crate) fn field_error(
-        message: impl Into<String>,
-        path: LinkedPath<'_>,
-        location: Option<SourceSpan>,
-        sources: &SourceMap,
-    ) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl SuspectedValidationBug {
-    pub(crate) fn into_field_error(
-        self,
-        sources: &SourceMap,
-        path: LinkedPath<'_>,
-    ) -> GraphQLError { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
 }

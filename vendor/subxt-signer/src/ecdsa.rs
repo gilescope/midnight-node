@@ -196,7 +196,7 @@ pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -
 }
 
 pub(crate) mod internal {
-    use super::*;
+    
 
     
 

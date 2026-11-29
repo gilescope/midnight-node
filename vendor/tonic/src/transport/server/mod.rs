@@ -22,7 +22,7 @@ use std::convert::Infallible;
 pub use conn::{Connected, TcpConnectInfo};
 use hyper_util::
 
-server::conn::auto::{Builder as ConnectionBuilder, HttpServerConnExec}
+server::conn::auto::HttpServerConnExec
 
 ;
 #[cfg(feature = "_tls-any")]
@@ -50,7 +50,7 @@ use crate::transport::server::display_error_stack::DisplayErrorStack;
 use bytes::Bytes;
 use http::{Request, Response};
 use http_body_util::BodyExt;
-use hyper::{body::Incoming, service::Service as HyperService};
+use hyper::service::Service as HyperService;
 use pin_project::pin_project;
 use std::{
     fmt,

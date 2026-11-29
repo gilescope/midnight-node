@@ -21,7 +21,7 @@
 //! Mixnet key-exchange key pair.
 
 use super::sphinx::{
-	derive_kx_public, derive_kx_shared_secret, gen_kx_secret, KxPublic, KxSecret, SharedSecret,
+	KxPublic, KxSecret, SharedSecret,
 };
 use rand::{CryptoRng, Rng};
 use zeroize::Zeroizing;

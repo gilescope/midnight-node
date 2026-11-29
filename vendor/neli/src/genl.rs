@@ -280,12 +280,7 @@ where
 
 }
 
-    /// Add a nested attribute to the end of the payload.
-    fn add_nested_attribute<TT, P>(&mut self, attr: &Nlattr<TT, P>) -> Result<(), SerError>
-    where
-        TT: NlAttrType,
-        P: ToBytes,
-    { unreachable!() 
+    
 
 
 
@@ -293,7 +288,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
     /// Return an `AttrHandle` for attributes nested in the given attribute payload
     pub fn get_attr_handle<R>(&self) -> Result<GenlAttrHandle<'_, R>, DeError>

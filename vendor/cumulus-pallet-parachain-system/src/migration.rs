@@ -14,10 +14,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{Config, Pallet, ReservedDmpWeightOverride, ReservedXcmpWeightOverride};
+use crate::Config;
 use frame_support::{
 	pallet_prelude::*,
-	traits::{Get, OnRuntimeUpgrade, StorageVersion},
+	traits::{OnRuntimeUpgrade, StorageVersion},
 	weights::Weight,
 };
 
@@ -59,11 +59,9 @@ impl<T: Config> OnRuntimeUpgrade for Migration<T> {
 /// V2: Migrate to 2D weights for ReservedXcmpWeightOverride and ReservedDmpWeightOverride.
 mod v2 {
 	use super::*;
-	const DEFAULT_POV_SIZE: u64 = 64 * 1024; // 64 KB
+	 // 64 KB
 
-	pub fn migrate<T: Config>() -> Weight { unreachable!() 
-
-
+	
 
 
 
@@ -79,18 +77,20 @@ mod v2 {
 
 
 
-}
+
+
+
 }
 
 /// V1: `LastUpgrade` block number is removed from the storage since the upgrade
 /// mechanism now uses signals instead of block offsets.
 mod v1 {
-	use crate::{Config, Pallet};
-	use frame_support::{migration::clear_storage_prefix, pallet_prelude::*};
+	use crate::Config;
+	use frame_support::pallet_prelude::*;
 
-	pub fn migrate<T: Config>() -> Weight { unreachable!() 
+	
 
 
 
-}
+
 }

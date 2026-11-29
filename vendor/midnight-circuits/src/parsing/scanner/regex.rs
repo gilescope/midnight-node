@@ -22,7 +22,7 @@
 
 use std::iter::once;
 
-use rustc_hash::{FxBuildHasher, FxHashSet};
+use rustc_hash::FxHashSet;
 
 use super::automaton::{Automaton, Letter, RawAutomaton};
 use crate::parsing::scanner::ALPHABET_MAX_SIZE;
@@ -465,8 +465,7 @@ where
 }
 
 impl Regex {
-    /// Checks if `self` contains a non-0 output.
-    fn contains_outputs(&self) -> bool { unreachable!() 
+    
 
 
 
@@ -474,7 +473,8 @@ impl Regex {
 
 
 
-}
+
+
 }
 
 impl Regex {
@@ -644,11 +644,7 @@ impl Regex {
 
 }
 
-    /// Flattens out `Concat` structures, and converts all its elements to
-    /// `RawAutomaton`. When several `Single` ranges are adjacent in the
-    /// flattened structure, they are merged to be converted into a single
-    /// automaton using `RawAutomaton::byte_concat`.
-    fn flatten_concat(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> { unreachable!() 
+    
 
 
 
@@ -688,23 +684,13 @@ impl Regex {
 
 
 
-}
 
-    /// Straightforward conversion of a regular expression into a
-    /// non-deterministic automaton, using the constructions provided in the
-    /// `automaton` module.
-    ///
-    /// # Invariant
-    ///
-    /// This function always returns an automaton without dead states (all
-    /// states are reacheable from the initial state, and can reach the final
-    /// state).
-    fn to_raw_automaton(&self, alphabet_size: usize) -> RawAutomaton { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -734,7 +720,21 @@ impl Regex {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Converts a regular expression into a state automaton. This function can
     /// specify the alphabet size, so that smaller alphabets can be considered

@@ -9,7 +9,7 @@ use core::ops::{self, RangeFrom};
 
 use crate::components::{RiReferenceComponents, Splitter};
 use crate::format::eq_str_display;
-use crate::normalize::{is_pct_case_normalized, NormalizedAsciiOnlyHost, NormalizednessCheckMode};
+use crate::normalize::NormalizednessCheckMode;
 use crate::parser::str::{find_split2, find_split3, find_split4_hole, find_split_hole};
 use crate::spec::Spec;
 use crate::types::RiReferenceStr;
@@ -136,136 +136,39 @@ pub(crate) fn decompose_iri_reference<S: Spec>(
     }
 }
 
-/// Extracts `scheme` part from an IRI reference.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn extract_scheme(i: &str) -> Option<&str> { unreachable!() 
 
-}
 
-/// Extracts `scheme` part from an absolute IRI.
-///
-/// # Precondition
-///
-/// The given string must be a valid absolute IRI.
-#[inline]
-#[must_use]
-pub(crate) fn extract_scheme_absolute(i: &str) -> &str { unreachable!() 
 
-}
 
-/// Extracts `authority` part from an IRI reference.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn extract_authority(i: &str) -> Option<&str> { unreachable!() 
 
 
-}
 
-/// Extracts `authority` part from an absolute IRI.
-///
-/// # Precondition
-///
-/// The given string must be a valid absolute IRI.
-#[inline]
-#[must_use]
-pub(crate) fn extract_authority_absolute(i: &str) -> Option<&str> { unreachable!() 
 
 
-}
 
-/// Extracts `authority` part from a relative IRI.
-///
-/// # Precondition
-///
-/// The given string must be a valid relative IRI.
-#[inline]
-#[must_use]
-pub(crate) fn extract_authority_relative(i: &str) -> Option<&str> { unreachable!() 
 
-}
 
-/// Extracts `authority` part and its position from an IRI reference.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[cfg(feature = "alloc")]
-#[must_use]
-pub(crate) fn extract_authority_and_offset(i: &str) -> Option<(&str, usize)> { unreachable!() 
 
 
 
 
 
 
-}
 
-/// Extracts `path` part from an IRI reference.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn extract_path(i: &str) -> &str { unreachable!() 
 
 
 
-}
 
-/// Extracts `path` part from an absolute IRI.
-///
-/// # Precondition
-///
-/// The given string must be a valid absolute IRI.
-#[inline]
-#[must_use]
-pub(crate) fn extract_path_absolute(i: &str) -> &str { unreachable!() 
 
 
 
-}
 
-/// Extracts `path` part from a relative IRI.
-///
-/// # Precondition
-///
-/// The given string must be a valid relative IRI.
-#[inline]
-#[must_use]
-pub(crate) fn extract_path_relative(i: &str) -> &str { unreachable!() 
 
 
-}
 
-/// Extracts `query` part from an IRI reference.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn extract_query(i: &str) -> Option<&str> { unreachable!() 
 
 
-}
 
-/// Extracts `query` part from an `absolute-IRI` string.
-///
-/// # Precondition
-///
-/// The given string must be a valid `absolute-IRI` string.
-#[must_use]
-pub(crate) fn extract_query_absolute_iri(i: &str) -> Option<&str> { unreachable!() 
 
 
 
@@ -277,18 +180,7 @@ pub(crate) fn extract_query_absolute_iri(i: &str) -> Option<&str> { unreachable!
 
 
 
-}
 
-/// Splits an IRI string into the prefix and the fragment part.
-///
-/// A leading `#` character is truncated if the fragment part exists.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn split_fragment(iri: &str) -> (&str, Option<&str>) { unreachable!() 
 
 
 
@@ -317,16 +209,124 @@ pub(crate) fn split_fragment(iri: &str) -> (&str, Option<&str>) { unreachable!()
 
 
 
-}
 
-/// Returns the fragment part of the given IRI.
-///
-/// A leading `#` character of the fragment is truncated.
-#[inline]
-#[must_use]
-pub(crate) fn extract_fragment(iri: &str) -> Option<&str> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Returns `Ok(_)` if the string is normalized.
 ///

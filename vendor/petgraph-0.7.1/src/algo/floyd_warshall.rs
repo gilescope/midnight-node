@@ -4,7 +4,7 @@ use std::hash::Hash;
 
 use crate::algo::{BoundedMeasure, NegativeCycle};
 use crate::visit::{
-    EdgeRef, GraphProp, IntoEdgeReferences, IntoNodeIdentifiers, NodeCompactIndexable,
+    GraphProp, IntoEdgeReferences, IntoNodeIdentifiers, NodeCompactIndexable,
 };
 
 #[allow(clippy::type_complexity, clippy::needless_range_loop)]

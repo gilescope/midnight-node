@@ -56,7 +56,7 @@ use super::{TrieSetSlice, CHUNK_SIZE};
 // then the trie will store empty slices for those levels. The `contains`
 // check knows to return `false` in those cases.
 
-const CHUNKS: usize = 0x110000 / CHUNK_SIZE;
+
 
 /// A type alias that maps to `std::result::Result<T, ucd_trie::Error>`.
 pub type Result<T> = result::Result<T, Error>;

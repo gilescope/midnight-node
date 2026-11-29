@@ -20,13 +20,7 @@ impl FileSourceFile {
 
 }
 
-    fn find_file<F>(
-        &self,
-        format_hint: Option<F>,
-    ) -> Result<(PathBuf, Box<dyn Format>), Box<dyn Error + Send + Sync>>
-    where
-        F: FileStoredFormat + Format + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -94,7 +88,13 @@ impl FileSourceFile {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<F> FileSource<F> for FileSourceFile
@@ -125,7 +125,6 @@ where
 }
 }
 
-fn add_dummy_extension(mut filename: PathBuf) -> PathBuf { unreachable!() 
 
 
 
@@ -138,4 +137,5 @@ fn add_dummy_extension(mut filename: PathBuf) -> PathBuf { unreachable!()
 
 
 
-}
+
+

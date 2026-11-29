@@ -57,17 +57,7 @@ impl Rotate63Config {
         }
     }
 
-    /// This method receives a [AssignedBlake2bWord] and a [full_number_u64] column where it will be
-    /// copied. In the same column, the result is placed in the next row. The gate constrains the
-    /// result.
-    pub(crate) fn generate_64_bit_rotation_from_cells<F: PrimeField>(
-        &self,
-        region: &mut Region<'_, F>,
-        offset: &mut usize,
-        input: &AssignedBlake2bWord<F>,
-        full_number_u64: Column<Advice>,
-        limbs: [Column<Advice>; 8],
-    ) -> Result<AssignedBlake2bWord<F>, Error> { unreachable!() 
+    
 
 
 
@@ -77,7 +67,17 @@ impl Rotate63Config {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Enforces the field's modulus to be greater than 2^65. This is necessary to preserve the
     /// soundness of a circuit that uses this operation.

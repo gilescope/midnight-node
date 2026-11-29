@@ -1,9 +1,9 @@
 //! Simple graphviz dot file format output.
 
-use std::fmt::{self, Display, Write};
+use std::fmt::{self, Write};
 
 use crate::visit::{
-    EdgeRef, GraphProp, IntoEdgeReferences, IntoNodeReferences, NodeIndexable, NodeRef,
+    GraphProp, IntoEdgeReferences, IntoNodeReferences, NodeIndexable,
 };
 
 /// `Dot` implements output to graphviz .dot format for a graph.
@@ -57,9 +57,9 @@ where
     config: Configs,
 }
 
-static TYPE: [&str; 2] = ["graph", "digraph"];
-static EDGE: [&str; 2] = ["--", "->"];
-static INDENT: &str = "    ";
+
+
+
 
 impl<'a, G> Dot<'a, G>
 where
@@ -148,11 +148,7 @@ impl<G> Dot<'_, G>
 where
     G: IntoNodeReferences + IntoEdgeReferences + NodeIndexable + GraphProp,
 {
-    fn graph_fmt<NF, EF>(&self, f: &mut fmt::Formatter, node_fmt: NF, edge_fmt: EF) -> fmt::Result
-    where
-        NF: Fn(&G::NodeWeight, &mut fmt::Formatter) -> fmt::Result,
-        EF: Fn(&G::EdgeWeight, &mut fmt::Formatter) -> fmt::Result,
-    { unreachable!() 
+    
 
 
 
@@ -198,7 +194,11 @@ where
 
 
 
-}
+
+
+
+
+
 }
 
 impl<G> fmt::Display for Dot<'_, G>

@@ -16,11 +16,11 @@
 
 //! A module that is responsible for migration of storage.
 
-use crate::configuration::{self, Config, Pallet};
+use crate::configuration::{Config, Pallet};
 use alloc::vec::Vec;
 use frame_support::{
-	pallet_prelude::*,
-	traits::{Defensive, StorageVersion},
+	pallet_prelude::*
+,
 	weights::Weight,
 };
 use frame_system::pallet_prelude::BlockNumberFor;

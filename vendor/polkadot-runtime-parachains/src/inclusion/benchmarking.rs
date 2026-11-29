@@ -18,15 +18,15 @@ use bitvec::{bitvec, prelude::Lsb0};
 use frame_benchmarking::v2::*;
 use pallet_message_queue as mq;
 use polkadot_primitives::{
-	CandidateCommitments, CommittedCandidateReceiptV2 as CommittedCandidateReceipt, HrmpChannelId,
-	OutboundHrmpMessage, SessionIndex,
+	CandidateCommitments, CommittedCandidateReceiptV2 as CommittedCandidateReceipt
+, SessionIndex,
 };
 
 use super::*;
 use crate::{
 	builder::generate_validator_pairs,
-	configuration,
-	hrmp::{HrmpChannel, HrmpChannels},
+	configuration
+,
 	initializer, HeadData, ValidationCode,
 };
 
@@ -83,10 +83,10 @@ fn create_candidate_commitments<T: crate::hrmp::pallet::Config>(
 
 }
 
-fn create_messages(msg_len: usize, n_msgs: usize) -> Vec<Vec<u8>> { unreachable!() 
 
 
-}
+
+
 
 #[benchmarks(where T: mq::Config + configuration::Config + initializer::Config)]
 mod benchmarks {

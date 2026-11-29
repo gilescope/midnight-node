@@ -16,23 +16,23 @@
 
 //! This module focuses on the benchmarking of the `include_pvf_check_statement` dispatchable.
 
-use crate::{configuration, paras::*, shared::Pallet as ParasShared};
+use crate::paras::*;
 use alloc::{vec, vec::Vec};
 use frame_support::assert_ok;
 use frame_system::RawOrigin;
-use polkadot_primitives::{HeadData, Id as ParaId, ValidationCode, ValidatorId, ValidatorIndex};
+use polkadot_primitives::{ValidationCode, ValidatorIndex};
 use sp_application_crypto::RuntimeAppPublic;
 
 // Constants for the benchmarking
-const SESSION_INDEX: SessionIndex = 1;
-const VALIDATOR_NUM: usize = 800;
-const CAUSES_NUM: usize = 100;
+
+
+
 fn validation_code() -> ValidationCode { unreachable!() 
 
 }
-fn old_validation_code() -> ValidationCode { unreachable!() 
 
-}
+
+
 
 /// Prepares the PVF check statement and the validator signature to pass into
 /// `include_pvf_check_statement` during benchmarking phase.
@@ -142,14 +142,6 @@ where
 
 }
 
-/// Creates a new PVF pre-checking active vote.
-///
-/// The subject of the vote (i.e. validation code) and the cause (upgrade/onboarding) is specified
-/// by the test setup.
-fn initialize_pvf_active_vote<T>(vote_cause: VoteCause, causes_num: usize)
-where
-	T: Config + shared::Config,
-{ unreachable!() 
 
 
 
@@ -193,34 +185,42 @@ where
 
 
 
-}
 
-/// Generates a list of votes combined with signatures for the active validator set. The number of
-/// votes is equal to the minimum number of votes required to reach the threshold for either accept
-/// or reject.
-fn generate_statements<T>(
-	vote_outcome: VoteOutcome,
-) -> impl Iterator<Item = (PvfCheckStatement, ValidatorSignature)>
-where
-	T: Config + shared::Config,
-{
-	let validators = shared::ActiveValidatorKeys::<T>::get();
 
-	let accept_threshold = polkadot_primitives::supermajority_threshold(validators.len());
-	let required_votes = match vote_outcome {
-		VoteOutcome::Accept => accept_threshold,
-		VoteOutcome::Reject => validators.len() - accept_threshold,
-	};
-	(0..required_votes).map(move |validator_index| {
-		let stmt = PvfCheckStatement {
-			accept: vote_outcome == VoteOutcome::Accept,
-			subject: validation_code().hash(),
-			session_index: SESSION_INDEX,
 
-			validator_index: ValidatorIndex(validator_index as u32),
-		};
-		let signature = validators[validator_index].sign(&stmt.signing_payload()).unwrap();
 
-		(stmt, signature)
-	})
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

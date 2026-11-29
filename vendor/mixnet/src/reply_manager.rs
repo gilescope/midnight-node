@@ -22,8 +22,8 @@
 //! [`request_manager`](super::request_manager)). A [`ReplyManager`] can be used to cache replies,
 //! to avoid needing to execute requests more than once.
 
-use super::core::{MessageId, Mixnet, RequestMessage, SessionIndex, Surb, MESSAGE_ID_SIZE};
-use hashlink::{linked_hash_map::Entry, LinkedHashMap};
+use super::core::{MessageId, Mixnet, RequestMessage, SessionIndex, Surb};
+use hashlink::LinkedHashMap;
 use log::{debug, trace};
 use rand::RngCore;
 use std::time::{Duration, Instant};

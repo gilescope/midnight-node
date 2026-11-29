@@ -16,12 +16,12 @@
 
 use super::*;
 
-use crate::{disputes::SlashingHandler, initializer, shared};
+use crate::{initializer, shared};
 use frame_benchmarking::v2::*;
 use frame_support::traits::{OnFinalize, OnInitialize};
-use frame_system::{pallet_prelude::BlockNumberFor, RawOrigin};
+use frame_system::RawOrigin;
 use pallet_staking::testing_utils::create_validators;
-use polkadot_primitives::{Hash, PARACHAIN_KEY_TYPE_ID};
+use polkadot_primitives::Hash;
 use sp_runtime::traits::{One, StaticLookup};
 use sp_session::MembershipProof;
 

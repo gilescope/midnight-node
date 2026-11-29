@@ -22,27 +22,15 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
-        expressions::{compress_expressions, eval_expression},
-        trash::TrashEvaluated,
+        
+trash::TrashEvaluated,
         SelfEmulation,
     },
 };
 
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn trash_expressions<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    scalar_chip: &S::ScalarChip,
-    trash_evaluated: &TrashEvaluated<S>,
-    selector: &Expression<S::F>,
-    constraint_expressions: &[Expression<S::F>],
-    advice_evals: &[AssignedNative<S::F>],
-    fixed_evals: &[AssignedNative<S::F>],
-    instance_evals: &[AssignedNative<S::F>],
-    trash_challenge: &AssignedNative<S::F>,
-) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
 
 
 
@@ -75,4 +63,16 @@ pub(crate) fn trash_expressions<S: SelfEmulation>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+

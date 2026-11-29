@@ -15,7 +15,7 @@ use std::ops::Rem;
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Layouter, Value},
+    circuit::Layouter,
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
     poly::Rotation,
 };
@@ -26,7 +26,7 @@ use crate::{
     field::foreign::{
         params::FieldEmulationParams,
         util::{
-            compute_u, compute_vj, get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
+            get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
             sum_bigints, sum_exprs, urem,
         },
     },
@@ -178,26 +178,6 @@ impl MulConfig {
     }
 }
 
-/// Asserts that the given AssignedField x, y, z are in a multiplicative
-/// relation: x * y = z.
-///
-/// # Precondition
-///
-/// x, y and z are assumed to be well-formed.
-pub fn assert_mul<F, K, P, RangeGadget>(
-    layouter: &mut impl Layouter<F>,
-    x: &AssignedField<F, K, P>,
-    y: &AssignedField<F, K, P>,
-    z: &AssignedField<F, K, P>,
-    mul_config: &MulConfig,
-    range_gadget: &RangeGadget,
-) -> Result<(), Error>
-where
-    F: PrimeField,
-    K: PrimeField,
-    P: FieldEmulationParams<F, K>,
-    RangeGadget: RangeCheckInstructions<F, AssignedNative<F>>,
-{ unreachable!() 
 
 
 
@@ -298,4 +278,24 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

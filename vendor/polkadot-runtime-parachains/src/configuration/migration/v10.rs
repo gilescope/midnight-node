@@ -20,13 +20,13 @@ use crate::configuration::{Config, Pallet};
 use alloc::vec::Vec;
 use frame_support::{
 	pallet_prelude::*,
-	traits::{Defensive, UncheckedOnRuntimeUpgrade},
+	traits::UncheckedOnRuntimeUpgrade,
 	weights::Weight,
 };
 use frame_system::pallet_prelude::BlockNumberFor;
 use polkadot_primitives::{
-	AsyncBackingParams, Balance, ExecutorParams, NodeFeatures, SessionIndex,
-	LEGACY_MIN_BACKING_VOTES, ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
+	AsyncBackingParams, Balance, ExecutorParams, NodeFeatures, SessionIndex
+,
 };
 use sp_runtime::Perbill;
 

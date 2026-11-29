@@ -22,11 +22,11 @@ use super::{
     round_skips::{PreComputedRoundCPU, PreComputedRoundCircuit},
     PoseidonChip, NB_SKIPS_CIRCUIT,
 };
-use crate::{
-    field::foreign::params::MultiEmulationParams as MEP,
-    instructions::{hash::HashCPU, SpongeCPU},
-    types::{AssignedForeignPoint, Instantiable},
-};
+use crate::
+
+instructions::{hash::HashCPU, SpongeCPU}
+
+;
 
 /// Number of times the linear part of the partial rounds is skipped in the
 /// Poseidon cpu implemetation (0 is the default implementation without skips at

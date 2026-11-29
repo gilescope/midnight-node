@@ -12,9 +12,9 @@
 // limitations under the License.
 
 use std::{
-    collections::BTreeMap,
-    fs, io,
-    io::Write,
+    
+io
+,
     sync::{Arc, Mutex, OnceLock},
 };
 
@@ -23,10 +23,10 @@ use goldenfile::Mint;
 use midnight_curves::Fq;
 use midnight_proofs::{
     circuit::Layouter,
-    dev::cost_model::{circuit_model, CircuitModel, COST_MEASURE_END, COST_MEASURE_START},
+    dev::cost_model::{circuit_model, CircuitModel},
     plonk::Circuit,
 };
-use serde_json::{json, Map, Value};
+use serde_json::Value;
 
 /// Marks the start of the cost-model measurement window inside a `synthesize`
 /// function.
@@ -93,11 +93,11 @@ where
 }
 
 // Use OnceLock to initialize the Arc<Mutex<()>>
-static FILE_MUTEX: OnceLock<Arc<Mutex<()>>> = OnceLock::new();
 
-fn get_file_mutex() -> &'static Arc<Mutex<()>> { unreachable!() 
 
-}
+
+
+
 
 fn update_json(chip_name: &str, op_name: &str, model: CircuitModel) -> io::Result<()> { unreachable!() 
 
@@ -132,25 +132,6 @@ fn update_json(chip_name: &str, op_name: &str, model: CircuitModel) -> io::Resul
 
 }
 
-fn sort_json(value: Value) -> Value { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn report_model_json(model: &CircuitModel, json_value: &mut Value) -> io::Result<()> { unreachable!() 
 
 
 
@@ -183,4 +164,23 @@ fn report_model_json(model: &CircuitModel, json_value: &mut Value) -> io::Result
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

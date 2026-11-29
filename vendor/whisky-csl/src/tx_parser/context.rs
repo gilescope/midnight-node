@@ -3,9 +3,9 @@ use pallas_codec::minicbor::data::Tag;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use whisky_common::{
-    DatumSource, InlineScriptSource, InlineSimpleScriptSource,
-    LanguageVersion, ProvidedScriptSource, ProvidedSimpleScriptSource,
-    Redeemer, UTxO, UtxoInput, WError,
+    DatumSource, InlineScriptSource, InlineSimpleScriptSource
+, ProvidedScriptSource, ProvidedSimpleScriptSource,
+    Redeemer, UTxO, WError,
 };
 
 use pallas_codec::minicbor::Encoder;

@@ -7,12 +7,6 @@ use crate::{
     error::{DecodeError, IntegerType},
 };
 
-#[inline(never)]
-#[cold]
-fn deserialize_varint_cold_u16<R>(read: &mut R, endian: Endianness) -> Result<u16, DecodeError>
-where
-    R: Reader,
-{ unreachable!() 
 
 
 
@@ -30,14 +24,7 @@ where
 
 
 
-}
 
-#[inline(never)]
-#[cold]
-fn deserialize_varint_cold_u32<R>(read: &mut R, endian: Endianness) -> Result<u32, DecodeError>
-where
-    R: Reader,
-{ unreachable!() 
 
 
 
@@ -62,14 +49,7 @@ where
 
 
 
-}
 
-#[inline(never)]
-#[cold]
-fn deserialize_varint_cold_u64<R>(read: &mut R, endian: Endianness) -> Result<u64, DecodeError>
-where
-    R: Reader,
-{ unreachable!() 
 
 
 
@@ -101,14 +81,7 @@ where
 
 
 
-}
 
-#[inline(never)]
-#[cold]
-fn deserialize_varint_cold_usize<R>(read: &mut R, endian: Endianness) -> Result<usize, DecodeError>
-where
-    R: Reader,
-{ unreachable!() 
 
 
 
@@ -140,14 +113,7 @@ where
 
 
 
-}
 
-#[inline(never)]
-#[cold]
-fn deserialize_varint_cold_u128<R>(read: &mut R, endian: Endianness) -> Result<u128, DecodeError>
-where
-    R: Reader,
-{ unreachable!() 
 
 
 
@@ -186,16 +152,50 @@ where
 
 
 
-}
 
-#[inline(never)]
-#[cold]
-const fn invalid_varint_discriminant<T>(
-    expected: IntegerType,
-    found: IntegerType,
-) -> Result<T, DecodeError> {
-    Err(DecodeError::InvalidIntegerType { expected, found })
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn varint_decode_u16<R: Reader>(read: &mut R, endian: Endianness) -> Result<u16, DecodeError> { unreachable!() 
 
@@ -296,10 +296,6 @@ pub fn varint_decode_u64<R: Reader>(read: &mut R, endian: Endianness) -> Result<
 
 }
 
-pub fn varint_decode_usize<R: Reader>(
-    read: &mut R,
-    endian: Endianness,
-) -> Result<usize, DecodeError> { unreachable!() 
 
 
 
@@ -337,7 +333,11 @@ pub fn varint_decode_usize<R: Reader>(
 
 
 
-}
+
+
+
+
+
 
 pub fn varint_decode_u128<R: Reader>(
     read: &mut R,

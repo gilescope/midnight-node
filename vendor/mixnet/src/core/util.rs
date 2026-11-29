@@ -20,6 +20,6 @@
 
 //! Misc utilities.
 
-pub fn default_boxed_array<T: Default + Clone, const N: usize>() -> Box<[T; N]> { unreachable!() 
 
-}
+
+

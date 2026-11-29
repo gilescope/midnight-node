@@ -16,12 +16,12 @@ use std::ops::Rem;
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Layouter},
+    circuit::Layouter,
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, ToBigInt};
-use num_traits::{One, Signed};
+use num_traits::One;
 
 use crate::{
     ecc::curves::WeierstrassCurve,
@@ -29,12 +29,12 @@ use crate::{
         field_chip::{FieldChip, FieldChipConfig},
         params::FieldEmulationParams,
         util::{
-            compute_u, compute_vj, get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
+            get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
             sum_bigints, sum_exprs, urem,
         },
     },
     instructions::{ArithInstructions, NativeInstructions},
-    types::{AssignedBit, AssignedField, InnerValue},
+    types::{AssignedBit, AssignedField},
     utils::util::{bigint_to_fe, fe_to_bigint, modulus},
 };
 
@@ -213,24 +213,6 @@ impl<C: WeierstrassCurve> OnCurveConfig<C> {
     }
 }
 
-/// If `cond = 1`, it asserts that `(x, y)` satisfy the curve `C` equation:
-///   `y^2 = x^3 + b`.
-///
-/// If `cond = 0`, it asserts nothing.
-pub fn assert_is_on_curve<F, C, P, N>(
-    layouter: &mut impl Layouter<F>,
-    cond: &AssignedBit<F>,
-    x: &AssignedField<F, C::Base, P>,
-    y: &AssignedField<F, C::Base, P>,
-    base_chip: &FieldChip<F, C::Base, P, N>,
-    on_curve_config: &OnCurveConfig<C>,
-) -> Result<(), Error>
-where
-    F: PrimeField,
-    C: WeierstrassCurve,
-    P: FieldEmulationParams<F, C::Base>,
-    N: NativeInstructions<F>,
-{ unreachable!() 
 
 
 
@@ -353,4 +335,22 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

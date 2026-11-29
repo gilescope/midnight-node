@@ -49,11 +49,6 @@ pub(crate) fn validate_with_or_without_schema(
     validate_defer(document, errors);
 }
 
-pub(crate) fn validate_field_set(
-    diagnostics: &mut DiagnosticList,
-    schema: &Valid<Schema>,
-    field_set: &FieldSet,
-) { unreachable!() 
 
 
 
@@ -63,4 +58,9 @@ pub(crate) fn validate_field_set(
 
 
 
-}
+
+
+
+
+
+

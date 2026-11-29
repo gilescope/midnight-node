@@ -54,8 +54,8 @@ use {
 
 use super::automaton::{Automaton, ALPHABET_MAX_SIZE};
 use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget},
-    instructions::AssignmentInstructions,
+    field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget}
+,
     types::AssignedByte,
     utils::ComposableChip,
 };
@@ -323,15 +323,7 @@ where
     // assumes that `state` is already properly copied in the current region and
     // offset, but not `letter`. It then copies `letter` at the current offset,
     // the next state at the next one, and updates `state` and `offset`.
-    fn apply_one_transition(
-        &self,
-        region: &mut Region<'_, F>,
-        automaton_index: &LibIndex,
-        state: &mut AssignedNative<F>,
-        letter: &AssignedByte<F>,
-        markers: &mut Vec<AssignedNative<F>>,
-        offset: &mut usize,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -368,7 +360,15 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
     // Checks that the state, assigned at the current offset in the column
     // `t_source`, is a final state. This is done by using a dummy transition
@@ -376,13 +376,7 @@ where
     // the output marker set to 0. If the state is not final (which means the
     // parsed input does not match the expected regular expression), the circuit
     // will become unsatisfiable.
-    fn assert_final_state(
-        &self,
-        region: &mut Region<'_, F>,
-        invalid_letter: AssignedNative<F>,
-        invalid_state: AssignedNative<F>,
-        offset: &mut usize,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -404,7 +398,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Verifies that an input, taken under the form of a slice of
     /// `AssignedNative`, matches the regular expression represented by the

@@ -30,10 +30,10 @@ use crate::{
     FromBytesWithInput, Size, ToBytes,
 };
 
-type GenlFamily = Result<
-    NlBuffer<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>,
-    RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>,
->;
+
+
+
+
 type MCastSender = Sender<Result<Nlmsghdr<u16, Buffer>, RouterError<u16, Buffer>>>;
 type Senders =
     Arc<Mutex<HashMap<u32, Sender<Result<Nlmsghdr<u16, Buffer>, RouterError<u16, Buffer>>>>>>;
@@ -380,7 +380,7 @@ impl NlRouter {
         ))
     }
 
-    fn get_genl_family(&self, family_name: &str) -> GenlFamily { unreachable!() 
+    
 
 
 
@@ -410,7 +410,7 @@ impl NlRouter {
 
 
 
-}
+
 
     /// Convenience function for resolving a [`str`] containing the
     /// generic netlink family name to a numeric generic netlink ID.

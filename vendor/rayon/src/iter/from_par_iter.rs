@@ -1,5 +1,5 @@
 use super::noop::NoopConsumer;
-use super::{FromParallelIterator, IntoParallelIterator, ParallelExtend, ParallelIterator};
+use super::{FromParallelIterator, IntoParallelIterator, ParallelExtend};
 
 use std::borrow::Cow;
 use std::collections::LinkedList;

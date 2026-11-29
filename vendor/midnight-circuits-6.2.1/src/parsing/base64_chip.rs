@@ -32,12 +32,12 @@ use midnight_proofs::{
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget},
     instructions::{
-        base64::{Base64VarInstructions, Base64Vec},
-        ArithInstructions, AssignmentInstructions, Base64Instructions, ControlFlowInstructions,
-        DecompositionInstructions, EqualityInstructions, RangeCheckInstructions,
-        VectorInstructions, ZeroInstructions,
+        base64::{Base64VarInstructions, Base64Vec}
+, Base64Instructions
+
+,
     },
-    types::{AssignedByte, AssignedVector, InnerValue},
+    types::{AssignedByte, AssignedVector},
     utils::ComposableChip,
     vec::vector_gadget::VectorGadget,
 };
@@ -63,16 +63,16 @@ type NG<F> = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;
 type B64Chunk<F> = [AssignedByte<F>; 4];
 
 // Contains 4 ASCII characters as bytes.
-type AsciiChunk<F> = [AssignedByte<F>; 3];
+
 
 // Table padding for the lookup. This is different from the base64 padding '='.
 // It needs to agree with the value of ASCII_ZERO.
-pub(crate) const ALT_PAD: char = super::table::BASE64_TABLE[0].0;
+
 
 #[cfg(test)]
 const ASCII_ZERO: char = super::table::BASE64_TABLE[0].1 as char;
 
-const B64_PAD: char = '=';
+
 
 #[derive(Debug, Clone)]
 /// Base64Chip capable of decoding base64 encoded strings.
@@ -243,40 +243,7 @@ impl<F: PrimeField, const M: usize, const A: usize> Base64VarInstructions<F, M, 
 }
 
 impl<F: PrimeField> Base64Chip<F> {
-    /// Converts a Base64URL encoded strig into a Base64 sstring.
-    /// It does so by substituting '-' for '+' and '_' for '/',
-    /// leaving the rest of characters unchanged.
-    fn url_to_standard(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        b64url_input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Process the last chunk, which may have 0, 1 or 2 characters of padding.
-    /// The padding characters, if present, are removed and substituted by
-    /// ALT_PAD, the base_64 character that will result in the ASCII_ZERO
-    /// character.
-    fn process_padded_chunk(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        b64_input: &B64Chunk<F>,
-    ) -> Result<B64Chunk<F>, Error> { unreachable!() 
+    
 
 
 
@@ -293,7 +260,40 @@ impl<F: PrimeField> Base64Chip<F> {
 
 
 
-}
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Receives an incomplete chunk and returns it filled with circuit padding
     /// until it reaches full chunk length: 4.
@@ -309,14 +309,7 @@ impl<F: PrimeField> Base64Chip<F> {
 
 }
 
-    /// Receives 2 12-bit values, where each value represents a pair base64
-    /// characters. Returns a vector of 3 [AssignedByte] with each symbol
-    /// values. These values are guaranteed to be in the range [0, 2^8).
-    fn val_to_ascii_chunk(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        b64_input: &[AssignedNative<F>; 2],
-    ) -> Result<AsciiChunk<F>, Error> { unreachable!() 
+    
 
 
 
@@ -327,20 +320,16 @@ impl<F: PrimeField> Base64Chip<F> {
 
 
 
-}
-
-    /// Receives 4 ascii characters as [AssignedByte] representing a base64
-    /// string. Returns a 2 [AssignedNative] with the value of each pair.
-    /// These values are guaranteed to be in the range [0, 2^12).
-    fn base64_to_val_chunk(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        b64_input: &B64Chunk<F>,
-    ) -> Result<[AssignedNative<F>; 2], Error> { unreachable!() 
 
 
 
 
+
+
+
+
+
+    
 
 
 
@@ -389,7 +378,18 @@ impl<F: PrimeField> Base64Chip<F> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<F: PrimeField> Chip<F> for Base64Chip<F> {

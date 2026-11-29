@@ -38,14 +38,14 @@
 
 use crate::{configuration, initializer::SessionChangeNotification, paras::AssignCoretime};
 use alloc::{
-	collections::{btree_map::BTreeMap, vec_deque::VecDeque},
-	vec,
+	collections::{btree_map::BTreeMap, vec_deque::VecDeque}
+,
 	vec::Vec,
 };
-use frame_support::{pallet_prelude::*, traits::Defensive};
+use frame_support::pallet_prelude::*;
 use frame_system::pallet_prelude::BlockNumberFor;
 use polkadot_primitives::{CoreIndex, GroupIndex, GroupRotationInfo, Id as ParaId, ValidatorIndex};
-use sp_runtime::traits::{One, Saturating};
+use sp_runtime::traits::Saturating;
 
 const LOG_TARGET: &str = "runtime::parachains::scheduler";
 

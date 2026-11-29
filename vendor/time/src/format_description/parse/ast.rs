@@ -5,7 +5,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::iter;
 
-use super::{Error, Location, Spanned, SpannedValue, Unused, lexer, unused};
+use super::{Error, Location, Spanned, Unused, lexer, unused};
 use crate::internal_macros::bug;
 
 /// One part of a complete format description.
@@ -347,15 +347,6 @@ where
 
 }
 
-/// Parse a nested format description. The location provided is the most recent one consumed.
-#[inline]
-fn parse_nested<'a, I, const VERSION: usize>(
-    last_location: Location,
-    tokens: &mut lexer::Lexed<I>,
-) -> Result<NestedFormatDescription<'a>, Error>
-where
-    I: Iterator<Item = Result<lexer::Token<'a>, Error>>,
-{ unreachable!() 
 
 
 
@@ -383,4 +374,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+

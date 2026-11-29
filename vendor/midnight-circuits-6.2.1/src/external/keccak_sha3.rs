@@ -21,14 +21,14 @@ use keccak_sha3::{
 #[cfg(test)]
 use midnight_proofs::plonk::Instance;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Value},
+    circuit::{Chip, Layouter},
     plonk::{Advice, Column, ConstraintSystem, Error, Fixed},
 };
 
 use crate::{
-    external::{convert_to_bytes, unsafe_convert_to_bytes, NG},
-    instructions::AssertionInstructions,
-    types::{AssignedByte, InnerValue},
+    external::NG
+,
+    types::AssignedByte,
     utils::ComposableChip,
 };
 #[cfg(test)]

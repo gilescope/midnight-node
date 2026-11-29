@@ -108,7 +108,6 @@ impl SignedEnvelope {
 }
 }
 
-fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[u8]) -> Vec<u8> { unreachable!() 
 
 
 
@@ -137,7 +136,8 @@ fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[
 
 
 
-}
+
+
 
 /// Errors that occur whilst decoding a [`SignedEnvelope`] from its byte representation.
 #[derive(thiserror::Error, Debug)]

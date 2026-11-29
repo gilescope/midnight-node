@@ -10,7 +10,7 @@ impl ExecutableDocument {
 
 }
 
-    pub(crate) fn to_ast(&self) -> ast::Document { unreachable!() 
+    
 
 
 
@@ -22,11 +22,11 @@ impl ExecutableDocument {
 
 
 
-}
+
 }
 
 impl Operation {
-    fn to_ast(&self, location: Option<SourceSpan>) -> ast::Definition { unreachable!() 
+    
 
 
 
@@ -35,7 +35,7 @@ impl Operation {
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -43,7 +43,7 @@ impl Operation {
 }
 
 impl Fragment {
-    fn to_ast(&self, location: Option<SourceSpan>) -> ast::Definition { unreachable!() 
+    
 
 
 
@@ -51,7 +51,7 @@ impl Fragment {
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -59,12 +59,12 @@ impl Fragment {
 }
 
 impl SelectionSet {
-    pub(crate) fn to_ast(&self) -> Vec<ast::Selection> { unreachable!() 
+    
 
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -74,7 +74,7 @@ impl SelectionSet {
 }
 
 impl Selection {
-    pub(crate) fn to_ast(&self) -> ast::Selection { unreachable!() 
+    
 
 
 
@@ -84,7 +84,7 @@ impl Selection {
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -92,7 +92,7 @@ impl Selection {
 }
 
 impl Field {
-    pub(crate) fn to_ast(&self) -> ast::Field { unreachable!() 
+    
 
 
 
@@ -100,7 +100,7 @@ impl Field {
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -108,13 +108,13 @@ impl Field {
 }
 
 impl InlineFragment {
-    pub(crate) fn to_ast(&self) -> ast::InlineFragment { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 
@@ -122,12 +122,12 @@ impl InlineFragment {
 }
 
 impl FragmentSpread {
-    pub(crate) fn to_ast(&self) -> ast::FragmentSpread { unreachable!() 
+    
 
 
 
 
-}
+
 
     pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
 

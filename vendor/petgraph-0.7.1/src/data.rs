@@ -296,11 +296,6 @@ pub trait FromElements: Create {
 }
 }
 
-fn from_elements_indexable<G, I>(iterable: I) -> G
-where
-    G: Create + NodeIndexable,
-    I: IntoIterator<Item = Element<G::NodeWeight, G::EdgeWeight>>,
-{ unreachable!() 
 
 
 
@@ -320,7 +315,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 impl<N, E, Ty, Ix> FromElements for Graph<N, E, Ty, Ix>
 where

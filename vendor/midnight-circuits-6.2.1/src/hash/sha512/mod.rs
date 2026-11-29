@@ -25,7 +25,7 @@ use sha2::Digest;
 pub use sha512_chip::{Sha512Chip, Sha512Config, NB_SHA512_ADVICE_COLS, NB_SHA512_FIXED_COLS};
 
 use crate::{
-    instructions::{hash::HashCPU, DecompositionInstructions, HashInstructions},
+    instructions::{hash::HashCPU, HashInstructions},
     types::AssignedByte,
 };
 

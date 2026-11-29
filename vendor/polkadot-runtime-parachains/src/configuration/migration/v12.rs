@@ -17,10 +17,10 @@
 //! A module that is responsible for migration of storage.
 
 use crate::configuration::{
-	self,
-	migration::{
+	
+migration::{
 		v11::V11HostConfiguration,
-		v13::{V12HostConfiguration, V12SchedulerParams},
+		v13::V12HostConfiguration,
 	},
 	Config, Pallet,
 };
@@ -28,7 +28,7 @@ use alloc::vec::Vec;
 use frame_support::{
 	migrations::VersionedMigration,
 	pallet_prelude::*,
-	traits::{Defensive, UncheckedOnRuntimeUpgrade},
+	traits::UncheckedOnRuntimeUpgrade,
 };
 use frame_system::pallet_prelude::BlockNumberFor;
 use sp_core::Get;

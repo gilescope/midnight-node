@@ -1130,10 +1130,10 @@ impl Value {
         }
     }
 
-    pub(crate) fn static_null() -> &'static Node<Self> { unreachable!() 
+    
 
 
-}
+
 
     serialize_method!();
 }

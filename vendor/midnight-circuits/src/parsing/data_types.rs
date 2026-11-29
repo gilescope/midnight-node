@@ -16,7 +16,7 @@ use num_bigint::BigUint;
 
 use super::ParserGadget;
 use crate::{
-    field::{native::AssignedBit, AssignedNative},
+    field::AssignedNative,
     instructions::NativeInstructions,
     types::{AssignedByte, InnerValue},
     CircuitField,
@@ -50,24 +50,24 @@ where
     F: CircuitField,
     N: NativeInstructions<F>,
 {
-    /// Given an assigned byte as a character represented in ASCII,
-    /// returns its numeric value as an assigned native.
-    ///
-    /// # Unsatisfiable Circuit
-    ///
-    /// If the input byte is not an ASCII digit, i.e. in the range \[48, 57\].
-    fn ascii_to_digit(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        byte: &AssignedByte<F>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Given a string of ASCII digits as assigned bytes, returns the
     /// represented integer as an assigned native.
@@ -182,15 +182,7 @@ where
 
 }
 
-    /// Resolves a 6-byte YYMMDD date into a YYYYMMDD integer using the
-    /// century base N. The year is `1900 + YY + (if YY < N { 100 } else { 0
-    /// })`.
-    fn date_to_int_short_year(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-        century_base: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+    
 
 
 
@@ -232,7 +224,15 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }
 
 /// A calendar date with a full 4-digit year.

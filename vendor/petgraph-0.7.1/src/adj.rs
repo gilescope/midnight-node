@@ -240,17 +240,17 @@ impl<E, Ix: IndexType> List<E, Ix> {
 
 }
 
-    fn get_edge(&self, e: EdgeIndex<Ix>) -> Option<&WSuc<E, Ix>> { unreachable!() 
+    
 
 
 
-}
-
-    fn get_edge_mut(&mut self, e: EdgeIndex<Ix>) -> Option<&mut WSuc<E, Ix>> { unreachable!() 
 
 
+    
 
-}
+
+
+
 
     /// Accesses the source and target of edge `e`
     ///
@@ -504,21 +504,21 @@ impl<E, Ix: IndexType> Clone for EdgeReferences<'_, E, Ix> {
 }
 }
 
-fn proj1<E, Ix: IndexType>(
-    ((successor_index, edge), from): ((usize, &WSuc<E, Ix>), Ix),
-) -> EdgeReference<E, Ix> { unreachable!() 
 
 
 
 
 
-}
-fn proj2<E, Ix: IndexType>((row_index, row): (usize, &Vec<WSuc<E, Ix>>)) -> SomeIter<E, Ix> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
 
 impl<'a, Ix: IndexType, E> visit::IntoEdgeReferences for &'a List<E, Ix> {
     type EdgeRef = EdgeReference<'a, E, Ix>;

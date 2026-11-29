@@ -10,7 +10,7 @@ use crate::types::row::AssignedRow;
 use crate::types::AssignedNative;
 use crate::base_operations::xor::XorConfig;
 use crate::base_operations::{
-    create_limb_decomposition_gate, create_range_check_gate, generate_row_from_assigned_bytes,
+    create_limb_decomposition_gate, create_range_check_gate,
     populate_lookup_table,
 };
 use crate::blake2b::blake2b_instructions::{Blake2bInstructions, ConstantCells};

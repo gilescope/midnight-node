@@ -13,21 +13,21 @@
 
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
-use super::{sha256_chip::IV, Sha256Chip};
+use super::Sha256Chip;
 use crate::{
     field::{
         decomposition::chip::P2RDecompositionChip, AssignedBounded, AssignedNative, NativeChip,
         NativeGadget,
     },
-    hash::sha256::{
-        sha256_chip::ROUND_CONSTANTS,
-        types::{AssignedPlain, CompressionState},
-    },
-    instructions::{
-        ArithInstructions, AssignmentInstructions, BinaryInstructions, ComparisonInstructions,
-        ControlFlowInstructions, DecompositionInstructions, DivisionInstructions,
-        EqualityInstructions, ZeroInstructions,
-    },
+    hash::sha256::
+
+types::{AssignedPlain, CompressionState}
+
+
+
+
+
+,
     types::{AssignedBit, AssignedByte},
     vec::AssignedVector,
     CircuitField,
@@ -101,33 +101,27 @@ where
     // Inserts `elem` in position `idx` of `array`.
     // Idx values outside [0, L) are allowed but, in thta case, the array will
     // remain unchanged.
-    fn insert_in_array<const L: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        idx: &AssignedNative<F>,
-        array: &mut [AssignedByte<F>; L],
-        elem: AssignedByte<F>,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
     // Given 2 slices of AssignedBytes, merges them into 1 by selecting the
     // first `len` bytes of the fist chunk, and the remaining bytes of second
     // chunk.
     // If `len` >= L, the output will be equal to `chunk_1`. If `len` = 0,
     // the output will be equal to `chunk_2`.
-    fn merge_chunks<const L: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        chunk_1: &[AssignedByte<F>; L],
-        chunk_2: &[AssignedByte<F>; L],
-        len: &AssignedNative<F>,
-    ) -> Result<[AssignedByte<F>; L], Error> { unreachable!() 
+    
 
 
 
@@ -141,17 +135,16 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
     // Computes the last 2 blocks of padding.
-    fn compute_padding(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input_len: &AssignedNative<F>,        // in bytes
-        final_chunk_len: &AssignedBounded<F>, // in bytes
-        final_chunk: &[AssignedByte<F>; 64],
-        extra_block: &AssignedBit<F>,
-    ) -> Result<[AssignedByte<F>; 2 * 64], Error> { unreachable!() 
+    
 
 
 
@@ -212,17 +205,19 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<F: CircuitField> VarLenSha256Gadget<F> {
     // Updates the `state` with `block`.
-    fn update_state(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        state: &CompressionState<F>,
-        block: &[AssignedByte<F>; 64],
-    ) -> Result<CompressionState<F>, Error> { unreachable!() 
+    
 
 
 
@@ -236,22 +231,27 @@ impl<F: CircuitField> VarLenSha256Gadget<F> {
 
 
 
-}
+
+
+
+
+
+
 
     // Updates the `state` with `block` if `update` is true.
     // Otherwise returns the input state unchanged.
-    fn conditional_update_state(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        state: &CompressionState<F>,
-        block: &[AssignedByte<F>; 64],
-        update: &AssignedBit<F>,
-    ) -> Result<CompressionState<F>, Error> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// In-circuit variable input-length SHA256 computation, the protagonist of
     /// this chip.

@@ -20,14 +20,14 @@
 
 use super::peer_id::{from_core_peer_id, to_core_peer_id};
 use arrayvec::ArrayVec;
-use log::{debug, warn};
+use log::debug;
 use mixnet::core::{AddressedPacket, NetworkStatus, Packet, PeerId as CorePeerId};
 use parking_lot::Mutex;
 use sc_network::NotificationService;
 use sc_network_types::PeerId;
 use std::{collections::HashMap, future::Future, sync::Arc};
 
-const LOG_TARGET: &str = "mixnet";
+
 
 /// Packet queue for a peer.
 ///
@@ -41,9 +41,7 @@ impl PeerQueue {
 
 }
 
-	/// Push `packet` onto the queue. Returns `true` if the queue was previously empty. Fails if
-	/// the queue is full.
-	fn push(&self, packet: Box<Packet>) -> Result<bool, ()> { unreachable!() 
+	
 
 
 
@@ -52,21 +50,23 @@ impl PeerQueue {
 
 
 
-}
-
-	/// Drop all packets from the queue.
-	fn clear(&self) { unreachable!() 
-
-
-}
-
-	/// Pop the packet at the head of the queue and return it, or, if the queue is empty, return
-	/// `None`. Also returns `true` if there are more packets in the queue.
-	fn pop(&self) -> (Option<Box<Packet>>, bool) { unreachable!() 
 
 
 
-}
+
+	
+
+
+
+
+
+	
+
+
+
+
+
+
 }
 
 /// A peer which has packets ready to send but is not currently being serviced.
@@ -77,41 +77,41 @@ pub struct ReadyPeer {
 }
 
 impl ReadyPeer {
-	/// If a future is returned, and if that future returns `Some`, this function should be
-	/// called again to send the next packet queued for the peer; `self` is placed in the `Some`
-	/// to make this straightforward. Otherwise, we have either sent or dropped all packets
-	/// queued for the peer, and it can be forgotten about for the time being.
-	pub fn send_packet(
-		self,
-		notification_service: &Box<dyn NotificationService>,
-	) -> Option<impl Future<Output = Option<Self>>> {
-		match notification_service.message_sink(&self.id) {
-			None => {
-				debug!(
-					target: LOG_TARGET,
-					"Failed to get message sink for peer ID {}", self.id,
-				);
-				self.queue.clear();
-				None
-			},
-			Some(sink) => Some(async move {
-				let (packet, more_packets) = self.queue.pop();
-				let packet = packet.expect("Should only be called if there is a packet to send");
+	
 
-				match sink.send_async_notification((packet as Box<[_]>).into()).await {
-					Ok(_) => more_packets.then_some(self),
-					Err(err) => {
-						debug!(
-							target: LOG_TARGET,
-							"Failed to send packet to peer ID {}: {err}", self.id,
-						);
-						self.queue.clear();
-						None
-					},
-				}
-			}),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub struct PacketDispatcher {
@@ -127,7 +127,7 @@ impl PacketDispatcher {
 
 }
 
-	pub fn add_peer(&mut self, id: &PeerId) { unreachable!() 
+	
 
 
 
@@ -136,29 +136,20 @@ impl PacketDispatcher {
 
 
 
-}
-
-	pub fn remove_peer(&mut self, id: &PeerId) { unreachable!() 
 
 
+	
 
 
 
 
 
 
-}
-
-	/// If the peer is not connected or the peer's packet queue is full, the packet is dropped.
-	/// Otherwise the packet is pushed onto the peer's queue, and if the queue was previously empty
-	/// a [`ReadyPeer`] is returned.
-	pub fn dispatch(&mut self, packet: AddressedPacket) -> Option<ReadyPeer> { unreachable!() 
 
 
 
 
-
-
+	
 
 
 
@@ -180,7 +171,16 @@ impl PacketDispatcher {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 impl NetworkStatus for PacketDispatcher {

@@ -4,7 +4,7 @@ use core::mem::ManuallyDrop;
 use core::ptr::NonNull;
 use std::error::Error as StdError;
 
-use super::ptr::{Mut, Own, Ref};
+use super::ptr::{Own, Ref};
 use super::Report;
 use super::ReportHandler;
 use crate::chain::Chain;

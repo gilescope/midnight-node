@@ -28,7 +28,7 @@ use core::cmp;
 use core::fmt;
 use core::fmt::{Binary, Display, Formatter, LowerExp, LowerHex, Octal, UpperExp, UpperHex};
 use core::hash::{Hash, Hasher};
-use core::ops::{Add, Div, Mul, Neg, Rem, ShlAssign, Sub};
+use core::ops::{Add, Div, Mul, Neg, Rem, Sub};
 use core::str::FromStr;
 #[cfg(feature = "std")]
 use std::error::Error;

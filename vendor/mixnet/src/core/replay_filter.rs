@@ -41,7 +41,7 @@ use rand::{
 // packets per second.
 const NUM_BITS: usize = 64 * 1024 * 1024;
 const NUM_WORDS: usize = NUM_BITS / 64;
-const NUM_TAG_BITS: usize = 8;
+
 
 #[derive(Clone, Copy)]
 pub struct ReplayTag {

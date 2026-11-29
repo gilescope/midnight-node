@@ -116,7 +116,7 @@
 
 use crate::parser::model::JsonPath;
 use crate::parser::parser::parse_json_path;
-use crate::path::{json_path_instance, PathInstance};
+use crate::path::PathInstance;
 use serde_json::Value;
 use std::convert::TryInto;
 use std::fmt::Debug;
@@ -294,9 +294,9 @@ type JsPathStr = String;
 pub(crate) fn jsp_idx(prefix: &str, idx: usize) -> String { unreachable!() 
 
 }
-pub(crate) fn jsp_obj(prefix: &str, key: &str) -> String { unreachable!() 
 
-}
+
+
 
 /// A result of json path
 /// Can be either a slice of initial data or a new generated value(like length of array)
@@ -337,19 +337,16 @@ impl<'a, Data: Clone + Debug + Default> JsonPathValue<'a, Data> {
 }
 
 impl<'a, Data> JsonPathValue<'a, Data> {
-    fn only_no_value(input: &Vec<JsonPathValue<'a, Data>>) -> bool { unreachable!() 
-
-}
-    fn map_vec(data: Vec<(&'a Data, JsPathStr)>) -> Vec<JsonPathValue<'a, Data>> { unreachable!() 
+    
 
 
+    
 
-}
 
-    fn map_slice<F>(self, mapper: F) -> Vec<JsonPathValue<'a, Data>>
-    where
-        F: FnOnce(&'a Data, JsPathStr) -> Vec<(&'a Data, JsPathStr)>,
-    { unreachable!() 
+
+
+
+    
 
 
 
@@ -359,17 +356,20 @@ impl<'a, Data> JsonPathValue<'a, Data> {
 
 
 
-}
-
-    fn flat_map_slice<F>(self, mapper: F) -> Vec<JsonPathValue<'a, Data>>
-    where
-        F: FnOnce(&'a Data, JsPathStr) -> Vec<JsonPathValue<'a, Data>>,
-    { unreachable!() 
 
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
 
     pub fn has_value(&self) -> bool { unreachable!() 
 

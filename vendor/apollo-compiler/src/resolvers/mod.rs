@@ -64,9 +64,9 @@ pub struct Execution<'a> {
     enable_schema_introspection: Option<bool>,
 }
 
-/// Default to disabled:
-/// https://www.apollographql.com/blog/why-you-should-disable-graphql-introspection-in-production/
-const DEFAULT_ENABLE_SCHEMA_INTROSPECTION: bool = false;
+
+
+
 
 enum VariableValues<'a> {
     Raw(&'a JsonMap),
@@ -369,10 +369,7 @@ impl<'a> Execution<'a> {
 
 }
 
-    async fn execute_common(
-        &self,
-        initial_value: MaybeAsyncObject<'_>,
-    ) -> Result<ExecutionResponse, RequestError> { unreachable!() 
+    
 
 
 
@@ -444,7 +441,10 @@ impl<'a> Execution<'a> {
 
 
 
-}
+
+
+
+
 }
 
 impl<'a> ResolveInfo<'a> {
@@ -577,9 +577,9 @@ impl MaybeAsync<Box<dyn AsyncObjectValue + '_>, Box<dyn ObjectValue + '_>> {
 }
 
 impl FieldError {
-    fn unknown_field(field_name: &str, type_name: &str) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }

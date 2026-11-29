@@ -22,7 +22,7 @@
 
 use super::{
 	packet_queues::AuthoredPacketQueueConfig,
-	sphinx::{KxSecret, MAX_HOPS},
+	sphinx::KxSecret,
 };
 use std::time::Duration;
 

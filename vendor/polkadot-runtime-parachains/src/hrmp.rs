@@ -24,7 +24,7 @@ use alloc::{
 	vec::Vec,
 };
 use codec::{Decode, Encode};
-use core::{fmt, mem};
+use core::fmt;
 use frame_support::{pallet_prelude::*, traits::ReservableCurrency, DefaultNoBound};
 use frame_system::pallet_prelude::*;
 use polkadot_parachain_primitives::primitives::{HorizontalMessages, IsSystem};
@@ -34,7 +34,7 @@ use polkadot_primitives::{
 };
 use scale_info::TypeInfo;
 use sp_runtime::{
-	traits::{AccountIdConversion, BlakeTwo256, Hash as HashT, UniqueSaturatedInto, Zero},
+	traits::{AccountIdConversion, Hash as HashT, UniqueSaturatedInto, Zero},
 	ArithmeticError,
 };
 
@@ -913,16 +913,16 @@ fn initialize_storage<T: Config>(preopen_hrmp_channels: &[(ParaId, ParaId, u32, 
 
 }
 
-fn preopen_hrmp_channel<T: Config>(
-	sender: ParaId,
-	recipient: ParaId,
-	max_capacity: u32,
-	max_message_size: u32,
-) -> DispatchResult { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Routines and getters related to HRMP.
 impl<T: Config> Pallet<T> {
@@ -1684,27 +1684,27 @@ impl<T: Config> Pallet<T> {
 }
 
 impl<T: Config> Pallet<T> {
-	/// Decreases the open channel request count for the given sender. If the value reaches zero
-	/// it is removed completely.
-	fn decrease_open_channel_request_count(sender: ParaId) { unreachable!() 
+	
 
 
 
 
 
 
-}
-
-	/// Decreases the accepted channel request count for the given sender. If the value reaches
-	/// zero it is removed completely.
-	fn decrease_accepted_channel_request_count(recipient: ParaId) { unreachable!() 
 
 
 
 
+	
 
 
-}
+
+
+
+
+
+
+
 
 	#[cfg(any(feature = "runtime-benchmarks", test))]
 	fn assert_storage_consistency_exhaustive() {
@@ -1861,40 +1861,7 @@ impl<T: Config> Pallet<T> {
 }
 
 impl<T: Config> Pallet<T> {
-	/// Wraps HRMP XCM notifications to the most suitable XCM version for the destination para.
-	/// If the XCM version is unknown, the latest XCM version is used as a best effort.
-	fn wrap_notification(
-		mut notification: impl FnMut() -> xcm::opaque::latest::opaque::Xcm,
-	) -> impl FnOnce(ParaId) -> polkadot_primitives::DownwardMessage {
-		use xcm::{
-			opaque::VersionedXcm,
-			prelude::{Junction, Location},
-			WrapVersion,
-		};
-
-		// Return a closure that can prepare notifications.
-		move |dest| {
-			// Attempt to wrap the notification for the destination parachain.
-			T::VersionWrapper::wrap_version(
-				&Location::new(0, [Junction::Parachain(dest.into())]),
-				notification(),
-			)
-			.unwrap_or_else(|_| {
-				// As a best effort, if we cannot resolve the version, fallback to using the latest
-				// version.
-				VersionedXcm::from(notification())
-			})
-			.encode()
-		}
-	}
-
-	/// Sends/enqueues notification to the destination parachain.
-	fn send_to_para(
-		log_label: &str,
-		config: &HostConfiguration<BlockNumberFor<T>>,
-		dest: ParaId,
-		notification_bytes_for: impl FnOnce(ParaId) -> polkadot_primitives::DownwardMessage,
-	) { unreachable!() 
+	
 
 
 
@@ -1910,5 +1877,38 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

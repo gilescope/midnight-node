@@ -46,10 +46,6 @@ where
 // Returns a tuple containing:
 // - `n`: graph order (number of nodes in graph)
 // - `bits`: a vector of 0s and 1s encoding the upper diagonal of the graphs adjacency matrix.
-fn get_adj_matrix_upper_diagonal_as_bits<G>(graph: G) -> (usize, Vec<usize>)
-where
-    G: GetAdjacencyMatrix + IntoNodeIdentifiers,
-{ unreachable!() 
 
 
 
@@ -69,10 +65,13 @@ where
 
 
 
-}
+
+
+
+
+
 
 // Converts graph order to a bits vector.
-fn get_graph_order_as_bits(order: usize) -> Vec<usize> { unreachable!() 
 
 
 
@@ -85,20 +84,20 @@ fn get_graph_order_as_bits(order: usize) -> Vec<usize> { unreachable!()
 
 
 
-}
+
+
 
 // Get binary representation of `n` as a vector of bits with `bits_length` length.
-fn get_number_as_bits(n: usize, bits_length: usize) -> Vec<usize> { unreachable!() 
 
 
 
 
 
-}
+
+
 
 // Convert a vector of bits to a String using ASCII encoding.
 // Each 6 bits will be converted to a single ASCII character.
-fn bits_to_ascii(mut bits: Vec<usize>) -> String { unreachable!() 
 
 
 
@@ -113,7 +112,8 @@ fn bits_to_ascii(mut bits: Vec<usize>) -> String { unreachable!()
 
 
 
-}
+
+
 
 impl<N, E, Ix: IndexType> ToGraph6 for Graph<N, E, Undirected, Ix> {
     fn graph6_string(&self) -> String { unreachable!() 

@@ -1,9 +1,9 @@
 use crate::ops::ForceAdd as _;
-use crate::success::{Success, FAIL, OK};
+use crate::success::Success;
 use crate::yaml::size_t;
 use crate::{
-    libc, yaml_emitter_t, PointerExt, YAML_ANY_ENCODING, YAML_UTF16LE_ENCODING, YAML_UTF8_ENCODING,
-    YAML_WRITER_ERROR,
+    libc, yaml_emitter_t
+,
 };
 use core::ptr::addr_of_mut;
 

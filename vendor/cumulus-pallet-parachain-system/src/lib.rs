@@ -33,7 +33,7 @@ use alloc::{collections::btree_map::BTreeMap, vec, vec::Vec};
 use codec::{Decode, Encode};
 use core::cmp;
 use cumulus_primitives_core::{
-	relay_chain::{self, UMPSignal, UMP_SEPARATOR},
+	relay_chain::{self},
 	AbridgedHostConfiguration, ChannelInfo, ChannelStatus, CollationInfo, CoreInfo,
 	CumulusDigestItem, GetChannelInfo, ListChannelInfos, MessageSendError, OutboundHrmpMessage,
 	ParaId, PersistedValidationData, UpwardMessage, UpwardMessageSender, VerifySchedulingSignature,
@@ -41,15 +41,15 @@ use cumulus_primitives_core::{
 };
 use cumulus_primitives_parachain_inherent::{v0, MessageQueueChain, ParachainInherentData};
 use frame_support::{
-	dispatch::{DispatchClass, DispatchResult},
-	ensure,
+	dispatch::{DispatchClass, DispatchResult}
+,
 	inherent::{InherentData, InherentIdentifier, ProvideInherent},
 	traits::{Get, HandleMessage},
 	weights::Weight,
 };
 use frame_system::{ensure_none, ensure_root, pallet_prelude::HeaderFor};
 use parachain_inherent::{
-	deconstruct_parachain_inherent_data, AbridgedInboundDownwardMessages,
+	AbridgedInboundDownwardMessages,
 	AbridgedInboundHrmpMessages, BasicParachainInherentData, InboundMessageId, InboundMessagesData,
 };
 use polkadot_parachain_primitives::primitives::RelayChainBlockNumber;
@@ -203,8 +203,8 @@ pub mod ump_constants {
 	pub const THRESHOLD_FACTOR: u32 = 2;
 }
 
-const V3_CLAIM_QUEUE_LOOKAHEAD: u8 = 2;
-const V2_CLAIM_QUEUE_LOOKAHEAD: u8 = 1;
+
+
 
 /// The largest `claim_queue_offset` a candidate may declare.
 ///
@@ -1267,16 +1267,7 @@ impl<T: Config> GetChannelInfo for Pallet<T> {
 }
 
 impl<T: Config> Pallet<T> {
-	/// The bandwidth limit per block that applies when receiving messages from the relay chain via
-	/// DMP or XCMP.
-	///
-	/// The limit is per message passing mechanism (e.g. 1 MiB for DMP, 1 MiB for XCMP).
-	///
-	/// The purpose of this limit is to make sure that the total size of the messages received by
-	/// the parachain from the relay chain doesn't exceed the block size. Currently each message
-	/// passing mechanism can use 1/6 of the total block PoV which means that in total 1/3
-	/// of the block PoV can be used for message passing.
-	fn messages_collection_size_limit() -> usize { unreachable!() 
+	
 
 
 
@@ -1284,7 +1275,16 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 	/// Updates inherent data to only include the messages that weren't already processed
 	/// by the runtime and to compress (hash) the messages that exceed the allocated size.
@@ -1376,10 +1376,7 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	fn get_ingress_channel_or_panic(
-		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
-		sender: ParaId,
-	) -> &cumulus_primitives_core::AbridgedHrmpChannel { unreachable!() 
+	
 
 
 
@@ -1393,14 +1390,12 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
-
-	fn check_hrmp_mcq_heads(
-		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
-		mqc_heads: &mut BTreeMap<ParaId, MessageQueueChain>,
-	) { unreachable!() 
 
 
+
+
+
+	
 
 
 
@@ -1411,17 +1406,14 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
 
-	/// Performs some checks related to the sender and the `sent_at` field of an HRMP message.
-	///
-	/// **Panics** if the message submitted by the collator doesn't respect the expected order or if
-	///            it was sent from a para which has no open channel to this parachain.
-	fn check_hrmp_message_metadata(
-		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
-		maybe_prev_msg_metadata: &mut Option<(u32, ParaId)>,
-		msg_metadata: (u32, ParaId),
-	) { unreachable!() 
+
+
+
+
+
+
+	
 
 
 
@@ -1430,7 +1422,15 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 	/// Process all inbound horizontal messages relayed by the collator.
 	///
@@ -1528,18 +1528,18 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	/// Remove all MQC heads that do not correspond to an open channel.
-	fn prune_closed_mqc_heads(
-		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
-		mqc_heads: &mut BTreeMap<ParaId, MessageQueueChain>,
-	) { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
+
+
+
 
 	/// Drop blocks from the unincluded segment with respect to the latest parachain head.
 	fn maybe_drop_included_ancestors(
@@ -1653,13 +1653,13 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	/// Put a new validation function into a particular location where polkadot
-	/// monitors for updates. Calling this function notifies polkadot that a new
-	/// upgrade has been scheduled.
-	fn notify_polkadot_of_pending_upgrade(code: &[u8]) { unreachable!() 
+	
 
 
-}
+
+
+
+
 
 	/// The maximum code size permitted, in bytes.
 	///

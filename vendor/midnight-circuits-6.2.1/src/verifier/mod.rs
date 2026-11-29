@@ -89,46 +89,46 @@ impl<S: SelfEmulation> Instantiable<S::F> for AssignedVk<S> {
 }
 }
 
-/// Canonical name for the i-th verifying-key commitment.
-// We prefix commitment names with `~` for two reasons:
-// 1. It prevents collisions with other ad hoc names (e.g. for input
-//    commitments).
-// 2. It helps our very limited subroutine `extract_fixed_bases` for extracting
-//    the fixed bases from a dual_msm (produced by halo2_proofs::prepare). If
-//    two bases (with different names) are equal, this subroutine will extract
-//    them from the dual_msm in alphabetical order on their name. This requires
-//    that the committed instances have a name that goes before the one of any
-//    fixed instance, since the halo2 queries for committed instances go first.
-//    Prefixing with `~` will make sure that fixed and perm commitment names go
-//    after any ad hoc commitment name the user may choose (if they do not use
-//    this symbol).
-fn commitment_name(prefix: String, nb_commitments: usize, i: usize) -> String { unreachable!() 
 
 
-}
 
-/// Canonical name for the i-th verifying-key fixed commitment.
-fn fixed_commitment_name(prefix: &str, nb_fixed_commitments: usize, i: usize) -> String { unreachable!() 
 
-}
 
-/// Canonical name for the i-th verifying-key permutation commitment.
-fn perm_commitment_name(prefix: &str, nb_perm_commitments: usize, i: usize) -> String { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<S: SelfEmulation> AssignedVk<S> {
-    /// Canonical name for the i-th fixed commitment of this AssignedVk.
-    fn fixed_commitment_name(&self, i: usize) -> String { unreachable!() 
+    
 
 
-}
-
-    /// Canonical name for the i-th perm commitment of this AssignedVk.
-    fn perm_commitment_name(&self, i: usize) -> String { unreachable!() 
 
 
-}
+
+    
+
+
+
+
 }
 
 /// Extracts the fixed bases from the verifying key, indexed by their

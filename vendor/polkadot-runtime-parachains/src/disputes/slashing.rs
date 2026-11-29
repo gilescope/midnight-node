@@ -52,14 +52,14 @@
 use crate::{disputes, initializer::ValidatorSetCount, session_info::IdentificationTuple};
 use frame_support::{
 	dispatch::Pays,
-	traits::{Defensive, Get, KeyOwnerProofSystem, ValidatorSet, ValidatorSetWithIdentification},
+	traits::{Get, KeyOwnerProofSystem, ValidatorSet},
 	weights::Weight,
 };
 use frame_system::pallet_prelude::BlockNumberFor;
 
 use alloc::{
 	boxed::Box,
-	collections::{btree_map::Entry, btree_set::BTreeSet},
+	collections::btree_map::Entry,
 	vec,
 	vec::Vec,
 };
@@ -69,10 +69,10 @@ use polkadot_primitives::{
 };
 use scale_info::TypeInfo;
 use sp_runtime::{
-	traits::Convert,
-	transaction_validity::{
-		InvalidTransaction, TransactionPriority, TransactionSource, TransactionValidity,
-		TransactionValidityError, ValidTransaction,
+	
+transaction_validity::{
+		TransactionSource, TransactionValidity,
+		TransactionValidityError,
 	},
 	KeyTypeId, Perbill,
 };
@@ -83,10 +83,10 @@ const LOG_TARGET: &str = "runtime::parachains::slashing";
 
 // These are constants, but we want to make them configurable
 // via `HostConfiguration` in the future.
-const SLASH_FOR_INVALID_BACKED: Perbill = Perbill::from_percent(100);
-const SLASH_FOR_INVALID_APPROVED: Perbill = Perbill::from_percent(2);
-const SLASH_AGAINST_VALID: Perbill = Perbill::zero();
-const DEFENSIVE_PROOF: &'static str = "disputes module should bail on old session";
+
+
+
+
 
 #[cfg(feature = "runtime-benchmarks")]
 pub mod benchmarking;
@@ -185,12 +185,7 @@ impl<T> SlashValidatorsForDisputes<Pallet<T>>
 where
 	T: Config<KeyOwnerIdentification = IdentificationTuple<T>>,
 {
-	/// If in the current session, returns the identified validators. `None`
-	/// otherwise.
-	fn maybe_identify_validators(
-		session_index: SessionIndex,
-		validators: impl IntoIterator<Item = ValidatorIndex>,
-	) -> Option<Vec<IdentificationTuple<T>>> { unreachable!() 
+	
 
 
 
@@ -213,20 +208,14 @@ where
 
 
 
-}
 
-	fn do_punish(
-		session_index: SessionIndex,
-		candidate_hash: CandidateHash,
-		kind: DisputeOffenceKind,
-		losers: impl IntoIterator<Item = ValidatorIndex>,
-	) { unreachable!() 
 
 
 
 
 
 
+	
 
 
 
@@ -262,7 +251,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T> disputes::SlashingHandler<BlockNumberFor<T>> for SlashValidatorsForDisputes<Pallet<T>>

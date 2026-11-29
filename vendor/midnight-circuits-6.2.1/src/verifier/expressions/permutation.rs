@@ -23,31 +23,14 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
         permutation::{CommonEvaluated, Evaluated},
         SelfEmulation,
     },
 };
 
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn permutation_expressions<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    scalar_chip: &S::ScalarChip,
-    cs: &ConstraintSystem<S::F>,
-    permutation_evals: &Evaluated<S>,
-    permutations_common: &CommonEvaluated<S>,
-    advice_evals: &[AssignedNative<S::F>],
-    fixed_evals: &[AssignedNative<S::F>],
-    instance_evals: &[AssignedNative<S::F>],
-    l_0: &AssignedNative<S::F>,
-    l_last: &AssignedNative<S::F>,
-    l_blind: &AssignedNative<S::F>,
-    beta: &AssignedNative<S::F>,
-    gamma: &AssignedNative<S::F>,
-    x: &AssignedNative<S::F>,
-) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
 
 
 
@@ -187,17 +170,34 @@ pub(crate) fn permutation_expressions<S: SelfEmulation>(
 
 
 
-}
 
-fn get_query_index<C: ColumnType>(column: Column<Any>, queries: &[(Column<C>, Rotation)]) -> usize
-where
-    Column<C>: TryFrom<Column<Any>>,
-    <Column<C> as TryFrom<Column<Any>>>::Error: std::fmt::Debug,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

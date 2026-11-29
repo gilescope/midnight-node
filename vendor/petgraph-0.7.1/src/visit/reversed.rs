@@ -1,4 +1,4 @@
-use crate::{Direction, Incoming};
+use crate::Direction;
 
 use crate::visit::{
     Data, EdgeCount, EdgeIndexable, EdgeRef, GetAdjacencyMatrix, GraphBase, GraphProp, GraphRef,

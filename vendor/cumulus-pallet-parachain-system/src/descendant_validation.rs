@@ -13,16 +13,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{
-	descendant_validation::RelayParentVerificationError::InvalidNumberOfDescendants,
-	RelayChainStateProof,
-};
+use crate::
+
+RelayChainStateProof
+;
 use alloc::vec::Vec;
 use sp_consensus_babe::{
-	digests::{CompatibleDigestItem, NextEpochDescriptor},
+	digests::NextEpochDescriptor,
 	AuthorityIndex,
 };
-use sp_runtime::{traits::Header, RuntimeAppPublic};
+use sp_runtime::traits::Header;
 
 /// Verifies that the provided relay parent descendants form a valid chain
 /// and are signed by relay chain authorities. If relay chain descendants shall be checked,
@@ -160,15 +160,6 @@ pub(crate) fn verify_relay_parent_descendants<H: Header>(
 
 }
 
-/// Extract babe digest items from the header.
-/// - [AuthorityIndex]: We extract the authority index from the babe predigest. We use it to verify
-///   that a correct authority from the authority set signed the header.
-/// - [NextEpochDescriptor]: We extract it because we need to know which block starts a new epoch on
-///   the relay chain. Epoch change indicates a switch in authority set, so we need to verify
-///   following signatures against the new authorities.
-pub fn find_authority_idx_epoch_digest<H: Header>(
-	header: &H,
-) -> Option<(AuthorityIndex, Option<NextEpochDescriptor>)> { unreachable!() 
 
 
 
@@ -182,7 +173,16 @@ pub fn find_authority_idx_epoch_digest<H: Header>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 /// Errors that can occur during descendant validation
 #[derive(Debug, PartialEq)]

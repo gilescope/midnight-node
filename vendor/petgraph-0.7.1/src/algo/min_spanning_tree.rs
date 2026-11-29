@@ -7,7 +7,7 @@ use crate::prelude::*;
 use crate::data::Element;
 use crate::scored::MinScored;
 use crate::unionfind::UnionFind;
-use crate::visit::{Data, IntoNodeReferences, NodeRef};
+use crate::visit::{Data, IntoNodeReferences};
 use crate::visit::{IntoEdgeReferences, NodeIndexable};
 
 /// \[Generic\] Compute a *minimum spanning tree* of a graph.

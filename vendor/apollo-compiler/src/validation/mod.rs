@@ -1119,7 +1119,7 @@ impl DiagnosticList {
         }
     }
 
-    pub(crate) fn into_result_with<T>(self, value: T) -> Result<T, WithErrors<T>> { unreachable!() 
+    
 
 
 
@@ -1127,7 +1127,7 @@ impl DiagnosticList {
 
 
 
-}
+
 
     pub(crate) fn into_valid_result<T>(self, value: T) -> Result<Valid<T>, WithErrors<T>> {
         match self.into_result() {

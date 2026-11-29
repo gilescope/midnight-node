@@ -22,11 +22,11 @@
 //! MMS algorithm.
 
 use crate::{
-	balance, setup_inputs, BalancingConfig, CandidatePtr, ElectionResult, ExtendedBalance,
+	BalancingConfig, CandidatePtr, ElectionResult,
 	IdentifierT, PerThing128, VoteWeight, Voter,
 };
-use alloc::{rc::Rc, vec, vec::Vec};
-use sp_arithmetic::{traits::Bounded, PerThing, Rational128};
+use alloc::vec::Vec;
+use sp_arithmetic::PerThing;
 
 /// Execute the phragmms method.
 ///

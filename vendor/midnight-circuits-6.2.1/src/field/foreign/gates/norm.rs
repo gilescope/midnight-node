@@ -15,7 +15,7 @@ use std::ops::Rem;
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Layouter, Value},
+    circuit::Layouter,
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
     poly::Rotation,
 };
@@ -26,10 +26,10 @@ use crate::{
     field::foreign::{
         params::FieldEmulationParams,
         util::{
-            bi_to_limbs, compute_u, compute_vj, get_advice_vec, get_identity_auxiliary_bounds,
+            get_advice_vec, get_identity_auxiliary_bounds,
             sum_bigints, sum_exprs, urem,
-        },
-        well_formed_log2_bounds,
+        }
+,
     },
     instructions::RangeCheckInstructions,
     types::{AssignedField, AssignedNative},

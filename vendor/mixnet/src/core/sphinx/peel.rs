@@ -53,14 +53,14 @@ pub enum PeelErr {
 	PayloadTag,
 }
 
-fn check_payload_tag(tag: &PayloadTag) -> Result<(), PeelErr> { unreachable!() 
 
 
 
 
 
 
-}
+
+
 
 /// Attempt to peel a layer off `packet` using `kx_shared_secret`. `kx_shared_secret` should be
 /// derived from [`kx_public(packet)`](kx_public) and this node's secret key.

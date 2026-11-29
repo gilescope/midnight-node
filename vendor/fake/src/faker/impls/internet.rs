@@ -2,7 +2,7 @@ use crate::faker::internet::raw::*;
 use crate::faker::lorem::raw::Word;
 use crate::faker::name::raw::FirstName;
 use crate::locales::Data;
-use crate::{Dummy, Fake, Faker};
+use crate::Dummy;
 use deunicode::AsciiChars;
 use rand::distributions::{Distribution, Uniform};
 use rand::seq::SliceRandom;

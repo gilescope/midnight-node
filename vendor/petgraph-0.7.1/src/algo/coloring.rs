@@ -1,8 +1,8 @@
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::collections::HashMap;
 use std::hash::Hash;
 
 use crate::scored::MaxScored;
-use crate::visit::{IntoEdges, IntoNodeIdentifiers, NodeIndexable, VisitMap, Visitable};
+use crate::visit::{IntoEdges, IntoNodeIdentifiers, NodeIndexable, Visitable};
 
 /// \[Generic\] DStatur algorithm to properly color a non weighted undirected graph.
 /// https://en.wikipedia.org/wiki/DSatur

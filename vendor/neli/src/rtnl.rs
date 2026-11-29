@@ -331,19 +331,19 @@ where
 
 }
 
-    /// Add a nested attribute to the end of the payload.
-    fn add_nested_attribute<TT, P>(&mut self, attr: &Rtattr<TT, P>) -> Result<(), SerError>
-    where
-        TT: RtaType,
-        P: ToBytes,
-    { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Return an [`AttrHandle`] for
     /// attributes nested in the given attribute payload.

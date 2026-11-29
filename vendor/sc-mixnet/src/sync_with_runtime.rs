@@ -22,43 +22,23 @@
 use super::peer_id::from_core_peer_id;
 use log::{debug, info};
 use mixnet::core::{
-	Mixnet, Mixnode as CoreMixnode, MixnodesErr as CoreMixnodesErr, RelSessionIndex,
-	SessionPhase as CoreSessionPhase, SessionStatus as CoreSessionStatus,
+	Mixnet, Mixnode as CoreMixnode, RelSessionIndex
+, SessionStatus as CoreSessionStatus,
 };
 use sc_network_types::{
-	multiaddr::{multiaddr, Multiaddr, Protocol},
+	multiaddr::Multiaddr,
 	PeerId,
 };
 use sp_api::{ApiError, ApiRef};
 use sp_mixnet::{
 	runtime_api::MixnetApi,
 	types::{
-		Mixnode as RuntimeMixnode, MixnodesErr as RuntimeMixnodesErr,
-		SessionPhase as RuntimeSessionPhase, SessionStatus as RuntimeSessionStatus,
+		Mixnode as RuntimeMixnode, MixnodesErr as RuntimeMixnodesErr
+, SessionStatus as RuntimeSessionStatus,
 	},
 };
 use sp_runtime::traits::Block;
 
-const LOG_TARGET: &str = "mixnet";
-
-/// Convert a [`RuntimeSessionStatus`] to a [`CoreSessionStatus`].
-///
-/// The [`RuntimeSessionStatus`] and [`CoreSessionStatus`] types are effectively the same.
-/// [`RuntimeSessionStatus`] is used in the runtime to avoid depending on the [`mixnet`] crate
-/// there.
-fn to_core_session_status(status: RuntimeSessionStatus) -> CoreSessionStatus { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-fn parse_external_addresses(external_addresses: Vec<Vec<u8>>) -> Vec<Multiaddr> { unreachable!() 
 
 
 
@@ -85,7 +65,27 @@ fn parse_external_addresses(external_addresses: Vec<Vec<u8>>) -> Vec<Multiaddr> 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Modify `external_addresses` such that there is at least one address and the final component of
 /// each address matches `peer_id`.
@@ -122,39 +122,6 @@ fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &P
 
 }
 
-/// Convert a [`RuntimeMixnode`] to a [`CoreMixnode`]. If the conversion fails, an error message is
-/// logged, but a [`CoreMixnode`] is still returned.
-///
-/// It would be possible to handle conversion failure in a better way, but this would complicate
-/// things for what should be a rare case. Note that even if the conversion here succeeds, there is
-/// no guarantee that we will be able to connect to the mixnode or send packets to it. The most
-/// common failure case is expected to be that a mixnode is simply unreachable over the network.
-fn into_core_mixnode(mixnode: RuntimeMixnode) -> CoreMixnode<Vec<Multiaddr>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn maybe_set_mixnodes(
-	mixnet: &mut Mixnet<Vec<Multiaddr>>,
-	rel_session_index: RelSessionIndex,
-	mixnodes: &dyn Fn() -> Result<Result<Vec<RuntimeMixnode>, RuntimeMixnodesErr>, ApiError>,
-) { unreachable!() 
 
 
 
@@ -175,7 +142,40 @@ fn maybe_set_mixnodes(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn sync_with_runtime<B, A>(mixnet: &mut Mixnet<Vec<Multiaddr>>, api: ApiRef<A>, hash: B::Hash)
 where

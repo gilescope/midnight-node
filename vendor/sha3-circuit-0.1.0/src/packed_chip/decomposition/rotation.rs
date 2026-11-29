@@ -78,10 +78,10 @@
 
 use ff::PrimeField;
 
-use crate::{
-    constants::KECCAK_LANE_SIZE,
-    packed_chip::{LAST_FIXED_LIMB_LENGTH, MAX_BIT_LENGTH, NUM_FULL_LIMBS, NUM_LIMBS, TAG_COLS},
-};
+use crate::
+
+packed_chip::{NUM_LIMBS, TAG_COLS}
+;
 
 /// Computes the array of limb sizes (in big-endian) for 64 bits
 /// lanes depending on the rotation bit length, and the number of full size
@@ -204,12 +204,12 @@ pub(super) fn lane_limbs(v: u64, rot: usize) -> [u64; NUM_LIMBS] { unreachable!(
 
 }
 
-/// Computes the variable limb sizes in a decomposed lane.
-/// This contains two corresponding to the SL1, SL2
-pub(super) fn limb_size_tags(rot: usize) -> [usize; TAG_COLS] { unreachable!() 
 
 
 
 
 
-}
+
+
+
+

@@ -77,9 +77,9 @@ impl ForwardPacketQueue {
 
 }
 
-	pub fn next_deadline(&self) -> Option<Instant> { unreachable!() 
+	
 
-}
+
 
 	pub fn has_space(&self) -> bool { unreachable!() 
 
@@ -144,12 +144,12 @@ impl AuthoredPacketQueue {
 
 }
 
-	/// Push a packet onto the queue. Should only be called if there is space in the queue (see
-	/// [`check_space`](Self::check_space)).
-	pub fn push(&mut self, packet: AddressedPacket) { unreachable!() 
+	
 
 
-}
+
+
+
 
 	/// Pop the packet at the head of the queue and return it, or, if the queue is empty, return
 	/// `None`. Also returns `true` if [`check_space`](Self::check_space) might now succeed where

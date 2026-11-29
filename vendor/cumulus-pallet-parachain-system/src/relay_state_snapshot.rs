@@ -23,8 +23,8 @@ use cumulus_primitives_core::{
 };
 use scale_info::TypeInfo;
 use sp_runtime::traits::HashingFor;
-use sp_state_machine::{Backend, TrieBackend, TrieBackendBuilder};
-use sp_trie::{HashDBT, MemoryDB, StorageProof, EMPTY_PREFIX};
+use sp_state_machine::{Backend, TrieBackend};
+use sp_trie::{HashDBT, MemoryDB, StorageProof};
 
 /// The capacity of the upward message queue of a parachain on the relay chain.
 // The field order should stay the same as the data can be found in the proof to ensure both are

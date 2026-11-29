@@ -21,26 +21,26 @@
 //!  - src/utils/arithmetic.rs
 //!  - src/poly/kzg/mod.rs
 
-use std::{
-    collections::{BTreeSet, HashMap},
-    fmt::Debug,
-};
+use std::
 
-use ff::{Field, PrimeField};
+fmt::Debug
+;
+
+use ff::PrimeField;
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::truncate;
 use crate::{
     field::AssignedNative,
-    instructions::{ArithInstructions, AssignmentInstructions},
+    instructions::ArithInstructions,
     verifier::{
         msm::AssignedMsm,
         transcript_gadget::TranscriptGadget,
-        utils::{
-            evaluate_interpolated_polynomial, inner_product, mul_add, truncated_powers,
-            AssignedBoundedScalar,
-        },
+        utils::
+
+AssignedBoundedScalar
+,
         AssignedAccumulator, SelfEmulation,
     },
 };
@@ -68,18 +68,7 @@ impl<S: SelfEmulation> CommitmentData<S> {
 }
 }
 
-type IntermediateSets<S> = (
-    Vec<CommitmentData<S>>,
-    Vec<Vec<AssignedNative<<S as SelfEmulation>::F>>>,
-);
 
-fn construct_intermediate_sets<S: SelfEmulation, I>(
-    queries: I,
-    default_eval: AssignedNative<S::F>,
-) -> Result<IntermediateSets<S>, Error>
-where
-    I: IntoIterator<Item = VerifierQuery<S>> + Clone,
-{ unreachable!() 
 
 
 
@@ -190,7 +179,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ---------------------------
 // See halo2 src/poly/query.rs
@@ -223,77 +223,51 @@ impl<S: SelfEmulation> VerifierQuery<S> {
 
 }
 
-    /// Create a verifier query on a commitment (respresented as an MSM).
-    pub(crate) fn new_from_msm(
-        point: &AssignedNative<S::F>,
-        commitment: &AssignedMsm<S>,
-        eval: &AssignedNative<S::F>,
-    ) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Create a verifier query on a fixed commitment (given its name).
-    /// This function requires an assigned bounded scalar of one as input.
-    pub(crate) fn new_fixed(
-        one: &AssignedBoundedScalar<S::F>,
-        point: &AssignedNative<S::F>,
-        commitment_name: &str,
-        eval: &AssignedNative<S::F>,
-    ) -> Self { unreachable!() 
 
 
 
 
 
-}
 
-    fn get_point(&self) -> AssignedNative<S::F> { unreachable!() 
 
-}
+    
 
-    fn get_eval(&self) -> AssignedNative<S::F> { unreachable!() 
 
-}
 
-    fn get_commitment(&self) -> AssignedMsm<S> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
+
+
+
+    
+
+
 }
 
 // ---------------------------------
 // See halo2 src/utils/arithmetic.rs
 // ---------------------------------
 
-fn msm_inner_product<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    scalar_chip: &S::ScalarChip,
-    msms: &[AssignedMsm<S>],
-    scalars: &[AssignedBoundedScalar<S::F>],
-) -> Result<AssignedMsm<S>, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-/// Computes the inner product of a set of polynomial evaluations and a set of
-/// scalar values. This function computes the weighted sum of polynomial
-/// evaluations. Each vector in `evals_set` is multiplied element-wise by a
-/// corresponding scalar from `scalars`, and the results are accumulated
-/// into a single vector.
-fn evals_inner_product<F: PrimeField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    evals_set: &[Vec<AssignedNative<F>>],
-    scalars: &[AssignedBoundedScalar<F>],
-) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
 
 
@@ -303,24 +277,38 @@ fn evals_inner_product<F: PrimeField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // -----------------------------
 // See halo2 src/poly/kzg/mod.rs
 // -----------------------------
 
-/// Verifies a bunch of KZG queries in a multi-open argument.
-/// The resulting accumulator satisfies the invariant iff all queries are valid.
-pub(crate) fn multi_prepare<I, S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    #[cfg(feature = "truncated-challenges")] curve_chip: &S::CurveChip,
-    scalar_chip: &S::ScalarChip,
-    transcript_gadget: &mut TranscriptGadget<S>,
-    queries: I,
-) -> Result<AssignedAccumulator<S>, Error>
-where
-    I: IntoIterator<Item = VerifierQuery<S>> + Clone,
-{ unreachable!() 
 
 
 
@@ -442,4 +430,16 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+

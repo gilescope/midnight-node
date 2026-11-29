@@ -41,12 +41,12 @@ use frame_support::{
 	traits::{
 		defensive_prelude::*,
 		Currency,
-		ExistenceRequirement::{self, AllowDeath, KeepAlive},
-		WithdrawReasons,
+		ExistenceRequirement::{self, AllowDeath, KeepAlive}
+,
 	},
 	PalletId,
 };
-use frame_system::{pallet_prelude::*, Pallet as System};
+use frame_system::pallet_prelude::*;
 use polkadot_primitives::{Id as ParaId, ON_DEMAND_MAX_QUEUE_MAX_SIZE};
 use sp_runtime::{
 	traits::{AccountIdConversion, One, SaturatedConversion},
@@ -134,14 +134,14 @@ impl<N> OrderQueue<N> {
 
 }
 
-	/// Try to push an additional order.
-	///
-	/// Fails if queue is already at capacity.
-	fn try_push(&mut self, now: N, para_id: ParaId) -> Result<(), ParaId> { unreachable!() 
+	
 
 
 
-}
+
+
+
+
 
 	fn len(&self) -> usize { unreachable!() 
 
@@ -620,35 +620,7 @@ where
 
 }
 
-	/// The spot price multiplier. This is based on the transaction fee calculations defined in:
-	/// https://research.web3.foundation/Polkadot/overview/token-economics#setting-transaction-fees
-	///
-	/// Parameters:
-	/// - `traffic`: The previously calculated multiplier, can never go below 1.0.
-	/// - `queue_capacity`: The max size of the order book.
-	/// - `queue_size`: How many orders are currently in the order book.
-	/// - `target_queue_utilisation`: How much of the queue_capacity should be ideally occupied,
-	///   expressed in percentages(perbill).
-	/// - `variability`: A variability factor, i.e. how quickly the spot price adjusts. This number
-	///   can be chosen by p/(k*(1-s)) where p is the desired ratio increase in spot price over k
-	///   number of blocks. s is the target_queue_utilisation. A concrete example: v =
-	///   0.05/(20*(1-0.25)) = 0.0033.
-	///
-	/// Returns:
-	/// - A `FixedU128` in the range of  `Config::TrafficDefaultValue` - `FixedU128::MAX` on
-	///   success.
-	///
-	/// Errors:
-	/// - `SpotTrafficCalculationErr::QueueCapacityIsZero`
-	/// - `SpotTrafficCalculationErr::QueueSizeLargerThanCapacity`
-	/// - `SpotTrafficCalculationErr::Division`
-	fn calculate_spot_traffic(
-		traffic: FixedU128,
-		queue_capacity: u32,
-		queue_size: u32,
-		target_queue_utilisation: Perbill,
-		variability: Perbill,
-	) -> Result<FixedU128, SpotTrafficCalculationErr> { unreachable!() 
+	
 
 
 
@@ -689,7 +661,35 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Collect the revenue from the `when` blockheight
 	pub fn claim_revenue_until(when: BlockNumberFor<T>) -> BalanceOf<T> { unreachable!() 

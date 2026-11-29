@@ -21,10 +21,10 @@
 //! Mixnet cover packet generation.
 
 use super::{
-	packet_queues::AddressedPacket,
-	sphinx::build_cover_packet,
-	topology::{NetworkStatus, RouteGenerator, RouteKind, Topology, TopologyErr},
-	util::default_boxed_array,
+	packet_queues::AddressedPacket
+,
+	topology::{NetworkStatus, Topology, TopologyErr}
+,
 };
 use arrayvec::ArrayVec;
 use rand::{CryptoRng, Rng};
@@ -35,13 +35,6 @@ pub enum CoverKind {
 	Loop,
 }
 
-pub fn gen_cover_packet<X>(
-	rng: &mut (impl Rng + CryptoRng),
-	topology: &Topology<X>,
-	ns: &dyn NetworkStatus,
-	kind: CoverKind,
-	num_hops: usize,
-) -> Result<AddressedPacket, TopologyErr> { unreachable!() 
 
 
 
@@ -64,4 +57,11 @@ pub fn gen_cover_packet<X>(
 
 
 
-}
+
+
+
+
+
+
+
+

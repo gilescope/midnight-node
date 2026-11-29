@@ -7,7 +7,7 @@ pub(crate) const BUF_SIZE: usize = 1024;
 
 // 4 bytes of base64 data encode 3 bytes of raw data (modulo padding).
 
-const DECODED_CHUNK_SIZE: usize = 3;
+
 
 /// A `Read` implementation that decodes base64 data read from an underlying reader.
 ///
@@ -84,50 +84,7 @@ impl<'a, R: io::Read> DecoderReader<'a, R> {
 
 }
 
-    /// Write as much as possible of the decoded buffer into the target buffer.
-    /// Must only be called when there is something to write and space to write into.
-    /// Returns a Result with the number of (decoded) bytes copied.
-    fn flush_decoded_buf(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read into the remaining space in the buffer after the current contents.
-    /// Must only be called when there is space to read into in the buffer.
-    /// Returns the number of bytes read.
-    fn read_from_delegate(&mut self) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Decode the requested number of bytes from the b64 buffer into the provided buffer. It's the
-    /// caller's responsibility to choose the number of b64 bytes to decode correctly.
-    ///
-    /// Returns a Result with the number of decoded bytes written to `buf`.
-    fn decode_to_buf(&mut self, num_bytes: usize, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+    
 
 
 
@@ -150,12 +107,55 @@ impl<'a, R: io::Read> DecoderReader<'a, R> {
 
 
 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, R: Read> Read for DecoderReader<'a, R> {

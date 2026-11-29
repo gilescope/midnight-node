@@ -1,4 +1,4 @@
-use whisky_common::{RefTxIn, WError};
+use whisky_common::RefTxIn;
 
 use super::CSLParser;
 

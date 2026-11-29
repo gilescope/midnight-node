@@ -18,8 +18,8 @@ use midnight_proofs::circuit::Value;
 
 use crate::{
     field::AssignedNative,
-    types::{AssignedByte, InnerValue},
-    utils::util::fe_to_big,
+    types::{AssignedByte, InnerValue}
+,
 };
 
 /// A variable-length vector of elements of type T, with size bound M.

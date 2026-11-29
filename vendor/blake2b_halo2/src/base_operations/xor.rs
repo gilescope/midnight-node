@@ -76,71 +76,7 @@ impl XorConfig {
         Ok(())
     }
 
-    /// This method generates the xor rows in the trace. Copying both operands into new rows on the
-    /// trace and then performing the xor operation on the row limbs. Each limb of the result is
-    /// looked up in a table to check that it is the xor result of the corresponding limbs of the
-    /// operands
-    pub(crate) fn generate_xor_rows_from_cells<F: PrimeField>(
-        &self,
-        region: &mut Region<'_, F>,
-        offset: &mut usize,
-        lhs: &AssignedBlake2bWord<F>,
-        rhs: &AssignedBlake2bWord<F>,
-    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This is similar to generate_xor_rows_from_cells but it reuses the first operand of the
-    /// operation Note that this method will work only if first_operand_row is the immediate
-    /// previous row in the trace.
-    pub(crate) fn generate_xor_rows_reusing_first_operand<F: PrimeField>(
-        &self,
-        region: &mut Region<'_, F>,
-        offset: &mut usize,
-        first_operand_row: &AssignedRow<F>,
-        second_operand: &AssignedBlake2bWord<F>,
-    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This method uses [create_row_with_word_and_limbs] which is a method that doesn't range
-    /// check the limbs. This is on purpose, because those limbs will be range-checked by this
-    /// gate when doing the lookups.
-    fn generate_xor_result_row<F: PrimeField>(
-        &self,
-        region: &mut Region<'_, F>,
-        offset: &mut usize,
-        first_operand_row: &AssignedRow<F>,
-        second_operand_row: &AssignedRow<F>,
-    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
+    
 
 
 
@@ -166,7 +102,71 @@ impl XorConfig {
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     pub(crate) fn configure<F: PrimeField>(
         meta: &mut ConstraintSystem<F>,

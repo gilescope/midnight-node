@@ -23,11 +23,11 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget},
-    instructions::{
-        AssertionInstructions, AssignmentInstructions, ConversionInstructions,
-        UnsafeConversionInstructions,
-    },
+    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
+
+
+
+,
     types::AssignedByte,
 };
 
@@ -37,39 +37,6 @@ pub mod keccak_sha3;
 /// Native gadget shortcut.
 type NG<F> = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;
 
-/// Converts a slice of assigned cell to a slice of Midnight `AssignedByte<F>`.
-/// This function is unsafe in that it assumes that the values have
-/// been properly range-checked.
-fn unsafe_convert_to_bytes<V, F>(
-    layouter: &mut impl Layouter<F>,
-    native_gadget: &NG<F>,
-    bytes: &[AssignedCell<V, F>],
-) -> Result<Vec<AssignedByte<F>>, Error>
-where
-    F: ff::PrimeField,
-    V: Clone,
-    for<'v> Rational<F>: From<&'v V>,
-{ unreachable!() 
-
-
-
-}
-
-/// Converts a slice of assigned cell to a slice of Midnight `AssignedByte<F>`.
-/// This function is re-range checks the cells. Although redundant, it ensures
-/// that a potential soundness issue in the external chip does not allow to end
-/// up with unsound `AssignedByte` elements in our library (which could
-/// potentially break other chips).
-fn convert_to_bytes<V, F>(
-    layouter: &mut impl Layouter<F>,
-    native_gadget: &NG<F>,
-    bytes: &[AssignedCell<V, F>],
-) -> Result<Vec<AssignedByte<F>>, Error>
-where
-    F: ff::PrimeField,
-    V: Clone,
-    for<'v> Rational<F>: From<&'v V>,
-{ unreachable!() 
 
 
 
@@ -94,4 +61,37 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

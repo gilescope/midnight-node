@@ -75,9 +75,9 @@ impl<'d> ValueSerializer<'d> {
 
 }
 
-    pub(crate) fn with_style(dst: &'d mut String, style: Style) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'d> serde_core::ser::Serializer for ValueSerializer<'d> {

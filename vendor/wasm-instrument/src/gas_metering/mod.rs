@@ -58,13 +58,13 @@ pub enum MemoryGrowCost {
 }
 
 impl MemoryGrowCost {
-	/// True iff memory growths code needs to be injected.
-	fn enabled(&self) -> bool { unreachable!() 
+	
 
 
 
 
-}
+
+
 }
 
 /// A type that implements [`Rules`] so that every instruction costs the same.
@@ -528,7 +528,6 @@ impl Counter {
 }
 }
 
-fn inject_grow_counter(instructions: &mut elements::Instructions, grow_counter_func: u32) -> usize { unreachable!() 
 
 
 
@@ -538,13 +537,7 @@ fn inject_grow_counter(instructions: &mut elements::Instructions, grow_counter_f
 
 
 
-}
 
-fn add_grow_counter<R: Rules>(
-	module: elements::Module,
-	rules: &R,
-	gas_func: u32,
-) -> elements::Module { unreachable!() 
 
 
 
@@ -577,13 +570,7 @@ fn add_grow_counter<R: Rules>(
 
 
 
-}
 
-fn determine_metered_blocks<R: Rules>(
-	instructions: &elements::Instructions,
-	rules: &R,
-	locals_count: u32,
-) -> Result<Vec<MeteredBlock>, ()> { unreachable!() 
 
 
 
@@ -655,7 +642,20 @@ fn determine_metered_blocks<R: Rules>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn inject_counter<R: Rules>(
 	instructions: &mut elements::Instructions,
@@ -669,12 +669,6 @@ fn inject_counter<R: Rules>(
 }
 
 // Then insert metering calls into a sequence of instructions given the block locations and costs.
-fn insert_metering_calls(
-	instructions: &mut elements::Instructions,
-	gas_function_cost: u64,
-	blocks: Vec<MeteredBlock>,
-	gas_func: u32,
-) -> Result<(), ()> { unreachable!() 
 
 
 
@@ -713,7 +707,13 @@ fn insert_metering_calls(
 
 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

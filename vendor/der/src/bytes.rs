@@ -126,7 +126,7 @@ pub(crate) mod allocating {
     use crate::{ErrorKind, length::indefinite::read_constructed_vec};
 
     use crate::{
-        DecodeValue, DerOrd, EncodeValue, Error, Header, Length, Reader, Result, Tag, Writer,
+        DecodeValue, DerOrd, EncodeValue, Error, Header, Length, Reader, Result, Writer,
     };
 
     use alloc::{borrow::ToOwned, boxed::Box, vec::Vec};

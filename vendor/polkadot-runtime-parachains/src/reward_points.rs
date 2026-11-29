@@ -23,7 +23,7 @@
 
 use crate::{session_info, shared};
 use alloc::collections::btree_set::BTreeSet;
-use frame_support::traits::{Defensive, RewardsReporter, ValidatorSet};
+use frame_support::traits::{RewardsReporter, ValidatorSet};
 use polkadot_primitives::{SessionIndex, ValidatorIndex};
 
 /// The amount of era points given by backing a candidate that is included.
@@ -40,12 +40,7 @@ where
 	C::ValidatorSet: ValidatorSet<C::AccountId, ValidatorId = C::AccountId>,
 	R: RewardsReporter<C::AccountId>,
 {
-	/// Reward validators in session with points, but only if they are in the active set.
-	fn reward_only_active(
-		session_index: SessionIndex,
-		indices: impl IntoIterator<Item = ValidatorIndex>,
-		points: u32,
-	) { unreachable!() 
+	
 
 
 
@@ -63,7 +58,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<C, R> crate::inclusion::RewardValidators for RewardValidatorsWithEraPoints<C, R>

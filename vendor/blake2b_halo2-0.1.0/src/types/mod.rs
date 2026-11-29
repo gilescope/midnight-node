@@ -23,12 +23,6 @@ pub mod blake2b_word;
 /// Module for assigned blake2b rows.
 pub mod row;
 
-/// Given a field element and a limb index in little endian form, this function checks that the
-/// field element is in range [0, 2^64-1]. If it's not, it will fail.
-/// We assume that the internal representation of the field is in little endian form. If it's
-/// not, the result is undefined and probably incorrect.
-/// Finally, it returns a [BigUint] holding the field element value.
-fn get_word_biguint_from_le_field<F: PrimeField>(fe: F) -> BigUint { unreachable!() 
 
 
 
@@ -39,4 +33,10 @@ fn get_word_biguint_from_le_field<F: PrimeField>(fe: F) -> BigUint { unreachable
 
 
 
-}
+
+
+
+
+
+
+

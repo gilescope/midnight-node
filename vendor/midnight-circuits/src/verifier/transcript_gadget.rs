@@ -18,11 +18,11 @@ use ff::Field;
 use midnight_proofs::{
     circuit::{Layouter, Value},
     plonk::Error,
-    transcript::{CircuitTranscript, Transcript},
+    transcript::CircuitTranscript,
 };
 
 use crate::{
-    instructions::{AssignmentInstructions, PublicInputInstructions, SpongeInstructions},
+    instructions::SpongeInstructions,
     types::AssignedNative,
     verifier::SelfEmulation,
 };

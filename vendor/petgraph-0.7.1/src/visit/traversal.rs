@@ -1,4 +1,4 @@
-use super::{GraphRef, IntoNodeIdentifiers, Reversed};
+use super::{GraphRef, IntoNodeIdentifiers};
 use super::{IntoNeighbors, IntoNeighborsDirected, VisitMap, Visitable};
 use crate::Incoming;
 use std::collections::VecDeque;
@@ -361,16 +361,16 @@ where
 
 }
 
-    fn extend_with_initials<G>(&mut self, g: G)
-    where
-        G: IntoNodeIdentifiers + IntoNeighborsDirected<NodeId = N>,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 
     /* Private until it has a use */
     /// Create a new `Topo`, using the graph's visitor map with *no* starting

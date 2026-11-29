@@ -94,7 +94,7 @@ pub(crate) struct BitWriter {
 }
 
 impl BitWriter {
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+    
 
 
 
@@ -106,7 +106,7 @@ impl BitWriter {
 
 
 
-}
+
 
     pub fn push<B: Bits>(&mut self, source: B) { unreachable!() 
 

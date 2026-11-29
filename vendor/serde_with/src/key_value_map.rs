@@ -212,7 +212,7 @@ where
 // The `"id"` part is the field name, which gets converted to/from the map key.
 // #[serde_as(as = r#"KeyValueMap<"id", _>"#)]
 // Vec<SimpleStruct>,
-static MAP_KEY_IDENTIFIER: &str = "$key$";
+
 
 /// Convert a sequence to a map during serialization.
 ///

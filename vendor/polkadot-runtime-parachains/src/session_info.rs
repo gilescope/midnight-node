@@ -21,8 +21,8 @@
 //!
 //! [session-info-page]: https://paritytech.github.io/polkadot-sdk/book/runtime/session_info.html
 use crate::{
-	configuration, paras, scheduler, shared,
-	util::{take_active_subset, take_active_subset_and_inactive},
+	configuration, paras, scheduler, shared
+,
 };
 use alloc::vec::Vec;
 use frame_support::{

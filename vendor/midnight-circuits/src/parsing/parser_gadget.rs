@@ -11,7 +11,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use std::{cmp::min, marker::PhantomData};
+use std::marker::PhantomData;
 
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 use num_bigint::BigUint;

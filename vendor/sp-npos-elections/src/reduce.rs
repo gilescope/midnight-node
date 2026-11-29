@@ -48,12 +48,12 @@
 //! 1. <https://hackmd.io/JOn9x98iS0e0DPWQ87zGWg?view>
 
 use crate::{
-	node::{Node, NodeId, NodeRef, NodeRole},
-	ExtendedBalance, IdentifierT, StakedAssignment,
+	node::NodeRef
+, IdentifierT, StakedAssignment,
 };
 use alloc::{
-	collections::btree_map::{BTreeMap, Entry::*},
-	vec,
+	collections::btree_map::BTreeMap
+,
 	vec::Vec,
 };
 use sp_arithmetic::traits::{Bounded, Zero};

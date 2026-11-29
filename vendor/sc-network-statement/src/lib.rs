@@ -123,7 +123,7 @@ use governor::{
 };
 use prometheus_endpoint::{
 	Counter, CounterVec, Gauge, GaugeVec, Histogram,
-	HistogramVec, PrometheusError, Registry, U64,
+	HistogramVec, Registry, U64,
 };
 use rand::seq::IteratorRandom;
 use sc_network::{
@@ -145,7 +145,7 @@ use sp_runtime::{
 	BoundedVec,
 };
 use sp_statement_store::{
-	AdmittedBatch, Hash, Statement, StatementStore, SubmitResult,
+	Hash, Statement, StatementStore, SubmitResult,
 };
 use std::{
 	collections::{HashMap, HashSet, VecDeque},
@@ -209,7 +209,7 @@ impl StatementMessage {
 pub type StatementImportFuture = oneshot::Receiver<SubmitResult>;
 
 mod rep {
-	use sc_network::ReputationChange as Rep;
+	
 	
 
 

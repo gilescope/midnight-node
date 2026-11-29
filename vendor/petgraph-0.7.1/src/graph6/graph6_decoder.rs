@@ -41,7 +41,6 @@ where
 
 // Converts a graph6 format string into a vector of bytes, converted from ASCII characters,
 // split into two parts, the first representing the graph order, and the second its adjacency matrix.
-fn get_order_bytes_and_adj_matrix_bytes(graph6_representation: String) -> (Vec<usize>, Vec<usize>) { unreachable!() 
 
 
 
@@ -60,27 +59,27 @@ fn get_order_bytes_and_adj_matrix_bytes(graph6_representation: String) -> (Vec<u
 
 
 
-}
+
+
 
 // Converts a bytes vector into a bits vector.
-fn bytes_vector_to_bits_vector(bytes: Vec<usize>) -> Vec<u8> { unreachable!() 
 
 
 
 
-}
+
+
 
 // Get binary representation of `n` as a vector of bits with `bits_length` length.
-fn get_number_as_bits(n: usize, bits_length: usize) -> Vec<u8> { unreachable!() 
 
 
 
 
 
-}
+
+
 
 // Convert a bits vector into its decimal representation.
-fn get_bits_as_decimal(bits: Vec<u8>) -> usize { unreachable!() 
 
 
 
@@ -88,13 +87,10 @@ fn get_bits_as_decimal(bits: Vec<u8>) -> usize { unreachable!()
 
 
 
-}
+
+
 
 // Get graph edges from its order and bits vector representation of its adjacency matrix.
-fn get_edges<Ix>(order: usize, adj_matrix_bits: Vec<u8>) -> Vec<(Ix, Ix)>
-where
-    Ix: IndexType,
-{ unreachable!() 
 
 
 
@@ -111,7 +107,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<Ix: IndexType> FromGraph6 for Graph<(), (), Undirected, Ix> {
     fn from_graph6_string(graph6_string: String) -> Self { unreachable!() 

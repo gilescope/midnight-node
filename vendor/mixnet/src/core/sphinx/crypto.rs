@@ -42,9 +42,9 @@ use curve25519_dalek::{scalar::clamp_integer, MontgomeryPoint, Scalar};
 use lioness::LionessDefault;
 use rand::{CryptoRng, Rng};
 
-const KX_BLINDING_FACTOR_PERSONAL: &[u8; 16] = b"sphinx-blind-fac";
-const SMALL_DERIVED_SECRETS_PERSONAL: &[u8; 16] = b"sphinx-small-d-s";
-const PAYLOAD_ENCRYPTION_KEY_PERSONAL: &[u8; 16] = b"sphinx-pl-en-key";
+
+
+
 
 /// Size in bytes of a [`SharedSecret`].
 pub const SHARED_SECRET_SIZE: usize = 32;
@@ -70,33 +70,26 @@ pub fn derive_kx_public(kx_secret: &KxSecret) -> KxPublic { unreachable!()
 
 }
 
-/// Returns the _unclamped_ blinding factor.
-fn derive_kx_blinding_factor(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> [u8; 32] { unreachable!() 
 
 
 
 
 
-}
-
-/// Apply the blinding factor to `kx_public`.
-pub fn blind_kx_public(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> KxPublic { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 pub fn derive_kx_shared_secret(kx_public: &KxPublic, kx_secret: &KxSecret) -> SharedSecret { unreachable!() 
 
 }
 
-/// Generate a public key to go in a packet and the corresponding shared secrets for each hop.
-pub fn gen_kx_public_and_shared_secrets(
-	kx_public: &mut KxPublic,
-	kx_shared_secrets: &mut ArrayVec<SharedSecret, MAX_HOPS>,
-	rng: &mut (impl Rng + CryptoRng),
-	their_kx_publics: &[KxPublic],
-) { unreachable!() 
 
 
 
@@ -118,13 +111,19 @@ pub fn gen_kx_public_and_shared_secrets(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Additional secret derivation
 ////////////////////////////////////////////////////////////////////////////////
 
-fn derive_secret(derived: &mut [u8], shared_secret: &SharedSecret, personal: &[u8; 16]) { unreachable!() 
 
 
 
@@ -136,7 +135,8 @@ fn derive_secret(derived: &mut [u8], shared_secret: &SharedSecret, personal: &[u
 
 
 
-}
+
+
 
 const MAC_KEY_SIZE: usize = 16;
 pub type MacKey = [u8; MAC_KEY_SIZE];
@@ -158,71 +158,71 @@ impl SmallDerivedSecrets {
 
 }
 
-	pub fn mac_key(&self) -> &MacKey { unreachable!() 
+	
 
-}
 
-	pub fn actions_encryption_key(&self) -> &ActionsEncryptionKey { unreachable!() 
 
-}
+	
 
-	pub fn delay_seed(&self) -> &DelaySeed { unreachable!() 
 
-}
+
+	
+
+
 }
 
 pub const PAYLOAD_ENCRYPTION_KEY_SIZE: usize = 192;
 pub type PayloadEncryptionKey = [u8; PAYLOAD_ENCRYPTION_KEY_SIZE];
 
-pub fn derive_payload_encryption_key(shared_secret: &SharedSecret) -> PayloadEncryptionKey { unreachable!() 
 
 
 
-}
+
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // MAC computation
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn compute_mac(actions: &[u8], pad: &[u8], key: &MacKey) -> Mac { unreachable!() 
 
 
 
 
-}
-
-pub fn mac_ok(mac: &Mac, actions: &Actions, key: &MacKey) -> bool { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Actions encryption
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn apply_actions_encryption_keystream(data: &mut [u8], key: &ActionsEncryptionKey) { unreachable!() 
 
 
 
-}
-
-pub fn apply_keystream(data: &mut [u8], keystream: &[u8]) { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Payload encryption
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn encrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) { unreachable!() 
 
 
-}
-
-pub fn decrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) { unreachable!() 
 
 
-}
+
+
+
+
+

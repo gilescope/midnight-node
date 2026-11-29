@@ -17,20 +17,20 @@
 //! Runtime component for handling disputes of parachain candidates.
 
 use crate::{
-	configuration, initializer::SessionChangeNotification, metrics::METRICS, session_info,
+	configuration, initializer::SessionChangeNotification, session_info,
 };
 use alloc::{collections::btree_set::BTreeSet, vec::Vec};
-use bitvec::{bitvec, order::Lsb0 as BitOrderLsb0};
+use bitvec::order::Lsb0 as BitOrderLsb0;
 use codec::{Decode, DecodeWithMemTracking, Encode};
 use core::cmp::Ordering;
-use frame_support::{ensure, weights::Weight};
+use frame_support::weights::Weight;
 use frame_system::pallet_prelude::*;
 use polkadot_primitives::{
-	byzantine_threshold, supermajority_threshold, ApprovalVote, ApprovalVoteMultipleCandidates,
-	CandidateHash, CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet, CompactStatement,
-	ConsensusLog, DisputeState, DisputeStatement, DisputeStatementSet, ExplicitDisputeStatement,
-	InvalidDisputeStatementKind, MultiDisputeStatementSet, SessionIndex, SigningContext,
-	ValidDisputeStatementKind, ValidatorId, ValidatorIndex, ValidatorSignature,
+	
+CandidateHash, CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet
+, DisputeState, DisputeStatement, DisputeStatementSet
+, MultiDisputeStatementSet, SessionIndex
+, ValidatorId, ValidatorIndex, ValidatorSignature,
 };
 use polkadot_runtime_metrics::get_current_time;
 use scale_info::TypeInfo;
@@ -138,17 +138,6 @@ impl<BlockNumber> SlashingHandler<BlockNumber> for () {
 	fn initializer_on_new_session(_: SessionIndex) {}
 }
 
-/// Provide a `Ordering` for the two provided dispute statement sets according to the
-/// following prioritization:
-///  1. Prioritize local disputes over remote disputes
-///  2. Prioritize older disputes over newer disputes
-fn dispute_ordering_compare<T: DisputesHandler<BlockNumber>, BlockNumber: Ord>(
-	a: &DisputeStatementSet,
-	b: &DisputeStatementSet,
-) -> Ordering
-where
-	T: ?Sized,
-{ unreachable!() 
 
 
 
@@ -172,7 +161,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Hook into disputes handling.
 ///
@@ -502,7 +502,7 @@ bitflags::bitflags! {
 }
 
 impl DisputeStateFlags {
-	fn from_state<BlockNumber>(state: &DisputeState<BlockNumber>) -> Self { unreachable!() 
+	
 
 
 
@@ -529,7 +529,7 @@ impl DisputeStateFlags {
 
 
 
-}
+
 }
 
 struct ImportSummary<BlockNumber> {
@@ -582,19 +582,19 @@ impl From<&DisputeStatement> for VoteKind {
 }
 
 impl VoteKind {
-	fn is_valid(&self) -> bool { unreachable!() 
+	
 
 
 
 
-}
-
-	fn is_backing(&self) -> bool { unreachable!() 
 
 
+	
 
 
-}
+
+
+
 }
 
 impl<T: Config> From<VoteImportError> for Error<T> {
@@ -714,8 +714,7 @@ impl<BlockNumber: Clone> DisputeStateImporter<BlockNumber> {
 
 }
 
-	/// Revert a done transaction.
-	fn undo(&mut self, undo: ImportUndo) { unreachable!() 
+	
 
 
 
@@ -729,12 +728,10 @@ impl<BlockNumber: Clone> DisputeStateImporter<BlockNumber> {
 
 
 
-}
 
-	/// Collect all dispute votes.
-	fn finish(mut self) -> ImportSummary<BlockNumber> { unreachable!() 
 
 
+	
 
 
 
@@ -809,7 +806,10 @@ impl<BlockNumber: Clone> DisputeStateImporter<BlockNumber> {
 
 
 
-}
+
+
+
+
 }
 
 // A filter on a dispute statement set.
@@ -823,10 +823,7 @@ enum StatementSetFilter {
 }
 
 impl StatementSetFilter {
-	fn filter_statement_set(
-		self,
-		mut statement_set: DisputeStatementSet,
-	) -> Option<CheckedDisputeStatementSet> { unreachable!() 
+	
 
 
 
@@ -847,13 +844,16 @@ impl StatementSetFilter {
 
 
 
-}
-
-	fn remove_index(&mut self, i: usize) { unreachable!() 
 
 
 
-}
+
+
+	
+
+
+
+
 }
 
 impl<T: Config> Pallet<T> {
@@ -1258,19 +1258,6 @@ impl<T: Config> Pallet<T> {
 }
 }
 
-fn has_supermajority_against<BlockNumber>(dispute: &DisputeState<BlockNumber>) -> bool { unreachable!() 
-
-
-}
-
-fn check_signature(
-	validator_public: &ValidatorId,
-	candidate_hash: CandidateHash,
-	session: SessionIndex,
-	statement: &DisputeStatement,
-	validator_signature: &ValidatorSignature,
-	max_approval_coalesce_count: u32,
-) -> Result<(), ()> { unreachable!() 
 
 
 
@@ -1316,7 +1303,20 @@ fn check_signature(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(all(not(feature = "runtime-benchmarks"), test))]
 // Test helper for clearing the on-chain dispute data.

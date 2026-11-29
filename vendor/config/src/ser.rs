@@ -34,23 +34,7 @@ pub(crate) enum Unreachable {}
 pub struct SeqSerializer<'a>(&'a mut ConfigSerializer);
 
 impl ConfigSerializer {
-    fn serialize_primitive<T>(&mut self, value: T) -> Result<()>
-    where
-        T: Into<Value> + Display,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn make_full_key(&self) -> Result<String> { unreachable!() 
+    
 
 
 
@@ -66,16 +50,32 @@ impl ConfigSerializer {
 
 
 
+    
 
-}
 
-    fn push_key(&mut self, key: &str) { unreachable!() 
 
-}
 
-    fn pop_key(&mut self) { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
+
+
 }
 
 impl<'a> ser::Serializer for &'a mut ConfigSerializer {

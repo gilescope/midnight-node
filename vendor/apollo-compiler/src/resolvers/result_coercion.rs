@@ -173,14 +173,6 @@ pub(crate) async fn complete_value<'a>(
 
 }
 
-async fn complete_list_value<'a, 'b>(
-    ctx: &mut ExecutionContext<'a>,
-    path: LinkedPath<'_>,
-    mode: ExecutionMode,
-    ty: &'a Type,
-    fields: &[&'a Field],
-    stream: Pin<&mut dyn Stream<Item = Result<MaybeAsyncResolved<'b>, FieldError>>>,
-) -> Result<Option<JsonValue>, PropagateNull> { unreachable!() 
 
 
 
@@ -228,16 +220,7 @@ async fn complete_list_value<'a, 'b>(
 
 
 
-}
 
-fn complete_leaf_value(
-    ctx: &mut ExecutionContext<'_>,
-    path: LinkedPath<'_>,
-    ty_name: &crate::Name,
-    ty_def: &ExtendedType,
-    json_value: JsonValue,
-    fields: &[&Field],
-) -> Result<Option<JsonValue>, PropagateNull> { unreachable!() 
 
 
 
@@ -308,7 +291,24 @@ fn complete_leaf_value(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[test]
 fn test_error_path() {

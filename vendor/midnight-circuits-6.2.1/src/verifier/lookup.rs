@@ -48,10 +48,6 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) permuted_table_eval: AssignedNative<S::F>,
 }
 
-pub(crate) fn read_permuted_commitments<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<PermutationCommitments<S>, Error> { unreachable!() 
 
 
 
@@ -59,21 +55,25 @@ pub(crate) fn read_permuted_commitments<S: SelfEmulation>(
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> PermutationCommitments<S> {
-    pub(crate) fn read_product_commitment(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Committed<S>, Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> Committed<S> {
@@ -102,13 +102,7 @@ impl<S: SelfEmulation> Committed<S> {
 // "expressions" is implemented in `expressions/lookup.rs`
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-        x_next: &AssignedNative<S::F>,     // x * \omega
-        x_prev: &AssignedNative<S::F>,     // x * \omega^(-1)
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+    
 
 
 
@@ -141,5 +135,11 @@ impl<S: SelfEmulation> Evaluated<S> {
 
 
 
-}
+
+
+
+
+
+
+
 }

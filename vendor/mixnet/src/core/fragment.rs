@@ -24,8 +24,8 @@ use super::{
 	scattered::Scattered,
 	sphinx::{Surb, PAYLOAD_DATA_SIZE, SURB_SIZE},
 };
-use arrayref::{array_mut_ref, array_refs, mut_array_refs};
-use hashlink::{linked_hash_map::Entry, LinkedHashMap};
+use arrayref::array_mut_ref;
+use hashlink::LinkedHashMap;
 use log::{debug, log, Level};
 use std::cmp::{max, min};
 
@@ -36,7 +36,7 @@ pub type MessageId = [u8; MESSAGE_ID_SIZE];
 const FRAGMENT_INDEX_SIZE: usize = 2;
 type FragmentIndex = u16;
 const FRAGMENT_DATA_SIZE_SIZE: usize = 2;
-type FragmentDataSize = u16;
+
 const FRAGMENT_NUM_SURBS_SIZE: usize = 1;
 type FragmentNumSurbs = u8;
 const FRAGMENT_HEADER_SIZE: usize = MESSAGE_ID_SIZE +
@@ -48,20 +48,9 @@ const FRAGMENT_HEADER_SIZE: usize = MESSAGE_ID_SIZE +
 pub const FRAGMENT_SIZE: usize = PAYLOAD_DATA_SIZE;
 pub type Fragment = [u8; FRAGMENT_SIZE];
 const FRAGMENT_PAYLOAD_SIZE: usize = FRAGMENT_SIZE - FRAGMENT_HEADER_SIZE;
-type FragmentPayload = [u8; FRAGMENT_PAYLOAD_SIZE];
+
 const MAX_SURBS_PER_FRAGMENT: usize = FRAGMENT_PAYLOAD_SIZE / SURB_SIZE;
 
-#[allow(clippy::type_complexity)]
-fn split_fragment(
-	fragment: &Fragment,
-) -> (
-	&MessageId,
-	&[u8; FRAGMENT_INDEX_SIZE],
-	&[u8; FRAGMENT_INDEX_SIZE],
-	&[u8; FRAGMENT_DATA_SIZE_SIZE],
-	&[u8; FRAGMENT_NUM_SURBS_SIZE],
-	&FragmentPayload,
-) { unreachable!() 
 
 
 
@@ -71,7 +60,18 @@ fn split_fragment(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn message_id(fragment: &Fragment) -> &MessageId { unreachable!() 
 
@@ -81,9 +81,9 @@ fn num_fragments(fragment: &Fragment) -> usize { unreachable!()
 
 }
 
-fn fragment_index(fragment: &Fragment) -> usize { unreachable!() 
 
-}
+
+
 
 fn fragment_data_size(fragment: &Fragment) -> usize { unreachable!() 
 
@@ -93,9 +93,9 @@ fn fragment_num_surbs(fragment: &Fragment) -> usize { unreachable!()
 
 }
 
-fn fragment_payload(fragment: &Fragment) -> &FragmentPayload { unreachable!() 
 
-}
+
+
 
 #[derive(Debug, thiserror::Error)]
 enum CheckFragmentErr {
@@ -131,9 +131,7 @@ pub struct GenericMessage {
 }
 
 impl GenericMessage {
-	/// Construct a message from a list of fragments. The fragments must all be valid (checked by
-	/// [`check_fragment`]) and in the correct order.
-	fn from_fragments<'a>(fragments: impl Iterator<Item = &'a Fragment> + Clone) -> Self { unreachable!() 
+	
 
 
 
@@ -155,7 +153,9 @@ impl GenericMessage {
 
 
 
-}
+
+
+
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -201,15 +201,15 @@ impl IncompleteMessage {
 
 }
 
-	/// Returns [`None`] if we don't have all the fragments yet. Otherwise, returns an iterator
-	/// over the completed list of fragments.
-	fn complete_fragments(&self) -> Option<impl Iterator<Item = &Fragment> + Clone> {
-		(self.num_received_fragments == self.fragments.len()).then(|| {
-			self.fragments
-				.iter()
-				.map(|fragment| fragment.as_ref().expect("All fragments received").as_ref())
-		})
-	}
+	
+
+
+
+
+
+
+
+
 }
 
 pub struct FragmentAssembler {
@@ -246,10 +246,10 @@ impl FragmentAssembler {
 
 }
 
-	fn need_eviction(&self) -> bool { unreachable!() 
+	
 
 
-}
+
 
 	/// Evict a message if we're over the messages or fragments limit. This should be called after
 	/// each fragment insertion.

@@ -19,18 +19,18 @@ use num_bigint::BigUint;
 
 use crate::{
     field::{
-        decomposition::chip::P2RDecompositionChip, AssignedBounded, AssignedNative, NativeChip,
+        decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip,
         NativeGadget,
     },
     instructions::{
         division::DivisionInstructions,
         vector::{VectorBounds, VectorInstructions},
-        ArithInstructions, AssertionInstructions, AssignmentInstructions, BinaryInstructions,
-        ComparisonInstructions, ControlFlowInstructions, EqualityInstructions,
+        ArithInstructions, AssertionInstructions, AssignmentInstructions, BinaryInstructions
+, ControlFlowInstructions, EqualityInstructions,
         RangeCheckInstructions,
     },
-    types::{AssignedBit, AssignedVector, InnerValue, Vectorizable},
-    vec::get_lims,
+    types::{AssignedBit, AssignedVector, InnerValue, Vectorizable}
+,
     CircuitField,
 };
 

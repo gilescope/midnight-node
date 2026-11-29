@@ -23,11 +23,11 @@
 use super::{
 	packet_queues::AddressedPacket,
 	sphinx::{
-		build_surb, complete_request_packet, mut_payload_data, Delay, MixnodeIndex, PayloadData,
+		Delay, MixnodeIndex, PayloadData,
 		Surb, SurbId, SurbPayloadEncryptionKeys,
 	},
-	topology::{NetworkStatus, RouteGenerator, RouteKind, Topology, TopologyErr},
-	util::default_boxed_array,
+	topology::{NetworkStatus, RouteGenerator, Topology, TopologyErr}
+,
 };
 use arrayvec::ArrayVec;
 use rand::{CryptoRng, Rng};
@@ -61,12 +61,7 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 
 }
 
-	pub fn build_packet<R: Rng + CryptoRng>(
-		&self,
-		rng: &mut R,
-		write_payload_data: impl FnOnce(&mut PayloadData, &mut R) -> Result<(), TopologyErr>,
-		num_hops: usize,
-	) -> Result<(AddressedPacket, RouteMetrics), TopologyErr> { unreachable!() 
+	
 
 
 
@@ -89,7 +84,12 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 
 
 
-}
+
+
+
+
+
+
 
 	pub fn build_surb(
 		&self,

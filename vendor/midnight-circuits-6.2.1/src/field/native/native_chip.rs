@@ -75,7 +75,7 @@ use crate::{
     },
     types::{AssignedNative, InnerValue, Instantiable},
     utils::{
-        util::{fe_to_big, modulus},
+        util::fe_to_big,
         ComposableChip,
     },
 };

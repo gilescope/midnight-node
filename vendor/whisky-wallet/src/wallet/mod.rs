@@ -9,7 +9,7 @@ pub use root_key::RootKeyWallet;
 use whisky_common::{Fetcher, Submitter, UTxO, WError};
 use whisky_csl::
 csl::{
-        BaseAddress, Credential, EnterpriseAddress, PrivateKey,
+        BaseAddress, EnterpriseAddress, PrivateKey,
         PublicKey,
     }
 

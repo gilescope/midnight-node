@@ -19,7 +19,7 @@
 use frame_support::traits::StorageVersion;
 
 pub mod v1 {
-	use super::*;
+	
 	use crate::disputes::{Config, Pallet};
 	use alloc::vec::Vec;
 	use frame_support::{

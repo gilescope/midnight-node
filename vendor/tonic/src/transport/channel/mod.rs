@@ -31,8 +31,8 @@ use hyper::rt;
 use tower::balance::p2c::Balance;
 use tower::{
     buffer::{future::ResponseFuture as BufferResponseFuture, Buffer},
-    discover::Discover,
-    util::BoxService,
+    discover::Discover
+,
     Service,
 };
 

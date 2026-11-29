@@ -19,13 +19,13 @@
 //! We assume the CS of the verified circuit defines exactly one instance
 //! column. (This is the norm throughout our whole codebase anyway.)
 
-use std::{fmt::Debug, iter};
+use std::fmt::Debug;
 
 use ff::Field;
 use midnight_proofs::{
     circuit::{Chip, Layouter, Value},
     plonk::{ConstraintSystem, Error},
-    poly::{EvaluationDomain, Rotation},
+    poly::EvaluationDomain,
 };
 
 use crate::{
@@ -34,17 +34,17 @@ use crate::{
         assignments::AssignmentInstructions, ArithInstructions, PublicInputInstructions,
     },
     verifier::{
-        expressions::{
-            eval_expression, lookup::lookup_expressions, permutation::permutation_expressions,
-            trash::trash_expressions,
-        },
-        kzg::{self, VerifierQuery},
-        lookup,
-        permutation::{self, evaluate_permutation_common},
-        transcript_gadget::TranscriptGadget,
-        trash,
-        utils::{evaluate_lagrange_polynomials, inner_product, sum, AssignedBoundedScalar},
-        vanishing, Accumulator, AssignedAccumulator, AssignedVk, SelfEmulation, VerifyingKey,
+        
+
+
+
+
+
+
+transcript_gadget::TranscriptGadget
+
+
+, Accumulator, AssignedAccumulator, AssignedVk, SelfEmulation, VerifyingKey,
     },
 };
 

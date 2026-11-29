@@ -124,11 +124,11 @@ where
 }
 }
 
-/// `(n + a) / d` avoiding overflow when possible, returns `None` if it overflows.
-fn add_then_div(n: usize, a: usize, d: usize) -> Option<usize> { unreachable!() 
 
 
-}
+
+
+
 
 impl<I, T> ExactSizeIterator for Tuples<I, T>
 where

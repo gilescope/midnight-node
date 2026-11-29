@@ -151,18 +151,7 @@ where
 
 }
 
-    /// Update the state by inserting a new value `(value, key)` pair into the
-    /// map and update the assigned succinct_repr accordingly.
-    ///
-    /// # Panics
-    ///
-    /// If the [MapGadget] has not been initialised.
-    fn update_state(
-        &mut self,
-        layouter: &mut impl Layouter<F>,
-        key: &AssignedNative<F>,
-        value: &AssignedNative<F>,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -176,7 +165,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the assigned path for the given `key` pair.
     ///

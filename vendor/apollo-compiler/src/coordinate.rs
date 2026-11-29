@@ -241,15 +241,15 @@ impl TypeCoordinate {
 
 }
 
-    fn lookup_ref<'coord, 'schema>(
-        ty: &'coord NamedType,
-        schema: &'schema Schema,
-    ) -> Result<&'schema ExtendedType, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
 
     /// Look up this type coordinate in a schema.
     pub fn lookup<'coord, 'schema>(
@@ -286,11 +286,7 @@ impl TypeAttributeCoordinate {
         }
     }
 
-    fn lookup_ref<'coord, 'schema>(
-        ty: &'coord NamedType,
-        attribute: &'coord Name,
-        schema: &'schema Schema,
-    ) -> Result<TypeAttributeLookup<'schema>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+    
 
 
 
@@ -317,7 +313,11 @@ impl TypeAttributeCoordinate {
 
 
 
-}
+
+
+
+
+
 
     /// Look up this type attribute in a schema.
     pub fn lookup<'coord, 'schema>(
@@ -409,19 +409,19 @@ impl FieldArgumentCoordinate {
 
 }
 
-    fn lookup_ref<'coord, 'schema>(
-        ty: &'coord NamedType,
-        field: &'coord Name,
-        argument: &'coord Name,
-        schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Look up this argument definition in a schema.
     pub fn lookup<'coord, 'schema>(
@@ -460,15 +460,15 @@ impl DirectiveCoordinate {
 
 }
 
-    fn lookup_ref<'coord, 'schema>(
-        directive: &'coord Name,
-        schema: &'schema Schema,
-    ) -> Result<&'schema Node<DirectiveDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
 
     /// Look up this directive in a schema.
     pub fn lookup<'coord, 'schema>(
@@ -506,15 +506,15 @@ impl DirectiveArgumentCoordinate {
 
 }
 
-    fn lookup_ref<'coord, 'schema>(
-        directive: &'coord Name,
-        argument: &'coord Name,
-        schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
 
     /// Look up this directive argument in a schema.
     pub fn lookup<'coord, 'schema>(

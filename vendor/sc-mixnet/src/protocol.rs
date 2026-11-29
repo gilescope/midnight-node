@@ -19,8 +19,8 @@
 use super::config::Config;
 use mixnet::core::PACKET_SIZE;
 use sc_network::{
-	config::{NonReservedPeerMode, SetConfig},
-	peer_store::PeerStoreProvider,
+	
+peer_store::PeerStoreProvider,
 	service::NotificationMetrics,
 	NetworkBackend, NotificationService, ProtocolName,
 };

@@ -65,17 +65,17 @@ pub mod v0 {
 }
 
 mod v1 {
-	use super::v0::{
-		AvailabilityBitfields, PendingAvailability as V0PendingAvailability,
-		PendingAvailabilityCommitments as V0PendingAvailabilityCommitments,
-	};
+	
+
+
+
 	use crate::inclusion::{
-		CandidatePendingAvailability as V1CandidatePendingAvailability, Config, Pallet,
-		PendingAvailability as V1PendingAvailability,
+		Config, Pallet
+,
 	};
-	use alloc::{collections::vec_deque::VecDeque, vec::Vec};
+	
 	use frame_support::{traits::UncheckedOnRuntimeUpgrade, weights::Weight};
-	use sp_core::Get;
+	
 
 	#[cfg(feature = "try-runtime")]
 	use codec::{Decode, Encode};

@@ -37,14 +37,14 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) trash_eval: AssignedNative<S::F>,
 }
 
-pub(crate) fn read_committed<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
     pub(crate) fn evaluate(
@@ -64,16 +64,16 @@ impl<S: SelfEmulation> Committed<S> {
 // "expressions" is implemented in `expressions/trash.rs`
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }

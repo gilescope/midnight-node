@@ -229,7 +229,7 @@ mod externs {
 mod fmt {
     use crate::yaml::yaml_char_t;
     use core::fmt::{self, Write};
-    use core::ptr;
+    
 
     pub struct WriteToPtr {
         ptr: *mut yaml_char_t,
@@ -240,9 +240,9 @@ mod fmt {
 
 }
 
-        pub fn write_fmt(&mut self, args: fmt::Arguments) { unreachable!() 
+        
 
-}
+
     }
 
     impl Write for WriteToPtr {

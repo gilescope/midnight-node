@@ -19,7 +19,7 @@ use ff::PrimeField;
 use midnight_proofs::plonk::Error;
 use num_bigint::{BigInt as BI, BigUint, Sign};
 use num_integer::Integer;
-use num_traits::{Num, One, Signed, Zero};
+use num_traits::Num;
 #[cfg(any(test, feature = "testing"))]
 use {
     midnight_proofs::circuit::Layouter,
@@ -60,13 +60,13 @@ pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 {
     u64_digits.first().cloned().unwrap_or(0)
 }
 
-/// Panics if the conversion is not possible.
-pub fn fe_to_u128<F: PrimeField>(fe: F) -> u128 { unreachable!() 
 
 
 
 
-}
+
+
+
 
 pub fn u32_to_fe<F: PrimeField>(x: u32) -> F {
     F::from(x as u64)
@@ -131,12 +131,6 @@ pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bo
     bits
 }
 
-/// The field element represented by an L-bit little-endian bitstring.
-///
-/// # Panics
-///
-/// If `|bits| > F::NUM_BITS`.
-pub fn le_bits_to_field_elem<F: PrimeField>(bits: &[bool]) -> F { unreachable!() 
 
 
 
@@ -152,16 +146,7 @@ pub fn le_bits_to_field_elem<F: PrimeField>(bits: &[bool]) -> F { unreachable!()
 
 
 
-}
 
-/// Off-circuit GLV scalar decomposition.
-/// Given a scalar `x`, and the cubic-root `zeta`, returns `(s1, x1), (s2, x2)`
-/// with x = ±x1 + zeta * (±x2), where the sign in front of `x1`
-/// (resp. `x2`) depends on `s1` (resp. `s2`) as `+ if s1 else -`.
-///
-/// The resulting `x1` and `x2` are half-size, i.e. they can be expressed
-/// with at most `ceil(F::NUM_BITS / 2)` bits.
-pub fn glv_scalar_decomposition<F: PrimeField>(x: &F, zeta: &F) -> ((bool, F), (bool, F)) { unreachable!() 
 
 
 
@@ -240,7 +225,22 @@ pub fn glv_scalar_decomposition<F: PrimeField>(x: &F, zeta: &F) -> ((bool, F), (
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A trait for configuring and instantiating chips in a simple way, without
 /// sharing resources with other chips.

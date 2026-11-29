@@ -279,18 +279,7 @@ mod matching {
         },
     }
 
-    fn is_feasible<G0, G1, NM, EM>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-        nodes: (G0::NodeId, G1::NodeId),
-        node_match: &mut NM,
-        edge_match: &mut EM,
-    ) -> bool
-    where
-        G0: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        G1: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        NM: NodeMatcher<G0, G1>,
-        EM: EdgeMatcher<G0, G1>,
-    { unreachable!() 
+    
 
 
 
@@ -458,15 +447,7 @@ mod matching {
 
 
 
-}
 
-    fn next_candidate<G0, G1>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-    ) -> Option<(G0::NodeId, G1::NodeId, OpenList)>
-    where
-        G0: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        G1: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-    { unreachable!() 
 
 
 
@@ -479,6 +460,7 @@ mod matching {
 
 
 
+    
 
 
 
@@ -502,17 +484,7 @@ mod matching {
 
 
 
-}
 
-    fn next_from_ix<G0, G1>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-        nx: G1::NodeId,
-        open_list: OpenList,
-    ) -> Option<G1::NodeId>
-    where
-        G0: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        G1: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-    { unreachable!() 
 
 
 
@@ -528,58 +500,86 @@ mod matching {
 
 
 
-}
 
-    fn pop_state<G0, G1>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-        nodes: (G0::NodeId, G1::NodeId),
-    ) where
-        G0: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        G1: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-    { unreachable!() 
 
 
-}
 
-    fn push_state<G0, G1>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-        nodes: (G0::NodeId, G1::NodeId),
-    ) where
-        G0: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-        G1: GetAdjacencyMatrix + GraphProp + NodeCompactIndexable + IntoNeighborsDirected,
-    { unreachable!() 
+    
 
 
-}
 
-    /// Return Some(bool) if isomorphism is decided, else None.
-    pub fn try_match<G0, G1, NM, EM>(
-        st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),
-        node_match: &mut NM,
-        edge_match: &mut EM,
-        match_subgraph: bool,
-    ) -> Option<bool>
-    where
-        G0: NodeCompactIndexable
-            + EdgeCount
-            + GetAdjacencyMatrix
-            + GraphProp
-            + IntoNeighborsDirected,
-        G1: NodeCompactIndexable
-            + EdgeCount
-            + GetAdjacencyMatrix
-            + GraphProp
-            + IntoNeighborsDirected,
-        NM: NodeMatcher<G0, G1>,
-        EM: EdgeMatcher<G0, G1>,
-    { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     fn isomorphisms<G0, G1, NM, EM>(
         st: &mut (Vf2State<'_, G0>, Vf2State<'_, G1>),

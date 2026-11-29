@@ -1,10 +1,10 @@
 use std::collections::hash_map::Entry::{Occupied, Vacant};
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::HashMap;
 
 use std::hash::Hash;
 
 use crate::scored::MinScored;
-use crate::visit::{EdgeRef, GraphBase, IntoEdges, Visitable};
+use crate::visit::{GraphBase, IntoEdges, Visitable};
 
 use crate::algo::Measure;
 
@@ -158,13 +158,11 @@ where
 
 }
 
-    fn set_predecessor(&mut self, node: G::NodeId, previous: G::NodeId) { unreachable!() 
-
-}
-
-    fn reconstruct_path_to(&self, last: G::NodeId) -> Vec<G::NodeId> { unreachable!() 
+    
 
 
+
+    
 
 
 
@@ -174,5 +172,7 @@ where
 
 
 
-}
+
+
+
 }

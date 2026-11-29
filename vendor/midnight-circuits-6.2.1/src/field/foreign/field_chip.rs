@@ -16,7 +16,7 @@
 //!  for a description of the techniques that we use in this implementation.
 
 use std::{
-    cmp::{max, min},
+    cmp::max,
     fmt::Debug,
     hash::{Hash, Hasher},
     marker::PhantomData,
@@ -27,7 +27,7 @@ use midnight_proofs::{
     circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Error},
 };
-use num_bigint::{BigInt as BI, BigUint, ToBigInt};
+use num_bigint::{BigInt as BI, BigUint};
 use num_integer::Integer;
 use num_traits::{One, Signed, Zero};
 #[cfg(any(test, feature = "testing"))]
@@ -42,18 +42,18 @@ use super::gates::{
     norm::{self, NormConfig},
 };
 use crate::{
-    field::foreign::{
-        params::{check_params, FieldEmulationParams},
-        util::{bi_from_limbs, bi_to_limbs},
-    },
+    field::foreign::
+params::{check_params, FieldEmulationParams}
+
+,
     instructions::{
         ArithInstructions, AssertionInstructions, AssignmentInstructions, CanonicityInstructions,
         ControlFlowInstructions, ConversionInstructions, DecompositionInstructions,
         EqualityInstructions, FieldInstructions, NativeInstructions, PublicInputInstructions,
         ScalarFieldInstructions, ZeroInstructions,
     },
-    types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable},
-    utils::util::{bigint_to_fe, fe_to_bigint, modulus},
+    types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable}
+,
 };
 
 /// Type for assigned emulated field elements of K over native field F.
@@ -195,19 +195,19 @@ where
     K: PrimeField,
     P: FieldEmulationParams<F, K>,
 {
-    /// Create an assigned value with well-formed bounds given its limbs.
-    /// This function does not guarantee that the limbs actually meet the
-    /// claimed bounds, it is the responsibility of the caller to make sure
-    /// that was asserted elsewhere.
-    /// DO NOT use this function unless you know what you are doing.
-    pub(crate) fn from_limbs_unsafe(limb_values: Vec<AssignedNative<F>>) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -342,35 +342,35 @@ where
 }
 }
 
-/// A vector of `NB_LIMBS` bounds of the form [0, base), except for possibly the
-/// most significant limb, which may be of the form [0, 2^k) with 2^k <= base.
-/// This is so that there exist emulated field elements with a unique
-/// representation (even if some of them have two representations).
-fn well_formed_bounds<F, K, P>() -> Vec<(BI, BI)>
-where
-    F: PrimeField,
-    K: PrimeField,
-    P: FieldEmulationParams<F, K>,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // The limbs of emulated zero.
-fn limbs_of_zero<F, K, P>() -> Vec<BI>
-where
-    F: PrimeField,
-    K: PrimeField,
-    P: FieldEmulationParams<F, K>,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 impl<F, K, P, N> Chip<F> for FieldChip<F, K, P, N>
 where
@@ -1347,13 +1347,7 @@ where
     // model the division (z = x / y).
     // WARNING: When used for division, we must independently assert that y != 0
     // (note that when y = 0, any value for z would satisfy the relation if x = 0).
-    fn assign_mul(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-        y: &AssignedField<F, K, P>,
-        division: bool,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+    
 
 
 
@@ -1409,7 +1403,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<F, K, P, N> FieldChip<F, K, P, N>
@@ -1433,13 +1433,7 @@ where
 
 }
 
-    /// Normalizes the given assigned field element, but only if its bounds
-    /// are approaching the limits of the well-formed bounds.
-    pub(crate) fn normalize_if_approaching_limit(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+    
 
 
 
@@ -1449,19 +1443,15 @@ where
 
 
 
-}
-
-    /// Converts the given assigned field element into an equivalent one
-    /// represented in canonical form, through the normalization procedure.
-    fn make_canonical(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
 
 
 
+
+
+
+
+    
 
 
 
@@ -1483,15 +1473,6 @@ where
 
 
 
-}
-
-    /// This function should only be called once the limb has been asserted to
-    /// be in the range [0, base).
-    fn assigned_field_from_limb(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        limb: &AssignedNative<F>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
 
 
@@ -1504,7 +1485,26 @@ where
 
 
 
-}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Inherit Bit Assignment Instructions from NativeGadget.

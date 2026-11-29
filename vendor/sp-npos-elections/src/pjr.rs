@@ -23,10 +23,10 @@
 //! See [`pjr_check`] which is the main entry point of the module.
 
 use crate::{
-	Candidate, CandidatePtr, Edge, ExtendedBalance, IdentifierT, Support, SupportMap, Supports,
+	CandidatePtr, ExtendedBalance, IdentifierT, Supports,
 	VoteWeight, Voter,
 };
-use alloc::{collections::btree_map::BTreeMap, rc::Rc, vec::Vec};
+use alloc::vec::Vec;
 use sp_arithmetic::{traits::Zero, Perbill};
 /// The type used as the threshold.
 ///

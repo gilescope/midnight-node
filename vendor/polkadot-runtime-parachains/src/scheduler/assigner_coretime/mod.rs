@@ -27,13 +27,13 @@ mod mock_helpers;
 #[cfg(test)]
 mod tests;
 
-use crate::{configuration, on_demand, ParaId};
+use crate::{on_demand, ParaId};
 
 use alloc::{
 	collections::{BTreeMap, VecDeque},
 	vec::Vec,
 };
-use frame_support::{defensive, pallet_prelude::*};
+use frame_support::pallet_prelude::*;
 use frame_system::pallet_prelude::*;
 use polkadot_primitives::CoreIndex;
 use scale_info::TypeInfo;
@@ -182,12 +182,12 @@ impl<N: PartialOrd> CoreDescriptor<N> {
 		Self { queue, current_work }
 	}
 
-	/// Any work currently on that core?
-	///
-	/// Params: until - until (exclusive) which block number we are interested.
-	fn has_assignments_until(&self, until: N) -> bool { unreachable!() 
+	
 
-}
+
+
+
+
 
 	/// Accessor for queue (needed by migrations, tests, and try-runtime).
 	pub fn queue(&self) -> Option<&QueueDescriptor<N>> { unreachable!() 
@@ -275,34 +275,34 @@ impl<'a, T: Config> AccessMode<'a, T> {
 
 }
 
-	/// Pop pool assignments according to access mode.
-	fn pop_assignment_for_ondemand_cores(
-		&mut self,
-		now: BlockNumberFor<T>,
-		num_cores: u32,
-	) -> impl Iterator<Item = ParaId> {
-		match self {
-			Self::Peek { on_demand_orders } => on_demand_orders
-				.pop_assignment_for_cores::<T>(now, num_cores)
-				.collect::<Vec<_>>(),
-			Self::Pop => {
-				on_demand::Pallet::<T>::pop_assignment_for_cores(now, num_cores).collect::<Vec<_>>()
-			},
-		}
-		.into_iter()
-	}
-
-	/// Get core schedule according to access mode (either take or get).
-	fn get_core_schedule(
-		&self,
-		next_scheduled: BlockNumberFor<T>,
-		core_idx: CoreIndex,
-	) -> Option<Schedule<BlockNumberFor<T>>> { unreachable!() 
+	
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Assignments that got advanced.
@@ -518,14 +518,8 @@ pub(super) fn assign_core<T: Config>(
 
 }
 
-fn num_coretime_cores<T: Config>() -> u32 { unreachable!() 
 
-}
 
-fn peek_impl<T: Config>(
-	mut now: BlockNumberFor<T>,
-	num_entries: u32,
-) -> BTreeMap<CoreIndex, VecDeque<ParaId>> { unreachable!() 
 
 
 
@@ -554,14 +548,7 @@ fn peek_impl<T: Config>(
 
 
 
-}
 
-/// Pop assignments for `now`.
-fn advance_assignments_single_impl<T: Config>(
-	now: BlockNumberFor<T>,
-	core_states: &mut BTreeMap<CoreIndex, CoreDescriptor<BlockNumberFor<T>>>,
-	mut mode: AccessMode<T>,
-) -> AdvancedAssignments { unreachable!() 
 
 
 
@@ -596,15 +583,7 @@ fn advance_assignments_single_impl<T: Config>(
 
 
 
-}
 
-/// Ensure given workload for core is up to date.
-fn ensure_workload<T: Config>(
-	now: BlockNumberFor<T>,
-	core_idx: CoreIndex,
-	descriptor: &mut CoreDescriptor<BlockNumberFor<T>>,
-	mode: &AccessMode<T>,
-) { unreachable!() 
 
 
 
@@ -653,4 +632,25 @@ fn ensure_workload<T: Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

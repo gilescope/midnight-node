@@ -46,23 +46,23 @@ fn len<T>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!()
 
 }
 
-/// Computes the total string length of a `fast_collect` result.
-fn string_len<T: AsRef<str>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
 
 
 
 
 
-}
-
-/// Computes the total OS-string length of a `fast_collect` result.
-fn osstring_len<T: AsRef<OsStr>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 pub(super) fn fast_collect<I, T>(pi: I) -> Either<Vec<T>, LinkedList<Vec<T>>>
 where

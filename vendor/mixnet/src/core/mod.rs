@@ -50,20 +50,20 @@ pub use self::{
 	topology::{Mixnode, NetworkStatus, TopologyErr},
 };
 use self::{
-	cover::{gen_cover_packet, CoverKind},
-	fragment::{fragment_blueprints, FragmentAssembler},
+	
+fragment::FragmentAssembler,
 	kx_pair::KxPair,
-	packet_queues::{AuthoredPacketQueue, CheckSpaceErr, ForwardPacketQueue},
-	replay_filter::ReplayFilter,
-	request_builder::RequestBuilder,
-	sessions::{Session, SessionSlot, Sessions},
-	sphinx::{
-		complete_reply_packet, decrypt_reply_payload, kx_public, mut_payload_data, peel, Action,
-		PeelErr, PAYLOAD_DATA_SIZE, PAYLOAD_SIZE,
-	},
-	surb_keystore::SurbKeystore,
-	topology::Topology,
-	util::default_boxed_array,
+	packet_queues::{CheckSpaceErr, ForwardPacketQueue}
+
+,
+	sessions::{Session, Sessions}
+
+
+
+,
+	surb_keystore::SurbKeystore
+
+,
 };
 use arrayref::{array_mut_ref, array_ref};
 use arrayvec::ArrayVec;
@@ -71,10 +71,10 @@ use bitflags::bitflags;
 use either::Either;
 use log::{debug, info, trace};
 use rand::Rng;
-use std::{
-	cmp::{max, min},
-	time::{Duration, Instant},
-};
+use std::
+
+time::{Duration, Instant}
+;
 
 /// Error querying the mixnodes for a session.
 pub enum MixnodesErr {
@@ -145,11 +145,6 @@ pub enum PostErr {
 	BadSurb,
 }
 
-fn post_session<X>(
-	sessions: &mut Sessions<X>,
-	status: SessionStatus,
-	index: SessionIndex,
-) -> Result<&mut Session<X>, PostErr> { unreachable!() 
 
 
 
@@ -170,7 +165,12 @@ fn post_session<X>(
 
 
 
-}
+
+
+
+
+
+
 
 impl From<CheckSpaceErr> for PostErr {
 	fn from(value: CheckSpaceErr) -> Self { unreachable!() 
@@ -181,10 +181,6 @@ impl From<CheckSpaceErr> for PostErr {
 }
 }
 
-/// Returns a conservative estimate of the time taken for the last packet in the authored packet
-/// queue to get dispatched plus the time taken for all reply packets to get through the authored
-/// packet queue at the far end.
-fn estimate_authored_packet_queue_delay<X>(config: &Config, session: &Session<X>) -> Duration { unreachable!() 
 
 
 
@@ -229,7 +225,11 @@ fn estimate_authored_packet_queue_delay<X>(config: &Config, session: &Session<X>
 
 
 
-}
+
+
+
+
+
 
 /// Metrics that can be used to estimate a request's round-trip time.
 pub struct RequestMetrics {

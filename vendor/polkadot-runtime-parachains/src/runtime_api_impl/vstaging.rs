@@ -16,7 +16,7 @@
 
 //! Put implementations of functions from staging APIs here.
 
-use crate::{configuration, disputes, initializer, paras, shared};
+use crate::{disputes, initializer, shared};
 use alloc::vec::Vec;
 use frame_system::pallet_prelude::BlockNumberFor;
 

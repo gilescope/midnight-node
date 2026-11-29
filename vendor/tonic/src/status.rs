@@ -3,7 +3,7 @@ use crate::metadata::GRPC_CONTENT_TYPE;
 use base64::Engine as _;
 use bytes::Bytes;
 use http::{
-    header::{HeaderMap, HeaderValue},
+    header::HeaderMap,
     HeaderName,
 };
 use percent_encoding::{AsciiSet, CONTROLS};

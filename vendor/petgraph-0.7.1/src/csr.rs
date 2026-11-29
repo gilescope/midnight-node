@@ -24,7 +24,7 @@ pub type NodeIndex<Ix = DefaultIx> = Ix;
 /// Csr edge index type, a plain integer.
 pub type EdgeIndex = usize;
 
-const BINARY_SEARCH_CUTOFF: usize = 32;
+
 
 /// Compressed Sparse Row ([`CSR`]) is a sparse adjacency matrix graph.
 ///
@@ -295,25 +295,7 @@ where
 }
 
     // Return false if the edge already exists
-    fn add_edge_(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn find_edge_pos(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Result<usize, usize> { unreachable!() 
+    
 
 
 
@@ -330,7 +312,25 @@ where
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Computes in **O(log |V|)** time.
     ///
@@ -339,7 +339,7 @@ where
 
 }
 
-    fn neighbors_range(&self, a: NodeIndex<Ix>) -> Range<usize> { unreachable!() 
+    
 
 
 
@@ -347,12 +347,12 @@ where
 
 
 
-}
-
-    fn neighbors_of(&self, a: NodeIndex<Ix>) -> (usize, &[Ix]) { unreachable!() 
 
 
-}
+    
+
+
+
 
     /// Computes in **O(1)** time.
     ///

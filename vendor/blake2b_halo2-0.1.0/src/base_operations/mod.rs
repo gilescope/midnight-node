@@ -1,7 +1,7 @@
 use midnight_proofs::plonk::Constraints;
 use super::*;
 use crate::base_operations::types::blake2b_word::AssignedBlake2bWord;
-use crate::base_operations::types::byte::{AssignedByte, Byte};
+use crate::base_operations::types::byte::Byte;
 use crate::base_operations::types::row::AssignedRow;
 use crate::base_operations::types::AssignedNative;
 use types::blake2b_word::Blake2bWord;
@@ -13,26 +13,12 @@ pub mod xor;
 pub mod generic_limb_rotation;
 pub mod rotate_63;
 
-/// Given a [Blake2bWord], it returns another [Blake2bWord] with the original word rotated to the
-/// right by 'rotation_degree' bits.
-fn rotate_right_field_element(value_to_rotate: Blake2bWord, rotation_degree: usize) -> Blake2bWord { unreachable!() 
 
 
 
 
 
-}
 
-/// Given an array of [AssignedNative] byte-values, it puts in the circuit a full row with those
-/// bytes in the limbs and the resulting full number in the first column.
-/// WARNING: this method doesn't set any constraints. That's the responsibility of the caller.
-pub(crate) fn generate_row_from_assigned_bytes<F: PrimeField>(
-    region: &mut Region<'_, F>,
-    bytes: &[AssignedNative<F>; 8],
-    offset: usize,
-    full_number_u64: Column<Advice>,
-    limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
 
 
@@ -57,10 +43,7 @@ pub(crate) fn generate_row_from_assigned_bytes<F: PrimeField>(
 
 
 
-}
 
-/// Given a list of limb values, it returns the full number value that the limbs build up to.
-fn compute_full_value_u64_from_bytes<F: PrimeField>(bytes: &[AssignedNative<F>; 8]) -> Value<F> { unreachable!() 
 
 
 
@@ -71,73 +54,24 @@ fn compute_full_value_u64_from_bytes<F: PrimeField>(bytes: &[AssignedNative<F>; 
 
 
 
-}
 
-/// Given a cell with a 64-bit value, it creates a new row with the copied full number and the
-/// decomposition in 8-bit limbs.
-/// WARNING: this method doesn't set any constraints. That's the responsibility of the caller.
-fn generate_row_from_cell<F: PrimeField>(
-    region: &mut Region<'_, F>,
-    cell: &AssignedBlake2bWord<F>,
-    offset: usize,
-    full_number_u64: Column<Advice>,
-    limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
 
 
 
 
-}
 
-/// Given a value of 64 bits, it generates a row with the assigned cells for the full number
-/// and the limbs, and returns the full number
-/// WARNING: this method doesn't set any constraints. That's the responsibility of the caller.
-pub(crate) fn generate_row_from_word_value<F: PrimeField>(
-    region: &mut Region<'_, F>,
-    value: Value<Blake2bWord>,
-    offset: usize,
-    full_number_u64: Column<Advice>,
-    limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-}
 
-/// Method for generating a row from a value and returning the full row.
-/// Given a Value, we might want to use it as an operand in the circuit, and sometimes we need
-/// to establish constraints over the result's limbs. That's why we need a way to retrieve the
-/// full row that was created from that value.
-/// WARNING: this method doesn't set any constraints. That's the responsibility of the caller.
-pub(crate) fn generate_row_from_word_and_keep_row<F: PrimeField>(
-    region: &mut Region<'_, F>,
-    value: Value<Blake2bWord>,
-    offset: usize,
-    full_number_u64: Column<Advice>,
-    limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
 
 
-}
 
-/// Given a value and a limb index, it returns the value of the limb
-fn get_limb_from(value: Value<Blake2bWord>, limb_number: usize) -> Value<Byte> { unreachable!() 
 
 
 
 
-}
 
-/// Given a full number and the values of the limbs. It creates a new row with these values.
-/// WARNING: this method doesn't set any constraints. That's the responsibility of the caller.
-pub(crate) fn create_row_with_word_and_limbs<F: PrimeField>(
-    region: &mut Region<'_, F>,
-    full_value: Value<Blake2bWord>,
-    limb_values: [Value<Byte>; 8],
-    offset: usize,
-    full_number_u64: Column<Advice>,
-    limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
 
 
@@ -155,7 +89,73 @@ pub(crate) fn create_row_with_word_and_limbs<F: PrimeField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Creates a gate that constraints that a given 64-bit word decomposition is correct.
 /// The equation that should hold is:

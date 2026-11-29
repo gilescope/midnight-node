@@ -1,6 +1,6 @@
 #[cfg(feature = "_tls-any")]
 use super::service::TlsConnector;
-use super::service::{self, Executor, SharedExec};
+use super::service::{Executor, SharedExec};
 use super::uds_connector::UdsConnector;
 use super::Channel;
 #[cfg(feature = "_tls-any")]

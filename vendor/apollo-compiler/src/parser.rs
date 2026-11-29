@@ -342,13 +342,7 @@ impl Parser {
 
 }
 
-    pub(crate) fn parse_field_set_inner(
-        &mut self,
-        schema: &Valid<Schema>,
-        type_name: ast::NamedType,
-        source_text: impl Into<String>,
-        path: impl AsRef<Path>,
-    ) -> (executable::FieldSet, DiagnosticList) { unreachable!() 
+    
 
 
 
@@ -376,7 +370,13 @@ impl Parser {
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Parse the given source text (e.g. `[Foo!]!`) as a reference to a GraphQL type.
     ///

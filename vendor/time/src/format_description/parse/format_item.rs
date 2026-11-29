@@ -3,7 +3,7 @@
 use alloc::boxed::Box;
 use alloc::string::String;
 use core::num::NonZero;
-use core::str::{self, FromStr};
+use core::str::FromStr;
 
 use super::{Error, Span, Spanned, ast, unused};
 use crate::internal_macros::bug;

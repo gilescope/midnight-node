@@ -23,10 +23,10 @@ use alloc::{
 	collections::{btree_map::BTreeMap, btree_set::BTreeSet, vec_deque::VecDeque},
 	vec::Vec,
 };
-use frame_support::{pallet_prelude::*, traits::DisabledValidators};
+use frame_support::pallet_prelude::*;
 use frame_system::pallet_prelude::BlockNumberFor;
 use polkadot_primitives::{
-	transpose_claim_queue, vstaging::RelayParentInfo, CoreIndex, Id as ParaId, Id, SessionIndex,
+	vstaging::RelayParentInfo, CoreIndex, Id as ParaId, Id, SessionIndex,
 	ValidatorId, ValidatorIndex,
 };
 use sp_runtime::traits::AtLeast32BitUnsigned;
@@ -105,12 +105,7 @@ impl<Hash: PartialEq + Copy, BlockNumber: AtLeast32BitUnsigned + Copy>
 
 }
 
-	/// Attempt to acquire the state root and block number to be used when building
-	/// upon the given scheduling-parent.
-	pub(crate) fn acquire_info(
-		&self,
-		scheduling_parent: Hash,
-	) -> Option<(&SchedulingParentInfo<Hash>, BlockNumber)> { unreachable!() 
+	
 
 
 
@@ -119,7 +114,12 @@ impl<Hash: PartialEq + Copy, BlockNumber: AtLeast32BitUnsigned + Copy>
 
 
 
-}
+
+
+
+
+
+
 }
 
 #[frame_support::pallet]

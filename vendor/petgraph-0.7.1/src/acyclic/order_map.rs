@@ -6,7 +6,7 @@
 use std::{collections::BTreeMap, fmt, ops::RangeBounds};
 
 use crate::{
-    algo::{toposort, Cycle},
+    algo::Cycle,
     visit::{GraphBase, IntoNeighborsDirected, IntoNodeIdentifiers, NodeIndexable, Visitable},
 };
 
@@ -158,21 +158,21 @@ impl<N: Copy> OrderMap<N> {
 
 }
 
-    /// Set the position of a node.
-    ///
-    /// Panics if the node index is out of bounds.
-    pub(super) fn set_position(
-        &mut self,
-        id: N,
-        pos: TopologicalPosition,
-        graph: impl NodeIndexable<NodeId = N>,
-    ) { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }
 
 impl<G: Visitable> super::Acyclic<G> {

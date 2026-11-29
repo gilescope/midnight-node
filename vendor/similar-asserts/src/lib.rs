@@ -250,19 +250,6 @@ impl fmt::Debug for DebugStrTruncated<'_> {
 }
 }
 
-fn trailing_newline(s: &str) -> &str { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-fn detect_newlines(s: &str) -> (bool, bool, bool) { unreachable!() 
 
 
 
@@ -286,7 +273,20 @@ fn detect_newlines(s: &str) -> (bool, bool, bool) { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[allow(clippy::match_like_matches_macro)]
 fn newlines_matter(left: &str, right: &str) -> bool { unreachable!() 

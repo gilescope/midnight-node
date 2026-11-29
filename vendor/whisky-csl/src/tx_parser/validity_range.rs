@@ -1,4 +1,4 @@
-use whisky_common::{ValidityRange, WError};
+use whisky_common::ValidityRange;
 
 use super::CSLParser;
 

@@ -326,10 +326,10 @@ impl<T: Config> Pallet<T> {
 		Self::on_new_session(changed, session_index, validators, queued)
 	}
 
-	/// Return whether at the end of this block a new session will be initialized.
-	pub(crate) fn upcoming_session_change() -> bool { unreachable!() 
+	
 
-}
+
+
 }
 
 impl<T: Config> sp_runtime::BoundToRuntimeAppPublic for Pallet<T> {

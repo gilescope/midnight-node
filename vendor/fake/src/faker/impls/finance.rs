@@ -1,6 +1,6 @@
 use crate::faker::finance::raw::*;
 use crate::locales::Data;
-use crate::{Dummy, Fake};
+use crate::Dummy;
 use rand::seq::SliceRandom;
 use rand::Rng;
 

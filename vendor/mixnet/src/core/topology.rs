@@ -21,15 +21,15 @@
 //! Mixnet topology. A new [`Topology`] is created for every session.
 
 use super::sphinx::{
-	KxPublic, MixnodeIndex, PeerId, RawMixnodeIndex, Target, MAX_HOPS, MAX_MIXNODE_INDEX,
+	KxPublic, MixnodeIndex, PeerId, RawMixnodeIndex, Target, MAX_HOPS,
 };
 use arrayvec::ArrayVec;
 use either::Either;
-use rand::{seq::SliceRandom, CryptoRng, Rng};
-use std::{
-	cmp::{max, min},
-	fmt,
-};
+use rand::{CryptoRng, Rng};
+use std::
+
+fmt
+;
 
 /// Per-mixnode data.
 #[derive(Clone)]
@@ -124,9 +124,9 @@ impl<X> Topology<X> {
 
 }
 
-	pub fn is_mixnode(&self) -> bool { unreachable!() 
+	
 
-}
+
 
 	pub fn reserved_peers(&self) -> impl Iterator<Item = &Mixnode<X>> {
 		let indices = match &self.local_node {
@@ -141,19 +141,19 @@ impl<X> Topology<X> {
 		indices.map(|index| &self.mixnodes[index as usize])
 	}
 
-	pub fn mixnode_index_to_peer_id(&self, index: MixnodeIndex) -> Result<PeerId, TopologyErr> { unreachable!() 
+	
 
 
 
 
-}
-
-	pub fn target_to_peer_id(&self, target: &Target) -> Result<PeerId, TopologyErr> { unreachable!() 
 
 
+	
 
 
-}
+
+
+
 }
 
 impl<X> fmt::Display for Topology<X> {
@@ -254,14 +254,7 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 }
 
-	/// Choose a random mixnode and return its index. Exclude mixnodes with indices in
-	/// `exclude_indices` from consideration. `exclude_indices` must be sorted and must not contain
-	/// duplicate or invalid indices.
-	fn choose_mixnode_index(
-		&self,
-		rng: &mut (impl Rng + CryptoRng),
-		exclude_indices: impl ExactSizeIterator<Item = MixnodeIndex>,
-	) -> Result<MixnodeIndex, TopologyErr> { unreachable!() 
+	
 
 
 
@@ -283,13 +276,7 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 
 
-}
 
-	/// Choose a random mixnode to send a message to and return its index.
-	pub fn choose_destination_index(
-		&self,
-		rng: &mut (impl Rng + CryptoRng),
-	) -> Result<MixnodeIndex, TopologyErr> { unreachable!() 
 
 
 
@@ -298,16 +285,11 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 
 
+	
 
 
 
-}
 
-	fn choose_connected_gateway_index(
-		&self,
-		rng: &mut (impl Rng + CryptoRng),
-		try_exclude_index: Option<MixnodeIndex>,
-	) -> Result<MixnodeIndex, TopologyErr> { unreachable!() 
 
 
 
@@ -321,22 +303,12 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 
 
+	
 
 
 
 
-}
 
-	/// Generate a route through the mixnet. Returns the mixnode index of the first hop. The route
-	/// may contain more hops than `num_hops` if this is necessary.
-	pub fn gen_route(
-		&self,
-		targets: &mut ArrayVec<Target, { MAX_HOPS - 1 }>,
-		their_kx_publics: &mut ArrayVec<KxPublic, MAX_HOPS>,
-		rng: &mut (impl Rng + CryptoRng),
-		kind: RouteKind,
-		num_hops: usize,
-	) -> Result<MixnodeIndex, TopologyErr> { unreachable!() 
 
 
 
@@ -355,6 +327,7 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 
 
+	
 
 
 
@@ -446,5 +419,32 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

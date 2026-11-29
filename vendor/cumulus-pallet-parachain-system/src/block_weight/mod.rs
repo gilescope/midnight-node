@@ -62,7 +62,7 @@
 //! If any context that allows to use the full core weight, pushes the used block weight above the
 //! target block weight, all other contexts will get access to the full core weight.
 
-use crate::{Config, PreviousCoreCount};
+use crate::Config;
 use codec::{Decode, Encode};
 use core::marker::PhantomData;
 use cumulus_primitives_core::CumulusDigestItem;
@@ -142,12 +142,12 @@ pub enum BlockWeightMode<T: Config> {
 }
 
 impl<T: Config> BlockWeightMode<T> {
-	/// Check if this mode is stale, aka was set in a previous block.
-	fn is_stale(&self) -> bool { unreachable!() 
+	
 
 
 
-}
+
+
 
 	/// Returns the context (block) in which this mode was set.
 	fn context(&self) -> BlockNumberFor<T> { unreachable!() 
@@ -171,17 +171,17 @@ impl<T: Config> BlockWeightMode<T> {
 
 }
 
-	/// Create new instance of `Self::PotentialFullCore`.
-	pub(crate) fn potential_full_core(
-		first_transaction_index: Option<u32>,
-		target_weight: Weight,
-	) -> Self { unreachable!() 
+	
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 /// Calculates the maximum block weight for a parachain.
@@ -202,8 +202,7 @@ impl<Config: crate::Config, TargetBlockRate: Get<u32>>
 
 }
 
-	/// Same as [`Self::target_block_weight`], but takes the `digests` directly.
-	fn target_block_weight_with_digest(digest: &Digest) -> Weight { unreachable!() 
+	
 
 
 
@@ -231,7 +230,8 @@ impl<Config: crate::Config, TargetBlockRate: Get<u32>>
 
 
 
-}
+
+
 }
 
 impl<Config: crate::Config, TargetBlockRate: Get<u32>> Get<Weight>

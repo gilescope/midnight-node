@@ -212,7 +212,7 @@ impl<Ix: IndexType> fmt::Debug for EdgeIndex<Ix>
 }
 */
 
-const DIRECTIONS: [Direction; 2] = [Outgoing, Incoming];
+
 
 /// The graph's node type.
 #[derive(Debug)]
@@ -690,14 +690,7 @@ where
 
 }
 
-    /// For edge `e` with endpoints `edge_node`, replace links to it,
-    /// with links to `edge_next`.
-    fn change_edge_links(
-        &mut self,
-        edge_node: [NodeIndex<Ix>; 2],
-        e: EdgeIndex<Ix>,
-        edge_next: [EdgeIndex<Ix>; 2],
-    ) { unreachable!() 
+    
 
 
 
@@ -725,7 +718,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Remove an edge and return its edge weight, or `None` if it didn't exist.
     ///
@@ -748,7 +748,7 @@ where
 
 }
 
-    fn remove_edge_adjust_indices(&mut self, e: EdgeIndex<Ix>) -> Option<E> { unreachable!() 
+    
 
 
 
@@ -764,7 +764,7 @@ where
 
 
 
-}
+
 
     /// Return an iterator of all nodes with an edge starting from `a`.
     ///
@@ -912,11 +912,7 @@ where
 
 }
 
-    fn find_edge_directed_from_node(
-        &self,
-        node: &Node<N, Ix>,
-        b: NodeIndex<Ix>,
-    ) -> Option<EdgeIndex<Ix>> { unreachable!() 
+    
 
 
 
@@ -925,7 +921,11 @@ where
 
 
 
-}
+
+
+
+
+
 
     /// Lookup an edge between `a` and `b`, in either direction.
     ///
@@ -945,11 +945,7 @@ where
 
 }
 
-    fn find_edge_undirected_from_node(
-        &self,
-        node: &Node<N, Ix>,
-        b: NodeIndex<Ix>,
-    ) -> Option<(EdgeIndex<Ix>, Direction)> { unreachable!() 
+    
 
 
 
@@ -961,7 +957,11 @@ where
 
 
 
-}
+
+
+
+
+
 
     /// Return an iterator over either the nodes without edges to them
     /// (`Incoming`) or from them (`Outgoing`).
@@ -1576,16 +1576,16 @@ struct EdgesWalkerMut<'a, E: 'a, Ix: IndexType = DefaultIx> {
     dir: Direction,
 }
 
-fn edges_walker_mut<E, Ix>(
-    edges: &mut [Edge<E, Ix>],
-    next: EdgeIndex<Ix>,
-    dir: Direction,
-) -> EdgesWalkerMut<E, Ix>
-where
-    Ix: IndexType,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
 
 impl<E, Ix> EdgesWalkerMut<'_, E, Ix>
 where
@@ -1746,10 +1746,10 @@ where
 }
 }
 
-fn swap_pair<T>(mut x: [T; 2]) -> [T; 2] { unreachable!() 
 
 
-}
+
+
 
 impl<E, Ty, Ix> Clone for Edges<'_, E, Ty, Ix>
 where

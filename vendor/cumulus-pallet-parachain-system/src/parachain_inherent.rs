@@ -16,7 +16,7 @@
 
 //! Cumulus parachain inherent related structures.
 
-use alloc::{collections::btree_map::BTreeMap, vec, vec::Vec};
+use alloc::{collections::btree_map::BTreeMap, vec::Vec};
 use core::fmt::Debug;
 use cumulus_primitives_core::{
 	relay_chain::{

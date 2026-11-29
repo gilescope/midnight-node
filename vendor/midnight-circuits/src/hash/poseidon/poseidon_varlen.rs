@@ -20,12 +20,12 @@ use super::{
 };
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
-    hash::poseidon::{constants::WIDTH, PoseidonState},
-    instructions::{
-        ArithInstructions, AssignmentInstructions, BinaryInstructions, ControlFlowInstructions,
-        DivisionInstructions, EqualityInstructions, RangeCheckInstructions, SpongeCPU,
-        ZeroInstructions,
-    },
+    hash::poseidon::PoseidonState,
+    instructions::
+
+SpongeCPU
+
+,
     types::{AssignedBit, AssignedNative, AssignedVector},
 };
 
@@ -67,16 +67,7 @@ impl<F: PoseidonField> SpongeCPU<F, F> for VarLenPoseidonGadget<F> {
 
 // Implement auxiliary functions for variable length hashing.
 impl<F: PoseidonField> VarLenPoseidonGadget<F> {
-    /// Updates the internal state `register` with the `chunk` if `update` is
-    /// true. Otherwise, `register` is left unchanged.
-    /// `chunk` is expected to have length `RATE`.
-    fn cond_update(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        register: &AssignedRegister<F>,
-        chunk: &[AssignedNative<F>],
-        update: &AssignedBit<F>,
-    ) -> Result<AssignedRegister<F>, Error> { unreachable!() 
+    
 
 
 
@@ -92,18 +83,6 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 
 
 
-}
-
-    /// Format the last chunk of data so it is zeroed after the effective
-    /// payload. Given chunk = [x1, x2, ..., xn], with n = RATE, returns
-    /// [x1, ..., x_{offset}, 0, ..., 0]. If offset = 0, the chunk is
-    /// returned intact.
-    fn constrain_last_chunk(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        chunk: &[AssignedNative<F>],
-        offset: &AssignedNative<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
 
 
@@ -115,9 +94,30 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 
 
 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Hashes the variable-length vector inputs.
     ///

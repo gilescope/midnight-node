@@ -59,17 +59,17 @@ pub const MAX_MIXNODE_INDEX: RawMixnodeIndex = 0xfeff;
 pub const RAW_ACTION_SIZE: usize = RAW_MIXNODE_INDEX_SIZE; // A mixnode index means forward to that mixnode
 pub type RawAction = RawMixnodeIndex;
 pub const RAW_ACTION_FORWARD_TO_PEER_ID: RawAction = 0xff00;
-pub const RAW_ACTION_DELIVER_REQUEST: RawAction = 0xff01;
+
 pub const RAW_ACTION_DELIVER_REPLY: RawAction = 0xff02;
-pub const RAW_ACTION_DELIVER_COVER: RawAction = 0xff03;
+
 pub const RAW_ACTION_DELIVER_COVER_WITH_ID: RawAction = 0xff04;
 /// Size in bytes of a [`PeerId`].
 pub const PEER_ID_SIZE: usize = 32;
 /// Globally unique identifier for a network peer. This is treated as an opaque type.
 pub type PeerId = [u8; PEER_ID_SIZE];
-/// Maximum amount of padding that might need to be appended to the routing actions for length
-/// invariance at each hop.
-pub const MAX_ACTIONS_PAD_SIZE: usize = RAW_ACTION_SIZE + PEER_ID_SIZE + MAC_SIZE;
+
+
+
 pub const SURB_COVER_ID_SIZE: usize = 16;
 pub const SURB_ID_SIZE: usize = SURB_COVER_ID_SIZE;
 pub type SurbId = [u8; SURB_ID_SIZE];
@@ -85,7 +85,7 @@ pub const PAYLOAD_DATA_SIZE: usize = 2048;
 pub type PayloadData = [u8; PAYLOAD_DATA_SIZE];
 pub const PAYLOAD_TAG_SIZE: usize = 16;
 pub type PayloadTag = [u8; PAYLOAD_TAG_SIZE];
-pub const PAYLOAD_TAG: PayloadTag = [0; PAYLOAD_TAG_SIZE];
+
 
 pub const HEADER_SIZE: usize = KX_PUBLIC_SIZE + MAC_SIZE + ACTIONS_SIZE;
 pub type Header = [u8; HEADER_SIZE];

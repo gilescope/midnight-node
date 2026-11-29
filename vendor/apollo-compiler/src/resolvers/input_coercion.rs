@@ -68,12 +68,6 @@ pub(crate) fn coerce_variable_values(
 
 }
 
-fn coerce_variable_value(
-    schema: &Valid<Schema>,
-    description: &std::fmt::Arguments<'_>,
-    ty: &Type,
-    value: &JsonValue,
-) -> Result<JsonValue, InputCoercionError> { unreachable!() 
 
 
 
@@ -210,12 +204,7 @@ fn coerce_variable_value(
 
 
 
-}
 
-fn graphql_value_to_json(
-    description: &std::fmt::Arguments<'_>,
-    value: &Node<Value>,
-) -> Result<JsonValue, InputCoercionError> { unreachable!() 
 
 
 
@@ -252,7 +241,18 @@ fn graphql_value_to_json(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <https://spec.graphql.org/October2021/#sec-Coercing-Field-Arguments>
 pub(crate) fn coerce_argument_values(
@@ -323,13 +323,6 @@ pub(crate) fn coerce_argument_values(
 
 }
 
-fn coerce_argument_value(
-    ctx: &mut ExecutionContext<'_>,
-    path: LinkedPath<'_>,
-    description: &std::fmt::Arguments<'_>,
-    ty: &Type,
-    value: &Node<Value>,
-) -> Result<JsonValue, PropagateNull> { unreachable!() 
 
 
 
@@ -464,7 +457,14 @@ fn coerce_argument_value(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 impl From<SuspectedValidationBug> for InputCoercionError {
     fn from(value: SuspectedValidationBug) -> Self { unreachable!() 
@@ -473,18 +473,18 @@ impl From<SuspectedValidationBug> for InputCoercionError {
 }
 
 impl InputCoercionError {
-    pub(crate) fn into_field_error(
-        self,
-        path: LinkedPath<'_>,
-        sources: &SourceMap,
-    ) -> GraphQLError { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 #[cfg(test)]

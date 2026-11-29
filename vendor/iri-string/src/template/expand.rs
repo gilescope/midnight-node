@@ -1,6 +1,6 @@
 //! Expansion.
 
-use core::fmt::{self, Write as _};
+use core::fmt::{self};
 use core::marker::PhantomData;
 use core::mem;
 use core::ops::ControlFlow;
@@ -12,12 +12,12 @@ use crate::parser::str::{find_split, find_split_hole};
 use crate::parser::str::{process_percent_encoded_best_effort, PctEncodedFragments};
 use crate::percent_encode::PercentEncoded;
 use crate::spec::Spec;
-use crate::template::components::{ExprBody, Modifier, Operator, VarName, VarSpec};
+use crate::template::components::{ExprBody, Operator, VarName, VarSpec};
 use crate::template::context::{
     private::Sealed as VisitorSealed, AssocVisitor, Context, DynamicContext, ListVisitor,
     VisitPurpose, Visitor,
 };
-use crate::template::error::{Error, ErrorKind};
+use crate::template::error::Error;
 use crate::template::{UriTemplateStr, ValueType};
 #[cfg(feature = "alloc")]
 use crate::types;
@@ -95,8 +95,7 @@ impl<'a, S: Spec, C: Context> Expanded<'a, S, C> {
 
 }
 
-    /// Checks if the types of variables are allowed for the corresponding expressions in the template.
-    fn typecheck_context(template: &UriTemplateStr, context: &C) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -130,7 +129,8 @@ impl<'a, S: Spec, C: Context> Expanded<'a, S, C> {
 
 
 
-}
+
+
 }
 
 impl<S: Spec, C: Context> fmt::Display for Expanded<'_, S, C> {
@@ -182,51 +182,6 @@ impl_try_from_expanded!(RiReferenceString);
 impl_try_from_expanded!(RiRelativeString);
 impl_try_from_expanded!(RiString);
 
-/// Expands the whole template with the dynamic context.
-pub(super) fn expand_whole_dynamic<S: Spec, W: fmt::Write, C: DynamicContext>(
-    template: &UriTemplateStr,
-    writer: &mut W,
-    context: &mut C,
-) -> Result<(), Error> { unreachable!() 
-
-
-
-
-}
-
-/// Expands the whole template with the dynamic context.
-///
-/// Note that the caller is responsible to set up or finalize the `context`.
-fn expand_whole_dynamic_impl<S: Spec, W: fmt::Write, C: DynamicContext>(
-    template: &UriTemplateStr,
-    writer: &mut W,
-    context: &mut C,
-) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Expands the expression using the given operator and the dynamic context.
-fn expand_expr_mut<S: Spec, W: fmt::Write, C: DynamicContext>(
-    writer: &mut W,
-    pos: &mut usize,
-    expr: ExprBody<'_>,
-    context: &mut C,
-) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -267,7 +222,52 @@ fn expand_expr_mut<S: Spec, W: fmt::Write, C: DynamicContext>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Properties of an operator.
 ///
@@ -287,78 +287,7 @@ struct OpProps {
 }
 
 impl OpProps {
-    /// Properties for all known operators.
-    const PROPS: [Self; 8] = [
-        // String
-        Self {
-            first: "",
-            sep: ",",
-            named: false,
-            ifemp: "",
-            allow_reserved: false,
-        },
-        // Reserved
-        Self {
-            first: "",
-            sep: ",",
-            named: false,
-            ifemp: "",
-            allow_reserved: true,
-        },
-        // Fragment
-        Self {
-            first: "#",
-            sep: ",",
-            named: false,
-            ifemp: "",
-            allow_reserved: true,
-        },
-        // Label
-        Self {
-            first: ".",
-            sep: ".",
-            named: false,
-            ifemp: "",
-            allow_reserved: false,
-        },
-        // PathSegments
-        Self {
-            first: "/",
-            sep: "/",
-            named: false,
-            ifemp: "",
-            allow_reserved: false,
-        },
-        // PathParams
-        Self {
-            first: ";",
-            sep: ";",
-            named: true,
-            ifemp: "",
-            allow_reserved: false,
-        },
-        // FormQuery
-        Self {
-            first: "?",
-            sep: "&",
-            named: true,
-            ifemp: "=",
-            allow_reserved: false,
-        },
-        // FormQueryCont
-        Self {
-            first: "&",
-            sep: "&",
-            named: true,
-            ifemp: "=",
-            allow_reserved: false,
-        },
-    ];
-
-    /// Returns the properties for the operator.
-    #[must_use]
-    #[inline]
-    pub(super) fn from_op(op: Operator) -> &'static Self { unreachable!() 
+    
 
 
 
@@ -370,7 +299,78 @@ impl OpProps {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Expands the expression using the given operator.
@@ -396,13 +396,6 @@ fn expand<S: Spec, C: Context>(
 
 }
 
-/// Escapes the given value and writes it.
-#[inline]
-fn escape_write<S: Spec, T: fmt::Display, W: fmt::Write>(
-    f: &mut W,
-    v: T,
-    allow_reserved: bool,
-) -> fmt::Result { unreachable!() 
 
 
 
@@ -442,15 +435,7 @@ fn escape_write<S: Spec, T: fmt::Display, W: fmt::Write>(
 
 
 
-}
 
-/// Truncates the given value as a string, escapes the value, and writes it.
-fn escape_write_with_maxlen<S: Spec, T: fmt::Display, W: fmt::Write>(
-    writer: &mut PrefixOnceWriter<'_, W>,
-    v: T,
-    allow_reserved: bool,
-    max_len: Option<u16>,
-) -> fmt::Result { unreachable!() 
 
 
 
@@ -511,7 +496,22 @@ fn escape_write_with_maxlen<S: Spec, T: fmt::Display, W: fmt::Write>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A writer that truncates the input to the given length and writes to the backend.
 struct TruncatePercentEncodeWriter<'a, S, W> {
@@ -565,22 +565,22 @@ impl<'a, W: fmt::Write> PrefixOnceWriter<'a, W> {
 
 }
 
-    /// Creates a new writer with a prefix.
-    #[inline]
-    #[must_use]
-    fn with_prefix(inner: &'a mut W, prefix: &'a str) -> Self { unreachable!() 
+    
 
 
 
 
-}
 
-    /// Returns true if the writer have not yet written the prefix.
-    #[inline]
-    #[must_use]
-    fn has_unwritten_prefix(&self) -> bool { unreachable!() 
 
-}
+
+
+
+    
+
+
+
+
+
 }
 
 impl<W: fmt::Write> fmt::Write for PrefixOnceWriter<'_, W> {
@@ -606,12 +606,12 @@ impl<'a, S: Spec, W: fmt::Write> VisitDoneToken<'a, S, W> {
 
 }
 
-    /// Returns the raw pointer to the backend formatter.
-    #[inline]
-    #[must_use]
-    fn writer_ptr(&self) -> *const W { unreachable!() 
+    
 
-}
+
+
+
+
 }
 
 impl<S: Spec, W: fmt::Write> fmt::Debug for VisitDoneToken<'_, S, W> {
@@ -656,12 +656,12 @@ impl<'a, S: Spec, W: fmt::Write> ValueVisitor<'a, S, W> {
 
 }
 
-    /// Returns the raw pointer to the backend formatter.
-    #[inline]
-    #[must_use]
-    fn writer_ptr(&self) -> *const W { unreachable!() 
+    
 
-}
+
+
+
+
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for ValueVisitor<'_, S, W> {}
@@ -760,8 +760,7 @@ struct ListValueVisitor<'a, S, W> {
 }
 
 impl<S: Spec, W: fmt::Write> ListValueVisitor<'_, S, W> {
-    /// Visits an item.
-    fn visit_item_impl<T: fmt::Display>(&mut self, item: T) -> fmt::Result { unreachable!() 
+    
 
 
 
@@ -806,7 +805,8 @@ impl<S: Spec, W: fmt::Write> ListValueVisitor<'_, S, W> {
 
 
 
-}
+
+
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for ListValueVisitor<'_, S, W> {}
@@ -851,12 +851,7 @@ struct AssocValueVisitor<'a, S, W> {
 }
 
 impl<S: Spec, W: fmt::Write> AssocValueVisitor<'_, S, W> {
-    /// Visits an entry.
-    fn visit_entry_impl<K: fmt::Display, V: fmt::Display>(
-        &mut self,
-        key: K,
-        value: V,
-    ) -> fmt::Result { unreachable!() 
+    
 
 
 
@@ -914,7 +909,12 @@ impl<S: Spec, W: fmt::Write> AssocValueVisitor<'_, S, W> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for AssocValueVisitor<'_, S, W> {}

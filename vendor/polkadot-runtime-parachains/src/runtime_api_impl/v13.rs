@@ -22,22 +22,22 @@ use crate::{
 	session_info, shared,
 };
 use alloc::{
-	collections::{btree_map::BTreeMap, vec_deque::VecDeque},
-	vec,
+	collections::{btree_map::BTreeMap, vec_deque::VecDeque}
+,
 	vec::Vec,
 };
 use frame_support::{pallet_prelude::StorageVersion, traits::GetStorageVersion};
 use frame_system::pallet_prelude::*;
 use polkadot_primitives::{
 	async_backing::{
-		AsyncBackingParams, BackingState, CandidatePendingAvailability, Constraints,
-		InboundHrmpLimitations, OutboundHrmpChannelLimitations,
+		AsyncBackingParams, BackingState, Constraints
+,
 	},
-	slashing, ApprovalVotingParams, AuthorityDiscoveryId, CandidateDescriptorVersion,
+	slashing, ApprovalVotingParams, AuthorityDiscoveryId,
 	CandidateEvent, CandidateHash, CommittedCandidateReceiptV2 as CommittedCandidateReceipt,
-	CoreIndex, CoreState, DisputeState, ExecutorParams, GroupIndex, GroupRotationInfo, Hash,
-	Id as ParaId, InboundDownwardMessage, InboundHrmpMessage, NodeFeatures, OccupiedCore,
-	OccupiedCoreAssumption, PersistedValidationData, PvfCheckStatement, ScheduledCore,
+	CoreIndex, CoreState, DisputeState, ExecutorParams, GroupRotationInfo, Hash,
+	Id as ParaId, InboundDownwardMessage, InboundHrmpMessage, NodeFeatures,
+	OccupiedCoreAssumption, PersistedValidationData, PvfCheckStatement,
 	ScrapedOnChainVotes, SessionIndex, SessionInfo, ValidationCode, ValidationCodeHash,
 	ValidatorId, ValidatorIndex, ValidatorSignature,
 };
@@ -160,26 +160,6 @@ pub fn availability_cores<T: initializer::Config>() -> Vec<CoreState<T::Hash, Bl
 
 }
 
-/// Returns current block number being processed and the corresponding root hash.
-fn current_relay_parent<T: frame_system::Config>(
-) -> (BlockNumberFor<T>, <T as frame_system::Config>::Hash) { unreachable!() 
-
-
-
-
-
-
-}
-
-fn with_assumption<Config, T, F>(
-	para_id: ParaId,
-	assumption: OccupiedCoreAssumption,
-	build: F,
-) -> Option<T>
-where
-	Config: inclusion::Config,
-	F: FnOnce() -> Option<T>,
-{ unreachable!() 
 
 
 
@@ -194,7 +174,27 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Implementation for the `persisted_validation_data` function of the runtime API.
 pub fn persisted_validation_data<T: initializer::Config>(

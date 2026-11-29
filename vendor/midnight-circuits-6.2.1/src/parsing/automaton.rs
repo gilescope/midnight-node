@@ -32,9 +32,9 @@
 // The module also implements a couple of tests with a minimal alphabet (only
 // bytes 0,1,2 are allowed) to check the validity of the constructions.
 
-use std::{collections::hash_map::Entry, fmt::Debug, hash::Hash, iter::once};
+use std::{fmt::Debug, hash::Hash};
 
-use rustc_hash::{FxBuildHasher, FxHashMap, FxHashSet};
+use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Maximal size of the alphabet of an automaton/regex, since input characters
 /// are represented by `AssignedByte`. The parser (`automaton_chip::parse`) is
@@ -85,10 +85,10 @@ impl Letter {
 
 }
 
-    /// Maximal output of the function `Letter::encode`.
-    pub fn encoding_bound(alphabet_size: usize, markers: &[usize]) -> usize { unreachable!() 
+    
 
-}
+
+
 }
 
 /// A type for non-deterministic finite automata with a parametric type to
@@ -118,9 +118,9 @@ pub(super) struct RawAutomaton {
     markers: FxHashSet<usize>,
 }
 
-/// Type for representing reachability graphs for automata, that is, its set of
-/// transitions without letters.
-type ReachGraph = Vec<FxHashSet<usize>>;
+
+
+
 
 /// A normalised model of a deterministic (but not necessarily complete) finite
 /// automaton operating on bytes. The set of states is implicitly represented by
@@ -175,10 +175,7 @@ impl RawAutomaton {
 
 }
 
-    /// An automaton that accepts a finite concatenation of disjunctions of
-    /// bytes. The alphabet size can be specified, which effectively filters
-    /// out any transition involving a byte outside of the alphabet.
-    pub(super) fn byte_concat(word: &[Vec<Letter>], alphabet_size: usize) -> Self { unreachable!() 
+    
 
 
 
@@ -202,7 +199,10 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
 
     /// Creates an automaton accepting any unmarked word.
     pub(super) fn universal(alphabet_size: usize) -> Self { unreachable!() 
@@ -222,14 +222,7 @@ impl RawAutomaton {
 
 }
 
-    /// Creates an automaton recognising the same language as `self` + the empty
-    /// word epsilon. As this operation is quite common, saving even one state
-    /// in this construction can have an observable effect on the load of the
-    /// final minimisation of a big regex.
-    ///
-    /// Since the modification to the automaton are often small, this function
-    /// operates by mutating the argument to avoid cloning the entire structure.
-    pub(super) fn make_optional(self) -> Self { unreachable!() 
+    
 
 
 
@@ -262,13 +255,18 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 // Functions for graph analysis in automata.
 
-/// Computes the reverse graph of a simplified automaton graph.
-fn reverse_graph(graph: &ReachGraph) -> ReachGraph { unreachable!() 
 
 
 
@@ -276,15 +274,12 @@ fn reverse_graph(graph: &ReachGraph) -> ReachGraph { unreachable!()
 
 
 
-}
+
+
+
 
 impl RawAutomaton {
-    /// Computes the simplified reachability graph of an automaton, i.e., the
-    /// transitions without letters. Computing once and for all a simplified
-    /// graph tends to make the code more efficient when the transition table
-    /// has to be traversed many times, since there are often 10~100 transitions
-    /// between the same two states.
-    fn simplified_graph(&self) -> ReachGraph { unreachable!() 
+    
 
 
 
@@ -292,17 +287,14 @@ impl RawAutomaton {
 
 
 
-}
-
-    /// Computes the set of states of an automaton that are both reachable from
-    /// the initial state, and can reach a final state.
-    fn live_states(&self) -> FxHashSet<usize> { unreachable!() 
 
 
 
 
 
 
+
+    
 
 
 
@@ -323,39 +315,35 @@ impl RawAutomaton {
 
 
 
-}
-
-    /// Checks if the graph contains a self loop on `self.initial_state`. Under
-    /// the assumption that all states of the automaton are reachable (invariant
-    /// of `Regex::to_automaton_serialized`), it suffices to check whether there
-    /// exists a transition pointing to the initial state.
-    fn loop_on_initial(&self) -> bool { unreachable!() 
 
 
 
-}
 
-    /// Checks whether final states have no successors.
-    fn nothing_after_final(&self) -> bool { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
 }
 
 // Post processing of automata handling the aftermath of a suboptimal operation.
 impl RawAutomaton {
-    /// Updates the set of transitions of an automaton accordingly to an update
-    /// function. If the update function returns `None` on a given state, all
-    /// transitions involving it are removed. The set of markers is then
-    /// recomputed to reflect any removals.
-    ///
-    /// The function additionally takes the minimal value of the updated
-    /// states (`offset`) to simplify construction of the transition table.
-    fn filter_map_transitions(
-        transitions: &[Vec<(Letter, usize)>],
-        f: impl Fn(usize) -> Option<usize>,
-        new_nb_states: usize,
-        offset: usize,
-    ) -> (Vec<Vec<(Letter, usize)>>, FxHashSet<usize>) { unreachable!() 
+    
 
 
 
@@ -369,7 +357,19 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Removes non reachable states, or states that are not backward-reachable
     /// from the final states. Preserves determinism but *not* completeness,
@@ -420,13 +420,7 @@ impl RawAutomaton {
 
 }
 
-    /// Checks if an automaton is deterministic. If the field `deterministic` is
-    /// set to true, nothing is done; otherwise, this function scans the
-    /// transition table to rule out a potential false negative.
-    ///
-    /// If a successful check is performed, the `determinisitc` field is
-    /// updated.
-    pub(super) fn check_determinism(self) -> Self { unreachable!() 
+    
 
 
 
@@ -435,23 +429,18 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 // Implementation of determinisation.
 impl RawAutomaton {
-    /// Performs the powerset construction for `self`, assuming
-    /// `self.transition` as a transition table, and all states of `initials` as
-    /// initial state. Then assigns the final result to `self`.
-    ///
-    /// Note: if `completion` is set to false, the automaton is guaranteed not
-    /// to have dead states if `self` did not have any either.
-    fn powerset_construction(
-        self,
-        initials: &[usize],
-        completion: bool,
-        alphabet_size: usize,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -535,18 +524,29 @@ impl RawAutomaton {
 
 
 
-}
 
-    /// Computes a deterministic version of an automaton, using the powerset
-    /// construction.
-    pub(super) fn determinise(self, completion: bool, alphabet_size: usize) -> Self { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 }
 
 // Implementation of automaton combination operations.
@@ -821,33 +821,7 @@ impl RawAutomaton {
 
 }
 
-    /// Computes an automaton for the iteration (Kleene star) of a language.
-    /// Only considers a non-null number of iterations. Mutates the
-    /// argument, by copying all outgoing transitions from the initial
-    /// state, to each of the final states.
-    pub(super) fn strict_repeat(self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Removes final states and redirects any transition pointing to them to
-    /// the a given state of `self` instead. Assumes there are no outgoing
-    /// transitions from final states. Also makes the initial state final.
-    fn redirect_final_to_initial(self) -> Self { unreachable!() 
+    
 
 
 
@@ -870,25 +844,7 @@ impl RawAutomaton {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Computes an automaton for the iteration (Kleene star) of a language,
-    /// including 0 iterations. Mutates the argument. A smaller automaton can be
-    /// computed using `self.redirect_final_to_initial()` when there are no
-    /// loops on the initial state nor outgoing transitions from the final
-    /// states.
-    pub(super) fn weak_repeat(self) -> Self { unreachable!() 
+    
 
 
 
@@ -901,17 +857,56 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Implementation of automaton minimisation.
 impl RawAutomaton {
-    /// Computes the Nerode equivalence classes for the set of states of an
-    /// automaton, i.e., two states are equivalent if they accept exactly the
-    /// same inputs. The implementation represents sets of states by boolean
-    /// vectors. The function also returns the size of the effective
-    /// alphabet.
-    fn nerode_congruence(&self, alphabet_size: usize, markers: &[usize]) -> Vec<Vec<bool>> { unreachable!() 
+    
 
 
 
@@ -994,7 +989,12 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
 
     /// Implementation of minimisation using the Nerode's congruence. It simply
     /// numbers each equivalence class, and generates the transitions between
@@ -1043,10 +1043,7 @@ impl RawAutomaton {
 }
 
 impl RawAutomaton {
-    /// Exhibits a path from the initial state to a given state in the
-    /// automaton. Panics if such a path does not exist, or if the automaton
-    /// is not deterministic (ignoring output-determinism).
-    fn witness_reachability(&self, state: usize) -> Vec<u8> { unreachable!() 
+    
 
 
 
@@ -1074,15 +1071,12 @@ impl RawAutomaton {
 
 
 
-}
 
-    /// Conversion into a minimal deterministic automaton. Mutates the argument
-    /// to determinise it.
-    pub(super) fn normalise(self) -> Automaton { unreachable!() 
 
 
 
 
+    
 
 
 
@@ -1120,7 +1114,13 @@ impl RawAutomaton {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl Automaton {

@@ -1,8 +1,8 @@
 use crate::parser::errors::JsonPathParserError::ParserError;
-use crate::parser::errors::{parser_err, JsonPathParserError};
+use crate::parser::errors::JsonPathParserError;
 use crate::parser::model::FilterExpression::{And, Not, Or};
 use crate::parser::model::{
-    FilterExpression, FilterSign, Function, JsonPath, JsonPathIndex, Operand,
+    FilterExpression, JsonPath, JsonPathIndex, Operand,
 };
 use pest::iterators::{Pair, Pairs};
 use pest::Parser;
@@ -24,12 +24,6 @@ pub fn parse_json_path(jp_str: &str) -> Result<JsonPath, JsonPathParserError> { 
 
 }
 
-/// Internal function takes care of the logic by parsing the operators and unrolling the string into the final result.
-///
-/// # Errors
-///
-/// Returns a variant of [JsonPathParserError] if the parsing operation failed
-fn parse_internal(rule: Pair<Rule>) -> Result<JsonPath, JsonPathParserError> { unreachable!() 
 
 
 
@@ -60,19 +54,14 @@ fn parse_internal(rule: Pair<Rule>) -> Result<JsonPath, JsonPathParserError> { u
 
 
 
-}
 
-/// parsing the rule 'key' with the structures either .key or .\['key'\]
-fn parse_key(rule: Pair<Rule>) -> Result<Option<String>, JsonPathParserError> { unreachable!() 
 
 
 
 
 
 
-}
 
-fn parse_slice(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
 
 
@@ -85,18 +74,14 @@ fn parse_slice(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError>
 
 
 
-}
 
-fn parse_unit_keys(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
 
 
 
 
 
-}
 
-fn number_to_value(number: &str) -> Result<Value, JsonPathParserError> { unreachable!() 
 
 
 
@@ -108,18 +93,14 @@ fn number_to_value(number: &str) -> Result<Value, JsonPathParserError> { unreach
 
 
 
-}
 
-fn parse_unit_indexes(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
 
 
 
 
 
-}
 
-fn parse_chain_in_operand(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> { unreachable!() 
 
 
 
@@ -142,13 +123,9 @@ fn parse_chain_in_operand(rule: Pair<Rule>) -> Result<Operand, JsonPathParserErr
 
 
 
-}
 
-fn parse_filter_index(pair: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
-}
 
-fn parse_logic_or(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
 
 
 
@@ -162,9 +139,7 @@ fn parse_logic_or(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParser
 
 
 
-}
 
-fn parse_logic_and(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
 
 
 
@@ -178,9 +153,7 @@ fn parse_logic_and(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParse
 
 
 
-}
 
-fn parse_logic_not(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
 
 
 
@@ -194,9 +167,7 @@ fn parse_logic_not(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathP
 
 
 
-}
 
-fn parse_logic_atom(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
 
 
 
@@ -216,9 +187,7 @@ fn parse_logic_atom(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPath
 
 
 
-}
 
-fn parse_atom(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> { unreachable!() 
 
 
 
@@ -228,9 +197,7 @@ fn parse_atom(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> { unreac
 
 
 
-}
 
-fn parse_index(rule: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
 
 
@@ -241,15 +208,48 @@ fn parse_index(rule: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
 
 
 
-}
 
-fn down(rule: Pair<Rule>) -> Result<Pair<Rule>, JsonPathParserError> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

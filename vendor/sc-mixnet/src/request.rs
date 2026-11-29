@@ -24,22 +24,13 @@ use blake2::{
 	digest::{consts::U16, Mac},
 	Blake2bMac,
 };
-use codec::{Decode, DecodeAll};
+use codec::Decode;
 use futures::channel::oneshot;
 use log::debug;
-use mixnet::core::{Delay, MessageId, PostErr, Scattered};
+use mixnet::core::{MessageId, PostErr, Scattered};
 use sp_core::Bytes;
 use std::time::Duration;
 
-const LOG_TARGET: &str = "mixnet";
-
-fn send_err<T>(reply_sender: oneshot::Sender<Result<T, Error>>, err: Error) { unreachable!() 
-
-
-
-}
-
-fn send_reply<T: Decode>(reply_sender: oneshot::Sender<Result<T, Error>>, mut data: &[u8]) { unreachable!() 
 
 
 
@@ -49,12 +40,21 @@ fn send_reply<T: Decode>(reply_sender: oneshot::Sender<Result<T, Error>>, mut da
 
 
 
-}
 
-/// First byte of a submit extrinsic request, identifying it as such.
-pub const SUBMIT_EXTRINSIC: u8 = 1;
 
-const EXTRINSIC_DELAY_PERSONA: &[u8; 16] = b"submit-extrn-dly";
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Returns the artificial delay that should be inserted between receipt of a submit extrinsic
 /// request with the given message ID and import of the extrinsic into the local transaction pool.
@@ -72,19 +72,19 @@ pub enum Request {
 }
 
 impl Request {
-	/// Forward an error to the user of the mixnet service.
-	fn send_err(self, err: Error) { unreachable!() 
+	
 
 
 
-}
-
-	/// Forward a reply to the user of the mixnet service.
-	pub fn send_reply(self, data: &[u8]) { unreachable!() 
 
 
 
-}
+	
+
+
+
+
+
 }
 
 impl mixnet::request_manager::Request for Request {

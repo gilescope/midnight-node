@@ -21,8 +21,8 @@
 use std::sync::Arc;
 
 use prometheus_endpoint::{
-	prometheus::HistogramTimer, register, Counter, CounterVec, Gauge, Histogram, HistogramOpts,
-	Opts, PrometheusError, Registry, U64,
+	prometheus::HistogramTimer, Counter, CounterVec, Gauge, Histogram
+, PrometheusError, Registry, U64,
 };
 
 #[derive(Clone, Default)]
@@ -39,22 +39,22 @@ impl MetricsLink {
 
 }
 
-	pub fn report(&self, do_this: impl FnOnce(&Metrics)) { unreachable!() 
-
-
-
-}
-
-	pub fn start_submit_timer(&self) -> Option<HistogramTimer> { unreachable!() 
-
-}
-
-	pub fn start_check_expiration_timer(&self) -> Option<HistogramTimer> { unreachable!() 
+	
 
 
 
 
-}
+
+	
+
+
+
+	
+
+
+
+
+
 }
 
 /// Statement store Prometheus metrics.
@@ -77,7 +77,7 @@ pub struct Metrics {
 }
 
 impl Metrics {
-	pub fn register(registry: &Registry) -> Result<Self, PrometheusError> { unreachable!() 
+	
 
 
 
@@ -204,5 +204,5 @@ impl Metrics {
 
 
 
-}
+
 }

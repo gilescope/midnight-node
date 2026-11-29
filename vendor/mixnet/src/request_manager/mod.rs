@@ -29,12 +29,12 @@ pub use self::config::Config;
 use self::post_queues::PostQueues;
 use super::core::{
 	MessageId, Mixnet, MixnodeIndex, NetworkStatus, PostErr, RelSessionIndex, Scattered,
-	SessionIndex, SessionPhase, SessionStatus,
+	SessionIndex, SessionStatus,
 };
 use rand::RngCore;
 use std::{
-	cmp::max,
-	collections::VecDeque,
+	
+collections::VecDeque,
 	time::{Duration, Instant},
 };
 

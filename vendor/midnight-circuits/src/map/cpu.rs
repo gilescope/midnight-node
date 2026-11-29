@@ -19,8 +19,8 @@ use std::{collections::HashMap, fmt::Debug, marker::PhantomData};
 use num_bigint::BigUint;
 
 use crate::{
-    instructions::{hash::HashCPU, map::MapCPU},
-    utils::util::big_to_fe,
+    instructions::{hash::HashCPU, map::MapCPU}
+,
     CircuitField,
 };
 
@@ -163,8 +163,7 @@ where
         *root == child
     }
 
-    /// Get the sibling of an indexed node at a given height
-    fn get_sibling(&self, node_index: u128, height: u8) -> F { unreachable!() 
+    
 
 
 
@@ -176,7 +175,8 @@ where
 
 
 
-}
+
+
 
     /// Get the node index at the leaf level for a given element, represented by
     /// the first 128 bits of the hash output.

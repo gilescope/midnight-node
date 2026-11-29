@@ -16,7 +16,7 @@
 //!
 //! The "expressions" part is dealt with in our `expressions/` directory.
 
-use midnight_proofs::{circuit::Layouter, plonk::Error, poly::CommitmentLabel};
+use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 use crate::{
     field::AssignedNative,
@@ -53,10 +53,6 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) evaluated: LookupEvaluated<S>,
 }
 
-pub(crate) fn read_permuted_commitments<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<PermutationCommitments<S>, Error> { unreachable!() 
 
 
 
@@ -64,21 +60,25 @@ pub(crate) fn read_permuted_commitments<S: SelfEmulation>(
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> PermutationCommitments<S> {
-    pub(crate) fn read_product_commitment(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Committed<S>, Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> Committed<S> {

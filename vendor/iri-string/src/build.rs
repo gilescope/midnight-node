@@ -13,7 +13,7 @@ use alloc::string::ToString;
 use crate::format::Censored;
 #[cfg(feature = "alloc")]
 use crate::format::{ToDedicatedString, ToStringFallible};
-use crate::normalize::{self, NormalizationMode, PathCharacteristic, PctCaseNormalized};
+use crate::normalize::{self};
 use crate::parser::str::{find_split, prior_byte2};
 use crate::parser::trusted as trusted_parser;
 use crate::parser::validate as parser;
@@ -21,7 +21,7 @@ use crate::spec::Spec;
 use crate::types::{RiAbsoluteStr, RiReferenceStr, RiRelativeStr, RiStr};
 #[cfg(feature = "alloc")]
 use crate::types::{RiAbsoluteString, RiReferenceString, RiRelativeString, RiString};
-use crate::validate::{Error, ErrorKind};
+use crate::validate::Error;
 
 /// Port builder.
 ///
@@ -115,9 +115,7 @@ impl fmt::Debug for UserinfoBuilder<'_> {
 }
 
 impl<'a> UserinfoBuilder<'a> {
-    /// Decomposes the userinfo into `user` and `password`.
-    #[must_use]
-    fn to_user_password(&self) -> Option<(&'a str, Option<&'a str>)> { unreachable!() 
+    
 
 
 
@@ -126,7 +124,9 @@ impl<'a> UserinfoBuilder<'a> {
 
 
 
-}
+
+
+
 }
 
 impl<'a> From<&'a str> for UserinfoBuilder<'a> {
@@ -538,11 +538,11 @@ impl<'a> Builder<'a> {
 
 }
 
-    /// Initializes the authority builder.
-    #[inline]
-    fn authority_builder(&mut self) -> &mut AuthorityBuilder<'a> { unreachable!() 
+    
 
-}
+
+
+
 
     /// Unsets the authority.
     ///
@@ -1236,10 +1236,6 @@ impl<'a, S: Spec> private::Sealed<'a> for RiRelativeStr<S> {
 }
 impl<S: Spec> Buildable<'_> for RiRelativeStr<S> {}
 
-/// Checks whether the builder output is valid IRI reference.
-///
-/// Returns whether the path is absolute.
-fn validate_builder_for_iri_reference<S: Spec>(builder: &Builder<'_>) -> Result<bool, Error> { unreachable!() 
 
 
 
@@ -1340,7 +1336,11 @@ fn validate_builder_for_iri_reference<S: Spec>(builder: &Builder<'_>) -> Result<
 
 
 
-}
+
+
+
+
+
 
 /// Private module to put the trait to seal.
 mod private {

@@ -2,10 +2,10 @@ use ff::PrimeField;
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 use crate::{
-    field::AssignedNative,
-    hash::sha512::utils::{spread, u64_in_be_limbs},
-    instructions::FieldInstructions,
-    utils::util::u128_to_fe,
+    field::AssignedNative
+,
+    instructions::FieldInstructions
+,
 };
 
 /// An assigned value in plain (non-spreaded) form, guaranteed to be in the

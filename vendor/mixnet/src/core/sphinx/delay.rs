@@ -22,7 +22,7 @@
 
 use arrayref::array_mut_ref;
 use rand::Rng;
-use rand_chacha::{rand_core::SeedableRng, ChaChaRng};
+use rand_chacha::rand_core::SeedableRng;
 use std::{
 	cmp::Ordering,
 	ops::{Add, AddAssign},

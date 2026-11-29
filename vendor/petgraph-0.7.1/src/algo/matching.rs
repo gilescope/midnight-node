@@ -2,8 +2,8 @@ use std::collections::VecDeque;
 use std::hash::Hash;
 
 use crate::visit::{
-    EdgeRef, GraphBase, IntoEdges, IntoNeighbors, IntoNodeIdentifiers, NodeCount, NodeIndexable,
-    VisitMap, Visitable,
+    GraphBase, IntoEdges, IntoNeighbors, IntoNodeIdentifiers, NodeCount, NodeIndexable
+, Visitable,
 };
 
 /// Computed
@@ -207,11 +207,6 @@ where
 
 }
 
-#[inline]
-fn greedy_matching_inner<G>(graph: &G) -> (Vec<Option<G::NodeId>>, usize)
-where
-    G: Visitable + IntoNodeIdentifiers + NodeIndexable + IntoNeighbors,
-{ unreachable!() 
 
 
 
@@ -234,13 +229,6 @@ where
 
 
 
-}
-
-fn non_backtracking_dfs<G, F>(graph: &G, source: G::NodeId, visited: &mut G::Map, mut visitor: F)
-where
-    G: Visitable + IntoNeighbors,
-    F: FnMut(G::NodeId),
-{ unreachable!() 
 
 
 
@@ -253,7 +241,19 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[derive(Clone, Copy)]
 enum Label<G: GraphBase> {
@@ -271,31 +271,31 @@ enum Label<G: GraphBase> {
 }
 
 impl<G: GraphBase> Label<G> {
-    fn is_outer(&self) -> bool { unreachable!() 
+    
 
 
 
 
 
-}
 
-    fn is_inner(&self) -> bool { unreachable!() 
 
-}
-
-    fn to_vertex(&self) -> Option<G::NodeId> { unreachable!() 
+    
 
 
 
-
-}
-
-    fn is_flagged(&self, edge: G::EdgeId) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
+
+    
+
+
+
+
+
 }
 
 impl<G: GraphBase> Default for Label<G> {
@@ -485,17 +485,6 @@ where
 
 }
 
-fn find_join<G, F>(
-    graph: &G,
-    edge: G::EdgeRef,
-    mate: &[Option<G::NodeId>],
-    label: &mut [Label<G>],
-    first_inner: &mut [usize],
-    mut visitor: F,
-) where
-    G: IntoEdges + NodeIndexable + Visitable,
-    F: FnMut(G::NodeId),
-{ unreachable!() 
 
 
 
@@ -567,17 +556,7 @@ fn find_join<G, F>(
 
 
 
-}
 
-fn augment_path<G>(
-    graph: &G,
-    outer: G::NodeId,
-    other: G::NodeId,
-    mate: &mut [Option<G::NodeId>],
-    label: &[Label<G>],
-) where
-    G: NodeIndexable,
-{ unreachable!() 
 
 
 
@@ -603,4 +582,25 @@ fn augment_path<G>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

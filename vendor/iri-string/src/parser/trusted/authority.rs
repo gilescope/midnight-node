@@ -3,16 +3,6 @@
 use crate::components::AuthorityComponents;
 use crate::parser::str::{find_split_hole, rfind_split2};
 
-/// Decomposes the authority into `(userinfo, host, port)`.
-///
-/// The leading `:` is truncated.
-///
-/// # Precondition
-///
-/// The given string must be a valid IRI reference.
-#[inline]
-#[must_use]
-pub(crate) fn decompose_authority(authority: &str) -> AuthorityComponents<'_> { unreachable!() 
 
 
 
@@ -29,7 +19,17 @@ pub(crate) fn decompose_authority(authority: &str) -> AuthorityComponents<'_> { 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /// Returns `true` if the given valid host matches [`reg-name`] (or [`ireg-name`]) production rule.
 ///
@@ -82,18 +82,18 @@ pub(crate) fn is_host_reg_name(host: &str) -> bool { unreachable!()
 
 }
 
-/// Returns `true` if the given decimal string is inside `0..=255`.
-#[must_use]
-const fn is_decimal_repr_of_octet(digits: &[u8]) -> bool {
-    matches!(
-        digits,
-        [b'0'..=b'9']
-            | [b'1'..=b'9', b'0'..=b'9']
-            | [b'1', b'0'..=b'9', b'0'..=b'9']
-            | [b'2', b'0'..=b'4', b'0'..=b'9']
-            | [b'2', b'5', b'0'..=b'5']
-    )
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

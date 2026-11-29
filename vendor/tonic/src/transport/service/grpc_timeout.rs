@@ -1,5 +1,5 @@
 use crate::{metadata::GRPC_TIMEOUT_HEADER, TimeoutExpired};
-use http::{HeaderMap, HeaderValue, Request};
+use http::Request;
 use pin_project::pin_project;
 use std::{
     future::Future,

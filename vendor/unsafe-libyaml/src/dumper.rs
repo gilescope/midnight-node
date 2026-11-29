@@ -2,15 +2,15 @@ use crate::api::{yaml_free, yaml_malloc};
 use crate::externs::{memset, strcmp};
 use crate::fmt::WriteToPtr;
 use crate::ops::ForceMul as _;
-use crate::success::{Success, FAIL, OK};
+use crate::success::Success;
 use crate::yaml::{
-    yaml_anchors_t, yaml_char_t, yaml_document_t, yaml_emitter_t, yaml_event_t, yaml_mark_t,
-    yaml_node_item_t, yaml_node_pair_t, yaml_node_t, YAML_ALIAS_EVENT, YAML_ANY_ENCODING,
-    YAML_DOCUMENT_END_EVENT, YAML_DOCUMENT_START_EVENT, YAML_MAPPING_END_EVENT, YAML_MAPPING_NODE,
-    YAML_MAPPING_START_EVENT, YAML_SCALAR_EVENT, YAML_SCALAR_NODE, YAML_SEQUENCE_END_EVENT,
-    YAML_SEQUENCE_NODE, YAML_SEQUENCE_START_EVENT, YAML_STREAM_END_EVENT, YAML_STREAM_START_EVENT,
+    yaml_char_t, yaml_document_t, yaml_emitter_t
+, yaml_node_t
+
+
+,
 };
-use crate::{libc, yaml_document_delete, yaml_emitter_emit, PointerExt};
+use crate::libc;
 use core::mem::{size_of, MaybeUninit};
 use core::ptr::{self, addr_of_mut};
 
@@ -166,7 +166,6 @@ pub unsafe fn yaml_emitter_dump(
 
 }
 
-unsafe fn yaml_emitter_delete_document_and_anchors(emitter: *mut yaml_emitter_t) { unreachable!() 
 
 
 
@@ -206,17 +205,13 @@ unsafe fn yaml_emitter_delete_document_and_anchors(emitter: *mut yaml_emitter_t)
 
 
 
-}
 
-unsafe fn yaml_emitter_anchor_node_sub(emitter: *mut yaml_emitter_t, index: libc::c_int) { unreachable!() 
 
 
 
 
 
-}
 
-unsafe fn yaml_emitter_anchor_node(emitter: *mut yaml_emitter_t, index: libc::c_int) { unreachable!() 
 
 
 
@@ -251,18 +246,11 @@ unsafe fn yaml_emitter_anchor_node(emitter: *mut yaml_emitter_t, index: libc::c_
 
 
 
-}
 
-unsafe fn yaml_emitter_generate_anchor(
-    _emitter: *mut yaml_emitter_t,
-    anchor_id: libc::c_int,
-) -> *mut yaml_char_t { unreachable!() 
 
 
 
-}
 
-unsafe fn yaml_emitter_dump_node(emitter: *mut yaml_emitter_t, index: libc::c_int) -> Success { unreachable!() 
 
 
 
@@ -283,12 +271,7 @@ unsafe fn yaml_emitter_dump_node(emitter: *mut yaml_emitter_t, index: libc::c_in
 
 
 
-}
 
-unsafe fn yaml_emitter_dump_alias(
-    emitter: *mut yaml_emitter_t,
-    anchor: *mut yaml_char_t,
-) -> Success { unreachable!() 
 
 
 
@@ -306,13 +289,7 @@ unsafe fn yaml_emitter_dump_alias(
 
 
 
-}
 
-unsafe fn yaml_emitter_dump_scalar(
-    emitter: *mut yaml_emitter_t,
-    node: *mut yaml_node_t,
-    anchor: *mut yaml_char_t,
-) -> Success { unreachable!() 
 
 
 
@@ -344,13 +321,7 @@ unsafe fn yaml_emitter_dump_scalar(
 
 
 
-}
 
-unsafe fn yaml_emitter_dump_sequence(
-    emitter: *mut yaml_emitter_t,
-    node: *mut yaml_node_t,
-    anchor: *mut yaml_char_t,
-) -> Success { unreachable!() 
 
 
 
@@ -394,13 +365,7 @@ unsafe fn yaml_emitter_dump_sequence(
 
 
 
-}
 
-unsafe fn yaml_emitter_dump_mapping(
-    emitter: *mut yaml_emitter_t,
-    node: *mut yaml_node_t,
-    anchor: *mut yaml_char_t,
-) -> Success { unreachable!() 
 
 
 
@@ -447,4 +412,39 @@ unsafe fn yaml_emitter_dump_mapping(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

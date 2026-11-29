@@ -271,10 +271,6 @@ impl DirectiveDefinition {
 }
 }
 
-fn serialize_arguments_definition(
-    state: &mut State,
-    arguments: &[Node<InputValueDefinition>],
-) -> fmt::Result { unreachable!() 
 
 
 
@@ -291,7 +287,11 @@ fn serialize_arguments_definition(
 
 
 
-}
+
+
+
+
+
 
 impl SchemaDefinition {
     fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
@@ -340,13 +340,6 @@ impl ObjectTypeDefinition {
 }
 }
 
-fn serialize_object_type_like(
-    state: &mut State,
-    name: &str,
-    implements_interfaces: &[Name],
-    directives: &DirectiveList,
-    fields: &[Node<FieldDefinition>],
-) -> Result<(), fmt::Error> { unreachable!() 
 
 
 
@@ -363,7 +356,14 @@ fn serialize_object_type_like(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 impl InterfaceTypeDefinition {
     fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
@@ -394,12 +394,6 @@ impl UnionTypeDefinition {
 }
 }
 
-fn serialize_union(
-    state: &mut State,
-    name: &str,
-    directives: &DirectiveList,
-    members: &[Name],
-) -> fmt::Result { unreachable!() 
 
 
 
@@ -411,7 +405,13 @@ fn serialize_union(
 
 
 
-}
+
+
+
+
+
+
+
 
 impl EnumTypeDefinition {
     fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
@@ -753,33 +753,6 @@ impl Argument {
 }
 }
 
-fn serialize_arguments(state: &mut State, arguments: &[Node<Argument>]) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Example output: `[a, b, c]` or
-///
-/// ```text
-/// [
-///     a,
-///     b,
-///     c,
-/// ]
-/// ```
-fn comma_separated<T>(
-    state: &mut State,
-    open: &str,
-    close: &str,
-    values: &[T],
-    serialize_one: impl Fn(&mut State, &T) -> fmt::Result,
-) -> fmt::Result { unreachable!() 
 
 
 
@@ -796,7 +769,34 @@ fn comma_separated<T>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Example output: `{ a b c }` or
 ///
@@ -825,7 +825,6 @@ pub(crate) fn curly_brackets_space_separated<T>(
 
 }
 
-fn serialize_string_value(state: &mut State, is_description: bool, mut str: &str) -> fmt::Result { unreachable!() 
 
 
 
@@ -854,9 +853,7 @@ fn serialize_string_value(state: &mut State, is_description: bool, mut str: &str
 
 
 
-}
 
-fn serialize_block_string(state: &mut State, contains_newline: bool, str: &str) -> fmt::Result { unreachable!() 
 
 
 
@@ -896,12 +893,7 @@ fn serialize_block_string(state: &mut State, contains_newline: bool, str: &str) 
 
 
 
-}
 
-/// Is it possible to create a serialization that, when fed through
-/// [BlockStringValue](https://spec.graphql.org/October2021/#BlockStringValue()),
-/// returns exactly `value`?
-fn can_be_block_string(value: &str) -> bool { unreachable!() 
 
 
 
@@ -941,16 +933,24 @@ fn can_be_block_string(value: &str) -> bool { unreachable!()
 
 
 
-}
 
-fn serialize_description(state: &mut State, description: &Option<Node<str>>) -> fmt::Result { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 impl fmt::Display for Type {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

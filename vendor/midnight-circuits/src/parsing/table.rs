@@ -128,7 +128,7 @@ pub(super) fn two_entry_default() -> u64 {
     (('A' as u64) << 8) ^ ('A' as u64)
 }
 
-/// Decodes a single b64 character into its u8 value.
-pub(super) fn decode_char(input: char) -> u8 { unreachable!() 
 
-}
+
+
+

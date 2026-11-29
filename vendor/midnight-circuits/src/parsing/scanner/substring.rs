@@ -172,7 +172,7 @@ use midnight_proofs::{
 };
 use num_bigint::BigUint;
 
-use super::{ScannerChip, NB_SUBSTRING_COLS, PARSING_MAX_LEN_BITS, SUBSTRING_PARALLELISM};
+use super::{ScannerChip, NB_SUBSTRING_COLS, SUBSTRING_PARALLELISM};
 use crate::{
     field::AssignedNative,
     instructions::{

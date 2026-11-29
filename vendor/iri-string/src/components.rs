@@ -45,12 +45,7 @@ impl Splitter {
         }
     }
 
-    /// Decomposes an IRI into five major components: scheme, authority, path, query, and fragment.
-    #[must_use]
-    fn split_into_major(
-        self,
-        s: &str,
-    ) -> (Option<&str>, Option<&str>, &str, Option<&str>, Option<&str>) { unreachable!() 
+    
 
 
 
@@ -76,7 +71,12 @@ impl Splitter {
 
 
 
-}
+
+
+
+
+
+
 
     /// Returns the range for the scheme part.
     #[inline]
@@ -208,20 +208,20 @@ pub(crate) struct RiReferenceComponents<'a, S: Spec> {
 }
 
 impl<'a, S: Spec> RiReferenceComponents<'a, S> {
-    /// Returns five major components: scheme, authority, path, query, and fragment.
-    #[inline]
-    #[must_use]
-    pub(crate) fn to_major(
-        self,
-    ) -> (
-        Option<&'a str>,
-        Option<&'a str>,
-        &'a str,
-        Option<&'a str>,
-        Option<&'a str>,
-    ) { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the IRI reference.
     #[inline]

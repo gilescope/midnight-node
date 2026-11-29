@@ -4,12 +4,12 @@
 use midnight_proofs::dev::MockProver;
 use midnight_curves::bls12_381::{Bls12, Fq};
 use midnight_proofs::{
-    plonk::{create_proof, keygen_pk, keygen_vk_with_k, prepare, ProvingKey, VerifyingKey},
-    poly::{
-        commitment::Guard,
-        kzg::{params::ParamsKZG, KZGCommitmentScheme},
-    },
-    transcript::{CircuitTranscript, Transcript},
+    plonk::{ProvingKey, VerifyingKey},
+    poly::
+
+kzg::{params::ParamsKZG, KZGCommitmentScheme}
+
+,
 };
 use blake2b_simd::State as Blake2bState;
 use midnight_proofs::circuit::Value;

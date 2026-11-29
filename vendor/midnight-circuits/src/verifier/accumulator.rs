@@ -34,13 +34,13 @@ use group::Group;
 use midnight_proofs::{
     circuit::{Layouter, Value},
     plonk::Error,
-    poly::{
-        kzg::{
-            msm::{DualMSM, MSMKZG},
+    poly::
+kzg::{
+            msm::DualMSM,
             params::ParamsVerifierKZG,
-        },
-        CommitmentLabel,
-    },
+        }
+
+,
 };
 use num_bigint::BigUint;
 use num_traits::One;
@@ -53,10 +53,10 @@ use crate::{
     instructions::{hash::HashCPU, HashInstructions, PublicInputInstructions},
     types::{AssignedBit, InnerValue, Instantiable},
     verifier::{
-        fixed_commitment_name,
-        msm::{AssignedMsm, Msm},
-        perm_commitment_name,
-        utils::AssignedBoundedScalar,
+        
+msm::{AssignedMsm, Msm}
+
+,
         SelfEmulation,
     },
 };

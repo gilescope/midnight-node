@@ -83,16 +83,16 @@ impl<T: Config> InboundDownwardQueue<T> {
 
 }
 
-	/// Create a new metadata for a new queue.
-	///
-	/// This must be used over plain construction since a lazy deletion could still be ongoing.
-	fn new_meta(para: ParaId) -> InboundDownwardQueueMeta { unreachable!() 
+	
 
 
 
 
 
-}
+
+
+
+
 
 	/// Try to remove the next message from the front of the queue.
 	#[cfg(test)]
@@ -149,25 +149,7 @@ impl<T: Config> InboundDownwardQueue<T> {
 
 }
 
-	/// Drop first `n` messages from the queue.
-	///
-	/// Returns the number of messages dropped or `None` if the queue does not exist.
-	fn drop_front_n_v1(para: ParaId, n: u64) -> Option<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn drop_front_n_v0(para: ParaId, n: u64) -> Option<u64> { unreachable!() 
+	
 
 
 
@@ -183,7 +165,25 @@ impl<T: Config> InboundDownwardQueue<T> {
 
 
 
-}
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Try to delete all messages at once and schedule lazy deletion if not possible.
 	pub fn delete_all(para: ParaId) { unreachable!() 

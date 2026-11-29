@@ -104,12 +104,12 @@ impl<X> SessionSlot<X> {
 
 }
 
-	pub fn as_mut_option(&mut self) -> Option<&mut Session<X>> { unreachable!() 
+	
 
 
 
 
-}
+
 }
 
 pub struct Sessions<X> {
@@ -128,12 +128,12 @@ impl<X> Sessions<X> {
 			.filter_map(|session| session.as_option())
 	}
 
-	/// This is guaranteed to return the current session first, if it exists.
-	pub fn enumerate_mut(&mut self) -> impl Iterator<Item = (RelSessionIndex, &mut Session<X>)> {
-		[(RelSessionIndex::Current, &mut self.current), (RelSessionIndex::Prev, &mut self.prev)]
-			.into_iter()
-			.filter_map(|(index, session)| session.as_mut_option().map(|session| (index, session)))
-	}
+	
+
+
+
+
+
 }
 
 impl<X> Index<RelSessionIndex> for Sessions<X> {

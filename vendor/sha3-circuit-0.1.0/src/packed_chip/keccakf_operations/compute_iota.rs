@@ -6,15 +6,15 @@
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Region},
+    circuit::Region,
     plonk::Error,
 };
 
-use super::{types::AssignedKeccakState, LAST_IOTA_OFFSET};
-use crate::{
-    constants::{KECCAK_LANE_SIZE, KECCAK_NUM_ROUNDS, ROUND_CST},
-    packed_chip::{bootstrap::assign_bootstrap::BPart, utils::SpreadBits, PackedChip},
-};
+use super::types::AssignedKeccakState;
+use crate::
+
+packed_chip::PackedChip
+;
 
 impl<F: PrimeField> PackedChip<F> {
     /// Given a keccak state, it computes the iota operation which consists of

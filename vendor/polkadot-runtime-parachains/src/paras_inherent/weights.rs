@@ -161,11 +161,6 @@ pub fn signed_bitfield_weight<T: Config>(bitfield: &UncheckedSignedAvailabilityB
 
 }
 
-/// Worst case scenario is all candidates have been enacted
-/// and process a maximum number of messages.
-pub fn enact_candidates_max_weight<T: Config>(
-	bitfields: &UncheckedSignedAvailabilityBitfields,
-) -> Weight { unreachable!() 
 
 
 
@@ -180,7 +175,12 @@ pub fn enact_candidates_max_weight<T: Config>(
 
 
 
-}
+
+
+
+
+
+
 
 pub fn backed_candidate_weight<T: frame_system::Config + Config>(
 	candidate: &BackedCandidate<T::Hash>,
@@ -207,7 +207,7 @@ pub fn backed_candidates_weight<T: frame_system::Config + Config>(
 
 }
 
-/// Set proof_size component of `Weight` to tx size.
-fn set_proof_size_to_tx_size<Arg: Encode>(weight: Weight, arg: Arg) -> Weight { unreachable!() 
 
-}
+
+
+

@@ -1,6 +1,6 @@
 use common::{self, numeric_identifier, letters_numbers_dash_dot};
 use version::Identifier;
-use std::str::{FromStr, from_utf8};
+use std::str::FromStr;
 use recognize::*;
 
 #[derive(Debug)]
@@ -53,23 +53,6 @@ pub struct Predicate {
     pub pre: Vec<Identifier>,
 }
 
-fn numeric_or_wild(s: &[u8]) -> Option<(Option<u64>, usize)> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-fn dot_numeric_or_wild(s: &[u8]) -> Option<(Option<u64>, usize)> { unreachable!() 
-
-
-
-}
-
-fn operation(s: &[u8]) -> Option<(Op, usize)> { unreachable!() 
 
 
 
@@ -87,11 +70,28 @@ fn operation(s: &[u8]) -> Option<(Op, usize)> { unreachable!()
 
 
 
-}
 
-fn whitespace(s: &[u8]) -> Option<usize> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn parse_predicate(range: &str) -> Result<Predicate, String> { unreachable!() 
 

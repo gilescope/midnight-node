@@ -1,5 +1,5 @@
 use super::compression::CompressionEncoding;
-use super::{BufferSettings, DecodeBuf, Decoder};
+use super::Decoder;
 use crate::{body::BoxBody, metadata::MetadataMap, Status};
 use bytes::{Buf, BufMut, BytesMut};
 use http::{HeaderMap, StatusCode};

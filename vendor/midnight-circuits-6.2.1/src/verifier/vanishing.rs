@@ -18,13 +18,13 @@ use ff::Field;
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
         kzg::VerifierQuery,
         msm::AssignedMsm,
         transcript_gadget::TranscriptGadget,
-        utils::{mul_add, mul_bounded_scalars, try_reduce, AssignedBoundedScalar},
+        utils::AssignedBoundedScalar,
         SelfEmulation,
     },
 };
@@ -55,24 +55,19 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     random_eval: AssignedNative<S::F>,
 }
 
-pub(crate) fn read_commitments_before_y<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
-    pub(crate) fn read_commitment_after_y(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-        quotient_poly_degree: usize,
-    ) -> Result<Constructed<S>, Error> { unreachable!() 
+    
 
 
 
@@ -81,15 +76,16 @@ impl<S: SelfEmulation> Committed<S> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> Constructed<S> {
-    pub(crate) fn evaluate_after_x(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<PartiallyEvaluated<S>, Error> { unreachable!() 
+    
 
 
 
@@ -97,7 +93,11 @@ impl<S: SelfEmulation> Constructed<S> {
 
 
 
-}
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> PartiallyEvaluated<S> {
@@ -138,14 +138,14 @@ impl<S: SelfEmulation> PartiallyEvaluated<S> {
 }
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
 }

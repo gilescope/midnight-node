@@ -1,26 +1,26 @@
-use crate::externs::{free, malloc, memcpy, memmove, memset, realloc, strdup, strlen};
-use crate::ops::{ForceAdd as _, ForceMul as _};
-use crate::success::{Success, FAIL, OK};
+use crate::externs::{free, malloc, memcpy, memmove, memset, realloc, strdup};
+use crate::ops::ForceMul as _;
+use crate::success::{Success, OK};
 use crate::yaml::{size_t, yaml_char_t};
 use crate::{
-    libc, yaml_break_t, yaml_document_t, yaml_emitter_state_t, yaml_emitter_t, yaml_encoding_t,
-    yaml_event_t, yaml_mapping_style_t, yaml_mark_t, yaml_node_item_t, yaml_node_pair_t,
+    libc, yaml_break_t, yaml_document_t, yaml_emitter_t, yaml_encoding_t,
+    yaml_event_t, yaml_mapping_style_t, yaml_mark_t,
     yaml_node_t, yaml_parser_state_t, yaml_parser_t, yaml_read_handler_t, yaml_scalar_style_t,
     yaml_sequence_style_t, yaml_simple_key_t, yaml_tag_directive_t, yaml_token_t,
     yaml_version_directive_t, yaml_write_handler_t, PointerExt, YAML_ALIAS_EVENT, YAML_ALIAS_TOKEN,
-    YAML_ANCHOR_TOKEN, YAML_ANY_ENCODING, YAML_DOCUMENT_END_EVENT, YAML_DOCUMENT_START_EVENT,
-    YAML_MAPPING_END_EVENT, YAML_MAPPING_NODE, YAML_MAPPING_START_EVENT, YAML_SCALAR_EVENT,
-    YAML_SCALAR_NODE, YAML_SCALAR_TOKEN, YAML_SEQUENCE_END_EVENT, YAML_SEQUENCE_NODE,
-    YAML_SEQUENCE_START_EVENT, YAML_STREAM_END_EVENT, YAML_STREAM_START_EVENT,
+    YAML_ANCHOR_TOKEN, YAML_ANY_ENCODING, YAML_DOCUMENT_START_EVENT
+, YAML_MAPPING_START_EVENT, YAML_SCALAR_EVENT
+, YAML_SCALAR_TOKEN,
+    YAML_SEQUENCE_START_EVENT,
     YAML_TAG_DIRECTIVE_TOKEN, YAML_TAG_TOKEN,
 };
-use core::mem::{size_of, MaybeUninit};
+use core::mem::size_of;
 use core::ptr::{self, addr_of_mut};
 
 const INPUT_RAW_BUFFER_SIZE: usize = 16384;
 const INPUT_BUFFER_SIZE: usize = INPUT_RAW_BUFFER_SIZE * 3;
-const OUTPUT_BUFFER_SIZE: usize = 16384;
-const OUTPUT_RAW_BUFFER_SIZE: usize = OUTPUT_BUFFER_SIZE * 2 + 2;
+
+
 
 pub(crate) unsafe fn yaml_malloc(size: size_t) -> *mut libc::c_void {
     malloc(size)
@@ -337,11 +337,6 @@ pub unsafe fn yaml_emitter_delete(emitter: *mut yaml_emitter_t) { unreachable!()
 
 }
 
-unsafe fn yaml_string_write_handler(
-    data: *mut libc::c_void,
-    buffer: *mut libc::c_uchar,
-    size: size_t,
-) -> libc::c_int { unreachable!() 
 
 
 
@@ -380,7 +375,12 @@ unsafe fn yaml_string_write_handler(
 
 
 
-}
+
+
+
+
+
+
 
 /// Set a string output.
 ///
@@ -494,7 +494,6 @@ pub unsafe fn yaml_token_delete(token: *mut yaml_token_t) {
     );
 }
 
-unsafe fn yaml_check_utf8(start: *const yaml_char_t, length: size_t) -> Success { unreachable!() 
 
 
 
@@ -549,7 +548,8 @@ unsafe fn yaml_check_utf8(start: *const yaml_char_t, length: size_t) -> Success 
 
 
 
-}
+
+
 
 /// Create the STREAM-START event.
 pub unsafe fn yaml_stream_start_event_initialize(

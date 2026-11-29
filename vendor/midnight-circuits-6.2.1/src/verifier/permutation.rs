@@ -52,11 +52,6 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) sets: Vec<EvaluatedSet<S>>,
 }
 
-pub(crate) fn read_product_commitments<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-    cs: &ConstraintSystem<S::F>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
@@ -69,24 +64,29 @@ pub(crate) fn read_product_commitments<S: SelfEmulation>(
 
 
 
-}
-
-/// This is the in-circuit analog of `evaluate` implemented for `VerifyingKey`
-/// in halo2 src/plonk/permutation/verifier.rs.
-///
-/// Instead of evaluating it for the `VerifyingKey`, we directly require the
-/// `nb_perm_commitments` as an argument.
-pub(crate) fn evaluate_permutation_common<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-    nb_perm_commitments: usize,
-) -> Result<CommonEvaluated<S>, Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
     pub(crate) fn evaluate(
@@ -122,13 +122,7 @@ impl<S: SelfEmulation> Committed<S> {
 // "expressions" is implemented in `expressions/permutation.rs`
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-        x_next: &AssignedNative<S::F>,     // x * \omega
-        x_last: &AssignedNative<S::F>,     // x * \omega^(-blinding_factors + 1)
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+    
 
 
 
@@ -158,19 +152,17 @@ impl<S: SelfEmulation> Evaluated<S> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> CommonEvaluated<S> {
-    /// This function differs from the halo2 one because we deal with fixed
-    /// commitments off-circuit. Thus, we do not require the actual permutation
-    /// common commitments, but their names.
-    pub(crate) fn queries(
-        &self,
-        commitment_names: &[String],
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+    
 
 
 
@@ -178,5 +170,13 @@ impl<S: SelfEmulation> CommonEvaluated<S> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }

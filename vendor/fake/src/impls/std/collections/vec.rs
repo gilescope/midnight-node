@@ -1,4 +1,4 @@
-use crate::{Dummy, Fake, Faker};
+use crate::{Dummy, Faker};
 use rand::Rng;
 
 impl<T> Dummy<Faker> for Vec<T>

@@ -18,7 +18,7 @@ use midnight_proofs::{
     plonk::Error,
 };
 
-use super::{ScannerChip, ALPHABET_MAX_SIZE};
+use super::ScannerChip;
 use crate::{
     field::{native::AssignedBit, AssignedNative},
     instructions::{

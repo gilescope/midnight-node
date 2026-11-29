@@ -23,7 +23,7 @@ pub struct NetlinkBitArray(Vec<BitArrayType>);
 /// needs to be implemented this way.
 #[allow(clippy::len_without_is_empty)]
 impl NetlinkBitArray {
-    const BIT_SIZE: usize = BitArrayType::BITS as usize;
+    
 
     /// Create a new bit array.
     ///
@@ -125,7 +125,6 @@ impl NetlinkBitArray {
 }
 }
 
-fn slice_to_mask(groups: &[u32]) -> Result<u32, MsgError> { unreachable!() 
 
 
 
@@ -137,7 +136,8 @@ fn slice_to_mask(groups: &[u32]) -> Result<u32, MsgError> { unreachable!()
 
 
 
-}
+
+
 
 fn mask_to_vec(mask: u32) -> Vec<u32> {
     (1..size_of::<u32>() as u32 * u8::BITS)

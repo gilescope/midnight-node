@@ -22,17 +22,17 @@
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Region},
+    circuit::Region,
     plonk::Error,
 };
 
-use super::{types::AssignedKeccakState, COMPUTE_CHI_OFFSET_START};
+use super::types::AssignedKeccakState;
 use crate::{
-    constants::{KECCAK_ABSORB_LANES, KECCAK_NUM_LANES, KECCAK_NUM_ROUNDS, KECCAK_WIDTH},
+    constants::KECCAK_ABSORB_LANES,
     packed_chip::{
-        bootstrap::assign_bootstrap::BPart,
-        keccakf_operations::ROWS_PER_ROUND,
-        utils::{AssignedSpreadBits, SpreadBits},
+        
+
+utils::AssignedSpreadBits,
         PackedChip,
     },
 };

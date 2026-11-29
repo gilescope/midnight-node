@@ -20,7 +20,7 @@
 
 //! Hop target type.
 
-use super::packet::{PeerId, RawMixnodeIndex, MAX_MIXNODE_INDEX};
+use super::packet::{PeerId, RawMixnodeIndex};
 use std::fmt;
 
 /// The index of a mixnode in a session's mixnode list. The index is always <=

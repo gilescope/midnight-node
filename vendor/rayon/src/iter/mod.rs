@@ -3470,7 +3470,7 @@ pub trait ParallelDrainRange<Idx = usize> {
 /// stable clone of the standard library's `Try` trait, as yet unstable.
 mod private {
     use std::convert::Infallible;
-    use std::ops::ControlFlow::{self, Break, Continue};
+    use std::ops::ControlFlow::{self};
     use std::task::Poll;
 
     /// Clone of `std::ops::Try`.

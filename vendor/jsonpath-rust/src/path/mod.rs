@@ -1,7 +1,7 @@
 use crate::JsonPathValue;
 use serde_json::Value;
 
-use crate::parser::model::{Function, JsonPath, JsonPathIndex, Operand};
+use crate::parser::model::{JsonPath, JsonPathIndex, Operand};
 use crate::path::index::{ArrayIndex, ArraySlice, Current, FilterPath, UnionIndex};
 use crate::path::top::*;
 
@@ -55,8 +55,6 @@ pub fn json_path_instance<'a>(json_path: &'a JsonPath, root: &'a Value) -> PathI
 
 }
 
-/// The method processes the indexes(all expressions indie [])
-fn process_index<'a>(json_path_index: &'a JsonPathIndex, root: &'a Value) -> PathInstance<'a> { unreachable!() 
 
 
 
@@ -64,12 +62,14 @@ fn process_index<'a>(json_path_index: &'a JsonPathIndex, root: &'a Value) -> Pat
 
 
 
-}
-
-/// The method processes the operand inside the filter expressions
-fn process_operand<'a>(op: &'a Operand, root: &'a Value) -> PathInstance<'a> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+

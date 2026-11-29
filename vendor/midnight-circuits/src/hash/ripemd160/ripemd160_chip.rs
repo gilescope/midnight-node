@@ -11,30 +11,30 @@
 use midnight_proofs::{
     circuit::{Chip, Layouter, Region, Value},
     plonk::{
-        Advice, Column, ConstraintSystem, Constraints, Error, Expression, Fixed, Selector,
+        Advice, Column, ConstraintSystem, Error, Fixed, Selector,
         TableColumn,
-    },
-    poly::Rotation,
+    }
+,
 };
 use num_integer::Integer;
 
 use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget},
-    hash::ripemd160::{
-        types::{AssignedSpreaded, AssignedWord, State},
-        utils::{
-            expr_pow2_ip, expr_pow4_ip, gen_spread_table, get_even_and_odd_bits, limb_coeffs,
-            limb_lengths, limb_values, negate_spreaded, spread, u32_in_be_limbs, MASK_EVN_64,
-        },
-    },
-    instructions::{
-        ArithInstructions, AssertionInstructions, AssignmentInstructions, DecompositionInstructions,
-    },
+    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
+    hash::ripemd160::
+types::{AssignedSpreaded, AssignedWord, State}
+
+
+
+
+
+
+
+,
     types::AssignedByte,
-    utils::{
-        util::{fe_to_u32, fe_to_u64, u32_to_fe, u64_to_fe},
-        ComposableChip,
-    },
+    utils::
+
+ComposableChip
+,
     CircuitField,
 };
 
@@ -46,7 +46,7 @@ pub const NB_RIPEMD160_FIXED_COLS: usize = 6;
 
 /// Round constants K (left) and K' (right)
 pub const K: [u32; 5] = [0x00000000, 0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xA953FD4E];
-pub const K_PRIME: [u32; 5] = [0x50A28BE6, 0x5C4DD124, 0x6D703EF3, 0x7A6D76E9, 0x00000000];
+
 
 /// Initial values H0, H1, H2, H3, H4
 pub const IV: [u32; 5] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];

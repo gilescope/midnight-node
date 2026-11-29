@@ -43,24 +43,24 @@ where
     F: PrimeField,
     N: NativeInstructions<F>,
 {
-    /// Given an assigned byte as a character represented in ASCII,
-    /// returns its numeric value as an assigned native.
-    ///
-    /// # Unsatisfiable Circuit
-    ///
-    /// If the input byte is not an ASCII digit, i.e. in the range \[48, 57\].
-    fn ascii_to_digit(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        byte: &AssignedByte<F>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Given a string of ASCII digits as assigned bytes, returns the
     /// represented integer as an assigned native.

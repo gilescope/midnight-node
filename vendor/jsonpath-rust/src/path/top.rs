@@ -1,9 +1,9 @@
 use crate::parser::model::*;
-use crate::path::{json_path_instance, JsonPathValue, Path, PathInstance};
+use crate::path::{JsonPathValue, Path, PathInstance};
 use crate::JsonPathValue::{NewValue, NoValue, Slice};
-use crate::{jsp_idx, jsp_obj, JsPathStr};
+use crate::JsPathStr;
 use serde_json::value::Value::{Array, Object};
-use serde_json::{json, Value};
+use serde_json::Value;
 
 /// to process the element [*]
 pub(crate) struct Wildcard {}

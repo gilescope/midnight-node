@@ -29,15 +29,13 @@ where
     'token: 'iter,
     I: Iterator<Item = Result<Token<'token>, Error>> + 'iter,
 {
-    /// Peek at the next item in the iterator.
-    #[inline]
-    pub(super) fn peek(&mut self) -> Option<&I::Item> { unreachable!() 
+    
 
-}
 
-    /// Consume the next token if it is whitespace.
-    #[inline]
-    pub(super) fn next_if_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> { unreachable!() 
+
+
+
+    
 
 
 
@@ -48,13 +46,11 @@ where
 
 
 
-}
-
-    /// Consume the next token if it is a component item that is not whitespace.
-    #[inline]
-    pub(super) fn next_if_not_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> { unreachable!() 
 
 
+
+
+    
 
 
 
@@ -63,7 +59,11 @@ where
 
 
 
-}
+
+
+
+
+
 
     /// Consume the next token if it is an opening bracket.
     #[inline]
@@ -94,9 +94,7 @@ where
 
 }
 
-    /// Consume the next token if it is a closing bracket.
-    #[inline]
-    pub(super) fn next_if_closing_bracket(&mut self) -> Option<Location> { unreachable!() 
+    
 
 
 
@@ -107,7 +105,9 @@ where
 
 
 
-}
+
+
+
 }
 
 /// A token emitted by the lexer. There is no semantic meaning at this stage.
@@ -144,158 +144,158 @@ pub(super) enum ComponentKind {
     NotWhitespace,
 }
 
-/// Parse the string into a series of [`Token`]s.
-///
-/// `VERSION` controls the version of the format description that is being parsed. Currently, this
-/// must be 1 or 2.
-///
-/// - When `VERSION` is 1, `[[` is the only escape sequence, resulting in a literal `[`.
-/// - When `VERSION` is 2, all escape sequences begin with `\`. The only characters that may
-///   currently follow are `\`, `[`, and `]`, all of which result in the literal character. All
-///   other characters result in a lex error.
-#[inline]
-pub(super) fn lex<const VERSION: usize>(
-    mut input: &[u8],
-) -> Lexed<impl Iterator<Item = Result<Token<'_>, Error>>> {
-    validate_version!(VERSION);
 
-    let mut depth: u32 = 0;
-    let mut iter = attach_location(input.iter()).peekable();
-    let mut second_bracket_location = None;
 
-    let iter = iter::from_fn(move || {
-        // The flag is only set when version is zero.
-        if version!(..=1) {
-            // There is a flag set to emit the second half of an escaped bracket pair.
-            if let Some(location) = second_bracket_location.take() {
-                return Some(Ok(Token::Bracket {
-                    kind: BracketKind::Opening,
-                    location,
-                }));
-            }
-        }
 
-        Some(Ok(match iter.next()? {
-            // possible escape sequence
-            (b'\\', backslash_loc) if version!(2..) => {
-                match iter.next() {
-                    Some((b'\\' | b'[' | b']', char_loc)) => {
-                        // The escaped character is emitted as-is.
-                        let char = &input[1..2];
-                        input = &input[2..];
-                        if depth == 0 {
-                            Token::Literal(char.spanned(backslash_loc.to(char_loc)))
-                        } else {
-                            Token::ComponentPart {
-                                kind: ComponentKind::NotWhitespace,
-                                value: char.spanned(backslash_loc.to(char_loc)),
-                            }
-                        }
-                    }
-                    Some((_, loc)) => {
-                        return Some(Err(Error {
-                            _inner: unused(loc.error("invalid escape sequence")),
-                            public: crate::error::InvalidFormatDescription::Expected {
-                                what: "valid escape sequence",
-                                index: loc.byte as usize,
-                            },
-                        }));
-                    }
-                    None => {
-                        return Some(Err(Error {
-                            _inner: unused(backslash_loc.error("unexpected end of input")),
-                            public: crate::error::InvalidFormatDescription::Expected {
-                                what: "valid escape sequence",
-                                index: backslash_loc.byte as usize,
-                            },
-                        }));
-                    }
-                }
-            }
-            // potentially escaped opening bracket
-            (b'[', location) if version!(..=1) => {
-                if let Some((_, second_location)) = iter.next_if(|&(&byte, _)| byte == b'[') {
-                    // Escaped bracket. Store the location of the second so we can emit it later.
-                    second_bracket_location = Some(second_location);
-                    input = &input[2..];
-                } else {
-                    // opening bracket
-                    depth += 1;
-                    input = &input[1..];
-                }
 
-                Token::Bracket {
-                    kind: BracketKind::Opening,
-                    location,
-                }
-            }
-            // opening bracket
-            (b'[', location) => {
-                depth += 1;
-                input = &input[1..];
 
-                Token::Bracket {
-                    kind: BracketKind::Opening,
-                    location,
-                }
-            }
-            // closing bracket
-            (b']', location) if depth > 0 => {
-                depth -= 1;
-                input = &input[1..];
 
-                Token::Bracket {
-                    kind: BracketKind::Closing,
-                    location,
-                }
-            }
-            // literal
-            (_, start_location) if depth == 0 => {
-                let mut bytes = 1;
-                let mut end_location = start_location;
 
-                while let Some((_, location)) =
-                    iter.next_if(|&(&byte, _)| !((version!(2..) && byte == b'\\') || byte == b'['))
-                {
-                    end_location = location;
-                    bytes += 1;
-                }
 
-                let value = &input[..bytes];
-                input = &input[bytes..];
 
-                Token::Literal(value.spanned(start_location.to(end_location)))
-            }
-            // component part
-            (byte, start_location) => {
-                let mut bytes = 1;
-                let mut end_location = start_location;
-                let is_whitespace = byte.is_ascii_whitespace();
 
-                while let Some((_, location)) = iter.next_if(|&(byte, _)| {
-                    !matches!(byte, b'\\' | b'[' | b']')
-                        && is_whitespace == byte.is_ascii_whitespace()
-                }) {
-                    end_location = location;
-                    bytes += 1;
-                }
 
-                let value = &input[..bytes];
-                input = &input[bytes..];
 
-                Token::ComponentPart {
-                    kind: if is_whitespace {
-                        ComponentKind::Whitespace
-                    } else {
-                        ComponentKind::NotWhitespace
-                    },
-                    value: value.spanned(start_location.to(end_location)),
-                }
-            }
-        }))
-    });
 
-    Lexed {
-        iter: iter.peekable(),
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

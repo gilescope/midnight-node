@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, VecDeque},
+    collections::HashMap,
     ops::{Index, IndexMut},
 };
 
@@ -236,11 +236,7 @@ struct FasNode {
 }
 
 impl Buckets {
-    fn suitable_bucket(
-        &mut self,
-        ix: FasNodeIndex,
-        nodes: &mut FasNodeContainer,
-    ) -> &mut NodeLinkedList { unreachable!() 
+    
 
 
 
@@ -270,14 +266,13 @@ impl Buckets {
 
 
 
-}
 
-    fn update_neighbour_node_buckets(&mut self, ix: FasNodeIndex, nodes: &mut FasNodeContainer) { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -313,19 +308,24 @@ impl Buckets {
 
 
 
-}
 
-    fn trim_bucket_list(list: &mut Vec<NodeLinkedList>) { unreachable!() 
 
 
 
 
 
 
+    
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 mod linked_list {
@@ -358,15 +358,15 @@ mod linked_list {
 
 }
 
-        pub fn is_in_list(&mut self) -> bool { unreachable!() 
-
-}
-
-        fn pos_mut(&mut self) -> &mut LinkedListPosition<Ix> { unreachable!() 
+        
 
 
 
-}
+        
+
+
+
+
     }
 
     impl<Data, Container, Ix> LinkedList<Data, Container, Ix>
@@ -381,7 +381,7 @@ mod linked_list {
 
 }
 
-        pub fn push_front(&mut self, push_ix: Ix, container: &mut Container) { unreachable!() 
+        
 
 
 
@@ -394,7 +394,7 @@ mod linked_list {
 
 
 
-}
+
 
         pub fn pop(&mut self, container: &mut Container) -> Option<Ix> { unreachable!() 
 

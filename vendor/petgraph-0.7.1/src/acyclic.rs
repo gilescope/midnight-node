@@ -1,9 +1,9 @@
 //! A wrapper around graph types that enforces an acyclicity invariant.
 
 use std::{
-    cell::RefCell,
-    cmp::Ordering,
-    collections::{BTreeMap, BTreeSet},
+    cell::RefCell
+,
+    collections::BTreeMap,
     convert::TryFrom,
     ops::{Deref, RangeBounds},
 };
@@ -15,10 +15,10 @@ use crate::{
     graph::NodeIndex,
     prelude::DiGraph,
     visit::{
-        dfs_visitor, Control, Data, DfsEvent, EdgeCount, EdgeIndexable, GetAdjacencyMatrix,
+        Data, EdgeCount, EdgeIndexable, GetAdjacencyMatrix,
         GraphBase, GraphProp, IntoEdgeReferences, IntoEdges, IntoEdgesDirected, IntoNeighbors,
         IntoNeighborsDirected, IntoNodeIdentifiers, IntoNodeReferences, NodeCompactIndexable,
-        NodeCount, NodeIndexable, Reversed, Time, Visitable,
+        NodeCount, NodeIndexable, Visitable,
     },
     Direction,
 };
@@ -231,16 +231,7 @@ where
 
 }
 
-    /// Update the ordering of the nodes in the order map resulting from adding an
-    /// edge a -> b.
-    ///
-    /// If a cycle is detected, an error is returned and `self` remains unchanged.
-    ///
-    /// Implements the core update logic of the PK algorithm.
-    fn update_ordering(&mut self, a: G::NodeId, b: G::NodeId) -> Result<(), Cycle<G::NodeId>>
-    where
-        G::NodeId: IndexType,
-    { unreachable!() 
+    
 
 
 
@@ -264,31 +255,7 @@ where
 
 
 
-}
 
-    /// Use DFS to find the future causal cone of `min_node` and the past causal
-    /// cone of `max_node`.
-    ///
-    /// The cones are trimmed to the range `[min_order, max_order]`. The cones
-    /// are returned if they are disjoint. Otherwise, a [`Cycle`] error is returned.
-    ///
-    /// If `return_result` is false, then the cones are not constructed and the
-    /// method only checks for disjointness.
-    #[allow(clippy::type_complexity)]
-    fn causal_cones(
-        &self,
-        min_node: G::NodeId,
-        max_node: G::NodeId,
-    ) -> Result<
-        (
-            BTreeMap<TopologicalPosition, G::NodeId>,
-            BTreeMap<TopologicalPosition, G::NodeId>,
-        ),
-        Cycle<G::NodeId>,
-    >
-    where
-        G::NodeId: IndexType,
-    { unreachable!() 
 
 
 
@@ -299,6 +266,7 @@ where
 
 
 
+    
 
 
 
@@ -335,18 +303,7 @@ where
 
 
 
-}
 
-    fn future_cone(
-        &self,
-        start: G::NodeId,
-        min_position: TopologicalPosition,
-        max_position: TopologicalPosition,
-        res: &mut BTreeMap<TopologicalPosition, G::NodeId>,
-    ) -> Result<(), Cycle<G::NodeId>>
-    where
-        G::NodeId: IndexType,
-    { unreachable!() 
 
 
 
@@ -363,18 +320,7 @@ where
 
 
 
-}
 
-    fn past_cone(
-        &self,
-        start: G::NodeId,
-        min_position: TopologicalPosition,
-        max_position: TopologicalPosition,
-        res: &mut BTreeMap<TopologicalPosition, G::NodeId>,
-    ) -> Result<(), Cycle<G::NodeId>>
-    where
-        G::NodeId: IndexType,
-    { unreachable!() 
 
 
 
@@ -391,7 +337,61 @@ where
 
 
 
-}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<G: Visitable> GraphBase for Acyclic<G> {

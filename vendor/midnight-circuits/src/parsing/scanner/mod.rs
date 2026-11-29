@@ -189,10 +189,10 @@ impl<F> NativeAutomaton<F>
 where
     F: CircuitField + Ord,
 {
-    /// Looks up the transition from `state` reading `letter`.
-    fn get_transition(&self, state: &F, letter: &F) -> Option<(F, F)> { unreachable!() 
+    
 
-}
+
+
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

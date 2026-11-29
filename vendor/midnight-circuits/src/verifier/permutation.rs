@@ -18,8 +18,8 @@
 
 use midnight_proofs::{
     circuit::Layouter,
-    plonk::{ConstraintSystem, Error},
-    poly::CommitmentLabel,
+    plonk::{ConstraintSystem, Error}
+,
 };
 
 use crate::{

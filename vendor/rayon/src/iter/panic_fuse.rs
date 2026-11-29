@@ -1,6 +1,6 @@
 use super::plumbing::*;
 use super::*;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::AtomicBool;
 use std::thread;
 
 /// `PanicFuse` is an adaptor that wraps an iterator with a fuse in case
@@ -29,10 +29,10 @@ impl<'a> Drop for Fuse<'a> {
 }
 
 impl<'a> Fuse<'a> {
-    #[inline]
-    fn panicked(&self) -> bool { unreachable!() 
+    
 
-}
+
+
 }
 
 impl<I> PanicFuse<I> {

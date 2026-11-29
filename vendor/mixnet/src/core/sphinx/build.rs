@@ -30,11 +30,11 @@ use arrayref::{array_mut_ref, array_refs, mut_array_refs};
 use arrayvec::ArrayVec;
 use rand::{CryptoRng, Rng};
 
-fn mut_arr_at<T, const N: usize>(slice: &mut [T], offset: usize) -> &mut [T; N] { unreachable!() 
 
 
 
-}
+
+
 
 enum PacketKind<'a> {
 	Request,
@@ -42,17 +42,6 @@ enum PacketKind<'a> {
 	Cover(Option<&'a CoverId>),
 }
 
-/// Build a Sphinx header. `targets` should not include the first hop. At most one target may be a
-/// peer ID; all others should be mixnode indices. Returns the total forwarding delay across all
-/// hops.
-fn build_header(
-	header: &mut Header,
-	kx_shared_secrets: &mut ArrayVec<SharedSecret, MAX_HOPS>,
-	rng: &mut (impl Rng + CryptoRng),
-	targets: &[Target],
-	their_kx_publics: &[KxPublic],
-	kind: PacketKind,
-) -> Delay { unreachable!() 
 
 
 
@@ -178,7 +167,18 @@ fn build_header(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Returns a mutable reference to the payload data in `packet`. This is only really useful for
 /// filling in the payload data prior to calling [`complete_request_packet`] or
@@ -304,16 +304,6 @@ pub fn complete_reply_packet(packet: &mut Packet, surb: &Surb) -> Option<Mixnode
 
 }
 
-/// Build a Sphinx cover packet. `targets` should not include the first hop. At most one target may
-/// be a peer ID; all others should be mixnode indices. Returns the total forwarding delay across
-/// all hops.
-pub fn build_cover_packet(
-	packet: &mut Packet,
-	rng: &mut (impl Rng + CryptoRng),
-	targets: &[Target],
-	their_kx_publics: &[KxPublic],
-	id: Option<&CoverId>,
-) -> Delay { unreachable!() 
 
 
 
@@ -335,4 +325,14 @@ pub fn build_cover_packet(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+

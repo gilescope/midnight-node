@@ -1,4 +1,4 @@
-use super::{error::ErrorImpl, ptr::Ref};
+use super::error::ErrorImpl;
 use core::fmt;
 
 impl ErrorImpl<()> {

@@ -64,9 +64,9 @@ impl<E> ExtrinsicQueue<E> {
 
 }
 
-	pub fn next_deadline(&self) -> Option<Instant> { unreachable!() 
+	
 
-}
+
 
 	pub fn next_deadline_changed(&mut self) -> bool { unreachable!() 
 
@@ -74,21 +74,21 @@ impl<E> ExtrinsicQueue<E> {
 
 }
 
-	pub fn has_space(&self) -> bool { unreachable!() 
-
-}
-
-	pub fn insert(&mut self, deadline: Instant, extrinsic: E, reply_context: ReplyContext) { unreachable!() 
+	
 
 
+
+	
 
 
 
 
-}
-
-	pub fn pop(&mut self) -> Option<(E, ReplyContext)> { unreachable!() 
 
 
-}
+
+
+	
+
+
+
 }

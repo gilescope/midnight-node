@@ -2,7 +2,7 @@ use crate::faker::address::raw::*;
 use crate::faker::name::raw::{FirstName, LastName, Name};
 use crate::faker::numerify_sym;
 use crate::locales::Data;
-use crate::{Dummy, Fake, Faker};
+use crate::Dummy;
 use rand::seq::SliceRandom;
 use rand::Rng;
 

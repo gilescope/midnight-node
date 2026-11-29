@@ -24,7 +24,7 @@ use alloc::vec::Vec;
 use frame_support::{
 	migrations::VersionedMigration,
 	pallet_prelude::*,
-	traits::{Defensive, UncheckedOnRuntimeUpgrade},
+	traits::UncheckedOnRuntimeUpgrade,
 };
 use frame_system::pallet_prelude::BlockNumberFor;
 use polkadot_core_primitives::Balance;

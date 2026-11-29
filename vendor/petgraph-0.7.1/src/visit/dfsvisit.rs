@@ -264,19 +264,6 @@ where
 
 }
 
-pub(crate) fn dfs_visitor<G, F, C>(
-    graph: G,
-    u: G::NodeId,
-    visitor: &mut F,
-    discovered: &mut impl VisitMap<G::NodeId>,
-    finished: &mut impl VisitMap<G::NodeId>,
-    time: &mut Time,
-) -> C
-where
-    G: IntoNeighbors + Visitable,
-    F: FnMut(DfsEvent<G::NodeId>) -> C,
-    C: ControlFlow,
-{ unreachable!() 
 
 
 
@@ -305,10 +292,23 @@ where
 
 
 
-}
-
-fn time_post_inc(x: &mut Time) -> Time { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

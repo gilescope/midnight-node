@@ -213,7 +213,7 @@ impl VersionReq {
 
 }
 
-    fn parse_deprecated(version: &str) -> Option<VersionReq> { unreachable!() 
+    
 
 
 
@@ -222,7 +222,7 @@ impl VersionReq {
 
 
 
-}
+
 
     /// `exact()` is a factory method which creates a `VersionReq` with one exact constraint.
     ///

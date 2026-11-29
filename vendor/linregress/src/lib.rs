@@ -822,10 +822,7 @@ impl RegressionModel {
 
 }
 
-    fn check_variables(
-        &self,
-        given_parameters: &HashMap<Cow<'_, str>, Vec<f64>>,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -842,14 +839,12 @@ impl RegressionModel {
 
 
 
-}
 
-    fn try_from_matrices_and_regressor_names<I: IntoIterator<Item = String>>(
-        inputs: Vec<f64>,
-        outputs: DMatrix<f64>,
-        output_names: I,
-    ) -> Result<Self, Error> { unreachable!() 
 
+
+
+
+    
 
 
 
@@ -861,7 +856,12 @@ impl RegressionModel {
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// A fitted regression model

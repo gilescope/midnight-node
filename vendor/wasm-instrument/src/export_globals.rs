@@ -55,14 +55,14 @@ fn export_section(module: &mut elements::Module) -> Option<&mut elements::Export
 
 }
 
-fn global_section(module: &mut elements::Module) -> Option<&mut elements::GlobalSection> { unreachable!() 
 
 
 
 
 
 
-}
+
+
 
 #[cfg(test)]
 mod tests {

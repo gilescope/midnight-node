@@ -11,7 +11,7 @@
 use crate::adj::{List, UnweightedList};
 use crate::graph::IndexType;
 use crate::visit::{
-    GraphBase, IntoNeighbors, IntoNeighborsDirected, NodeCompactIndexable, NodeCount,
+    GraphBase, IntoNeighborsDirected, NodeCompactIndexable, NodeCount,
 };
 use crate::Direction;
 use fixedbitset::FixedBitSet;

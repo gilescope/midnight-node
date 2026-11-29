@@ -17,27 +17,18 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::AssignedNative,
-    instructions::{ArithInstructions, AssignmentInstructions},
-    verifier::{
-        utils::{mul_add, try_reduce},
-        SelfEmulation,
-    },
+    field::AssignedNative
+,
+    verifier::
+
+SelfEmulation
+,
 };
 
 pub(crate) mod lookup;
 pub(crate) mod permutation;
 pub(crate) mod trash;
 
-/// Function to evaluate expressions in-circuit.
-pub(crate) fn eval_expression<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    scalar_chip: &S::ScalarChip,
-    advice: &[AssignedNative<S::F>],   // advice evals
-    fixed: &[AssignedNative<S::F>],    // fixed evals
-    instance: &[AssignedNative<S::F>], // instance evals
-    expr: &Expression<S::F>,
-) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
 
 
 
@@ -66,17 +57,6 @@ pub(crate) fn eval_expression<S: SelfEmulation>(
 
 
 
-}
-
-pub(crate) fn compress_expressions<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    scalar_chip: &S::ScalarChip,
-    advice_evals: &[AssignedNative<S::F>],
-    fixed_evals: &[AssignedNative<S::F>],
-    instance_evals: &[AssignedNative<S::F>],
-    r: &AssignedNative<S::F>,
-    expressions: &[Expression<S::F>],
-) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
 
 
 
@@ -95,4 +75,24 @@ pub(crate) fn compress_expressions<S: SelfEmulation>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

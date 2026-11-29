@@ -22,7 +22,7 @@
 
 use super::{
 	fragment::MessageId,
-	sphinx::{SurbId, SurbPayloadEncryptionKeys, SURB_ID_SIZE},
+	sphinx::{SurbId, SurbPayloadEncryptionKeys},
 };
 use hashlink::{linked_hash_map, LinkedHashMap};
 use log::debug;

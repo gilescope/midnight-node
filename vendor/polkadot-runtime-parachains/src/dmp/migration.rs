@@ -20,7 +20,7 @@
 //! ([`v0::DownwardMessageQueues`]) into the paged layout
 //! ([`DownwardMessageQueueMeta`] + [`DownwardMessageQueuePages`]).
 
-use super::{inbound_downward_queue::InboundDownwardQueue, *};
+use super::*;
 #[cfg(feature = "try-runtime")]
 use alloc::collections::btree_map::BTreeMap;
 use alloc::vec::Vec;
@@ -48,8 +48,8 @@ pub enum MigrationCursor {
 /// The in-code storage version.
 pub const STORAGE_VERSION: StorageVersion = StorageVersion::new(1);
 
-/// Identifier for migrations of this pallet.
-const PALLET_MIGRATIONS_ID: &[u8; 21] = b"cumulus-dmp-queue-mbm";
+
+
 
 /// The OLD (pre-paged) storage layout.
 pub mod v0 {

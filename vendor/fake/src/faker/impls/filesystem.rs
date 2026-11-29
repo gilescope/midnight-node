@@ -1,8 +1,8 @@
 use crate::faker::boolean::raw::Boolean;
 use crate::faker::filesystem::raw::*;
 use crate::impls::std::path::PathFaker;
-use crate::locales::{Data, EN};
-use crate::{Dummy, Fake};
+use crate::locales::Data;
+use crate::Dummy;
 use rand::seq::SliceRandom;
 use rand::Rng;
 use std::path::PathBuf;

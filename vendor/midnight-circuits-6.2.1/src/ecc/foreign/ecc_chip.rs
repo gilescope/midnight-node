@@ -20,8 +20,8 @@
 
 use std::{
     cell::RefCell,
-    cmp::max,
-    collections::HashMap,
+    cmp::max
+,
     fmt::Debug,
     hash::{Hash, Hasher},
     rc::Rc,
@@ -59,12 +59,12 @@ use crate::{
         params::FieldEmulationParams,
     },
     instructions::{
-        ArithInstructions, AssertionInstructions, AssignmentInstructions, ControlFlowInstructions,
+        AssertionInstructions, AssignmentInstructions, ControlFlowInstructions,
         DecompositionInstructions, EccInstructions, EqualityInstructions, NativeInstructions,
         PublicInputInstructions, ScalarFieldInstructions, ZeroInstructions,
     },
-    types::{AssignedBit, AssignedField, AssignedNative, InnerConstants, InnerValue, Instantiable},
-    utils::util::{big_to_fe, bigint_to_fe, fe_to_big, fe_to_le_bits, glv_scalar_decomposition},
+    types::{AssignedBit, AssignedField, AssignedNative, InnerConstants, InnerValue, Instantiable}
+,
 };
 
 /// Foreign ECC configuration.

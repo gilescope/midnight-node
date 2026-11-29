@@ -22,11 +22,11 @@
 //! this module.
 
 use crate::{
-	configuration,
-	disputes::DisputesHandler,
-	inclusion::{self, CandidateCheckContext},
-	initializer,
-	metrics::METRICS,
+	configuration
+,
+	inclusion::{self},
+	initializer
+,
 	paras, scheduler,
 	shared::{self, AllowedSchedulingParentsTracker},
 	ParaId,
@@ -39,27 +39,27 @@ use alloc::{
 use bitvec::prelude::BitVec;
 use core::result::Result;
 use frame_support::{
-	defensive,
-	dispatch::{DispatchErrorWithPostInfo, PostDispatchInfo},
+	
+dispatch::{DispatchErrorWithPostInfo, PostDispatchInfo},
 	inherent::{InherentData, InherentIdentifier, MakeFatalError, ProvideInherent},
-	pallet_prelude::*,
-	traits::Randomness,
+	pallet_prelude::*
+,
 };
 
 use frame_system::pallet_prelude::*;
-use pallet_babe::{self, ParentBlockRandomness};
+use pallet_babe::{self};
 use polkadot_primitives::{
-	effective_minimum_backing_votes, node_features::FeatureIndex, BackedCandidate,
-	CandidateDescriptorVersion, CandidateHash, CandidateReceiptV2 as CandidateReceipt,
-	CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet, CoreIndex, DisputeStatementSet,
-	HeadData, InherentData as ParachainsInherentData, MultiDisputeStatementSet,
-	ScrapedOnChainVotes, SessionIndex, SignedAvailabilityBitfields, SigningContext,
-	UncheckedSignedAvailabilityBitfield, UncheckedSignedAvailabilityBitfields, ValidatorId,
+	BackedCandidate
+, CandidateHash, CandidateReceiptV2 as CandidateReceipt,
+	CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet, CoreIndex, DisputeStatementSet
+, InherentData as ParachainsInherentData, MultiDisputeStatementSet,
+	ScrapedOnChainVotes, SessionIndex, SignedAvailabilityBitfields
+, UncheckedSignedAvailabilityBitfields, ValidatorId,
 	ValidatorIndex, ValidityAttestation, PARACHAINS_INHERENT_IDENTIFIER,
 };
 use rand::{seq::SliceRandom, SeedableRng};
 use scale_info::TypeInfo;
-use sp_runtime::traits::{Header as HeaderT, One, Saturating};
+use sp_runtime::traits::{Header as HeaderT, Saturating};
 
 mod misc;
 mod weights;
@@ -147,11 +147,7 @@ pub mod pallet {
 	#[pallet::storage]
 	pub type OnChainVotes<T: Config> = StorageValue<_, ScrapedOnChainVotes<T::Hash>>;
 
-	/// Update the disputes statements set part of the on-chain votes.
-	pub(crate) fn set_scrapable_on_chain_disputes<T: Config>(
-		session: SessionIndex,
-		checked_disputes: CheckedMultiDisputeStatementSet,
-	) { unreachable!() 
+	
 
 
 
@@ -165,16 +161,13 @@ pub mod pallet {
 
 
 
-}
 
-	/// Update the backing votes including part of the on-chain votes.
-	pub(crate) fn set_scrapable_on_chain_backings<T: Config>(
-		session: SessionIndex,
-		backing_validators_per_candidate: Vec<(
-			CandidateReceipt<T::Hash>,
-			Vec<(ValidatorIndex, ValidityAttestation)>,
-		)>,
-	) { unreachable!() 
+
+
+
+
+
+	
 
 
 
@@ -186,7 +179,14 @@ pub mod pallet {
 
 
 
-}
+
+
+
+
+
+
+
+
 
 	#[pallet::hooks]
 	impl<T: Config> Hooks<BlockNumberFor<T>> for Pallet<T> {
@@ -574,204 +574,7 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	fn back_candidates(
-		concluded_invalid_hashes: BTreeSet<CandidateHash>,
-		backed_candidates: Vec<BackedCandidate<T::Hash>>,
-	) -> Result<
-		(
-			Vec<(CandidateReceipt<T::Hash>, Vec<(ValidatorIndex, ValidityAttestation)>)>,
-			BTreeMap<ParaId, Vec<(BackedCandidate<T::Hash>, CoreIndex)>>,
-		),
-		DispatchErrorWithPostInfo,
-	> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-/// Derive a bitfield from dispute
-pub(super) fn create_disputed_bitfield<'a, I>(
-	expected_bits: usize,
-	freed_cores: I,
-) -> DisputedBitfield
-where
-	I: 'a + IntoIterator<Item = &'a CoreIndex>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Select a random subset, with preference for certain indices.
-///
-/// Adds random items to the set until all candidates
-/// are tried or the remaining weight is depleted.
-///
-/// Returns the weight of all selected items from `selectables`
-/// as well as their indices in ascending order.
-fn random_sel<X, F: Fn(&X) -> Weight>(
-	rng: &mut rand_chacha::ChaChaRng,
-	selectables: &[X],
-	mut preferred_indices: Vec<usize>,
-	weight_fn: F,
-	weight_limit: Weight,
-) -> (Weight, Vec<usize>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Considers an upper threshold that the inherent data must not exceed.
-///
-/// If there is sufficient space, all bitfields and all candidates
-/// will be included.
-///
-/// Otherwise tries to include all disputes, and then tries to fill the remaining space with
-/// bitfields and then candidates.
-///
-/// The selection process is random. For candidates, there is an exception for code upgrades as they
-/// are preferred. And for disputes, local and older disputes are preferred (see
-/// `limit_and_sanitize_disputes`). for backed candidates, since with a increasing number of
-/// parachains their chances of inclusion become slim. All backed candidates  are checked
-/// beforehand in `fn create_inherent_inner` which guarantees sanity.
-///
-/// Assumes disputes are already filtered by the time this is called.
-///
-/// Returns the total weight consumed by `bitfields` and `candidates`.
-pub(crate) fn apply_weight_limit<T: Config + inclusion::Config>(
-	candidates: &mut Vec<BackedCandidate<<T>::Hash>>,
-	bitfields: &mut UncheckedSignedAvailabilityBitfields,
-	max_consumable_weight: Weight,
-	rng: &mut rand_chacha::ChaChaRng,
-) -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	
 
 
 
@@ -827,6 +630,203 @@ pub(crate) fn apply_weight_limit<T: Config + inclusion::Config>(
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Filter bitfields based on freed core indices, validity, and other sanity checks.
 ///
@@ -1160,55 +1160,6 @@ fn sanitize_backed_candidates<T: crate::inclusion::Config>(
 
 }
 
-fn count_backed_candidates<B>(backed_candidates: &BTreeMap<ParaId, Vec<B>>) -> usize { unreachable!() 
-
-}
-
-/// Derive entropy from babe provided per block randomness.
-///
-/// In the odd case none is available, uses the `parent_hash` and
-/// a const value, while emitting a warning.
-fn compute_entropy<T: Config>(parent_hash: T::Hash) -> [u8; 32] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Limit disputes in place.
-///
-/// Assumes ordering of disputes, retains sorting of the statement.
-///
-/// Prime source of overload safety for dispute votes:
-/// 1. Check accumulated weight does not exceed the maximum block weight.
-/// 2. If exceeded:
-///   1. Check validity of all dispute statements sequentially
-/// 2. If not exceeded:
-///   1. If weight is exceeded by locals, pick the older ones (lower indices) until the weight limit
-///      is reached.
-///
-/// Returns the consumed weight amount, that is guaranteed to be less than the provided
-/// `max_consumable_weight`.
-fn limit_and_sanitize_disputes<
-	T: Config,
-	CheckValidityFn: FnMut(DisputeStatementSet) -> Option<CheckedDisputeStatementSet>,
->(
-	disputes: MultiDisputeStatementSet,
-	mut dispute_statement_set_valid: CheckValidityFn,
-	max_consumable_weight: Weight,
-) -> (Vec<CheckedDisputeStatementSet>, Weight) { unreachable!() 
 
 
 
@@ -1243,18 +1194,59 @@ fn limit_and_sanitize_disputes<
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Helper function for filtering candidates which don't pass the given predicate. When/if the first
 // candidate which failed the predicate is found, all the other candidates that follow are dropped.
-fn retain_candidates<
-	T: inclusion::Config + paras::Config + inclusion::Config,
-	F: FnMut(ParaId, &mut C) -> bool,
-	C,
->(
-	candidates_per_para: &mut BTreeMap<ParaId, Vec<C>>,
-	mut pred: F,
-) { unreachable!() 
 
 
 
@@ -1275,7 +1267,15 @@ fn retain_candidates<
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 // Filters statements from disabled validators in `BackedCandidate` and does a few more sanity
 // checks.
@@ -1563,21 +1563,6 @@ fn map_candidates_to_cores<T: configuration::Config + scheduler::Config + inclus
 }
 
 // Must be called only for candidates that have been sanitized already.
-fn get_core_index<T: configuration::Config + scheduler::Config + inclusion::Config>(
-	allowed_scheduling_parents: &AllowedSchedulingParentsTracker<T::Hash, BlockNumberFor<T>>,
-	candidate: &BackedCandidate<T::Hash>,
-) -> Option<CoreIndex> { unreachable!() 
-
-
-
-
-
-}
-
-fn get_injected_core_index<T: configuration::Config + scheduler::Config + inclusion::Config>(
-	allowed_scheduling_parents: &AllowedSchedulingParentsTracker<T::Hash, BlockNumberFor<T>>,
-	candidate: &BackedCandidate<T::Hash>,
-) -> Option<CoreIndex> { unreachable!() 
 
 
 
@@ -1633,4 +1618,19 @@ fn get_injected_core_index<T: configuration::Config + scheduler::Config + inclus
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -4,8 +4,8 @@ use quote::ToTokens;
 use std::mem;
 use syn::punctuated::Punctuated;
 use syn::{
-    parse_quote, Data, DeriveInput, Expr, ExprPath, GenericArgument, GenericParam, Generics, Macro,
-    Path, PathArguments, QSelf, ReturnType, Token, Type, TypeParamBound, TypePath, WherePredicate,
+    Data, DeriveInput, Expr, ExprPath, Generics, Macro,
+    Path, PathArguments, QSelf, ReturnType, Type, TypeParamBound, TypePath,
 };
 
 pub fn replace_receiver(input: &mut DeriveInput) { unreachable!() 
@@ -22,17 +22,13 @@ pub fn replace_receiver(input: &mut DeriveInput) { unreachable!()
 struct ReplaceReceiver<'a>(&'a TypePath);
 
 impl ReplaceReceiver<'_> {
-    fn self_ty(&self, span: Span) -> TypePath { unreachable!() 
-
-
-
-}
-
-    fn self_to_qself(&self, qself: &mut Option<QSelf>, path: &mut Path) { unreachable!() 
+    
 
 
 
 
+
+    
 
 
 
@@ -51,15 +47,13 @@ impl ReplaceReceiver<'_> {
 
 
 
-}
-
-    fn self_to_expr_path(&self, path: &mut Path) { unreachable!() 
 
 
 
 
 
 
+    
 
 
 
@@ -67,7 +61,13 @@ impl ReplaceReceiver<'_> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl ReplaceReceiver<'_> {

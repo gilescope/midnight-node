@@ -1,9 +1,9 @@
 use super::CSLParser;
 use crate::csl;
 use crate::tx_parser::context::ParserContext;
-use whisky_common::{
-    MintItem, WError,
-};
+use whisky_common::
+MintItem
+;
 
 impl CSLParser {
     pub fn get_mints(&self) -> &Vec<MintItem> { unreachable!() 

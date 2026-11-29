@@ -838,30 +838,30 @@ where
         Ok(())
     }
 
-    /// Modular multiplication. Returns `(x * y) % m`.
-    fn mod_mul(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedBigUint<F>,
-        y: &AssignedBigUint<F>,
-        m: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+    
 
 
 
-}
-
-    /// Modular multiplication. Returns `(x * x) % m`.
-    fn mod_square(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedBigUint<F>,
-        m: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 
     /// Returns `1` iff `x >= y`.
     fn geq(

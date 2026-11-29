@@ -1,4 +1,4 @@
-use crate::{Dummy, Fake, Faker};
+use crate::{Dummy, Faker};
 use rand::distributions::{Distribution, Uniform};
 use rand::Rng;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddrV4, SocketAddrV6};

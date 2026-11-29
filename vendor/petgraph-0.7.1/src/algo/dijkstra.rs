@@ -1,11 +1,11 @@
 use std::collections::hash_map::Entry::{Occupied, Vacant};
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::HashMap;
 
 use std::hash::Hash;
 
 use crate::algo::Measure;
 use crate::scored::MinScored;
-use crate::visit::{EdgeRef, IntoEdges, VisitMap, Visitable};
+use crate::visit::{IntoEdges, Visitable};
 
 /// \[Generic\] Dijkstra's shortest path algorithm.
 ///

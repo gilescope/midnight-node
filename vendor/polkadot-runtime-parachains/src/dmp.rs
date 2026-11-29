@@ -55,7 +55,7 @@ use polkadot_core_primitives::{InboundDownwardQueueMeta, PageIndex};
 use polkadot_primitives::{DownwardMessage, Hash, Id as ParaId, InboundDownwardMessage};
 use sp_core::MAX_POSSIBLE_ALLOCATION;
 use sp_runtime::{
-	traits::{BlakeTwo256, Hash as HashT},
+	traits::Hash as HashT,
 	FixedU128,
 };
 use xcm::latest::SendError;

@@ -19,12 +19,12 @@ use utils::{Bits, DenseBits};
 
 use self::{
     keccakf_operations::types::AssignedKeccakState,
-    utils::{AssignedDenseBits, AssignedSpreadBits, SpreadBits},
+    utils::{AssignedDenseBits, AssignedSpreadBits},
 };
 use crate::{
     constants::{
-        KECCAK_ABSORB_BYTES, KECCAK_ABSORB_LANES, KECCAK_LANE_SIZE, KECCAK_NUM_ROUNDS,
-        KECCAK_SQUEEZE_BYTES, KECCAK_WIDTH,
+        KECCAK_ABSORB_BYTES, KECCAK_ABSORB_LANES, KECCAK_LANE_SIZE,
+        KECCAK_SQUEEZE_BYTES,
     },
     instructions::Keccackf1600Instructions,
 };

@@ -16,7 +16,7 @@ use std::cmp::Ordering;
 use std::collections::{hash_map::Iter, HashMap, HashSet};
 use std::hash::Hash;
 
-use crate::visit::{DfsPostOrder, GraphBase, IntoNeighbors, Visitable, Walker};
+use crate::visit::{GraphBase, IntoNeighbors, Visitable, Walker};
 
 /// The dominance relation for some graph and root.
 #[derive(Debug, Clone)]
@@ -147,9 +147,9 @@ where
 }
 }
 
-/// The undefined dominator sentinel, for when we have not yet discovered a
-/// node's dominator.
-const UNDEFINED: usize = ::std::usize::MAX;
+
+
+
 
 /// This is an implementation of the engineered ["Simple, Fast Dominance
 /// Algorithm"][0] discovered by Cooper et al.
@@ -240,50 +240,6 @@ where
 
 }
 
-fn intersect(dominators: &[usize], mut finger1: usize, mut finger2: usize) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
-
-fn predecessor_sets_to_idx_vecs<N>(
-    post_order: &[N],
-    node_to_post_order_idx: &HashMap<N, usize>,
-    mut predecessor_sets: HashMap<N, HashSet<N>>,
-) -> Vec<Vec<usize>>
-where
-    N: Copy + Eq + Hash,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-type PredecessorSets<NodeId> = HashMap<NodeId, HashSet<NodeId>>;
-
-fn simple_fast_post_order<G>(
-    graph: G,
-    root: G::NodeId,
-) -> (Vec<G::NodeId>, PredecessorSets<G::NodeId>)
-where
-    G: IntoNeighbors + Visitable,
-    <G as GraphBase>::NodeId: Eq + Hash,
-{ unreachable!() 
 
 
 
@@ -299,7 +255,51 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

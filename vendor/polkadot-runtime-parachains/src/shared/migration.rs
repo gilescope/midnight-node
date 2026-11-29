@@ -54,23 +54,23 @@ pub mod v1 {
 	impl<Hash: PartialEq, BlockNumber: AtLeast32BitUnsigned + Copy>
 		AllowedRelayParentsTracker<Hash, BlockNumber>
 	{
-		pub(crate) fn hypothetical_earliest_block_number(
-			&self,
-			now: BlockNumber,
-			max_ancestry_len: u32,
-		) -> BlockNumber { unreachable!() 
-
-
-
-}
-
-		pub(crate) fn get_number(&self, relay_parent: Hash) -> Option<BlockNumber> { unreachable!() 
+		
 
 
 
 
 
-}
+
+
+
+
+		
+
+
+
+
+
+
 	}
 }
 

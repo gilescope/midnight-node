@@ -16,7 +16,7 @@
 //! scalars only.
 //! (The bases are assumed to be fixed and globally known.)
 
-use std::collections::{btree_map::Entry, BTreeMap};
+use std::collections::BTreeMap;
 
 use ff::Field;
 use midnight_curves::msm::msm_best;
@@ -26,14 +26,14 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::AssignedNative,
-    instructions::{AssignmentInstructions, PublicInputInstructions},
+    field::AssignedNative
+,
     types::{InnerValue, Instantiable},
     verifier::{
         types::SelfEmulation,
-        utils::{
-            add_bounded_scalars, assign_bounded_scalars, mul_bounded_scalars, AssignedBoundedScalar,
-        },
+        utils::
+AssignedBoundedScalar
+,
     },
 };
 
@@ -302,11 +302,7 @@ impl<S: SelfEmulation> AssignedMsm<S> {
 }
 
 impl<S: SelfEmulation> AssignedMsm<S> {
-    pub(crate) fn in_circuit_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        curve_chip: &S::CurveChip,
-    ) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
+    
 
 
 
@@ -321,7 +317,11 @@ impl<S: SelfEmulation> AssignedMsm<S> {
 
 
 
-}
+
+
+
+
+
 
     pub(crate) fn constrain_as_public_input(
         &self,
@@ -342,12 +342,7 @@ impl<S: SelfEmulation> AssignedMsm<S> {
 
 }
 
-    pub(crate) fn constrain_as_public_input_with_committed_scalars(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        curve_chip: &S::CurveChip,
-        scalar_chip: &S::ScalarChip,
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -361,7 +356,12 @@ impl<S: SelfEmulation> AssignedMsm<S> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> AssignedMsm<S> {

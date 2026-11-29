@@ -26,17 +26,17 @@ pub struct UnionFind<K> {
     rank: Vec<u8>,
 }
 
-#[inline]
-unsafe fn get_unchecked<K>(xs: &[K], index: usize) -> &K { unreachable!() 
 
 
-}
-
-#[inline]
-unsafe fn get_unchecked_mut<K>(xs: &mut [K], index: usize) -> &mut K { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
 
 impl<K> UnionFind<K>
 where
@@ -80,7 +80,7 @@ where
 
 }
 
-    unsafe fn find_mut_recursive(&mut self, mut x: K) -> K { unreachable!() 
+    
 
 
 
@@ -89,7 +89,7 @@ where
 
 
 
-}
+
 
     /// Returns `true` if the given elements belong to the same set, and returns
     /// `false` otherwise.

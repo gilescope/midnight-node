@@ -11,7 +11,7 @@ use core::time::Duration as StdDuration;
 use std::io;
 
 use powerfmt::ext::FormatterExt as _;
-use powerfmt::smart_display::{self, FormatterOptions, Metadata, SmartDisplay};
+use powerfmt::smart_display::{FormatterOptions, Metadata, SmartDisplay};
 
 #[cfg(feature = "formatting")]
 use crate::formatting::Formattable;

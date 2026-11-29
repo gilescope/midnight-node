@@ -276,7 +276,7 @@ impl WeierstrassCurve for P256 {
 
 // Implementation for Bls12-381.
 use group::cofactor::CofactorGroup;
-use midnight_curves::{Fp as BlsBase, G1Affine, G1Projective};
+use midnight_curves::{Fp as BlsBase, G1Projective};
 
 impl CircuitCurve for G1Projective {
     type Base = BlsBase;

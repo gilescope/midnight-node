@@ -61,33 +61,33 @@ use futures::FutureExt;
 use metrics::MetricsLink as PrometheusMetrics;
 use parking_lot::RwLock;
 use prometheus_endpoint::Registry as PrometheusRegistry;
-use sc_client_api::{backend::StorageProvider, Backend, StorageKey};
+use sc_client_api::{backend::StorageProvider, Backend};
 use sc_keystore::LocalKeystore;
-use schnellru::{ByLength, LruMap};
+use schnellru::LruMap;
 use sp_blockchain::HeaderBackend;
-use sp_core::{crypto::UncheckedFrom, hexdisplay::HexDisplay, traits::SpawnNamed, Decode, Encode};
+use sp_core::{crypto::UncheckedFrom, traits::SpawnNamed, Decode, Encode};
 use sp_runtime::traits::Block as BlockT;
 use sp_statement_store::{
 	runtime_api::{StatementSource, StatementStoreExt},
-	AccountId, AdmittedBatch, BlockHash, Channel, DecryptionKey, FilterDecision, Hash,
-	InvalidReason, OptimizedTopicFilter, RejectionReason, Result, SignatureVerificationResult,
+	AccountId, AdmittedBatch, BlockHash, Channel, DecryptionKey, FilterDecision, Hash
+, OptimizedTopicFilter, RejectionReason, Result,
 	Statement, StatementAllowance, StatementEvent, SubmitResult, Topic,
 };
 pub use sp_statement_store::{Error, StatementStore, MAX_TOPICS};
 use std::{
 	collections::{BTreeMap, HashMap, HashSet},
 	sync::{
-		atomic::{AtomicUsize, Ordering as AtomicOrdering},
+		atomic::AtomicUsize,
 		Arc, Weak,
 	},
-	time::{Duration, Instant},
+	time::Duration,
 };
 pub use subscription::{
 	AddFilterError, MultiFilterEventStream, MultiFilterSubscriptionApi,
 	MultiFilterSubscriptionEvent, StatementStoreSubscriptionApi, SubscriptionHandle,
 	MAX_FILTERS_PER_SUBSCRIPTION,
 };
-use subscription::{ReplayBatch, ReplaySnapshotProvider, REPLAY_CHUNK_RAW_BYTES};
+use subscription::{ReplayBatch, ReplaySnapshotProvider};
 
 const KEY_VERSION: &[u8] = b"version".as_slice();
 const CURRENT_VERSION: u32 = 2;
@@ -98,7 +98,7 @@ const CURRENT_VERSION: u32 = 2;
 /// consistent with the statement data and makes startup independent of the store size.
 const KEY_COUNTERS: &[u8] = b"counters".as_slice();
 
-const MIGRATION_COMMIT_CHUNK: usize = 100_000;
+
 
 /// A single raw database operation: writes `value` under `key` in `column`, or deletes the key
 /// when `value` is `None`.
@@ -135,19 +135,14 @@ impl<'a> MigrationBatch<'a> {
 
 }
 
-	fn flush_if_full(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-}
-
-	fn flush(&mut self) -> Result<()> { unreachable!() 
+	
 
 
 
 
 
+
+	
 
 
 
@@ -157,12 +152,17 @@ impl<'a> MigrationBatch<'a> {
 
 
 
-}
-
-	fn finish(mut self) -> Result<usize> { unreachable!() 
 
 
-}
+
+
+
+
+
+	
+
+
+
 }
 
 const LOG_TARGET: &str = "statement-store";
@@ -186,8 +186,8 @@ const MAX_EXPIRY_ACCOUNTS_PER_ITERATION: usize = 10_000;
 /// Maximum time in milliseconds to spend checking for expiry in a single iteration.
 const MAX_EXPIRY_TIME_PER_ITERATION: Duration = Duration::from_millis(100);
 
-/// Number of subscription filter worker tasks.
-const NUM_FILTER_WORKERS: usize = 1;
+
+
 
 const MAINTENANCE_PERIOD: std::time::Duration = std::time::Duration::from_secs(29);
 
@@ -242,9 +242,9 @@ const SUMMARY_CACHE_ACCOUNTS: u32 = 131_072;
 #[cfg(test)]
 const SUMMARY_CACHE_ACCOUNTS: u32 = 4;
 
-const INDEX_EMPTY_VALUE: &[u8] = &[];
-const DEC_KEY_TAG_NONE: u8 = 0;
-const DEC_KEY_TAG_SOME: u8 = 1;
+
+
+
 
 fn topic_index_key(topic: &Topic, hash: &Hash) -> Vec<u8> { unreachable!() 
 
@@ -396,9 +396,6 @@ fn account_index_ops(
 
 }
 
-/// The account id immediately after `account` in the index ordering, or `None` when `account`
-/// is the maximum id.
-fn next_account_id(mut account: AccountId) -> Option<AccountId> { unreachable!() 
 
 
 
@@ -409,7 +406,10 @@ fn next_account_id(mut account: AccountId) -> Option<AccountId> { unreachable!()
 
 
 
-}
+
+
+
+
 
 /// Extracts the trailing hash from a composite index key, if it is long enough.
 fn hash_from_index_key(key: &[u8]) -> Option<Hash> { unreachable!() 
@@ -454,10 +454,10 @@ fn statement_index_ops(
 struct Expiry(u64);
 
 impl Expiry {
-	/// Returns the expiration timestamp in seconds
-	fn get_expiration_timestamp_secs(self) -> u64 { unreachable!() 
+	
 
-}
+
+
 }
 
 #[derive(PartialEq, Eq, Clone, Copy)]
@@ -495,22 +495,22 @@ struct StatementsForAccount {
 }
 
 impl StatementsForAccount {
-	fn insert_entry(&mut self, hash: Hash, expiry: Expiry, details: EntryDetails) { unreachable!() 
-
-
-
-
-
-}
-
-	fn remove_entry(&mut self, key: &PriorityKey) -> Option<EntryDetails> { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+	
+
+
+
+
+
+
+
 }
 
 /// Default number of concurrent workers for statement validation.
@@ -596,8 +596,7 @@ impl QueryIndex {
 
 }
 
-	/// Records a removed statement: decrements cardinalities and drops the hash from `recent`.
-	fn note_remove(&mut self, hash: &Hash, statement: &Statement) { unreachable!() 
+	
 
 
 
@@ -616,12 +615,13 @@ impl QueryIndex {
 
 
 
-}
 
-	/// Takes and clears the set of recently added hashes with their admission sequence numbers.
-	fn take_recent(&mut self) -> HashMap<Hash, u64> { unreachable!() 
 
-}
+
+	
+
+
+
 }
 
 /// Statement count and total data size of one account.
@@ -680,11 +680,7 @@ where
 	BE: Backend<Block> + 'static,
 	Client: HeaderBackend<Block> + StorageProvider<Block, BE> + Send + Sync + 'static,
 {
-	fn read_allowance(
-		&self,
-		account_id: &AccountId,
-		allowance_block: AllowanceBlock,
-	) -> Result<Option<StatementAllowance>> { unreachable!() 
+	
 
 
 
@@ -701,7 +697,11 @@ where
 
 
 
-}
+
+
+
+
+
 }
 
 /// Statement store.
@@ -779,13 +779,13 @@ impl IndexSet {
 
 }
 
-	/// Full key of `hash` within this set's column, for point membership lookups.
-	fn member_key(&self, hash: &Hash) -> Vec<u8> { unreachable!() 
+	
 
 
 
 
-}
+
+
 
 	/// Cardinality of this set, read from the in-memory cardinality counters.
 	fn len(&self, read_index: &QueryIndex) -> usize { unreachable!() 
@@ -3033,12 +3033,7 @@ impl StatementStoreSubscriptionApi for Store {
 }
 
 impl Store {
-	/// Body of [`StatementStore::remove`], reporting whether a statement was actually removed.
-	///
-	/// `Ok(false)` means no (decodable) statement is stored under `hash` — it was already gone,
-	/// or its body is corrupt. A corrupt body cannot be tied back to its index rows, so nothing
-	/// is removed at all.
-	fn remove_statement(&self, hash: &Hash) -> Result<bool> { unreachable!() 
+	
 
 
 
@@ -3121,20 +3116,14 @@ impl Store {
 
 
 
-}
 
-	/// Reports an [`col::INDEX_BY_EXPIRY`] row that survived its statement,
-	/// re-checking under the submit lock — every commit happens under it — that the row is indeed
-	/// orphaned: a concurrent removal deletes the row along with its statement, and a concurrent
-	/// re-admission of the same statement recreates the same content-derived key together with a
-	/// body.
-	fn report_orphan_expiry_row(&self, expiry: u64, hash: &Hash) { unreachable!() 
 
 
 
 
 
 
+	
 
 
 
@@ -3143,7 +3132,18 @@ impl Store {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> { unreachable!() 
 
