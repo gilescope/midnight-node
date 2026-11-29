@@ -12,27 +12,27 @@ pub struct SampleTable {
 }
 
 impl SampleTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn add_sample(
-        &mut self,
-        timestamp: Timestamp,
-        stack_index: Option<usize>,
-        cpu_delta: CpuDelta,
-        weight: i32,
-    ) { unreachable!() 
+
+    
 
 
 
 
-}
-
-    pub fn modify_last_sample(&mut self, timestamp: Timestamp, weight: i32) { unreachable!() 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
 }
 
 impl Serialize for SampleTable {

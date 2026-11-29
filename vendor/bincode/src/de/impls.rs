@@ -1,10 +1,10 @@
 use super::{
-    read::{BorrowReader, Reader},
+    read::Reader,
     BorrowDecode, BorrowDecoder, Decode, Decoder,
 };
 use crate::{
-    config::{Endianness, IntEncoding, InternalEndianConfig, InternalIntEncodingConfig},
-    error::{DecodeError, IntegerType},
+    
+error::DecodeError,
     impl_borrow_decode,
 };
 use core::{

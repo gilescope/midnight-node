@@ -109,10 +109,6 @@ where
 }
 }
 
-fn format_arguments<'a, T: Text<'a>>(arguments: &[(T::Value, Value<'a, T>)], f: &mut Formatter)
-where
-    T: Text<'a>,
-{ unreachable!() 
 
 
 
@@ -128,7 +124,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<'a, T: Text<'a>> Displayable for Field<'a, T>
 where

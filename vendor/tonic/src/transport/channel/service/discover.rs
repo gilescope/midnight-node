@@ -23,9 +23,9 @@ pub(crate) struct DynamicServiceStream<K: Hash + Eq + Clone> {
 }
 
 impl<K: Hash + Eq + Clone> DynamicServiceStream<K> {
-    pub(crate) fn new(changes: Receiver<Change<K, Endpoint>>) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<K: Hash + Eq + Clone> Stream for DynamicServiceStream<K> {

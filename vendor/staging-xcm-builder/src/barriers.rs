@@ -17,7 +17,7 @@
 //! Various implementations for `ShouldExecute`.
 
 use crate::{CreateMatcher, MatchXcm};
-use core::{marker::PhantomData, ops::ControlFlow, result::Result};
+use core::{marker::PhantomData, result::Result};
 use frame_support::
 
 traits::{Contains, ContainsPair, Get, Nothing, ProcessMessageError}

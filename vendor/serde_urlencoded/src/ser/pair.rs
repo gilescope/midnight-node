@@ -17,14 +17,14 @@ impl<'input, 'target, Target> PairSerializer<'input, 'target, Target>
 where
     Target: 'target + UrlEncodedTarget,
 {
-    pub fn new(
-        urlencoder: &'target mut UrlEncodedSerializer<'input, Target>,
-    ) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
 }
 
 impl<'input, 'target, Target> ser::Serializer
@@ -257,15 +257,15 @@ enum PairState {
 }
 
 impl Error {
-    fn done() -> Self { unreachable!() 
+    
 
-}
 
-    fn not_done() -> Self { unreachable!() 
 
-}
+    
 
-    fn unsupported_pair() -> Self { unreachable!() 
 
-}
+
+    
+
+
 }

@@ -15,10 +15,7 @@ composite_rejection! {
 }
 
 impl FailedToBufferBody {
-    pub(crate) fn from_err<E>(err: E) -> Self
-    where
-        E: Into<BoxError>,
-    { unreachable!() 
+    
 
 
 
@@ -34,7 +31,10 @@ impl FailedToBufferBody {
 
 
 
-}
+
+
+
+
 }
 
 define_rejection! {

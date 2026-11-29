@@ -11,7 +11,7 @@
 
 use anyhow::Result;
 use operator::OpPrinter;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fmt;
 use std::io;
 use std::marker;

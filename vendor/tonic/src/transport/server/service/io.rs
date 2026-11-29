@@ -15,9 +15,9 @@ pub(crate) struct ConnectInfoLayer<T> {
 }
 
 impl<T> ConnectInfoLayer<T> {
-    pub(crate) fn new(connect_info: T) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<S, T> Layer<S> for ConnectInfoLayer<T>
@@ -38,12 +38,12 @@ pub(crate) struct ConnectInfo<S, T> {
 }
 
 impl<S, T> ConnectInfo<S, T> {
-    fn new(inner: S, connect_info: T) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<S, IO, ReqBody> Service<http::Request<ReqBody>> for ConnectInfo<S, ServerIoConnectInfo<IO>>
@@ -97,25 +97,25 @@ impl<IO: Connected> Clone for ServerIoConnectInfo<IO> {
 }
 
 impl<IO> ServerIo<IO> {
-    pub(in crate::transport) fn new_io(io: IO) -> Self { unreachable!() 
+    
 
-}
+
 
     #[cfg(feature = "_tls-any")]
     pub(in crate::transport) fn new_tls_io(io: TlsStream<IO>) -> Self { unreachable!() 
 
 }
 
-    pub(in crate::transport) fn connect_info(&self) -> ServerIoConnectInfo<IO>
-    where
-        IO: Connected,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 }
 
 impl<IO> AsyncRead for ServerIo<IO>

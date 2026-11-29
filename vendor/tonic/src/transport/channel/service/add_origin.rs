@@ -13,7 +13,7 @@ pub(crate) struct AddOrigin<T> {
 }
 
 impl<T> AddOrigin<T> {
-    pub(crate) fn new(inner: T, origin: Uri) -> Self { unreachable!() 
+    
 
 
 
@@ -23,7 +23,7 @@ impl<T> AddOrigin<T> {
 
 
 
-}
+
 }
 
 impl<T, ReqBody> Service<Request<ReqBody>> for AddOrigin<T>

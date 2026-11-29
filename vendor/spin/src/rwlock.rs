@@ -7,8 +7,8 @@ use crate::{
 use core::{
     cell::UnsafeCell,
     fmt,
-    marker::PhantomData,
-    mem
+    marker::PhantomData
+
 ,
     ops::{Deref, DerefMut},
 };

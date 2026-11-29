@@ -11,7 +11,7 @@ pub struct SepByAll<'a, T: Tokens, F, S, Output> {
 }
 
 impl<'a, T: Tokens, F, S, Output> SepByAll<'a, T, F, S, Output> {
-    pub(crate) fn new(tokens: &'a mut T, parser: F, separator: S) -> Self { unreachable!() 
+    
 
 
 
@@ -19,7 +19,7 @@ impl<'a, T: Tokens, F, S, Output> SepByAll<'a, T, F, S, Output> {
 
 
 
-}
+
 }
 
 impl<'a, T, F, S, Output> Tokens for SepByAll<'a, T, F, S, Output>

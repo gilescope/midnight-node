@@ -36,9 +36,9 @@ pub struct GzEncoder<R> {
     inner: bufread::GzEncoder<BufReader<R>>,
 }
 
-pub fn gz_encoder<R: Read>(inner: bufread::GzEncoder<BufReader<R>>) -> GzEncoder<R> { unreachable!() 
 
-}
+
+
 
 impl<R: Read> GzEncoder<R> {
     /// Creates a new encoder which will use the given compression level.

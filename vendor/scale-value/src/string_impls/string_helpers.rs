@@ -15,9 +15,6 @@
 
 use crate::prelude::*;
 
-/// Return the escape code for a given char, or None
-/// if there is no escape code for it.
-pub fn to_escape_code(c: char) -> Option<char> { unreachable!() 
 
 
 
@@ -29,13 +26,6 @@ pub fn to_escape_code(c: char) -> Option<char> { unreachable!()
 
 
 
-}
-
-/// Given some escape code (char following a '\'), return the
-/// unescaped char that it represents, or None if it is not a
-/// valid escape code.
-#[cfg(feature = "from-string")]
-pub fn from_escape_code(c: char) -> Option<char> { unreachable!() 
 
 
 
@@ -47,4 +37,14 @@ pub fn from_escape_code(c: char) -> Option<char> { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+

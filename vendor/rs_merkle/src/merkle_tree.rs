@@ -127,9 +127,7 @@ impl<T: Hasher> MerkleTree<T> {
 
 }
 
-    /// Returns helper nodes required to build a partial tree for the given indices
-    /// to be able to extract a root from it. Useful in constructing Merkle proofs
-    fn helper_nodes(&self, leaf_indices: &[usize]) -> Vec<T::Hash> { unreachable!() 
+    
 
 
 
@@ -139,7 +137,9 @@ impl<T: Hasher> MerkleTree<T> {
 
 
 
-}
+
+
+
 
     /// Gets all helper nodes required to build a partial merkle tree for the given indices,
     /// cloning all required hashes into the resulting vector.
@@ -585,11 +585,11 @@ impl<T: Hasher> MerkleTree<T> {
         Some(self.layer_tuples().first()?.as_slice())
     }
 
-    /// Returns the whole tree, where the first layer is leaves and
-    /// consequent layers are nodes.
-    fn layers(&self) -> Vec<Vec<T::Hash>> { unreachable!() 
+    
 
-}
+
+
+
 
     fn layer_tuples(&self) -> &[Vec<(usize, T::Hash)>] {
         self.current_working_tree.layers()

@@ -11,7 +11,7 @@ use crate::base::dimension::{Const, Dim, Dyn, U1, U2, U3, U4};
 use crate::base::storage::{Storage, StorageMut};
 use crate::base::uninit::Init;
 use crate::base::{
-    DVectorView, DefaultAllocator, Matrix, Scalar, SquareMatrix, Vector, VectorView,
+    DVectorView, DefaultAllocator, Matrix, Scalar, SquareMatrix, Vector,
 };
 
 /// # Dot/scalar product

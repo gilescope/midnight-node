@@ -4,7 +4,7 @@ use std::{
     fmt,
     future::Future,
     pin::Pin,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
 };
 
 use http::Response;
@@ -121,13 +121,13 @@ impl<B> fmt::Debug for ResponseBody<B> {
 }
 
 impl<B> ResponseBody<B> {
-    fn full(inner: B) -> Self { unreachable!() 
+    
 
-}
 
-    const fn empty() -> Self {
-        Self { inner: None }
-    }
+
+    
+
+
 }
 
 impl<B> http_body::Body for ResponseBody<B>

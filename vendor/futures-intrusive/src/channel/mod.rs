@@ -8,8 +8,8 @@ pub use self::error::{ChannelSendError, TryReceiveError, TrySendError};
 
 mod channel_future;
 use channel_future::{
-    ChannelReceiveAccess, ChannelSendAccess, RecvPollState, RecvWaitQueueEntry,
-    SendPollState, SendWaitQueueEntry,
+    ChannelReceiveAccess, ChannelSendAccess, RecvWaitQueueEntry
+, SendWaitQueueEntry,
 };
 pub use channel_future::{
     ChannelReceiveFuture, ChannelSendFuture, CloseStatus,

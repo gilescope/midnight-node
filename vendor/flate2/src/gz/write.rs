@@ -214,7 +214,7 @@ pub struct GzDecoder<W: Write> {
     header_parser: GzHeaderParser,
 }
 
-const CRC_BYTES_LEN: usize = 8;
+
 
 impl<W: Write> GzDecoder<W> {
     /// Creates a new decoder which will write uncompressed data to the stream.
@@ -287,7 +287,7 @@ impl<W: Write> GzDecoder<W> {
 
 }
 
-    fn finish_and_check_crc(&mut self) -> io::Result<()> { unreachable!() 
+    
 
 
 
@@ -309,7 +309,7 @@ impl<W: Write> GzDecoder<W> {
 
 
 
-}
+
 }
 
 impl<W: Write> Write for GzDecoder<W> {

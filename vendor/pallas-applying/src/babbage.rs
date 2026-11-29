@@ -7,8 +7,8 @@ use crate::utils::{
 
 
 
-BabbageProtParams, UTxOs,
-    ValidationError::{self},
+BabbageProtParams, UTxOs
+,
     ValidationResult,
 };
 use pallas_addresses::ScriptHash;
@@ -16,15 +16,15 @@ use pallas_codec::
 
 utils::KeepRaw
 ;
-use pallas_primitives::{
-    alonzo::RedeemerPointer,
-    babbage::{
-        Language, Mint, MintedTransactionBody, MintedTransactionOutput, MintedTx, MintedWitnessSet
-, Redeemer,
-        RequiredSigners, VKeyWitness, Value,
-    },
-    AddrKeyhash, Hash, PlutusData, PolicyId, TransactionInput,
-};
+use pallas_primitives::
+
+babbage::
+MintedTx
+
+
+
+
+;
 use pallas_traverse::MultiEraOutput;
 use std::ops::Deref;
 

@@ -22,10 +22,10 @@ use cumulus_primitives_core::{
 	relay_chain, AbridgedHostConfiguration, AbridgedHrmpChannel, ParaId,
 };
 use polkadot_primitives::{Header, UpgradeGoAhead};
-use sp_consensus_babe::{
-	
-AuthorityId, AuthorityPair, BabeAuthorityWeight,
-};
+use sp_consensus_babe::
+
+AuthorityPair
+;
 use sp_core::
 
 H256

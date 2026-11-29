@@ -3,8 +3,8 @@
 //! See [`Interceptor`] for more details.
 
 use crate::{
-    body::{boxed, BoxBody},
-    request::SanitizeHeaders,
+    body::BoxBody
+,
     Status,
 };
 use bytes::Bytes;
@@ -181,17 +181,17 @@ pub struct ResponseFuture<F> {
 }
 
 impl<F> ResponseFuture<F> {
-    fn future(future: F) -> Self { unreachable!() 
+    
 
 
 
-}
-
-    fn status(status: Status) -> Self { unreachable!() 
 
 
+    
 
-}
+
+
+
 }
 
 #[pin_project(project = KindProj)]

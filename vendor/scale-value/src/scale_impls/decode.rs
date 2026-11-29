@@ -45,17 +45,6 @@ where
     )
 }
 
-/// Decode data into a [`Composite`] according to a series of fields.
-/// Each field contains a type id and optionally a field name.
-pub fn decode_composite_as_fields<'resolver, R>(
-    input: &mut &[u8],
-    fields: &mut dyn FieldIter<'resolver, R::TypeId>,
-    types: &'resolver R,
-) -> Result<Composite<R::TypeId>, DecodeError>
-where
-    R: TypeResolver,
-    R::TypeId: Clone,
-{ unreachable!() 
 
 
 
@@ -70,7 +59,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Sequences, Tuples and Arrays all have the same methods, so decode them in the same way:
 macro_rules! to_unnamed_composite {

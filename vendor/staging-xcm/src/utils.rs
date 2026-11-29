@@ -19,17 +19,10 @@
 use crate::MAX_INSTRUCTIONS_TO_DECODE;
 
 use alloc::vec::Vec;
-use codec::{decode_vec_with_len, Compact, Decode};
+use codec::Decode;
 
 environmental::environmental!(instructions_count: u32);
 
-/// Decode a `vec` of XCM instructions.
-///
-/// This function keeps track of nested XCM instructions and enforces a total limit of
-/// `MAX_INSTRUCTIONS_TO_DECODE`.
-pub fn decode_xcm_instructions<I: codec::Input, T: Decode>(
-	input: &mut I,
-) -> Result<Vec<T>, codec::Error> { unreachable!() 
 
 
 
@@ -43,4 +36,11 @@ pub fn decode_xcm_instructions<I: codec::Input, T: Decode>(
 
 
 
-}
+
+
+
+
+
+
+
+

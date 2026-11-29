@@ -17,7 +17,7 @@
 
 use super::string_helpers;
 use crate::prelude::*;
-use crate::value_type::{BitSequence, Composite, Primitive, Value, Variant};
+use crate::value_type::{Primitive, Value};
 use core::num::ParseIntError;
 use yap::{types::StrTokens, IntoTokens, TokenLocation, Tokens};
 
@@ -394,7 +394,6 @@ at_between!(ParseBitSequenceError);
 
 
 // Parse a char like `'a'`
-fn parse_char(t: &mut StrTokens) -> Result<char, Option<ParseError>> { unreachable!() 
 
 
 
@@ -423,10 +422,10 @@ fn parse_char(t: &mut StrTokens) -> Result<char, Option<ParseError>> { unreachab
 
 
 
-}
+
+
 
 // Parse a number like `-123_456` or `234` or `+1234_5`
-fn parse_number(t: &mut StrTokens) -> Result<Primitive, Option<ParseError>> { unreachable!() 
 
 
 
@@ -473,10 +472,10 @@ fn parse_number(t: &mut StrTokens) -> Result<Primitive, Option<ParseError>> { un
 
 
 
-}
+
+
 
 // Parse a string like `"hello\n there"`
-fn parse_string(t: &mut StrTokens) -> Result<String, Option<ParseError>> { unreachable!() 
 
 
 
@@ -524,23 +523,23 @@ fn parse_string(t: &mut StrTokens) -> Result<String, Option<ParseError>> { unrea
 
 
 
-}
+
+
 
 // Parse a field in a named composite like `foo: 123` or `"hello there": 123`
-fn parse_field_name_and_value(
-    t: &mut StrTokens,
-    custom_parsers: &[CustomParser],
-) -> Result<(String, Value<()>), ParseError> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
 
 // Parse a field name in a named composite like `foo` or `"hello there"`
-fn parse_field_name(t: &mut StrTokens) -> Result<String, ParseError> { unreachable!() 
 
 
 
@@ -551,13 +550,13 @@ fn parse_field_name(t: &mut StrTokens) -> Result<String, ParseError> { unreachab
 
 
 
-}
+
+
 
 // Parse an ident used for the variant name, like `MyVariant` or the special case
 // `i"My variant name"` for idents that are not normally valid variant names, but
 // can be set in Value variants (this is to ensure that we can display and then parse
 // as many user-generated Values as possible).
-fn parse_optional_variant_ident(t: &mut StrTokens) -> Option<String> { unreachable!() 
 
 
 
@@ -569,10 +568,10 @@ fn parse_optional_variant_ident(t: &mut StrTokens) -> Option<String> { unreachab
 
 
 
-}
+
+
 
 // Parse an ident like `foo` or `MyVariant`
-fn parse_ident(t: &mut StrTokens) -> Result<String, ParseError> { unreachable!() 
 
 
 
@@ -582,29 +581,30 @@ fn parse_ident(t: &mut StrTokens) -> Result<String, ParseError> { unreachable!()
 
 
 
-}
+
+
 
 // Skip any whitespace characters
-fn skip_whitespace(t: &mut StrTokens) { unreachable!() 
 
-}
+
+
 
 // Skip a provided separator, with optional spaces on either side
-fn skip_spaced_separator(t: &mut StrTokens, s: char) -> bool { unreachable!() 
 
 
 
 
-}
+
+
 
 // Turn a ` Result<T, Option<E>>` into `Option<Result<T, E>>`.
-fn transpose_err<T, E>(r: Result<T, Option<E>>) -> Option<Result<T, E>> { unreachable!() 
 
 
 
 
 
-}
+
+
 
 #[cfg(test)]
 mod test {

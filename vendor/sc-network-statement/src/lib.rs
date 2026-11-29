@@ -108,34 +108,34 @@ mod affinity;
 use crate::config::*;
 
 use affinity::AffinityFilter;
-use codec::{Compact, Decode, Encode, MaxEncodedLen};
+use codec::{Decode, Encode, MaxEncodedLen};
 use futures::{
 	channel::oneshot,
-	future::{pending, FusedFuture},
+	future::FusedFuture,
 	prelude::*,
 	stream::FuturesUnordered,
 };
 use governor::{
-	clock::{Clock, DefaultClock},
+	clock::Clock,
 	middleware::NoOpMiddleware,
-	state::{InMemoryState, NotKeyed},
-	Quota, RateLimiter,
+	state::{InMemoryState, NotKeyed}
+, RateLimiter,
 };
 use prometheus_endpoint::{
-	exponential_buckets, register, Counter, CounterVec, Gauge, GaugeVec, Histogram, HistogramOpts,
-	HistogramVec, Opts, PrometheusError, Registry, U64,
+	Counter, CounterVec, Gauge, GaugeVec, Histogram,
+	HistogramVec, PrometheusError, Registry, U64,
 };
 use rand::seq::IteratorRandom;
 use sc_network::{
-	config::{NonReservedPeerMode, SetConfig},
-	error, multiaddr,
+	
+error,
 	peer_store::PeerStoreProvider,
 	service::{
-		traits::{NotificationEvent, NotificationService, ValidationResult},
+		traits::{NotificationEvent, NotificationService},
 		NotificationMetrics,
 	},
-	types::ProtocolName,
-	utils::interval,
+	types::ProtocolName
+,
 	NetworkBackend, NetworkEventStream, NetworkPeers,
 };
 use sc_network_sync::{SyncEvent, SyncEventStream};
@@ -145,11 +145,11 @@ use sp_runtime::{
 	BoundedVec,
 };
 use sp_statement_store::{
-	AdmittedBatch, FilterDecision, Hash, Statement, StatementSource, StatementStore, SubmitResult,
+	AdmittedBatch, Hash, Statement, StatementStore, SubmitResult,
 };
 use std::{
-	collections::{hash_map::Entry, HashMap, HashSet, VecDeque},
-	fmt, iter,
+	collections::{HashMap, HashSet, VecDeque},
+	fmt,
 	num::NonZeroU32,
 	pin::Pin,
 	sync::Arc,
@@ -173,13 +173,13 @@ enum PeerProtocolVersion {
 }
 
 impl PeerProtocolVersion {
-	/// Returns the encoding envelope overhead for this protocol version.
-	fn envelope_overhead(&self) -> usize { unreachable!() 
+	
 
 
 
 
-}
+
+
 }
 
 #[derive(Debug, Encode, Decode)]
@@ -191,18 +191,18 @@ enum StatementMessage {
 	ExplicitTopicAffinity(AffinityFilter),
 }
 
-/// Codec variant index for `StatementMessage::Statements`, kept in sync with `#[codec(index)]`.
-const STATEMENTS_VARIANT_INDEX: u8 = 0;
+
+
 
 impl StatementMessage {
-	/// Encode a slice of statement references as a `StatementMessage::Statements`
-	/// without cloning the statements.
-	fn encode_statement_refs(statements: &[&Statement]) -> Vec<u8> { unreachable!() 
+	
 
 
 
 
-}
+
+
+
 }
 
 /// Future resolving to statement import result.
@@ -210,43 +210,43 @@ pub type StatementImportFuture = oneshot::Receiver<SubmitResult>;
 
 mod rep {
 	use sc_network::ReputationChange as Rep;
-	/// Reputation change when a peer sends us any statement.
-	///
-	/// This forces node to verify it, thus the negative value here. Once statement is verified,
-	/// reputation change should be refunded with `ANY_STATEMENT_REFUND`
-	pub const ANY_STATEMENT: Rep = Rep::new(-(1 << 4), "Any statement");
-	/// Reputation change when a peer sends us any statement that is not invalid.
-	pub const ANY_STATEMENT_REFUND: Rep = Rep::new(1 << 4, "Any statement (refund)");
-	/// Reputation change when a peer sends us an statement that we didn't know about.
-	pub const GOOD_STATEMENT: Rep = Rep::new(1 << 8, "Good statement");
-	/// Reputation change when a peer sends us an invalid statement.
-	pub const INVALID_STATEMENT: Rep = Rep::new(-(1 << 12), "Invalid statement");
-	/// Reputation change when a peer sends us a duplicate statement.
-	pub const DUPLICATE_STATEMENT: Rep = Rep::new(-(1 << 7), "Duplicate statement");
-	/// Reputation change when a peer floods us with statements.
-	pub const STATEMENT_FLOODING: Rep = Rep::new_fatal("Statement flooding");
-	/// Reputation change when a peer sends us a message we can't decode.
-	pub const BAD_MESSAGE: Rep = Rep::new(-(1 << 12), "Bad statement message");
+	
+
+
+
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
 }
 
-const LOG_TARGET: &str = "statement-gossip";
-/// V2 statement protocol suffix, work in progress protocol with topic affinity and other
-/// improvements, may have breaking changes before stabilization.
-const STATEMENT_PROTOCOL_V2: &str = "statement/2";
-/// V1 statement protocol suffix, current stable protocol, no breaking changes will be made to it.
-const STATEMENT_PROTOCOL_V1: &str = "statement/1";
-/// Maximum time we wait for sending a notification to a peer.
-const SEND_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
-/// Interval for sending statement batches during initial sync to new peers.
-const INITIAL_SYNC_BURST_INTERVAL: std::time::Duration = std::time::Duration::from_millis(10);
 
-/// Maximum admission-journal entries one initial-sync fetch visits, so that a peer whose
-/// affinity matches nothing cannot make one burst walk the whole journal in the event loop.
-const INITIAL_SYNC_SCAN_LIMIT: usize = 4096;
-/// Interval for processing pending topic affinity changes from peers.
-const PENDING_AFFINITIES_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
-/// Delay before re-adding a peer to the reserved set after a forced disconnect for sync recovery.
-const SYNC_RECOVERY_READD_DELAY: std::time::Duration = std::time::Duration::from_secs(60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct Metrics {
 	propagated_statements: Counter<U64>,
@@ -272,25 +272,25 @@ struct Metrics {
 }
 
 mod send_failure {
-	/// The network layer rejected the send.
-	pub const NETWORK: &str = "network";
-	/// The send did not complete within `SEND_TIMEOUT`.
-	pub const TIMEOUT: &str = "timeout";
-	/// The chunk was never handed to the network because the peer had no message sink.
-	pub const NO_SINK: &str = "no_sink";
-	/// The peer's propagation outbox overflowed and the oldest queued hashes were dropped.
-	pub const OUTBOX_FULL: &str = "outbox_full";
+	
+
+	
+
+	
+
+	
+
 }
 
 mod sync_outcome {
-	/// A burst found the backlog drained, so every statement reached the peer.
-	pub const COMPLETED: &str = "completed";
-	/// The sync ended before its backlog was drained.
-	pub const ABANDONED: &str = "abandoned";
+	
+
+	
+
 }
 
 impl Metrics {
-	fn register(r: &Registry) -> Result<Self, PrometheusError> { unreachable!() 
+	
 
 
 
@@ -459,7 +459,7 @@ impl Metrics {
 
 
 
-}
+
 }
 
 /// Prototype for a [`StatementHandler`].
@@ -724,22 +724,11 @@ struct PeerRateLimiter {
 }
 
 impl PeerRateLimiter {
-	fn new(statements_per_second: NonZeroU32, burst: NonZeroU32) -> Self { unreachable!() 
-
-}
-
-	/// The same quota, measured against `clock`.
-	fn with_clock<C>(statements_per_second: NonZeroU32, burst: NonZeroU32, clock: &C) -> Self
-	where
-		C: Clock + fmt::Debug + Send + Sync + 'static,
-		C::Instant: fmt::Debug + Send + Sync,
-	{ unreachable!() 
+	
 
 
-}
 
-	/// Check if receiving `count` statements would exceed the rate limit.
-	fn is_flooding(&self, count: usize) -> bool { unreachable!() 
+	
 
 
 
@@ -748,7 +737,18 @@ impl PeerRateLimiter {
 
 
 
-}
+
+	
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Peer information
@@ -805,12 +805,12 @@ enum SendKind {
 }
 
 impl SendKind {
-	fn label(&self) -> &'static str { unreachable!() 
+	
 
 
 
 
-}
+
 }
 
 /// Result of an asynchronous send.
@@ -832,44 +832,19 @@ type PendingSends =
 /// Encoding overhead for V1: just the `Compact<u32>` vec length prefix (max 5 bytes).
 const V1_ENVELOPE_OVERHEAD: usize = 5;
 
-/// Encoding overhead for V2: 1 byte enum discriminant + `Compact<u32>` vec length prefix.
-const V2_ENVELOPE_OVERHEAD: usize = 1 + V1_ENVELOPE_OVERHEAD;
 
-/// Returns the maximum payload size for statement notifications given the
-/// protocol envelope overhead.
-fn max_statement_payload_size(envelope_overhead: usize) -> usize { unreachable!() 
 
 
 
 
 
 
-}
 
-fn unix_timestamp_secs() -> u64 { unreachable!() 
 
 
 
 
-}
 
-/// Fetch the next chunk of statements admitted between `cursor` and `watermark`, filtering
-/// in the `admitted_statements` callback so non-matching statements are never cloned into
-/// the batch.
-///
-/// Returns the batch and the accumulated encoded size. A size above `max_size` signals a
-/// lone oversized statement: it is taken and the cursor sits past it, so the caller must
-/// drop the chunk and move on.
-fn fetch_admitted_chunk(
-	store: &dyn StatementStore,
-	recently_received_statements: &HashMap<Hash, HashSet<PeerId>>,
-	pending_statements_peers: &HashMap<Hash, HashSet<PeerId>>,
-	who: &PeerId,
-	peer_data: &Peer,
-	cursor: u64,
-	watermark: u64,
-	max_size: usize,
-) -> sp_statement_store::Result<(AdmittedBatch, usize)> { unreachable!() 
 
 
 
@@ -896,19 +871,7 @@ fn fetch_admitted_chunk(
 
 
 
-}
 
-/// Fetch the next chunk of statements for a peer from `hashes`, filtering in the
-/// `statements_by_hashes` callback so non-matching statements are never materialized.
-fn fetch_statement_chunk(
-	store: &dyn StatementStore,
-	recently_received_statements: &HashMap<Hash, HashSet<PeerId>>,
-	pending_statements_peers: &HashMap<Hash, HashSet<PeerId>>,
-	who: &PeerId,
-	peer_data: &Peer,
-	hashes: &[Hash],
-	max_size: usize,
-) -> sp_statement_store::Result<(Vec<(Hash, Statement)>, usize, usize)> { unreachable!() 
 
 
 
@@ -931,31 +894,68 @@ fn fetch_statement_chunk(
 
 
 
-}
 
-async fn send_with_timeout<F>(send: F) -> SendOutcome
-where
-	F: Future<Output = Result<(), error::Error>>,
-{ unreachable!() 
 
 
 
 
 
-}
 
-/// Whether the peer sent us the statement, directly or while it was queued for
-/// validation. `pending_statements_peers` covers the race where a statement is
-/// drained for propagation while the peers that sent it still sit there.
-fn has_received_from(
-	recently_received_statements: &HashMap<Hash, HashSet<PeerId>>,
-	pending_statements_peers: &HashMap<Hash, HashSet<PeerId>>,
-	hash: &Hash,
-	who: &PeerId,
-) -> bool { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl Peer {
 	/// Create a new peer for testing/benchmarking purposes.
@@ -971,22 +971,22 @@ impl Peer {
 		}
 	}
 
-	/// Whether this peer is ready to receive statements.
-	///
-	/// Light V2 peers must set their topic affinity before receiving any statements.
-	fn can_receive(&self) -> bool { unreachable!() 
-
-
-
-}
-
-	fn kind(&self) -> &'static str { unreachable!() 
+	
 
 
 
 
 
-}
+
+
+
+	
+
+
+
+
+
+
 }
 
 impl<N, S> StatementHandler<N, S>

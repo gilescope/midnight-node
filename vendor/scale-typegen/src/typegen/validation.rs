@@ -5,7 +5,7 @@ use crate::{DerivesRegistry, TypeSubstitutes};
 
 use super::{
     error::SettingsValidationError,
-    settings::substitutes::{PathSegments, TryIntoSynPath},
+    settings::substitutes::TryIntoSynPath,
 };
 
 /// Validates that the settings given are valid for the type registry.

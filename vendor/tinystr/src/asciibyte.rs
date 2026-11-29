@@ -147,8 +147,7 @@ impl AsciiByte {
         *(bytes as *const [u8; N] as *const [AsciiByte; N])
     }
 
-    #[inline]
-    pub(crate) fn from_decimal_digit(digit: u8) -> AsciiByte { unreachable!() 
+    
 
 
 
@@ -166,7 +165,8 @@ impl AsciiByte {
 
 
 
-}
+
+
 
     #[inline]
     pub(crate) const fn to_ascii_uppercase(self) -> Self {

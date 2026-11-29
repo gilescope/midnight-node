@@ -76,7 +76,7 @@ impl Account {
 
 impl Wallet {
     // Private helper method for basic wallet initialization
-    fn empty() -> Self { unreachable!() 
+    
 
 
 
@@ -88,7 +88,7 @@ impl Wallet {
 
 
 
-}
+
 
     /// Creates a new wallet with the specified wallet type.
     ///
@@ -410,13 +410,7 @@ impl Wallet {
 
 }
 
-    /// Helper method to create addresses from payment and stake credentials.
-    /// This reduces code duplication between wallet types.
-    fn create_addresses(
-        &self,
-        payment_credential: Credential,
-        stake_credential: Credential,
-    ) -> Addresses { unreachable!() 
+    
 
 
 
@@ -428,7 +422,13 @@ impl Wallet {
 
 
 
-}
+
+
+
+
+
+
+
 
     pub fn sign_tx(&self, tx_hex: &str) -> Result<String, WError> { unreachable!() 
 

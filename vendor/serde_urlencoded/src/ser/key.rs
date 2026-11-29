@@ -37,9 +37,9 @@ impl<End, Ok> KeySink<End>
 where
     End: for<'key> FnOnce(Key<'key>) -> Result<Ok, Error>,
 {
-    pub fn new(end: End) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<End, Ok> Sink for KeySink<End>

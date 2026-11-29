@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use itertools::Itertools;
-use pallas_codec::{minicbor, utils::KeepRaw};
+use pallas_codec::minicbor;
 use pallas_crypto::hash::Hash;
 use pallas_primitives::{
     alonzo,

@@ -84,17 +84,17 @@ impl<F> std::fmt::Debug for MapSpecialCaseFnOk<F> {
     debug_fmt_fields!(MapSpecialCaseFnOk,);
 }
 
-/// Create a new `MapOk` iterator.
-pub fn map_ok<I, F, T, U, E>(iter: I, f: F) -> MapOk<I, F>
-where
-    I: Iterator<Item = Result<T, E>>,
-    F: FnMut(T) -> U,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// An iterator adapter to apply `Into` conversion to each element.
 ///
@@ -121,10 +121,10 @@ impl<U> Clone for MapSpecialCaseFnInto<U> {
 }
 }
 
-/// Create a new [`MapInto`] iterator.
-pub fn map_into<I, R>(iter: I) -> MapInto<I, R> { unreachable!() 
 
 
 
 
-}
+
+
+

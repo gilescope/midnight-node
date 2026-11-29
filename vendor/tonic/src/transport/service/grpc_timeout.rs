@@ -4,7 +4,7 @@ use pin_project::pin_project;
 use std::{
     future::Future,
     pin::Pin,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
     time::Duration,
 };
 use tokio::time::Sleep;
@@ -17,12 +17,12 @@ pub(crate) struct GrpcTimeout<S> {
 }
 
 impl<S> GrpcTimeout<S> {
-    pub(crate) fn new(inner: S, server_timeout: Option<Duration>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<S, ReqBody> Service<Request<ReqBody>> for GrpcTimeout<S>
@@ -93,16 +93,6 @@ where
 }
 }
 
-const SECONDS_IN_HOUR: u64 = 60 * 60;
-const SECONDS_IN_MINUTE: u64 = 60;
-
-/// Tries to parse the `grpc-timeout` header if it is present. If we fail to parse, returns
-/// the value we attempted to parse.
-///
-/// Follows the [gRPC over HTTP2 spec](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md).
-fn try_parse_grpc_timeout(
-    headers: &HeaderMap<HeaderValue>,
-) -> Result<Option<Duration>, &HeaderValue> { unreachable!() 
 
 
 
@@ -143,7 +133,17 @@ fn try_parse_grpc_timeout(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

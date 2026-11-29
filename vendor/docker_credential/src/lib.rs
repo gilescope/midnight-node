@@ -71,12 +71,12 @@ pub enum DockerCredential {
     UsernamePassword(String, String),
 }
 
-fn config_dir() -> Option<PathBuf> { unreachable!() 
 
 
 
 
-}
+
+
 
 fn decode_auth(encoded_auth: &str) -> Result<DockerCredential> {
     let config = general_purpose::GeneralPurposeConfig::new()

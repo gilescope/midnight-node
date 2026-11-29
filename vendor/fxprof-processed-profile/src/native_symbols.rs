@@ -2,9 +2,9 @@ use serde::ser::{Serialize, Serializer};
 
 use crate::{
     fast_hash_map::FastHashMap,
-    global_lib_table::GlobalLibIndex,
-    library_info::Symbol,
-    thread_string_table::{ThreadInternalStringIndex, ThreadStringTable},
+    global_lib_table::GlobalLibIndex
+,
+    thread_string_table::ThreadInternalStringIndex,
 };
 
 /// The native symbols that are used by frames in a thread's `FrameTable`.

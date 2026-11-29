@@ -2,7 +2,7 @@
 
 #![allow(clippy::too_many_arguments)]
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader, Read};
 use std::time::Instant;
@@ -357,9 +357,9 @@ impl CpuUsage {
         }
     }
 
-    pub(crate) fn usage(&self) -> f32 { unreachable!() 
+    
 
-}
+
 }
 
 pub(crate) struct CpuInner {
@@ -416,26 +416,26 @@ impl CpuInner {
         );
     }
 
-    pub(crate) fn cpu_usage(&self) -> f32 { unreachable!() 
+    
 
-}
 
-    pub(crate) fn name(&self) -> &str { unreachable!() 
 
-}
+    
 
-    /// Returns the CPU frequency in MHz.
-    pub(crate) fn frequency(&self) -> u64 { unreachable!() 
 
-}
 
-    pub(crate) fn vendor_id(&self) -> &str { unreachable!() 
+    
 
-}
 
-    pub(crate) fn brand(&self) -> &str { unreachable!() 
 
-}
+
+    
+
+
+
+    
+
+
 }
 
 pub(crate) fn get_cpu_frequency(cpu_core_index: usize) -> u64 {
@@ -474,8 +474,6 @@ pub(crate) fn get_cpu_frequency(cpu_core_index: usize) -> u64 {
         .unwrap_or_default()
 }
 
-#[allow(unused_assignments)]
-pub(crate) fn get_physical_core_count() -> Option<usize> { unreachable!() 
 
 
 
@@ -529,7 +527,9 @@ pub(crate) fn get_physical_core_count() -> Option<usize> { unreachable!()
 
 
 
-}
+
+
+
 
 /// Obtain the implementer of this CPU core.
 ///

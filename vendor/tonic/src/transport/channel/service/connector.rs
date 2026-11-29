@@ -21,13 +21,13 @@ pub(crate) struct Connector<C> {
 }
 
 impl<C> Connector<C> {
-    pub(crate) fn new(inner: C, #[cfg(feature = "_tls-any")] tls: Option<TlsConnector>) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<C> Service<Uri> for Connector<C>

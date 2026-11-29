@@ -176,14 +176,14 @@ impl<'a> Formatter<'a> {
 }
 }
 
-pub(crate) fn format_directives<'a, T>(dirs: &[Directive<'a, T>], f: &mut Formatter) 
-    where T: crate::common::Text<'a>,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
 
 macro_rules! impl_display {
     ($( $typ: ident, )+) => {

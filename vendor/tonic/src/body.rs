@@ -1,6 +1,6 @@
 //! HTTP specific body utilities.
 
-use std::{pin::Pin, task::Poll};
+use std::task::Poll;
 
 use http_body_util::BodyExt as _;
 
@@ -20,9 +20,9 @@ enum Kind {
 }
 
 impl Body {
-    fn from_kind(kind: Kind) -> Self { unreachable!() 
+    
 
-}
+
 
     /// Create a new empty `Body`.
     pub const fn empty() -> Self {

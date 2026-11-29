@@ -6,7 +6,7 @@ use serde_json::json;
 use sha2::Sha256;
 use whisky_common::WError; // New base64 encoding
 
-const IV_LENGTH: usize = 16;
+
 
 pub fn encrypt_with_cipher(
     data: &str,

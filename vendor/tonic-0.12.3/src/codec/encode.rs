@@ -1,17 +1,17 @@
 use super::compression::{
-    compress, CompressionEncoding, CompressionSettings, SingleMessageCompressionOverride,
+    CompressionEncoding, SingleMessageCompressionOverride,
 };
-use super::{BufferSettings, EncodeBuf, Encoder, DEFAULT_MAX_SEND_MESSAGE_SIZE, HEADER_SIZE};
+use super::{BufferSettings, Encoder};
 use crate::Status;
-use bytes::{BufMut, Bytes, BytesMut};
+use bytes::{Bytes, BytesMut};
 use http::HeaderMap;
 use http_body::{Body, Frame};
 use pin_project::pin_project;
 use std::{
     pin::Pin,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
 };
-use tokio_stream::{adapters::Fuse, Stream, StreamExt};
+use tokio_stream::{adapters::Fuse, Stream};
 
 /// Combinator for efficient encoding of messages into reasonably sized buffers.
 /// EncodedBytes encodes ready messages from its delegate stream into a BytesMut,
@@ -32,13 +32,7 @@ struct EncodedBytes<T, U> {
 }
 
 impl<T: Encoder, U: Stream> EncodedBytes<T, U> {
-    fn new(
-        encoder: T,
-        source: U,
-        compression_encoding: Option<CompressionEncoding>,
-        compression_override: SingleMessageCompressionOverride,
-        max_message_size: Option<usize>,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -64,7 +58,13 @@ impl<T: Encoder, U: Stream> EncodedBytes<T, U> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<T, U> Stream for EncodedBytes<T, U>
@@ -130,18 +130,6 @@ where
 }
 }
 
-fn encode_item<T>(
-    encoder: &mut T,
-    buf: &mut BytesMut,
-    uncompression_buf: &mut BytesMut,
-    compression_encoding: Option<CompressionEncoding>,
-    max_message_size: Option<usize>,
-    buffer_settings: BufferSettings,
-    item: T::Item,
-) -> Result<(), Status>
-where
-    T: Encoder<Error = Status>,
-{ unreachable!() 
 
 
 
@@ -176,13 +164,6 @@ where
 
 
 
-}
-
-fn finish_encoding(
-    compression_encoding: Option<CompressionEncoding>,
-    max_message_size: Option<usize>,
-    buf: &mut [u8],
-) -> Result<(), Status> { unreachable!() 
 
 
 
@@ -204,7 +185,26 @@ fn finish_encoding(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[derive(Debug)]
 enum Role {
@@ -280,7 +280,7 @@ impl<T: Encoder, U: Stream> EncodeBody<T, U> {
 }
 
 impl EncodeState {
-    fn trailers(&mut self) -> Option<Result<HeaderMap, Status>> { unreachable!() 
+    
 
 
 
@@ -297,7 +297,7 @@ impl EncodeState {
 
 
 
-}
+
 }
 
 impl<T, U> Body for EncodeBody<T, U>

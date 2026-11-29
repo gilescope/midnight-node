@@ -20,12 +20,12 @@ pub use self::encode::EncodeBody;
 #[cfg(feature = "prost")]
 pub use self::prost::ProstCodec;
 
-/// Unless overridden, this is the buffer size used for encoding requests.
-/// This is spent per-rpc, so you may wish to adjust it. The default is
-/// pretty good for most uses, but if you have a ton of concurrent rpcs
-/// you may find it too expensive.
-const DEFAULT_CODEC_BUFFER_SIZE: usize = 8 * 1024;
-const DEFAULT_YIELD_THRESHOLD: usize = 32 * 1024;
+
+
+
+
+
+
 
 /// Settings for how tonic allocates and grows buffers.
 ///
@@ -90,15 +90,15 @@ impl Default for BufferSettings {
 }
 
 // 5 bytes
-const HEADER_SIZE: usize =
-    // compression flag
-    std::mem::size_of::<u8>() +
-    // data length
-    std::mem::size_of::<u32>();
+
+
+
+
+
 
 // The default maximum uncompressed size in bytes for a message. Defaults to 4MB.
-const DEFAULT_MAX_RECV_MESSAGE_SIZE: usize = 4 * 1024 * 1024;
-const DEFAULT_MAX_SEND_MESSAGE_SIZE: usize = usize::MAX;
+
+
 
 /// Trait that knows how to encode and decode gRPC messages.
 pub trait Codec {

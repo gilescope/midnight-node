@@ -9,7 +9,7 @@ use anstream::stderr;
 use std::io::stderr;
 
 use crate::IntoData;
-use crate::filter::{Filter as _, FilterNewlines, FilterPaths, NormalizeToExpected};
+use crate::filter::Filter as _;
 
 pub use action::Action;
 pub use action::DEFAULT_ACTION_ENV;

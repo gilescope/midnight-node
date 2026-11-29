@@ -70,16 +70,7 @@ impl<T> Response<T> {
 
 }
 
-    pub(crate) fn from_http(res: http::Response<T>) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    pub(crate) fn into_http(self) -> http::Response<T> { unreachable!() 
+    
 
 
 
@@ -87,7 +78,16 @@ impl<T> Response<T> {
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
 
     #[doc(hidden)]
     pub fn map<F, U>(self, f: F) -> Response<U>

@@ -196,32 +196,32 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
 
 }
 
-    /// Converts a HeaderValue to a MetadataValue. This method assumes that the
-    /// caller has made sure that the value is of the correct Ascii or Binary
-    /// value encoding.
-    #[inline]
-    pub(crate) fn unchecked_from_header_value(value: HeaderValue) -> Self { unreachable!() 
+    
 
 
 
 
-}
 
-    /// Converts a HeaderValue reference to a MetadataValue. This method assumes
-    /// that the caller has made sure that the value is of the correct Ascii or
-    /// Binary value encoding.
-    #[inline]
-    pub(crate) fn unchecked_from_header_value_ref(header_value: &HeaderValue) -> &Self { unreachable!() 
 
-}
 
-    /// Converts a HeaderValue reference to a MetadataValue. This method assumes
-    /// that the caller has made sure that the value is of the correct Ascii or
-    /// Binary value encoding.
-    #[inline]
-    pub(crate) fn unchecked_from_mut_header_value_ref(header_value: &mut HeaderValue) -> &mut Self { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }
 
 /// Attempt to convert a byte slice to a `MetadataValue`.
@@ -596,9 +596,9 @@ impl<'a, VE: ValueEncoding> From<&'a MetadataValue<VE>> for MetadataValue<VE> {
 // ===== ToStrError =====
 
 impl ToStrError {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl fmt::Display for ToStrError {

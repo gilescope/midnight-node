@@ -1550,14 +1550,6 @@ impl Bits for i128 {
 }
 }
 
-/// Converts a ratio of `T` to an f64.
-///
-/// In addition to stated trait bounds, `T` must be able to hold numbers 56 bits larger than
-/// the largest of `numer` and `denom`. This is automatically true if `T` is `BigInt`.
-fn ratio_to_f64<T: Bits + Clone + Integer + Signed + ShlAssign<usize> + ToPrimitive>(
-    numer: T,
-    denom: T,
-) -> f64 { unreachable!() 
 
 
 
@@ -1644,11 +1636,7 @@ fn ratio_to_f64<T: Bits + Clone + Integer + Signed + ShlAssign<usize> + ToPrimit
 
 
 
-}
 
-/// Multiply `x` by 2 to the power of `exp`. Returns an accurate result even if `2^exp` is not
-/// representable.
-fn ldexp(x: f64, exp: i32) -> f64 { unreachable!() 
 
 
 
@@ -1712,7 +1700,19 @@ fn ldexp(x: f64, exp: i32) -> f64 { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 #[cfg(feature = "std")]

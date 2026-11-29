@@ -34,11 +34,11 @@ impl CSLParser {
 
 }
 
-    pub(super) fn extract_outputs(&mut self) -> Result<(), WError> { unreachable!() 
+    
 
 
 
-}
+
 }
 
 fn output_to_utxo(output: &Output, tx_hash: &String, index: u32) -> Result<UTxO, WError> {

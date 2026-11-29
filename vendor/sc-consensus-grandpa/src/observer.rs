@@ -23,9 +23,9 @@ use std::{
 	task::{Context, Poll},
 };
 
-use finality_grandpa::{voter, voter_set::VoterSet, BlockNumberOps, Error as GrandpaError};
+use finality_grandpa::{BlockNumberOps, Error as GrandpaError};
 use futures::prelude::*;
-use log::{debug, warn};
+use log::warn;
 
 use sc_client_api::backend::Backend;
 use sc_network::NotificationService;
@@ -38,13 +38,13 @@ use sp_keystore::KeystorePtr;
 use sp_runtime::traits::{Block as BlockT, NumberFor};
 
 use crate::{
-	authorities::SharedAuthoritySet,
-	aux_schema::PersistentData,
-	communication::{Network as NetworkT, NetworkBridge, Syncing as SyncingT},
-	environment,
+	
+aux_schema::PersistentData,
+	communication::{Network as NetworkT, NetworkBridge, Syncing as SyncingT}
+,
 	notification::GrandpaJustificationSender,
-	ClientForGrandpa, CommandOrError, CommunicationIn, Config, Error, LinkHalf, VoterCommand
-, LOG_TARGET,
+	ClientForGrandpa, CommandOrError, Config, Error, LinkHalf, VoterCommand
+,
 };
 
 struct ObserverChain<'a, Block: BlockT, Client> {

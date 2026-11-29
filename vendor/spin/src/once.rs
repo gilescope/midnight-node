@@ -1,7 +1,7 @@
 //! Synchronization primitives for one-time evaluation.
 
 use crate::{
-    atomic::{AtomicU8, Ordering},
+    atomic::AtomicU8,
     RelaxStrategy, Spin,
 };
 use core::{cell::UnsafeCell, fmt, marker::PhantomData, mem::MaybeUninit};

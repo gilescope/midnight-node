@@ -119,24 +119,24 @@ impl<VE: ValueEncoding> MetadataKey<VE> {
 
 }
 
-    /// Converts a HeaderName reference to a MetadataKey. This method assumes
-    /// that the caller has made sure that the header name has the correct
-    /// "-bin" or non-"-bin" suffix, it does not validate its input.
-    #[inline]
-    pub(crate) fn unchecked_from_header_name_ref(header_name: &HeaderName) -> &Self { unreachable!() 
-
-}
-
-    /// Converts a HeaderName reference to a MetadataKey. This method assumes
-    /// that the caller has made sure that the header name has the correct
-    /// "-bin" or non-"-bin" suffix, it does not validate its input.
-    #[inline]
-    pub(crate) fn unchecked_from_header_name(name: HeaderName) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
 }
 
 impl<VE: ValueEncoding> FromStr for MetadataKey<VE> {

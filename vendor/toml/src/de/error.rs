@@ -170,7 +170,6 @@ impl std::error::Error for Error {}
 #[cfg(feature = "serde")]
 impl serde_core::de::StdError for Error {}
 
-fn translate_position(input: &[u8], index: usize) -> (usize, usize) { unreachable!() 
 
 
 
@@ -197,7 +196,8 @@ fn translate_position(input: &[u8], index: usize) -> (usize, usize) { unreachabl
 
 
 
-}
+
+
 
 #[cfg(feature = "parse")]
 pub(crate) struct TomlSink<'i, S> {

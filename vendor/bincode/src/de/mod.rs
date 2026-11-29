@@ -10,7 +10,7 @@ use self::{
     read::{BorrowReader, Reader},
 };
 use crate::{
-    config::{Config, InternalLimitConfig},
+    config::Config,
     error::DecodeError,
     utils::Sealed,
 };

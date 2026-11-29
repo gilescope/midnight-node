@@ -2,7 +2,7 @@
 
 use crate::{
     packet_route::link::{
-        InfoNetkit, NetkitMode, NetkitPolicy, NetkitScrub,
+        NetkitMode, NetkitPolicy, NetkitScrub,
     },
     LinkMessageBuilder,
 };

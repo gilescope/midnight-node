@@ -243,10 +243,10 @@ impl<R: BufRead> GzDecoder<R> {
         }
     }
 
-    fn multi(mut self, flag: bool) -> GzDecoder<R> { unreachable!() 
+    
 
 
-}
+
 }
 
 impl<R> GzDecoder<R> {

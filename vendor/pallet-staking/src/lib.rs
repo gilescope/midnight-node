@@ -318,7 +318,7 @@ use frame_support::{
 	
 traits::{
 		tokens::fungible::{Credit, Debt},
-		ConstU32, Contains, Defensive, DefensiveMax, DefensiveSaturating, Get, LockIdentifier,
+		ConstU32, Contains, Defensive, DefensiveMax, DefensiveSaturating, Get,
 	},
 	weights::Weight,
 	BoundedVec, CloneNoBound, DebugNoBound, EqNoBound, PartialEqNoBound,

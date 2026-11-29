@@ -1,14 +1,14 @@
-use super::compression::{decompress, CompressionEncoding, CompressionSettings};
-use super::{BufferSettings, DecodeBuf, Decoder, DEFAULT_MAX_RECV_MESSAGE_SIZE, HEADER_SIZE};
-use crate::{body::Body, metadata::MetadataMap, Code, Status};
+use super::compression::CompressionEncoding;
+use super::{BufferSettings, DecodeBuf, Decoder};
+use crate::{body::Body, metadata::MetadataMap, Status};
 use bytes::{Buf, BufMut, BytesMut};
 use http::{HeaderMap, StatusCode};
 use http_body::Body as HttpBody;
 use http_body_util::BodyExt;
 use std::{
-    fmt, future,
-    pin::Pin,
-    task::ready,
+    fmt,
+    pin::Pin
+,
     task::{Context, Poll},
 };
 use sync_wrapper::SyncWrapper;
@@ -110,18 +110,7 @@ impl<T> Streaming<T> {
 
 }
 
-    fn new<B, D>(
-        decoder: D,
-        body: B,
-        direction: Direction,
-        encoding: Option<CompressionEncoding>,
-        max_message_size: Option<usize>,
-    ) -> Self
-    where
-        B: HttpBody + Send + 'static,
-        B::Error: Into<crate::BoxError>,
-        D: Decoder<Item = T, Error = Status> + Send + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -141,14 +130,22 @@ impl<T> Streaming<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl StreamingInner {
-    fn decode_chunk(
-        &mut self,
-        buffer_settings: BufferSettings,
-    ) -> Result<Option<DecodeBuf<'_>>, Status> { unreachable!() 
+    
 
 
 
@@ -249,10 +246,13 @@ impl StreamingInner {
 
 
 
-}
+
+
+
+
 
     // Returns Some(()) if data was found or None if the loop in `poll_next` should break
-    fn poll_frame(&mut self, cx: &mut Context<'_>) -> Poll<Result<Option<()>, Status>> { unreachable!() 
+    
 
 
 
@@ -289,11 +289,9 @@ impl StreamingInner {
 
 
 
-}
-
-    fn response(&mut self) -> Result<(), Status> { unreachable!() 
 
 
+    
 
 
 
@@ -301,7 +299,9 @@ impl StreamingInner {
 
 
 
-}
+
+
+
 }
 
 impl<T> Streaming<T> {
@@ -376,7 +376,7 @@ impl<T> Streaming<T> {
 
 }
 
-    fn decode_chunk(&mut self) -> Result<Option<T>, Status> { unreachable!() 
+    
 
 
 
@@ -390,7 +390,7 @@ impl<T> Streaming<T> {
 
 
 
-}
+
 }
 
 impl<T> Stream for Streaming<T> {

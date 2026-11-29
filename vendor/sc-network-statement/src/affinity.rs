@@ -32,16 +32,16 @@ use fastbloom::{BloomFilter, DefaultHasher as BloomDefaultHasher};
 use sp_statement_store::Statement;
 use std::hash::{BuildHasher, Hasher};
 
-/// Maximum number of bits allowed in a bloom filter received from the network.
-/// Derived from [`MAX_STATEMENT_NOTIFICATION_SIZE`] so the affinity filter can never exceed the
-/// protocol's notification budget. 1 MiB = 8_388_608 bits.
-const MAX_BLOOM_BITS: usize = MAX_STATEMENT_NOTIFICATION_SIZE as usize * 8;
 
-/// Maximum number of hash functions allowed.
-/// Optimal hash count is `(bits / items) * ln(2)`. With the minimum allocation of 64 bits
-/// and 1 expected item this yields ≈ 44, so the limit must be at least that high. 64 covers all
-/// practical configurations while preventing CPU abuse from peers.
-const MAX_NUM_HASHES: u32 = 64;
+
+
+
+
+
+
+
+
+
 
 /// A [`BuildHasher`] factory that produces [`PortableHasher`] instances with
 /// platform-independent hashing.  This ensures bloom-filter bits are identical
@@ -51,9 +51,9 @@ const MAX_NUM_HASHES: u32 = 64;
 struct PortableBuildHasher(BloomDefaultHasher);
 
 impl PortableBuildHasher {
-	fn seeded(seed: u128) -> Self { unreachable!() 
+	
 
-}
+
 }
 
 impl BuildHasher for PortableBuildHasher {
@@ -154,22 +154,22 @@ impl AffinityFilter {
 		self.bloom.insert(topic);
 	}
 
-	/// Check if a topic is likely present in the bloom filter.
-	pub(crate) fn contains(&self, topic: &[u8; 32]) -> bool { unreachable!() 
+	
 
-}
 
-	/// Check if a statement matches this affinity filter.
-	///
-	/// A statement matches if any of its topics is present in the bloom filter.
-	/// Statements with no topics always match (they are broadcast statements).
-	pub(crate) fn matches_statement(&self, statement: &Statement) -> bool { unreachable!() 
+
+
+	
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl Encode for AffinityFilter {

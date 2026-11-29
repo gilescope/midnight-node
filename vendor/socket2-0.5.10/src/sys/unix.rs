@@ -203,7 +203,7 @@ pub(crate) use libc::SO_LINGER_SEC as SO_LINGER;
 #[cfg(any(target_os = "linux", target_os = "cygwin"))]
 pub(crate) use libc::SO_PASSCRED;
 pub(crate) use libc::{
-    ip_mreq as IpMreq, linger, IPPROTO_IP, IPPROTO_IPV6,
+    ip_mreq as IpMreq, IPPROTO_IP, IPPROTO_IPV6,
     IPV6_MULTICAST_LOOP, IPV6_V6ONLY, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP
 , IP_MULTICAST_LOOP, IP_MULTICAST_TTL, IP_TTL, SOL_SOCKET
 , SO_REUSEADDR
@@ -1026,15 +1026,15 @@ pub(crate) fn listen(fd: Socket, backlog: c_int) -> io::Result<()> {
 
 
 
-pub(crate) fn getpeername(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
 
 
 
-}
 
-pub(crate) fn try_clone(fd: Socket) -> io::Result<Socket> { unreachable!() 
 
-}
+
+
+
+
 
 #[cfg(all(feature = "all", unix, not(target_os = "vita")))]
 pub(crate) fn nonblocking(fd: Socket) -> io::Result<bool> {
@@ -1070,30 +1070,6 @@ pub(crate) fn set_nonblocking(fd: Socket, nonblocking: bool) -> io::Result<()> {
     }
 }
 
-pub(crate) fn shutdown(fd: Socket, how: Shutdown) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-}
-
-pub(crate) fn recv(fd: Socket, buf: &mut [MaybeUninit<u8>], flags: c_int) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-pub(crate) fn recv_from(
-    fd: Socket,
-    buf: &mut [MaybeUninit<u8>],
-    flags: c_int,
-) -> io::Result<(usize, SockAddr)> { unreachable!() 
 
 
 
@@ -1108,16 +1084,40 @@ pub(crate) fn recv_from(
 
 
 
-}
-
-pub(crate) fn peek_sender(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(not(target_os = "redox"))]
 pub(crate) fn recv_vectored(
@@ -1161,7 +1161,6 @@ pub(crate) fn recvmsg(
     syscall!(recvmsg(fd, &mut msg.inner, flags)).map(|n| n as usize)
 }
 
-pub(crate) fn send(fd: Socket, buf: &[u8], flags: c_int) -> io::Result<usize> { unreachable!() 
 
 
 
@@ -1169,7 +1168,8 @@ pub(crate) fn send(fd: Socket, buf: &[u8], flags: c_int) -> io::Result<usize> { 
 
 
 
-}
+
+
 
 #[cfg(not(target_os = "redox"))]
 pub(crate) fn send_vectored(fd: Socket, bufs: &[IoSlice<'_>], flags: c_int) -> io::Result<usize> {
@@ -1177,7 +1177,6 @@ pub(crate) fn send_vectored(fd: Socket, bufs: &[IoSlice<'_>], flags: c_int) -> i
     sendmsg(fd, &msg, flags)
 }
 
-pub(crate) fn send_to(fd: Socket, buf: &[u8], addr: &SockAddr, flags: c_int) -> io::Result<usize> { unreachable!() 
 
 
 
@@ -1187,7 +1186,8 @@ pub(crate) fn send_to(fd: Socket, buf: &[u8], addr: &SockAddr, flags: c_int) -> 
 
 
 
-}
+
+
 
 #[cfg(not(target_os = "redox"))]
 pub(crate) fn send_to_vectored(
@@ -1205,33 +1205,6 @@ pub(crate) fn sendmsg(fd: Socket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> io:
     syscall!(sendmsg(fd, &msg.inner, flags)).map(|n| n as usize)
 }
 
-/// Wrapper around `getsockopt` to deal with platform specific timeouts.
-pub(crate) fn timeout_opt(fd: Socket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> { unreachable!() 
-
-}
-
-const fn from_timeval(duration: libc::timeval) -> Option<Duration> {
-    if duration.tv_sec == 0 && duration.tv_usec == 0 {
-        None
-    } else {
-        let sec = duration.tv_sec as u64;
-        let nsec = (duration.tv_usec as u32) * 1000;
-        Some(Duration::new(sec, nsec))
-    }
-}
-
-/// Wrapper around `setsockopt` to deal with platform specific timeouts.
-pub(crate) fn set_timeout_opt(
-    fd: Socket,
-    opt: c_int,
-    val: c_int,
-    duration: Option<Duration>,
-) -> io::Result<()> { unreachable!() 
-
-
-}
-
-fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!() 
 
 
 
@@ -1244,7 +1217,34 @@ fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(all(
     feature = "all",
@@ -1264,8 +1264,6 @@ pub(crate) fn keepalive_time(fd: Socket) -> io::Result<Duration> {
     }
 }
 
-#[allow(unused_variables)]
-pub(crate) fn set_tcp_keepalive(fd: Socket, keepalive: &TcpKeepalive) -> io::Result<()> { unreachable!() 
 
 
 
@@ -1312,17 +1310,19 @@ pub(crate) fn set_tcp_keepalive(fd: Socket, keepalive: &TcpKeepalive) -> io::Res
 
 
 
-}
 
-#[cfg(not(any(
-    target_os = "haiku",
-    target_os = "openbsd",
-    target_os = "nto",
-    target_os = "vita"
-)))]
-fn into_secs(duration: Duration) -> c_int {
-    min(duration.as_secs(), c_int::MAX as u64) as c_int
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Get the flags using `cmd`.
 #[cfg(not(target_os = "vita"))]
@@ -1401,9 +1401,9 @@ pub(crate) const fn to_in_addr(addr: &Ipv4Addr) -> in_addr {
     }
 }
 
-pub(crate) fn from_in_addr(in_addr: in_addr) -> Ipv4Addr { unreachable!() 
 
-}
+
+
 
 pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
     in6_addr {
@@ -1411,9 +1411,9 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
     }
 }
 
-pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr { unreachable!() 
 
-}
+
+
 
 #[cfg(not(any(
     target_os = "aix",

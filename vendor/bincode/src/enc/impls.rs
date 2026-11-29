@@ -1,8 +1,8 @@
 use super::{write::Writer, Encode, Encoder};
-use crate::{
-    config::{Endianness, IntEncoding, InternalEndianConfig, InternalIntEncodingConfig},
-    error::EncodeError,
-};
+use crate::
+
+error::EncodeError
+;
 use core::cmp::Reverse;
 use core::{
     cell::{Cell, RefCell},

@@ -15,9 +15,9 @@ impl<T> Io for T where T: rt::Read + rt::Write + Send + 'static {}
 pub(crate) struct BoxedIo(Pin<Box<dyn Io>>);
 
 impl BoxedIo {
-    pub(in crate::transport) fn new<I: Io>(io: I) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl Connection for BoxedIo {

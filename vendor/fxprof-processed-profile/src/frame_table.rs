@@ -5,12 +5,12 @@ use crate::category::{
 };
 use crate::fast_hash_map::FastHashMap;
 use crate::frame::FrameFlags;
-use crate::func_table::{FuncIndex, FuncTable};
-use crate::global_lib_table::{GlobalLibIndex, GlobalLibTable};
-use crate::native_symbols::{NativeSymbolIndex, NativeSymbols};
+use crate::func_table::FuncIndex;
+use crate::global_lib_table::GlobalLibIndex;
+use crate::native_symbols::NativeSymbolIndex;
 use crate::resource_table::ResourceTable;
 use crate::serialization_helpers::SerializableSingleValueColumn;
-use crate::thread_string_table::{ThreadInternalStringIndex, ThreadStringTable};
+use crate::thread_string_table::ThreadInternalStringIndex;
 
 #[derive(Debug, Clone, Default)]
 pub struct FrameTable {

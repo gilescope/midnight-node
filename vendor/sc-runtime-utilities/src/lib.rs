@@ -26,7 +26,7 @@ use codec::Encode;
 use error::Result;
 use sc_executor::WasmExecutor;
 use sp_core::{
-	traits::{FetchRuntimeCode, RuntimeCode},
+	traits::FetchRuntimeCode,
 	OpaqueMetadata,
 };
 use sp_state_machine::BasicExternalities;

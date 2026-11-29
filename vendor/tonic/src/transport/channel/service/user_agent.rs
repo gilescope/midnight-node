@@ -1,8 +1,8 @@
-use http::{header::USER_AGENT, HeaderValue, Request};
+use http::{HeaderValue, Request};
 use std::task::{Context, Poll};
 use tower_service::Service;
 
-const TONIC_USER_AGENT: &str = concat!("tonic/", env!("CARGO_PKG_VERSION"));
+
 
 #[derive(Debug)]
 pub(crate) struct UserAgent<T> {
@@ -11,7 +11,7 @@ pub(crate) struct UserAgent<T> {
 }
 
 impl<T> UserAgent<T> {
-    pub(crate) fn new(inner: T, user_agent: Option<HeaderValue>) -> Self { unreachable!() 
+    
 
 
 
@@ -23,7 +23,7 @@ impl<T> UserAgent<T> {
 
 
 
-}
+
 }
 
 impl<T, ReqBody> Service<Request<ReqBody>> for UserAgent<T>

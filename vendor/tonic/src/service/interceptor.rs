@@ -2,7 +2,7 @@
 //!
 //! See [`Interceptor`] for more details.
 
-use crate::{request::SanitizeHeaders, Status};
+use crate::Status;
 use pin_project::pin_project;
 use std::{
     fmt,
@@ -170,17 +170,17 @@ pub struct ResponseFuture<F> {
 }
 
 impl<F> ResponseFuture<F> {
-    fn future(future: F) -> Self { unreachable!() 
+    
 
 
 
-}
-
-    fn status(status: Status) -> Self { unreachable!() 
 
 
+    
 
-}
+
+
+
 }
 
 #[pin_project(project = KindProj)]
@@ -224,17 +224,17 @@ enum ResponseBodyKind<B> {
 }
 
 impl<B> ResponseBody<B> {
-    fn new(kind: ResponseBodyKind<B>) -> Self { unreachable!() 
+    
 
-}
 
-    fn empty() -> Self { unreachable!() 
 
-}
+    
 
-    fn wrap(body: B) -> Self { unreachable!() 
 
-}
+
+    
+
+
 }
 
 impl<B: http_body::Body> http_body::Body for ResponseBody<B> {

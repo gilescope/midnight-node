@@ -19,26 +19,24 @@ impl Buffer {
 
 }
 
-    pub(crate) fn root_table(&mut self) -> Table { unreachable!() 
-
-}
-
-    pub(crate) fn child_table(&mut self, parent: &mut Table, key: String) -> Table { unreachable!() 
+    
 
 
 
-
-}
-
-    pub(crate) fn element_table(&mut self, parent: &mut Table, key: String) -> Table { unreachable!() 
+    
 
 
 
-}
-
-    pub(crate) fn new_table(&mut self, key: Option<Vec<String>>) -> Table { unreachable!() 
 
 
+
+    
+
+
+
+
+
+    
 
 
 
@@ -47,12 +45,14 @@ impl Buffer {
 
 
 
-}
-
-    pub(crate) fn push(&mut self, table: Table) { unreachable!() 
 
 
-}
+
+
+    
+
+
+
 }
 
 impl core::fmt::Display for Buffer {
@@ -73,13 +73,13 @@ impl core::fmt::Display for Buffer {
 }
 }
 
-fn required_table(table: &Table) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
 
 #[derive(Clone, Debug)]
 pub(crate) struct Table {
@@ -91,13 +91,13 @@ pub(crate) struct Table {
 }
 
 impl Table {
-    pub(crate) fn body_mut(&mut self) -> &mut String { unreachable!() 
+    
 
-}
 
-    pub(crate) fn has_children(&mut self, yes: bool) { unreachable!() 
 
-}
+    
+
+
 }
 
 impl core::fmt::Display for Table {

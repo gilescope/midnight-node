@@ -1,6 +1,6 @@
 use crate::de;
 use crate::error::Error;
-use serde::de::{Unexpected, Visitor};
+use serde::de::Visitor;
 use serde::{forward_to_deserialize_any, Deserialize, Deserializer, Serialize, Serializer};
 use std::cmp::Ordering;
 use std::fmt::{self, Display};

@@ -189,9 +189,9 @@ impl ValueEncoding for Binary {
 // ===== impl InvalidMetadataValue =====
 
 impl InvalidMetadataValue {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl fmt::Display for InvalidMetadataValue {
@@ -210,9 +210,9 @@ pub struct InvalidMetadataValueBytes(InvalidMetadataValue);
 // ===== impl InvalidMetadataValueBytes =====
 
 impl InvalidMetadataValueBytes {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl fmt::Display for InvalidMetadataValueBytes {

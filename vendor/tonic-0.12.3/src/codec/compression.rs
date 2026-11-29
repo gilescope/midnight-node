@@ -1,13 +1,13 @@
-use crate::{metadata::MetadataValue, Status};
-use bytes::{Buf, BufMut, BytesMut};
+use crate::Status;
+use bytes::BytesMut;
 #[cfg(feature = "gzip")]
 use flate2::read::{GzDecoder, GzEncoder};
 use std::fmt;
 #[cfg(feature = "zstd")]
 use zstd::stream::read::{Decoder, Encoder};
 
-pub(crate) const ENCODING_HEADER: &str = "grpc-encoding";
-pub(crate) const ACCEPT_ENCODING_HEADER: &str = "grpc-accept-encoding";
+
+
 
 /// Struct used to configure which encodings are enabled on a server or channel.
 ///
@@ -43,7 +43,7 @@ impl EnabledCompressionEncodings {
 
 }
 
-    pub(crate) fn into_accept_encoding_header_value(self) -> Option<http::HeaderValue> { unreachable!() 
+    
 
 
 
@@ -56,7 +56,7 @@ impl EnabledCompressionEncodings {
 
 
 
-}
+
 
     /// Check if a [`CompressionEncoding`] is enabled.
     pub fn is_enabled(&self, encoding: CompressionEncoding) -> bool { unreachable!() 
@@ -90,23 +90,14 @@ pub enum CompressionEncoding {
 }
 
 impl CompressionEncoding {
-    pub(crate) const ENCODINGS: &'static [CompressionEncoding] = &[
-        #[cfg(feature = "gzip")]
-        CompressionEncoding::Gzip,
-        #[cfg(feature = "zstd")]
-        CompressionEncoding::Zstd,
-    ];
+    
 
-    /// Based on the `grpc-accept-encoding` header, pick an encoding to use.
-    pub(crate) fn from_accept_encoding_header(
-        map: &http::HeaderMap,
-        enabled_encodings: EnabledCompressionEncodings,
-    ) -> Option<Self> { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -116,13 +107,7 @@ impl CompressionEncoding {
 
 
 
-}
 
-    /// Get the value of `grpc-encoding` header. Returns an error if the encoding isn't supported.
-    pub(crate) fn from_encoding_header(
-        map: &http::HeaderMap,
-        enabled_encodings: EnabledCompressionEncodings,
-    ) -> Result<Option<Self>, Status> { unreachable!() 
 
 
 
@@ -133,6 +118,7 @@ impl CompressionEncoding {
 
 
 
+    
 
 
 
@@ -164,16 +150,30 @@ impl CompressionEncoding {
 
 
 
-}
 
-    pub(crate) fn as_str(self) -> &'static str { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     #[cfg(any(feature = "gzip", feature = "zstd"))]
     pub(crate) fn into_header_value(self) -> http::HeaderValue { unreachable!() 
@@ -187,19 +187,6 @@ impl fmt::Display for CompressionEncoding {
 }
 }
 
-fn split_by_comma(s: &str) -> impl Iterator<Item = &str> {
-    s.split(',').map(|s| s.trim())
-}
-
-/// Compress `len` bytes from `decompressed_buf` into `out_buf`.
-/// buffer_size_increment is a hint to control the growth of out_buf versus the cost of resizing it.
-#[allow(unused_variables, unreachable_code)]
-pub(crate) fn compress(
-    settings: CompressionSettings,
-    decompressed_buf: &mut BytesMut,
-    out_buf: &mut BytesMut,
-    len: usize,
-) -> Result<(), std::io::Error> { unreachable!() 
 
 
 
@@ -231,16 +218,6 @@ pub(crate) fn compress(
 
 
 
-}
-
-/// Decompress `len` bytes from `compressed_buf` into `out_buf`.
-#[allow(unused_variables, unreachable_code)]
-pub(crate) fn decompress(
-    settings: CompressionSettings,
-    compressed_buf: &mut BytesMut,
-    out_buf: &mut BytesMut,
-    len: usize,
-) -> Result<(), std::io::Error> { unreachable!() 
 
 
 
@@ -266,7 +243,30 @@ pub(crate) fn decompress(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum SingleMessageCompressionOverride {

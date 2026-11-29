@@ -10,18 +10,18 @@ pub(crate) struct SharedExec {
 }
 
 impl SharedExec {
-    pub(crate) fn new<E>(exec: E) -> Self
-    where
-        E: Executor<BoxFuture<'static, ()>> + Send + Sync + 'static,
-    { unreachable!() 
+    
 
 
 
-}
 
-    pub(crate) fn tokio() -> Self { unreachable!() 
 
-}
+
+
+
+    
+
+
 }
 
 impl<F> Executor<F> for SharedExec

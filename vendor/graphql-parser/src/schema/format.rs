@@ -24,13 +24,13 @@ fn to_string<T: Displayable>(v: &T) -> String { unreachable!()
 
 }
 
-fn description(description: &Option<String>, f: &mut Formatter) { unreachable!() 
 
 
 
 
 
-}
+
+
 
 impl<'a, T> Displayable for Document<'a, T>
 where
@@ -133,10 +133,6 @@ where
 }
 }
 
-fn format_fields<'a, T>(fields: &[Field<'a, T>], f: &mut Formatter)
-where
-    T: Text<'a>,
-{ unreachable!() 
 
 
 
@@ -147,7 +143,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<'a, T> Displayable for ObjectType<'a, T>
 where
@@ -212,10 +212,6 @@ where
 }
 }
 
-fn format_arguments<'a, T>(arguments: &[InputValue<'a, T>], f: &mut Formatter)
-where
-    T: Text<'a>,
-{ unreachable!() 
 
 
 
@@ -225,7 +221,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<'a, T> Displayable for Field<'a, T>
 where
@@ -388,10 +388,6 @@ where
 }
 }
 
-fn format_inputs<'a, T>(fields: &[InputValue<'a, T>], f: &mut Formatter)
-where
-    T: Text<'a>,
-{ unreachable!() 
 
 
 
@@ -404,7 +400,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<'a, T> Displayable for InputObjectType<'a, T>
 where

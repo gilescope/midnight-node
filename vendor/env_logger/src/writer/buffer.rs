@@ -127,9 +127,9 @@ impl Buffer {
         Ok(buf.len())
     }
 
-    pub(crate) fn flush(&mut self) -> io::Result<()> { unreachable!() 
+    
 
-}
+
 
     pub(crate) fn as_bytes(&self) -> &[u8] {
         &self.0

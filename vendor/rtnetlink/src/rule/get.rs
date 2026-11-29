@@ -12,7 +12,7 @@ rule::RuleMessage,
     RouteNetlinkMessage,
 };
 
-use crate::{try_rtnl, Error, Handle, IpVersion};
+use crate::{try_rtnl, Error, Handle};
 
 #[derive(Debug, Clone)]
 pub struct RuleGetRequest {

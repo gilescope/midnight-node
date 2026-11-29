@@ -1,8 +1,8 @@
 use crate::{
-    de::{read::Reader, BorrowDecoder, Decode, Decoder},
+    de::{BorrowDecoder, Decode, Decoder},
     enc::{
-        self,
-        write::{SizeWriter, Writer},
+        self
+,
         Encode, Encoder,
     },
     error::{DecodeError, EncodeError},
@@ -26,12 +26,12 @@ pub(crate) struct VecWriter {
 }
 
 impl VecWriter {
-    /// Create a new vec writer with the given capacity
-    pub fn with_capacity(cap: usize) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
     // May not be used in all feature combinations
     #[allow(dead_code)]
     pub(crate) fn collect(self) -> Vec<u8> { unreachable!() 

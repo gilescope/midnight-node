@@ -1,4 +1,4 @@
-use whisky_common::{Datum, WError};
+use whisky_common::Datum;
 
 use super::CSLParser;
 

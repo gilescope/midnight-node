@@ -198,17 +198,7 @@ pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -
 pub(crate) mod internal {
     use super::*;
 
-    pub fn sign(secret_key: &secp256k1::SecretKey, message: &Message) -> [u8; 65] { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    pub fn verify(sig: &[u8; 65], message: &Message, pubkey: &PublicKey) -> bool { unreachable!() 
+    
 
 
 
@@ -218,8 +208,18 @@ pub(crate) mod internal {
 
 
 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An error handed back if creating a keypair fails.

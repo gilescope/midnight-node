@@ -71,7 +71,7 @@ impl Endpoint {
 
 }
 
-    fn new_uri(uri: Uri) -> Self { unreachable!() 
+    
 
 
 
@@ -98,11 +98,9 @@ impl Endpoint {
 
 
 
-}
-
-    fn new_uds(uds_filepath: &str) -> Self { unreachable!() 
 
 
+    
 
 
 
@@ -127,7 +125,9 @@ impl Endpoint {
 
 
 
-}
+
+
+
 
     /// Convert an `Endpoint` from a static string.
     ///
@@ -435,13 +435,13 @@ impl Endpoint {
 
 }
 
-    pub(crate) fn connector<C>(&self, c: C) -> service::Connector<C> { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     /// Set the local address.
     ///
@@ -453,7 +453,7 @@ impl Endpoint {
 
 }
 
-    pub(crate) fn http_connector(&self) -> service::Connector<HttpConnector> { unreachable!() 
+    
 
 
 
@@ -463,11 +463,11 @@ impl Endpoint {
 
 
 
-}
 
-    pub(crate) fn uds_connector(&self, uds_filepath: &str) -> service::Connector<UdsConnector> { unreachable!() 
 
-}
+    
+
+
 
     /// Create a channel from this config.
     pub async fn connect(&self) -> Result<Channel, Error> { unreachable!() 

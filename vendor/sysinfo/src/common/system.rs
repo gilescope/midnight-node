@@ -9,7 +9,7 @@ use std::str::FromStr;
 
 use crate::common::DiskUsage;
 use crate::common::impl_get_set::impl_get_set;
-use crate::{CpuInner, Gid, MotherboardInner, ProcessInner, ProductInner, SystemInner, Uid};
+use crate::{CpuInner, Gid, MotherboardInner, ProcessInner, SystemInner, Uid};
 
 /// Type containing system's information such as processes, memory and CPU.
 ///

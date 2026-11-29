@@ -6,7 +6,7 @@
 //!
 //! Any modifications done are purely to make the code compatible with bincode
 
-use core::mem::{self, MaybeUninit};
+use core::mem::MaybeUninit;
 
 /// Pulls `N` items from `iter` and returns them as an array. If the iterator
 /// yields fewer than `N` items, `None` is returned and all already yielded

@@ -6,7 +6,7 @@ use std::marker::PhantomData;
 use std::time::Instant;
 
 use crate::context::Context;
-use crate::err::{RecvTimeoutError, TryRecvError};
+use crate::err::TryRecvError;
 use crate::select::{Operation, SelectHandle, Token};
 use crate::utils;
 

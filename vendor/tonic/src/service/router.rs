@@ -1,4 +1,4 @@
-use crate::{body::Body, server::NamedService, Status};
+use crate::{body::Body, server::NamedService};
 use http::{Request, Response};
 use std::{
     convert::Infallible,
@@ -135,10 +135,10 @@ impl From<axum::Router> for Routes {
 }
 }
 
-async fn unimplemented() -> Response<Body> { unreachable!() 
 
 
-}
+
+
 
 impl<B> Service<Request<B>> for Routes
 where

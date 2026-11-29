@@ -22,19 +22,19 @@ pub struct SerializeDocumentTable<'d> {
 }
 
 impl<'d> SerializeDocumentTable<'d> {
-    pub(crate) fn map(buf: &'d mut Buffer, table: Table, style: Style) -> Result<Self, Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
 
 
-}
+    
+
+
+
 }
 
 impl<'d> serde_core::ser::SerializeMap for SerializeDocumentTable<'d> {

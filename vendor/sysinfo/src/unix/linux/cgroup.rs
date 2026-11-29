@@ -13,14 +13,11 @@ struct CGroupLimitsContext {
     swap_free: u64,
 }
 
-pub(crate) fn limits_for_system() -> Option<crate::CGroupLimits> { unreachable!() 
 
 
 
 
-}
 
-pub(crate) fn limits_for_process(proc_path: &Path) -> Option<crate::CGroupLimits> { unreachable!() 
 
 
 
@@ -28,19 +25,10 @@ pub(crate) fn limits_for_process(proc_path: &Path) -> Option<crate::CGroupLimits
 
 
 
-}
 
-fn limits_for_base(
-    v2_base: &Path,
-    v2_root: &Path,
-    v1_base: &Path,
-    v1_root: &Path,
-) -> Option<crate::CGroupLimits> { unreachable!() 
 
 
-}
 
-fn read_cgroup_limits_context() -> Option<CGroupLimitsContext> { unreachable!() 
 
 
 
@@ -60,13 +48,7 @@ fn read_cgroup_limits_context() -> Option<CGroupLimitsContext> { unreachable!()
 
 
 
-}
 
-fn v2_limits(
-    base: &Path,
-    root: &Path,
-    context: CGroupLimitsContext,
-) -> Option<crate::CGroupLimits> { unreachable!() 
 
 
 
@@ -91,13 +73,7 @@ fn v2_limits(
 
 
 
-}
 
-fn v1_limits(
-    base: &Path,
-    root: &Path,
-    context: CGroupLimitsContext,
-) -> Option<crate::CGroupLimits> { unreachable!() 
 
 
 
@@ -116,20 +92,7 @@ fn v1_limits(
 
 
 
-}
 
-fn memory_limits<F>(
-    base: &Path,
-    root: &Path,
-    limit_file: &str,
-    usage_file: &str,
-    mem_total: u64,
-    base_limit: u64,
-    read_limit: F,
-) -> Option<(u64, u64)>
-where
-    F: Fn(&Path) -> u64,
-{ unreachable!() 
 
 
 
@@ -156,9 +119,7 @@ where
 
 
 
-}
 
-fn read_v2_memory_max(filename: &Path) -> u64 { unreachable!() 
 
 
 
@@ -178,9 +139,7 @@ fn read_v2_memory_max(filename: &Path) -> u64 { unreachable!()
 
 
 
-}
 
-fn read_u64(filename: &Path) -> Option<u64> { unreachable!() 
 
 
 
@@ -190,12 +149,7 @@ fn read_u64(filename: &Path) -> Option<u64> { unreachable!()
 
 
 
-}
 
-fn read_table<F>(filename: &str, colsep: char, mut f: F)
-where
-    F: FnMut(&str, u64),
-{ unreachable!() 
 
 
 
@@ -209,9 +163,7 @@ where
 
 
 
-}
 
-fn read_table_key(filename: &Path, target_key: &str, colsep: char) -> Option<u64> { unreachable!() 
 
 
 
@@ -227,14 +179,10 @@ fn read_table_key(filename: &Path, target_key: &str, colsep: char) -> Option<u64
 
 
 
-}
 
-fn get_cgroup_path(path: &Path) -> Option<PathBuf> { unreachable!() 
 
 
-}
 
-fn parse_cgroup_path(content: &str) -> Option<PathBuf> { unreachable!() 
 
 
 
@@ -250,7 +198,59 @@ fn parse_cgroup_path(content: &str) -> Option<PathBuf> { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

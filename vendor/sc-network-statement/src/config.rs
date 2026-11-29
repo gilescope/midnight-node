@@ -20,8 +20,8 @@
 
 use std::time;
 
-/// Interval at which we propagate statements;
-pub(crate) const PROPAGATE_TIMEOUT: time::Duration = time::Duration::from_millis(1000);
+
+
 
 /// Maximum allowed size for a statement notification.
 pub const MAX_STATEMENT_NOTIFICATION_SIZE: u64 = 1024 * 1024;

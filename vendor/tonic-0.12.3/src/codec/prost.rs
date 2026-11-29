@@ -141,11 +141,11 @@ impl<U: Message + Default> Decoder for ProstDecoder<U> {
 }
 }
 
-fn from_decode_error(error: prost::DecodeError) -> crate::Status { unreachable!() 
 
 
 
-}
+
+
 
 #[cfg(test)]
 mod tests {

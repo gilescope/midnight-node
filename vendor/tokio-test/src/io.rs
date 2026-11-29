@@ -192,7 +192,7 @@ impl Handle {
 }
 
 impl Inner {
-    fn new(actions: VecDeque<Action>, name: String) -> (Inner, Handle) { unreachable!() 
+    
 
 
 
@@ -209,15 +209,13 @@ impl Inner {
 
 
 
-}
 
-    fn poll_action(&mut self, cx: &mut task::Context<'_>) -> Poll<Option<Action>> { unreachable!() 
 
-}
+    
 
-    fn read(&mut self, dst: &mut ReadBuf<'_>) -> io::Result<()> { unreachable!() 
 
 
+    
 
 
 
@@ -241,12 +239,11 @@ impl Inner {
 
 
 
-}
 
-    fn write(&mut self, mut src: &[u8]) -> io::Result<usize> { unreachable!() 
 
 
 
+    
 
 
 
@@ -287,21 +284,19 @@ impl Inner {
 
 
 
-}
 
-    fn remaining_wait(&mut self) -> Option<Duration> { unreachable!() 
 
 
 
 
-}
+    
 
-    fn action(&mut self) -> Option<&mut Action> { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -338,13 +333,18 @@ impl Inner {
 
 
 
-}
+
+
+
+
+
+
 }
 
 // ===== impl Inner =====
 
 impl Mock {
-    fn maybe_wakeup_reader(&mut self) { unreachable!() 
+    
 
 
 
@@ -353,7 +353,7 @@ impl Mock {
 
 
 
-}
+
 }
 
 impl AsyncRead for Mock {
@@ -548,7 +548,7 @@ impl<'a> fmt::Display for PanicMsgSnippet<'a> {
 }
 
 impl Mock {
-    fn pmsg(&self) -> PanicMsgSnippet<'_> { unreachable!() 
+    
 
-}
+
 }

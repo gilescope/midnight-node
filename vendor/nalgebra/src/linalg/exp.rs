@@ -3,10 +3,10 @@
 use crate::{
     base::{
         allocator::Allocator,
-        dimension::{Dim, DimMin, DimMinimum},
+        dimension::{DimMin, DimMinimum},
         DefaultAllocator,
     }
-, ComplexField, OMatrix, RealField,
+, ComplexField, OMatrix,
 };
 
 use crate::num::Zero;

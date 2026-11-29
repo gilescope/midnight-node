@@ -1,8 +1,8 @@
 use crate::{Config, PrintTermcolor, Printer};
-use wasmparser::{
-    BinaryReader, OperatorsReader, Payload, Result,
-    ValidatorResources,
-};
+use wasmparser::
+
+ValidatorResources
+;
 
 pub struct Validator {
     validator: wasmparser::Validator,

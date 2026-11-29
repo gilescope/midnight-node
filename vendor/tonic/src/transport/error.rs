@@ -24,42 +24,42 @@ pub(crate) enum Kind {
 }
 
 impl Error {
-    pub(crate) fn new(kind: Kind) -> Self { unreachable!() 
-
-
-
-}
-
-    pub(crate) fn with(mut self, source: impl Into<Source>) -> Self { unreachable!() 
-
-
-}
-
-    pub(crate) fn from_source(source: impl Into<crate::BoxError>) -> Self { unreachable!() 
-
-}
-
-    #[cfg(feature = "channel")]
-    pub(crate) fn new_invalid_uri() -> Self { unreachable!() 
-
-}
-
-    #[cfg(feature = "channel")]
-    pub(crate) fn new_invalid_user_agent() -> Self { unreachable!() 
-
-}
-
-    fn description(&self) -> &str { unreachable!() 
+    
 
 
 
 
 
+    
 
 
 
 
-}
+    
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 }
 
 impl fmt::Debug for Error {

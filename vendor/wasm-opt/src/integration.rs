@@ -9,10 +9,10 @@
 //! standard type that is needed for backwards compatibility with older versions
 //! of Rust.
 
-use crate::api::{Feature, FileType, OptimizationOptions, OptimizeLevel, Pass, ShrinkLevel};
+use crate::api::OptimizationOptions;
 use crate::profiles::Profile;
 use crate::run::OptimizationError;
-use std::ffi::{OsStr, OsString};
+use std::ffi::OsString;
 use std::iter::Iterator;
 use std::num::ParseIntError;
 use std::path::PathBuf;

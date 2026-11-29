@@ -10,7 +10,7 @@ use crate::{
     Request, Status,
 };
 use http_body::Body;
-use std::{fmt, pin::pin};
+use std::fmt;
 use tokio_stream::{Stream, StreamExt};
 
 macro_rules! t {
@@ -365,14 +365,7 @@ where
 
 }
 
-    async fn map_request_unary<B>(
-        &mut self,
-        request: http::Request<B>,
-    ) -> Result<Request<T::Decode>, Status>
-    where
-        B: Body + Send + 'static,
-        B::Error: Into<crate::Error> + Send,
-    { unreachable!() 
+    
 
 
 
@@ -396,16 +389,7 @@ where
 
 
 
-}
 
-    fn map_request_streaming<B>(
-        &mut self,
-        request: http::Request<B>,
-    ) -> Result<Request<Streaming<T::Decode>>, Status>
-    where
-        B: Body + Send + 'static,
-        B::Error: Into<crate::Error> + Send,
-    { unreachable!() 
 
 
 
@@ -414,22 +398,12 @@ where
 
 
 
+    
 
 
 
 
-}
 
-    fn map_response<B>(
-        &mut self,
-        response: Result<crate::Response<B>, Status>,
-        accept_encoding: Option<CompressionEncoding>,
-        compression_override: SingleMessageCompressionOverride,
-        max_message_size: Option<usize>,
-    ) -> http::Response<BoxBody>
-    where
-        B: Stream<Item = Result<T::Encode, Status>> + Send + 'static,
-    { unreachable!() 
 
 
 
@@ -446,6 +420,7 @@ where
 
 
 
+    
 
 
 
@@ -457,17 +432,42 @@ where
 
 
 
-}
 
-    fn request_encoding_if_supported<B>(
-        &self,
-        request: &http::Request<B>,
-    ) -> Result<Option<CompressionEncoding>, Status> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 impl<T: fmt::Debug> fmt::Debug for Grpc<T> {
@@ -490,9 +490,6 @@ impl<T: fmt::Debug> fmt::Debug for Grpc<T> {
 }
 }
 
-fn compression_override_from_response<B, E>(
-    res: &Result<crate::Response<B>, E>,
-) -> SingleMessageCompressionOverride { unreachable!() 
 
 
 
@@ -502,4 +499,7 @@ fn compression_override_from_response<B, E>(
 
 
 
-}
+
+
+
+

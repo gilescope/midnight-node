@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use crossbeam_utils::atomic::AtomicCell;
 
 use crate::context::Context;
-use crate::err::{RecvTimeoutError, TryRecvError};
+use crate::err::TryRecvError;
 use crate::select::{Operation, SelectHandle, Token};
 
 /// Result of a receive operation.

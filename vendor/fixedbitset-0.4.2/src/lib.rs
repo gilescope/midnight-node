@@ -603,8 +603,7 @@ struct Masks {
 }
 
 impl Masks {
-    #[inline]
-    fn new<T: IndexRange>(range: T, length: usize) -> Masks { unreachable!() 
+    
 
 
 
@@ -625,7 +624,8 @@ impl Masks {
 
 
 
-}
+
+
 }
 
 impl Iterator for Masks {

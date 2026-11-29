@@ -3,7 +3,7 @@ use std::sync::Arc;
 use serde::ser::{Serialize, Serializer};
 
 use crate::fast_hash_map::FastHashMap;
-use crate::{LibraryInfo, SymbolTable};
+use crate::LibraryInfo;
 
 #[derive(Debug)]
 pub struct GlobalLibTable {

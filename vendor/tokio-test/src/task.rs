@@ -66,9 +66,9 @@ struct ThreadWaker {
     condvar: Condvar,
 }
 
-const IDLE: usize = 0;
-const WAKE: usize = 1;
-const SLEEP: usize = 2;
+
+
+
 
 impl<T> Spawn<T> {
     /// Consumes `self` returning the inner value
@@ -155,47 +155,47 @@ impl<T: Stream> Stream for Spawn<T> {
 }
 
 impl MockTask {
-    /// Creates new mock task
-    fn new() -> Self { unreachable!() 
-
-
-
-}
-
-    /// Runs a closure from the context of the task.
-    ///
-    /// Any wake notifications resulting from the execution of the closure are
-    /// tracked.
-    fn enter<F, R>(&mut self, f: F) -> R
-    where
-        F: FnOnce(&mut Context<'_>) -> R,
-    { unreachable!() 
+    
 
 
 
 
 
-}
 
-    /// Returns `true` if the inner future has received a wake notification
-    /// since the last call to `enter`.
-    fn is_woken(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns the number of references to the task waker
-    ///
-    /// The task itself holds a reference. The return value will never be zero.
-    fn waker_ref_count(&self) -> usize { unreachable!() 
-
-}
-
-    fn waker(&self) -> Waker { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 impl Default for MockTask {
@@ -205,34 +205,29 @@ impl Default for MockTask {
 }
 
 impl ThreadWaker {
-    fn new() -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Clears any previously received wakes, avoiding potential spurious
-    /// wake notifications. This should only be called immediately before running the
-    /// task.
-    fn clear(&self) { unreachable!() 
-
-}
-
-    fn is_woken(&self) -> bool { unreachable!() 
+    
 
 
 
 
 
-}
 
-    fn wake(&self) { unreachable!() 
-
+    
 
 
 
 
+
+
+    
+
+
+
+
+
+
+
+    
 
 
 
@@ -245,20 +240,6 @@ impl ThreadWaker {
 
 
 
-}
-}
-
-static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop_waker);
-
-unsafe fn to_raw(waker: Arc<ThreadWaker>) -> RawWaker { unreachable!() 
-
-}
-
-unsafe fn from_raw(raw: *const ()) -> Arc<ThreadWaker> { unreachable!() 
-
-}
-
-unsafe fn clone(raw: *const ()) -> RawWaker { unreachable!() 
 
 
 
@@ -267,19 +248,38 @@ unsafe fn clone(raw: *const ()) -> RawWaker { unreachable!()
 
 }
 
-unsafe fn wake(raw: *const ()) { unreachable!() 
-
-
-}
-
-unsafe fn wake_by_ref(raw: *const ()) { unreachable!() 
 
 
 
 
 
-}
 
-unsafe fn drop_waker(raw: *const ()) { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

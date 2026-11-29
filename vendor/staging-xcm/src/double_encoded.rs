@@ -16,27 +16,27 @@
 
 use crate::{DECODE_ALL_ERR_MSG, MAX_XCM_DECODE_DEPTH, RECURSION_LIMIT};
 use alloc::vec::Vec;
-use codec::{Decode, DecodeLimit, DecodeWithMemTracking, Encode};
+use codec::{Decode, DecodeWithMemTracking, Encode};
 use sp_runtime::Saturating;
 
-pub(crate) const DECODE_MAX_DEPTH_MSG: &str =
-	"Depth limit exceeded while decoding DoubleEncoded object";
-pub(crate) const DECODE_RECURSION_LIMIT_MSG: &str =
-	"Recursion limit exceeded while decoding DoubleEncoded object";
+
+
+
+
 
 environmental::environmental!(nesting_count: u32);
 
-fn descend_ref_and_check_depth(
-	depth: &mut u32,
-	depth_limit: u32,
-	err_msg: &'static str,
-) -> Result<(), codec::Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
 
 /// `Input` implementation used for recursively decoding nested `DoubleEncoded` structures.
 ///

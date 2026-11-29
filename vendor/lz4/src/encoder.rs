@@ -120,7 +120,7 @@ impl EncoderBuilder {
 }
 
 impl<W: Write> Encoder<W> {
-    fn write_header(&mut self, preferences: &LZ4FPreferences) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -131,11 +131,9 @@ impl<W: Write> Encoder<W> {
 
 
 
-}
-
-    fn write_end(&mut self) -> Result<()> { unreachable!() 
 
 
+    
 
 
 
@@ -144,7 +142,9 @@ impl<W: Write> Encoder<W> {
 
 
 
-}
+
+
+
 
     /// Immutable writer reference.
     pub fn writer(&self) -> &W { unreachable!() 
@@ -203,11 +203,11 @@ impl<W: Write> Write for Encoder<W> {
 }
 
 impl EncoderContext {
-    fn new() -> Result<EncoderContext> { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl Drop for EncoderContext {

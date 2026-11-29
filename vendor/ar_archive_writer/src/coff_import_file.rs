@@ -10,16 +10,16 @@ use std::mem::{offset_of, size_of};
 use std::path::PathBuf;
 use std::str::from_utf8;
 
-use object::pe::{
-    
+use object::pe::
 
 
 
 
 
-ImageSymbol,
-    ImportObjectHeader,
-};
+
+
+ImportObjectHeader
+;
 use object::pod::bytes_of;
 
 use crate::coff::{ImportNameType, ImportType, MachineTypes};

@@ -5,7 +5,7 @@ use crate::serialization_helpers::{
     SerializableOptionalTimestampColumn, SerializableSingleValueColumn,
 };
 use crate::thread_string_table::ThreadInternalStringIndex;
-use crate::{MarkerTiming, Timestamp};
+use crate::Timestamp;
 
 #[derive(Debug, Clone, Default)]
 pub struct MarkerTable {

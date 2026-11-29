@@ -269,7 +269,7 @@ impl AsBitStringRef for BitStringRef<'_> {
 mod unused_bits {
     use core::ops::Deref;
 
-    use crate::Result;
+    
 
     /// Value in range `0..=7`
     ///

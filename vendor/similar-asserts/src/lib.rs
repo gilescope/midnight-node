@@ -175,23 +175,23 @@ impl<'a> SimpleDiff<'a> {
 
 }
 
-    /// Returns the left side as string.
-    fn left(&self) -> &str { unreachable!() 
-
-}
-
-    /// Returns the right side as string.
-    fn right(&self) -> &str { unreachable!() 
-
-}
-
-    /// Returns the label padding
-    fn label_padding(&self) -> usize { unreachable!() 
+    
 
 
 
 
-}
+    
+
+
+
+
+    
+
+
+
+
+
+
 
     #[doc(hidden)]
     #[track_caller]
@@ -221,7 +221,6 @@ impl<'a> SimpleDiff<'a> {
 }
 }
 
-fn truncate_str(s: &str, chars: usize) -> (&str, bool) { unreachable!() 
 
 
 
@@ -235,7 +234,8 @@ fn truncate_str(s: &str, chars: usize) -> (&str, bool) { unreachable!()
 
 
 
-}
+
+
 
 struct DebugStrTruncated<'s>(&'s str, bool);
 

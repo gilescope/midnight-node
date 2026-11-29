@@ -2,7 +2,7 @@
 
 use crate::{
     error::{
-        Commit, ParseError,
+        Commit,
         ParseResult::{self, *},
         ResultExt, StdParseResult, Tracked,
     },

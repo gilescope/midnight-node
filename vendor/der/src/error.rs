@@ -86,9 +86,7 @@ impl Error {
 
 }
 
-    /// For errors occurring inside of a nested message, extend the position
-    /// count by the location where the nested message occurs.
-    pub(crate) fn nested(self, nested_position: Length) -> Self { unreachable!() 
+    
 
 
 
@@ -96,7 +94,9 @@ impl Error {
 
 
 
-}
+
+
+
 }
 
 impl core::error::Error for Error {}

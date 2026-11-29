@@ -1,7 +1,7 @@
 use crate::{
     config::Config,
     de::{read::Reader, BorrowDecode, BorrowDecoder, Decode, Decoder, DecoderImpl},
-    enc::{write::Writer, Encode, Encoder, EncoderImpl},
+    enc::{write::Writer, Encode, Encoder},
     error::{DecodeError, EncodeError},
     impl_borrow_decode,
 };
@@ -121,16 +121,16 @@ pub(crate) struct IoWriter<'a, W: std::io::Write> {
 }
 
 impl<'a, W: std::io::Write> IoWriter<'a, W> {
-    pub fn new(writer: &'a mut W) -> Self { unreachable!() 
+    
 
 
 
 
-}
 
-    pub const fn bytes_written(&self) -> usize {
-        self.bytes_written
-    }
+
+    
+
+
 }
 
 impl<W: std::io::Write> Writer for IoWriter<'_, W> {

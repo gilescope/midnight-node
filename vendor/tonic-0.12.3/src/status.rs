@@ -1,25 +1,25 @@
 use crate::metadata::MetadataMap;
-use crate::{body::BoxBody, metadata::GRPC_CONTENT_TYPE};
+use crate::body::BoxBody;
 use base64::Engine as _;
 use bytes::Bytes;
 use http::{
     header::{HeaderMap, HeaderValue},
     HeaderName,
 };
-use percent_encoding::{percent_decode, percent_encode, AsciiSet, CONTROLS};
-use std::{borrow::Cow, error::Error, fmt, sync::Arc};
+use percent_encoding::{AsciiSet, CONTROLS};
+use std::{error::Error, fmt, sync::Arc};
 use tracing::{debug, trace, warn};
 
-const ENCODING_SET: &AsciiSet = &CONTROLS
-    .add(b' ')
-    .add(b'"')
-    .add(b'#')
-    .add(b'<')
-    .add(b'>')
-    .add(b'`')
-    .add(b'?')
-    .add(b'{')
-    .add(b'}');
+
+
+
+
+
+
+
+
+
+
 
 /// A gRPC status describing the result of an RPC call.
 ///
@@ -304,11 +304,11 @@ impl Status {
 
 }
 
-    pub(crate) fn from_error_generic(
-        err: impl Into<Box<dyn Error + Send + Sync + 'static>>,
-    ) -> Status { unreachable!() 
+    
 
-}
+
+
+
 
     /// Create a `Status` from various types of `Error`.
     ///
@@ -428,13 +428,13 @@ impl Status {
 
 }
 
-    pub(crate) fn map_error<E>(err: E) -> Status
-    where
-        E: Into<Box<dyn Error + Send + Sync>>,
-    { unreachable!() 
+    
 
 
-}
+
+
+
+
 
     /// Extract a `Status` from a hyper `HeaderMap`.
     pub fn from_header_map(header_map: &HeaderMap) -> Option<Status> { unreachable!() 
@@ -511,11 +511,11 @@ impl Status {
 
 }
 
-    pub(crate) fn to_header_map(&self) -> Result<HeaderMap, Self> { unreachable!() 
+    
 
 
 
-}
+
 
     /// Add headers from this `Status` into `header_map`.
     pub fn add_header(&self, header_map: &mut HeaderMap) -> Result<(), Self> { unreachable!() 
@@ -596,7 +596,6 @@ impl Status {
     pub const GRPC_STATUS_DETAILS: HeaderName = HeaderName::from_static("grpc-status-details-bin");
 }
 
-fn find_status_in_source_chain(err: &(dyn Error + 'static)) -> Option<Status> { unreachable!() 
 
 
 
@@ -637,7 +636,8 @@ fn find_status_in_source_chain(err: &(dyn Error + 'static)) -> Option<Status> { 
 
 
 
-}
+
+
 
 impl fmt::Debug for Status {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
@@ -664,13 +664,13 @@ impl fmt::Debug for Status {
 }
 }
 
-fn invalid_header_value_byte<Error: fmt::Display>(err: Error) -> Status { unreachable!() 
 
 
 
 
 
-}
+
+
 
 #[cfg(feature = "server")]
 impl From<h2::Error> for Status {
@@ -732,13 +732,6 @@ impl Error for Status {
 }
 }
 
-///
-/// Take the `Status` value from `trailers` if it is available, else from `status_code`.
-///
-pub(crate) fn infer_grpc_status(
-    trailers: Option<&HeaderMap>,
-    status_code: http::StatusCode,
-) -> Result<(), Option<Status>> { unreachable!() 
 
 
 
@@ -775,7 +768,14 @@ pub(crate) fn infer_grpc_status(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 // ===== impl Code =====
 
@@ -819,7 +819,7 @@ impl Code {
 
 }
 
-    fn to_header_value(self) -> HeaderValue { unreachable!() 
+    
 
 
 
@@ -839,12 +839,12 @@ impl Code {
 
 
 
-}
-
-    fn parse_err() -> Code { unreachable!() 
 
 
-}
+    
+
+
+
 }
 
 impl From<i32> for Code {

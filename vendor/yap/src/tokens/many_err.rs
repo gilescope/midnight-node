@@ -9,13 +9,13 @@ pub struct ManyErr<'a, T, F> {
 }
 
 impl<'a, T, F> ManyErr<'a, T, F> {
-    pub(crate) fn new(tokens: &'a mut T, parser: F) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<'a, T, F, E, Output> Tokens for ManyErr<'a, T, F>

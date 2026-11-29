@@ -59,15 +59,15 @@ impl EmojiSetData {
 
 }
 
-    /// Construct a new one from loaded data
-    ///
-    /// Typically it is preferable to use getters instead
-    pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
-    where
-        M: DynamicDataMarker<DataStruct = PropertyUnicodeSet<'static>>,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Construct a new owned [`CodePointInversionListAndStringList`]
     pub fn from_code_point_inversion_list_string_list(

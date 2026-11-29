@@ -16,7 +16,7 @@ use crate::geometry::Reflection;
 use crate::linalg::givens::GivensRotation;
 use crate::linalg::householder;
 use crate::linalg::Hessenberg;
-use crate::{Matrix, UninitVector};
+use crate::Matrix;
 use std::mem::MaybeUninit;
 
 /// Schur decomposition of a square matrix.

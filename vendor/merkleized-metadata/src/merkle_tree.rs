@@ -7,7 +7,7 @@ use alloc::{
 };
 use array_bytes::Hexify;
 use codec::{Compact, Encode};
-use core::{cmp::Ordering, fmt::Debug, iter::Peekable};
+use core::{cmp::Ordering, fmt::Debug};
 
 /// A node of a [`MerkleTree`].
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]

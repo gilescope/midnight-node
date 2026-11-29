@@ -4,8 +4,8 @@ use std::borrow::Cow;
 
 use crate::utils::{
     
-ByronProtParams, UTxOs,
-    ValidationError::{self},
+ByronProtParams, UTxOs
+,
     ValidationResult,
 };
 
@@ -18,7 +18,7 @@ use pallas_crypto::{
     key::ed25519::{PublicKey, Signature},
 };
 use pallas_primitives::byron::{
-    Address, MintedTxPayload, PubKey, Signature as ByronSignature, Twit, Tx, TxIn, TxOut,
+    MintedTxPayload, Signature as ByronSignature,
 };
 use pallas_traverse::{MultiEraInput, MultiEraOutput, OriginalHash};
 

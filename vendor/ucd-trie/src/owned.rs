@@ -116,7 +116,7 @@ impl fmt::Debug for TrieSetOwned {
 }
 
 impl TrieSetOwned {
-    fn new(all: &[bool]) -> Result<TrieSetOwned> { unreachable!() 
+    
 
 
 
@@ -158,7 +158,7 @@ impl TrieSetOwned {
 
 
 
-}
+
 
     /// Create a new trie set from a set of Unicode scalar values.
     ///
@@ -225,28 +225,6 @@ impl TrieSetOwned {
 }
 }
 
-fn compress_postfix_leaves(chunks: &[u64]) -> Result<(Vec<u8>, Vec<u64>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn compress_postfix_mid(
-    chunks: &[u8],
-    chunk_size: usize,
-) -> Result<(Vec<u8>, Vec<u8>)> { unreachable!() 
 
 
 
@@ -263,7 +241,29 @@ fn compress_postfix_mid(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

@@ -3,10 +3,10 @@ use std::future::Future;
 #[cfg(feature = "_tls-any")]
 use std::pin::pin;
 use std::{
-    io,
-    ops::ControlFlow,
+    
+ops::ControlFlow,
     pin::Pin,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
 };
 
 use pin_project::pin_project;
@@ -39,21 +39,15 @@ impl<S, IO, IE> ServerIoStream<S, IO, IE>
 where
     S: Stream<Item = Result<IO, IE>>,
 {
-    pub(crate) fn new(incoming: S, #[cfg(feature = "_tls-any")] tls: Option<TlsAcceptor>) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
 
-    fn poll_next_without_tls(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<ServerIo<IO>, crate::BoxError>>>
-    where
-        IE: Into<crate::BoxError>,
-    { unreachable!() 
+
+    
 
 
 
@@ -65,7 +59,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl<S, IO, IE> Stream for ServerIoStream<S, IO, IE>
@@ -123,7 +123,6 @@ where
 }
 }
 
-fn handle_tcp_accept_error(e: impl Into<crate::BoxError>) -> ControlFlow<crate::BoxError> { unreachable!() 
 
 
 
@@ -141,7 +140,8 @@ fn handle_tcp_accept_error(e: impl Into<crate::BoxError>) -> ControlFlow<crate::
 
 
 
-}
+
+
 
 #[cfg(feature = "_tls-any")]
 async fn select<IO: 'static, IE>(

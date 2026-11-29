@@ -202,14 +202,14 @@ pub(crate) const GRPC_TIMEOUT_HEADER: &str = "grpc-timeout";
 
 impl MetadataMap {
     // Headers reserved by the gRPC protocol.
-    pub(crate) const GRPC_RESERVED_HEADERS: [HeaderName; 6] = [
-        HeaderName::from_static("te"),
-        HeaderName::from_static("user-agent"),
-        HeaderName::from_static("content-type"),
-        HeaderName::from_static("grpc-message"),
-        HeaderName::from_static("grpc-message-type"),
-        HeaderName::from_static("grpc-status"),
-    ];
+    
+
+
+
+
+
+
+
 
     /// Create an empty `MetadataMap`.
     ///
@@ -251,12 +251,12 @@ impl MetadataMap {
 
 }
 
-    pub(crate) fn into_sanitized_headers(mut self) -> http::HeaderMap { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Create an empty `MetadataMap` with the specified capacity.
     ///
@@ -934,13 +934,7 @@ impl MetadataMap {
 
 }
 
-    fn generic_entry<VE: ValueEncoding, K>(
-        &mut self,
-        key: K,
-    ) -> Result<Entry<'_, VE>, InvalidMetadataKey>
-    where
-        K: AsMetadataKey<VE>,
-    { unreachable!() 
+    
 
 
 
@@ -954,7 +948,13 @@ impl MetadataMap {
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Inserts an ascii key-value pair into the map. To insert a binary entry,
     /// use `insert_bin`.
@@ -1213,9 +1213,9 @@ impl MetadataMap {
 
 }
 
-    pub(crate) fn merge(&mut self, other: MetadataMap) { unreachable!() 
+    
 
-}
+
 }
 
 // ===== impl Iter =====

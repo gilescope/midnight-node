@@ -1,4 +1,4 @@
-use whisky_common::{PubKeyTxIn, WError};
+use whisky_common::PubKeyTxIn;
 
 use super::CSLParser;
 

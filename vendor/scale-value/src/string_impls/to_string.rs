@@ -32,7 +32,7 @@ type CustomFormatter<T, W> = Box<dyn Fn(&Value<T>, &mut W) -> Option<core::fmt::
 type ContextPrinter<T, W> = Box<dyn Fn(&T, &mut W) -> core::fmt::Result + 'static>;
 
 impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
 
 
@@ -40,7 +40,7 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
 
 
 
-}
+
 
     /// Write the [`crate::Value`] to a compact string, omitting spaces.
     ///
@@ -246,7 +246,7 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
 
 }
 
-    fn as_formatter(&self, writer: W) -> Formatter<'_, T, W> { unreachable!() 
+    
 
 
 
@@ -255,7 +255,7 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
 
 
 
-}
+
 }
 
 struct Formatter<'a, T, W> {
@@ -334,19 +334,19 @@ impl<'a, T, W: core::fmt::Write> core::fmt::Write for Formatter<'a, T, W> {
 }
 }
 
-fn write_newline(
-    writer: &mut impl core::fmt::Write,
-    leading_indent: &str,
-    indent_str: &str,
-    indent: usize,
-) -> core::fmt::Result { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// this defines whether the above [`ToWriterBuilder`] will write output in a
 /// compact style (no spaces), normal (some spaces) or indented (ie spaced; newlines
@@ -362,13 +362,13 @@ enum FormatStyle {
 }
 
 // Make a default formatter to use in the Display impls.
-fn default_builder<T, W: core::fmt::Write>(alternate: bool) -> ToWriterBuilder<T, W> { unreachable!() 
 
 
 
 
 
-}
+
+
 
 impl<T> Display for Value<T> {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
@@ -404,7 +404,6 @@ impl Display for Primitive {
 }
 }
 
-fn fmt_value<T, W: core::fmt::Write>(v: &Value<T>, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -413,24 +412,14 @@ fn fmt_value<T, W: core::fmt::Write>(v: &Value<T>, f: &mut Formatter<T, W>) -> c
 
 
 
-}
 
-fn fmt_valuedef<T, W: core::fmt::Write>(
-    v: &ValueDef<T>,
-    f: &mut Formatter<T, W>,
-) -> core::fmt::Result { unreachable!() 
 
 
 
 
 
 
-}
 
-fn fmt_variant<T, W: core::fmt::Write>(
-    v: &Variant<T>,
-    f: &mut Formatter<T, W>,
-) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -443,12 +432,7 @@ fn fmt_variant<T, W: core::fmt::Write>(
 
 
 
-}
 
-fn fmt_composite<T, W: core::fmt::Write>(
-    v: &Composite<T>,
-    f: &mut Formatter<T, W>,
-) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -497,12 +481,7 @@ fn fmt_composite<T, W: core::fmt::Write>(
 
 
 
-}
 
-fn fmt_primitive<T, W: core::fmt::Write>(
-    p: &Primitive,
-    f: &mut Formatter<T, W>,
-) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -514,9 +493,7 @@ fn fmt_primitive<T, W: core::fmt::Write>(
 
 
 
-}
 
-fn fmt_string<T, W: core::fmt::Write>(s: &str, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -528,7 +505,30 @@ fn fmt_string<T, W: core::fmt::Write>(s: &str, f: &mut Formatter<T, W>) -> core:
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn fmt_char<T, W: core::fmt::Write>(c: char, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
 

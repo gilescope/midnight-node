@@ -63,14 +63,14 @@ impl<'d> Serializer<'d> {
 
 }
 
-    pub(crate) fn with_table(buf: &'d mut Buffer, table: Table, style: style::Style) -> Self { unreachable!() 
-
-}
-
-    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
+    
 
 
-}
+
+    
+
+
+
 }
 
 impl<'d> serde_core::ser::Serializer for Serializer<'d> {

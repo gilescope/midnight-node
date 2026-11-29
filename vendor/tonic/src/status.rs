@@ -6,21 +6,21 @@ use http::{
     header::{HeaderMap, HeaderValue},
     HeaderName,
 };
-use percent_encoding::{percent_decode, percent_encode, AsciiSet, CONTROLS};
-use std::{borrow::Cow, error::Error, fmt, sync::Arc};
+use percent_encoding::{AsciiSet, CONTROLS};
+use std::{error::Error, fmt, sync::Arc};
 use tracing::{debug, trace, warn};
 
-const ENCODING_SET: &AsciiSet = &CONTROLS
-    .add(b' ')
-    .add(b'"')
-    .add(b'#')
-    .add(b'%')
-    .add(b'<')
-    .add(b'>')
-    .add(b'`')
-    .add(b'?')
-    .add(b'{')
-    .add(b'}');
+
+
+
+
+
+
+
+
+
+
+
 
 /// A gRPC status describing the result of an RPC call.
 ///
@@ -55,9 +55,9 @@ struct StatusInner {
 }
 
 impl StatusInner {
-    fn into_status(self) -> Status { unreachable!() 
+    
 
-}
+
 }
 
 /// gRPC status codes used by [`Status`].
@@ -620,7 +620,6 @@ impl Status {
     pub const GRPC_STATUS_DETAILS: HeaderName = HeaderName::from_static("grpc-status-details-bin");
 }
 
-fn find_status_in_source_chain(err: &(dyn Error + 'static)) -> Option<Status> { unreachable!() 
 
 
 
@@ -664,7 +663,8 @@ fn find_status_in_source_chain(err: &(dyn Error + 'static)) -> Option<Status> { 
 
 
 
-}
+
+
 
 impl fmt::Debug for Status {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
@@ -697,13 +697,13 @@ impl fmt::Debug for StatusInner {
 }
 }
 
-fn invalid_header_value_byte<Error: fmt::Display>(err: Error) -> Status { unreachable!() 
 
 
 
 
 
-}
+
+
 
 #[cfg(feature = "server")]
 impl From<h2::Error> for Status {
@@ -769,13 +769,6 @@ impl Error for Status {
 }
 }
 
-///
-/// Take the `Status` value from `trailers` if it is available, else from `status_code`.
-///
-pub(crate) fn infer_grpc_status(
-    trailers: Option<&HeaderMap>,
-    status_code: http::StatusCode,
-) -> Result<(), Option<Status>> { unreachable!() 
 
 
 
@@ -812,7 +805,14 @@ pub(crate) fn infer_grpc_status(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 // ===== impl Code =====
 
@@ -876,7 +876,7 @@ impl Code {
 
 }
 
-    fn to_header_value(self) -> HeaderValue { unreachable!() 
+    
 
 
 
@@ -896,12 +896,12 @@ impl Code {
 
 
 
-}
-
-    fn parse_err() -> Code { unreachable!() 
 
 
-}
+    
+
+
+
 }
 
 impl From<i32> for Code {

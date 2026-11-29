@@ -3,7 +3,7 @@ use pallas_codec::minicbor::data::Tag;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use whisky_common::{
-    DatumSource, InlineDatumSource, InlineScriptSource, InlineSimpleScriptSource,
+    DatumSource, InlineScriptSource, InlineSimpleScriptSource,
     LanguageVersion, ProvidedScriptSource, ProvidedSimpleScriptSource,
     Redeemer, UTxO, UtxoInput, WError,
 };
@@ -353,20 +353,6 @@ pub enum Script {
 
 
 
-fn csl_language_version_to_language_version(
-    language_version: csl::LanguageKind,
-) -> LanguageVersion { unreachable!() 
-
-
-
-
-
-}
-
-fn normalize_script_ref(
-    script_ref: &String,
-    tx_input: &UtxoInput,
-) -> Result<csl::ScriptRef, String> { unreachable!() 
 
 
 
@@ -388,4 +374,18 @@ fn normalize_script_ref(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

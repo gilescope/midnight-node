@@ -13,18 +13,18 @@ pub(crate) struct ArrayOfTablesSerializer<'d> {
 }
 
 impl<'d> ArrayOfTablesSerializer<'d> {
-    /// Creates a new serializer which will emit TOML into the buffer provided.
-    ///
-    /// The serializer can then be used to serialize a type after which the data
-    /// will be present in `dst`.
-    pub(crate) fn new(buf: &'d mut Buffer, parent: Table, key: String, style: Style) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
@@ -209,18 +209,18 @@ pub(crate) struct SerializeArrayOfTablesSerializer<'d> {
 }
 
 impl<'d> SerializeArrayOfTablesSerializer<'d> {
-    pub(crate) fn seq(buf: &'d mut Buffer, parent: Table, key: String, style: Style) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
 
-}
+    
+
+
 }
 
 impl<'d> serde_core::ser::SerializeSeq for SerializeArrayOfTablesSerializer<'d> {

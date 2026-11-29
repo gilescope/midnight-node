@@ -8,9 +8,9 @@ pub struct Many<'a, T, F> {
 }
 
 impl<'a, T, F> Many<'a, T, F> {
-    pub(crate) fn new(tokens: &'a mut T, parser: F) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'a, T, F, Output> Tokens for Many<'a, T, F>

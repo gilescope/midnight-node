@@ -25,11 +25,11 @@
 use super::deserializer::DeserializerError;
 use crate::prelude::*;
 use crate::{BitSequence, ValueDef};
-use serde::{
-    de::{value::MapDeserializer, MapAccess, Visitor}
-,
-    Serializer,
-};
+use serde::
+de::{value::MapDeserializer, MapAccess, Visitor}
+
+
+;
 
 /// We use this identifier in a map to uniquely identify a bitvec payload, so that it can
 /// be differentiated from a standard [`ValueDef::Composite`] payload (which could also be a map).

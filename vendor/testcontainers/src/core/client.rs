@@ -1,4 +1,4 @@
-use std::{collections::HashMap, io, str::FromStr, sync::Arc};
+use std::{io, str::FromStr};
 
 use bollard::{
     auth::DockerCredentials,
@@ -24,7 +24,7 @@ use ferroid::{base32::Base32UlidExt, id::ULID};
 use futures::{StreamExt, TryStreamExt};
 use tokio::{
     io::AsyncRead,
-    sync::{Mutex, OnceCell},
+    sync::OnceCell,
 };
 use tokio_tar::{Archive as AsyncTarArchive, EntryType};
 use tokio_util::io::StreamReader;

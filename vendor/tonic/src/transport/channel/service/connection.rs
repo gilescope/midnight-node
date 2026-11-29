@@ -1,11 +1,11 @@
-use super::{AddOrigin, Reconnect, SharedExec, UserAgent};
+use super::SharedExec;
 use crate::{
     body::Body,
-    transport::{channel::BoxFuture, service::GrpcTimeout, Endpoint},
+    transport::{channel::BoxFuture, Endpoint},
 };
 use http::{Request, Response, Uri};
 use hyper::rt;
-use hyper::{client::conn::http2::Builder, rt::Executor};
+use hyper::client::conn::http2::Builder;
 use hyper_util::rt::TokioTimer;
 use std::{
     fmt,
@@ -25,13 +25,7 @@ pub(crate) struct Connection {
 }
 
 impl Connection {
-    fn new<C>(connector: C, endpoint: Endpoint, is_lazy: bool) -> Self
-    where
-        C: Service<Uri> + Send + 'static,
-        C::Error: Into<crate::BoxError> + Send,
-        C::Future: Send,
-        C::Response: rt::Read + rt::Write + Unpin + Send + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -75,30 +69,36 @@ impl Connection {
 
 
 
-}
 
-    pub(crate) async fn connect<C>(
-        connector: C,
-        endpoint: Endpoint,
-    ) -> Result<Self, crate::BoxError>
-    where
-        C: Service<Uri> + Send + 'static,
-        C::Error: Into<crate::BoxError> + Send,
-        C::Future: Unpin + Send,
-        C::Response: rt::Read + rt::Write + Unpin + Send + 'static,
-    { unreachable!() 
 
-}
 
-    pub(crate) fn lazy<C>(connector: C, endpoint: Endpoint) -> Self
-    where
-        C: Service<Uri> + Send + 'static,
-        C::Error: Into<crate::BoxError> + Send,
-        C::Future: Send,
-        C::Response: rt::Read + rt::Write + Unpin + Send + 'static,
-    { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 impl Service<Request<Body>> for Connection {
@@ -162,13 +162,13 @@ struct MakeSendRequestService<C> {
 }
 
 impl<C> MakeSendRequestService<C> {
-    fn new(connector: C, executor: SharedExec, settings: Builder<SharedExec>) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<C> tower::Service<Uri> for MakeSendRequestService<C>

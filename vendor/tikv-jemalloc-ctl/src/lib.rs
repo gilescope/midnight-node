@@ -78,7 +78,7 @@ fn main() {
 #[global_allocator]
 static ALLOC: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
 
-use crate::std::{fmt, mem, num, ops, ptr, result, slice, str};
+use crate::std::{fmt, mem, num, ops, ptr, result, str};
 #[cfg(not(feature = "use_std"))]
 use core as std;
 #[cfg(feature = "use_std")]

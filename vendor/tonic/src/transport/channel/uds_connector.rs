@@ -12,12 +12,12 @@ use crate::status::ConnectError;
 #[cfg(not(target_os = "windows"))]
 use tokio::net::UnixStream;
 
-#[cfg(not(target_os = "windows"))]
-async fn connect_uds(uds_path: String) -> Result<UnixStream, ConnectError> {
-    UnixStream::connect(uds_path)
-        .await
-        .map_err(|err| ConnectError(From::from(err)))
-}
+
+
+
+
+
+
 
 // Dummy type that will allow us to compile and match trait bounds
 // but is never used.
@@ -37,11 +37,11 @@ pub(crate) struct UdsConnector {
 }
 
 impl UdsConnector {
-    pub(crate) fn new(uds_filepath: &str) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl Service<Uri> for UdsConnector {

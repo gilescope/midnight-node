@@ -10,9 +10,9 @@ pub(crate) struct TableEnumDeserializer<'i> {
 }
 
 impl<'i> TableEnumDeserializer<'i> {
-    pub(crate) fn new(value: DeValue<'i>, span: core::ops::Range<usize>) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'de> serde_core::de::VariantAccess<'de> for TableEnumDeserializer<'de> {

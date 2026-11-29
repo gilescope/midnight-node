@@ -39,7 +39,7 @@ use crate::{
 		WildAsset as NewWildAsset, WildFungibility as NewWildFungibility,
 	},
 };
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use bounded_collections::{BoundedVec, ConstU32};
 use codec::{self as codec, Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::cmp::Ordering;

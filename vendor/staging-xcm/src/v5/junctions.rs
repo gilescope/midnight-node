@@ -19,11 +19,11 @@
 use super::{Junction, Location, NetworkId};
 use alloc::sync::Arc;
 use codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
-use core::{mem, ops::Range, result};
+use core::{ops::Range, result};
 use scale_info::TypeInfo;
 
-/// Maximum number of `Junction`s that a `Junctions` can contain.
-pub(crate) const MAX_JUNCTIONS: usize = 8;
+
+
 
 /// Non-parent junctions that can be constructed, up to the length of 8. This specific `Junctions`
 /// implementation uses a Rust `enum` in order to make pattern matching easier.

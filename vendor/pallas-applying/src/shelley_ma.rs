@@ -21,7 +21,7 @@ alonzo::{
 ,
         MintedTx, MintedWitnessSet, MoveInstantaneousReward, NativeScript, PolicyId, PoolKeyhash,
         StakeCredential::{self},
-        TransactionBody, TransactionIndex, TransactionOutput, VKeyWitness, Value, VrfKeyhash,
+        TransactionBody, TransactionIndex, VKeyWitness, Value, VrfKeyhash,
     }
 
 ;

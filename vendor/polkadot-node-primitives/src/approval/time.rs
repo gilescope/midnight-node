@@ -28,8 +28,8 @@ use sp_consensus_slots::Slot;
 use std::{
 	collections::HashSet,
 	pin::Pin
+
 ,
-	time::SystemTime,
 };
 
 use polkadot_primitives::{Hash, ValidatorIndex};

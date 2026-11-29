@@ -1,7 +1,7 @@
 use serde::ser::{Serialize, Serializer};
 
 use crate::fast_hash_map::FastHashMap;
-use crate::global_lib_table::{GlobalLibIndex, GlobalLibTable};
+use crate::global_lib_table::GlobalLibIndex;
 use crate::serialization_helpers::SerializableSingleValueColumn;
 use crate::thread_string_table::ThreadInternalStringIndex;
 use crate::thread_string_table::ThreadStringTable;

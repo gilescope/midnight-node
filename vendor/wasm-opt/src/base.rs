@@ -132,7 +132,7 @@ impl ModuleWriter {
 }
 
 pub mod pass_registry {
-    use wasm_opt_cxx_sys as wocxx;
+    
     
     
 

@@ -1,6 +1,6 @@
 // Take a look at the license at the top of the repository in the LICENSE file.
 
-use crate::sys::cpu::{CpusWrapper, get_physical_core_count};
+use crate::sys::cpu::CpusWrapper;
 use crate::sys::process::{compute_cpu_usage, refresh_procs};
 use crate::sys::utils::{get_all_utf8_data, to_u64};
 use crate::{
@@ -8,7 +8,7 @@ use crate::{
     ProcessesToUpdate,
 };
 
-use libc::{self, _SC_CLK_TCK, _SC_HOST_NAME_MAX, _SC_PAGESIZE, c_char, sysconf};
+use libc::{self, _SC_CLK_TCK, _SC_PAGESIZE, sysconf};
 
 use std::collections::HashMap;
 use std::ffi::CStr;

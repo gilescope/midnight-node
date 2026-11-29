@@ -434,22 +434,6 @@ impl<'a> arbitrary::Arbitrary<'a> for DateTime {
 }
 }
 
-/// Decode 2-digit decimal value
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::arithmetic_side_effects)]
-pub(crate) fn decode_decimal(tag: Tag, hi: u8, lo: u8) -> Result<u8> { unreachable!() 
-
-
-
-
-
-}
-
-/// Encode 2-digit decimal value
-pub(crate) fn encode_decimal<W>(writer: &mut W, tag: Tag, value: u8) -> Result<()>
-where
-    W: Writer + ?Sized,
-{ unreachable!() 
 
 
 
@@ -458,17 +442,33 @@ where
 
 
 
-}
-
-/// Decode 4-digit year.
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::arithmetic_side_effects)]
-fn decode_year(year: [u8; 4]) -> Result<u16> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 mod const_range {
     use core::ops::RangeInclusive;

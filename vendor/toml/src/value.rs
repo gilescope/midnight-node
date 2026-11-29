@@ -620,11 +620,11 @@ pub(crate) struct SeqDeserializer {
 }
 
 impl SeqDeserializer {
-    fn new(vec: Vec<Value>) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl<'de> de::SeqAccess<'de> for SeqDeserializer {
@@ -654,12 +654,12 @@ pub(crate) struct MapDeserializer {
 }
 
 impl MapDeserializer {
-    fn new(map: Table) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<'de> de::MapAccess<'de> for MapDeserializer {
@@ -732,9 +732,9 @@ pub(crate) struct MapEnumDeserializer {
 }
 
 impl MapEnumDeserializer {
-    pub(crate) fn new(value: Value) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'de> de::VariantAccess<'de> for MapEnumDeserializer {
@@ -1146,25 +1146,25 @@ pub(crate) struct ValueSerializeVariant<T> {
 }
 
 impl ValueSerializeVariant<ValueSerializeVec> {
-    pub(crate) fn tuple(variant: &'static str, len: usize) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl ValueSerializeVariant<ValueSerializeMap> {
-    pub(crate) fn struct_(variant: &'static str, len: usize) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl ser::SerializeTupleVariant for ValueSerializeVariant<ValueSerializeVec> {

@@ -37,7 +37,7 @@ pub use crypto_common::{
 
 use core::slice;
 use crypto_common::{BlockSizeUser, ParBlocksSizeUser};
-use generic_array::{ArrayLength, GenericArray};
+use generic_array::ArrayLength;
 use subtle::ConstantTimeEq;
 use typenum::Unsigned;
 

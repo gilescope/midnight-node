@@ -548,8 +548,8 @@ impl Error {
         Error::Custom(msg.into())
     }
 
-    fn no_key() -> Self { unreachable!() 
+    
 
 
-}
+
 }

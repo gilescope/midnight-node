@@ -4,16 +4,16 @@ use crate::metadata::GRPC_CONTENT_TYPE;
 use crate::{
     body::Body,
     client::GrpcService,
-    codec::{Codec, Decoder, Streaming},
-    request::SanitizeHeaders,
-    Code, Request, Response, Status,
+    codec::{Codec, Decoder, Streaming}
+
+, Request, Response, Status,
 };
-use http::{
-    header::{HeaderValue, CONTENT_TYPE, TE},
-    uri::{PathAndQuery, Uri},
-};
+use http::
+
+uri::{PathAndQuery, Uri}
+;
 use http_body::Body as HttpBody;
-use std::{fmt, future, pin::pin};
+use std::fmt;
 use tokio_stream::{Stream, StreamExt};
 
 /// A gRPC client dispatcher.
@@ -320,16 +320,7 @@ impl<T> Grpc<T> {
 
     // Keeping this code in a separate function from Self::streaming lets functions that return the
     // same output share the generated binary code
-    fn create_response<M2>(
-        &self,
-        decoder: impl Decoder<Item = M2, Error = Status> + Send + 'static,
-        response: http::Response<T::ResponseBody>,
-    ) -> Result<Response<Streaming<M2>>, Status>
-    where
-        T: GrpcService<Body>,
-        T::ResponseBody: HttpBody + Send + 'static,
-        <T::ResponseBody as HttpBody>::Error: Into<crate::BoxError>,
-    { unreachable!() 
+    
 
 
 
@@ -365,11 +356,20 @@ impl<T> Grpc<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 impl GrpcConfig {
-    fn prepare_request(&self, request: Request<Body>, path: PathAndQuery) -> http::Request<Body> { unreachable!() 
+    
 
 
 
@@ -423,7 +423,7 @@ impl GrpcConfig {
 
 
 
-}
+
 }
 
 impl<T: Clone> Clone for Grpc<T> {

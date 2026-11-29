@@ -27,35 +27,35 @@ impl<T> Own<T>
 where
     T: ?Sized,
 {
-    pub(crate) fn new(ptr: Box<T>) -> Self { unreachable!() 
-
-
-
-}
-
-    pub(crate) fn cast<U: CastTo>(self) -> Own<U::Target> { unreachable!() 
-
-
-
-}
-
-    pub(crate) unsafe fn boxed(self) -> Box<T> { unreachable!() 
-
-}
-
-    pub(crate) const fn by_ref<'a>(&self) -> Ref<'a, T> {
-        Ref {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
-
-    pub(crate) fn by_mut<'a>(self) -> Mut<'a, T> { unreachable!() 
+    
 
 
 
 
-}
+
+    
+
+
+
+
+
+    
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 #[allow(explicit_outlives_requirements)]

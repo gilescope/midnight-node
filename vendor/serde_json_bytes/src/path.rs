@@ -6,7 +6,7 @@ use std::{
 
 use jsonpath_rust::parser::{
     errors::JsonPathParserError,
-    model::{FilterExpression, JsonPath, JsonPathIndex, Operand}
+    model::JsonPath
 ,
 };
 use regex::Regex;

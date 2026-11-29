@@ -108,9 +108,9 @@ pub struct StreamMock<T: Unpin> {
 }
 
 impl<T: Unpin> StreamMock<T> {
-    fn next_action(&mut self) -> Option<Action<T>> { unreachable!() 
+    
 
-}
+
 }
 
 impl<T: Unpin> Stream for StreamMock<T> {

@@ -17,7 +17,7 @@ use futures_util::future::Future;
 use once_cell::sync::Lazy;
 use rand;
 use rand::distributions::{uniform::Uniform, Distribution};
-use socket2::{self, Socket};
+use socket2::{self};
 use tokio::net::UdpSocket;
 use tracing::{debug, trace};
 

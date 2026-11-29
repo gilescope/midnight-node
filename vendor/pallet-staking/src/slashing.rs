@@ -51,19 +51,19 @@
 
 use crate::{
 	BalanceOf, Config, Exposure, NegativeImbalanceOf,
-	Perbill, UnappliedSlash,
+	Perbill,
 };
 use alloc::vec::Vec;
 use codec::{Decode, Encode, MaxEncodedLen};
-use frame_support::{
-	
-pallet_prelude::DecodeWithMemTracking,
-	traits::DefensiveSaturating,
-};
+use frame_support::
+
+pallet_prelude::DecodeWithMemTracking
+
+;
 use scale_info::TypeInfo;
 use sp_runtime::{
 	traits::Saturating,
-	Debug, DispatchResult,
+	Debug,
 };
 use sp_staking::EraIndex;
 

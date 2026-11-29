@@ -1,5 +1,5 @@
 use crate::sealing;
-use rustix::fs::{MemfdFlags, SealFlags};
+use rustix::fs::MemfdFlags;
 use std::fs;
 use std::os::unix::io::{AsRawFd, FromRawFd, IntoRawFd, RawFd};
 

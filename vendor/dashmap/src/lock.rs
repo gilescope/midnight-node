@@ -1,4 +1,4 @@
-use core::sync::atomic::{AtomicUsize, Ordering};
+use core::sync::atomic::AtomicUsize;
 use parking_lot_core::{ParkToken, SpinWait, UnparkToken};
 
 pub type RwLock<T> = lock_api::RwLock<RawRwLock, T>;

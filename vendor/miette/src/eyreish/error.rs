@@ -671,49 +671,49 @@ pub(crate) struct ContextError<D, E> {
 type ErasedErrorImpl = ErrorImpl<()>;
 
 // Safety: `ErrorVTable` must be the first field of `ErrorImpl`
-unsafe fn vtable(p: NonNull<ErasedErrorImpl>) -> &'static ErrorVTable { unreachable!() 
 
-}
+
+
 
 impl<E> ErrorImpl<E> {
-    fn erase(&self) -> Ref<'_, ErasedErrorImpl> { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl ErasedErrorImpl {
-    pub(crate) unsafe fn error<'a>(
-        this: Ref<'a, Self>,
-    ) -> &'a (dyn StdError + Send + Sync + 'static) { unreachable!() 
-
-
-
-}
-
-    pub(crate) unsafe fn diagnostic<'a>(
-        this: Ref<'a, Self>,
-    ) -> &'a (dyn Diagnostic + Send + Sync + 'static) { unreachable!() 
-
-
-
-}
-
-    pub(crate) unsafe fn diagnostic_mut<'a>(
-        this: Mut<'a, Self>,
-    ) -> &'a mut (dyn Diagnostic + Send + Sync + 'static) { unreachable!() 
+    
 
 
 
 
 
-}
 
-    pub(crate) unsafe fn chain(this: Ref<'_, Self>) -> Chain<'_> { unreachable!() 
 
-}
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
 }
 
 impl<E> StdError for ErrorImpl<E>

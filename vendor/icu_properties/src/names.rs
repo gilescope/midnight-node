@@ -297,13 +297,6 @@ impl<T: TrieValue> PropertyParserBorrowed<'static, T> {
     }
 }
 
-/// Avoid monomorphizing multiple copies of this function
-fn get_strict_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> { unreachable!() 
-
-}
-
-/// Avoid monomorphizing multiple copies of this function
-fn get_loose_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> { unreachable!() 
 
 
 
@@ -355,7 +348,14 @@ fn get_loose_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Optio
 
 
 
-}
+
+
+
+
+
+
+
+
 
 /// A struct capable of looking up a property name from a value
 /// Access its data by calling [`Self::as_borrowed()`] and using the methods on

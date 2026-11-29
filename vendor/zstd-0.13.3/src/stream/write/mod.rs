@@ -75,12 +75,12 @@ pub struct AutoFlushDecoder<
 }
 
 impl<'a, W: Write, F: FnMut(io::Result<()>)> AutoFlushDecoder<'a, W, F> {
-    fn new(decoder: Decoder<'a, W>, on_flush: F) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Acquires a reference to the underlying writer.
     pub fn get_ref(&self) -> &W { unreachable!() 
@@ -123,12 +123,12 @@ impl<W: Write, F: FnMut(io::Result<()>)> Write for AutoFlushDecoder<'_, W, F> {
 }
 
 impl<'a, W: Write, F: FnMut(io::Result<W>)> AutoFinishEncoder<'a, W, F> {
-    fn new(encoder: Encoder<'a, W>, on_finish: F) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Acquires a reference to the underlying writer.
     pub fn get_ref(&self) -> &W { unreachable!() 

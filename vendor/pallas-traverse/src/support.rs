@@ -1,6 +1,6 @@
 //! Internal supporting utilities
 
-use pallas_primitives::{alonzo, babbage, byron, conway};
+use pallas_primitives::{alonzo, babbage, conway};
 
 macro_rules! clone_tx_fn {
     ($fn_name:ident, $era:tt) => {

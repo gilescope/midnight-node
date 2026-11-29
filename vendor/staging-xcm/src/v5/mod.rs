@@ -21,8 +21,8 @@ use super::v4::{
 	Instruction as OldInstruction, PalletInfo as OldPalletInfo,
 	QueryResponseInfo as OldQueryResponseInfo, Response as OldResponse, Xcm as OldXcm,
 };
-use crate::{utils::decode_xcm_instructions, DoubleEncoded};
-use alloc::{vec, vec::Vec};
+use crate::DoubleEncoded;
+use alloc::vec::Vec;
 use bounded_collections::{parameter_types, BoundedVec};
 use codec::{
 	self, Decode, DecodeWithMemTracking, Encode, Error as CodecError, Input as CodecInput,

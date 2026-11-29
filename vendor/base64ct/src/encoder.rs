@@ -133,26 +133,12 @@ impl<'o, E: Encoding> Encoder<'o, E> {
 
 }
 
-    /// Borrow the remaining data in the buffer.
-    fn remaining(&mut self) -> &mut [u8] { unreachable!() 
-
-}
-
-    /// Fill the block buffer with data, consuming and encoding it when the
-    /// buffer is full.
-    fn process_buffer(&mut self, input: &mut &[u8]) -> Result<(), Error> { unreachable!() 
+    
 
 
 
 
-
-
-
-
-}
-
-    /// Perform Base64 encoding operation.
-    fn perform_encode(&mut self, input: &[u8]) -> Result<usize, Error> { unreachable!() 
+    
 
 
 
@@ -162,7 +148,21 @@ impl<'o, E: Encoding> Encoder<'o, E> {
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -195,33 +195,33 @@ impl BlockBuffer {
     /// Base64 encode to 4-bytes of output.
     const SIZE: usize = 3;
 
-    /// Fill the remaining space in the buffer with the input data.
-    fn fill(&mut self, input: &mut &[u8]) -> Result<(), Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    /// Take the output buffer, resetting the position to 0.
-    fn take(&mut self) -> [u8; Self::SIZE] { unreachable!() 
 
 
 
+    
 
-}
 
-    /// Is the buffer empty?
-    fn is_empty(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is the buffer full?
-    fn is_full(&self) -> bool { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+    
+
+
+
 }
 
 /// Helper for wrapping Base64 at a given line width.
@@ -238,8 +238,7 @@ struct LineWrapper {
 }
 
 impl LineWrapper {
-    /// Create a new linewrapper.
-    fn new(width: usize, ending: LineEnding) -> Result<Self, Error> { unreachable!() 
+    
 
 
 
@@ -249,19 +248,10 @@ impl LineWrapper {
 
 
 
-}
-
-    /// Wrap the number of blocks to encode near/at EOL.
-    fn wrap_blocks(&self, blocks: &mut usize) -> Result<(), Error> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Insert newlines into the output buffer as needed.
-    fn insert_newlines(&mut self, mut buffer: &mut [u8], len: &mut usize) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -270,7 +260,7 @@ impl LineWrapper {
 
 
 
-
+    
 
 
 
@@ -300,7 +290,17 @@ impl LineWrapper {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

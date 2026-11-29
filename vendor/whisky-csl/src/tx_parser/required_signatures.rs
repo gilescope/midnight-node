@@ -8,7 +8,7 @@ impl CSLParser {
 
 }
 
-    pub(super) fn extract_required_signatures(&mut self) -> Result<(), WError> { unreachable!() 
+    
 
 
 
@@ -18,5 +18,5 @@ impl CSLParser {
 
 
 
-}
+
 }

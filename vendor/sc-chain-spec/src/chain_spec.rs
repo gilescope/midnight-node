@@ -33,7 +33,7 @@ use sp_core::{
 use sp_runtime::BuildStorage;
 use std::{
 	borrow::Cow,
-	collections::{BTreeMap, VecDeque},
+	collections::BTreeMap,
 	fs::File,
 	marker::PhantomData,
 	path::PathBuf,

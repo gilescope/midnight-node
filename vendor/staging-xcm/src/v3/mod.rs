@@ -20,8 +20,8 @@ use super::v4::{
 	Instruction as NewInstruction, PalletInfo as NewPalletInfo,
 	QueryResponseInfo as NewQueryResponseInfo, Response as NewResponse, Xcm as NewXcm,
 };
-use crate::{utils::decode_xcm_instructions, DoubleEncoded};
-use alloc::{vec, vec::Vec};
+use crate::DoubleEncoded;
+use alloc::vec::Vec;
 use bounded_collections::{parameter_types, BoundedVec};
 use codec::{
 	self, Decode, DecodeWithMemTracking, Encode, Error as CodecError, Input as CodecInput,

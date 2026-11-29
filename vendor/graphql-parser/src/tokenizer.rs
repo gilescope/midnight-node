@@ -33,9 +33,9 @@ pub struct TokenStream<'a> {
 }
 
 impl TokenStream<'_> {
-    pub(crate) fn offset(&self) -> usize { unreachable!() 
+    
 
-}
+
 }
 
 #[derive(Clone, Debug, PartialEq)]

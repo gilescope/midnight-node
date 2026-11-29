@@ -574,7 +574,6 @@ impl Encode for Constant {
 }
 }
 
-fn encode_constant_value(x: &Constant, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
 
 
@@ -607,9 +606,6 @@ fn encode_constant_value(x: &Constant, e: &mut Encoder) -> Result<(), en::Error>
 
 
 
-}
-
-fn encode_type(typ: &Type, bytes: &mut Vec<u8>) { unreachable!() 
 
 
 
@@ -630,7 +626,11 @@ fn encode_type(typ: &Type, bytes: &mut Vec<u8>) { unreachable!()
 
 
 
-}
+
+
+
+
+
 
 impl Decode<'_> for Constant {
     fn decode(d: &mut Decoder) -> Result<Self, de::Error> {
@@ -959,9 +959,9 @@ impl Decode<'_> for DefaultFunction {
     }
 }
 
-fn encode_term_tag(tag: u8, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-}
+
+
 
 fn decode_term_tag(d: &mut Decoder) -> Result<u8, de::Error> {
     d.bits8(TERM_TAG_WIDTH as usize)

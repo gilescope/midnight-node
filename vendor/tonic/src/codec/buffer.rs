@@ -15,9 +15,9 @@ pub struct EncodeBuf<'a> {
 }
 
 impl<'a> DecodeBuf<'a> {
-    pub(crate) fn new(buf: &'a mut BytesMut, len: usize) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl Buf for DecodeBuf<'_> {
@@ -53,9 +53,9 @@ impl Buf for DecodeBuf<'_> {
 }
 
 impl<'a> EncodeBuf<'a> {
-    pub(crate) fn new(buf: &'a mut BytesMut) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl EncodeBuf<'_> {

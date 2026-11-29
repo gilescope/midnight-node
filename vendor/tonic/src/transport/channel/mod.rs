@@ -11,7 +11,7 @@ pub use endpoint::Endpoint;
 #[cfg(feature = "_tls-any")]
 pub use tls::ClientTlsConfig;
 
-use self::service::{Connection, DynamicServiceStream, Executor, SharedExec};
+use self::service::{Connection, Executor};
 use crate::body::Body;
 use bytes::Bytes;
 use http::{
@@ -25,7 +25,7 @@ use std::{
     pin::Pin,
     task::{Context, Poll},
 };
-use tokio::sync::mpsc::{channel, Sender};
+use tokio::sync::mpsc::Sender;
 
 use hyper::rt;
 use tower::balance::p2c::Balance;
@@ -38,7 +38,7 @@ use tower::{
 
 type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 
-const DEFAULT_BUFFER_SIZE: usize = 1024;
+
 
 /// A default batteries included `transport` channel.
 ///
@@ -188,13 +188,7 @@ impl Channel {
 
 }
 
-    pub(crate) fn balance<D, E>(discover: D, buffer_size: usize, executor: E) -> Self
-    where
-        D: Discover<Service = Connection> + Unpin + Send + 'static,
-        D::Error: Into<crate::BoxError>,
-        D::Key: Hash + Send + Clone,
-        E: Executor<BoxFuture<'static, ()>> + Send + Sync + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -202,7 +196,13 @@ impl Channel {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 impl Service<http::Request<Body>> for Channel {

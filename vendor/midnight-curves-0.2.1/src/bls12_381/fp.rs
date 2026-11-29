@@ -222,104 +222,104 @@ pub struct Fp(pub(crate) blst_fp);
 
 
 
-pub const FROBENIUS_COEFF_FP6_C2: [Fp2; 6] = [
-    // Fp2(u + 1)**(((2q^0) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x760900000002fffd,
-                0xebf4000bc40c0002,
-                0x5f48985753c758ba,
-                0x77ce585370525745,
-                0x5c071a97a256ec6d,
-                0x15f65ec3fa80e493,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((2q^1) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x890dc9e4867545c3,
-                0x2af322533285a5d5,
-                0x50880866309b7e2c,
-                0xa20d1b8c7e881024,
-                0x14e4f04fe2db9068,
-                0x14e56d3f1564853a,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((2q^2) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0xcd03c9e48671f071,
-                0x5dab22461fcda5d2,
-                0x587042afd3851b95,
-                0x8eb60ebe01bacb9e,
-                0x3f97d6e83d050d2,
-                0x18f0206554638741,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((2q^3) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x43f5fffffffcaaae,
-                0x32b7fff2ed47fffd,
-                0x7e83a49a2e99d69,
-                0xeca8f3318332bb7a,
-                0xef148d1ea0f4c069,
-                0x40ab3263eff0206,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((2q^4) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x30f1361b798a64e8,
-                0xf3b8ddab7ece5a2a,
-                0x16a8ca3ac61577f7,
-                0xc26a2ff874fd029b,
-                0x3636b76660701c6e,
-                0x51ba4ab241b6160,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((2q^5) - 2) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0xecfb361b798dba3a,
-                0xc100ddb891865a2c,
-                0xec08ff1232bda8e,
-                0xd5c13cc6f1ca4721,
-                0x47222a47bf7b5c04,
-                0x110f184e51c5f59,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl From<u64> for Fp {
     fn from(val: u64) -> Fp { unreachable!() 
@@ -511,8 +511,6 @@ impl_product!(Fp);
 
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
-#[allow(clippy::comparison_chain)]
-fn is_valid(le_bytes: &[u8; 48]) -> bool { unreachable!() 
 
 
 
@@ -522,12 +520,12 @@ fn is_valid(le_bytes: &[u8; 48]) -> bool { unreachable!()
 
 
 
-}
+
+
+
 
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
-#[allow(clippy::comparison_chain)]
-fn is_valid_u64(le_bytes: &[u64; 6]) -> bool { unreachable!() 
 
 
 
@@ -537,9 +535,6 @@ fn is_valid_u64(le_bytes: &[u64; 6]) -> bool { unreachable!()
 
 
 
-}
-
-fn u64s_from_bytes(bytes: &[u8; 48]) -> [u64; 6] { unreachable!() 
 
 
 
@@ -548,15 +543,20 @@ fn u64s_from_bytes(bytes: &[u8; 48]) -> [u64; 6] { unreachable!()
 
 
 
-}
+
+
+
+
+
+
 
 const NUM_BITS: u32 = 381;
 // Number of 64-bit limbs.
 const NUM_LIMBS: usize = 6;
 // Size in bytes.
-const SIZE: usize = 48;
-/// The number of bits we should "shave" from a randomly sampled reputation.
-const REPR_SHAVE_BITS: usize = 384 - NUM_BITS as usize;
+
+
+
 
 impl Field for Fp {
     fn random(mut rng: impl RngCore) -> Self { unreachable!() 
@@ -655,12 +655,12 @@ impl Fp {
         bytes
     }
 
-    /// Constructs an element of `Fp` from a little-endian array of limbs
-    /// without checking that it is canonical and without converting it to
-    /// Montgomery form (i.e. without multiplying by `R`).
-    pub(super) fn from_mont_unchecked(l: [u64; 6]) -> Fp { unreachable!() 
+    
 
-}
+
+
+
+
 
     /// `u64s` represent a little-endian non-Montgomery form integer mod p.
     pub fn from_u64s_le(bytes: &[u64; 6]) -> CtOption<Self> { unreachable!() 

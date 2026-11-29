@@ -1,4 +1,4 @@
-use crate::metadata::{MetadataMap, MetadataValue};
+use crate::metadata::MetadataMap;
 #[cfg(feature = "server")]
 use crate::transport::server::TcpConnectInfo;
 #[cfg(all(feature = "server", feature = "tls"))]
@@ -157,13 +157,13 @@ impl<T> Request<T> {
 
 }
 
-    pub(crate) fn from_http_parts(parts: http::request::Parts, message: T) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     /// Convert an HTTP request to a gRPC request
     pub fn from_http(http: http::Request<T>) -> Self { unreachable!() 
@@ -171,13 +171,7 @@ impl<T> Request<T> {
 
 }
 
-    pub(crate) fn into_http(
-        self,
-        uri: http::Uri,
-        method: http::Method,
-        version: http::Version,
-        sanitize_headers: SanitizeHeaders,
-    ) -> http::Request<T> { unreachable!() 
+    
 
 
 
@@ -190,7 +184,13 @@ impl<T> Request<T> {
 
 
 
-}
+
+
+
+
+
+
+
 
     #[doc(hidden)]
     pub fn map<F, U>(self, f: F) -> Request<U>
@@ -394,7 +394,6 @@ mod sealed {
     pub trait Sealed {}
 }
 
-fn duration_to_grpc_timeout(duration: Duration) -> String { unreachable!() 
 
 
 
@@ -426,7 +425,8 @@ fn duration_to_grpc_timeout(duration: Duration) -> String { unreachable!()
 
 
 
-}
+
+
 
 /// When converting a `tonic::Request` into a `http::Request` should reserved
 /// headers be removed?

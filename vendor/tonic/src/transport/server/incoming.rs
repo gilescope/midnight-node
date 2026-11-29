@@ -1,5 +1,5 @@
 use std::{
-    net::{SocketAddr, TcpListener as StdTcpListener},
+    net::SocketAddr,
     pin::Pin,
     task::{Context, Poll},
     time::Duration,
@@ -141,11 +141,6 @@ impl Stream for TcpIncoming {
 }
 
 // Consistent with hyper-0.14, this function does not return an error.
-fn set_accepted_socket_options(
-    stream: &TcpStream,
-    nodelay: Option<bool>,
-    keepalive: &Option<TcpKeepalive>,
-) { unreachable!() 
 
 
 
@@ -158,13 +153,7 @@ fn set_accepted_socket_options(
 
 
 
-}
 
-fn make_keepalive(
-    keepalive_time: Option<Duration>,
-    keepalive_interval: Option<Duration>,
-    keepalive_retries: Option<u32>,
-) -> Option<TcpKeepalive> { unreachable!() 
 
 
 
@@ -222,7 +211,18 @@ fn make_keepalive(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

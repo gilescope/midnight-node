@@ -32,7 +32,7 @@ use crate::v4::{
 	AssetInstance as OldAssetInstance, Assets as OldAssets, Fungibility as OldFungibility,
 	WildAsset as OldWildAsset, WildFungibility as OldWildFungibility,
 };
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use bounded_collections::{BoundedVec, ConstU32};
 use codec::{self as codec, Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::cmp::Ordering;

@@ -12,7 +12,7 @@
 //! aren't combined and the latter is used in parsers such as `or` to try multiple alternative
 //! parses.
 
-use crate::lib::{cmp::Ordering, fmt, marker::PhantomData, str::Chars};
+use crate::lib::{cmp::Ordering, fmt, marker::PhantomData};
 
 use crate::{
     error::{

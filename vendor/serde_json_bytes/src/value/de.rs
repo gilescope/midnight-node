@@ -4,7 +4,7 @@ use crate::value::Value;
 use crate::{lib::*, ByteString};
 use serde::de::{
     self, Deserialize, DeserializeSeed, EnumAccess, Expected, IntoDeserializer, MapAccess,
-    SeqAccess, Unexpected, VariantAccess, Visitor,
+    SeqAccess, VariantAccess, Visitor,
 };
 use serde::{forward_to_deserialize_any, serde_if_integer128};
 use serde_json::error::Error;

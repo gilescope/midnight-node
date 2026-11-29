@@ -29,7 +29,7 @@ use sp_api::{Core, ProvideRuntimeApi};
 use sp_core::Encode;
 use sp_runtime::
 
-traits::{Block as BlockT, Header}
+traits::Block as BlockT
 ;
 use std::{
 	marker::{PhantomData, Send, Sync},

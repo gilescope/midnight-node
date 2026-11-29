@@ -182,12 +182,12 @@ impl SocketAddr {
         (addr_ptr, addr_len)
     }
 
-    pub(crate) fn as_raw_mut(
-        &mut self,
-    ) -> (*mut libc::sockaddr, libc::socklen_t) { unreachable!() 
+    
 
 
 
 
-}
+
+
+
 }

@@ -7,8 +7,8 @@ use futures_util::{
 };
 use netlink_packet_core::{NetlinkMessage, NLM_F_DUMP, NLM_F_REQUEST};
 use netlink_packet_route::{
-    route::{RouteAttribute, RouteMessage},
-    AddressFamily, RouteNetlinkMessage,
+    route::{RouteAttribute, RouteMessage}
+, RouteNetlinkMessage,
 };
 
 use crate::{try_rtnl, Error, Handle};

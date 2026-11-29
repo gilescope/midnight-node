@@ -150,11 +150,6 @@ const fn maybe_uninit_uninit_array<T, const N: usize>() -> [MaybeUninit<T>; N] {
     unsafe { MaybeUninit::<[MaybeUninit<T>; N]>::uninit().assume_init() }
 }
 
-/// Equivalent of [`MaybeUninit::write_slice`] that compiles on stable.
-fn maybe_uninit_write_slice<'a, T>(this: &'a mut [MaybeUninit<T>], src: &[T]) -> &'a mut [T]
-where
-    T: Copy,
-{ unreachable!() 
 
 
 
@@ -163,36 +158,41 @@ where
 
 
 
-}
 
-/// Equivalent of [`MaybeUninit::slice_assume_init_mut`] that compiles on stable.
-///
-/// # Safety
-///
-/// See [`MaybeUninit::slice_assume_init_mut`](https://doc.rust-lang.org/stable/std/mem/union.MaybeUninit.html#method.slice_assume_init_mut).
-#[inline(always)]
-unsafe fn maybe_uninit_slice_assume_init_mut<T, U>(slice: &mut [MaybeUninit<T>]) -> &mut [U] {
-    #[allow(trivial_casts)]
-    // SAFETY: similar to safety notes for `slice_get_ref`, but we have a mutable reference which is
-    // also guaranteed to be valid for writes.
-    unsafe {
-        &mut *(slice as *mut [MaybeUninit<T>] as *mut [U])
-    }
-}
 
-/// Equivalent of [`MaybeUninit::slice_assume_init_ref`] that compiles on stable.
-///
-/// # Safety
-///
-/// See [`MaybeUninit::slice_assume_init_ref`](https://doc.rust-lang.org/stable/std/mem/union.MaybeUninit.html#method.slice_assume_init_ref).
-#[inline(always)]
-const unsafe fn maybe_uninit_slice_assume_init_ref<T>(slice: &[MaybeUninit<T>]) -> &[T] {
-    #[allow(trivial_casts)]
-    // SAFETY: casting `slice` to a `*const [T]` is safe since the caller guarantees that `slice` is
-    // initialized, and `MaybeUninit` is guaranteed to have the same layout as `T`. The pointer
-    // obtained is valid since it refers to memory owned by `slice` which is a reference and thus
-    // guaranteed to be valid for reads.
-    unsafe {
-        &*(slice as *const [MaybeUninit<T>] as *const [T])
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

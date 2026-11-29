@@ -33,10 +33,10 @@ pub struct MapOutEvent<TConnectionHandler, TMap> {
 }
 
 impl<TConnectionHandler, TMap> MapOutEvent<TConnectionHandler, TMap> {
-    /// Creates a `MapOutEvent`.
-    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self { unreachable!() 
+    
 
-}
+
+
 }
 
 impl<TConnectionHandler, TMap, TNewOut> ConnectionHandler for MapOutEvent<TConnectionHandler, TMap>

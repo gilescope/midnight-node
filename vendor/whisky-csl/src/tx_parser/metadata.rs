@@ -8,39 +8,39 @@ impl CSLParser {
 
 }
 
-    pub(super) fn extract_metadata(&mut self) -> Result<(), WError> { unreachable!() 
-
-
-
-
-}
-}
-
-fn csl_aux_data_to_metadata(aux_data: &csl::AuxiliaryData) -> Result<Vec<Metadata>, WError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 
 
 
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

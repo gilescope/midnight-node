@@ -169,14 +169,14 @@ impl Effects {
         EffectsDisplay(self)
     }
 
-    #[inline]
-    #[cfg(feature = "std")]
-    pub(crate) fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
 }
 
 /// # Examples

@@ -17,7 +17,7 @@ use crate::prelude::*;
 
 use super::error::TraceDecodingError;
 use super::path::Path;
-use crate::{Composite, Value};
+use crate::Value;
 use core::marker::PhantomData;
 use scale_decode::visitor::TypeIdFor;
 use scale_type_resolver::TypeResolver;

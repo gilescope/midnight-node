@@ -601,16 +601,6 @@ impl Socket {
 }
 }
 
-/// Wrapper around `getsockopt`:
-///
-/// ```no_rust
-/// int getsockopt(int socket, int level, int option_name, void *restrict option_value, socklen_t *restrict option_len);
-/// ```
-pub(crate) fn getsockopt<T: Copy>(
-    fd: RawFd,
-    level: libc::c_int,
-    option: libc::c_int,
-) -> Result<T> { unreachable!() 
 
 
 
@@ -638,15 +628,19 @@ pub(crate) fn getsockopt<T: Copy>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // adapted from rust standard library
-fn setsockopt<T>(
-    fd: RawFd,
-    level: libc::c_int,
-    option: libc::c_int,
-    payload: T,
-) -> Result<()> { unreachable!() 
 
 
 
@@ -656,7 +650,13 @@ fn setsockopt<T>(
 
 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

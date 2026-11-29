@@ -20,11 +20,11 @@ use crate::{server::NamedService, service::Routes};
 use std::convert::Infallible;
 
 pub use conn::{Connected, TcpConnectInfo};
-use hyper_util::{
-    rt::{TokioExecutor, TokioIo, TokioTimer},
-    server::conn::auto::{Builder as ConnectionBuilder, HttpServerConnExec},
-    service::TowerToHyperService,
-};
+use hyper_util::
+
+server::conn::auto::{Builder as ConnectionBuilder, HttpServerConnExec}
+
+;
 #[cfg(feature = "_tls-any")]
 pub use tls::ServerTlsConfig;
 
@@ -42,7 +42,7 @@ pub use incoming::TcpIncoming;
 #[cfg(feature = "_tls-any")]
 use crate::transport::Error;
 
-use self::service::{ConnectInfoLayer, ServerIo};
+use self::service::ServerIo;
 use super::service::GrpcTimeout;
 use crate::body::Body;
 use crate::service::RecoverErrorLayer;
@@ -57,26 +57,26 @@ use std::{
     future::{self, Future},
     marker::PhantomData,
     net::SocketAddr,
-    pin::{pin, Pin},
+    pin::Pin,
     sync::Arc,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
     time::Duration,
 };
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio_stream::Stream;
 use tower::{
     layer::util::{Identity, Stack},
-    layer::Layer,
-    limit::concurrency::ConcurrencyLimitLayer,
-    load_shed::LoadShedLayer,
-    util::BoxCloneService,
+    layer::Layer
+
+
+,
     Service, ServiceBuilder, ServiceExt,
 };
 
 type BoxService = tower::util::BoxCloneService<Request<Body>, Response<Body>, crate::BoxError>;
 type TraceInterceptor = Arc<dyn Fn(&http::Request<()>) -> tracing::Span + Send + Sync + 'static>;
 
-const DEFAULT_HTTP2_KEEPALIVE_TIMEOUT: Duration = Duration::from_secs(20);
+
 
 /// A default batteries included `transport` server.
 ///
@@ -650,14 +650,14 @@ impl<L> Server<L> {
 
 }
 
-    fn bind_incoming(&self, addr: SocketAddr) -> Result<TcpIncoming, super::Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     /// Serve the service.
     pub async fn serve<S, ResBody>(self, addr: SocketAddr, svc: S) -> Result<(), super::Error>
@@ -743,25 +743,7 @@ impl<L> Server<L> {
 
 }
 
-    async fn serve_internal<S, I, F, IO, IE, ResBody>(
-        self,
-        svc: S,
-        incoming: I,
-        signal: Option<F>,
-    ) -> Result<(), super::Error>
-    where
-        L: Layer<S>,
-        L::Service: Service<Request<Body>, Response = Response<ResBody>> + Clone + Send + 'static,
-        <<L as Layer<S>>::Service as Service<Request<Body>>>::Future: Send,
-        <<L as Layer<S>>::Service as Service<Request<Body>>>::Error:
-            Into<crate::BoxError> + Send + 'static,
-        I: Stream<Item = Result<IO, IE>>,
-        IO: AsyncRead + AsyncWrite + Connected + Unpin + Send + 'static,
-        IE: Into<crate::BoxError>,
-        F: Future<Output = ()>,
-        ResBody: http_body::Body<Data = Bytes> + Send + 'static,
-        ResBody::Error: Into<crate::BoxError>,
-    { unreachable!() 
+    
 
 
 
@@ -877,7 +859,25 @@ impl<L> Server<L> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 enum TimeoutAction {
@@ -885,10 +885,6 @@ enum TimeoutAction {
     ForcefulShutdown,
 }
 
-async fn connection_timeout_future(
-    max_connection_age: Option<Duration>,
-    max_connection_age_grace: Option<Duration>,
-) -> TimeoutAction { unreachable!() 
 
 
 
@@ -901,27 +897,14 @@ async fn connection_timeout_future(
 
 
 
-}
+
+
+
+
+
 
 // This is moved to its own function as a way to get around
 // https://github.com/rust-lang/rust/issues/102211
-fn serve_connection<B, IO, S, E>(
-    hyper_io: IO,
-    hyper_svc: S,
-    builder: ConnectionBuilder<E>,
-    mut watcher: Option<tokio::sync::watch::Receiver<()>>,
-    max_connection_age: Option<Duration>,
-    max_connection_age_grace: Option<Duration>,
-) where
-    B: http_body::Body + Send + 'static,
-    B::Data: Send,
-    B::Error: Into<Box<dyn std::error::Error + Send + Sync>> + Send + Sync,
-    IO: hyper::rt::Read + hyper::rt::Write + Unpin + Send + 'static,
-    S: HyperService<Request<Incoming>, Response = Response<B>> + Clone + Send + 'static,
-    S::Future: Send + 'static,
-    S::Error: Into<Box<dyn std::error::Error + Send + Sync>> + Send,
-    E: HttpServerConnExec<S::Future, B> + Send + Sync + 'static,
-{ unreachable!() 
 
 
 
@@ -964,13 +947,30 @@ fn serve_connection<B, IO, S, E>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "router")]
 impl<L> Router<L> {
-    pub(crate) fn new(server: Server<L>, routes: Routes) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 #[cfg(feature = "router")]

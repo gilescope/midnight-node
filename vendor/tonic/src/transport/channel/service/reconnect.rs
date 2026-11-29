@@ -34,7 +34,7 @@ where
     M: Service<Target>,
     M::Error: Into<crate::BoxError>,
 {
-    pub(crate) fn new(mk_service: M, target: Target, is_lazy: bool) -> Self { unreachable!() 
+    
 
 
 
@@ -43,7 +43,7 @@ where
 
 
 
-}
+
 }
 
 impl<M, Target, S, Request> Service<Request> for Reconnect<M, Target>
@@ -186,17 +186,17 @@ enum Inner<F> {
 }
 
 impl<F> ResponseFuture<F> {
-    pub(crate) fn new(inner: F) -> Self { unreachable!() 
+    
 
 
 
-}
-
-    pub(crate) fn error(error: crate::BoxError) -> Self { unreachable!() 
 
 
+    
 
-}
+
+
+
 }
 
 impl<F, T, E> Future for ResponseFuture<F>
