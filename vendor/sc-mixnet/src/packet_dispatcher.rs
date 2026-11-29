@@ -21,11 +21,11 @@
 use super::peer_id::{from_core_peer_id, to_core_peer_id};
 use arrayvec::ArrayVec;
 use log::debug;
-use mixnet::core::{AddressedPacket, NetworkStatus, Packet, PeerId as CorePeerId};
+use mixnet::core::{NetworkStatus, Packet, PeerId as CorePeerId};
 use parking_lot::Mutex;
 use sc_network::NotificationService;
 use sc_network_types::PeerId;
-use std::{collections::HashMap, future::Future, sync::Arc};
+use std::{collections::HashMap, sync::Arc};
 
 
 

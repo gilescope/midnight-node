@@ -1,7 +1,7 @@
 use crate::JsonPathValue;
 use serde_json::Value;
 
-use crate::parser::model::{JsonPath, JsonPathIndex, Operand};
+use crate::parser::model::JsonPath;
 use crate::path::index::{ArrayIndex, ArraySlice, Current, FilterPath, UnionIndex};
 use crate::path::top::*;
 

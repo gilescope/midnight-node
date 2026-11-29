@@ -21,10 +21,10 @@ use crate::{
     field::AssignedNative
 ,
     verifier::{
-        kzg::VerifierQuery,
-        msm::AssignedMsm,
-        transcript_gadget::TranscriptGadget,
-        utils::AssignedBoundedScalar,
+        
+msm::AssignedMsm
+
+,
         SelfEmulation,
     },
 };

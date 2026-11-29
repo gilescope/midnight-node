@@ -39,7 +39,7 @@ use std::{
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Error, Selector, TableColumn},
     poly::Rotation,
 };

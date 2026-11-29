@@ -4,8 +4,8 @@ use crate::fmt::WriteToPtr;
 use crate::ops::ForceMul as _;
 use crate::success::Success;
 use crate::yaml::{
-    yaml_char_t, yaml_document_t, yaml_emitter_t
-, yaml_node_t
+    yaml_document_t, yaml_emitter_t
+
 
 
 ,

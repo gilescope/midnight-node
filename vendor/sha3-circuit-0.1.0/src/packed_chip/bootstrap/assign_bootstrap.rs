@@ -7,10 +7,10 @@ use midnight_proofs::{
     plonk::Error,
 };
 
-use crate::packed_chip::{
-    utils::{AssignedSpreadBits, SpreadBits},
-    PackedChip,
-};
+use crate::packed_chip::
+
+PackedChip
+;
 
 #[repr(usize)]
 /// Representation of the result of the bootstraping.

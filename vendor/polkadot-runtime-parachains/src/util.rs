@@ -19,7 +19,7 @@
 
 use alloc::vec::Vec;
 use frame_system::pallet_prelude::BlockNumberFor;
-use polkadot_primitives::{HeadData, Id as ParaId, PersistedValidationData, ValidatorIndex};
+use polkadot_primitives::ValidatorIndex;
 
 use crate::{configuration, hrmp, paras};
 

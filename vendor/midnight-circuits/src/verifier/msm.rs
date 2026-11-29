@@ -26,8 +26,8 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::AssignedNative,
-    instructions::PublicInputInstructions,
+    
+instructions::PublicInputInstructions,
     types::{InnerValue, Instantiable},
     verifier::{
         types::SelfEmulation,

@@ -723,12 +723,7 @@ pub mod bytes {
 
 }
 
-    pub(super) fn merge_one_copy(
-        wire_type: WireType,
-        value: &mut impl BytesAdapter,
-        buf: &mut impl Buf,
-        _ctx: DecodeContext,
-    ) -> Result<(), DecodeError> { unreachable!() 
+    
 
 
 
@@ -739,7 +734,12 @@ pub mod bytes {
 
 
 
-}
+
+
+
+
+
+
 
     length_delimited!(impl BytesAdapter);
 

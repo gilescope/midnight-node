@@ -50,12 +50,12 @@ use frame_system::pallet_prelude::*;
 use pallet_babe::{self};
 use polkadot_primitives::{
 	BackedCandidate
-, CandidateHash, CandidateReceiptV2 as CandidateReceipt,
-	CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet, CoreIndex, DisputeStatementSet
-, InherentData as ParachainsInherentData, MultiDisputeStatementSet,
+, CandidateHash
+, CoreIndex, DisputeStatementSet
+, InherentData as ParachainsInherentData,
 	ScrapedOnChainVotes, SessionIndex, SignedAvailabilityBitfields
-, UncheckedSignedAvailabilityBitfields, ValidatorId,
-	ValidatorIndex, ValidityAttestation, PARACHAINS_INHERENT_IDENTIFIER,
+, UncheckedSignedAvailabilityBitfields, ValidatorId
+, PARACHAINS_INHERENT_IDENTIFIER,
 };
 use rand::{seq::SliceRandom, SeedableRng};
 use scale_info::TypeInfo;

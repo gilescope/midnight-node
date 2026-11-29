@@ -231,39 +231,7 @@ impl<F: PrimeField> PackedChip<F> {
 }
 
 impl<F: PrimeField> PackedChip<F> {
-    /// Given as input a keccak state, compute [c0,...,c4] and the corresponding
-    /// 1-rotations.
-    ///
-    /// Assigns the following values:
-    ///
-    /// | offset | dc_res  |  adv0   |  adv1  |  acc    |   limbs   |
-    /// |--------|---------|---------|--------|---------|-----------|
-    /// |   0    |  c0h    | a[0,0]  | a[0,1] | acc0    |    ...    |
-    /// |   1    |  c0m    | a[0,2]  | a[0,3] | acc1    |    ...    |
-    /// |   2    |  c0l    | a[0,4]  |   RC   | c0_err  |    ...    |
-    /// |   3    |  rot    |    X    |   X    |   X     |    ...    |
-    /// |        |   .     |    .    |   .    |   .     |     .     |
-    /// |        |   .     |    .    |   .    |   .     |     .     |
-    /// |        |   .     |    .    |   .    |   .     |     .     |
-    /// |  16    |  c4h    | a[4,0]  | a[4,1] | acc0    |    ...    |
-    /// |  17    |  c4m    | a[4,2]  | a[4,3] | acc1    |    ...    |
-    /// |  18    |  c4l    | a[4,4]  |   0    | c4_err  |    ...    |
-    /// |  19    |  rot    |    X    |   X    |   X     |    ...    |
-    ///
-    ///
-    /// cih, cim, cil are the h, m and l bits of the value ci_err that contains
-    /// the error term after the XOR operations.
-    /// The following constraints are applied:
-    ///     1. ci_err = sum_{j=0}^4 a[i,j] + RC/0
-    ///     2. cil is the bootstrapped value of ci_err
-    ///     3. the state values a[i,j], RC/0 are copy constrainted
-    ///     4. rot is the 1 left rotation of the value represented in c4l
-    fn compute_c(
-        &self,
-        region: &mut Region<'_, F>,
-        round: usize,
-        state: &AssignedKeccakState<F>,
-    ) -> Result<AssignedCs<F>, Error> { unreachable!() 
+    
 
 
 
@@ -358,5 +326,37 @@ impl<F: PrimeField> PackedChip<F> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -80,7 +80,7 @@ use ff::PrimeField;
 
 use crate::
 
-packed_chip::{NUM_LIMBS, TAG_COLS}
+packed_chip::NUM_LIMBS
 ;
 
 /// Computes the array of limb sizes (in big-endian) for 64 bits

@@ -31,7 +31,7 @@ use frame_system::RawOrigin;
 use sp_runtime::traits::Bounded;
 
 use polkadot_primitives::{
-	Id as ParaId, SessionIndex, ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
+	Id as ParaId, ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
 };
 
 // Constants for the benchmarking

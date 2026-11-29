@@ -91,18 +91,18 @@ impl<A: PartialEq + Eq + Clone + fmt::Debug> Node<A> {
 
 }
 
-	/// Returns true if `other` is the parent of `who`.
-	pub fn is_parent_of(who: &NodeRef<A>, other: &NodeRef<A>) -> bool { unreachable!() 
+	
 
 
 
 
-}
 
-	/// Removes the parent of `who`.
-	pub fn remove_parent(who: &NodeRef<A>) { unreachable!() 
 
-}
+
+	
+
+
+
 
 	/// Sets `who`'s parent to be `parent`.
 	pub fn set_parent_of(who: &NodeRef<A>, parent: &NodeRef<A>) { unreachable!() 

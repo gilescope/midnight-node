@@ -806,12 +806,12 @@ impl Data {
         }
     }
 
-    pub(crate) fn against_format(&self) -> DataFormat { unreachable!() 
+    
 
 
 
 
-}
+
 
     pub(crate) fn relevant(&self) -> Option<&str> {
         match &self.inner.value {

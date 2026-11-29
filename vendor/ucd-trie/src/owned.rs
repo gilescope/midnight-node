@@ -5,7 +5,7 @@ use std::fmt;
 use std::io;
 use std::result;
 
-use super::{TrieSetSlice, CHUNK_SIZE};
+use super::TrieSetSlice;
 
 // This implementation was pretty much cribbed from raphlinus' contribution
 // to the standard library: https://github.com/rust-lang/rust/pull/33098/files

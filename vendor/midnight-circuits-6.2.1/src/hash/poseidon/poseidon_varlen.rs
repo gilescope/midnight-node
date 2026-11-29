@@ -15,8 +15,8 @@ use midnight_proofs::{circuit::Layouter, plonk::Error};
 use num_bigint::BigUint;
 
 use super::{
-    constants::{PoseidonField, RATE},
-    AssignedRegister, PoseidonChip,
+    constants::{PoseidonField, RATE}
+, PoseidonChip,
 };
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
@@ -27,7 +27,7 @@ use crate::{
 , SpongeCPU
 ,
     },
-    types::{AssignedBit, AssignedNative, AssignedVector},
+    types::{AssignedNative, AssignedVector},
 };
 
 type NG<F> = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;

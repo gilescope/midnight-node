@@ -1,5 +1,5 @@
 use crate::visit::IntoNeighbors;
-use crate::visit::{VisitMap, Visitable};
+use crate::visit::Visitable;
 
 /// Strictly monotonically increasing event time for a depth first search.
 #[derive(Copy, Clone, Debug, PartialEq, PartialOrd, Eq, Ord, Default, Hash)]

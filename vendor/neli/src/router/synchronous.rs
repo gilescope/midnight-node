@@ -25,7 +25,7 @@ use crate::{
     genl::{Genlmsghdr, NoUserHeader},
     nl::{NlPayload, Nlmsghdr, NlmsghdrBuilder},
     socket::synchronous::NlSocketHandle,
-    types::{Buffer, NlBuffer},
+    types::Buffer,
     utils::{Groups, NetlinkBitArray},
     FromBytesWithInput, Size, ToBytes,
 };

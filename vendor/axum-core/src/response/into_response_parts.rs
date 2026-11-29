@@ -165,11 +165,11 @@ pub struct TryIntoHeaderError<K, V> {
 }
 
 impl<K, V> TryIntoHeaderError<K, V> {
-    pub(super) fn key(err: K) -> Self { unreachable!() 
+    
 
 
 
-}
+
 
     pub(super) fn value(err: V) -> Self { unreachable!() 
 

@@ -251,9 +251,7 @@ impl FragmentAssembler {
 
 
 
-	/// Evict a message if we're over the messages or fragments limit. This should be called after
-	/// each fragment insertion.
-	fn maybe_evict(&mut self, log_target: &str) { unreachable!() 
+	
 
 
 
@@ -270,7 +268,9 @@ impl FragmentAssembler {
 
 
 
-}
+
+
+
 
 	/// Attempt to insert `fragment`. If this completes a message, the completed message is
 	/// returned.

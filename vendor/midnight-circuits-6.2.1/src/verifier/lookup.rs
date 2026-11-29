@@ -21,7 +21,7 @@ use midnight_proofs::{circuit::Layouter, plonk::Error};
 use crate::{
     field::AssignedNative,
     verifier::{
-        kzg::VerifierQuery, transcript_gadget::TranscriptGadget, utils::AssignedBoundedScalar,
+        transcript_gadget::TranscriptGadget,
         SelfEmulation,
     },
 };

@@ -58,11 +58,6 @@ use alloc::{
 };
 use sp_arithmetic::traits::{Bounded, Zero};
 
-/// Map type used for reduce_4. Can be easily swapped with HashMap.
-type Map<A> = BTreeMap<(A, A), A>;
-
-/// Returns all combinations of size two in the collection `input` with no repetition.
-fn combinations_2<T: Clone>(input: &[T]) -> Vec<(T, T)> { unreachable!() 
 
 
 
@@ -75,12 +70,17 @@ fn combinations_2<T: Clone>(input: &[T]) -> Vec<(T, T)> { unreachable!()
 
 
 
-}
 
-/// Returns the count of trailing common elements in two slices.
-pub(crate) fn trailing_common<T: Eq>(t1: &[T], t2: &[T]) -> usize { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
 
 /// Merges two parent roots as described by the reduce algorithm.
 fn merge<A: IdentifierT>(voter_root_path: Vec<NodeRef<A>>, target_root_path: Vec<NodeRef<A>>) { unreachable!() 

@@ -30,7 +30,7 @@ use polkadot_primitives::{
 CandidateHash, CheckedDisputeStatementSet, CheckedMultiDisputeStatementSet
 , DisputeState, DisputeStatement, DisputeStatementSet
 , MultiDisputeStatementSet, SessionIndex
-, ValidatorId, ValidatorIndex, ValidatorSignature,
+, ValidatorIndex,
 };
 use polkadot_runtime_metrics::get_current_time;
 use scale_info::TypeInfo;

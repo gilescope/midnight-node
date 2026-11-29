@@ -33,7 +33,6 @@ unsafe fn getrlimit() -> Option<libc::rlimit> {
     }
 }
 
-pub(crate) fn get_max_nb_fds() -> usize { unreachable!() 
 
 
 
@@ -46,7 +45,8 @@ pub(crate) fn get_max_nb_fds() -> usize { unreachable!()
 
 
 
-}
+
+
 
 // This whole thing is to prevent having too many files open at once. It could be problematic
 // for processes using a lot of files and using sysinfo at the same time.

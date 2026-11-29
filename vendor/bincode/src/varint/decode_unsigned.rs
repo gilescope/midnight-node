@@ -4,7 +4,7 @@ use super::{SINGLE_BYTE_MAX, U128_BYTE, U16_BYTE, U32_BYTE, U64_BYTE};
 use crate::{
     config::Endianness,
     de::read::Reader,
-    error::{DecodeError, IntegerType},
+    error::DecodeError,
 };
 
 

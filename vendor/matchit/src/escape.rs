@@ -114,8 +114,7 @@ pub struct UnescapedRef<'a> {
 }
 
 impl<'a> UnescapedRef<'a> {
-    /// Converts this reference into an owned route.
-    pub fn to_owned(self) -> UnescapedRoute { unreachable!() 
+    
 
 
 
@@ -130,7 +129,8 @@ impl<'a> UnescapedRef<'a> {
 
 
 
-}
+
+
 
     /// Returns `true` if the character at the given index was escaped.
     pub fn is_escaped(&self, i: usize) -> bool { unreachable!() 
@@ -141,23 +141,23 @@ impl<'a> UnescapedRef<'a> {
 
 }
 
-    /// Slices the route with `start..`.
-    pub fn slice_off(&self, start: usize) -> UnescapedRef<'a> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Slices the route with `..end`.
-    pub fn slice_until(&self, end: usize) -> UnescapedRef<'a> { unreachable!() 
 
 
 
+    
 
 
-}
+
+
+
+
+
 
     /// Returns a reference to the unescaped slice.
     pub fn unescaped(&self) -> &[u8] { unreachable!() 

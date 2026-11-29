@@ -21,12 +21,7 @@ impl StackTable {
 
 }
 
-    pub fn index_for_stack(
-        &mut self,
-        prefix: Option<usize>,
-        frame: usize,
-        category_pair: CategoryPairHandle,
-    ) -> usize { unreachable!() 
+    
 
 
 
@@ -45,17 +40,22 @@ impl StackTable {
 
 
 
-}
 
-    pub fn serialize_with_categories<'a>(
-        &'a self,
-        categories: &'a [Category],
-    ) -> impl Serialize + 'a {
-        SerializableStackTable {
-            table: self,
-            categories,
-        }
-    }
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 struct SerializableStackTable<'a> {

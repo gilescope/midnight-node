@@ -147,12 +147,12 @@ impl<'d> serde_core::ser::SerializeStruct for SerializeDatetime<'d> {
 }
 }
 
-fn dt_err(err: toml_datetime::ser::SerializerError) -> Error { unreachable!() 
 
 
 
 
-}
+
+
 
 #[doc(hidden)]
 pub struct SerializeTable<'d> {

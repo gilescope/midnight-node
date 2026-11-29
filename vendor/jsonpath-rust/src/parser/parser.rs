@@ -1,9 +1,9 @@
 use crate::parser::errors::JsonPathParserError::ParserError;
 use crate::parser::errors::JsonPathParserError;
 use crate::parser::model::FilterExpression::{And, Not, Or};
-use crate::parser::model::{
-    FilterExpression, JsonPath, JsonPathIndex, Operand,
-};
+use crate::parser::model::
+JsonPath
+;
 use pest::iterators::{Pair, Pairs};
 use pest::Parser;
 use serde_json::Value;

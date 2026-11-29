@@ -186,22 +186,7 @@ impl<F: Forest> Path<F> {
         }
     }
 
-    /// Move the path to the last entry of the previous leaf node, if one exists.
-    ///
-    /// Returns the new leaf node if it exists.
-    ///
-    /// Leave the path unchanged and returns `None` if we are already at the first leaf node.
-    fn prev_leaf(&mut self, pool: &NodePool<F>) -> Option<Node> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Move this path to the last position for the sub-tree at `level, root`.
-    fn goto_subtree_last(&mut self, level: usize, root: Node, pool: &NodePool<F>) -> Node { unreachable!() 
+    
 
 
 
@@ -215,11 +200,26 @@ impl<F: Forest> Path<F> {
 
 
 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Set the root node and point the path at the first entry of the node.
     pub fn set_root_node(&mut self, root: Node) {
@@ -632,16 +632,16 @@ impl<F: Forest> Path<F> {
         }
     }
 
-    /// Normalize the path position such that it is either pointing at a real entry or `size=0`
-    /// indicating "off-the-end".
-    pub fn normalize(&mut self, pool: &mut NodePool<F>) { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
 }
 
 #[cfg(test)]

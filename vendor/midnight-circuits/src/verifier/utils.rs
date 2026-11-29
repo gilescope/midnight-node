@@ -61,27 +61,6 @@ impl<F: CircuitField> AssignedBoundedScalar<F> {
 }
 }
 
-/// Assigns a slice of scalars, producing a vector of assigned bounded scalars
-/// with worst-case bound.
-pub(crate) fn assign_bounded_scalars<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl AssignmentInstructions<F, AssignedNative<F>>,
-    values: &[Value<F>],
-) -> Result<Vec<AssignedBoundedScalar<F>>, Error> { unreachable!() 
-
-
-
-
-
-}
-
-/// Adds the given assigned bounded scalars, updating the bound.
-pub(crate) fn add_bounded_scalars<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    x1: &AssignedBoundedScalar<F>,
-    x2: &AssignedBoundedScalar<F>,
-) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
 
 
 
@@ -89,15 +68,6 @@ pub(crate) fn add_bounded_scalars<F: CircuitField>(
 
 
 
-}
-
-/// Multiplies the given assigned bounded scalars, updating the bound.
-pub fn mul_bounded_scalars<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    x1: &AssignedBoundedScalar<F>,
-    x2: &AssignedBoundedScalar<F>,
-) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
 
 
 
@@ -105,7 +75,37 @@ pub fn mul_bounded_scalars<F: CircuitField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Truncates a field element by removing its most-significative half.
 /// This function is supposed to perform the exact same truncation that
@@ -140,52 +140,6 @@ pub(crate) fn truncate<F: CircuitField>(
 
 }
 
-/// Evaluates the i-th Lagrange polynomial (with respect to n-root of unity w)
-/// at the given point x, for all the given i. That is, for every i, computes
-/// Li(x) where Li(X) is the degree-n polynomial such that Li(w^i) = 1 and
-/// Li(w^j) = 0 for all j in {1, ..., n} \ {i}.
-///
-/// # Unsatisfiable Circuit
-///
-/// If x^n = 1.
-pub fn evaluate_lagrange_polynomials<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    n: u64,
-    w: F,
-    i_indices: Range<i32>,
-    x: &AssignedNative<F>,
-) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Given n evaluation points {x_i}_i and n evaluations {y_i}_i, returns the
-/// evaluation at x of the minimal polynomial that interpolates them.
-///
-/// That is, let f be the polynomial of smallest degree such that f(x_i) = y_i
-/// for all i in \[n\]. This function returns f(x).
-pub fn evaluate_interpolated_polynomial<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    points: &[AssignedNative<F>],
-    evals: &[AssignedNative<F>],
-    x: &AssignedNative<F>,
-) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
 
 
@@ -220,7 +174,53 @@ pub fn evaluate_interpolated_polynomial<F: CircuitField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Computes the addition of all the given scalars.
 pub(crate) fn sum<F: CircuitField>(
@@ -245,17 +245,6 @@ pub(crate) fn prod<F: CircuitField>(
 
 }
 
-/// Computes the inner product between terms1 and terms2.
-///
-/// # Panics
-///
-/// If `terms1` is empty or `|terms1| != |terms2|`.
-pub(crate) fn inner_product<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    terms1: &[AssignedNative<F>],
-    terms2: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
 
 
@@ -264,7 +253,18 @@ pub(crate) fn inner_product<F: CircuitField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Computes n powers of the given scalar x, starting from the 0-th power: 1.
 pub(crate) fn powers<F: CircuitField>(
@@ -316,31 +316,6 @@ pub(crate) fn truncated_powers<F: CircuitField>(
 
 }
 
-/// The "try" analog of `reduce` (just like `try_fold` and `fold`). This has
-/// hard-coded the plonk::Error type.
-///
-/// # Error
-///
-/// Returns a `Synthesis` error if the iterator is empty.
-pub(crate) fn try_reduce<T, F>(iter: impl IntoIterator<Item = T>, f: F) -> Result<T, Error>
-where
-    F: FnMut(T, T) -> Result<T, Error>,
-{ unreachable!() 
-
-
-
-
-
-}
-
-/// Computes `x * y + z`.
-pub(crate) fn mul_add<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    x: &AssignedNative<F>,
-    y: &AssignedNative<F>,
-    z: &AssignedNative<F>,
-) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
 
 
@@ -349,4 +324,29 @@ pub(crate) fn mul_add<F: CircuitField>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

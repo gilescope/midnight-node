@@ -194,7 +194,7 @@ pub enum BearerWriteHalf {
 }
 
 impl BearerWriteHalf {
-    async fn write_all(&mut self, buf: &[u8]) -> IOResult<()> { unreachable!() 
+    
 
 
 
@@ -204,11 +204,9 @@ impl BearerWriteHalf {
 
 
 
-}
-
-    async fn flush(&mut self) -> IOResult<()> { unreachable!() 
 
 
+    
 
 
 
@@ -216,7 +214,9 @@ impl BearerWriteHalf {
 
 
 
-}
+
+
+
 }
 
 #[derive(Debug, Error)]
@@ -252,7 +252,7 @@ pub enum Error {
 type EgressChannel = tokio::sync::mpsc::Sender<Payload>;
 type Egress = HashMap<Protocol, EgressChannel>;
 
-const EGRESS_MSG_QUEUE_BUFFER: usize = 100;
+
 
 pub struct Demuxer(BearerReadHalf, Egress);
 
@@ -276,7 +276,7 @@ impl Demuxer {
 
 }
 
-    async fn demux(&mut self, protocol: Protocol, payload: Payload) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -289,7 +289,7 @@ impl Demuxer {
 
 
 
-}
+
 
     pub fn subscribe(&mut self, protocol: Protocol) -> tokio::sync::mpsc::Receiver<Payload> { unreachable!() 
 
@@ -323,7 +323,7 @@ type Ingress = (
 
 type Clock = Instant;
 
-const INGRESS_MSG_QUEUE_BUFFER: usize = 100;
+
 
 pub struct Muxer(BearerWriteHalf, Clock, Ingress);
 
@@ -334,7 +334,7 @@ impl Muxer {
 
 }
 
-    async fn write_segment(&mut self, protocol: u16, payload: &[u8]) -> Result<(), std::io::Error> { unreachable!() 
+    
 
 
 
@@ -348,7 +348,7 @@ impl Muxer {
 
 
 
-}
+
 
     pub async fn mux(&mut self, msg: (Protocol, Payload)) -> Result<(), Error> { unreachable!() 
 

@@ -22,7 +22,7 @@
 
 use super::{
 	delay::{DelaySeed, DELAY_SEED_SIZE},
-	packet::{Actions, KxPublic, Mac, Payload, MAX_HOPS},
+	packet::KxPublic,
 };
 use arrayref::array_refs;
 use arrayvec::ArrayVec;

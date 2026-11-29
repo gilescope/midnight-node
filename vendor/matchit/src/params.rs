@@ -11,20 +11,20 @@ struct Param<'k, 'v> {
 }
 
 impl<'k, 'v> Param<'k, 'v> {
-    const EMPTY: Param<'static, 'static> = Param {
-        key: b"",
-        value: b"",
-    };
+    
+
+
+
 
     // Returns the parameter key as a string.
-    fn key_str(&self) -> &'k str { unreachable!() 
+    
 
-}
+
 
     // Returns the parameter value as a string.
-    fn value_str(&self) -> &'v str { unreachable!() 
+    
 
-}
+
 }
 
 /// A list of parameters returned by a route match.
@@ -141,7 +141,7 @@ impl<'k, 'v> Params<'k, 'v> {
 }
 
     // Applies a transformation function to each key.
-    pub(crate) fn for_each_key_mut(&mut self, f: impl Fn((usize, &mut &'k [u8]))) { unreachable!() 
+    
 
 
 
@@ -155,7 +155,7 @@ impl<'k, 'v> Params<'k, 'v> {
 
 
 
-}
+
 }
 
 impl fmt::Debug for Params<'_, '_> {

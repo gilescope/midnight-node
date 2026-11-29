@@ -53,11 +53,6 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) sets: Vec<EvaluatedSet<S>>,
 }
 
-pub(crate) fn read_product_commitments<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-    cs: &ConstraintSystem<S::F>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
@@ -70,24 +65,29 @@ pub(crate) fn read_product_commitments<S: SelfEmulation>(
 
 
 
-}
-
-/// This is the in-circuit analog of `evaluate` implemented for `VerifyingKey`
-/// in halo2 src/plonk/permutation/verifier.rs.
-///
-/// Instead of evaluating it for the `VerifyingKey`, we directly require the
-/// `nb_perm_commitments` as an argument.
-pub(crate) fn evaluate_permutation_common<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-    nb_perm_commitments: usize,
-) -> Result<CommonEvaluated<S>, Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
     pub(crate) fn evaluate(

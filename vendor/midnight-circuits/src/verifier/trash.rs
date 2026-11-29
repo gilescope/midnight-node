@@ -42,14 +42,14 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     pub(crate) evaluated: TrashEvaluated<S>,
 }
 
-pub(crate) fn read_committed<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
     pub(crate) fn evaluate(

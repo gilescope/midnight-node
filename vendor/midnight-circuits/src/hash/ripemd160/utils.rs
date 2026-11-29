@@ -1,7 +1,7 @@
-pub(crate) use crate::hash::utils::{
-    expr_pow2_ip, expr_pow4_ip, get_even_and_odd_bits, negate_spreaded, spread,
-    spread_table_from_lengths, u32_in_be_limbs, MASK_EVN_64,
-};
+pub(crate) use crate::hash::utils::
+
+spread_table_from_lengths
+;
 use crate::CircuitField;
 
 const WORD: u8 = 32;

@@ -5,7 +5,7 @@ use std::mem;
 use syn::punctuated::Punctuated;
 use syn::{
     Data, DeriveInput, Expr, ExprPath, Generics, Macro,
-    Path, PathArguments, QSelf, ReturnType, Type, TypeParamBound, TypePath,
+    Path, PathArguments, ReturnType, Type, TypeParamBound, TypePath,
 };
 
 pub fn replace_receiver(input: &mut DeriveInput) { unreachable!() 

@@ -593,11 +593,6 @@ pub unsafe fn yaml_emitter_emit(emitter: *mut yaml_emitter_t, event: *mut yaml_e
 
 
 
-unsafe fn yaml_emitter_emit_flow_sequence_item(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    first: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -668,13 +663,7 @@ unsafe fn yaml_emitter_emit_flow_sequence_item(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_flow_mapping_key(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    first: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -764,13 +753,7 @@ unsafe fn yaml_emitter_emit_flow_mapping_key(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_flow_mapping_value(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    simple: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -803,7 +786,24 @@ unsafe fn yaml_emitter_emit_flow_mapping_value(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 unsafe fn yaml_emitter_emit_block_sequence_item(
     emitter: *mut yaml_emitter_t,

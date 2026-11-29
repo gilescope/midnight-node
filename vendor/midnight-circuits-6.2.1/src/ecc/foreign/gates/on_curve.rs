@@ -16,8 +16,8 @@ use std::ops::Rem;
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::Layouter,
-    plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
+    
+plonk::{Advice, Column, ConstraintSystem, Constraints, Expression, Selector},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, ToBigInt};
@@ -26,15 +26,15 @@ use num_traits::One;
 use crate::{
     ecc::curves::WeierstrassCurve,
     field::foreign::{
-        field_chip::{FieldChip, FieldChipConfig},
+        field_chip::FieldChipConfig,
         params::FieldEmulationParams,
         util::{
             get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
             sum_bigints, sum_exprs, urem,
         },
     },
-    instructions::{ArithInstructions, NativeInstructions},
-    types::{AssignedBit, AssignedField},
+    instructions::ArithInstructions
+,
     utils::util::{bigint_to_fe, fe_to_bigint, modulus},
 };
 

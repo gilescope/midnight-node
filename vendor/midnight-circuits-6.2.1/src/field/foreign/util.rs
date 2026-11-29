@@ -17,11 +17,11 @@ use std::ops::{Mul, Rem};
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::Value,
-    plonk::{Advice, Column, Expression, VirtualCells},
+    
+plonk::{Advice, Column, Expression, VirtualCells},
     poly::Rotation,
 };
-use num_bigint::{BigInt as BI, BigUint, ToBigInt};
+use num_bigint::{BigInt as BI, ToBigInt};
 use num_integer::Integer;
 use num_traits::{One, Signed};
 

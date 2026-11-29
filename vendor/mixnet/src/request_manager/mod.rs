@@ -75,8 +75,7 @@ struct RequestState<R> {
 }
 
 impl<R> RequestState<R> {
-	/// `past` should be some instant in the past.
-	fn new_destination(&mut self, past: Instant) { unreachable!() 
+	
 
 
 
@@ -91,7 +90,8 @@ impl<R> RequestState<R> {
 
 
 
-}
+
+
 }
 
 /// Request manager state. The user is responsible for calling
@@ -230,13 +230,7 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 }
 
-	fn process_post_queue<X>(
-		&mut self,
-		rel_session_index: Option<RelSessionIndex>,
-		mixnet: &mut Mixnet<X>,
-		ns: &dyn NetworkStatus,
-		context: &C,
-	) { unreachable!() 
+	
 
 
 
@@ -305,7 +299,13 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 
 
-}
+
+
+
+
+
+
+
 
 	/// Attempt to post messages from the internal post queues to `mixnet`. This should be called
 	/// when the
@@ -324,7 +324,7 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 }
 
-	fn session_post_queues_empty(&self, rel_session_index: Option<RelSessionIndex>) -> bool { unreachable!() 
+	
 
 
 
@@ -335,7 +335,7 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 
 
-}
+
 
 	fn retry<X>(
 		&mut self,

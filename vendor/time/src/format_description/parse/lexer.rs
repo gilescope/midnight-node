@@ -2,7 +2,7 @@
 
 use core::iter;
 
-use super::{Error, Location, Spanned, SpannedValue, attach_location, unused};
+use super::{Error, Location, Spanned};
 
 /// An iterator over the lexed tokens.
 pub(super) struct Lexed<I>

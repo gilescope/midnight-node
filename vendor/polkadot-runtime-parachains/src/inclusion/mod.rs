@@ -44,8 +44,8 @@ pallet_prelude::*,
 use frame_system::pallet_prelude::*;
 use pallet_message_queue::OnQueueChanged;
 use polkadot_primitives::{
-	supermajority_threshold,
-	BackedCandidate, CandidateCommitments, CandidateDescriptorV2 as CandidateDescriptor,
+	
+BackedCandidate, CandidateCommitments, CandidateDescriptorV2 as CandidateDescriptor,
 	CandidateHash, CandidateReceiptV2 as CandidateReceipt,
 	CommittedCandidateReceiptV2 as CommittedCandidateReceipt, CoreIndex, GroupIndex, HeadData,
 	Id as ParaId, SignedAvailabilityBitfields, UpwardMessage, ValidatorId,

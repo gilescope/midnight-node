@@ -140,12 +140,7 @@ impl Assert {
 
 }
 
-    fn do_action(
-        &self,
-        actual_name: Option<&dyn std::fmt::Display>,
-        actual: crate::Data,
-        expected: crate::Data,
-    ) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -189,16 +184,14 @@ impl Assert {
 
 
 
-}
-
-    fn try_verify(
-        &self,
-        actual_name: Option<&dyn std::fmt::Display>,
-        actual: &crate::Data,
-        expected: &crate::Data,
-    ) -> Result<()> { unreachable!() 
 
 
+
+
+
+
+
+    
 
 
 
@@ -212,7 +205,14 @@ impl Assert {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 /// # Directory Assertions
@@ -229,8 +229,7 @@ impl Assert {
 
 }
 
-    #[track_caller]
-    fn subset_eq_inner(&self, expected_root: std::path::PathBuf, actual_root: std::path::PathBuf) { unreachable!() 
+    
 
 
 
@@ -241,7 +240,8 @@ impl Assert {
 
 
 
-}
+
+
 
     #[track_caller]
     pub fn subset_matches(
@@ -254,12 +254,7 @@ impl Assert {
 
 }
 
-    #[track_caller]
-    fn subset_matches_inner(
-        &self,
-        expected_root: std::path::PathBuf,
-        actual_root: std::path::PathBuf,
-    ) { unreachable!() 
+    
 
 
 
@@ -275,7 +270,12 @@ impl Assert {
 
 
 
-}
+
+
+
+
+
+
 
     #[track_caller]
     fn verify(

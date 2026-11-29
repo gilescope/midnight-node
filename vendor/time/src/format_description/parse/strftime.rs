@@ -4,7 +4,7 @@ use core::iter;
 
 use crate::error::InvalidFormatDescription;
 use crate::format_description::parse::{
-    Error, Location, Spanned, SpannedValue, Unused, attach_location, unused,
+    Error, Location, Spanned, Unused,
 };
 use crate::format_description::{self, BorrowedFormatItem};
 

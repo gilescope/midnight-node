@@ -58,7 +58,7 @@ impl<T: Config> OnRuntimeUpgrade for Migration<T> {
 
 /// V2: Migrate to 2D weights for ReservedXcmpWeightOverride and ReservedDmpWeightOverride.
 mod v2 {
-	use super::*;
+	
 	 // 64 KB
 
 	
@@ -85,8 +85,8 @@ mod v2 {
 /// V1: `LastUpgrade` block number is removed from the storage since the upgrade
 /// mechanism now uses signals instead of block offsets.
 mod v1 {
-	use crate::Config;
-	use frame_support::pallet_prelude::*;
+	
+	
 
 	
 

@@ -21,11 +21,11 @@
 //! Mixnet topology. A new [`Topology`] is created for every session.
 
 use super::sphinx::{
-	KxPublic, MixnodeIndex, PeerId, RawMixnodeIndex, Target, MAX_HOPS,
+	KxPublic, MixnodeIndex, PeerId, RawMixnodeIndex, MAX_HOPS,
 };
 use arrayvec::ArrayVec;
 use either::Either;
-use rand::{CryptoRng, Rng};
+use rand::Rng;
 use std::
 
 fmt

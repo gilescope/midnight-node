@@ -967,7 +967,6 @@ fn decode_term_tag(d: &mut Decoder) -> Result<u8, de::Error> {
     d.bits8(TERM_TAG_WIDTH as usize)
 }
 
-fn safe_encode_bits(num_bits: u32, byte: u8, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
 
 
@@ -976,7 +975,8 @@ fn safe_encode_bits(num_bits: u32, byte: u8, e: &mut Encoder) -> Result<(), en::
 
 
 
-}
+
+
 
 pub fn encode_constant(tag: &[u8], e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 

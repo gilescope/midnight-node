@@ -80,11 +80,6 @@ pub fn balance<AccountId: IdentifierT>(
 
 }
 
-/// Internal implementation of balancing for one voter.
-pub(crate) fn balance_voter<AccountId: IdentifierT>(
-	voter: &mut Voter<AccountId>,
-	tolerance: ExtendedBalance,
-) -> ExtendedBalance { unreachable!() 
 
 
 
@@ -196,4 +191,9 @@ pub(crate) fn balance_voter<AccountId: IdentifierT>(
 
 
 
-}
+
+
+
+
+
+

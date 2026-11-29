@@ -6,7 +6,7 @@
 use midnight_proofs::{circuit::Layouter, plonk::ConstraintSystem};
 
 use ff::PrimeField;
-use midnight_proofs::circuit::{Region, Value};
+use midnight_proofs::circuit::Value;
 use midnight_proofs::plonk::{Advice, Column, Error, Expression, Selector, TableColumn};
 use midnight_proofs::poly::Rotation;
 

@@ -20,7 +20,7 @@ use crate::paras::*;
 use alloc::{vec, vec::Vec};
 use frame_support::assert_ok;
 use frame_system::RawOrigin;
-use polkadot_primitives::{ValidationCode, ValidatorIndex};
+use polkadot_primitives::ValidationCode;
 use sp_application_crypto::RuntimeAppPublic;
 
 // Constants for the benchmarking

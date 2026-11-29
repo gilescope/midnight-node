@@ -16,9 +16,7 @@ pub(super) struct KeccakState {
 }
 
 impl KeccakState {
-    /// Creates a state from a reference of an array slice of spread bits.
-    /// The (i,j)-th element is created as lanes[5 * i + j].
-    fn from_lanes(lanes: &[Value<SpreadBits>; KECCAK_NUM_LANES]) -> Self { unreachable!() 
+    
 
 
 
@@ -34,7 +32,9 @@ impl KeccakState {
 
 
 
-}
+
+
+
 }
 
 /// Struct representing an assigned Keccak state. This is the assigned variant
@@ -53,11 +53,7 @@ impl<F: PrimeField> AssignedKeccakState<F> {
 
 }
 
-    /// Creates a state from a reference to an array of spread bits. The
-    /// (i,j)-th element is created as lanes[5 * i + j].
-    /// This is the same as the `from_lanes` for [`KeccakState`] but for
-    /// assigned values.
-    pub(super) fn from_lanes(lanes: &[AssignedSpreadBits<F>; KECCAK_NUM_LANES]) -> Self { unreachable!() 
+    
 
 
 
@@ -71,7 +67,11 @@ impl<F: PrimeField> AssignedKeccakState<F> {
 
 
 
-}
+
+
+
+
+
 }
 
 impl<F: PrimeField> AssignedKeccakState<F> {

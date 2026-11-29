@@ -21,7 +21,7 @@ use crate::{
     },
     hash::sha256::
 
-types::{AssignedPlain, CompressionState}
+types::AssignedPlain
 
 
 

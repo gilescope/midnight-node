@@ -45,7 +45,7 @@ use alloc::sync::Arc;
 use core::cell::OnceCell;
 use core::ops::ControlFlow;
 
-use crate::function::{Function, Functions, InlinedFunction, LazyFunctions};
+use crate::function::{Function, InlinedFunction, LazyFunctions};
 use crate::line::{LazyLines, LineLocationRangeIter, Lines};
 use crate::lookup::{LoopingLookup, SimpleLookup};
 use crate::unit::{ResUnit, ResUnits, SupUnits};

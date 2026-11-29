@@ -30,7 +30,7 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, AssignedNative, NativeChip, NativeGadget},
+    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
     instructions::{
         base64::{Base64VarInstructions, Base64Vec}
 , Base64Instructions

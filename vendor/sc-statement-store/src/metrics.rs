@@ -21,8 +21,8 @@
 use std::sync::Arc;
 
 use prometheus_endpoint::{
-	prometheus::HistogramTimer, Counter, CounterVec, Gauge, Histogram
-, PrometheusError, Registry, U64,
+	Counter, CounterVec, Gauge, Histogram
+, Registry, U64,
 };
 
 #[derive(Clone, Default)]

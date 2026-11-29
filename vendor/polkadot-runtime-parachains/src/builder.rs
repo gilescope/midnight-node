@@ -38,7 +38,7 @@ use polkadot_primitives::{
 , DisputeStatementSet, GroupIndex, HeadData, Id as ParaId,
 	IndexedVec, InherentData as ParachainsInherentData
 , SessionIndex, SigningContext, UncheckedSigned
-, ValidationCode, ValidatorId, ValidatorIndex
+, ValidatorId, ValidatorIndex
 ,
 };
 use sp_core::H256;

@@ -13,7 +13,7 @@
 //! dominates **C** and **C** dominates **B**.
 
 use std::cmp::Ordering;
-use std::collections::{hash_map::Iter, HashMap, HashSet};
+use std::collections::{hash_map::Iter, HashMap};
 use std::hash::Hash;
 
 use crate::visit::{GraphBase, IntoNeighbors, Visitable, Walker};

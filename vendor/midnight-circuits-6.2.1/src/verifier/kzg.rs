@@ -32,16 +32,16 @@ use midnight_proofs::{circuit::Layouter, plonk::Error};
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::truncate;
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
-        msm::AssignedMsm,
-        transcript_gadget::TranscriptGadget,
+        msm::AssignedMsm
+,
         utils::
 
 AssignedBoundedScalar
-,
-        AssignedAccumulator, SelfEmulation,
+
+, SelfEmulation,
     },
 };
 

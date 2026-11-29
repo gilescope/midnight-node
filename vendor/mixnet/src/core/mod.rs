@@ -56,7 +56,7 @@ fragment::FragmentAssembler,
 	packet_queues::{CheckSpaceErr, ForwardPacketQueue}
 
 ,
-	sessions::{Session, Sessions}
+	sessions::Sessions
 
 
 

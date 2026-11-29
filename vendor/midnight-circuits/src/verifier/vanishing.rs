@@ -55,16 +55,16 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
     random_eval: AssignedNative<S::F>,
 }
 
-pub(crate) fn read_commitments_before_y<S: SelfEmulation>(
-    layouter: &mut impl Layouter<S::F>,
-    transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
 
 impl<S: SelfEmulation> Committed<S> {
     pub(crate) fn read_commitment_after_y(

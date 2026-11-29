@@ -125,12 +125,12 @@ impl ReplyManager {
 
 }
 
-	fn maybe_evict(&mut self) { unreachable!() 
+	
 
 
 
 
-}
+
 
 	/// Attempt to insert a request.
 	///

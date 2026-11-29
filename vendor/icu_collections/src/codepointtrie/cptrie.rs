@@ -108,21 +108,21 @@ impl_primitive_trie_value!(i16, TryFromIntError);
 impl_primitive_trie_value!(i32, TryFromIntError);
 impl_primitive_trie_value!(char, CharTryFromError);
 
-/// Helper function used by [`get_range`]. Converts occurrences of trie's null
-/// value into the provided `null_value`.
-///
-/// Note: the ICU version of this helper function uses a `ValueFilter` function
-/// to apply a transform on a non-null value. But currently, this implementation
-/// stops short of that functionality, and instead leaves the non-null trie value
-/// untouched. This is equivalent to having a `ValueFilter` function that is the
-/// identity function.
-fn maybe_filter_value<T: TrieValue>(value: T, trie_null_value: T, null_value: T) -> T { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 /// This struct represents a de-serialized [`CodePointTrie`] that was exported from
 /// ICU binary data.
@@ -309,20 +309,7 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
 
 }
 
-    /// Checks the invariant on the fields that fast-path access relies on for
-    /// safety in order to omit slice bound checks and upon success returns the
-    /// `error_value` for the trie.
-    ///
-    /// # Safety Usable Invariant
-    ///
-    /// Iff this function returns `Ok(T)`, the arguments satisfy the invariants
-    /// for corresponding fields of `CodePointTrie`. (Other than proving that
-    /// nothing else changes the fields subsequently.)
-    pub(crate) fn validate_fields(
-        header: &CodePointTrieHeader,
-        index: &ZeroSlice<u16>,
-        data: &ZeroSlice<T>,
-    ) -> Result<T, Error> { unreachable!() 
+    
 
 
 
@@ -391,7 +378,20 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Turns this trie into a version whose trie type is encoded in the Rust type.
     #[inline]

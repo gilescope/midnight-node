@@ -10,10 +10,10 @@ use super::
 
 types::AssignedDecomposedSpread
 ;
-use crate::packed_chip::{
-    utils::AssignedSpreadBits,
-    PackedChip, NUM_LIMBS,
-};
+use crate::packed_chip::
+
+PackedChip
+;
 
 impl<F: PrimeField> PackedChip<F> {
     

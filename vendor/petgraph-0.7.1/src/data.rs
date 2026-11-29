@@ -5,7 +5,7 @@ use crate::graph::IndexType;
 use crate::graphmap::{GraphMap, NodeTrait};
 #[cfg(feature = "stable_graph")]
 use crate::stable_graph::StableGraph;
-use crate::visit::{Data, NodeCount, NodeIndexable, Reversed};
+use crate::visit::{Data, NodeCount, Reversed};
 use crate::EdgeType;
 use crate::Graph;
 

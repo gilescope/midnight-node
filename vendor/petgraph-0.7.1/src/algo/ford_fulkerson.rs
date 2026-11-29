@@ -3,7 +3,7 @@ use std::ops::Sub;
 use crate::{
     data::DataMap,
     visit::{
-        EdgeCount, EdgeIndexable, IntoEdges, IntoEdgesDirected, NodeCount, NodeIndexable,
+        EdgeCount, EdgeIndexable, IntoEdgesDirected, NodeCount, NodeIndexable,
         Visitable,
     },
 };

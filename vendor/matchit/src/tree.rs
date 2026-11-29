@@ -272,8 +272,7 @@ impl<T> Node<T> {
 
 }
 
-    /// Remove the child node at the given index, if the route parameters match.
-    fn remove_child(&mut self, i: usize, remapping: &ParamRemapping) -> Option<T> { unreachable!() 
+    
 
 
 
@@ -309,10 +308,11 @@ impl<T> Node<T> {
 
 
 
-}
+
+
 
     // Adds a child to this node, keeping wildcards at the end.
-    fn add_child(&mut self, child: Node<T>) -> usize { unreachable!() 
+    
 
 
 
@@ -322,12 +322,12 @@ impl<T> Node<T> {
 
 
 
-}
+
 
     // Increments priority of the given child node, reordering the children if necessary.
     //
     // Returns the new index of the node.
-    fn update_child_priority(&mut self, i: usize) -> usize { unreachable!() 
+    
 
 
 
@@ -344,14 +344,10 @@ impl<T> Node<T> {
 
 
 
-}
+
 
     // Insert a route at this node.
-    fn insert_route(
-        &mut self,
-        mut prefix: UnescapedRef<'_>,
-        val: T,
-    ) -> Result<&mut Node<T>, InsertError> { unreachable!() 
+    
 
 
 
@@ -431,7 +427,11 @@ impl<T> Node<T> {
 
 
 
-}
+
+
+
+
+
 }
 
 /// A wildcard node that was skipped during a tree search.
@@ -663,13 +663,6 @@ impl<T> Node<T> {
 /// for the given route.
 type ParamRemapping = Vec<Vec<u8>>;
 
-/// Returns `path` with normalized route parameters, and a parameter remapping
-/// to store at the node for this route.
-///
-/// Note that the parameter remapping may contain unescaped characters.
-fn normalize_params(
-    mut path: UnescapedRoute,
-) -> Result<(UnescapedRoute, ParamRemapping), InsertError> { unreachable!() 
 
 
 
@@ -715,10 +708,7 @@ fn normalize_params(
 
 
 
-}
 
-/// Restores `route` to it's original, denormalized form.
-pub(crate) fn denormalize_params(route: &mut UnescapedRoute, params: &ParamRemapping) { unreachable!() 
 
 
 
@@ -746,10 +736,19 @@ pub(crate) fn denormalize_params(route: &mut UnescapedRoute, params: &ParamRemap
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // Searches for a wildcard segment and checks the path for invalid characters.
-fn find_wildcard(path: UnescapedRef<'_>) -> Result<Option<Range<usize>>, InsertError> { unreachable!() 
 
 
 
@@ -800,7 +799,8 @@ fn find_wildcard(path: UnescapedRef<'_>) -> Result<Option<Range<usize>>, InsertE
 
 
 
-}
+
+
 
 impl<T> Clone for Node<T>
 where

@@ -22,14 +22,14 @@ use midnight_proofs::{
     utils::rational::Rational,
 };
 
-use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
+use crate::
+field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
 
 
 
-,
-    types::AssignedByte,
-};
+
+
+;
 
 pub mod blake2b;
 pub mod keccak_sha3;

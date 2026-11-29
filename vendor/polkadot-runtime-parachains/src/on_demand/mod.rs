@@ -50,7 +50,7 @@ use frame_system::pallet_prelude::*;
 use polkadot_primitives::{Id as ParaId, ON_DEMAND_MAX_QUEUE_MAX_SIZE};
 use sp_runtime::{
 	traits::{AccountIdConversion, One, SaturatedConversion},
-	FixedPointNumber, FixedPointOperand, FixedU128, Perbill, Saturating,
+	FixedPointNumber, FixedPointOperand, FixedU128, Saturating,
 };
 
 pub use pallet::*;

@@ -653,15 +653,15 @@ impl OutputAssert {
 
 }
 
-    #[track_caller]
-    fn stdout_eq_inner(self, expected: crate::Data) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 
     /// Ensure the command wrote the expected data to `stderr`.
     ///
@@ -713,17 +713,7 @@ impl OutputAssert {
 
 }
 
-    #[track_caller]
-    fn stderr_eq_inner(self, expected: crate::Data) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn write_stdout(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> { unreachable!() 
+    
 
 
 
@@ -731,17 +721,27 @@ impl OutputAssert {
 
 
 
-}
-
-    fn write_stderr(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> { unreachable!() 
 
 
+    
 
 
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 /// Converts an [`std::process::ExitStatus`]  to a human-readable value
@@ -908,7 +908,6 @@ pub fn cargo_bins() -> impl Iterator<Item = (String, std::path::PathBuf)> {
 
 const CARGO_BIN_EXE_: &str = "CARGO_BIN_EXE_";
 
-fn missing_cargo_bin(name: &str) -> ! { unreachable!() 
 
 
 
@@ -927,7 +926,8 @@ fn missing_cargo_bin(name: &str) -> ! { unreachable!()
 
 
 
-}
+
+
 
 fn legacy_cargo_bin(name: &str) -> Option<std::path::PathBuf> {
     let target_dir = target_dir()?;

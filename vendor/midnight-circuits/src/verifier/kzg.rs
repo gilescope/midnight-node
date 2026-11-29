@@ -27,23 +27,23 @@ fmt::Debug
 ;
 
 use ff::Field;
-use midnight_proofs::{circuit::Layouter, plonk::Error, poly::CommitmentLabel};
+use midnight_proofs::poly::CommitmentLabel;
 
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::truncate;
 use crate::{
-    field::AssignedNative,
-    instructions::ArithInstructions,
+    field::AssignedNative
+,
     verifier::{
-        msm::AssignedMsm,
-        transcript_gadget::TranscriptGadget,
+        msm::AssignedMsm
+,
         utils::
 
 AssignedBoundedScalar
+
+, SelfEmulation,
+    }
 ,
-        AssignedAccumulator, SelfEmulation,
-    },
-    CircuitField,
 };
 
 // -------------------------------

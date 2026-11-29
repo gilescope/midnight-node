@@ -21,9 +21,9 @@
 //! Mixnet request builder. This module simply plugs together the topology and Sphinx modules.
 
 use super::{
-	packet_queues::AddressedPacket,
-	sphinx::{
-		Delay, MixnodeIndex, PayloadData,
+	
+sphinx::{
+		Delay, MixnodeIndex,
 		Surb, SurbId, SurbPayloadEncryptionKeys,
 	},
 	topology::{NetworkStatus, RouteGenerator, Topology, TopologyErr}
