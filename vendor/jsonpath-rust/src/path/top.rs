@@ -191,11 +191,6 @@ fn deep_flatten(data: &Value, pref: JsPathStr) -> Vec<(&Value, JsPathStr)> { unr
 }
 
 // todo rewrite to tail rec
-fn deep_path_by_key<'a>(
-    data: &'a Value,
-    key: ObjectField<'a>,
-    pref: JsPathStr,
-) -> Vec<(&'a Value, JsPathStr)> { unreachable!() 
 
 
 
@@ -218,7 +213,12 @@ fn deep_path_by_key<'a>(
 
 
 
-}
+
+
+
+
+
+
 
 /// processes decent object like ..
 pub(crate) struct DescentObject<'a> {

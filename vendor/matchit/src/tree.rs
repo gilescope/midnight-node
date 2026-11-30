@@ -1,4 +1,4 @@
-use crate::escape::{UnescapedRef, UnescapedRoute};
+use crate::escape::UnescapedRoute;
 use crate::{InsertError, MatchError, Params};
 
 use std::cell::UnsafeCell;

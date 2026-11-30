@@ -1541,12 +1541,12 @@ where
         }
     }
 
-    fn into_plain_doc(self) -> Doc<'a, D::Doc, A> { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 /// Newtype wrapper for `&Doc`
@@ -1599,10 +1599,7 @@ impl<'a, A> Arena<'a, A> {
 
 }
 
-    fn alloc_any<T>(&'a self, f: T) -> &'a T
-    where
-        T: 'a,
-    { unreachable!() 
+    
 
 
 
@@ -1618,7 +1615,10 @@ impl<'a, A> Arena<'a, A> {
 
 
 
-}
+
+
+
+
 }
 
 impl<'a, D, A> DocAllocator<'a, A> for &'a D

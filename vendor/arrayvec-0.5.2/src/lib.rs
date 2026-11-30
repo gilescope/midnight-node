@@ -267,10 +267,10 @@ impl<A: Array> ArrayVec<A> {
 
 }
 
-    /// Get pointer to where element at `index` would be
-    unsafe fn get_unchecked_ptr(&mut self, index: usize) -> *mut A::Item { unreachable!() 
+    
 
-}
+
+
 
     /// Insert `element` at position `index`.
     ///
@@ -622,8 +622,7 @@ impl<A: Array> ArrayVec<A> {
 
 }
 
-    fn drain_range(&mut self, start: usize, end: usize) -> Drain<A>
-    { unreachable!() 
+    
 
 
 
@@ -641,7 +640,8 @@ impl<A: Array> ArrayVec<A> {
 
 
 
-}
+
+
 
     /// Return the inner fixed size array, if it is full to its capacity.
     ///

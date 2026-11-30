@@ -518,8 +518,7 @@ impl InlineString {
 
 }
 
-    /// Inserts the given bytes at the given position of the string.
-    unsafe fn insert_bytes(&mut self, idx: usize, bytes: &[u8]) -> Result<(), NotEnoughSpaceError> { unreachable!() 
+    
 
 
 
@@ -542,7 +541,8 @@ impl InlineString {
 
 
 
-}
+
+
 
     /// Inserts a character into the string buffer at byte position `idx`.
     ///

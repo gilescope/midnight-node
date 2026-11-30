@@ -91,12 +91,12 @@ where
 
 }
 
-    pub(crate) const fn from_raw(ptr: NonNull<T>) -> Self {
-        Ref {
-            ptr,
-            lifetime: PhantomData,
-        }
-    }
+    
+
+
+
+
+
 
     pub(crate) fn cast<U: CastTo>(self) -> Ref<'a, U::Target> { unreachable!() 
 
@@ -105,16 +105,16 @@ where
 
 }
 
-    pub(crate) fn by_mut(self) -> Mut<'a, T> { unreachable!() 
+    
 
 
 
 
-}
 
-    pub(crate) const fn as_ptr(self) -> *const T {
-        self.ptr.as_ptr() as *const T
-    }
+
+    
+
+
 
     pub(crate) unsafe fn deref(self) -> &'a T { unreachable!() 
 

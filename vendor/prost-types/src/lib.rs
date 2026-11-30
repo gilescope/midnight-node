@@ -64,8 +64,8 @@ pub use protobuf::*;
 // because the Protobuf versions are signed. To make them easier to work with, `From` conversions
 // are defined in both directions.
 
-const NANOS_PER_SECOND: i32 = 1_000_000_000;
-const NANOS_MAX: i32 = NANOS_PER_SECOND - 1;
+
+
 
 const PACKAGE: &str = "google.protobuf";
 

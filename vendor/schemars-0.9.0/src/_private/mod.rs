@@ -315,10 +315,6 @@ pub fn flatten(schema: &mut Schema, other: Schema) { unreachable!()
 
 }
 
-fn normalise_additional_unevaluated_properties(
-    schema_obj1: &mut Map<String, Value>,
-    schema_obj2: &Map<String, Value>,
-) { unreachable!() 
 
 
 
@@ -326,13 +322,17 @@ fn normalise_additional_unevaluated_properties(
 
 
 
-}
-
-fn contains_immediate_subschema(schema_obj: &Map<String, Value>) -> bool { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
 
 pub(crate) fn allow_null(generator: &mut SchemaGenerator, schema: &mut Schema) { unreachable!() 
 

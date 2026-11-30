@@ -29,13 +29,6 @@ use crate::_alloc_prelude::*;
 // IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 // DEALINGS IN THE SOFTWARE.
 
-pub fn escape(text: &str) -> String { unreachable!() 
-
-
-
-}
-
-fn escape_into(text: &str, buf: &mut String) { unreachable!() 
 
 
 
@@ -43,12 +36,19 @@ fn escape_into(text: &str, buf: &mut String) { unreachable!()
 
 
 
-}
-
-fn is_meta_character(c: char) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+

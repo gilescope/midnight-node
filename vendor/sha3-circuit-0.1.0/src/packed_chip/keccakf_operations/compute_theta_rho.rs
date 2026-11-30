@@ -41,7 +41,7 @@ use midnight_proofs::{
 };
 
 use super::
-types::{AssignedCs, AssignedKeccakState}
+types::AssignedKeccakState
 
 ;
 use crate::

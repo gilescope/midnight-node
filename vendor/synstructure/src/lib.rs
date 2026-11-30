@@ -167,9 +167,9 @@ use syn::parse::{ParseStream, Parser};
 use syn::spanned::Spanned;
 use syn::visit::{self, Visit};
 use syn::{
-    braced, punctuated, token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
-    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, PredicateType, Result, Token,
-    TraitBound, Type, TypeMacro, TypeParamBound, TypePath, WhereClause, WherePredicate,
+    token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
+    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, Result,
+    TraitBound, Type, TypeMacro, WhereClause, WherePredicate,
 };
 
 use quote::{format_ident, quote_spanned, ToTokens};
@@ -178,7 +178,7 @@ use quote::{format_ident, quote_spanned, ToTokens};
 #[doc(hidden)]
 pub use quote::quote;
 
-use proc_macro2::{Span, TokenStream, TokenTree};
+use proc_macro2::{Span, TokenStream};
 
 // NOTE: This module has documentation hidden, as it only exports macros (which
 // always appear in the root of the crate) and helper methods / re-exports used

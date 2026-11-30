@@ -219,11 +219,11 @@ impl Rng {
 }
 }
 
-/// Computes `(a * b) >> 32`.
-#[inline]
-fn mul_high_u32(a: u32, b: u32) -> u32 { unreachable!() 
 
-}
+
+
+
+
 
 /// Computes `(a * b) >> 64`.
 #[inline]
@@ -231,9 +231,6 @@ fn mul_high_u64(a: u64, b: u64) -> u64 {
     (((a as u128) * (b as u128)) >> 64) as u64
 }
 
-/// Computes `(a * b) >> 128`.
-#[inline]
-fn mul_high_u128(a: u128, b: u128) -> u128 { unreachable!() 
 
 
 
@@ -242,7 +239,10 @@ fn mul_high_u128(a: u128, b: u128) -> u128 { unreachable!()
 
 
 
-}
+
+
+
+
 
 macro_rules! rng_integer {
     ($t:tt, $unsigned_t:tt, $gen:tt, $mod:tt, $doc:tt) => {

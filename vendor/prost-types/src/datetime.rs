@@ -179,12 +179,12 @@ impl From<Timestamp> for DateTime {
 }
 }
 
-/// Returns the number of days in the month.
-fn days_in_month(year: i64, month: u8) -> u8 { unreachable!() 
 
 
 
-}
+
+
+
 
 macro_rules! ensure {
     ($expr:expr) => {{
@@ -194,11 +194,6 @@ macro_rules! ensure {
     }};
 }
 
-/// Parses a date in RFC 3339 format from ASCII string `b`, returning the year, month, day, and
-/// remaining input.
-///
-/// The date is not validated according to a calendar.
-fn parse_date(s: &str) -> Option<(i64, u8, u8, &str)> { unreachable!() 
 
 
 
@@ -234,13 +229,7 @@ fn parse_date(s: &str) -> Option<(i64, u8, u8, &str)> { unreachable!()
 
 
 
-}
 
-/// Parses a time in RFC 3339 format from ASCII string `s`, returning the hour, minute, second, and
-/// nanos.
-///
-/// The date is not validated according to a calendar.
-fn parse_time(s: &str) -> Option<(u8, u8, u8, u32, &str)> { unreachable!() 
 
 
 
@@ -252,11 +241,7 @@ fn parse_time(s: &str) -> Option<(u8, u8, u8, u32, &str)> { unreachable!()
 
 
 
-}
 
-/// Parses an optional nanosecond time from ASCII string `s`, returning the nanos and remaining
-/// string.
-fn parse_nanos(s: &str) -> Option<(u32, &str)> { unreachable!() 
 
 
 
@@ -272,11 +257,7 @@ fn parse_nanos(s: &str) -> Option<(u32, &str)> { unreachable!()
 
 
 
-}
 
-/// Parses a timezone offset in RFC 3339 format from ASCII string `s`, returning the offset hour,
-/// offset minute, and remaining input.
-fn parse_offset(s: &str) -> Option<(i8, i8, &str)> { unreachable!() 
 
 
 
@@ -321,11 +302,7 @@ fn parse_offset(s: &str) -> Option<(i8, i8, &str)> { unreachable!()
 
 
 
-}
 
-/// Parses a two-digit base-10 number from ASCII string `s`, returning the number and the remaining
-/// string.
-fn parse_two_digit_numeric(s: &str) -> Option<(u8, &str)> { unreachable!() 
 
 
 
@@ -335,10 +312,7 @@ fn parse_two_digit_numeric(s: &str) -> Option<(u8, &str)> { unreachable!()
 
 
 
-}
 
-/// Splits ASCII string `s` at the first occurrence of a non-digit character.
-fn parse_digits(s: &str) -> (&str, &str) { unreachable!() 
 
 
 
@@ -347,34 +321,17 @@ fn parse_digits(s: &str) -> (&str, &str) { unreachable!()
 
 
 
-}
 
-/// Attempts to parse ASCII character `c` from ASCII string `s`, returning the remaining string. If
-/// the character can not be parsed, returns `None`.
-fn parse_char(s: &str, c: u8) -> Option<&str> { unreachable!() 
 
 
 
 
-}
 
-/// Attempts to parse ASCII character `c` from ASCII string `s`, ignoring ASCII case, returning the
-/// remaining string. If the character can not be parsed, returns `None`.
-fn parse_char_ignore_case(s: &str, c: u8) -> Option<&str> { unreachable!() 
 
 
 
 
-}
 
-/// Returns the offset in seconds from the Unix epoch of the date time.
-///
-/// This is musl's [`__tm_to_secs`][1] converted to Rust via [c2rust[2] and then cleaned up by
-/// hand.
-///
-/// [1]: https://git.musl-libc.org/cgit/musl/tree/src/time/__tm_to_secs.c
-/// [2]: https://c2rust.com/
-fn date_time_to_seconds(tm: &DateTime) -> i64 { unreachable!() 
 
 
 
@@ -384,14 +341,7 @@ fn date_time_to_seconds(tm: &DateTime) -> i64 { unreachable!()
 
 
 
-}
 
-/// Returns the number of seconds in the year prior to the start of the provided month.
-///
-/// This is musl's [`__month_to_secs`][1] converted to Rust via c2rust and then cleaned up by hand.
-///
-/// [1]: https://git.musl-libc.org/cgit/musl/tree/src/time/__month_to_secs.c
-fn month_to_seconds(month: u8, is_leap: bool) -> u32 { unreachable!() 
 
 
 
@@ -412,16 +362,7 @@ fn month_to_seconds(month: u8, is_leap: bool) -> u32 { unreachable!()
 
 
 
-}
 
-/// Returns the offset in seconds from the Unix epoch of the start of a year.
-///
-/// musl's [`__year_to_secs`][1] converted to Rust via c2rust and then cleaned up by hand.
-///
-/// Returns an i128 because the start of the earliest supported year underflows i64.
-///
-/// [1]: https://git.musl-libc.org/cgit/musl/tree/src/time/__year_to_secs.c
-pub(crate) fn year_to_seconds(year: i64) -> (i128, bool) { unreachable!() 
 
 
 
@@ -484,10 +425,7 @@ pub(crate) fn year_to_seconds(year: i64) -> (i128, bool) { unreachable!()
 
 
 
-}
 
-/// Parses a timestamp in RFC 3339 format from `s`.
-pub(crate) fn parse_timestamp(s: &str) -> Option<Timestamp> { unreachable!() 
 
 
 
@@ -538,12 +476,7 @@ pub(crate) fn parse_timestamp(s: &str) -> Option<Timestamp> { unreachable!()
 
 
 
-}
 
-/// Parse a duration in the [Protobuf JSON encoding spec format][1].
-///
-/// [1]: https://protobuf.dev/programming-guides/proto3/#json
-pub(crate) fn parse_duration(s: &str) -> Option<Duration> { unreachable!() 
 
 
 
@@ -569,7 +502,74 @@ pub(crate) fn parse_duration(s: &str) -> Option<Duration> { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl TryFrom<DateTime> for Timestamp {
     type Error = TimestampError;

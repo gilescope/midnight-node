@@ -931,7 +931,6 @@ pub(crate) fn connect(fd: RawSocket, addr: &SockAddr) -> io::Result<()> {
     syscall!(connect(fd, addr.as_ptr().cast::<sockaddr>(), addr.len())).map(|_| ())
 }
 
-pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> { unreachable!() 
 
 
 
@@ -971,7 +970,8 @@ pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Res
 
 
 
-}
+
+
 
 pub(crate) fn listen(fd: RawSocket, backlog: c_int) -> io::Result<()> { unreachable!() 
 

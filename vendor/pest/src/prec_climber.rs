@@ -310,19 +310,7 @@ impl<R: RuleType> PrecClimber<R> {
 
 }
 
-    fn climb_rec<'i, P, F, G, T>(
-        &self,
-        mut lhs: T,
-        min_prec: u32,
-        pairs: &mut Peekable<P>,
-        primary: &mut F,
-        infix: &mut G,
-    ) -> T
-    where
-        P: Iterator<Item = Pair<'i, R>>,
-        F: FnMut(Pair<'i, R>) -> T,
-        G: FnMut(T, Pair<'i, R>, T) -> T,
-    { unreachable!() 
+    
 
 
 
@@ -356,5 +344,17 @@ impl<R: RuleType> PrecClimber<R> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

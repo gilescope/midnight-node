@@ -1,7 +1,7 @@
 use serde::ser::{Serialize, Serializer};
 
 use crate::category::{
-    Category, CategoryHandle, CategoryPairHandle, Subcategory,
+    Category, CategoryHandle, Subcategory,
 };
 use crate::fast_hash_map::FastHashMap;
 

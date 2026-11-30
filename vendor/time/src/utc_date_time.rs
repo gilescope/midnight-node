@@ -154,12 +154,12 @@ impl UtcDateTime {
         Self { inner: date_time }
     }
 
-    /// Obtain the [`PrimitiveDateTime`] that this `UtcDateTime` represents. The no-longer-attached
-    /// [`UtcOffset`] is assumed to be UTC.
-    #[inline]
-    pub(crate) const fn as_primitive(self) -> PrimitiveDateTime {
-        self.inner
-    }
+    
+
+
+
+
+
 
     /// Create a `UtcDateTime` from the provided Unix timestamp.
     ///

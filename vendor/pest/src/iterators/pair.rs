@@ -24,7 +24,7 @@ use serde::ser::SerializeStruct;
 use super::line_index::LineIndex;
 use super::pairs::{self, Pairs};
 use super::queueable_token::QueueableToken;
-use super::tokens::{self, Tokens};
+use super::tokens::Tokens;
 use crate::span::Span;
 use crate::RuleType;
 

@@ -33,10 +33,10 @@ pub use self::{
 	crypto::{KxSecret, SharedSecret},
 	delay::Delay,
 	packet::{
-		KxPublic, Packet, PayloadData, PeerId, RawMixnodeIndex, SurbId
+		KxPublic, Packet, PeerId, RawMixnodeIndex, SurbId
 , KX_PUBLIC_SIZE, MAX_HOPS, MAX_MIXNODE_INDEX, PACKET_SIZE, PAYLOAD_DATA_SIZE
 , PEER_ID_SIZE,
 	}
 ,
-	target::{MixnodeIndex, Target},
+	target::MixnodeIndex,
 };

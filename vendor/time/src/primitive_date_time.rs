@@ -73,18 +73,18 @@ impl Ord for PrimitiveDateTime {
 }
 
 impl PrimitiveDateTime {
-    /// Provide a representation of `PrimitiveDateTime` as a `i128`. This value can be used for
-    /// equality, hashing, and ordering.
-    ///
-    /// **Note**: This value is explicitly signed, so do not cast this to or treat this as an
-    /// unsigned integer. Doing so will lead to incorrect results for values with differing
-    /// signs.
-    #[inline]
-    const fn as_i128(self) -> i128 {
-        let time = self.time.as_u64() as i128;
-        let date = self.date.as_i32() as i128;
-        (date << 64) | time
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 
     /// The smallest value that can be represented by `PrimitiveDateTime`.
     ///

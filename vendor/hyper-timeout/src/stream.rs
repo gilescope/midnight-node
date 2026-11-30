@@ -172,14 +172,14 @@ impl<R> TimeoutReader<R>
 where
     R: Read + Write,
 {
-    /// Reset on the reader timeout on write
-    ///
-    /// This will reset the reader timeout when a write is done through the
-    /// the TimeoutReader. This is useful when you don't want to trigger
-    /// a reader timeout while writes are still be accepted.
-    pub fn set_reset_on_write(&mut self, reset: bool) { unreachable!() 
+    
 
-}
+
+
+
+
+
+
 }
 
 impl<R> Read for TimeoutReader<R>

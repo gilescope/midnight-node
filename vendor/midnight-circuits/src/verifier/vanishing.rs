@@ -67,12 +67,7 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
 
 
 impl<S: SelfEmulation> Committed<S> {
-    pub(crate) fn read_commitment_after_y(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-        quotient_poly_degree: usize,
-    ) -> Result<Constructed<S>, Error> { unreachable!() 
+    
 
 
 
@@ -81,15 +76,16 @@ impl<S: SelfEmulation> Committed<S> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> Constructed<S> {
-    pub(crate) fn evaluate_after_x(
-        self,
-        layouter: &mut impl Layouter<S::F>,
-        transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<PartiallyEvaluated<S>, Error> { unreachable!() 
+    
 
 
 
@@ -97,7 +93,11 @@ impl<S: SelfEmulation> Constructed<S> {
 
 
 
-}
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> PartiallyEvaluated<S> {

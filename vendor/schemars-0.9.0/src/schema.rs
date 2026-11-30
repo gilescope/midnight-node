@@ -154,21 +154,21 @@ impl Schema {
 
 }
 
-    pub(crate) fn try_to_object(self) -> Result<Map<String, Value>, bool> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    pub(crate) fn try_as_object_mut(&mut self) -> Result<&mut Map<String, Value>, bool> { unreachable!() 
 
 
+    
 
 
 
-}
+
+
+
 
     /// Returns the `Schema`'s underlying JSON value.
     pub fn to_value(self) -> Value { unreachable!() 
@@ -268,13 +268,13 @@ impl Schema {
 
 }
 
-    pub(crate) fn has_type(&self, ty: &str) -> bool { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     fn validate<E: serde::de::Error>(value: &Value) -> Result<(), E> { unreachable!() 
 
@@ -382,16 +382,16 @@ mod ser {
     // The order of properties in a JSON Schema object is insignificant, but we explicitly order
     // some of them here to make them easier for a human to read. All other properties are ordered
     // either lexicographically (by default) or by insertion order (if `preserve_order` is enabled)
-    const ORDERED_KEYWORDS_START: [&str; 7] = [
-        "$id",
-        "$schema",
-        "title",
-        "description",
-        "type",
-        "format",
-        "properties",
-    ];
-    const ORDERED_KEYWORDS_END: [&str; 2] = ["$defs", "definitions"];
+    
+
+
+
+
+
+
+
+
+    
 
     pub(super) struct OrderedKeywordWrapper<'a>(pub &'a Value);
 

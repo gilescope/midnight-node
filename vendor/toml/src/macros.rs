@@ -422,7 +422,6 @@ pub fn push_toml(root: &mut Value, path: &[&str]) { unreachable!()
 
 }
 
-fn traverse<'a>(root: &'a mut Value, path: &[&str]) -> &'a mut Value { unreachable!() 
 
 
 
@@ -453,4 +452,5 @@ fn traverse<'a>(root: &'a mut Value, path: &[&str]) -> &'a mut Value { unreachab
 
 
 
-}
+
+

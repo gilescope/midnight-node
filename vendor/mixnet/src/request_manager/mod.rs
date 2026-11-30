@@ -28,7 +28,7 @@ mod post_queues;
 pub use self::config::Config;
 use self::post_queues::PostQueues;
 use super::core::{
-	MessageId, Mixnet, MixnodeIndex, NetworkStatus, PostErr, RelSessionIndex, Scattered,
+	MessageId, Mixnet, MixnodeIndex, NetworkStatus, PostErr, Scattered,
 	SessionIndex, SessionStatus,
 };
 use rand::RngCore;

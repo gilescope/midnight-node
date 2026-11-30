@@ -238,7 +238,7 @@ impl DataLocale {
 
 }
 
-    fn region_and_subdivision(&self) -> Option<unicode_ext::SubdivisionId> { unreachable!() 
+    
 
 
 
@@ -247,7 +247,7 @@ impl DataLocale {
 
 
 
-}
+
 
     fn as_tuple(
         &self,

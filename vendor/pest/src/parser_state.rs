@@ -1757,11 +1757,11 @@ impl<'i, R: RuleType> ParserState<'i, R> {
 
     // The checkpoint was cleared successfully
     // so remove it without touching other stack state.
-    #[inline]
-    pub(crate) fn checkpoint_ok(mut self: Box<Self>) -> Box<Self> { unreachable!() 
+    
 
 
-}
+
+
 
     // Restore the current state to the most recent checkpoint.
     #[inline]

@@ -1177,26 +1177,26 @@ impl Socket {
 }
 }
 
-const fn from_linger(linger: sys::linger) -> Option<Duration> {
-    if linger.l_onoff == 0 {
-        None
-    } else {
-        Some(Duration::from_secs(linger.l_linger as u64))
-    }
-}
 
-const fn into_linger(duration: Option<Duration>) -> sys::linger {
-    match duration {
-        Some(duration) => sys::linger {
-            l_onoff: 1,
-            l_linger: duration.as_secs() as _,
-        },
-        None => sys::linger {
-            l_onoff: 0,
-            l_linger: 0,
-        },
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Socket options for IPv4 sockets, get/set using `IPPROTO_IP` or `SOL_IP`.
 ///

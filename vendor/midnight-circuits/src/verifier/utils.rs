@@ -14,7 +14,7 @@
 use std::ops::Range;
 
 use midnight_proofs::{
-    circuit::{Layouter, Value},
+    circuit::Layouter,
     plonk::Error,
 };
 use num_bigint::BigUint;

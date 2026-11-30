@@ -18,7 +18,7 @@
 
 use midnight_proofs::{
     circuit::Layouter,
-    plonk::{ConstraintSystem, Error}
+    plonk::Error
 ,
 };
 

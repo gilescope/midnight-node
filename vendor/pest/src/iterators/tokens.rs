@@ -58,7 +58,7 @@ pub fn new<'i, R: RuleType>(
 }
 
 impl<'i, R: RuleType> Tokens<'i, R> {
-    fn create_token(&self, index: usize) -> Token<'i, R> { unreachable!() 
+    
 
 
 
@@ -81,7 +81,7 @@ impl<'i, R: RuleType> Tokens<'i, R> {
 
 
 
-}
+
 }
 
 impl<R: RuleType> ExactSizeIterator for Tokens<'_, R> {

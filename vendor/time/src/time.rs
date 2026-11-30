@@ -609,71 +609,71 @@ impl Time {
         )
     }
 
-    /// Add the sub-day time of the [`std::time::Duration`] to the `Time`. Wraps on overflow,
-    /// returning whether the date is the previous date as the first element of the tuple.
-    #[inline]
-    pub(crate) const fn adjusting_add_std(self, duration: StdDuration) -> (bool, Self) {
-        let mut nanosecond = self.nanosecond.get() + duration.subsec_nanos();
-        let mut second =
-            self.second.get() + (duration.as_secs() % Second::per_t::<u64>(Minute)) as u8;
-        let mut minute = self.minute.get()
-            + ((duration.as_secs() / Second::per_t::<u64>(Minute)) % Minute::per_t::<u64>(Hour))
-                as u8;
-        let mut hour = self.hour.get()
-            + ((duration.as_secs() / Second::per_t::<u64>(Hour)) % Hour::per_t::<u64>(Day)) as u8;
-        let mut is_next_day = false;
+    
 
-        cascade!(nanosecond in 0..Nanosecond::per_t(Second) => second);
-        cascade!(second in 0..Second::per_t(Minute) => minute);
-        cascade!(minute in 0..Minute::per_t(Hour) => hour);
-        if hour >= Hour::per_t::<u8>(Day) {
-            hour -= Hour::per_t::<u8>(Day);
-            is_next_day = true;
-        }
 
-        (
-            is_next_day,
-            // Safety: The cascades above ensure the values are in range.
-            unsafe { Self::__from_hms_nanos_unchecked(hour, minute, second, nanosecond) },
-        )
-    }
 
-    /// Subtract the sub-day time of the [`std::time::Duration`] to the `Time`. Wraps on overflow,
-    /// returning whether the date is the previous date as the first element of the tuple.
-    #[inline]
-    pub(crate) const fn adjusting_sub_std(self, duration: StdDuration) -> (bool, Self) {
-        let mut nanosecond =
-            self.nanosecond.get().cast_signed() - duration.subsec_nanos().cast_signed();
-        let mut second = self.second.get().cast_signed()
-            - (duration.as_secs() % Second::per_t::<u64>(Minute)) as i8;
-        let mut minute = self.minute.get().cast_signed()
-            - ((duration.as_secs() / Second::per_t::<u64>(Minute)) % Minute::per_t::<u64>(Hour))
-                as i8;
-        let mut hour = self.hour.get().cast_signed()
-            - ((duration.as_secs() / Second::per_t::<u64>(Hour)) % Hour::per_t::<u64>(Day)) as i8;
-        let mut is_previous_day = false;
 
-        cascade!(nanosecond in 0..Nanosecond::per_t(Second) => second);
-        cascade!(second in 0..Second::per_t(Minute) => minute);
-        cascade!(minute in 0..Minute::per_t(Hour) => hour);
-        if hour < 0 {
-            hour += Hour::per_t::<i8>(Day);
-            is_previous_day = true;
-        }
 
-        (
-            is_previous_day,
-            // Safety: The cascades above ensure the values are in range.
-            unsafe {
-                Self::__from_hms_nanos_unchecked(
-                    hour.cast_unsigned(),
-                    minute.cast_unsigned(),
-                    second.cast_unsigned(),
-                    nanosecond.cast_unsigned(),
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Replace the clock hour.
     ///

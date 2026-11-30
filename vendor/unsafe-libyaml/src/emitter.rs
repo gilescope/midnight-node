@@ -805,11 +805,6 @@ pub unsafe fn yaml_emitter_emit(emitter: *mut yaml_emitter_t, event: *mut yaml_e
 
 
 
-unsafe fn yaml_emitter_emit_block_sequence_item(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    first: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -838,13 +833,7 @@ unsafe fn yaml_emitter_emit_block_sequence_item(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_block_mapping_key(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    first: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -877,13 +866,7 @@ unsafe fn yaml_emitter_emit_block_mapping_key(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_block_mapping_value(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    simple: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -914,16 +897,7 @@ unsafe fn yaml_emitter_emit_block_mapping_value(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_node(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-    root: bool,
-    sequence: bool,
-    mapping: bool,
-    simple_key: bool,
-) -> Success { unreachable!() 
 
 
 
@@ -939,12 +913,7 @@ unsafe fn yaml_emitter_emit_node(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_alias(
-    emitter: *mut yaml_emitter_t,
-    _event: *mut yaml_event_t,
-) -> Success { unreachable!() 
 
 
 
@@ -955,12 +924,7 @@ unsafe fn yaml_emitter_emit_alias(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_scalar(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-) -> Success { unreachable!() 
 
 
 
@@ -977,12 +941,7 @@ unsafe fn yaml_emitter_emit_scalar(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_sequence_start(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-) -> Success { unreachable!() 
 
 
 
@@ -999,12 +958,7 @@ unsafe fn yaml_emitter_emit_sequence_start(
 
 
 
-}
 
-unsafe fn yaml_emitter_emit_mapping_start(
-    emitter: *mut yaml_emitter_t,
-    event: *mut yaml_event_t,
-) -> Success { unreachable!() 
 
 
 
@@ -1021,19 +975,65 @@ unsafe fn yaml_emitter_emit_mapping_start(
 
 
 
-}
 
-unsafe fn yaml_emitter_check_empty_document(_emitter: *mut yaml_emitter_t) -> bool { unreachable!() 
 
-}
 
-unsafe fn yaml_emitter_check_empty_sequence(emitter: *mut yaml_emitter_t) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 unsafe fn yaml_emitter_check_empty_mapping(emitter: *mut yaml_emitter_t) -> bool { unreachable!() 
 

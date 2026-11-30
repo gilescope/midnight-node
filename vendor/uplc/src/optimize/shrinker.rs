@@ -366,7 +366,7 @@ pub enum BuiltinArgs {
 }
 
 impl BuiltinArgs {
-    fn args_from_arg_stack(stack: Vec<(usize, Term<Name>)>, func: DefaultFunction) -> Self { unreachable!() 
+    
 
 
 
@@ -415,10 +415,9 @@ impl BuiltinArgs {
 
 
 
-}
 
-    fn args_to_curried_args(self, builtin: DefaultFunction) -> CurriedBuiltin { unreachable!() 
 
+    
 
 
 
@@ -460,7 +459,8 @@ impl BuiltinArgs {
 
 
 
-}
+
+
 
     pub fn get_id_args(self) -> Vec<UplcNode> { unreachable!() 
 
@@ -2269,11 +2269,7 @@ impl Term<Name> {
 }
 
 impl Program<Name> {
-    fn traverse_uplc_with(
-        self,
-        inline_lambda: bool,
-        with: &mut impl FnMut(Option<usize>, &mut Term<Name>, Vec<Args>, &Scope, &mut Context),
-    ) -> (Self, Context) { unreachable!() 
+    
 
 
 
@@ -2305,7 +2301,11 @@ impl Program<Name> {
 
 
 
-}
+
+
+
+
+
     // This runs the optimizations that are only done a single time
     pub fn run_once_pass(self) -> Self { unreachable!() 
 
@@ -2694,7 +2694,6 @@ impl Program<Name> {
 }
 }
 
-fn id_vec_function_to_var(func_name: &str, id_vec: &[usize]) -> String { unreachable!() 
 
 
 
@@ -2704,7 +2703,8 @@ fn id_vec_function_to_var(func_name: &str, id_vec: &[usize]) -> String { unreach
 
 
 
-}
+
+
 
 #[cfg(test)]
 mod tests {

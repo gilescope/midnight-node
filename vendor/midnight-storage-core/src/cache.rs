@@ -114,10 +114,10 @@ impl<K: Eq + Hash + Clone, V> Cache<K, V> {
         self.cache.len()
     }
 
-    /// Returns the least-recently used key-value pair, if any.
-    pub(crate) fn pop_lru(&mut self) -> Option<(K, V)> { unreachable!() 
+    
 
-}
+
+
 }
 
 #[cfg(test)]

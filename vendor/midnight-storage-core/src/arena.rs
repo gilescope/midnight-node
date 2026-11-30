@@ -740,13 +740,13 @@ impl<D: DB> Arena<D> {
 
 }
 
-    pub(crate) fn get_unversioned<T: Storable<D>>(
-        &self,
-        key: &ArenaKey<D::Hasher>,
-    ) -> Result<Sp<T, D>, std::io::Error> { unreachable!() 
+    
 
 
-}
+
+
+
+
 
     /// Retrieves the child keys of a given key.
     pub fn children(

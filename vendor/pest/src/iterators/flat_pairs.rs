@@ -14,7 +14,7 @@ use core::fmt;
 use super::line_index::LineIndex;
 use super::pair::{self, Pair};
 use super::queueable_token::QueueableToken;
-use super::tokens::{self, Tokens};
+use super::tokens::Tokens;
 use crate::RuleType;
 
 /// An iterator over [`Pair`]s. It is created by [`Pairs::flatten`].
@@ -81,13 +81,13 @@ impl<'i, R: RuleType> FlatPairs<'i, R> {
         }
     }
 
-    fn next_start_from_end(&mut self) { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     fn is_start(&self, index: usize) -> bool {
         match self.queue[index] {

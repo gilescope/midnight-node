@@ -9,7 +9,7 @@
 
 //! Types for different kinds of parsing failures.
 
-use crate::parser_state::{ParseAttempts, ParsingToken, RulesCallStack};
+use crate::parser_state::{ParseAttempts, ParsingToken};
 use alloc::borrow::Cow;
 use alloc::borrow::ToOwned;
 use alloc::boxed::Box;
@@ -117,14 +117,7 @@ impl ParsingToken {
 }
 
 impl<R: RuleType> ParseAttempts<R> {
-    /// Helper formatting function to get message informing about tokens we've
-    /// (un)expected to see.
-    /// Used as a part of `parse_attempts_error`.
-    fn tokens_helper_messages(
-        &self,
-        is_whitespace_fn: &IsWhitespaceFn,
-        spacing: &str,
-    ) -> Vec<String> { unreachable!() 
+    
 
 
 
@@ -165,7 +158,14 @@ impl<R: RuleType> ParseAttempts<R> {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<R: RuleType> Error<R> {

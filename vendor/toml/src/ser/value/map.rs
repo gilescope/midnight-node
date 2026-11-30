@@ -22,17 +22,17 @@ impl<'d> SerializeMap<'d> {
 
 }
 
-    pub(crate) fn struct_(
-        name: &'static str,
-        dst: &'d mut String,
-        style: Style,
-    ) -> Result<Self, Error> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl<'d> serde_core::ser::SerializeMap for SerializeMap<'d> {
@@ -492,12 +492,7 @@ pub struct SerializeStructVariant<'d> {
 }
 
 impl<'d> SerializeStructVariant<'d> {
-    pub(crate) fn struct_(
-        dst: &'d mut String,
-        variant: &'static str,
-        _len: usize,
-        style: Style,
-    ) -> Result<Self, Error> { unreachable!() 
+    
 
 
 
@@ -507,7 +502,12 @@ impl<'d> SerializeStructVariant<'d> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<'d> serde_core::ser::SerializeStructVariant for SerializeStructVariant<'d> {
