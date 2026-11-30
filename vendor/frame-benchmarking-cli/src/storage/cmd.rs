@@ -215,7 +215,7 @@ impl StorageCmd {
 			+ HeaderBackend<Block>
 			+ CallApiAt<Block>,
 	{
-		let mut template = TemplateData::new(&cfg, &self.params)?;
+		if self.params.is_validate_block_mode() { return Err("validate-block mode needs a parachain runtime; this build leaves it out (use --mode import-block)".into()); } let mut template = TemplateData::new(&cfg, &self.params)?;
 
 		let block_id = BlockId::<Block>::Number(client.usage_info().chain.best_number);
 		template.set_block_number(block_id.to_string());

@@ -37,8 +37,8 @@ use crate::{
 };
 use clap::{error::ErrorKind, Args, CommandFactory, Parser};
 use codec::{Decode, Encode};
-use cumulus_client_parachain_inherent::MockValidationDataInherentDataProvider;
-use cumulus_primitives_core::RelayParentOffsetApi;
+
+
 use fake_runtime_api::RuntimeApi as FakeRuntimeApi;
 use frame_support::Deserialize;
 use genesis_state::WARN_SPEC_GENESIS_CTOR;
@@ -179,11 +179,11 @@ pub(crate) enum BenchmarkType {
 	Block,
 }
 
-/// Hostfunctions that are typically used by parachains.
-pub type ParachainHostFunctions = (
-	cumulus_primitives_proof_size_hostfunction::storage_proof_size::HostFunctions,
-	sp_io::SubstrateHostFunctions,
-);
+
+
+
+
+
 
 pub type BlockNumber = u32;
 

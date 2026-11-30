@@ -15,8 +15,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use codec::Encode;
-use frame_storage_access_test_runtime::StorageAccessParams;
+
+
 use log::{debug, info, trace, warn};
 use rand::prelude::*;
 use sc_cli::Result;
@@ -36,7 +36,7 @@ use std::{
 
 use super::{
 	cmd::StorageCmd,
-	get_wasm_module,
+
 	keys_selection::{select_entries, EmptyStorage as SelectEntriesEmptyStorage},
 	MAX_BATCH_SIZE_FOR_BLOCK_VALIDATION,
 };
@@ -340,73 +340,73 @@ impl StorageCmd {
 		Block: BlockT<Header = H, Hash = DbHash> + Debug,
 		H: HeaderT<Hash = DbHash>,
 	{
-		let batch_size = changes.len();
-		let average_len = changes.iter().map(|(_, v)| v.len()).sum::<usize>() / batch_size;
-		let (trie, recorder) =
-			self.create_trie_backend::<Block, H>(original_root, storage, shared_trie_cache);
-		for (key, _) in changes.iter() {
-			let _v = trie
-				.storage(key)
-				.expect("Checked above to exist")
-				.ok_or("Value unexpectedly empty")?;
-		}
-		let storage_proof = recorder
-			.map(|r| r.drain_storage_proof())
-			.expect("Storage proof must exist for block validation");
-		let root = trie.root();
-		debug!(
-			"POV: len {:?} {:?}",
-			storage_proof.len(),
-			storage_proof.clone().encoded_compact_size::<HashingFor<Block>>(*root)
-		);
-		let params = StorageAccessParams::<Block>::new_write(
-			*root,
-			storage_proof,
-			(changes, maybe_child_info.cloned()),
-		);
+		unreachable!("validate-block mode is rejected in StorageCmd::run")
 
-		let mut durations_in_nanos = Vec::new();
-		let wasm_module = get_wasm_module();
-		let mut instance = wasm_module
-			.new_instance(sc_executor_common::wasm_runtime::DEFAULT_HEAP_ALLOC_STRATEGY)
-			.expect("Failed to create wasm instance");
-		let dry_run_encoded = params.as_dry_run().encode();
-		let encoded = params.encode();
 
-		for i in 1..=self.params.validate_block_rounds {
-			info!(
-				"validate_block with {} keys, round {}/{}",
-				batch_size, i, self.params.validate_block_rounds
-			);
 
-			// Dry run to get the time it takes without storage access
-			let dry_run_start = Instant::now();
-			instance
-				.call_export("validate_block", &dry_run_encoded)
-				.expect("Failed to call validate_block");
-			let dry_run_elapsed = dry_run_start.elapsed();
-			debug!("validate_block dry-run time {:?}", dry_run_elapsed);
 
-			let start = Instant::now();
-			instance
-				.call_export("validate_block", &encoded)
-				.expect("Failed to call validate_block");
-			let elapsed = start.elapsed();
-			debug!("validate_block time {:?}", elapsed);
 
-			durations_in_nanos.push(
-				elapsed.saturating_sub(dry_run_elapsed).as_nanos() as u64 / batch_size as u64,
-			);
-		}
 
-		let result = (
-			average_len,
-			std::time::Duration::from_nanos(
-				durations_in_nanos.iter().sum::<u64>() / durations_in_nanos.len() as u64,
-			),
-		);
 
-		Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	}
 }
 

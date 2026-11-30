@@ -15,8 +15,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use codec::Encode;
-use frame_storage_access_test_runtime::StorageAccessParams;
+
+
 use log::{debug, info};
 use rand::prelude::*;
 use sc_cli::{Error, Result};
@@ -30,7 +30,7 @@ use std::{fmt::Debug, sync::Arc, time::Instant};
 
 use super::{
 	cmd::StorageCmd,
-	get_wasm_module,
+
 	keys_selection::{select_entries, EmptyStorage as SelectEntriesEmptyStorage},
 	MAX_BATCH_SIZE_FOR_BLOCK_VALIDATION,
 };
@@ -246,45 +246,45 @@ fn measure_block_validation<B: BlockT + Debug>(
 	on_validation_batch: Vec<(Vec<u8>, Option<ChildInfo>)>,
 	rounds: u32,
 ) -> std::time::Duration {
-	debug!(
-		"POV: len {:?} {:?}",
-		storage_proof.len(),
-		storage_proof.clone().encoded_compact_size::<HashingFor<B>>(root)
-	);
-	let batch_size = on_validation_batch.len();
-	let wasm_module = get_wasm_module();
-	let mut instance = wasm_module
-		.new_instance(sc_executor_common::wasm_runtime::DEFAULT_HEAP_ALLOC_STRATEGY)
-		.expect("Failed to create wasm instance");
-	let params = StorageAccessParams::<B>::new_read(root, storage_proof, on_validation_batch);
-	let dry_run_encoded = params.as_dry_run().encode();
-	let encoded = params.encode();
+	unreachable!("validate-block mode is rejected in StorageCmd::run")
 
-	let mut durations_in_nanos = Vec::new();
 
-	for i in 1..=rounds {
-		info!("validate_block with {} keys, round {}/{}", batch_size, i, rounds);
 
-		// Dry run to get the time it takes without storage access
-		let dry_run_start = Instant::now();
-		instance
-			.call_export("validate_block", &dry_run_encoded)
-			.expect("Failed to call validate_block");
-		let dry_run_elapsed = dry_run_start.elapsed();
-		debug!("validate_block dry-run time {:?}", dry_run_elapsed);
 
-		let start = Instant::now();
-		instance
-			.call_export("validate_block", &encoded)
-			.expect("Failed to call validate_block");
-		let elapsed = start.elapsed();
-		debug!("validate_block time {:?}", elapsed);
 
-		durations_in_nanos
-			.push(elapsed.saturating_sub(dry_run_elapsed).as_nanos() as u64 / batch_size as u64);
-	}
 
-	std::time::Duration::from_nanos(
-		durations_in_nanos.iter().sum::<u64>() / durations_in_nanos.len() as u64,
-	)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
