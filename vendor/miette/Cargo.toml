@@ -85,7 +85,7 @@ optional = true
 version = "1.0.40"
 
 [dependencies.unicode-width]
-version = "0.1.9"
+version = "0.2"
 
 [dev-dependencies.futures]
 version = "0.3"
