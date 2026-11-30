@@ -300,13 +300,13 @@ impl Type {
     }
 
     /// Get the minimum number of bits used to represent this type.
-    pub fn min_bits(self) -> u32 { unreachable!() 
-
-
-
-
-
-}
+    pub fn min_bits(self) -> u32 {
+        if self.is_dynamic_vector() {
+            self.lane_bits() * self.min_lane_count()
+        } else {
+            self.bits()
+        }
+    }
 
     /// Get the number of bytes used to store this type in memory.
     pub fn bytes(self) -> u32 {

@@ -15,12 +15,12 @@ pub(crate) fn get_fact_or_default<I: VCodeInst>(vcode: &VCode<I>, reg: Reg, widt
         .unwrap_or_else(|| Fact::max_range_for_width(width))
 }
 
-pub(crate) fn has_fact<I: VCodeInst>(vcode: &VCode<I>, reg: Reg) -> bool { unreachable!() 
-
+pub(crate) fn has_fact<I: VCodeInst>(vcode: &VCode<I>, reg: Reg) -> bool {
+    vcode.vreg_fact(reg.into()).is_some()
 }
 
-pub(crate) fn fail_if_missing(fact: Option<Fact>) -> PccResult<Fact> { unreachable!() 
-
+pub(crate) fn fail_if_missing(fact: Option<Fact>) -> PccResult<Fact> {
+    fact.ok_or(PccError::UnsupportedFact)
 }
 
 pub(crate) fn clamp_range(
@@ -53,8 +53,8 @@ pub(crate) fn clamp_range(
         }))
 }
 
-pub(crate) fn check_subsumes(ctx: &FactContext, subsumer: &Fact, subsumee: &Fact) -> PccResult<()> { unreachable!() 
-
+pub(crate) fn check_subsumes(ctx: &FactContext, subsumer: &Fact, subsumee: &Fact) -> PccResult<()> {
+    check_subsumes_optionals(ctx, Some(subsumer), Some(subsumee))
 }
 
 pub(crate) fn check_subsumes_optionals(

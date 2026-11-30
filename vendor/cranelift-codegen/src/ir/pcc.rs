@@ -1157,23 +1157,23 @@ impl<'a> FactContext<'a> {
     }
 
     /// Computes the `sextend` of a value with the given facts.
-    pub fn sextend(&self, fact: &Fact, from_width: u16, to_width: u16) -> Option<Fact> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn sextend(&self, fact: &Fact, from_width: u16, to_width: u16) -> Option<Fact> {
+        match fact {
+            // If we have a defined value in bits 0..bit_width, and
+            // the MSB w.r.t. `from_width` is *not* set, then we can
+            // do the same as `uextend`.
+            Fact::Range {
+                bit_width,
+                // We can ignore `min`: it is always <= max in
+                // unsigned terms, and we check max's LSB below.
+                min: _,
+                max,
+            } if *bit_width == from_width && (*max & (1 << (*bit_width - 1)) == 0) => {
+                self.uextend(fact, from_width, to_width)
+            }
+            _ => None,
+        }
+    }
 
     /// Computes the bit-truncation of a value with the given fact.
     pub fn truncate(&self, fact: &Fact, from_width: u16, to_width: u16) -> Option<Fact> { unreachable!() 
@@ -1248,81 +1248,81 @@ impl<'a> FactContext<'a> {
     }
 
     /// Offsets a value with a fact by a known amount.
-    pub fn offset(&self, fact: &Fact, width: u16, offset: i64) -> Option<Fact> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn offset(&self, fact: &Fact, width: u16, offset: i64) -> Option<Fact> {
+        if offset == 0 {
+            return Some(fact.clone());
+        }
+
+        let compute_offset = |base: u64| -> Option<u64> {
+            if offset >= 0 {
+                base.checked_add(u64::try_from(offset).unwrap())
+            } else {
+                base.checked_sub(u64::try_from(-offset).unwrap())
+            }
+        };
+
+        let result = match fact {
+            Fact::Range {
+                bit_width,
+                min,
+                max,
+            } if *bit_width == width => {
+                let min = compute_offset(*min)?;
+                let max = compute_offset(*max)?;
+                Some(Fact::Range {
+                    bit_width: *bit_width,
+                    min,
+                    max,
+                })
+            }
+            Fact::DynamicRange {
+                bit_width,
+                min,
+                max,
+            } if *bit_width == width => {
+                let min = Expr::offset(min, offset)?;
+                let max = Expr::offset(max, offset)?;
+                Some(Fact::DynamicRange {
+                    bit_width: *bit_width,
+                    min,
+                    max,
+                })
+            }
+            Fact::Mem {
+                ty,
+                min_offset: mem_min_offset,
+                max_offset: mem_max_offset,
+                nullable: false,
+            } => {
+                let min_offset = compute_offset(*mem_min_offset)?;
+                let max_offset = compute_offset(*mem_max_offset)?;
+                Some(Fact::Mem {
+                    ty: *ty,
+                    min_offset,
+                    max_offset,
+                    nullable: false,
+                })
+            }
+            Fact::DynamicMem {
+                ty,
+                min,
+                max,
+                nullable: false,
+            } => {
+                let min = Expr::offset(min, offset)?;
+                let max = Expr::offset(max, offset)?;
+                Some(Fact::DynamicMem {
+                    ty: *ty,
+                    min,
+                    max,
+                    nullable: false,
+                })
+            }
+            _ => None,
+        };
+        trace!("offset: {fact:?} + {offset} in width {width} -> {result:?}");
+        result
+    }
 
     /// Check that accessing memory via a pointer with this fact, with
     /// a memory access of the given size, is valid.
@@ -1532,99 +1532,99 @@ impl<'a> FactContext<'a> {
 }
 
     /// Compute the union of two facts, if possible.
-    pub fn union(&self, lhs: &Fact, rhs: &Fact) -> Option<Fact> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn union(&self, lhs: &Fact, rhs: &Fact) -> Option<Fact> {
+        let result = match (lhs, rhs) {
+            (lhs, rhs) if lhs == rhs => Some(lhs.clone()),
+
+            (
+                Fact::DynamicMem {
+                    ty: ty_lhs,
+                    min: min_lhs,
+                    max: max_lhs,
+                    nullable: nullable_lhs,
+                },
+                Fact::DynamicMem {
+                    ty: ty_rhs,
+                    min: min_rhs,
+                    max: max_rhs,
+                    nullable: nullable_rhs,
+                },
+            ) if ty_lhs == ty_rhs => Some(Fact::DynamicMem {
+                ty: *ty_lhs,
+                min: Expr::min(min_lhs, min_rhs),
+                max: Expr::max(max_lhs, max_rhs),
+                nullable: *nullable_lhs || *nullable_rhs,
+            }),
+
+            (
+                Fact::Range {
+                    bit_width: bw_const,
+                    min: 0,
+                    max: 0,
+                },
+                Fact::DynamicMem {
+                    ty,
+                    min,
+                    max,
+                    nullable: _,
+                },
+            )
+            | (
+                Fact::DynamicMem {
+                    ty,
+                    min,
+                    max,
+                    nullable: _,
+                },
+                Fact::Range {
+                    bit_width: bw_const,
+                    min: 0,
+                    max: 0,
+                },
+            ) if *bw_const == self.pointer_width => Some(Fact::DynamicMem {
+                ty: *ty,
+                min: min.clone(),
+                max: max.clone(),
+                nullable: true,
+            }),
+
+            (
+                Fact::Range {
+                    bit_width: bw_const,
+                    min: 0,
+                    max: 0,
+                },
+                Fact::Mem {
+                    ty,
+                    min_offset,
+                    max_offset,
+                    nullable: _,
+                },
+            )
+            | (
+                Fact::Mem {
+                    ty,
+                    min_offset,
+                    max_offset,
+                    nullable: _,
+                },
+                Fact::Range {
+                    bit_width: bw_const,
+                    min: 0,
+                    max: 0,
+                },
+            ) if *bw_const == self.pointer_width => Some(Fact::Mem {
+                ty: *ty,
+                min_offset: *min_offset,
+                max_offset: *max_offset,
+                nullable: true,
+            }),
+
+            _ => None,
+        };
+        trace!("union({lhs:?}, {rhs:?}) -> {result:?}");
+        result
+    }
 }
 
 fn max_value_for_width(bits: u16) -> u64 {

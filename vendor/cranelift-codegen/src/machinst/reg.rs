@@ -559,7 +559,7 @@ impl<T: FnMut(&mut Reg, OperandConstraint, OperandKind, OperandPos)> OperandVisi
 pub trait PrettyPrint {
     fn pretty_print(&self, size_bytes: u8) -> String;
 
-    fn pretty_print_default(&self) -> String { unreachable!() 
-
-}
+    fn pretty_print_default(&self) -> String {
+        self.pretty_print(0)
+    }
 }

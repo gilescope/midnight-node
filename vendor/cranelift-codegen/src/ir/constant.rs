@@ -87,9 +87,9 @@ impl ConstantData {
     }
 
     /// Convert the data to a vector.
-    pub fn into_vec(self) -> Vec<u8> { unreachable!() 
-
-}
+    pub fn into_vec(self) -> Vec<u8> {
+        self.0
+    }
 
     /// Iterate over the constant's bytes.
     pub fn iter(&self) -> Iter<'_, u8> {
