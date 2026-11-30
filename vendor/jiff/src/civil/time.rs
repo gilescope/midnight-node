@@ -276,13 +276,13 @@ impl Time {
         minute: i8,
         second: i8,
         subsec_nanosecond: i32,
-    ) -> Result<Time, Error> {
-        let hour = b::Hour::check(hour)?;
-        let minute = b::Minute::check(minute)?;
-        let second = b::Second::check(second)?;
-        let subsec_nanosecond = b::SubsecNanosecond::check(subsec_nanosecond)?;
-        Ok(Time::new_unchecked(hour, minute, second, subsec_nanosecond))
-    }
+    ) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     const fn new_unchecked(
@@ -399,9 +399,9 @@ impl Time {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with(self) -> TimeWith {
-        TimeWith::new(self)
-    }
+    pub fn with(self) -> TimeWith { unreachable!() 
+
+}
 
     /// Returns the "hour" component of this time.
     ///
@@ -467,9 +467,9 @@ impl Time {
     /// assert_eq!(t.millisecond(), 123);
     /// ```
     #[inline]
-    pub fn millisecond(self) -> i16 {
-        (self.subsec_nanosecond() / b::NANOS_PER_MILLI_32) as i16
-    }
+    pub fn millisecond(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the "microsecond" component of this time.
     ///
@@ -484,10 +484,10 @@ impl Time {
     /// assert_eq!(t.microsecond(), 456);
     /// ```
     #[inline]
-    pub fn microsecond(self) -> i16 {
-        ((self.subsec_nanosecond() / b::NANOS_PER_MICRO_32)
-            % b::MICROS_PER_MILLI_32) as i16
-    }
+    pub fn microsecond(self) -> i16 { unreachable!() 
+
+
+}
 
     /// Returns the "nanosecond" component of this time.
     ///
@@ -502,9 +502,9 @@ impl Time {
     /// assert_eq!(t.nanosecond(), 789);
     /// ```
     #[inline]
-    pub fn nanosecond(self) -> i16 {
-        (self.subsec_nanosecond() % b::NANOS_PER_MICRO_32) as i16
-    }
+    pub fn nanosecond(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the fractional nanosecond for this `Time` value.
     ///
@@ -715,54 +715,54 @@ impl Time {
     /// assert_eq!(t, t.wrapping_add(1.days()));
     /// ```
     #[inline]
-    pub fn wrapping_add<A: Into<TimeArithmetic>>(self, duration: A) -> Time {
-        let duration: TimeArithmetic = duration.into();
-        duration.wrapping_add(self)
-    }
+    pub fn wrapping_add<A: Into<TimeArithmetic>>(self, duration: A) -> Time { unreachable!() 
+
+
+}
 
     #[inline]
-    fn wrapping_add_span(self, span: Span) -> Time {
-        let sum = self
-            .to_nanosecond()
-            .wrapping_add(
-                i64::from(span.get_hours()).wrapping_mul(b::NANOS_PER_HOUR),
-            )
-            .wrapping_add(span.get_minutes().wrapping_mul(b::NANOS_PER_MIN))
-            .wrapping_add(span.get_seconds().wrapping_mul(b::NANOS_PER_SEC))
-            .wrapping_add(
-                span.get_milliseconds().wrapping_mul(b::NANOS_PER_MILLI),
-            )
-            .wrapping_add(
-                span.get_microseconds().wrapping_mul(b::NANOS_PER_MICRO),
-            )
-            .wrapping_add(span.get_nanoseconds());
-        let civil_day_nanosecond = sum.rem_euclid(b::NANOS_PER_CIVIL_DAY);
-        Time::from_nanosecond_unchecked(civil_day_nanosecond)
-    }
+    fn wrapping_add_span(self, span: Span) -> Time { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn wrapping_add_signed_duration(self, duration: SignedDuration) -> Time {
-        let start = i128::from(self.to_nanosecond());
-        let duration = duration.as_nanos();
-        let end = start
-            .wrapping_add(duration)
-            .rem_euclid(b::NANOS_PER_CIVIL_DAY as i128)
-            as i64;
-        Time::from_nanosecond_unchecked(end)
-    }
+    fn wrapping_add_signed_duration(self, duration: SignedDuration) -> Time { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn wrapping_add_unsigned_duration(
         self,
         duration: UnsignedDuration,
-    ) -> Time {
-        let start = i128::from(self.to_nanosecond());
-        // OK because 96-bit unsigned integer can't overflow i128.
-        let duration = i128::try_from(duration.as_nanos()).unwrap();
-        let end = (start.wrapping_add(duration)
-            % (b::NANOS_PER_CIVIL_DAY as i128)) as i64;
-        Time::from_nanosecond_unchecked(end)
-    }
+    ) -> Time { unreachable!() 
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Time::wrapping_add`] with the duration
     /// negated.
@@ -800,24 +800,24 @@ impl Time {
     /// );
     /// ```
     #[inline]
-    pub fn wrapping_sub<A: Into<TimeArithmetic>>(self, duration: A) -> Time {
-        let duration: TimeArithmetic = duration.into();
-        duration.wrapping_sub(self)
-    }
+    pub fn wrapping_sub<A: Into<TimeArithmetic>>(self, duration: A) -> Time { unreachable!() 
+
+
+}
 
     #[inline]
     fn wrapping_sub_unsigned_duration(
         self,
         duration: UnsignedDuration,
-    ) -> Time {
-        let start = self.to_nanosecond();
-        // OK because 96-bit unsigned integer can't overflow i128.
-        let duration = i128::try_from(duration.as_nanos()).unwrap();
-        let duration = (duration % b::NANOS_PER_CIVIL_DAY as i128) as i64;
-        let end =
-            start.wrapping_sub(duration).rem_euclid(b::NANOS_PER_CIVIL_DAY);
-        Time::from_nanosecond_unchecked(end)
-    }
+    ) -> Time { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add the given span to this time and return an error if the result would
     /// otherwise overflow.
@@ -936,40 +936,40 @@ impl Time {
     pub fn checked_add<A: Into<TimeArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Time, Error> {
-        let duration: TimeArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<Time, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<Time, Error> {
-        let (time, span) = self.overflowing_add(span)?;
-        if span.smallest_non_time_non_zero_unit_error().is_some() {
-            return Err(Error::from(E::OverflowTimeNanoseconds));
-        }
-        Ok(time)
-    }
+    fn checked_add_span(self, span: &Span) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<Time, Error> {
-        // NOTE: Every approach here just seems so circuitous...
-        // Checking when we convert to the same primitive representation.
-        // Checking when we add.
-        // Checking that the result is in bounds.
-        // Just seems very wateful and annoying.
-        let start = self.to_nanosecond();
-        let duration =
-            duration.as_nanos64().ok_or(E::OverflowTimeNanoseconds)?;
-        let end =
-            start.checked_add(duration).ok_or(E::OverflowTimeNanoseconds)?;
-        let end = b::CivilDayNanosecond::check(end)?;
-        // NOTE: Should this constructor be fallible? I don't think
-        // so. I think this is the only place we want to check the bounds?
-        Ok(Time::from_nanosecond_unchecked(end))
-    }
+    ) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Time::checked_add`] with the duration
     /// negated.
@@ -1004,10 +1004,10 @@ impl Time {
     pub fn checked_sub<A: Into<TimeArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Time, Error> {
-        let duration: TimeArithmetic = duration.into();
-        duration.checked_neg().and_then(|ta| ta.checked_add(self))
-    }
+    ) -> Result<Time, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Time::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -1046,16 +1046,16 @@ impl Time {
     /// assert_eq!(Time::MAX, t.saturating_add(1.days()));
     /// ```
     #[inline]
-    pub fn saturating_add<A: Into<TimeArithmetic>>(self, duration: A) -> Time {
-        let duration: TimeArithmetic = duration.into();
-        self.checked_add(duration).unwrap_or_else(|_| {
-            if duration.is_negative() {
-                Time::MIN
-            } else {
-                Time::MAX
-            }
-        })
-    }
+    pub fn saturating_add<A: Into<TimeArithmetic>>(self, duration: A) -> Time { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Time::saturating_add`] with the duration
     /// negated.
@@ -1082,11 +1082,11 @@ impl Time {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn saturating_sub<A: Into<TimeArithmetic>>(self, duration: A) -> Time {
-        let duration: TimeArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else { return Time::MIN };
-        self.saturating_add(duration)
-    }
+    pub fn saturating_sub<A: Into<TimeArithmetic>>(self, duration: A) -> Time { unreachable!() 
+
+
+
+}
 
     /// Adds the given span to the this time value, and returns the resulting
     /// time with any overflowing amount in the span returned.
@@ -1102,19 +1102,19 @@ impl Time {
     pub(crate) fn overflowing_add(
         self,
         span: &Span,
-    ) -> Result<(Time, Span), Error> {
-        if let Some(err) = span.smallest_non_time_non_zero_unit_error() {
-            return Err(err);
-        }
+    ) -> Result<(Time, Span), Error> { unreachable!() 
 
-        let span = span.to_invariant_duration().as_nanos();
-        let time = i128::from(self.to_nanosecond());
-        let sum = span + time;
-        let days = sum.div_euclid(i128::from(b::NANOS_PER_CIVIL_DAY)) as i64;
-        let rem = sum.rem_euclid(i128::from(b::NANOS_PER_CIVIL_DAY)) as i64;
-        let span = Span::new().try_days(days)?;
-        Ok((Time::from_nanosecond_unchecked(rem), span))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `overflowing_add`, but with `SignedDuration`.
     ///
@@ -1124,24 +1124,24 @@ impl Time {
     pub(crate) fn overflowing_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<(Time, SignedDuration), Error> {
-        if self.subsec_nanosecond() != 0 || duration.subsec_nanos() != 0 {
-            return self.overflowing_add_duration_general(duration);
-        }
-        let start = i64::from(self.to_second());
-        let duration_secs = duration.as_secs();
-        // This can fail if the duration is near its min or max values, and
-        // thus we fall back to the more general (but slower) implementation
-        // that uses 128-bit integers.
-        let Some(sum) = start.checked_add(duration_secs) else {
-            return self.overflowing_add_duration_general(duration);
-        };
-        let days = b::SpanDays::check(sum.div_euclid(b::SECS_PER_CIVIL_DAY))?;
+    ) -> Result<(Time, SignedDuration), Error> { unreachable!() 
 
-        let rem = sum.rem_euclid(b::SECS_PER_CIVIL_DAY) as i32;
-        let time = Time::from_second_unchecked(rem);
-        Ok((time, SignedDuration::from_civil_days32(days)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `overflowing_add`, but with `SignedDuration`.
     ///
@@ -1152,20 +1152,20 @@ impl Time {
     fn overflowing_add_duration_general(
         self,
         duration: SignedDuration,
-    ) -> Result<(Time, SignedDuration), Error> {
-        let start = i128::from(self.to_nanosecond());
-        let duration = duration.as_nanos();
-        // This can never fail because the maximum duration fits into a
-        // 96-bit integer, and adding any 96-bit integer to any 64-bit
-        // integer can never overflow a 128-bit integer.
-        let sum = start + duration;
-        let days = b::SpanDays::check128(
-            sum.div_euclid(i128::from(b::NANOS_PER_CIVIL_DAY)),
-        )?;
-        let rem = sum.rem_euclid(i128::from(b::NANOS_PER_CIVIL_DAY)) as i64;
-        let time = Time::from_nanosecond_unchecked(rem);
-        Ok((time, SignedDuration::from_civil_days32(days)))
-    }
+    ) -> Result<(Time, SignedDuration), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a span representing the elapsed time from this time until
     /// the given `other` time.
@@ -1239,15 +1239,15 @@ impl Time {
     pub fn until<A: Into<TimeDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: TimeDifference = other.into();
-        let span = args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round)
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Time::until`], but the order of the
     /// parameters is flipped.
@@ -1273,15 +1273,15 @@ impl Time {
     pub fn since<A: Into<TimeDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: TimeDifference = other.into();
-        let span = -args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round)
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an absolute duration representing the elapsed time from this
     /// time until the given `other` time.
@@ -1382,9 +1382,9 @@ impl Time {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_until(self, other: Time) -> SignedDuration {
-        SignedDuration::time_until(self, other)
-    }
+    pub fn duration_until(self, other: Time) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`Time::duration_until`], but the order of
     /// the parameters is flipped.
@@ -1402,9 +1402,9 @@ impl Time {
     /// );
     /// ```
     #[inline]
-    pub fn duration_since(self, other: Time) -> SignedDuration {
-        SignedDuration::time_until(other, self)
-    }
+    pub fn duration_since(self, other: Time) -> SignedDuration { unreachable!() 
+
+}
 
     /// Rounds this time according to the [`TimeRound`] configuration given.
     ///
@@ -1520,10 +1520,10 @@ impl Time {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn round<R: Into<TimeRound>>(self, options: R) -> Result<Time, Error> {
-        let options: TimeRound = options.into();
-        options.round(self)
-    }
+    pub fn round<R: Into<TimeRound>>(self, options: R) -> Result<Time, Error> { unreachable!() 
+
+
+}
 
     /// Return an iterator of periodic times determined by the given span.
     ///
@@ -1571,9 +1571,9 @@ impl Time {
     /// ]);
     /// ```
     #[inline]
-    pub fn series(self, period: Span) -> TimeSeries {
-        TimeSeries { start: self, period, step: 0 }
-    }
+    pub fn series(self, period: Span) -> TimeSeries { unreachable!() 
+
+}
 }
 
 /// Parsing and formatting using a "printf"-style API.
@@ -1611,9 +1611,9 @@ impl Time {
     pub fn strptime(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<Time, Error> {
-        fmt::strtime::parse(format, input).and_then(|tm| tm.to_time())
-    }
+    ) -> Result<Time, Error> { unreachable!() 
+
+}
 
     /// Formats this civil time according to the given `format`.
     ///
@@ -1660,9 +1660,9 @@ impl Time {
     pub fn strftime<'f, F: 'f + ?Sized + AsRef<[u8]>>(
         &self,
         format: &'f F,
-    ) -> fmt::strtime::Display<'f> {
-        fmt::strtime::Display { fmt: format.as_ref(), tm: (*self).into() }
-    }
+    ) -> fmt::strtime::Display<'f> { unreachable!() 
+
+}
 }
 
 /// Crate internal APIs.
@@ -1681,18 +1681,18 @@ impl Time {
         millisecond: i16,
         microsecond: i16,
         nanosecond: i16,
-    ) -> Time {
-        let subsec_nanosecond = (i32::from(millisecond)
-            * b::NANOS_PER_MILLI_32)
-            + (i32::from(microsecond) * b::NANOS_PER_MICRO_32)
-            + i32::from(nanosecond);
-        Time { subsec_nanosecond, ..self }
-    }
+    ) -> Time { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn until_nanoseconds(self, other: Time) -> i64 {
-        other.to_nanosecond() - self.to_nanosecond()
-    }
+    pub(crate) fn until_nanoseconds(self, other: Time) -> i64 { unreachable!() 
+
+}
 
     /// Converts this time value to the number of seconds that has elapsed
     /// since `00:00:00`. This completely ignores seconds. Callers should
@@ -1701,9 +1701,9 @@ impl Time {
     /// The maximum possible value that can be returned represents the time
     /// `23:59:59`.
     #[inline]
-    pub(crate) fn to_second(&self) -> i32 {
-        self.to_itime_const().to_second().second
-    }
+    pub(crate) fn to_second(&self) -> i32 { unreachable!() 
+
+}
 
     /// Converts the given second to a time value. The second should correspond
     /// to the number of seconds that have elapsed since `00:00:00`. The
@@ -1712,10 +1712,10 @@ impl Time {
     /// Callers must ensure that the given `second` is valid for
     /// `b::CivilDaySecond`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn from_second_unchecked(second: i32) -> Time {
-        debug_assert!(b::CivilDaySecond::check(second).is_ok());
-        Time::from_itime_const(ITimeSecond { second }.to_time())
-    }
+    pub(crate) fn from_second_unchecked(second: i32) -> Time { unreachable!() 
+
+
+}
 
     /// Converts this time value to the number of nanoseconds that has elapsed
     /// since `00:00:00.000000000`.
@@ -1723,21 +1723,21 @@ impl Time {
     /// The maximum possible value that can be returned represents the time
     /// `23:59:59.999999999`.
     #[inline]
-    pub(crate) fn to_nanosecond(&self) -> i64 {
-        self.to_itime_const().to_nanosecond().nanosecond
-    }
+    pub(crate) fn to_nanosecond(&self) -> i64 { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn to_duration(&self) -> SignedDuration {
-        let mut dur = SignedDuration::from_hours(i64::from(self.hour()));
-        dur += SignedDuration::from_mins(i64::from(self.minute()));
-        dur += SignedDuration::from_secs(i64::from(self.second()));
-        dur += SignedDuration::new_without_nano_overflow(
-            0,
-            self.subsec_nanosecond(),
-        );
-        dur
-    }
+    pub(crate) fn to_duration(&self) -> SignedDuration { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Converts the given nanosecond to a time value. The nanosecond should
     /// correspond to the number of nanoseconds that have elapsed since
@@ -1746,20 +1746,20 @@ impl Time {
     /// Callers must ensure that the given `nanosecond` is valid for
     /// `b::CivilDayNanosecond`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn from_nanosecond_unchecked(nanosecond: i64) -> Time {
-        debug_assert!(b::CivilDayNanosecond::check(nanosecond).is_ok());
-        Time::from_itime_const(ITimeNanosecond { nanosecond }.to_time())
-    }
+    pub(crate) fn from_nanosecond_unchecked(nanosecond: i64) -> Time { unreachable!() 
+
+
+}
 
     /// Like `from_nanosecond_unchecked`, but for a signed duration.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn from_duration_unchecked(dur: SignedDuration) -> Time {
-        let second = dur.as_secs();
-        debug_assert!(b::CivilDaySecond::check(second).is_ok());
-        let mut time = ITimeSecond { second: second as i32 }.to_time();
-        time.subsec_nanosecond = dur.subsec_nanos();
-        Time::from_itime_const(time)
-    }
+    pub(crate) fn from_duration_unchecked(dur: SignedDuration) -> Time { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) const fn to_itime_const(&self) -> ITime {
@@ -1784,9 +1784,9 @@ impl Time {
 
 impl Default for Time {
     #[inline]
-    fn default() -> Time {
-        Time::midnight()
-    }
+    fn default() -> Time { unreachable!() 
+
+}
 }
 
 /// Converts a `Time` into a human readable time string.
@@ -1816,9 +1816,9 @@ impl Default for Time {
 /// ```
 impl core::fmt::Debug for Time {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Converts a `Time` into an ISO 8601 compliant string.
@@ -1862,25 +1862,25 @@ impl core::fmt::Debug for Time {
 /// ```
 impl core::fmt::Display for Time {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let precision =
-            f.precision().map(|p| u8::try_from(p).unwrap_or(u8::MAX));
-        temporal::DateTimePrinter::new()
-            .precision(precision)
-            .print_time(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl core::str::FromStr for Time {
     type Err = Error;
 
     #[inline]
-    fn from_str(string: &str) -> Result<Time, Error> {
-        DEFAULT_DATETIME_PARSER.parse_time(string)
-    }
+    fn from_str(string: &str) -> Result<Time, Error> { unreachable!() 
+
+}
 }
 
 /// Adds a span of time. This uses wrapping arithmetic.
@@ -1890,9 +1890,9 @@ impl core::ops::Add<Span> for Time {
     type Output = Time;
 
     #[inline]
-    fn add(self, rhs: Span) -> Time {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: Span) -> Time { unreachable!() 
+
+}
 }
 
 /// Adds a span of time in place. This uses wrapping arithmetic.
@@ -1900,9 +1900,9 @@ impl core::ops::Add<Span> for Time {
 /// For checked arithmetic, see [`Time::checked_add`].
 impl core::ops::AddAssign<Span> for Time {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time. This uses wrapping arithmetic.
@@ -1912,9 +1912,9 @@ impl core::ops::Sub<Span> for Time {
     type Output = Time;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Time {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: Span) -> Time { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time in place. This uses wrapping arithmetic.
@@ -1922,9 +1922,9 @@ impl core::ops::Sub<Span> for Time {
 /// For checked arithmetic, see [`Time::checked_sub`].
 impl core::ops::SubAssign<Span> for Time {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two times.
@@ -1940,9 +1940,9 @@ impl core::ops::Sub for Time {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: Time) -> Span {
-        self.since(rhs).expect("since never fails when given Time")
-    }
+    fn sub(self, rhs: Time) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time. This uses wrapping arithmetic.
@@ -1952,9 +1952,9 @@ impl core::ops::Add<SignedDuration> for Time {
     type Output = Time;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Time {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: SignedDuration) -> Time { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time in place. This uses wrapping arithmetic.
@@ -1962,9 +1962,9 @@ impl core::ops::Add<SignedDuration> for Time {
 /// For checked arithmetic, see [`Time::checked_add`].
 impl core::ops::AddAssign<SignedDuration> for Time {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time. This uses wrapping arithmetic.
@@ -1974,9 +1974,9 @@ impl core::ops::Sub<SignedDuration> for Time {
     type Output = Time;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Time {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: SignedDuration) -> Time { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time in place. This uses wrapping arithmetic.
@@ -1984,9 +1984,9 @@ impl core::ops::Sub<SignedDuration> for Time {
 /// For checked arithmetic, see [`Time::checked_sub`].
 impl core::ops::SubAssign<SignedDuration> for Time {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time. This uses wrapping arithmetic.
@@ -1996,9 +1996,9 @@ impl core::ops::Add<UnsignedDuration> for Time {
     type Output = Time;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Time {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: UnsignedDuration) -> Time { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time in place. This uses wrapping arithmetic.
@@ -2006,9 +2006,9 @@ impl core::ops::Add<UnsignedDuration> for Time {
 /// For checked arithmetic, see [`Time::checked_add`].
 impl core::ops::AddAssign<UnsignedDuration> for Time {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time. This uses wrapping arithmetic.
@@ -2018,9 +2018,9 @@ impl core::ops::Sub<UnsignedDuration> for Time {
     type Output = Time;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Time {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Time { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time in place. This uses wrapping
@@ -2029,30 +2029,30 @@ impl core::ops::Sub<UnsignedDuration> for Time {
 /// For checked arithmetic, see [`Time::checked_sub`].
 impl core::ops::SubAssign<UnsignedDuration> for Time {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for Time {
     #[inline]
-    fn from(dt: DateTime) -> Time {
-        dt.time()
-    }
+    fn from(dt: DateTime) -> Time { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for Time {
     #[inline]
-    fn from(zdt: Zoned) -> Time {
-        zdt.datetime().time()
-    }
+    fn from(zdt: Zoned) -> Time { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for Time {
     #[inline]
-    fn from(zdt: &'a Zoned) -> Time {
-        zdt.datetime().time()
-    }
+    fn from(zdt: &'a Zoned) -> Time { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2061,9 +2061,9 @@ impl serde_core::Serialize for Time {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2071,39 +2071,39 @@ impl<'de> serde_core::Deserialize<'de> for Time {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<Time, D::Error> {
-        use serde_core::de;
+    ) -> Result<Time, D::Error> { unreachable!() 
 
-        struct TimeVisitor;
 
-        impl<'de> de::Visitor<'de> for TimeVisitor {
-            type Value = Time;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a time string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<Time, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_time(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(self, value: &str) -> Result<Time, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(TimeVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -2151,12 +2151,12 @@ impl Iterator for TimeSeries {
     type Item = Time;
 
     #[inline]
-    fn next(&mut self) -> Option<Time> {
-        let span = self.period.checked_mul(self.step).ok()?;
-        self.step = self.step.checked_add(1)?;
-        let time = self.start.checked_add(span).ok()?;
-        Some(time)
-    }
+    fn next(&mut self) -> Option<Time> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::iter::FusedIterator for TimeSeries {}
@@ -2197,94 +2197,94 @@ pub struct TimeArithmetic {
 
 impl TimeArithmetic {
     #[inline]
-    fn wrapping_add(self, time: Time) -> Time {
-        match self.duration {
-            Duration::Span(span) => time.wrapping_add_span(span),
-            Duration::Signed(sdur) => time.wrapping_add_signed_duration(sdur),
-            Duration::Unsigned(udur) => {
-                time.wrapping_add_unsigned_duration(udur)
-            }
-        }
-    }
+    fn wrapping_add(self, time: Time) -> Time { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn wrapping_sub(self, time: Time) -> Time {
-        match self.duration {
-            Duration::Span(span) => time.wrapping_add_span(span.negate()),
-            Duration::Signed(sdur) => {
-                if let Some(sdur) = sdur.checked_neg() {
-                    time.wrapping_add_signed_duration(sdur)
-                } else {
-                    let udur = UnsignedDuration::new(
-                        i64::MIN.unsigned_abs(),
-                        sdur.subsec_nanos().unsigned_abs(),
-                    );
-                    time.wrapping_add_unsigned_duration(udur)
-                }
-            }
-            Duration::Unsigned(udur) => {
-                time.wrapping_sub_unsigned_duration(udur)
-            }
-        }
-    }
+    fn wrapping_sub(self, time: Time) -> Time { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn checked_add(self, time: Time) -> Result<Time, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => time.checked_add_span(span),
-            SDuration::Absolute(sdur) => time.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, time: Time) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<TimeArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(TimeArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<TimeArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for TimeArithmetic {
-    fn from(span: Span) -> TimeArithmetic {
-        let duration = Duration::from(span);
-        TimeArithmetic { duration }
-    }
+    fn from(span: Span) -> TimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for TimeArithmetic {
-    fn from(sdur: SignedDuration) -> TimeArithmetic {
-        let duration = Duration::from(sdur);
-        TimeArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> TimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for TimeArithmetic {
-    fn from(udur: UnsignedDuration) -> TimeArithmetic {
-        let duration = Duration::from(udur);
-        TimeArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> TimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for TimeArithmetic {
-    fn from(span: &'a Span) -> TimeArithmetic {
-        TimeArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> TimeArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for TimeArithmetic {
-    fn from(sdur: &'a SignedDuration) -> TimeArithmetic {
-        TimeArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> TimeArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for TimeArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> TimeArithmetic {
-        TimeArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> TimeArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`Time::since`] and [`Time::until`].
@@ -2359,15 +2359,15 @@ impl TimeDifference {
     /// the given time and some other time (specified as the receiver in
     /// [`Time::since`] or [`Time::until`]).
     #[inline]
-    pub fn new(time: Time) -> TimeDifference {
-        // We use truncation rounding by default since it seems that's
-        // what is generally expected when computing the difference between
-        // datetimes.
-        //
-        // See: https://github.com/tc39/proposal-temporal/issues/1122
-        let round = SpanRound::new().mode(RoundMode::Trunc);
-        TimeDifference { time, round }
-    }
+    pub fn new(time: Time) -> TimeDifference { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the span returned.
     ///
@@ -2399,9 +2399,9 @@ impl TimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> TimeDifference {
-        TimeDifference { round: self.round.smallest(unit), ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> TimeDifference { unreachable!() 
+
+}
 
     /// Set the largest units allowed in the span returned.
     ///
@@ -2432,9 +2432,9 @@ impl TimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn largest(self, unit: Unit) -> TimeDifference {
-        TimeDifference { round: self.round.largest(unit), ..self }
-    }
+    pub fn largest(self, unit: Unit) -> TimeDifference { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -2473,9 +2473,9 @@ impl TimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> TimeDifference {
-        TimeDifference { round: self.round.mode(mode), ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> TimeDifference { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -2522,101 +2522,101 @@ impl TimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> TimeDifference {
-        TimeDifference { round: self.round.increment(increment), ..self }
-    }
+    pub fn increment(self, increment: i64) -> TimeDifference { unreachable!() 
+
+}
 
     /// Returns true if and only if this configuration could change the span
     /// via rounding.
     #[inline]
-    fn rounding_may_change_span(&self) -> bool {
-        self.round.rounding_may_change_span()
-    }
+    fn rounding_may_change_span(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the span of time from `t1` to the time in this configuration.
     /// The biggest units allowed are determined by the `smallest` and
     /// `largest` settings, but defaults to `Unit::Hour`.
     #[inline]
-    fn until_with_largest_unit(&self, t1: Time) -> Result<Span, Error> {
-        if self.round.get_smallest() >= Unit::Day {
-            return Err(Error::from(UnitConfigError::CivilTime {
-                given: self.round.get_smallest(),
-            }));
-        }
+    fn until_with_largest_unit(&self, t1: Time) -> Result<Span, Error> { unreachable!() 
 
-        let largest = self.round.get_largest().unwrap_or(Unit::Hour);
-        if largest >= Unit::Day {
-            return Err(Error::from(UnitConfigError::CivilTime {
-                given: largest,
-            }));
-        }
 
-        let t2 = self.time;
-        if t1 == t2 {
-            return Ok(Span::new());
-        }
-        let start = t1.to_duration();
-        let end = t2.to_duration();
-        let span = Span::from_invariant_duration(largest, end - start)
-            .expect("difference in civil times is always in bounds");
-        Ok(span)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Time> for TimeDifference {
     #[inline]
-    fn from(time: Time) -> TimeDifference {
-        TimeDifference::new(time)
-    }
+    fn from(time: Time) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for TimeDifference {
     #[inline]
-    fn from(dt: DateTime) -> TimeDifference {
-        TimeDifference::from(Time::from(dt))
-    }
+    fn from(dt: DateTime) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for TimeDifference {
     #[inline]
-    fn from(zdt: Zoned) -> TimeDifference {
-        TimeDifference::from(Time::from(zdt))
-    }
+    fn from(zdt: Zoned) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for TimeDifference {
     #[inline]
-    fn from(zdt: &'a Zoned) -> TimeDifference {
-        TimeDifference::from(zdt.datetime())
-    }
+    fn from(zdt: &'a Zoned) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Time)> for TimeDifference {
     #[inline]
-    fn from((largest, time): (Unit, Time)) -> TimeDifference {
-        TimeDifference::from(time).largest(largest)
-    }
+    fn from((largest, time): (Unit, Time)) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, DateTime)> for TimeDifference {
     #[inline]
-    fn from((largest, dt): (Unit, DateTime)) -> TimeDifference {
-        TimeDifference::from((largest, Time::from(dt)))
-    }
+    fn from((largest, dt): (Unit, DateTime)) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Zoned)> for TimeDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, Zoned)) -> TimeDifference {
-        TimeDifference::from((largest, Time::from(zdt)))
-    }
+    fn from((largest, zdt): (Unit, Zoned)) -> TimeDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<(Unit, &'a Zoned)> for TimeDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, &'a Zoned)) -> TimeDifference {
-        TimeDifference::from((largest, zdt.datetime()))
-    }
+    fn from((largest, zdt): (Unit, &'a Zoned)) -> TimeDifference { unreachable!() 
+
+}
 }
 
 /// Options for [`Time::round`].
@@ -2680,13 +2680,13 @@ pub struct TimeRound {
 impl TimeRound {
     /// Create a new default configuration for rounding a [`Time`].
     #[inline]
-    pub fn new() -> TimeRound {
-        TimeRound {
-            smallest: Unit::Nanosecond,
-            mode: RoundMode::HalfExpand,
-            increment: 1,
-        }
-    }
+    pub fn new() -> TimeRound { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the time returned after rounding.
     ///
@@ -2718,9 +2718,9 @@ impl TimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> TimeRound {
-        TimeRound { smallest: unit, ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> TimeRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -2748,9 +2748,9 @@ impl TimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> TimeRound {
-        TimeRound { mode, ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> TimeRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -2787,46 +2787,46 @@ impl TimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> TimeRound {
-        TimeRound { increment, ..self }
-    }
+    pub fn increment(self, increment: i64) -> TimeRound { unreachable!() 
+
+}
 
     /// Does the actual rounding.
-    fn round(&self, t: Time) -> Result<Time, Error> {
-        let increment = Increment::for_time(self.smallest, self.increment)?;
-        let rounded = increment.round(self.mode, t.to_duration())?;
-        if rounded.as_secs() == i64::from(b::CivilDaySecond::MAX + 1) {
-            return Ok(Time::MIN);
-        }
-        // OK because the maximum value for `rounded` is the number of
-        // nanoseconds in a civil day. In which case, that wraps around to
-        // `Time::MIN` and we handle that case above. `rounded` can't be any
-        // bigger because of the requirement that the rounding increment divide
-        // evenly into the next biggest unit (and thus all such increments must
-        // divide evenly into a single civil day).
-        Ok(Time::from_duration_unchecked(rounded))
-    }
+    fn round(&self, t: Time) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for TimeRound {
     #[inline]
-    fn default() -> TimeRound {
-        TimeRound::new()
-    }
+    fn default() -> TimeRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for TimeRound {
     #[inline]
-    fn from(unit: Unit) -> TimeRound {
-        TimeRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> TimeRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for TimeRound {
     #[inline]
-    fn from((unit, increment): (Unit, i64)) -> TimeRound {
-        TimeRound::from(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> TimeRound { unreachable!() 
+
+}
 }
 
 /// A builder for setting the fields on a [`Time`].
@@ -2867,18 +2867,18 @@ pub struct TimeWith {
 
 impl TimeWith {
     #[inline]
-    fn new(original: Time) -> TimeWith {
-        TimeWith {
-            original,
-            hour: None,
-            minute: None,
-            second: None,
-            millisecond: None,
-            microsecond: None,
-            nanosecond: None,
-            subsec_nanosecond: None,
-        }
-    }
+    fn new(original: Time) -> TimeWith { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `Time` from the fields set on this configuration.
     ///
@@ -2929,57 +2929,57 @@ impl TimeWith {
     /// assert!(t.with().microsecond(1).subsec_nanosecond(0).build().is_err());
     /// ```
     #[inline]
-    pub fn build(self) -> Result<Time, Error> {
-        let hour = match self.hour {
-            None => self.original.hour(),
-            Some(hour) => b::Hour::check(hour)?,
-        };
-        let minute = match self.minute {
-            None => self.original.minute(),
-            Some(minute) => b::Minute::check(minute)?,
-        };
-        let second = match self.second {
-            None => self.original.second(),
-            Some(second) => b::Second::check(second)?,
-        };
-        let millisecond = match self.millisecond {
-            None => self.original.millisecond(),
-            Some(millisecond) => b::Millisecond::check(millisecond)?,
-        };
-        let microsecond = match self.microsecond {
-            None => self.original.microsecond(),
-            Some(microsecond) => b::Microsecond::check(microsecond)?,
-        };
-        let nanosecond = match self.nanosecond {
-            None => self.original.nanosecond(),
-            Some(nanosecond) => b::Nanosecond::check(nanosecond)?,
-        };
-        let subsec_nanosecond = match self.subsec_nanosecond {
-            None => self.original.subsec_nanosecond(),
-            Some(subsec_nanosecond) => {
-                if self.millisecond.is_some() {
-                    return Err(Error::from(E::IllegalTimeWithMillisecond));
-                }
-                if self.microsecond.is_some() {
-                    return Err(Error::from(E::IllegalTimeWithMicrosecond));
-                }
-                if self.nanosecond.is_some() {
-                    return Err(Error::from(E::IllegalTimeWithNanosecond));
-                }
-                b::SubsecNanosecond::check(subsec_nanosecond)?
-            }
-        };
-        if self.subsec_nanosecond.is_some() {
-            Ok(Time::new_unchecked(hour, minute, second, subsec_nanosecond))
-        } else {
-            Ok(Time::new_unchecked(hour, minute, second, 0)
-                .with_subsec_parts_unchecked(
-                    millisecond,
-                    microsecond,
-                    nanosecond,
-                ))
-        }
-    }
+    pub fn build(self) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the hour field on a [`Time`].
     ///
@@ -3005,9 +3005,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn hour(self, hour: i8) -> TimeWith {
-        TimeWith { hour: Some(hour), ..self }
-    }
+    pub fn hour(self, hour: i8) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the minute field on a [`Time`].
     ///
@@ -3033,9 +3033,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn minute(self, minute: i8) -> TimeWith {
-        TimeWith { minute: Some(minute), ..self }
-    }
+    pub fn minute(self, minute: i8) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the second field on a [`Time`].
     ///
@@ -3061,9 +3061,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn second(self, second: i8) -> TimeWith {
-        TimeWith { second: Some(second), ..self }
-    }
+    pub fn second(self, second: i8) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the millisecond field on a [`Time`].
     ///
@@ -3096,9 +3096,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn millisecond(self, millisecond: i16) -> TimeWith {
-        TimeWith { millisecond: Some(millisecond), ..self }
-    }
+    pub fn millisecond(self, millisecond: i16) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the microsecond field on a [`Time`].
     ///
@@ -3131,9 +3131,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn microsecond(self, microsecond: i16) -> TimeWith {
-        TimeWith { microsecond: Some(microsecond), ..self }
-    }
+    pub fn microsecond(self, microsecond: i16) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the nanosecond field on a [`Time`].
     ///
@@ -3166,9 +3166,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn nanosecond(self, nanosecond: i16) -> TimeWith {
-        TimeWith { nanosecond: Some(nanosecond), ..self }
-    }
+    pub fn nanosecond(self, nanosecond: i16) -> TimeWith { unreachable!() 
+
+}
 
     /// Set the subsecond nanosecond field on a [`Time`].
     ///
@@ -3207,9 +3207,9 @@ impl TimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> TimeWith {
-        TimeWith { subsec_nanosecond: Some(subsec_nanosecond), ..self }
-    }
+    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> TimeWith { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

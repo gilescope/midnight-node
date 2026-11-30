@@ -69,18 +69,18 @@ impl<T: RpcClientT> RpcClientT for std::sync::Arc<T> {
         &'a self,
         method: &'a str,
         params: Option<Box<RawValue>>,
-    ) -> RawRpcFuture<'a, Box<RawValue>> {
-        (**self).request_raw(method, params)
-    }
+    ) -> RawRpcFuture<'a, Box<RawValue>> { unreachable!() 
+
+}
 
     fn subscribe_raw<'a>(
         &'a self,
         sub: &'a str,
         params: Option<Box<RawValue>>,
         unsub: &'a str,
-    ) -> RawRpcFuture<'a, RawRpcSubscription> {
-        (**self).subscribe_raw(sub, params, unsub)
-    }
+    ) -> RawRpcFuture<'a, RawRpcSubscription> { unreachable!() 
+
+}
 }
 
 impl<T: RpcClientT> RpcClientT for Box<T> {
@@ -88,16 +88,16 @@ impl<T: RpcClientT> RpcClientT for Box<T> {
         &'a self,
         method: &'a str,
         params: Option<Box<RawValue>>,
-    ) -> RawRpcFuture<'a, Box<RawValue>> {
-        (**self).request_raw(method, params)
-    }
+    ) -> RawRpcFuture<'a, Box<RawValue>> { unreachable!() 
+
+}
 
     fn subscribe_raw<'a>(
         &'a self,
         sub: &'a str,
         params: Option<Box<RawValue>>,
         unsub: &'a str,
-    ) -> RawRpcFuture<'a, RawRpcSubscription> {
-        (**self).subscribe_raw(sub, params, unsub)
-    }
+    ) -> RawRpcFuture<'a, RawRpcSubscription> { unreachable!() 
+
+}
 }

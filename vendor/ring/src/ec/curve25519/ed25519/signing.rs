@@ -48,16 +48,16 @@ impl Ed25519KeyPair {
     /// [RFC 8410 Section 10.3]: https://tools.ietf.org/html/rfc8410#section-10.3
     pub fn generate_pkcs8(
         rng: &dyn rand::SecureRandom,
-    ) -> Result<pkcs8::Document, error::Unspecified> {
-        let cpu_features = cpu::features();
-        let seed: [u8; SEED_LEN] = rand::generate(rng)?.expose();
-        let key_pair = Self::from_seed_(&seed, cpu_features);
-        Ok(pkcs8::wrap_key(
-            &PKCS8_TEMPLATE,
-            &seed[..],
-            key_pair.public_key().as_ref(),
-        ))
-    }
+    ) -> Result<pkcs8::Document, error::Unspecified> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Constructs an Ed25519 key pair by parsing an unencrypted PKCS#8 v2
     /// Ed25519 private key.
@@ -78,16 +78,16 @@ impl Ed25519KeyPair {
     ///
     /// If you need to parse PKCS#8 v1 files (without the public key) then use
     /// `Ed25519KeyPair::from_pkcs8_maybe_unchecked()` instead.
-    pub fn from_pkcs8(pkcs8: &[u8]) -> Result<Self, error::KeyRejected> {
-        let version = pkcs8::Version::V2Only(pkcs8::PublicKeyOptions {
-            accept_legacy_ed25519_public_key_tag: true,
-        });
-        let (seed, public_key) = unwrap_pkcs8(version, untrusted::Input::from(pkcs8))?;
-        Self::from_seed_and_public_key(
-            seed.as_slice_less_safe(),
-            public_key.unwrap().as_slice_less_safe(),
-        )
-    }
+    pub fn from_pkcs8(pkcs8: &[u8]) -> Result<Self, error::KeyRejected> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Constructs an Ed25519 key pair by parsing an unencrypted PKCS#8 v1 or v2
     /// Ed25519 private key.

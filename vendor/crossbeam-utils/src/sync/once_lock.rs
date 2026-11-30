@@ -44,45 +44,45 @@ impl<T> OnceLock<T> {
     pub(crate) fn get_or_init<F>(&self, f: F) -> &T
     where
         F: FnOnce() -> T,
-    {
-        // Fast path check
-        if self.once.is_completed() {
-            // SAFETY: The inner value has been initialized
-            return unsafe { self.get_unchecked() };
-        }
-        self.initialize(f);
+    { unreachable!() 
 
-        // SAFETY: The inner value has been initialized
-        unsafe { self.get_unchecked() }
-    }
+
+
+
+
+
+
+
+
+}
 
     #[cold]
     fn initialize<F>(&self, f: F)
     where
         F: FnOnce() -> T,
-    {
-        let slot = self.value.get();
+    { unreachable!() 
 
-        self.once.call_once(|| {
-            let value = f();
-            unsafe { slot.write(MaybeUninit::new(value)) }
-        });
-    }
+
+
+
+
+
+}
 
     /// # Safety
     ///
     /// The value must be initialized
-    unsafe fn get_unchecked(&self) -> &T {
-        debug_assert!(self.once.is_completed());
-        &*self.value.get().cast::<T>()
-    }
+    unsafe fn get_unchecked(&self) -> &T { unreachable!() 
+
+
+}
 }
 
 impl<T> Drop for OnceLock<T> {
-    fn drop(&mut self) {
-        if self.once.is_completed() {
-            // SAFETY: The inner value has been initialized
-            unsafe { (*self.value.get()).assume_init_drop() };
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }

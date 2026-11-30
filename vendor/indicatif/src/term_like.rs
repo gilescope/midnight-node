@@ -12,10 +12,10 @@ pub trait TermLike: Debug + Send + Sync {
     /// Return the terminal width
     fn width(&self) -> u16;
     /// Return the terminal height
-    fn height(&self) -> u16 {
-        // FIXME: remove this default impl in the next major version bump
-        20 // sensible default
-    }
+    fn height(&self) -> u16 { unreachable!() 
+
+
+}
 
     /// Move the cursor up by `n` lines
     fn move_cursor_up(&self, n: usize) -> io::Result<()>;
@@ -53,13 +53,13 @@ impl TermLike for Term {
         self.move_cursor_down(n)
     }
 
-    fn move_cursor_right(&self, n: usize) -> io::Result<()> {
-        self.move_cursor_right(n)
-    }
+    fn move_cursor_right(&self, n: usize) -> io::Result<()> { unreachable!() 
 
-    fn move_cursor_left(&self, n: usize) -> io::Result<()> {
-        self.move_cursor_left(n)
-    }
+}
+
+    fn move_cursor_left(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     fn write_line(&self, s: &str) -> io::Result<()> {
         self.write_line(s)

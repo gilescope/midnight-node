@@ -81,28 +81,28 @@ impl Bigint {
 
     /// Multiply and assign as if by exponentiation by a power.
     #[inline]
-    pub fn pow(&mut self, base: u32, exp: u32) -> Option<()> {
-        debug_assert!(base == 2 || base == 5 || base == 10);
-        if base % 5 == 0 {
-            pow(&mut self.data, exp)?;
-        }
-        if base % 2 == 0 {
-            shl(&mut self.data, exp as usize)?;
-        }
-        Some(())
-    }
+    pub fn pow(&mut self, base: u32, exp: u32) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Calculate the bit-length of the big-integer.
     #[inline]
-    pub fn bit_length(&self) -> u32 {
-        bit_length(&self.data)
-    }
+    pub fn bit_length(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl ops::MulAssign<&Bigint> for Bigint {
-    fn mul_assign(&mut self, rhs: &Bigint) {
-        self.data *= &rhs.data;
-    }
+    fn mul_assign(&mut self, rhs: &Bigint) { unreachable!() 
+
+}
 }
 
 /// REVERSE VIEW
@@ -116,18 +116,18 @@ impl<'a, T> ops::Index<usize> for ReverseView<'a, T> {
     type Output = T;
 
     #[inline]
-    fn index(&self, index: usize) -> &T {
-        let len = self.inner.len();
-        &(*self.inner)[len - index - 1]
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+
+}
 }
 
 /// Create a reverse view of the vector for indexing.
 #[inline]
-pub fn rview(x: &[Limb]) -> ReverseView<Limb> {
-    ReverseView {
-        inner: x,
-    }
+pub fn rview(x: &[Limb]) -> ReverseView<Limb> { unreachable!() 
+
+
+
 }
 
 // COMPARE
@@ -135,21 +135,21 @@ pub fn rview(x: &[Limb]) -> ReverseView<Limb> {
 
 /// Compare `x` to `y`, in little-endian order.
 #[inline]
-pub fn compare(x: &[Limb], y: &[Limb]) -> cmp::Ordering {
-    match x.len().cmp(&y.len()) {
-        cmp::Ordering::Equal => {
-            let iter = x.iter().rev().zip(y.iter().rev());
-            for (&xi, yi) in iter {
-                match xi.cmp(yi) {
-                    cmp::Ordering::Equal => (),
-                    ord => return ord,
-                }
-            }
-            // Equal case.
-            cmp::Ordering::Equal
-        },
-        ord => ord,
-    }
+pub fn compare(x: &[Limb], y: &[Limb]) -> cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // NORMALIZE
@@ -157,26 +157,26 @@ pub fn compare(x: &[Limb], y: &[Limb]) -> cmp::Ordering {
 
 /// Normalize the integer, so any leading zero values are removed.
 #[inline]
-pub fn normalize(x: &mut VecType) {
-    // We don't care if this wraps: the index is bounds-checked.
-    while let Some(&value) = x.get(x.len().wrapping_sub(1)) {
-        if value == 0 {
-            unsafe { x.set_len(x.len() - 1) };
-        } else {
-            break;
-        }
-    }
+pub fn normalize(x: &mut VecType) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Get if the big integer is normalized.
 #[inline]
 #[allow(clippy::match_like_matches_macro)]
-pub fn is_normalized(x: &[Limb]) -> bool {
-    // We don't care if this wraps: the index is bounds-checked.
-    match x.get(x.len().wrapping_sub(1)) {
-        Some(&0) => false,
-        _ => true,
-    }
+pub fn is_normalized(x: &[Limb]) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 // FROM
@@ -207,57 +207,57 @@ pub fn from_u64(x: u64) -> VecType {
 ///
 /// Safe as long as `rindex <= x.len()`.
 #[inline]
-pub fn nonzero(x: &[Limb], rindex: usize) -> bool {
-    debug_assert!(rindex <= x.len());
+pub fn nonzero(x: &[Limb], rindex: usize) -> bool { unreachable!() 
 
-    let len = x.len();
-    let slc = &x[..len - rindex];
-    slc.iter().rev().any(|&x| x != 0)
+
+
+
+
 }
 
 // These return the high X bits and if the bits were truncated.
 
 /// Shift 32-bit integer to high 64-bits.
 #[inline]
-pub fn u32_to_hi64_1(r0: u32) -> (u64, bool) {
-    u64_to_hi64_1(r0 as u64)
+pub fn u32_to_hi64_1(r0: u32) -> (u64, bool) { unreachable!() 
+
 }
 
 /// Shift 2 32-bit integers to high 64-bits.
 #[inline]
-pub fn u32_to_hi64_2(r0: u32, r1: u32) -> (u64, bool) {
-    let r0 = (r0 as u64) << 32;
-    let r1 = r1 as u64;
-    u64_to_hi64_1(r0 | r1)
+pub fn u32_to_hi64_2(r0: u32, r1: u32) -> (u64, bool) { unreachable!() 
+
+
+
 }
 
 /// Shift 3 32-bit integers to high 64-bits.
 #[inline]
-pub fn u32_to_hi64_3(r0: u32, r1: u32, r2: u32) -> (u64, bool) {
-    let r0 = r0 as u64;
-    let r1 = (r1 as u64) << 32;
-    let r2 = r2 as u64;
-    u64_to_hi64_2(r0, r1 | r2)
+pub fn u32_to_hi64_3(r0: u32, r1: u32, r2: u32) -> (u64, bool) { unreachable!() 
+
+
+
+
 }
 
 /// Shift 64-bit integer to high 64-bits.
 #[inline]
-pub fn u64_to_hi64_1(r0: u64) -> (u64, bool) {
-    let ls = r0.leading_zeros();
-    (r0 << ls, false)
+pub fn u64_to_hi64_1(r0: u64) -> (u64, bool) { unreachable!() 
+
+
 }
 
 /// Shift 2 64-bit integers to high 64-bits.
 #[inline]
-pub fn u64_to_hi64_2(r0: u64, r1: u64) -> (u64, bool) {
-    let ls = r0.leading_zeros();
-    let rs = 64 - ls;
-    let v = match ls {
-        0 => r0,
-        _ => (r0 << ls) | (r1 >> rs),
-    };
-    let n = r1 << ls != 0;
-    (v, n)
+pub fn u64_to_hi64_2(r0: u64, r1: u64) -> (u64, bool) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Extract the hi bits from the buffer.
@@ -370,35 +370,35 @@ pub fn hi64(x: &[Limb]) -> (u64, bool) {
 /// Furthermore, using sufficiently big large powers is also crucial for
 /// performance. This is a tradeoff of binary size and performance, and
 /// using a single value at ~`5^(5 * max_exp)` seems optimal.
-pub fn pow(x: &mut VecType, mut exp: u32) -> Option<()> {
-    // Minimize the number of iterations for large exponents: just
-    // do a few steps with a large powers.
-    #[cfg(not(feature = "compact"))]
-    {
-        while exp >= LARGE_POW5_STEP {
-            large_mul(x, &LARGE_POW5)?;
-            exp -= LARGE_POW5_STEP;
-        }
-    }
+pub fn pow(x: &mut VecType, mut exp: u32) -> Option<()> { unreachable!() 
 
-    // Now use our pre-computed small powers iteratively.
-    // This is calculated as `⌊log(2^BITS - 1, 5)⌋`.
-    let small_step = if LIMB_BITS == 32 {
-        13
-    } else {
-        27
-    };
-    let max_native = (5 as Limb).pow(small_step);
-    while exp >= small_step {
-        small_mul(x, max_native)?;
-        exp -= small_step;
-    }
-    if exp != 0 {
-        // SAFETY: safe, since `exp < small_step`.
-        let small_power = unsafe { f64::int_pow_fast_path(exp as usize, 5) };
-        small_mul(x, small_power as Limb)?;
-    }
-    Some(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // SCALAR
@@ -427,20 +427,20 @@ pub fn scalar_mul(x: Limb, y: Limb, carry: Limb) -> (Limb, Limb) {
 
 /// Add small integer to bigint starting from offset.
 #[inline]
-pub fn small_add_from(x: &mut VecType, y: Limb, start: usize) -> Option<()> {
-    let mut index = start;
-    let mut carry = y;
-    while carry != 0 && index < x.len() {
-        let result = scalar_add(x[index], carry);
-        x[index] = result.0;
-        carry = result.1 as Limb;
-        index += 1;
-    }
-    // If we carried past all the elements, add to the end of the buffer.
-    if carry != 0 {
-        x.try_push(carry)?;
-    }
-    Some(())
+pub fn small_add_from(x: &mut VecType, y: Limb, start: usize) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Add small integer to bigint.
@@ -451,59 +451,59 @@ pub fn small_add(x: &mut VecType, y: Limb) -> Option<()> {
 
 /// Multiply bigint by small integer.
 #[inline]
-pub fn small_mul(x: &mut VecType, y: Limb) -> Option<()> {
-    let mut carry = 0;
-    for xi in x.iter_mut() {
-        let result = scalar_mul(*xi, y, carry);
-        *xi = result.0;
-        carry = result.1;
-    }
-    // If we carried past all the elements, add to the end of the buffer.
-    if carry != 0 {
-        x.try_push(carry)?;
-    }
-    Some(())
+pub fn small_mul(x: &mut VecType, y: Limb) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // LARGE
 // -----
 
 /// Add bigint to bigint starting from offset.
-pub fn large_add_from(x: &mut VecType, y: &[Limb], start: usize) -> Option<()> {
-    // The effective x buffer is from `xstart..x.len()`, so we need to treat
-    // that as the current range. If the effective y buffer is longer, need
-    // to resize to that, + the start index.
-    if y.len() > x.len().saturating_sub(start) {
-        // Ensure we panic if we can't extend the buffer.
-        // This avoids any unsafe behavior afterwards.
-        x.try_resize(y.len() + start, 0)?;
-    }
+pub fn large_add_from(x: &mut VecType, y: &[Limb], start: usize) -> Option<()> { unreachable!() 
 
-    // Iteratively add elements from y to x.
-    let mut carry = false;
-    for (index, &yi) in y.iter().enumerate() {
-        // We panicked in `try_resize` if this wasn't true.
-        let xi = x.get_mut(start + index).unwrap();
 
-        // Only one op of the two ops can overflow, since we added at max
-        // Limb::max_value() + Limb::max_value(). Add the previous carry,
-        // and store the current carry for the next.
-        let result = scalar_add(*xi, yi);
-        *xi = result.0;
-        let mut tmp = result.1;
-        if carry {
-            let result = scalar_add(*xi, 1);
-            *xi = result.0;
-            tmp |= result.1;
-        }
-        carry = tmp;
-    }
 
-    // Handle overflow.
-    if carry {
-        small_add_from(x, 1, y.len() + start)?;
-    }
-    Some(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Add bigint to bigint.
@@ -574,27 +574,27 @@ pub fn large_add(x: &mut VecType, y: &[Limb]) -> Option<()> {
 /// ```
 ///
 /// In short, Karatsuba multiplication is never worthwhile for out use-case.
-pub fn long_mul(x: &[Limb], y: &[Limb]) -> Option<VecType> {
-    // Using the immutable value, multiply by all the scalars in y, using
-    // the algorithm defined above. Use a single buffer to avoid
-    // frequent reallocations. Handle the first case to avoid a redundant
-    // addition, since we know y.len() >= 1.
-    let mut z = VecType::try_from(x)?;
-    if !y.is_empty() {
-        let y0 = y[0];
-        small_mul(&mut z, y0)?;
+pub fn long_mul(x: &[Limb], y: &[Limb]) -> Option<VecType> { unreachable!() 
 
-        for (index, &yi) in y.iter().enumerate().skip(1) {
-            if yi != 0 {
-                let mut zi = VecType::try_from(x)?;
-                small_mul(&mut zi, yi)?;
-                large_add_from(&mut z, &zi, index)?;
-            }
-        }
-    }
 
-    z.normalize();
-    Some(z)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Multiply bigint by bigint using grade-school multiplication algorithm.
@@ -616,89 +616,89 @@ pub fn large_mul(x: &mut VecType, y: &[Limb]) -> Option<()> {
 
 /// Shift-left `n` bits inside a buffer.
 #[inline]
-pub fn shl_bits(x: &mut VecType, n: usize) -> Option<()> {
-    debug_assert!(n != 0);
+pub fn shl_bits(x: &mut VecType, n: usize) -> Option<()> { unreachable!() 
 
-    // Internally, for each item, we shift left by n, and add the previous
-    // right shifted limb-bits.
-    // For example, we transform (for u8) shifted left 2, to:
-    //      b10100100 b01000010
-    //      b10 b10010001 b00001000
-    debug_assert!(n < LIMB_BITS);
-    let rshift = LIMB_BITS - n;
-    let lshift = n;
-    let mut prev: Limb = 0;
-    for xi in x.iter_mut() {
-        let tmp = *xi;
-        *xi <<= lshift;
-        *xi |= prev >> rshift;
-        prev = tmp;
-    }
 
-    // Always push the carry, even if it creates a non-normal result.
-    let carry = prev >> rshift;
-    if carry != 0 {
-        x.try_push(carry)?;
-    }
 
-    Some(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Shift-left `n` limbs inside a buffer.
 #[inline]
-pub fn shl_limbs(x: &mut VecType, n: usize) -> Option<()> {
-    debug_assert!(n != 0);
-    if n + x.len() > x.capacity() {
-        None
-    } else if !x.is_empty() {
-        let len = n + x.len();
-        // SAFE: since x is not empty, and `x.len() + n <= x.capacity()`.
-        unsafe {
-            // Move the elements.
-            let src = x.as_ptr();
-            let dst = x.as_mut_ptr().add(n);
-            ptr::copy(src, dst, x.len());
-            // Write our 0s.
-            ptr::write_bytes(x.as_mut_ptr(), 0, n);
-            x.set_len(len);
-        }
-        Some(())
-    } else {
-        Some(())
-    }
+pub fn shl_limbs(x: &mut VecType, n: usize) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Shift-left buffer by n bits.
 #[inline]
-pub fn shl(x: &mut VecType, n: usize) -> Option<()> {
-    let rem = n % LIMB_BITS;
-    let div = n / LIMB_BITS;
-    if rem != 0 {
-        shl_bits(x, rem)?;
-    }
-    if div != 0 {
-        shl_limbs(x, div)?;
-    }
-    Some(())
+pub fn shl(x: &mut VecType, n: usize) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Get number of leading zero bits in the storage.
 #[inline]
-pub fn leading_zeros(x: &[Limb]) -> u32 {
-    let length = x.len();
-    // wrapping_sub is fine, since it'll just return None.
-    if let Some(&value) = x.get(length.wrapping_sub(1)) {
-        value.leading_zeros()
-    } else {
-        0
-    }
+pub fn leading_zeros(x: &[Limb]) -> u32 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Calculate the bit-length of the big-integer.
 #[inline]
-pub fn bit_length(x: &[Limb]) -> u32 {
-    let nlz = leading_zeros(x);
-    LIMB_BITS as u32 * x.len() as u32 - nlz
+pub fn bit_length(x: &[Limb]) -> u32 { unreachable!() 
+
+
 }
 
 // LIMB

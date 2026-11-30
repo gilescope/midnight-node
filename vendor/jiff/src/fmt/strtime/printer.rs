@@ -31,9 +31,9 @@ struct ItemInteger {
 }
 
 impl ItemInteger {
-    fn new(pad_byte: u8, pad_width: u8, n: impl Into<i64>) -> ItemInteger {
-        ItemInteger { pad_byte, pad_width, number: n.into() }
-    }
+    fn new(pad_byte: u8, pad_width: u8, n: impl Into<i64>) -> ItemInteger { unreachable!() 
+
+}
 }
 
 struct ItemFraction {
@@ -48,9 +48,9 @@ struct ItemString {
 }
 
 impl ItemString {
-    fn new(case: Case, string: &'static str) -> ItemString {
-        ItemString { case, string }
-    }
+    fn new(case: Case, string: &'static str) -> ItemString { unreachable!() 
+
+}
 }
 
 struct ItemOffset {
@@ -66,9 +66,9 @@ impl ItemOffset {
         colon: bool,
         minute: bool,
         second: bool,
-    ) -> ItemOffset {
-        ItemOffset { offset, colon, minute, second }
-    }
+    ) -> ItemOffset { unreachable!() 
+
+}
 }
 
 pub(super) struct Formatter<
@@ -91,154 +91,154 @@ impl<'config, 'fmt, 'tm, 'writer, 'buffer, 'data, 'write, L: Custom>
     Formatter<'config, 'fmt, 'tm, 'writer, 'buffer, 'data, 'write, L>
 {
     #[inline(never)]
-    pub(super) fn format(&mut self) -> Result<(), Error> {
-        while !self.fmt.is_empty() {
-            if self.f() != b'%' {
-                if self.f().is_ascii() {
-                    self.wtr.write_ascii_char(self.f())?;
-                    self.bump_fmt();
-                } else {
-                    let ch = self.utf8_decode_and_bump()?;
-                    self.wtr.write_char(ch)?;
-                }
-                continue;
-            }
-            if !self.bump_fmt() {
-                if self.config.lenient {
-                    self.wtr.write_ascii_char(b'%')?;
-                    break;
-                }
-                return Err(E::UnexpectedEndAfterPercent.into());
-            }
-            let orig = self.fmt;
-            if let Err(err) =
-                self.parse_extension().and_then(|ext| self.format_one(&ext))
-            {
-                if !self.config.lenient {
-                    return Err(err);
-                }
-                // `orig` is whatever failed to parse immediately after a `%`.
-                // Since it failed, we write out the `%` and then proceed to
-                // handle what failed to parse literally.
-                self.wtr.write_ascii_char(b'%')?;
-                // Reset back to right after parsing the `%`.
-                self.fmt = orig;
-            }
-        }
-        Ok(())
-    }
+    pub(super) fn format(&mut self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn format_one(&mut self, ext: &Extension) -> Result<(), Error> {
-        let i = |item: ItemInteger| Item::Integer(item);
-        let s = |item: ItemString| Item::String(item);
-        let o = |item: ItemOffset| Item::Offset(item);
-        let failc =
-            |directive, colons| E::DirectiveFailure { directive, colons };
-        let fail = |directive| failc(directive, 0);
+    fn format_one(&mut self, ext: &Extension) -> Result<(), Error> { unreachable!() 
 
-        // Parse extensions like padding/case options and padding width.
-        let mut directive = self.f();
-        let item = match directive {
-            b'%' => self.fmt_literal("%").map(s).context(fail(b'%')),
-            b'A' => self.fmt_weekday_full().map(s).context(fail(b'A')),
-            b'a' => self.fmt_weekday_abbrev().map(s).context(fail(b'a')),
-            b'B' => self.fmt_month_full().map(s).context(fail(b'B')),
-            b'b' => self.fmt_month_abbrev().map(s).context(fail(b'b')),
-            b'C' => self.fmt_century().map(i).context(fail(b'C')),
-            b'c' => self.fmt_datetime(ext).context(fail(b'c')),
-            b'D' => self.fmt_american_date().context(fail(b'D')),
-            b'd' => self.fmt_day_zero().map(i).context(fail(b'd')),
-            b'e' => self.fmt_day_space().map(i).context(fail(b'e')),
-            b'F' => self.fmt_iso_date().context(fail(b'F')),
-            b'f' => self.fmt_fractional(ext).context(fail(b'f')),
-            b'G' => self.fmt_iso_week_year().map(i).context(fail(b'G')),
-            b'g' => self.fmt_iso_week_year2().map(i).context(fail(b'g')),
-            b'H' => self.fmt_hour24_zero().map(i).context(fail(b'H')),
-            b'h' => self.fmt_month_abbrev().map(s).context(fail(b'b')),
-            b'I' => self.fmt_hour12_zero().map(i).context(fail(b'H')),
-            b'j' => self.fmt_day_of_year().map(i).context(fail(b'j')),
-            b'k' => self.fmt_hour24_space().map(i).context(fail(b'k')),
-            b'l' => self.fmt_hour12_space().map(i).context(fail(b'l')),
-            b'M' => self.fmt_minute().map(i).context(fail(b'M')),
-            b'm' => self.fmt_month().map(i).context(fail(b'm')),
-            b'N' => self.fmt_nanoseconds(ext).context(fail(b'N')),
-            b'n' => self.fmt_literal("\n").map(s).context(fail(b'n')),
-            b'P' => self.fmt_ampm_lower().map(s).context(fail(b'P')),
-            b'p' => self.fmt_ampm_upper(ext).map(s).context(fail(b'p')),
-            b'Q' => match ext.colons {
-                0 => self.fmt_iana_nocolon().context(fail(b'Q')),
-                1 => self.fmt_iana_colon().context(failc(b'Q', 1)),
-                _ => return Err(E::ColonCount { directive: b'Q' }.into()),
-            },
-            b'q' => self.fmt_quarter().map(i).context(fail(b'q')),
-            b'R' => self.fmt_clock_nosecs().context(fail(b'R')),
-            b'r' => self.fmt_12hour_time(ext).context(fail(b'r')),
-            b'S' => self.fmt_second().map(i).context(fail(b'S')),
-            b's' => self.fmt_timestamp().map(i).context(fail(b's')),
-            b'T' => self.fmt_clock_secs().context(fail(b'T')),
-            b't' => self.fmt_literal("\t").map(s).context(fail(b't')),
-            b'U' => self.fmt_week_sun().map(i).context(fail(b'U')),
-            b'u' => self.fmt_weekday_mon().map(i).context(fail(b'u')),
-            b'V' => self.fmt_week_iso().map(i).context(fail(b'V')),
-            b'W' => self.fmt_week_mon().map(i).context(fail(b'W')),
-            b'w' => self.fmt_weekday_sun().map(i).context(fail(b'w')),
-            b'X' => self.fmt_time(ext).context(fail(b'X')),
-            b'x' => self.fmt_date(ext).context(fail(b'x')),
-            b'Y' => self.fmt_year().map(i).context(fail(b'Y')),
-            b'y' => self.fmt_year2().map(i).context(fail(b'y')),
-            b'Z' => self.fmt_tzabbrev(ext).context(fail(b'Z')),
-            b'z' => match ext.colons {
-                0 => self.fmt_offset_nocolon().map(o).context(fail(b'z')),
-                1 => self.fmt_offset_colon().map(o).context(failc(b'z', 1)),
-                2 => self.fmt_offset_colon2().map(o).context(failc(b'z', 2)),
-                3 => self.fmt_offset_colon3().map(o).context(failc(b'z', 3)),
-                _ => return Err(E::ColonCount { directive: b'z' }.into()),
-            },
-            b'.' => {
-                if !self.bump_fmt() {
-                    return Err(E::UnexpectedEndAfterDot.into());
-                }
-                // Parse precision settings after the `.`, effectively
-                // overriding any digits that came before it.
-                let ext =
-                    &Extension { width: self.parse_width()?, ..ext.clone() };
-                directive = self.f();
-                match directive {
-                    b'f' => self
-                        .fmt_dot_fractional(ext)
-                        .context(E::DirectiveFailureDot { directive }),
-                    _ => {
-                        return Err(Error::from(
-                            E::UnknownDirectiveAfterDot { directive },
-                        ));
-                    }
-                }
-            }
-            _ => return Err(Error::from(E::UnknownDirective { directive })),
-        }?;
-        self.write_item(ext, &item).context(fail(directive))?;
-        self.bump_fmt();
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the byte at the current position of the format string.
     ///
     /// # Panics
     ///
     /// This panics when the entire format string has been consumed.
-    fn f(&self) -> u8 {
-        self.fmt[0]
-    }
+    fn f(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bumps the position of the format string.
     ///
     /// This returns true in precisely the cases where `self.f()` will not
     /// panic. i.e., When the end of the format string hasn't been reached yet.
-    fn bump_fmt(&mut self) -> bool {
-        self.fmt = &self.fmt[1..];
-        !self.fmt.is_empty()
-    }
+    fn bump_fmt(&mut self) -> bool { unreachable!() 
+
+
+}
 
     /// Decodes a Unicode scalar value from the beginning of `fmt` and advances
     /// the parser accordingly.
@@ -263,42 +263,42 @@ impl<'config, 'fmt, 'tm, 'writer, 'buffer, 'data, 'write, L: Custom>
     /// some remaining bytes to parse.
     #[cold]
     #[inline(never)]
-    fn utf8_decode_and_bump(&mut self) -> Result<char, FE> {
-        match utf8::decode(self.fmt).expect("non-empty fmt") {
-            Ok(ch) => {
-                self.fmt = &self.fmt[ch.len_utf8()..];
-                return Ok(ch);
-            }
-            Err(err) if self.config.lenient => {
-                self.fmt = &self.fmt[err.len()..];
-                return Ok(char::REPLACEMENT_CHARACTER);
-            }
-            Err(_) => Err(FE::InvalidUtf8),
-        }
-    }
+    fn utf8_decode_and_bump(&mut self) -> Result<char, FE> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses optional extensions before a specifier directive. That is, right
     /// after the `%`. If any extensions are parsed, the parser is bumped
     /// to the next byte. (If no next byte exists, then an error is returned.)
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_extension(&mut self) -> Result<Extension, Error> {
-        if self.f().is_ascii_alphabetic() {
-            return Ok(Extension { flag: None, width: None, colons: 0 });
-        }
-        let flag = self.parse_flag()?;
-        let width = self.parse_width()?;
-        let colons = self.parse_colons()?;
-        Ok(Extension { flag, width, colons })
-    }
+    fn parse_extension(&mut self) -> Result<Extension, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Parses an optional flag. And if one is parsed, the parser is bumped
     /// to the next byte. (If no next byte exists, then an error is returned.)
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_flag(&mut self) -> Result<Option<Flag>, Error> {
-        let (flag, fmt) = Extension::parse_flag(self.fmt)?;
-        self.fmt = fmt;
-        Ok(flag)
-    }
+    fn parse_flag(&mut self) -> Result<Option<Flag>, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses an optional width that comes after a (possibly absent) flag and
     /// before the specifier directive itself. And if a width is parsed, the
@@ -310,53 +310,53 @@ impl<'config, 'fmt, 'tm, 'writer, 'buffer, 'data, 'write, L: Custom>
     /// precision setting. In the latter case, something like `%5.9f` is
     /// technically valid, but the `5` is ignored.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_width(&mut self) -> Result<Option<u8>, Error> {
-        let (width, fmt) = Extension::parse_width(self.fmt)?;
-        self.fmt = fmt;
-        Ok(width)
-    }
+    fn parse_width(&mut self) -> Result<Option<u8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses an optional number of colons (up to 3) immediately before a
     /// conversion specifier.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_colons(&mut self) -> Result<u8, Error> {
-        let (colons, fmt) = Extension::parse_colons(self.fmt)?;
-        self.fmt = fmt;
-        Ok(colons)
-    }
+    fn parse_colons(&mut self) -> Result<u8, Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn write_item(
         &mut self,
         ext: &Extension,
         item: &Item,
-    ) -> Result<(), Error> {
-        match *item {
-            Item::AlreadyFormatted => Ok(()),
-            Item::Integer(ref item) => ext.write_int(
-                item.pad_byte,
-                item.pad_width,
-                item.number,
-                self.wtr,
-            ),
-            Item::Fraction(ItemFraction { width, dot, subsec }) => {
-                if dot {
-                    self.wtr.write_ascii_char(b'.')?;
-                }
-                self.wtr.write_fraction(width, subsec)
-            }
-            Item::String(ref item) => {
-                ext.write_str(item.case, item.string, self.wtr)
-            }
-            Item::Offset(ref item) => write_offset(
-                item.offset,
-                item.colon,
-                item.minute,
-                item.second,
-                self.wtr,
-            ),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // These are the formatting functions. They are pretty much responsible
     // for getting what they need for the broken down time and reporting a
@@ -364,556 +364,556 @@ impl<'config, 'fmt, 'tm, 'writer, 'buffer, 'data, 'write, L: Custom>
     // of course, doing the actual formatting.
 
     /// %P
-    fn fmt_ampm_lower(&self) -> Result<ItemString, Error> {
-        let meridiem = match self.tm.meridiem() {
-            Some(meridiem) => meridiem,
-            None => {
-                let hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-                if hour < 12 {
-                    Meridiem::AM
-                } else {
-                    Meridiem::PM
-                }
-            }
-        };
-        let s = match meridiem {
-            Meridiem::AM => "am",
-            Meridiem::PM => "pm",
-        };
-        Ok(ItemString::new(Case::AsIs, s))
-    }
+    fn fmt_ampm_lower(&self) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %p
-    fn fmt_ampm_upper(&self, ext: &Extension) -> Result<ItemString, Error> {
-        let meridiem = match self.tm.meridiem() {
-            Some(meridiem) => meridiem,
-            None => {
-                let hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-                if hour < 12 {
-                    Meridiem::AM
-                } else {
-                    Meridiem::PM
-                }
-            }
-        };
-        // Manually specialize this case to avoid hitting `write_str_cold`.
-        let s = if matches!(ext.flag, Some(Flag::Swapcase)) {
-            match meridiem {
-                Meridiem::AM => "am",
-                Meridiem::PM => "pm",
-            }
-        } else {
-            match meridiem {
-                Meridiem::AM => "AM",
-                Meridiem::PM => "PM",
-            }
-        };
-        Ok(ItemString::new(Case::AsIs, s))
-    }
+    fn fmt_ampm_upper(&self, ext: &Extension) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %D
-    fn fmt_american_date(&mut self) -> Result<Item, Error> {
-        let ItemInteger { number, .. } = self.fmt_month()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b'/')?;
-        let ItemInteger { number, .. } = self.fmt_day_zero()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b'/')?;
-        let ItemInteger { number, .. } = self.fmt_year2()?;
-        if number < 0 {
-            self.wtr.write_ascii_char(b'-')?;
-        }
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_american_date(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %R
-    fn fmt_clock_nosecs(&mut self) -> Result<Item, Error> {
-        let ItemInteger { number, .. } = self.fmt_hour24_zero()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b':')?;
-        let ItemInteger { number, .. } = self.fmt_minute()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_clock_nosecs(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %T
-    fn fmt_clock_secs(&mut self) -> Result<Item, Error> {
-        let ItemInteger { number, .. } = self.fmt_hour24_zero()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b':')?;
-        let ItemInteger { number, .. } = self.fmt_minute()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b':')?;
-        let ItemInteger { number, .. } = self.fmt_second()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_clock_secs(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// %F
-    fn fmt_iso_date(&mut self) -> Result<Item, Error> {
-        let ItemInteger { number, .. } = self.fmt_year()?;
-        if number < 0 {
-            self.wtr.write_ascii_char(b'-')?;
-        }
-        self.wtr.write_int_pad4(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b'-')?;
-        let ItemInteger { number, .. } = self.fmt_month()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        self.wtr.write_ascii_char(b'-')?;
-        let ItemInteger { number, .. } = self.fmt_day_zero()?;
-        self.wtr.write_int_pad2(number.unsigned_abs())?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_iso_date(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %d
-    fn fmt_day_zero(&self) -> Result<ItemInteger, Error> {
-        let day = self
-            .tm
-            .day()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.day()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 2, day))
-    }
+    fn fmt_day_zero(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %e
-    fn fmt_day_space(&self) -> Result<ItemInteger, Error> {
-        let day = self
-            .tm
-            .day()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.day()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b' ', 2, day))
-    }
+    fn fmt_day_space(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %I
-    fn fmt_hour12_zero(&self) -> Result<ItemInteger, Error> {
-        let mut hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-        if hour == 0 {
-            hour = 12;
-        } else if hour > 12 {
-            hour -= 12;
-        }
-        Ok(ItemInteger::new(b'0', 2, hour))
-    }
+    fn fmt_hour12_zero(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// %H
-    fn fmt_hour24_zero(&self) -> Result<ItemInteger, Error> {
-        let hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-        Ok(ItemInteger::new(b'0', 2, hour))
-    }
+    fn fmt_hour24_zero(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+}
 
     /// %l
-    fn fmt_hour12_space(&self) -> Result<ItemInteger, Error> {
-        let mut hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-        if hour == 0 {
-            hour = 12;
-        } else if hour > 12 {
-            hour -= 12;
-        }
-        Ok(ItemInteger::new(b' ', 2, hour))
-    }
+    fn fmt_hour12_space(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// %k
-    fn fmt_hour24_space(&self) -> Result<ItemInteger, Error> {
-        let hour = self.tm.hour().ok_or(FE::RequiresTime)?;
-        Ok(ItemInteger::new(b' ', 2, hour))
-    }
+    fn fmt_hour24_space(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+}
 
     /// %M
-    fn fmt_minute(&self) -> Result<ItemInteger, Error> {
-        let minute = self.tm.minute().ok_or(FE::RequiresTime)?;
-        Ok(ItemInteger::new(b'0', 2, minute))
-    }
+    fn fmt_minute(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+}
 
     /// %m
-    fn fmt_month(&self) -> Result<ItemInteger, Error> {
-        let month = self
-            .tm
-            .month()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.month()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 2, month))
-    }
+    fn fmt_month(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %B
-    fn fmt_month_full(&self) -> Result<ItemString, Error> {
-        let month = self
-            .tm
-            .month()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.month()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemString::new(Case::AsIs, month_name_full(month)))
-    }
+    fn fmt_month_full(&self) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %b, %h
-    fn fmt_month_abbrev(&self) -> Result<ItemString, Error> {
-        let month = self
-            .tm
-            .month()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.month()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemString::new(Case::AsIs, month_name_abbrev(month)))
-    }
+    fn fmt_month_abbrev(&self) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %Q
-    fn fmt_iana_nocolon(&mut self) -> Result<Item, Error> {
-        let Some(iana) = self.tm.iana_time_zone() else {
-            let offset = self.tm.offset.ok_or(FE::RequiresTimeZoneOrOffset)?;
-            return Ok(Item::Offset(ItemOffset::new(
-                offset, false, true, false,
-            )));
-        };
-        self.wtr.write_str(iana)?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_iana_nocolon(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// %:Q
-    fn fmt_iana_colon(&mut self) -> Result<Item, Error> {
-        let Some(iana) = self.tm.iana_time_zone() else {
-            let offset = self.tm.offset.ok_or(FE::RequiresTimeZoneOrOffset)?;
-            return Ok(Item::Offset(ItemOffset::new(
-                offset, true, true, false,
-            )));
-        };
-        self.wtr.write_str(iana)?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_iana_colon(&mut self) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// %z
-    fn fmt_offset_nocolon(&self) -> Result<ItemOffset, Error> {
-        let offset = self.tm.offset.ok_or(FE::RequiresOffset)?;
-        Ok(ItemOffset::new(offset, false, true, false))
-    }
+    fn fmt_offset_nocolon(&self) -> Result<ItemOffset, Error> { unreachable!() 
+
+
+}
 
     /// %:z
-    fn fmt_offset_colon(&self) -> Result<ItemOffset, Error> {
-        let offset = self.tm.offset.ok_or(FE::RequiresOffset)?;
-        Ok(ItemOffset::new(offset, true, true, false))
-    }
+    fn fmt_offset_colon(&self) -> Result<ItemOffset, Error> { unreachable!() 
+
+
+}
 
     /// %::z
-    fn fmt_offset_colon2(&self) -> Result<ItemOffset, Error> {
-        let offset = self.tm.offset.ok_or(FE::RequiresOffset)?;
-        Ok(ItemOffset::new(offset, true, true, true))
-    }
+    fn fmt_offset_colon2(&self) -> Result<ItemOffset, Error> { unreachable!() 
+
+
+}
 
     /// %:::z
-    fn fmt_offset_colon3(&self) -> Result<ItemOffset, Error> {
-        let offset = self.tm.offset.ok_or(FE::RequiresOffset)?;
-        Ok(ItemOffset::new(offset, true, false, false))
-    }
+    fn fmt_offset_colon3(&self) -> Result<ItemOffset, Error> { unreachable!() 
+
+
+}
 
     /// %S
-    fn fmt_second(&self) -> Result<ItemInteger, Error> {
-        let second = self.tm.second().ok_or(FE::RequiresTime)?;
-        Ok(ItemInteger::new(b'0', 2, second))
-    }
+    fn fmt_second(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+}
 
     /// %s
-    fn fmt_timestamp(&self) -> Result<ItemInteger, Error> {
-        let timestamp =
-            self.tm.to_timestamp().map_err(|_| FE::RequiresInstant)?;
-        Ok(ItemInteger::new(b' ', 0, timestamp.as_second()))
-    }
+    fn fmt_timestamp(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+}
 
     /// %f
-    fn fmt_fractional(&self, ext: &Extension) -> Result<Item, Error> {
-        let subsec = self.tm.subsec.ok_or(FE::RequiresTime)?;
-        let subsec = i32::from(subsec).unsigned_abs();
-        // For %f, we always want to emit at least one digit. The only way we
-        // wouldn't is if our fractional component is zero. One exception to
-        // this is when the width is `0` (which looks like `%00f`), in which
-        // case, we emit an error. We could allow it to emit an empty string,
-        // but this seems very odd. And an empty string cannot be parsed by
-        // `%f`.
-        if ext.width == Some(0) {
-            return Err(Error::from(FE::ZeroPrecisionFloat));
-        }
-        if subsec == 0 && ext.width.is_none() {
-            return Ok(Item::String(ItemString::new(Case::AsIs, "0")));
-        }
-        Ok(Item::Fraction(ItemFraction {
-            width: ext.width,
-            dot: false,
-            subsec,
-        }))
-    }
+    fn fmt_fractional(&self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %.f
-    fn fmt_dot_fractional(&self, ext: &Extension) -> Result<Item, Error> {
-        let Some(subsec) = self.tm.subsec else {
-            return Ok(Item::AlreadyFormatted);
-        };
-        let subsec = i32::from(subsec).unsigned_abs();
-        if subsec == 0 && ext.width.is_none() || ext.width == Some(0) {
-            return Ok(Item::AlreadyFormatted);
-        }
-        Ok(Item::Fraction(ItemFraction {
-            width: ext.width,
-            dot: true,
-            subsec,
-        }))
-    }
+    fn fmt_dot_fractional(&self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %N
-    fn fmt_nanoseconds(&self, ext: &Extension) -> Result<Item, Error> {
-        let subsec = self.tm.subsec.ok_or(FE::RequiresTime)?;
-        if ext.width == Some(0) {
-            return Err(Error::from(FE::ZeroPrecisionNano));
-        }
-        let subsec = i32::from(subsec).unsigned_abs();
-        // Since `%N` is actually an alias for `%9f`, when the precision
-        // is missing, we default to 9.
-        if ext.width.is_none() {
-            return Ok(Item::Fraction(ItemFraction {
-                width: Some(9),
-                dot: false,
-                subsec,
-            }));
-        }
-        Ok(Item::Fraction(ItemFraction {
-            width: ext.width,
-            dot: false,
-            subsec,
-        }))
-    }
+    fn fmt_nanoseconds(&self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %Z
-    fn fmt_tzabbrev(&mut self, ext: &Extension) -> Result<Item, Error> {
-        let tz = self.tm.tz.as_ref().ok_or(FE::RequiresTimeZone)?;
-        let ts = self.tm.to_timestamp().map_err(|_| FE::RequiresInstant)?;
-        let oinfo = tz.to_offset_info(ts);
-        ext.write_str(Case::Upper, oinfo.abbreviation(), self.wtr)?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_tzabbrev(&mut self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// %A
-    fn fmt_weekday_full(&self) -> Result<ItemString, Error> {
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemString::new(Case::AsIs, weekday_name_full(weekday)))
-    }
+    fn fmt_weekday_full(&self) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %a
-    fn fmt_weekday_abbrev(&self) -> Result<ItemString, Error> {
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemString::new(Case::AsIs, weekday_name_abbrev(weekday)))
-    }
+    fn fmt_weekday_abbrev(&self) -> Result<ItemString, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %u
-    fn fmt_weekday_mon(&self) -> Result<ItemInteger, Error> {
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b' ', 0, weekday.to_monday_one_offset()))
-    }
+    fn fmt_weekday_mon(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %w
-    fn fmt_weekday_sun(&self) -> Result<ItemInteger, Error> {
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b' ', 0, weekday.to_sunday_zero_offset()))
-    }
+    fn fmt_weekday_sun(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %U
-    fn fmt_week_sun(&self) -> Result<ItemInteger, Error> {
-        // Short circuit if the week number was explicitly set.
-        if let Some(weeknum) = self.tm.week_sun {
-            return Ok(ItemInteger::new(b'0', 2, weeknum));
-        }
-        let day = self
-            .tm
-            .day_of_year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.day_of_year()))
-            .ok_or(FE::RequiresDate)?;
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?
-            .to_sunday_zero_offset();
-        // Example: 2025-01-05 is the first Sunday in 2025, and thus the start
-        // of week 1. This means that 2025-01-04 (Saturday) is in week 0.
-        //
-        // So for 2025-01-05, day=5 and weekday=0. Thus we get 11/7 = 1.
-        // For 2025-01-04, day=4 and weekday=6. Thus we get 4/7 = 0.
-        let weeknum = (day + 6 - i16::from(weekday)) / 7;
-        Ok(ItemInteger::new(b'0', 2, weeknum))
-    }
+    fn fmt_week_sun(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %V
-    fn fmt_week_iso(&self) -> Result<ItemInteger, Error> {
-        let weeknum = self
-            .tm
-            .iso_week()
-            .or_else(|| {
-                self.tm.to_date().ok().map(|d| d.iso_week_date().week())
-            })
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 2, weeknum))
-    }
+    fn fmt_week_iso(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// %W
-    fn fmt_week_mon(&self) -> Result<ItemInteger, Error> {
-        // Short circuit if the week number was explicitly set.
-        if let Some(weeknum) = self.tm.week_mon {
-            return Ok(ItemInteger::new(b'0', 2, weeknum));
-        }
-        let day = self
-            .tm
-            .day_of_year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.day_of_year()))
-            .ok_or(FE::RequiresDate)?;
-        let weekday = self
-            .tm
-            .weekday
-            .or_else(|| self.tm.to_date().ok().map(|d| d.weekday()))
-            .ok_or(FE::RequiresDate)?
-            .to_sunday_zero_offset();
-        // Example: 2025-01-06 is the first Monday in 2025, and thus the start
-        // of week 1. This means that 2025-01-05 (Sunday) is in week 0.
-        //
-        // So for 2025-01-06, day=6 and weekday=1. Thus we get 12/7 = 1.
-        // For 2025-01-05, day=5 and weekday=7. Thus we get 5/7 = 0.
-        let weeknum = (day + 6 - ((i16::from(weekday) + 6) % 7)) / 7;
-        Ok(ItemInteger::new(b'0', 2, weeknum))
-    }
+    fn fmt_week_mon(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %Y
-    fn fmt_year(&self) -> Result<ItemInteger, Error> {
-        let year = self
-            .tm
-            .year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.year()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 4, year))
-    }
+    fn fmt_year(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %y
-    fn fmt_year2(&self) -> Result<ItemInteger, Error> {
-        let year = self
-            .tm
-            .year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.year()))
-            .ok_or(FE::RequiresDate)?;
-        let year = year % 100;
-        Ok(ItemInteger::new(b'0', 2, year))
-    }
+    fn fmt_year2(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// %C
-    fn fmt_century(&self) -> Result<ItemInteger, Error> {
-        let year = self
-            .tm
-            .year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.year()))
-            .ok_or(FE::RequiresDate)?;
-        let century = year / 100;
-        Ok(ItemInteger::new(b' ', 0, century))
-    }
+    fn fmt_century(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// %G
-    fn fmt_iso_week_year(&self) -> Result<ItemInteger, Error> {
-        let year = self
-            .tm
-            .iso_week_year()
-            .or_else(|| {
-                self.tm.to_date().ok().map(|d| d.iso_week_date().year())
-            })
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 4, year))
-    }
+    fn fmt_iso_week_year(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// %g
-    fn fmt_iso_week_year2(&self) -> Result<ItemInteger, Error> {
-        let year = self
-            .tm
-            .iso_week_year()
-            .or_else(|| {
-                self.tm.to_date().ok().map(|d| d.iso_week_date().year())
-            })
-            .ok_or(FE::RequiresDate)?;
-        let year = year % 100;
-        Ok(ItemInteger::new(b'0', 2, year))
-    }
+    fn fmt_iso_week_year2(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// %q
-    fn fmt_quarter(&self) -> Result<ItemInteger, Error> {
-        let month = self
-            .tm
-            .month()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.month()))
-            .ok_or(FE::RequiresDate)?;
-        let quarter = match month {
-            1..=3 => 1,
-            4..=6 => 2,
-            7..=9 => 3,
-            10..=12 => 4,
-            _ => unreachable!(),
-        };
-        Ok(ItemInteger::new(b'0', 0, quarter))
-    }
+    fn fmt_quarter(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// %j
-    fn fmt_day_of_year(&self) -> Result<ItemInteger, Error> {
-        let day = self
-            .tm
-            .day_of_year()
-            .or_else(|| self.tm.to_date().ok().map(|d| d.day_of_year()))
-            .ok_or(FE::RequiresDate)?;
-        Ok(ItemInteger::new(b'0', 3, day))
-    }
+    fn fmt_day_of_year(&self) -> Result<ItemInteger, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// %n, %t
-    fn fmt_literal(&self, literal: &'static str) -> Result<ItemString, Error> {
-        Ok(ItemString::new(Case::AsIs, literal))
-    }
+    fn fmt_literal(&self, literal: &'static str) -> Result<ItemString, Error> { unreachable!() 
+
+}
 
     /// %c
-    fn fmt_datetime(&mut self, ext: &Extension) -> Result<Item, Error> {
-        self.config.custom.format_datetime(
-            self.config,
-            ext,
-            self.tm,
-            self.wtr,
-        )?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_datetime(&mut self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// %x
-    fn fmt_date(&mut self, ext: &Extension) -> Result<Item, Error> {
-        self.config.custom.format_date(self.config, ext, self.tm, self.wtr)?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_date(&mut self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+}
 
     /// %X
-    fn fmt_time(&mut self, ext: &Extension) -> Result<Item, Error> {
-        self.config.custom.format_time(self.config, ext, self.tm, self.wtr)?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_time(&mut self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+}
 
     /// %r
-    fn fmt_12hour_time(&mut self, ext: &Extension) -> Result<Item, Error> {
-        self.config.custom.format_12hour_time(
-            self.config,
-            ext,
-            self.tm,
-            self.wtr,
-        )?;
-        Ok(Item::AlreadyFormatted)
-    }
+    fn fmt_12hour_time(&mut self, ext: &Extension) -> Result<Item, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Writes the given time zone offset to the writer.
@@ -934,27 +934,27 @@ fn write_offset(
     minute: bool,
     second: bool,
     wtr: &mut BorrowedWriter<'_, '_, '_>,
-) -> Result<(), Error> {
-    let total_seconds = offset.seconds().unsigned_abs();
-    let hours = (total_seconds / (60 * 60)) as u8;
-    let minutes = ((total_seconds / 60) % 60) as u8;
-    let seconds = (total_seconds % 60) as u8;
+) -> Result<(), Error> { unreachable!() 
 
-    wtr.write_ascii_char(if offset.is_negative() { b'-' } else { b'+' })?;
-    wtr.write_int_pad2(hours)?;
-    if minute || minutes != 0 || seconds != 0 {
-        if colon {
-            wtr.write_ascii_char(b':')?;
-        }
-        wtr.write_int_pad2(minutes)?;
-        if second || seconds != 0 {
-            if colon {
-                wtr.write_ascii_char(b':')?;
-            }
-            wtr.write_int_pad2(seconds)?;
-        }
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Extension {
@@ -966,12 +966,12 @@ impl Extension {
         default: Case,
         string: &str,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        if self.flag.is_none() && matches!(default, Case::AsIs) {
-            return wtr.write_str(string);
-        }
-        self.write_str_cold(default, string, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     #[cold]
     #[inline(never)]
@@ -980,28 +980,28 @@ impl Extension {
         default: Case,
         string: &str,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        let case = match self.flag {
-            Some(Flag::Uppercase) => Case::Upper,
-            Some(Flag::Swapcase) => default.swap(),
-            _ => default,
-        };
-        match case {
-            Case::AsIs => {
-                wtr.write_str(string)?;
-            }
-            Case::Upper | Case::Lower => {
-                for ch in string.chars() {
-                    wtr.write_char(if matches!(case, Case::Upper) {
-                        ch.to_ascii_uppercase()
-                    } else {
-                        ch.to_ascii_lowercase()
-                    })?;
-                }
-            }
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given integer using the given padding width and byte, unless
     /// an option in this extension config overrides a default setting.
@@ -1012,41 +1012,41 @@ impl Extension {
         pad_width: u8,
         number: impl Into<i64>,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        let number = number.into();
-        let pad_byte = match self.flag {
-            Some(Flag::PadZero) => b'0',
-            Some(Flag::PadSpace) => b' ',
-            _ => pad_byte,
-        };
-        let pad_width = if matches!(self.flag, Some(Flag::NoPad)) {
-            0
-        } else {
-            self.width.unwrap_or(pad_width)
-        };
-        if number < 0 {
-            // Special case formatting a negative integer with non-zero
-            // padding. This case isn't handled by the `BorrowedWriter`
-            // API, so just handle it specially instead of bloating up
-            // the hot path.
-            if pad_width > 0 {
-                return Self::write_negative_int(
-                    pad_byte,
-                    pad_width,
-                    number.unsigned_abs(),
-                    wtr,
-                );
-            }
-            wtr.write_ascii_char(b'-')?;
-        }
-        let number = number.unsigned_abs();
-        match (pad_byte, pad_width) {
-            (b'0', 2) if number <= 99 => wtr.write_int_pad2(number),
-            (b' ', 2) if number <= 99 => wtr.write_int_pad2_space(number),
-            (b'0', 4) if number <= 9999 => wtr.write_int_pad4(number),
-            _ => wtr.write_int_pad(number, pad_byte, pad_width),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes a negative integer with explicit width, where sign is part of
     /// total width.
@@ -1057,29 +1057,29 @@ impl Extension {
         pad_width: u8,
         number: u64,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        // The sign is part of the total width, so offset the
-        // padding to account for it.
-        let mut pad_width = pad_width.saturating_sub(1);
-        // When padding to spaces, we want the padding first
-        // and then the `-` sign. So handle the padding here
-        // explicitly. For padding to zeros, we handle it
-        // normally (other than offsetting the padding width
-        // above).
-        if pad_byte == b' ' {
-            let d = 1 + number.checked_ilog10().unwrap_or(0) as u8;
-            for _ in 0..pad_width.saturating_sub(d) {
-                wtr.write_ascii_char(b' ')?;
-            }
-            // Don't do any padding to the call below.
-            // We could instead add a `BorrowedWriter::write_int`
-            // routine, but I don't think it's worth doing for
-            // this case.
-            pad_width = 0;
-        }
-        wtr.write_ascii_char(b'-')?;
-        wtr.write_int_pad(number, pad_byte, pad_width)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The case to use when printing a string like weekday or TZ abbreviation.
@@ -1092,13 +1092,13 @@ enum Case {
 
 impl Case {
     /// Swap upper to lowercase, and lower to uppercase.
-    fn swap(self) -> Case {
-        match self {
-            Case::AsIs => Case::AsIs,
-            Case::Upper => Case::Lower,
-            Case::Lower => Case::Upper,
-        }
-    }
+    fn swap(self) -> Case { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

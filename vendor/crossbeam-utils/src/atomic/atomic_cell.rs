@@ -81,15 +81,15 @@ impl<T> AtomicCell<T> {
     ///
     /// assert_eq!(v, 7);
     /// ```
-    pub fn into_inner(self) -> T {
-        let this = ManuallyDrop::new(self);
-        // SAFETY:
-        // - passing `self` by value guarantees that no other threads are concurrently
-        //   accessing the atomic data
-        // - the raw pointer passed in is valid because we got it from an owned value.
-        // - `ManuallyDrop` prevents double dropping `T`
-        unsafe { this.as_ptr().read() }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if operations on values of this type are lock-free.
     ///
@@ -194,9 +194,9 @@ impl<T: Default> AtomicCell<T> {
     /// assert_eq!(five, 5);
     /// assert_eq!(a.into_inner(), 0);
     /// ```
-    pub fn take(&self) -> T {
-        self.swap(Default::default())
-    }
+    pub fn take(&self) -> T { unreachable!() 
+
+}
 }
 
 impl<T: Copy> AtomicCell<T> {
@@ -238,12 +238,12 @@ impl<T: Copy + Eq> AtomicCell<T> {
     /// ```
     // TODO: remove in the next major version.
     #[deprecated(note = "Use `compare_exchange` instead")]
-    pub fn compare_and_swap(&self, current: T, new: T) -> T {
-        match self.compare_exchange(current, new) {
-            Ok(v) => v,
-            Err(v) => v,
-        }
-    }
+    pub fn compare_and_swap(&self, current: T, new: T) -> T { unreachable!() 
+
+
+
+
+}
 
     /// If the current value equals `current`, stores `new` into the atomic cell.
     ///
@@ -290,16 +290,16 @@ impl<T: Copy + Eq> AtomicCell<T> {
     pub fn fetch_update<F>(&self, mut f: F) -> Result<T, T>
     where
         F: FnMut(T) -> Option<T>,
-    {
-        let mut prev = self.load();
-        while let Some(next) = f(prev) {
-            match self.compare_exchange(prev, next) {
-                x @ Ok(_) => return x,
-                Err(next_prev) => prev = next_prev,
-            }
-        }
-        Err(prev)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // `MaybeUninit` prevents `T` from being dropped, so we need to implement `Drop`
@@ -820,22 +820,22 @@ impl AtomicCell<bool> {
     /// assert_eq!(a.load(), false);
     /// ```
     #[inline]
-    pub fn fetch_and(&self, val: bool) -> bool {
-        atomic! {
-            bool, _a,
-            {
-                let a = unsafe { &*(self.as_ptr() as *const atomic::AtomicBool) };
-                a.fetch_and(val, Ordering::AcqRel)
-            },
-            {
-                let _guard = lock(self.as_ptr() as usize).write();
-                let value = unsafe { &mut *(self.as_ptr()) };
-                let old = *value;
-                *value &= val;
-                old
-            }
-        }
-    }
+    pub fn fetch_and(&self, val: bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies logical "nand" to the current value and returns the previous value.
     ///
@@ -856,22 +856,22 @@ impl AtomicCell<bool> {
     /// assert_eq!(a.load(), true);
     /// ```
     #[inline]
-    pub fn fetch_nand(&self, val: bool) -> bool {
-        atomic! {
-            bool, _a,
-            {
-                let a = unsafe { &*(self.as_ptr() as *const atomic::AtomicBool) };
-                a.fetch_nand(val, Ordering::AcqRel)
-            },
-            {
-                let _guard = lock(self.as_ptr() as usize).write();
-                let value = unsafe { &mut *(self.as_ptr()) };
-                let old = *value;
-                *value = !(old & val);
-                old
-            }
-        }
-    }
+    pub fn fetch_nand(&self, val: bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies logical "or" to the current value and returns the previous value.
     ///
@@ -889,22 +889,22 @@ impl AtomicCell<bool> {
     /// assert_eq!(a.load(), true);
     /// ```
     #[inline]
-    pub fn fetch_or(&self, val: bool) -> bool {
-        atomic! {
-            bool, _a,
-            {
-                let a = unsafe { &*(self.as_ptr() as *const atomic::AtomicBool) };
-                a.fetch_or(val, Ordering::AcqRel)
-            },
-            {
-                let _guard = lock(self.as_ptr() as usize).write();
-                let value = unsafe { &mut *(self.as_ptr()) };
-                let old = *value;
-                *value |= val;
-                old
-            }
-        }
-    }
+    pub fn fetch_or(&self, val: bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies logical "xor" to the current value and returns the previous value.
     ///
@@ -922,22 +922,22 @@ impl AtomicCell<bool> {
     /// assert_eq!(a.load(), false);
     /// ```
     #[inline]
-    pub fn fetch_xor(&self, val: bool) -> bool {
-        atomic! {
-            bool, _a,
-            {
-                let a = unsafe { &*(self.as_ptr() as *const atomic::AtomicBool) };
-                a.fetch_xor(val, Ordering::AcqRel)
-            },
-            {
-                let _guard = lock(self.as_ptr() as usize).write();
-                let value = unsafe { &mut *(self.as_ptr()) };
-                let old = *value;
-                *value ^= val;
-                old
-            }
-        }
-    }
+    pub fn fetch_xor(&self, val: bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Default> Default for AtomicCell<T> {
@@ -948,17 +948,17 @@ impl<T: Default> Default for AtomicCell<T> {
 
 impl<T> From<T> for AtomicCell<T> {
     #[inline]
-    fn from(val: T) -> AtomicCell<T> {
-        AtomicCell::new(val)
-    }
+    fn from(val: T) -> AtomicCell<T> { unreachable!() 
+
+}
 }
 
 impl<T: Copy + fmt::Debug> fmt::Debug for AtomicCell<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AtomicCell")
-            .field("value", &self.load())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Returns `true` if values of type `A` can be transmuted into values of type `B`.

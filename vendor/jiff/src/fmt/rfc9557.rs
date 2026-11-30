@@ -121,9 +121,9 @@ pub(crate) struct ParsedAnnotations<'i> {
 
 impl<'i> ParsedAnnotations<'i> {
     /// Return an empty parsed annotations.
-    pub(crate) fn none() -> ParsedAnnotations<'static> {
-        ParsedAnnotations { time_zone: None }
-    }
+    pub(crate) fn none() -> ParsedAnnotations<'static> { unreachable!() 
+
+}
 
     /// Turns this parsed time zone into a structured time zone annotation,
     /// if an annotation was found. Otherwise, returns `Ok(None)`.
@@ -132,19 +132,19 @@ impl<'i> ParsedAnnotations<'i> {
     /// to a `crate::tz::Offset`.
     pub(crate) fn to_time_zone_annotation(
         &self,
-    ) -> Result<Option<TimeZoneAnnotation<'i>>, Error> {
-        let Some(ref parsed) = self.time_zone else { return Ok(None) };
-        Ok(Some(parsed.to_time_zone_annotation()?))
-    }
+    ) -> Result<Option<TimeZoneAnnotation<'i>>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'i> core::fmt::Display for ParsedAnnotations<'i> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if let Some(ref tz) = self.time_zone {
-            core::fmt::Display::fmt(tz, f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// The result of parsing a time zone annotation.
@@ -176,42 +176,42 @@ impl<'i> ParsedTimeZone<'i> {
     /// not.
     pub(crate) fn to_time_zone_annotation(
         &self,
-    ) -> Result<TimeZoneAnnotation<'i>, Error> {
-        let (kind, critical) = match *self {
-            ParsedTimeZone::Named { name, critical } => {
-                let kind = TimeZoneAnnotationKind::from(name);
-                (kind, critical)
-            }
-            ParsedTimeZone::Offset { ref offset, critical } => {
-                let kind = TimeZoneAnnotationKind::Offset(offset.to_offset()?);
-                (kind, critical)
-            }
-        };
-        Ok(TimeZoneAnnotation { kind, critical })
-    }
+    ) -> Result<TimeZoneAnnotation<'i>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'i> core::fmt::Display for ParsedTimeZone<'i> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match *self {
-            ParsedTimeZone::Named { critical, name } => {
-                f.write_str("[")?;
-                if critical {
-                    f.write_str("!")?;
-                }
-                f.write_str(name)?;
-                f.write_str("]")
-            }
-            ParsedTimeZone::Offset { critical, ref offset } => {
-                f.write_str("[")?;
-                if critical {
-                    f.write_str("!")?;
-                }
-                core::fmt::Display::fmt(offset, f)?;
-                f.write_str("]")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A parser for RFC 9557 annotations.
@@ -238,165 +238,165 @@ impl Parser {
     pub(crate) fn parse<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedAnnotations<'i>>, Error> {
-        let Parsed { value: time_zone, mut input } =
-            self.parse_time_zone_annotation(input)?;
-        loop {
-            // We don't actually do anything with any annotation that isn't
-            // a time zone, but we do parse them to ensure validity and to
-            // be able to fail when a critical flag is set. Otherwise, we know
-            // we're done if parsing an annotation doesn't consume any input.
-            let Parsed { value: did_consume, input: unconsumed } =
-                self.parse_annotation(input)?;
-            if !did_consume {
-                break;
-            }
-            input = unconsumed;
-        }
+    ) -> Result<Parsed<'i, ParsedAnnotations<'i>>, Error> { unreachable!() 
 
-        let value = ParsedAnnotations { time_zone };
-        Ok(Parsed { value, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_time_zone_annotation<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<ParsedTimeZone<'i>>>, Error> {
-        let unconsumed = input;
-        let Some((&first, tail)) = input.split_first() else {
-            return Ok(Parsed { value: None, input: unconsumed });
-        };
-        if first != b'[' {
-            return Ok(Parsed { value: None, input: unconsumed });
-        }
-        input = tail;
+    ) -> Result<Parsed<'i, Option<ParsedTimeZone<'i>>>, Error> { unreachable!() 
 
-        let mut critical = false;
-        if let Some(tail) = input.strip_prefix(b"!") {
-            critical = true;
-            input = tail;
-        }
 
-        // If we're starting with a `+` or `-`, then we know we MUST have a
-        // time zone offset annotation. It can't be anything else since neither
-        // an IANA annotation nor a generic key/value annotation can begin with
-        // a `+` or a `-`.
-        if input.starts_with(b"+") || input.starts_with(b"-") {
-            const P: offset::Parser =
-                offset::Parser::new().zulu(false).subminute(false);
 
-            let Parsed { value: offset, input } = P.parse(input)?;
-            let Parsed { input, .. } =
-                self.parse_tz_annotation_close(input)?;
-            let value = Some(ParsedTimeZone::Offset { critical, offset });
-            return Ok(Parsed { value, input });
-        }
 
-        // At this point, we know it's impossible to see an offset. But we
-        // could still see *either* an IANA time zone annotation or a more
-        // generic key-value annotation. We don't know yet. In the latter case,
-        // we'll eventually see an `=` sign. But since IANA time zone names
-        // represent a superset of generic keys, we just parse what we can.
-        // Once we stop, we can check for an `=`.
-        let mkiana = parse::slicer(input);
-        let Parsed { mut input, .. } =
-            self.parse_tz_annotation_iana_name(input)?;
-        // Now that we've parsed the first IANA name component, if this were
-        // actually a generic key/value annotation, the `=` *must* appear here.
-        // Otherwise, we assume we are trying to parse an IANA annotation as it
-        // is the only other possibility and likely the most common case.
-        if input.starts_with(b"=") {
-            // Pretend like we parsed nothing and let the caller try to parse
-            // a generic key/value annotation.
-            return Ok(Parsed { value: None, input: unconsumed });
-        }
-        while let Some(tail) = input.strip_prefix(b"/") {
-            input = tail;
-            let Parsed { input: unconsumed, .. } =
-                self.parse_tz_annotation_iana_name(input)?;
-            input = unconsumed;
-        }
-        // This is OK because all bytes in a IANA TZ annotation are guaranteed
-        // to be ASCII, or else we wouldn't be here. If this turns out to be
-        // a perf issue, we can do an unchecked conversion here. But I figured
-        // it would be better to start conservative.
-        let iana_name = core::str::from_utf8(mkiana(input)).expect("ASCII");
-        let time_zone =
-            Some(ParsedTimeZone::Named { critical, name: iana_name });
-        // And finally, parse the closing bracket.
-        let Parsed { input, .. } = self.parse_tz_annotation_close(input)?;
-        Ok(Parsed { value: time_zone, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, bool>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Ok(Parsed { value: false, input });
-        };
-        if first != b'[' {
-            return Ok(Parsed { value: false, input });
-        }
-        input = tail;
+    ) -> Result<Parsed<'i, bool>, Error> { unreachable!() 
 
-        let mut critical = false;
-        if let Some(tail) = input.strip_prefix(b"!") {
-            critical = true;
-            input = tail;
-        }
 
-        let Parsed { input, .. } = self.parse_annotation_key(input)?;
-        let Parsed { input, .. } = self.parse_annotation_separator(input)?;
-        let Parsed { input, .. } = self.parse_annotation_values(input)?;
-        let Parsed { input, .. } = self.parse_annotation_close(input)?;
 
-        // If the critical flag is set, then we automatically return an error
-        // because we don't support any non-time-zone annotations. When the
-        // critical flag isn't set, we're "permissive" and just validate that
-        // the syntax is correct (as we've already done at this point).
-        if critical {
-            return Err(Error::from(E::UnsupportedAnnotationCritical));
-        }
 
-        Ok(Parsed { value: true, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_tz_annotation_iana_name<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, &'i [u8]>, Error> {
-        let mkname = parse::slicer(input);
-        let Parsed { mut input, .. } =
-            self.parse_tz_annotation_leading_char(input)?;
-        loop {
-            let Parsed { value: did_consume, input: unconsumed } =
-                self.parse_tz_annotation_char(input);
-            if !did_consume {
-                break;
-            }
-            input = unconsumed;
-        }
-        Ok(Parsed { value: mkname(input), input })
-    }
+    ) -> Result<Parsed<'i, &'i [u8]>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_key<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, &'i [u8]>, Error> {
-        let mkkey = parse::slicer(input);
-        let Parsed { mut input, .. } =
-            self.parse_annotation_key_leading_char(input)?;
-        loop {
-            let Parsed { value: did_consume, input: unconsumed } =
-                self.parse_annotation_key_char(input);
-            if !did_consume {
-                break;
-            }
-            input = unconsumed;
-        }
-        Ok(Parsed { value: mkkey(input), input })
-    }
+    ) -> Result<Parsed<'i, &'i [u8]>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // N.B. If we ever actually need the values, this should probably return a
     // `Vec<&'i [u8]>`. (Well, no, because that wouldn't be good for core-only
@@ -405,172 +405,172 @@ impl Parser {
     fn parse_annotation_values<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Parsed { mut input, .. } = self.parse_annotation_value(input)?;
-        while let Some(tail) = input.strip_prefix(b"-") {
-            input = tail;
-            let Parsed { input: unconsumed, .. } =
-                self.parse_annotation_value(input)?;
-            input = unconsumed;
-        }
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_value<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, &'i [u8]>, Error> {
-        let mkvalue = parse::slicer(input);
-        let Parsed { mut input, .. } =
-            self.parse_annotation_value_leading_char(input)?;
-        loop {
-            let Parsed { value: did_consume, input: unconsumed } =
-                self.parse_annotation_value_char(input);
-            if !did_consume {
-                break;
-            }
-            input = unconsumed;
-        }
-        let value = mkvalue(input);
-        Ok(Parsed { value, input })
-    }
+    ) -> Result<Parsed<'i, &'i [u8]>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_tz_annotation_leading_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputAnnotation));
-        };
-        if !matches!(first, b'_' | b'.' | b'A'..=b'Z' | b'a'..=b'z') {
-            return Err(Error::from(E::UnexpectedByteAnnotation {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_tz_annotation_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Parsed<'i, bool> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Parsed { value: false, input };
-        };
+    ) -> Parsed<'i, bool> { unreachable!() 
 
-        if !matches!(
-            first,
-            b'_' | b'.' | b'+' | b'-' | b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z',
-        ) {
-            return Parsed { value: false, input };
-        }
-        Parsed { value: true, input: tail }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_key_leading_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputAnnotationKey));
-        };
-        if !matches!(first, b'_' | b'a'..=b'z') {
-            return Err(Error::from(E::UnexpectedByteAnnotationKey {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_key_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Parsed<'i, bool> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Parsed { value: false, input };
-        };
-        if !matches!(first, b'_' | b'-' | b'0'..=b'9' | b'a'..=b'z') {
-            return Parsed { value: false, input };
-        }
-        Parsed { value: true, input: tail }
-    }
+    ) -> Parsed<'i, bool> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_value_leading_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputAnnotationValue));
-        };
-        if !matches!(first, b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z') {
-            return Err(Error::from(E::UnexpectedByteAnnotationValue {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_value_char<'i>(
         &self,
         input: &'i [u8],
-    ) -> Parsed<'i, bool> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Parsed { value: false, input };
-        };
-        if !matches!(first, b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z') {
-            return Parsed { value: false, input };
-        }
-        Parsed { value: true, input: tail }
-    }
+    ) -> Parsed<'i, bool> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_separator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputAnnotationSeparator));
-        };
-        if first != b'=' {
-            // If we see a /, then it's likely the user was trying to insert a
-            // time zone annotation in the wrong place.
-            return Err(Error::from(if first == b'/' {
-                E::UnexpectedSlashAnnotationSeparator
-            } else {
-                E::UnexpectedByteAnnotationSeparator { byte: first }
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_annotation_close<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputAnnotationClose));
-        };
-        if first != b']' {
-            return Err(Error::from(E::UnexpectedByteAnnotationClose {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_tz_annotation_close<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Err(Error::from(E::EndOfInputTzAnnotationClose));
-        };
-        if first != b']' {
-            return Err(Error::from(E::UnexpectedByteTzAnnotationClose {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input: tail })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

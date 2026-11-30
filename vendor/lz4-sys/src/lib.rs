@@ -61,15 +61,15 @@ pub enum BlockSize {
 }
 
 impl BlockSize {
-    pub fn get_size(&self) -> usize {
-        match self {
-            &BlockSize::Default |
-            &BlockSize::Max64KB => 64 * 1024,
-            &BlockSize::Max256KB => 256 * 1024,
-            &BlockSize::Max1MB => 1 * 1024 * 1024,
-            &BlockSize::Max4MB => 4 * 1024 * 1024,
-        }
-    }
+    pub fn get_size(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]

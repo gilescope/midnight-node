@@ -34,9 +34,9 @@ where
     fn has_type<T>(&self) -> bool
     where
         T: JsCast,
-    {
-        T::is_type_of(self.as_ref())
-    }
+    { unreachable!() 
+
+}
 
     /// Performs a dynamic cast (checked at runtime) of this value into the
     /// target type `T`.
@@ -47,13 +47,13 @@ where
     fn dyn_into<T>(self) -> Result<T, Self>
     where
         T: JsCast,
-    {
-        if self.has_type::<T>() {
-            Ok(self.unchecked_into())
-        } else {
-            Err(self)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Performs a dynamic cast (checked at runtime) of this value into the
     /// target type `T`.
@@ -64,13 +64,13 @@ where
     fn dyn_ref<T>(&self) -> Option<&T>
     where
         T: JsCast,
-    {
-        if self.has_type::<T>() {
-            Some(self.unchecked_ref())
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Performs a zero-cost unchecked cast into the specified type.
     ///
@@ -82,9 +82,9 @@ where
     fn unchecked_into<T>(self) -> T
     where
         T: JsCast,
-    {
-        T::unchecked_from_js(self.into())
-    }
+    { unreachable!() 
+
+}
 
     /// Performs a zero-cost unchecked cast into a reference to the specified
     /// type.
@@ -100,9 +100,9 @@ where
     fn unchecked_ref<T>(&self) -> &T
     where
         T: JsCast,
-    {
-        T::unchecked_from_js_ref(self.as_ref())
-    }
+    { unreachable!() 
+
+}
 
     /// Test whether this JS value is an instance of the type `T`.
     ///
@@ -116,9 +116,9 @@ where
     fn is_instance_of<T>(&self) -> bool
     where
         T: JsCast,
-    {
-        T::instanceof(self.as_ref())
-    }
+    { unreachable!() 
+
+}
 
     /// Performs a dynamic `instanceof` check to see whether the `JsValue`
     /// provided is an instance of this type.
@@ -137,9 +137,9 @@ where
     ///
     /// Other than that, this is intended to be an internal implementation
     /// detail of `has_type` and you likely won't need to call this.
-    fn is_type_of(val: &JsValue) -> bool {
-        Self::instanceof(val)
-    }
+    fn is_type_of(val: &JsValue) -> bool { unreachable!() 
+
+}
 
     /// Performs a zero-cost unchecked conversion from a `JsValue` into an
     /// instance of `Self`
@@ -161,12 +161,12 @@ where
 
 impl<T: JsCast> TryFromJsValue for T {
     #[inline]
-    fn try_from_js_value(val: JsValue) -> Result<Self, JsValue> {
-        val.dyn_into()
-    }
+    fn try_from_js_value(val: JsValue) -> Result<Self, JsValue> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_from_js_value_ref(val: &JsValue) -> Option<Self> {
-        val.clone().dyn_into().ok()
-    }
+    fn try_from_js_value_ref(val: &JsValue) -> Option<Self> { unreachable!() 
+
+}
 }

@@ -250,23 +250,23 @@ pub unsafe fn on_stack<R, F: FnOnce() -> R>(base: *mut u8, size: usize, callback
 /// `callback` must not return (not enforced by typesystem currently because `!` is unstable),
 /// unwind or otherwise return control flow to any of the previous frames.
 #[cfg(switchable_stack)]
-pub unsafe fn replace_stack<F: FnOnce()>(base: *mut u8, size: usize, callback: F) -> ! {
-    extern_item! { unsafe fn with_replaced_stack<F: FnOnce()>(d: usize) -> ! {
-        // Safe to move out, because the closure is essentially forgotten by
-        // this being required to never return...
-        ::core::ptr::read(d as *const F)();
-        ::core::hint::unreachable_unchecked();
-    } }
-    let sp = match StackDirection::new() {
-        StackDirection::Ascending => base,
-        StackDirection::Descending => base.offset(size as isize),
-    };
-    rust_psm_replace_stack(
-        &callback as *const F as usize,
-        with_replaced_stack::<F>,
-        sp,
-        base,
-    );
+pub unsafe fn replace_stack<F: FnOnce()>(base: *mut u8, size: usize, callback: F) -> ! { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The direction into which stack grows as stack frames are made.

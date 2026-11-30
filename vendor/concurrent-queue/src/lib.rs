@@ -238,17 +238,17 @@ impl<T> ConcurrentQueue<T> {
     /// assert_eq!(q.pop(), Ok(5));
     /// assert_eq!(q.pop(), Ok(6));
     /// ```
-    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> {
-        match &self.0 {
-            Inner::Single(q) => q.force_push(value),
-            Inner::Bounded(q) => q.force_push(value),
-            Inner::Unbounded(q) => match q.push(value) {
-                Ok(()) => Ok(None),
-                Err(PushError::Closed(value)) => Err(ForcePushError(value)),
-                Err(PushError::Full(_)) => unreachable!(),
-            },
-        }
-    }
+    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to pop an item from the queue.
     ///
@@ -308,9 +308,9 @@ impl<T> ConcurrentQueue<T> {
     /// assert_eq!(iter.next(), Some(4));
     /// assert_eq!(iter.next(), None);
     /// ```
-    pub fn try_iter(&self) -> TryIter<'_, T> {
-        TryIter { queue: self }
-    }
+    pub fn try_iter(&self) -> TryIter<'_, T> { unreachable!() 
+
+}
 
     /// Returns `true` if the queue is empty.
     ///
@@ -348,13 +348,13 @@ impl<T> ConcurrentQueue<T> {
     /// q.push(1).unwrap();
     /// assert!(q.is_full());
     /// ```
-    pub fn is_full(&self) -> bool {
-        match &self.0 {
-            Inner::Single(q) => q.is_full(),
-            Inner::Bounded(q) => q.is_full(),
-            Inner::Unbounded(q) => q.is_full(),
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of items in the queue.
     ///
@@ -395,13 +395,13 @@ impl<T> ConcurrentQueue<T> {
     /// let q = ConcurrentQueue::<i32>::unbounded();
     /// assert_eq!(q.capacity(), None);
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        match &self.0 {
-            Inner::Single(_) => Some(1),
-            Inner::Bounded(q) => Some(q.capacity()),
-            Inner::Unbounded(_) => None,
-        }
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 
     /// Closes the queue.
     ///
@@ -461,13 +461,13 @@ impl<T> ConcurrentQueue<T> {
 }
 
 impl<T> fmt::Debug for ConcurrentQueue<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ConcurrentQueue")
-            .field("len", &self.len())
-            .field("capacity", &self.capacity())
-            .field("is_closed", &self.is_closed())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An iterator that pops items from a [`ConcurrentQueue`].
@@ -482,17 +482,17 @@ pub struct TryIter<'a, T> {
 }
 
 impl<T> fmt::Debug for TryIter<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Iter").field(&self.queue).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Iterator for TryIter<'_, T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.queue.pop().ok()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// Error which occurs when popping from an empty queue.
@@ -507,41 +507,41 @@ pub enum PopError {
 
 impl PopError {
     /// Returns `true` if the queue is empty but not closed.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            PopError::Empty => true,
-            PopError::Closed => false,
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the queue is empty and closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            PopError::Empty => false,
-            PopError::Closed => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl error::Error for PopError {}
 
 impl fmt::Debug for PopError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PopError::Empty => write!(f, "Empty"),
-            PopError::Closed => write!(f, "Closed"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for PopError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PopError::Empty => write!(f, "Empty"),
-            PopError::Closed => write!(f, "Closed"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Error which occurs when pushing into a full or closed queue.
@@ -556,49 +556,49 @@ pub enum PushError<T> {
 
 impl<T> PushError<T> {
     /// Unwraps the item that couldn't be pushed.
-    pub fn into_inner(self) -> T {
-        match self {
-            PushError::Full(t) => t,
-            PushError::Closed(t) => t,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the queue is full but not closed.
-    pub fn is_full(&self) -> bool {
-        match self {
-            PushError::Full(_) => true,
-            PushError::Closed(_) => false,
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the queue is closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            PushError::Full(_) => false,
-            PushError::Closed(_) => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<T: fmt::Debug> error::Error for PushError<T> {}
 
 impl<T: fmt::Debug> fmt::Debug for PushError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PushError::Full(t) => f.debug_tuple("Full").field(t).finish(),
-            PushError::Closed(t) => f.debug_tuple("Closed").field(t).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for PushError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PushError::Full(_) => write!(f, "Full"),
-            PushError::Closed(_) => write!(f, "Closed"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Error that occurs when force-pushing into a full queue.
@@ -607,21 +607,21 @@ pub struct ForcePushError<T>(pub T);
 
 impl<T> ForcePushError<T> {
     /// Return the inner value that failed to be force-pushed.
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for ForcePushError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ForcePushError").field(&self.0).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for ForcePushError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Closed")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

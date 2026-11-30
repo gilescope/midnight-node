@@ -155,12 +155,12 @@ impl TableFile {
 	}
 
 	#[cfg(feature = "loom")]
-	pub fn slice_at(&self, offset: u64, len: usize) -> MappedBytesGuard {
-		let offset = offset as usize;
-		let map = self.map.read();
-		let (map, _) = map.as_ref().unwrap();
-		MappedBytesGuard::new(map[offset..offset + len].to_vec())
-	}
+	pub fn slice_at(&self, offset: u64, len: usize) -> MappedBytesGuard { unreachable!() 
+
+
+
+
+}
 
 	pub fn write_at(&self, buf: &[u8], offset: u64) -> Result<()> {
 		let map = self.map.read();
@@ -232,18 +232,18 @@ pub struct MappedBytesGuard<'a> {
 
 #[cfg(feature = "loom")]
 impl<'a> MappedBytesGuard<'a> {
-	pub fn new(data: Vec<u8>) -> Self {
-		Self { _phantom: std::marker::PhantomData, data }
-	}
+	pub fn new(data: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "loom")]
 impl<'a> std::ops::Deref for MappedBytesGuard<'a> {
 	type Target = [u8];
 
-	fn deref(&self) -> &Self::Target {
-		self.data.as_slice()
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "loom"))]

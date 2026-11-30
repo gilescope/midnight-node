@@ -32,20 +32,20 @@ type W32 = Wrapping<u32>;
 
 // FIPS 180-4 4.1.1
 #[inline]
-fn parity(x: W32, y: W32, z: W32) -> W32 {
-    x ^ y ^ z
+fn parity(x: W32, y: W32, z: W32) -> W32 { unreachable!() 
+
 }
 
 type State = [W32; CHAINING_WORDS];
 const ROUNDS: usize = 80;
 
-pub fn sha1_block_data_order(state: &mut State32, data: AsChunks<u8, { BLOCK_LEN.into() }>) {
-    // The unwrap won't fail because `CHAINING_WORDS` is smaller than the
-    // length.
-    let state: &mut State = (&mut state[..CHAINING_WORDS]).try_into().unwrap();
-    // SAFETY: The caller guarantees that this is called with data pointing to `num`
-    // `BLOCK_LEN`-long blocks.
-    *state = block_data_order(*state, data)
+pub fn sha1_block_data_order(state: &mut State32, data: AsChunks<u8, { BLOCK_LEN.into() }>) { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]

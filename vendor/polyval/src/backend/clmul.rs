@@ -27,23 +27,23 @@ impl KeySizeUser for Polyval {
 
 impl Polyval {
     /// Initialize POLYVAL with the given `H` field element and initial block
-    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self {
-        unsafe {
-            // `_mm_loadu_si128` performs an unaligned load
-            #[allow(clippy::cast_ptr_alignment)]
-            Self {
-                h: _mm_loadu_si128(h.as_ptr() as *const __m128i),
-                y: _mm_loadu_si128(&init_block.to_be_bytes()[..] as *const _ as *const __m128i),
-            }
-        }
-    }
+    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl KeyInit for Polyval {
     /// Initialize POLYVAL with the given `H` field element
-    fn new(h: &Key) -> Self {
-        Self::new_with_init_block(h, 0)
-    }
+    fn new(h: &Key) -> Self { unreachable!() 
+
+}
 }
 
 impl BlockSizeUser for Polyval {
@@ -55,18 +55,18 @@ impl ParBlocksSizeUser for Polyval {
 }
 
 impl UhfBackend for Polyval {
-    fn proc_block(&mut self, x: &Block) {
-        unsafe {
-            self.mul(x);
-        }
-    }
+    fn proc_block(&mut self, x: &Block) { unreachable!() 
+
+
+
+}
 }
 
 impl Polyval {
     /// Get GHASH output
-    pub(crate) fn finalize(self) -> Tag {
-        unsafe { core::mem::transmute(self.y) }
-    }
+    pub(crate) fn finalize(self) -> Tag { unreachable!() 
+
+}
 }
 
 impl Polyval {
@@ -133,20 +133,20 @@ impl Polyval {
 }
 
 impl Reset for Polyval {
-    fn reset(&mut self) {
-        unsafe {
-            self.y = _mm_setzero_si128();
-        }
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Drop for Polyval {
-    fn drop(&mut self) {
-        use zeroize::Zeroize;
-        self.h.zeroize();
-        self.y.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[inline(always)]

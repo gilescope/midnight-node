@@ -125,21 +125,21 @@ impl<'buf, Fd: AsFd> RawDir<'buf, Fd> {
     ///     buf.reserve(new_capacity);
     /// }
     /// ```
-    pub fn new(fd: Fd, buf: &'buf mut [MaybeUninit<u8>]) -> Self {
-        Self {
-            fd,
-            buf: {
-                let offset = buf.as_ptr().align_offset(align_of::<linux_dirent64>());
-                if offset < buf.len() {
-                    &mut buf[offset..]
-                } else {
-                    &mut []
-                }
-            },
-            initialized: 0,
-            offset: 0,
-        }
-    }
+    pub fn new(fd: Fd, buf: &'buf mut [MaybeUninit<u8>]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A raw directory entry, similar to [`std::fs::DirEntry`].
@@ -153,42 +153,42 @@ pub struct RawDirEntry<'a> {
 }
 
 impl<'a> fmt::Debug for RawDirEntry<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut f = f.debug_struct("RawDirEntry");
-        f.field("file_name", &self.file_name());
-        f.field("file_type", &self.file_type());
-        f.field("ino", &self.ino());
-        f.field("next_entry_cookie", &self.next_entry_cookie());
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a> RawDirEntry<'a> {
     /// Returns the file name of this directory entry.
     #[inline]
-    pub fn file_name(&self) -> &CStr {
-        self.file_name
-    }
+    pub fn file_name(&self) -> &CStr { unreachable!() 
+
+}
 
     /// Returns the type of this directory entry.
     #[inline]
-    pub fn file_type(&self) -> FileType {
-        FileType::from_dirent_d_type(self.file_type)
-    }
+    pub fn file_type(&self) -> FileType { unreachable!() 
+
+}
 
     /// Returns the inode number of this directory entry.
     #[inline]
     #[doc(alias = "inode_number")]
-    pub fn ino(&self) -> u64 {
-        self.inode_number
-    }
+    pub fn ino(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the seek cookie to the next directory entry.
     #[inline]
     #[doc(alias = "off")]
-    pub fn next_entry_cookie(&self) -> u64 {
-        self.next_entry_cookie as u64
-    }
+    pub fn next_entry_cookie(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<'buf, Fd: AsFd> RawDir<'buf, Fd> {
@@ -199,44 +199,44 @@ impl<'buf, Fd: AsFd> RawDir<'buf, Fd> {
     /// with GAT support once one becomes available.
     #[allow(unsafe_code)]
     #[allow(clippy::should_implement_trait)]
-    pub fn next(&mut self) -> Option<io::Result<RawDirEntry<'_>>> {
-        if self.is_buffer_empty() {
-            match getdents_uninit(self.fd.as_fd(), self.buf) {
-                Ok(0) => return None,
-                Ok(bytes_read) => {
-                    self.initialized = bytes_read;
-                    self.offset = 0;
-                }
-                Err(e) => return Some(Err(e)),
-            }
-        }
+    pub fn next(&mut self) -> Option<io::Result<RawDirEntry<'_>>> { unreachable!() 
 
-        let dirent_ptr = self.buf[self.offset..].as_ptr();
-        // SAFETY:
-        // - This data is initialized by the check above.
-        //   - Assumption: the kernel will not give us partial structs.
-        // - Assumption: the kernel uses proper alignment between structs.
-        // - The starting pointer is aligned (performed in `RawDir::new`).
-        let dirent = unsafe { &*dirent_ptr.cast::<linux_dirent64>() };
 
-        self.offset += usize::from(dirent.d_reclen);
 
-        Some(Ok(RawDirEntry {
-            file_type: dirent.d_type,
-            inode_number: dirent.d_ino.into(),
-            next_entry_cookie: dirent.d_off.into(),
-            // SAFETY: The kernel guarantees a NUL-terminated string.
-            file_name: unsafe { CStr::from_ptr(dirent.d_name.as_ptr().cast()) },
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the internal buffer is empty and will be refilled when
     /// calling [`next`].
     ///
     /// [`next`]: Self::next
-    pub fn is_buffer_empty(&self) -> bool {
-        self.offset >= self.initialized
-    }
+    pub fn is_buffer_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// ```compile_fail

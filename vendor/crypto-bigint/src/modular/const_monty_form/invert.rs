@@ -83,13 +83,13 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Invert for ConstMontyForm<MOD, LIMBS> {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> Self::Output {
-        self.invert()
-    }
+    fn invert(&self) -> Self::Output { unreachable!() 
 
-    fn invert_vartime(&self) -> Self::Output {
-        self.invert_vartime()
-    }
+}
+
+    fn invert_vartime(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

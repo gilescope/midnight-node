@@ -668,9 +668,9 @@ impl Radium for Cell<bool> {
     /// Radium::fetch_add(&cell, true, Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_add(&self, _value: bool, _order: Ordering) -> bool {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_add(&self, _value: bool, _order: Ordering) -> bool { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -679,9 +679,9 @@ impl Radium for Cell<bool> {
     /// Radium::fetch_sub(&cell, true, Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_sub(&self, _value: bool, _order: Ordering) -> bool {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_sub(&self, _value: bool, _order: Ordering) -> bool { unreachable!() 
+
+}
 }
 
 if_atomic!(if atomic(ptr) {
@@ -770,9 +770,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_and(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_and(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_and(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -781,9 +781,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_nand(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_nand(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_nand(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -792,9 +792,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_or(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_or(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_or(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -803,9 +803,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_xor(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_xor(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_xor(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -814,9 +814,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_add(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_add(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_add(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 
     /// ```compile_fail
     /// # use std::{ptr, sync::atomic::*, cell::*};
@@ -825,9 +825,9 @@ impl<T> Radium for Cell<*mut T> {
     /// Radium::fetch_sub(&cell, ptr::null_mut(), Ordering::Relaxed);
     /// ```
     #[doc(hidden)]
-    fn fetch_sub(&self, _value: *mut T, _order: Ordering) -> *mut T {
-        unreachable!("This method statically cannot be called")
-    }
+    fn fetch_sub(&self, _value: *mut T, _order: Ordering) -> *mut T { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

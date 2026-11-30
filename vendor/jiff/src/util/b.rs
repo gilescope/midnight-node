@@ -494,13 +494,13 @@ pub(crate) trait Bounds: Sized {
     /// This returns an error if the given integer does not fit in the bounds
     /// prescribed by this trait implementation.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn check128(n: impl Into<i128>) -> Result<Self::Primitive, BoundsError> {
-        let n = n.into();
-        if !(Self::MIN.as_i128() <= n && n <= Self::MAX.as_i128()) {
-            return Err(Self::error());
-        }
-        Ok(Self::Primitive::from_i128(n))
-    }
+    fn check128(n: impl Into<i128>) -> Result<Self::Primitive, BoundsError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Checks whether the given integer, in the same primitive representation
     /// as this boundary type, is in bounds.
@@ -510,12 +510,12 @@ pub(crate) trait Bounds: Sized {
     /// This returns an error if the given integer does not fit in the bounds
     /// prescribed by this trait implementation.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn check_self(n: Self::Primitive) -> Result<Self::Primitive, BoundsError> {
-        if !(Self::MIN <= n && n <= Self::MAX) {
-            return Err(Self::error());
-        }
-        Ok(n)
-    }
+    fn check_self(n: Self::Primitive) -> Result<Self::Primitive, BoundsError> { unreachable!() 
+
+
+
+
+}
 
     /// Parses a 64-bit integer from the beginning to the end of the given
     /// slice of bytes.
@@ -532,9 +532,9 @@ pub(crate) trait Bounds: Sized {
     /// Note that the error can either be a parsing error or it can be a
     /// boundary error.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse(bytes: &[u8]) -> Result<Self::Primitive, Error> {
-        Ok(Self::check(crate::util::parse::i64(bytes)?)?)
-    }
+    fn parse(bytes: &[u8]) -> Result<Self::Primitive, Error> { unreachable!() 
+
+}
 
     /// Performs checked addition using this boundary type's primitive
     /// representation.
@@ -547,9 +547,9 @@ pub(crate) trait Bounds: Sized {
     fn checked_add(
         n1: Self::Primitive,
         n2: Self::Primitive,
-    ) -> Result<Self::Primitive, BoundsError> {
-        Self::check_self(n1.checked_add(n2).ok_or_else(Self::error)?)
-    }
+    ) -> Result<Self::Primitive, BoundsError> { unreachable!() 
+
+}
 
     /// Performs checked subtraction using this boundary type's primitive
     /// representation.
@@ -562,9 +562,9 @@ pub(crate) trait Bounds: Sized {
     fn checked_sub(
         n1: Self::Primitive,
         n2: Self::Primitive,
-    ) -> Result<Self::Primitive, BoundsError> {
-        Self::check_self(n1.checked_sub(n2).ok_or_else(Self::error)?)
-    }
+    ) -> Result<Self::Primitive, BoundsError> { unreachable!() 
+
+}
 
     /// Performs checked multiplication using this boundary type's primitive
     /// representation.
@@ -577,9 +577,9 @@ pub(crate) trait Bounds: Sized {
     fn checked_mul(
         n1: Self::Primitive,
         n2: Self::Primitive,
-    ) -> Result<Self::Primitive, BoundsError> {
-        Self::check_self(n1.checked_mul(n2).ok_or_else(Self::error)?)
-    }
+    ) -> Result<Self::Primitive, BoundsError> { unreachable!() 
+
+}
 }
 
 /// A simple trait for making `int as int` usable in a generic context.
@@ -667,9 +667,9 @@ impl<B> RawBoundsError<B> {
 }
 
 impl<B> Clone for RawBoundsError<B> {
-    fn clone(&self) -> RawBoundsError<B> {
-        RawBoundsError::new()
-    }
+    fn clone(&self) -> RawBoundsError<B> { unreachable!() 
+
+}
 }
 
 impl<B, P> core::fmt::Debug for RawBoundsError<B>
@@ -677,13 +677,13 @@ where
     B: Bounds<Primitive = P>,
     P: core::fmt::Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RawBoundsError")
-            .field("what", &B::WHAT)
-            .field("min", &B::MIN)
-            .field("max", &B::MAX)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B, P> core::fmt::Display for RawBoundsError<B>
@@ -691,15 +691,15 @@ where
     B: Bounds<Primitive = P>,
     P: core::fmt::Display,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(
-            f,
-            "parameter '{what}' is not in the required range of {min}..={max}",
-            what = B::WHAT,
-            min = B::MIN,
-            max = B::MAX,
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Like `BoundsError`, but maintained manually.
@@ -714,57 +714,57 @@ pub(crate) enum SpecialBoundsError {
 }
 
 impl core::fmt::Display for SpecialBoundsError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::SpecialBoundsError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let (what, min, max) = match *self {
-            UnixNanoseconds => (
-                "Unix timestamp nanoseconds",
-                UnixMicroseconds::MIN as i128 * (NANOS_PER_MICRO as i128),
-                UnixMicroseconds::MAX as i128 * (NANOS_PER_MICRO as i128),
-            ),
-            SignedToUnsignedDuration => {
-                return f.write_str(
-                    "negative signed durations cannot be converted \
-                     to an unsigned duration",
-                );
-            }
-            SignedDurationFloatOutOfRangeF32 => {
-                return write!(
-                    f,
-                    "parameter 'floating point seconds' is not in \
-                     the required range of {min}..={max}",
-                    min = i64::MIN as f32,
-                    max = i64::MAX as f32,
-                );
-            }
-            SignedDurationFloatOutOfRangeF64 => {
-                return write!(
-                    f,
-                    "parameter 'floating point seconds' is not in \
-                     the required range of {min}..={max}",
-                    min = i64::MIN as f64,
-                    max = i64::MAX as f64,
-                );
-            }
-        };
-        write!(
-            f,
-            "parameter '{what}' is not in the required range of {min}..={max}",
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SpecialBoundsError> for Error {
-    fn from(err: SpecialBoundsError) -> Error {
-        Error::special_bounds(err)
-    }
+    fn from(err: SpecialBoundsError) -> Error { unreachable!() 
+
+}
 }
 
 impl crate::error::IntoError for SpecialBoundsError {
-    fn into_error(self) -> Error {
-        self.into()
-    }
+    fn into_error(self) -> Error { unreachable!() 
+
+}
 }
 
 /// A representation of a numeric sign.
@@ -783,233 +783,233 @@ pub(crate) enum Sign {
 }
 
 impl Sign {
-    pub(crate) fn is_zero(self) -> bool {
-        matches!(self, Sign::Zero)
-    }
+    pub(crate) fn is_zero(self) -> bool { unreachable!() 
 
-    pub(crate) fn is_positive(self) -> bool {
-        matches!(self, Sign::Positive)
-    }
+}
 
-    pub(crate) fn is_negative(self) -> bool {
-        matches!(self, Sign::Negative)
-    }
+    pub(crate) fn is_positive(self) -> bool { unreachable!() 
 
-    pub(crate) fn signum(self) -> i8 {
-        self.as_i8()
-    }
+}
 
-    pub(crate) fn as_i8(self) -> i8 {
-        self as i8
-    }
+    pub(crate) fn is_negative(self) -> bool { unreachable!() 
 
-    pub(crate) fn as_i16(self) -> i16 {
-        i16::from(self.as_i8())
-    }
+}
 
-    pub(crate) fn as_i32(self) -> i32 {
-        i32::from(self.as_i8())
-    }
+    pub(crate) fn signum(self) -> i8 { unreachable!() 
 
-    pub(crate) fn as_i64(self) -> i64 {
-        i64::from(self.as_i8())
-    }
+}
 
-    pub(crate) fn as_i128(self) -> i128 {
-        i128::from(self.as_i8())
-    }
+    pub(crate) fn as_i8(self) -> i8 { unreachable!() 
 
-    pub(crate) fn from_ordinals<T: Ord>(t1: T, t2: T) -> Sign {
-        use core::cmp::Ordering::*;
-        match t1.cmp(&t2) {
-            Less => Sign::Negative,
-            Equal => Sign::Zero,
-            Greater => Sign::Positive,
-        }
-    }
+}
+
+    pub(crate) fn as_i16(self) -> i16 { unreachable!() 
+
+}
+
+    pub(crate) fn as_i32(self) -> i32 { unreachable!() 
+
+}
+
+    pub(crate) fn as_i64(self) -> i64 { unreachable!() 
+
+}
+
+    pub(crate) fn as_i128(self) -> i128 { unreachable!() 
+
+}
+
+    pub(crate) fn from_ordinals<T: Ord>(t1: T, t2: T) -> Sign { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl core::ops::Neg for Sign {
     type Output = Sign;
 
-    fn neg(self) -> Sign {
-        match self {
-            Sign::Positive => Sign::Negative,
-            Sign::Zero => Sign::Zero,
-            Sign::Negative => Sign::Positive,
-        }
-    }
+    fn neg(self) -> Sign { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<i8> for Sign {
-    fn from(n: i8) -> Sign {
-        Sign::from(i64::from(n))
-    }
+    fn from(n: i8) -> Sign { unreachable!() 
+
+}
 }
 
 impl From<i16> for Sign {
-    fn from(n: i16) -> Sign {
-        Sign::from(i64::from(n))
-    }
+    fn from(n: i16) -> Sign { unreachable!() 
+
+}
 }
 
 impl From<i32> for Sign {
-    fn from(n: i32) -> Sign {
-        Sign::from(i64::from(n))
-    }
+    fn from(n: i32) -> Sign { unreachable!() 
+
+}
 }
 
 impl From<i64> for Sign {
-    fn from(n: i64) -> Sign {
-        if n == 0 {
-            Sign::Zero
-        } else if n > 0 {
-            Sign::Positive
-        } else {
-            Sign::Negative
-        }
-    }
+    fn from(n: i64) -> Sign { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<i128> for Sign {
-    fn from(n: i128) -> Sign {
-        if n == 0 {
-            Sign::Zero
-        } else if n > 0 {
-            Sign::Positive
-        } else {
-            Sign::Negative
-        }
-    }
+    fn from(n: i128) -> Sign { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<f64> for Sign {
-    fn from(n: f64) -> Sign {
-        use core::num::FpCategory::*;
+    fn from(n: f64) -> Sign { unreachable!() 
 
-        // This is a little odd, but we want +/- 0 to
-        // always have a sign of zero, so as to be consistent
-        // with how we deal with signed integers.
-        //
-        // As for NaN... It should generally be a bug if
-        // Jiff ever materializes a NaN. Notably, I do not
-        // believe there are any APIs in which a float is
-        // given from the caller. Jiff only ever uses them
-        // internally or returns them. So if we get a NaN,
-        // it's on us. If we do, just assign it a zero sign?
-        if matches!(n.classify(), Nan | Zero) {
-            Sign::Zero
-        } else if n.is_sign_positive() {
-            Sign::Positive
-        } else {
-            Sign::Negative
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SignedDuration> for Sign {
-    fn from(n: SignedDuration) -> Sign {
-        if n.is_zero() {
-            Sign::Zero
-        } else if n.is_positive() {
-            Sign::Positive
-        } else {
-            Sign::Negative
-        }
-    }
+    fn from(n: SignedDuration) -> Sign { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::ops::Mul<Sign> for Sign {
     type Output = Sign;
-    fn mul(self, rhs: Sign) -> Sign {
-        match (self, rhs) {
-            (Sign::Zero, _) | (_, Sign::Zero) => Sign::Zero,
-            (Sign::Positive, Sign::Positive) => Sign::Positive,
-            (Sign::Negative, Sign::Negative) => Sign::Positive,
-            (Sign::Positive, Sign::Negative) => Sign::Negative,
-            (Sign::Negative, Sign::Positive) => Sign::Negative,
-        }
-    }
+    fn mul(self, rhs: Sign) -> Sign { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::ops::Mul<i8> for Sign {
     type Output = i8;
-    fn mul(self, n: i8) -> i8 {
-        self.as_i8() * n
-    }
+    fn mul(self, n: i8) -> i8 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<Sign> for i8 {
     type Output = i8;
-    fn mul(self, n: Sign) -> i8 {
-        self * n.as_i8()
-    }
+    fn mul(self, n: Sign) -> i8 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<i16> for Sign {
     type Output = i16;
-    fn mul(self, n: i16) -> i16 {
-        self.as_i16() * n
-    }
+    fn mul(self, n: i16) -> i16 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<Sign> for i16 {
     type Output = i16;
-    fn mul(self, n: Sign) -> i16 {
-        self * n.as_i16()
-    }
+    fn mul(self, n: Sign) -> i16 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<i32> for Sign {
     type Output = i32;
-    fn mul(self, n: i32) -> i32 {
-        self.as_i32() * n
-    }
+    fn mul(self, n: i32) -> i32 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<Sign> for i32 {
     type Output = i32;
-    fn mul(self, n: Sign) -> i32 {
-        self * n.as_i32()
-    }
+    fn mul(self, n: Sign) -> i32 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<i64> for Sign {
     type Output = i64;
-    fn mul(self, n: i64) -> i64 {
-        self.as_i64() * n
-    }
+    fn mul(self, n: i64) -> i64 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<Sign> for i64 {
     type Output = i64;
-    fn mul(self, n: Sign) -> i64 {
-        self * n.as_i64()
-    }
+    fn mul(self, n: Sign) -> i64 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<i128> for Sign {
     type Output = i128;
-    fn mul(self, n: i128) -> i128 {
-        self.as_i128() * n
-    }
+    fn mul(self, n: i128) -> i128 { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<Sign> for i128 {
     type Output = i128;
-    fn mul(self, n: Sign) -> i128 {
-        self * n.as_i128()
-    }
+    fn mul(self, n: Sign) -> i128 { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Sign {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if self.is_negative() {
-            f.write_str("-")
-        } else {
-            Ok(())
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 mod checkc {

@@ -73,6 +73,6 @@ pub fn compress_b(h: &mut [u64; 8], t: &mut [u64; 2], buf: &[u8], last: LastBloc
     compressbody!(b, h, t, u64, read_u64v_le, buf, last)
 }
 
-pub fn compress_s(h: &mut [u32; 8], t: &mut [u32; 2], buf: &[u8], last: LastBlock) {
-    compressbody!(s, h, t, u32, read_u32v_le, buf, last)
+pub fn compress_s(h: &mut [u32; 8], t: &mut [u32; 2], buf: &[u8], last: LastBlock) { unreachable!() 
+
 }

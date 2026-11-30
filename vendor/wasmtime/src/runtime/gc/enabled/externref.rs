@@ -213,39 +213,39 @@ impl ExternRef {
     pub fn new<T>(mut context: impl AsContextMut, value: T) -> Result<Rooted<ExternRef>>
     where
         T: 'static + Any + Send + Sync,
-    {
-        let ctx = context.as_context_mut().0;
-        Self::_new(ctx, value)
-    }
+    { unreachable!() 
+
+
+}
 
     pub(crate) fn _new<T>(store: &mut StoreOpaque, value: T) -> Result<Rooted<ExternRef>>
     where
         T: 'static + Any + Send + Sync,
-    {
-        // Allocate the box once, regardless how many gc-and-retry attempts we
-        // make.
-        let value: Box<dyn Any + Send + Sync> = Box::new(value);
+    { unreachable!() 
 
-        let gc_ref = store
-            .retry_after_gc(value, |store, value| {
-                store
-                    .gc_store_mut()?
-                    .alloc_externref(value)
-                    .context("unrecoverable error when allocating new `externref`")?
-                    .map_err(|(x, n)| GcHeapOutOfMemory::new(x, n).into())
-            })
-            // Translate the `GcHeapOutOfMemory`'s inner value from the boxed
-            // trait object into `T`.
-            .map_err(
-                |e| match e.downcast::<GcHeapOutOfMemory<Box<dyn Any + Send + Sync>>>() {
-                    Ok(oom) => oom.map_inner(|x| *x.downcast::<T>().unwrap()).into(),
-                    Err(e) => e,
-                },
-            )?;
 
-        let mut ctx = AutoAssertNoGc::new(store);
-        Ok(Self::from_cloned_gc_ref(&mut ctx, gc_ref.into()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Asynchronously allocates a new `ExternRef` wrapping the given value.
     ///
@@ -326,10 +326,10 @@ impl ExternRef {
     pub async fn new_async<T>(mut context: impl AsContextMut, value: T) -> Result<Rooted<ExternRef>>
     where
         T: 'static + Any + Send + Sync,
-    {
-        let ctx = context.as_context_mut().0;
-        Self::_new_async(ctx, value).await
-    }
+    { unreachable!() 
+
+
+}
 
     #[cfg(feature = "async")]
     pub(crate) async fn _new_async<T>(
@@ -338,32 +338,32 @@ impl ExternRef {
     ) -> Result<Rooted<ExternRef>>
     where
         T: 'static + Any + Send + Sync,
-    {
-        // Allocate the box once, regardless how many gc-and-retry attempts we
-        // make.
-        let value: Box<dyn Any + Send + Sync> = Box::new(value);
+    { unreachable!() 
 
-        let gc_ref = store
-            .retry_after_gc_async(value, |store, value| {
-                store
-                    .gc_store_mut()?
-                    .alloc_externref(value)
-                    .context("unrecoverable error when allocating new `externref`")?
-                    .map_err(|(x, n)| GcHeapOutOfMemory::new(x, n).into())
-            })
-            .await
-            // Translate the `GcHeapOutOfMemory`'s inner value from the boxed
-            // trait object into `T`.
-            .map_err(
-                |e| match e.downcast::<GcHeapOutOfMemory<Box<dyn Any + Send + Sync>>>() {
-                    Ok(oom) => oom.map_inner(|x| *x.downcast::<T>().unwrap()).into(),
-                    Err(e) => e,
-                },
-            )?;
 
-        let mut ctx = AutoAssertNoGc::new(store);
-        Ok(Self::from_cloned_gc_ref(&mut ctx, gc_ref.into()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert an `anyref` into an `externref`.
     ///
@@ -409,10 +409,10 @@ impl ExternRef {
     pub fn convert_any(
         mut context: impl AsContextMut,
         anyref: Rooted<AnyRef>,
-    ) -> Result<Rooted<ExternRef>> {
-        let mut store = AutoAssertNoGc::new(context.as_context_mut().0);
-        Self::_convert_any(&mut store, anyref)
-    }
+    ) -> Result<Rooted<ExternRef>> { unreachable!() 
+
+
+}
 
     pub(crate) fn _convert_any(
         store: &mut AutoAssertNoGc<'_>,
@@ -478,16 +478,16 @@ impl ExternRef {
     ) -> Result<Option<&'a (dyn Any + Send + Sync)>>
     where
         T: 'static,
-    {
-        let store = store.into().0;
-        let gc_ref = self.inner.try_gc_ref(&store)?;
-        let gc_store = store.gc_store()?;
-        if let Some(externref) = gc_ref.as_externref(&*gc_store.gc_heap) {
-            Ok(Some(gc_store.externref_host_data(externref)))
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get an exclusive borrow of the underlying data for this `ExternRef`.
     ///
@@ -526,19 +526,19 @@ impl ExternRef {
     ) -> Result<Option<&'a mut (dyn Any + Send + Sync)>>
     where
         T: 'static,
-    {
-        let store = store.into().0;
-        // NB: need to do an unchecked copy to release the borrow on the store
-        // so that we can get the store's GC store. But importantly we cannot
-        // trigger a GC while we are working with `gc_ref` here.
-        let gc_ref = self.inner.try_gc_ref(store)?.unchecked_copy();
-        let gc_store = store.gc_store_mut()?;
-        if let Some(externref) = gc_ref.as_externref(&*gc_store.gc_heap) {
-            Ok(Some(gc_store.externref_host_data_mut(externref)))
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new strongly-owned [`ExternRef`] from the raw value provided.
     ///
@@ -571,10 +571,10 @@ impl ExternRef {
     /// [`Store`]: crate::Store
     /// [`TypedFunc`]: crate::TypedFunc
     /// [`ValRaw`]: crate::ValRaw
-    pub fn from_raw(mut store: impl AsContextMut, raw: u32) -> Option<Rooted<ExternRef>> {
-        let mut store = AutoAssertNoGc::new(store.as_context_mut().0);
-        Self::_from_raw(&mut store, raw)
-    }
+    pub fn from_raw(mut store: impl AsContextMut, raw: u32) -> Option<Rooted<ExternRef>> { unreachable!() 
+
+
+}
 
     // (Not actually memory unsafe since we have indexed GC heaps.)
     pub(crate) fn _from_raw(store: &mut AutoAssertNoGc, raw: u32) -> Option<Rooted<ExternRef>> {
@@ -609,124 +609,124 @@ impl ExternRef {
 
 unsafe impl WasmTy for Rooted<ExternRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Extern))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        unreachable!()
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::externref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_externref(), ExternRef::from_cloned_gc_ref)
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<Rooted<ExternRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::EXTERNREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        unreachable!()
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <Rooted<ExternRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::externref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <Rooted<ExternRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_externref(),
-            ExternRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 unsafe impl WasmTy for ManuallyRooted<ExternRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Extern))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        unreachable!()
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        true
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::externref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_externref(), ExternRef::from_cloned_gc_ref)
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<ManuallyRooted<ExternRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::EXTERNREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.as_ref()
-            .map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        unreachable!()
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <ManuallyRooted<ExternRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::externref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <ManuallyRooted<ExternRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_externref(),
-            ExternRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

@@ -82,23 +82,23 @@ pub struct NoFunc {
 impl NoFunc {
     /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference.
     #[inline]
-    pub fn null() -> Option<NoFunc> {
-        None
-    }
+    pub fn null() -> Option<NoFunc> { unreachable!() 
+
+}
 
     /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference as a
     /// [`Ref`].
     #[inline]
-    pub fn null_ref() -> Ref {
-        Ref::Func(None)
-    }
+    pub fn null_ref() -> Ref { unreachable!() 
+
+}
 
     /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference as a
     /// [`Val`].
     #[inline]
-    pub fn null_val() -> Val {
-        Val::FuncRef(None)
-    }
+    pub fn null_val() -> Val { unreachable!() 
+
+}
 }
 
 /// A WebAssembly function which can be called.
@@ -373,15 +373,15 @@ impl Func {
         store: impl AsContextMut<Data = T>,
         ty: FuncType,
         func: impl Fn(Caller<'_, T>, &[Val], &mut [Val]) -> Result<()> + Send + Sync + 'static,
-    ) -> Self {
-        assert!(ty.comes_from_same_engine(store.as_context().engine()));
-        let ty_clone = ty.clone();
-        unsafe {
-            Func::new_unchecked(store, ty, move |caller, values| {
-                Func::invoke_host_func_for_wasm(caller, &ty_clone, values, &func)
-            })
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new [`Func`] with the given arguments, although has fewer
     /// runtime checks than [`Func::new`].
@@ -415,18 +415,18 @@ impl Func {
         mut store: impl AsContextMut<Data = T>,
         ty: FuncType,
         func: impl Fn(Caller<'_, T>, &mut [ValRaw]) -> Result<()> + Send + Sync + 'static,
-    ) -> Self {
-        assert!(ty.comes_from_same_engine(store.as_context().engine()));
-        let store = store.as_context_mut().0;
+    ) -> Self { unreachable!() 
 
-        // SAFETY: the contract required by `new_unchecked` is the same as the
-        // contract required by this function itself.
-        let host = unsafe { HostFunc::new_unchecked(store.engine(), ty, func) };
 
-        // SAFETY: the `T` used by `func` matches the `T` of the store we're
-        // inserting into via this function's type signature.
-        unsafe { host.into_func(store) }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new host-defined WebAssembly function which, when called,
     /// will run the asynchronous computation defined by `func` to completion
@@ -512,26 +512,26 @@ impl Func {
             + Sync
             + 'static,
         T: 'static,
-    {
-        assert!(
-            store.as_context().async_support(),
-            "cannot use `new_async` without enabling async support in the config"
-        );
-        assert!(ty.comes_from_same_engine(store.as_context().engine()));
-        return Func::new(
-            store,
-            ty,
-            move |Caller { store, caller }, params, results| {
-                store.with_blocking(|store, cx| {
-                    cx.block_on(core::pin::Pin::from(func(
-                        Caller { store, caller },
-                        params,
-                        results,
-                    )))
-                })?
-            },
-        );
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Func` from a store and a funcref within that store.
     ///
@@ -802,14 +802,14 @@ impl Func {
     ) -> Func
     where
         T: 'static,
-    {
-        let store = store.as_context_mut().0;
-        let host = HostFunc::wrap(store.engine(), func);
+    { unreachable!() 
 
-        // SAFETY: The `T` the closure takes is the same as the `T` of the store
-        // we're inserting into via the type signature above.
-        unsafe { host.into_func(store) }
-    }
+
+
+
+
+
+}
 
     #[cfg(feature = "async")]
     fn wrap_inner<F, T, Params, Results>(mut store: impl AsContextMut<Data = T>, func: F) -> Func
@@ -818,14 +818,14 @@ impl Func {
         Params: WasmTyList,
         Results: WasmRet,
         T: 'static,
-    {
-        let store = store.as_context_mut().0;
-        let host = HostFunc::wrap_inner(store.engine(), func);
+    { unreachable!() 
 
-        // SAFETY: The `T` the closure takes is the same as the `T` of the store
-        // we're inserting into via the type signature above.
-        unsafe { host.into_func(store) }
-    }
+
+
+
+
+
+}
 
     /// Same as [`Func::wrap`], except the closure asynchronously produces the
     /// result and the arguments are passed within a tuple. For more information
@@ -844,27 +844,27 @@ impl Func {
         P: WasmTyList,
         R: WasmRet,
         T: 'static,
-    {
-        assert!(
-            store.as_context().async_support(),
-            concat!("cannot use `wrap_async` without enabling async support on the config")
-        );
-        Func::wrap_inner(store, move |Caller { store, caller }, args| {
-            match store.block_on(|store| func(Caller { store, caller }, args).into()) {
-                Ok(ret) => ret.into_fallible(),
-                Err(e) => R::fallible_from_error(e),
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the underlying wasm type that this `Func` has.
     ///
     /// # Panics
     ///
     /// Panics if `store` does not own this function.
-    pub fn ty(&self, store: impl AsContext) -> FuncType {
-        self.load_ty(&store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> FuncType { unreachable!() 
+
+}
 
     /// Forcibly loads the type of this function from the `Engine`.
     ///
@@ -882,26 +882,26 @@ impl Func {
     ///
     /// Panics if this function is not associated with the given store or if the
     /// function type is not associated with the store's engine.
-    pub fn matches_ty(&self, store: impl AsContext, func_ty: &FuncType) -> bool {
-        self._matches_ty(store.as_context().0, func_ty)
-    }
+    pub fn matches_ty(&self, store: impl AsContext, func_ty: &FuncType) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, func_ty: &FuncType) -> bool {
         let actual_ty = self.load_ty(store);
         actual_ty.matches(func_ty)
     }
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, func_ty: &FuncType) -> Result<()> {
-        if !self.comes_from_same_store(store) {
-            bail!("function used with wrong store");
-        }
-        if self._matches_ty(store, func_ty) {
-            Ok(())
-        } else {
-            let actual_ty = self.load_ty(store);
-            bail!("type mismatch: expected {func_ty}, found {actual_ty}")
-        }
-    }
+    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, func_ty: &FuncType) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn type_index(&self, data: &StoreOpaque) -> VMSharedTypeIndex {
         unsafe { self.vm_func_ref(data).as_ref().type_index }
@@ -952,17 +952,17 @@ impl Func {
         mut store: impl AsContextMut,
         params: &[Val],
         results: &mut [Val],
-    ) -> Result<()> {
-        assert!(
-            !store.as_context().async_support(),
-            "must use `call_async` when async support is enabled on the config",
-        );
-        let mut store = store.as_context_mut();
+    ) -> Result<()> { unreachable!() 
 
-        self.call_impl_check_args(&mut store, params, results)?;
 
-        unsafe { self.call_impl_do_call(&mut store, params, results) }
-    }
+
+
+
+
+
+
+
+}
 
     /// Invokes this function in an "unchecked" fashion, reading parameters and
     /// writing results to `params_and_returns`.
@@ -1003,27 +1003,27 @@ impl Func {
         &self,
         mut store: impl AsContextMut,
         params_and_returns: *mut [ValRaw],
-    ) -> Result<()> {
-        let mut store = store.as_context_mut();
-        let func_ref = self.vm_func_ref(store.0);
-        let params_and_returns = NonNull::new(params_and_returns).unwrap_or(NonNull::from(&mut []));
+    ) -> Result<()> { unreachable!() 
 
-        // SAFETY: the safety of this function call is the same as the contract
-        // of this function.
-        unsafe { Self::call_unchecked_raw(&mut store, func_ref, params_and_returns) }
-    }
+
+
+
+
+
+
+}
 
     pub(crate) unsafe fn call_unchecked_raw<T>(
         store: &mut StoreContextMut<'_, T>,
         func_ref: NonNull<VMFuncRef>,
         params_and_returns: NonNull<[ValRaw]>,
-    ) -> Result<()> {
-        // SAFETY: the safety of this function call is the same as the contract
-        // of this function.
-        invoke_wasm_and_catch_traps(store, |caller, vm| unsafe {
-            VMFuncRef::array_call(func_ref, vm, caller, params_and_returns)
-        })
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts the raw representation of a `funcref` into an `Option<Func>`
     ///
@@ -1036,11 +1036,11 @@ impl Func {
     /// This function is not safe because `raw` is not validated at all. The
     /// caller must guarantee that `raw` is owned by the `store` provided and is
     /// valid within the `store`.
-    pub unsafe fn from_raw(mut store: impl AsContextMut, raw: *mut c_void) -> Option<Func> {
-        // SAFETY: this function's own contract is that `raw` is owned by store
-        // to make this safe.
-        unsafe { Self::_from_raw(store.as_context_mut().0, raw) }
-    }
+    pub unsafe fn from_raw(mut store: impl AsContextMut, raw: *mut c_void) -> Option<Func> { unreachable!() 
+
+
+
+}
 
     /// Same as `from_raw`, but with the internal `StoreOpaque` type.
     pub(crate) unsafe fn _from_raw(store: &mut StoreOpaque, raw: *mut c_void) -> Option<Func> {
@@ -1100,20 +1100,20 @@ impl Func {
         mut store: impl AsContextMut<Data: Send>,
         params: &[Val],
         results: &mut [Val],
-    ) -> Result<()> {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "cannot use `call_async` without enabling async support in the config",
-        );
+    ) -> Result<()> { unreachable!() 
 
-        self.call_impl_check_args(&mut store, params, results)?;
 
-        let result = store
-            .on_fiber(|store| unsafe { self.call_impl_do_call(store, params, results) })
-            .await??;
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform dynamic checks that the arguments given to us match
     /// the signature of this function and are appropriate to pass to this
@@ -1128,33 +1128,33 @@ impl Func {
         store: &mut StoreContextMut<'_, T>,
         params: &[Val],
         results: &mut [Val],
-    ) -> Result<()> {
-        let ty = self.load_ty(store.0);
-        if ty.params().len() != params.len() {
-            bail!(
-                "expected {} arguments, got {}",
-                ty.params().len(),
-                params.len()
-            );
-        }
-        if ty.results().len() != results.len() {
-            bail!(
-                "expected {} results, got {}",
-                ty.results().len(),
-                results.len()
-            );
-        }
+    ) -> Result<()> { unreachable!() 
 
-        for (ty, arg) in ty.params().zip(params) {
-            arg.ensure_matches_ty(store.0, &ty)
-                .context("argument type mismatch")?;
-            if !arg.comes_from_same_store(store.0) {
-                bail!("cross-`Store` values are not currently supported");
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Do the actual call into Wasm.
     ///
@@ -1168,32 +1168,32 @@ impl Func {
         store: &mut StoreContextMut<'_, T>,
         params: &[Val],
         results: &mut [Val],
-    ) -> Result<()> {
-        // Store the argument values into `values_vec`.
-        let ty = self.load_ty(store.0);
-        let values_vec_size = params.len().max(ty.results().len());
-        let mut values_vec = store.0.take_wasm_val_raw_storage();
-        debug_assert!(values_vec.is_empty());
-        values_vec.resize_with(values_vec_size, || ValRaw::v128(0));
-        for (arg, slot) in params.iter().cloned().zip(&mut values_vec) {
-            *slot = arg.to_raw(&mut *store)?;
-        }
+    ) -> Result<()> { unreachable!() 
 
-        unsafe {
-            self.call_unchecked(
-                &mut *store,
-                core::ptr::slice_from_raw_parts_mut(values_vec.as_mut_ptr(), values_vec_size),
-            )?;
-        }
 
-        for ((i, slot), val) in results.iter_mut().enumerate().zip(&values_vec) {
-            let ty = ty.results().nth(i).unwrap();
-            *slot = unsafe { Val::from_raw(&mut *store, *val, ty) };
-        }
-        values_vec.truncate(0);
-        store.0.save_wasm_val_raw_storage(values_vec);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn vm_func_ref(&self, store: &StoreOpaque) -> NonNull<VMFuncRef> {
@@ -1746,13 +1746,13 @@ where
         FuncType::new(engine, params, Some(<Self as WasmTy>::valtype()))
     }
 
-    fn into_fallible(self) -> Result<T> {
-        Ok(self)
-    }
+    fn into_fallible(self) -> Result<T> { unreachable!() 
 
-    fn fallible_from_error(error: Error) -> Result<T> {
-        Err(error)
-    }
+}
+
+    fn fallible_from_error(error: Error) -> Result<T> { unreachable!() 
+
+}
 }
 
 unsafe impl<T> WasmRet for Result<T>
@@ -2030,14 +2030,14 @@ pub struct Caller<'a, T: 'static> {
 
 impl<T> Caller<'_, T> {
     #[cfg(feature = "async")]
-    pub(crate) fn new(store: StoreContextMut<'_, T>, caller: Instance) -> Caller<'_, T> {
-        Caller { store, caller }
-    }
+    pub(crate) fn new(store: StoreContextMut<'_, T>, caller: Instance) -> Caller<'_, T> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
-    pub(crate) fn caller(&self) -> Instance {
-        self.caller
-    }
+    pub(crate) fn caller(&self) -> Instance { unreachable!() 
+
+}
 
     /// Executes `f` with an appropriate `Caller`.
     ///
@@ -2114,13 +2114,13 @@ impl<T> Caller<'_, T> {
     ///
     /// It's recommended to take care when calling this API and gracefully
     /// handling a `None` return value.
-    pub fn get_export(&mut self, name: &str) -> Option<Extern> {
-        // All instances created have a `host_state` with a pointer pointing
-        // back to themselves. If this caller doesn't have that `host_state`
-        // then it probably means it was a host-created object like `Func::new`
-        // which doesn't have any exports we want to return anyway.
-        self.caller.get_export(&mut self.store, name)
-    }
+    pub fn get_export(&mut self, name: &str) -> Option<Extern> { unreachable!() 
+
+
+
+
+
+}
 
     /// Looks up an exported [`Extern`] value by a [`ModuleExport`] value.
     ///
@@ -2187,9 +2187,9 @@ impl<T> Caller<'_, T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn get_module_export(&mut self, export: &ModuleExport) -> Option<Extern> {
-        self.caller.get_module_export(&mut self.store, export)
-    }
+    pub fn get_module_export(&mut self, export: &ModuleExport) -> Option<Extern> { unreachable!() 
+
+}
 
     /// Access the underlying data owned by this `Store`.
     ///
@@ -2206,17 +2206,17 @@ impl<T> Caller<'_, T> {
     }
 
     /// Returns the underlying [`Engine`] this store is connected to.
-    pub fn engine(&self) -> &Engine {
-        self.store.engine()
-    }
+    pub fn engine(&self) -> &Engine { unreachable!() 
+
+}
 
     /// Perform garbage collection.
     ///
     /// Same as [`Store::gc`](crate::Store::gc).
     #[cfg(feature = "gc")]
-    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) {
-        self.store.gc(why);
-    }
+    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) { unreachable!() 
+
+}
 
     /// Perform garbage collection asynchronously.
     ///
@@ -2225,31 +2225,31 @@ impl<T> Caller<'_, T> {
     pub async fn gc_async(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) -> Result<()>
     where
         T: Send + 'static,
-    {
-        self.store.gc_async(why).await
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the remaining fuel in the store.
     ///
     /// For more information see [`Store::get_fuel`](crate::Store::get_fuel)
-    pub fn get_fuel(&self) -> Result<u64> {
-        self.store.get_fuel()
-    }
+    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
+
+}
 
     /// Set the amount of fuel in this store to be consumed when executing wasm code.
     ///
     /// For more information see [`Store::set_fuel`](crate::Store::set_fuel)
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> {
-        self.store.set_fuel(fuel)
-    }
+    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
+
+}
 
     /// Configures this `Store` to yield while executing futures every N units of fuel.
     ///
     /// For more information see
     /// [`Store::fuel_async_yield_interval`](crate::Store::fuel_async_yield_interval)
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> {
-        self.store.fuel_async_yield_interval(interval)
-    }
+    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<T: 'static> AsContext for Caller<'_, T> {
@@ -2435,9 +2435,9 @@ pub(crate) struct HostFunc {
 }
 
 impl core::fmt::Debug for HostFunc {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("HostFunc").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl HostFunc {
@@ -2510,10 +2510,10 @@ impl HostFunc {
         Params: WasmTyList,
         Results: WasmRet,
         T: 'static,
-    {
-        let ctx = HostContext::from_closure(engine, func);
-        HostFunc::_new(engine, ctx)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Analog of [`Func::wrap`]
     pub fn wrap<T, Params, Results>(
@@ -2543,14 +2543,14 @@ impl HostFunc {
     ///
     /// Can only be inserted into stores with a matching `T` relative to when
     /// this `HostFunc` was first created.
-    pub unsafe fn to_func(self: &Arc<Self>, store: &mut StoreOpaque) -> Func {
-        self.validate_store(store);
-        let (funcrefs, modules) = store.func_refs_and_modules();
-        let funcref = funcrefs.push_arc_host(self.clone(), modules);
-        // SAFETY: this funcref was just pushed within the store, so it's safe
-        // to say this store owns it.
-        unsafe { Func::from_vm_func_ref(store.id(), funcref) }
-    }
+    pub unsafe fn to_func(self: &Arc<Self>, store: &mut StoreOpaque) -> Func { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Inserts this `HostFunc` into a `Store`, returning the `Func` pointing to
     /// it.
@@ -2603,14 +2603,14 @@ impl HostFunc {
     }
 
     /// Same as [`HostFunc::to_func`], different ownership.
-    unsafe fn into_func(self, store: &mut StoreOpaque) -> Func {
-        self.validate_store(store);
-        let (funcrefs, modules) = store.func_refs_and_modules();
-        let funcref = funcrefs.push_box_host(Box::new(self), modules);
-        // SAFETY: this funcref was just pushed within `store`, so it's safe to
-        // say it's owned by the store's id.
-        unsafe { Func::from_vm_func_ref(store.id(), funcref) }
-    }
+    unsafe fn into_func(self, store: &mut StoreOpaque) -> Func { unreachable!() 
+
+
+
+
+
+
+}
 
     fn validate_store(&self, store: &mut StoreOpaque) {
         // This assert is required to ensure that we can indeed safely insert

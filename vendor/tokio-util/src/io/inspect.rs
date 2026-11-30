@@ -27,14 +27,14 @@ impl<R, F> InspectReader<R, F> {
     where
         R: AsyncRead,
         F: FnMut(&[u8]),
-    {
-        InspectReader { reader, f }
-    }
+    { unreachable!() 
+
+}
 
     /// Consumes the `InspectReader`, returning the wrapped reader
-    pub fn into_inner(self) -> R {
-        self.reader
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R: AsyncRead, F: FnMut(&[u8])> AsyncRead for InspectReader<R, F> {
@@ -42,13 +42,13 @@ impl<R: AsyncRead, F: FnMut(&[u8])> AsyncRead for InspectReader<R, F> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<Result<()>> {
-        let me = self.project();
-        let filled_length = buf.filled().len();
-        ready!(me.reader.poll_read(cx, buf))?;
-        (me.f)(&buf.filled()[filled_length..]);
-        Poll::Ready(Ok(()))
-    }
+    ) -> Poll<Result<()>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: AsyncWrite, F> AsyncWrite for InspectReader<R, F> {
@@ -56,35 +56,35 @@ impl<R: AsyncWrite, F> AsyncWrite for InspectReader<R, F> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<std::result::Result<usize, std::io::Error>> {
-        self.project().reader.poll_write(cx, buf)
-    }
+    ) -> Poll<std::result::Result<usize, std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_flush(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<std::result::Result<(), std::io::Error>> {
-        self.project().reader.poll_flush(cx)
-    }
+    ) -> Poll<std::result::Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<std::result::Result<(), std::io::Error>> {
-        self.project().reader.poll_shutdown(cx)
-    }
+    ) -> Poll<std::result::Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize>> {
-        self.project().reader.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.reader.is_write_vectored()
-    }
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -109,63 +109,63 @@ impl<W, F> InspectWriter<W, F> {
     where
         W: AsyncWrite,
         F: FnMut(&[u8]),
-    {
-        InspectWriter { writer, f }
-    }
+    { unreachable!() 
+
+}
 
     /// Consumes the `InspectWriter`, returning the wrapped writer
-    pub fn into_inner(self) -> W {
-        self.writer
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 impl<W: AsyncWrite, F: FnMut(&[u8])> AsyncWrite for InspectWriter<W, F> {
-    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<Result<usize>> {
-        let me = self.project();
-        let res = me.writer.poll_write(cx, buf);
-        if let Poll::Ready(Ok(count)) = res {
-            if count != 0 {
-                (me.f)(&buf[..count]);
-            }
-        }
-        res
-    }
+    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<Result<usize>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> {
-        let me = self.project();
-        me.writer.poll_flush(cx)
-    }
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> {
-        let me = self.project();
-        me.writer.poll_shutdown(cx)
-    }
+
+
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> { unreachable!() 
+
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> { unreachable!() 
+
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize>> {
-        let me = self.project();
-        let res = me.writer.poll_write_vectored(cx, bufs);
-        if let Poll::Ready(Ok(mut count)) = res {
-            for buf in bufs {
-                if count == 0 {
-                    break;
-                }
-                let size = count.min(buf.len());
-                if size != 0 {
-                    (me.f)(&buf[..size]);
-                    count -= size;
-                }
-            }
-        }
-        res
-    }
+    ) -> Poll<Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.writer.is_write_vectored()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W: AsyncRead, F> AsyncRead for InspectWriter<W, F> {
@@ -173,7 +173,7 @@ impl<W: AsyncRead, F> AsyncRead for InspectWriter<W, F> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<std::io::Result<()>> {
-        self.project().writer.poll_read(cx, buf)
-    }
+    ) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 }

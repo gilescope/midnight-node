@@ -25,90 +25,90 @@ impl CpuSet {
 
     /// Create a new and empty `CpuSet`.
     #[inline]
-    pub fn new() -> Self {
-        Self {
-            cpu_set: backend::thread::types::raw_cpu_set_new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Test to see if a CPU is in the `CpuSet`.
     ///
     /// `field` is the CPU id to test.
     #[inline]
-    pub fn is_set(&self, field: usize) -> bool {
-        backend::thread::cpu_set::CPU_ISSET(field, &self.cpu_set)
-    }
+    pub fn is_set(&self, field: usize) -> bool { unreachable!() 
+
+}
 
     /// Add a CPU to `CpuSet`.
     ///
     /// `field` is the CPU id to add.
     #[inline]
-    pub fn set(&mut self, field: usize) {
-        backend::thread::cpu_set::CPU_SET(field, &mut self.cpu_set)
-    }
+    pub fn set(&mut self, field: usize) { unreachable!() 
+
+}
 
     /// Remove a CPU from `CpuSet`.
     ///
     /// `field` is the CPU id to remove.
     #[inline]
-    pub fn unset(&mut self, field: usize) {
-        backend::thread::cpu_set::CPU_CLR(field, &mut self.cpu_set)
-    }
+    pub fn unset(&mut self, field: usize) { unreachable!() 
+
+}
 
     /// Count the number of CPUs set in the `CpuSet`.
     #[cfg(linux_kernel)]
     #[inline]
-    pub fn count(&self) -> u32 {
-        backend::thread::cpu_set::CPU_COUNT(&self.cpu_set)
-    }
+    pub fn count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Zeroes the `CpuSet`.
     #[inline]
-    pub fn clear(&mut self) {
-        backend::thread::cpu_set::CPU_ZERO(&mut self.cpu_set)
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl Default for CpuSet {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for CpuSet {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "CpuSet {{")?;
-        let mut first = true;
-        for i in 0..Self::MAX_CPU {
-            if self.is_set(i) {
-                if first {
-                    write!(f, " ")?;
-                    first = false;
-                } else {
-                    write!(f, ", ")?;
-                }
-                write!(f, "cpu{}", i)?;
-            }
-        }
-        write!(f, " }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl hash::Hash for CpuSet {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        for i in 0..Self::MAX_CPU {
-            self.is_set(i).hash(state);
-        }
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl Eq for CpuSet {}
 
 impl PartialEq for CpuSet {
-    fn eq(&self, other: &Self) -> bool {
-        backend::thread::cpu_set::CPU_EQUAL(&self.cpu_set, &other.cpu_set)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// `sched_setaffinity(pid, cpuset)`—Set a thread's CPU affinity mask.
@@ -124,8 +124,8 @@ impl PartialEq for CpuSet {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html
 #[inline]
-pub fn sched_setaffinity(pid: Option<Pid>, cpuset: &CpuSet) -> io::Result<()> {
-    backend::thread::syscalls::sched_setaffinity(pid, &cpuset.cpu_set)
+pub fn sched_setaffinity(pid: Option<Pid>, cpuset: &CpuSet) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `sched_getaffinity(pid)`—Get a thread's CPU affinity mask.
@@ -140,9 +140,9 @@ pub fn sched_setaffinity(pid: Option<Pid>, cpuset: &CpuSet) -> io::Result<()> {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/sched_getaffinity.2.html
 #[inline]
-pub fn sched_getaffinity(pid: Option<Pid>) -> io::Result<CpuSet> {
-    let mut cpuset = CpuSet::new();
-    backend::thread::syscalls::sched_getaffinity(pid, &mut cpuset.cpu_set).and(Ok(cpuset))
+pub fn sched_getaffinity(pid: Option<Pid>) -> io::Result<CpuSet> { unreachable!() 
+
+
 }
 
 /// `sched_getcpu()`—Get the CPU that the current thread is currently on.

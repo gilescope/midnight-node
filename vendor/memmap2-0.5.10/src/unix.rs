@@ -101,27 +101,27 @@ impl MmapInner {
         }
     }
 
-    pub fn map(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> {
-        let populate = if populate { MAP_POPULATE } else { 0 };
-        MmapInner::new(
-            len,
-            libc::PROT_READ,
-            libc::MAP_SHARED | populate,
-            file,
-            offset,
-        )
-    }
+    pub fn map(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> { unreachable!() 
 
-    pub fn map_exec(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> {
-        let populate = if populate { MAP_POPULATE } else { 0 };
-        MmapInner::new(
-            len,
-            libc::PROT_READ | libc::PROT_EXEC,
-            libc::MAP_SHARED | populate,
-            file,
-            offset,
-        )
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn map_exec(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub fn map_mut(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> {
         let populate = if populate { MAP_POPULATE } else { 0 };
@@ -134,45 +134,45 @@ impl MmapInner {
         )
     }
 
-    pub fn map_copy(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> {
-        let populate = if populate { MAP_POPULATE } else { 0 };
-        MmapInner::new(
-            len,
-            libc::PROT_READ | libc::PROT_WRITE,
-            libc::MAP_PRIVATE | populate,
-            file,
-            offset,
-        )
-    }
+    pub fn map_copy(len: usize, file: RawFd, offset: u64, populate: bool) -> io::Result<MmapInner> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub fn map_copy_read_only(
         len: usize,
         file: RawFd,
         offset: u64,
         populate: bool,
-    ) -> io::Result<MmapInner> {
-        let populate = if populate { MAP_POPULATE } else { 0 };
-        MmapInner::new(
-            len,
-            libc::PROT_READ,
-            libc::MAP_PRIVATE | populate,
-            file,
-            offset,
-        )
-    }
+    ) -> io::Result<MmapInner> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Open an anonymous memory map.
-    pub fn map_anon(len: usize, stack: bool, populate: bool) -> io::Result<MmapInner> {
-        let stack = if stack { MAP_STACK } else { 0 };
-        let populate = if populate { MAP_POPULATE } else { 0 };
-        MmapInner::new(
-            len,
-            libc::PROT_READ | libc::PROT_WRITE,
-            libc::MAP_PRIVATE | libc::MAP_ANON | stack | populate,
-            -1,
-            0,
-        )
-    }
+    pub fn map_anon(len: usize, stack: bool, populate: bool) -> io::Result<MmapInner> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub fn flush(&self, offset: usize, len: usize) -> io::Result<()> {
         let alignment = (self.ptr as usize + offset) % page_size();
@@ -187,44 +187,44 @@ impl MmapInner {
         }
     }
 
-    pub fn flush_async(&self, offset: usize, len: usize) -> io::Result<()> {
-        let alignment = (self.ptr as usize + offset) % page_size();
-        let offset = offset as isize - alignment as isize;
-        let len = len + alignment;
-        let result =
-            unsafe { libc::msync(self.ptr.offset(offset), len as libc::size_t, libc::MS_ASYNC) };
-        if result == 0 {
-            Ok(())
-        } else {
-            Err(io::Error::last_os_error())
-        }
-    }
+    pub fn flush_async(&self, offset: usize, len: usize) -> io::Result<()> { unreachable!() 
 
-    fn mprotect(&mut self, prot: libc::c_int) -> io::Result<()> {
-        unsafe {
-            let alignment = self.ptr as usize % page_size();
-            let ptr = self.ptr.offset(-(alignment as isize));
-            let len = self.len + alignment;
-            let len = len.max(1);
-            if libc::mprotect(ptr, len, prot) == 0 {
-                Ok(())
-            } else {
-                Err(io::Error::last_os_error())
-            }
-        }
-    }
 
-    pub fn make_read_only(&mut self) -> io::Result<()> {
-        self.mprotect(libc::PROT_READ)
-    }
 
-    pub fn make_exec(&mut self) -> io::Result<()> {
-        self.mprotect(libc::PROT_READ | libc::PROT_EXEC)
-    }
 
-    pub fn make_mut(&mut self) -> io::Result<()> {
-        self.mprotect(libc::PROT_READ | libc::PROT_WRITE)
-    }
+
+
+
+
+
+
+}
+
+    fn mprotect(&mut self, prot: libc::c_int) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn make_read_only(&mut self) -> io::Result<()> { unreachable!() 
+
+}
+
+    pub fn make_exec(&mut self) -> io::Result<()> { unreachable!() 
+
+}
+
+    pub fn make_mut(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     pub fn ptr(&self) -> *const u8 {
@@ -241,38 +241,38 @@ impl MmapInner {
         self.len
     }
 
-    pub fn advise(&self, advice: Advice, offset: usize, len: usize) -> io::Result<()> {
-        let alignment = (self.ptr as usize + offset) % page_size();
-        let offset = offset as isize - alignment as isize;
-        let len = len + alignment;
-        unsafe {
-            if libc::madvise(self.ptr.offset(offset), len, advice as i32) != 0 {
-                Err(io::Error::last_os_error())
-            } else {
-                Ok(())
-            }
-        }
-    }
+    pub fn advise(&self, advice: Advice, offset: usize, len: usize) -> io::Result<()> { unreachable!() 
 
-    pub fn lock(&self) -> io::Result<()> {
-        unsafe {
-            if libc::mlock(self.ptr, self.len) != 0 {
-                Err(io::Error::last_os_error())
-            } else {
-                Ok(())
-            }
-        }
-    }
 
-    pub fn unlock(&self) -> io::Result<()> {
-        unsafe {
-            if libc::munlock(self.ptr, self.len) != 0 {
-                Err(io::Error::last_os_error())
-            } else {
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn lock(&self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn unlock(&self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for MmapInner {

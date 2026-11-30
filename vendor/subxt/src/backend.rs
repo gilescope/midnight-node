@@ -155,41 +155,41 @@ pub struct BlockRef<H> {
 }
 
 impl<H> From<H> for BlockRef<H> {
-    fn from(value: H) -> Self {
-        BlockRef::from_hash(value)
-    }
+    fn from(value: H) -> Self { unreachable!() 
+
+}
 }
 
 impl<H: PartialEq> PartialEq for BlockRef<H> {
-    fn eq(&self, other: &Self) -> bool {
-        self.hash == other.hash
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<H: Eq> Eq for BlockRef<H> {}
 
 // Manual implementation to work around https://github.com/mcarton/rust-derivative/issues/115.
 impl<H: PartialOrd> PartialOrd for BlockRef<H> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.hash.partial_cmp(&other.hash)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<H: Ord> Ord for BlockRef<H> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.hash.cmp(&other.hash)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<H: std::fmt::Debug> std::fmt::Debug for BlockRef<H> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("BlockRef").field(&self.hash).finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<H: std::hash::Hash> std::hash::Hash for BlockRef<H> {
-    fn hash<Hasher: std::hash::Hasher>(&self, state: &mut Hasher) {
-        self.hash.hash(state);
-    }
+    fn hash<Hasher: std::hash::Hasher>(&self, state: &mut Hasher) { unreachable!() 
+
+}
 }
 
 impl<H> BlockRef<H> {
@@ -239,9 +239,9 @@ impl<T> Stream for StreamOf<T> {
 }
 
 impl<T> std::fmt::Debug for StreamOf<T> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("StreamOf").field(&"<stream>").finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> StreamOf<T> {

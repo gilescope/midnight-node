@@ -25,19 +25,19 @@ where
 
     #[inline]
     #[allow(clippy::arithmetic_side_effects)]
-    fn ct_lookup(&self, index: Idx) -> CtOption<T> {
-        let mut ret = CtOption::none();
-        let mut i = Idx::default();
+    fn ct_lookup(&self, index: Idx) -> CtOption<T> { unreachable!() 
 
-        for item in self {
-            ret.insert_if(item, i.ct_eq(&index));
 
-            // TODO(tarcieri): ideally we'd prevent overflow here but there's no core `CheckedAdd`
-            i += Idx::from(1u8);
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, Idx, const N: usize> CtLookup<Idx> for [T; N]
@@ -48,9 +48,9 @@ where
     type Output = T;
 
     #[inline]
-    fn ct_lookup(&self, index: Idx) -> CtOption<T> {
-        self.as_slice().ct_lookup(index)
-    }
+    fn ct_lookup(&self, index: Idx) -> CtOption<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -66,9 +66,9 @@ mod alloc {
         type Output = T;
 
         #[inline]
-        fn ct_lookup(&self, index: Idx) -> CtOption<T> {
-            (**self).ct_lookup(index)
-        }
+        fn ct_lookup(&self, index: Idx) -> CtOption<T> { unreachable!() 
+
+}
     }
 
     impl<T, Idx> CtLookup<Idx> for Vec<T>
@@ -79,9 +79,9 @@ mod alloc {
         type Output = T;
 
         #[inline]
-        fn ct_lookup(&self, index: Idx) -> CtOption<T> {
-            self.as_slice().ct_lookup(index)
-        }
+        fn ct_lookup(&self, index: Idx) -> CtOption<T> { unreachable!() 
+
+}
     }
 }
 

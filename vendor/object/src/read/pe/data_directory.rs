@@ -33,19 +33,19 @@ impl<'data> DataDirectories<'data> {
 
     /// The number of data directories.
     #[allow(clippy::len_without_is_empty)]
-    pub fn len(&self) -> usize {
-        self.entries.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Iterator over the data directories.
-    pub fn iter(&self) -> slice::Iter<'data, pe::ImageDataDirectory> {
-        self.entries.iter()
-    }
+    pub fn iter(&self) -> slice::Iter<'data, pe::ImageDataDirectory> { unreachable!() 
+
+}
 
     /// Iterator which gives the directories as well as their index (one of the IMAGE_DIRECTORY_ENTRY_* constants).
-    pub fn enumerate(&self) -> core::iter::Enumerate<slice::Iter<'data, pe::ImageDataDirectory>> {
-        self.entries.iter().enumerate()
-    }
+    pub fn enumerate(&self) -> core::iter::Enumerate<slice::Iter<'data, pe::ImageDataDirectory>> { unreachable!() 
+
+}
 
     /// Returns the data directory at the given index.
     ///
@@ -53,11 +53,11 @@ impl<'data> DataDirectories<'data> {
     ///
     /// Returns `None` if the index is larger than the table size,
     /// or if the entry at the index has a zero virtual address.
-    pub fn get(&self, index: usize) -> Option<&'data pe::ImageDataDirectory> {
-        self.entries
-            .get(index)
-            .filter(|d| d.virtual_address.get(LE) != 0)
-    }
+    pub fn get(&self, index: usize) -> Option<&'data pe::ImageDataDirectory> { unreachable!() 
+
+
+
+}
 
     /// Returns the unparsed export directory.
     ///
@@ -66,14 +66,14 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<&'data pe::ImageExportDirectory>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_EXPORT) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let export_data = data_dir.data(data, sections)?;
-        ExportTable::parse_directory(export_data).map(Some)
-    }
+    ) -> Result<Option<&'data pe::ImageExportDirectory>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the partially parsed export directory.
     ///
@@ -82,15 +82,15 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<ExportTable<'data>>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_EXPORT) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let export_va = data_dir.virtual_address.get(LE);
-        let export_data = data_dir.data(data, sections)?;
-        ExportTable::parse(export_data, export_va).map(Some)
-    }
+    ) -> Result<Option<ExportTable<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the partially parsed import directory.
     ///
@@ -99,17 +99,17 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<ImportTable<'data>>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_IMPORT) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let import_va = data_dir.virtual_address.get(LE);
-        let (section_data, section_va) = sections
-            .pe_data_containing(data, import_va)
-            .read_error("Invalid import data dir virtual address")?;
-        Ok(Some(ImportTable::new(section_data, section_va, import_va)))
-    }
+    ) -> Result<Option<ImportTable<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the partially parsed delay-load import directory.
     ///
@@ -118,21 +118,21 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<DelayLoadImportTable<'data>>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let import_va = data_dir.virtual_address.get(LE);
-        let (section_data, section_va) = sections
-            .pe_data_containing(data, import_va)
-            .read_error("Invalid import data dir virtual address")?;
-        Ok(Some(DelayLoadImportTable::new(
-            section_data,
-            section_va,
-            import_va,
-        )))
-    }
+    ) -> Result<Option<DelayLoadImportTable<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the blocks in the base relocation directory.
     ///
@@ -141,14 +141,14 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<RelocationBlockIterator<'data>>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_BASERELOC) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let reloc_data = data_dir.data(data, sections)?;
-        Ok(Some(RelocationBlockIterator::new(reloc_data)))
-    }
+    ) -> Result<Option<RelocationBlockIterator<'data>>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the resource directory.
     ///
@@ -157,21 +157,21 @@ impl<'data> DataDirectories<'data> {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<Option<ResourceDirectory<'data>>> {
-        let data_dir = match self.get(pe::IMAGE_DIRECTORY_ENTRY_RESOURCE) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let rsrc_data = data_dir.data(data, sections)?;
-        Ok(Some(ResourceDirectory::new(rsrc_data)))
-    }
+    ) -> Result<Option<ResourceDirectory<'data>>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl pe::ImageDataDirectory {
     /// Return the virtual address range of this directory entry.
-    pub fn address_range(&self) -> (u32, u32) {
-        (self.virtual_address.get(LE), self.size.get(LE))
-    }
+    pub fn address_range(&self) -> (u32, u32) { unreachable!() 
+
+}
 
     /// Return the file offset and size of this directory entry.
     ///
@@ -181,16 +181,16 @@ impl pe::ImageDataDirectory {
     ///   not desirable for all data directories.
     /// - It uses the `virtual_address` of the directory entry as an address,
     ///   which is not valid for `IMAGE_DIRECTORY_ENTRY_SECURITY`.
-    pub fn file_range(&self, sections: &SectionTable<'_>) -> Result<(u32, u32)> {
-        let (offset, section_size) = sections
-            .pe_file_range_at(self.virtual_address.get(LE))
-            .read_error("Invalid data dir virtual address")?;
-        let size = self.size.get(LE);
-        if size > section_size {
-            return Err(Error("Invalid data dir size"));
-        }
-        Ok((offset, size))
-    }
+    pub fn file_range(&self, sections: &SectionTable<'_>) -> Result<(u32, u32)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the data referenced by this directory entry.
     ///
@@ -204,11 +204,11 @@ impl pe::ImageDataDirectory {
         &self,
         data: R,
         sections: &SectionTable<'data>,
-    ) -> Result<&'data [u8]> {
-        sections
-            .pe_data_at(data, self.virtual_address.get(LE))
-            .read_error("Invalid data dir virtual address")?
-            .get(..self.size.get(LE) as usize)
-            .read_error("Invalid data dir size")
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+}
 }

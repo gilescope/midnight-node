@@ -50,17 +50,17 @@ pub(super) fn sha1_block_data_order<'d>(
     state: &mut DynState,
     data: &'d [u8],
     _cpu_features: cpu::Features,
-) -> (usize, &'d [u8]) {
-    let state = match state {
-        DynState::As32(state) => state,
-        _ => {
-            unreachable!();
-        }
-    };
+) -> (usize, &'d [u8]) { unreachable!() 
 
-    let (full_blocks, leftover) = slice::as_chunks(data);
-    sha1::sha1_block_data_order(state, full_blocks);
-    (full_blocks.as_flattened().len(), leftover)
+
+
+
+
+
+
+
+
+
 }
 
 pub(super) fn sha256_block_data_order<'d>(

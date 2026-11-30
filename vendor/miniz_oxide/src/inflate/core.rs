@@ -218,15 +218,15 @@ pub struct BlockBoundaryState {
 
 #[cfg(feature = "block-boundary")]
 impl Default for BlockBoundaryState {
-    fn default() -> Self {
-        BlockBoundaryState {
-            num_bits: 0,
-            bit_buf: 0,
-            z_header0: 0,
-            z_header1: 0,
-            check_adler32: 1,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Main decompression struct.
@@ -306,13 +306,13 @@ impl DecompressorOxide {
     /// Returns the adler32 that was read from the zlib header if it exists.
     #[inline]
     #[cfg(not(feature = "rustc-dep-of-std"))]
-    pub fn adler32_header(&self) -> Option<u32> {
-        if self.state != State::Start && self.state != State::BadZlibHeader && self.z_header0 != 0 {
-            Some(self.z_adler32)
-        } else {
-            None
-        }
-    }
+    pub fn adler32_header(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
     // Get zlib header for tests
     // Only for tests for now, may provide a proper function for this for later.
@@ -333,23 +333,23 @@ impl DecompressorOxide {
     /// [`decompress()`] has returned [`TINFLStatus::BlockBoundary`];
     /// otherwise this will return `None`.
     #[cfg(feature = "block-boundary")]
-    pub fn block_boundary_state(&self) -> Option<BlockBoundaryState> {
-        if self.state == core::State::ReadBlockHeader {
-            // If we're in this state, undo_bytes should have emptied
-            // bit_buf of any whole bytes
-            assert!(self.num_bits < 8);
+    pub fn block_boundary_state(&self) -> Option<BlockBoundaryState> { unreachable!() 
 
-            Some(BlockBoundaryState {
-                num_bits: self.num_bits as u8,
-                bit_buf: self.bit_buf as u8,
-                z_header0: self.z_header0,
-                z_header1: self.z_header1,
-                check_adler32: self.check_adler32,
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `DecompressorOxide` from the state returned by
     /// `block_boundary_state()`.
@@ -358,18 +358,18 @@ impl DecompressorOxide {
     /// initialized with the same data that it contained when `block_boundary_state()`
     /// was called.
     #[cfg(feature = "block-boundary")]
-    pub fn from_block_boundary_state(st: &BlockBoundaryState) -> Self {
-        DecompressorOxide {
-            state: core::State::ReadBlockHeader,
-            num_bits: st.num_bits as u32,
-            bit_buf: st.bit_buf as BitBuffer,
-            z_header0: st.z_header0,
-            z_header1: st.z_header1,
-            z_adler32: 1,
-            check_adler32: st.check_adler32,
-            ..DecompressorOxide::default()
-        }
-    }
+    pub fn from_block_boundary_state(st: &BlockBoundaryState) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for DecompressorOxide {

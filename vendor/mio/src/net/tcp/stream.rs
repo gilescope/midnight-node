@@ -163,9 +163,9 @@ impl TcpStream {
     /// On Windows make sure the stream is connected before calling this method,
     /// by receiving an (writable) event. Trying to get `nodelay` on an
     /// unconnected `TcpStream` is unspecified behavior.
-    pub fn nodelay(&self) -> io::Result<bool> {
-        self.inner.nodelay()
-    }
+    pub fn nodelay(&self) -> io::Result<bool> { unreachable!() 
+
+}
 
     /// Sets the value for the `IP_TTL` option on this socket.
     ///
@@ -177,9 +177,9 @@ impl TcpStream {
     /// On Windows make sure the stream is connected before calling this method,
     /// by receiving an (writable) event. Trying to set `ttl` on an
     /// unconnected `TcpStream` is unspecified behavior.
-    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> {
-        self.inner.set_ttl(ttl)
-    }
+    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IP_TTL` option for this socket.
     ///
@@ -192,9 +192,9 @@ impl TcpStream {
     /// unconnected `TcpStream` is unspecified behavior.
     ///
     /// [link]: #method.set_ttl
-    pub fn ttl(&self) -> io::Result<u32> {
-        self.inner.ttl()
-    }
+    pub fn ttl(&self) -> io::Result<u32> { unreachable!() 
+
+}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///
@@ -211,11 +211,11 @@ impl TcpStream {
     ///
     /// Successive calls return the same data. This is accomplished by passing
     /// `MSG_PEEK` as a flag to the underlying recv system call.
-    pub fn peek(&self, buf: &mut [u8]) -> io::Result<usize> {
-        // Need to re-register if `peek` returns `WouldBlock`
-        // to ensure the socket will receive more events once it is ready again.
-        self.inner.do_io(|inner| inner.peek(buf))
-    }
+    pub fn peek(&self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     /// Execute an I/O operation ensuring that the socket receives more events
     /// if it hits a [`WouldBlock`] error.
@@ -271,19 +271,19 @@ impl TcpStream {
     pub fn try_io<F, T>(&self, f: F) -> io::Result<T>
     where
         F: FnOnce() -> io::Result<T>,
-    {
-        self.inner.do_io(|_| f())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Read for TcpStream {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.read(buf))
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.read_vectored(bufs))
-    }
+}
+
+    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl Read for &'_ TcpStream {
@@ -291,23 +291,23 @@ impl Read for &'_ TcpStream {
         self.inner.do_io(|mut inner| inner.read(buf))
     }
 
-    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.read_vectored(bufs))
-    }
+    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl Write for TcpStream {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.write(buf))
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.write_vectored(bufs))
-    }
+}
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.do_io(|mut inner| inner.flush())
-    }
+    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Write for &'_ TcpStream {
@@ -319,9 +319,9 @@ impl Write for &'_ TcpStream {
         self.inner.do_io(|mut inner| inner.write_vectored(bufs))
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.do_io(|mut inner| inner.flush())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl event::Source for TcpStream {
@@ -339,9 +339,9 @@ impl event::Source for TcpStream {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
         self.inner.deregister(registry)
@@ -349,9 +349,9 @@ impl event::Source for TcpStream {
 }
 
 impl fmt::Debug for TcpStream {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
@@ -463,19 +463,19 @@ impl From<OwnedSocket> for TcpStream {
 }
 
 impl From<TcpStream> for net::TcpStream {
-    fn from(stream: TcpStream) -> Self {
-        // Safety: This is safe since we are extracting the raw fd from a well-constructed
-        // mio::net::TcpStream which ensures that we actually pass in a valid file
-        // descriptor/socket
-        unsafe {
-            #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
-            {
-                net::TcpStream::from_raw_fd(stream.into_raw_fd())
-            }
-            #[cfg(windows)]
-            {
-                net::TcpStream::from_raw_socket(stream.into_raw_socket())
-            }
-        }
-    }
+    fn from(stream: TcpStream) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

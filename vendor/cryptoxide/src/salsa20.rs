@@ -85,189 +85,189 @@ macro_rules! add_rotate_xor {
     }};
 }
 
-fn columnround(state: &mut SalsaState) {
-    add_rotate_xor!(state.a, state.d, state.c, S7);
-    add_rotate_xor!(state.b, state.a, state.d, S9);
-    add_rotate_xor!(state.c, state.b, state.a, S13);
-    add_rotate_xor!(state.d, state.c, state.b, S18);
+fn columnround(state: &mut SalsaState) { unreachable!() 
+
+
+
+
 }
 
-fn rowround(state: &mut SalsaState) {
-    add_rotate_xor!(state.c, state.d, state.a, S7);
-    add_rotate_xor!(state.b, state.c, state.d, S9);
-    add_rotate_xor!(state.a, state.c, state.b, S13);
-    add_rotate_xor!(state.d, state.a, state.b, S18);
+fn rowround(state: &mut SalsaState) { unreachable!() 
+
+
+
+
 }
 
 impl<const ROUNDS: usize> Salsa<ROUNDS> {
-    pub fn new(key: &[u8], nonce: &[u8]) -> Salsa20 {
-        assert!(key.len() == 16 || key.len() == 32);
-        assert!(nonce.len() == 8);
-        Salsa {
-            state: Salsa::<ROUNDS>::expand(key, nonce),
-            output: [0; 64],
-            offset: 64,
-        }
-    }
+    pub fn new(key: &[u8], nonce: &[u8]) -> Salsa20 { unreachable!() 
 
-    pub fn new_xsalsa20(key: &[u8], nonce: &[u8]) -> Salsa20 {
-        assert!(key.len() == 32);
-        assert!(nonce.len() == 24);
-        let mut xsalsa = Salsa {
-            state: Salsa::<ROUNDS>::expand(key, &nonce[0..16]),
-            output: [0; 64],
-            offset: 64,
-        };
 
-        let mut new_key = [0; 32];
-        xsalsa.hsalsa_hash(&mut new_key);
-        xsalsa.state = Salsa20::expand(&new_key, &nonce[16..24]);
 
-        xsalsa
-    }
 
-    fn expand(key: &[u8], nonce: &[u8]) -> SalsaState {
-        let constant = match key.len() {
-            16 => b"expand 16-byte k",
-            32 => b"expand 32-byte k",
-            _ => unreachable!(),
-        };
 
-        // The state vectors are laid out to facilitate SIMD operation,
-        // instead of the natural matrix ordering.
-        //
-        //  * Constant (x0, x5, x10, x15)
-        //  * Key (x1, x2, x3, x4, x11, x12, x13, x14)
-        //  * Input (x6, x7, x8, x9)
 
-        // (x11, x12, x13, x14)
-        let key_tail = if key.len() == 16 { key } else { &key[16..32] };
 
-        // (x8, x9)
-        let (x8, x9) = if nonce.len() == 16 {
-            // HSalsa uses the full 16 byte nonce.
-            (read_u32_le(&nonce[8..12]), read_u32_le(&nonce[12..16]))
-        } else {
-            (0, 0)
-        };
+}
 
-        SalsaState {
-            a: u32x4(
-                read_u32_le(&key[12..16]),      // x4
-                x9,                             // x9
-                read_u32_le(&key_tail[12..16]), // x14
-                read_u32_le(&key[8..12]),       // x3
-            ),
-            b: u32x4(
-                x8,                            // x8
-                read_u32_le(&key_tail[8..12]), // x13
-                read_u32_le(&key[4..8]),       // x2
-                read_u32_le(&nonce[4..8]),     // x7
-            ),
-            c: u32x4(
-                read_u32_le(&key_tail[4..8]), // x12
-                read_u32_le(&key[0..4]),      // x1
-                read_u32_le(&nonce[0..4]),    // x6
-                read_u32_le(&key_tail[0..4]), // x11
-            ),
-            d: u32x4(
-                read_u32_le(&constant[0..4]),   // x0
-                read_u32_le(&constant[4..8]),   // x5
-                read_u32_le(&constant[8..12]),  // x10
-                read_u32_le(&constant[12..16]), // x15
-            ),
-        }
-    }
+    pub fn new_xsalsa20(key: &[u8], nonce: &[u8]) -> Salsa20 { unreachable!() 
 
-    fn hash(&mut self) {
-        let mut state = self.state.clone();
-        for _ in 0..10 {
-            columnround(&mut state);
-            prepare_rowround!(state.a, state.b, state.c);
-            rowround(&mut state);
-            prepare_columnround!(state.a, state.b, state.c);
-        }
-        let u32x4(x4, x9, x14, x3) = self.state.a + state.a;
-        let u32x4(x8, x13, x2, x7) = self.state.b + state.b;
-        let u32x4(x12, x1, x6, x11) = self.state.c + state.c;
-        let u32x4(x0, x5, x10, x15) = self.state.d + state.d;
-        let lens = [
-            x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15,
-        ];
-        for (i, lensi) in lens.iter().enumerate() {
-            write_u32_le(&mut self.output[i * 4..(i + 1) * 4], *lensi);
-        }
 
-        self.state.b = self.state.b + u32x4(1, 0, 0, 0);
-        let u32x4(_, _, _, ctr_lo) = self.state.b;
-        if ctr_lo == 0 {
-            self.state.a = self.state.a + u32x4(0, 1, 0, 0);
-        }
 
-        self.offset = 0;
-    }
 
-    fn hsalsa_hash(&mut self, out: &mut [u8]) {
-        let mut state = self.state.clone();
-        for _ in 0..10 {
-            columnround(&mut state);
-            prepare_rowround!(state.a, state.b, state.c);
-            rowround(&mut state);
-            prepare_columnround!(state.a, state.b, state.c);
-        }
-        let u32x4(_, x9, _, _) = state.a;
-        let u32x4(x8, _, _, x7) = state.b;
-        let u32x4(_, _, x6, _) = state.c;
-        let u32x4(x0, x5, x10, x15) = state.d;
-        let lens = [x0, x5, x10, x15, x6, x7, x8, x9];
-        for i in 0..lens.len() {
-            write_u32_le(&mut out[i * 4..(i + 1) * 4], lens[i]);
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn expand(key: &[u8], nonce: &[u8]) -> SalsaState { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn hash(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn hsalsa_hash(&mut self, out: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Process the input through the cipher, xoring the byte one-by-one
     ///
     /// the output need to be the same size as the input otherwise
     /// this function will panic.
-    pub fn process(&mut self, input: &[u8], output: &mut [u8]) {
-        assert!(input.len() == output.len());
-        let len = input.len();
-        let mut i = 0;
-        while i < len {
-            // If there is no keystream available in the output buffer,
-            // generate the next block.
-            if self.offset == 64 {
-                self.hash();
-            }
+    pub fn process(&mut self, input: &[u8], output: &mut [u8]) { unreachable!() 
 
-            // Process the min(available keystream, remaining input length).
-            let count = cmp::min(64 - self.offset, len - i);
-            xor_keystream(
-                &mut output[i..i + count],
-                &input[i..i + count],
-                &self.output[self.offset..],
-            );
-            i += count;
-            self.offset += count;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-pub fn hsalsa<const ROUNDS: usize>(key: &[u8], nonce: &[u8], out: &mut [u8]) {
-    assert!(key.len() == 32);
-    assert!(nonce.len() == 16);
-    assert!(ROUNDS == 8 || ROUNDS == 12 || ROUNDS == 20);
+pub fn hsalsa<const ROUNDS: usize>(key: &[u8], nonce: &[u8], out: &mut [u8]) { unreachable!() 
 
-    let mut h = Salsa20 {
-        state: Salsa20::expand(key, nonce),
-        output: [0; 64],
-        offset: 64,
-    };
-    h.hsalsa_hash(out);
+
+
+
+
+
+
+
+
+
 }
 
-pub fn hsalsa20(key: &[u8], nonce: &[u8], out: &mut [u8]) {
-    hsalsa::<20>(key, nonce, out)
+pub fn hsalsa20(key: &[u8], nonce: &[u8], out: &mut [u8]) { unreachable!() 
+
 }
 
 #[cfg(test)]

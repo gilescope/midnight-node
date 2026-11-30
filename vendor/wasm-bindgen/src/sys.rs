@@ -47,21 +47,21 @@ impl Undefined {
 impl Eq for Undefined {}
 
 impl Default for Undefined {
-    fn default() -> Self {
-        Self::UNDEFINED
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Undefined {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("undefined")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Undefined {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("undefined")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl UpcastFrom<Undefined> for Undefined {}
@@ -89,21 +89,21 @@ impl Null {
 impl Eq for Null {}
 
 impl Default for Null {
-    fn default() -> Self {
-        Self::NULL
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Null {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("null")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Null {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("null")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl UpcastFrom<Null> for Null {}
@@ -132,59 +132,59 @@ extern "C" {
 impl<T: JsGeneric> JsOption<T> {
     /// Creates an empty `JsOption<T>` representing `undefined`.
     #[inline]
-    pub fn new() -> Self {
-        Undefined::UNDEFINED.unchecked_into()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Wraps a value in a `JsOption<T>`.
     #[inline]
-    pub fn wrap(val: T) -> Self {
-        val.unchecked_into()
-    }
+    pub fn wrap(val: T) -> Self { unreachable!() 
+
+}
 
     /// Creates a `JsOption<T>` from an `Option<T>`.
     ///
     /// Returns `JsOption::wrap(val)` if `Some(val)`, otherwise `JsOption::new()`.
     #[inline]
-    pub fn from_option(opt: Option<T>) -> Self {
-        match opt {
-            Some(val) => Self::wrap(val),
-            None => Self::new(),
-        }
-    }
+    pub fn from_option(opt: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether this `JsOption<T>` is empty (`null` or `undefined`).
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        JsValue::is_null_or_undefined(self)
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Converts this `JsOption<T>` to an `Option<T>` by cloning the inner value.
     ///
     /// Returns `None` if the value is `null` or `undefined`, otherwise returns
     /// `Some(T)` with a clone of the contained value.
     #[inline]
-    pub fn as_option(&self) -> Option<T> {
-        if JsValue::is_null_or_undefined(self) {
-            None
-        } else {
-            let cloned = self.deref().clone();
-            Some(cloned.unchecked_into())
-        }
-    }
+    pub fn as_option(&self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts this `JsOption<T>` into an `Option<T>`, consuming `self`.
     ///
     /// Returns `None` if the value is `null` or `undefined`, otherwise returns
     /// `Some(T)` with the contained value.
     #[inline]
-    pub fn into_option(self) -> Option<T> {
-        if JsValue::is_null_or_undefined(&self) {
-            None
-        } else {
-            Some(self.unchecked_into())
-        }
-    }
+    pub fn into_option(self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the contained value, consuming `self`.
     ///
@@ -192,9 +192,9 @@ impl<T: JsGeneric> JsOption<T> {
     ///
     /// Panics if the value is `null` or `undefined`.
     #[inline]
-    pub fn unwrap(self) -> T {
-        self.expect("called `JsOption::unwrap()` on an empty value")
-    }
+    pub fn unwrap(self) -> T { unreachable!() 
+
+}
 
     /// Returns the contained value, consuming `self`.
     ///
@@ -203,12 +203,12 @@ impl<T: JsGeneric> JsOption<T> {
     /// Panics if the value is `null` or `undefined`, with a panic message
     /// including the passed message.
     #[inline]
-    pub fn expect(self, msg: &str) -> T {
-        match self.into_option() {
-            Some(val) => val,
-            None => panic!("{}", msg),
-        }
-    }
+    pub fn expect(self, msg: &str) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns the contained value or a default.
     ///
@@ -218,9 +218,9 @@ impl<T: JsGeneric> JsOption<T> {
     pub fn unwrap_or_default(self) -> T
     where
         T: Default,
-    {
-        self.into_option().unwrap_or_default()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the contained value or computes it from a closure.
     ///
@@ -230,37 +230,37 @@ impl<T: JsGeneric> JsOption<T> {
     pub fn unwrap_or_else<F>(self, f: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        self.into_option().unwrap_or_else(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: JsGeneric> Default for JsOption<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: JsGeneric + fmt::Debug> fmt::Debug for JsOption<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}?(", core::any::type_name::<T>())?;
-        match self.as_option() {
-            Some(v) => write!(f, "{v:?}")?,
-            None => f.write_str("null")?,
-        }
-        f.write_str(")")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: JsGeneric + fmt::Display> fmt::Display for JsOption<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}?(", core::any::type_name::<T>())?;
-        match self.as_option() {
-            Some(v) => write!(f, "{v}")?,
-            None => f.write_str("null")?,
-        }
-        f.write_str(")")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl UpcastFrom<JsValue> for JsOption<JsValue> {}

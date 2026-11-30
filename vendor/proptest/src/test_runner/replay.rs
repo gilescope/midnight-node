@@ -50,12 +50,12 @@ pub(crate) struct Replay {
 
 impl Replay {
     /// If `other` is longer than `self`, add the extra elements to `self`.
-    pub fn merge(&mut self, other: &Replay) {
-        if other.steps.len() > self.steps.len() {
-            let sl = self.steps.len();
-            self.steps.extend_from_slice(&other.steps[sl..]);
-        }
-    }
+    pub fn merge(&mut self, other: &Replay) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Result of loading a replay file.
@@ -122,9 +122,9 @@ impl Replay {
     }
 
     /// Mark the replay as complete in the file.
-    pub fn complete(mut file: impl Write) -> io::Result<()> {
-        write!(file, ".")
-    }
+    pub fn complete(mut file: impl Write) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Parse a `Replay` out of the given file.
     ///

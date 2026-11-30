@@ -1141,23 +1141,23 @@ named_arguments_tuple!(0 AN AV 1 BN BV 2 CN CV 3 DN DV 4 EN EV
 
 #[cfg(feature = "std")]
 #[doc(hidden)]
-pub fn force_no_fork(config: &mut crate::test_runner::Config) {
-    if config.fork() {
-        eprintln!(
-            "proptest: Forking/timeout not supported in closure-style \
-             invocations; ignoring"
-        );
+pub fn force_no_fork(config: &mut crate::test_runner::Config) { unreachable!() 
 
-        #[cfg(feature = "fork")]
-        {
-            config.fork = false;
-        }
-        #[cfg(feature = "timeout")]
-        {
-            config.timeout = 0;
-        }
-        assert!(!config.fork());
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "std"))]

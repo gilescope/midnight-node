@@ -101,9 +101,9 @@ impl<T> VmPtr<T> {
     /// structures by creating an instance of `VmPtr`, exposing provenance.
     /// Later on this type will be handed back to Wasmtime or read from its
     /// location at-rest in which case provenance will be "re-acquired".
-    pub fn as_send_sync(&self) -> SendSyncPtr<T> {
-        SendSyncPtr::from(self.as_non_null())
-    }
+    pub fn as_send_sync(&self) -> SendSyncPtr<T> { unreachable!() 
+
+}
 
     /// Similar to `as_send_sync`, but returns a `NonNull<T>`.
     pub fn as_non_null(&self) -> NonNull<T> {
@@ -119,18 +119,18 @@ impl<T> VmPtr<T> {
 
 // `VmPtr<T>`, like raw pointers, is trivially `Clone`/`Copy`.
 impl<T> Clone for VmPtr<T> {
-    fn clone(&self) -> VmPtr<T> {
-        *self
-    }
+    fn clone(&self) -> VmPtr<T> { unreachable!() 
+
+}
 }
 
 impl<T> Copy for VmPtr<T> {}
 
 // Forward debugging to `SendSyncPtr<T>` which renders the address.
 impl<T> fmt::Debug for VmPtr<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_send_sync().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Constructor from `NonNull<T>`

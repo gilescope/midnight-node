@@ -292,11 +292,11 @@ pub trait Serialize {
     fn serialize<W: std::io::Write>(&self, writer: W) -> Result<(), Self::Error>;
 
     /// Convenience method to serialize into a byte vector.
-    fn serialize_as_vec(&self) -> Result<Vec<u8>, Self::Error> {
-        let mut data = vec![];
-        self.serialize(&mut data)?;
-        Ok(data)
-    }
+    fn serialize_as_vec(&self) -> Result<Vec<u8>, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Define that an object can be read from a `Read` object.
@@ -324,17 +324,17 @@ where
 {
     type Error = <T as std::str::FromStr>::Err;
 
-    fn from_str(s: &str) -> Result<Self, Self::Error> {
-        std::str::FromStr::from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Serialize> Serialize for &T {
     type Error = T::Error;
 
-    fn serialize<W: std::io::Write>(&self, writer: W) -> Result<(), T::Error> {
-        (**self).serialize(writer)
-    }
+    fn serialize<W: std::io::Write>(&self, writer: W) -> Result<(), T::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "property-test-api")]

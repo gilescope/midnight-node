@@ -57,17 +57,17 @@ impl Errno {
     /// uncommon.
     #[cfg(feature = "std")]
     #[inline]
-    pub fn from_io_error(io_err: &std::io::Error) -> Option<Self> {
-        io_err.raw_os_error().and_then(|raw| {
-            // `std::io::Error` could theoretically have arbitrary OS error
-            // values, so check that they're in Linux's range.
-            if (1..4096).contains(&raw) {
-                Some(Self::from_errno(raw as u32))
-            } else {
-                None
-            }
-        })
-    }
+    pub fn from_io_error(io_err: &std::io::Error) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Extract the raw OS error number from this error.
     #[inline]
@@ -101,14 +101,14 @@ impl Errno {
 #[inline]
 pub(in crate::backend) fn try_decode_c_int<Num: RetNumber>(
     raw: RetReg<Num>,
-) -> io::Result<c::c_int> {
-    if raw.is_in_range(-4095..0) {
-        // SAFETY: `raw` must be in `-4095..0`, and we just checked that raw is
-        // in that range.
-        return Err(unsafe { Errno(raw.decode_error_code()) });
-    }
+) -> io::Result<c::c_int> { unreachable!() 
 
-    Ok(raw.decode_c_int())
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which encodes a
@@ -116,27 +116,27 @@ pub(in crate::backend) fn try_decode_c_int<Num: RetNumber>(
 #[inline]
 pub(in crate::backend) fn try_decode_c_uint<Num: RetNumber>(
     raw: RetReg<Num>,
-) -> io::Result<c::c_uint> {
-    if raw.is_in_range(-4095..0) {
-        // SAFETY: `raw` must be in `-4095..0`, and we just checked that raw is
-        // in that range.
-        return Err(unsafe { Errno(raw.decode_error_code()) });
-    }
+) -> io::Result<c::c_uint> { unreachable!() 
 
-    Ok(raw.decode_c_uint())
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which encodes a `usize` on
 /// success.
 #[inline]
-pub(in crate::backend) fn try_decode_usize<Num: RetNumber>(raw: RetReg<Num>) -> io::Result<usize> {
-    if raw.is_in_range(-4095..0) {
-        // SAFETY: `raw` must be in `-4095..0`, and we just checked that raw is
-        // in that range.
-        return Err(unsafe { Errno(raw.decode_error_code()) });
-    }
+pub(in crate::backend) fn try_decode_usize<Num: RetNumber>(raw: RetReg<Num>) -> io::Result<usize> { unreachable!() 
 
-    Ok(raw.decode_usize())
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which encodes a
@@ -144,14 +144,14 @@ pub(in crate::backend) fn try_decode_usize<Num: RetNumber>(raw: RetReg<Num>) -> 
 #[inline]
 pub(in crate::backend) fn try_decode_void_star<Num: RetNumber>(
     raw: RetReg<Num>,
-) -> io::Result<*mut c::c_void> {
-    if raw.is_in_range(-4095..0) {
-        // SAFETY: `raw` must be in `-4095..0`, and we just checked that raw is
-        // in that range.
-        return Err(unsafe { Errno(raw.decode_error_code()) });
-    }
+) -> io::Result<*mut c::c_void> { unreachable!() 
 
-    Ok(raw.decode_void_star())
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which encodes a
@@ -178,24 +178,24 @@ pub(in crate::backend) fn try_decode_u64<Num: RetNumber>(raw: RetReg<Num>) -> io
 #[inline]
 pub(in crate::backend) unsafe fn try_decode_raw_fd<Num: RetNumber>(
     raw: RetReg<Num>,
-) -> io::Result<RawFd> {
-    // Instead of using `check_result` here, we just check for negative, since
-    // this function is only used for system calls which return file
-    // descriptors, and this produces smaller code.
-    if raw.is_negative() {
-        debug_assert!(raw.is_in_range(-4095..0));
+) -> io::Result<RawFd> { unreachable!() 
 
-        // Tell the optimizer that we know the value is in the error range.
-        // This helps it avoid unnecessary integer conversions.
-        #[cfg(core_intrinsics)]
-        {
-            core::intrinsics::assume(raw.is_in_range(-4095..0));
-        }
 
-        return Err(Errno(raw.decode_error_code()));
-    }
 
-    Ok(raw.decode_raw_fd())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which encodes no value on
@@ -237,17 +237,17 @@ pub(in crate::backend) unsafe fn try_decode_void<Num: RetNumber>(
 /// This must only be used with syscalls which do not return on success.
 #[cfg(any(feature = "event", feature = "runtime", feature = "system"))]
 #[inline]
-pub(in crate::backend) unsafe fn try_decode_error<Num: RetNumber>(raw: RetReg<Num>) -> io::Errno {
-    debug_assert!(raw.is_in_range(-4095..0));
+pub(in crate::backend) unsafe fn try_decode_error<Num: RetNumber>(raw: RetReg<Num>) -> io::Errno { unreachable!() 
 
-    // Tell the optimizer that we know the value is in the error range.
-    // This helps it avoid unnecessary integer conversions.
-    #[cfg(core_intrinsics)]
-    {
-        core::intrinsics::assume(raw.is_in_range(-4095..0));
-    }
 
-    Errno(raw.decode_error_code())
+
+
+
+
+
+
+
+
 }
 
 /// Return the contained `usize` value.

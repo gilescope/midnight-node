@@ -19,11 +19,11 @@ impl<'v> ValueBag<'v> {
     pub fn capture_debug<T>(value: &'v T) -> Self
     where
         T: Debug + 'static,
-    {
-        Self::try_capture(value).unwrap_or(ValueBag {
-            inner: Internal::Debug(value),
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Get a value from a displayable type.
     ///
@@ -32,11 +32,11 @@ impl<'v> ValueBag<'v> {
     pub fn capture_display<T>(value: &'v T) -> Self
     where
         T: Display + 'static,
-    {
-        Self::try_capture(value).unwrap_or(ValueBag {
-            inner: Internal::Display(value),
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Get a value from a debuggable type without capturing support.
     pub const fn from_debug<T>(value: &'v T) -> Self
@@ -81,19 +81,19 @@ pub(crate) trait DowncastDisplay {
 }
 
 impl<T: fmt::Display + 'static> DowncastDisplay for T {
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
+    fn as_any(&self) -> &dyn Any { unreachable!() 
 
-    fn as_super(&self) -> &dyn fmt::Display {
-        self
-    }
+}
+
+    fn as_super(&self) -> &dyn fmt::Display { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Display for dyn DowncastDisplay + Send + Sync + 'a {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_super().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) trait DowncastDebug {
@@ -102,19 +102,19 @@ pub(crate) trait DowncastDebug {
 }
 
 impl<T: fmt::Debug + 'static> DowncastDebug for T {
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
+    fn as_any(&self) -> &dyn Any { unreachable!() 
 
-    fn as_super(&self) -> &dyn fmt::Debug {
-        self
-    }
+}
+
+    fn as_super(&self) -> &dyn fmt::Debug { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for dyn DowncastDebug + Send + Sync + 'a {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_super().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'s, 'f> Slot<'s, 'f> {
@@ -124,9 +124,9 @@ impl<'s, 'f> Slot<'s, 'f> {
     pub fn fill_debug<T>(self, value: T) -> Result<(), Error>
     where
         T: Debug,
-    {
-        self.fill(|visitor| visitor.debug(&value))
-    }
+    { unreachable!() 
+
+}
 
     /// Fill the slot with a displayable value.
     ///
@@ -134,243 +134,243 @@ impl<'s, 'f> Slot<'s, 'f> {
     pub fn fill_display<T>(self, value: T) -> Result<(), Error>
     where
         T: Display,
-    {
-        self.fill(|visitor| visitor.display(&value))
-    }
+    { unreachable!() 
+
+}
 }
 
 pub use self::fmt::{Debug, Display};
 
 impl<'v> Debug for ValueBag<'v> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        struct DebugVisitor<'a, 'b: 'a>(&'a mut fmt::Formatter<'b>);
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        impl<'a, 'b: 'a, 'v> InternalVisitor<'v> for DebugVisitor<'a, 'b> {
-            fn fill(&mut self, v: &dyn crate::fill::Fill) -> Result<(), Error> {
-                v.fill(crate::fill::Slot::new(self))
-            }
 
-            fn debug(&mut self, v: &dyn Debug) -> Result<(), Error> {
-                Debug::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            fn display(&mut self, v: &dyn Display) -> Result<(), Error> {
-                Display::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            fn u64(&mut self, v: u64) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn i64(&mut self, v: i64) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn u128(&mut self, v: &u128) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn i128(&mut self, v: &i128) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn f64(&mut self, v: f64) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn bool(&mut self, v: bool) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn char(&mut self, v: char) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn str(&mut self, v: &str) -> Result<(), Error> {
-                Debug::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn none(&mut self) -> Result<(), Error> {
-                self.debug(&format_args!("None"))
-            }
 
-            #[cfg(feature = "error")]
-            fn error(&mut self, v: &(dyn std::error::Error + 'static)) -> Result<(), Error> {
-                Debug::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            #[cfg(feature = "sval2")]
-            fn sval2(&mut self, v: &dyn crate::internal::sval::v2::Value) -> Result<(), Error> {
-                crate::internal::sval::v2::fmt(self.0, v)
-            }
 
-            #[cfg(feature = "serde1")]
-            fn serde1(
-                &mut self,
-                v: &dyn crate::internal::serde::v1::Serialize,
-            ) -> Result<(), Error> {
-                crate::internal::serde::v1::fmt(self.0, v)
-            }
 
-            #[cfg(feature = "seq")]
-            fn seq(&mut self, seq: &dyn crate::internal::seq::Seq) -> Result<(), Error> {
-                let mut visitor = seq::FmtSeq(self.0.debug_list());
-                seq.visit(&mut visitor);
-                visitor.0.finish()?;
 
-                Ok(())
-            }
 
-            fn poisoned(&mut self, msg: &'static str) -> Result<(), Error> {
-                write!(self.0, "<{msg}>")?;
 
-                Ok(())
-            }
-        }
 
-        self.internal_visit(&mut DebugVisitor(f))
-            .map_err(|_| fmt::Error)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'v> Display for ValueBag<'v> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        struct DisplayVisitor<'a, 'b: 'a>(&'a mut fmt::Formatter<'b>);
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        impl<'a, 'b: 'a, 'v> InternalVisitor<'v> for DisplayVisitor<'a, 'b> {
-            fn fill(&mut self, v: &dyn crate::fill::Fill) -> Result<(), Error> {
-                v.fill(crate::fill::Slot::new(self))
-            }
 
-            fn debug(&mut self, v: &dyn Debug) -> Result<(), Error> {
-                Debug::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            fn display(&mut self, v: &dyn Display) -> Result<(), Error> {
-                Display::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            fn u64(&mut self, v: u64) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn i64(&mut self, v: i64) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn u128(&mut self, v: &u128) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn i128(&mut self, v: &i128) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn f64(&mut self, v: f64) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn bool(&mut self, v: bool) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn char(&mut self, v: char) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn str(&mut self, v: &str) -> Result<(), Error> {
-                Display::fmt(&v, self.0)?;
 
-                Ok(())
-            }
 
-            fn none(&mut self) -> Result<(), Error> {
-                self.debug(&format_args!("None"))
-            }
 
-            #[cfg(feature = "error")]
-            fn error(&mut self, v: &(dyn std::error::Error + 'static)) -> Result<(), Error> {
-                Display::fmt(v, self.0)?;
 
-                Ok(())
-            }
 
-            #[cfg(feature = "sval2")]
-            fn sval2(&mut self, v: &dyn crate::internal::sval::v2::Value) -> Result<(), Error> {
-                crate::internal::sval::v2::fmt(self.0, v)
-            }
 
-            #[cfg(feature = "serde1")]
-            fn serde1(
-                &mut self,
-                v: &dyn crate::internal::serde::v1::Serialize,
-            ) -> Result<(), Error> {
-                crate::internal::serde::v1::fmt(self.0, v)
-            }
 
-            #[cfg(feature = "seq")]
-            fn seq(&mut self, seq: &dyn crate::internal::seq::Seq) -> Result<(), Error> {
-                let mut visitor = seq::FmtSeq(self.0.debug_list());
-                seq.visit(&mut visitor);
-                visitor.0.finish()?;
 
-                Ok(())
-            }
 
-            fn poisoned(&mut self, msg: &'static str) -> Result<(), Error> {
-                write!(self.0, "<{msg}>")?;
 
-                Ok(())
-            }
-        }
 
-        self.internal_visit(&mut DisplayVisitor(f))
-            .map_err(|_| fmt::Error)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "seq")]
@@ -381,10 +381,10 @@ mod seq {
     pub(super) struct FmtSeq<'a, 'b>(pub(super) fmt::DebugList<'b, 'a>);
 
     impl<'a, 'b, 'c> crate::internal::seq::Visitor<'c> for FmtSeq<'a, 'b> {
-        fn element(&mut self, inner: ValueBag) -> ControlFlow<()> {
-            self.0.entry(&inner);
-            ControlFlow::Continue(())
-        }
+        fn element(&mut self, inner: ValueBag) -> ControlFlow<()> { unreachable!() 
+
+
+}
     }
 }
 
@@ -393,53 +393,53 @@ pub(crate) mod owned {
     use crate::std::{boxed::Box, fmt, string::ToString};
 
     impl fmt::Debug for crate::OwnedValueBag {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            fmt::Debug::fmt(&self.by_ref(), f)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl fmt::Display for crate::OwnedValueBag {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            fmt::Display::fmt(&self.by_ref(), f)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     #[derive(Clone)]
     pub(crate) struct OwnedFmt(Box<str>);
 
-    pub(crate) fn buffer_debug(v: impl fmt::Debug) -> OwnedFmt {
-        OwnedFmt(format!("{:?}", v).into())
-    }
+    pub(crate) fn buffer_debug(v: impl fmt::Debug) -> OwnedFmt { unreachable!() 
 
-    pub(crate) fn buffer_display(v: impl fmt::Display) -> OwnedFmt {
-        OwnedFmt(v.to_string().into())
-    }
+}
+
+    pub(crate) fn buffer_display(v: impl fmt::Display) -> OwnedFmt { unreachable!() 
+
+}
 
     impl fmt::Debug for OwnedFmt {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            fmt::Display::fmt(self, f)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl fmt::Display for OwnedFmt {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            fmt::Display::fmt(&self.0, f)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 }
 
 impl<'v> From<&'v dyn Debug> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'v dyn Debug) -> Self {
-        ValueBag::from_dyn_debug(v)
-    }
+    fn from(v: &'v dyn Debug) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> From<Option<&'v dyn Debug>> for ValueBag<'v> {
     #[inline]
-    fn from(v: Option<&'v dyn Debug>) -> Self {
-        ValueBag::from_option(v)
-    }
+    fn from(v: Option<&'v dyn Debug>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v, 'u> From<&'v &'u dyn Debug> for ValueBag<'v>
@@ -447,23 +447,23 @@ where
     'u: 'v,
 {
     #[inline]
-    fn from(v: &'v &'u dyn Debug) -> Self {
-        ValueBag::from_dyn_debug(*v)
-    }
+    fn from(v: &'v &'u dyn Debug) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> From<&'v dyn Display> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'v dyn Display) -> Self {
-        ValueBag::from_dyn_display(v)
-    }
+    fn from(v: &'v dyn Display) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> From<Option<&'v dyn Display>> for ValueBag<'v> {
     #[inline]
-    fn from(v: Option<&'v dyn Display>) -> Self {
-        ValueBag::from_option(v)
-    }
+    fn from(v: Option<&'v dyn Display>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v, 'u> From<&'v &'u dyn Display> for ValueBag<'v>
@@ -471,9 +471,9 @@ where
     'u: 'v,
 {
     #[inline]
-    fn from(v: &'v &'u dyn Display) -> Self {
-        ValueBag::from_dyn_display(*v)
-    }
+    fn from(v: &'v &'u dyn Display) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

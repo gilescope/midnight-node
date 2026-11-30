@@ -35,10 +35,10 @@ pub trait Datelike: Sized {
     /// Returns the absolute year number starting from 1 with a boolean flag,
     /// which is false when the year predates the epoch (BCE/BC) and true otherwise (CE/AD).
     #[inline]
-    fn year_ce(&self) -> (bool, u32) {
-        let year = self.year();
-        if year < 1 { (false, (1 - year) as u32) } else { (true, year as u32) }
-    }
+    fn year_ce(&self) -> (bool, u32) { unreachable!() 
+
+
+}
 
     /// Returns the quarter number starting from 1.
     ///
@@ -249,34 +249,34 @@ pub trait Datelike: Sized {
     /// assert_eq!(NaiveDate::from_ymd_opt(1, 1, 1).unwrap().num_days_from_ce(), 1);
     /// assert_eq!(NaiveDate::from_ymd_opt(0, 1, 1).unwrap().num_days_from_ce(), -365);
     /// ```
-    fn num_days_from_ce(&self) -> i32 {
-        // See test_num_days_from_ce_against_alternative_impl below for a more straightforward
-        // implementation.
+    fn num_days_from_ce(&self) -> i32 { unreachable!() 
 
-        // we know this wouldn't overflow since year is limited to 1/2^13 of i32's full range.
-        let mut year = self.year() - 1;
-        let mut ndays = 0;
-        if year < 0 {
-            let excess = 1 + (-year) / 400;
-            year += excess * 400;
-            ndays -= excess * 146_097;
-        }
-        let div_100 = year / 100;
-        ndays += ((year * 1461) >> 2) - div_100 + (div_100 >> 2);
-        ndays + self.ordinal() as i32
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the length in days of the month
-    fn num_days_in_month(&self) -> u8 {
-        use num_traits::FromPrimitive;
-        // The value returned from `self.month()` is guaranteed to be in the
-        // range [1,12], which will never result in a `None` value here.
-        let month = Month::from_u32(self.month()).unwrap();
-        // `Month::num_days` will only return `None` if the provided year is out
-        // of range. Since we are passing it directly from a verified date, we
-        // know it is in range, and the result will never be `None`.
-        month.num_days(self.year()).unwrap()
-    }
+    fn num_days_in_month(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The common set of methods for time component.
@@ -338,9 +338,9 @@ pub trait Timelike: Sized {
     /// This method is not intended to provide the real number of seconds since midnight on a given
     /// day. It does not take things like DST transitions into account.
     #[inline]
-    fn num_seconds_from_midnight(&self) -> u32 {
-        self.hour() * 3600 + self.minute() * 60 + self.second()
-    }
+    fn num_seconds_from_midnight(&self) -> u32 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

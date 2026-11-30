@@ -125,28 +125,28 @@ impl TableError {
 }
 
 impl From<TableError> for Error {
-    fn from(err: TableError) -> Error {
-        match err {
-            TableError::TypeDefinitionChanged {
-                name,
-                alignment,
-                width,
-            } => Error::TypeDefinitionChanged {
-                name,
-                alignment,
-                width,
-            },
-            TableError::TableTypeMismatch { table, key, value } => {
-                Error::TableTypeMismatch { table, key, value }
-            }
-            TableError::TableIsMultimap(table) => Error::TableIsMultimap(table),
-            TableError::TableIsNotMultimap(table) => Error::TableIsNotMultimap(table),
-            TableError::TableDoesNotExist(table) => Error::TableDoesNotExist(table),
-            TableError::TableExists(table) => Error::TableExists(table),
-            TableError::TableAlreadyOpen(name, location) => Error::TableAlreadyOpen(name, location),
-            TableError::Storage(storage) => storage.into(),
-        }
-    }
+    fn from(err: TableError) -> Error { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<StorageError> for TableError {
@@ -216,14 +216,14 @@ pub enum DatabaseError {
 }
 
 impl From<DatabaseError> for Error {
-    fn from(err: DatabaseError) -> Error {
-        match err {
-            DatabaseError::DatabaseAlreadyOpen => Error::DatabaseAlreadyOpen,
-            DatabaseError::RepairAborted => Error::RepairAborted,
-            DatabaseError::UpgradeRequired(x) => Error::UpgradeRequired(x),
-            DatabaseError::Storage(storage) => storage.into(),
-        }
-    }
+    fn from(err: DatabaseError) -> Error { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<io::Error> for DatabaseError {
@@ -239,23 +239,23 @@ impl From<StorageError> for DatabaseError {
 }
 
 impl Display for DatabaseError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            DatabaseError::UpgradeRequired(actual) => {
-                write!(
-                    f,
-                    "Manual upgrade required. Expected file format version {FILE_FORMAT_VERSION3}, but file is version {actual}"
-                )
-            }
-            DatabaseError::RepairAborted => {
-                write!(f, "Database repair aborted.")
-            }
-            DatabaseError::DatabaseAlreadyOpen => {
-                write!(f, "Database already open. Cannot acquire lock.")
-            }
-            DatabaseError::Storage(storage) => storage.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for DatabaseError {}
@@ -274,12 +274,12 @@ pub enum SavepointError {
 }
 
 impl From<SavepointError> for Error {
-    fn from(err: SavepointError) -> Error {
-        match err {
-            SavepointError::InvalidSavepoint => Error::InvalidSavepoint,
-            SavepointError::Storage(storage) => storage.into(),
-        }
-    }
+    fn from(err: SavepointError) -> Error { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<StorageError> for SavepointError {
@@ -289,14 +289,14 @@ impl From<StorageError> for SavepointError {
 }
 
 impl Display for SavepointError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            SavepointError::InvalidSavepoint => {
-                write!(f, "Savepoint is invalid or cannot be created.")
-            }
-            SavepointError::Storage(storage) => storage.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for SavepointError {}
@@ -316,46 +316,46 @@ pub enum CompactionError {
 }
 
 impl From<CompactionError> for Error {
-    fn from(err: CompactionError) -> Error {
-        match err {
-            CompactionError::PersistentSavepointExists => Error::PersistentSavepointExists,
-            CompactionError::EphemeralSavepointExists => Error::EphemeralSavepointExists,
-            CompactionError::TransactionInProgress => Error::TransactionInProgress,
-            CompactionError::Storage(storage) => storage.into(),
-        }
-    }
+    fn from(err: CompactionError) -> Error { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<StorageError> for CompactionError {
-    fn from(err: StorageError) -> CompactionError {
-        CompactionError::Storage(err)
-    }
+    fn from(err: StorageError) -> CompactionError { unreachable!() 
+
+}
 }
 
 impl Display for CompactionError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            CompactionError::PersistentSavepointExists => {
-                write!(
-                    f,
-                    "Persistent savepoint exists. Operation cannot be performed."
-                )
-            }
-            CompactionError::EphemeralSavepointExists => {
-                write!(
-                    f,
-                    "Ephemeral savepoint exists. Operation cannot be performed."
-                )
-            }
-            CompactionError::TransactionInProgress => {
-                write!(
-                    f,
-                    "A transaction is still in progress. Operation cannot be performed."
-                )
-            }
-            CompactionError::Storage(storage) => storage.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for CompactionError {}
@@ -369,24 +369,24 @@ pub enum SetDurabilityError {
 }
 
 impl From<SetDurabilityError> for Error {
-    fn from(err: SetDurabilityError) -> Error {
-        match err {
-            SetDurabilityError::PersistentSavepointModified => Error::PersistentSavepointModified,
-        }
-    }
+    fn from(err: SetDurabilityError) -> Error { unreachable!() 
+
+
+
+}
 }
 
 impl Display for SetDurabilityError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            SetDurabilityError::PersistentSavepointModified => {
-                write!(
-                    f,
-                    "Persistent savepoint modified. Cannot reduce transaction durability"
-                )
-            }
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for SetDurabilityError {}
@@ -428,14 +428,14 @@ impl From<StorageError> for TransactionError {
 }
 
 impl Display for TransactionError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            TransactionError::Storage(storage) => storage.fmt(f),
-            TransactionError::ReadTransactionStillInUse(_) => {
-                write!(f, "Transaction still in use")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for TransactionError {}
@@ -449,11 +449,11 @@ pub enum CommitError {
 }
 
 impl CommitError {
-    pub(crate) fn into_storage_error(self) -> StorageError {
-        match self {
-            CommitError::Storage(storage) => storage,
-        }
-    }
+    pub(crate) fn into_storage_error(self) -> StorageError { unreachable!() 
+
+
+
+}
 }
 
 impl From<CommitError> for Error {
@@ -471,11 +471,11 @@ impl From<StorageError> for CommitError {
 }
 
 impl Display for CommitError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            CommitError::Storage(storage) => storage.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl std::error::Error for CommitError {}
@@ -539,125 +539,125 @@ pub enum Error {
 }
 
 impl<T> From<PoisonError<T>> for Error {
-    fn from(_: PoisonError<T>) -> Error {
-        Error::LockPoisoned(panic::Location::caller())
-    }
+    fn from(_: PoisonError<T>) -> Error { unreachable!() 
+
+}
 }
 
 impl From<io::Error> for Error {
-    fn from(err: io::Error) -> Error {
-        Error::Io(err)
-    }
+    fn from(err: io::Error) -> Error { unreachable!() 
+
+}
 }
 
 impl Display for Error {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Error::Corrupted(msg) => {
-                write!(f, "DB corrupted: {msg}")
-            }
-            Error::UpgradeRequired(actual) => {
-                write!(
-                    f,
-                    "Manual upgrade required. Expected file format version {FILE_FORMAT_VERSION3}, but file is version {actual}"
-                )
-            }
-            Error::ValueTooLarge(len) => {
-                write!(
-                    f,
-                    "The value (length={len}) being inserted exceeds the maximum of {}GiB",
-                    MAX_VALUE_LENGTH / 1024 / 1024 / 1024
-                )
-            }
-            Error::TypeDefinitionChanged {
-                name,
-                alignment,
-                width,
-            } => {
-                write!(
-                    f,
-                    "Current definition of {} does not match stored definition (width={:?}, alignment={})",
-                    name.name(),
-                    width,
-                    alignment,
-                )
-            }
-            Error::TableTypeMismatch { table, key, value } => {
-                write!(
-                    f,
-                    "{table} is of type Table<{}, {}>",
-                    key.name(),
-                    value.name(),
-                )
-            }
-            Error::TableIsMultimap(table) => {
-                write!(f, "{table} is a multimap table")
-            }
-            Error::TableIsNotMultimap(table) => {
-                write!(f, "{table} is not a multimap table")
-            }
-            Error::TableDoesNotExist(table) => {
-                write!(f, "Table '{table}' does not exist")
-            }
-            Error::TableExists(table) => {
-                write!(f, "Table '{table}' already exists")
-            }
-            Error::TableAlreadyOpen(name, location) => {
-                write!(f, "Table '{name}' already opened at: {location}")
-            }
-            Error::Io(err) => {
-                write!(f, "I/O error: {err}")
-            }
-            Error::DatabaseClosed => {
-                write!(f, "Database has been closed")
-            }
-            Error::PreviousIo => {
-                write!(
-                    f,
-                    "Previous I/O error occurred. Please close and re-open the database."
-                )
-            }
-            Error::LockPoisoned(location) => {
-                write!(f, "Poisoned internal lock: {location}")
-            }
-            Error::DatabaseAlreadyOpen => {
-                write!(f, "Database already open. Cannot acquire lock.")
-            }
-            Error::RepairAborted => {
-                write!(f, "Database repair aborted.")
-            }
-            Error::PersistentSavepointModified => {
-                write!(
-                    f,
-                    "Persistent savepoint modified. Cannot reduce transaction durability"
-                )
-            }
-            Error::PersistentSavepointExists => {
-                write!(
-                    f,
-                    "Persistent savepoint exists. Operation cannot be performed."
-                )
-            }
-            Error::EphemeralSavepointExists => {
-                write!(
-                    f,
-                    "Ephemeral savepoint exists. Operation cannot be performed."
-                )
-            }
-            Error::TransactionInProgress => {
-                write!(
-                    f,
-                    "A transaction is still in progress. Operation cannot be performed."
-                )
-            }
-            Error::InvalidSavepoint => {
-                write!(f, "Savepoint is invalid or cannot be created.")
-            }
-            Error::ReadTransactionStillInUse(_) => {
-                write!(f, "Transaction still in use")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}

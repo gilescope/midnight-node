@@ -70,15 +70,15 @@ impl<T, U> Framed<T, U> {
     /// [`Decode`]: crate::codec::Decoder
     /// [`Encoder`]: crate::codec::Encoder
     /// [`split`]: https://docs.rs/futures/0.3/futures/stream/trait.StreamExt.html#method.split
-    pub fn new(inner: T, codec: U) -> Framed<T, U> {
-        Framed {
-            inner: FramedImpl {
-                inner,
-                codec,
-                state: Default::default(),
-            },
-        }
-    }
+    pub fn new(inner: T, codec: U) -> Framed<T, U> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Provides a [`Stream`] and [`Sink`] interface for reading and writing to this
     /// I/O object, using [`Decoder`] and [`Encoder`] to read and write the raw data,
@@ -104,26 +104,26 @@ impl<T, U> Framed<T, U> {
     /// [`Decode`]: crate::codec::Decoder
     /// [`Encoder`]: crate::codec::Encoder
     /// [`split`]: https://docs.rs/futures/0.3/futures/stream/trait.StreamExt.html#method.split
-    pub fn with_capacity(inner: T, codec: U, capacity: usize) -> Framed<T, U> {
-        Framed {
-            inner: FramedImpl {
-                inner,
-                codec,
-                state: RWFrames {
-                    read: ReadFrame {
-                        eof: false,
-                        is_readable: false,
-                        buffer: BytesMut::with_capacity(capacity),
-                        has_errored: false,
-                    },
-                    write: WriteFrame {
-                        buffer: BytesMut::with_capacity(capacity),
-                        backpressure_boundary: capacity,
-                    },
-                },
-            },
-        }
-    }
+    pub fn with_capacity(inner: T, codec: U, capacity: usize) -> Framed<T, U> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Provides a [`Stream`] and [`Sink`] interface for reading and writing to this
     /// I/O object, using [`Decoder`] and [`Encoder`] to read and write the raw data.
@@ -152,18 +152,18 @@ impl<T, U> Framed<T, U> {
     /// [`Encoder`]: crate::codec::Encoder
     /// [`into_parts`]: crate::codec::Framed::into_parts()
     /// [`split`]: https://docs.rs/futures/0.3/futures/stream/trait.StreamExt.html#method.split
-    pub fn from_parts(parts: FramedParts<T, U>) -> Framed<T, U> {
-        Framed {
-            inner: FramedImpl {
-                inner: parts.io,
-                codec: parts.codec,
-                state: RWFrames {
-                    read: parts.read_buf.into(),
-                    write: parts.write_buf.into(),
-                },
-            },
-        }
-    }
+    pub fn from_parts(parts: FramedParts<T, U>) -> Framed<T, U> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the underlying I/O stream wrapped by
     /// `Framed`.
@@ -171,9 +171,9 @@ impl<T, U> Framed<T, U> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_ref(&self) -> &T {
-        &self.inner.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying I/O stream wrapped by
     /// `Framed`.
@@ -181,9 +181,9 @@ impl<T, U> Framed<T, U> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Returns a pinned mutable reference to the underlying I/O stream wrapped by
     /// `Framed`.
@@ -191,27 +191,27 @@ impl<T, U> Framed<T, U> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().inner.project().inner
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying codec wrapped by
     /// `Framed`.
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec(&self) -> &U {
-        &self.inner.codec
-    }
+    pub fn codec(&self) -> &U { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying codec wrapped by
     /// `Framed`.
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_mut(&mut self) -> &mut U {
-        &mut self.inner.codec
-    }
+    pub fn codec_mut(&mut self) -> &mut U { unreachable!() 
+
+}
 
     /// Maps the codec `U` to `C`, preserving the read and write buffers
     /// wrapped by `Framed`.
@@ -221,65 +221,65 @@ impl<T, U> Framed<T, U> {
     pub fn map_codec<C, F>(self, map: F) -> Framed<T, C>
     where
         F: FnOnce(U) -> C,
-    {
-        // This could be potentially simplified once rust-lang/rust#86555 hits stable
-        let parts = self.into_parts();
-        Framed::from_parts(FramedParts {
-            io: parts.io,
-            codec: map(parts.codec),
-            read_buf: parts.read_buf,
-            write_buf: parts.write_buf,
-            _priv: (),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the underlying codec wrapped by
     /// `Framed`.
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_pin_mut(self: Pin<&mut Self>) -> &mut U {
-        self.project().inner.project().codec
-    }
+    pub fn codec_pin_mut(self: Pin<&mut Self>) -> &mut U { unreachable!() 
+
+}
 
     /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut {
-        &self.inner.state.read.buffer
-    }
+    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the read buffer.
-    pub fn read_buffer_mut(&mut self) -> &mut BytesMut {
-        &mut self.inner.state.read.buffer
-    }
+    pub fn read_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
+
+}
 
     /// Returns a reference to the write buffer.
-    pub fn write_buffer(&self) -> &BytesMut {
-        &self.inner.state.write.buffer
-    }
+    pub fn write_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the write buffer.
-    pub fn write_buffer_mut(&mut self) -> &mut BytesMut {
-        &mut self.inner.state.write.buffer
-    }
+    pub fn write_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
+
+}
 
     /// Returns backpressure boundary
-    pub fn backpressure_boundary(&self) -> usize {
-        self.inner.state.write.backpressure_boundary
-    }
+    pub fn backpressure_boundary(&self) -> usize { unreachable!() 
+
+}
 
     /// Updates backpressure boundary
-    pub fn set_backpressure_boundary(&mut self, boundary: usize) {
-        self.inner.state.write.backpressure_boundary = boundary;
-    }
+    pub fn set_backpressure_boundary(&mut self, boundary: usize) { unreachable!() 
+
+}
 
     /// Consumes the `Framed`, returning its underlying I/O stream.
     ///
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn into_inner(self) -> T {
-        self.inner.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Consumes the `Framed`, returning its underlying I/O stream, the buffer
     /// with unprocessed data, and the codec.
@@ -287,15 +287,15 @@ impl<T, U> Framed<T, U> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn into_parts(self) -> FramedParts<T, U> {
-        FramedParts {
-            io: self.inner.inner,
-            codec: self.inner.codec,
-            read_buf: self.inner.state.read.buffer,
-            write_buf: self.inner.state.write.buffer,
-            _priv: (),
-        }
-    }
+    pub fn into_parts(self) -> FramedParts<T, U> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // This impl just defers to the underlying FramedImpl
@@ -306,9 +306,9 @@ where
 {
     type Item = Result<U::Item, U::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 // This impl just defers to the underlying FramedImpl
@@ -320,21 +320,21 @@ where
 {
     type Error = U::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_ready(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> {
-        self.project().inner.start_send(item)
-    }
+}
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_flush(cx)
-    }
+    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_close(cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 impl<T, U> fmt::Debug for Framed<T, U>
@@ -342,12 +342,12 @@ where
     T: fmt::Debug,
     U: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Framed")
-            .field("io", self.get_ref())
-            .field("codec", self.codec())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// `FramedParts` contains an export of the data of a Framed transport.
@@ -380,13 +380,13 @@ impl<T, U> FramedParts<T, U> {
     pub fn new<I>(io: T, codec: U) -> FramedParts<T, U>
     where
         U: Encoder<I>,
-    {
-        FramedParts {
-            io,
-            codec,
-            read_buf: BytesMut::new(),
-            write_buf: BytesMut::new(),
-            _priv: (),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }

@@ -58,9 +58,9 @@ use rustc_demangle::{try_demangle, Demangle};
 /// }
 /// ```
 #[cfg(feature = "std")]
-pub fn resolve<F: FnMut(&Symbol)>(addr: *mut c_void, cb: F) {
-    let _guard = crate::lock::lock();
-    unsafe { resolve_unsynchronized(addr, cb) }
+pub fn resolve<F: FnMut(&Symbol)>(addr: *mut c_void, cb: F) { unreachable!() 
+
+
 }
 
 /// Resolve a previously captured frame to a symbol, passing the symbol to the
@@ -158,8 +158,8 @@ fn adjust_ip(a: *mut c_void) -> *mut c_void {
 pub unsafe fn resolve_unsynchronized<F>(addr: *mut c_void, mut cb: F)
 where
     F: FnMut(&Symbol),
-{
-    unsafe { imp::resolve(ResolveWhat::Address(addr), &mut cb) }
+{ unreachable!() 
+
 }
 
 /// Same as `resolve_frame`, only unsafe as it's unsynchronized.
@@ -215,9 +215,9 @@ impl Symbol {
 
     /// Returns the raw filename as a slice. This is mainly useful for `no_std`
     /// environments.
-    pub fn filename_raw(&self) -> Option<BytesOrWideString<'_>> {
-        self.inner.filename_raw()
-    }
+    pub fn filename_raw(&self) -> Option<BytesOrWideString<'_>> { unreachable!() 
+
+}
 
     /// Returns the column number for where this symbol is currently executing.
     ///
@@ -254,27 +254,27 @@ impl Symbol {
 }
 
 impl fmt::Debug for Symbol {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut d = f.debug_struct("Symbol");
-        if let Some(name) = self.name() {
-            d.field("name", &name);
-        }
-        if let Some(addr) = self.addr() {
-            d.field("addr", &addr);
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(feature = "std")]
-        {
-            if let Some(filename) = self.filename() {
-                d.field("filename", &filename);
-            }
-        }
 
-        if let Some(lineno) = self.lineno() {
-            d.field("lineno", &lineno);
-        }
-        d.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 cfg_if::cfg_if! {
@@ -328,12 +328,12 @@ impl<'a> SymbolName<'a> {
     /// Returns the raw (mangled) symbol name as a `str` if the symbol is valid utf-8.
     ///
     /// Use the `Display` implementation if you want the demangled version.
-    pub fn as_str(&self) -> Option<&'a str> {
-        self.demangled
-            .as_ref()
-            .map(|s| s.as_str())
-            .or_else(|| str::from_utf8(self.bytes).ok())
-    }
+    pub fn as_str(&self) -> Option<&'a str> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the raw symbol name as a list of bytes
     pub fn as_bytes(&self) -> &'a [u8] {
@@ -388,25 +388,25 @@ impl<'a> fmt::Display for SymbolName<'a> {
 }
 
 impl<'a> fmt::Debug for SymbolName<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(ref s) = self.demangled {
-            return s.fmt(f);
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(all(feature = "std", feature = "cpp_demangle"))]
-        {
-            // This may fail to print if the demangled symbol isn't actually
-            // valid, so handle the error here gracefully by not propagating
-            // it outwards.
-            if let Some(ref cpp) = self.cpp_demangled.0 {
-                if let Ok(s) = cpp.demangle() {
-                    return s.fmt(f);
-                }
-            }
-        }
 
-        format_symbol_name(fmt::Debug::fmt, self.bytes, f)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Attempt to reclaim that cached memory used to symbolicate addresses.
@@ -423,11 +423,11 @@ impl<'a> fmt::Debug for SymbolName<'a> {
 /// `std` feature of this crate is the only feature where this
 /// function has any effect.
 #[cfg(feature = "std")]
-pub fn clear_symbol_cache() {
-    let _guard = crate::lock::lock();
-    unsafe {
-        imp::clear_symbol_cache();
-    }
+pub fn clear_symbol_cache() { unreachable!() 
+
+
+
+
 }
 
 cfg_if::cfg_if! {

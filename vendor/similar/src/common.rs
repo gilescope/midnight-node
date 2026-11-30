@@ -22,8 +22,8 @@ where
     New: Index<usize> + ?Sized,
     Old::Output: Hash + Eq + Ord,
     New::Output: PartialEq<Old::Output> + Hash + Eq + Ord,
-{
-    capture_diff_deadline(alg, old, old_range, new, new_range, None)
+{ unreachable!() 
+
 }
 
 /// Creates a diff between old and new with the given algorithm capturing the ops.
@@ -52,8 +52,8 @@ where
 pub fn capture_diff_slices<T>(alg: Algorithm, old: &[T], new: &[T]) -> Vec<DiffOp>
 where
     T: Eq + Hash + Ord,
-{
-    capture_diff_slices_deadline(alg, old, new, None)
+{ unreachable!() 
+
 }
 
 /// Creates a diff between old and new with the given algorithm capturing the ops.
@@ -67,8 +67,8 @@ pub fn capture_diff_slices_deadline<T>(
 ) -> Vec<DiffOp>
 where
     T: Eq + Hash + Ord,
-{
-    capture_diff_deadline(alg, old, 0..old.len(), new, 0..new.len(), deadline)
+{ unreachable!() 
+
 }
 
 /// Return a measure of similarity in the range `0..=1`.
@@ -100,64 +100,64 @@ pub fn get_diff_ratio(ops: &[DiffOp], old_len: usize, new_len: usize) -> f32 {
 ///
 /// This will leave holes behind in long periods of equal ranges so that
 /// you can build things like unified diffs.
-pub fn group_diff_ops(mut ops: Vec<DiffOp>, n: usize) -> Vec<Vec<DiffOp>> {
-    if ops.is_empty() {
-        return vec![];
-    }
+pub fn group_diff_ops(mut ops: Vec<DiffOp>, n: usize) -> Vec<Vec<DiffOp>> { unreachable!() 
 
-    let mut pending_group = Vec::new();
-    let mut rv = Vec::new();
 
-    if let Some(DiffOp::Equal {
-        old_index,
-        new_index,
-        len,
-    }) = ops.first_mut()
-    {
-        let offset = (*len).saturating_sub(n);
-        *old_index += offset;
-        *new_index += offset;
-        *len -= offset;
-    }
 
-    if let Some(DiffOp::Equal { len, .. }) = ops.last_mut() {
-        *len -= (*len).saturating_sub(n);
-    }
 
-    for op in ops.into_iter() {
-        if let DiffOp::Equal {
-            old_index,
-            new_index,
-            len,
-        } = op
-        {
-            // End the current group and start a new one whenever
-            // there is a large range with no changes.
-            if len > n * 2 {
-                pending_group.push(DiffOp::Equal {
-                    old_index,
-                    new_index,
-                    len: n,
-                });
-                rv.push(pending_group);
-                let offset = len.saturating_sub(n);
-                pending_group = vec![DiffOp::Equal {
-                    old_index: old_index + offset,
-                    new_index: new_index + offset,
-                    len: len - offset,
-                }];
-                continue;
-            }
-        }
-        pending_group.push(op);
-    }
 
-    match &pending_group[..] {
-        &[] | &[DiffOp::Equal { .. }] => {}
-        _ => rv.push(pending_group),
-    }
 
-    rv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

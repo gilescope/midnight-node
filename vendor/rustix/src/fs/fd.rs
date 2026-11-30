@@ -85,8 +85,8 @@ pub const NFS_SUPER_MAGIC: FsWord = backend::c::NFS_SUPER_MAGIC as FsWord;
 /// [Linux]: https://man7.org/linux/man-pages/man2/lseek.2.html
 #[inline]
 #[doc(alias = "lseek")]
-pub fn seek<Fd: AsFd>(fd: Fd, pos: SeekFrom) -> io::Result<u64> {
-    backend::fs::syscalls::seek(fd.as_fd(), pos)
+pub fn seek<Fd: AsFd>(fd: Fd, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
+
 }
 
 /// `lseek(fd, 0, SEEK_CUR)`—Returns the current position within a file.
@@ -103,8 +103,8 @@ pub fn seek<Fd: AsFd>(fd: Fd, pos: SeekFrom) -> io::Result<u64> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/lseek.2.html
 #[inline]
 #[doc(alias = "lseek")]
-pub fn tell<Fd: AsFd>(fd: Fd) -> io::Result<u64> {
-    backend::fs::syscalls::tell(fd.as_fd())
+pub fn tell<Fd: AsFd>(fd: Fd) -> io::Result<u64> { unreachable!() 
+
 }
 
 /// `fchmod(fd, mode)`—Sets open file or directory permissions.
@@ -153,8 +153,8 @@ pub fn fchown<Fd: AsFd>(fd: Fd, owner: Option<Uid>, group: Option<Gid>) -> io::R
 /// [`Mode::from_raw_mode`]: Mode::from_raw_mode
 /// [`FileType::from_raw_mode`]: crate::fs::FileType::from_raw_mode
 #[inline]
-pub fn fstat<Fd: AsFd>(fd: Fd) -> io::Result<Stat> {
-    backend::fs::syscalls::fstat(fd.as_fd())
+pub fn fstat<Fd: AsFd>(fd: Fd) -> io::Result<Stat> { unreachable!() 
+
 }
 
 /// `fstatfs(fd)`—Queries filesystem statistics for an open file or directory.
@@ -260,8 +260,8 @@ pub fn fallocate<Fd: AsFd>(fd: Fd, mode: FallocateFlags, offset: u64, len: u64) 
 /// [Linux]: https://man7.org/linux/man-pages/man2/fsync.2.html
 /// [`fcntl_fullfsync`]: https://docs.rs/rustix/*/x86_64-apple-darwin/rustix/fs/fn.fcntl_fullfsync.html
 #[inline]
-pub fn fsync<Fd: AsFd>(fd: Fd) -> io::Result<()> {
-    backend::fs::syscalls::fsync(fd.as_fd())
+pub fn fsync<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `fdatasync(fd)`—Ensures that file data is written to the underlying
@@ -296,8 +296,8 @@ pub fn fdatasync<Fd: AsFd>(fd: Fd) -> io::Result<()> {
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/ftruncate.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/ftruncate.2.html
 #[inline]
-pub fn ftruncate<Fd: AsFd>(fd: Fd, length: u64) -> io::Result<()> {
-    backend::fs::syscalls::ftruncate(fd.as_fd(), length)
+pub fn ftruncate<Fd: AsFd>(fd: Fd, length: u64) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `flock(fd, operation)`—Acquire or release an advisory lock on an open file.
@@ -326,6 +326,6 @@ pub fn flock<Fd: AsFd>(fd: Fd, operation: FlockOperation) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/syncfs.2.html
 #[cfg(linux_kernel)]
 #[inline]
-pub fn syncfs<Fd: AsFd>(fd: Fd) -> io::Result<()> {
-    backend::fs::syscalls::syncfs(fd.as_fd())
+pub fn syncfs<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
+
 }

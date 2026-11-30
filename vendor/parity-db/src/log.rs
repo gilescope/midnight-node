@@ -142,9 +142,9 @@ impl LogQuery for RwLock<LogOverlays> {
 	}
 
 	#[cfg(feature = "loom")]
-	fn value_ref<'a>(&'a self, table: ValueTableId, index: u64) -> Option<Self::ValueRef<'a>> {
-		self.read().value_ref(table, index).map(|o| MappedBytesGuard::new(o.to_vec()))
-	}
+	fn value_ref<'a>(&'a self, table: ValueTableId, index: u64) -> Option<Self::ValueRef<'a>> { unreachable!() 
+
+}
 
 	fn ref_count<R, F: FnOnce(&RefCountChunk) -> R>(
 		&self,
@@ -616,39 +616,39 @@ pub struct IdentityHash(u64);
 pub type BuildIdHash = std::hash::BuildHasherDefault<IdentityHash>;
 
 impl std::hash::Hasher for IdentityHash {
-	fn write(&mut self, _: &[u8]) {
-		unreachable!()
-	}
-	fn write_u8(&mut self, _: u8) {
-		unreachable!()
-	}
-	fn write_u16(&mut self, _: u16) {
-		unreachable!()
-	}
-	fn write_u32(&mut self, _: u32) {
-		unreachable!()
-	}
+	fn write(&mut self, _: &[u8]) { unreachable!() 
+
+}
+	fn write_u8(&mut self, _: u8) { unreachable!() 
+
+}
+	fn write_u16(&mut self, _: u16) { unreachable!() 
+
+}
+	fn write_u32(&mut self, _: u32) { unreachable!() 
+
+}
 	fn write_u64(&mut self, n: u64) {
 		self.0 = n
 	}
-	fn write_usize(&mut self, _: usize) {
-		unreachable!()
-	}
-	fn write_i8(&mut self, _: i8) {
-		unreachable!()
-	}
-	fn write_i16(&mut self, _: i16) {
-		unreachable!()
-	}
-	fn write_i32(&mut self, _: i32) {
-		unreachable!()
-	}
-	fn write_i64(&mut self, _: i64) {
-		unreachable!()
-	}
-	fn write_isize(&mut self, _: isize) {
-		unreachable!()
-	}
+	fn write_usize(&mut self, _: usize) { unreachable!() 
+
+}
+	fn write_i8(&mut self, _: i8) { unreachable!() 
+
+}
+	fn write_i16(&mut self, _: i16) { unreachable!() 
+
+}
+	fn write_i32(&mut self, _: i32) { unreachable!() 
+
+}
+	fn write_i64(&mut self, _: i64) { unreachable!() 
+
+}
+	fn write_isize(&mut self, _: isize) { unreachable!() 
+
+}
 	fn finish(&self) -> u64 {
 		self.0
 	}

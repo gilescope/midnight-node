@@ -396,115 +396,115 @@ impl Signal {
 }
 
 impl fmt::Debug for Signal {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Self::HUP => "Signal::HUP".fmt(f),
-            Self::INT => "Signal::INT".fmt(f),
-            Self::QUIT => "Signal::QUIT".fmt(f),
-            Self::ILL => "Signal::ILL".fmt(f),
-            Self::TRAP => "Signal::TRAP".fmt(f),
-            Self::ABORT => "Signal::ABORT".fmt(f),
-            Self::BUS => "Signal::BUS".fmt(f),
-            Self::FPE => "Signal::FPE".fmt(f),
-            Self::KILL => "Signal::KILL".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::USR1 => "Signal::USR1".fmt(f),
-            Self::SEGV => "Signal::SEGV".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::USR2 => "Signal::USR2".fmt(f),
-            Self::PIPE => "Signal::PIPE".fmt(f),
-            Self::ALARM => "Signal::ALARM".fmt(f),
-            Self::TERM => "Signal::TERM".fmt(f),
-            #[cfg(not(any(
-                bsd,
-                solarish,
-                target_os = "aix",
-                target_os = "cygwin",
-                target_os = "haiku",
-                target_os = "horizon",
-                target_os = "hurd",
-                target_os = "nto",
-                target_os = "vita",
-                all(
-                    linux_kernel,
-                    any(
-                        target_arch = "mips",
-                        target_arch = "mips32r6",
-                        target_arch = "mips64",
-                        target_arch = "mips64r6",
-                        target_arch = "sparc",
-                        target_arch = "sparc64"
-                    ),
-                ),
-            )))]
-            Self::STKFLT => "Signal::STKFLT".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::CHILD => "Signal::CHILD".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::CONT => "Signal::CONT".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::STOP => "Signal::STOP".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::TSTP => "Signal::TSTP".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::TTIN => "Signal::TTIN".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::TTOU => "Signal::TTOU".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::URG => "Signal::URG".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::XCPU => "Signal::XCPU".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::XFSZ => "Signal::XFSZ".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::VTALARM => "Signal::VTALARM".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::PROF => "Signal::PROF".fmt(f),
-            #[cfg(not(target_os = "vita"))]
-            Self::WINCH => "Signal::WINCH".fmt(f),
-            #[cfg(not(any(target_os = "haiku", target_os = "vita")))]
-            Self::IO => "Signal::IO".fmt(f),
-            #[cfg(not(any(
-                bsd,
-                target_os = "haiku",
-                target_os = "horizon",
-                target_os = "hurd",
-                target_os = "vita"
-            )))]
-            Self::POWER => "Signal::POWER".fmt(f),
-            Self::SYS => "Signal::SYS".fmt(f),
-            #[cfg(any(
-                bsd,
-                solarish,
-                target_os = "aix",
-                target_os = "hermit",
-                all(
-                    linux_kernel,
-                    any(
-                        target_arch = "mips",
-                        target_arch = "mips32r6",
-                        target_arch = "mips64",
-                        target_arch = "mips64r6",
-                        target_arch = "sparc",
-                        target_arch = "sparc64"
-                    )
-                )
-            ))]
-            Self::EMT => "Signal::EMT".fmt(f),
-            #[cfg(bsd)]
-            Self::INFO => "Signal::INFO".fmt(f),
-            #[cfg(target_os = "freebsd")]
-            Self::THR => "Signal::THR".fmt(f),
-            #[cfg(target_os = "freebsd")]
-            Self::LIBRT => "Signal::LIBRT".fmt(f),
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            n => {
-                "Signal::from_raw(".fmt(f)?;
-                n.as_raw().fmt(f)?;
-                ")".fmt(f)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -67,9 +67,9 @@ pub trait ProfilingAgent: Send + Sync + 'static {
     fn register_function(&self, name: &str, code: &[u8]);
 
     #[cfg(all(feature = "runtime", feature = "pulley"))]
-    fn register_interpreter(&self, interp: &crate::vm::Interpreter) {
-        let _ = interp;
-    }
+    fn register_interpreter(&self, interp: &crate::vm::Interpreter) { unreachable!() 
+
+}
 
     fn register_module(&self, code: &[u8], custom_name: &dyn Fn(usize) -> Option<String>) {
         use object::{File, Object as _, ObjectSection, ObjectSymbol, SectionKind, SymbolKind};

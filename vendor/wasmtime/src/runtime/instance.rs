@@ -111,14 +111,14 @@ impl Instance {
         mut store: impl AsContextMut,
         module: &Module,
         imports: &[Extern],
-    ) -> Result<Instance> {
-        let mut store = store.as_context_mut();
-        let imports = Instance::typecheck_externs(store.0, module, imports)?;
-        // Note that the unsafety here should be satisfied by the call to
-        // `typecheck_externs` above which satisfies the condition that all
-        // the imports are valid for this module.
-        unsafe { Instance::new_started(&mut store, module, imports.as_ref()) }
-    }
+    ) -> Result<Instance> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Same as [`Instance::new`], except for usage in [asynchronous stores].
     ///
@@ -142,49 +142,49 @@ impl Instance {
         mut store: impl AsContextMut<Data: Send>,
         module: &Module,
         imports: &[Extern],
-    ) -> Result<Instance> {
-        let mut store = store.as_context_mut();
-        let imports = Instance::typecheck_externs(store.0, module, imports)?;
-        // See `new` for notes on this unsafety
-        unsafe { Instance::new_started_async(&mut store, module, imports.as_ref()).await }
-    }
+    ) -> Result<Instance> { unreachable!() 
+
+
+
+
+}
 
     fn typecheck_externs(
         store: &mut StoreOpaque,
         module: &Module,
         imports: &[Extern],
-    ) -> Result<OwnedImports> {
-        for import in imports {
-            if !import.comes_from_same_store(store) {
-                bail!("cross-`Store` instantiation is not currently supported");
-            }
-        }
+    ) -> Result<OwnedImports> { unreachable!() 
 
-        typecheck(store.engine(), module, imports, |cx, ty, item| {
-            let item = DefinitionType::from(store, item);
-            cx.definition(ty, &item)
-        })?;
 
-        // When pushing functions into `OwnedImports` it's required that their
-        // `wasm_call` fields are all filled out. This `module` is guaranteed
-        // to have any trampolines necessary for functions so register the
-        // module with the store and then attempt to fill out any outstanding
-        // holes.
-        //
-        // Note that under normal operation this shouldn't do much as the list
-        // of funcs-with-holes should generally be empty. As a result the
-        // process of filling this out is not super optimized at this point.
-        let (modules, engine) = store.modules_and_engine_mut();
-        modules.register_module(module, engine)?;
-        let (funcrefs, modules) = store.func_refs_and_modules();
-        funcrefs.fill(modules);
 
-        let mut owned_imports = OwnedImports::new(module);
-        for import in imports {
-            owned_imports.push(import, store);
-        }
-        Ok(owned_imports)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Internal function to create an instance and run the start function.
     ///
@@ -233,20 +233,20 @@ impl Instance {
     ) -> Result<Instance>
     where
         T: Send + 'static,
-    {
-        assert!(
-            store.0.async_support(),
-            "must use sync instantiation when async support is disabled",
-        );
+    { unreachable!() 
 
-        store
-            .on_fiber(|store| {
-                // SAFETY: the unsafe contract of `new_started_impl` is the same
-                // as this function.
-                unsafe { Self::new_started_impl(store, module, imports) }
-            })
-            .await?
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Internal function to create an instance which doesn't have its `start`
     /// function run yet.
@@ -358,13 +358,13 @@ impl Instance {
     }
 
     /// Get this instance's module.
-    pub fn module<'a, T: 'static>(&self, store: impl Into<StoreContext<'a, T>>) -> &'a Module {
-        self._module(store.into().0)
-    }
+    pub fn module<'a, T: 'static>(&self, store: impl Into<StoreContext<'a, T>>) -> &'a Module { unreachable!() 
 
-    fn _module<'a>(&self, store: &'a StoreOpaque) -> &'a Module {
-        store.module_for_instance(self.id).unwrap()
-    }
+}
+
+    fn _module<'a>(&self, store: &'a StoreOpaque) -> &'a Module { unreachable!() 
+
+}
 
     /// Returns the list of exported items from this [`Instance`].
     ///
@@ -436,16 +436,16 @@ impl Instance {
         &self,
         mut store: impl AsContextMut,
         export: &ModuleExport,
-    ) -> Option<Extern> {
-        let store = store.as_context_mut().0;
+    ) -> Option<Extern> { unreachable!() 
 
-        // Verify the `ModuleExport` matches the module used in this instance.
-        if self._module(store).id() != export.module {
-            return None;
-        }
 
-        Some(self._get_export(store, export.entity))
-    }
+
+
+
+
+
+
+}
 
     fn _get_export(&self, store: &mut StoreOpaque, entity: EntityIndex) -> Extern {
         let id = store.id();
@@ -463,9 +463,9 @@ impl Instance {
     /// # Panics
     ///
     /// Panics if `store` does not own this instance.
-    pub fn get_func(&self, store: impl AsContextMut, name: &str) -> Option<Func> {
-        self.get_export(store, name)?.into_func()
-    }
+    pub fn get_func(&self, store: impl AsContextMut, name: &str) -> Option<Func> { unreachable!() 
+
+}
 
     /// Looks up an exported [`Func`] value by name and with its type.
     ///
@@ -486,14 +486,14 @@ impl Instance {
     where
         Params: crate::WasmParams,
         Results: crate::WasmResults,
-    {
-        let f = self
-            .get_export(store.as_context_mut(), name)
-            .and_then(|f| f.into_func())
-            .ok_or_else(|| anyhow!("failed to find function export `{}`", name))?;
-        Ok(f.typed::<Params, Results>(store)
-            .with_context(|| format!("failed to convert function `{name}` to given type"))?)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Looks up an exported [`Table`] value by name.
     ///
@@ -503,9 +503,9 @@ impl Instance {
     /// # Panics
     ///
     /// Panics if `store` does not own this instance.
-    pub fn get_table(&self, store: impl AsContextMut, name: &str) -> Option<Table> {
-        self.get_export(store, name)?.into_table()
-    }
+    pub fn get_table(&self, store: impl AsContextMut, name: &str) -> Option<Table> { unreachable!() 
+
+}
 
     /// Looks up an exported [`Memory`] value by name.
     ///
@@ -515,9 +515,9 @@ impl Instance {
     /// # Panics
     ///
     /// Panics if `store` does not own this instance.
-    pub fn get_memory(&self, store: impl AsContextMut, name: &str) -> Option<Memory> {
-        self.get_export(store, name)?.into_memory()
-    }
+    pub fn get_memory(&self, store: impl AsContextMut, name: &str) -> Option<Memory> { unreachable!() 
+
+}
 
     /// Looks up an exported [`SharedMemory`] value by name.
     ///
@@ -531,10 +531,10 @@ impl Instance {
         &self,
         mut store: impl AsContextMut,
         name: &str,
-    ) -> Option<SharedMemory> {
-        let mut store = store.as_context_mut();
-        self.get_export(&mut store, name)?.into_shared_memory()
-    }
+    ) -> Option<SharedMemory> { unreachable!() 
+
+
+}
 
     /// Looks up an exported [`Global`] value by name.
     ///
@@ -544,9 +544,9 @@ impl Instance {
     /// # Panics
     ///
     /// Panics if `store` does not own this instance.
-    pub fn get_global(&self, store: impl AsContextMut, name: &str) -> Option<Global> {
-        self.get_export(store, name)?.into_global()
-    }
+    pub fn get_global(&self, store: impl AsContextMut, name: &str) -> Option<Global> { unreachable!() 
+
+}
 
     /// Looks up a tag [`Tag`] by name.
     ///
@@ -556,17 +556,17 @@ impl Instance {
     /// # Panics
     ///
     /// Panics if `store` does not own this instance.
-    pub fn get_tag(&self, store: impl AsContextMut, name: &str) -> Option<Tag> {
-        self.get_export(store, name)?.into_tag()
-    }
+    pub fn get_tag(&self, store: impl AsContextMut, name: &str) -> Option<Tag> { unreachable!() 
+
+}
 
     #[allow(
         dead_code,
         reason = "c-api crate does not yet support exnrefs and causes this method to be dead."
     )]
-    pub(crate) fn id(&self) -> InstanceId {
-        self.id.instance()
-    }
+    pub(crate) fn id(&self) -> InstanceId { unreachable!() 
+
+}
 
     /// Get all globals within this instance.
     ///
@@ -636,13 +636,13 @@ impl OwnedImports {
     }
 
     #[cfg(feature = "component-model")]
-    pub(crate) fn clear(&mut self) {
-        self.functions.clear();
-        self.tables.clear();
-        self.memories.clear();
-        self.globals.clear();
-        self.tags.clear();
-    }
+    pub(crate) fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     fn push(&mut self, item: &Extern, store: &mut StoreOpaque) {
         match item {
@@ -670,32 +670,32 @@ impl OwnedImports {
     /// Note that this is unsafe as the validity of `item` is not verified and
     /// it contains a bunch of raw pointers.
     #[cfg(feature = "component-model")]
-    pub(crate) fn push_export(&mut self, store: &StoreOpaque, item: &crate::runtime::vm::Export) {
-        match item {
-            crate::runtime::vm::Export::Function(f) => {
-                // SAFETY: the funcref associated with a `Func` is valid to use
-                // under the `store` that owns the function.
-                let f = unsafe { f.vm_func_ref(store).as_ref() };
-                self.functions.push(VMFunctionImport {
-                    wasm_call: f.wasm_call.unwrap(),
-                    array_call: f.array_call,
-                    vmctx: f.vmctx,
-                });
-            }
-            crate::runtime::vm::Export::Global(g) => {
-                self.globals.push(g.vmimport(store));
-            }
-            crate::runtime::vm::Export::Table(t) => {
-                self.tables.push(t.vmimport(store));
-            }
-            crate::runtime::vm::Export::Memory { memory, .. } => {
-                self.memories.push(memory.vmimport(store));
-            }
-            crate::runtime::vm::Export::Tag(t) => {
-                self.tags.push(t.vmimport(store));
-            }
-        }
-    }
+    pub(crate) fn push_export(&mut self, store: &StoreOpaque, item: &crate::runtime::vm::Export) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn as_ref(&self) -> Imports<'_> {
         Imports {
@@ -751,15 +751,15 @@ pub struct InstancePre<T> {
 
 /// InstancePre's clone does not require T: Clone
 impl<T> Clone for InstancePre<T> {
-    fn clone(&self) -> Self {
-        Self {
-            module: self.module.clone(),
-            items: self.items.clone(),
-            host_funcs: self.host_funcs,
-            func_refs: self.func_refs.clone(),
-            _marker: self._marker,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: 'static> InstancePre<T> {
@@ -871,21 +871,21 @@ impl<T: 'static> InstancePre<T> {
     ) -> Result<Instance>
     where
         T: Send,
-    {
-        let mut store = store.as_context_mut();
-        let imports = pre_instantiate_raw(
-            &mut store.0,
-            &self.module,
-            &self.items,
-            self.host_funcs,
-            &self.func_refs,
-        )?;
+    { unreachable!() 
 
-        // This unsafety should be handled by the type-checking performed by the
-        // constructor of `InstancePre` to assert that all the imports we're passing
-        // in match the module we're instantiating.
-        unsafe { Instance::new_started_async(&mut store, &self.module, imports.as_ref()).await }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Helper function shared between
@@ -970,16 +970,16 @@ unsafe trait ImportArg {
 
 // SAFETY: `Extern::SharedMemory` is the only variant with an `Engine` handle.
 unsafe impl ImportArg for Extern {
-    fn engine(&self) -> Option<&Engine> {
-        match self {
-            Extern::SharedMemory(m) => Some(m.engine()),
-            Extern::Func(_)
-            | Extern::Global(_)
-            | Extern::Table(_)
-            | Extern::Memory(_)
-            | Extern::Tag(_) => None,
-        }
-    }
+    fn engine(&self) -> Option<&Engine> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // SAFETY: `Definition::engine` is complete.

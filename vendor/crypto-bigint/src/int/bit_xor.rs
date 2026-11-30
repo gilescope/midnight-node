@@ -25,54 +25,54 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
     /// Perform checked bitwise `XOR`, returning a [`CtOption`] which `is_some` always
     #[must_use]
-    pub fn checked_xor(&self, rhs: &Self) -> CtOption<Self> {
-        CtOption::some(self.bitxor(rhs))
-    }
+    pub fn checked_xor(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor for Int<LIMBS> {
     type Output = Self;
 
-    fn bitxor(self, rhs: Self) -> Int<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Self) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Int<LIMBS>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitxor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        (&self).bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitxor(self, rhs: Int<LIMBS>) -> Int<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitxor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        self.bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign for Int<LIMBS> {
-    fn bitxor_assign(&mut self, other: Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign<&Int<LIMBS>> for Int<LIMBS> {
-    fn bitxor_assign(&mut self, other: &Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -189,38 +189,38 @@ where {
     ) -> ConnectorBuilder
     where
         T: Into<Option<IpAddr>>,
-    {
-        http.set_local_address(local_addr.into());
-        #[cfg(any(
-            target_os = "android",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "ios",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "solaris",
-            target_os = "tvos",
-            target_os = "visionos",
-            target_os = "watchos",
-        ))]
-        if let Some(interface) = interface {
-            http.set_interface(interface.to_owned());
-        }
-        http.set_nodelay(nodelay);
+    { unreachable!() 
 
-        ConnectorBuilder {
-            inner: Inner::Http(http),
-            proxies,
-            verbose: verbose::OFF,
-            timeout: None,
-            #[cfg(feature = "socks")]
-            resolver: None,
-            #[cfg(unix)]
-            unix_socket: None,
-            #[cfg(target_os = "windows")]
-            windows_named_pipe: None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "default-tls")]
     pub(crate) fn new_default_tls<T>(
@@ -247,31 +247,31 @@ where {
     ) -> crate::Result<ConnectorBuilder>
     where
         T: Into<Option<IpAddr>>,
-    {
-        let tls = tls.build().map_err(crate::error::builder)?;
-        Ok(Self::from_built_default_tls(
-            http,
-            tls,
-            proxies,
-            user_agent,
-            local_addr,
-            #[cfg(any(
-                target_os = "android",
-                target_os = "fuchsia",
-                target_os = "illumos",
-                target_os = "ios",
-                target_os = "linux",
-                target_os = "macos",
-                target_os = "solaris",
-                target_os = "tvos",
-                target_os = "visionos",
-                target_os = "watchos",
-            ))]
-            interface,
-            nodelay,
-            tls_info,
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "default-tls")]
     pub(crate) fn from_built_default_tls<T>(
@@ -298,42 +298,42 @@ where {
     ) -> ConnectorBuilder
     where
         T: Into<Option<IpAddr>>,
-    {
-        http.set_local_address(local_addr.into());
-        #[cfg(any(
-            target_os = "android",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "ios",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "solaris",
-            target_os = "tvos",
-            target_os = "visionos",
-            target_os = "watchos",
-        ))]
-        if let Some(interface) = interface {
-            http.set_interface(interface);
-        }
-        http.set_nodelay(nodelay);
-        http.enforce_http(false);
+    { unreachable!() 
 
-        ConnectorBuilder {
-            inner: Inner::DefaultTls(http, tls),
-            proxies,
-            verbose: verbose::OFF,
-            nodelay,
-            tls_info,
-            user_agent,
-            timeout: None,
-            #[cfg(feature = "socks")]
-            resolver: None,
-            #[cfg(unix)]
-            unix_socket: None,
-            #[cfg(target_os = "windows")]
-            windows_named_pipe: None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "__rustls")]
     pub(crate) fn new_rustls_tls<T>(
@@ -452,9 +452,9 @@ where {
     }
 
     #[cfg(feature = "socks")]
-    pub(crate) fn set_socks_resolver(&mut self, resolver: DynResolver) {
-        self.resolver = Some(resolver);
-    }
+    pub(crate) fn set_socks_resolver(&mut self, resolver: DynResolver) { unreachable!() 
+
+}
 
     #[cfg(any(target_os = "android", target_os = "fuchsia", target_os = "linux"))]
     pub(crate) fn set_tcp_user_timeout(&mut self, dur: Option<Duration>) {
@@ -521,94 +521,94 @@ enum Inner {
 
 impl Inner {
     #[cfg(feature = "socks")]
-    fn get_http_connector(&mut self) -> &mut crate::connect::HttpConnector {
-        match self {
-            #[cfg(feature = "default-tls")]
-            Inner::DefaultTls(http, _) => http,
-            #[cfg(feature = "__rustls")]
-            Inner::RustlsTls { http, .. } => http,
-            #[cfg(not(feature = "__tls"))]
-            Inner::Http(http) => http,
-        }
-    }
+    fn get_http_connector(&mut self) -> &mut crate::connect::HttpConnector { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ConnectorService {
     #[cfg(feature = "socks")]
-    async fn connect_socks(mut self, dst: Uri, proxy: Intercepted) -> Result<Conn, BoxError> {
-        let dns = match proxy.uri().scheme_str() {
-            Some("socks4") | Some("socks5") => socks::DnsResolve::Local,
-            Some("socks4a") | Some("socks5h") => socks::DnsResolve::Proxy,
-            _ => {
-                unreachable!("connect_socks is only called for socks proxies");
-            }
-        };
+    async fn connect_socks(mut self, dst: Uri, proxy: Intercepted) -> Result<Conn, BoxError> { unreachable!() 
 
-        match &mut self.inner {
-            #[cfg(feature = "default-tls")]
-            Inner::DefaultTls(http, tls) => {
-                if dst.scheme() == Some(&Scheme::HTTPS) {
-                    let host = dst.host().ok_or("no host in url")?.to_string();
-                    let conn = socks::connect(proxy, dst, dns, &self.resolver, http).await?;
-                    let conn = TokioIo::new(conn);
-                    let conn = TokioIo::new(conn);
-                    let tls_connector = tokio_native_tls::TlsConnector::from(tls.clone());
-                    let io = tls_connector.connect(&host, conn).await?;
-                    let io = TokioIo::new(io);
-                    return Ok(Conn {
-                        inner: self.verbose.wrap(NativeTlsConn { inner: io }),
-                        is_proxy: false,
-                        tls_info: self.tls_info,
-                    });
-                }
-            }
-            #[cfg(feature = "__rustls")]
-            Inner::RustlsTls { http, tls, .. } => {
-                if dst.scheme() == Some(&Scheme::HTTPS) {
-                    use std::convert::TryFrom;
-                    use tokio_rustls::TlsConnector as RustlsConnector;
 
-                    let tls = tls.clone();
-                    let host = dst.host().ok_or("no host in url")?.to_string();
-                    let conn = socks::connect(proxy, dst, dns, &self.resolver, http).await?;
-                    let conn = TokioIo::new(conn);
-                    let conn = TokioIo::new(conn);
-                    let server_name =
-                        rustls_pki_types::ServerName::try_from(host.as_str().to_owned())
-                            .map_err(|_| "Invalid Server Name")?;
-                    let io = RustlsConnector::from(tls)
-                        .connect(server_name, conn)
-                        .await?;
-                    let io = TokioIo::new(io);
-                    return Ok(Conn {
-                        inner: self.verbose.wrap(RustlsTlsConn { inner: io }),
-                        is_proxy: false,
-                        tls_info: false,
-                    });
-                }
-            }
-            #[cfg(not(feature = "__tls"))]
-            Inner::Http(http) => {
-                let conn = socks::connect(proxy, dst, dns, &self.resolver, http).await?;
-                return Ok(Conn {
-                    inner: self.verbose.wrap(TokioIo::new(conn)),
-                    is_proxy: false,
-                    tls_info: false,
-                });
-            }
-        }
 
-        let resolver = &self.resolver;
-        let http = self.inner.get_http_connector();
-        socks::connect(proxy, dst, dns, resolver, http)
-            .await
-            .map(|tcp| Conn {
-                inner: self.verbose.wrap(TokioIo::new(tcp)),
-                is_proxy: false,
-                tls_info: false,
-            })
-            .map_err(Into::into)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn connect_with_maybe_proxy(self, dst: Uri, is_proxy: bool) -> Result<Conn, BoxError> {
         match self.inner {
@@ -970,22 +970,22 @@ impl<T: TlsInfoFactory> TlsInfoFactory for TokioIo<T> {
 
 #[cfg(feature = "__tls")]
 impl TlsInfoFactory for tokio::net::TcpStream {
-    fn tls_info(&self) -> Option<crate::tls::TlsInfo> {
-        None
-    }
+    fn tls_info(&self) -> Option<crate::tls::TlsInfo> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "default-tls")]
 impl TlsInfoFactory for tokio_native_tls::TlsStream<TokioIo<TokioIo<tokio::net::TcpStream>>> {
-    fn tls_info(&self) -> Option<crate::tls::TlsInfo> {
-        let peer_certificate = self
-            .get_ref()
-            .peer_certificate()
-            .ok()
-            .flatten()
-            .and_then(|c| c.to_der().ok());
-        Some(crate::tls::TlsInfo { peer_certificate })
-    }
+    fn tls_info(&self) -> Option<crate::tls::TlsInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "default-tls")]
@@ -994,25 +994,25 @@ impl TlsInfoFactory
         TokioIo<hyper_tls::MaybeHttpsStream<TokioIo<tokio::net::TcpStream>>>,
     >
 {
-    fn tls_info(&self) -> Option<crate::tls::TlsInfo> {
-        let peer_certificate = self
-            .get_ref()
-            .peer_certificate()
-            .ok()
-            .flatten()
-            .and_then(|c| c.to_der().ok());
-        Some(crate::tls::TlsInfo { peer_certificate })
-    }
+    fn tls_info(&self) -> Option<crate::tls::TlsInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "default-tls")]
 impl TlsInfoFactory for hyper_tls::MaybeHttpsStream<TokioIo<tokio::net::TcpStream>> {
-    fn tls_info(&self) -> Option<crate::tls::TlsInfo> {
-        match self {
-            hyper_tls::MaybeHttpsStream::Https(tls) => tls.tls_info(),
-            hyper_tls::MaybeHttpsStream::Http(_) => None,
-        }
-    }
+    fn tls_info(&self) -> Option<crate::tls::TlsInfo> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "__rustls")]
@@ -1476,43 +1476,43 @@ mod native_tls_conn {
     }
 
     impl Connection for NativeTlsConn<TokioIo<TokioIo<TcpStream>>> {
-        fn connected(&self) -> Connected {
-            let connected = self
-                .inner
-                .inner()
-                .get_ref()
-                .get_ref()
-                .get_ref()
-                .inner()
-                .connected();
-            #[cfg(feature = "native-tls-alpn")]
-            match self.inner.inner().get_ref().negotiated_alpn().ok() {
-                Some(Some(alpn_protocol)) if alpn_protocol == b"h2" => connected.negotiated_h2(),
-                _ => connected,
-            }
-            #[cfg(not(feature = "native-tls-alpn"))]
-            connected
-        }
+        fn connected(&self) -> Connected { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Connection for NativeTlsConn<TokioIo<MaybeHttpsStream<TokioIo<TcpStream>>>> {
-        fn connected(&self) -> Connected {
-            let connected = self
-                .inner
-                .inner()
-                .get_ref()
-                .get_ref()
-                .get_ref()
-                .inner()
-                .connected();
-            #[cfg(feature = "native-tls-alpn")]
-            match self.inner.inner().get_ref().negotiated_alpn().ok() {
-                Some(Some(alpn_protocol)) if alpn_protocol == b"h2" => connected.negotiated_h2(),
-                _ => connected,
-            }
-            #[cfg(not(feature = "native-tls-alpn"))]
-            connected
-        }
+        fn connected(&self) -> Connected { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(unix)]
@@ -1582,10 +1582,10 @@ mod native_tls_conn {
             self: Pin<&mut Self>,
             cx: &mut Context,
             buf: ReadBufCursor<'_>,
-        ) -> Poll<tokio::io::Result<()>> {
-            let this = self.project();
-            Read::poll_read(this.inner, cx, buf)
-        }
+        ) -> Poll<tokio::io::Result<()>> { unreachable!() 
+
+
+}
     }
 
     impl<T: AsyncRead + AsyncWrite + Unpin> Write for NativeTlsConn<T> {
@@ -1593,48 +1593,48 @@ mod native_tls_conn {
             self: Pin<&mut Self>,
             cx: &mut Context,
             buf: &[u8],
-        ) -> Poll<Result<usize, tokio::io::Error>> {
-            let this = self.project();
-            Write::poll_write(this.inner, cx, buf)
-        }
+        ) -> Poll<Result<usize, tokio::io::Error>> { unreachable!() 
+
+
+}
 
         fn poll_write_vectored(
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             bufs: &[IoSlice<'_>],
-        ) -> Poll<Result<usize, io::Error>> {
-            let this = self.project();
-            Write::poll_write_vectored(this.inner, cx, bufs)
-        }
+        ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-        fn is_write_vectored(&self) -> bool {
-            self.inner.is_write_vectored()
-        }
+
+}
+
+        fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
         fn poll_flush(
             self: Pin<&mut Self>,
             cx: &mut Context,
-        ) -> Poll<Result<(), tokio::io::Error>> {
-            let this = self.project();
-            Write::poll_flush(this.inner, cx)
-        }
+        ) -> Poll<Result<(), tokio::io::Error>> { unreachable!() 
+
+
+}
 
         fn poll_shutdown(
             self: Pin<&mut Self>,
             cx: &mut Context,
-        ) -> Poll<Result<(), tokio::io::Error>> {
-            let this = self.project();
-            Write::poll_shutdown(this.inner, cx)
-        }
+        ) -> Poll<Result<(), tokio::io::Error>> { unreachable!() 
+
+
+}
     }
 
     impl<T> TlsInfoFactory for NativeTlsConn<T>
     where
         TokioIo<TlsStream<T>>: TlsInfoFactory,
     {
-        fn tls_info(&self) -> Option<crate::tls::TlsInfo> {
-            self.inner.tls_info()
-        }
+        fn tls_info(&self) -> Option<crate::tls::TlsInfo> { unreachable!() 
+
+}
     }
 }
 
@@ -1856,88 +1856,88 @@ mod socks {
         dns_mode: DnsResolve,
         resolver: &crate::dns::DynResolver,
         http_connector: &mut crate::connect::HttpConnector,
-    ) -> Result<TcpStream, SocksProxyError> {
-        let https = dst.scheme() == Some(&Scheme::HTTPS);
-        let original_host = dst.host().ok_or(SocksProxyError::SocksNoHostInUrl)?;
-        let mut host = original_host.to_owned();
-        let port = match dst.port() {
-            Some(p) => p.as_u16(),
-            None if https => 443u16,
-            _ => 80u16,
-        };
+    ) -> Result<TcpStream, SocksProxyError> { unreachable!() 
 
-        if let DnsResolve::Local = dns_mode {
-            let maybe_new_target = resolver
-                .http_resolve(&dst)
-                .await
-                .map_err(SocksProxyError::SocksLocalResolve)?
-                .next();
-            if let Some(new_target) = maybe_new_target {
-                log::trace!("socks local dns resolved {new_target:?}");
-                // If the resolved IP is IPv6, wrap it in brackets for URI formatting
-                let ip = new_target.ip();
-                if ip.is_ipv6() {
-                    host = format!("[{}]", ip);
-                } else {
-                    host = ip.to_string();
-                }
-            }
-        }
 
-        let proxy_uri = proxy.uri().clone();
-        // Build a Uri for the destination
-        let dst_uri = format!(
-            "{}://{}:{}",
-            if https { "https" } else { "http" },
-            host,
-            port
-        )
-        .parse::<Uri>()
-        .map_err(|e| SocksProxyError::SocksConnect(e.into()))?;
 
-        // TODO: can `Scheme::from_static()` be const fn, compare with a SOCKS5 constant?
-        match proxy.uri().scheme_str() {
-            Some("socks4") | Some("socks4a") => {
-                let mut svc = SocksV4::new(proxy_uri, http_connector);
-                let stream = Service::call(&mut svc, dst_uri)
-                    .await
-                    .map_err(|e| SocksProxyError::SocksConnect(e.into()))?;
-                Ok(stream.into_inner())
-            }
-            Some("socks5") | Some("socks5h") => {
-                let mut svc = if let Some((username, password)) = proxy.raw_auth() {
-                    SocksV5::new(proxy_uri, http_connector)
-                        .with_auth(username.to_string(), password.to_string())
-                } else {
-                    SocksV5::new(proxy_uri, http_connector)
-                };
-                let stream = Service::call(&mut svc, dst_uri)
-                    .await
-                    .map_err(|e| SocksProxyError::SocksConnect(e.into()))?;
-                Ok(stream.into_inner())
-            }
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     impl std::fmt::Display for SocksProxyError {
-        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            match self {
-                Self::SocksNoHostInUrl => f.write_str("socks proxy destination has no host"),
-                Self::SocksLocalResolve(_) => f.write_str("error resolving for socks proxy"),
-                Self::SocksConnect(_) => f.write_str("error connecting to socks proxy"),
-            }
-        }
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl std::error::Error for SocksProxyError {
-        fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-            match self {
-                Self::SocksNoHostInUrl => None,
-                Self::SocksLocalResolve(ref e) => Some(&**e),
-                Self::SocksConnect(ref e) => Some(&**e),
-            }
-        }
+        fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
     }
 }
 

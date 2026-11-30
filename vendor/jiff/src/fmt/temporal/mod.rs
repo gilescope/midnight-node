@@ -575,9 +575,9 @@ impl DateTimeParser {
     pub fn parse_zoned<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<Zoned, Error> {
-        self.parse_zoned_with(crate::tz::db(), input)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Parse a datetime string with a time zone annotation into a [`Zoned`]
     /// value using the time zone database given.
@@ -650,14 +650,14 @@ impl DateTimeParser {
         &self,
         db: &TimeZoneDatabase,
         input: I,
-    ) -> Result<Zoned, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_datetime(input)?;
-        let dt = parsed.into_full()?;
-        let zoned =
-            dt.to_zoned(db, self.offset_conflict, self.disambiguation)?;
-        Ok(zoned)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parse a datetime string into a [`Timestamp`].
     ///
@@ -704,13 +704,13 @@ impl DateTimeParser {
     pub fn parse_timestamp<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<Timestamp, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_datetime(input)?;
-        let dt = parsed.into_full()?;
-        let timestamp = dt.to_timestamp()?;
-        Ok(timestamp)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse a civil datetime string into a [`civil::DateTime`].
     ///
@@ -763,13 +763,13 @@ impl DateTimeParser {
     pub fn parse_datetime<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<civil::DateTime, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_datetime(input)?;
-        let dt = parsed.into_full()?;
-        let datetime = dt.to_datetime()?;
-        Ok(datetime)
-    }
+    ) -> Result<civil::DateTime, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse a civil date string into a [`civil::Date`].
     ///
@@ -822,13 +822,13 @@ impl DateTimeParser {
     pub fn parse_date<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<civil::Date, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_datetime(input)?;
-        let dt = parsed.into_full()?;
-        let date = dt.to_date()?;
-        Ok(date)
-    }
+    ) -> Result<civil::Date, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse a civil time string into a [`civil::Time`].
     ///
@@ -881,13 +881,13 @@ impl DateTimeParser {
     pub fn parse_time<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<civil::Time, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_time(input)?;
-        let parsed_time = parsed.into_full()?;
-        let time = parsed_time.to_time();
-        Ok(time)
-    }
+    ) -> Result<civil::Time, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses a string representing a time zone into a [`TimeZone`].
     ///
@@ -939,9 +939,9 @@ impl DateTimeParser {
     pub fn parse_time_zone<'i, I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<TimeZone, Error> {
-        self.parse_time_zone_with(crate::tz::db(), input)
-    }
+    ) -> Result<TimeZone, Error> { unreachable!() 
+
+}
 
     /// Parses a string representing a time zone into a [`TimeZone`] and
     /// performs any time zone database lookups using the [`TimeZoneDatabase`]
@@ -980,11 +980,11 @@ impl DateTimeParser {
         &self,
         db: &TimeZoneDatabase,
         input: I,
-    ) -> Result<TimeZone, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_time_zone(input)?.into_full()?;
-        parsed.into_time_zone(db)
-    }
+    ) -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+}
 
     /// Parse a Temporal datetime string into [`Pieces`].
     ///
@@ -1101,12 +1101,12 @@ impl DateTimeParser {
     pub fn parse_pieces<'i, I: ?Sized + AsRef<[u8]> + 'i>(
         &self,
         input: &'i I,
-    ) -> Result<Pieces<'i>, Error> {
-        let input = input.as_ref();
-        let parsed = self.p.parse_temporal_datetime(input)?.into_full()?;
-        let pieces = parsed.to_pieces()?;
-        Ok(pieces)
-    }
+    ) -> Result<Pieces<'i>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Parses an ISO 8601 week date.
     ///
@@ -1118,11 +1118,11 @@ impl DateTimeParser {
     pub(crate) fn parse_iso_week_date<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<ISOWeekDate, Error> {
-        let input = input.as_ref();
-        let wd = self.p.parse_iso_week_date(input)?.into_full()?;
-        Ok(wd)
-    }
+    ) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// A printer for Temporal datetimes.
@@ -1349,12 +1349,12 @@ impl DateTimePrinter {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn zoned_to_string(&self, zdt: &Zoned) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_zoned(zdt, &mut buf).unwrap();
-        buf
-    }
+    pub fn zoned_to_string(&self, zdt: &Zoned) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `Timestamp` datetime into a string.
     ///
@@ -1396,12 +1396,12 @@ impl DateTimePrinter {
     pub fn timestamp_to_string(
         &self,
         timestamp: &Timestamp,
-    ) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_timestamp(timestamp, &mut buf).unwrap();
-        buf
-    }
+    ) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `Timestamp` datetime into a string with the given offset.
     ///
@@ -1453,12 +1453,12 @@ impl DateTimePrinter {
         &self,
         timestamp: &Timestamp,
         offset: Offset,
-    ) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_timestamp_with_offset(timestamp, offset, &mut buf).unwrap();
-        buf
-    }
+    ) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `civil::DateTime` into a string.
     ///
@@ -1479,12 +1479,12 @@ impl DateTimePrinter {
     pub fn datetime_to_string(
         &self,
         dt: &civil::DateTime,
-    ) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_datetime(dt, &mut buf).unwrap();
-        buf
-    }
+    ) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `civil::Date` into a string.
     ///
@@ -1502,12 +1502,12 @@ impl DateTimePrinter {
     /// assert_eq!(PRINTER.date_to_string(&d), "2024-06-15");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn date_to_string(&self, date: &civil::Date) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_date(date, &mut buf).unwrap();
-        buf
-    }
+    pub fn date_to_string(&self, date: &civil::Date) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `civil::Time` into a string.
     ///
@@ -1525,12 +1525,12 @@ impl DateTimePrinter {
     /// assert_eq!(PRINTER.time_to_string(&t), "07:00:00");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn time_to_string(&self, time: &civil::Time) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_time(time, &mut buf).unwrap();
-        buf
-    }
+    pub fn time_to_string(&self, time: &civil::Time) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `TimeZone` into a string.
     ///
@@ -1562,13 +1562,13 @@ impl DateTimePrinter {
     pub fn time_zone_to_string(
         &self,
         tz: &TimeZone,
-    ) -> Result<alloc::string::String, Error> {
-        let mut buf = alloc::string::String::new();
-        // Writing to a `String` itself will never fail, but this could fail
-        // as described above in the docs.
-        self.print_time_zone(tz, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Format `Pieces` of a Temporal datetime.
     ///
@@ -1607,12 +1607,12 @@ impl DateTimePrinter {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn pieces_to_string(&self, pieces: &Pieces) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_pieces(pieces, &mut buf).unwrap();
-        buf
-    }
+    pub fn pieces_to_string(&self, pieces: &Pieces) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Print a `Zoned` datetime to the given writer.
     ///
@@ -1643,9 +1643,9 @@ impl DateTimePrinter {
         &self,
         zdt: &Zoned,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_zoned(zdt, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `Timestamp` datetime to the given writer.
     ///
@@ -1762,9 +1762,9 @@ impl DateTimePrinter {
         timestamp: &Timestamp,
         offset: Offset,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_timestamp_with_offset(timestamp, offset, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `civil::DateTime` to the given writer.
     ///
@@ -1795,9 +1795,9 @@ impl DateTimePrinter {
         &self,
         dt: &civil::DateTime,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_datetime(dt, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `civil::Date` to the given writer.
     ///
@@ -1828,9 +1828,9 @@ impl DateTimePrinter {
         &self,
         date: &civil::Date,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_date(date, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `civil::Time` to the given writer.
     ///
@@ -1861,9 +1861,9 @@ impl DateTimePrinter {
         &self,
         time: &civil::Time,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_time(time, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `TimeZone`.
     ///
@@ -1940,9 +1940,9 @@ impl DateTimePrinter {
         &self,
         tz: &TimeZone,
         wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_time_zone(tz, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print the `Pieces` of a Temporal datetime.
     ///
@@ -1974,9 +1974,9 @@ impl DateTimePrinter {
         &self,
         pieces: &Pieces,
         wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_pieces(pieces, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Prints an ISO 8601 week date.
     ///
@@ -1993,9 +1993,9 @@ impl DateTimePrinter {
         &self,
         iso_week_date: &ISOWeekDate,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_iso_week_date(iso_week_date, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// A parser for Temporal durations.
@@ -2072,9 +2072,9 @@ impl SpanParser {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn parse_span<I: AsRef<[u8]>>(&self, input: I) -> Result<Span, Error> {
-        self.p.parse_span(input)
-    }
+    pub fn parse_span<I: AsRef<[u8]>>(&self, input: I) -> Result<Span, Error> { unreachable!() 
+
+}
 
     /// Parse an ISO 8601 duration string into a [`SignedDuration`] value.
     ///
@@ -2118,9 +2118,9 @@ impl SpanParser {
     pub fn parse_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<SignedDuration, Error> {
-        self.p.parse_signed_duration(input)
-    }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
+
+}
 
     /// Parse an ISO 8601 duration string into a [`std::time::Duration`] value.
     ///
@@ -2151,9 +2151,9 @@ impl SpanParser {
     pub fn parse_unsigned_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<core::time::Duration, Error> {
-        self.p.parse_unsigned_duration(input)
-    }
+    ) -> Result<core::time::Duration, Error> { unreachable!() 
+
+}
 }
 
 /// A printer for Temporal durations.
@@ -2266,12 +2266,12 @@ impl SpanPrinter {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn span_to_string(&self, span: &Span) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_span(span, &mut buf).unwrap();
-        buf
-    }
+    pub fn span_to_string(&self, span: &Span) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `SignedDuration` into a string.
     ///
@@ -2298,12 +2298,12 @@ impl SpanPrinter {
     pub fn duration_to_string(
         &self,
         duration: &SignedDuration,
-    ) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_duration(duration, &mut buf).unwrap();
-        buf
-    }
+    ) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Format a `std::time::Duration` into a string.
     ///
@@ -2334,12 +2334,12 @@ impl SpanPrinter {
     pub fn unsigned_duration_to_string(
         &self,
         duration: &core::time::Duration,
-    ) -> alloc::string::String {
-        let mut buf = alloc::string::String::new();
-        // OK because writing to `String` never fails.
-        self.print_unsigned_duration(duration, &mut buf).unwrap();
-        buf
-    }
+    ) -> alloc::string::String { unreachable!() 
+
+
+
+
+}
 
     /// Print a `Span` to the given writer.
     ///
@@ -2370,9 +2370,9 @@ impl SpanPrinter {
         &self,
         span: &Span,
         wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_span(span, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `SignedDuration` to the given writer.
     ///
@@ -2411,9 +2411,9 @@ impl SpanPrinter {
         &self,
         duration: &SignedDuration,
         wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_signed_duration(duration, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Print a `std::time::Duration` to the given writer.
     ///
@@ -2448,9 +2448,9 @@ impl SpanPrinter {
         &self,
         duration: &core::time::Duration,
         wtr: W,
-    ) -> Result<(), Error> {
-        self.p.print_unsigned_duration(duration, wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

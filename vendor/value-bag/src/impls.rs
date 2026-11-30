@@ -43,16 +43,16 @@ macro_rules! convert_primitive {
 
 impl<'v> From<()> for ValueBag<'v> {
     #[inline]
-    fn from(_: ()) -> Self {
-        ValueBag::empty()
-    }
+    fn from(_: ()) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, 'v> From<&'a ()> for ValueBag<'v> {
     #[inline]
-    fn from(_: &'a ()) -> Self {
-        ValueBag::empty()
-    }
+    fn from(_: &'a ()) -> Self { unreachable!() 
+
+}
 }
 
 convert_primitive!(
@@ -73,89 +73,89 @@ convert_primitive!(
 
 impl<'v> From<f32> for ValueBag<'v> {
     #[inline]
-    fn from(v: f32) -> Self {
-        ValueBag::from_f32(v)
-    }
+    fn from(v: f32) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> From<Option<f32>> for ValueBag<'v> {
     #[inline]
-    fn from(v: Option<f32>) -> Self {
-        ValueBag::from_option(v)
-    }
+    fn from(v: Option<f32>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, 'v> From<&'a f32> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'a f32) -> Self {
-        ValueBag::from_f32(*v)
-    }
+    fn from(v: &'a f32) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "inline-i128")]
 impl<'a, 'v> From<&'a u128> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'a u128) -> Self {
-        ValueBag::from_u128(*v)
-    }
+    fn from(v: &'a u128) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "inline-i128"))]
 impl<'v> From<&'v u128> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'v u128) -> Self {
-        ValueBag::from_u128_ref(v)
-    }
+    fn from(v: &'v u128) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "inline-i128")]
 impl<'v> From<u128> for ValueBag<'v> {
     #[inline]
-    fn from(v: u128) -> Self {
-        ValueBag::from_u128(v)
-    }
+    fn from(v: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> TryFrom<ValueBag<'v>> for u128 {
     type Error = Error;
 
     #[inline]
-    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> {
-        v.to_u128().ok_or_else(|| Error::msg("conversion failed"))
-    }
+    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "inline-i128")]
 impl<'a, 'v> From<&'a i128> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'a i128) -> Self {
-        ValueBag::from_i128(*v)
-    }
+    fn from(v: &'a i128) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "inline-i128"))]
 impl<'v> From<&'v i128> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'v i128) -> Self {
-        ValueBag::from_i128_ref(v)
-    }
+    fn from(v: &'v i128) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "inline-i128")]
 impl<'v> From<i128> for ValueBag<'v> {
     #[inline]
-    fn from(v: i128) -> Self {
-        ValueBag::from_i128(v)
-    }
+    fn from(v: i128) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> TryFrom<ValueBag<'v>> for i128 {
     type Error = Error;
 
     #[inline]
-    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> {
-        v.to_i128().ok_or_else(|| Error::msg("conversion failed"))
-    }
+    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'v> From<&'v str> for ValueBag<'v> {
@@ -167,19 +167,19 @@ impl<'v> From<&'v str> for ValueBag<'v> {
 
 impl<'v> From<Option<&'v str>> for ValueBag<'v> {
     #[inline]
-    fn from(v: Option<&'v str>) -> Self {
-        ValueBag::from_option(v)
-    }
+    fn from(v: Option<&'v str>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> TryFrom<ValueBag<'v>> for &'v str {
     type Error = Error;
 
     #[inline]
-    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> {
-        v.to_borrowed_str()
-            .ok_or_else(|| Error::msg("conversion failed"))
-    }
+    fn try_from(v: ValueBag<'v>) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'v, 'u> From<&'v &'u str> for ValueBag<'v>
@@ -187,9 +187,9 @@ where
     'u: 'v,
 {
     #[inline]
-    fn from(v: &'v &'u str) -> Self {
-        ValueBag::from_str(v)
-    }
+    fn from(v: &'v &'u str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -200,36 +200,36 @@ mod alloc_support {
 
     impl<'v> From<&'v String> for ValueBag<'v> {
         #[inline]
-        fn from(v: &'v String) -> Self {
-            ValueBag::from_str(v)
-        }
+        fn from(v: &'v String) -> Self { unreachable!() 
+
+}
     }
 
     impl<'v> TryFrom<ValueBag<'v>> for String {
         type Error = Error;
 
         #[inline]
-        fn try_from(v: ValueBag<'v>) -> Result<Self, Error> {
-            Ok(v.to_str()
-                .ok_or_else(|| Error::msg("conversion failed"))?
-                .into_owned())
-        }
+        fn try_from(v: ValueBag<'v>) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
     }
 
     impl<'v> From<&'v Cow<'v, str>> for ValueBag<'v> {
         #[inline]
-        fn from(v: &'v Cow<'v, str>) -> Self {
-            ValueBag::from_str(v)
-        }
+        fn from(v: &'v Cow<'v, str>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'v> TryFrom<ValueBag<'v>> for Cow<'v, str> {
         type Error = Error;
 
         #[inline]
-        fn try_from(v: ValueBag<'v>) -> Result<Self, Error> {
-            v.to_str().ok_or_else(|| Error::msg("conversion failed"))
-        }
+        fn try_from(v: ValueBag<'v>) -> Result<Self, Error> { unreachable!() 
+
+}
     }
 }
 
@@ -241,9 +241,9 @@ mod owned_support {
 
     impl<'v> From<&'v OwnedValueBag> for ValueBag<'v> {
         #[inline]
-        fn from(v: &'v OwnedValueBag) -> ValueBag<'v> {
-            v.by_ref()
-        }
+        fn from(v: &'v OwnedValueBag) -> ValueBag<'v> { unreachable!() 
+
+}
     }
 }
 

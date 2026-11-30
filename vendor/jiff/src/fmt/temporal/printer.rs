@@ -148,94 +148,94 @@ impl DateTimePrinter {
         &self,
         zdt: &Zoned,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        /// The base size of an RFC 9557 zoned datetime string.
-        ///
-        /// 19 comes from the datetime component, e.g., `2025-01-01T00:00:00`
-        /// 6 comes from the offset, e.g., `+05:30`
-        /// 2 comes from the `[` and `]` for the time zone annotation
-        ///
-        /// Basically, we always need space for *at least* the above stuff.
-        /// The actual time zone annotation name, negative year and fractional
-        /// second component are all optional and can vary quite a bit in
-        /// length.
-        ///
-        /// We do this calculation to get a tighter bound on the spare capacity
-        /// needed when the caller provides a `&mut String` or a `&mut Vec<u8>`
-        /// to write into. That is, we want to try hard not to over-allocate.
-        ///
-        /// Note that memory safety does not depend on us getting this
-        /// calculation right. If we get it wrong, the printer will panic if
-        /// it tries to print a string that exceeds the calculated amount.
-        const BASE: usize = 19 + 6 + 2;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // An IANA tzdb identifier is variable length data, so add its length
-        // to the `BASE` for runtime allocation size. When there is no IANA
-        // identifier, we could write a fixed offset (that's always 6 bytes) or
-        // `Etc/Unknown` (11 bytes) for when the offset from UTC is not known.
-        // In the non-IANA case, we just use an upper bound of 11, so we will
-        // over-allocate a little in the fixed offset case.
-        let mut runtime_allocation = BASE
-            + zdt.time_zone().iana_name().map(|name| name.len()).unwrap_or(11);
-        // A datetime before year 0 means we add a `-00` prefix. e.g.,
-        // `-001234-01-01`.
-        if zdt.year() < 0 {
-            runtime_allocation += 3;
-        }
-        // If we're printing fractional seconds, then we need more room for
-        // that. This potentially overallocates because we don't do the extra
-        // work required to find a tighter bound.
-        if zdt.subsec_nanosecond() != 0 || self.precision.is_some() {
-            runtime_allocation += 10;
-        }
 
-        // The runtime allocation could be greater than what we assume is a
-        // "reasonable" upper bound on the length of an RFC 9557 string. This
-        // can only happen when an IANA tzdb identifier is very long. When
-        // we're under the limit, we use a fast path.
-        if runtime_allocation <= REASONABLE_ZONED_LEN {
-            return BorrowedBuffer::with_writer::<REASONABLE_ZONED_LEN>(
-                wtr,
-                runtime_allocation,
-                |bbuf| Ok(self.print_zoned_buf(zdt, bbuf)),
-            );
-        }
 
-        // ... otherwise, we use a path with a buffered writer that is slower
-        // but can deal with arbitrarily long IANA tzdb identifiers.
-        let mut buf = ArrayBuffer::<REASONABLE_ZONED_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        let mut wtr = BorrowedWriter::new(&mut bbuf, wtr);
-        self.print_zoned_wtr(zdt, &mut wtr)?;
-        wtr.finish()
-    }
 
-    fn print_zoned_buf(&self, zdt: &Zoned, bbuf: &mut BorrowedBuffer<'_>) {
-        self.print_datetime_buf(&zdt.datetime(), bbuf);
-        let tz = zdt.time_zone();
-        if tz.is_unknown() {
-            bbuf.write_str("Z[Etc/Unknown]");
-        } else {
-            self.print_offset_rounded_buf(&zdt.offset(), bbuf);
-            self.print_time_zone_annotation_buf(&tz, &zdt.offset(), bbuf);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn print_zoned_buf(&self, zdt: &Zoned, bbuf: &mut BorrowedBuffer<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn print_zoned_wtr(
         &self,
         zdt: &Zoned,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        self.print_datetime_wtr(&zdt.datetime(), wtr)?;
-        let tz = zdt.time_zone();
-        if tz.is_unknown() {
-            wtr.write_str("Z[Etc/Unknown]")?;
-        } else {
-            self.print_offset_rounded_wtr(&zdt.offset(), wtr)?;
-            self.print_time_zone_annotation_wtr(&tz, &zdt.offset(), wtr)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_timestamp(
         &self,
@@ -269,49 +269,49 @@ impl DateTimePrinter {
         timestamp: &Timestamp,
         offset: Offset,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        let mut runtime_allocation = MAX_TIMESTAMP_OFFSET_LEN;
-        // Don't reserve room for fractional seconds if we don't use them.
-        if timestamp.subsec_nanosecond() == 0 && self.precision.is_none() {
-            runtime_allocation -= 10;
-        }
-        BorrowedBuffer::with_writer::<MAX_TIMESTAMP_OFFSET_LEN>(
-            wtr,
-            runtime_allocation,
-            |bbuf| {
-                Ok(self
-                    .print_timestamp_with_offset_buf(timestamp, offset, bbuf))
-            },
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_timestamp_with_offset_buf(
         &self,
         timestamp: &Timestamp,
         offset: Offset,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        let dt = offset.to_datetime(*timestamp);
-        self.print_datetime_buf(&dt, bbuf);
-        self.print_offset_rounded_buf(&offset, bbuf);
-    }
+    ) { unreachable!() 
+
+
+
+}
 
     pub(super) fn print_datetime(
         &self,
         dt: &DateTime,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        let mut runtime_allocation = MAX_DATETIME_LEN;
-        // Don't reserve room for fractional seconds if we don't use them.
-        if dt.subsec_nanosecond() == 0 && self.precision.is_none() {
-            runtime_allocation -= 10;
-        }
-        BorrowedBuffer::with_writer::<MAX_DATETIME_LEN>(
-            wtr,
-            runtime_allocation,
-            |bbuf| Ok(self.print_datetime_buf(dt, bbuf)),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_datetime_buf(
         &self,
@@ -331,28 +331,28 @@ impl DateTimePrinter {
         &self,
         dt: &DateTime,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        self.print_date_wtr(&dt.date(), wtr)?;
-        wtr.write_ascii_char(if self.lowercase {
-            self.separator.to_ascii_lowercase()
-        } else {
-            self.separator
-        })?;
-        self.print_time_wtr(&dt.time(), wtr)?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_date(
         &self,
         date: &Date,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        BorrowedBuffer::with_writer::<MAX_DATE_LEN>(
-            wtr,
-            MAX_DATE_LEN,
-            |bbuf| Ok(self.print_date_buf(date, bbuf)),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn print_date_buf(&self, date: &Date, bbuf: &mut BorrowedBuffer<'_>) {
         let year = date.year();
@@ -370,35 +370,35 @@ impl DateTimePrinter {
         &self,
         date: &Date,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        let year = date.year();
-        if year < 0 {
-            wtr.write_str("-00")?;
-        }
-        wtr.write_int_pad4(year.unsigned_abs())?;
-        wtr.write_ascii_char(b'-')?;
-        wtr.write_int_pad2(date.month().unsigned_abs())?;
-        wtr.write_ascii_char(b'-')?;
-        wtr.write_int_pad2(date.day().unsigned_abs())?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_time(
         &self,
         time: &Time,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        let mut runtime_allocation = MAX_TIME_LEN;
-        // Don't reserve room for fractional seconds if we don't use them.
-        if time.subsec_nanosecond() == 0 && self.precision.is_none() {
-            runtime_allocation -= 10;
-        }
-        BorrowedBuffer::with_writer::<MAX_TIME_LEN>(
-            wtr,
-            runtime_allocation,
-            |bbuf| Ok(self.print_time_buf(time, bbuf)),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_time_buf(&self, time: &Time, bbuf: &mut BorrowedBuffer<'_>) {
         bbuf.write_int_pad2(time.hour().unsigned_abs());
@@ -420,195 +420,195 @@ impl DateTimePrinter {
         &self,
         time: &Time,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        wtr.write_int_pad2(time.hour().unsigned_abs())?;
-        wtr.write_ascii_char(b':')?;
-        wtr.write_int_pad2(time.minute().unsigned_abs())?;
-        wtr.write_ascii_char(b':')?;
-        wtr.write_int_pad2(time.second().unsigned_abs())?;
-        let fractional_nanosecond = time.subsec_nanosecond();
-        if self.precision.map_or(fractional_nanosecond != 0, |p| p > 0) {
-            wtr.write_ascii_char(b'.')?;
-            wtr.write_fraction(
-                self.precision,
-                fractional_nanosecond.unsigned_abs(),
-            )?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_time_zone<W: Write>(
         &self,
         tz: &TimeZone,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        // N.B. We use a `&mut dyn Write` here instead of an uninitialized
-        // buffer (as in the other routines for this printer) because this
-        // can emit a POSIX time zone string. We don't really have strong
-        // guarantees about how long this string can be (although all sensible
-        // values are pretty short). Since this API is not expected to be used
-        // much, we don't spend the time to try and optimize this.
-        //
-        // If and when we get a borrowed buffer writer abstraction (for truly
-        // variable length output), then we might consider using that here.
-        self.print_time_zone_wtr(tz, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_time_zone_wtr(
         &self,
         tz: &TimeZone,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        if let Some(iana_name) = tz.iana_name() {
-            return wtr.write_str(iana_name);
-        }
-        if tz.is_unknown() {
-            return wtr.write_str("Etc/Unknown");
-        }
-        if let Ok(offset) = tz.to_fixed_offset() {
-            // Kind of unfortunate, but it's probably better than
-            // making `print_offset_full_precision` accept a `dyn Write`.
-            let mut buf = ArrayBuffer::<MAX_OFFSET_LEN>::default();
-            let mut bbuf = buf.as_borrowed();
-            self.print_offset_full_precision(&offset, &mut bbuf);
-            return wtr.write_str(bbuf.filled());
-        }
-        if let Some(posix_tz) = tz.posix_tz() {
-            use core::fmt::Write as _;
+    ) -> Result<(), Error> { unreachable!() 
 
-            // This is rather circuitous, but I'm not sure how else to do it
-            // without allocating an intermediate string. Or writing another
-            // printing API for `PosixTimeZone`. (Which might actually not be
-            // a bad idea. Perhaps using uninit buffers. But... who gives a
-            // fuck about printing POSIX time zone strings?)
-            return write!(crate::fmt::StdFmtWrite(wtr), "{posix_tz}")
-                .map_err(|_| {
-                    Error::from(crate::error::fmt::Error::StdFmtWriteAdapter)
-                });
-        }
-        // Ideally this never actually happens, but it can, and there
-        // are likely system configurations out there in which it does.
-        // I can imagine "lightweight" installations that just have a
-        // `/etc/localtime` as a TZif file that doesn't point to any IANA time
-        // zone. In which case, serializing a time zone probably doesn't make
-        // much sense.
-        //
-        // Anyway, if you're seeing this error and think there should be a
-        // different behavior, please file an issue.
-        Err(Error::from(E::PrintTimeZoneFailure))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_pieces<W: Write>(
         &self,
         pieces: &Pieces,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        // N.B. We don't bother with writing into the spare capacity of a
-        // `&mut String` here because with `Pieces` it's a little more
-        // complicated to find a more precise upper bound on the length.
-        // Plus, I don't think this API is commonly used, so it's not clear
-        // that it's worth optimizing. But I'm open to a PR with benchmarks
-        // if there's a good use case. ---AG
-        let mut buf = ArrayBuffer::<REASONABLE_PIECES_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        let mut wtr = BorrowedWriter::new(&mut bbuf, &mut wtr);
-        self.print_pieces_wtr(pieces, &mut wtr)?;
-        wtr.finish()
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_pieces_wtr(
         &self,
         pieces: &Pieces,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        if let Some(time) = pieces.time() {
-            let dt = DateTime::from_parts(pieces.date(), time);
-            self.print_datetime_wtr(&dt, wtr)?;
-            if let Some(poffset) = pieces.offset() {
-                self.print_pieces_offset(&poffset, wtr)?;
-            }
-        } else if let Some(poffset) = pieces.offset() {
-            // In this case, we have an offset but no time component. Since
-            // `2025-01-02-05:00` isn't valid, we forcefully write out the
-            // default time (which is what would be assumed anyway).
-            let dt = DateTime::from_parts(pieces.date(), Time::midnight());
-            self.print_datetime_wtr(&dt, wtr)?;
-            self.print_pieces_offset(&poffset, wtr)?;
-        } else {
-            // We have no time and no offset, so we can just write the date.
-            // It's okay to write this followed by an annotation, e.g.,
-            // `2025-01-02[America/New_York]` or even `2025-01-02[-05:00]`.
-            self.print_date_wtr(&pieces.date(), wtr)?;
-        }
-        // For the time zone annotation, a `Pieces` gives us the annotation
-        // name or offset directly, where as with `Zoned`, we have a
-        // `TimeZone`. So we hand-roll our own formatter directly from the
-        // annotation.
-        if let Some(ann) = pieces.time_zone_annotation() {
-            wtr.write_ascii_char(b'[')?;
-            if ann.is_critical() {
-                wtr.write_ascii_char(b'!')?;
-            }
-            match *ann.kind() {
-                TimeZoneAnnotationKind::Named(ref name) => {
-                    wtr.write_str(name.as_str())?;
-                }
-                TimeZoneAnnotationKind::Offset(offset) => {
-                    self.print_offset_rounded_wtr(&offset, wtr)?;
-                }
-            }
-            wtr.write_ascii_char(b']')?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn print_iso_week_date(
         &self,
         iso_week_date: &ISOWeekDate,
         wtr: &mut dyn Write,
-    ) -> Result<(), Error> {
-        BorrowedBuffer::with_writer::<MAX_ISO_WEEK_DATE_LEN>(
-            wtr,
-            MAX_ISO_WEEK_DATE_LEN,
-            |bbuf| Ok(self.print_iso_week_date_buf(iso_week_date, bbuf)),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn print_iso_week_date_buf(
         &self,
         iso_week_date: &ISOWeekDate,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        let year = iso_week_date.year();
-        if year < 0 {
-            bbuf.write_str("-00");
-        }
-        bbuf.write_int_pad4(year.unsigned_abs());
-        bbuf.write_ascii_char(b'-');
-        bbuf.write_ascii_char(if self.lowercase { b'w' } else { b'W' });
-        bbuf.write_int_pad2(iso_week_date.week().unsigned_abs());
-        bbuf.write_ascii_char(b'-');
-        bbuf.write_int1(
-            iso_week_date.weekday().to_monday_one_offset().unsigned_abs(),
-        );
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_pieces_offset(
         &self,
         poffset: &PiecesOffset,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        match *poffset {
-            PiecesOffset::Zulu => self.print_zulu_wtr(wtr),
-            PiecesOffset::Numeric(ref noffset) => {
-                if noffset.offset().is_zero() && noffset.is_negative() {
-                    wtr.write_str("-00:00")
-                } else {
-                    self.print_offset_rounded_wtr(&noffset.offset(), wtr)
-                }
-            }
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Formats the given offset into the writer given.
     ///
@@ -618,13 +618,13 @@ impl DateTimePrinter {
         &self,
         offset: &Offset,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        bbuf.write_ascii_char(if offset.is_negative() { b'-' } else { b'+' });
-        let (offset_hours, offset_minutes) = offset.round_to_nearest_minute();
-        bbuf.write_int_pad2(offset_hours);
-        bbuf.write_ascii_char(b':');
-        bbuf.write_int_pad2(offset_minutes);
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     /// Formats the given offset into the writer given.
     ///
@@ -634,14 +634,14 @@ impl DateTimePrinter {
         &self,
         offset: &Offset,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        wtr.write_ascii_char(if offset.is_negative() { b'-' } else { b'+' })?;
-        let (offset_hours, offset_minutes) = offset.round_to_nearest_minute();
-        wtr.write_int_pad2(offset_hours)?;
-        wtr.write_ascii_char(b':')?;
-        wtr.write_int_pad2(offset_minutes)?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Formats the given offset into the writer given.
     ///
@@ -652,19 +652,19 @@ impl DateTimePrinter {
         &self,
         offset: &Offset,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        bbuf.write_ascii_char(if offset.is_negative() { b'-' } else { b'+' });
-        let hours = offset.part_hours().unsigned_abs();
-        let minutes = offset.part_minutes().unsigned_abs();
-        let seconds = offset.part_seconds().unsigned_abs();
-        bbuf.write_int_pad2(hours);
-        bbuf.write_ascii_char(b':');
-        bbuf.write_int_pad2(minutes);
-        if seconds > 0 {
-            bbuf.write_ascii_char(b':');
-            bbuf.write_int_pad2(seconds);
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Prints the "zulu" indicator.
     ///
@@ -681,9 +681,9 @@ impl DateTimePrinter {
     fn print_zulu_wtr(
         &self,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        wtr.write_ascii_char(if self.lowercase { b'z' } else { b'Z' })
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Formats the given time zone name into the writer given as an RFC 9557
     /// time zone annotation.
@@ -697,15 +697,15 @@ impl DateTimePrinter {
         time_zone: &TimeZone,
         offset: &Offset,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        bbuf.write_ascii_char(b'[');
-        if let Some(iana_name) = time_zone.iana_name() {
-            bbuf.write_str(iana_name);
-        } else {
-            self.print_offset_rounded_buf(offset, bbuf);
-        }
-        bbuf.write_ascii_char(b']');
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Formats the given time zone name into the writer given as an RFC 9557
     /// time zone annotation.
@@ -719,22 +719,22 @@ impl DateTimePrinter {
         time_zone: &TimeZone,
         offset: &Offset,
         wtr: &mut BorrowedWriter<'_, '_, '_>,
-    ) -> Result<(), Error> {
-        wtr.write_ascii_char(b'[')?;
-        if let Some(iana_name) = time_zone.iana_name() {
-            wtr.write_str(iana_name)?;
-        } else {
-            self.print_offset_rounded_wtr(offset, wtr)?;
-        }
-        wtr.write_ascii_char(b']')?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for DateTimePrinter {
-    fn default() -> DateTimePrinter {
-        DateTimePrinter::new()
-    }
+    fn default() -> DateTimePrinter { unreachable!() 
+
+}
 }
 
 /// A printer for Temporal spans.
@@ -772,96 +772,96 @@ impl SpanPrinter {
         &self,
         span: &Span,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_SPAN_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        self.print_span_impl(span, &mut bbuf);
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn print_span_impl(&self, span: &Span, bbuf: &mut BorrowedBuffer<'_>) {
-        static SUBSECOND: UnitSet = UnitSet::from_slice(&[
-            Unit::Millisecond,
-            Unit::Microsecond,
-            Unit::Nanosecond,
-        ]);
 
-        if span.is_negative() {
-            bbuf.write_ascii_char(b'-');
-        }
-        bbuf.write_ascii_char(b'P');
 
-        let units = span.units();
-        if units.contains(Unit::Year) {
-            bbuf.write_int(span.get_years_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Year));
-        }
-        if units.contains(Unit::Month) {
-            bbuf.write_int(span.get_months_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Month));
-        }
-        if units.contains(Unit::Week) {
-            bbuf.write_int(span.get_weeks_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Week));
-        }
-        if units.contains(Unit::Day) {
-            bbuf.write_int(span.get_days_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Day));
-        }
 
-        if units.only_time().is_empty() {
-            if units.only_calendar().is_empty() {
-                bbuf.write_ascii_char(b'T');
-                bbuf.write_ascii_char(b'0');
-                bbuf.write_ascii_char(self.label(Unit::Second));
-            }
-            return;
-        }
+}
 
-        bbuf.write_ascii_char(b'T');
+    fn print_span_impl(&self, span: &Span, bbuf: &mut BorrowedBuffer<'_>) { unreachable!() 
 
-        if units.contains(Unit::Hour) {
-            bbuf.write_int(span.get_hours_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Hour));
-        }
-        if units.contains(Unit::Minute) {
-            bbuf.write_int(span.get_minutes_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Minute));
-        }
 
-        // ISO 8601 (and Temporal) don't support writing out milliseconds,
-        // microseconds or nanoseconds as separate components like for all
-        // the other units. Instead, they must be incorporated as fractional
-        // seconds. But we only want to do that work if we need to.
-        let has_subsecond = !units.intersection(SUBSECOND).is_empty();
-        if units.contains(Unit::Second) && !has_subsecond {
-            bbuf.write_int(span.get_seconds_unsigned());
-            bbuf.write_ascii_char(self.label(Unit::Second));
-        } else if has_subsecond {
-            // We want to combine our seconds, milliseconds, microseconds and
-            // nanoseconds into one single value in terms of nanoseconds. Then
-            // we can "balance" that out so that we have a number of seconds
-            // and a number of nanoseconds not greater than 1 second. (Which is
-            // our fraction.)
-            let (seconds, millis, micros, nanos) = (
-                Duration::from_secs(span.get_seconds_unsigned()),
-                Duration::from_millis(span.get_milliseconds_unsigned()),
-                Duration::from_micros(span.get_microseconds_unsigned()),
-                Duration::from_nanos(span.get_nanoseconds_unsigned()),
-            );
-            // OK because the maximums for a span's seconds, millis, micros
-            // and nanos combined all fit into a 96-bit integer. (This is
-            // guaranteed by `Span::to_duration_invariant`.)
-            let total = seconds + millis + micros + nanos;
-            let (secs, subsecs) = (total.as_secs(), total.subsec_nanos());
-            bbuf.write_int(secs);
-            if subsecs != 0 {
-                bbuf.write_ascii_char(b'.');
-                bbuf.write_fraction(None, subsecs);
-            }
-            bbuf.write_ascii_char(self.label(Unit::Second));
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Print the given signed duration to the writer given.
     ///
@@ -870,15 +870,15 @@ impl SpanPrinter {
         &self,
         dur: &SignedDuration,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_DURATION_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        if dur.is_negative() {
-            bbuf.write_ascii_char(b'-');
-        }
-        self.print_unsigned_duration_impl(&dur.unsigned_abs(), &mut bbuf);
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Print the given unsigned duration to the writer given.
     ///
@@ -887,53 +887,53 @@ impl SpanPrinter {
         &self,
         dur: &Duration,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_DURATION_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        self.print_unsigned_duration_impl(dur, &mut bbuf);
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn print_unsigned_duration_impl(
         &self,
         dur: &Duration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        bbuf.write_ascii_char(b'P');
-        bbuf.write_ascii_char(b'T');
+    ) { unreachable!() 
 
-        let (mut secs, nanos) = (dur.as_secs(), dur.subsec_nanos());
-        let non_zero_greater_than_second = secs >= 60;
-        if non_zero_greater_than_second {
-            let hours = secs / (60 * 60);
-            secs %= 60 * 60;
-            let minutes = secs / 60;
-            secs = secs % 60;
-            if hours != 0 {
-                bbuf.write_int(hours);
-                bbuf.write_ascii_char(self.label(Unit::Hour));
-            }
-            if minutes != 0 {
-                bbuf.write_int(minutes);
-                bbuf.write_ascii_char(self.label(Unit::Minute));
-            }
-        }
-        if !non_zero_greater_than_second || secs != 0 || nanos != 0 {
-            bbuf.write_int(secs);
-            if nanos != 0 {
-                bbuf.write_ascii_char(b'.');
-                bbuf.write_fraction(None, nanos);
-            }
-            bbuf.write_ascii_char(self.label(Unit::Second));
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the ASCII uppercase unit designator label to lowercase if this
     /// printer is configured to use lowercase. Otherwise the label is returned
     /// unchanged.
-    fn label(&self, unit: Unit) -> u8 {
-        self.designators.designator(unit)
-    }
+    fn label(&self, unit: Unit) -> u8 { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -956,9 +956,9 @@ const DESIGNATORS_LOWERCASE: &'static Designators = &Designators {
 
 impl Designators {
     /// Returns the designator for the given unit.
-    fn designator(&self, unit: Unit) -> u8 {
-        self.map[unit as usize]
-    }
+    fn designator(&self, unit: Unit) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]

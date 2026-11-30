@@ -100,37 +100,37 @@ enum KeyPairInner {
 impl Keypair {
     /// Generate a new Ed25519 keypair.
     #[cfg(all(feature = "ed25519", feature = "rand"))]
-    pub fn generate_ed25519() -> Keypair {
-        Keypair {
-            keypair: KeyPairInner::Ed25519(ed25519::Keypair::generate()),
-        }
-    }
+    pub fn generate_ed25519() -> Keypair { unreachable!() 
+
+
+
+}
 
     /// Generate a new Secp256k1 keypair.
     #[cfg(all(feature = "secp256k1", feature = "rand"))]
-    pub fn generate_secp256k1() -> Keypair {
-        Keypair {
-            keypair: KeyPairInner::Secp256k1(secp256k1::Keypair::generate()),
-        }
-    }
+    pub fn generate_secp256k1() -> Keypair { unreachable!() 
+
+
+
+}
 
     /// Generate a new ECDSA keypair.
     #[cfg(all(feature = "ecdsa", feature = "rand"))]
-    pub fn generate_ecdsa() -> Keypair {
-        Keypair {
-            keypair: KeyPairInner::Ecdsa(ecdsa::Keypair::generate()),
-        }
-    }
+    pub fn generate_ecdsa() -> Keypair { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "ed25519")]
-    pub fn try_into_ed25519(self) -> Result<ed25519::Keypair, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_ed25519(self) -> Result<ed25519::Keypair, OtherVariantError> { unreachable!() 
+
+}
 
     #[cfg(feature = "secp256k1")]
-    pub fn try_into_secp256k1(self) -> Result<secp256k1::Keypair, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_secp256k1(self) -> Result<secp256k1::Keypair, OtherVariantError> { unreachable!() 
+
+}
 
     #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
     pub fn try_into_rsa(self) -> Result<rsa::Keypair, OtherVariantError> {
@@ -138,9 +138,9 @@ impl Keypair {
     }
 
     #[cfg(feature = "ecdsa")]
-    pub fn try_into_ecdsa(self) -> Result<ecdsa::Keypair, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_ecdsa(self) -> Result<ecdsa::Keypair, OtherVariantError> { unreachable!() 
+
+}
 
     /// Decode an keypair from a DER-encoded secret key in PKCS#8 PrivateKeyInfo
     /// format (i.e. unencrypted) as defined in [RFC5208].
@@ -158,11 +158,11 @@ impl Keypair {
     ///
     /// [RFC5915]: https://tools.ietf.org/html/rfc5915
     #[cfg(feature = "secp256k1")]
-    pub fn secp256k1_from_der(der: &mut [u8]) -> Result<Keypair, DecodingError> {
-        secp256k1::SecretKey::from_der(der).map(|sk| Keypair {
-            keypair: KeyPairInner::Secp256k1(secp256k1::Keypair::from(sk)),
-        })
-    }
+    pub fn secp256k1_from_der(der: &mut [u8]) -> Result<Keypair, DecodingError> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "ed25519")]
     pub fn ed25519_from_bytes(bytes: impl AsMut<[u8]>) -> Result<Keypair, DecodingError> {
@@ -212,133 +212,133 @@ impl Keypair {
     }
 
     /// Encode a private key as protobuf structure.
-    pub fn to_protobuf_encoding(&self) -> Result<Vec<u8>, DecodingError> {
-        #[cfg(any(
-            feature = "ecdsa",
-            feature = "secp256k1",
-            feature = "ed25519",
-            feature = "rsa"
-        ))]
-        {
-            use quick_protobuf::MessageWrite;
-            let pk: proto::PrivateKey = match self.keypair {
-                #[cfg(feature = "ed25519")]
-                KeyPairInner::Ed25519(ref data) => proto::PrivateKey {
-                    Type: proto::KeyType::Ed25519,
-                    Data: data.to_bytes().to_vec(),
-                },
-                #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-                KeyPairInner::Rsa(_) => return Err(DecodingError::encoding_unsupported("RSA")),
-                #[cfg(feature = "secp256k1")]
-                KeyPairInner::Secp256k1(ref data) => proto::PrivateKey {
-                    Type: proto::KeyType::Secp256k1,
-                    Data: data.secret().to_bytes().to_vec(),
-                },
-                #[cfg(feature = "ecdsa")]
-                KeyPairInner::Ecdsa(ref data) => proto::PrivateKey {
-                    Type: proto::KeyType::ECDSA,
-                    Data: data.secret().encode_der(),
-                },
-            };
+    pub fn to_protobuf_encoding(&self) -> Result<Vec<u8>, DecodingError> { unreachable!() 
 
-            let mut buf = Vec::with_capacity(pk.get_size());
-            let mut writer = Writer::new(&mut buf);
-            pk.write_message(&mut writer).expect("Encoding to succeed");
 
-            Ok(buf)
-        }
 
-        #[cfg(not(any(
-            feature = "ecdsa",
-            feature = "secp256k1",
-            feature = "ed25519",
-            feature = "rsa"
-        )))]
-        unreachable!()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode a private key from a protobuf structure and parse it as a [`Keypair`].
     #[allow(unused_variables)]
-    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Keypair, DecodingError> {
-        #[cfg(any(
-            feature = "ecdsa",
-            feature = "secp256k1",
-            feature = "ed25519",
-            feature = "rsa"
-        ))]
-        {
-            use quick_protobuf::MessageRead;
+    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Keypair, DecodingError> { unreachable!() 
 
-            let mut reader = BytesReader::from_bytes(bytes);
-            let mut private_key = proto::PrivateKey::from_reader(&mut reader, bytes)
-                .map_err(|e| DecodingError::bad_protobuf("private key bytes", e))
-                .map(zeroize::Zeroizing::new)?;
 
-            #[allow(unreachable_code)]
-            match private_key.Type {
-                proto::KeyType::Ed25519 => {
-                    #[cfg(feature = "ed25519")]
-                    return ed25519::Keypair::try_from_bytes(&mut private_key.Data).map(|sk| {
-                        Keypair {
-                            keypair: KeyPairInner::Ed25519(sk),
-                        }
-                    });
-                    Err(DecodingError::missing_feature("ed25519"))
-                }
-                proto::KeyType::RSA => {
-                    #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-                    return rsa::Keypair::try_decode_pkcs1(&mut private_key.Data).map(|sk| {
-                        Keypair {
-                            keypair: KeyPairInner::Rsa(sk),
-                        }
-                    });
-                    Err(DecodingError::missing_feature("rsa"))
-                }
-                proto::KeyType::Secp256k1 => {
-                    #[cfg(feature = "secp256k1")]
-                    return secp256k1::SecretKey::try_from_bytes(&mut private_key.Data).map(
-                        |key| Keypair {
-                            keypair: KeyPairInner::Secp256k1(key.into()),
-                        },
-                    );
 
-                    Err(DecodingError::missing_feature("secp256k1"))
-                }
-                proto::KeyType::ECDSA => {
-                    #[cfg(feature = "ecdsa")]
-                    return ecdsa::SecretKey::try_decode_der(&mut private_key.Data).map(|key| {
-                        Keypair {
-                            keypair: KeyPairInner::Ecdsa(key.into()),
-                        }
-                    });
 
-                    Err(DecodingError::missing_feature("ecdsa"))
-                }
-            }
-        }
 
-        #[cfg(not(any(
-            feature = "ecdsa",
-            feature = "secp256k1",
-            feature = "ed25519",
-            feature = "rsa"
-        )))]
-        unreachable!()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a [`KeyType`] of the [`Keypair`].
-    pub fn key_type(&self) -> KeyType {
-        match self.keypair {
-            #[cfg(feature = "ed25519")]
-            KeyPairInner::Ed25519(_) => KeyType::Ed25519,
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            KeyPairInner::Rsa(_) => KeyType::RSA,
-            #[cfg(feature = "secp256k1")]
-            KeyPairInner::Secp256k1(_) => KeyType::Secp256k1,
-            #[cfg(feature = "ecdsa")]
-            KeyPairInner::Ecdsa(_) => KeyType::Ecdsa,
-        }
-    }
+    pub fn key_type(&self) -> KeyType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deterministically derive a new secret from this [`Keypair`],
     /// taking into account the provided domain.
@@ -363,14 +363,14 @@ impl Keypair {
         feature = "ed25519",
         feature = "rsa"
     ))]
-    pub fn derive_secret(&self, domain: &[u8]) -> Option<[u8; 32]> {
-        let mut okm = [0u8; 32];
-        hkdf::Hkdf::<sha2::Sha256>::new(None, &self.secret()?)
-            .expand(domain, &mut okm)
-            .expect("okm.len() == 32");
+    pub fn derive_secret(&self, domain: &[u8]) -> Option<[u8; 32]> { unreachable!() 
 
-        Some(okm)
-    }
+
+
+
+
+
+}
 
     // We build docs with all features so this doesn't need to have any docs.
     #[cfg(not(any(
@@ -379,39 +379,39 @@ impl Keypair {
         feature = "ed25519",
         feature = "rsa"
     )))]
-    pub fn derive_secret(&self, _: &[u8]) -> Option<[u8; 32]> {
-        None
-    }
+    pub fn derive_secret(&self, _: &[u8]) -> Option<[u8; 32]> { unreachable!() 
+
+}
 
     /// Return the secret key of the [`Keypair`].
     #[allow(dead_code)]
-    pub(crate) fn secret(&self) -> Option<[u8; 32]> {
-        match self.keypair {
-            #[cfg(feature = "ed25519")]
-            KeyPairInner::Ed25519(ref inner) => Some(inner.secret().to_bytes()),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            KeyPairInner::Rsa(_) => None,
-            #[cfg(feature = "secp256k1")]
-            KeyPairInner::Secp256k1(ref inner) => Some(inner.secret().to_bytes()),
-            #[cfg(feature = "ecdsa")]
-            KeyPairInner::Ecdsa(ref inner) => Some(
-                inner
-                    .secret()
-                    .to_bytes()
-                    .try_into()
-                    .expect("Ecdsa's private key should be 32 bytes"),
-            ),
-        }
-    }
+    pub(crate) fn secret(&self) -> Option<[u8; 32]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ecdsa")]
 impl From<ecdsa::Keypair> for Keypair {
-    fn from(kp: ecdsa::Keypair) -> Self {
-        Keypair {
-            keypair: KeyPairInner::Ecdsa(kp),
-        }
-    }
+    fn from(kp: ecdsa::Keypair) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "ed25519")]
@@ -425,11 +425,11 @@ impl From<ed25519::Keypair> for Keypair {
 
 #[cfg(feature = "secp256k1")]
 impl From<secp256k1::Keypair> for Keypair {
-    fn from(kp: secp256k1::Keypair) -> Self {
-        Keypair {
-            keypair: KeyPairInner::Secp256k1(kp),
-        }
-    }
+    fn from(kp: secp256k1::Keypair) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
@@ -445,51 +445,51 @@ impl From<rsa::Keypair> for Keypair {
 impl TryInto<ed25519::Keypair> for Keypair {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<ed25519::Keypair, Self::Error> {
-        match self.keypair {
-            KeyPairInner::Ed25519(inner) => Ok(inner),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            KeyPairInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "secp256k1")]
-            KeyPairInner::Secp256k1(_) => Err(OtherVariantError::new(crate::KeyType::Secp256k1)),
-            #[cfg(feature = "ecdsa")]
-            KeyPairInner::Ecdsa(_) => Err(OtherVariantError::new(crate::KeyType::Ecdsa)),
-        }
-    }
+    fn try_into(self) -> Result<ed25519::Keypair, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ecdsa")]
 impl TryInto<ecdsa::Keypair> for Keypair {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<ecdsa::Keypair, Self::Error> {
-        match self.keypair {
-            KeyPairInner::Ecdsa(inner) => Ok(inner),
-            #[cfg(feature = "ed25519")]
-            KeyPairInner::Ed25519(_) => Err(OtherVariantError::new(crate::KeyType::Ed25519)),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            KeyPairInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "secp256k1")]
-            KeyPairInner::Secp256k1(_) => Err(OtherVariantError::new(crate::KeyType::Secp256k1)),
-        }
-    }
+    fn try_into(self) -> Result<ecdsa::Keypair, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl TryInto<secp256k1::Keypair> for Keypair {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<secp256k1::Keypair, Self::Error> {
-        match self.keypair {
-            KeyPairInner::Secp256k1(inner) => Ok(inner),
-            #[cfg(feature = "ed25519")]
-            KeyPairInner::Ed25519(_) => Err(OtherVariantError::new(crate::KeyType::Ed25519)),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            KeyPairInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "ecdsa")]
-            KeyPairInner::Ecdsa(_) => Err(OtherVariantError::new(crate::KeyType::Ecdsa)),
-        }
-    }
+    fn try_into(self) -> Result<secp256k1::Keypair, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
@@ -552,14 +552,14 @@ impl PublicKey {
     }
 
     #[cfg(feature = "ed25519")]
-    pub fn try_into_ed25519(self) -> Result<ed25519::PublicKey, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_ed25519(self) -> Result<ed25519::PublicKey, OtherVariantError> { unreachable!() 
+
+}
 
     #[cfg(feature = "secp256k1")]
-    pub fn try_into_secp256k1(self) -> Result<secp256k1::PublicKey, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_secp256k1(self) -> Result<secp256k1::PublicKey, OtherVariantError> { unreachable!() 
+
+}
 
     #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
     pub fn try_into_rsa(self) -> Result<rsa::PublicKey, OtherVariantError> {
@@ -567,9 +567,9 @@ impl PublicKey {
     }
 
     #[cfg(feature = "ecdsa")]
-    pub fn try_into_ecdsa(self) -> Result<ecdsa::PublicKey, OtherVariantError> {
-        self.try_into()
-    }
+    pub fn try_into_ecdsa(self) -> Result<ecdsa::PublicKey, OtherVariantError> { unreachable!() 
+
+}
 
     /// Encode the public key into a protobuf structure for storage or
     /// exchange with other nodes.
@@ -638,18 +638,18 @@ impl PublicKey {
     }
 
     /// Return a [`KeyType`] of the [`PublicKey`].
-    pub fn key_type(&self) -> KeyType {
-        match self.publickey {
-            #[cfg(feature = "ed25519")]
-            PublicKeyInner::Ed25519(_) => KeyType::Ed25519,
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            PublicKeyInner::Rsa(_) => KeyType::RSA,
-            #[cfg(feature = "secp256k1")]
-            PublicKeyInner::Secp256k1(_) => KeyType::Secp256k1,
-            #[cfg(feature = "ecdsa")]
-            PublicKeyInner::Ecdsa(_) => KeyType::Ecdsa,
-        }
-    }
+    pub fn key_type(&self) -> KeyType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(
@@ -716,51 +716,51 @@ impl TryFrom<proto::PublicKey> for PublicKey {
 impl TryInto<ed25519::PublicKey> for PublicKey {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<ed25519::PublicKey, Self::Error> {
-        match self.publickey {
-            PublicKeyInner::Ed25519(inner) => Ok(inner),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            PublicKeyInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "secp256k1")]
-            PublicKeyInner::Secp256k1(_) => Err(OtherVariantError::new(crate::KeyType::Secp256k1)),
-            #[cfg(feature = "ecdsa")]
-            PublicKeyInner::Ecdsa(_) => Err(OtherVariantError::new(crate::KeyType::Ecdsa)),
-        }
-    }
+    fn try_into(self) -> Result<ed25519::PublicKey, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ecdsa")]
 impl TryInto<ecdsa::PublicKey> for PublicKey {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<ecdsa::PublicKey, Self::Error> {
-        match self.publickey {
-            PublicKeyInner::Ecdsa(inner) => Ok(inner),
-            #[cfg(feature = "ed25519")]
-            PublicKeyInner::Ed25519(_) => Err(OtherVariantError::new(crate::KeyType::Ed25519)),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            PublicKeyInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "secp256k1")]
-            PublicKeyInner::Secp256k1(_) => Err(OtherVariantError::new(crate::KeyType::Secp256k1)),
-        }
-    }
+    fn try_into(self) -> Result<ecdsa::PublicKey, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl TryInto<secp256k1::PublicKey> for PublicKey {
     type Error = OtherVariantError;
 
-    fn try_into(self) -> Result<secp256k1::PublicKey, Self::Error> {
-        match self.publickey {
-            PublicKeyInner::Secp256k1(inner) => Ok(inner),
-            #[cfg(feature = "ed25519")]
-            PublicKeyInner::Ed25519(_) => Err(OtherVariantError::new(crate::KeyType::Ed25519)),
-            #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-            PublicKeyInner::Rsa(_) => Err(OtherVariantError::new(crate::KeyType::RSA)),
-            #[cfg(feature = "ecdsa")]
-            PublicKeyInner::Ecdsa(_) => Err(OtherVariantError::new(crate::KeyType::Ecdsa)),
-        }
-    }
+    fn try_into(self) -> Result<secp256k1::PublicKey, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
@@ -791,20 +791,20 @@ impl From<ed25519::PublicKey> for PublicKey {
 
 #[cfg(feature = "secp256k1")]
 impl From<secp256k1::PublicKey> for PublicKey {
-    fn from(key: secp256k1::PublicKey) -> Self {
-        PublicKey {
-            publickey: PublicKeyInner::Secp256k1(key),
-        }
-    }
+    fn from(key: secp256k1::PublicKey) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "ecdsa")]
 impl From<ecdsa::PublicKey> for PublicKey {
-    fn from(key: ecdsa::PublicKey) -> Self {
-        PublicKey {
-            publickey: PublicKeyInner::Ecdsa(key),
-        }
-    }
+    fn from(key: ecdsa::PublicKey) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]

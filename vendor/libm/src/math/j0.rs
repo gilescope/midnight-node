@@ -59,44 +59,44 @@ const INVSQRTPI: f64 = 5.64189583547756279280e-01; /* 0x3FE20DD7, 0x50429B6D */
 const TPI: f64 = 6.36619772367581382433e-01; /* 0x3FE45F30, 0x6DC9C883 */
 
 /* common method when |x|>=2 */
-fn common(ix: u32, x: f64, y0: bool) -> f64 {
-    let s: f64;
-    let mut c: f64;
-    let mut ss: f64;
-    let mut cc: f64;
-    let z: f64;
+fn common(ix: u32, x: f64, y0: bool) -> f64 { unreachable!() 
 
-    /*
-     * j0(x) = sqrt(2/(pi*x))*(p0(x)*cos(x-pi/4)-q0(x)*sin(x-pi/4))
-     * y0(x) = sqrt(2/(pi*x))*(p0(x)*sin(x-pi/4)+q0(x)*cos(x-pi/4))
-     *
-     * sin(x-pi/4) = (sin(x) - cos(x))/sqrt(2)
-     * cos(x-pi/4) = (sin(x) + cos(x))/sqrt(2)
-     * sin(x) +- cos(x) = -cos(2x)/(sin(x) -+ cos(x))
-     */
-    s = sin(x);
-    c = cos(x);
-    if y0 {
-        c = -c;
-    }
-    cc = s + c;
-    /* avoid overflow in 2*x, big ulp error when x>=0x1p1023 */
-    if ix < 0x7fe00000 {
-        ss = s - c;
-        z = -cos(2.0 * x);
-        if s * c < 0.0 {
-            cc = z / ss;
-        } else {
-            ss = z / cc;
-        }
-        if ix < 0x48000000 {
-            if y0 {
-                ss = -ss;
-            }
-            cc = pzero(x) * cc - qzero(x) * ss;
-        }
-    }
-    return INVSQRTPI * cc / sqrt(x);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* R0/S0 on [0, 2.00] */
@@ -111,45 +111,45 @@ const S04: f64 = 1.16614003333790000205e-09; /* 0x3E1408BC, 0xF4745D8F */
 
 /// Zeroth order of the [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind (f64).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn j0(mut x: f64) -> f64 {
-    let z: f64;
-    let r: f64;
-    let s: f64;
-    let mut ix: u32;
+pub fn j0(mut x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    ix &= 0x7fffffff;
 
-    /* j0(+-inf)=0, j0(nan)=nan */
-    if ix >= 0x7ff00000 {
-        return 1.0 / (x * x);
-    }
-    x = fabs(x);
 
-    if ix >= 0x40000000 {
-        /* |x| >= 2 */
-        /* large ulp error near zeros: 2.4, 5.52, 8.6537,.. */
-        return common(ix, x, false);
-    }
 
-    /* 1 - x*x/4 + x*x*R(x^2)/S(x^2) */
-    if ix >= 0x3f200000 {
-        /* |x| >= 2**-13 */
-        /* up to 4ulp error close to 2 */
-        z = x * x;
-        r = z * (R02 + z * (R03 + z * (R04 + z * R05)));
-        s = 1.0 + z * (S01 + z * (S02 + z * (S03 + z * S04)));
-        return (1.0 + x / 2.0) * (1.0 - x / 2.0) + z * (r / s);
-    }
 
-    /* 1 - x*x/4 */
-    /* prevent underflow */
-    /* inexact should be raised when x!=0, this is not done correctly */
-    if ix >= 0x38000000 {
-        /* |x| >= 2**-127 */
-        x = 0.25 * x * x;
-    }
-    return 1.0 - x;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const U00: f64 = -7.38042951086872317523e-02; /* 0xBFB2E4D6, 0x99CBD01F */
@@ -166,43 +166,43 @@ const V04: f64 = 4.41110311332675467403e-10; /* 0x3DFE5018, 0x3BD6D9EF */
 
 /// Zeroth order of the [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the second kind (f64).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn y0(x: f64) -> f64 {
-    let z: f64;
-    let u: f64;
-    let v: f64;
-    let ix: u32;
-    let lx: u32;
+pub fn y0(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    lx = get_low_word(x);
 
-    /* y0(nan)=nan, y0(<0)=nan, y0(0)=-inf, y0(inf)=0 */
-    if ((ix << 1) | lx) == 0 {
-        return -1.0 / 0.0;
-    }
-    if (ix >> 31) != 0 {
-        return 0.0 / 0.0;
-    }
-    if ix >= 0x7ff00000 {
-        return 1.0 / x;
-    }
 
-    if ix >= 0x40000000 {
-        /* x >= 2 */
-        /* large ulp errors near zeros: 3.958, 7.086,.. */
-        return common(ix, x, true);
-    }
 
-    /* U(x^2)/V(x^2) + (2/pi)*j0(x)*log(x) */
-    if ix >= 0x3e400000 {
-        /* x >= 2**-27 */
-        /* large ulp error near the first zero, x ~= 0.89 */
-        z = x * x;
-        u = U00 + z * (U01 + z * (U02 + z * (U03 + z * (U04 + z * (U05 + z * U06)))));
-        v = 1.0 + z * (V01 + z * (V02 + z * (V03 + z * V04)));
-        return u / v + TPI * (j0(x) * log(x));
-    }
-    return U00 + TPI * log(x);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* The asymptotic expansions of pzero is
@@ -282,35 +282,35 @@ const PS2: [f64; 5] = [
     1.46576176948256193810e+01, /* 0x402D50B3, 0x44391809 */
 ];
 
-fn pzero(x: f64) -> f64 {
-    let p: &[f64; 6];
-    let q: &[f64; 5];
-    let z: f64;
-    let r: f64;
-    let s: f64;
-    let mut ix: u32;
+fn pzero(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    ix &= 0x7fffffff;
-    if ix >= 0x40200000 {
-        p = &PR8;
-        q = &PS8;
-    } else if ix >= 0x40122E8B {
-        p = &PR5;
-        q = &PS5;
-    } else if ix >= 0x4006DB6D {
-        p = &PR3;
-        q = &PS3;
-    } else
-    /*ix >= 0x40000000*/
-    {
-        p = &PR2;
-        q = &PS2;
-    }
-    z = 1.0 / (x * x);
-    r = p[0] + z * (p[1] + z * (p[2] + z * (p[3] + z * (p[4] + z * p[5]))));
-    s = 1.0 + z * (q[0] + z * (q[1] + z * (q[2] + z * (q[3] + z * q[4]))));
-    return 1.0 + r / s;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* For x >= 8, the asymptotic expansions of qzero is
@@ -394,33 +394,33 @@ const QS2: [f64; 6] = [
     -5.31095493882666946917e+00, /* 0xC0153E6A, 0xF8B32931 */
 ];
 
-fn qzero(x: f64) -> f64 {
-    let p: &[f64; 6];
-    let q: &[f64; 6];
-    let s: f64;
-    let r: f64;
-    let z: f64;
-    let mut ix: u32;
+fn qzero(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    ix &= 0x7fffffff;
-    if ix >= 0x40200000 {
-        p = &QR8;
-        q = &QS8;
-    } else if ix >= 0x40122E8B {
-        p = &QR5;
-        q = &QS5;
-    } else if ix >= 0x4006DB6D {
-        p = &QR3;
-        q = &QS3;
-    } else
-    /*ix >= 0x40000000*/
-    {
-        p = &QR2;
-        q = &QS2;
-    }
-    z = 1.0 / (x * x);
-    r = p[0] + z * (p[1] + z * (p[2] + z * (p[3] + z * (p[4] + z * p[5]))));
-    s = 1.0 + z * (q[0] + z * (q[1] + z * (q[2] + z * (q[3] + z * (q[4] + z * q[5])))));
-    return (-0.125 + r / s) / x;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -233,25 +233,25 @@ pub struct BatchRequestBuilder<'a>(Vec<(&'a str, Option<Box<RawValue>>)>);
 
 impl<'a> BatchRequestBuilder<'a> {
 	/// Construct a new [`BatchRequestBuilder`].
-	pub fn new() -> Self {
-		Self(Vec::with_capacity(BATCH_PARAMS_NUM_CAPACITY))
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Inserts the RPC method with provided parameters into the builder.
-	pub fn insert<Params: ToRpcParams>(&mut self, method: &'a str, value: Params) -> Result<(), serde_json::Error> {
-		self.0.push((method, value.to_rpc_params()?));
-		Ok(())
-	}
+	pub fn insert<Params: ToRpcParams>(&mut self, method: &'a str, value: Params) -> Result<(), serde_json::Error> { unreachable!() 
+
+
+}
 
 	/// Finish the building process and return a valid batch parameter.
 	#[allow(clippy::type_complexity)]
-	pub fn build(self) -> Result<Vec<(&'a str, Option<Box<RawValue>>)>, EmptyBatchRequest> {
-		if self.0.is_empty() {
-			Err(EmptyBatchRequest)
-		} else {
-			Ok(self.0)
-		}
-	}
+	pub fn build(self) -> Result<Vec<(&'a str, Option<Box<RawValue>>)>, EmptyBatchRequest> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get an iterator over the batch request.
 	pub fn iter(&self) -> impl Iterator<Item = (&'a str, Option<&RawValue>)> {
@@ -263,7 +263,7 @@ impl<'a> IntoIterator for BatchRequestBuilder<'a> {
 	type Item = (&'a str, Option<Box<RawValue>>);
 	type IntoIter = std::vec::IntoIter<Self::Item>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }

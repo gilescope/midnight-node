@@ -52,23 +52,23 @@ impl<T> Slot<T> {
     }
 
     #[cfg(loom)]
-    fn uninit_block() -> [Slot<T>; BLOCK_CAP] {
-        // Repeat this expression 31 times.
-        // Update if we change BLOCK_CAP
-        macro_rules! repeat_31 {
-            ($e: expr) => {
-                [
-                    $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e,
-                    $e, $e, $e, $e, $e, $e, $e, $e, $e, $e, $e,
-                ]
-            };
-        }
+    fn uninit_block() -> [Slot<T>; BLOCK_CAP] { unreachable!() 
 
-        repeat_31!(Slot {
-            value: UnsafeCell::new(MaybeUninit::uninit()),
-            state: AtomicUsize::new(0),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Waits until a value is written into the slot.
     fn wait_write(&self) {
@@ -384,9 +384,9 @@ impl<T> Unbounded<T> {
     }
 
     /// Returns `true` if the queue is full.
-    pub fn is_full(&self) -> bool {
-        false
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Closes the queue.
     ///

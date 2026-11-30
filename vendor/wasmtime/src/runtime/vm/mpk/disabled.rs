@@ -18,8 +18,8 @@ pub fn keys(_: usize) -> &'static [ProtectionKey] {
 pub fn allow(_: ProtectionMask) {}
 
 #[cfg(feature = "async")]
-pub fn current_mask() -> ProtectionMask {
-    ProtectionMask
+pub fn current_mask() -> ProtectionMask { unreachable!() 
+
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -31,9 +31,9 @@ impl ProtectionKey {
         match *self {}
     }
     #[cfg(feature = "pooling-allocator")]
-    pub fn as_stripe(&self) -> usize {
-        match *self {}
-    }
+    pub fn as_stripe(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Debug)]

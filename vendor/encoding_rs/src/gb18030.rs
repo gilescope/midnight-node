@@ -60,13 +60,13 @@ impl Gb18030Decoder {
         })
     }
 
-    pub fn in_neutral_state(&self) -> bool {
-        self.first.is_none()
-            && self.second.is_none()
-            && self.third.is_none()
-            && self.pending.is_none()
-            && self.pending_ascii.is_none()
-    }
+    pub fn in_neutral_state(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     fn extra_from_state(&self, byte_length: usize) -> Option<usize> {
         byte_length.checked_add(
@@ -90,12 +90,12 @@ impl Gb18030Decoder {
         )
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        // ASCII: 1 to 1 (worst case)
-        // gbk: 2 to 1
-        // ranges: 4 to 1 or 4 to 2
-        checked_add(1, self.extra_from_state(byte_length))
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         // ASCII: 1 to 1
@@ -297,121 +297,121 @@ impl Gb18030Decoder {
 }
 
 // XXX Experiment with inline directives
-fn gbk_encode_non_unified(bmp: u16) -> Option<(usize, usize)> {
-    // Try ideographic punctuation first as it's the most likely case.
-    // Throwing in the check for full-width currencies and tilde is probably
-    // more size-efficient here than elsewhere.
-    if in_inclusive_range16(bmp, 0x2014, 0x3017) || in_inclusive_range16(bmp, 0xFF04, 0xFFE1) {
-        if let Some(pos) = position(&GB2312_SYMBOLS[..], bmp) {
-            return Some((0xA1, pos + 0xA1));
-        }
-    }
-    // Ext A
-    if in_range16(bmp, 0x3400, 0x4E00) {
-        return position(&GBK_BOTTOM[21..100], bmp).map(|pos| {
-            (
-                0xFE,
-                pos + if pos < (0x3F - 16) {
-                    0x40 + 16
-                } else {
-                    0x41 + 16
-                },
-            )
-        });
-    }
-    // Compatibility ideographs
-    if in_range16(bmp, 0xF900, 0xFB00) {
-        return position(&GBK_BOTTOM[0..21], bmp).map(|pos| {
-            if pos < 5 {
-                // end of second to last row
-                (0xFD, pos + (190 - 94 - 5 + 0x41))
-            } else {
-                // last row
-                (0xFE, pos + (0x40 - 5))
-            }
-        });
-    }
-    // Handle everything below U+02CA, which is in GBK_OTHER.
-    if bmp < 0x02CA {
-        if in_range16(bmp, 0x00E0, 0x0262) && bmp != 0x00F7 {
-            // Pinyin except U+1E3F
-            if let Some(pos) = position(&GB2312_PINYIN[..], bmp) {
-                return Some((0xA8, pos + 0xA1));
-            }
-        } else if in_inclusive_range16(bmp, 0x00A4, 0x00F7)
-            || in_inclusive_range16(bmp, 0x02C7, 0x02C9)
-        {
-            // Diacritics and Latin 1 symbols
-            if let Some(pos) = position(&GB2312_SYMBOLS[3..(0xAC - 0x60)], bmp) {
-                return Some((0xA1, pos + 0xA1 + 3));
-            }
-        }
-        return None;
-    }
+fn gbk_encode_non_unified(bmp: u16) -> Option<(usize, usize)> { unreachable!() 
 
-    if in_inclusive_range16(bmp, 0xE78D, 0xE864) {
-        // The array is sorted but short, so let's do linear search.
-        if let Some(pos) = position(&GB18030_2022_OVERRIDE_PUA[..], bmp) {
-            let pair = &GB18030_2022_OVERRIDE_BYTES[pos];
-            return Some((pair[0].into(), pair[1].into()));
-        }
-    } else if bmp >= 0xFE17 {
-        // Various brackets, all in full-width regions
-        if let Some(pos) = position(&GB2312_SYMBOLS_AFTER_GREEK[..], bmp) {
-            return Some((0xA6, pos + (0x9F - 0x60 + 0xA1)));
-        }
-    } else if bmp == 0x1E3F {
-        // The one Pinyin placed elsewhere on the BMP
-        return Some((0xA8, 0x7B - 0x60 + 0xA1));
-    } else if in_range16(bmp, 0xA000, 0xD800) {
-        // Since Korean has usage in China, let's spend a branch to fast-track
-        // Hangul.
-        return None;
-    }
-    // GB2312 other (except bottom PUA and PUA between Hanzi levels).
-    if let Some(other_pointer) = gb2312_other_encode(bmp) {
-        let other_lead = other_pointer as usize / 94;
-        let other_trail = other_pointer as usize % 94;
-        return Some((0xA2 + other_lead, 0xA1 + other_trail));
-    }
-    // At this point, we've handled all mappable characters above U+02D9 but
-    // below U+2010. Let's check for that range in order to let lower BMP
-    // characters used for minority languages in China avoid the subsequent
-    // search that deals mainly with various symbols.
-    if in_range16(bmp, 0x02DA, 0x2010) {
-        return None;
-    }
-    // GBK other (except radicals and PUA in GBK_BOTTOM).
-    if let Some(other_pointer) = gbk_other_encode(bmp) {
-        let other_lead = other_pointer as usize / (190 - 94);
-        let other_trail = other_pointer as usize % (190 - 94);
-        let offset = if other_trail < 0x3F { 0x40 } else { 0x41 };
-        return Some((other_lead + (0x81 + 0x20), other_trail + offset));
-    }
-    // CJK Radicals Supplement, PUA, and U+9FBx ideographs in GBK_BOTTOM
-    if in_inclusive_range16(bmp, 0x2E81, 0x2ECA)
-        || in_inclusive_range16(bmp, 0x9FB4, 0x9FBB)
-        || in_inclusive_range16(bmp, 0xE816, 0xE855)
-    {
-        if let Some(pos) = position(&GBK_BOTTOM[21..], bmp) {
-            let trail = pos + 16;
-            let offset = if trail < 0x3F { 0x40 } else { 0x41 };
-            return Some((0xFE, trail + offset));
-        }
-    }
-    // GB2312 bottom PUA
-    let bmp_minus_gb2312_bottom_pua = bmp.wrapping_sub(0xE234);
-    if bmp_minus_gb2312_bottom_pua <= (0xE4C5 - 0xE234) {
-        let pua_lead = bmp_minus_gb2312_bottom_pua as usize / 94;
-        let pua_trail = bmp_minus_gb2312_bottom_pua as usize % 94;
-        return Some((0x81 + 0x77 + pua_lead, 0xA1 + pua_trail));
-    }
-    // PUA between Hanzi Levels
-    let bmp_minus_pua_between_hanzi = bmp.wrapping_sub(0xE810);
-    if bmp_minus_pua_between_hanzi < 5 {
-        return Some((0x81 + 0x56, 0xFF - 5 + bmp_minus_pua_between_hanzi as usize));
-    }
-    None
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "fast-gb-hanzi-encode"))]
@@ -453,49 +453,49 @@ pub struct Gb18030Encoder {
 }
 
 impl Gb18030Encoder {
-    pub fn new(encoding: &'static Encoding, extended_range: bool) -> Encoder {
-        Encoder::new(
-            encoding,
-            VariantEncoder::Gb18030(Gb18030Encoder {
-                extended: extended_range,
-            }),
-        )
-    }
+    pub fn new(encoding: &'static Encoding, extended_range: bool) -> Encoder { unreachable!() 
+
+
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        if self.extended {
-            u16_length.checked_mul(4)
-        } else {
-            // Need to add, because space check is done with the four-byte
-            // assumption.
-            checked_add(2, u16_length.checked_mul(2))
-        }
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        if self.extended {
-            // 1 to 1
-            // 2 to 2
-            // 3 to 2
-            // 2 to 4 (worst)
-            // 3 to 4
-            // 4 to 4
-            checked_add(2, byte_length.checked_mul(2))
-        } else {
-            // 1 to 1
-            // 2 to 2
-            // 3 to 2
-            // Need to add, because space check is done with the four-byte
-            // assumption.
-            byte_length.checked_add(3)
-        }
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     ascii_compatible_encoder_functions!(
         {

@@ -11,24 +11,24 @@ pub struct VersionIndex(pub u16);
 
 impl VersionIndex {
     /// Return the version index.
-    pub fn index(&self) -> u16 {
-        self.0 & elf::VERSYM_VERSION
-    }
+    pub fn index(&self) -> u16 { unreachable!() 
+
+}
 
     /// Return true if it is the local index.
-    pub fn is_local(&self) -> bool {
-        self.index() == elf::VER_NDX_LOCAL
-    }
+    pub fn is_local(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if it is the global index.
-    pub fn is_global(&self) -> bool {
-        self.index() == elf::VER_NDX_GLOBAL
-    }
+    pub fn is_global(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the hidden flag.
-    pub fn is_hidden(&self) -> bool {
-        self.0 & elf::VERSYM_HIDDEN != 0
-    }
+    pub fn is_hidden(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A version definition or requirement.
@@ -45,22 +45,22 @@ pub struct Version<'data> {
 
 impl<'data> Version<'data> {
     /// Return the version name.
-    pub fn name(&self) -> &'data [u8] {
-        self.name
-    }
+    pub fn name(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Return hash of the version name.
-    pub fn hash(&self) -> u32 {
-        self.hash
-    }
+    pub fn hash(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the filename of the library containing this version.
     ///
     /// This is the `vn_file` field of the associated entry in [`elf::SHT_GNU_VERNEED`].
     /// or `None` if the version info was parsed from a [`elf::SHT_GNU_VERDEF`] section.
-    pub fn file(&self) -> Option<&'data [u8]> {
-        self.file
-    }
+    pub fn file(&self) -> Option<&'data [u8]> { unreachable!() 
+
+}
 }
 
 /// A table of version definitions and requirements.
@@ -78,12 +78,12 @@ pub struct VersionTable<'data, Elf: FileHeader> {
 }
 
 impl<'data, Elf: FileHeader> Default for VersionTable<'data, Elf> {
-    fn default() -> Self {
-        VersionTable {
-            symbols: &[],
-            versions: Vec::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> VersionTable<'data, Elf> {
@@ -94,108 +94,108 @@ impl<'data, Elf: FileHeader> VersionTable<'data, Elf> {
         verdefs: Option<VerdefIterator<'data, Elf>>,
         verneeds: Option<VerneedIterator<'data, Elf>>,
         strings: StringTable<'data, R>,
-    ) -> Result<Self> {
-        let mut max_index = 0;
-        if let Some(mut verdefs) = verdefs.clone() {
-            while let Some((verdef, _)) = verdefs.next()? {
-                if verdef.vd_flags.get(endian) & elf::VER_FLG_BASE != 0 {
-                    continue;
-                }
-                let index = verdef.vd_ndx.get(endian) & elf::VERSYM_VERSION;
-                if max_index < index {
-                    max_index = index;
-                }
-            }
-        }
-        if let Some(mut verneeds) = verneeds.clone() {
-            while let Some((_, mut vernauxs)) = verneeds.next()? {
-                while let Some(vernaux) = vernauxs.next()? {
-                    let index = vernaux.vna_other.get(endian) & elf::VERSYM_VERSION;
-                    if max_index < index {
-                        max_index = index;
-                    }
-                }
-            }
-        }
+    ) -> Result<Self> { unreachable!() 
 
-        // Indices should be sequential, but this could be up to
-        // 32k * size_of::<Version>() if max_index is bad.
-        let mut versions = vec![Version::default(); max_index as usize + 1];
 
-        if let Some(mut verdefs) = verdefs {
-            while let Some((verdef, mut verdauxs)) = verdefs.next()? {
-                if verdef.vd_flags.get(endian) & elf::VER_FLG_BASE != 0 {
-                    continue;
-                }
-                let index = verdef.vd_ndx.get(endian) & elf::VERSYM_VERSION;
-                if index <= elf::VER_NDX_GLOBAL {
-                    // TODO: return error?
-                    continue;
-                }
-                if let Some(verdaux) = verdauxs.next()? {
-                    versions[usize::from(index)] = Version {
-                        name: verdaux.name(endian, strings)?,
-                        hash: verdef.vd_hash.get(endian),
-                        valid: true,
-                        file: None,
-                    };
-                }
-            }
-        }
-        if let Some(mut verneeds) = verneeds {
-            while let Some((verneed, mut vernauxs)) = verneeds.next()? {
-                while let Some(vernaux) = vernauxs.next()? {
-                    let index = vernaux.vna_other.get(endian) & elf::VERSYM_VERSION;
-                    if index <= elf::VER_NDX_GLOBAL {
-                        // TODO: return error?
-                        continue;
-                    }
-                    versions[usize::from(index)] = Version {
-                        name: vernaux.name(endian, strings)?,
-                        hash: vernaux.vna_hash.get(endian),
-                        valid: true,
-                        file: Some(verneed.file(endian, strings)?),
-                    };
-                }
-            }
-        }
 
-        Ok(VersionTable {
-            symbols: versyms,
-            versions,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return true if the version table is empty.
-    pub fn is_empty(&self) -> bool {
-        self.symbols.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Return version index for a given symbol index.
-    pub fn version_index(&self, endian: Elf::Endian, index: SymbolIndex) -> VersionIndex {
-        let version_index = match self.symbols.get(index.0) {
-            Some(x) => x.0.get(endian),
-            // Ideally this would be VER_NDX_LOCAL for undefined symbols,
-            // but currently there are no checks that need this distinction.
-            None => elf::VER_NDX_GLOBAL,
-        };
-        VersionIndex(version_index)
-    }
+    pub fn version_index(&self, endian: Elf::Endian, index: SymbolIndex) -> VersionIndex { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return version information for a given symbol version index.
     ///
     /// Returns `Ok(None)` for local and global versions.
     /// Returns `Err(_)` if index is invalid.
-    pub fn version(&self, index: VersionIndex) -> Result<Option<&Version<'data>>> {
-        if index.index() <= elf::VER_NDX_GLOBAL {
-            return Ok(None);
-        }
-        self.versions
-            .get(usize::from(index.index()))
-            .filter(|version| version.valid)
-            .read_error("Invalid ELF symbol version index")
-            .map(Some)
-    }
+    pub fn version(&self, index: VersionIndex) -> Result<Option<&Version<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return true if the given symbol index satisfies the requirements of `need`.
     ///
@@ -207,26 +207,26 @@ impl<'data, Elf: FileHeader> VersionTable<'data, Elf> {
         endian: Elf::Endian,
         index: SymbolIndex,
         need: Option<&Version<'_>>,
-    ) -> bool {
-        let version_index = self.version_index(endian, index);
-        let def = match self.version(version_index) {
-            Ok(def) => def,
-            Err(_) => return false,
-        };
-        match (def, need) {
-            (Some(def), Some(need)) => need.hash == def.hash && need.name == def.name,
-            (None, Some(_need)) => {
-                // Version must be present if needed.
-                false
-            }
-            (Some(_def), None) => {
-                // For a dlsym call, use the newest version.
-                // TODO: if not a dlsym call, then use the oldest version.
-                !version_index.is_hidden()
-            }
-            (None, None) => true,
-        }
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the entries in an ELF [`elf::SHT_GNU_VERDEF`] section.
@@ -237,59 +237,59 @@ pub struct VerdefIterator<'data, Elf: FileHeader> {
 }
 
 impl<'data, Elf: FileHeader> VerdefIterator<'data, Elf> {
-    pub(super) fn new(endian: Elf::Endian, data: &'data [u8]) -> Self {
-        VerdefIterator {
-            endian,
-            data: Bytes(data),
-        }
-    }
+    pub(super) fn new(endian: Elf::Endian, data: &'data [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return the next `Verdef` entry.
     pub fn next(
         &mut self,
-    ) -> Result<Option<(&'data elf::Verdef<Elf::Endian>, VerdauxIterator<'data, Elf>)>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    ) -> Result<Option<(&'data elf::Verdef<Elf::Endian>, VerdauxIterator<'data, Elf>)>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<(&'data elf::Verdef<Elf::Endian>, VerdauxIterator<'data, Elf>)> {
-        let verdef = self
-            .data
-            .read_at::<elf::Verdef<_>>(0)
-            .read_error("ELF verdef is too short")?;
 
-        let mut verdaux_data = self.data;
-        verdaux_data
-            .skip(verdef.vd_aux.get(self.endian) as usize)
-            .read_error("Invalid ELF vd_aux")?;
-        let verdaux =
-            VerdauxIterator::new(self.endian, verdaux_data.0, verdef.vd_cnt.get(self.endian));
 
-        let next = verdef.vd_next.get(self.endian);
-        if next != 0 {
-            self.data
-                .skip(next as usize)
-                .read_error("Invalid ELF vd_next")?;
-        } else {
-            self.data = Bytes(&[]);
-        }
-        Ok((verdef, verdaux))
-    }
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<(&'data elf::Verdef<Elf::Endian>, VerdauxIterator<'data, Elf>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for VerdefIterator<'data, Elf> {
     type Item = Result<(&'data elf::Verdef<Elf::Endian>, VerdauxIterator<'data, Elf>)>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator for the auxiliary records for an entry in an ELF [`elf::SHT_GNU_VERDEF`] section.
@@ -301,48 +301,48 @@ pub struct VerdauxIterator<'data, Elf: FileHeader> {
 }
 
 impl<'data, Elf: FileHeader> VerdauxIterator<'data, Elf> {
-    pub(super) fn new(endian: Elf::Endian, data: &'data [u8], count: u16) -> Self {
-        VerdauxIterator {
-            endian,
-            data: Bytes(data),
-            count,
-        }
-    }
+    pub(super) fn new(endian: Elf::Endian, data: &'data [u8], count: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the next `Verdaux` entry.
-    pub fn next(&mut self) -> Result<Option<&'data elf::Verdaux<Elf::Endian>>> {
-        if self.count == 0 {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<&'data elf::Verdaux<Elf::Endian>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.count = 0;
-        } else {
-            self.count -= 1;
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<&'data elf::Verdaux<Elf::Endian>> {
-        let verdaux = self
-            .data
-            .read_at::<elf::Verdaux<_>>(0)
-            .read_error("ELF verdaux is too short")?;
 
-        self.data
-            .skip(verdaux.vda_next.get(self.endian) as usize)
-            .read_error("Invalid ELF vda_next")?;
-        Ok(verdaux)
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<&'data elf::Verdaux<Elf::Endian>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for VerdauxIterator<'data, Elf> {
     type Item = Result<&'data elf::Verdaux<Elf::Endian>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator for the entries in an ELF [`elf::SHT_GNU_VERNEED`] section.
@@ -353,12 +353,12 @@ pub struct VerneedIterator<'data, Elf: FileHeader> {
 }
 
 impl<'data, Elf: FileHeader> VerneedIterator<'data, Elf> {
-    pub(super) fn new(endian: Elf::Endian, data: &'data [u8]) -> Self {
-        VerneedIterator {
-            endian,
-            data: Bytes(data),
-        }
-    }
+    pub(super) fn new(endian: Elf::Endian, data: &'data [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return the next `Verneed` entry.
     pub fn next(
@@ -368,46 +368,46 @@ impl<'data, Elf: FileHeader> VerneedIterator<'data, Elf> {
             &'data elf::Verneed<Elf::Endian>,
             VernauxIterator<'data, Elf>,
         )>,
-    > {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    > { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
+
+
+
+
+
+
+
+
+}
 
     fn parse(
         &mut self,
     ) -> Result<(
         &'data elf::Verneed<Elf::Endian>,
         VernauxIterator<'data, Elf>,
-    )> {
-        let verneed = self
-            .data
-            .read_at::<elf::Verneed<_>>(0)
-            .read_error("ELF verneed is too short")?;
+    )> { unreachable!() 
 
-        let mut vernaux_data = self.data;
-        vernaux_data
-            .skip(verneed.vn_aux.get(self.endian) as usize)
-            .read_error("Invalid ELF vn_aux")?;
-        let vernaux =
-            VernauxIterator::new(self.endian, vernaux_data.0, verneed.vn_cnt.get(self.endian));
 
-        let next = verneed.vn_next.get(self.endian);
-        if next != 0 {
-            self.data
-                .skip(next as usize)
-                .read_error("Invalid ELF vn_next")?;
-        } else {
-            self.data = Bytes(&[]);
-        }
-        Ok((verneed, vernaux))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for VerneedIterator<'data, Elf> {
@@ -416,9 +416,9 @@ impl<'data, Elf: FileHeader> Iterator for VerneedIterator<'data, Elf> {
         VernauxIterator<'data, Elf>,
     )>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator for the auxiliary records for an entry in an ELF [`elf::SHT_GNU_VERNEED`] section.
@@ -430,47 +430,47 @@ pub struct VernauxIterator<'data, Elf: FileHeader> {
 }
 
 impl<'data, Elf: FileHeader> VernauxIterator<'data, Elf> {
-    pub(super) fn new(endian: Elf::Endian, data: &'data [u8], count: u16) -> Self {
-        VernauxIterator {
-            endian,
-            data: Bytes(data),
-            count,
-        }
-    }
+    pub(super) fn new(endian: Elf::Endian, data: &'data [u8], count: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the next `Vernaux` entry.
-    pub fn next(&mut self) -> Result<Option<&'data elf::Vernaux<Elf::Endian>>> {
-        if self.count == 0 {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<&'data elf::Vernaux<Elf::Endian>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.count = 0;
-        } else {
-            self.count -= 1;
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<&'data elf::Vernaux<Elf::Endian>> {
-        let vernaux = self
-            .data
-            .read_at::<elf::Vernaux<_>>(0)
-            .read_error("ELF vernaux is too short")?;
-        self.data
-            .skip(vernaux.vna_next.get(self.endian) as usize)
-            .read_error("Invalid ELF vna_next")?;
-        Ok(vernaux)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<&'data elf::Vernaux<Elf::Endian>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for VernauxIterator<'data, Elf> {
     type Item = Result<&'data elf::Vernaux<Elf::Endian>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> elf::Verdaux<Endian> {
@@ -479,11 +479,11 @@ impl<Endian: endian::Endian> elf::Verdaux<Endian> {
         &self,
         endian: Endian,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        strings
-            .get(self.vda_name.get(endian))
-            .read_error("Invalid ELF vda_name")
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> elf::Verneed<Endian> {
@@ -492,11 +492,11 @@ impl<Endian: endian::Endian> elf::Verneed<Endian> {
         &self,
         endian: Endian,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        strings
-            .get(self.vn_file.get(endian))
-            .read_error("Invalid ELF vn_file")
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> elf::Vernaux<Endian> {
@@ -505,9 +505,9 @@ impl<Endian: endian::Endian> elf::Vernaux<Endian> {
         &self,
         endian: Endian,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        strings
-            .get(self.vna_name.get(endian))
-            .read_error("Invalid ELF vna_name")
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }

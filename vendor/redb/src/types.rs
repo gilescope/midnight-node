@@ -58,12 +58,12 @@ impl TypeName {
         }
     }
 
-    pub(crate) fn internal2(name: &str) -> Self {
-        Self {
-            classification: TypeClassification::Internal2,
-            name: name.to_string(),
-        }
-    }
+    pub(crate) fn internal2(name: &str) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn to_bytes(&self) -> Vec<u8> {
         let mut result = Vec::with_capacity(self.name.len() + 1);
@@ -132,13 +132,13 @@ pub trait MutInPlaceValue: Value {
 impl MutInPlaceValue for &[u8] {
     type BaseRefType = [u8];
 
-    fn initialize(_data: &mut [u8]) {
-        // no-op. All values are valid.
-    }
+    fn initialize(_data: &mut [u8]) { unreachable!() 
 
-    fn from_bytes_mut(data: &mut [u8]) -> &mut Self::BaseRefType {
-        data
-    }
+}
+
+    fn from_bytes_mut(data: &mut [u8]) -> &mut Self::BaseRefType { unreachable!() 
+
+}
 }
 
 /// Trait which allows the type to be used as a key in a redb table
@@ -165,9 +165,9 @@ impl Value for () {
     fn from_bytes<'a>(_data: &'a [u8]) -> ()
     where
         Self: 'a,
-    {
-        ()
-    }
+    { unreachable!() 
+
+}
 
     #[allow(clippy::ignored_unit_patterns)]
     fn as_bytes<'a, 'b: 'a>(_: &'a Self::SelfType<'b>) -> &'a [u8]
@@ -198,42 +198,42 @@ impl Value for bool {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        Some(1)
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> bool
     where
         Self: 'a,
-    {
-        match data[0] {
-            0 => false,
-            1 => true,
-            _ => unreachable!(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> &'a [u8]
     where
         Self: 'b,
-    {
-        match value {
-            true => &[1],
-            false => &[0],
-        }
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal("bool")
-    }
+
+
+
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl Key for bool {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        let value1 = Self::from_bytes(data1);
-        let value2 = Self::from_bytes(data2);
-        value1.cmp(&value2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Value> Value for Option<T> {
@@ -246,57 +246,57 @@ impl<T: Value> Value for Option<T> {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        T::fixed_width().map(|x| x + 1)
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> Option<T::SelfType<'a>>
     where
         Self: 'a,
-    {
-        match data[0] {
-            0 => None,
-            1 => Some(T::from_bytes(&data[1..])),
-            _ => unreachable!(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> Vec<u8>
     where
         Self: 'b,
-    {
-        let mut result = vec![0];
-        if let Some(x) = value {
-            result[0] = 1;
-            result.extend_from_slice(T::as_bytes(x).as_ref());
-        } else if let Some(fixed_width) = T::fixed_width() {
-            result.extend_from_slice(&vec![0; fixed_width]);
-        }
-        result
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal(&format!("Option<{}>", T::type_name().name()))
-    }
+
+
+
+
+
+
+
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl<T: Key> Key for Option<T> {
     #[allow(clippy::collapsible_else_if)]
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        if data1[0] == 0 {
-            if data2[0] == 0 {
-                Ordering::Equal
-            } else {
-                Ordering::Less
-            }
-        } else {
-            if data2[0] == 0 {
-                Ordering::Greater
-            } else {
-                T::compare(&data1[1..], &data2[1..])
-            }
-        }
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Value for &[u8] {
@@ -333,9 +333,9 @@ impl Value for &[u8] {
 }
 
 impl Key for &[u8] {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        data1.cmp(data2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Value for &[u8; N] {
@@ -348,33 +348,33 @@ impl<const N: usize> Value for &[u8; N] {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        Some(N)
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> &'a [u8; N]
     where
         Self: 'a,
-    {
-        data.try_into().unwrap()
-    }
+    { unreachable!() 
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> &'a [u8; N]
     where
         Self: 'b,
-    {
-        value
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal(&format!("[u8;{N}]"))
-    }
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Key for &[u8; N] {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        data1.cmp(data2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T: Value> Value for [T; N] {
@@ -394,24 +394,24 @@ impl<const N: usize, T: Value> Value for [T; N] {
     fn from_bytes<'a>(data: &'a [u8]) -> [T::SelfType<'a>; N]
     where
         Self: 'a,
-    {
-        let mut result = Vec::with_capacity(N);
-        if let Some(fixed) = T::fixed_width() {
-            for i in 0..N {
-                result.push(T::from_bytes(&data[fixed * i..fixed * (i + 1)]));
-            }
-        } else {
-            // Set offset to the first data item
-            let mut start = size_of::<u32>() * N;
-            for i in 0..N {
-                let range = size_of::<u32>() * i..size_of::<u32>() * (i + 1);
-                let end = u32::from_le_bytes(data[range].try_into().unwrap()) as usize;
-                result.push(T::from_bytes(&data[start..end]));
-                start = end;
-            }
-        }
-        result.try_into().unwrap()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> Vec<u8>
     where
@@ -501,9 +501,9 @@ impl Value for &str {
         value
     }
 
-    fn type_name() -> TypeName {
-        TypeName::internal("&str")
-    }
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl Key for &str {
@@ -524,35 +524,35 @@ impl Value for String {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        None
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> String
     where
         Self: 'a,
-    {
-        std::str::from_utf8(data).unwrap().to_string()
-    }
+    { unreachable!() 
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> &'a str
     where
         Self: 'b,
-    {
-        value.as_str()
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal("String")
-    }
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl Key for String {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        let str1 = std::str::from_utf8(data1).unwrap();
-        let str2 = std::str::from_utf8(data2).unwrap();
-        str1.cmp(str2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl Value for char {
@@ -562,34 +562,34 @@ impl Value for char {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        Some(3)
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> char
     where
         Self: 'a,
-    {
-        char::from_u32(u32::from_le_bytes([data[0], data[1], data[2], 0])).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> [u8; 3]
     where
         Self: 'b,
-    {
-        let bytes = u32::from(*value).to_le_bytes();
-        [bytes[0], bytes[1], bytes[2]]
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal(stringify!(char))
-    }
+
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl Key for char {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        Self::from_bytes(data1).cmp(&Self::from_bytes(data2))
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+}
 }
 
 macro_rules! le_value {

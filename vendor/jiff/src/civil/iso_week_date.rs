@@ -235,41 +235,41 @@ impl ISOWeekDate {
         year: i16,
         week: i8,
         weekday: Weekday,
-    ) -> Result<ISOWeekDate, Error> {
-        let year = b::ISOYear::check(year)?;
-        let week = b::ISOWeek::check(week)?;
+    ) -> Result<ISOWeekDate, Error> { unreachable!() 
 
-        // All combinations of years, weeks and weekdays allowed by our
-        // range types are valid ISO week dates with one exception: a week
-        // number of 53 is only valid for "long" years. Or years with an ISO
-        // leap week. It turns out this only happens when the last day of the
-        // year is a Thursday.
-        //
-        // Note that if the ranges in this crate are changed, this could be
-        // a little trickier if the range of ISOYear is different from Year.
-        debug_assert_eq!(b::Year::MIN, b::ISOYear::MIN);
-        debug_assert_eq!(b::Year::MAX, b::ISOYear::MAX);
-        if week == 53 && !is_long_year(year) {
-            return Err(b::ISOWeek::error().into());
-        }
-        // And also, the maximum Date constrains what we can utter with
-        // ISOWeekDate so that we can preserve infallible conversions between
-        // them. So since 9999-12-31 maps to 9999 W52 Friday, it follows that
-        // Saturday and Sunday are not allowed when the year is at the maximum
-        // value. So reject them.
-        //
-        // We don't need to worry about the minimum because the minimum date
-        // (-9999-01-01) corresponds also to the minimum possible combination
-        // of an ISO week date's fields: -9999 W01 Monday. Nice.
-        if year == b::ISOYear::MAX
-            && week == 52
-            && weekday.to_monday_zero_offset()
-                > Weekday::Friday.to_monday_zero_offset()
-        {
-            return Err(b::WeekdayMondayOne::error().into());
-        }
-        Ok(ISOWeekDate { year, week, weekday })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `ISOWeekDate::new`, but constrains out-of-bounds values
     /// to their closest valid equivalent.
@@ -320,9 +320,9 @@ impl ISOWeekDate {
     /// );
     /// ```
     #[inline]
-    pub fn from_date(date: Date) -> ISOWeekDate {
-        date.iso_week_date()
-    }
+    pub fn from_date(date: Date) -> ISOWeekDate { unreachable!() 
+
+}
 
     // N.B. I tried defining a `ISOWeekDate::constant` for defining ISO week
     // dates as constants, but it was too annoying to do. We could do it if
@@ -341,9 +341,9 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.year(), 2020);
     /// ```
     #[inline]
-    pub fn year(self) -> i16 {
-        self.year
-    }
+    pub fn year(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the week component of this ISO 8601 week date.
     ///
@@ -366,9 +366,9 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.week(), 53);
     /// ```
     #[inline]
-    pub fn week(self) -> i8 {
-        self.week
-    }
+    pub fn week(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the day component of this ISO 8601 week date.
     ///
@@ -393,9 +393,9 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.weekday().to_sunday_one_offset(), 6);
     /// ```
     #[inline]
-    pub fn weekday(self) -> Weekday {
-        self.weekday
-    }
+    pub fn weekday(self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the ISO 8601 week date corresponding to the first day in the
     /// week of this week date. The date returned is guaranteed to have a
@@ -431,14 +431,14 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn first_of_week(self) -> Result<ISOWeekDate, Error> {
-        // I believe this can never return an error because `Monday` is in
-        // bounds for all possible year-and-week combinations. This is *only*
-        // because -9999-01-01 corresponds to -9999-W01-Monday. Which is kinda
-        // lucky. And I guess if we ever change the ranges, this could become
-        // fallible.
-        ISOWeekDate::new(self.year(), self.week(), Weekday::Monday)
-    }
+    pub fn first_of_week(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the ISO 8601 week date corresponding to the last day in the
     /// week of this week date. The date returned is guaranteed to have a
@@ -473,12 +473,12 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn last_of_week(self) -> Result<ISOWeekDate, Error> {
-        // This can return an error when in the last week of the maximum year
-        // supported by Jiff. That's because the Saturday and Sunday of that
-        // week are actually in Gregorian year 10,000.
-        ISOWeekDate::new(self.year(), self.week(), Weekday::Sunday)
-    }
+    pub fn last_of_week(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the ISO 8601 week date corresponding to the first day in the
     /// year of this week date. The date returned is guaranteed to have a
@@ -514,13 +514,13 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn first_of_year(self) -> Result<ISOWeekDate, Error> {
-        // I believe this can never return an error because `Monday` is in
-        // bounds for all possible years. This is *only* because -9999-01-01
-        // corresponds to -9999-W01-Monday. Which is kinda lucky. And I guess
-        // if we ever change the ranges, this could become fallible.
-        ISOWeekDate::new(self.year(), 1, Weekday::Monday)
-    }
+    pub fn first_of_year(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the ISO 8601 week date corresponding to the last day in the
     /// year of this week date. The date returned is guaranteed to have a
@@ -563,12 +563,12 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn last_of_year(self) -> Result<ISOWeekDate, Error> {
-        // This can return an error when in the maximum year supported by
-        // Jiff. That's because the last Saturday and Sunday of that year are
-        // actually in Gregorian year 10,000.
-        ISOWeekDate::new(self.year(), self.weeks_in_year(), Weekday::Sunday)
-    }
+    pub fn last_of_year(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the total number of days in the year of this ISO 8601 week
     /// date.
@@ -588,13 +588,13 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.days_in_year(), 371);
     /// ```
     #[inline]
-    pub fn days_in_year(self) -> i16 {
-        if self.in_long_year() {
-            371
-        } else {
-            364
-        }
-    }
+    pub fn days_in_year(self) -> i16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the total number of weeks in the year of this ISO 8601 week
     /// date.
@@ -614,13 +614,13 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.weeks_in_year(), 53);
     /// ```
     #[inline]
-    pub fn weeks_in_year(self) -> i8 {
-        if self.in_long_year() {
-            53
-        } else {
-            52
-        }
-    }
+    pub fn weeks_in_year(self) -> i8 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if and only if the year of this week date is a "long"
     /// year.
@@ -639,9 +639,9 @@ impl ISOWeekDate {
     /// assert!(!weekdate.in_long_year());
     /// ```
     #[inline]
-    pub fn in_long_year(self) -> bool {
-        is_long_year(self.year())
-    }
+    pub fn in_long_year(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the ISO 8601 date immediately following this one.
     ///
@@ -666,11 +666,11 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn tomorrow(self) -> Result<ISOWeekDate, Error> {
-        // I suppose we could probably implement this in a more efficient
-        // manner but avoiding the roundtrip through Gregorian dates.
-        self.date().tomorrow().map(|d| d.iso_week_date())
-    }
+    pub fn tomorrow(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the ISO 8601 week date immediately preceding this one.
     ///
@@ -695,11 +695,11 @@ impl ISOWeekDate {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn yesterday(self) -> Result<ISOWeekDate, Error> {
-        // I suppose we could probably implement this in a more efficient
-        // manner but avoiding the roundtrip through Gregorian dates.
-        self.date().yesterday().map(|d| d.iso_week_date())
-    }
+    pub fn yesterday(self) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+
+
+}
 
     /// Converts this ISO week date to a Gregorian [`Date`].
     ///
@@ -718,81 +718,81 @@ impl ISOWeekDate {
     /// assert_eq!(weekdate.date(), date(1948, 2, 10));
     /// ```
     #[inline]
-    pub fn date(self) -> Date {
-        Date::from_iso_week_date(self)
-    }
+    pub fn date(self) -> Date { unreachable!() 
+
+}
 }
 
 impl Default for ISOWeekDate {
-    fn default() -> ISOWeekDate {
-        ISOWeekDate::ZERO
-    }
+    fn default() -> ISOWeekDate { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ISOWeekDate {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        DEFAULT_DATETIME_PRINTER
-            .print_iso_week_date(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+}
 }
 
 impl core::str::FromStr for ISOWeekDate {
     type Err = Error;
 
-    fn from_str(string: &str) -> Result<ISOWeekDate, Error> {
-        DEFAULT_DATETIME_PARSER.parse_iso_week_date(string)
-    }
+    fn from_str(string: &str) -> Result<ISOWeekDate, Error> { unreachable!() 
+
+}
 }
 
 impl Ord for ISOWeekDate {
     #[inline]
-    fn cmp(&self, other: &ISOWeekDate) -> core::cmp::Ordering {
-        (self.year(), self.week(), self.weekday().to_monday_one_offset()).cmp(
-            &(
-                other.year(),
-                other.week(),
-                other.weekday().to_monday_one_offset(),
-            ),
-        )
-    }
+    fn cmp(&self, other: &ISOWeekDate) -> core::cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for ISOWeekDate {
     #[inline]
-    fn partial_cmp(&self, other: &ISOWeekDate) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &ISOWeekDate) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl From<Date> for ISOWeekDate {
     #[inline]
-    fn from(date: Date) -> ISOWeekDate {
-        ISOWeekDate::from_date(date)
-    }
+    fn from(date: Date) -> ISOWeekDate { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for ISOWeekDate {
     #[inline]
-    fn from(dt: DateTime) -> ISOWeekDate {
-        ISOWeekDate::from(dt.date())
-    }
+    fn from(dt: DateTime) -> ISOWeekDate { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for ISOWeekDate {
     #[inline]
-    fn from(zdt: Zoned) -> ISOWeekDate {
-        ISOWeekDate::from(zdt.date())
-    }
+    fn from(zdt: Zoned) -> ISOWeekDate { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for ISOWeekDate {
     #[inline]
-    fn from(zdt: &'a Zoned) -> ISOWeekDate {
-        ISOWeekDate::from(zdt.date())
-    }
+    fn from(zdt: &'a Zoned) -> ISOWeekDate { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -801,9 +801,9 @@ impl serde_core::Serialize for ISOWeekDate {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -811,42 +811,42 @@ impl<'de> serde_core::Deserialize<'de> for ISOWeekDate {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<ISOWeekDate, D::Error> {
-        use serde_core::de;
+    ) -> Result<ISOWeekDate, D::Error> { unreachable!() 
 
-        struct ISOWeekDateVisitor;
 
-        impl<'de> de::Visitor<'de> for ISOWeekDateVisitor {
-            type Value = ISOWeekDate;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("an ISO 8601 week date string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<ISOWeekDate, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_iso_week_date(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(
-                self,
-                value: &str,
-            ) -> Result<ISOWeekDate, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(ISOWeekDateVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -873,13 +873,13 @@ impl quickcheck::Arbitrary for ISOWeekDate {
 ///
 /// A "long" year is a year with 53 weeks. Otherwise, it's a "short" year
 /// with 52 weeks.
-fn is_long_year(year: i16) -> bool {
-    // Inspired by: https://en.wikipedia.org/wiki/ISO_week_date#Weeks_per_year
-    let last =
-        Date::new(year, 12, 31).expect("last day of year is always valid");
-    let weekday = last.weekday();
-    weekday == Weekday::Thursday
-        || (last.in_leap_year() && weekday == Weekday::Friday)
+fn is_long_year(year: i16) -> bool { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(not(miri))]

@@ -19,37 +19,37 @@ pub struct PathParams {
 
 impl PathParams {
     /// Gets the number of components in the path.
-    pub fn components(&self) -> SizeRange {
-        self.components.clone()
-    }
+    pub fn components(&self) -> SizeRange { unreachable!() 
+
+}
 
     /// Sets the number of components in the path.
-    pub fn with_components(mut self, components: impl Into<SizeRange>) -> Self {
-        self.components = components.into();
-        self
-    }
+    pub fn with_components(mut self, components: impl Into<SizeRange>) -> Self { unreachable!() 
+
+
+}
 
     /// Gets the regular expression to generate individual components.
-    pub fn component_regex(&self) -> StringParam {
-        self.component_regex
-    }
+    pub fn component_regex(&self) -> StringParam { unreachable!() 
+
+}
 
     /// Sets the regular expression to generate individual components.
     pub fn with_component_regex(
         mut self,
         component_regex: impl Into<StringParam>,
-    ) -> Self {
-        self.component_regex = component_regex.into();
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for PathParams {
-    fn default() -> Self {
-        Self {
-            components: (0..8).into(),
-            // This is the default regex for `any::<String>()`.
-            component_regex: StringParam::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }

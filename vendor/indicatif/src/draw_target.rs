@@ -30,9 +30,9 @@ impl ProgressDrawTarget {
     /// Draw to a buffered stdout terminal at a max of 20 times a second.
     ///
     /// For more information see [`ProgressDrawTarget::term`].
-    pub fn stdout() -> Self {
-        Self::term(Term::buffered_stdout(), 20)
-    }
+    pub fn stdout() -> Self { unreachable!() 
+
+}
 
     /// Draw to a buffered stderr terminal at a max of 20 times a second.
     ///
@@ -45,16 +45,16 @@ impl ProgressDrawTarget {
     /// Draw to a buffered stdout terminal at a max of `refresh_rate` times a second.
     ///
     /// For more information see [`ProgressDrawTarget::term`].
-    pub fn stdout_with_hz(refresh_rate: u8) -> Self {
-        Self::term(Term::buffered_stdout(), refresh_rate)
-    }
+    pub fn stdout_with_hz(refresh_rate: u8) -> Self { unreachable!() 
+
+}
 
     /// Draw to a buffered stderr terminal at a max of `refresh_rate` times a second.
     ///
     /// For more information see [`ProgressDrawTarget::term`].
-    pub fn stderr_with_hz(refresh_rate: u8) -> Self {
-        Self::term(Term::buffered_stderr(), refresh_rate)
-    }
+    pub fn stderr_with_hz(refresh_rate: u8) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn new_remote(state: Arc<RwLock<MultiState>>, idx: usize) -> Self {
         Self {
@@ -92,29 +92,29 @@ impl ProgressDrawTarget {
     /// refresh rate. For most uses, consider using `term_like_with_hz()` instead.
     ///
     /// (indicatif defaults to a refresh rate of 20 times per second in other methods.)
-    pub fn term_like(term_like: Box<dyn TermLike>) -> Self {
-        Self {
-            kind: TargetKind::TermLike {
-                inner: term_like,
-                last_line_count: VisualLines::default(),
-                rate_limiter: None,
-                draw_state: DrawState::default(),
-            },
-        }
-    }
+    pub fn term_like(term_like: Box<dyn TermLike>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Draw to a boxed object that implements the [`TermLike`] trait,
     /// with a specific refresh rate.
-    pub fn term_like_with_hz(term_like: Box<dyn TermLike>, refresh_rate: u8) -> Self {
-        Self {
-            kind: TargetKind::TermLike {
-                inner: term_like,
-                last_line_count: VisualLines::default(),
-                rate_limiter: Option::from(RateLimiter::new(refresh_rate)),
-                draw_state: DrawState::default(),
-            },
-        }
-    }
+    pub fn term_like_with_hz(term_like: Box<dyn TermLike>, refresh_rate: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// A hidden draw target.
     ///
@@ -129,14 +129,14 @@ impl ProgressDrawTarget {
     ///
     /// This is internally used in progress bars to figure out if overhead
     /// from drawing can be prevented.
-    pub fn is_hidden(&self) -> bool {
-        match self.kind {
-            TargetKind::Hidden => true,
-            TargetKind::Term { ref term, .. } => !term.is_term(),
-            TargetKind::Multi { ref state, .. } => state.read().unwrap().is_hidden(),
-            _ => false,
-        }
-    }
+    pub fn is_hidden(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// This is used in progress bars to determine whether to use stdout or stderr
     /// for detecting color support.
@@ -166,13 +166,13 @@ impl ProgressDrawTarget {
     }
 
     /// Set whether or not to just move cursor instead of clearing lines
-    pub(crate) fn set_move_cursor(&mut self, move_cursor: bool) {
-        match &mut self.kind {
-            TargetKind::Term { draw_state, .. } => draw_state.move_cursor = move_cursor,
-            TargetKind::TermLike { draw_state, .. } => draw_state.move_cursor = move_cursor,
-            _ => {}
-        }
-    }
+    pub(crate) fn set_move_cursor(&mut self, move_cursor: bool) { unreachable!() 
+
+
+
+
+
+}
 
     /// Apply the given draw state (draws it).
     pub(crate) fn drawable(&mut self, force_draw: bool, now: Instant) -> Option<Drawable<'_>> {
@@ -238,12 +238,12 @@ impl ProgressDrawTarget {
         };
     }
 
-    pub(crate) fn remote(&self) -> Option<(&Arc<RwLock<MultiState>>, usize)> {
-        match &self.kind {
-            TargetKind::Multi { state, idx } => Some((state, *idx)),
-            _ => None,
-        }
-    }
+    pub(crate) fn remote(&self) -> Option<(&Arc<RwLock<MultiState>>, usize)> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn adjust_last_line_count(&mut self, adjust: LineAdjust) {
         self.kind.adjust_last_line_count(adjust);
@@ -312,22 +312,22 @@ pub(crate) enum Drawable<'a> {
 
 impl Drawable<'_> {
     /// Adjust `last_line_count` such that the next draw operation keeps/clears additional lines
-    pub(crate) fn adjust_last_line_count(&mut self, adjust: LineAdjust) {
-        let last_line_count: &mut VisualLines = match self {
-            Drawable::Term {
-                last_line_count, ..
-            } => last_line_count,
-            Drawable::TermLike {
-                last_line_count, ..
-            } => last_line_count,
-            _ => return,
-        };
+    pub(crate) fn adjust_last_line_count(&mut self, adjust: LineAdjust) { unreachable!() 
 
-        match adjust {
-            LineAdjust::Clear(count) => *last_line_count = last_line_count.saturating_add(count),
-            LineAdjust::Keep(count) => *last_line_count = last_line_count.saturating_sub(count),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn state(&mut self) -> DrawStateWrapper<'_> {
         let mut state = match self {
@@ -407,9 +407,9 @@ impl<'a> DrawStateWrapper<'a> {
 impl std::ops::Deref for DrawStateWrapper<'_> {
     type Target = DrawState;
 
-    fn deref(&self) -> &Self::Target {
-        self.state
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl std::ops::DerefMut for DrawStateWrapper<'_> {
@@ -690,9 +690,9 @@ impl AsRef<str> for LineType {
 }
 
 impl PartialEq<str> for LineType {
-    fn eq(&self, other: &str) -> bool {
-        self.as_ref() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

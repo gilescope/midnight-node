@@ -28,10 +28,10 @@ impl Nonce {
     ///
     /// Fails if `value` isn't `NONCE_LEN` bytes long.
     #[inline]
-    pub fn try_assume_unique_for_key(value: &[u8]) -> Result<Self, error::Unspecified> {
-        let value: &[u8; NONCE_LEN] = value.try_into()?;
-        Ok(Self::assume_unique_for_key(*value))
-    }
+    pub fn try_assume_unique_for_key(value: &[u8]) -> Result<Self, error::Unspecified> { unreachable!() 
+
+
+}
 
     /// Constructs a `Nonce` with the given value, assuming that the value is
     /// unique for the lifetime of the key it is being used with.

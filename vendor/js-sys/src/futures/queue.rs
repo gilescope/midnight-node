@@ -29,26 +29,26 @@ struct QueueState {
 }
 
 impl QueueState {
-    fn run_all(&self) {
-        // "consume" the schedule
-        let _was_scheduled = self.is_scheduled.replace(false);
-        debug_assert!(_was_scheduled);
+    fn run_all(&self) { unreachable!() 
 
-        // Stop when all tasks that have been scheduled before this tick have been run.
-        // Tasks that are scheduled while running tasks will run on the next tick.
-        let mut task_count_left = self.tasks.borrow().len();
-        while task_count_left > 0 {
-            task_count_left -= 1;
-            let task = match self.tasks.borrow_mut().pop_front() {
-                Some(task) => task,
-                None => break,
-            };
-            task.run();
-        }
 
-        // All of the Tasks have been run, so it's now possible to schedule the
-        // next tick again
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct Queue {
@@ -60,18 +60,18 @@ pub(crate) struct Queue {
 
 impl Queue {
     // Schedule a task to run on the next tick
-    pub(crate) fn schedule_task(&self, task: Rc<crate::futures::task::Task>) {
-        self.state.tasks.borrow_mut().push_back(task);
-        // Use queueMicrotask to execute as soon as possible. If it does not exist
-        // fall back to the promise resolution
-        if !self.state.is_scheduled.replace(true) {
-            if self.has_queue_microtask {
-                queueMicrotask(&self.closure);
-            } else {
-                let _ = self.promise.then_map(&self.closure);
-            }
-        }
-    }
+    pub(crate) fn schedule_task(&self, task: Rc<crate::futures::task::Task>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     // Append a task to the currently running queue, or schedule it
     #[cfg(not(target_feature = "atomics"))]
     pub(crate) fn push_task(&self, task: Rc<crate::futures::task::Task>) {
@@ -82,50 +82,50 @@ impl Queue {
 }
 
 impl Queue {
-    fn new() -> Self {
-        let state = Rc::new(QueueState {
-            is_scheduled: Cell::new(false),
-            tasks: RefCell::new(VecDeque::new()),
-        });
+    fn new() -> Self { unreachable!() 
 
-        let has_queue_microtask = crate::global()
-            .unchecked_into::<Global>()
-            .hasQueueMicrotask()
-            .is_function();
 
-        Self {
-            promise: Promise::resolve(&JsValue::undefined()),
 
-            closure: {
-                let state = AssertUnwindSafe(Rc::clone(&state));
 
-                // This closure will only be called on the next microtask event
-                // tick
-                Closure::new(move |_| {
-                    state.run_all();
-                    Ok(())
-                })
-            },
 
-            state,
-            has_queue_microtask,
-        }
-    }
 
-    pub(crate) fn with<R>(f: impl FnOnce(&Self) -> R) -> R {
-        use once_cell::unsync::Lazy;
 
-        struct Wrapper<T>(Lazy<T>);
 
-        #[cfg(not(target_feature = "atomics"))]
-        unsafe impl<T> Sync for Wrapper<T> {}
 
-        #[cfg(not(target_feature = "atomics"))]
-        unsafe impl<T> Send for Wrapper<T> {}
 
-        #[cfg_attr(target_feature = "atomics", thread_local)]
-        static QUEUE: Wrapper<Queue> = Wrapper(Lazy::new(Queue::new));
 
-        f(&QUEUE.0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn with<R>(f: impl FnOnce(&Self) -> R) -> R { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

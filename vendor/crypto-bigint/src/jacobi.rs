@@ -58,38 +58,38 @@ impl JacobiSymbol {
 }
 
 impl CtEq for JacobiSymbol {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        (*self as i8).ct_eq(&(*other as i8))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Eq for JacobiSymbol {}
 
 impl PartialEq for JacobiSymbol {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).to_bool()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<JacobiSymbol> for i8 {
-    fn from(symbol: JacobiSymbol) -> i8 {
-        symbol as i8
-    }
+    fn from(symbol: JacobiSymbol) -> i8 { unreachable!() 
+
+}
 }
 
 impl Neg for JacobiSymbol {
     type Output = Self;
 
-    fn neg(self) -> Self {
-        Self::neg(self)
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConstantTimeEq for JacobiSymbol {
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

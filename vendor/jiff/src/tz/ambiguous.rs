@@ -305,9 +305,9 @@ impl AmbiguousTimestamp {
     pub(crate) fn new(
         dt: DateTime,
         kind: AmbiguousOffset,
-    ) -> AmbiguousTimestamp {
-        AmbiguousTimestamp { dt, offset: kind }
-    }
+    ) -> AmbiguousTimestamp { unreachable!() 
+
+}
 
     /// Returns the civil datetime that was used to create this ambiguous
     /// timestamp.
@@ -325,9 +325,9 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn datetime(&self) -> DateTime {
-        self.dt
-    }
+    pub fn datetime(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the possibly ambiguous offset that is the ultimate source of
     /// ambiguity.
@@ -384,9 +384,9 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> AmbiguousOffset {
-        self.offset
-    }
+    pub fn offset(&self) -> AmbiguousOffset { unreachable!() 
+
+}
 
     /// Returns true if and only if this possibly ambiguous timestamp is
     /// actually ambiguous.
@@ -419,9 +419,9 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn is_ambiguous(&self) -> bool {
-        !matches!(self.offset(), AmbiguousOffset::Unambiguous { .. })
-    }
+    pub fn is_ambiguous(&self) -> bool { unreachable!() 
+
+}
 
     /// Disambiguates this timestamp according to the
     /// [`Disambiguation::Compatible`] strategy.
@@ -476,14 +476,14 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn compatible(self) -> Result<Timestamp, Error> {
-        let offset = match self.offset() {
-            AmbiguousOffset::Unambiguous { offset } => offset,
-            AmbiguousOffset::Gap { before, .. } => before,
-            AmbiguousOffset::Fold { before, .. } => before,
-        };
-        offset.to_timestamp(self.dt)
-    }
+    pub fn compatible(self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Disambiguates this timestamp according to the
     /// [`Disambiguation::Earlier`] strategy.
@@ -536,14 +536,14 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn earlier(self) -> Result<Timestamp, Error> {
-        let offset = match self.offset() {
-            AmbiguousOffset::Unambiguous { offset } => offset,
-            AmbiguousOffset::Gap { after, .. } => after,
-            AmbiguousOffset::Fold { before, .. } => before,
-        };
-        offset.to_timestamp(self.dt)
-    }
+    pub fn earlier(self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Disambiguates this timestamp according to the
     /// [`Disambiguation::Later`] strategy.
@@ -596,14 +596,14 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn later(self) -> Result<Timestamp, Error> {
-        let offset = match self.offset() {
-            AmbiguousOffset::Unambiguous { offset } => offset,
-            AmbiguousOffset::Gap { before, .. } => before,
-            AmbiguousOffset::Fold { after, .. } => after,
-        };
-        offset.to_timestamp(self.dt)
-    }
+    pub fn later(self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Disambiguates this timestamp according to the
     /// [`Disambiguation::Reject`] strategy.
@@ -651,18 +651,18 @@ impl AmbiguousTimestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn unambiguous(self) -> Result<Timestamp, Error> {
-        let offset = match self.offset() {
-            AmbiguousOffset::Unambiguous { offset } => offset,
-            AmbiguousOffset::Gap { before, after } => {
-                return Err(Error::from(E::BecauseGap { before, after }));
-            }
-            AmbiguousOffset::Fold { before, after } => {
-                return Err(Error::from(E::BecauseFold { before, after }));
-            }
-        };
-        offset.to_timestamp(self.dt)
-    }
+    pub fn unambiguous(self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Disambiguates this (possibly ambiguous) timestamp into a specific
     /// timestamp.
@@ -714,14 +714,14 @@ impl AmbiguousTimestamp {
     pub fn disambiguate(
         self,
         option: Disambiguation,
-    ) -> Result<Timestamp, Error> {
-        match option {
-            Disambiguation::Compatible => self.compatible(),
-            Disambiguation::Earlier => self.earlier(),
-            Disambiguation::Later => self.later(),
-            Disambiguation::Reject => self.unambiguous(),
-        }
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Convert this ambiguous timestamp into an ambiguous zoned date time by
     /// attaching a time zone.
@@ -734,9 +734,9 @@ impl AmbiguousTimestamp {
     /// users can be satisfied via [`TimeZone::into_ambiguous_zoned`] (which
     /// is implemented via this routine).
     #[inline]
-    pub(crate) fn into_ambiguous_zoned(self, tz: TimeZone) -> AmbiguousZoned {
-        AmbiguousZoned::new(self, tz)
-    }
+    pub(crate) fn into_ambiguous_zoned(self, tz: TimeZone) -> AmbiguousZoned { unreachable!() 
+
+}
 }
 
 /// A possibly ambiguous [`Zoned`], created by
@@ -817,9 +817,9 @@ pub struct AmbiguousZoned {
 
 impl AmbiguousZoned {
     #[inline]
-    fn new(ts: AmbiguousTimestamp, tz: TimeZone) -> AmbiguousZoned {
-        AmbiguousZoned { ts, tz }
-    }
+    fn new(ts: AmbiguousTimestamp, tz: TimeZone) -> AmbiguousZoned { unreachable!() 
+
+}
 
     /// Returns a reference to the time zone that was used to create this
     /// ambiguous zoned datetime.
@@ -837,9 +837,9 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time_zone(&self) -> &TimeZone {
-        &self.tz
-    }
+    pub fn time_zone(&self) -> &TimeZone { unreachable!() 
+
+}
 
     /// Consumes this ambiguous zoned datetime and returns the underlying
     /// `TimeZone`. This is useful if you no longer need the ambiguous zoned
@@ -859,9 +859,9 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn into_time_zone(self) -> TimeZone {
-        self.tz
-    }
+    pub fn into_time_zone(self) -> TimeZone { unreachable!() 
+
+}
 
     /// Returns the civil datetime that was used to create this ambiguous
     /// zoned datetime.
@@ -879,9 +879,9 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn datetime(&self) -> DateTime {
-        self.ts.datetime()
-    }
+    pub fn datetime(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the possibly ambiguous offset that is the ultimate source of
     /// ambiguity.
@@ -938,9 +938,9 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> AmbiguousOffset {
-        self.ts.offset
-    }
+    pub fn offset(&self) -> AmbiguousOffset { unreachable!() 
+
+}
 
     /// Returns true if and only if this possibly ambiguous zoned datetime is
     /// actually ambiguous.
@@ -973,9 +973,9 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn is_ambiguous(&self) -> bool {
-        !matches!(self.offset(), AmbiguousOffset::Unambiguous { .. })
-    }
+    pub fn is_ambiguous(&self) -> bool { unreachable!() 
+
+}
 
     /// Disambiguates this zoned datetime according to the
     /// [`Disambiguation::Compatible`] strategy.
@@ -1030,13 +1030,13 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn compatible(self) -> Result<Zoned, Error> {
-        let ts = self
-            .ts
-            .compatible()
-            .with_context(|| E::InTimeZone { tz: self.time_zone().clone() })?;
-        Ok(ts.to_zoned(self.tz))
-    }
+    pub fn compatible(self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Disambiguates this zoned datetime according to the
     /// [`Disambiguation::Earlier`] strategy.
@@ -1089,13 +1089,13 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn earlier(self) -> Result<Zoned, Error> {
-        let ts = self
-            .ts
-            .earlier()
-            .with_context(|| E::InTimeZone { tz: self.time_zone().clone() })?;
-        Ok(ts.to_zoned(self.tz))
-    }
+    pub fn earlier(self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Disambiguates this zoned datetime according to the
     /// [`Disambiguation::Later`] strategy.
@@ -1148,13 +1148,13 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn later(self) -> Result<Zoned, Error> {
-        let ts = self
-            .ts
-            .later()
-            .with_context(|| E::InTimeZone { tz: self.time_zone().clone() })?;
-        Ok(ts.to_zoned(self.tz))
-    }
+    pub fn later(self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Disambiguates this zoned datetime according to the
     /// [`Disambiguation::Reject`] strategy.
@@ -1202,13 +1202,13 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn unambiguous(self) -> Result<Zoned, Error> {
-        let ts = self
-            .ts
-            .unambiguous()
-            .with_context(|| E::InTimeZone { tz: self.time_zone().clone() })?;
-        Ok(ts.to_zoned(self.tz))
-    }
+    pub fn unambiguous(self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Disambiguates this (possibly ambiguous) timestamp into a concrete
     /// time zone aware timestamp.
@@ -1266,12 +1266,12 @@ impl AmbiguousZoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn disambiguate(self, option: Disambiguation) -> Result<Zoned, Error> {
-        match option {
-            Disambiguation::Compatible => self.compatible(),
-            Disambiguation::Earlier => self.earlier(),
-            Disambiguation::Later => self.later(),
-            Disambiguation::Reject => self.unambiguous(),
-        }
-    }
+    pub fn disambiguate(self, option: Disambiguation) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }

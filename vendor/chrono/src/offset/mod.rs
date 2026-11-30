@@ -102,12 +102,12 @@ impl<T> MappedLocalTime<T> {
     /// Returns `None` if local time falls in a _fold_ or _gap_ in the local time, or if there was
     /// an error.
     #[must_use]
-    pub fn single(self) -> Option<T> {
-        match self {
-            MappedLocalTime::Single(t) => Some(t),
-            _ => None,
-        }
-    }
+    pub fn single(self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the earliest possible result of the time zone mapping.
     ///
@@ -115,12 +115,12 @@ impl<T> MappedLocalTime<T> {
     ///
     /// Returns `None` if local time falls in a _gap_ in the local time, or if there was an error.
     #[must_use]
-    pub fn earliest(self) -> Option<T> {
-        match self {
-            MappedLocalTime::Single(t) | MappedLocalTime::Ambiguous(t, _) => Some(t),
-            _ => None,
-        }
-    }
+    pub fn earliest(self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the latest possible result of the time zone mapping.
     ///
@@ -128,22 +128,22 @@ impl<T> MappedLocalTime<T> {
     ///
     /// Returns `None` if local time falls in a _gap_ in the local time, or if there was an error.
     #[must_use]
-    pub fn latest(self) -> Option<T> {
-        match self {
-            MappedLocalTime::Single(t) | MappedLocalTime::Ambiguous(_, t) => Some(t),
-            _ => None,
-        }
-    }
+    pub fn latest(self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 
     /// Maps a `MappedLocalTime<T>` into `MappedLocalTime<U>` with given function.
     #[must_use]
-    pub fn map<U, F: FnMut(T) -> U>(self, mut f: F) -> MappedLocalTime<U> {
-        match self {
-            MappedLocalTime::None => MappedLocalTime::None,
-            MappedLocalTime::Single(v) => MappedLocalTime::Single(f(v)),
-            MappedLocalTime::Ambiguous(min, max) => MappedLocalTime::Ambiguous(f(min), f(max)),
-        }
-    }
+    pub fn map<U, F: FnMut(T) -> U>(self, mut f: F) -> MappedLocalTime<U> { unreachable!() 
+
+
+
+
+
+}
 
     /// Maps a `MappedLocalTime<T>` into `MappedLocalTime<U>` with given function.
     ///
@@ -172,14 +172,14 @@ impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
     /// Propagates any error. Ambiguous result would be discarded.
     #[inline]
     #[must_use]
-    pub fn and_time(self, time: NaiveTime) -> MappedLocalTime<DateTime<Tz>> {
-        match self {
-            MappedLocalTime::Single(d) => {
-                d.and_time(time).map_or(MappedLocalTime::None, MappedLocalTime::Single)
-            }
-            _ => MappedLocalTime::None,
-        }
-    }
+    pub fn and_time(self, time: NaiveTime) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute and second.
     /// The offset in the current date is preserved.
@@ -187,14 +187,14 @@ impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
     /// Propagates any error. Ambiguous result would be discarded.
     #[inline]
     #[must_use]
-    pub fn and_hms_opt(self, hour: u32, min: u32, sec: u32) -> MappedLocalTime<DateTime<Tz>> {
-        match self {
-            MappedLocalTime::Single(d) => {
-                d.and_hms_opt(hour, min, sec).map_or(MappedLocalTime::None, MappedLocalTime::Single)
-            }
-            _ => MappedLocalTime::None,
-        }
-    }
+    pub fn and_hms_opt(self, hour: u32, min: u32, sec: u32) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
     /// The millisecond part can exceed 1,000 in order to represent the leap second.
@@ -209,14 +209,14 @@ impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
         min: u32,
         sec: u32,
         milli: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> {
-        match self {
-            MappedLocalTime::Single(d) => d
-                .and_hms_milli_opt(hour, min, sec, milli)
-                .map_or(MappedLocalTime::None, MappedLocalTime::Single),
-            _ => MappedLocalTime::None,
-        }
-    }
+    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
     /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
@@ -231,14 +231,14 @@ impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
         min: u32,
         sec: u32,
         micro: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> {
-        match self {
-            MappedLocalTime::Single(d) => d
-                .and_hms_micro_opt(hour, min, sec, micro)
-                .map_or(MappedLocalTime::None, MappedLocalTime::Single),
-            _ => MappedLocalTime::None,
-        }
-    }
+    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
     /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
@@ -253,14 +253,14 @@ impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
         min: u32,
         sec: u32,
         nano: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> {
-        match self {
-            MappedLocalTime::Single(d) => d
-                .and_hms_nano_opt(hour, min, sec, nano)
-                .map_or(MappedLocalTime::None, MappedLocalTime::Single),
-            _ => MappedLocalTime::None,
-        }
-    }
+    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: fmt::Debug> MappedLocalTime<T> {
@@ -315,13 +315,13 @@ pub trait TimeZone: Sized + Clone {
         hour: u32,
         min: u32,
         sec: u32,
-    ) -> MappedLocalTime<DateTime<Self>> {
-        match NaiveDate::from_ymd_opt(year, month, day).and_then(|d| d.and_hms_opt(hour, min, sec))
-        {
-            Some(dt) => self.from_local_datetime(&dt),
-            None => MappedLocalTime::None,
-        }
-    }
+    ) -> MappedLocalTime<DateTime<Self>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Makes a new `Date` from year, month, day and the current time zone.
     /// This assumes the proleptic Gregorian calendar, with the year 0 being 1 BCE.
@@ -332,9 +332,9 @@ pub trait TimeZone: Sized + Clone {
     /// Panics on the out-of-range date, invalid month and/or day.
     #[deprecated(since = "0.4.23", note = "use `with_ymd_and_hms()` instead")]
     #[allow(deprecated)]
-    fn ymd(&self, year: i32, month: u32, day: u32) -> Date<Self> {
-        self.ymd_opt(year, month, day).unwrap()
-    }
+    fn ymd(&self, year: i32, month: u32, day: u32) -> Date<Self> { unreachable!() 
+
+}
 
     /// Makes a new `Date` from year, month, day and the current time zone.
     /// This assumes the proleptic Gregorian calendar, with the year 0 being 1 BCE.
@@ -345,12 +345,12 @@ pub trait TimeZone: Sized + Clone {
     /// Returns `None` on the out-of-range date, invalid month and/or day.
     #[deprecated(since = "0.4.23", note = "use `with_ymd_and_hms()` instead")]
     #[allow(deprecated)]
-    fn ymd_opt(&self, year: i32, month: u32, day: u32) -> MappedLocalTime<Date<Self>> {
-        match NaiveDate::from_ymd_opt(year, month, day) {
-            Some(d) => self.from_local_date(&d),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn ymd_opt(&self, year: i32, month: u32, day: u32) -> MappedLocalTime<Date<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `Date` from year, day of year (DOY or "ordinal") and the current time zone.
     /// This assumes the proleptic Gregorian calendar, with the year 0 being 1 BCE.
@@ -364,9 +364,9 @@ pub trait TimeZone: Sized + Clone {
         note = "use `from_local_datetime()` with a `NaiveDateTime` instead"
     )]
     #[allow(deprecated)]
-    fn yo(&self, year: i32, ordinal: u32) -> Date<Self> {
-        self.yo_opt(year, ordinal).unwrap()
-    }
+    fn yo(&self, year: i32, ordinal: u32) -> Date<Self> { unreachable!() 
+
+}
 
     /// Makes a new `Date` from year, day of year (DOY or "ordinal") and the current time zone.
     /// This assumes the proleptic Gregorian calendar, with the year 0 being 1 BCE.
@@ -380,12 +380,12 @@ pub trait TimeZone: Sized + Clone {
         note = "use `from_local_datetime()` with a `NaiveDateTime` instead"
     )]
     #[allow(deprecated)]
-    fn yo_opt(&self, year: i32, ordinal: u32) -> MappedLocalTime<Date<Self>> {
-        match NaiveDate::from_yo_opt(year, ordinal) {
-            Some(d) => self.from_local_date(&d),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn yo_opt(&self, year: i32, ordinal: u32) -> MappedLocalTime<Date<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `Date` from ISO week date (year and week number), day of the week (DOW) and
     /// the current time zone.
@@ -401,9 +401,9 @@ pub trait TimeZone: Sized + Clone {
         note = "use `from_local_datetime()` with a `NaiveDateTime` instead"
     )]
     #[allow(deprecated)]
-    fn isoywd(&self, year: i32, week: u32, weekday: Weekday) -> Date<Self> {
-        self.isoywd_opt(year, week, weekday).unwrap()
-    }
+    fn isoywd(&self, year: i32, week: u32, weekday: Weekday) -> Date<Self> { unreachable!() 
+
+}
 
     /// Makes a new `Date` from ISO week date (year and week number), day of the week (DOW) and
     /// the current time zone.
@@ -419,12 +419,12 @@ pub trait TimeZone: Sized + Clone {
         note = "use `from_local_datetime()` with a `NaiveDateTime` instead"
     )]
     #[allow(deprecated)]
-    fn isoywd_opt(&self, year: i32, week: u32, weekday: Weekday) -> MappedLocalTime<Date<Self>> {
-        match NaiveDate::from_isoywd_opt(year, week, weekday) {
-            Some(d) => self.from_local_date(&d),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn isoywd_opt(&self, year: i32, week: u32, weekday: Weekday) -> MappedLocalTime<Date<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap seconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp")
@@ -439,9 +439,9 @@ pub trait TimeZone: Sized + Clone {
     /// Panics on the out-of-range number of seconds and/or invalid nanosecond,
     /// for a non-panicking version see [`timestamp_opt`](#method.timestamp_opt).
     #[deprecated(since = "0.4.23", note = "use `timestamp_opt()` instead")]
-    fn timestamp(&self, secs: i64, nsecs: u32) -> DateTime<Self> {
-        self.timestamp_opt(secs, nsecs).unwrap()
-    }
+    fn timestamp(&self, secs: i64, nsecs: u32) -> DateTime<Self> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap seconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp")
@@ -463,12 +463,12 @@ pub trait TimeZone: Sized + Clone {
     ///
     /// assert_eq!(Utc.timestamp_opt(1431648000, 0).unwrap().to_string(), "2015-05-15 00:00:00 UTC");
     /// ```
-    fn timestamp_opt(&self, secs: i64, nsecs: u32) -> MappedLocalTime<DateTime<Self>> {
-        match DateTime::from_timestamp(secs, nsecs) {
-            Some(dt) => MappedLocalTime::Single(self.from_utc_datetime(&dt.naive_utc())),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn timestamp_opt(&self, secs: i64, nsecs: u32) -> MappedLocalTime<DateTime<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap milliseconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp").
@@ -476,9 +476,9 @@ pub trait TimeZone: Sized + Clone {
     /// Panics on out-of-range number of milliseconds for a non-panicking
     /// version see [`timestamp_millis_opt`](#method.timestamp_millis_opt).
     #[deprecated(since = "0.4.23", note = "use `timestamp_millis_opt()` instead")]
-    fn timestamp_millis(&self, millis: i64) -> DateTime<Self> {
-        self.timestamp_millis_opt(millis).unwrap()
-    }
+    fn timestamp_millis(&self, millis: i64) -> DateTime<Self> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap milliseconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp").
@@ -497,12 +497,12 @@ pub trait TimeZone: Sized + Clone {
     ///     _ => panic!("Incorrect timestamp_millis"),
     /// };
     /// ```
-    fn timestamp_millis_opt(&self, millis: i64) -> MappedLocalTime<DateTime<Self>> {
-        match DateTime::from_timestamp_millis(millis) {
-            Some(dt) => MappedLocalTime::Single(self.from_utc_datetime(&dt.naive_utc())),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn timestamp_millis_opt(&self, millis: i64) -> MappedLocalTime<DateTime<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap nanoseconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp").
@@ -516,9 +516,9 @@ pub trait TimeZone: Sized + Clone {
     ///
     /// assert_eq!(Utc.timestamp_nanos(1431648000000000).timestamp(), 1431648);
     /// ```
-    fn timestamp_nanos(&self, nanos: i64) -> DateTime<Self> {
-        self.from_utc_datetime(&DateTime::from_timestamp_nanos(nanos).naive_utc())
-    }
+    fn timestamp_nanos(&self, nanos: i64) -> DateTime<Self> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the number of non-leap microseconds
     /// since January 1, 1970 0:00:00 UTC (aka "UNIX timestamp").
@@ -530,12 +530,12 @@ pub trait TimeZone: Sized + Clone {
     ///
     /// assert_eq!(Utc.timestamp_micros(1431648000000).unwrap().timestamp(), 1431648);
     /// ```
-    fn timestamp_micros(&self, micros: i64) -> MappedLocalTime<DateTime<Self>> {
-        match DateTime::from_timestamp_micros(micros) {
-            Some(dt) => MappedLocalTime::Single(self.from_utc_datetime(&dt.naive_utc())),
-            None => MappedLocalTime::None,
-        }
-    }
+    fn timestamp_micros(&self, micros: i64) -> MappedLocalTime<DateTime<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Parses a string with the specified format string and returns a
     /// `DateTime` with the current offset.
@@ -556,11 +556,11 @@ pub trait TimeZone: Sized + Clone {
         since = "0.4.29",
         note = "use `DateTime::parse_from_str` or `NaiveDateTime::parse_from_str` with `and_utc()` or `and_local_timezone()` instead"
     )]
-    fn datetime_from_str(&self, s: &str, fmt: &str) -> ParseResult<DateTime<Self>> {
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_datetime_with_timezone(self)
-    }
+    fn datetime_from_str(&self, s: &str, fmt: &str) -> ParseResult<DateTime<Self>> { unreachable!() 
+
+
+
+}
 
     /// Reconstructs the time zone from the offset.
     fn from_offset(offset: &Self::Offset) -> Self;
@@ -575,12 +575,12 @@ pub trait TimeZone: Sized + Clone {
     #[allow(clippy::wrong_self_convention)]
     #[deprecated(since = "0.4.23", note = "use `from_local_datetime()` instead")]
     #[allow(deprecated)]
-    fn from_local_date(&self, local: &NaiveDate) -> MappedLocalTime<Date<Self>> {
-        self.offset_from_local_date(local).map(|offset| {
-            // since FixedOffset is within +/- 1 day, the date is never affected
-            Date::from_utc(*local, offset)
-        })
-    }
+    fn from_local_date(&self, local: &NaiveDate) -> MappedLocalTime<Date<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Converts the local `NaiveDateTime` to the timezone-aware `DateTime` if possible.
     #[allow(clippy::wrong_self_convention)]
@@ -603,9 +603,9 @@ pub trait TimeZone: Sized + Clone {
     #[allow(clippy::wrong_self_convention)]
     #[deprecated(since = "0.4.23", note = "use `from_utc_datetime()` instead")]
     #[allow(deprecated)]
-    fn from_utc_date(&self, utc: &NaiveDate) -> Date<Self> {
-        Date::from_utc(*utc, self.offset_from_utc_date(utc))
-    }
+    fn from_utc_date(&self, utc: &NaiveDate) -> Date<Self> { unreachable!() 
+
+}
 
     /// Converts the UTC `NaiveDateTime` to the local time.
     /// The UTC is continuous and thus this cannot fail (but can give the duplicate local time).

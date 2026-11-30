@@ -23,9 +23,9 @@ impl Big5Decoder {
         VariantDecoder::Big5(Big5Decoder { lead: None })
     }
 
-    pub fn in_neutral_state(&self) -> bool {
-        self.lead.is_none()
-    }
+    pub fn in_neutral_state(&self) -> bool { unreachable!() 
+
+}
 
     fn plus_one_if_lead(&self, byte_length: usize) -> Option<usize> {
         byte_length.checked_add(match self.lead {
@@ -34,13 +34,13 @@ impl Big5Decoder {
         })
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        // If there is a lead but the next byte isn't a valid trail, an
-        // error is generated for the lead (+1). Then another iteration checks
-        // space, which needs +1 to account for the possibility of astral
-        // output or combining pair.
-        checked_add(1, self.plus_one_if_lead(byte_length))
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         // No need to account for REPLACEMENT CHARACTERS.
@@ -167,30 +167,30 @@ impl Big5Decoder {
 pub struct Big5Encoder;
 
 impl Big5Encoder {
-    pub fn new(encoding: &'static Encoding) -> Encoder {
-        Encoder::new(encoding, VariantEncoder::Big5(Big5Encoder))
-    }
+    pub fn new(encoding: &'static Encoding) -> Encoder { unreachable!() 
+
+}
 
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        // Astral: 2 to 2
-        // ASCII: 1 to 1
-        // Other: 1 to 2
-        u16_length.checked_mul(2)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        // Astral: 4 to 2
-        // Upper BMP: 3 to 2
-        // Lower BMP: 2 to 2
-        // ASCII: 1 to 1
-        byte_length.checked_add(1)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 
     ascii_compatible_encoder_functions!(
         {

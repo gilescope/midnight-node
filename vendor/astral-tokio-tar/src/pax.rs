@@ -18,71 +18,71 @@ pub struct PaxExtension<'entry> {
     value: &'entry [u8],
 }
 
-pub fn pax_extensions(a: &[u8]) -> PaxExtensions<'_> {
-    PaxExtensions {
-        data: a.split(|a| *a == b'\n'),
-    }
+pub fn pax_extensions(a: &[u8]) -> PaxExtensions<'_> { unreachable!() 
+
+
+
 }
 
 impl<'entry> Iterator for PaxExtensions<'entry> {
     type Item = io::Result<PaxExtension<'entry>>;
 
-    fn next(&mut self) -> Option<io::Result<PaxExtension<'entry>>> {
-        let line = match self.data.next() {
-            Some([]) => return None,
-            Some(line) => line,
-            None => return None,
-        };
+    fn next(&mut self) -> Option<io::Result<PaxExtension<'entry>>> { unreachable!() 
 
-        Some(
-            line.iter()
-                .position(|b| *b == b' ')
-                .and_then(|i| {
-                    str::from_utf8(&line[..i])
-                        .ok()
-                        .and_then(|len| len.parse::<usize>().ok().map(|j| (i + 1, j)))
-                })
-                .and_then(|(kvstart, reported_len)| {
-                    if line.len() + 1 == reported_len {
-                        line[kvstart..]
-                            .iter()
-                            .position(|b| *b == b'=')
-                            .map(|equals| (kvstart, equals))
-                    } else {
-                        None
-                    }
-                })
-                .map(|(kvstart, equals)| PaxExtension {
-                    key: &line[kvstart..kvstart + equals],
-                    value: &line[kvstart + equals + 1..],
-                })
-                .ok_or_else(|| other("malformed pax extension")),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'entry> PaxExtension<'entry> {
     /// Returns the key for this key/value pair parsed as a string.
     ///
     /// May fail if the key isn't actually utf-8.
-    pub fn key(&self) -> Result<&'entry str, str::Utf8Error> {
-        str::from_utf8(self.key)
-    }
+    pub fn key(&self) -> Result<&'entry str, str::Utf8Error> { unreachable!() 
+
+}
 
     /// Returns the underlying raw bytes for the key of this key/value pair.
-    pub fn key_bytes(&self) -> &'entry [u8] {
-        self.key
-    }
+    pub fn key_bytes(&self) -> &'entry [u8] { unreachable!() 
+
+}
 
     /// Returns the value for this key/value pair parsed as a string.
     ///
     /// May fail if the value isn't actually utf-8.
-    pub fn value(&self) -> Result<&'entry str, str::Utf8Error> {
-        str::from_utf8(self.value)
-    }
+    pub fn value(&self) -> Result<&'entry str, str::Utf8Error> { unreachable!() 
+
+}
 
     /// Returns the underlying raw bytes for this value of this key/value pair.
-    pub fn value_bytes(&self) -> &'entry [u8] {
-        self.value
-    }
+    pub fn value_bytes(&self) -> &'entry [u8] { unreachable!() 
+
+}
 }

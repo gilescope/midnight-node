@@ -67,29 +67,29 @@ struct LinearMemoryProxy {
 }
 
 impl RuntimeLinearMemory for LinearMemoryProxy {
-    fn byte_size(&self) -> usize {
-        self.mem.byte_size()
-    }
+    fn byte_size(&self) -> usize { unreachable!() 
 
-    fn byte_capacity(&self) -> usize {
-        self.mem.byte_capacity()
-    }
+}
 
-    fn grow_to(&mut self, new_size: usize) -> Result<()> {
-        self.mem.grow_to(new_size)
-    }
+    fn byte_capacity(&self) -> usize { unreachable!() 
 
-    fn base(&self) -> MemoryBase {
-        MemoryBase::new_raw(self.mem.as_ptr())
-    }
+}
 
-    fn vmmemory(&self) -> crate::vm::VMMemoryDefinition {
-        let base = core::ptr::NonNull::new(self.mem.as_ptr()).unwrap();
-        crate::vm::VMMemoryDefinition {
-            base: base.into(),
-            current_length: self.mem.byte_size().into(),
-        }
-    }
+    fn grow_to(&mut self, new_size: usize) -> Result<()> { unreachable!() 
+
+}
+
+    fn base(&self) -> MemoryBase { unreachable!() 
+
+}
+
+    fn vmmemory(&self) -> crate::vm::VMMemoryDefinition { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -102,19 +102,19 @@ impl RuntimeMemoryCreator for MemoryCreatorProxy {
         tunables: &Tunables,
         minimum: usize,
         maximum: Option<usize>,
-    ) -> Result<Box<dyn RuntimeLinearMemory>> {
-        let reserved_size_in_bytes = Some(tunables.memory_reservation.try_into().unwrap());
-        self.0
-            .new_memory(
-                MemoryType::from_wasmtime_memory(ty),
-                minimum,
-                maximum,
-                reserved_size_in_bytes,
-                usize::try_from(tunables.memory_guard_size).unwrap(),
-            )
-            .map(|mem| Box::new(LinearMemoryProxy { mem }) as Box<dyn RuntimeLinearMemory>)
-            .map_err(|e| anyhow!(e))
-    }
+    ) -> Result<Box<dyn RuntimeLinearMemory>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SingleMemoryInstance<'a> {
@@ -129,9 +129,9 @@ unsafe impl InstanceAllocatorImpl for SingleMemoryInstance<'_> {
         _component: &Component,
         _offsets: &VMComponentOffsets<HostPtr>,
         _get_module: &'a dyn Fn(StaticModuleIndex) -> &'a Module,
-    ) -> Result<()> {
-        unreachable!("`SingleMemoryInstance` allocator never used with components")
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     fn validate_module_impl(&self, module: &Module, offsets: &VMOffsets<HostPtr>) -> Result<()> {
         anyhow::ensure!(
@@ -148,14 +148,14 @@ unsafe impl InstanceAllocatorImpl for SingleMemoryInstance<'_> {
     }
 
     #[cfg(feature = "component-model")]
-    fn increment_component_instance_count(&self) -> Result<()> {
-        self.ondemand.increment_component_instance_count()
-    }
+    fn increment_component_instance_count(&self) -> Result<()> { unreachable!() 
+
+}
 
     #[cfg(feature = "component-model")]
-    fn decrement_component_instance_count(&self) {
-        self.ondemand.decrement_component_instance_count();
-    }
+    fn decrement_component_instance_count(&self) { unreachable!() 
+
+}
 
     fn increment_core_instance_count(&self) -> Result<()> {
         self.ondemand.increment_core_instance_count()
@@ -226,14 +226,14 @@ unsafe impl InstanceAllocatorImpl for SingleMemoryInstance<'_> {
     }
 
     #[cfg(feature = "async")]
-    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> {
-        unreachable!()
-    }
+    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
-    unsafe fn deallocate_fiber_stack(&self, _stack: wasmtime_fiber::FiberStack) {
-        unreachable!()
-    }
+    unsafe fn deallocate_fiber_stack(&self, _stack: wasmtime_fiber::FiberStack) { unreachable!() 
+
+}
 
     fn purge_module(&self, _: CompiledModuleId) {
         unreachable!()

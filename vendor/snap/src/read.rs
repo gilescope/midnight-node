@@ -83,22 +83,22 @@ impl<R: io::Read> FrameDecoder<R> {
     }
 
     /// Gets a reference to the underlying reader in this decoder.
-    pub fn get_ref(&self) -> &R {
-        &self.r
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying reader in this decoder.
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this decoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.r
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Gets the underlying reader of this decoder.
-    pub fn into_inner(self) -> R {
-        self.r
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R: io::Read> io::Read for FrameDecoder<R> {
@@ -239,18 +239,18 @@ impl<R: io::Read> io::Read for FrameDecoder<R> {
 }
 
 impl<R: fmt::Debug + io::Read> fmt::Debug for FrameDecoder<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FrameDecoder")
-            .field("r", &self.r)
-            .field("dec", &self.dec)
-            .field("checksummer", &self.checksummer)
-            .field("src", &"[...]")
-            .field("dst", &"[...]")
-            .field("dsts", &self.dsts)
-            .field("dste", &self.dste)
-            .field("read_stream_ident", &self.read_stream_ident)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A reader for compressing data using snappy as it is read.
@@ -299,137 +299,137 @@ struct Inner<R: io::Read> {
 
 impl<R: io::Read> FrameEncoder<R> {
     /// Create a new reader for streaming Snappy compression.
-    pub fn new(rdr: R) -> FrameEncoder<R> {
-        FrameEncoder {
-            inner: Inner {
-                r: rdr,
-                enc: Encoder::new(),
-                checksummer: CheckSummer::new(),
-                src: vec![0; MAX_BLOCK_SIZE],
-                wrote_stream_ident: false,
-            },
-            dst: vec![0; MAX_READ_FRAME_ENCODER_BLOCK_SIZE],
-            dsts: 0,
-            dste: 0,
-        }
-    }
+    pub fn new(rdr: R) -> FrameEncoder<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets a reference to the underlying reader in this decoder.
-    pub fn get_ref(&self) -> &R {
-        &self.inner.r
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying reader in this decoder.
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this encoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.inner.r
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Read previously compressed data from `self.dst`, returning the number of
     /// bytes read. If `self.dst` is empty, returns 0.
-    fn read_from_dst(&mut self, buf: &mut [u8]) -> usize {
-        let available_bytes = self.dste - self.dsts;
-        let count = cmp::min(available_bytes, buf.len());
-        buf[..count].copy_from_slice(&self.dst[self.dsts..self.dsts + count]);
-        self.dsts += count;
-        count
-    }
+    fn read_from_dst(&mut self, buf: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: io::Read> io::Read for FrameEncoder<R> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        // Try reading previously compressed bytes from our `dst` buffer, if
-        // any.
-        let count = self.read_from_dst(buf);
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-        if count > 0 {
-            // We had some bytes in our `dst` buffer that we used.
-            Ok(count)
-        } else if buf.len() >= MAX_READ_FRAME_ENCODER_BLOCK_SIZE {
-            // Our output `buf` is big enough that we can directly write into
-            // it, so bypass `dst` entirely.
-            self.inner.read_frame(buf)
-        } else {
-            // We need to refill `self.dst`, and then return some bytes from
-            // that.
-            let count = self.inner.read_frame(&mut self.dst)?;
-            self.dsts = 0;
-            self.dste = count;
-            Ok(self.read_from_dst(buf))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: io::Read> Inner<R> {
     /// Read from `self.r`, and create a new frame, writing it to `dst`, which
     /// must be at least `MAX_READ_FRAME_ENCODER_BLOCK_SIZE` bytes in size.
-    fn read_frame(&mut self, dst: &mut [u8]) -> io::Result<usize> {
-        debug_assert!(dst.len() >= MAX_READ_FRAME_ENCODER_BLOCK_SIZE);
+    fn read_frame(&mut self, dst: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-        // We make one read to the underlying reader. If the underlying reader
-        // doesn't fill the buffer but there are still bytes to be read, then
-        // compression won't be optimal. The alternative would be to block
-        // until our buffer is maximally full (or we see EOF), but this seems
-        // more surprising. In general, io::Read implementations should try to
-        // fill the caller's buffer as much as they can, so this seems like the
-        // better choice.
-        let nread = self.r.read(&mut self.src)?;
-        if nread == 0 {
-            return Ok(0);
-        }
 
-        // If we haven't yet written the stream header to `dst`, write it.
-        let mut dst_write_start = 0;
-        if !self.wrote_stream_ident {
-            dst[0..STREAM_IDENTIFIER.len()].copy_from_slice(STREAM_IDENTIFIER);
-            dst_write_start += STREAM_IDENTIFIER.len();
-            self.wrote_stream_ident = true;
-        }
 
-        // Reserve space for our chunk header. We need to use `split_at_mut` so
-        // that we can get two mutable slices pointing at non-overlapping parts
-        // of `dst`.
-        let (chunk_header, remaining_dst) =
-            dst[dst_write_start..].split_at_mut(CHUNK_HEADER_AND_CRC_SIZE);
-        dst_write_start += CHUNK_HEADER_AND_CRC_SIZE;
 
-        // Compress our frame if possible, telling `compress_frame` to always
-        // put the output in `dst`.
-        let frame_data = compress_frame(
-            &mut self.enc,
-            self.checksummer,
-            &self.src[..nread],
-            chunk_header,
-            remaining_dst,
-            true,
-        )?;
-        Ok(dst_write_start + frame_data.len())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: fmt::Debug + io::Read> fmt::Debug for FrameEncoder<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FrameEncoder")
-            .field("inner", &self.inner)
-            .field("dst", &"[...]")
-            .field("dsts", &self.dsts)
-            .field("dste", &self.dste)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: fmt::Debug + io::Read> fmt::Debug for Inner<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Inner")
-            .field("r", &self.r)
-            .field("enc", &self.enc)
-            .field("checksummer", &self.checksummer)
-            .field("src", &"[...]")
-            .field("wrote_stream_ident", &self.wrote_stream_ident)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // read_exact_eof is like Read::read_exact, except it detects EOF

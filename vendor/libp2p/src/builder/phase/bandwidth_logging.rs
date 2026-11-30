@@ -36,16 +36,16 @@ impl<T: AuthenticatedMultiplexedTransport, Provider, R>
         )
     }
 
-    pub fn without_bandwidth_logging(self) -> SwarmBuilder<Provider, BandwidthMetricsPhase<T, R>> {
-        SwarmBuilder {
-            phase: BandwidthMetricsPhase {
-                relay_behaviour: self.phase.relay_behaviour,
-                transport: self.phase.transport,
-            },
-            keypair: self.keypair,
-            phantom: PhantomData,
-        }
-    }
+    pub fn without_bandwidth_logging(self) -> SwarmBuilder<Provider, BandwidthMetricsPhase<T, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Shortcuts
@@ -68,11 +68,11 @@ impl<Provider, T: AuthenticatedMultiplexedTransport>
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair, libp2p_relay::client::Behaviour) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_bandwidth_logging()
-            .without_bandwidth_metrics()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+}
 }
 impl<Provider, T: AuthenticatedMultiplexedTransport>
     SwarmBuilder<Provider, BandwidthLoggingPhase<T, NoRelayBehaviour>>
@@ -80,9 +80,9 @@ impl<Provider, T: AuthenticatedMultiplexedTransport>
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_bandwidth_logging()
-            .without_bandwidth_metrics()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+}
 }

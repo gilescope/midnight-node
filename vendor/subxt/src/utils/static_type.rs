@@ -23,10 +23,10 @@ impl<T: Encode> EncodeAsType for Static<T> {
         _type_id: R::TypeId,
         _types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), scale_encode::Error> {
-        self.0.encode_to(out);
-        Ok(())
-    }
+    ) -> Result<(), scale_encode::Error> { unreachable!() 
+
+
+}
 }
 
 pub struct StaticDecodeAsTypeVisitor<T, R>(core::marker::PhantomData<(T, R)>);
@@ -41,39 +41,39 @@ impl<T: Decode, R: TypeResolver> Visitor for StaticDecodeAsTypeVisitor<T, R> {
         input: &mut &'scale [u8],
         _type_id: R::TypeId,
         _types: &'info R,
-    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'info>, Self::Error>> {
-        use scale_decode::{Error, visitor::DecodeError};
-        let decoded = T::decode(input)
-            .map(Static)
-            .map_err(|e| Error::new(DecodeError::CodecError(e).into()));
-        DecodeAsTypeResult::Decoded(decoded)
-    }
+    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'info>, Self::Error>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Decode> IntoVisitor for Static<T> {
     type AnyVisitor<R: TypeResolver> = StaticDecodeAsTypeVisitor<T, R>;
-    fn into_visitor<R: TypeResolver>() -> StaticDecodeAsTypeVisitor<T, R> {
-        StaticDecodeAsTypeVisitor(core::marker::PhantomData)
-    }
+    fn into_visitor<R: TypeResolver>() -> StaticDecodeAsTypeVisitor<T, R> { unreachable!() 
+
+}
 }
 
 // Make it easy to convert types into Static where required.
 impl<T> From<T> for Static<T> {
-    fn from(value: T) -> Self {
-        Static(value)
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 // Static<T> is just a marker type and should be as transparent as possible:
 impl<T> core::ops::Deref for Static<T> {
     type Target = T;
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> core::ops::DerefMut for Static<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }

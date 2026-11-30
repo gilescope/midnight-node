@@ -27,9 +27,9 @@ pub trait Payload {
     /// Returns the details needed to validate the call, which
     /// include a statically generated hash, the pallet name,
     /// and the call name.
-    fn validation_details(&self) -> Option<ValidationDetails<'_>> {
-        None
-    }
+    fn validation_details(&self) -> Option<ValidationDetails<'_>> { unreachable!() 
+
+}
 }
 
 macro_rules! boxed_payload {
@@ -113,27 +113,27 @@ impl<CallData> StaticPayload<CallData> {
     }
 
     /// Do not validate this call prior to submitting it.
-    pub fn unvalidated(self) -> Self {
-        Self {
-            validation_hash: None,
-            ..self
-        }
-    }
+    pub fn unvalidated(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the call data.
-    pub fn call_data(&self) -> &CallData {
-        &self.call_data
-    }
+    pub fn call_data(&self) -> &CallData { unreachable!() 
+
+}
 
     /// Returns the pallet name.
-    pub fn pallet_name(&self) -> &str {
-        &self.pallet_name
-    }
+    pub fn pallet_name(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the call name.
-    pub fn call_name(&self) -> &str {
-        &self.call_name
-    }
+    pub fn call_name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl StaticPayload<Composite<()>> {

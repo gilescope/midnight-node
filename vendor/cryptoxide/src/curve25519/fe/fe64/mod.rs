@@ -19,19 +19,19 @@ const FOUR_P1234: u64 = 0x1ffffffffffffc;
 pub struct Fe(pub(crate) [u64; 5]);
 
 impl CtEqual for &Fe {
-    fn ct_eq(self, other: Self) -> Choice {
-        let p1 = self.to_packed();
-        let p2 = other.to_packed();
-        p1.ct_eq(&p2)
-    }
-    fn ct_ne(self, other: Self) -> Choice {
-        self.ct_eq(other).negate()
-    }
+    fn ct_eq(self, other: Self) -> Choice { unreachable!() 
+
+
+
+}
+    fn ct_ne(self, other: Self) -> Choice { unreachable!() 
+
+}
 }
 impl PartialEq for Fe {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).is_true()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl Eq for Fe {}
 
@@ -389,9 +389,9 @@ impl Fe {
         (self.to_packed()[0] & 1) != 0
     }
 
-    pub(crate) fn maybe_swap_with(&mut self, rhs: &mut Fe, do_swap: Choice) {
-        ct_array64_maybe_swap_with(&mut self.0, &mut rhs.0, do_swap);
-    }
+    pub(crate) fn maybe_swap_with(&mut self, rhs: &mut Fe, do_swap: Choice) { unreachable!() 
+
+}
 
     pub(crate) fn maybe_set(&mut self, rhs: &Fe, do_swap: Choice) {
         ct_array64_maybe_set(&mut self.0, &rhs.0, do_swap);

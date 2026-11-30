@@ -49,9 +49,9 @@ pub struct DelayedFormat<I> {
 impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
     /// Makes a new `DelayedFormat` value out of local date and time.
     #[must_use]
-    pub fn new(date: Option<NaiveDate>, time: Option<NaiveTime>, items: I) -> DelayedFormat<I> {
-        DelayedFormat { date, time, off: None, items, locale: default_locale() }
-    }
+    pub fn new(date: Option<NaiveDate>, time: Option<NaiveTime>, items: I) -> DelayedFormat<I> { unreachable!() 
+
+}
 
     /// Makes a new `DelayedFormat` value out of local date and time and UTC offset.
     #[must_use]
@@ -76,9 +76,9 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
         time: Option<NaiveTime>,
         items: I,
         locale: Locale,
-    ) -> DelayedFormat<I> {
-        DelayedFormat { date, time, off: None, items, locale }
-    }
+    ) -> DelayedFormat<I> { unreachable!() 
+
+}
 
     /// Makes a new `DelayedFormat` value out of local date and time, UTC offset and locale.
     #[cfg(feature = "unstable-locales")]
@@ -92,10 +92,10 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
     ) -> DelayedFormat<I>
     where
         Off: Offset + Display,
-    {
-        let name_and_diff = (offset.to_string(), offset.fix());
-        DelayedFormat { date, time, off: Some(name_and_diff), items, locale }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Formats `DelayedFormat` into a `core::fmt::Write` instance.
     /// # Errors
@@ -358,15 +358,15 @@ pub fn format<'a, I, B>(
 where
     I: Iterator<Item = B> + Clone,
     B: Borrow<Item<'a>>,
-{
-    DelayedFormat {
-        date: date.copied(),
-        time: time.copied(),
-        off: off.cloned(),
-        items,
-        locale: default_locale(),
-    }
-    .fmt(w)
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Formats single formatting item
@@ -378,15 +378,15 @@ pub fn format_item(
     time: Option<&NaiveTime>,
     off: Option<&(String, FixedOffset)>,
     item: &Item<'_>,
-) -> fmt::Result {
-    DelayedFormat {
-        date: date.copied(),
-        time: time.copied(),
-        off: off.cloned(),
-        items: [item].into_iter(),
-        locale: default_locale(),
-    }
-    .fmt(w)
+) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(feature = "alloc", feature = "serde"))]

@@ -361,37 +361,37 @@ fn decompress_zlib(input: &[u8], output: &mut [u8]) -> Option<()> {
 }
 
 #[cfg(feature = "ruzstd")]
-fn decompress_zstd(mut input: &[u8], mut output: &mut [u8]) -> Option<()> {
-    use ruzstd::decoding::errors::{FrameDecoderError, ReadFrameHeaderError};
-    use ruzstd::io::Read;
+fn decompress_zstd(mut input: &[u8], mut output: &mut [u8]) -> Option<()> { unreachable!() 
 
-    while !input.is_empty() {
-        let mut decoder = match ruzstd::decoding::StreamingDecoder::new(&mut input) {
-            Ok(decoder) => decoder,
-            Err(FrameDecoderError::ReadFrameHeaderError(ReadFrameHeaderError::SkipFrame {
-                length,
-                ..
-            })) => {
-                input = &input.get(length as usize..)?;
-                continue;
-            }
-            Err(_) => return None,
-        };
-        loop {
-            let bytes_written = decoder.read(output).ok()?;
-            if bytes_written == 0 {
-                break;
-            }
-            output = &mut output[bytes_written..];
-        }
-    }
 
-    if !output.is_empty() {
-        // Lengths didn't match, something is wrong.
-        return None;
-    }
 
-    Some(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const DEBUG_PATH: &str = "/usr/lib/debug";

@@ -18,25 +18,25 @@ fn default_colors_enabled(out: &Term) -> bool {
         || &env::var("CLICOLOR_FORCE").unwrap_or_else(|_| "0".into()) != "0"
 }
 
-fn default_true_colors_enabled(out: &Term) -> bool {
-    out.features().true_colors_supported()
+fn default_true_colors_enabled(out: &Term) -> bool { unreachable!() 
+
 }
 
 fn stdout_colors() -> &'static AtomicBool {
     static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
     ENABLED.get_or_init(|| AtomicBool::new(default_colors_enabled(&Term::stdout())))
 }
-fn stdout_true_colors() -> &'static AtomicBool {
-    static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
-    ENABLED.get_or_init(|| AtomicBool::new(default_true_colors_enabled(&Term::stdout())))
+fn stdout_true_colors() -> &'static AtomicBool { unreachable!() 
+
+
 }
 fn stderr_colors() -> &'static AtomicBool {
     static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
     ENABLED.get_or_init(|| AtomicBool::new(default_colors_enabled(&Term::stderr())))
 }
-fn stderr_true_colors() -> &'static AtomicBool {
-    static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
-    ENABLED.get_or_init(|| AtomicBool::new(default_true_colors_enabled(&Term::stderr())))
+fn stderr_true_colors() -> &'static AtomicBool { unreachable!() 
+
+
 }
 
 /// Returns `true` if colors should be enabled for stdout.
@@ -53,8 +53,8 @@ pub fn colors_enabled() -> bool {
 
 /// Returns `true` if true colors should be enabled for stdout.
 #[inline]
-pub fn true_colors_enabled() -> bool {
-    stdout_true_colors().load(Ordering::Relaxed)
+pub fn true_colors_enabled() -> bool { unreachable!() 
+
 }
 
 /// Forces colorization on or off for stdout.
@@ -62,8 +62,8 @@ pub fn true_colors_enabled() -> bool {
 /// This overrides the default for the current process and changes the return value of the
 /// `colors_enabled` function.
 #[inline]
-pub fn set_colors_enabled(val: bool) {
-    stdout_colors().store(val, Ordering::Relaxed)
+pub fn set_colors_enabled(val: bool) { unreachable!() 
+
 }
 
 /// Forces true colorization on or off for stdout.
@@ -71,8 +71,8 @@ pub fn set_colors_enabled(val: bool) {
 /// This overrides the default for the current process and changes the return value of the
 /// `true_colors_enabled` function.
 #[inline]
-pub fn set_true_colors_enabled(val: bool) {
-    stdout_true_colors().store(val, Ordering::Relaxed)
+pub fn set_true_colors_enabled(val: bool) { unreachable!() 
+
 }
 
 /// Returns `true` if colors should be enabled for stderr.
@@ -89,8 +89,8 @@ pub fn colors_enabled_stderr() -> bool {
 
 /// Returns `true` if true colors should be enabled for stderr.
 #[inline]
-pub fn true_colors_enabled_stderr() -> bool {
-    stderr_true_colors().load(Ordering::Relaxed)
+pub fn true_colors_enabled_stderr() -> bool { unreachable!() 
+
 }
 
 /// Forces colorization on or off for stderr.
@@ -98,8 +98,8 @@ pub fn true_colors_enabled_stderr() -> bool {
 /// This overrides the default for the current process and changes the return value of the
 /// `colors_enabled_stderr` function.
 #[inline]
-pub fn set_colors_enabled_stderr(val: bool) {
-    stderr_colors().store(val, Ordering::Relaxed)
+pub fn set_colors_enabled_stderr(val: bool) { unreachable!() 
+
 }
 
 /// Forces true colorization on or off for stderr.
@@ -107,8 +107,8 @@ pub fn set_colors_enabled_stderr(val: bool) {
 /// This overrides the default for the current process and changes the return value of the
 /// `true_colors_enabled_stderr` function.
 #[inline]
-pub fn set_true_colors_enabled_stderr(val: bool) {
-    stderr_true_colors().store(val, Ordering::Relaxed)
+pub fn set_true_colors_enabled_stderr(val: bool) { unreachable!() 
+
 }
 
 /// Measure the width of a string in terminal characters.
@@ -259,9 +259,9 @@ impl Iterator for BitsIter {
 }
 
 impl Debug for Attributes {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.attrs()).finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Defines the alignment for padding operations.
@@ -285,9 +285,9 @@ pub struct Style {
 }
 
 impl Default for Style {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Style {
@@ -584,8 +584,8 @@ impl Style {
 /// # use console::Style;
 /// format!("Hello {}", Style::new().cyan().apply_to("World"));
 /// ```
-pub fn style<D>(val: D) -> StyledObject<D> {
-    Style::new().apply_to(val)
+pub fn style<D>(val: D) -> StyledObject<D> { unreachable!() 
+
 }
 
 /// A formatting wrapper that can be styled for a terminal.
@@ -600,17 +600,17 @@ impl<D> StyledObject<D> {
     ///
     /// This overrides the automatic detection.
     #[inline]
-    pub fn force_styling(mut self, value: bool) -> StyledObject<D> {
-        self.style = self.style.force_styling(value);
-        self
-    }
+    pub fn force_styling(mut self, value: bool) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Specifies that style is applying to something being written on stderr
     #[inline]
-    pub fn for_stderr(mut self) -> StyledObject<D> {
-        self.style = self.style.for_stderr();
-        self
-    }
+    pub fn for_stderr(mut self) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Specifies that style is applying to something being written on stdout
     ///
@@ -852,19 +852,19 @@ impl_fmt!(UpperHex);
 pub struct Emoji<'a, 'b>(pub &'a str, pub &'b str);
 
 impl<'a, 'b> Emoji<'a, 'b> {
-    pub fn new(emoji: &'a str, fallback: &'b str) -> Emoji<'a, 'b> {
-        Emoji(emoji, fallback)
-    }
+    pub fn new(emoji: &'a str, fallback: &'b str) -> Emoji<'a, 'b> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Emoji<'_, '_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if wants_emoji() {
-            write!(f, "{}", self.0)
-        } else {
-            write!(f, "{}", self.1)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn str_width(s: &str) -> usize {
@@ -880,22 +880,22 @@ fn str_width(s: &str) -> usize {
 }
 
 #[cfg(feature = "ansi-parsing")]
-pub(crate) fn char_width(c: char) -> usize {
-    #[cfg(feature = "unicode-width")]
-    {
-        use unicode_width::UnicodeWidthChar;
-        c.width().unwrap_or(0)
-    }
-    #[cfg(not(feature = "unicode-width"))]
-    {
-        let _c = c;
-        1
-    }
+pub(crate) fn char_width(c: char) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "ansi-parsing"))]
-pub(crate) fn char_width(_c: char) -> usize {
-    1
+pub(crate) fn char_width(_c: char) -> usize { unreachable!() 
+
 }
 
 /// Truncates a string to a certain number of characters.
@@ -904,73 +904,73 @@ pub(crate) fn char_width(_c: char) -> usize {
 /// If the maximum length is hit the string will be truncated but
 /// escapes code will still be honored.  If truncation takes place
 /// the tail string will be appended.
-pub fn truncate_str<'a>(s: &'a str, width: usize, tail: &str) -> Cow<'a, str> {
-    if measure_text_width(s) <= width {
-        return Cow::Borrowed(s);
-    }
+pub fn truncate_str<'a>(s: &'a str, width: usize, tail: &str) -> Cow<'a, str> { unreachable!() 
 
-    #[cfg(feature = "ansi-parsing")]
-    {
-        use core::cmp::Ordering;
-        let mut iter = AnsiCodeIterator::new(s);
-        let mut length = 0;
-        let mut rv = None;
 
-        while let Some(item) = iter.next() {
-            match item {
-                (s, false) => {
-                    if rv.is_none() {
-                        if str_width(s) + length > width.saturating_sub(str_width(tail)) {
-                            let ts = iter.current_slice();
 
-                            let mut s_byte = 0;
-                            let mut s_width = 0;
-                            let rest_width =
-                                width.saturating_sub(str_width(tail)).saturating_sub(length);
-                            for c in s.chars() {
-                                s_byte += c.len_utf8();
-                                s_width += char_width(c);
-                                match s_width.cmp(&rest_width) {
-                                    Ordering::Equal => break,
-                                    Ordering::Greater => {
-                                        s_byte -= c.len_utf8();
-                                        break;
-                                    }
-                                    Ordering::Less => continue,
-                                }
-                            }
 
-                            let idx = ts.len() - s.len() + s_byte;
-                            let mut buf = ts[..idx].to_string();
-                            buf.push_str(tail);
-                            rv = Some(buf);
-                        }
-                        length += str_width(s);
-                    }
-                }
-                (s, true) => {
-                    if let Some(ref mut rv) = rv {
-                        rv.push_str(s);
-                    }
-                }
-            }
-        }
 
-        if let Some(buf) = rv {
-            Cow::Owned(buf)
-        } else {
-            Cow::Borrowed(s)
-        }
-    }
 
-    #[cfg(not(feature = "ansi-parsing"))]
-    {
-        Cow::Owned(format!(
-            "{}{}",
-            &s[..width.saturating_sub(tail.len())],
-            tail
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Pads a string to fill a certain number of characters.
@@ -984,8 +984,8 @@ pub fn pad_str<'a>(
     width: usize,
     align: Alignment,
     truncate: Option<&str>,
-) -> Cow<'a, str> {
-    pad_str_with(s, width, align, truncate, ' ')
+) -> Cow<'a, str> { unreachable!() 
+
 }
 /// Pads a string with specific padding to fill a certain number of characters.
 ///
@@ -999,33 +999,33 @@ pub fn pad_str_with<'a>(
     align: Alignment,
     truncate: Option<&str>,
     pad: char,
-) -> Cow<'a, str> {
-    let cols = measure_text_width(s);
+) -> Cow<'a, str> { unreachable!() 
 
-    if cols >= width {
-        return match truncate {
-            None => Cow::Borrowed(s),
-            Some(tail) => truncate_str(s, width, tail),
-        };
-    }
 
-    let diff = width - cols;
 
-    let (left_pad, right_pad) = match align {
-        Alignment::Left => (0, diff),
-        Alignment::Right => (diff, 0),
-        Alignment::Center => (diff / 2, diff - diff / 2),
-    };
 
-    let mut rv = String::new();
-    for _ in 0..left_pad {
-        rv.push(pad);
-    }
-    rv.push_str(s);
-    for _ in 0..right_pad {
-        rv.push(pad);
-    }
-    Cow::Owned(rv)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

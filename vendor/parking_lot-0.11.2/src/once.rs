@@ -39,22 +39,22 @@ impl OnceState {
     /// Once an initialization routine for a `Once` has panicked it will forever
     /// indicate to future forced initialization routines that it is poisoned.
     #[inline]
-    pub fn poisoned(self) -> bool {
-        match self {
-            OnceState::Poisoned => true,
-            _ => false,
-        }
-    }
+    pub fn poisoned(self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the associated `Once` has successfully executed a
     /// closure.
     #[inline]
-    pub fn done(self) -> bool {
-        match self {
-            OnceState::Done => true,
-            _ => false,
-        }
-    }
+    pub fn done(self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// A synchronization primitive which can be used to run a one-time
@@ -91,18 +91,18 @@ impl Once {
 
     /// Returns the current state of this `Once`.
     #[inline]
-    pub fn state(&self) -> OnceState {
-        let state = self.0.load(Ordering::Acquire);
-        if state & DONE_BIT != 0 {
-            OnceState::Done
-        } else if state & LOCKED_BIT != 0 {
-            OnceState::InProgress
-        } else if state & POISON_BIT != 0 {
-            OnceState::Poisoned
-        } else {
-            OnceState::New
-        }
-    }
+    pub fn state(&self) -> OnceState { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs an initialization routine once and only once. The given closure
     /// will be executed if this is the first time `call_once` has been called,
@@ -157,14 +157,14 @@ impl Once {
     pub fn call_once<F>(&self, f: F)
     where
         F: FnOnce(),
-    {
-        if self.0.load(Ordering::Acquire) == DONE_BIT {
-            return;
-        }
+    { unreachable!() 
 
-        let mut f = Some(f);
-        self.call_once_slow(false, &mut |_| unsafe { f.take().unchecked_unwrap()() });
-    }
+
+
+
+
+
+}
 
     /// Performs the same function as `call_once` except ignores poisoning.
     ///
@@ -179,16 +179,16 @@ impl Once {
     pub fn call_once_force<F>(&self, f: F)
     where
         F: FnOnce(OnceState),
-    {
-        if self.0.load(Ordering::Acquire) == DONE_BIT {
-            return;
-        }
+    { unreachable!() 
 
-        let mut f = Some(f);
-        self.call_once_slow(true, &mut |state| unsafe {
-            f.take().unchecked_unwrap()(state)
-        });
-    }
+
+
+
+
+
+
+
+}
 
     // This is a non-generic function to reduce the monomorphization cost of
     // using `call_once` (this isn't exactly a trivial or small implementation).
@@ -202,132 +202,132 @@ impl Once {
     // currently no way to take an `FnOnce` and call it via virtual dispatch
     // without some allocation overhead.
     #[cold]
-    fn call_once_slow(&self, ignore_poison: bool, f: &mut dyn FnMut(OnceState)) {
-        let mut spinwait = SpinWait::new();
-        let mut state = self.0.load(Ordering::Relaxed);
-        loop {
-            // If another thread called the closure, we're done
-            if state & DONE_BIT != 0 {
-                // An acquire fence is needed here since we didn't load the
-                // state with Ordering::Acquire.
-                fence(Ordering::Acquire);
-                return;
-            }
+    fn call_once_slow(&self, ignore_poison: bool, f: &mut dyn FnMut(OnceState)) { unreachable!() 
 
-            // If the state has been poisoned and we aren't forcing, then panic
-            if state & POISON_BIT != 0 && !ignore_poison {
-                // Need the fence here as well for the same reason
-                fence(Ordering::Acquire);
-                panic!("Once instance has previously been poisoned");
-            }
 
-            // Grab the lock if it isn't locked, even if there is a queue on it.
-            // We also clear the poison bit since we are going to try running
-            // the closure again.
-            if state & LOCKED_BIT == 0 {
-                match self.0.compare_exchange_weak(
-                    state,
-                    (state | LOCKED_BIT) & !POISON_BIT,
-                    Ordering::Acquire,
-                    Ordering::Relaxed,
-                ) {
-                    Ok(_) => break,
-                    Err(x) => state = x,
-                }
-                continue;
-            }
 
-            // If there is no queue, try spinning a few times
-            if state & PARKED_BIT == 0 && spinwait.spin() {
-                state = self.0.load(Ordering::Relaxed);
-                continue;
-            }
 
-            // Set the parked bit
-            if state & PARKED_BIT == 0 {
-                if let Err(x) = self.0.compare_exchange_weak(
-                    state,
-                    state | PARKED_BIT,
-                    Ordering::Relaxed,
-                    Ordering::Relaxed,
-                ) {
-                    state = x;
-                    continue;
-                }
-            }
 
-            // Park our thread until we are woken up by the thread that owns the
-            // lock.
-            unsafe {
-                let addr = self as *const _ as usize;
-                let validate = || self.0.load(Ordering::Relaxed) == LOCKED_BIT | PARKED_BIT;
-                let before_sleep = || {};
-                let timed_out = |_, _| unreachable!();
-                parking_lot_core::park(
-                    addr,
-                    validate,
-                    before_sleep,
-                    timed_out,
-                    DEFAULT_PARK_TOKEN,
-                    None,
-                );
-            }
 
-            // Loop back and check if the done bit was set
-            spinwait.reset();
-            state = self.0.load(Ordering::Relaxed);
-        }
 
-        struct PanicGuard<'a>(&'a Once);
-        impl<'a> Drop for PanicGuard<'a> {
-            fn drop(&mut self) {
-                // Mark the state as poisoned, unlock it and unpark all threads.
-                let once = self.0;
-                let state = once.0.swap(POISON_BIT, Ordering::Release);
-                if state & PARKED_BIT != 0 {
-                    unsafe {
-                        let addr = once as *const _ as usize;
-                        parking_lot_core::unpark_all(addr, DEFAULT_UNPARK_TOKEN);
-                    }
-                }
-            }
-        }
 
-        // At this point we have the lock, so run the closure. Make sure we
-        // properly clean up if the closure panicks.
-        let guard = PanicGuard(self);
-        let once_state = if state & POISON_BIT != 0 {
-            OnceState::Poisoned
-        } else {
-            OnceState::New
-        };
-        f(once_state);
-        mem::forget(guard);
 
-        // Now unlock the state, set the done bit and unpark all threads
-        let state = self.0.swap(DONE_BIT, Ordering::Release);
-        if state & PARKED_BIT != 0 {
-            unsafe {
-                let addr = self as *const _ as usize;
-                parking_lot_core::unpark_all(addr, DEFAULT_UNPARK_TOKEN);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Once {
     #[inline]
-    fn default() -> Once {
-        Once::new()
-    }
+    fn default() -> Once { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Once {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Once")
-            .field("state", &self.state())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

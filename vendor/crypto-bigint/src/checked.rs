@@ -36,13 +36,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn add(self, rhs: Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Add<&Self> for Checked<T>
@@ -52,13 +52,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn add(self, rhs: &Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Add<Checked<T>> for &Checked<T>
@@ -68,13 +68,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn add(self, rhs: Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Add<&Checked<T>> for &Checked<T>
@@ -84,13 +84,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn add(self, rhs: &Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Sub<Self> for Checked<T>
@@ -100,13 +100,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Sub<&Self> for Checked<T>
@@ -116,13 +116,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn sub(self, rhs: &Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Sub<Checked<T>> for &Checked<T>
@@ -132,13 +132,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn sub(self, rhs: Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Sub<&Checked<T>> for &Checked<T>
@@ -148,13 +148,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn sub(self, rhs: &Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Mul<Self> for Checked<T>
@@ -164,13 +164,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn mul(self, rhs: Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Mul<&Self> for Checked<T>
@@ -180,13 +180,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn mul(self, rhs: &Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Mul<Checked<T>> for &Checked<T>
@@ -196,13 +196,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn mul(self, rhs: Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Mul<&Checked<T>> for &Checked<T>
@@ -212,13 +212,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn mul(self, rhs: &Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Div<Self> for Checked<T>
@@ -228,13 +228,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn div(self, rhs: Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_div(rhs))),
-        )
-    }
+    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Div<&Self> for Checked<T>
@@ -244,13 +244,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn div(self, rhs: &Self) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_div(rhs))),
-        )
-    }
+    fn div(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Div<Checked<T>> for &Checked<T>
@@ -260,13 +260,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn div(self, rhs: Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_div(rhs))),
-        )
-    }
+    fn div(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Div<&Checked<T>> for &Checked<T>
@@ -276,13 +276,13 @@ where
     type Output = Checked<T>;
 
     #[inline]
-    fn div(self, rhs: &Checked<T>) -> Self::Output {
-        Checked(
-            self.0
-                .as_ref()
-                .and_then(|lhs| rhs.0.as_ref().and_then(|rhs| lhs.checked_div(rhs))),
-        )
-    }
+    fn div(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> CtEq for Checked<T>
@@ -290,9 +290,9 @@ where
     T: CtEq,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T> CtSelect for Checked<T>
@@ -300,36 +300,36 @@ where
     T: CtSelect,
 {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Default for Checked<T>
 where
     T: Default,
 {
-    fn default() -> Self {
-        Self::new(T::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Checked<T>> for CtOption<T> {
-    fn from(checked: Checked<T>) -> CtOption<T> {
-        checked.0
-    }
+    fn from(checked: Checked<T>) -> CtOption<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<CtOption<T>> for Checked<T> {
-    fn from(ct_option: CtOption<T>) -> Checked<T> {
-        Checked(ct_option)
-    }
+    fn from(ct_option: CtOption<T>) -> Checked<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<Checked<T>> for Option<T> {
-    fn from(checked: Checked<T>) -> Option<T> {
-        checked.0.into()
-    }
+    fn from(checked: Checked<T>) -> Option<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -337,11 +337,11 @@ impl<'de, T: Default + Deserialize<'de>> Deserialize<'de> for Checked<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let value = Option::<T>::deserialize(deserializer)?;
-        let choice = Choice::from_u8_lsb(value.is_some().into());
-        Ok(Self(CtOption::new(value.unwrap_or_default(), choice)))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -349,9 +349,9 @@ impl<T: Copy + Serialize> Serialize for Checked<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.into_option().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -361,9 +361,9 @@ where
     Self: CtSelect,
 {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -372,9 +372,9 @@ where
     Self: CtEq,
 {
     #[inline]
-    fn ct_eq(&self, rhs: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, rhs).into()
-    }
+    fn ct_eq(&self, rhs: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

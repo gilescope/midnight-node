@@ -113,21 +113,21 @@ impl From<Option<VMGcRef>> for TableElement {
 }
 
 impl From<VMGcRef> for TableElement {
-    fn from(x: VMGcRef) -> TableElement {
-        TableElement::GcRef(Some(x))
-    }
+    fn from(x: VMGcRef) -> TableElement { unreachable!() 
+
+}
 }
 
 impl From<Option<VMContObj>> for TableElement {
-    fn from(c: Option<VMContObj>) -> TableElement {
-        TableElement::ContRef(c)
-    }
+    fn from(c: Option<VMContObj>) -> TableElement { unreachable!() 
+
+}
 }
 
 impl From<VMContObj> for TableElement {
-    fn from(c: VMContObj) -> TableElement {
-        TableElement::ContRef(Some(c))
-    }
+    fn from(c: VMContObj) -> TableElement { unreachable!() 
+
+}
 }
 
 /// At-rest representation of a function in a funcref table.
@@ -1227,13 +1227,13 @@ impl Table {
 
 // The default table representation is an empty funcref table that cannot grow.
 impl Default for Table {
-    fn default() -> Self {
-        Self::from(StaticFuncTable {
-            data: SendSyncPtr::new(NonNull::from(&mut [])),
-            size: 0,
-            lazy_init: false,
-        })
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn vec_reserve_resize<T>(vec: &mut Vec<T>, new_size: usize) -> Result<()> {

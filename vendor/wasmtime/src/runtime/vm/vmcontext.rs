@@ -635,9 +635,9 @@ impl VMGlobalDefinition {
     }
 
     /// Return a mutable reference to the value as an u32.
-    pub unsafe fn as_u32_mut(&mut self) -> &mut u32 {
-        unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<u32>()) }
-    }
+    pub unsafe fn as_u32_mut(&mut self) -> &mut u32 { unreachable!() 
+
+}
 
     /// Return a reference to the value as an i64.
     pub unsafe fn as_i64(&self) -> &i64 {
@@ -655,19 +655,19 @@ impl VMGlobalDefinition {
     }
 
     /// Return a mutable reference to the value as an u64.
-    pub unsafe fn as_u64_mut(&mut self) -> &mut u64 {
-        unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<u64>()) }
-    }
+    pub unsafe fn as_u64_mut(&mut self) -> &mut u64 { unreachable!() 
+
+}
 
     /// Return a reference to the value as an f32.
-    pub unsafe fn as_f32(&self) -> &f32 {
-        unsafe { &*(self.storage.as_ref().as_ptr().cast::<f32>()) }
-    }
+    pub unsafe fn as_f32(&self) -> &f32 { unreachable!() 
+
+}
 
     /// Return a mutable reference to the value as an f32.
-    pub unsafe fn as_f32_mut(&mut self) -> &mut f32 {
-        unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<f32>()) }
-    }
+    pub unsafe fn as_f32_mut(&mut self) -> &mut f32 { unreachable!() 
+
+}
 
     /// Return a reference to the value as f32 bits.
     pub unsafe fn as_f32_bits(&self) -> &u32 {
@@ -680,14 +680,14 @@ impl VMGlobalDefinition {
     }
 
     /// Return a reference to the value as an f64.
-    pub unsafe fn as_f64(&self) -> &f64 {
-        unsafe { &*(self.storage.as_ref().as_ptr().cast::<f64>()) }
-    }
+    pub unsafe fn as_f64(&self) -> &f64 { unreachable!() 
+
+}
 
     /// Return a mutable reference to the value as an f64.
-    pub unsafe fn as_f64_mut(&mut self) -> &mut f64 {
-        unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<f64>()) }
-    }
+    pub unsafe fn as_f64_mut(&mut self) -> &mut f64 { unreachable!() 
+
+}
 
     /// Return a reference to the value as f64 bits.
     pub unsafe fn as_f64_bits(&self) -> &u64 {
@@ -718,14 +718,14 @@ impl VMGlobalDefinition {
     }
 
     /// Return a reference to the value as u128 bits.
-    pub unsafe fn as_u128_bits(&self) -> &[u8; 16] {
-        unsafe { &*(self.storage.as_ref().as_ptr().cast::<[u8; 16]>()) }
-    }
+    pub unsafe fn as_u128_bits(&self) -> &[u8; 16] { unreachable!() 
+
+}
 
     /// Return a mutable reference to the value as u128 bits.
-    pub unsafe fn as_u128_bits_mut(&mut self) -> &mut [u8; 16] {
-        unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<[u8; 16]>()) }
-    }
+    pub unsafe fn as_u128_bits_mut(&mut self) -> &mut [u8; 16] { unreachable!() 
+
+}
 
     /// Return a reference to the global value as a borrowed GC reference.
     pub unsafe fn as_gc_ref(&self) -> Option<&VMGcRef> {
@@ -751,14 +751,14 @@ impl VMGlobalDefinition {
     }
 
     /// Write a GC reference into this global value.
-    pub unsafe fn write_gc_ref(&mut self, gc_store: &mut GcStore, gc_ref: Option<&VMGcRef>) {
-        assert!(cfg!(feature = "gc") || gc_ref.is_none());
+    pub unsafe fn write_gc_ref(&mut self, gc_store: &mut GcStore, gc_ref: Option<&VMGcRef>) { unreachable!() 
 
-        let dest = unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<Option<VMGcRef>>()) };
-        assert!(cfg!(feature = "gc") || dest.is_none());
 
-        gc_store.write_gc_ref(dest, gc_ref)
-    }
+
+
+
+
+}
 
     /// Return a reference to the value as a `VMFuncRef`.
     pub unsafe fn as_func_ref(&self) -> *mut VMFuncRef {
@@ -922,24 +922,24 @@ impl VMFuncRef {
         vm: InterpreterRef<'_>,
         caller: NonNull<VMContext>,
         args_and_results: NonNull<[ValRaw]>,
-    ) -> bool {
-        // If `caller` is actually a `VMArrayCallHostFuncContext` then skip the
-        // interpreter, even though it's available, as `array_call` will be
-        // native code.
-        unsafe {
-            if me.as_ref().vmctx.as_non_null().as_ref().magic
-                == wasmtime_environ::VM_ARRAY_CALL_HOST_FUNC_MAGIC
-            {
-                return Self::array_call_native(me, caller, args_and_results);
-            }
-            vm.call(
-                me.as_ref().array_call.as_non_null().cast(),
-                me.as_ref().vmctx.as_non_null(),
-                caller,
-                args_and_results,
-            )
-        }
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn array_call_native(

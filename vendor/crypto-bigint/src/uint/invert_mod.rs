@@ -258,9 +258,9 @@ impl<const LIMBS: usize> Odd<Uint<LIMBS>> {
 impl<const LIMBS: usize> InvertMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn invert_mod(&self, modulus: &NonZero<Self>) -> CtOption<Self> {
-        self.invert_mod(modulus)
-    }
+    fn invert_mod(&self, modulus: &NonZero<Self>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

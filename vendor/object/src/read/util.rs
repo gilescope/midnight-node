@@ -16,17 +16,17 @@ use crate::read::ReadRef;
 pub struct Bytes<'data>(pub &'data [u8]);
 
 impl<'data> fmt::Debug for Bytes<'data> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        debug_list_bytes(self.0, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data> Bytes<'data> {
     /// Return the length of the byte slice.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return true if the byte slice is empty.
     #[inline]
@@ -115,27 +115,27 @@ impl<'data> Bytes<'data> {
     ///
     /// Returns an error if there are too few bytes or the offset is incorrectly aligned.
     #[inline]
-    pub fn read_slice<T: Pod>(&mut self, count: usize) -> Result<&'data [T], ()> {
-        match slice_from_bytes(self.0, count) {
-            Ok((value, tail)) => {
-                self.0 = tail;
-                Ok(value)
-            }
-            Err(()) => {
-                self.0 = &[];
-                Err(())
-            }
-        }
-    }
+    pub fn read_slice<T: Pod>(&mut self, count: usize) -> Result<&'data [T], ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a reference to a slice of `Pod` structs at the given offset of the byte slice.
     ///
     /// Returns an error if there are too few bytes or the offset is incorrectly aligned.
     #[inline]
-    pub fn read_slice_at<T: Pod>(mut self, offset: usize, count: usize) -> Result<&'data [T], ()> {
-        self.skip(offset)?;
-        self.read_slice(count)
-    }
+    pub fn read_slice_at<T: Pod>(mut self, offset: usize, count: usize) -> Result<&'data [T], ()> { unreachable!() 
+
+
+}
 
     /// Read a null terminated string.
     ///
@@ -161,10 +161,10 @@ impl<'data> Bytes<'data> {
     ///
     /// Does not assume any encoding. Does not return the null byte.
     #[inline]
-    pub fn read_string_at(mut self, offset: usize) -> Result<&'data [u8], ()> {
-        self.skip(offset)?;
-        self.read_string()
-    }
+    pub fn read_string_at(mut self, offset: usize) -> Result<&'data [u8], ()> { unreachable!() 
+
+
+}
 
     /// Read an unsigned LEB128 number.
     pub fn read_uleb128(&mut self) -> Result<u64, ()> {
@@ -210,29 +210,29 @@ impl<'data> Bytes<'data> {
 }
 
 // Only for Debug impl of `Bytes`.
-fn debug_list_bytes(bytes: &[u8], fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-    let mut list = fmt.debug_list();
-    list.entries(bytes.iter().take(8).copied().map(DebugByte));
-    if bytes.len() > 8 {
-        list.entry(&DebugLen(bytes.len()));
-    }
-    list.finish()
+fn debug_list_bytes(bytes: &[u8], fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
 }
 
 struct DebugByte(u8);
 
 impl fmt::Debug for DebugByte {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "0x{:02x}", self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 struct DebugLen(usize);
 
 impl fmt::Debug for DebugLen {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "...; {}", self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A newtype for byte strings.
@@ -244,9 +244,9 @@ impl fmt::Debug for DebugLen {
 pub(crate) struct ByteString<'data>(pub &'data [u8]);
 
 impl<'data> fmt::Debug for ByteString<'data> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "\"{}\"", String::from_utf8_lossy(self.0))
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[allow(dead_code)]
@@ -261,10 +261,10 @@ pub(crate) fn data_range(
     data_address: u64,
     range_address: u64,
     size: u64,
-) -> Option<&[u8]> {
-    let offset = range_address.checked_sub(data_address)?;
-    data.get(offset.try_into().ok()?..)?
-        .get(..size.try_into().ok()?)
+) -> Option<&[u8]> { unreachable!() 
+
+
+
 }
 
 /// A table of zero-terminated strings.

@@ -110,32 +110,32 @@ unsafe impl lock_api::RawMutex for RawMutex {
     }
 
     #[inline]
-    fn is_locked(&self) -> bool {
-        let state = self.state.load(Ordering::Relaxed);
-        state & LOCKED_BIT != 0
-    }
+    fn is_locked(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 unsafe impl lock_api::RawMutexFair for RawMutex {
     #[inline]
-    unsafe fn unlock_fair(&self) {
-        deadlock::release_resource(self as *const _ as usize);
-        if self
-            .state
-            .compare_exchange(LOCKED_BIT, 0, Ordering::Release, Ordering::Relaxed)
-            .is_ok()
-        {
-            return;
-        }
-        self.unlock_slow(true);
-    }
+    unsafe fn unlock_fair(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn bump(&self) {
-        if self.state.load(Ordering::Relaxed) & PARKED_BIT != 0 {
-            self.bump_slow();
-        }
-    }
+    unsafe fn bump(&self) { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl lock_api::RawMutexTimed for RawMutex {
@@ -143,21 +143,21 @@ unsafe impl lock_api::RawMutexTimed for RawMutex {
     type Instant = Instant;
 
     #[inline]
-    fn try_lock_until(&self, timeout: Instant) -> bool {
-        let result = if self
-            .state
-            .compare_exchange_weak(0, LOCKED_BIT, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-        {
-            true
-        } else {
-            self.lock_slow(Some(timeout))
-        };
-        if result {
-            unsafe { deadlock::acquire_resource(self as *const _ as usize) };
-        }
-        result
-    }
+    fn try_lock_until(&self, timeout: Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn try_lock_for(&self, timeout: Duration) -> bool {
@@ -323,9 +323,9 @@ impl RawMutex {
     }
 
     #[cold]
-    fn bump_slow(&self) {
-        unsafe { deadlock::release_resource(self as *const _ as usize) };
-        self.unlock_slow(true);
-        self.lock();
-    }
+    fn bump_slow(&self) { unreachable!() 
+
+
+
+}
 }

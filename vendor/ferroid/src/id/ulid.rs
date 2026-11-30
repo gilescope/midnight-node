@@ -28,26 +28,26 @@ pub trait UlidId: Id {
     fn from_components(timestamp: Self::Ty, random: Self::Ty) -> Self;
 
     /// Returns true if the current sequence value can be incremented.
-    fn has_random_room(&self) -> bool {
-        self.random() < Self::max_random()
-    }
+    fn has_random_room(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the next sequence value.
-    fn next_random(&self) -> Self::Ty {
-        self.random() + Self::ONE
-    }
+    fn next_random(&self) -> Self::Ty { unreachable!() 
+
+}
 
     /// Returns a new ID with the random portion incremented.
     #[must_use]
-    fn increment_random(&self) -> Self {
-        Self::from_components(self.timestamp(), self.next_random())
-    }
+    fn increment_random(&self) -> Self { unreachable!() 
+
+}
 
     /// Returns a new ID for a newer timestamp with sequence reset to zero.
     #[must_use]
-    fn rollover_to_timestamp(&self, ts: Self::Ty, rand: Self::Ty) -> Self {
-        Self::from_components(ts, rand)
-    }
+    fn rollover_to_timestamp(&self, ts: Self::Ty, rand: Self::Ty) -> Self { unreachable!() 
+
+}
 
     /// Returns `true` if the ID's internal structure is valid, such as reserved
     /// bits being unset or fields within expected ranges.

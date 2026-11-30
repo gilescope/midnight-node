@@ -23,24 +23,24 @@ pin_project! {
 }
 
 impl<'a, F: Future> WithCancellationTokenFuture<'a, F> {
-    pub(crate) fn new(cancellation_token: &'a CancellationToken, future: F) -> Self {
-        Self {
-            run_until_cancelled: (!cancellation_token.is_cancelled())
-                .then(|| RunUntilCancelledFuture::new(cancellation_token, future)),
-        }
-    }
+    pub(crate) fn new(cancellation_token: &'a CancellationToken, future: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, F: Future> Future for WithCancellationTokenFuture<'a, F> {
     type Output = Option<F::Output>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        match this.run_until_cancelled.as_pin_mut() {
-            Some(fut) => fut.poll(cx),
-            None => Poll::Ready(None),
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -58,22 +58,22 @@ pin_project! {
 }
 
 impl<F: Future> WithCancellationTokenFutureOwned<F> {
-    pub(crate) fn new(cancellation_token: CancellationToken, future: F) -> Self {
-        Self {
-            run_until_cancelled: (!cancellation_token.is_cancelled())
-                .then(|| RunUntilCancelledFutureOwned::new(cancellation_token, future)),
-        }
-    }
+    pub(crate) fn new(cancellation_token: CancellationToken, future: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: Future> Future for WithCancellationTokenFutureOwned<F> {
     type Output = Option<F::Output>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        match this.run_until_cancelled.as_pin_mut() {
-            Some(fut) => fut.poll(cx),
-            None => Poll::Ready(None),
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+}
 }

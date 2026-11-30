@@ -137,44 +137,44 @@ impl serde::Serialize for MIRToStakeCredentials {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let vec = self
-            .rewards
-            .iter()
-            .map(|(k, v)| StakeToCoin {
-                stake_cred: k.clone(),
-                amount: v.clone(),
-            })
-            .collect::<Vec<StakeToCoin>>();
-        vec.serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for MIRToStakeCredentials {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let map = Vec::<StakeToCoin>::deserialize(deserializer)?
-            .into_iter()
-            .map(|v| (v.stake_cred, v.amount));
+    { unreachable!() 
 
-        Ok(Self {
-            rewards: map.collect(),
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for MIRToStakeCredentials {
-    fn schema_name() -> String {
-        String::from("MIRToStakeCredentials")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<StakeToCoin>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<StakeToCoin>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 #[wasm_bindgen]

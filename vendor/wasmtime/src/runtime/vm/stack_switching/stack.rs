@@ -24,19 +24,19 @@ pub struct VMContinuationStack(imp::VMContinuationStack);
 
 impl VMContinuationStack {
     /// Creates a new fiber stack of the given size.
-    pub fn new(size: usize) -> Result<Self> {
-        Ok(Self(imp::VMContinuationStack::new(size)?))
-    }
+    pub fn new(size: usize) -> Result<Self> { unreachable!() 
+
+}
 
     /// Returns a stack of size 0.
-    pub fn unallocated() -> Self {
-        Self(imp::VMContinuationStack::unallocated())
-    }
+    pub fn unallocated() -> Self { unreachable!() 
+
+}
 
     /// Is this stack unallocated/of size 0?
-    pub fn is_unallocated(&self) -> bool {
-        imp::VMContinuationStack::is_unallocated(&self.0)
-    }
+    pub fn is_unallocated(&self) -> bool { unreachable!() 
+
+}
 
     /// Creates a new fiber stack with the given pointer to the bottom of the
     /// stack plus the byte length of the stack.
@@ -50,25 +50,25 @@ impl VMContinuationStack {
     ///
     /// The caller must properly allocate the stack space with a guard page and
     /// make the pages accessible for correct behavior.
-    pub unsafe fn from_raw_parts(bottom: *mut u8, guard_size: usize, len: usize) -> Result<Self> {
-        Ok(Self(unsafe {
-            imp::VMContinuationStack::from_raw_parts(bottom, guard_size, len)?
-        }))
-    }
+    pub unsafe fn from_raw_parts(bottom: *mut u8, guard_size: usize, len: usize) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Is this a manually-managed stack created from raw parts? If so, it is up
     /// to whoever created it to manage the stack's memory allocation.
-    pub fn is_from_raw_parts(&self) -> bool {
-        self.0.is_from_raw_parts()
-    }
+    pub fn is_from_raw_parts(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets the top of the stack.
     ///
     /// Returns `None` if the platform does not support getting the top of the
     /// stack.
-    pub fn top(&self) -> Option<*mut u8> {
-        self.0.top()
-    }
+    pub fn top(&self) -> Option<*mut u8> { unreachable!() 
+
+}
 
     /// Returns the range of where this stack resides in memory if the platform
     /// supports it.
@@ -87,9 +87,9 @@ impl VMContinuationStack {
     }
 
     /// Returns the stack pointer stored in the Fiber's ControlContext.
-    pub fn control_context_stack_pointer(&self) -> usize {
-        self.0.control_context_stack_pointer()
-    }
+    pub fn control_context_stack_pointer(&self) -> usize { unreachable!() 
+
+}
 
     /// Initializes this stack, such that it will execute the function denoted
     /// by `func_ref`. `parameter_count` and `return_value_count` must be the
@@ -105,13 +105,13 @@ impl VMContinuationStack {
         args: *mut VMHostArray<ValRaw>,
         parameter_count: u32,
         return_value_count: u32,
-    ) {
-        self.0.initialize(
-            func_ref,
-            caller_vmctx,
-            args,
-            parameter_count,
-            return_value_count,
-        )
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+}
 }

@@ -62,12 +62,12 @@ impl<T: FromPrimitive + Num> FromPrimitive for Complex<T> {
 }
 
 impl<T: NumCast + Num> NumCast for Complex<T> {
-    fn from<U: ToPrimitive>(n: U) -> Option<Self> {
-        Some(Complex {
-            re: T::from(n)?,
-            im: T::zero(),
-        })
-    }
+    fn from<U: ToPrimitive>(n: U) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, U> AsPrimitive<U> for Complex<T>
@@ -75,9 +75,9 @@ where
     T: AsPrimitive<U>,
     U: 'static + Copy,
 {
-    fn as_(self) -> U {
-        self.re.as_()
-    }
+    fn as_(self) -> U { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

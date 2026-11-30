@@ -80,64 +80,64 @@ where
     }
 
     /// Returns the endianness.
-    pub fn endian(&self) -> Elf::Endian {
-        self.endian
-    }
+    pub fn endian(&self) -> Elf::Endian { unreachable!() 
+
+}
 
     /// Returns the raw data.
-    pub fn data(&self) -> R {
-        self.data
-    }
+    pub fn data(&self) -> R { unreachable!() 
+
+}
 
     /// Returns the raw ELF file header.
     #[deprecated(note = "Use `elf_header` instead")]
-    pub fn raw_header(&self) -> &'data Elf {
-        self.header
-    }
+    pub fn raw_header(&self) -> &'data Elf { unreachable!() 
+
+}
 
     /// Returns the raw ELF segments.
     #[deprecated(note = "Use `elf_program_headers` instead")]
-    pub fn raw_segments(&self) -> &'data [Elf::ProgramHeader] {
-        self.segments
-    }
+    pub fn raw_segments(&self) -> &'data [Elf::ProgramHeader] { unreachable!() 
+
+}
 
     /// Get the raw ELF file header.
-    pub fn elf_header(&self) -> &'data Elf {
-        self.header
-    }
+    pub fn elf_header(&self) -> &'data Elf { unreachable!() 
+
+}
 
     /// Get the raw ELF program headers.
     ///
     /// Returns an empty slice if the file has no program headers.
-    pub fn elf_program_headers(&self) -> &'data [Elf::ProgramHeader] {
-        self.segments
-    }
+    pub fn elf_program_headers(&self) -> &'data [Elf::ProgramHeader] { unreachable!() 
+
+}
 
     /// Get the ELF section table.
     ///
     /// Returns an empty section table if the file has no section headers.
-    pub fn elf_section_table(&self) -> &SectionTable<'data, Elf, R> {
-        &self.sections
-    }
+    pub fn elf_section_table(&self) -> &SectionTable<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get the ELF symbol table.
     ///
     /// Returns an empty symbol table if the file has no symbol table.
-    pub fn elf_symbol_table(&self) -> &SymbolTable<'data, Elf, R> {
-        &self.symbols
-    }
+    pub fn elf_symbol_table(&self) -> &SymbolTable<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get the ELF dynamic symbol table.
     ///
     /// Returns an empty symbol table if the file has no dynamic symbol table.
-    pub fn elf_dynamic_symbol_table(&self) -> &SymbolTable<'data, Elf, R> {
-        &self.dynamic_symbols
-    }
+    pub fn elf_dynamic_symbol_table(&self) -> &SymbolTable<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get a mapping for linked relocation sections.
-    pub fn elf_relocation_sections(&self) -> &RelocationSections {
-        &self.relocations
-    }
+    pub fn elf_relocation_sections(&self) -> &RelocationSections { unreachable!() 
+
+}
 
     fn raw_section_by_name<'file>(
         &'file self,
@@ -156,15 +156,15 @@ where
     fn zdebug_section_by_name<'file>(
         &'file self,
         section_name: &[u8],
-    ) -> Option<ElfSection<'data, 'file, Elf, R>> {
-        if !section_name.starts_with(b".debug_") {
-            return None;
-        }
-        let mut name = Vec::with_capacity(section_name.len() + 1);
-        name.extend_from_slice(b".zdebug_");
-        name.extend_from_slice(&section_name[7..]);
-        self.raw_section_by_name(&name)
-    }
+    ) -> Option<ElfSection<'data, 'file, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "compression"))]
     fn zdebug_section_by_name<'file>(
@@ -238,82 +238,82 @@ where
         Self: 'file,
         'data: 'file;
 
-    fn architecture(&self) -> Architecture {
-        match (
-            self.header.e_machine(self.endian),
-            self.header.is_class_64(),
-        ) {
-            (elf::EM_AARCH64, true) => Architecture::Aarch64,
-            (elf::EM_AARCH64, false) => Architecture::Aarch64_Ilp32,
-            (elf::EM_ALPHA, true) => Architecture::Alpha,
-            (elf::EM_ARM, _) => Architecture::Arm,
-            (elf::EM_AVR, _) => Architecture::Avr,
-            (elf::EM_BPF, _) => Architecture::Bpf,
-            (elf::EM_CSKY, _) => Architecture::Csky,
-            (elf::EM_MCST_ELBRUS, false) => Architecture::E2K32,
-            (elf::EM_MCST_ELBRUS, true) => Architecture::E2K64,
-            (elf::EM_386, _) => Architecture::I386,
-            (elf::EM_X86_64, false) => Architecture::X86_64_X32,
-            (elf::EM_X86_64, true) => Architecture::X86_64,
-            (elf::EM_HEXAGON, _) => Architecture::Hexagon,
-            (elf::EM_LOONGARCH, false) => Architecture::LoongArch32,
-            (elf::EM_LOONGARCH, true) => Architecture::LoongArch64,
-            (elf::EM_68K, false) => Architecture::M68k,
-            (elf::EM_MIPS, false) => {
-                if (self.header.e_flags(self.endian) & elf::EF_MIPS_ABI2) != 0 {
-                    Architecture::Mips64_N32
-                } else {
-                    Architecture::Mips
-                }
-            }
-            (elf::EM_MIPS, true) => Architecture::Mips64,
-            (elf::EM_MSP430, _) => Architecture::Msp430,
-            (elf::EM_PARISC, _) => Architecture::Hppa,
-            (elf::EM_PPC, _) => Architecture::PowerPc,
-            (elf::EM_PPC64, _) => Architecture::PowerPc64,
-            (elf::EM_RISCV, false) => Architecture::Riscv32,
-            (elf::EM_RISCV, true) => Architecture::Riscv64,
-            // This is either s390 or s390x, depending on the ELF class.
-            // We only support the 64-bit variant s390x here.
-            (elf::EM_S390, true) => Architecture::S390x,
-            (elf::EM_SBF, _) => Architecture::Sbf,
-            (elf::EM_SHARC, false) => Architecture::Sharc,
-            (elf::EM_SPARC, false) => Architecture::Sparc,
-            (elf::EM_SPARC32PLUS, false) => Architecture::Sparc32Plus,
-            (elf::EM_SPARCV9, true) => Architecture::Sparc64,
-            (elf::EM_XTENSA, false) => Architecture::Xtensa,
-            (elf::EM_SH, false) => Architecture::SuperH,
-            _ => Architecture::Unknown,
-        }
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_little_endian(&self) -> bool {
-        self.header.is_little_endian()
-    }
+    fn is_little_endian(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_64(&self) -> bool {
-        self.header.is_class_64()
-    }
+    fn is_64(&self) -> bool { unreachable!() 
 
-    fn kind(&self) -> ObjectKind {
-        match self.header.e_type(self.endian) {
-            elf::ET_REL => ObjectKind::Relocatable,
-            elf::ET_EXEC => ObjectKind::Executable,
-            // TODO: check for `DF_1_PIE`?
-            elf::ET_DYN => ObjectKind::Dynamic,
-            elf::ET_CORE => ObjectKind::Core,
-            _ => ObjectKind::Unknown,
-        }
-    }
+}
 
-    fn segments(&self) -> ElfSegmentIterator<'data, '_, Elf, R> {
-        ElfSegmentIterator {
-            file: self,
-            iter: self.segments.iter(),
-        }
-    }
+    fn kind(&self) -> ObjectKind { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn segments(&self) -> ElfSegmentIterator<'data, '_, Elf, R> { unreachable!() 
+
+
+
+
+}
 
     fn section_by_name_bytes<'file>(
         &'file self,
@@ -323,198 +323,198 @@ where
             .or_else(|| self.zdebug_section_by_name(section_name))
     }
 
-    fn section_by_index(&self, index: SectionIndex) -> read::Result<ElfSection<'data, '_, Elf, R>> {
-        let section = self.sections.section(index)?;
-        Ok(ElfSection {
-            file: self,
-            index,
-            section,
-        })
-    }
+    fn section_by_index(&self, index: SectionIndex) -> read::Result<ElfSection<'data, '_, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn sections(&self) -> ElfSectionIterator<'data, '_, Elf, R> {
         ElfSectionIterator::new(self)
     }
 
-    fn comdats(&self) -> ElfComdatIterator<'data, '_, Elf, R> {
-        ElfComdatIterator::new(self)
-    }
+    fn comdats(&self) -> ElfComdatIterator<'data, '_, Elf, R> { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<ElfSymbol<'data, '_, Elf, R>> {
-        let symbol = self.symbols.symbol(index)?;
-        Ok(ElfSymbol {
-            endian: self.endian,
-            symbols: &self.symbols,
-            index,
-            symbol,
-        })
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<ElfSymbol<'data, '_, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn symbols(&self) -> ElfSymbolIterator<'data, '_, Elf, R> {
         ElfSymbolIterator::new(self.endian, &self.symbols)
     }
 
-    fn symbol_table(&self) -> Option<ElfSymbolTable<'data, '_, Elf, R>> {
-        if self.symbols.is_empty() {
-            return None;
-        }
-        Some(ElfSymbolTable {
-            endian: self.endian,
-            symbols: &self.symbols,
-        })
-    }
+    fn symbol_table(&self) -> Option<ElfSymbolTable<'data, '_, Elf, R>> { unreachable!() 
 
-    fn dynamic_symbols(&self) -> ElfSymbolIterator<'data, '_, Elf, R> {
-        ElfSymbolIterator::new(self.endian, &self.dynamic_symbols)
-    }
 
-    fn dynamic_symbol_table(&self) -> Option<ElfSymbolTable<'data, '_, Elf, R>> {
-        if self.dynamic_symbols.is_empty() {
-            return None;
-        }
-        Some(ElfSymbolTable {
-            endian: self.endian,
-            symbols: &self.dynamic_symbols,
-        })
-    }
+
+
+
+
+
+}
+
+    fn dynamic_symbols(&self) -> ElfSymbolIterator<'data, '_, Elf, R> { unreachable!() 
+
+}
+
+    fn dynamic_symbol_table(&self) -> Option<ElfSymbolTable<'data, '_, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn dynamic_relocations<'file>(
         &'file self,
-    ) -> Option<ElfDynamicRelocationIterator<'data, 'file, Elf, R>> {
-        Some(ElfDynamicRelocationIterator {
-            section_index: SectionIndex(1),
-            file: self,
-            relocations: None,
-        })
-    }
+    ) -> Option<ElfDynamicRelocationIterator<'data, 'file, Elf, R>> { unreachable!() 
 
-    fn imports(&self) -> read::Result<Vec<Import<'data>>> {
-        let versions = self.sections.versions(self.endian, self.data)?;
 
-        let mut imports = Vec::new();
-        for (index, symbol) in self.dynamic_symbols.enumerate() {
-            if symbol.is_undefined(self.endian) {
-                let name = symbol.name(self.endian, self.dynamic_symbols.strings())?;
-                if !name.is_empty() {
-                    let library = if let Some(svt) = versions.as_ref() {
-                        let vi = svt.version_index(self.endian, index);
-                        svt.version(vi)?.and_then(|v| v.file())
-                    } else {
-                        None
-                    }
-                    .unwrap_or(&[]);
-                    imports.push(Import {
-                        name: ByteString(name),
-                        library: ByteString(library),
-                    });
-                }
-            }
-        }
-        Ok(imports)
-    }
 
-    fn exports(&self) -> read::Result<Vec<Export<'data>>> {
-        let mut exports = Vec::new();
-        for symbol in self.dynamic_symbols.iter() {
-            if symbol.is_definition(self.endian) {
-                let name = symbol.name(self.endian, self.dynamic_symbols.strings())?;
-                let address = symbol.st_value(self.endian).into();
-                exports.push(Export {
-                    name: ByteString(name),
-                    address,
-                });
-            }
-        }
-        Ok(exports)
-    }
 
-    fn has_debug_symbols(&self) -> bool {
-        for section in self.sections.iter() {
-            if let Ok(name) = self.sections.section_name(self.endian, section) {
-                if name == b".debug_info" || name == b".zdebug_info" {
-                    return true;
-                }
-            }
-        }
-        false
-    }
 
-    fn build_id(&self) -> read::Result<Option<&'data [u8]>> {
-        let endian = self.endian;
-        // Use section headers if present, otherwise use program headers.
-        if !self.sections.is_empty() {
-            for section in self.sections.iter() {
-                if let Some(mut notes) = section.notes(endian, self.data)? {
-                    while let Some(note) = notes.next()? {
-                        if note.name() == elf::ELF_NOTE_GNU
-                            && note.n_type(endian) == elf::NT_GNU_BUILD_ID
-                        {
-                            return Ok(Some(note.desc()));
-                        }
-                    }
-                }
-            }
-        } else {
-            for segment in self.segments {
-                if let Some(mut notes) = segment.notes(endian, self.data)? {
-                    while let Some(note) = notes.next()? {
-                        if note.name() == elf::ELF_NOTE_GNU
-                            && note.n_type(endian) == elf::NT_GNU_BUILD_ID
-                        {
-                            return Ok(Some(note.desc()));
-                        }
-                    }
-                }
-            }
-        }
-        Ok(None)
-    }
+}
 
-    fn gnu_debuglink(&self) -> read::Result<Option<(&'data [u8], u32)>> {
-        let section = match self.raw_section_by_name(b".gnu_debuglink") {
-            Some(section) => section,
-            None => return Ok(None),
-        };
-        let data = section
-            .section
-            .data(self.endian, self.data)
-            .read_error("Invalid ELF .gnu_debuglink section offset or size")
-            .map(Bytes)?;
-        let filename = data
-            .read_string_at(0)
-            .read_error("Missing ELF .gnu_debuglink filename")?;
-        let crc_offset = util::align(filename.len() + 1, 4);
-        let crc = data
-            .read_at::<U32<_>>(crc_offset)
-            .read_error("Missing ELF .gnu_debuglink crc")?
-            .get(self.endian);
-        Ok(Some((filename, crc)))
-    }
+    fn imports(&self) -> read::Result<Vec<Import<'data>>> { unreachable!() 
 
-    fn gnu_debugaltlink(&self) -> read::Result<Option<(&'data [u8], &'data [u8])>> {
-        let section = match self.raw_section_by_name(b".gnu_debugaltlink") {
-            Some(section) => section,
-            None => return Ok(None),
-        };
-        let mut data = section
-            .section
-            .data(self.endian, self.data)
-            .read_error("Invalid ELF .gnu_debugaltlink section offset or size")
-            .map(Bytes)?;
-        let filename = data
-            .read_string()
-            .read_error("Missing ELF .gnu_debugaltlink filename")?;
-        let build_id = data.0;
-        Ok(Some((filename, build_id)))
-    }
 
-    fn relative_address_base(&self) -> u64 {
-        0
-    }
 
-    fn entry(&self) -> u64 {
-        self.header.e_entry(self.endian).into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn exports(&self) -> read::Result<Vec<Export<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn has_debug_symbols(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn build_id(&self) -> read::Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn gnu_debuglink(&self) -> read::Result<Option<(&'data [u8], u32)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn gnu_debugaltlink(&self) -> read::Result<Option<(&'data [u8], &'data [u8])>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn relative_address_base(&self) -> u64 { unreachable!() 
+
+}
+
+    fn entry(&self) -> u64 { unreachable!() 
+
+}
 
     fn flags(&self) -> FileFlags {
         FileFlags::Elf {
@@ -841,9 +841,9 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader32<Endian> {
     fn is_type_64_sized() -> bool
     where
         Self: Sized,
-    {
-        false
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn e_ident(&self) -> &elf::Ident {
@@ -851,24 +851,24 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader32<Endian> {
     }
 
     #[inline]
-    fn e_type(&self, endian: Self::Endian) -> u16 {
-        self.e_type.get(endian)
-    }
+    fn e_type(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn e_machine(&self, endian: Self::Endian) -> u16 {
-        self.e_machine.get(endian)
-    }
+    fn e_machine(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn e_version(&self, endian: Self::Endian) -> u32 {
-        self.e_version.get(endian)
-    }
+    fn e_version(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn e_entry(&self, endian: Self::Endian) -> Self::Word {
-        self.e_entry.get(endian)
-    }
+    fn e_entry(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn e_phoff(&self, endian: Self::Endian) -> Self::Word {
@@ -881,14 +881,14 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader32<Endian> {
     }
 
     #[inline]
-    fn e_flags(&self, endian: Self::Endian) -> u32 {
-        self.e_flags.get(endian)
-    }
+    fn e_flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn e_ehsize(&self, endian: Self::Endian) -> u16 {
-        self.e_ehsize.get(endian)
-    }
+    fn e_ehsize(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
 
     #[inline]
     fn e_phentsize(&self, endian: Self::Endian) -> u16 {
@@ -939,9 +939,9 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader64<Endian> {
     fn is_type_64_sized() -> bool
     where
         Self: Sized,
-    {
-        true
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn e_ident(&self) -> &elf::Ident {
@@ -949,9 +949,9 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader64<Endian> {
     }
 
     #[inline]
-    fn e_type(&self, endian: Self::Endian) -> u16 {
-        self.e_type.get(endian)
-    }
+    fn e_type(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
 
     #[inline]
     fn e_machine(&self, endian: Self::Endian) -> u16 {
@@ -959,14 +959,14 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader64<Endian> {
     }
 
     #[inline]
-    fn e_version(&self, endian: Self::Endian) -> u32 {
-        self.e_version.get(endian)
-    }
+    fn e_version(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn e_entry(&self, endian: Self::Endian) -> Self::Word {
-        self.e_entry.get(endian)
-    }
+    fn e_entry(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn e_phoff(&self, endian: Self::Endian) -> Self::Word {
@@ -984,9 +984,9 @@ impl<Endian: endian::Endian> FileHeader for elf::FileHeader64<Endian> {
     }
 
     #[inline]
-    fn e_ehsize(&self, endian: Self::Endian) -> u16 {
-        self.e_ehsize.get(endian)
-    }
+    fn e_ehsize(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
 
     #[inline]
     fn e_phentsize(&self, endian: Self::Endian) -> u16 {

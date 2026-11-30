@@ -44,18 +44,18 @@ pub fn range_subset<T>(
 where
     T: Copy + Ord + fmt::Debug,
     Range<T>: ExactSizeIterator<Item = T>,
-{
-    let len = range.len();
-    let size = size.into();
+{ unreachable!() 
 
-    size.assert_nonempty();
-    assert!(
-        size.end_incl() <= len,
-        "Maximum size of subset {} exceeds length of input {}",
-        size.end_incl(),
-        len
-    );
-    RangeSubset { range, size }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Strategy to generate `Vec`s by sampling a subset from an index range.
@@ -75,54 +75,54 @@ where
     type Tree = RangeSubsetValueTree<T>;
     type Value = Vec<T>;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> Result<Self::Tree, Reason> {
-        let (min_size, max_size) = (self.size.start(), self.size.end_incl());
+    fn new_tree(&self, runner: &mut TestRunner) -> Result<Self::Tree, Reason> { unreachable!() 
 
-        let count = sample_uniform_incl(runner, min_size, max_size);
 
-        let range_len = self.range.len();
 
-        let mut swaps: HashMap<T, T> = HashMap::default();
 
-        let mut values: Vec<T> = Vec::default();
 
-        let rng = runner.rng();
 
-        // # Performance
-        //
-        // Thanks to specialization this `O(n)` access of `range.nth(…)` ends up being `O(1)`.
 
-        // # Safety
-        //
-        // The offsets `i`/`j` get sampled from `0..count`/`0..range.len()`,
-        // (where `0..count` is shorter, or equal in length to `0..range.len()`)
-        // so unwrapping `range.nth(i).unwrap()` is safe:
 
-        // Apply a Fisher-Yates shuffle:
-        for i in 0..count {
-            let j: usize = rng.random_range(i..range_len);
 
-            let iv = self.range.clone().nth(i).unwrap();
-            let vi = *swaps.get(&iv).unwrap_or(&iv);
 
-            let jv = self.range.clone().nth(j).unwrap();
-            let vj = *swaps.get(&jv).unwrap_or(&jv);
 
-            swaps.insert(iv, vj);
-            swaps.insert(jv, vi);
-            values.push(vj);
-        }
 
-        let included_values = VarBitSet::saturated(count);
 
-        Ok(RangeSubsetValueTree {
-            values,
-            included_values,
-            shrink: 0,
-            prev_shrink: None,
-            min_size,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `RangeSubsetValueTree` corresponding to `RangeSubset`.
@@ -142,46 +142,46 @@ where
 {
     type Value = Vec<T>;
 
-    fn current(&self) -> Self::Value {
-        self.values
-            .iter()
-            .enumerate()
-            .filter_map(|(index, value)| {
-                self.included_values.test(index).then_some(*value)
-            })
-            .collect()
-    }
+    fn current(&self) -> Self::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.included_values.len() <= self.min_size {
-            return false;
-        }
 
-        while self.shrink < self.values.len()
-            && !self.included_values.test(self.shrink)
-        {
-            self.shrink += 1;
-        }
 
-        if self.shrink >= self.values.len() {
-            self.prev_shrink = None;
-            false
-        } else {
-            self.prev_shrink = Some(self.shrink);
-            self.included_values.clear(self.shrink);
-            self.shrink += 1;
-            true
-        }
-    }
 
-    fn complicate(&mut self) -> bool {
-        if let Some(shrink) = self.prev_shrink.take() {
-            self.included_values.set(shrink);
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

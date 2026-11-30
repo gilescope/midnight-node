@@ -98,46 +98,46 @@ impl<const LIMBS: usize> PrimeParams<LIMBS> {
 }
 
 impl<const LIMBS: usize> CtAssign for PrimeParams<LIMBS> {
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.s.ct_assign(&other.s, choice);
-        self.generator.ct_assign(&other.generator, choice);
-        self.sqrt_exp.ct_assign(&other.sqrt_exp, choice);
-        self.monty_root_unity
-            .ct_assign(&other.monty_root_unity, choice);
-        self.monty_root_unity_p2
-            .ct_assign(&other.monty_root_unity_p2, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 impl<const LIMBS: usize> CtAssignSlice for PrimeParams<LIMBS> {}
 impl<const LIMBS: usize> CtSelectUsingCtAssign for PrimeParams<LIMBS> {}
 
 impl<const LIMBS: usize> CtEq for PrimeParams<LIMBS> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.s.ct_eq(&other.s)
-            & self.generator.ct_eq(&other.generator)
-            & self.sqrt_exp.ct_eq(&other.sqrt_exp)
-            & self.monty_root_unity.ct_eq(&other.monty_root_unity)
-            & self.monty_root_unity_p2.ct_eq(&other.monty_root_unity_p2)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 impl<const LIMBS: usize> CtEqSlice for PrimeParams<LIMBS> {}
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConstantTimeEq for PrimeParams<LIMBS> {
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConditionallySelectable for PrimeParams<LIMBS> {
-    fn conditional_assign(&mut self, src: &Self, choice: subtle::Choice) {
-        self.ct_assign(src, choice.into());
-    }
+    fn conditional_assign(&mut self, src: &Self, choice: subtle::Choice) { unreachable!() 
 
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+}
+
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

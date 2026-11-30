@@ -28,9 +28,9 @@ use super::{
 
 impl hkdf::KeyType for &'static Algorithm {
     #[inline]
-    fn len(&self) -> usize {
-        self.key_len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An AEAD Algorithm.
@@ -138,9 +138,9 @@ pub(super) enum AlgorithmID {
 }
 
 impl PartialEq for Algorithm {
-    fn eq(&self, other: &Self) -> bool {
-        self.id == other.id
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Algorithm {}

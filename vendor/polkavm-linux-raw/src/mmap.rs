@@ -17,65 +17,65 @@ impl Mmap {
         flags: c_uint,
         fd: Option<FdRef>,
         offset: c_ulong,
-    ) -> Result<Self, Error> {
-        let pointer = sys_mmap(address, length, protection, flags, fd, offset)?;
-        Ok(Self { pointer, length })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    fn unmap_inplace(&mut self) -> Result<(), Error> {
-        if self.length > 0 {
-            unsafe {
-                sys_munmap(self.pointer, self.length)?;
-            }
 
-            self.length = 0;
-            self.pointer = core::ptr::NonNull::<c_void>::dangling().as_ptr();
-        }
+}
 
-        Ok(())
-    }
+    fn unmap_inplace(&mut self) -> Result<(), Error> { unreachable!() 
 
-    pub fn unmap(mut self) -> Result<(), Error> {
-        self.unmap_inplace()
-    }
 
-    #[inline]
-    pub fn as_ptr(&self) -> *const c_void {
-        self.pointer
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn unmap(mut self) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_mut_ptr(&self) -> *mut c_void {
-        self.pointer
-    }
+    pub fn as_ptr(&self) -> *const c_void { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_slice(&self) -> &[u8] {
-        unsafe { core::slice::from_raw_parts(self.as_ptr().cast::<u8>(), self.length) }
-    }
+    pub fn as_mut_ptr(&self) -> *mut c_void { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_slice_mut(&mut self) -> &mut [u8] {
-        unsafe { core::slice::from_raw_parts_mut(self.as_mut_ptr().cast::<u8>(), self.length) }
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[inline]
-    pub fn len(&self) -> usize {
-        self.length
-    }
+    pub fn as_slice_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
+
+    #[inline]
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Default for Mmap {
-    fn default() -> Self {
-        Self {
-            pointer: core::ptr::NonNull::<u8>::dangling().as_ptr().cast::<c_void>(),
-            length: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Drop for Mmap {
-    fn drop(&mut self) {
-        let _ = self.unmap_inplace();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }

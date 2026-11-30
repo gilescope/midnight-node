@@ -38,32 +38,32 @@ struct SliceRemapper<'x, T: ?Sized> {
 }
 
 impl<'x, T: DiffableStr + ?Sized> SliceRemapper<'x, T> {
-    fn new(source: &'x T, slices: &[&'x T]) -> SliceRemapper<'x, T> {
-        let indexes = slices
-            .iter()
-            .scan(0, |state, item| {
-                let start = *state;
-                let end = start + item.len();
-                *state = end;
-                Some(start..end)
-            })
-            .collect();
-        SliceRemapper { source, indexes }
-    }
+    fn new(source: &'x T, slices: &[&'x T]) -> SliceRemapper<'x, T> { unreachable!() 
 
-    fn slice(&self, range: Range<usize>) -> Option<&'x T> {
-        let start = self.indexes.get(range.start)?.start;
-        let end = self.indexes.get(range.end - 1)?.end;
-        Some(self.source.slice(start..end))
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn slice(&self, range: Range<usize>) -> Option<&'x T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: DiffableStr + ?Sized> Index<Range<usize>> for SliceRemapper<'_, T> {
     type Output = T;
 
-    fn index(&self, range: Range<usize>) -> &Self::Output {
-        self.slice(range).expect("out of bounds")
-    }
+    fn index(&self, range: Range<usize>) -> &Self::Output { unreachable!() 
+
+}
 }
 
 /// A remapper that can remap diff ops to the original slices.
@@ -106,12 +106,12 @@ impl<'x, T: DiffableStr + ?Sized> TextDiffRemapper<'x, T> {
         new_slices: &[&'x T],
         old: &'x T,
         new: &'x T,
-    ) -> TextDiffRemapper<'x, T> {
-        TextDiffRemapper {
-            old: SliceRemapper::new(old, old_slices),
-            new: SliceRemapper::new(new, new_slices),
-        }
-    }
+    ) -> TextDiffRemapper<'x, T> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new remapper from a text diff and the original strings.
     pub fn from_text_diff<'old, 'new, 'bufs>(
@@ -122,22 +122,22 @@ impl<'x, T: DiffableStr + ?Sized> TextDiffRemapper<'x, T> {
     where
         'old: 'x,
         'new: 'x,
-    {
-        TextDiffRemapper {
-            old: SliceRemapper::new(old, diff.old_slices()),
-            new: SliceRemapper::new(new, diff.new_slices()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Slices into the old string.
-    pub fn slice_old(&self, range: Range<usize>) -> Option<&'x T> {
-        self.old.slice(range)
-    }
+    pub fn slice_old(&self, range: Range<usize>) -> Option<&'x T> { unreachable!() 
+
+}
 
     /// Slices into the new string.
-    pub fn slice_new(&self, range: Range<usize>) -> Option<&'x T> {
-        self.new.slice(range)
-    }
+    pub fn slice_new(&self, range: Range<usize>) -> Option<&'x T> { unreachable!() 
+
+}
 
     /// Given a diffop yields the changes it encodes against the original strings.
     ///
@@ -213,11 +213,11 @@ pub fn diff_slices<'x, T: PartialEq + Hash + Ord>(
     alg: Algorithm,
     old: &'x [T],
     new: &'x [T],
-) -> Vec<(ChangeTag, &'x [T])> {
-    capture_diff_slices(alg, old, new)
-        .iter()
-        .flat_map(|op| op.iter_slices(old, new))
-        .collect()
+) -> Vec<(ChangeTag, &'x [T])> { unreachable!() 
+
+
+
+
 }
 
 /// Shortcut for making a character level diff.
@@ -241,15 +241,15 @@ pub fn diff_chars<'x, T: DiffableStrRef + ?Sized>(
     alg: Algorithm,
     old: &'x T,
     new: &'x T,
-) -> Vec<(ChangeTag, &'x T::Output)> {
-    let old = old.as_diffable_str();
-    let new = new.as_diffable_str();
-    let diff = TextDiff::configure().algorithm(alg).diff_chars(old, new);
-    let remapper = TextDiffRemapper::from_text_diff(&diff, old, new);
-    diff.ops()
-        .iter()
-        .flat_map(move |x| remapper.iter_slices(x))
-        .collect()
+) -> Vec<(ChangeTag, &'x T::Output)> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Shortcut for making a word level diff.
@@ -273,15 +273,15 @@ pub fn diff_words<'x, T: DiffableStrRef + ?Sized>(
     alg: Algorithm,
     old: &'x T,
     new: &'x T,
-) -> Vec<(ChangeTag, &'x T::Output)> {
-    let old = old.as_diffable_str();
-    let new = new.as_diffable_str();
-    let diff = TextDiff::configure().algorithm(alg).diff_words(old, new);
-    let remapper = TextDiffRemapper::from_text_diff(&diff, old, new);
-    diff.ops()
-        .iter()
-        .flat_map(move |x| remapper.iter_slices(x))
-        .collect()
+) -> Vec<(ChangeTag, &'x T::Output)> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Shortcut for making a unicode word level diff.
@@ -313,17 +313,17 @@ pub fn diff_unicode_words<'x, T: DiffableStrRef + ?Sized>(
     alg: Algorithm,
     old: &'x T,
     new: &'x T,
-) -> Vec<(ChangeTag, &'x T::Output)> {
-    let old = old.as_diffable_str();
-    let new = new.as_diffable_str();
-    let diff = TextDiff::configure()
-        .algorithm(alg)
-        .diff_unicode_words(old, new);
-    let remapper = TextDiffRemapper::from_text_diff(&diff, old, new);
-    diff.ops()
-        .iter()
-        .flat_map(move |x| remapper.iter_slices(x))
-        .collect()
+) -> Vec<(ChangeTag, &'x T::Output)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Shortcut for making a grapheme level diff.
@@ -354,17 +354,17 @@ pub fn diff_graphemes<'x, T: DiffableStrRef + ?Sized>(
     alg: Algorithm,
     old: &'x T,
     new: &'x T,
-) -> Vec<(ChangeTag, &'x T::Output)> {
-    let old = old.as_diffable_str();
-    let new = new.as_diffable_str();
-    let diff = TextDiff::configure()
-        .algorithm(alg)
-        .diff_graphemes(old, new);
-    let remapper = TextDiffRemapper::from_text_diff(&diff, old, new);
-    diff.ops()
-        .iter()
-        .flat_map(move |x| remapper.iter_slices(x))
-        .collect()
+) -> Vec<(ChangeTag, &'x T::Output)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Shortcut for making a line diff.
@@ -389,13 +389,13 @@ pub fn diff_lines<'x, T: DiffableStrRef + ?Sized>(
     alg: Algorithm,
     old: &'x T,
     new: &'x T,
-) -> Vec<(ChangeTag, &'x T::Output)> {
-    TextDiff::configure()
-        .algorithm(alg)
-        .diff_lines(old, new)
-        .iter_all_changes()
-        .map(|change| (change.tag(), change.value()))
-        .collect()
+) -> Vec<(ChangeTag, &'x T::Output)> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[test]

@@ -83,9 +83,9 @@ impl From<u32> for ConnectionId {
 }
 
 impl From<usize> for ConnectionId {
-	fn from(id: usize) -> Self {
-		Self(id)
-	}
+	fn from(id: usize) -> Self { unreachable!() 
+
+}
 }
 
 /// Max response size.
@@ -126,20 +126,20 @@ pub enum CallOrSubscription {
 
 impl CallOrSubscription {
 	/// Extract the JSON-RPC response.
-	pub fn as_response(&self) -> &MethodResponse {
-		match &self {
-			Self::Subscription(r) => r,
-			Self::Call(r) => r,
-		}
-	}
+	pub fn as_response(&self) -> &MethodResponse { unreachable!() 
+
+
+
+
+}
 
 	/// Extract the JSON-RPC response.
-	pub fn into_response(self) -> MethodResponse {
-		match self {
-			Self::Subscription(r) => r,
-			Self::Call(r) => r,
-		}
-	}
+	pub fn into_response(self) -> MethodResponse { unreachable!() 
+
+
+
+
+}
 }
 
 /// Callback wrapper that can be either sync or async.
@@ -169,16 +169,16 @@ pub enum MethodKind {
 }
 
 impl std::fmt::Display for MethodKind {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		let s = match self {
-			Self::Subscription => "subscription",
-			Self::MethodCall => "method call",
-			Self::NotFound => "method not found",
-			Self::Unsubscription => "unsubscription",
-		};
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
 
-		write!(f, "{s}")
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// Result of a method, either direct value or a future of one.
@@ -190,23 +190,23 @@ pub enum MethodResult<T> {
 }
 
 impl<T: Debug> Debug for MethodResult<T> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			MethodResult::Sync(result) => result.fmt(f),
-			MethodResult::Async(_) => f.write_str("<future>"),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Debug for MethodCallback {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			Self::Async(_) => write!(f, "Async"),
-			Self::Sync(_) => write!(f, "Sync"),
-			Self::Subscription(_) => write!(f, "Subscription"),
-			Self::Unsubscription(_) => write!(f, "Unsubscription"),
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Reference-counted, clone-on-write collection of synchronous and asynchronous methods.
@@ -218,9 +218,9 @@ pub struct Methods {
 
 impl Methods {
 	/// Creates a new empty [`Methods`].
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Verifies that the method name is not already taken, and returns an error if it is.
 	pub fn verify_method_name(&mut self, name: &'static str) -> Result<(), RegisterMethodError> {
@@ -268,9 +268,9 @@ impl Methods {
 	}
 
 	/// Returns the method callback.
-	pub fn method(&self, method_name: &str) -> Option<&MethodCallback> {
-		self.callbacks.get(method_name)
-	}
+	pub fn method(&self, method_name: &str) -> Option<&MethodCallback> { unreachable!() 
+
+}
 
 	/// Returns the method callback along with its name. The returned name is same as the
 	/// `method_name`, but its lifetime bound is `'static`.
@@ -305,15 +305,15 @@ impl Methods {
 		&self,
 		method: &str,
 		params: Params,
-	) -> Result<T, MethodsError> {
-		let params = params.to_rpc_params()?;
-		let req = Request::new(method.into(), params.as_ref().map(|p| p.as_ref()), Id::Number(0));
-		tracing::trace!(target: LOG_TARGET, "[Methods::call] Method: {:?}, params: {:?}", method, params);
-		let (rp, _) = self.inner_call(req, 1, mock_subscription_permit()).await;
+	) -> Result<T, MethodsError> { unreachable!() 
 
-		let rp = serde_json::from_str::<Response<T>>(&rp)?;
-		ResponseSuccess::try_from(rp).map(|s| s.result).map_err(|e| MethodsError::JsonRpc(e.into_owned()))
-	}
+
+
+
+
+
+
+}
 
 	/// Make a request (JSON-RPC method call or subscription) by using raw JSON.
 	///
@@ -351,13 +351,13 @@ impl Methods {
 		&self,
 		request: &str,
 		buf_size: usize,
-	) -> Result<(String, mpsc::Receiver<String>), serde_json::Error> {
-		tracing::trace!("[Methods::raw_json_request] Request: {:?}", request);
-		let req: Request = serde_json::from_str(request)?;
-		let (resp, rx) = self.inner_call(req, buf_size, mock_subscription_permit()).await;
+	) -> Result<(String, mpsc::Receiver<String>), serde_json::Error> { unreachable!() 
 
-		Ok((resp, rx))
-	}
+
+
+
+
+}
 
 	/// Execute a callback.
 	async fn inner_call(
@@ -365,50 +365,50 @@ impl Methods {
 		req: Request<'_>,
 		buf_size: usize,
 		subscription_permit: SubscriptionPermit,
-	) -> RawRpcResponse {
-		let (tx, mut rx) = mpsc::channel(buf_size);
-		// The extensions is always empty when calling the method directly because decoding an JSON-RPC
-		// request doesn't have any extensions.
-		let Request { id, method, params, .. } = req;
-		let params = Params::new(params.as_ref().map(|params| params.as_ref().get()));
-		let max_response_size = usize::MAX;
-		let conn_id = ConnectionId(0);
-		let mut ext = self.extensions.clone();
-		ext.insert(conn_id);
+	) -> RawRpcResponse { unreachable!() 
 
-		let response = match self.method(&method) {
-			None => MethodResponse::error(id, ErrorObject::from(ErrorCode::MethodNotFound)),
-			Some(MethodCallback::Sync(cb)) => (cb)(id, params, max_response_size, ext),
-			Some(MethodCallback::Async(cb)) => {
-				(cb)(id.into_owned(), params.into_owned(), conn_id, max_response_size, ext).await
-			}
-			Some(MethodCallback::Subscription(cb)) => {
-				let conn_state =
-					SubscriptionState { conn_id, id_provider: &RandomIntegerIdProvider, subscription_permit };
-				let res = (cb)(id, params, MethodSink::new(tx.clone()), conn_state, ext).await;
 
-				// This message is not used because it's used for metrics so we discard in other to
-				// not read once this is used for subscriptions.
-				//
-				// The same information is part of `res` above.
-				let _ = rx.recv().await.expect("Every call must at least produce one response; qed");
 
-				res
-			}
-			Some(MethodCallback::Unsubscription(cb)) => (cb)(id, params, conn_id, max_response_size, ext),
-		};
 
-		let is_success = response.is_success();
-		let (rp, notif) = response.into_parts();
 
-		if let Some(n) = notif {
-			n.notify(is_success);
-		}
 
-		tracing::trace!(target: LOG_TARGET, "[Methods::inner_call] Method: {}, response: {}", method, rp);
 
-		(rp, rx)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Helper to create a subscription on the `RPC module` without having to spin up a server.
 	///
@@ -441,9 +441,9 @@ impl Methods {
 		&self,
 		sub_method: &str,
 		params: impl ToRpcParams,
-	) -> Result<Subscription, MethodsError> {
-		self.subscribe(sub_method, params, u32::MAX as usize).await
-	}
+	) -> Result<Subscription, MethodsError> { unreachable!() 
+
+}
 
 	/// Similar to [`Methods::subscribe_unbounded`] but it's using a bounded channel and the buffer capacity must be
 	/// provided.
@@ -453,21 +453,21 @@ impl Methods {
 		sub_method: &str,
 		params: impl ToRpcParams,
 		buf_size: usize,
-	) -> Result<Subscription, MethodsError> {
-		let params = params.to_rpc_params()?;
-		let req = Request::new(sub_method.into(), params.as_ref().map(|p| p.as_ref()), Id::Number(0));
+	) -> Result<Subscription, MethodsError> { unreachable!() 
 
-		tracing::trace!(target: LOG_TARGET, "[Methods::subscribe] Method: {}, params: {:?}", sub_method, params);
 
-		let (resp, rx) = self.inner_call(req, buf_size, mock_subscription_permit()).await;
 
-		// TODO: hack around the lifetime on the `SubscriptionId` by deserialize first to serde_json::Value.
-		let as_success: ResponseSuccess<serde_json::Value> = serde_json::from_str::<Response<_>>(&resp)?.try_into()?;
 
-		let sub_id = as_success.result.try_into().map_err(|_| MethodsError::InvalidSubscriptionId(resp.clone()))?;
 
-		Ok(Subscription { sub_id, rx })
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Returns an `Iterator` with all the method names registered on this server.
 	pub fn method_names(&self) -> impl Iterator<Item = &'static str> + '_ {
@@ -475,9 +475,9 @@ impl Methods {
 	}
 
 	/// Similar to [`Methods::extensions_mut`] but it's immutable.
-	pub fn extensions(&mut self) -> &Extensions {
-		&self.extensions
-	}
+	pub fn extensions(&mut self) -> &Extensions { unreachable!() 
+
+}
 
 	/// Get a mutable reference to the extensions to add or remove data from
 	/// the extensions.
@@ -549,11 +549,11 @@ impl<Context> RpcModule<Context> {
 	}
 
 	/// Transform a module into an `RpcModule<()>` (unit context).
-	pub fn remove_context(self) -> RpcModule<()> {
-		let mut module = RpcModule::new(());
-		module.methods = self.methods;
-		module
-	}
+	pub fn remove_context(self) -> RpcModule<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<Context> From<RpcModule<Context>> for Methods {
@@ -1052,6 +1052,6 @@ impl<Context: Send + Sync + 'static> RpcModule<Context> {
 	}
 }
 
-fn mock_subscription_permit() -> SubscriptionPermit {
-	BoundedSubscriptions::new(1).acquire().expect("1 permit should exist; qed")
+fn mock_subscription_permit() -> SubscriptionPermit { unreachable!() 
+
 }

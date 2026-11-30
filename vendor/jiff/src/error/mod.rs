@@ -97,9 +97,9 @@ impl Error {
     /// let err = Error::from_args(format_args!("something failed"));
     /// assert_eq!(err.to_string(), "something failed");
     /// ```
-    pub fn from_args<'a>(message: core::fmt::Arguments<'a>) -> Error {
-        Error::from(ErrorKind::Adhoc(AdhocError::from_args(message)))
-    }
+    pub fn from_args<'a>(message: core::fmt::Arguments<'a>) -> Error { unreachable!() 
+
+}
 
     /// Returns true when this error originated as a result of a value being
     /// out of Jiff's supported range.
@@ -113,13 +113,13 @@ impl Error {
     /// assert!("2025-02-29".parse::<Date>().unwrap_err().is_range());
     /// assert!(Date::strptime("%Y-%m-%d", "2025-02-29").unwrap_err().is_range());
     /// ```
-    pub fn is_range(&self) -> bool {
-        use self::ErrorKind::*;
-        matches!(
-            *self.root().kind(),
-            Bounds(_) | SpecialBounds(_) | ITimeRange(_)
-        )
-    }
+    pub fn is_range(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true when this error originated as a result of an invalid
     /// configuration of parameters to a function call.
@@ -166,20 +166,20 @@ impl Error {
     /// let err = time1.until((Unit::Day, time2)).unwrap_err();
     /// assert!(err.is_invalid_parameter());
     /// ```
-    pub fn is_invalid_parameter(&self) -> bool {
-        use self::civil::Error as CivilError;
-        use self::ErrorKind::*;
+    pub fn is_invalid_parameter(&self) -> bool { unreachable!() 
 
-        matches!(
-            *self.root().kind(),
-            UnitConfig(_)
-                | Civil(
-                    CivilError::IllegalTimeWithMicrosecond
-                        | CivilError::IllegalTimeWithMillisecond
-                        | CivilError::IllegalTimeWithNanosecond
-                )
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true when this error originated as a result of an operation
     /// failing because an appropriate Jiff crate feature was not enabled.
@@ -192,9 +192,9 @@ impl Error {
     /// // This passes when the `tz-system` crate feature is NOT enabled.
     /// assert!(TimeZone::try_system().unwrap_err().is_crate_feature());
     /// ```
-    pub fn is_crate_feature(&self) -> bool {
-        matches!(*self.root().kind(), ErrorKind::CrateFeature(_))
-    }
+    pub fn is_crate_feature(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Error {
@@ -206,29 +206,29 @@ impl Error {
 
     #[inline(never)]
     #[cold]
-    pub(crate) fn special_bounds(err: SpecialBoundsError) -> Error {
-        Error::from(ErrorKind::SpecialBounds(err))
-    }
+    pub(crate) fn special_bounds(err: SpecialBoundsError) -> Error { unreachable!() 
+
+}
 
     /// Creates a new error from the special "shared" error type.
     pub(crate) fn itime_range(
         err: crate::shared::util::itime::RangeError,
-    ) -> Error {
-        Error::from(ErrorKind::ITimeRange(err))
-    }
+    ) -> Error { unreachable!() 
+
+}
 
     /// Creates a new error from the special TZif error type.
     #[cfg(feature = "alloc")]
-    pub(crate) fn tzif(err: crate::shared::tzif::TzifError) -> Error {
-        Error::from(ErrorKind::Tzif(err))
-    }
+    pub(crate) fn tzif(err: crate::shared::tzif::TzifError) -> Error { unreachable!() 
+
+}
 
     /// Creates a new error from the special `PosixTimeZoneError` type.
     pub(crate) fn posix_tz(
         err: crate::shared::posix::PosixTimeZoneError,
-    ) -> Error {
-        Error::from(ErrorKind::PosixTz(err))
-    }
+    ) -> Error { unreachable!() 
+
+}
 
     /// A convenience constructor for building an I/O error.
     ///
@@ -240,9 +240,9 @@ impl Error {
     #[cfg(feature = "std")]
     #[inline(never)]
     #[cold]
-    pub(crate) fn io(err: std::io::Error) -> Error {
-        Error::from(ErrorKind::IO(IOError { err }))
-    }
+    pub(crate) fn io(err: std::io::Error) -> Error { unreachable!() 
+
+}
 
     /// Contextualizes this error by associating the given file path with it.
     ///
@@ -251,12 +251,12 @@ impl Error {
     #[cfg(any(feature = "tzdb-zoneinfo", feature = "tzdb-concatenated"))]
     #[inline(never)]
     #[cold]
-    pub(crate) fn path(self, path: impl Into<std::path::PathBuf>) -> Error {
-        let err = Error::from(ErrorKind::FilePath(FilePathError {
-            path: path.into(),
-        }));
-        self.context(err)
-    }
+    pub(crate) fn path(self, path: impl Into<std::path::PathBuf>) -> Error { unreachable!() 
+
+
+
+
+}
 
     /*
     /// Creates a new "unknown" Jiff error.
@@ -275,9 +275,9 @@ impl Error {
     */
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn context(self, consequent: impl IntoError) -> Error {
-        self.context_impl(consequent.into_error())
-    }
+    pub(crate) fn context(self, consequent: impl IntoError) -> Error { unreachable!() 
+
+}
 
     #[inline(never)]
     #[cold]
@@ -311,11 +311,11 @@ impl Error {
     }
 
     /// Returns the root error in this chain.
-    fn root(&self) -> &Error {
-        // OK because `Error::chain` is guaranteed to return a non-empty
-        // iterator.
-        self.chain().last().unwrap()
-    }
+    fn root(&self) -> &Error { unreachable!() 
+
+
+
+}
 
     /// Returns a chain of error values.
     ///
@@ -344,54 +344,54 @@ impl Error {
     }
 
     /// Returns the kind of this error.
-    fn kind(&self) -> &ErrorKind {
-        self.inner
-            .as_ref()
-            .map(|inner| &inner.kind)
-            .unwrap_or(&ErrorKind::Unknown)
-    }
+    fn kind(&self) -> &ErrorKind { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let mut it = self.chain().peekable();
-        while let Some(err) = it.next() {
-            core::fmt::Display::fmt(err.kind(), f)?;
-            if it.peek().is_some() {
-                f.write_str(": ")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if !f.alternate() {
-            core::fmt::Display::fmt(self, f)
-        } else {
-            let Some(ref inner) = self.inner else {
-                return f
-                    .debug_struct("Error")
-                    .field("kind", &"None")
-                    .finish();
-            };
-            #[cfg(feature = "alloc")]
-            {
-                f.debug_struct("Error")
-                    .field("kind", &inner.kind)
-                    .field("cause", &inner.cause)
-                    .finish()
-            }
-            #[cfg(not(feature = "alloc"))]
-            {
-                f.debug_struct("Error").field("kind", &inner.kind).finish()
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The underlying kind of a [`Error`].
@@ -444,52 +444,52 @@ enum ErrorKind {
 }
 
 impl core::fmt::Display for ErrorKind {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::ErrorKind::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            Adhoc(ref msg) => msg.fmt(f),
-            Bounds(ref msg) => msg.fmt(f),
-            Civil(ref err) => err.fmt(f),
-            CrateFeature(ref err) => err.fmt(f),
-            Duration(ref err) => err.fmt(f),
-            FilePath(ref err) => err.fmt(f),
-            Fmt(ref err) => err.fmt(f),
-            FmtFriendly(ref err) => err.fmt(f),
-            FmtOffset(ref err) => err.fmt(f),
-            FmtRfc2822(ref err) => err.fmt(f),
-            FmtRfc9557(ref err) => err.fmt(f),
-            FmtUtil(ref err) => err.fmt(f),
-            FmtStrtime(ref err) => err.fmt(f),
-            FmtStrtimeFormat(ref err) => err.fmt(f),
-            FmtStrtimeParse(ref err) => err.fmt(f),
-            FmtTemporal(ref err) => err.fmt(f),
-            IO(ref err) => err.fmt(f),
-            ITimeRange(ref err) => err.fmt(f),
-            OsStrUtf8(ref err) => err.fmt(f),
-            ParseInt(ref err) => err.fmt(f),
-            ParseFraction(ref err) => err.fmt(f),
-            PosixTz(ref err) => err.fmt(f),
-            RoundingIncrement(ref err) => err.fmt(f),
-            SignedDuration(ref err) => err.fmt(f),
-            Span(ref err) => err.fmt(f),
-            UnitConfig(ref err) => err.fmt(f),
-            SpecialBounds(ref msg) => msg.fmt(f),
-            Timestamp(ref err) => err.fmt(f),
-            TzAmbiguous(ref err) => err.fmt(f),
-            TzDb(ref err) => err.fmt(f),
-            TzConcatenated(ref err) => err.fmt(f),
-            TzOffset(ref err) => err.fmt(f),
-            TzPosix(ref err) => err.fmt(f),
-            TzSystem(ref err) => err.fmt(f),
-            TzTimeZone(ref err) => err.fmt(f),
-            TzZic(ref err) => err.fmt(f),
-            #[cfg(feature = "alloc")]
-            Tzif(ref err) => err.fmt(f),
-            Unknown => f.write_str("unknown Jiff error"),
-            Zoned(ref err) => err.fmt(f),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ErrorKind> for Error {
@@ -520,38 +520,38 @@ struct AdhocError {
 }
 
 impl AdhocError {
-    fn from_args<'a>(message: core::fmt::Arguments<'a>) -> AdhocError {
-        #[cfg(feature = "alloc")]
-        {
-            use alloc::string::ToString;
+    fn from_args<'a>(message: core::fmt::Arguments<'a>) -> AdhocError { unreachable!() 
 
-            let message = message.to_string().into_boxed_str();
-            AdhocError { message }
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            let message = message.as_str().unwrap_or(
-                "unknown Jiff error (better error messages require \
-                 enabling the `alloc` feature for the `jiff` crate)",
-            );
-            AdhocError { message }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for AdhocError {}
 
 impl core::fmt::Display for AdhocError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.message, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for AdhocError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Debug::fmt(&self.message, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error used whenever a failure is caused by a missing crate feature.
@@ -571,32 +571,32 @@ pub(crate) enum CrateFeatureError {
 impl From<CrateFeatureError> for Error {
     #[cold]
     #[inline(never)]
-    fn from(err: CrateFeatureError) -> Error {
-        ErrorKind::CrateFeature(err).into()
-    }
+    fn from(err: CrateFeatureError) -> Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for CrateFeatureError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[allow(unused_imports)]
-        use self::CrateFeatureError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        f.write_str("operation failed because Jiff crate feature `")?;
-        #[allow(unused_variables)]
-        let name: &str = match *self {
-            #[cfg(not(feature = "tz-system"))]
-            TzSystem => "tz-system",
-            #[cfg(not(feature = "tzdb-concatenated"))]
-            TzdbConcatenated => "tzdb-concatenated",
-            #[cfg(not(feature = "tzdb-zoneinfo"))]
-            TzdbZoneInfo => "tzdb-zoneinfo",
-        };
-        #[allow(unreachable_code)]
-        {
-            core::fmt::Display::fmt(name, f)?;
-            f.write_str("` is not enabled")
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A `std::io::Error`.
@@ -618,36 +618,36 @@ struct IOError {
 impl std::error::Error for IOError {}
 
 impl core::fmt::Display for IOError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            self.err.fmt(f)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("<BUG: SHOULD NOT EXIST>")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for IOError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            f.debug_struct("IOError").field("err", &self.err).finish()
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("<BUG: SHOULD NOT EXIST>")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::io::Error> for IOError {
-    fn from(err: std::io::Error) -> IOError {
-        IOError { err }
-    }
+    fn from(err: std::io::Error) -> IOError { unreachable!() 
+
+}
 }
 
 #[cfg_attr(not(feature = "alloc"), derive(Clone))]
@@ -660,29 +660,29 @@ struct FilePathError {
 impl std::error::Error for FilePathError {}
 
 impl core::fmt::Display for FilePathError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            self.path.display().fmt(f)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("<BUG: SHOULD NOT EXIST>")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for FilePathError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            f.debug_struct("FilePathError").field("path", &self.path).finish()
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("<BUG: SHOULD NOT EXIST>")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A simple trait to encapsulate automatic conversion to `Error`.
@@ -752,11 +752,11 @@ where
     fn with_context<C: IntoError>(
         self,
         consequent: impl FnOnce() -> C,
-    ) -> Result<T, Error> {
-        self.map_err(|err| {
-            err.into_error().context_impl(consequent().into_error())
-        })
-    }
+    ) -> Result<T, Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

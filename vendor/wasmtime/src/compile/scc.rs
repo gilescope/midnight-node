@@ -492,9 +492,9 @@ mod non_max {
     }
 
     impl core::fmt::Debug for NonMaxU32 {
-        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-            f.debug_tuple("NonMaxU32").field(&self.get()).finish()
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
     }
 
     impl NonMaxU32 {

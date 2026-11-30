@@ -74,53 +74,53 @@ impl Committee {
 }
 
 impl JsonSchema for Committee {
-    fn is_referenceable() -> bool {
-        CommitteeJsonStruct::is_referenceable()
-    }
+    fn is_referenceable() -> bool { unreachable!() 
 
-    fn schema_name() -> String {
-        "Committee".to_string()
-    }
+}
 
-    fn json_schema(gen: &mut SchemaGenerator) -> Schema {
-        CommitteeJsonStruct::json_schema(gen)
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+
+    fn json_schema(gen: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+}
 }
 
 impl serde::ser::Serialize for Committee {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        let committee = CommitteeJsonStruct {
-            members: self
-                .members
-                .iter()
-                .map(|(k, v)| CommitteeMember {
-                    stake_credential: k.clone(),
-                    term_limit: v.clone(),
-                })
-                .collect(),
-            quorum_threshold: self.quorum_threshold.clone(),
-        };
+    { unreachable!() 
 
-        committee.serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Committee {
     fn deserialize<D>(deserializer: D) -> Result<Committee, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let committee_json: CommitteeJsonStruct =
-            serde::de::Deserialize::deserialize(deserializer)?;
-        let mut committee = Committee::new(&committee_json.quorum_threshold);
-        let mut members = BTreeMap::new();
-        for member in committee_json.members {
-            members.insert(member.stake_credential, member.term_limit);
-        }
-        committee.members = members;
-        Ok(committee)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

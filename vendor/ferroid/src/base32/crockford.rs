@@ -138,15 +138,15 @@ where
 
 #[cold]
 #[inline(never)]
-fn handle_error<E>(bytes: &[u8]) -> Error<E> {
-    for (i, &b) in bytes.iter().enumerate() {
-        // SAFETY: `b as usize` is in 0..=255, and `DECODE_LUT` has 256 entries.
-        let v = unsafe { *DECODE_LUT.get_unchecked(b as usize) };
-        if v == INVALID_VALUE {
-            return Error::DecodeInvalidAscii { byte: b, index: i };
-        }
-    }
-    unreachable!("handle_error called but no invalid byte found");
+fn handle_error<E>(bytes: &[u8]) -> Error<E> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 #[cfg(test)]
 mod tests {

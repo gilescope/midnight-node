@@ -42,87 +42,87 @@ impl Limb {
 
 impl CheckedSub for Limb {
     #[inline]
-    fn checked_sub(&self, rhs: &Self) -> CtOption<Self> {
-        let (result, underflow) = self.borrowing_sub(*rhs, Limb::ZERO);
-        CtOption::new(result, underflow.is_zero())
-    }
+    fn checked_sub(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl Sub for Limb {
     type Output = Self;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Self {
-        self.checked_sub(&rhs)
-            .expect("attempted to subtract with underflow")
-    }
+    fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Sub<&Self> for Limb {
     type Output = Self;
 
     #[inline]
-    fn sub(self, rhs: &Self) -> Self {
-        self - *rhs
-    }
+    fn sub(self, rhs: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl SubAssign for Limb {
     #[inline]
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Self> for Limb {
     #[inline]
-    fn sub_assign(&mut self, rhs: &Self) {
-        *self = *self - *rhs;
-    }
+    fn sub_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign for Wrapping<Limb> {
     #[inline]
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Wrapping<Limb>> for Wrapping<Limb> {
     #[inline]
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign for Checked<Limb> {
     #[inline]
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Checked<Limb>> for Checked<Limb> {
     #[inline]
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl WrappingSub for Limb {
     #[inline]
-    fn wrapping_sub(&self, v: &Self) -> Self {
-        self.wrapping_sub(*v)
-    }
+    fn wrapping_sub(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl SubMod for Limb {
     type Output = Self;
 
-    fn sub_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output {
-        let (res, borrow) = self.borrowing_sub(*rhs, Limb::ZERO);
-        Self::select(res, res.wrapping_add(p.get()), borrow.is_nonzero())
-    }
+    fn sub_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

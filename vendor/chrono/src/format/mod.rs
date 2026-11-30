@@ -167,16 +167,16 @@ pub struct InternalNumeric {
 }
 
 impl fmt::Debug for InternalNumeric {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "<InternalNumeric>")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for InternalNumeric {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "<InternalNumeric>")
-    }
+    fn format(&self, f: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 /// Fixed-format item types.
@@ -367,19 +367,19 @@ pub enum Item<'a> {
 
 #[cfg(feature = "defmt")]
 impl<'a> defmt::Format for Item<'a> {
-    fn format(&self, f: defmt::Formatter) {
-        match self {
-            Item::Literal(v) => defmt::write!(f, "Literal {{ {} }}", v),
-            #[cfg(feature = "alloc")]
-            Item::OwnedLiteral(_) => {}
-            Item::Space(v) => defmt::write!(f, "Space {{ {}  }}", v),
-            #[cfg(feature = "alloc")]
-            Item::OwnedSpace(_) => {}
-            Item::Numeric(u, v) => defmt::write!(f, "Numeric {{ {}, {} }}", u, v),
-            Item::Fixed(v) => defmt::write!(f, "Fixed {{ {}  }}", v),
-            Item::Error => defmt::write!(f, "Error"),
-        }
-    }
+    fn format(&self, f: defmt::Formatter) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 const fn num(numeric: Numeric) -> Item<'static> {
@@ -405,17 +405,17 @@ const fn internal_fixed(val: InternalInternal) -> Item<'static> {
 impl Item<'_> {
     /// Convert items that contain a reference to the format string into an owned variant.
     #[cfg(any(feature = "alloc", feature = "std"))]
-    pub fn to_owned(self) -> Item<'static> {
-        match self {
-            Item::Literal(s) => Item::OwnedLiteral(Box::from(s)),
-            Item::Space(s) => Item::OwnedSpace(Box::from(s)),
-            Item::Numeric(n, p) => Item::Numeric(n, p),
-            Item::Fixed(f) => Item::Fixed(f),
-            Item::OwnedLiteral(l) => Item::OwnedLiteral(l),
-            Item::OwnedSpace(s) => Item::OwnedSpace(s),
-            Item::Error => Item::Error,
-        }
-    }
+    pub fn to_owned(self) -> Item<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error from the `parse` function.
@@ -532,13 +532,13 @@ const BAD_FORMAT: ParseError = ParseError(ParseErrorKind::BadFormat);
 impl FromStr for Weekday {
     type Err = ParseWeekdayError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if let Ok(("", w)) = scan::short_or_long_weekday(s) {
-            Ok(w)
-        } else {
-            Err(ParseWeekdayError { _dummy: () })
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parsing a `str` into a `Month` uses the format [`%B`](./format/strftime/index.html).
@@ -569,25 +569,25 @@ impl FromStr for Weekday {
 impl FromStr for Month {
     type Err = ParseMonthError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if let Ok(("", w)) = scan::short_or_long_month0(s) {
-            match w {
-                0 => Ok(Month::January),
-                1 => Ok(Month::February),
-                2 => Ok(Month::March),
-                3 => Ok(Month::April),
-                4 => Ok(Month::May),
-                5 => Ok(Month::June),
-                6 => Ok(Month::July),
-                7 => Ok(Month::August),
-                8 => Ok(Month::September),
-                9 => Ok(Month::October),
-                10 => Ok(Month::November),
-                11 => Ok(Month::December),
-                _ => Err(ParseMonthError { _dummy: () }),
-            }
-        } else {
-            Err(ParseMonthError { _dummy: () })
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

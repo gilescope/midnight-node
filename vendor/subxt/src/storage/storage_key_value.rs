@@ -25,26 +25,26 @@ impl<'info, Addr: Address> StorageKeyValue<'info, Addr> {
         types: &'info PortableRegistry,
         key_bytes: Arc<[u8]>,
         value_bytes: Vec<u8>,
-    ) -> Self {
-        StorageKeyValue {
-            key: key_bytes,
-            value: StorageValue::new(info, types, value_bytes),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the raw bytes for this storage entry's key.
-    pub fn key_bytes(&self) -> &[u8] {
-        &self.key
-    }
+    pub fn key_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Decode the key for this storage entry. This gives back a type from which we can
     /// decode specific parts of the key hash (where applicable).
-    pub fn key(&'_ self) -> Result<StorageKey<'info, Addr::KeyParts>, StorageKeyError> {
-        StorageKey::new(&self.value.info, self.value.types, self.key.clone())
-    }
+    pub fn key(&'_ self) -> Result<StorageKey<'info, Addr::KeyParts>, StorageKeyError> { unreachable!() 
+
+}
 
     /// Return the storage value.
-    pub fn value(&self) -> &StorageValue<'info, Addr::Value> {
-        &self.value
-    }
+    pub fn value(&self) -> &StorageValue<'info, Addr::Value> { unreachable!() 
+
+}
 }

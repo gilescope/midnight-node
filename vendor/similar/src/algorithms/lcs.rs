@@ -29,8 +29,8 @@ where
     New: Index<usize> + ?Sized,
     D: DiffHook,
     New::Output: PartialEq<Old::Output>,
-{
-    diff_deadline(d, old, old_range, new, new_range, None)
+{ unreachable!() 
+
 }
 
 /// LCS diff algorithm.

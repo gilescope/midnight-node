@@ -53,41 +53,41 @@ arbitrary!(WaitTimeoutResult, TupleUnion<(WA<Just<Self>>, WA<Just<Self>>)>;
     prop_oneof![Just(wtr_true()), Just(wtr_false())]
 );
 
-fn bwr_true() -> BarrierWaitResult {
-    Barrier::new(1).wait()
+fn bwr_true() -> BarrierWaitResult { unreachable!() 
+
 }
 
-fn bwr_false() -> BarrierWaitResult {
-    let barrier = Arc::new(Barrier::new(2));
-    let b2 = barrier.clone();
-    let jh = thread::spawn(move || b2.wait());
-    let bwr1 = barrier.wait();
-    let bwr2 = jh.join().unwrap();
-    if bwr1.is_leader() {
-        bwr2
-    } else {
-        bwr1
-    }
+fn bwr_false() -> BarrierWaitResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
-fn wtr_false() -> WaitTimeoutResult {
-    let cvar = Arc::new(Condvar::new());
-    let cvar2 = cvar.clone();
-    thread::spawn(move || {
-        cvar2.notify_one();
-    });
-    let lock = Mutex::new(());
-    let wt = cvar.wait_timeout(lock.lock().unwrap(), Duration::from_millis(1));
-    let (_unused, wtr) = wt.unwrap();
-    wtr
+fn wtr_false() -> WaitTimeoutResult { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn wtr_true() -> WaitTimeoutResult {
-    let cvar = Condvar::new();
-    let lock = Mutex::new(());
-    let wt = cvar.wait_timeout(lock.lock().unwrap(), Duration::from_millis(0));
-    let (_unused, wtr) = wt.unwrap();
-    wtr
+fn wtr_true() -> WaitTimeoutResult { unreachable!() 
+
+
+
+
+
 }
 
 arbitrary!(RecvError; RecvError);

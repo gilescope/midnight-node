@@ -23,13 +23,13 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// only if the root is exact.
     ///
     /// This method is variable time in `self` and in the exponent.
-    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> {
-        if let Some(self_nz) = self.as_nz_vartime() {
-            self_nz.checked_root_vartime(exp).map(NonZero::get)
-        } else {
-            Some(Self::ZERO)
-        }
-    }
+    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
@@ -84,15 +84,15 @@ impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
     ///
     /// This method is variable time in `self` and in the exponent.
     #[must_use]
-    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> {
-        let r = self.floor_root_vartime(exp);
-        let s = r.wrapping_pow_vartime(&U64::from_u32(exp.get()));
-        if self.cmp_vartime(&s).is_eq() {
-            Some(r)
-        } else {
-            None
-        }
-    }
+    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

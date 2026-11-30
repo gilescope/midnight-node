@@ -41,11 +41,11 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> AddMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn add_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self {
-        debug_assert!(self < p.as_ref());
-        debug_assert!(rhs < p.as_ref());
-        self.add_mod(rhs, p)
-    }
+    fn add_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -11,10 +11,10 @@ use std::sync::atomic::spin_loop_hint;
 // Wastes some CPU time for the given number of iterations,
 // using a hint to indicate to the CPU that we are spinning.
 #[inline]
-fn cpu_relax(iterations: u32) {
-    for _ in 0..iterations {
-        spin_loop_hint()
-    }
+fn cpu_relax(iterations: u32) { unreachable!() 
+
+
+
 }
 
 /// A counter used to perform exponential backoff in spin loops.
@@ -26,15 +26,15 @@ pub struct SpinWait {
 impl SpinWait {
     /// Creates a new `SpinWait`.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Resets a `SpinWait` to its initial state.
     #[inline]
-    pub fn reset(&mut self) {
-        self.counter = 0;
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+}
 
     /// Spins until the sleep threshold has been reached.
     ///
@@ -45,18 +45,18 @@ impl SpinWait {
     /// The spin strategy will initially use a CPU-bound loop but will fall back
     /// to yielding the CPU to the OS after a few iterations.
     #[inline]
-    pub fn spin(&mut self) -> bool {
-        if self.counter >= 10 {
-            return false;
-        }
-        self.counter += 1;
-        if self.counter <= 3 {
-            cpu_relax(1 << self.counter);
-        } else {
-            thread_parker::thread_yield();
-        }
-        true
-    }
+    pub fn spin(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Spins without yielding the thread to the OS.
     ///
@@ -64,11 +64,11 @@ impl SpinWait {
     /// used to improve throughput in `compare_exchange` loops that have high
     /// contention.
     #[inline]
-    pub fn spin_no_yield(&mut self) {
-        self.counter += 1;
-        if self.counter > 10 {
-            self.counter = 10;
-        }
-        cpu_relax(1 << self.counter);
-    }
+    pub fn spin_no_yield(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }

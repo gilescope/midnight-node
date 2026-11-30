@@ -29,9 +29,9 @@ pub trait Payload {
     fn args(&self) -> &Self::ArgsType;
 
     /// Returns the statically generated validation hash.
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        None
-    }
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // Any reference to a payload is a valid payload.
@@ -102,15 +102,15 @@ impl<ArgsType, ReturnTy> StaticPayload<ArgsType, ReturnTy> {
         trait_name: impl Into<String>,
         method_name: impl Into<String>,
         args: ArgsType,
-    ) -> Self {
-        StaticPayload {
-            trait_name: trait_name.into().into(),
-            method_name: method_name.into().into(),
-            args,
-            validation_hash: None,
-            _marker: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Create a new static [`StaticPayload`] using static function name
     /// and scale-encoded argument data.
@@ -141,14 +141,14 @@ impl<ArgsType, ReturnTy> StaticPayload<ArgsType, ReturnTy> {
     }
 
     /// Returns the trait name.
-    pub fn trait_name(&self) -> &str {
-        &self.trait_name
-    }
+    pub fn trait_name(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the method name.
-    pub fn method_name(&self) -> &str {
-        &self.method_name
-    }
+    pub fn method_name(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Create a new [`DynamicPayload`].
@@ -156,6 +156,6 @@ pub fn dynamic<ArgsType, ReturnType>(
     trait_name: impl Into<String>,
     method_name: impl Into<String>,
     args_data: ArgsType,
-) -> DynamicPayload<ArgsType, ReturnType> {
-    DynamicPayload::new(trait_name, method_name, args_data)
+) -> DynamicPayload<ArgsType, ReturnType> { unreachable!() 
+
 }

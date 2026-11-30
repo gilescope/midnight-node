@@ -89,21 +89,21 @@ impl Keccak {
 
     /// Execute the closure with `f200` function.
     #[inline]
-    pub fn with_f200(&self, f: impl FnOnce(Fn200)) {
-        self.with_p200::<F200_ROUNDS>(f);
-    }
+    pub fn with_f200(&self, f: impl FnOnce(Fn200)) { unreachable!() 
+
+}
 
     /// Execute the closure with `f400` function.
     #[inline]
-    pub fn with_f400(&self, f: impl FnOnce(Fn400)) {
-        self.with_p400::<F400_ROUNDS>(f);
-    }
+    pub fn with_f400(&self, f: impl FnOnce(Fn400)) { unreachable!() 
+
+}
 
     /// Execute the closure with `f800` function.
     #[inline]
-    pub fn with_f800(&self, f: impl FnOnce(Fn800)) {
-        self.with_p800::<F800_ROUNDS>(f);
-    }
+    pub fn with_f800(&self, f: impl FnOnce(Fn800)) { unreachable!() 
+
+}
 
     /// Execute the closure with `f1600` function.
     #[inline]
@@ -116,27 +116,27 @@ impl Keccak {
     /// # Panics
     /// If `ROUNDS` is bigger than [`F200_ROUNDS`].
     #[inline]
-    pub fn with_p200<const ROUNDS: usize>(&self, f: impl FnOnce(Fn200)) {
-        f(soft::keccak_p::<u8, ROUNDS>);
-    }
+    pub fn with_p200<const ROUNDS: usize>(&self, f: impl FnOnce(Fn200)) { unreachable!() 
+
+}
 
     /// Execute the closure with `p200` function with the specified number of rounds.
     ///
     /// # Panics
     /// If `ROUNDS` is bigger than [`F400_ROUNDS`].
     #[inline]
-    pub fn with_p400<const ROUNDS: usize>(&self, f: impl FnOnce(Fn400)) {
-        f(soft::keccak_p::<u16, ROUNDS>);
-    }
+    pub fn with_p400<const ROUNDS: usize>(&self, f: impl FnOnce(Fn400)) { unreachable!() 
+
+}
 
     /// Execute the closure with `p800` function with the specified number of rounds.
     ///
     /// # Panics
     /// If `ROUNDS` is bigger than [`F800_ROUNDS`].
     #[inline]
-    pub fn with_p800<const ROUNDS: usize>(&self, f: impl FnOnce(Fn800)) {
-        f(soft::keccak_p::<u32, ROUNDS>);
-    }
+    pub fn with_p800<const ROUNDS: usize>(&self, f: impl FnOnce(Fn800)) { unreachable!() 
+
+}
 
     /// Execute the closure with `p1600` function with the specified number of rounds.
     ///

@@ -453,12 +453,12 @@ impl Config {
     ///     Config { cases: 42, .. Config::default() }
     /// );
     /// ```
-    pub fn with_cases(cases: u32) -> Self {
-        Self {
-            cases,
-            ..Config::default()
-        }
-    }
+    pub fn with_cases(cases: u32) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Constructs a `Config` only differing from the `default()` in the
     /// source_file of the present test.
@@ -473,12 +473,12 @@ impl Config {
     ///     Config { source_file: Some("computer/question"), .. Config::default() }
     /// );
     /// ```
-    pub fn with_source_file(source_file: &'static str) -> Self {
-        Self {
-            source_file: Some(source_file),
-            ..Config::default()
-        }
-    }
+    pub fn with_source_file(source_file: &'static str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Constructs a `Config` only differing from the provided Config instance, `self`,
     /// in the source_file of the present test.
@@ -499,11 +499,11 @@ impl Config {
     ///     Config { source_file: Some("answer/42"), .. Config::default() }
     /// );
     /// ```
-    pub fn clone_with_source_file(&self, source_file: &'static str) -> Self {
-        let mut result = self.clone();
-        result.source_file = Some(source_file);
-        result
-    }
+    pub fn clone_with_source_file(&self, source_file: &'static str) -> Self { unreachable!() 
+
+
+
+}
 
     /// Constructs a `Config` only differing from the `default()` in the
     /// failure_persistence member.
@@ -524,12 +524,12 @@ impl Config {
     pub fn with_failure_persistence<T>(failure_persistence: T) -> Self
     where
         T: FailurePersistence + 'static,
-    {
-        Self {
-            failure_persistence: Some(Box::new(failure_persistence)),
-            ..Default::default()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return whether this configuration implies forking.
     ///
@@ -545,9 +545,9 @@ impl Config {
     }
 
     #[cfg(not(feature = "fork"))]
-    fn _fork(&self) -> bool {
-        false
-    }
+    fn _fork(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the configured timeout.
     ///
@@ -563,9 +563,9 @@ impl Config {
     /// This method exists even if the "timeout" feature is disabled, in which
     /// case it simply returns 0.
     #[cfg(not(feature = "timeout"))]
-    pub fn timeout(&self) -> u32 {
-        0
-    }
+    pub fn timeout(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the configured limit on shrinking iterations.
     ///
@@ -582,9 +582,9 @@ impl Config {
     // certain traits being `use`d.
     #[allow(missing_docs)]
     #[doc(hidden)]
-    pub fn __sugar_to_owned(&self) -> Self {
-        self.clone()
-    }
+    pub fn __sugar_to_owned(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -596,7 +596,7 @@ impl Default for Config {
 
 #[cfg(not(feature = "std"))]
 impl Default for Config {
-    fn default() -> Self {
-        default_default_config()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

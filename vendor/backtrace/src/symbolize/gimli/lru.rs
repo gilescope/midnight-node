@@ -19,12 +19,12 @@ impl<T, const N: usize> Default for Lru<T, N> {
 
 impl<T, const N: usize> Lru<T, N> {
     #[inline]
-    pub fn clear(&mut self) {
-        let len = self.len;
-        self.len = 0;
-        // SAFETY: we can't touch these values again due to setting self.len = 0
-        unsafe { ptr::drop_in_place(ptr::addr_of_mut!(self.arr[0..len]) as *mut [T]) }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn iter(&self) -> impl Iterator<Item = &T> {

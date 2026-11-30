@@ -9,27 +9,27 @@ pub(crate) enum Error {
 impl From<Error> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: Error) -> error::Error {
-        error::ErrorKind::TzPosix(err).into()
-    }
+    fn from(err: Error) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for Error {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::Error::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            ColonPrefixInvalidUtf8 => f.write_str(
-                "POSIX time zone string with a `:` prefix \
-                 contains invalid UTF-8",
-            ),
-            InvalidPosixTz => f.write_str("invalid POSIX time zone string"),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }

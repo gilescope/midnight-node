@@ -54,12 +54,12 @@ pub struct FollowStreamUnpin<H: Hash> {
 // Just a wrapper to make implementing debug on the whole thing easier.
 struct UnpinMethodHolder<H>(UnpinMethod<H>);
 impl<H> std::fmt::Debug for UnpinMethodHolder<H> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "UnpinMethodHolder(Box<dyn FnMut(Hash, Arc<str>) -> UnpinFut>)"
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// The type of the unpin method that we need to provide.
@@ -291,9 +291,9 @@ impl<H: Hash> FollowStreamUnpin<H> {
     }
 
     /// Is the block hash currently pinned.
-    pub fn is_pinned(&self, hash: &H) -> bool {
-        self.pinned.contains_key(hash)
-    }
+    pub fn is_pinned(&self, hash: &H) -> bool { unreachable!() 
+
+}
 
     /// Pin a block, or return the reference to an already-pinned block. If the block has been registered to
     /// be unpinned, we'll clear those flags, so that it won't be unpinned. If the unpin request has already
@@ -441,15 +441,15 @@ impl<H: Hash> BlockRef<H> {
 }
 
 impl<H: Hash> PartialEq for BlockRef<H> {
-    fn eq(&self, other: &Self) -> bool {
-        self.inner.hash == other.inner.hash
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Hash> PartialEq<H> for BlockRef<H> {
-    fn eq(&self, other: &H) -> bool {
-        &self.inner.hash == other
-    }
+    fn eq(&self, other: &H) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Hash> Drop for BlockRef<H> {

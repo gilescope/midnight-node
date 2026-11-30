@@ -43,47 +43,47 @@ mod internal {
         None;
     /// Replaces currently installed panic hook with `scoped_hook_dispatcher` once,
     /// in a thread-safe manner
-    fn init() {
-        INIT_ONCE.call_once(|| {
-            let old_handler = take_hook();
-            set_hook(Box::new(scoped_hook_dispatcher));
-            unsafe {
-                DEFAULT_HOOK = Some(old_handler);
-            }
-        });
-    }
+    fn init() { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Panic hook which delegates execution to scoped hook,
     /// if one installed, or to default hook
-    fn scoped_hook_dispatcher(info: &PanicInfo<'_>) {
-        let handler = SCOPED_HOOK_PTR.get();
-        if !handler.is_null() {
-            // It's assumed that if container's ptr is not null, ptr to `FnMut` is non-null too.
-            // Correctness **must** be ensured by hook switch code in `with_hook`
-            let hook = unsafe { &mut *(*handler).0 };
-            (hook)(info);
-            return;
-        }
+    fn scoped_hook_dispatcher(info: &PanicInfo<'_>) { unreachable!() 
 
-        #[allow(static_mut_refs)]
-        if let Some(hook) = unsafe { DEFAULT_HOOK.as_ref() } {
-            (hook)(info);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Executes stored closure when dropped
     struct Finally<F: FnOnce()>(Option<F>);
 
     impl<F: FnOnce()> Finally<F> {
-        fn new(body: F) -> Self {
-            Self(Some(body))
-        }
+        fn new(body: F) -> Self { unreachable!() 
+
+}
     }
 
     impl<F: FnOnce()> Drop for Finally<F> {
-        fn drop(&mut self) {
-            if let Some(body) = self.0.take() {
-                body();
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+}
     }
     /// Executes main closure `body` while installing `guard` as scoped panic hook,
     /// for execution duration.
@@ -101,20 +101,20 @@ mod internal {
     pub fn with_hook<R>(
         mut panic_hook: impl FnMut(&PanicInfo<'_>),
         body: impl FnOnce() -> R,
-    ) -> R {
-        init();
-        // Construct scoped hook pointer
-        let guard_tuple = (unsafe {
-            // `mem::transmute` is needed due to borrow checker restrictions to erase all lifetimes
-            mem::transmute(&mut panic_hook as *mut dyn FnMut(&PanicInfo<'_>))
-        },);
-        let old_tuple = SCOPED_HOOK_PTR.replace(&guard_tuple);
-        // Old scoped hook **must** be restored before leaving function scope to keep it sound
-        let _undo = Finally::new(|| {
-            SCOPED_HOOK_PTR.set(old_tuple);
-        });
-        body()
-    }
+    ) -> R { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "handle-panics"))]

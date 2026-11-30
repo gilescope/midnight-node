@@ -64,9 +64,9 @@ impl<'data, E: Endian> LoadCommandIterator<'data, E> {
 impl<'data, E: Endian> Iterator for LoadCommandIterator<'data, E> {
     type Item = Result<LoadCommandData<'data, E>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// The data for a [`macho::LoadCommand`].
@@ -82,14 +82,14 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     /// Return the `cmd` field of the [`macho::LoadCommand`].
     ///
     /// This is one of the `LC_` constants.
-    pub fn cmd(&self) -> u32 {
-        self.cmd
-    }
+    pub fn cmd(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the `cmdsize` field of the [`macho::LoadCommand`].
-    pub fn cmdsize(&self) -> u32 {
-        self.data.len() as u32
-    }
+    pub fn cmdsize(&self) -> u32 { unreachable!() 
+
+}
 
     /// Parse the data as the given type.
     #[inline]
@@ -100,86 +100,86 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     }
 
     /// Raw bytes of this [`macho::LoadCommand`] structure.
-    pub fn raw_data(&self) -> &'data [u8] {
-        self.data.0
-    }
+    pub fn raw_data(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Parse a load command string value.
     ///
     /// Strings used by load commands are specified by offsets that are
     /// relative to the load command header.
-    pub fn string(&self, endian: E, s: macho::LcStr<E>) -> Result<&'data [u8]> {
-        self.data
-            .read_string_at(s.offset.get(endian) as usize)
-            .read_error("Invalid load command string offset")
-    }
+    pub fn string(&self, endian: E, s: macho::LcStr<E>) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 
     /// Parse the command data according to the `cmd` field.
-    pub fn variant(&self) -> Result<LoadCommandVariant<'data, E>> {
-        Ok(match self.cmd {
-            macho::LC_SEGMENT => {
-                let mut data = self.data;
-                let segment = data.read().read_error("Invalid Mach-O command size")?;
-                LoadCommandVariant::Segment32(segment, data.0)
-            }
-            macho::LC_SYMTAB => LoadCommandVariant::Symtab(self.data()?),
-            macho::LC_THREAD | macho::LC_UNIXTHREAD => {
-                let mut data = self.data;
-                let thread = data.read().read_error("Invalid Mach-O command size")?;
-                LoadCommandVariant::Thread(thread, data.0)
-            }
-            macho::LC_DYSYMTAB => LoadCommandVariant::Dysymtab(self.data()?),
-            macho::LC_LOAD_DYLIB
-            | macho::LC_LOAD_WEAK_DYLIB
-            | macho::LC_REEXPORT_DYLIB
-            | macho::LC_LAZY_LOAD_DYLIB
-            | macho::LC_LOAD_UPWARD_DYLIB => LoadCommandVariant::Dylib(self.data()?),
-            macho::LC_ID_DYLIB => LoadCommandVariant::IdDylib(self.data()?),
-            macho::LC_LOAD_DYLINKER => LoadCommandVariant::LoadDylinker(self.data()?),
-            macho::LC_ID_DYLINKER => LoadCommandVariant::IdDylinker(self.data()?),
-            macho::LC_PREBOUND_DYLIB => LoadCommandVariant::PreboundDylib(self.data()?),
-            macho::LC_ROUTINES => LoadCommandVariant::Routines32(self.data()?),
-            macho::LC_SUB_FRAMEWORK => LoadCommandVariant::SubFramework(self.data()?),
-            macho::LC_SUB_UMBRELLA => LoadCommandVariant::SubUmbrella(self.data()?),
-            macho::LC_SUB_CLIENT => LoadCommandVariant::SubClient(self.data()?),
-            macho::LC_SUB_LIBRARY => LoadCommandVariant::SubLibrary(self.data()?),
-            macho::LC_TWOLEVEL_HINTS => LoadCommandVariant::TwolevelHints(self.data()?),
-            macho::LC_PREBIND_CKSUM => LoadCommandVariant::PrebindCksum(self.data()?),
-            macho::LC_SEGMENT_64 => {
-                let mut data = self.data;
-                let segment = data.read().read_error("Invalid Mach-O command size")?;
-                LoadCommandVariant::Segment64(segment, data.0)
-            }
-            macho::LC_ROUTINES_64 => LoadCommandVariant::Routines64(self.data()?),
-            macho::LC_UUID => LoadCommandVariant::Uuid(self.data()?),
-            macho::LC_RPATH => LoadCommandVariant::Rpath(self.data()?),
-            macho::LC_CODE_SIGNATURE
-            | macho::LC_SEGMENT_SPLIT_INFO
-            | macho::LC_FUNCTION_STARTS
-            | macho::LC_DATA_IN_CODE
-            | macho::LC_DYLIB_CODE_SIGN_DRS
-            | macho::LC_LINKER_OPTIMIZATION_HINT
-            | macho::LC_DYLD_EXPORTS_TRIE
-            | macho::LC_DYLD_CHAINED_FIXUPS => LoadCommandVariant::LinkeditData(self.data()?),
-            macho::LC_ENCRYPTION_INFO => LoadCommandVariant::EncryptionInfo32(self.data()?),
-            macho::LC_DYLD_INFO | macho::LC_DYLD_INFO_ONLY => {
-                LoadCommandVariant::DyldInfo(self.data()?)
-            }
-            macho::LC_VERSION_MIN_MACOSX
-            | macho::LC_VERSION_MIN_IPHONEOS
-            | macho::LC_VERSION_MIN_TVOS
-            | macho::LC_VERSION_MIN_WATCHOS => LoadCommandVariant::VersionMin(self.data()?),
-            macho::LC_DYLD_ENVIRONMENT => LoadCommandVariant::DyldEnvironment(self.data()?),
-            macho::LC_MAIN => LoadCommandVariant::EntryPoint(self.data()?),
-            macho::LC_SOURCE_VERSION => LoadCommandVariant::SourceVersion(self.data()?),
-            macho::LC_ENCRYPTION_INFO_64 => LoadCommandVariant::EncryptionInfo64(self.data()?),
-            macho::LC_LINKER_OPTION => LoadCommandVariant::LinkerOption(self.data()?),
-            macho::LC_NOTE => LoadCommandVariant::Note(self.data()?),
-            macho::LC_BUILD_VERSION => LoadCommandVariant::BuildVersion(self.data()?),
-            macho::LC_FILESET_ENTRY => LoadCommandVariant::FilesetEntry(self.data()?),
-            _ => LoadCommandVariant::Other,
-        })
-    }
+    pub fn variant(&self) -> Result<LoadCommandVariant<'data, E>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to parse this command as a [`macho::SegmentCommand32`].
     ///
@@ -204,36 +204,36 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     }
 
     /// Try to parse this command as a [`macho::DysymtabCommand`].
-    pub fn dysymtab(self) -> Result<Option<&'data macho::DysymtabCommand<E>>> {
-        if self.cmd == macho::LC_DYSYMTAB {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn dysymtab(self) -> Result<Option<&'data macho::DysymtabCommand<E>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to parse this command as a [`macho::DylibCommand`].
-    pub fn dylib(self) -> Result<Option<&'data macho::DylibCommand<E>>> {
-        if self.cmd == macho::LC_LOAD_DYLIB
-            || self.cmd == macho::LC_LOAD_WEAK_DYLIB
-            || self.cmd == macho::LC_REEXPORT_DYLIB
-            || self.cmd == macho::LC_LAZY_LOAD_DYLIB
-            || self.cmd == macho::LC_LOAD_UPWARD_DYLIB
-        {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn dylib(self) -> Result<Option<&'data macho::DylibCommand<E>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to parse this command as a [`macho::UuidCommand`].
-    pub fn uuid(self) -> Result<Option<&'data macho::UuidCommand<E>>> {
-        if self.cmd == macho::LC_UUID {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn uuid(self) -> Result<Option<&'data macho::UuidCommand<E>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to parse this command as a [`macho::SegmentCommand64`].
     pub fn segment_64(self) -> Result<Option<(&'data macho::SegmentCommand64<E>, &'data [u8])>> {
@@ -247,31 +247,31 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     }
 
     /// Try to parse this command as a [`macho::DyldInfoCommand`].
-    pub fn dyld_info(self) -> Result<Option<&'data macho::DyldInfoCommand<E>>> {
-        if self.cmd == macho::LC_DYLD_INFO || self.cmd == macho::LC_DYLD_INFO_ONLY {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn dyld_info(self) -> Result<Option<&'data macho::DyldInfoCommand<E>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to parse this command as an [`macho::EntryPointCommand`].
-    pub fn entry_point(self) -> Result<Option<&'data macho::EntryPointCommand<E>>> {
-        if self.cmd == macho::LC_MAIN {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn entry_point(self) -> Result<Option<&'data macho::EntryPointCommand<E>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to parse this command as a [`macho::BuildVersionCommand`].
-    pub fn build_version(self) -> Result<Option<&'data macho::BuildVersionCommand<E>>> {
-        if self.cmd == macho::LC_BUILD_VERSION {
-            Some(self.data()).transpose()
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn build_version(self) -> Result<Option<&'data macho::BuildVersionCommand<E>>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A [`macho::LoadCommand`] that has been interpreted according to its `cmd` field.

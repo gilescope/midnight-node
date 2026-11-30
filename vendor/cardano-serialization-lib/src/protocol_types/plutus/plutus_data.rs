@@ -566,17 +566,17 @@ impl PlutusData {
 
 //TODO: replace this by cardano-node schemas
 impl JsonSchema for PlutusData {
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn is_referenceable() -> bool { unreachable!() 
 
-    fn schema_name() -> String {
-        String::from("PlutusData")
-    }
+}
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
 }
 
 //TODO: need to figure out what schema to use here
@@ -597,12 +597,12 @@ impl<'de> serde::de::Deserialize<'de> for PlutusData {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let datum_json = <String as serde::Deserialize>::deserialize(deserializer)?;
-        encode_json_str_to_plutus_datum(&datum_json, PlutusDatumSchema::DetailedSchema).map_err(
-            |ser_err| serde::de::Error::custom(&format!("Deserialization error: {:?}", ser_err)),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[wasm_bindgen]
@@ -708,12 +708,12 @@ impl serde::Serialize for PlutusList {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let mut state = serializer.serialize_struct("PlutusList", 2)?;
-        state.serialize_field("elems", &self.elems)?;
-        state.serialize_field("definite_encoding", &self.definite_encoding)?;
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 
@@ -721,26 +721,26 @@ impl<'de> serde::de::Deserialize<'de> for PlutusList {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let fields = PlutusListFields::deserialize(deserializer)?;
-        Ok(Self {
-            elems: fields.elems,
-            definite_encoding: fields.definite_encoding,
-            cbor_set_type: None,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for PlutusList {
-    fn schema_name() -> String {
-        String::from("PlutusList")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        PlutusListFields::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        PlutusListFields::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a PlutusList {
@@ -753,12 +753,12 @@ impl<'a> IntoIterator for &'a PlutusList {
 }
 
 impl PartialOrd for PlutusList {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        match self.elems.partial_cmp(&other.elems) {
-            Some(core::cmp::Ordering::Equal) => self.definite_encoding.partial_cmp(&other.definite_encoding),
-            non_eq => non_eq,
-        }
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Hash for PlutusList {
@@ -786,13 +786,13 @@ impl std::cmp::PartialEq<Self> for PlutusList {
 impl std::cmp::Eq for PlutusList {}
 
 impl From<Vec<PlutusData>> for PlutusList {
-    fn from(elems: Vec<PlutusData>) -> Self {
-        Self {
-            elems,
-            definite_encoding: None,
-            cbor_set_type: None,
-        }
-    }
+    fn from(elems: Vec<PlutusData>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // json
@@ -1118,12 +1118,12 @@ pub fn decode_plutus_datum_to_json_value(
 }
 
 #[cfg(not(feature = "arbitrary-precision-json"))]
-fn bigint_to_serde_value(bigint: &BigInt) -> Result<serde_json::Value, JsError> {
-    bigint
-        .as_int()
-        .as_ref()
-        .map(|int| if int.0 >= 0 { serde_json::Value::from(int.0 as u64) } else {serde_json:: Value::from(int.0 as i64) })
-        .ok_or_else(|| JsError::from_str(&format!("Integer {} too big for our JSON support", bigint.to_str())))
+fn bigint_to_serde_value(bigint: &BigInt) -> Result<serde_json::Value, JsError> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(feature = "arbitrary-precision-json")]

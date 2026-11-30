@@ -74,23 +74,23 @@ pub(crate) struct Policy {
 pub fn for_host<S>(host: S) -> Builder
 where
     S: for<'a> PartialEq<&'a str> + Send + Sync + 'static,
-{
-    scoped(move |req| host == req.uri().host().unwrap_or(""))
+{ unreachable!() 
+
 }
 
 /// Create a retry policy that will never retry any request.
 ///
 /// This is useful for disabling the `Client`s default behavior of retrying
 /// protocol nacks.
-pub fn never() -> Builder {
-    scoped(|_| false).no_budget()
+pub fn never() -> Builder { unreachable!() 
+
 }
 
 fn scoped<F>(func: F) -> Builder
 where
     F: Fn(&Req) -> bool + Send + Sync + 'static,
-{
-    Builder::scoped(scope::ScopeFn(func))
+{ unreachable!() 
+
 }
 
 // ===== impl Builder =====
@@ -99,14 +99,14 @@ impl Builder {
     /// Create a scoped retry policy.
     ///
     /// For a more convenient constructor, see [`for_host()`].
-    pub fn scoped(scope: impl scope::Scope) -> Self {
-        Self {
-            budget: Some(0.2),
-            classifier: classify::Classifier::Never,
-            max_retries_per_request: 2, // on top of the original
-            scope: scope::Scoped::Dyn(Arc::new(scope)),
-        }
-    }
+    pub fn scoped(scope: impl scope::Scope) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set no retry budget.
     ///
@@ -115,10 +115,10 @@ impl Builder {
     ///
     /// This is NOT recommended. Disabling the budget can make your system more
     /// susceptible to retry storms.
-    pub fn no_budget(mut self) -> Self {
-        self.budget = None;
-        self
-    }
+    pub fn no_budget(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the max extra load the budget will allow.
     ///
@@ -135,12 +135,12 @@ impl Builder {
     /// The `extra_percent` value must be within reasonable values for a
     /// percentage. This method will panic if it is less than `0.0`, or greater
     /// than `1000.0`.
-    pub fn max_extra_load(mut self, extra_percent: f32) -> Self {
-        assert!(extra_percent >= 0.0);
-        assert!(extra_percent <= 1000.0);
-        self.budget = Some(extra_percent);
-        self
-    }
+    pub fn max_extra_load(mut self, extra_percent: f32) -> Self { unreachable!() 
+
+
+
+
+}
 
     // pub fn max_replay_body
 
@@ -155,10 +155,10 @@ impl Builder {
     /// the entire budget.
     ///
     /// Default is currently 2 retries.
-    pub fn max_retries_per_request(mut self, max: u32) -> Self {
-        self.max_retries_per_request = max;
-        self
-    }
+    pub fn max_retries_per_request(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Provide a classifier to determine if a request should be retried.
     ///
@@ -179,15 +179,15 @@ impl Builder {
     pub fn classify_fn<F>(self, func: F) -> Self
     where
         F: Fn(classify::ReqRep<'_>) -> classify::Action + Send + Sync + 'static,
-    {
-        self.classify(classify::ClassifyFn(func))
-    }
+    { unreachable!() 
+
+}
 
     /// Provide a classifier to determine if a request should be retried.
-    pub fn classify(mut self, classifier: impl classify::Classify) -> Self {
-        self.classifier = classify::Classifier::Dyn(Arc::new(classifier));
-        self
-    }
+    pub fn classify(mut self, classifier: impl classify::Classify) -> Self { unreachable!() 
+
+
+}
 
     pub(crate) fn default() -> Builder {
         Self {
@@ -338,9 +338,9 @@ mod scope {
     where
         F: Fn(&super::Req) -> bool + Send + Sync + 'static,
     {
-        fn applies_to(&self, req: &super::Req) -> bool {
-            (self.0)(req)
-        }
+        fn applies_to(&self, req: &super::Req) -> bool { unreachable!() 
+
+}
     }
 
     #[derive(Clone)]
@@ -361,12 +361,12 @@ mod scope {
     }
 
     impl std::fmt::Debug for Scoped {
-        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            match self {
-                Self::Unscoped => f.write_str("Unscoped"),
-                Self::Dyn(_) => f.write_str("Scoped"),
-            }
-        }
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -388,38 +388,38 @@ mod classify {
     where
         F: Fn(ReqRep<'_>) -> Action + Send + Sync + 'static,
     {
-        fn classify(&self, req_rep: ReqRep<'_>) -> Action {
-            (self.0)(req_rep)
-        }
+        fn classify(&self, req_rep: ReqRep<'_>) -> Action { unreachable!() 
+
+}
     }
 
     #[derive(Debug)]
     pub struct ReqRep<'a>(&'a super::Req, Result<http::StatusCode, &'a crate::Error>);
 
     impl ReqRep<'_> {
-        pub fn method(&self) -> &http::Method {
-            self.0.method()
-        }
+        pub fn method(&self) -> &http::Method { unreachable!() 
 
-        pub fn uri(&self) -> &http::Uri {
-            self.0.uri()
-        }
+}
 
-        pub fn status(&self) -> Option<http::StatusCode> {
-            self.1.ok()
-        }
+        pub fn uri(&self) -> &http::Uri { unreachable!() 
 
-        pub fn error(&self) -> Option<&(dyn std::error::Error + 'static)> {
-            self.1.as_ref().err().map(|e| &**e as _)
-        }
+}
 
-        pub fn retryable(self) -> Action {
-            Action::Retryable
-        }
+        pub fn status(&self) -> Option<http::StatusCode> { unreachable!() 
 
-        pub fn success(self) -> Action {
-            Action::Success
-        }
+}
+
+        pub fn error(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
+
+        pub fn retryable(self) -> Action { unreachable!() 
+
+}
+
+        pub fn success(self) -> Action { unreachable!() 
+
+}
 
         fn is_protocol_nack(&self) -> bool {
             self.1
@@ -466,12 +466,12 @@ mod classify {
     }
 
     impl std::fmt::Debug for Classifier {
-        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            match self {
-                Self::Never => f.write_str("Never"),
-                Self::ProtocolNacks => f.write_str("ProtocolNacks"),
-                Self::Dyn(_) => f.write_str("Classifier"),
-            }
-        }
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
     }
 }

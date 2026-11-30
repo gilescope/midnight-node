@@ -184,17 +184,17 @@ fn find_ansi_code_exclusive(it: &mut Peekable<CharIndices>) -> Option<(usize, us
 
 /// Helper function to strip ansi codes.
 #[cfg(feature = "alloc")]
-pub fn strip_ansi_codes(s: &str) -> Cow<'_, str> {
-    let mut char_it = s.char_indices().peekable();
-    match find_ansi_code_exclusive(&mut char_it) {
-        Some(_) => {
-            let stripped: String = AnsiCodeIterator::new(s)
-                .filter_map(|(text, is_ansi)| if is_ansi { None } else { Some(text) })
-                .collect();
-            Cow::Owned(stripped)
-        }
-        None => Cow::Borrowed(s),
-    }
+pub fn strip_ansi_codes(s: &str) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A wrapper struct that implements [`core::fmt::Display`], only displaying non-ansi parts.
@@ -203,20 +203,20 @@ pub struct WithoutAnsi<'a> {
 }
 
 impl<'a> WithoutAnsi<'a> {
-    pub fn new(str: &'a str) -> Self {
-        Self { str }
-    }
+    pub fn new(str: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl Display for WithoutAnsi<'_> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        for (str, is_ansi) in AnsiCodeIterator::new(self.str) {
-            if !is_ansi {
-                f.write_str(str)?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator over ansi codes in a string.
@@ -246,14 +246,14 @@ impl<'a> AnsiCodeIterator<'a> {
     }
 
     /// Returns the string slice up to the current match.
-    pub fn current_slice(&self) -> &str {
-        &self.s[..self.cur_idx]
-    }
+    pub fn current_slice(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the string slice from the current match to the end.
-    pub fn rest_slice(&self) -> &str {
-        &self.s[self.cur_idx..]
-    }
+    pub fn rest_slice(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for AnsiCodeIterator<'a> {

@@ -23,9 +23,9 @@ use wasmtime_environ::{GcArrayLayout, VMGcKind};
 pub struct VMArrayRef(VMGcRef);
 
 impl fmt::Pointer for VMArrayRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Pointer::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<VMArrayRef> for VMGcRef {
@@ -73,13 +73,13 @@ impl VMGcRef {
 
     /// Get this GC reference as an `arrayref` reference, if it actually is an
     /// `arrayref` reference.
-    pub fn as_arrayref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMArrayRef> {
-        if self.is_arrayref(gc_heap) {
-            Some(self.as_arrayref_unchecked())
-        } else {
-            None
-        }
-    }
+    pub fn as_arrayref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMArrayRef> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get this GC reference as an `arrayref` reference without checking if it
     /// actually is an `arrayref` reference.
@@ -102,14 +102,14 @@ impl VMArrayRef {
     }
 
     /// Clone this `VMArrayRef`, running any GC barriers as necessary.
-    pub fn clone(&self, gc_store: &mut GcStore) -> Self {
-        Self(gc_store.clone_gc_ref(&self.0))
-    }
+    pub fn clone(&self, gc_store: &mut GcStore) -> Self { unreachable!() 
+
+}
 
     /// Explicitly drop this `arrayref`, running GC drop barriers as necessary.
-    pub fn drop(self, gc_store: &mut GcStore) {
-        gc_store.drop_gc_ref(self.0);
-    }
+    pub fn drop(self, gc_store: &mut GcStore) { unreachable!() 
+
+}
 
     /// Copy this `VMArrayRef` without running the GC's clone barriers.
     ///

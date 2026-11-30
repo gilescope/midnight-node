@@ -39,16 +39,16 @@ impl OnceState {
     /// Once an initialization routine for a `Once` has panicked it will forever
     /// indicate to future forced initialization routines that it is poisoned.
     #[inline]
-    pub fn poisoned(self) -> bool {
-        matches!(self, OnceState::Poisoned)
-    }
+    pub fn poisoned(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the associated `Once` has successfully executed a
     /// closure.
     #[inline]
-    pub fn done(self) -> bool {
-        matches!(self, OnceState::Done)
-    }
+    pub fn done(self) -> bool { unreachable!() 
+
+}
 }
 
 /// A synchronization primitive which can be used to run a one-time
@@ -85,18 +85,18 @@ impl Once {
 
     /// Returns the current state of this `Once`.
     #[inline]
-    pub fn state(&self) -> OnceState {
-        let state = self.0.load(Ordering::Acquire);
-        if state & DONE_BIT != 0 {
-            OnceState::Done
-        } else if state & LOCKED_BIT != 0 {
-            OnceState::InProgress
-        } else if state & POISON_BIT != 0 {
-            OnceState::Poisoned
-        } else {
-            OnceState::New
-        }
-    }
+    pub fn state(&self) -> OnceState { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs an initialization routine once and only once. The given closure
     /// will be executed if this is the first time `call_once` has been called,
@@ -173,16 +173,16 @@ impl Once {
     pub fn call_once_force<F>(&self, f: F)
     where
         F: FnOnce(OnceState),
-    {
-        if self.0.load(Ordering::Acquire) == DONE_BIT {
-            return;
-        }
+    { unreachable!() 
 
-        let mut f = Some(f);
-        self.call_once_slow(true, &mut |state| unsafe {
-            f.take().unchecked_unwrap()(state)
-        });
-    }
+
+
+
+
+
+
+
+}
 
     // This is a non-generic function to reduce the monomorphization cost of
     // using `call_once` (this isn't exactly a trivial or small implementation).
@@ -311,17 +311,17 @@ impl Once {
 
 impl Default for Once {
     #[inline]
-    fn default() -> Once {
-        Once::new()
-    }
+    fn default() -> Once { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Once {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Once")
-            .field("state", &self.state())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -81,77 +81,77 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
 impl<const LIMBS: usize> From<i8> for Int<LIMBS> {
     #[inline]
-    fn from(n: i8) -> Self {
-        const {
-            debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        }
-        Self::from_i8(n)
-    }
+    fn from(n: i8) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<i16> for Int<LIMBS> {
     #[inline]
-    fn from(n: i16) -> Self {
-        const {
-            debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        }
-        Self::from_i16(n)
-    }
+    fn from(n: i16) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<i32> for Int<LIMBS> {
     #[inline]
-    fn from(n: i32) -> Self {
-        const {
-            debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        }
-        Self::from_i32(n)
-    }
+    fn from(n: i32) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<i64> for Int<LIMBS> {
     #[inline]
-    fn from(n: i64) -> Self {
-        #[allow(clippy::integer_division_remainder_used, reason = "const/debug")]
-        const {
-            debug_assert!(LIMBS >= 8 / Limb::BYTES, "not enough limbs");
-        }
-        Self::from_i64(n)
-    }
+    fn from(n: i64) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<i128> for Int<LIMBS> {
     #[inline]
-    fn from(n: i128) -> Self {
-        #[allow(clippy::integer_division_remainder_used, reason = "const/debug")]
-        const {
-            debug_assert!(LIMBS >= 16 / Limb::BYTES, "not enough limbs");
-        }
-        Self::from_i128(n)
-    }
+    fn from(n: i128) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<I64> for i64 {
     #[inline]
     #[allow(clippy::cast_possible_wrap)]
-    fn from(n: I64) -> i64 {
-        u64::from(n.0) as i64
-    }
+    fn from(n: I64) -> i64 { unreachable!() 
+
+}
 }
 
 impl From<I128> for i128 {
     #[inline]
     #[allow(clippy::cast_possible_wrap)]
-    fn from(n: I128) -> i128 {
-        u128::from(n.0) as i128
-    }
+    fn from(n: I128) -> i128 { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const LIMBS2: usize> From<&Int<LIMBS>> for Int<LIMBS2> {
     #[inline]
-    fn from(num: &Int<LIMBS>) -> Int<LIMBS2> {
-        num.resize()
-    }
+    fn from(num: &Int<LIMBS>) -> Int<LIMBS2> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

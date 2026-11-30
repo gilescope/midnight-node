@@ -83,9 +83,9 @@ pub struct ClientBuilder {
 }
 
 impl Default for ClientBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ClientBuilder {
@@ -142,9 +142,9 @@ impl ClientBuilder {
     where
         V: TryInto<HeaderValue>,
         V::Error: Into<http::Error>,
-    {
-        self.with_inner(move |inner| inner.user_agent(value))
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the default headers for every request.
     ///
@@ -170,9 +170,9 @@ impl ClientBuilder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn default_headers(self, headers: header::HeaderMap) -> ClientBuilder {
-        self.with_inner(move |inner| inner.default_headers(headers))
-    }
+    pub fn default_headers(self, headers: header::HeaderMap) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable a persistent cookie store for the client.
     ///
@@ -186,9 +186,9 @@ impl ClientBuilder {
     /// This requires the optional `cookies` feature to be enabled.
     #[cfg(feature = "cookies")]
     #[cfg_attr(docsrs, doc(cfg(feature = "cookies")))]
-    pub fn cookie_store(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.cookie_store(enable))
-    }
+    pub fn cookie_store(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set the persistent cookie store for the client.
     ///
@@ -205,9 +205,9 @@ impl ClientBuilder {
     pub fn cookie_provider<C: crate::cookie::CookieStore + 'static>(
         self,
         cookie_store: Arc<C>,
-    ) -> ClientBuilder {
-        self.with_inner(|inner| inner.cookie_provider(cookie_store))
-    }
+    ) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable auto gzip decompression by checking the `Content-Encoding` response header.
     ///
@@ -227,9 +227,9 @@ impl ClientBuilder {
     /// This requires the optional `gzip` feature to be enabled
     #[cfg(feature = "gzip")]
     #[cfg_attr(docsrs, doc(cfg(feature = "gzip")))]
-    pub fn gzip(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.gzip(enable))
-    }
+    pub fn gzip(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable auto brotli decompression by checking the `Content-Encoding` response header.
     ///
@@ -249,9 +249,9 @@ impl ClientBuilder {
     /// This requires the optional `brotli` feature to be enabled
     #[cfg(feature = "brotli")]
     #[cfg_attr(docsrs, doc(cfg(feature = "brotli")))]
-    pub fn brotli(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.brotli(enable))
-    }
+    pub fn brotli(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable auto zstd decompression by checking the `Content-Encoding` response header.
     ///
@@ -271,9 +271,9 @@ impl ClientBuilder {
     /// This requires the optional `zstd` feature to be enabled
     #[cfg(feature = "zstd")]
     #[cfg_attr(docsrs, doc(cfg(feature = "zstd")))]
-    pub fn zstd(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.zstd(enable))
-    }
+    pub fn zstd(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable auto deflate decompression by checking the `Content-Encoding` response header.
     ///
@@ -293,68 +293,68 @@ impl ClientBuilder {
     /// This requires the optional `deflate` feature to be enabled
     #[cfg(feature = "deflate")]
     #[cfg_attr(docsrs, doc(cfg(feature = "deflate")))]
-    pub fn deflate(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.deflate(enable))
-    }
+    pub fn deflate(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disable auto response body gzip decompression.
     ///
     /// This method exists even if the optional `gzip` feature is not enabled.
     /// This can be used to ensure a `Client` doesn't use gzip decompression
     /// even if another dependency were to enable the optional `gzip` feature.
-    pub fn no_gzip(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_gzip())
-    }
+    pub fn no_gzip(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disable auto response body brotli decompression.
     ///
     /// This method exists even if the optional `brotli` feature is not enabled.
     /// This can be used to ensure a `Client` doesn't use brotli decompression
     /// even if another dependency were to enable the optional `brotli` feature.
-    pub fn no_brotli(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_brotli())
-    }
+    pub fn no_brotli(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disable auto response body zstd decompression.
     ///
     /// This method exists even if the optional `zstd` feature is not enabled.
     /// This can be used to ensure a `Client` doesn't use zstd decompression
     /// even if another dependency were to enable the optional `zstd` feature.
-    pub fn no_zstd(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_zstd())
-    }
+    pub fn no_zstd(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disable auto response body deflate decompression.
     ///
     /// This method exists even if the optional `deflate` feature is not enabled.
     /// This can be used to ensure a `Client` doesn't use deflate decompression
     /// even if another dependency were to enable the optional `deflate` feature.
-    pub fn no_deflate(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_deflate())
-    }
+    pub fn no_deflate(self) -> ClientBuilder { unreachable!() 
+
+}
 
     // Redirect options
 
     /// Set a `redirect::Policy` for this client.
     ///
     /// Default will follow redirects up to a maximum of 10.
-    pub fn redirect(self, policy: redirect::Policy) -> ClientBuilder {
-        self.with_inner(move |inner| inner.redirect(policy))
-    }
+    pub fn redirect(self, policy: redirect::Policy) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set a request retry policy.
     ///
     /// Default behavior is to retry protocol NACKs.
-    pub fn retry(self, policy: crate::retry::Builder) -> ClientBuilder {
-        self.with_inner(move |inner| inner.retry(policy))
-    }
+    pub fn retry(self, policy: crate::retry::Builder) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable or disable automatic setting of the `Referer` header.
     ///
     /// Default is `true`.
-    pub fn referer(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.referer(enable))
-    }
+    pub fn referer(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     // Proxy options
 
@@ -363,9 +363,9 @@ impl ClientBuilder {
     /// # Note
     ///
     /// Adding a proxy will disable the automatic usage of the "system" proxy.
-    pub fn proxy(self, proxy: Proxy) -> ClientBuilder {
-        self.with_inner(move |inner| inner.proxy(proxy))
-    }
+    pub fn proxy(self, proxy: Proxy) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Clear all `Proxies`, so `Client` will use no proxy anymore.
     ///
@@ -374,9 +374,9 @@ impl ClientBuilder {
     /// on all desired proxies instead.
     ///
     /// This also disables the automatic usage of the "system" proxy.
-    pub fn no_proxy(self) -> ClientBuilder {
-        self.with_inner(move |inner| inner.no_proxy())
-    }
+    pub fn no_proxy(self) -> ClientBuilder { unreachable!() 
+
+}
 
     // Timeout options
 
@@ -388,10 +388,10 @@ impl ClientBuilder {
     pub fn timeout<T>(mut self, timeout: T) -> ClientBuilder
     where
         T: Into<Option<Duration>>,
-    {
-        self.timeout = Timeout(timeout.into());
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set a timeout for only the connect phase of a `Client`.
     ///
@@ -399,14 +399,14 @@ impl ClientBuilder {
     pub fn connect_timeout<T>(self, timeout: T) -> ClientBuilder
     where
         T: Into<Option<Duration>>,
-    {
-        let timeout = timeout.into();
-        if let Some(dur) = timeout {
-            self.with_inner(|inner| inner.connect_timeout(dur))
-        } else {
-            self
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set whether connections should emit verbose logs.
     ///
@@ -414,9 +414,9 @@ impl ClientBuilder {
     /// for read and write operations on connections.
     ///
     /// [log]: https://crates.io/crates/log
-    pub fn connection_verbose(self, verbose: bool) -> ClientBuilder {
-        self.with_inner(move |inner| inner.connection_verbose(verbose))
-    }
+    pub fn connection_verbose(self, verbose: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     // HTTP options
 
@@ -428,77 +428,77 @@ impl ClientBuilder {
     pub fn pool_idle_timeout<D>(self, val: D) -> ClientBuilder
     where
         D: Into<Option<Duration>>,
-    {
-        self.with_inner(|inner| inner.pool_idle_timeout(val))
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the maximum idle connection per host allowed in the pool.
-    pub fn pool_max_idle_per_host(self, max: usize) -> ClientBuilder {
-        self.with_inner(move |inner| inner.pool_max_idle_per_host(max))
-    }
+    pub fn pool_max_idle_per_host(self, max: usize) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Send headers as title case instead of lowercase.
-    pub fn http1_title_case_headers(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http1_title_case_headers())
-    }
+    pub fn http1_title_case_headers(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set whether HTTP/1 connections will accept obsolete line folding for
     /// header values.
     ///
     /// Newline codepoints (`\r` and `\n`) will be transformed to spaces when
     /// parsing.
-    pub fn http1_allow_obsolete_multiline_headers_in_responses(self, value: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.http1_allow_obsolete_multiline_headers_in_responses(value))
-    }
+    pub fn http1_allow_obsolete_multiline_headers_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets whether invalid header lines should be silently ignored in HTTP/1 responses.
-    pub fn http1_ignore_invalid_headers_in_responses(self, value: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.http1_ignore_invalid_headers_in_responses(value))
-    }
+    pub fn http1_ignore_invalid_headers_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set whether HTTP/1 connections will accept spaces between header
     /// names and the colon that follow them in responses.
     ///
     /// Newline codepoints (\r and \n) will be transformed to spaces when
     /// parsing.
-    pub fn http1_allow_spaces_after_header_name_in_responses(self, value: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.http1_allow_spaces_after_header_name_in_responses(value))
-    }
+    pub fn http1_allow_spaces_after_header_name_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Only use HTTP/1.
-    pub fn http1_only(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http1_only())
-    }
+    pub fn http1_only(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Allow HTTP/0.9 responses
-    pub fn http09_responses(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http09_responses())
-    }
+    pub fn http09_responses(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Only use HTTP/2.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_prior_knowledge(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_prior_knowledge())
-    }
+    pub fn http2_prior_knowledge(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets the `SETTINGS_INITIAL_WINDOW_SIZE` option for HTTP2 stream-level flow control.
     ///
     /// Default is currently 65,535 but may change internally to optimize for common uses.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_initial_stream_window_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_initial_stream_window_size(sz))
-    }
+    pub fn http2_initial_stream_window_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets the max connection-level flow control for HTTP2
     ///
     /// Default is currently 65,535 but may change internally to optimize for common uses.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_initial_connection_window_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_initial_connection_window_size(sz))
-    }
+    pub fn http2_initial_connection_window_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets whether to use an adaptive flow control.
     ///
@@ -506,35 +506,35 @@ impl ClientBuilder {
     /// `http2_initial_connection_window_size`.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_adaptive_window(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_adaptive_window(enabled))
-    }
+    pub fn http2_adaptive_window(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets the maximum frame size to use for HTTP2.
     ///
     /// Default is currently 16,384 but may change internally to optimize for common uses.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_frame_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_max_frame_size(sz))
-    }
+    pub fn http2_max_frame_size(self, sz: impl Into<Option<u32>>) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets the maximum size of received header frames for HTTP2.
     ///
     /// Default is currently 16KB, but can change.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_header_list_size(self, max_header_size_bytes: u32) -> ClientBuilder {
-        self.with_inner(|inner| inner.http2_max_header_list_size(max_header_size_bytes))
-    }
+    pub fn http2_max_header_list_size(self, max_header_size_bytes: u32) -> ClientBuilder { unreachable!() 
+
+}
 
     /// This requires the optional `http3` feature to be
     /// enabled.
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http3")))]
-    pub fn http3_prior_knowledge(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_prior_knowledge())
-    }
+    pub fn http3_prior_knowledge(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Maximum duration of inactivity to accept before timing out the QUIC connection.
     ///
@@ -543,9 +543,9 @@ impl ClientBuilder {
     /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_max_idle_timeout(self, value: Duration) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_max_idle_timeout(value))
-    }
+    pub fn http3_max_idle_timeout(self, value: Duration) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Maximum number of bytes the peer may transmit without acknowledgement on any one stream
     /// before becoming blocked.
@@ -559,9 +559,9 @@ impl ClientBuilder {
     /// Panics if the value is over 2^62.
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_stream_receive_window(self, value: u64) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_stream_receive_window(value))
-    }
+    pub fn http3_stream_receive_window(self, value: u64) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Maximum number of bytes the peer may transmit across all streams of a connection before
     /// becoming blocked.
@@ -575,9 +575,9 @@ impl ClientBuilder {
     /// Panics if the value is over 2^62.
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_conn_receive_window(self, value: u64) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_conn_receive_window(value))
-    }
+    pub fn http3_conn_receive_window(self, value: u64) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Maximum number of bytes to transmit to a peer without acknowledgment
     ///
@@ -586,9 +586,9 @@ impl ClientBuilder {
     /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_send_window(self, value: u64) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_send_window(value))
-    }
+    pub fn http3_send_window(self, value: u64) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Override the default congestion control algorithm to use [BBR]
     ///
@@ -599,9 +599,9 @@ impl ClientBuilder {
     /// [CUBIC]: https://datatracker.ietf.org/doc/html/rfc8312
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_congestion_bbr(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_congestion_bbr())
-    }
+    pub fn http3_congestion_bbr(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set the maximum HTTP/3 header size this client is willing to accept.
     ///
@@ -614,9 +614,9 @@ impl ClientBuilder {
     /// [`Builder`]: https://docs.rs/h3/latest/h3/client/struct.Builder.html#method.max_field_section_size
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_max_field_section_size(self, value: u64) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_max_field_section_size(value))
-    }
+    pub fn http3_max_field_section_size(self, value: u64) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enable whether to send HTTP/3 protocol grease on the connections.
     ///
@@ -631,18 +631,18 @@ impl ClientBuilder {
     /// [`Builder`]: https://docs.rs/h3/latest/h3/client/struct.Builder.html#method.send_grease
     #[cfg(feature = "http3")]
     #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_send_grease(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.http3_send_grease(enabled))
-    }
+    pub fn http3_send_grease(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     // TCP options
 
     /// Set whether sockets have `TCP_NODELAY` enabled.
     ///
     /// Default is `true`.
-    pub fn tcp_nodelay(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(move |inner| inner.tcp_nodelay(enabled))
-    }
+    pub fn tcp_nodelay(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Bind to a local IP Address.
     ///
@@ -658,9 +658,9 @@ impl ClientBuilder {
     pub fn local_address<T>(self, addr: T) -> ClientBuilder
     where
         T: Into<Option<IpAddr>>,
-    {
-        self.with_inner(move |inner| inner.local_address(addr))
-    }
+    { unreachable!() 
+
+}
 
     /// Bind to an interface by `SO_BINDTODEVICE`.
     ///
@@ -694,9 +694,9 @@ impl ClientBuilder {
     pub fn tcp_keepalive<D>(self, val: D) -> ClientBuilder
     where
         D: Into<Option<Duration>>,
-    {
-        self.with_inner(move |inner| inner.tcp_keepalive(val))
-    }
+    { unreachable!() 
+
+}
 
     /// Set that all sockets have `SO_KEEPALIVE` set with the supplied interval.
     ///
@@ -704,9 +704,9 @@ impl ClientBuilder {
     pub fn tcp_keepalive_interval<D>(self, val: D) -> ClientBuilder
     where
         D: Into<Option<Duration>>,
-    {
-        self.with_inner(move |inner| inner.tcp_keepalive_interval(val))
-    }
+    { unreachable!() 
+
+}
 
     /// Set that all sockets have `SO_KEEPALIVE` set with the supplied retry count.
     ///
@@ -714,9 +714,9 @@ impl ClientBuilder {
     pub fn tcp_keepalive_retries<C>(self, retries: C) -> ClientBuilder
     where
         C: Into<Option<u32>>,
-    {
-        self.with_inner(move |inner| inner.tcp_keepalive_retries(retries))
-    }
+    { unreachable!() 
+
+}
 
     /// Set that all sockets have `TCP_USER_TIMEOUT` set with the supplied duration.
     ///
@@ -792,9 +792,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn add_root_certificate(self, cert: Certificate) -> ClientBuilder {
-        self.with_inner(move |inner| inner.add_root_certificate(cert))
-    }
+    pub fn add_root_certificate(self, cert: Certificate) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Add a certificate revocation list.
     ///
@@ -804,9 +804,9 @@ impl ClientBuilder {
     /// This requires the `rustls-tls(-...)` Cargo feature enabled.
     #[cfg(feature = "__rustls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls")))]
-    pub fn add_crl(self, crl: CertificateRevocationList) -> ClientBuilder {
-        self.with_inner(move |inner| inner.add_crl(crl))
-    }
+    pub fn add_crl(self, crl: CertificateRevocationList) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Add multiple certificate revocation lists.
     ///
@@ -819,9 +819,9 @@ impl ClientBuilder {
     pub fn add_crls(
         self,
         crls: impl IntoIterator<Item = CertificateRevocationList>,
-    ) -> ClientBuilder {
-        self.with_inner(move |inner| inner.add_crls(crls))
-    }
+    ) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Controls the use of built-in system certificates during certificate validation.
     ///
@@ -840,27 +840,27 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn tls_built_in_root_certs(self, tls_built_in_root_certs: bool) -> ClientBuilder {
-        self.with_inner(move |inner| inner.tls_built_in_root_certs(tls_built_in_root_certs))
-    }
+    pub fn tls_built_in_root_certs(self, tls_built_in_root_certs: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets whether to load webpki root certs with rustls.
     ///
     /// If the feature is enabled, this value is `true` by default.
     #[cfg(feature = "rustls-tls-webpki-roots-no-provider")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls-webpki-roots-no-provider")))]
-    pub fn tls_built_in_webpki_certs(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(move |inner| inner.tls_built_in_webpki_certs(enabled))
-    }
+    pub fn tls_built_in_webpki_certs(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets whether to load native root certs with rustls.
     ///
     /// If the feature is enabled, this value is `true` by default.
     #[cfg(feature = "rustls-tls-native-roots-no-provider")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls-native-roots-no-provider")))]
-    pub fn tls_built_in_native_certs(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(move |inner| inner.tls_built_in_native_certs(enabled))
-    }
+    pub fn tls_built_in_native_certs(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Sets the identity to be used for client certificate authentication.
     ///
@@ -870,9 +870,9 @@ impl ClientBuilder {
     /// enabled.
     #[cfg(any(feature = "native-tls", feature = "__rustls"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "native-tls", feature = "rustls-tls"))))]
-    pub fn identity(self, identity: Identity) -> ClientBuilder {
-        self.with_inner(move |inner| inner.identity(identity))
-    }
+    pub fn identity(self, identity: Identity) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Controls the use of hostname verification.
     ///
@@ -898,9 +898,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn danger_accept_invalid_hostnames(self, accept_invalid_hostname: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.danger_accept_invalid_hostnames(accept_invalid_hostname))
-    }
+    pub fn danger_accept_invalid_hostnames(self, accept_invalid_hostname: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Controls the use of certificate validation.
     ///
@@ -922,9 +922,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn danger_accept_invalid_certs(self, accept_invalid_certs: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.danger_accept_invalid_certs(accept_invalid_certs))
-    }
+    pub fn danger_accept_invalid_certs(self, accept_invalid_certs: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Controls the use of TLS server name indication.
     ///
@@ -938,9 +938,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn tls_sni(self, tls_sni: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.tls_sni(tls_sni))
-    }
+    pub fn tls_sni(self, tls_sni: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set the minimum required TLS version for connections.
     ///
@@ -966,9 +966,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn min_tls_version(self, version: tls::Version) -> ClientBuilder {
-        self.with_inner(|inner| inner.min_tls_version(version))
-    }
+    pub fn min_tls_version(self, version: tls::Version) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Set the maximum allowed TLS version for connections.
     ///
@@ -994,9 +994,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn max_tls_version(self, version: tls::Version) -> ClientBuilder {
-        self.with_inner(|inner| inner.max_tls_version(version))
-    }
+    pub fn max_tls_version(self, version: tls::Version) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Force using the native TLS backend.
     ///
@@ -1008,9 +1008,9 @@ impl ClientBuilder {
     /// This requires the optional `native-tls` feature to be enabled.
     #[cfg(feature = "native-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "native-tls")))]
-    pub fn use_native_tls(self) -> ClientBuilder {
-        self.with_inner(move |inner| inner.use_native_tls())
-    }
+    pub fn use_native_tls(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Force using the Rustls TLS backend.
     ///
@@ -1022,9 +1022,9 @@ impl ClientBuilder {
     /// This requires the optional `rustls-tls(-...)` feature to be enabled.
     #[cfg(feature = "__rustls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls")))]
-    pub fn use_rustls_tls(self) -> ClientBuilder {
-        self.with_inner(move |inner| inner.use_rustls_tls())
-    }
+    pub fn use_rustls_tls(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Add TLS information as `TlsInfo` extension to responses.
     ///
@@ -1041,9 +1041,9 @@ impl ClientBuilder {
             feature = "rustls-tls"
         )))
     )]
-    pub fn tls_info(self, tls_info: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.tls_info(tls_info))
-    }
+    pub fn tls_info(self, tls_info: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Use a preconfigured TLS backend.
     ///
@@ -1065,9 +1065,9 @@ impl ClientBuilder {
     /// `rustls-tls(-...)` to be enabled.
     #[cfg(any(feature = "native-tls", feature = "__rustls",))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "native-tls", feature = "rustls-tls"))))]
-    pub fn use_preconfigured_tls(self, tls: impl Any) -> ClientBuilder {
-        self.with_inner(move |inner| inner.use_preconfigured_tls(tls))
-    }
+    pub fn use_preconfigured_tls(self, tls: impl Any) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enables the [hickory-dns](hickory_resolver) async resolver instead of a default threadpool using `getaddrinfo`.
     ///
@@ -1079,9 +1079,9 @@ impl ClientBuilder {
     #[cfg(feature = "hickory-dns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "hickory-dns")))]
     #[deprecated(note = "use `hickory_dns` instead", since = "0.12.0")]
-    pub fn trust_dns(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.hickory_dns(enable))
-    }
+    pub fn trust_dns(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Enables the [hickory-dns](hickory_resolver) async resolver instead of a default threadpool using `getaddrinfo`.
     ///
@@ -1092,9 +1092,9 @@ impl ClientBuilder {
     /// This requires the optional `hickory-dns` feature to be enabled
     #[cfg(feature = "hickory-dns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "hickory-dns")))]
-    pub fn hickory_dns(self, enable: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.hickory_dns(enable))
-    }
+    pub fn hickory_dns(self, enable: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disables the hickory-dns async resolver.
     ///
@@ -1102,50 +1102,50 @@ impl ClientBuilder {
     /// This can be used to ensure a `Client` doesn't use the hickory-dns async resolver
     /// even if another dependency were to enable the optional `hickory-dns` feature.
     #[deprecated(note = "use `no_hickory_dns` instead", since = "0.12.0")]
-    pub fn no_trust_dns(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_hickory_dns())
-    }
+    pub fn no_trust_dns(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Disables the hickory-dns async resolver.
     ///
     /// This method exists even if the optional `hickory-dns` feature is not enabled.
     /// This can be used to ensure a `Client` doesn't use the hickory-dns async resolver
     /// even if another dependency were to enable the optional `hickory-dns` feature.
-    pub fn no_hickory_dns(self) -> ClientBuilder {
-        self.with_inner(|inner| inner.no_hickory_dns())
-    }
+    pub fn no_hickory_dns(self) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Restrict the Client to be used with HTTPS only requests.
     ///
     /// Defaults to false.
-    pub fn https_only(self, enabled: bool) -> ClientBuilder {
-        self.with_inner(|inner| inner.https_only(enabled))
-    }
+    pub fn https_only(self, enabled: bool) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Override DNS resolution for specific domains to a particular IP address.
     ///
     /// Set the port to `0` to use the conventional port for the given scheme (e.g. 80 for http).
     /// Ports in the URL itself will always be used instead of the port in the overridden addr.
-    pub fn resolve(self, domain: &str, addr: SocketAddr) -> ClientBuilder {
-        self.resolve_to_addrs(domain, &[addr])
-    }
+    pub fn resolve(self, domain: &str, addr: SocketAddr) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Override DNS resolution for specific domains to particular IP addresses.
     ///
     /// Set the port to `0` to use the conventional port for the given scheme (e.g. 80 for http).
     /// Ports in the URL itself will always be used instead of the port in the overridden addr.
-    pub fn resolve_to_addrs(self, domain: &str, addrs: &[SocketAddr]) -> ClientBuilder {
-        self.with_inner(|inner| inner.resolve_to_addrs(domain, addrs))
-    }
+    pub fn resolve_to_addrs(self, domain: &str, addrs: &[SocketAddr]) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Override the DNS resolver implementation.
     ///
     /// Pass an `Arc` wrapping a trait object implementing `Resolve`.
     /// Overrides for specific names passed to `resolve` and `resolve_to_addrs` will
     /// still be applied on top of this resolver.
-    pub fn dns_resolver<R: Resolve + 'static>(self, resolver: Arc<R>) -> ClientBuilder {
-        self.with_inner(|inner| inner.dns_resolver(resolver))
-    }
+    pub fn dns_resolver<R: Resolve + 'static>(self, resolver: Arc<R>) -> ClientBuilder { unreachable!() 
+
+}
 
     /// Adds a new Tower [`Layer`](https://docs.rs/tower/latest/tower/trait.Layer.html) to the
     /// base connector [`Service`](https://docs.rs/tower/latest/tower/trait.Service.html) which
@@ -1172,34 +1172,34 @@ impl ClientBuilder {
         L::Service:
             Service<Unnameable, Response = Conn, Error = BoxError> + Clone + Send + Sync + 'static,
         <L::Service as Service<Unnameable>>::Future: Send + 'static,
-    {
-        self.with_inner(|inner| inner.connector_layer(layer))
-    }
+    { unreachable!() 
+
+}
 
     // private
 
     fn with_inner<F>(mut self, func: F) -> ClientBuilder
     where
         F: FnOnce(async_impl::ClientBuilder) -> async_impl::ClientBuilder,
-    {
-        self.inner = func(self.inner);
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl From<async_impl::ClientBuilder> for ClientBuilder {
-    fn from(builder: async_impl::ClientBuilder) -> Self {
-        Self {
-            inner: builder,
-            timeout: Timeout::default(),
-        }
-    }
+    fn from(builder: async_impl::ClientBuilder) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for Client {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Client {
@@ -1222,18 +1222,18 @@ impl Client {
     /// Creates a `ClientBuilder` to configure a `Client`.
     ///
     /// This is the same as `ClientBuilder::new()`.
-    pub fn builder() -> ClientBuilder {
-        ClientBuilder::new()
-    }
+    pub fn builder() -> ClientBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `GET` request to a URL.
     ///
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn get<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::GET, url)
-    }
+    pub fn get<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `POST` request to a URL.
     ///
@@ -1249,36 +1249,36 @@ impl Client {
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn put<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::PUT, url)
-    }
+    pub fn put<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `PATCH` request to a URL.
     ///
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn patch<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::PATCH, url)
-    }
+    pub fn patch<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `DELETE` request to a URL.
     ///
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn delete<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::DELETE, url)
-    }
+    pub fn delete<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `HEAD` request to a URL.
     ///
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn head<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::HEAD, url)
-    }
+    pub fn head<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Start building a `Request` with the `Method` and `Url`.
     ///
@@ -1311,19 +1311,19 @@ impl Client {
 }
 
 impl fmt::Debug for Client {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Client")
-            //.field("gzip", &self.inner.gzip)
-            //.field("redirect_policy", &self.inner.redirect_policy)
-            //.field("referer", &self.inner.referer)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for ClientBuilder {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]
@@ -1507,9 +1507,9 @@ impl Default for Timeout {
 pub(crate) struct KeepCoreThreadAlive(#[allow(dead_code)] Option<Arc<InnerClientHandle>>);
 
 impl KeepCoreThreadAlive {
-    pub(crate) fn empty() -> KeepCoreThreadAlive {
-        KeepCoreThreadAlive(None)
-    }
+    pub(crate) fn empty() -> KeepCoreThreadAlive { unreachable!() 
+
+}
 }
 
 #[cold]

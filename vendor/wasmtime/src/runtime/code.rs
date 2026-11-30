@@ -53,9 +53,9 @@ impl CodeObject {
     }
 
     #[cfg(feature = "component-model")]
-    pub fn types(&self) -> &Types {
-        &self.types
-    }
+    pub fn types(&self) -> &Types { unreachable!() 
+
+}
 
     pub fn module_types(&self) -> &ModuleTypes {
         self.types.module_types()
@@ -96,7 +96,7 @@ impl From<ModuleTypes> for Types {
 
 #[cfg(feature = "component-model")]
 impl From<Arc<ComponentTypes>> for Types {
-    fn from(types: Arc<ComponentTypes>) -> Types {
-        Types::Component(types)
-    }
+    fn from(types: Arc<ComponentTypes>) -> Types { unreachable!() 
+
+}
 }

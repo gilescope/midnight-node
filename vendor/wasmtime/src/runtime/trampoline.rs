@@ -31,18 +31,18 @@ pub fn generate_memory_export(
         .get_exported_memory(id, MemoryIndex::from_u32(0)))
 }
 
-pub fn generate_table_export(store: &mut StoreOpaque, t: &TableType) -> Result<crate::Table> {
-    let id = store.id();
-    let instance = create_table(store, t)?;
-    Ok(store
-        .instance_mut(instance)
-        .get_exported_table(id, TableIndex::from_u32(0)))
+pub fn generate_table_export(store: &mut StoreOpaque, t: &TableType) -> Result<crate::Table> { unreachable!() 
+
+
+
+
+
 }
 
-pub fn generate_tag_export(store: &mut StoreOpaque, t: &TagType) -> Result<crate::Tag> {
-    let id = store.id();
-    let instance = create_tag(store, t)?;
-    Ok(store
-        .instance_mut(instance)
-        .get_exported_tag(id, TagIndex::from_u32(0)))
+pub fn generate_tag_export(store: &mut StoreOpaque, t: &TagType) -> Result<crate::Tag> { unreachable!() 
+
+
+
+
+
 }

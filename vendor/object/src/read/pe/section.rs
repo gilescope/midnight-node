@@ -36,12 +36,12 @@ where
 {
     type Item = PeSegment<'data, 'file, Pe, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|section| PeSegment {
-            file: self.file,
-            section,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A loadable section in a [`PeFile32`](super::PeFile32).
@@ -70,14 +70,14 @@ where
     R: ReadRef<'data>,
 {
     /// Get the PE file containing this segment.
-    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> {
-        self.file
-    }
+    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> { unreachable!() 
+
+}
 
     /// Get the raw PE section header.
-    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader {
-        self.section
-    }
+    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Pe, R> read::private::Sealed for PeSegment<'data, 'file, Pe, R>
@@ -93,61 +93,61 @@ where
     R: ReadRef<'data>,
 {
     #[inline]
-    fn address(&self) -> u64 {
-        u64::from(self.section.virtual_address.get(LE)).wrapping_add(self.file.common.image_base)
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        u64::from(self.section.virtual_size.get(LE))
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        self.file.section_alignment()
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_range(&self) -> (u64, u64) {
-        let (offset, size) = self.section.pe_file_range();
-        (u64::from(offset), u64::from(size))
-    }
+    fn file_range(&self) -> (u64, u64) { unreachable!() 
 
-    fn data(&self) -> Result<&'data [u8]> {
-        self.section.pe_data(self.file.data)
-    }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.data()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+}
 
-    #[inline]
-    fn name_bytes(&self) -> Result<Option<&[u8]>> {
-        self.section
-            .name(self.file.common.symbols.strings())
-            .map(Some)
-    }
+    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
+
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn name(&self) -> Result<Option<&str>> {
-        let name = self.section.name(self.file.common.symbols.strings())?;
-        Ok(Some(
-            str::from_utf8(name)
-                .ok()
-                .read_error("Non UTF-8 PE section name")?,
-        ))
-    }
+    fn name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn flags(&self) -> SegmentFlags {
-        let characteristics = self.section.characteristics.get(LE);
-        SegmentFlags::Coff { characteristics }
-    }
+    fn name(&self) -> Result<Option<&str>> { unreachable!() 
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn flags(&self) -> SegmentFlags { unreachable!() 
+
+
+}
 }
 
 /// An iterator for the sections in a [`PeFile32`](super::PeFile32).
@@ -211,14 +211,14 @@ where
     R: ReadRef<'data>,
 {
     /// Get the PE file containing this segment.
-    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> {
-        self.file
-    }
+    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> { unreachable!() 
+
+}
 
     /// Get the raw PE section header.
-    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader {
-        self.section
-    }
+    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Pe, R> read::private::Sealed for PeSection<'data, 'file, Pe, R>
@@ -236,57 +236,57 @@ where
     type RelocationIterator = PeRelocationIterator<'data, 'file, R>;
 
     #[inline]
-    fn index(&self) -> SectionIndex {
-        self.index
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn address(&self) -> u64 {
-        u64::from(self.section.virtual_address.get(LE)).wrapping_add(self.file.common.image_base)
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        u64::from(self.section.virtual_size.get(LE))
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        self.file.section_alignment()
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_range(&self) -> Option<(u64, u64)> {
-        let (offset, size) = self.section.pe_file_range();
-        if size == 0 {
-            None
-        } else {
-            Some((u64::from(offset), u64::from(size)))
-        }
-    }
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn data(&self) -> Result<&'data [u8]> {
         self.section.pe_data(self.file.data)
     }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.data()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn compressed_file_range(&self) -> Result<CompressedFileRange> {
-        Ok(CompressedFileRange::none(self.file_range()))
-    }
+    fn compressed_file_range(&self) -> Result<CompressedFileRange> { unreachable!() 
+
+}
 
     #[inline]
-    fn compressed_data(&self) -> Result<CompressedData<'data>> {
-        self.data().map(CompressedData::none)
-    }
+    fn compressed_data(&self) -> Result<CompressedData<'data>> { unreachable!() 
+
+}
 
     #[inline]
     fn name_bytes(&self) -> Result<&'data [u8]> {
@@ -302,33 +302,33 @@ where
     }
 
     #[inline]
-    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> {
-        Ok(None)
-    }
+    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn segment_name(&self) -> Result<Option<&str>> {
-        Ok(None)
-    }
+    fn segment_name(&self) -> Result<Option<&str>> { unreachable!() 
+
+}
 
     #[inline]
     fn kind(&self) -> SectionKind {
         self.section.kind()
     }
 
-    fn relocations(&self) -> PeRelocationIterator<'data, 'file, R> {
-        PeRelocationIterator(PhantomData)
-    }
+    fn relocations(&self) -> PeRelocationIterator<'data, 'file, R> { unreachable!() 
 
-    fn relocation_map(&self) -> read::Result<RelocationMap> {
-        RelocationMap::new(self.file, self)
-    }
+}
 
-    fn flags(&self) -> SectionFlags {
-        SectionFlags::Coff {
-            characteristics: self.section.characteristics.get(LE),
-        }
-    }
+    fn relocation_map(&self) -> read::Result<RelocationMap> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SectionFlags { unreachable!() 
+
+
+
+}
 }
 
 impl<'data> SectionTable<'data> {
@@ -336,9 +336,9 @@ impl<'data> SectionTable<'data> {
     /// to the end of the section containing it.
     ///
     /// Returns `None` if no section contains the address.
-    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> {
-        self.iter().find_map(|section| section.pe_file_range_at(va))
-    }
+    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> { unreachable!() 
+
+}
 
     /// Return the data starting at the given virtual address, up to the end of the
     /// section containing it.
@@ -346,9 +346,9 @@ impl<'data> SectionTable<'data> {
     /// Ignores sections with invalid data.
     ///
     /// Returns `None` if no section contains the address.
-    pub fn pe_data_at<R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> {
-        self.iter().find_map(|section| section.pe_data_at(data, va))
-    }
+    pub fn pe_data_at<R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> { unreachable!() 
+
+}
 
     /// Return the data of the section that contains the given virtual address in a PE file.
     ///
@@ -359,15 +359,15 @@ impl<'data> SectionTable<'data> {
         &self,
         data: R,
         va: u32,
-    ) -> Option<(&'data [u8], u32)> {
-        self.iter()
-            .find_map(|section| section.pe_data_containing(data, va))
-    }
+    ) -> Option<(&'data [u8], u32)> { unreachable!() 
+
+
+}
 
     /// Return the section that contains a given virtual address.
-    pub fn section_containing(&self, va: u32) -> Option<&'data ImageSectionHeader> {
-        self.iter().find(|section| section.contains_rva(va))
-    }
+    pub fn section_containing(&self, va: u32) -> Option<&'data ImageSectionHeader> { unreachable!() 
+
+}
 }
 
 impl pe::ImageSectionHeader {
@@ -385,22 +385,22 @@ impl pe::ImageSectionHeader {
     /// to the end of the section.
     ///
     /// Returns `None` if the section does not contain the address.
-    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> {
-        let section_va = self.virtual_address.get(LE);
-        let offset = va.checked_sub(section_va)?;
-        let (section_offset, section_size) = self.pe_file_range();
-        // Address must be within section (and not at its end).
-        if offset < section_size {
-            Some((section_offset.checked_add(offset)?, section_size - offset))
-        } else {
-            None
-        }
-    }
+    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the virtual address and size of the section.
-    pub fn pe_address_range(&self) -> (u32, u32) {
-        (self.virtual_address.get(LE), self.virtual_size.get(LE))
-    }
+    pub fn pe_address_range(&self) -> (u32, u32) { unreachable!() 
+
+}
 
     /// Return the section data in a PE file.
     ///
@@ -417,22 +417,22 @@ impl pe::ImageSectionHeader {
     /// Ignores sections with invalid data.
     ///
     /// Returns `None` if the section does not contain the address.
-    pub fn pe_data_at<'data, R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> {
-        let (offset, size) = self.pe_file_range_at(va)?;
-        data.read_bytes_at(offset.into(), size.into()).ok()
-    }
+    pub fn pe_data_at<'data, R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> { unreachable!() 
+
+
+}
 
     /// Tests whether a given RVA is part of this section
-    pub fn contains_rva(&self, va: u32) -> bool {
-        let section_va = self.virtual_address.get(LE);
-        match va.checked_sub(section_va) {
-            None => false,
-            Some(offset) => {
-                // Address must be within section (and not at its end).
-                offset < self.virtual_size.get(LE)
-            }
-        }
-    }
+    pub fn contains_rva(&self, va: u32) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the section data if it contains the given virtual address.
     ///
@@ -443,20 +443,20 @@ impl pe::ImageSectionHeader {
         &self,
         data: R,
         va: u32,
-    ) -> Option<(&'data [u8], u32)> {
-        let section_va = self.virtual_address.get(LE);
-        let offset = va.checked_sub(section_va)?;
-        let (section_offset, section_size) = self.pe_file_range();
-        // Address must be within section (and not at its end).
-        if offset < section_size {
-            let section_data = data
-                .read_bytes_at(section_offset.into(), section_size.into())
-                .ok()?;
-            Some((section_data, section_va))
-        } else {
-            None
-        }
-    }
+    ) -> Option<(&'data [u8], u32)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the relocations in an [`PeSection`].
@@ -470,7 +470,7 @@ pub struct PeRelocationIterator<'data, 'file, R = &'data [u8]>(
 impl<'data, 'file, R> Iterator for PeRelocationIterator<'data, 'file, R> {
     type Item = (u64, Relocation);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }

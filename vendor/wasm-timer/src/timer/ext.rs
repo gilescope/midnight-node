@@ -50,12 +50,12 @@ pub trait TryFutureExt: TryFuture + Sized {
     fn timeout(self, dur: Duration) -> Timeout<Self>
     where
         Self::Error: From<io::Error>,
-    {
-        Timeout {
-            timeout: Delay::new(dur),
-            future: self,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new future which will resolve no later than `at` specified.
     ///
@@ -66,12 +66,12 @@ pub trait TryFutureExt: TryFuture + Sized {
     fn timeout_at(self, at: Instant) -> Timeout<Self>
     where
         Self::Error: From<io::Error>,
-    {
-        Timeout {
-            timeout: Delay::new_at(at),
-            future: self,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: TryFuture> TryFutureExt for F {}
@@ -103,19 +103,19 @@ where
 {
     type Output = Result<F::Ok, F::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match self.as_mut().future().try_poll(cx) {
-            Poll::Pending => {}
-            other => return other,
-        }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        if self.timeout().poll(cx).is_ready() {
-            let err = Err(io::Error::new(io::ErrorKind::TimedOut, "future timed out").into());
-            Poll::Ready(err)
-        } else {
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An extension trait for streams which provides convenient accessors for
@@ -135,13 +135,13 @@ pub trait TryStreamExt: TryStream + Sized {
     fn timeout(self, dur: Duration) -> TimeoutStream<Self>
     where
         Self::Error: From<io::Error>,
-    {
-        TimeoutStream {
-            timeout: Delay::new(dur),
-            dur,
-            stream: self,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: TryStream> TryStreamExt for S {}
@@ -177,27 +177,27 @@ where
     fn poll_next(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Self::Item>> {
-        let dur = self.dur;
+    ) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let r = self.as_mut().stream().try_poll_next(cx);
-        match r {
-            Poll::Pending => {}
-            other => {
-                self.as_mut().timeout().reset(dur);
-                return other;
-            }
-        }
 
-        if self.as_mut().timeout().poll(cx).is_ready() {
-            self.as_mut().timeout().reset(dur);
-            Poll::Ready(Some(Err(io::Error::new(
-                io::ErrorKind::TimedOut,
-                "stream item timed out",
-            )
-            .into())))
-        } else {
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

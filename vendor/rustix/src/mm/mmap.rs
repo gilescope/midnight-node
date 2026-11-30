@@ -309,8 +309,8 @@ pub unsafe fn mprotect(ptr: *mut c_void, len: usize, flags: MprotectFlags) -> io
 /// [illumos]: https://illumos.org/man/3C/mlock
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/Page-Lock-Functions.html#index-mlock
 #[inline]
-pub unsafe fn mlock(ptr: *mut c_void, len: usize) -> io::Result<()> {
-    backend::mm::syscalls::mlock(ptr, len)
+pub unsafe fn mlock(ptr: *mut c_void, len: usize) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `mlock2(ptr, len, flags)`—Lock memory into RAM, with flags.
@@ -336,8 +336,8 @@ pub unsafe fn mlock(ptr: *mut c_void, len: usize) -> io::Result<()> {
 #[cfg(linux_kernel)]
 #[inline]
 #[doc(alias = "mlock2")]
-pub unsafe fn mlock_with(ptr: *mut c_void, len: usize, flags: MlockFlags) -> io::Result<()> {
-    backend::mm::syscalls::mlock_with(ptr, len, flags)
+pub unsafe fn mlock_with(ptr: *mut c_void, len: usize, flags: MlockFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `munlock(ptr, len)`—Unlock memory.
@@ -373,8 +373,8 @@ pub unsafe fn mlock_with(ptr: *mut c_void, len: usize, flags: MlockFlags) -> io:
 /// [illumos]: https://illumos.org/man/3C/munlock
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/Page-Lock-Functions.html#index-munlock
 #[inline]
-pub unsafe fn munlock(ptr: *mut c_void, len: usize) -> io::Result<()> {
-    backend::mm::syscalls::munlock(ptr, len)
+pub unsafe fn munlock(ptr: *mut c_void, len: usize) -> io::Result<()> { unreachable!() 
+
 }
 
 /// Locks all pages mapped into the address space of the calling process.
@@ -405,8 +405,8 @@ pub unsafe fn munlock(ptr: *mut c_void, len: usize) -> io::Result<()> {
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/Page-Lock-Functions.html#index-mlockall
 #[cfg(any(linux_kernel, freebsdlike, netbsdlike))]
 #[inline]
-pub fn mlockall(flags: MlockAllFlags) -> io::Result<()> {
-    backend::mm::syscalls::mlockall(flags)
+pub fn mlockall(flags: MlockAllFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 /// Unlocks all pages mapped into the address space of the calling process.
@@ -438,6 +438,6 @@ pub fn mlockall(flags: MlockAllFlags) -> io::Result<()> {
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/Page-Lock-Functions.html#index-munlockall
 #[cfg(any(linux_kernel, freebsdlike, netbsdlike))]
 #[inline]
-pub fn munlockall() -> io::Result<()> {
-    backend::mm::syscalls::munlockall()
+pub fn munlockall() -> io::Result<()> { unreachable!() 
+
 }

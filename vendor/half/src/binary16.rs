@@ -62,9 +62,9 @@ impl f16 {
     /// 16-bit value.
     #[inline]
     #[must_use]
-    pub fn from_f32(value: f32) -> f16 {
-        f16(arch::f32_to_f16(value))
-    }
+    pub fn from_f32(value: f32) -> f16 { unreachable!() 
+
+}
 
     /// Constructs a 16-bit floating point value from a 32-bit floating point value.
     ///
@@ -92,9 +92,9 @@ impl f16 {
     /// 16-bit value.
     #[inline]
     #[must_use]
-    pub fn from_f64(value: f64) -> f16 {
-        f16(arch::f64_to_f16(value))
-    }
+    pub fn from_f64(value: f64) -> f16 { unreachable!() 
+
+}
 
     /// Constructs a 16-bit floating point value from a 64-bit floating point value.
     ///
@@ -235,9 +235,9 @@ impl f16 {
     /// in 32-bit floating point.
     #[inline]
     #[must_use]
-    pub fn to_f32(self) -> f32 {
-        arch::f16_to_f32(self.0)
-    }
+    pub fn to_f32(self) -> f32 { unreachable!() 
+
+}
 
     /// Converts a [`struct@f16`] value into a `f32` value.
     ///
@@ -259,9 +259,9 @@ impl f16 {
     /// in 64-bit floating point.
     #[inline]
     #[must_use]
-    pub fn to_f64(self) -> f64 {
-        arch::f16_to_f64(self.0)
-    }
+    pub fn to_f64(self) -> f64 { unreachable!() 
+
+}
 
     /// Converts a [`struct@f16`] value into a `f64` value.
     ///
@@ -517,13 +517,13 @@ impl f16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn max(self, other: f16) -> f16 {
-        if self.is_nan() || other > self {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn max(self, other: f16) -> f16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the minimum of the two numbers.
     ///
@@ -540,13 +540,13 @@ impl f16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn min(self, other: f16) -> f16 {
-        if self.is_nan() || other < self {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn min(self, other: f16) -> f16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Restrict a value to a certain interval unless it is NaN.
     ///
@@ -569,17 +569,17 @@ impl f16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn clamp(self, min: f16, max: f16) -> f16 {
-        assert!(min <= max);
-        let mut x = self;
-        if x < min {
-            x = min;
-        }
-        if x > max {
-            x = max;
-        }
-        x
-    }
+    pub fn clamp(self, min: f16, max: f16) -> f16 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the ordering between `self` and `other`.
     ///
@@ -649,13 +649,13 @@ impl f16 {
     // Implementation based on: https://doc.rust-lang.org/std/primitive.f32.html#method.total_cmp
     #[inline]
     #[must_use]
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        let mut left = self.to_bits() as i16;
-        let mut right = other.to_bits() as i16;
-        left ^= (((left >> 15) as u16) >> 1) as i16;
-        right ^= (((right >> 15) as u16) >> 1) as i16;
-        left.cmp(&right)
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+}
 
     /// Alternate serialize adapter for serializing as a float.
     ///
@@ -679,9 +679,9 @@ impl f16 {
     /// }
     /// ```
     #[cfg(feature = "serde")]
-    pub fn serialize_as_f32<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_f32(self.to_f32())
-    }
+    pub fn serialize_as_f32<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 
     /// Alternate serialize adapter for serializing as a string.
     ///
@@ -708,9 +708,9 @@ impl f16 {
     pub fn serialize_as_string<S: serde::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(&self.to_string())
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 
     /// Approximate number of [`struct@f16`] significant digits in base 10
     pub const DIGITS: u32 = 3;
@@ -798,131 +798,131 @@ impl f16 {
 
 impl From<f16> for f32 {
     #[inline]
-    fn from(x: f16) -> f32 {
-        x.to_f32()
-    }
+    fn from(x: f16) -> f32 { unreachable!() 
+
+}
 }
 
 impl From<f16> for f64 {
     #[inline]
-    fn from(x: f16) -> f64 {
-        x.to_f64()
-    }
+    fn from(x: f16) -> f64 { unreachable!() 
+
+}
 }
 
 impl From<i8> for f16 {
     #[inline]
-    fn from(x: i8) -> f16 {
-        // Convert to f32, then to f16
-        f16::from_f32(f32::from(x))
-    }
+    fn from(x: i8) -> f16 { unreachable!() 
+
+
+}
 }
 
 impl From<u8> for f16 {
     #[inline]
-    fn from(x: u8) -> f16 {
-        // Convert to f32, then to f16
-        f16::from_f32(f32::from(x))
-    }
+    fn from(x: u8) -> f16 { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for f16 {
-    fn eq(&self, other: &f16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            (self.0 == other.0) || ((self.0 | other.0) & 0x7FFFu16 == 0)
-        }
-    }
+    fn eq(&self, other: &f16) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for f16 {
-    fn partial_cmp(&self, other: &f16) -> Option<Ordering> {
-        if self.is_nan() || other.is_nan() {
-            None
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => Some(self.0.cmp(&other.0)),
-                (false, true) => {
-                    if (self.0 | other.0) & 0x7FFFu16 == 0 {
-                        Some(Ordering::Equal)
-                    } else {
-                        Some(Ordering::Greater)
-                    }
-                }
-                (true, false) => {
-                    if (self.0 | other.0) & 0x7FFFu16 == 0 {
-                        Some(Ordering::Equal)
-                    } else {
-                        Some(Ordering::Less)
-                    }
-                }
-                (true, true) => Some(other.0.cmp(&self.0)),
-            }
-        }
-    }
+    fn partial_cmp(&self, other: &f16) -> Option<Ordering> { unreachable!() 
 
-    fn lt(&self, other: &f16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 < other.0,
-                (false, true) => false,
-                (true, false) => (self.0 | other.0) & 0x7FFFu16 != 0,
-                (true, true) => self.0 > other.0,
-            }
-        }
-    }
 
-    fn le(&self, other: &f16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 <= other.0,
-                (false, true) => (self.0 | other.0) & 0x7FFFu16 == 0,
-                (true, false) => true,
-                (true, true) => self.0 >= other.0,
-            }
-        }
-    }
 
-    fn gt(&self, other: &f16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 > other.0,
-                (false, true) => (self.0 | other.0) & 0x7FFFu16 != 0,
-                (true, false) => false,
-                (true, true) => self.0 < other.0,
-            }
-        }
-    }
 
-    fn ge(&self, other: &f16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 >= other.0,
-                (false, true) => true,
-                (true, false) => (self.0 | other.0) & 0x7FFFu16 == 0,
-                (true, true) => self.0 <= other.0,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn lt(&self, other: &f16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn le(&self, other: &f16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn gt(&self, other: &f16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn ge(&self, other: &f16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(target_arch = "spirv"))]
@@ -993,296 +993,296 @@ impl Neg for f16 {
     type Output = Self;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self(self.0 ^ 0x8000)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Neg for &f16 {
     type Output = <f16 as Neg>::Output;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Neg::neg(*self)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add for f16 {
     type Output = Self;
 
     #[inline]
-    fn add(self, rhs: Self) -> Self::Output {
-        f16(arch::add_f16(self.0, rhs.0))
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<&f16> for f16 {
     type Output = <f16 as Add<f16>>::Output;
 
     #[inline]
-    fn add(self, rhs: &f16) -> Self::Output {
-        self.add(*rhs)
-    }
+    fn add(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<&f16> for &f16 {
     type Output = <f16 as Add<f16>>::Output;
 
     #[inline]
-    fn add(self, rhs: &f16) -> Self::Output {
-        (*self).add(*rhs)
-    }
+    fn add(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<f16> for &f16 {
     type Output = <f16 as Add<f16>>::Output;
 
     #[inline]
-    fn add(self, rhs: f16) -> Self::Output {
-        (*self).add(rhs)
-    }
+    fn add(self, rhs: f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign for f16 {
     #[inline]
-    fn add_assign(&mut self, rhs: Self) {
-        *self = (*self).add(rhs);
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&f16> for f16 {
     #[inline]
-    fn add_assign(&mut self, rhs: &f16) {
-        *self = (*self).add(rhs);
-    }
+    fn add_assign(&mut self, rhs: &f16) { unreachable!() 
+
+}
 }
 
 impl Sub for f16 {
     type Output = Self;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Self::Output {
-        f16(arch::subtract_f16(self.0, rhs.0))
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<&f16> for f16 {
     type Output = <f16 as Sub<f16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: &f16) -> Self::Output {
-        self.sub(*rhs)
-    }
+    fn sub(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<&f16> for &f16 {
     type Output = <f16 as Sub<f16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: &f16) -> Self::Output {
-        (*self).sub(*rhs)
-    }
+    fn sub(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<f16> for &f16 {
     type Output = <f16 as Sub<f16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: f16) -> Self::Output {
-        (*self).sub(rhs)
-    }
+    fn sub(self, rhs: f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl SubAssign for f16 {
     #[inline]
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = (*self).sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&f16> for f16 {
     #[inline]
-    fn sub_assign(&mut self, rhs: &f16) {
-        *self = (*self).sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: &f16) { unreachable!() 
+
+}
 }
 
 impl Mul for f16 {
     type Output = Self;
 
     #[inline]
-    fn mul(self, rhs: Self) -> Self::Output {
-        f16(arch::multiply_f16(self.0, rhs.0))
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&f16> for f16 {
     type Output = <f16 as Mul<f16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: &f16) -> Self::Output {
-        self.mul(*rhs)
-    }
+    fn mul(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&f16> for &f16 {
     type Output = <f16 as Mul<f16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: &f16) -> Self::Output {
-        (*self).mul(*rhs)
-    }
+    fn mul(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<f16> for &f16 {
     type Output = <f16 as Mul<f16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: f16) -> Self::Output {
-        (*self).mul(rhs)
-    }
+    fn mul(self, rhs: f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl MulAssign for f16 {
     #[inline]
-    fn mul_assign(&mut self, rhs: Self) {
-        *self = (*self).mul(rhs);
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&f16> for f16 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &f16) {
-        *self = (*self).mul(rhs);
-    }
+    fn mul_assign(&mut self, rhs: &f16) { unreachable!() 
+
+}
 }
 
 impl Div for f16 {
     type Output = Self;
 
     #[inline]
-    fn div(self, rhs: Self) -> Self::Output {
-        f16(arch::divide_f16(self.0, rhs.0))
-    }
+    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<&f16> for f16 {
     type Output = <f16 as Div<f16>>::Output;
 
     #[inline]
-    fn div(self, rhs: &f16) -> Self::Output {
-        self.div(*rhs)
-    }
+    fn div(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<&f16> for &f16 {
     type Output = <f16 as Div<f16>>::Output;
 
     #[inline]
-    fn div(self, rhs: &f16) -> Self::Output {
-        (*self).div(*rhs)
-    }
+    fn div(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<f16> for &f16 {
     type Output = <f16 as Div<f16>>::Output;
 
     #[inline]
-    fn div(self, rhs: f16) -> Self::Output {
-        (*self).div(rhs)
-    }
+    fn div(self, rhs: f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl DivAssign for f16 {
     #[inline]
-    fn div_assign(&mut self, rhs: Self) {
-        *self = (*self).div(rhs);
-    }
+    fn div_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl DivAssign<&f16> for f16 {
     #[inline]
-    fn div_assign(&mut self, rhs: &f16) {
-        *self = (*self).div(rhs);
-    }
+    fn div_assign(&mut self, rhs: &f16) { unreachable!() 
+
+}
 }
 
 impl Rem for f16 {
     type Output = Self;
 
     #[inline]
-    fn rem(self, rhs: Self) -> Self::Output {
-        f16(arch::remainder_f16(self.0, rhs.0))
-    }
+    fn rem(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<&f16> for f16 {
     type Output = <f16 as Rem<f16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: &f16) -> Self::Output {
-        self.rem(*rhs)
-    }
+    fn rem(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<&f16> for &f16 {
     type Output = <f16 as Rem<f16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: &f16) -> Self::Output {
-        (*self).rem(*rhs)
-    }
+    fn rem(self, rhs: &f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<f16> for &f16 {
     type Output = <f16 as Rem<f16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: f16) -> Self::Output {
-        (*self).rem(rhs)
-    }
+    fn rem(self, rhs: f16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl RemAssign for f16 {
     #[inline]
-    fn rem_assign(&mut self, rhs: Self) {
-        *self = (*self).rem(rhs);
-    }
+    fn rem_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl RemAssign<&f16> for f16 {
     #[inline]
-    fn rem_assign(&mut self, rhs: &f16) {
-        *self = (*self).rem(rhs);
-    }
+    fn rem_assign(&mut self, rhs: &f16) { unreachable!() 
+
+}
 }
 
 impl Product for f16 {
     #[inline]
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        f16(arch::product_f16(iter.map(|f| f.to_bits())))
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a f16> for f16 {
     #[inline]
-    fn product<I: Iterator<Item = &'a f16>>(iter: I) -> Self {
-        f16(arch::product_f16(iter.map(|f| f.to_bits())))
-    }
+    fn product<I: Iterator<Item = &'a f16>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Sum for f16 {
     #[inline]
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        f16(arch::sum_f16(iter.map(|f| f.to_bits())))
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a f16> for f16 {
     #[inline]
-    fn sum<I: Iterator<Item = &'a f16>>(iter: I) -> Self {
-        f16(arch::sum_f16(iter.map(|f| f.to_bits())))
-    }
+    fn sum<I: Iterator<Item = &'a f16>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1293,48 +1293,48 @@ impl<'de> Deserialize<'de> for f16 {
     fn deserialize<D>(deserializer: D) -> Result<f16, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_newtype_struct("f16", Visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::de::Visitor<'de> for Visitor {
     type Value = f16;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(formatter, "tuple struct f16")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        Ok(f16(<u16 as Deserialize>::deserialize(deserializer)?))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        v.parse().map_err(|_| {
-            serde::de::Error::invalid_value(serde::de::Unexpected::Str(v), &"a float string")
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_f32<E>(self, v: f32) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(f16::from_f32(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f64<E>(self, v: f64) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(f16::from_f64(v))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[allow(

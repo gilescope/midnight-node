@@ -29,9 +29,9 @@ pub struct LegacyBackendBuilder<T> {
 }
 
 impl<T: Config> Default for LegacyBackendBuilder<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> LegacyBackendBuilder<T> {
@@ -46,10 +46,10 @@ impl<T: Config> LegacyBackendBuilder<T> {
     /// Iterating over storage entries using the [`LegacyBackend`] requires
     /// fetching entries in batches. This configures the number of entries that
     /// we'll try to obtain in each batch (default: 64).
-    pub fn storage_page_size(mut self, storage_page_size: u32) -> Self {
-        self.storage_page_size = storage_page_size;
-        self
-    }
+    pub fn storage_page_size(mut self, storage_page_size: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Given an [`RpcClient`] to use to make requests, this returns a [`LegacyBackend`],
     /// which implements the [`Backend`] trait.

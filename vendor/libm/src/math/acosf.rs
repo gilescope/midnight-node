@@ -22,10 +22,10 @@ const P_S1: f32 = -4.2743422091e-02;
 const P_S2: f32 = -8.6563630030e-03;
 const Q_S1: f32 = -7.0662963390e-01;
 
-fn r(z: f32) -> f32 {
-    let p = z * (P_S0 + z * (P_S1 + z * P_S2));
-    let q = 1. + z * Q_S1;
-    p / q
+fn r(z: f32) -> f32 { unreachable!() 
+
+
+
 }
 
 /// Arccosine (f32)
@@ -34,46 +34,46 @@ fn r(z: f32) -> f32 {
 /// Arguments must be in the range -1 to 1.
 /// Returns values in radians, in the range of 0 to pi.
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn acosf(x: f32) -> f32 {
-    let x1p_120 = f32::from_bits(0x03800000); // 0x1p-120 === 2 ^ (-120)
+pub fn acosf(x: f32) -> f32 { unreachable!() 
 
-    let z: f32;
-    let w: f32;
-    let s: f32;
 
-    let mut hx = x.to_bits();
-    let ix = hx & 0x7fffffff;
-    /* |x| >= 1 or nan */
-    if ix >= 0x3f800000 {
-        if ix == 0x3f800000 {
-            if (hx >> 31) != 0 {
-                return 2. * PIO2_HI + x1p_120;
-            }
-            return 0.;
-        }
-        return 0. / (x - x);
-    }
-    /* |x| < 0.5 */
-    if ix < 0x3f000000 {
-        if ix <= 0x32800000 {
-            /* |x| < 2**-26 */
-            return PIO2_HI + x1p_120;
-        }
-        return PIO2_HI - (x - (PIO2_LO - x * r(x * x)));
-    }
-    /* x < -0.5 */
-    if (hx >> 31) != 0 {
-        z = (1. + x) * 0.5;
-        s = sqrtf(z);
-        w = r(z) * s - PIO2_LO;
-        return 2. * (PIO2_HI - (s + w));
-    }
-    /* x > 0.5 */
-    z = (1. - x) * 0.5;
-    s = sqrtf(z);
-    hx = s.to_bits();
-    let df = f32::from_bits(hx & 0xfffff000);
-    let c = (z - df * df) / (s + df);
-    w = r(z) * s + c;
-    2. * (df + w)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -128,42 +128,42 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 
 impl<const LIMBS: usize> From<u8> for Uint<LIMBS> {
     #[inline]
-    fn from(n: u8) -> Self {
-        check_limbs!(LIMBS);
-        Self::from_u8(n)
-    }
+    fn from(n: u8) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u16> for Uint<LIMBS> {
     #[inline]
-    fn from(n: u16) -> Self {
-        check_limbs!(LIMBS);
-        Self::from_u16(n)
-    }
+    fn from(n: u16) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u32> for Uint<LIMBS> {
     #[inline]
-    fn from(n: u32) -> Self {
-        check_limbs!(LIMBS);
-        Self::from_u32(n)
-    }
+    fn from(n: u32) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u64> for Uint<LIMBS> {
     #[inline]
-    fn from(n: u64) -> Self {
-        check_limbs!(LIMBS, 8 / Limb::BYTES);
-        Self::from_u64(n)
-    }
+    fn from(n: u64) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u128> for Uint<LIMBS> {
     #[inline]
-    fn from(n: u128) -> Self {
-        check_limbs!(LIMBS, 16 / Limb::BYTES);
-        Self::from_u128(n)
-    }
+    fn from(n: u128) -> Self { unreachable!() 
+
+
+}
 }
 
 cpubits::cpubits! {
@@ -187,15 +187,15 @@ cpubits::cpubits! {
 
 impl From<U128> for u128 {
     #[inline]
-    fn from(n: U128) -> u128 {
-        let mut i = U128::LIMBS - 1;
-        let mut res = u128::from(n.limbs[i].0);
-        while i > 0 {
-            i -= 1;
-            res = (res << Limb::BITS) | u128::from(n.limbs[i].0);
-        }
-        res
-    }
+    fn from(n: U128) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<[Word; LIMBS]> for Uint<LIMBS> {
@@ -207,44 +207,44 @@ impl<const LIMBS: usize> From<[Word; LIMBS]> for Uint<LIMBS> {
 
 impl<const LIMBS: usize> From<Uint<LIMBS>> for [Word; LIMBS] {
     #[inline]
-    fn from(n: Uint<LIMBS>) -> [Word; LIMBS] {
-        *n.as_ref()
-    }
+    fn from(n: Uint<LIMBS>) -> [Word; LIMBS] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<[Limb; LIMBS]> for Uint<LIMBS> {
     #[inline]
-    fn from(limbs: [Limb; LIMBS]) -> Self {
-        Self { limbs }
-    }
+    fn from(limbs: [Limb; LIMBS]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<Uint<LIMBS>> for [Limb; LIMBS] {
     #[inline]
-    fn from(n: Uint<LIMBS>) -> [Limb; LIMBS] {
-        n.limbs
-    }
+    fn from(n: Uint<LIMBS>) -> [Limb; LIMBS] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<Limb> for Uint<LIMBS> {
     #[inline]
-    fn from(limb: Limb) -> Self {
-        limb.0.into()
-    }
+    fn from(limb: Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<NonZero<Limb>> for NonZero<Uint<LIMBS>> {
     #[inline]
-    fn from(limb: NonZero<Limb>) -> Self {
-        NonZero::new_unchecked(limb.0.into())
-    }
+    fn from(limb: NonZero<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<Odd<Limb>> for Odd<Uint<LIMBS>> {
     #[inline]
-    fn from(limb: Odd<Limb>) -> Self {
-        Odd::new_unchecked(limb.0.into())
-    }
+    fn from(limb: Odd<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LO_LIMBS: usize, const HI_LIMBS: usize, const WIDE_LIMBS: usize>
@@ -253,9 +253,9 @@ where
     Uint<LO_LIMBS>: Concat<HI_LIMBS, Output = Uint<WIDE_LIMBS>>,
 {
     #[inline]
-    fn from(nums: (Uint<LO_LIMBS>, Uint<HI_LIMBS>)) -> Uint<WIDE_LIMBS> {
-        nums.0.concat_mixed(&nums.1)
-    }
+    fn from(nums: (Uint<LO_LIMBS>, Uint<HI_LIMBS>)) -> Uint<WIDE_LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LO_LIMBS: usize, const HI_LIMBS: usize, const WIDE_LIMBS: usize>
@@ -264,9 +264,9 @@ where
     Uint<LO_LIMBS>: Concat<HI_LIMBS, Output = Uint<WIDE_LIMBS>>,
 {
     #[inline]
-    fn from(nums: &(Uint<LO_LIMBS>, Uint<HI_LIMBS>)) -> Uint<WIDE_LIMBS> {
-        nums.0.concat_mixed(&nums.1)
-    }
+    fn from(nums: &(Uint<LO_LIMBS>, Uint<HI_LIMBS>)) -> Uint<WIDE_LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LO_LIMBS: usize, const HI_LIMBS: usize, const WIDE_LIMBS: usize> From<Uint<WIDE_LIMBS>>
@@ -275,9 +275,9 @@ where
     Uint<WIDE_LIMBS>: Split<LO_LIMBS, Output = Uint<HI_LIMBS>>,
 {
     #[inline]
-    fn from(num: Uint<WIDE_LIMBS>) -> (Uint<LO_LIMBS>, Uint<HI_LIMBS>) {
-        num.split_mixed()
-    }
+    fn from(num: Uint<WIDE_LIMBS>) -> (Uint<LO_LIMBS>, Uint<HI_LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LO_LIMBS: usize, const HI_LIMBS: usize, const WIDE_LIMBS: usize> From<&Uint<WIDE_LIMBS>>
@@ -286,16 +286,16 @@ where
     Uint<WIDE_LIMBS>: Split<LO_LIMBS, Output = Uint<HI_LIMBS>>,
 {
     #[inline]
-    fn from(num: &Uint<WIDE_LIMBS>) -> (Uint<LO_LIMBS>, Uint<HI_LIMBS>) {
-        num.split_mixed()
-    }
+    fn from(num: &Uint<WIDE_LIMBS>) -> (Uint<LO_LIMBS>, Uint<HI_LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const LIMBS2: usize> From<&Uint<LIMBS>> for Uint<LIMBS2> {
     #[inline]
-    fn from(num: &Uint<LIMBS>) -> Uint<LIMBS2> {
-        num.resize()
-    }
+    fn from(num: &Uint<LIMBS>) -> Uint<LIMBS2> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

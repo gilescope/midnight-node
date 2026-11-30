@@ -22,13 +22,13 @@ arbitrary!(ParseBoolError; "".parse::<bool>().unwrap_err());
 type ELSeq = WA<Just<&'static [u8]>>;
 type ELSeqs = TupleUnion<(ELSeq, ELSeq, ELSeq, ELSeq)>;
 
-fn gen_el_seqs() -> ELSeqs {
-    prop_oneof![
-        Just(&[0xC2]),                   // None
-        Just(&[0x80]),                   // Some(1)
-        Just(&[0xE0, 0xA0, 0x00]),       // Some(2)
-        Just(&[0xF0, 0x90, 0x80, 0x00])  // Some(3)
-    ]
+fn gen_el_seqs() -> ELSeqs { unreachable!() 
+
+
+
+
+
+
 }
 
 arbitrary!(Utf8Error, SFnPtrMap<(StrategyFor<u16>, ELSeqs), Utf8Error>;

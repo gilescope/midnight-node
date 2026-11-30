@@ -81,25 +81,25 @@ pub trait Digest {
      *
      * * `input` The string to feed into the digest
      */
-    fn input_str(&mut self, input: &str) {
-        self.input(input.as_bytes());
-    }
+    fn input_str(&mut self, input: &str) { unreachable!() 
+
+}
 
     /**
      * Convenience function that retrieves the result of a digest as a
      * String in hexadecimal format.
      */
-    fn result_str(&mut self) -> String {
-        let mut buf: Vec<u8> = repeat(0).take((self.output_bits() + 7) / 8).collect();
-        self.result(&mut buf);
+    fn result_str(&mut self) -> String { unreachable!() 
 
-        // inline buf[..].to_hex()
-        let mut v = Vec::with_capacity(buf.len() * 2);
-        for &byte in buf.iter() {
-            v.push(CHARS[(byte >> 4) as usize]);
-            v.push(CHARS[(byte & 0xf) as usize]);
-        }
 
-        unsafe { String::from_utf8_unchecked(v) }
-    }
+
+
+
+
+
+
+
+
+
+}
 }

@@ -145,11 +145,11 @@ impl<'a> CodeBuilder<'a> {
     ///
     /// If DWARF fusion is performed and the DWARF packaged file cannot be read
     /// then an error will be returned.
-    pub fn wasm_binary_file(&mut self, file: &'a Path) -> Result<&mut Self> {
-        let wasm = std::fs::read(file)
-            .with_context(|| format!("failed to read input file: {}", file.display()))?;
-        self.wasm_binary(wasm, Some(file))
-    }
+    pub fn wasm_binary_file(&mut self, file: &'a Path) -> Result<&mut Self> { unreachable!() 
+
+
+
+}
 
     /// Equivalent of [`CodeBuilder::wasm_binary_file`] that also accepts the
     /// WebAssembly text format.
@@ -163,17 +163,17 @@ impl<'a> CodeBuilder<'a> {
     ///
     /// In addition to the errors returned by [`CodeBuilder::wasm_binary_file`]
     /// this may also fail if the text format is read and the syntax is invalid.
-    pub fn wasm_binary_or_text_file(&mut self, file: &'a Path) -> Result<&mut Self> {
-        #[cfg(feature = "wat")]
-        {
-            let wasm = wat::parse_file(file)?;
-            self.wasm_binary(wasm, Some(file))
-        }
-        #[cfg(not(feature = "wat"))]
-        {
-            self.wasm_binary_file(file)
-        }
-    }
+    pub fn wasm_binary_or_text_file(&mut self, file: &'a Path) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn get_wasm(&self) -> Result<&[u8]> {
         self.wasm
@@ -228,13 +228,13 @@ impl<'a> CodeBuilder<'a> {
     /// Returns an error if the `*.dwp` file is already set via auto-probing in
     /// [`CodeBuilder::wasm_binary_file`] or explicitly via
     /// [`CodeBuilder::dwarf_package_file`].
-    pub fn dwarf_package(&mut self, dwp_bytes: &'a [u8]) -> Result<&mut Self> {
-        if self.dwarf_package.is_some() {
-            bail!("cannot call `dwarf_package` or `dwarf_package_file` twice");
-        }
-        self.dwarf_package = Some(dwp_bytes.into());
-        Ok(self)
-    }
+    pub fn dwarf_package(&mut self, dwp_bytes: &'a [u8]) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a hint, if possible, of what the provided bytes are.
     ///
@@ -245,16 +245,16 @@ impl<'a> CodeBuilder<'a> {
     /// This method will return `None` if wasm bytes have not been configured
     /// or if the provided bytes don't look like either a component or a
     /// module.
-    pub fn hint(&self) -> Option<CodeHint> {
-        let wasm = self.wasm.as_ref()?;
-        if wasmparser::Parser::is_component(wasm) {
-            Some(CodeHint::Component)
-        } else if wasmparser::Parser::is_core_wasm(wasm) {
-            Some(CodeHint::Module)
-        } else {
-            None
-        }
-    }
+    pub fn hint(&self) -> Option<CodeHint> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Finishes this compilation and produces a serialized list of bytes.
     ///
@@ -271,22 +271,22 @@ impl<'a> CodeBuilder<'a> {
     ///
     /// This can fail if the input wasm module was not valid or if another
     /// compilation-related error is encountered.
-    pub fn compile_module_serialized(&self) -> Result<Vec<u8>> {
-        let wasm = self.get_wasm()?;
-        let dwarf_package = self.get_dwarf_package();
-        let (v, _) = super::build_artifacts(self.engine, &wasm, dwarf_package.as_deref(), &())?;
-        Ok(v)
-    }
+    pub fn compile_module_serialized(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 
     /// Same as [`CodeBuilder::compile_module_serialized`] except that it
     /// compiles a serialized [`Component`](crate::component::Component)
     /// instead of a module.
     #[cfg(feature = "component-model")]
-    pub fn compile_component_serialized(&self) -> Result<Vec<u8>> {
-        let bytes = self.get_wasm()?;
-        let (v, _) = super::build_component_artifacts(self.engine, &bytes, None, &())?;
-        Ok(v)
-    }
+    pub fn compile_component_serialized(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 }
 
 /// This is a helper struct used when caching to hash the state of an `Engine`

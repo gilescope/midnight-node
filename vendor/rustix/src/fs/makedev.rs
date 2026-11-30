@@ -8,8 +8,8 @@ use crate::fs::Dev;
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man3/makedev.3.html
 #[inline]
-pub fn makedev(maj: u32, min: u32) -> Dev {
-    backend::fs::makedev::makedev(maj, min)
+pub fn makedev(maj: u32, min: u32) -> Dev { unreachable!() 
+
 }
 
 /// `minor(dev)`—Compute the minor ID of a given device ID.
@@ -19,8 +19,8 @@ pub fn makedev(maj: u32, min: u32) -> Dev {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man3/minor.3.html
 #[inline]
-pub fn minor(dev: Dev) -> u32 {
-    backend::fs::makedev::minor(dev)
+pub fn minor(dev: Dev) -> u32 { unreachable!() 
+
 }
 
 /// `major(dev)`—Compute the major ID of a given device ID.
@@ -30,6 +30,6 @@ pub fn minor(dev: Dev) -> u32 {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man3/major.3.html
 #[inline]
-pub fn major(dev: Dev) -> u32 {
-    backend::fs::makedev::major(dev)
+pub fn major(dev: Dev) -> u32 { unreachable!() 
+
 }

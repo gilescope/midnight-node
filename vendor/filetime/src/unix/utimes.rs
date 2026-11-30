@@ -6,18 +6,18 @@ use std::os::unix::prelude::*;
 use std::path::Path;
 
 #[allow(dead_code)]
-pub fn set_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> {
-    set_times(p, Some(atime), Some(mtime), false)
+pub fn set_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> { unreachable!() 
+
 }
 
 #[allow(dead_code)]
-pub fn set_file_mtime(p: &Path, mtime: FileTime) -> io::Result<()> {
-    set_times(p, None, Some(mtime), false)
+pub fn set_file_mtime(p: &Path, mtime: FileTime) -> io::Result<()> { unreachable!() 
+
 }
 
 #[allow(dead_code)]
-pub fn set_file_atime(p: &Path, atime: FileTime) -> io::Result<()> {
-    set_times(p, Some(atime), None, false)
+pub fn set_file_atime(p: &Path, atime: FileTime) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(target_env = "uclibc"))]
@@ -81,8 +81,8 @@ fn get_times(
 }
 
 #[allow(dead_code)]
-pub fn set_symlink_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> {
-    set_times(p, Some(atime), Some(mtime), true)
+pub fn set_symlink_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> { unreachable!() 
+
 }
 
 pub fn set_times(

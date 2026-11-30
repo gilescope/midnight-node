@@ -81,9 +81,9 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
     }
 
     /// Mutably access the `MontyForm` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> {
-        &mut self.montgomery_form
-    }
+    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
+
+}
 
     /// Create a `MontyForm` from a value in Montgomery form.
     #[must_use]
@@ -112,9 +112,9 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
 
 impl<const LIMBS: usize> Retrieve for FixedMontyForm<LIMBS> {
     type Output = Uint<LIMBS>;
-    fn retrieve(&self) -> Self::Output {
-        self.retrieve()
-    }
+    fn retrieve(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MontyForm for FixedMontyForm<LIMBS> {
@@ -122,54 +122,54 @@ impl<const LIMBS: usize> MontyForm for FixedMontyForm<LIMBS> {
     type Params = FixedMontyParams<LIMBS>;
     type Multiplier<'a> = FixedMontyMultiplier<'a, LIMBS>;
 
-    fn new_params_vartime(modulus: Odd<Self::Integer>) -> Self::Params {
-        FixedMontyParams::new_vartime(modulus)
-    }
+    fn new_params_vartime(modulus: Odd<Self::Integer>) -> Self::Params { unreachable!() 
 
-    fn new(value: Self::Integer, params: &Self::Params) -> Self {
-        FixedMontyForm::new(&value, params)
-    }
+}
 
-    fn zero(params: &Self::Params) -> Self {
-        FixedMontyForm::zero(params)
-    }
+    fn new(value: Self::Integer, params: &Self::Params) -> Self { unreachable!() 
 
-    fn one(params: &Self::Params) -> Self {
-        FixedMontyForm::one(params)
-    }
+}
 
-    fn params(&self) -> &Self::Params {
-        &self.params
-    }
+    fn zero(params: &Self::Params) -> Self { unreachable!() 
 
-    fn as_montgomery(&self) -> &Self::Integer {
-        &self.montgomery_form
-    }
+}
 
-    fn into_montgomery(self) -> Self::Integer {
-        self.montgomery_form
-    }
+    fn one(params: &Self::Params) -> Self { unreachable!() 
 
-    fn from_montgomery(integer: Self::Integer, params: &Self::Params) -> Self {
-        FixedMontyForm::from_montgomery(integer, params)
-    }
+}
 
-    fn copy_montgomery_from(&mut self, other: &Self) {
-        debug_assert_eq!(self.params, other.params);
-        self.montgomery_form = other.montgomery_form;
-    }
+    fn params(&self) -> &Self::Params { unreachable!() 
 
-    fn double(&self) -> Self {
-        FixedMontyForm::double(self)
-    }
+}
 
-    fn div_by_2(&self) -> Self {
-        FixedMontyForm::div_by_2(self)
-    }
+    fn as_montgomery(&self) -> &Self::Integer { unreachable!() 
 
-    fn lincomb_vartime(products: &[(&Self, &Self)]) -> Self {
-        FixedMontyForm::lincomb_vartime(products)
-    }
+}
+
+    fn into_montgomery(self) -> Self::Integer { unreachable!() 
+
+}
+
+    fn from_montgomery(integer: Self::Integer, params: &Self::Params) -> Self { unreachable!() 
+
+}
+
+    fn copy_montgomery_from(&mut self, other: &Self) { unreachable!() 
+
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
+
+    fn div_by_2(&self) -> Self { unreachable!() 
+
+}
+
+    fn lincomb_vartime(products: &[(&Self, &Self)]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Sealed for FixedMontyForm<LIMBS> {}
@@ -177,20 +177,20 @@ impl<const LIMBS: usize> Sealed for FixedMontyForm<LIMBS> {}
 impl<const LIMBS: usize, P: ConstMontyParams<LIMBS>> From<&ConstMontyForm<P, LIMBS>>
     for FixedMontyForm<LIMBS>
 {
-    fn from(const_monty_form: &ConstMontyForm<P, LIMBS>) -> Self {
-        Self {
-            montgomery_form: const_monty_form.to_montgomery(),
-            params: P::PARAMS,
-        }
-    }
+    fn from(const_monty_form: &ConstMontyForm<P, LIMBS>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl<const LIMBS: usize> zeroize::Zeroize for FixedMontyForm<LIMBS> {
-    fn zeroize(&mut self) {
-        self.montgomery_form.zeroize();
-        self.params.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

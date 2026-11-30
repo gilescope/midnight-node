@@ -74,16 +74,16 @@ impl VariableOutputCore for Sha256VarCore {
 
 impl AlgorithmName for Sha256VarCore {
     #[inline]
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha256")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Sha256VarCore {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha256VarCore { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for Sha256VarCore {
@@ -103,31 +103,31 @@ impl digest::zeroize::ZeroizeOnDrop for Sha256VarCore {}
 impl SerializableState for Sha256VarCore {
     type SerializedStateSize = U40;
 
-    fn serialize(&self) -> SerializedState<Self> {
-        let mut serialized_state = SerializedState::<Self>::default();
+    fn serialize(&self) -> SerializedState<Self> { unreachable!() 
 
-        for (val, chunk) in self.state.iter().zip(serialized_state.chunks_exact_mut(4)) {
-            chunk.copy_from_slice(&val.to_le_bytes());
-        }
 
-        serialized_state[32..].copy_from_slice(&self.block_len.to_le_bytes());
-        serialized_state
-    }
+
+
+
+
+
+
+}
 
     fn deserialize(
         serialized_state: &SerializedState<Self>,
-    ) -> Result<Self, DeserializeStateError> {
-        let (serialized_state, serialized_block_len) = serialized_state.split::<U32>();
+    ) -> Result<Self, DeserializeStateError> { unreachable!() 
 
-        let mut state = consts::State256::default();
-        for (val, chunk) in state.iter_mut().zip(serialized_state.chunks_exact(4)) {
-            *val = u32::from_le_bytes(chunk.try_into().unwrap());
-        }
 
-        let block_len = u64::from_le_bytes(*serialized_block_len.as_ref());
 
-        Ok(Self { state, block_len })
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Core block-level SHA-512 hasher with variable output size.
@@ -193,16 +193,16 @@ impl VariableOutputCore for Sha512VarCore {
 
 impl AlgorithmName for Sha512VarCore {
     #[inline]
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha512")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Sha512VarCore {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha512VarCore { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for Sha512VarCore {
@@ -221,30 +221,30 @@ impl digest::zeroize::ZeroizeOnDrop for Sha512VarCore {}
 impl SerializableState for Sha512VarCore {
     type SerializedStateSize = U80;
 
-    fn serialize(&self) -> SerializedState<Self> {
-        let mut serialized_state = SerializedState::<Self>::default();
+    fn serialize(&self) -> SerializedState<Self> { unreachable!() 
 
-        for (val, chunk) in self.state.iter().zip(serialized_state.chunks_exact_mut(8)) {
-            chunk.copy_from_slice(&val.to_le_bytes());
-        }
 
-        serialized_state[64..].copy_from_slice(&self.block_len.to_le_bytes());
 
-        serialized_state
-    }
+
+
+
+
+
+
+}
 
     fn deserialize(
         serialized_state: &SerializedState<Self>,
-    ) -> Result<Self, DeserializeStateError> {
-        let (serialized_state, serialized_block_len) = serialized_state.split::<U64>();
+    ) -> Result<Self, DeserializeStateError> { unreachable!() 
 
-        let mut state = consts::State512::default();
-        for (val, chunk) in state.iter_mut().zip(serialized_state.chunks_exact(8)) {
-            *val = u64::from_le_bytes(chunk.try_into().unwrap());
-        }
 
-        let block_len = u128::from_le_bytes(*serialized_block_len.as_ref());
 
-        Ok(Self { state, block_len })
-    }
+
+
+
+
+
+
+
+}
 }

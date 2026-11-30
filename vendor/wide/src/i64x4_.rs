@@ -21,166 +21,166 @@ impl Add for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn add(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: add_i64_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.add(rhs.a),
-          b : self.b.add(rhs.b),
-        }
-      }
-    }
-  }
+  fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: sub_i64_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.sub(rhs.a),
-          b : self.b.sub(rhs.b),
-        }
-      }
-    }
-  }
+  fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Mul for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        let arr1: [i64; 4] = cast(self);
-        let arr2: [i64; 4] = cast(rhs);
-        cast([
-          arr1[0].wrapping_mul(arr2[0]),
-          arr1[1].wrapping_mul(arr2[1]),
-          arr1[2].wrapping_mul(arr2[2]),
-          arr1[3].wrapping_mul(arr2[3]),
-        ])
-      } else {
-        Self { a: self.a.mul(rhs.a), b: self.b.mul(rhs.b) }
-      }
-    }
-  }
+  fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Add<i64> for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn add(self, rhs: i64) -> Self::Output {
-    self.add(Self::splat(rhs))
-  }
+  fn add(self, rhs: i64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<i64> for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: i64) -> Self::Output {
-    self.sub(Self::splat(rhs))
-  }
+  fn sub(self, rhs: i64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<i64> for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: i64) -> Self::Output {
-    self.mul(Self::splat(rhs))
-  }
+  fn mul(self, rhs: i64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<i64x4> for i64 {
   type Output = i64x4;
   #[inline]
   #[must_use]
-  fn add(self, rhs: i64x4) -> Self::Output {
-    i64x4::splat(self).add(rhs)
-  }
+  fn add(self, rhs: i64x4) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<i64x4> for i64 {
   type Output = i64x4;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: i64x4) -> Self::Output {
-    i64x4::splat(self).sub(rhs)
-  }
+  fn sub(self, rhs: i64x4) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<i64x4> for i64 {
   type Output = i64x4;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: i64x4) -> Self::Output {
-    i64x4::splat(self).mul(rhs)
-  }
+  fn mul(self, rhs: i64x4) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitAnd for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitand(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: bitand_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.bitand(rhs.a),
-          b : self.b.bitand(rhs.b),
-        }
-      }
-    }
-  }
+  fn bitand(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitOr for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitor(self, rhs: Self) -> Self::Output {
-    pick! {
-    if #[cfg(target_feature="avx2")] {
-            Self { avx2: bitor_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.bitor(rhs.a),
-          b : self.b.bitor(rhs.b),
-        }
-      }
-    }
-  }
+  fn bitor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitXor for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitxor(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: bitxor_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.bitxor(rhs.a),
-          b : self.b.bitxor(rhs.b),
-        }
-      }
-    }
-  }
+  fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_shl_t_for_i64x4 {
@@ -237,54 +237,54 @@ impl CmpEq for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn cmp_eq(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: cmp_eq_mask_i64_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.cmp_eq(rhs.a),
-          b : self.b.cmp_eq(rhs.b),
-        }
-      }
-    }
-  }
+  fn cmp_eq(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CmpGt for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn cmp_gt(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: cmp_gt_mask_i64_m256i(self.avx2, rhs.avx2) }
-      } else {
-        Self {
-          a : self.a.cmp_gt(rhs.a),
-          b : self.b.cmp_gt(rhs.b),
-        }
-      }
-    }
-  }
+  fn cmp_gt(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CmpLt for i64x4 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn cmp_lt(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: !(cmp_gt_mask_i64_m256i(self.avx2, rhs.avx2) ^ cmp_eq_mask_i64_m256i(self.avx2, rhs.avx2)) }
-      } else {
-        Self {
-          a : self.a.cmp_lt(rhs.a),
-          b : self.b.cmp_lt(rhs.b),
-        }
-      }
-    }
-  }
+  fn cmp_lt(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl i64x4 {
@@ -295,149 +295,149 @@ impl i64x4 {
   }
   #[inline]
   #[must_use]
-  pub fn blend(self, t: Self, f: Self) -> Self {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: blend_varying_i8_m256i(f.avx2,t.avx2,self.avx2) }
-      } else {
-        Self {
-          a : self.a.blend(t.a, f.a),
-          b : self.b.blend(t.b, f.b),
-        }
-      }
-    }
-  }
+  pub fn blend(self, t: Self, f: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
   #[must_use]
-  pub fn abs(self) -> Self {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        // avx x86 doesn't have this builtin
-        let arr: [i64; 4] = cast(self);
-        cast(
-          [
-            arr[0].wrapping_abs(),
-            arr[1].wrapping_abs(),
-            arr[2].wrapping_abs(),
-            arr[3].wrapping_abs(),
-          ])
-      } else {
-        Self {
-          a : self.a.abs(),
-          b : self.b.abs(),
-        }
-      }
-    }
-  }
+  pub fn abs(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
   #[must_use]
-  pub fn unsigned_abs(self) -> u64x4 {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        // avx x86 doesn't have this builtin
-        let arr: [i64; 4] = cast(self);
-        cast(
-          [
-            arr[0].unsigned_abs(),
-            arr[1].unsigned_abs(),
-            arr[2].unsigned_abs(),
-            arr[3].unsigned_abs(),
-          ])
-      } else {
-        u64x4 {
-          a : self.a.unsigned_abs(),
-          b : self.b.unsigned_abs(),
-        }
-      }
-    }
-  }
+  pub fn unsigned_abs(self) -> u64x4 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
   #[must_use]
-  pub fn round_float(self) -> f64x4 {
-    let arr: [i64; 4] = cast(self);
-    cast([arr[0] as f64, arr[1] as f64, arr[2] as f64, arr[3] as f64])
-  }
+  pub fn round_float(self) -> f64x4 { unreachable!() 
+
+
+}
 
   /// returns the bit mask for each high bit set in the vector with the lowest
   /// lane being the lowest bit
   #[inline]
   #[must_use]
-  pub fn move_mask(self) -> i32 {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        // use f64 move_mask since it is the same size as i64
-        move_mask_m256d(cast(self.avx2))
-      } else {
-        self.a.move_mask() | (self.b.move_mask() << 2)
-      }
-    }
-  }
+  pub fn move_mask(self) -> i32 { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
   /// true if any high bits are set for any value in the vector
   #[inline]
   #[must_use]
-  pub fn any(self) -> bool {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        move_mask_m256d(cast(self.avx2)) != 0
-      } else {
-        (self.a | self.b).any()
-      }
-    }
-  }
+  pub fn any(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// true if all high bits are set for every value in the vector
   #[inline]
   #[must_use]
-  pub fn all(self) -> bool {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        move_mask_m256d(cast(self.avx2)) == 0b1111
-      } else {
-        (self.a & self.b).all()
-      }
-    }
-  }
+  pub fn all(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// true if no high bits are set for any values of the vector
   #[inline]
   #[must_use]
-  pub fn none(self) -> bool {
-    !self.any()
-  }
+  pub fn none(self) -> bool { unreachable!() 
+
+}
 
   #[inline]
-  pub fn to_array(self) -> [i64; 4] {
-    cast(self)
-  }
+  pub fn to_array(self) -> [i64; 4] { unreachable!() 
+
+}
 
   #[inline]
-  pub fn as_array_ref(&self) -> &[i64; 4] {
-    cast_ref(self)
-  }
+  pub fn as_array_ref(&self) -> &[i64; 4] { unreachable!() 
+
+}
 
   #[inline]
-  pub fn as_array_mut(&mut self) -> &mut [i64; 4] {
-    cast_mut(self)
-  }
+  pub fn as_array_mut(&mut self) -> &mut [i64; 4] { unreachable!() 
+
+}
 }
 
 impl Not for i64x4 {
   type Output = Self;
   #[inline]
-  fn not(self) -> Self {
-    pick! {
-      if #[cfg(target_feature="avx2")] {
-        Self { avx2: self.avx2.not()  }
-      } else {
-        Self {
-          a : self.a.not(),
-          b : self.b.not(),
-        }
-      }
-    }
-  }
+  fn not(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -14,15 +14,15 @@ pub struct UnixListener {
 
 impl UnixListener {
     /// Creates a new `UnixListener` bound to the specified socket `path`.
-    pub fn bind<P: AsRef<Path>>(path: P) -> io::Result<UnixListener> {
-        let addr = SocketAddr::from_pathname(path)?;
-        UnixListener::bind_addr(&addr)
-    }
+    pub fn bind<P: AsRef<Path>>(path: P) -> io::Result<UnixListener> { unreachable!() 
+
+
+}
 
     /// Creates a new `UnixListener` bound to the specified socket `address`.
-    pub fn bind_addr(address: &SocketAddr) -> io::Result<UnixListener> {
-        sys::uds::listener::bind_addr(address).map(UnixListener::from_std)
-    }
+    pub fn bind_addr(address: &SocketAddr) -> io::Result<UnixListener> { unreachable!() 
+
+}
 
     /// Creates a new `UnixListener` from a standard `net::UnixListener`.
     ///
@@ -30,29 +30,29 @@ impl UnixListener {
     /// standard library in the Mio equivalent. The conversion assumes nothing
     /// about the underlying listener; it is left up to the user to set it in
     /// non-blocking mode.
-    pub fn from_std(listener: net::UnixListener) -> UnixListener {
-        UnixListener {
-            inner: IoSource::new(listener),
-        }
-    }
+    pub fn from_std(listener: net::UnixListener) -> UnixListener { unreachable!() 
+
+
+
+}
 
     /// Accepts a new incoming connection to this listener.
     ///
     /// The call is responsible for ensuring that the listening socket is in
     /// non-blocking mode.
-    pub fn accept(&self) -> io::Result<(UnixStream, SocketAddr)> {
-        sys::uds::listener::accept(&self.inner)
-    }
+    pub fn accept(&self) -> io::Result<(UnixStream, SocketAddr)> { unreachable!() 
+
+}
 
     /// Returns the local socket address of this listener.
-    pub fn local_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.local_addr()
-    }
+    pub fn local_addr(&self) -> io::Result<SocketAddr> { unreachable!() 
+
+}
 
     /// Returns the value of the `SO_ERROR` option.
-    pub fn take_error(&self) -> io::Result<Option<io::Error>> {
-        self.inner.take_error()
-    }
+    pub fn take_error(&self) -> io::Result<Option<io::Error>> { unreachable!() 
+
+}
 }
 
 impl event::Source for UnixListener {
@@ -61,40 +61,40 @@ impl event::Source for UnixListener {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.register(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn reregister(
         &mut self,
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
 
-    fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
-        self.inner.deregister(registry)
-    }
+}
+
+    fn deregister(&mut self, registry: &Registry) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UnixListener {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl IntoRawFd for UnixListener {
-    fn into_raw_fd(self) -> RawFd {
-        self.inner.into_inner().into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl AsRawFd for UnixListener {
-    fn as_raw_fd(&self) -> RawFd {
-        self.inner.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl FromRawFd for UnixListener {
@@ -104,34 +104,34 @@ impl FromRawFd for UnixListener {
     ///
     /// The caller is responsible for ensuring that the socket is in
     /// non-blocking mode.
-    unsafe fn from_raw_fd(fd: RawFd) -> UnixListener {
-        UnixListener::from_std(FromRawFd::from_raw_fd(fd))
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> UnixListener { unreachable!() 
+
+}
 }
 
 impl From<UnixListener> for net::UnixListener {
-    fn from(listener: UnixListener) -> Self {
-        // Safety: This is safe since we are extracting the raw fd from a well-constructed
-        // mio::net::uds::UnixListener which ensures that we actually pass in a valid file
-        // descriptor/socket
-        unsafe { net::UnixListener::from_raw_fd(listener.into_raw_fd()) }
-    }
+    fn from(listener: UnixListener) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<UnixListener> for OwnedFd {
-    fn from(unix_listener: UnixListener) -> Self {
-        unix_listener.inner.into_inner().into()
-    }
+    fn from(unix_listener: UnixListener) -> Self { unreachable!() 
+
+}
 }
 
 impl AsFd for UnixListener {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.inner.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl From<OwnedFd> for UnixListener {
-    fn from(fd: OwnedFd) -> Self {
-        UnixListener::from_std(From::from(fd))
-    }
+    fn from(fd: OwnedFd) -> Self { unreachable!() 
+
+}
 }

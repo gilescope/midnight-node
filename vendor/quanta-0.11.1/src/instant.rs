@@ -57,9 +57,9 @@ impl Instant {
     ///
     /// [set_recent]: crate::set_recent
     /// [upkeep]: crate::Upkeep
-    pub fn recent() -> Instant {
-        crate::get_recent()
-    }
+    pub fn recent() -> Instant { unreachable!() 
+
+}
 
     /// Returns the amount of time elapsed from another instant to this one.
     ///
@@ -84,9 +84,9 @@ impl Instant {
     /// let new_now = clock.now();
     /// println!("{:?}", new_now.duration_since(now));
     /// ```
-    pub fn duration_since(&self, earlier: Instant) -> Duration {
-        self.checked_duration_since(earlier).unwrap_or_default()
-    }
+    pub fn duration_since(&self, earlier: Instant) -> Duration { unreachable!() 
+
+}
 
     /// Returns the amount of time elapsed from another instant to this one, or `None` if that
     /// instant is earlier than this one.
@@ -136,9 +136,9 @@ impl Instant {
     /// println!("{:?}", new_now.saturating_duration_since(now));
     /// println!("{:?}", now.saturating_duration_since(new_now)); // 0ns
     /// ```
-    pub fn saturating_duration_since(&self, earlier: Instant) -> Duration {
-        self.checked_duration_since(earlier).unwrap_or_default()
-    }
+    pub fn saturating_duration_since(&self, earlier: Instant) -> Duration { unreachable!() 
+
+}
 
     /// Returns the amount of time elapsed since this instant was created.
     ///
@@ -163,9 +163,9 @@ impl Instant {
     /// let elapsed = now.elapsed();
     /// println!("{:?}", elapsed); // ≥ 1s
     /// ```
-    pub fn elapsed(&self) -> Duration {
-        Instant::now() - *self
-    }
+    pub fn elapsed(&self) -> Duration { unreachable!() 
+
+}
 
     /// Returns `Some(t)` where `t` is the time `self + duration` if `t` can be represented as
     /// `Instant` (which means it's inside the bounds of the underlying data structure), `None`
@@ -177,9 +177,9 @@ impl Instant {
     /// Returns `Some(t)` where `t` is the time `self - duration` if `t` can be represented as
     /// `Instant` (which means it's inside the bounds of the underlying data structure), `None`
     /// otherwise.
-    pub fn checked_sub(&self, duration: Duration) -> Option<Instant> {
-        self.0.checked_sub(duration.as_nanos() as u64).map(Instant)
-    }
+    pub fn checked_sub(&self, duration: Duration) -> Option<Instant> { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for Instant {
@@ -189,33 +189,33 @@ impl Add<Duration> for Instant {
     ///
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure. See [`Instant::checked_add`] for a version without panic.
-    fn add(self, other: Duration) -> Instant {
-        self.checked_add(other)
-            .expect("overflow when adding duration to instant")
-    }
+    fn add(self, other: Duration) -> Instant { unreachable!() 
+
+
+}
 }
 
 impl AddAssign<Duration> for Instant {
-    fn add_assign(&mut self, other: Duration) {
-        // This is not millenium-safe, but, I think that's OK. :)
-        self.0 = self.0 + other.as_nanos() as u64;
-    }
+    fn add_assign(&mut self, other: Duration) { unreachable!() 
+
+
+}
 }
 
 impl Sub<Duration> for Instant {
     type Output = Instant;
 
-    fn sub(self, other: Duration) -> Instant {
-        self.checked_sub(other)
-            .expect("overflow when subtracting duration from instant")
-    }
+    fn sub(self, other: Duration) -> Instant { unreachable!() 
+
+
+}
 }
 
 impl SubAssign<Duration> for Instant {
-    fn sub_assign(&mut self, other: Duration) {
-        // This is not millenium-safe, but, I think that's OK. :)
-        self.0 = self.0 - other.as_nanos() as u64;
-    }
+    fn sub_assign(&mut self, other: Duration) { unreachable!() 
+
+
+}
 }
 
 impl Sub<Instant> for Instant {
@@ -231,15 +231,15 @@ impl Sub<Instant> for Instant {
     /// See [Monotonicity].
     ///
     /// [Monotonicity]: Instant#monotonicity
-    fn sub(self, other: Instant) -> Duration {
-        self.duration_since(other)
-    }
+    fn sub(self, other: Instant) -> Duration { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Instant {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Instant {
@@ -249,30 +249,30 @@ impl Ord for Instant {
 }
 
 impl fmt::Debug for Instant {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "prost")]
 impl Into<prost_types::Timestamp> for Instant {
-    fn into(self) -> prost_types::Timestamp {
-        let dur = Duration::from_nanos(self.0);
-        let secs = if dur.as_secs() > i64::MAX as u64 {
-            i64::MAX
-        } else {
-            dur.as_secs() as i64
-        };
-        let nsecs = if dur.subsec_nanos() > i32::MAX as u32 {
-            i32::MAX
-        } else {
-            dur.subsec_nanos() as i32
-        };
-        prost_types::Timestamp {
-            seconds: secs,
-            nanos: nsecs,
-        }
-    }
+    fn into(self) -> prost_types::Timestamp { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -123,9 +123,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
     }
 
     /// Mutably access the `ConstMontyForm` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> {
-        &mut self.montgomery_form
-    }
+    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
+
+}
 
     /// Create a `ConstMontyForm` from a value in Montgomery form.
     #[must_use]
@@ -153,9 +153,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Default for ConstMontyForm<MOD, LIMBS> {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstZero for ConstMontyForm<MOD, LIMBS> {
@@ -172,13 +172,13 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Zero for ConstMontyForm<M
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> num_traits::Zero
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn zero() -> Self {
-        Self::ZERO
-    }
+    fn zero() -> Self { unreachable!() 
 
-    fn is_zero(&self) -> bool {
-        self.ct_eq(&Self::ZERO).into()
-    }
+}
+
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstOne for ConstMontyForm<MOD, LIMBS> {
@@ -195,13 +195,13 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> One for ConstMontyForm<MO
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> num_traits::One
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn one() -> Self {
-        Self::ONE
-    }
+    fn one() -> Self { unreachable!() 
 
-    fn is_one(&self) -> bool {
-        self.ct_eq(&Self::ONE).into()
-    }
+}
+
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand_core")]
@@ -210,19 +210,19 @@ where
     MOD: ConstMontyParams<LIMBS>,
 {
     #[inline]
-    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        Ok(Self::new(&Uint::try_random_mod_vartime(
-            rng,
-            MOD::PARAMS.modulus.as_nz_ref(),
-        )?))
-    }
+    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Retrieve for ConstMontyForm<MOD, LIMBS> {
     type Output = Uint<LIMBS>;
-    fn retrieve(&self) -> Self::Output {
-        self.retrieve()
-    }
+    fn retrieve(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -234,18 +234,18 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Uint::<LIMBS>::deserialize(deserializer).and_then(|montgomery_form| {
-            if montgomery_form < *MOD::PARAMS.modulus.as_ref() {
-                Ok(Self {
-                    montgomery_form,
-                    phantom: PhantomData,
-                })
-            } else {
-                Err(D::Error::custom("montgomery form must be reduced"))
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -257,7 +257,7 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.montgomery_form.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }

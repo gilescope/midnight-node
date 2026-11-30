@@ -51,17 +51,17 @@ impl<'a> Object<'a> {
     ///
     /// Requires `feature = "macho"`.
     #[inline]
-    pub fn set_macho_cpu_subtype(&mut self, cpu_subtype: u32) {
-        self.macho_cpu_subtype = Some(cpu_subtype);
-    }
+    pub fn set_macho_cpu_subtype(&mut self, cpu_subtype: u32) { unreachable!() 
+
+}
 
     /// Specify information for a Mach-O `LC_BUILD_VERSION` command.
     ///
     /// Requires `feature = "macho"`.
     #[inline]
-    pub fn set_macho_build_version(&mut self, info: MachOBuildVersion) {
-        self.macho_build_version = Some(info);
-    }
+    pub fn set_macho_build_version(&mut self, info: MachOBuildVersion) { unreachable!() 
+
+}
 }
 
 // Private methods.
@@ -179,25 +179,25 @@ impl<'a> Object<'a> {
         SymbolFlags::MachO { n_desc }
     }
 
-    fn macho_tlv_bootstrap(&mut self) -> SymbolId {
-        match self.tlv_bootstrap {
-            Some(id) => id,
-            None => {
-                let id = self.add_symbol(Symbol {
-                    name: b"_tlv_bootstrap".to_vec(),
-                    value: 0,
-                    size: 0,
-                    kind: SymbolKind::Text,
-                    scope: SymbolScope::Dynamic,
-                    weak: false,
-                    section: SymbolSection::Undefined,
-                    flags: SymbolFlags::None,
-                });
-                self.tlv_bootstrap = Some(id);
-                id
-            }
-        }
-    }
+    fn macho_tlv_bootstrap(&mut self) -> SymbolId { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create the `__thread_vars` entry for a TLS variable.
     ///
@@ -207,75 +207,75 @@ impl<'a> Object<'a> {
     /// to point to the initializer.
     ///
     /// If `symbol_id` is not for a TLS variable, then it is returned unchanged.
-    pub(crate) fn macho_add_thread_var(&mut self, symbol_id: SymbolId) -> SymbolId {
-        let symbol = self.symbol_mut(symbol_id);
-        if symbol.kind != SymbolKind::Tls {
-            return symbol_id;
-        }
+    pub(crate) fn macho_add_thread_var(&mut self, symbol_id: SymbolId) -> SymbolId { unreachable!() 
 
-        // Create the initializer symbol.
-        let mut name = symbol.name.clone();
-        name.extend_from_slice(b"$tlv$init");
-        let init_symbol_id = self.add_raw_symbol(Symbol {
-            name,
-            value: 0,
-            size: 0,
-            kind: SymbolKind::Tls,
-            scope: SymbolScope::Compilation,
-            weak: false,
-            section: SymbolSection::Undefined,
-            flags: SymbolFlags::None,
-        });
 
-        // Add the tlv entry.
-        // Three pointers in size:
-        //   - __tlv_bootstrap - used to make sure support exists
-        //   - spare pointer - used when mapped by the runtime
-        //   - pointer to symbol initializer
-        let section = self.section_id(StandardSection::TlsVariables);
-        let address_size = self.architecture.address_size().unwrap().bytes();
-        let size = u64::from(address_size) * 3;
-        let data = vec![0; size as usize];
-        let offset = self.append_section_data(section, &data, u64::from(address_size));
 
-        let tlv_bootstrap = self.macho_tlv_bootstrap();
-        self.add_relocation(
-            section,
-            Relocation {
-                offset,
-                symbol: tlv_bootstrap,
-                addend: 0,
-                flags: RelocationFlags::Generic {
-                    kind: RelocationKind::Absolute,
-                    encoding: RelocationEncoding::Generic,
-                    size: address_size * 8,
-                },
-            },
-        )
-        .unwrap();
-        self.add_relocation(
-            section,
-            Relocation {
-                offset: offset + u64::from(address_size) * 2,
-                symbol: init_symbol_id,
-                addend: 0,
-                flags: RelocationFlags::Generic {
-                    kind: RelocationKind::Absolute,
-                    encoding: RelocationEncoding::Generic,
-                    size: address_size * 8,
-                },
-            },
-        )
-        .unwrap();
 
-        // Update the symbol to point to the tlv.
-        let symbol = self.symbol_mut(symbol_id);
-        symbol.value = offset;
-        symbol.size = size;
-        symbol.section = SymbolSection::Section(section);
 
-        init_symbol_id
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn macho_translate_relocation(&mut self, reloc: &mut Relocation) -> Result<()> {
         use RelocationEncoding as E;

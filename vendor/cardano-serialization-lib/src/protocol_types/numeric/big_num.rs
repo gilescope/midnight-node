@@ -136,9 +136,9 @@ impl From<&BigNum> for u64 {
 }
 
 impl From<BigNum> for usize {
-    fn from(value: BigNum) -> Self {
-        value.0 as usize
-    }
+    fn from(value: BigNum) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for BigNum {
@@ -154,21 +154,21 @@ impl From<usize> for BigNum {
 }
 
 impl From<u32> for BigNum {
-    fn from(value: u32) -> Self {
-        return BigNum(value.into());
-    }
+    fn from(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for BigNum {
-    fn from(value: u16) -> Self {
-        return BigNum(value.into());
-    }
+    fn from(value: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u8> for BigNum {
-    fn from(value: u8) -> Self {
-        return BigNum(value.into());
-    }
+    fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for BigNum {
@@ -184,25 +184,25 @@ impl<'de> serde::de::Deserialize<'de> for BigNum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        Self::from_str(&s).map_err(|_e| {
-            serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&s),
-                &"string rep of a number",
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for BigNum {
-    fn schema_name() -> String {
-        String::from("BigNum")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

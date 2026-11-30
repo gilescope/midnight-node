@@ -57,8 +57,8 @@ use linux_raw_sys::general::inotify_event;
 /// descriptor from being implicitly passed across `exec` boundaries.
 #[doc(alias = "inotify_init1")]
 #[inline]
-pub fn init(flags: inotify::CreateFlags) -> io::Result<OwnedFd> {
-    syscalls::inotify_init1(flags)
+pub fn init(flags: inotify::CreateFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 /// `inotify_add_watch(self, path, flags)`—Adds a watch to inotify.
@@ -75,8 +75,8 @@ pub fn add_watch<P: crate::path::Arg, Fd: AsFd>(
     inot: Fd,
     path: P,
     flags: inotify::WatchFlags,
-) -> io::Result<i32> {
-    path.into_with_c_str(|path| syscalls::inotify_add_watch(inot.as_fd(), path, flags))
+) -> io::Result<i32> { unreachable!() 
+
 }
 
 /// `inotify_rm_watch(self, wd)`—Removes a watch from this inotify.
@@ -85,8 +85,8 @@ pub fn add_watch<P: crate::path::Arg, Fd: AsFd>(
 /// [`inotify::add_watch`] and not previously have been removed.
 #[doc(alias = "inotify_rm_watch")]
 #[inline]
-pub fn remove_watch<Fd: AsFd>(inot: Fd, wd: i32) -> io::Result<()> {
-    syscalls::inotify_rm_watch(inot.as_fd(), wd)
+pub fn remove_watch<Fd: AsFd>(inot: Fd, wd: i32) -> io::Result<()> { unreachable!() 
+
 }
 
 /// An inotify event iterator implemented with the read syscall.
@@ -104,21 +104,21 @@ pub struct Reader<'buf, Fd: AsFd> {
 
 impl<'buf, Fd: AsFd> Reader<'buf, Fd> {
     /// Create a new iterator from the given file descriptor and buffer.
-    pub fn new(fd: Fd, buf: &'buf mut [MaybeUninit<u8>]) -> Self {
-        Self {
-            fd,
-            buf: {
-                let offset = buf.as_ptr().align_offset(align_of::<inotify_event>());
-                if offset < buf.len() {
-                    &mut buf[offset..]
-                } else {
-                    &mut []
-                }
-            },
-            initialized: 0,
-            offset: 0,
-        }
-    }
+    pub fn new(fd: Fd, buf: &'buf mut [MaybeUninit<u8>]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An inotify event.
@@ -134,28 +134,28 @@ pub struct Event<'a> {
 impl<'a> Event<'a> {
     /// Returns the watch for which this event occurs.
     #[inline]
-    pub fn wd(&self) -> i32 {
-        self.wd
-    }
+    pub fn wd(&self) -> i32 { unreachable!() 
+
+}
 
     /// Returns a description of the events.
     #[inline]
     #[doc(alias = "mask")]
-    pub fn events(&self) -> ReadFlags {
-        self.events
-    }
+    pub fn events(&self) -> ReadFlags { unreachable!() 
+
+}
 
     /// Returns the unique cookie associating related events.
     #[inline]
-    pub fn cookie(&self) -> u32 {
-        self.cookie
-    }
+    pub fn cookie(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the file name of this event, if any.
     #[inline]
-    pub fn file_name(&self) -> Option<&CStr> {
-        self.file_name
-    }
+    pub fn file_name(&self) -> Option<&CStr> { unreachable!() 
+
+}
 }
 
 impl<'buf, Fd: AsFd> Reader<'buf, Fd> {
@@ -173,47 +173,47 @@ impl<'buf, Fd: AsFd> Reader<'buf, Fd> {
     ///    error occurs.
     #[allow(unsafe_code)]
     #[allow(clippy::should_implement_trait)]
-    pub fn next(&mut self) -> io::Result<Event<'_>> {
-        if self.is_buffer_empty() {
-            match read(self.fd.as_fd(), &mut *self.buf).map(|(init, _)| init.len()) {
-                Ok(0) => return Err(Errno::INVAL),
-                Ok(bytes_read) => {
-                    self.initialized = bytes_read;
-                    self.offset = 0;
-                }
-                Err(e) => return Err(e),
-            }
-        }
+    pub fn next(&mut self) -> io::Result<Event<'_>> { unreachable!() 
 
-        let ptr = self.buf[self.offset..].as_ptr();
 
-        // SAFETY:
-        // - This data is initialized by the check above.
-        //   - Assumption: the kernel will not give us partial structs.
-        // - Assumption: the kernel uses proper alignment between structs.
-        // - The starting pointer is aligned (performed in `Reader::new`).
-        let event = unsafe { &*ptr.cast::<inotify_event>() };
 
-        self.offset += size_of::<inotify_event>() + usize::try_from(event.len).unwrap();
 
-        Ok(Event {
-            wd: event.wd,
-            events: ReadFlags::from_bits_retain(event.mask),
-            cookie: event.cookie,
-            file_name: if event.len > 0 {
-                // SAFETY: The kernel guarantees a NUL-terminated string.
-                Some(unsafe { CStr::from_ptr(event.name.as_ptr().cast()) })
-            } else {
-                None
-            },
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the internal buffer is empty and will be refilled when
     /// calling [`next`]. This is useful to avoid further blocking reads.
     ///
     /// [`next`]: Self::next
-    pub fn is_buffer_empty(&self) -> bool {
-        self.offset >= self.initialized
-    }
+    pub fn is_buffer_empty(&self) -> bool { unreachable!() 
+
+}
 }

@@ -46,13 +46,13 @@ pub struct GcHeapPool {
 }
 
 impl std::fmt::Debug for GcHeapPool {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("GcHeapPool")
-            .field("max_gc_heaps", &self.max_gc_heaps)
-            .field("index_allocator", &self.index_allocator)
-            .field("heaps", &"..")
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl GcHeapPool {

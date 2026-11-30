@@ -389,9 +389,9 @@ pub enum ObjectKind {
 pub struct SectionIndex(pub usize);
 
 impl fmt::Display for SectionIndex {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The index used to identify a symbol in a symbol table.
@@ -399,9 +399,9 @@ impl fmt::Display for SectionIndex {
 pub struct SymbolIndex(pub usize);
 
 impl fmt::Display for SymbolIndex {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The section where an [`ObjectSymbol`] is defined.
@@ -456,28 +456,28 @@ impl<T: SymbolMapEntry> SymbolMap<T> {
     /// Construct a new symbol map.
     ///
     /// This function will sort the symbols by address.
-    pub fn new(mut symbols: Vec<T>) -> Self {
-        symbols.sort_by_key(|s| s.address());
-        SymbolMap { symbols }
-    }
+    pub fn new(mut symbols: Vec<T>) -> Self { unreachable!() 
+
+
+}
 
     /// Get the symbol before the given address.
-    pub fn get(&self, address: u64) -> Option<&T> {
-        let index = match self
-            .symbols
-            .binary_search_by_key(&address, |symbol| symbol.address())
-        {
-            Ok(index) => index,
-            Err(index) => index.checked_sub(1)?,
-        };
-        self.symbols.get(index)
-    }
+    pub fn get(&self, address: u64) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get all symbols in the map.
     #[inline]
-    pub fn symbols(&self) -> &[T] {
-        &self.symbols
-    }
+    pub fn symbols(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 /// The type used for entries in a [`SymbolMap`] that maps from addresses to names.
@@ -489,28 +489,28 @@ pub struct SymbolMapName<'data> {
 
 impl<'data> SymbolMapName<'data> {
     /// Construct a `SymbolMapName`.
-    pub fn new(address: u64, name: &'data str) -> Self {
-        SymbolMapName { address, name }
-    }
+    pub fn new(address: u64, name: &'data str) -> Self { unreachable!() 
+
+}
 
     /// The symbol address.
     #[inline]
-    pub fn address(&self) -> u64 {
-        self.address
-    }
+    pub fn address(&self) -> u64 { unreachable!() 
+
+}
 
     /// The symbol name.
     #[inline]
-    pub fn name(&self) -> &'data str {
-        self.name
-    }
+    pub fn name(&self) -> &'data str { unreachable!() 
+
+}
 }
 
 impl<'data> SymbolMapEntry for SymbolMapName<'data> {
     #[inline]
-    fn address(&self) -> u64 {
-        self.address
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// A map from addresses to symbol names and object files.
@@ -526,23 +526,23 @@ pub struct ObjectMap<'data> {
 
 impl<'data> ObjectMap<'data> {
     /// Get the entry containing the given address.
-    pub fn get(&self, address: u64) -> Option<&ObjectMapEntry<'data>> {
-        self.symbols
-            .get(address)
-            .filter(|entry| entry.size == 0 || address.wrapping_sub(entry.address) < entry.size)
-    }
+    pub fn get(&self, address: u64) -> Option<&ObjectMapEntry<'data>> { unreachable!() 
+
+
+
+}
 
     /// Get all symbols in the map.
     #[inline]
-    pub fn symbols(&self) -> &[ObjectMapEntry<'data>] {
-        self.symbols.symbols()
-    }
+    pub fn symbols(&self) -> &[ObjectMapEntry<'data>] { unreachable!() 
+
+}
 
     /// Get all objects in the map.
     #[inline]
-    pub fn objects(&self) -> &[ObjectMapFile<'data>] {
-        &self.objects
-    }
+    pub fn objects(&self) -> &[ObjectMapFile<'data>] { unreachable!() 
+
+}
 }
 
 /// A symbol in an [`ObjectMap`].
@@ -557,42 +557,42 @@ pub struct ObjectMapEntry<'data> {
 impl<'data> ObjectMapEntry<'data> {
     /// Get the symbol address.
     #[inline]
-    pub fn address(&self) -> u64 {
-        self.address
-    }
+    pub fn address(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get the symbol size.
     ///
     /// This may be 0 if the size is unknown.
     #[inline]
-    pub fn size(&self) -> u64 {
-        self.size
-    }
+    pub fn size(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get the symbol name.
     #[inline]
-    pub fn name(&self) -> &'data [u8] {
-        self.name
-    }
+    pub fn name(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Get the index of the object file name.
     #[inline]
-    pub fn object_index(&self) -> usize {
-        self.object
-    }
+    pub fn object_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the object file name.
     #[inline]
-    pub fn object<'a>(&self, map: &'a ObjectMap<'data>) -> &'a ObjectMapFile<'data> {
-        &map.objects[self.object]
-    }
+    pub fn object<'a>(&self, map: &'a ObjectMap<'data>) -> &'a ObjectMapFile<'data> { unreachable!() 
+
+}
 }
 
 impl<'data> SymbolMapEntry for ObjectMapEntry<'data> {
     #[inline]
-    fn address(&self) -> u64 {
-        self.address
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// An object file name in an [`ObjectMap`].
@@ -604,21 +604,21 @@ pub struct ObjectMapFile<'data> {
 
 impl<'data> ObjectMapFile<'data> {
     #[cfg(feature = "macho")]
-    fn new(path: &'data [u8], member: Option<&'data [u8]>) -> Self {
-        ObjectMapFile { path, member }
-    }
+    fn new(path: &'data [u8], member: Option<&'data [u8]>) -> Self { unreachable!() 
+
+}
 
     /// Get the path to the file containing the object.
     #[inline]
-    pub fn path(&self) -> &'data [u8] {
-        self.path
-    }
+    pub fn path(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// If the file is an archive, get the name of the member containing the object.
     #[inline]
-    pub fn member(&self) -> Option<&'data [u8]> {
-        self.member
-    }
+    pub fn member(&self) -> Option<&'data [u8]> { unreachable!() 
+
+}
 }
 
 /// An imported symbol.
@@ -634,15 +634,15 @@ pub struct Import<'data> {
 impl<'data> Import<'data> {
     /// The symbol name.
     #[inline]
-    pub fn name(&self) -> &'data [u8] {
-        self.name.0
-    }
+    pub fn name(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The name of the library to import the symbol from.
     #[inline]
-    pub fn library(&self) -> &'data [u8] {
-        self.library.0
-    }
+    pub fn library(&self) -> &'data [u8] { unreachable!() 
+
+}
 }
 
 /// An exported symbol.
@@ -658,15 +658,15 @@ pub struct Export<'data> {
 impl<'data> Export<'data> {
     /// The symbol name.
     #[inline]
-    pub fn name(&self) -> &'data [u8] {
-        self.name.0
-    }
+    pub fn name(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The virtual address of the symbol.
     #[inline]
-    pub fn address(&self) -> u64 {
-        self.address
-    }
+    pub fn address(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// PDB information from the debug directory in a PE file.
@@ -680,21 +680,21 @@ pub struct CodeView<'data> {
 impl<'data> CodeView<'data> {
     /// The path to the PDB as stored in CodeView.
     #[inline]
-    pub fn path(&self) -> &'data [u8] {
-        self.path.0
-    }
+    pub fn path(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The age of the PDB.
     #[inline]
-    pub fn age(&self) -> u32 {
-        self.age
-    }
+    pub fn age(&self) -> u32 { unreachable!() 
+
+}
 
     /// The GUID of the PDB.
     #[inline]
-    pub fn guid(&self) -> [u8; 16] {
-        self.guid
-    }
+    pub fn guid(&self) -> [u8; 16] { unreachable!() 
+
+}
 }
 
 /// The target referenced by a [`Relocation`].
@@ -726,57 +726,57 @@ pub struct Relocation {
 impl Relocation {
     /// The operation used to calculate the result of the relocation.
     #[inline]
-    pub fn kind(&self) -> RelocationKind {
-        self.kind
-    }
+    pub fn kind(&self) -> RelocationKind { unreachable!() 
+
+}
 
     /// Information about how the result of the relocation operation is encoded in the place.
     #[inline]
-    pub fn encoding(&self) -> RelocationEncoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> RelocationEncoding { unreachable!() 
+
+}
 
     /// The size in bits of the place of the relocation.
     ///
     /// If 0, then the size is determined by the relocation kind.
     #[inline]
-    pub fn size(&self) -> u8 {
-        self.size
-    }
+    pub fn size(&self) -> u8 { unreachable!() 
+
+}
 
     /// The target of the relocation.
     #[inline]
-    pub fn target(&self) -> RelocationTarget {
-        self.target
-    }
+    pub fn target(&self) -> RelocationTarget { unreachable!() 
+
+}
 
     /// The addend to use in the relocation calculation.
     #[inline]
-    pub fn addend(&self) -> i64 {
-        self.addend
-    }
+    pub fn addend(&self) -> i64 { unreachable!() 
+
+}
 
     /// Set the addend to use in the relocation calculation.
     #[inline]
-    pub fn set_addend(&mut self, addend: i64) {
-        self.addend = addend;
-    }
+    pub fn set_addend(&mut self, addend: i64) { unreachable!() 
+
+}
 
     /// Returns true if there is an implicit addend stored in the data at the offset
     /// to be relocated.
     #[inline]
-    pub fn has_implicit_addend(&self) -> bool {
-        self.implicit_addend
-    }
+    pub fn has_implicit_addend(&self) -> bool { unreachable!() 
+
+}
 
     /// Relocation flags that are specific to each file format.
     ///
     /// The values returned by `kind`, `encoding` and `size` are derived
     /// from these flags.
     #[inline]
-    pub fn flags(&self) -> RelocationFlags {
-        self.flags
-    }
+    pub fn flags(&self) -> RelocationFlags { unreachable!() 
+
+}
 }
 
 /// A map from section offsets to relocation information.
@@ -798,13 +798,13 @@ impl RelocationMap {
     pub fn new<'data, 'file, T>(file: &'file T, section: &T::Section<'file>) -> Result<Self>
     where
         T: Object<'data>,
-    {
-        let mut map = RelocationMap(Map::new());
-        for (offset, relocation) in section.relocations() {
-            map.add(file, offset, relocation)?;
-        }
-        Ok(map)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a single relocation to the map.
     pub fn add<'data: 'file, 'file, T>(
@@ -815,56 +815,56 @@ impl RelocationMap {
     ) -> Result<()>
     where
         T: Object<'data>,
-    {
-        let mut entry = RelocationMapEntry {
-            implicit_addend: relocation.has_implicit_addend(),
-            addend: relocation.addend() as u64,
-        };
-        match relocation.kind() {
-            RelocationKind::Absolute => match relocation.target() {
-                RelocationTarget::Symbol(symbol_idx) => {
-                    let symbol = file
-                        .symbol_by_index(symbol_idx)
-                        .read_error("Relocation with invalid symbol")?;
-                    entry.addend = symbol.address().wrapping_add(entry.addend);
-                }
-                RelocationTarget::Section(section_idx) => {
-                    let section = file
-                        .section_by_index(section_idx)
-                        .read_error("Relocation with invalid section")?;
-                    // DWARF parsers expect references to DWARF sections to be section offsets,
-                    // not addresses. Addresses are useful for everything else.
-                    if section.kind() != SectionKind::Debug {
-                        entry.addend = section.address().wrapping_add(entry.addend);
-                    }
-                }
-                _ => {
-                    return Err(Error("Unsupported relocation target"));
-                }
-            },
-            _ => {
-                return Err(Error("Unsupported relocation type"));
-            }
-        }
-        if self.0.insert(offset, entry).is_some() {
-            return Err(Error("Multiple relocations for offset"));
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Relocate a value that was read from the section at the given offset.
-    pub fn relocate(&self, offset: u64, value: u64) -> u64 {
-        if let Some(relocation) = self.0.get(&offset) {
-            if relocation.implicit_addend {
-                // Use the explicit addend too, because it may have the symbol value.
-                value.wrapping_add(relocation.addend)
-            } else {
-                relocation.addend
-            }
-        } else {
-            value
-        }
-    }
+    pub fn relocate(&self, offset: u64, value: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -909,35 +909,35 @@ pub struct CompressedFileRange {
 impl CompressedFileRange {
     /// Data that is uncompressed.
     #[inline]
-    pub fn none(range: Option<(u64, u64)>) -> Self {
-        if let Some((offset, size)) = range {
-            CompressedFileRange {
-                format: CompressionFormat::None,
-                offset,
-                compressed_size: size,
-                uncompressed_size: size,
-            }
-        } else {
-            CompressedFileRange {
-                format: CompressionFormat::None,
-                offset: 0,
-                compressed_size: 0,
-                uncompressed_size: 0,
-            }
-        }
-    }
+    pub fn none(range: Option<(u64, u64)>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert to [`CompressedData`] by reading from the file.
-    pub fn data<'data, R: ReadRef<'data>>(self, file: R) -> Result<CompressedData<'data>> {
-        let data = file
-            .read_bytes_at(self.offset, self.compressed_size)
-            .read_error("Invalid compressed data size or offset")?;
-        Ok(CompressedData {
-            format: self.format,
-            data,
-            uncompressed_size: self.uncompressed_size,
-        })
-    }
+    pub fn data<'data, R: ReadRef<'data>>(self, file: R) -> Result<CompressedData<'data>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Data that may be compressed.
@@ -956,86 +956,86 @@ pub struct CompressedData<'data> {
 impl<'data> CompressedData<'data> {
     /// Data that is uncompressed.
     #[inline]
-    pub fn none(data: &'data [u8]) -> Self {
-        CompressedData {
-            format: CompressionFormat::None,
-            data,
-            uncompressed_size: data.len() as u64,
-        }
-    }
+    pub fn none(data: &'data [u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the uncompressed data.
     ///
     /// Returns an error for invalid data or unsupported compression.
     /// This includes if the data is compressed but the `compression` feature
     /// for this crate is disabled.
-    pub fn decompress(self) -> Result<Cow<'data, [u8]>> {
-        match self.format {
-            CompressionFormat::None => Ok(Cow::Borrowed(self.data)),
-            #[cfg(feature = "compression")]
-            CompressionFormat::Zlib | CompressionFormat::Zstandard => {
-                use core::convert::TryInto;
-                use std::io::Read;
-                let size = self
-                    .uncompressed_size
-                    .try_into()
-                    .ok()
-                    .read_error("Uncompressed data size is too large.")?;
-                let mut decompressed = Vec::new();
-                decompressed
-                    .try_reserve_exact(size)
-                    .ok()
-                    .read_error("Uncompressed data allocation failed")?;
+    pub fn decompress(self) -> Result<Cow<'data, [u8]>> { unreachable!() 
 
-                match self.format {
-                    CompressionFormat::Zlib => {
-                        let mut decompress = flate2::Decompress::new(true);
-                        decompress
-                            .decompress_vec(
-                                self.data,
-                                &mut decompressed,
-                                flate2::FlushDecompress::Finish,
-                            )
-                            .ok()
-                            .read_error("Invalid zlib compressed data")?;
-                    }
-                    CompressionFormat::Zstandard => {
-                        let mut input = self.data;
-                        while !input.is_empty() {
-                            let mut decoder = match ruzstd::decoding::StreamingDecoder::new(&mut input) {
-                                Ok(decoder) => decoder,
-                                Err(
-                                    ruzstd::decoding::errors::FrameDecoderError::ReadFrameHeaderError(
-                                        ruzstd::decoding::errors::ReadFrameHeaderError::SkipFrame {
-                                            length,
-                                            ..
-                                        },
-                                    ),
-                                ) => {
-                                    input = input
-                                        .get(length as usize..)
-                                        .read_error("Invalid zstd compressed data")?;
-                                    continue;
-                                }
-                                x => x.ok().read_error("Invalid zstd compressed data")?,
-                            };
-                            decoder
-                                .read_to_end(&mut decompressed)
-                                .ok()
-                                .read_error("Invalid zstd compressed data")?;
-                        }
-                    }
-                    _ => unreachable!(),
-                }
-                if size != decompressed.len() {
-                    return Err(Error(
-                        "Uncompressed data size does not match compression header",
-                    ));
-                }
 
-                Ok(Cow::Owned(decompressed))
-            }
-            _ => Err(Error("Unsupported compressed data.")),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

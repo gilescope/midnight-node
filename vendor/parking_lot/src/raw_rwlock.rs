@@ -77,18 +77,18 @@ unsafe impl lock_api::RawRwLock for RawRwLock {
     }
 
     #[inline]
-    fn try_lock_exclusive(&self) -> bool {
-        if self
-            .state
-            .compare_exchange(0, WRITER_BIT, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-        {
-            self.deadlock_acquire();
-            true
-        } else {
-            false
-        }
-    }
+    fn try_lock_exclusive(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn unlock_exclusive(&self) {
@@ -145,38 +145,38 @@ unsafe impl lock_api::RawRwLock for RawRwLock {
     }
 
     #[inline]
-    fn is_locked_exclusive(&self) -> bool {
-        let state = self.state.load(Ordering::Relaxed);
-        state & (WRITER_BIT) != 0
-    }
+    fn is_locked_exclusive(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockFair for RawRwLock {
     #[inline]
-    unsafe fn unlock_shared_fair(&self) {
-        // Shared unlocking is always fair in this implementation.
-        self.unlock_shared();
-    }
+    unsafe fn unlock_shared_fair(&self) { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn unlock_exclusive_fair(&self) {
-        self.deadlock_release();
-        if self
-            .state
-            .compare_exchange(WRITER_BIT, 0, Ordering::Release, Ordering::Relaxed)
-            .is_ok()
-        {
-            return;
-        }
-        self.unlock_exclusive_slow(true);
-    }
+    unsafe fn unlock_exclusive_fair(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn bump_shared(&self) {
-        if self.state.load(Ordering::Relaxed) & WRITER_BIT != 0 {
-            self.bump_shared_slow();
-        }
-    }
+    unsafe fn bump_shared(&self) { unreachable!() 
+
+
+
+}
 
     #[inline]
     unsafe fn bump_exclusive(&self) {
@@ -205,30 +205,30 @@ unsafe impl lock_api::RawRwLockTimed for RawRwLock {
     type Instant = Instant;
 
     #[inline]
-    fn try_lock_shared_for(&self, timeout: Self::Duration) -> bool {
-        let result = if self.try_lock_shared_fast(false) {
-            true
-        } else {
-            self.lock_shared_slow(false, util::to_deadline(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_shared_for(&self, timeout: Self::Duration) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn try_lock_shared_until(&self, timeout: Self::Instant) -> bool {
-        let result = if self.try_lock_shared_fast(false) {
-            true
-        } else {
-            self.lock_shared_slow(false, Some(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_shared_until(&self, timeout: Self::Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn try_lock_exclusive_for(&self, timeout: Duration) -> bool {
@@ -248,73 +248,73 @@ unsafe impl lock_api::RawRwLockTimed for RawRwLock {
     }
 
     #[inline]
-    fn try_lock_exclusive_until(&self, timeout: Instant) -> bool {
-        let result = if self
-            .state
-            .compare_exchange_weak(0, WRITER_BIT, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-        {
-            true
-        } else {
-            self.lock_exclusive_slow(Some(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_exclusive_until(&self, timeout: Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockRecursive for RawRwLock {
     #[inline]
-    fn lock_shared_recursive(&self) {
-        if !self.try_lock_shared_fast(true) {
-            let result = self.lock_shared_slow(true, None);
-            debug_assert!(result);
-        }
-        self.deadlock_acquire();
-    }
+    fn lock_shared_recursive(&self) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn try_lock_shared_recursive(&self) -> bool {
-        let result = if self.try_lock_shared_fast(true) {
-            true
-        } else {
-            self.try_lock_shared_slow(true)
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_shared_recursive(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockRecursiveTimed for RawRwLock {
     #[inline]
-    fn try_lock_shared_recursive_for(&self, timeout: Self::Duration) -> bool {
-        let result = if self.try_lock_shared_fast(true) {
-            true
-        } else {
-            self.lock_shared_slow(true, util::to_deadline(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_shared_recursive_for(&self, timeout: Self::Duration) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn try_lock_shared_recursive_until(&self, timeout: Self::Instant) -> bool {
-        let result = if self.try_lock_shared_fast(true) {
-            true
-        } else {
-            self.lock_shared_slow(true, Some(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_shared_recursive_until(&self, timeout: Self::Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockUpgrade for RawRwLock {
@@ -328,17 +328,17 @@ unsafe impl lock_api::RawRwLockUpgrade for RawRwLock {
     }
 
     #[inline]
-    fn try_lock_upgradable(&self) -> bool {
-        let result = if self.try_lock_upgradable_fast() {
-            true
-        } else {
-            self.try_lock_upgradable_slow()
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_upgradable(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn unlock_upgradable(&self) {
@@ -375,65 +375,65 @@ unsafe impl lock_api::RawRwLockUpgrade for RawRwLock {
     }
 
     #[inline]
-    unsafe fn try_upgrade(&self) -> bool {
-        if self
-            .state
-            .compare_exchange_weak(
-                ONE_READER | UPGRADABLE_BIT,
-                WRITER_BIT,
-                Ordering::Acquire,
-                Ordering::Relaxed,
-            )
-            .is_ok()
-        {
-            true
-        } else {
-            self.try_upgrade_slow()
-        }
-    }
+    unsafe fn try_upgrade(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockUpgradeFair for RawRwLock {
     #[inline]
-    unsafe fn unlock_upgradable_fair(&self) {
-        self.deadlock_release();
-        let state = self.state.load(Ordering::Relaxed);
-        #[allow(clippy::collapsible_if)]
-        if state & PARKED_BIT == 0 {
-            if self
-                .state
-                .compare_exchange_weak(
-                    state,
-                    state - (ONE_READER | UPGRADABLE_BIT),
-                    Ordering::Release,
-                    Ordering::Relaxed,
-                )
-                .is_ok()
-            {
-                return;
-            }
-        }
-        self.unlock_upgradable_slow(false);
-    }
+    unsafe fn unlock_upgradable_fair(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn bump_upgradable(&self) {
-        if self.state.load(Ordering::Relaxed) & PARKED_BIT != 0 {
-            self.bump_upgradable_slow();
-        }
-    }
+    unsafe fn bump_upgradable(&self) { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl lock_api::RawRwLockUpgradeDowngrade for RawRwLock {
     #[inline]
-    unsafe fn downgrade_upgradable(&self) {
-        let state = self.state.fetch_sub(UPGRADABLE_BIT, Ordering::Relaxed);
+    unsafe fn downgrade_upgradable(&self) { unreachable!() 
 
-        // Wake up parked upgradable threads if there are any
-        if state & PARKED_BIT != 0 {
-            self.downgrade_slow();
-        }
-    }
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn downgrade_to_upgradable(&self) {
@@ -451,56 +451,56 @@ unsafe impl lock_api::RawRwLockUpgradeDowngrade for RawRwLock {
 
 unsafe impl lock_api::RawRwLockUpgradeTimed for RawRwLock {
     #[inline]
-    fn try_lock_upgradable_until(&self, timeout: Instant) -> bool {
-        let result = if self.try_lock_upgradable_fast() {
-            true
-        } else {
-            self.lock_upgradable_slow(Some(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_upgradable_until(&self, timeout: Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn try_lock_upgradable_for(&self, timeout: Duration) -> bool {
-        let result = if self.try_lock_upgradable_fast() {
-            true
-        } else {
-            self.lock_upgradable_slow(util::to_deadline(timeout))
-        };
-        if result {
-            self.deadlock_acquire();
-        }
-        result
-    }
+    fn try_lock_upgradable_for(&self, timeout: Duration) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn try_upgrade_until(&self, timeout: Instant) -> bool {
-        let state = self.state.fetch_sub(
-            (ONE_READER | UPGRADABLE_BIT) - WRITER_BIT,
-            Ordering::Relaxed,
-        );
-        if state & READERS_MASK == ONE_READER {
-            true
-        } else {
-            self.upgrade_slow(Some(timeout))
-        }
-    }
+    unsafe fn try_upgrade_until(&self, timeout: Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn try_upgrade_for(&self, timeout: Duration) -> bool {
-        let state = self.state.fetch_sub(
-            (ONE_READER | UPGRADABLE_BIT) - WRITER_BIT,
-            Ordering::Relaxed,
-        );
-        if state & READERS_MASK == ONE_READER {
-            true
-        } else {
-            self.upgrade_slow(util::to_deadline(timeout))
-        }
-    }
+    unsafe fn try_upgrade_for(&self, timeout: Duration) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RawRwLock {
@@ -587,27 +587,27 @@ impl RawRwLock {
     }
 
     #[cold]
-    fn try_lock_upgradable_slow(&self) -> bool {
-        let mut state = self.state.load(Ordering::Relaxed);
-        loop {
-            // This mirrors the condition in try_lock_upgradable_fast
-            if state & (WRITER_BIT | UPGRADABLE_BIT) != 0 {
-                return false;
-            }
+    fn try_lock_upgradable_slow(&self) -> bool { unreachable!() 
 
-            match self.state.compare_exchange_weak(
-                state,
-                state
-                    .checked_add(ONE_READER | UPGRADABLE_BIT)
-                    .expect("RwLock reader count overflow"),
-                Ordering::Acquire,
-                Ordering::Relaxed,
-            ) {
-                Ok(_) => return true,
-                Err(x) => state = x,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cold]
     fn lock_exclusive_slow(&self, timeout: Option<Instant>) -> bool {
@@ -850,23 +850,23 @@ impl RawRwLock {
     }
 
     #[cold]
-    fn try_upgrade_slow(&self) -> bool {
-        let mut state = self.state.load(Ordering::Relaxed);
-        loop {
-            if state & READERS_MASK != ONE_READER {
-                return false;
-            }
-            match self.state.compare_exchange_weak(
-                state,
-                state - (ONE_READER | UPGRADABLE_BIT) + WRITER_BIT,
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-            ) {
-                Ok(_) => return true,
-                Err(x) => state = x,
-            }
-        }
-    }
+    fn try_upgrade_slow(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cold]
     fn upgrade_slow(&self, timeout: Option<Instant>) -> bool {
@@ -909,10 +909,10 @@ impl RawRwLock {
     }
 
     #[cold]
-    unsafe fn bump_shared_slow(&self) {
-        self.unlock_shared();
-        self.lock_shared();
-    }
+    unsafe fn bump_shared_slow(&self) { unreachable!() 
+
+
+}
 
     #[cold]
     fn bump_exclusive_slow(&self) {
@@ -922,11 +922,11 @@ impl RawRwLock {
     }
 
     #[cold]
-    fn bump_upgradable_slow(&self) {
-        self.deadlock_release();
-        self.unlock_upgradable_slow(true);
-        self.lock_upgradable();
-    }
+    fn bump_upgradable_slow(&self) { unreachable!() 
+
+
+
+}
 
     /// Common code for waking up parked threads after releasing `WRITER_BIT` or
     /// `UPGRADABLE_BIT`.

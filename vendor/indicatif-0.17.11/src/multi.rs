@@ -48,28 +48,28 @@ impl MultiProgress {
     /// Sets a different draw target for the multiprogress bar.
     ///
     /// Use [`MultiProgress::with_draw_target`] to set the draw target during creation.
-    pub fn set_draw_target(&self, target: ProgressDrawTarget) {
-        let mut state = self.state.write().unwrap();
-        state.draw_target.disconnect(Instant::now());
-        state.draw_target = target;
-    }
+    pub fn set_draw_target(&self, target: ProgressDrawTarget) { unreachable!() 
+
+
+
+}
 
     /// Set whether we should try to move the cursor when possible instead of clearing lines.
     ///
     /// This can reduce flickering, but do not enable it if you intend to change the number of
     /// progress bars.
-    pub fn set_move_cursor(&self, move_cursor: bool) {
-        self.state
-            .write()
-            .unwrap()
-            .draw_target
-            .set_move_cursor(move_cursor);
-    }
+    pub fn set_move_cursor(&self, move_cursor: bool) { unreachable!() 
+
+
+
+
+
+}
 
     /// Set alignment flag
-    pub fn set_alignment(&self, alignment: MultiProgressAlignment) {
-        self.state.write().unwrap().alignment = alignment;
-    }
+    pub fn set_alignment(&self, alignment: MultiProgressAlignment) { unreachable!() 
+
+}
 
     /// Adds a progress bar.
     ///
@@ -97,9 +97,9 @@ impl MultiProgress {
     ///
     /// Inserting a progress bar that is already a member of the [`MultiProgress`]
     /// will have no effect.
-    pub fn insert(&self, index: usize, pb: ProgressBar) -> ProgressBar {
-        self.internalize(InsertLocation::Index(index), pb)
-    }
+    pub fn insert(&self, index: usize, pb: ProgressBar) -> ProgressBar { unreachable!() 
+
+}
 
     /// Inserts a progress bar from the back.
     ///
@@ -113,9 +113,9 @@ impl MultiProgress {
     ///
     /// Inserting a progress bar that is already a member of the [`MultiProgress`]
     /// will have no effect.
-    pub fn insert_from_back(&self, index: usize, pb: ProgressBar) -> ProgressBar {
-        self.internalize(InsertLocation::IndexFromBack(index), pb)
-    }
+    pub fn insert_from_back(&self, index: usize, pb: ProgressBar) -> ProgressBar { unreachable!() 
+
+}
 
     /// Inserts a progress bar before an existing one.
     ///
@@ -125,9 +125,9 @@ impl MultiProgress {
     ///
     /// Inserting a progress bar that is already a member of the [`MultiProgress`]
     /// will have no effect.
-    pub fn insert_before(&self, before: &ProgressBar, pb: ProgressBar) -> ProgressBar {
-        self.internalize(InsertLocation::Before(before.index().unwrap()), pb)
-    }
+    pub fn insert_before(&self, before: &ProgressBar, pb: ProgressBar) -> ProgressBar { unreachable!() 
+
+}
 
     /// Inserts a progress bar after an existing one.
     ///
@@ -137,9 +137,9 @@ impl MultiProgress {
     ///
     /// Inserting a progress bar that is already a member of the [`MultiProgress`]
     /// will have no effect.
-    pub fn insert_after(&self, after: &ProgressBar, pb: ProgressBar) -> ProgressBar {
-        self.internalize(InsertLocation::After(after.index().unwrap()), pb)
-    }
+    pub fn insert_after(&self, after: &ProgressBar, pb: ProgressBar) -> ProgressBar { unreachable!() 
+
+}
 
     /// Removes a progress bar.
     ///
@@ -147,20 +147,20 @@ impl MultiProgress {
     /// by the methods [`MultiProgress::insert`] or [`MultiProgress::add`].
     /// If the passed progress bar does not satisfy the condition above,
     /// the `remove` method does nothing.
-    pub fn remove(&self, pb: &ProgressBar) {
-        let mut state = pb.state();
-        let idx = match &state.draw_target.remote() {
-            Some((state, idx)) => {
-                // Check that this progress bar is owned by the current MultiProgress.
-                assert!(Arc::ptr_eq(&self.state, state));
-                *idx
-            }
-            _ => return,
-        };
+    pub fn remove(&self, pb: &ProgressBar) { unreachable!() 
 
-        state.draw_target = ProgressDrawTarget::hidden();
-        self.state.write().unwrap().remove_idx(idx);
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn internalize(&self, location: InsertLocation, pb: ProgressBar) -> ProgressBar {
         let mut state = self.state.write().unwrap();
@@ -175,10 +175,10 @@ impl MultiProgress {
     ///
     /// If the draw target is hidden (e.g. when standard output is not a terminal), `println()`
     /// will not do anything.
-    pub fn println<I: AsRef<str>>(&self, msg: I) -> io::Result<()> {
-        let mut state = self.state.write().unwrap();
-        state.println(msg, Instant::now())
-    }
+    pub fn println<I: AsRef<str>>(&self, msg: I) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Hide all progress bars temporarily, execute `f`, then redraw the [`MultiProgress`]
     ///
@@ -189,18 +189,18 @@ impl MultiProgress {
     /// **Note:** The internal lock is held while `f` is executed. Other threads trying to print
     /// anything on the progress bar will be blocked until `f` finishes.
     /// Therefore, it is recommended to avoid long-running operations in `f`.
-    pub fn suspend<F: FnOnce() -> R, R>(&self, f: F) -> R {
-        let mut state = self.state.write().unwrap();
-        state.suspend(f, Instant::now())
-    }
+    pub fn suspend<F: FnOnce() -> R, R>(&self, f: F) -> R { unreachable!() 
 
-    pub fn clear(&self) -> io::Result<()> {
-        self.state.write().unwrap().clear(Instant::now())
-    }
 
-    pub fn is_hidden(&self) -> bool {
-        self.state.read().unwrap().is_hidden()
-    }
+}
+
+    pub fn clear(&self) -> io::Result<()> { unreachable!() 
+
+}
+
+    pub fn is_hidden(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -360,17 +360,17 @@ impl MultiState {
         drawable
     }
 
-    pub(crate) fn println<I: AsRef<str>>(&mut self, msg: I, now: Instant) -> io::Result<()> {
-        let msg = msg.as_ref();
+    pub(crate) fn println<I: AsRef<str>>(&mut self, msg: I, now: Instant) -> io::Result<()> { unreachable!() 
 
-        // If msg is "", make sure a line is still printed
-        let lines: Vec<LineType> = match msg.is_empty() {
-            false => msg.lines().map(|l| LineType::Text(Into::into(l))).collect(),
-            true => vec![LineType::Empty],
-        };
 
-        self.draw(true, Some(lines), now)
-    }
+
+
+
+
+
+
+
+}
 
     pub(crate) fn draw_state(&mut self, idx: usize) -> DrawStateWrapper<'_> {
         let member = self.members.get_mut(idx).unwrap();
@@ -381,16 +381,16 @@ impl MultiState {
         DrawStateWrapper::for_multi(state, &mut self.orphan_lines)
     }
 
-    pub(crate) fn is_hidden(&self) -> bool {
-        self.draw_target.is_hidden()
-    }
+    pub(crate) fn is_hidden(&self) -> bool { unreachable!() 
 
-    pub(crate) fn suspend<F: FnOnce() -> R, R>(&mut self, f: F, now: Instant) -> R {
-        self.clear(now).unwrap();
-        let ret = f();
-        self.draw(true, None, Instant::now()).unwrap();
-        ret
-    }
+}
+
+    pub(crate) fn suspend<F: FnOnce() -> R, R>(&mut self, f: F, now: Instant) -> R { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn width(&self) -> Option<u16> {
         self.draw_target.width()
@@ -434,17 +434,17 @@ impl MultiState {
         idx
     }
 
-    fn clear(&mut self, now: Instant) -> io::Result<()> {
-        match self.draw_target.drawable(true, now) {
-            Some(mut drawable) => {
-                // Make the clear operation also wipe out zombie lines
-                drawable.adjust_last_line_count(LineAdjust::Clear(self.zombie_lines_count));
-                self.zombie_lines_count = VisualLines::default();
-                drawable.clear()
-            }
-            None => Ok(()),
-        }
-    }
+    fn clear(&mut self, now: Instant) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn remove_idx(&mut self, idx: usize) {
         if self.free_set.contains(&idx) {
@@ -477,12 +477,12 @@ struct MultiStateMember {
 }
 
 impl Debug for MultiStateMember {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("MultiStateElement")
-            .field("draw_state", &self.draw_state)
-            .field("is_zombie", &self.is_zombie)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Vertical alignment of a multi progress.

@@ -119,8 +119,8 @@ pub fn fill_uninit(dest: &mut [MaybeUninit<u8>]) -> Result<&mut [u8], Error> {
 /// # Ok(()) }
 /// ```
 #[inline]
-pub fn u32() -> Result<u32, Error> {
-    backends::inner_u32()
+pub fn u32() -> Result<u32, Error> { unreachable!() 
+
 }
 
 /// Get random `u64` from the system's preferred random number source.
@@ -133,6 +133,6 @@ pub fn u32() -> Result<u32, Error> {
 /// # Ok(()) }
 /// ```
 #[inline]
-pub fn u64() -> Result<u64, Error> {
-    backends::inner_u64()
+pub fn u64() -> Result<u64, Error> { unreachable!() 
+
 }

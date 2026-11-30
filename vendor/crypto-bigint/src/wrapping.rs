@@ -26,325 +26,325 @@ use serdect::serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub struct Wrapping<T>(pub T);
 
 impl<T: AsRef<UintRef>> AsRef<UintRef> for Wrapping<T> {
-    fn as_ref(&self) -> &UintRef {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &UintRef { unreachable!() 
+
+}
 }
 
 impl<T: AsMut<UintRef>> AsMut<UintRef> for Wrapping<T> {
-    fn as_mut(&mut self) -> &mut UintRef {
-        self.0.as_mut()
-    }
+    fn as_mut(&mut self) -> &mut UintRef { unreachable!() 
+
+}
 }
 
 impl<T: WrappingAdd> Add<Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn add(self, rhs: Self) -> Self::Output {
-        Wrapping(self.0.wrapping_add(&rhs.0))
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingAdd> Add<&Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn add(self, rhs: &Self) -> Self::Output {
-        Wrapping(self.0.wrapping_add(&rhs.0))
-    }
+    fn add(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingAdd> Add<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn add(self, rhs: Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_add(&rhs.0))
-    }
+    fn add(self, rhs: Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingAdd> Add<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn add(self, rhs: &Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_add(&rhs.0))
-    }
+    fn add(self, rhs: &Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingSub> Sub<Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Self::Output {
-        Wrapping(self.0.wrapping_sub(&rhs.0))
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingSub> Sub<&Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn sub(self, rhs: &Self) -> Self::Output {
-        Wrapping(self.0.wrapping_sub(&rhs.0))
-    }
+    fn sub(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingSub> Sub<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn sub(self, rhs: Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_sub(&rhs.0))
-    }
+    fn sub(self, rhs: Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingSub> Sub<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn sub(self, rhs: &Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_sub(&rhs.0))
-    }
+    fn sub(self, rhs: &Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingMul> Mul<Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn mul(self, rhs: Self) -> Self::Output {
-        Wrapping(self.0.wrapping_mul(&rhs.0))
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingMul> Mul<&Self> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn mul(self, rhs: &Self) -> Self::Output {
-        Wrapping(self.0.wrapping_mul(&rhs.0))
-    }
+    fn mul(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingMul> Mul<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn mul(self, rhs: Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_mul(&rhs.0))
-    }
+    fn mul(self, rhs: Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingMul> Mul<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn mul(self, rhs: &Wrapping<T>) -> Self::Output {
-        Wrapping(self.0.wrapping_mul(&rhs.0))
-    }
+    fn mul(self, rhs: &Wrapping<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingNeg> Neg for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Wrapping(self.0.wrapping_neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingNeg> Neg for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Wrapping(self.0.wrapping_neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingShl> Shl<u32> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn shl(self, rhs: u32) -> Self::Output {
-        Wrapping(self.0.wrapping_shl(rhs))
-    }
+    fn shl(self, rhs: u32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingShl> Shl<u32> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn shl(self, rhs: u32) -> Self::Output {
-        Wrapping(self.0.wrapping_shl(rhs))
-    }
+    fn shl(self, rhs: u32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingShr> Shr<u32> for Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn shr(self, rhs: u32) -> Self::Output {
-        Wrapping(self.0.wrapping_shr(rhs))
-    }
+    fn shr(self, rhs: u32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: WrappingShr> Shr<u32> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
     #[inline]
-    fn shr(self, rhs: u32) -> Self::Output {
-        Wrapping(self.0.wrapping_shr(rhs))
-    }
+    fn shr(self, rhs: u32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAnd for Wrapping<T> {
     type Output = Self;
 
-    fn bitand(self, rhs: Self) -> Wrapping<T> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: Self) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAnd<&Wrapping<T>> for Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitand(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAnd<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitand(self, rhs: Wrapping<T>) -> Wrapping<T> {
-        Wrapping(rhs.0.bitand(&self.0))
-    }
+    fn bitand(self, rhs: Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAnd<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitand(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.clone().bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAndAssign for Wrapping<T> {
-    fn bitand_assign(&mut self, other: Self) {
-        self.0 &= other.0;
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitAndAssign<&Wrapping<T>> for Wrapping<T> {
-    fn bitand_assign(&mut self, other: &Self) {
-        self.0 &= &other.0;
-    }
+    fn bitand_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOr for Wrapping<T> {
     type Output = Self;
 
-    fn bitor(self, rhs: Self) -> Wrapping<T> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: Self) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOr<&Wrapping<T>> for Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitor(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOr<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitor(self, rhs: Wrapping<T>) -> Wrapping<T> {
-        Wrapping(rhs.0.bitor(&self.0))
-    }
+    fn bitor(self, rhs: Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOr<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitor(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.clone().bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOrAssign for Wrapping<T> {
-    fn bitor_assign(&mut self, other: Self) {
-        self.0 |= other.0;
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitOrAssign<&Wrapping<T>> for Wrapping<T> {
-    fn bitor_assign(&mut self, other: &Self) {
-        self.0 |= &other.0;
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXor for Wrapping<T> {
     type Output = Self;
 
-    fn bitxor(self, rhs: Self) -> Wrapping<T> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: Self) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXor<&Wrapping<T>> for Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitxor(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXor<Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitxor(self, rhs: Wrapping<T>) -> Wrapping<T> {
-        Wrapping(rhs.0.bitxor(&self.0))
-    }
+    fn bitxor(self, rhs: Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXor<&Wrapping<T>> for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn bitxor(self, rhs: &Wrapping<T>) -> Wrapping<T> {
-        Wrapping(self.0.clone().bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: &Wrapping<T>) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXorAssign for Wrapping<T> {
-    fn bitxor_assign(&mut self, other: Self) {
-        self.0 ^= other.0;
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> BitXorAssign<&Wrapping<T>> for Wrapping<T> {
-    fn bitxor_assign(&mut self, other: &Self) {
-        self.0 ^= &other.0;
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<T: Integer> Not for Wrapping<T> {
     type Output = Self;
 
-    fn not(self) -> <Self as Not>::Output {
-        Wrapping(self.0.not())
-    }
+    fn not(self) -> <Self as Not>::Output { unreachable!() 
+
+}
 }
 
 impl<T: Integer> Not for &Wrapping<T> {
     type Output = Wrapping<T>;
 
-    fn not(self) -> <Self as Not>::Output {
-        Wrapping(self.0.clone().not())
-    }
+    fn not(self) -> <Self as Not>::Output { unreachable!() 
+
+}
 }
 
 impl<T> CtEq for Wrapping<T>
@@ -352,9 +352,9 @@ where
     T: CtEq,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        CtEq::ct_eq(&self.0, &other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T> CtSelect for Wrapping<T>
@@ -362,84 +362,84 @@ where
     T: CtSelect,
 {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Zero> Zero for Wrapping<T> {
     #[inline]
-    fn zero() -> Self {
-        Wrapping(T::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: One> One for Wrapping<T> {
     #[inline]
-    fn one() -> Self {
-        Wrapping(T::one())
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: num_traits::Zero + WrappingAdd> num_traits::Zero for Wrapping<T> {
     #[inline]
-    fn zero() -> Self {
-        Wrapping(T::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_zero(&self) -> bool {
-        self.0.is_zero()
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: num_traits::One + WrappingMul + PartialEq> num_traits::One for Wrapping<T> {
     #[inline]
-    fn one() -> Self {
-        Wrapping(T::one())
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_one(&self) -> bool {
-        self.0.is_one()
-    }
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Display> fmt::Display for Wrapping<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Binary> fmt::Binary for Wrapping<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Octal> fmt::Octal for Wrapping<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::LowerHex> fmt::LowerHex for Wrapping<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::UpperHex> fmt::UpperHex for Wrapping<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand_core")]
 impl<T: Random> Random for Wrapping<T> {
-    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        Ok(Wrapping(Random::try_random_from_rng(rng)?))
-    }
+    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -447,9 +447,9 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Wrapping<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Ok(Self(T::deserialize(deserializer)?))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -457,9 +457,9 @@ impl<T: Serialize> Serialize for Wrapping<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -469,9 +469,9 @@ where
     Self: CtSelect,
 {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -480,9 +480,9 @@ where
     Self: CtEq,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

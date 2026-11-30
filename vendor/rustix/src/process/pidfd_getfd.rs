@@ -51,6 +51,6 @@ pub fn pidfd_getfd<Fd: AsFd>(
     pidfd: Fd,
     targetfd: ForeignRawFd,
     flags: PidfdGetfdFlags,
-) -> io::Result<OwnedFd> {
-    backend::process::syscalls::pidfd_getfd(pidfd.as_fd(), targetfd, flags)
+) -> io::Result<OwnedFd> { unreachable!() 
+
 }

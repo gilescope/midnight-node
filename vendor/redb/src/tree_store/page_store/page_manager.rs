@@ -286,9 +286,9 @@ impl TransactionalMemory {
         })
     }
 
-    pub(crate) fn cache_stats(&self) -> CacheStats {
-        self.storage.cache_stats()
-    }
+    pub(crate) fn cache_stats(&self) -> CacheStats { unreachable!() 
+
+}
 
     pub(crate) fn check_io_errors(&self) -> Result {
         self.storage.check_io_errors()
@@ -325,37 +325,37 @@ impl TransactionalMemory {
         self.storage.invalidate_cache_all();
     }
 
-    pub(crate) fn clear_cache_and_reload(&mut self) -> Result<bool, DatabaseError> {
-        assert!(self.allocated_since_commit.lock().unwrap().is_empty());
+    pub(crate) fn clear_cache_and_reload(&mut self) -> Result<bool, DatabaseError> { unreachable!() 
 
-        self.storage.flush()?;
-        self.storage.invalidate_cache_all();
 
-        let header_bytes = self.storage.read_direct(0, DB_HEADER_SIZE)?;
-        let (mut header, repair_info) = DatabaseHeader::from_bytes(&header_bytes)?;
-        // TODO: This ends up always being true because this is called from check_integrity() once the db is already open
-        // TODO: Also we should recheck the layout
-        let mut was_clean = true;
-        if header.recovery_required {
-            if !header.pick_primary_for_repair(repair_info)? {
-                was_clean = false;
-            }
-            if repair_info.invalid_magic_number {
-                return Err(StorageError::Corrupted("Invalid magic number".to_string()).into());
-            }
-            self.storage
-                .write(0, DB_HEADER_SIZE, true)?
-                .mem_mut()
-                .copy_from_slice(&header.to_bytes(true));
-            self.storage.flush()?;
-        }
 
-        self.needs_recovery
-            .store(header.recovery_required, Ordering::Release);
-        self.state.lock().unwrap().header = header;
 
-        Ok(was_clean)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn begin_writable(&self) -> Result {
         let mut state = self.state.lock().unwrap();
@@ -369,9 +369,9 @@ impl TransactionalMemory {
         self.state.lock().unwrap().header.two_phase_commit
     }
 
-    pub(crate) fn allocator_hash(&self) -> u128 {
-        self.state.lock().unwrap().allocators.xxh3_hash()
-    }
+    pub(crate) fn allocator_hash(&self) -> u128 { unreachable!() 
+
+}
 
     // TODO: need a clearer distinction between this and needs_repair()
     pub(crate) fn storage_failure(&self) -> bool {
@@ -829,14 +829,14 @@ impl TransactionalMemory {
         })
     }
 
-    pub(crate) fn get_version(&self) -> u8 {
-        let state = self.state.lock().unwrap();
-        if self.read_from_secondary.load(Ordering::Acquire) {
-            state.header.secondary_slot().version
-        } else {
-            state.header.primary_slot().version
-        }
-    }
+    pub(crate) fn get_version(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn get_data_root(&self) -> Option<BtreeHeader> {
         let state = self.state.lock().unwrap();
@@ -1143,29 +1143,29 @@ impl TransactionalMemory {
         result
     }
 
-    pub(crate) fn allocate_lowest(&self, allocation_size: usize) -> Result<PageMut> {
-        self.allocate_helper(allocation_size, true, true)
-    }
+    pub(crate) fn allocate_lowest(&self, allocation_size: usize) -> Result<PageMut> { unreachable!() 
 
-    pub(crate) fn count_allocated_pages(&self) -> Result<u64> {
-        let state = self.state.lock().unwrap();
-        let mut count = 0u64;
-        for i in 0..state.header.layout().num_regions() {
-            count += u64::from(state.get_region(i).count_allocated_pages());
-        }
+}
 
-        Ok(count)
-    }
+    pub(crate) fn count_allocated_pages(&self) -> Result<u64> { unreachable!() 
 
-    pub(crate) fn count_free_pages(&self) -> Result<u64> {
-        let state = self.state.lock().unwrap();
-        let mut count = 0u64;
-        for i in 0..state.header.layout().num_regions() {
-            count += u64::from(state.get_region(i).count_free_pages());
-        }
 
-        Ok(count)
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn count_free_pages(&self) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get_page_size(&self) -> usize {
         self.page_size.try_into().unwrap()

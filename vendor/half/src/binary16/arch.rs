@@ -83,287 +83,287 @@ macro_rules! convert_fn {
 }
 
 #[inline]
-pub(crate) fn f32_to_f16(f: f32) -> u16 {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f32_to_f16_x86_f16c(f) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f32_to_f16_fp16(f) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f32_to_f16_lsx(f) }
-        } else {
-            f32_to_f16_fallback(f)
-        }
-    }
+pub(crate) fn f32_to_f16(f: f32) -> u16 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f64_to_f16(f: f64) -> u16 {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f32_to_f16_x86_f16c(f as f32) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f64_to_f16_fp16(f) }
-        } else if loongarch64_feature("lsx") {
-            f64_to_f16_fallback(f)
-        } else {
-            f64_to_f16_fallback(f)
-        }
-    }
+pub(crate) fn f64_to_f16(f: f64) -> u16 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16_to_f32(i: u16) -> f32 {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16_to_f32_x86_f16c(i) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f16_to_f32_fp16(i) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f16_to_f32_lsx(i) }
-        } else {
-            f16_to_f32_fallback(i)
-        }
-    }
+pub(crate) fn f16_to_f32(i: u16) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16_to_f64(i: u16) -> f64 {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16_to_f32_x86_f16c(i) as f64 }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f16_to_f64_fp16(i) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f16_to_f32_lsx(i) as f64 }
-        } else {
-            f16_to_f64_fallback(i)
-        }
-    }
+pub(crate) fn f16_to_f64(i: u16) -> f64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f32x4_to_f16x4(f: &[f32; 4]) -> [u16; 4] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f32x4_to_f16x4_x86_f16c(f) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f32x4_to_f16x4_fp16(f) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f32x4_to_f16x4_lsx(f) }
-        } else {
-            f32x4_to_f16x4_fallback(f)
-        }
-    }
+pub(crate) fn f32x4_to_f16x4(f: &[f32; 4]) -> [u16; 4] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16x4_to_f32x4(i: &[u16; 4]) -> [f32; 4] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16x4_to_f32x4_x86_f16c(i) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f16x4_to_f32x4_fp16(i) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f16x4_to_f32x4_lsx(i) }
-        } else {
-            f16x4_to_f32x4_fallback(i)
-        }
-    }
+pub(crate) fn f16x4_to_f32x4(i: &[u16; 4]) -> [f32; 4] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f64x4_to_f16x4(f: &[f64; 4]) -> [u16; 4] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f64x4_to_f16x4_x86_f16c(f) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f64x4_to_f16x4_fp16(f) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f64x4_to_f16x4_lsx(f) }
-        } else {
-            f64x4_to_f16x4_fallback(f)
-        }
-    }
+pub(crate) fn f64x4_to_f16x4(f: &[f64; 4]) -> [u16; 4] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16x4_to_f64x4(i: &[u16; 4]) -> [f64; 4] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16x4_to_f64x4_x86_f16c(i) }
-        } else if aarch64_feature("fp16") {
-            unsafe { aarch64::f16x4_to_f64x4_fp16(i) }
-        } else if loongarch64_feature("lsx") {
-            unsafe { loongarch64::f16x4_to_f64x4_lsx(i) }
-        } else {
-            f16x4_to_f64x4_fallback(i)
-        }
-    }
+pub(crate) fn f16x4_to_f64x4(i: &[u16; 4]) -> [f64; 4] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f32x8_to_f16x8(f: &[f32; 8]) -> [u16; 8] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f32x8_to_f16x8_x86_f16c(f) }
-        } else if aarch64_feature("fp16") {
-            {
-                let mut result = [0u16; 8];
-                convert_chunked_slice_4(f.as_slice(), result.as_mut_slice(),
-                    aarch64::f32x4_to_f16x4_fp16);
-                result
-            }
-        } else if loongarch64_feature("lsx") {
-            {
-                let mut result = [0u16; 8];
-                convert_chunked_slice_4(f.as_slice(), result.as_mut_slice(),
-                    loongarch64::f32x4_to_f16x4_lsx);
-                result
-            }
-        } else {
-            f32x8_to_f16x8_fallback(f)
-        }
-    }
+pub(crate) fn f32x8_to_f16x8(f: &[f32; 8]) -> [u16; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16x8_to_f32x8(i: &[u16; 8]) -> [f32; 8] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16x8_to_f32x8_x86_f16c(i) }
-        } else if aarch64_feature("fp16") {
-            {
-                let mut result = [0f32; 8];
-                convert_chunked_slice_4(i.as_slice(), result.as_mut_slice(),
-                    aarch64::f16x4_to_f32x4_fp16);
-                result
-            }
-        } else if loongarch64_feature("lsx") {
-            {
-                let mut result = [0f32; 8];
-                convert_chunked_slice_4(i.as_slice(), result.as_mut_slice(),
-                    loongarch64::f16x4_to_f32x4_lsx);
-                result
-            }
-        } else {
-            f16x8_to_f32x8_fallback(i)
-        }
-    }
+pub(crate) fn f16x8_to_f32x8(i: &[u16; 8]) -> [f32; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f64x8_to_f16x8(f: &[f64; 8]) -> [u16; 8] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f64x8_to_f16x8_x86_f16c(f) }
-        } else if aarch64_feature("fp16") {
-            {
-                let mut result = [0u16; 8];
-                convert_chunked_slice_4(f.as_slice(), result.as_mut_slice(),
-                    aarch64::f64x4_to_f16x4_fp16);
-                result
-            }
-        } else if loongarch64_feature("lsx") {
-            {
-                let mut result = [0u16; 8];
-                convert_chunked_slice_4(f.as_slice(), result.as_mut_slice(),
-                    loongarch64::f64x4_to_f16x4_lsx);
-                result
-            }
-        } else {
-            f64x8_to_f16x8_fallback(f)
-        }
-    }
+pub(crate) fn f64x8_to_f16x8(f: &[f64; 8]) -> [u16; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16x8_to_f64x8(i: &[u16; 8]) -> [f64; 8] {
-    convert_fn! {
-        if x86_feature("f16c") {
-            unsafe { x86::f16x8_to_f64x8_x86_f16c(i) }
-        } else if aarch64_feature("fp16") {
-            {
-                let mut result = [0f64; 8];
-                convert_chunked_slice_4(i.as_slice(), result.as_mut_slice(),
-                    aarch64::f16x4_to_f64x4_fp16);
-                result
-            }
-        } else if loongarch64_feature("lsx") {
-            {
-                let mut result = [0f64; 8];
-                convert_chunked_slice_4(i.as_slice(), result.as_mut_slice(),
-                    loongarch64::f16x4_to_f64x4_lsx);
-                result
-            }
-        } else {
-            f16x8_to_f64x8_fallback(i)
-        }
-    }
+pub(crate) fn f16x8_to_f64x8(i: &[u16; 8]) -> [f64; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f32_to_f16_slice(src: &[f32], dst: &mut [u16]) {
-    convert_fn! {
-        if x86_feature("f16c") {
-            convert_chunked_slice_8(src, dst, x86::f32x8_to_f16x8_x86_f16c,
-                x86::f32x4_to_f16x4_x86_f16c)
-        } else if aarch64_feature("fp16") {
-            convert_chunked_slice_4(src, dst, aarch64::f32x4_to_f16x4_fp16)
-        } else if loongarch64_feature("lsx") {
-            convert_chunked_slice_4(src, dst, loongarch64::f32x4_to_f16x4_lsx)
-        } else {
-            slice_fallback(src, dst, f32_to_f16_fallback)
-        }
-    }
+pub(crate) fn f32_to_f16_slice(src: &[f32], dst: &mut [u16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16_to_f32_slice(src: &[u16], dst: &mut [f32]) {
-    convert_fn! {
-        if x86_feature("f16c") {
-            convert_chunked_slice_8(src, dst, x86::f16x8_to_f32x8_x86_f16c,
-                x86::f16x4_to_f32x4_x86_f16c)
-        } else if aarch64_feature("fp16") {
-            convert_chunked_slice_4(src, dst, aarch64::f16x4_to_f32x4_fp16)
-        } else if loongarch64_feature("lsx") {
-            convert_chunked_slice_4(src, dst, loongarch64::f16x4_to_f32x4_lsx)
-        } else {
-            slice_fallback(src, dst, f16_to_f32_fallback)
-        }
-    }
+pub(crate) fn f16_to_f32_slice(src: &[u16], dst: &mut [f32]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f64_to_f16_slice(src: &[f64], dst: &mut [u16]) {
-    convert_fn! {
-        if x86_feature("f16c") {
-            convert_chunked_slice_8(src, dst, x86::f64x8_to_f16x8_x86_f16c,
-                x86::f64x4_to_f16x4_x86_f16c)
-        } else if aarch64_feature("fp16") {
-            convert_chunked_slice_4(src, dst, aarch64::f64x4_to_f16x4_fp16)
-        } else if loongarch64_feature("lsx") {
-            convert_chunked_slice_4(src, dst, loongarch64::f64x4_to_f16x4_lsx)
-        } else {
-            slice_fallback(src, dst, f64_to_f16_fallback)
-        }
-    }
+pub(crate) fn f64_to_f16_slice(src: &[f64], dst: &mut [u16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn f16_to_f64_slice(src: &[u16], dst: &mut [f64]) {
-    convert_fn! {
-        if x86_feature("f16c") {
-            convert_chunked_slice_8(src, dst, x86::f16x8_to_f64x8_x86_f16c,
-                x86::f16x4_to_f64x4_x86_f16c)
-        } else if aarch64_feature("fp16") {
-            convert_chunked_slice_4(src, dst, aarch64::f16x4_to_f64x4_fp16)
-        } else if loongarch64_feature("lsx") {
-            convert_chunked_slice_4(src, dst, loongarch64::f16x4_to_f64x4_lsx)
-        } else {
-            slice_fallback(src, dst, f16_to_f64_fallback)
-        }
-    }
+pub(crate) fn f16_to_f64_slice(src: &[u16], dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 macro_rules! math_fn {
@@ -401,74 +401,74 @@ macro_rules! math_fn {
 }
 
 #[inline]
-pub(crate) fn add_f16(a: u16, b: u16) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            unsafe { aarch64::add_f16_fp16(a, b) }
-        } else {
-            add_f16_fallback(a, b)
-        }
-    }
+pub(crate) fn add_f16(a: u16, b: u16) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn subtract_f16(a: u16, b: u16) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            unsafe { aarch64::subtract_f16_fp16(a, b) }
-        } else {
-            subtract_f16_fallback(a, b)
-        }
-    }
+pub(crate) fn subtract_f16(a: u16, b: u16) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn multiply_f16(a: u16, b: u16) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            unsafe { aarch64::multiply_f16_fp16(a, b) }
-        } else {
-            multiply_f16_fallback(a, b)
-        }
-    }
+pub(crate) fn multiply_f16(a: u16, b: u16) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn divide_f16(a: u16, b: u16) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            unsafe { aarch64::divide_f16_fp16(a, b) }
-        } else {
-            divide_f16_fallback(a, b)
-        }
-    }
+pub(crate) fn divide_f16(a: u16, b: u16) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn remainder_f16(a: u16, b: u16) -> u16 {
-    remainder_f16_fallback(a, b)
+pub(crate) fn remainder_f16(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn product_f16<I: Iterator<Item = u16>>(iter: I) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            iter.fold(0, |acc, x| unsafe { aarch64::multiply_f16_fp16(acc, x) })
-        } else {
-            product_f16_fallback(iter)
-        }
-    }
+pub(crate) fn product_f16<I: Iterator<Item = u16>>(iter: I) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn sum_f16<I: Iterator<Item = u16>>(iter: I) -> u16 {
-    math_fn! {
-        if aarch64_feature("fp16") {
-            iter.fold(0, |acc, x| unsafe { aarch64::add_f16_fp16(acc, x) })
-        } else {
-            sum_f16_fallback(iter)
-        }
-    }
+pub(crate) fn sum_f16<I: Iterator<Item = u16>>(iter: I) -> u16 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Chunks sliced into x8 or x4 arrays
@@ -478,33 +478,33 @@ fn convert_chunked_slice_8<S: Copy + Default, D: Copy>(
     dst: &mut [D],
     fn8: unsafe fn(&[S; 8]) -> [D; 8],
     fn4: unsafe fn(&[S; 4]) -> [D; 4],
-) {
-    assert_eq!(src.len(), dst.len());
+) { unreachable!() 
 
-    // TODO: Can be further optimized with array_chunks when it becomes stabilized
 
-    let src_chunks = src.chunks_exact(8);
-    let mut dst_chunks = dst.chunks_exact_mut(8);
-    let src_remainder = src_chunks.remainder();
-    for (s, d) in src_chunks.zip(&mut dst_chunks) {
-        let chunk: &[S; 8] = s.try_into().unwrap();
-        d.copy_from_slice(unsafe { &fn8(chunk) });
-    }
 
-    // Process remainder
-    if src_remainder.len() > 4 {
-        let mut buf: [S; 8] = Default::default();
-        buf[..src_remainder.len()].copy_from_slice(src_remainder);
-        let vec = unsafe { fn8(&buf) };
-        let dst_remainder = dst_chunks.into_remainder();
-        dst_remainder.copy_from_slice(&vec[..dst_remainder.len()]);
-    } else if !src_remainder.is_empty() {
-        let mut buf: [S; 4] = Default::default();
-        buf[..src_remainder.len()].copy_from_slice(src_remainder);
-        let vec = unsafe { fn4(&buf) };
-        let dst_remainder = dst_chunks.into_remainder();
-        dst_remainder.copy_from_slice(&vec[..dst_remainder.len()]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Chunks sliced into x4 arrays
@@ -513,27 +513,27 @@ fn convert_chunked_slice_4<S: Copy + Default, D: Copy>(
     src: &[S],
     dst: &mut [D],
     f: unsafe fn(&[S; 4]) -> [D; 4],
-) {
-    assert_eq!(src.len(), dst.len());
+) { unreachable!() 
 
-    // TODO: Can be further optimized with array_chunks when it becomes stabilized
 
-    let src_chunks = src.chunks_exact(4);
-    let mut dst_chunks = dst.chunks_exact_mut(4);
-    let src_remainder = src_chunks.remainder();
-    for (s, d) in src_chunks.zip(&mut dst_chunks) {
-        let chunk: &[S; 4] = s.try_into().unwrap();
-        d.copy_from_slice(unsafe { &f(chunk) });
-    }
 
-    // Process remainder
-    if !src_remainder.is_empty() {
-        let mut buf: [S; 4] = Default::default();
-        buf[..src_remainder.len()].copy_from_slice(src_remainder);
-        let vec = unsafe { f(&buf) };
-        let dst_remainder = dst_chunks.into_remainder();
-        dst_remainder.copy_from_slice(&vec[..dst_remainder.len()]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /////////////// Fallbacks ////////////////
@@ -780,142 +780,142 @@ pub(crate) const fn f16_to_f64_fallback(i: u16) -> f64 {
 }
 
 #[inline]
-fn f16x4_to_f32x4_fallback(v: &[u16; 4]) -> [f32; 4] {
-    [
-        f16_to_f32_fallback(v[0]),
-        f16_to_f32_fallback(v[1]),
-        f16_to_f32_fallback(v[2]),
-        f16_to_f32_fallback(v[3]),
-    ]
+fn f16x4_to_f32x4_fallback(v: &[u16; 4]) -> [f32; 4] { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-fn f32x4_to_f16x4_fallback(v: &[f32; 4]) -> [u16; 4] {
-    [
-        f32_to_f16_fallback(v[0]),
-        f32_to_f16_fallback(v[1]),
-        f32_to_f16_fallback(v[2]),
-        f32_to_f16_fallback(v[3]),
-    ]
+fn f32x4_to_f16x4_fallback(v: &[f32; 4]) -> [u16; 4] { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-fn f16x4_to_f64x4_fallback(v: &[u16; 4]) -> [f64; 4] {
-    [
-        f16_to_f64_fallback(v[0]),
-        f16_to_f64_fallback(v[1]),
-        f16_to_f64_fallback(v[2]),
-        f16_to_f64_fallback(v[3]),
-    ]
+fn f16x4_to_f64x4_fallback(v: &[u16; 4]) -> [f64; 4] { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-fn f64x4_to_f16x4_fallback(v: &[f64; 4]) -> [u16; 4] {
-    [
-        f64_to_f16_fallback(v[0]),
-        f64_to_f16_fallback(v[1]),
-        f64_to_f16_fallback(v[2]),
-        f64_to_f16_fallback(v[3]),
-    ]
+fn f64x4_to_f16x4_fallback(v: &[f64; 4]) -> [u16; 4] { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-fn f16x8_to_f32x8_fallback(v: &[u16; 8]) -> [f32; 8] {
-    [
-        f16_to_f32_fallback(v[0]),
-        f16_to_f32_fallback(v[1]),
-        f16_to_f32_fallback(v[2]),
-        f16_to_f32_fallback(v[3]),
-        f16_to_f32_fallback(v[4]),
-        f16_to_f32_fallback(v[5]),
-        f16_to_f32_fallback(v[6]),
-        f16_to_f32_fallback(v[7]),
-    ]
+fn f16x8_to_f32x8_fallback(v: &[u16; 8]) -> [f32; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn f32x8_to_f16x8_fallback(v: &[f32; 8]) -> [u16; 8] {
-    [
-        f32_to_f16_fallback(v[0]),
-        f32_to_f16_fallback(v[1]),
-        f32_to_f16_fallback(v[2]),
-        f32_to_f16_fallback(v[3]),
-        f32_to_f16_fallback(v[4]),
-        f32_to_f16_fallback(v[5]),
-        f32_to_f16_fallback(v[6]),
-        f32_to_f16_fallback(v[7]),
-    ]
+fn f32x8_to_f16x8_fallback(v: &[f32; 8]) -> [u16; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn f16x8_to_f64x8_fallback(v: &[u16; 8]) -> [f64; 8] {
-    [
-        f16_to_f64_fallback(v[0]),
-        f16_to_f64_fallback(v[1]),
-        f16_to_f64_fallback(v[2]),
-        f16_to_f64_fallback(v[3]),
-        f16_to_f64_fallback(v[4]),
-        f16_to_f64_fallback(v[5]),
-        f16_to_f64_fallback(v[6]),
-        f16_to_f64_fallback(v[7]),
-    ]
+fn f16x8_to_f64x8_fallback(v: &[u16; 8]) -> [f64; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn f64x8_to_f16x8_fallback(v: &[f64; 8]) -> [u16; 8] {
-    [
-        f64_to_f16_fallback(v[0]),
-        f64_to_f16_fallback(v[1]),
-        f64_to_f16_fallback(v[2]),
-        f64_to_f16_fallback(v[3]),
-        f64_to_f16_fallback(v[4]),
-        f64_to_f16_fallback(v[5]),
-        f64_to_f16_fallback(v[6]),
-        f64_to_f16_fallback(v[7]),
-    ]
+fn f64x8_to_f16x8_fallback(v: &[f64; 8]) -> [u16; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn slice_fallback<S: Copy, D>(src: &[S], dst: &mut [D], f: fn(S) -> D) {
-    assert_eq!(src.len(), dst.len());
-    for (s, d) in src.iter().copied().zip(dst.iter_mut()) {
-        *d = f(s);
-    }
+fn slice_fallback<S: Copy, D>(src: &[S], dst: &mut [D], f: fn(S) -> D) { unreachable!() 
+
+
+
+
 }
 
 #[inline]
-fn add_f16_fallback(a: u16, b: u16) -> u16 {
-    f32_to_f16(f16_to_f32(a) + f16_to_f32(b))
+fn add_f16_fallback(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn subtract_f16_fallback(a: u16, b: u16) -> u16 {
-    f32_to_f16(f16_to_f32(a) - f16_to_f32(b))
+fn subtract_f16_fallback(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn multiply_f16_fallback(a: u16, b: u16) -> u16 {
-    f32_to_f16(f16_to_f32(a) * f16_to_f32(b))
+fn multiply_f16_fallback(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn divide_f16_fallback(a: u16, b: u16) -> u16 {
-    f32_to_f16(f16_to_f32(a) / f16_to_f32(b))
+fn divide_f16_fallback(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn remainder_f16_fallback(a: u16, b: u16) -> u16 {
-    f32_to_f16(f16_to_f32(a) % f16_to_f32(b))
+fn remainder_f16_fallback(a: u16, b: u16) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn product_f16_fallback<I: Iterator<Item = u16>>(iter: I) -> u16 {
-    f32_to_f16(iter.map(f16_to_f32).product())
+fn product_f16_fallback<I: Iterator<Item = u16>>(iter: I) -> u16 { unreachable!() 
+
 }
 
 #[inline]
-fn sum_f16_fallback<I: Iterator<Item = u16>>(iter: I) -> u16 {
-    f32_to_f16(iter.map(f16_to_f32).sum())
+fn sum_f16_fallback<I: Iterator<Item = u16>>(iter: I) -> u16 { unreachable!() 
+
 }
 
 // TODO SIMD arithmetic

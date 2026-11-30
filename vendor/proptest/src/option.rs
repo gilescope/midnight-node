@@ -29,15 +29,15 @@ use crate::test_runner::*;
 /// Panics if the converted to probability would lie
 /// outside interval `[0.0, 1.0]`. Consult the `Into` (or `From`)
 /// implementations for more details.
-pub fn prob(from: impl Into<Probability>) -> Probability {
-    from.into()
+pub fn prob(from: impl Into<Probability>) -> Probability { unreachable!() 
+
 }
 
 impl Default for Probability {
     /// The default probability is 0.5, or 50% chance.
-    fn default() -> Self {
-        prob(0.5)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Probability {
@@ -46,10 +46,10 @@ impl Probability {
     /// # Panics
     ///
     /// Panics if the probability is outside interval `[0.0, 1.0]`.
-    pub fn new(prob: f64) -> Self {
-        assert!(prob >= 0.0 && prob <= 1.0);
-        Probability(prob)
-    }
+    pub fn new(prob: f64) -> Self { unreachable!() 
+
+
+}
 
     // Don't rely on these existing internally:
 
@@ -57,17 +57,17 @@ impl Probability {
     /// type expected by some implementations of `A: Arbitrary` in
     /// `A::Parameters`. This can be more ergonomic to work with and may
     /// help type inference.
-    pub fn with<X>(self, and: X) -> product_type![Self, X] {
-        product_pack![self, and]
-    }
+    pub fn with<X>(self, and: X) -> product_type![Self, X] { unreachable!() 
+
+}
 
     /// Merges self together with some other argument generated with a
     /// default value producing a product type expected by some
     /// implementations of `A: Arbitrary` in `A::Parameters`.
     /// This can be more ergonomic to work with and may help type inference.
-    pub fn lift<X: Default>(self) -> product_type![Self, X] {
-        self.with(Default::default())
-    }
+    pub fn lift<X: Default>(self) -> product_type![Self, X] { unreachable!() 
+
+}
 }
 
 impl From<f64> for Probability {
@@ -76,15 +76,15 @@ impl From<f64> for Probability {
     /// # Panics
     ///
     /// Panics if the probability is outside interval `[0.0, 1.0]`.
-    fn from(prob: f64) -> Self {
-        Probability::new(prob)
-    }
+    fn from(prob: f64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Probability> for f64 {
-    fn from(p: Probability) -> Self {
-        p.0
-    }
+    fn from(p: Probability) -> Self { unreachable!() 
+
+}
 }
 
 /// A probability in the range `[0.0, 1.0]` with a default of `0.5`.
@@ -104,36 +104,36 @@ mapfn! {
 #[must_use = "strategies do nothing unless used"]
 struct NoneStrategy<T>(PhantomData<T>);
 impl<T> Clone for NoneStrategy<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T> Copy for NoneStrategy<T> {}
 impl<T> fmt::Debug for NoneStrategy<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "NoneStrategy")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T: fmt::Debug> Strategy for NoneStrategy<T> {
     type Tree = Self;
     type Value = Option<T>;
 
-    fn new_tree(&self, _: &mut TestRunner) -> NewTree<Self> {
-        Ok(*self)
-    }
+    fn new_tree(&self, _: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 impl<T: fmt::Debug> ValueTree for NoneStrategy<T> {
     type Value = Option<T>;
 
-    fn current(&self) -> Option<T> {
-        None
-    }
-    fn simplify(&mut self) -> bool {
-        false
-    }
-    fn complicate(&mut self) -> bool {
-        false
-    }
+    fn current(&self) -> Option<T> { unreachable!() 
+
+}
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -159,27 +159,27 @@ opaque_strategy_wrapper! {
 // exactly this, but for some reason it adds a `T::Value : Debug` constraint as
 // well.
 impl<T: Strategy + fmt::Debug> fmt::Debug for OptionStrategy<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "OptionStrategy({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Strategy> Clone for OptionValueTree<T>
 where
     T::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        OptionValueTree(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Strategy> fmt::Debug for OptionValueTree<T>
 where
     T::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "OptionValueTree({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Return a strategy producing `Optional` values wrapping values from the
@@ -188,8 +188,8 @@ where
 /// `Some` values shrink to `None`.
 ///
 /// `Some` and `None` are each chosen with 50% probability.
-pub fn of<T: Strategy>(t: T) -> OptionStrategy<T> {
-    weighted(Probability::default(), t)
+pub fn of<T: Strategy>(t: T) -> OptionStrategy<T> { unreachable!() 
+
 }
 
 /// Return a strategy producing `Optional` values wrapping values from the
@@ -202,14 +202,14 @@ pub fn of<T: Strategy>(t: T) -> OptionStrategy<T> {
 pub fn weighted<T: Strategy>(
     probability_of_some: impl Into<Probability>,
     t: T,
-) -> OptionStrategy<T> {
-    let prob = probability_of_some.into().into();
-    let (weight_some, weight_none) = float_to_weight(prob);
+) -> OptionStrategy<T> { unreachable!() 
 
-    OptionStrategy(TupleUnion::new((
-        (weight_none, Arc::new(NoneStrategy(PhantomData))),
-        (weight_some, Arc::new(statics::Map::new(t, WrapSome))),
-    )))
+
+
+
+
+
+
 }
 
 #[cfg(test)]

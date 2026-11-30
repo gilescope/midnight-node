@@ -38,21 +38,21 @@ macro_rules! assert_lengths_eq {
 impl Cmov for [u8] {
     #[inline]
     #[track_caller]
-    fn cmovnz(&mut self, value: &Self, condition: Condition) {
-        assert_lengths_eq!(self.len(), value.len());
+    fn cmovnz(&mut self, value: &Self, condition: Condition) { unreachable!() 
 
-        let (dst_chunks, dst_remainder) = slice_as_chunks_mut::<u8, WORD_SIZE>(self);
-        let (src_chunks, src_remainder) = slice_as_chunks::<u8, WORD_SIZE>(value);
 
-        for (dst_chunk, src_chunk) in dst_chunks.iter_mut().zip(src_chunks.iter()) {
-            let mut a = Word::from_ne_bytes(*dst_chunk);
-            let b = Word::from_ne_bytes(*src_chunk);
-            a.cmovnz(&b, condition);
-            dst_chunk.copy_from_slice(&a.to_ne_bytes());
-        }
 
-        cmovnz_remainder(dst_remainder, src_remainder, condition);
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Optimized implementation for slices of `u16` which coalesces them into word-sized chunks first,
@@ -207,25 +207,25 @@ impl_cmov_with_cast!(
 // then performs [`CmovEq`] at the word-level to cut down on the total number of instructions.
 impl CmovEq for [u8] {
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        // Short-circuit the comparison if the slices are of different lengths, and set the output
-        // condition to the input condition.
-        if self.len() != rhs.len() {
-            *output = input;
-            return;
-        }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
 
-        let (self_chunks, self_remainder) = slice_as_chunks::<u8, WORD_SIZE>(self);
-        let (rhs_chunks, rhs_remainder) = slice_as_chunks::<u8, WORD_SIZE>(rhs);
 
-        for (self_chunk, rhs_chunk) in self_chunks.iter().zip(rhs_chunks.iter()) {
-            let a = Word::from_ne_bytes(*self_chunk);
-            let b = Word::from_ne_bytes(*rhs_chunk);
-            a.cmovne(&b, input, output);
-        }
 
-        cmovne_remainder(self_remainder, rhs_remainder, input, output);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implement [`CmovEq`] using a simple loop.
@@ -308,19 +308,19 @@ impl_cmoveq_with_cast!(
 /// # Compile-time panics
 /// - If `T` and `U` differ in size
 /// - If `T` and `U` differ in alignment
-unsafe fn cast_slice<T, U>(slice: &[T]) -> &[U] {
-    const {
-        assert!(size_of::<T>() == size_of::<U>(), "T/U size differs");
-        assert!(align_of::<T>() == align_of::<U>(), "T/U alignment differs");
-    }
+unsafe fn cast_slice<T, U>(slice: &[T]) -> &[U] { unreachable!() 
 
-    // SAFETY:
-    // - Slices are of same-sized/aligned types as asserted above.
-    // - It's up to the caller to ensure the pointer cast from `T` to `U` itself is valid.
-    #[allow(unsafe_code)]
-    unsafe {
-        &*(ptr::from_ref::<[T]>(slice) as *const [U])
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Performs an unsafe pointer cast from one mutable slice type to the other.
@@ -328,19 +328,19 @@ unsafe fn cast_slice<T, U>(slice: &[T]) -> &[U] {
 /// # Compile-time panics
 /// - If `T` and `U` differ in size
 /// - If `T` and `U` differ in alignment
-unsafe fn cast_slice_mut<T, U>(slice: &mut [T]) -> &mut [U] {
-    const {
-        assert!(size_of::<T>() == size_of::<U>(), "T/U size differs");
-        assert!(align_of::<T>() == align_of::<U>(), "T/U alignment differs");
-    }
+unsafe fn cast_slice_mut<T, U>(slice: &mut [T]) -> &mut [U] { unreachable!() 
 
-    // SAFETY:
-    // - Slices are of same-sized/aligned types as asserted above.
-    // - It's up to the caller to ensure the pointer cast from `T` to `U` itself is valid.
-    #[allow(unsafe_code)]
-    unsafe {
-        &mut *(ptr::from_mut::<[T]>(slice) as *mut [U])
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Compare the two remainder slices by loading a `Word` then performing `cmovne`.
@@ -353,10 +353,10 @@ fn cmovne_remainder<T>(
 ) where
     T: Copy,
     Word: From<T>,
-{
-    let a = slice_to_word(a_remainder);
-    let b = slice_to_word(b_remainder);
-    a.cmovne(&b, input, output);
+{ unreachable!() 
+
+
+
 }
 
 /// Load the remainder from chunking the slice into a single `Word`, perform `cmovnz`, then write
@@ -366,10 +366,10 @@ fn cmovnz_remainder<T>(dst_remainder: &mut [T], src_remainder: &[T], condition: 
 where
     T: BitOrAssign + Copy + From<u8> + Shl<usize, Output = T>,
     Word: From<T>,
-{
-    let mut remainder = slice_to_word(dst_remainder);
-    remainder.cmovnz(&slice_to_word(src_remainder), condition);
-    word_to_slice(remainder, dst_remainder);
+{ unreachable!() 
+
+
+
 }
 
 /// Create a [`Word`] from the given input slice.
@@ -378,11 +378,11 @@ fn slice_to_word<T>(slice: &[T]) -> Word
 where
     T: Copy,
     Word: From<T>,
-{
-    debug_assert!(size_of_val(slice) <= WORD_SIZE, "slice too large");
-    slice.iter().rev().copied().fold(0, |acc, n| {
-        (acc << (const { size_of::<T>() * 8 })) | Word::from(n)
-    })
+{ unreachable!() 
+
+
+
+
 }
 
 /// Serialize [`Word`] as bytes using the same byte ordering as `slice_to_word`.
@@ -391,17 +391,17 @@ where
 fn word_to_slice<T>(word: Word, out: &mut [T])
 where
     T: BitOrAssign + Copy + From<u8> + Shl<usize, Output = T>,
-{
-    debug_assert!(size_of::<T>() > 0, "can't be used with ZSTs");
-    debug_assert!(out.len() <= WORD_SIZE, "slice too large");
+{ unreachable!() 
 
-    let bytes = word.to_le_bytes();
-    for (o, chunk) in out.iter_mut().zip(bytes.chunks(size_of::<T>())) {
-        *o = T::from(0u8);
-        for (i, &byte) in chunk.iter().enumerate() {
-            *o |= T::from(byte) << (i * 8);
-        }
-    }
+
+
+
+
+
+
+
+
+
 }
 
 //
@@ -417,16 +417,16 @@ where
     clippy::arithmetic_side_effects,
     clippy::integer_division_remainder_used
 )]
-fn slice_as_chunks<T, const N: usize>(slice: &[T]) -> (&[[T; N]], &[T]) {
-    assert!(N != 0, "chunk size must be non-zero");
-    let len_rounded_down = slice.len() / N * N;
-    // SAFETY: The rounded-down value is always the same or smaller than the
-    // original length, and thus must be in-bounds of the slice.
-    let (multiple_of_n, remainder) = unsafe { slice.split_at_unchecked(len_rounded_down) };
-    // SAFETY: We already panicked for zero, and ensured by construction
-    // that the length of the subslice is a multiple of N.
-    let array_slice = unsafe { slice_as_chunks_unchecked(multiple_of_n) };
-    (array_slice, remainder)
+fn slice_as_chunks<T, const N: usize>(slice: &[T]) -> (&[[T; N]], &[T]) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Rust core `[T]::as_chunks_mut` vendored because of its 1.88 MSRV.
@@ -438,16 +438,16 @@ fn slice_as_chunks<T, const N: usize>(slice: &[T]) -> (&[[T; N]], &[T]) {
     clippy::arithmetic_side_effects,
     clippy::integer_division_remainder_used
 )]
-fn slice_as_chunks_mut<T, const N: usize>(slice: &mut [T]) -> (&mut [[T; N]], &mut [T]) {
-    assert!(N != 0, "chunk size must be non-zero");
-    let len_rounded_down = slice.len() / N * N;
-    // SAFETY: The rounded-down value is always the same or smaller than the
-    // original length, and thus must be in-bounds of the slice.
-    let (multiple_of_n, remainder) = unsafe { slice.split_at_mut_unchecked(len_rounded_down) };
-    // SAFETY: We already panicked for zero, and ensured by construction
-    // that the length of the subslice is a multiple of N.
-    let array_slice = unsafe { slice_as_chunks_unchecked_mut(multiple_of_n) };
-    (array_slice, remainder)
+fn slice_as_chunks_mut<T, const N: usize>(slice: &mut [T]) -> (&mut [[T; N]], &mut [T]) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Rust core `[T]::as_chunks_unchecked` vendored because of its 1.88 MSRV.
@@ -459,15 +459,15 @@ fn slice_as_chunks_mut<T, const N: usize>(slice: &mut [T]) -> (&mut [[T; N]], &m
     clippy::arithmetic_side_effects,
     clippy::integer_division_remainder_used
 )]
-unsafe fn slice_as_chunks_unchecked<T, const N: usize>(slice: &[T]) -> &[[T; N]] {
-    // Caller must guarantee that `N` is nonzero and exactly divides the slice length
-    const { debug_assert!(N != 0) };
-    debug_assert_eq!(slice.len() % N, 0);
-    let new_len = slice.len() / N;
+unsafe fn slice_as_chunks_unchecked<T, const N: usize>(slice: &[T]) -> &[[T; N]] { unreachable!() 
 
-    // SAFETY: We cast a slice of `new_len * N` elements into
-    // a slice of `new_len` many `N` elements chunks.
-    unsafe { slice::from_raw_parts(slice.as_ptr().cast(), new_len) }
+
+
+
+
+
+
+
 }
 
 /// Rust core `[T]::as_chunks_unchecked_mut` vendored because of its 1.88 MSRV.
@@ -479,15 +479,15 @@ unsafe fn slice_as_chunks_unchecked<T, const N: usize>(slice: &[T]) -> &[[T; N]]
     clippy::arithmetic_side_effects,
     clippy::integer_division_remainder_used
 )]
-unsafe fn slice_as_chunks_unchecked_mut<T, const N: usize>(slice: &mut [T]) -> &mut [[T; N]] {
-    // Caller must guarantee that `N` is nonzero and exactly divides the slice length
-    const { debug_assert!(N != 0) };
-    debug_assert_eq!(slice.len() % N, 0);
-    let new_len = slice.len() / N;
+unsafe fn slice_as_chunks_unchecked_mut<T, const N: usize>(slice: &mut [T]) -> &mut [[T; N]] { unreachable!() 
 
-    // SAFETY: We cast a slice of `new_len * N` elements into
-    // a slice of `new_len` many `N` elements chunks.
-    unsafe { slice::from_raw_parts_mut(slice.as_mut_ptr().cast(), new_len) }
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

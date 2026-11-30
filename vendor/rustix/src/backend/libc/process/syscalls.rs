@@ -291,18 +291,18 @@ pub(crate) fn setrlimit(limit: Resource, new: Rlimit) -> io::Result<()> {
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) fn prlimit(pid: Option<Pid>, limit: Resource, new: Rlimit) -> io::Result<Rlimit> {
-    let lim = rlimit_to_libc(new)?;
-    let mut result = MaybeUninit::<c::rlimit>::uninit();
-    unsafe {
-        ret(c::prlimit(
-            Pid::as_raw(pid),
-            limit as _,
-            &lim,
-            result.as_mut_ptr(),
-        ))?;
-        Ok(rlimit_from_libc(result.assume_init()))
-    }
+pub(crate) fn prlimit(pid: Option<Pid>, limit: Resource, new: Rlimit) -> io::Result<Rlimit> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convert a C `c::rlimit` to a Rust `Rlimit`.
@@ -600,8 +600,8 @@ pub(crate) unsafe fn procctl(
     id: c::id_t,
     option: c::c_int,
     data: *mut c::c_void,
-) -> io::Result<()> {
-    ret(c::procctl(idtype, id, option, data))
+) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(target_os = "linux")]

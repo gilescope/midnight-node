@@ -82,20 +82,20 @@ impl Salt {
 
     /// The algorithm used to derive this salt.
     #[inline]
-    pub fn algorithm(&self) -> Algorithm {
-        Algorithm(self.0.algorithm())
-    }
+    pub fn algorithm(&self) -> Algorithm { unreachable!() 
+
+}
 }
 
 impl From<Okm<'_, Algorithm>> for Salt {
-    fn from(okm: Okm<'_, Algorithm>) -> Self {
-        Self(hmac::Key::from(Okm {
-            prk: okm.prk,
-            info: okm.info,
-            len: okm.len().0,
-            len_cached: okm.len_cached,
-        }))
-    }
+    fn from(okm: Okm<'_, Algorithm>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The length of the OKM (Output Keying Material) for a `Prk::expand()` call.
@@ -143,14 +143,14 @@ impl Prk {
 }
 
 impl From<Okm<'_, Algorithm>> for Prk {
-    fn from(okm: Okm<Algorithm>) -> Self {
-        Self(hmac::Key::from(Okm {
-            prk: okm.prk,
-            info: okm.info,
-            len: okm.len().0,
-            len_cached: okm.len_cached,
-        }))
-    }
+    fn from(okm: Okm<Algorithm>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An HKDF OKM (Output Keying Material)
@@ -168,9 +168,9 @@ pub struct Okm<'a, L: KeyType> {
 impl<L: KeyType> Okm<'_, L> {
     /// The `OkmLength` given to `Prk::expand()`.
     #[inline]
-    pub fn len(&self) -> &L {
-        &self.len
-    }
+    pub fn len(&self) -> &L { unreachable!() 
+
+}
 
     /// Fills `out` with the output of the HKDF-Expand operation for the given
     /// inputs.

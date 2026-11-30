@@ -122,13 +122,13 @@ pub struct UserError {
 
 impl UserError {
     /// Returns a standard JSON-RPC "method not found" error.
-    pub fn method_not_found() -> UserError {
-        UserError {
-            code: -32601,
-            message: "Method not found".to_owned(),
-            data: None,
-        }
-    }
+    pub fn method_not_found() -> UserError { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for UserError {

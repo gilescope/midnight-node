@@ -92,23 +92,23 @@ pub struct Linker<T> {
 }
 
 impl<T> Debug for Linker<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Linker").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Linker<T> {
-    fn clone(&self) -> Linker<T> {
-        Linker {
-            engine: self.engine.clone(),
-            string2idx: self.string2idx.clone(),
-            strings: self.strings.clone(),
-            map: self.map.clone(),
-            allow_shadowing: self.allow_shadowing,
-            allow_unknown_exports: self.allow_unknown_exports,
-            _marker: self._marker,
-        }
-    }
+    fn clone(&self) -> Linker<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Copy, Clone, Hash, PartialEq, Eq)]
@@ -194,10 +194,10 @@ impl<T> Linker<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn allow_shadowing(&mut self, allow: bool) -> &mut Self {
-        self.allow_shadowing = allow;
-        self
-    }
+    pub fn allow_shadowing(&mut self, allow: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether this [`Linker`] will allow unknown exports from
     /// command modules.
@@ -221,10 +221,10 @@ impl<T> Linker<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn allow_unknown_exports(&mut self, allow: bool) -> &mut Self {
-        self.allow_unknown_exports = allow;
-        self
-    }
+    pub fn allow_unknown_exports(&mut self, allow: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Implement any imports of the given [`Module`] with a function which traps.
     ///
@@ -250,18 +250,18 @@ impl<T> Linker<T> {
     pub fn define_unknown_imports_as_traps(&mut self, module: &Module) -> anyhow::Result<()>
     where
         T: 'static,
-    {
-        for import in module.imports() {
-            if let Err(import_err) = self._get_by_import(&import) {
-                if let ExternType::Func(func_ty) = import_err.ty() {
-                    self.func_new(import.module(), import.name(), func_ty, move |_, _, _| {
-                        bail!(import_err.clone());
-                    })?;
-                }
-            }
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Implement any function imports of the [`Module`] with a function that
     /// ignores its arguments and returns default values.
@@ -291,31 +291,31 @@ impl<T> Linker<T> {
     ) -> anyhow::Result<()>
     where
         T: 'static,
-    {
-        for import in module.imports() {
-            if let Err(import_err) = self._get_by_import(&import) {
-                let default_extern =
-                    import_err
-                        .ty()
-                        .default_value(&mut *store)
-                        .with_context(|| {
-                            anyhow!(
-                                "no default value exists for `{}::{}` with type `{:?}`",
-                                import.module(),
-                                import.name(),
-                                import_err.ty(),
-                            )
-                        })?;
-                self.define(
-                    store.as_context(),
-                    import.module(),
-                    import.name(),
-                    default_extern,
-                )?;
-            }
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Defines a new item in this [`Linker`].
     ///
@@ -362,12 +362,12 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        let store = store.as_context();
-        let key = self.import_key(module, Some(name));
-        self.insert(key, Definition::new(store.0, item.into()))?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Same as [`Linker::define`], except only the name of the import is
     /// provided, not a module name as well.
@@ -383,12 +383,12 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        let store = store.as_context();
-        let key = self.import_key(name, None);
-        self.insert(key, Definition::new(store.0, item.into()))?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`Func::new`]-style function named in this linker.
     ///
@@ -436,14 +436,14 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        assert!(ty.comes_from_same_engine(self.engine()));
-        // SAFETY: the contract of this function is the same as `new_unchecked`.
-        let func = unsafe { HostFunc::new_unchecked(&self.engine, ty, func) };
-        let key = self.import_key(module, Some(name));
-        self.insert(key, Definition::HostFunc(Arc::new(func)))?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a [`Func::new_async`]-style function named in this linker.
     ///
@@ -476,20 +476,20 @@ impl<T> Linker<T> {
             + Sync
             + 'static,
         T: 'static,
-    {
-        assert!(
-            self.engine.config().async_support,
-            "cannot use `func_new_async` without enabling async support in the config"
-        );
-        assert!(ty.comes_from_same_engine(self.engine()));
-        self.func_new(module, name, ty, move |caller, params, results| {
-            let instance = caller.caller();
-            caller.store.with_blocking(|store, cx| {
-                let caller = Caller::new(store, instance);
-                cx.block_on(core::pin::Pin::from(func(caller, params, results)))
-            })?
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define a host function within this linker.
     ///
@@ -576,27 +576,27 @@ impl<T> Linker<T> {
             + Sync
             + 'static,
         T: 'static,
-    {
-        assert!(
-            self.engine.config().async_support,
-            "cannot use `func_wrap_async` without enabling async support on the config",
-        );
-        let func =
-            HostFunc::wrap_inner(&self.engine, move |caller: Caller<'_, T>, args: Params| {
-                let instance = caller.caller();
-                let result = caller.store.block_on(|store| {
-                    let caller = Caller::new(store, instance);
-                    func(caller, args).into()
-                });
-                match result {
-                    Ok(ret) => ret.into_fallible(),
-                    Err(e) => Args::fallible_from_error(e),
-                }
-            });
-        let key = self.import_key(module, Some(name));
-        self.insert(key, Definition::HostFunc(Arc::new(func)))?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convenience wrapper to define an entire [`Instance`] in this linker.
     ///
@@ -662,22 +662,22 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        let mut store = store.as_context_mut();
-        let exports = instance
-            .exports(&mut store)
-            .map(|e| {
-                (
-                    self.import_key(module_name, Some(e.name())),
-                    e.into_extern(),
-                )
-            })
-            .collect::<Vec<_>>();
-        for (key, export) in exports {
-            self.insert(key, Definition::new(store.0, export))?;
-        }
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define automatic instantiations of a [`Module`] in this linker.
     ///
@@ -803,63 +803,63 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        // NB: this is intended to function the same as `Linker::module_async`,
-        // they should be kept in sync.
+    { unreachable!() 
 
-        // This assert isn't strictly necessary since it'll bottom out in the
-        // `HostFunc::to_func` method anyway. This is placed earlier for this
-        // function though to prevent the functions created here from delaying
-        // the panic until they're called.
-        assert!(
-            Engine::same(&self.engine, store.as_context().engine()),
-            "different engines for this linker and the store provided"
-        );
-        match ModuleKind::categorize(module)? {
-            ModuleKind::Command => {
-                self.command(
-                    store,
-                    module_name,
-                    module,
-                    |store, func_ty, export_name, instance_pre| {
-                        Func::new(
-                            store,
-                            func_ty.clone(),
-                            move |mut caller, params, results| {
-                                // Create a new instance for this command execution.
-                                let instance = instance_pre.instantiate(&mut caller)?;
 
-                                // `unwrap()` everything here because we know the instance contains a
-                                // function export with the given name and signature because we're
-                                // iterating over the module it was instantiated from.
-                                instance
-                                    .get_export(&mut caller, &export_name)
-                                    .unwrap()
-                                    .into_func()
-                                    .unwrap()
-                                    .call(&mut caller, params, results)?;
 
-                                Ok(())
-                            },
-                        )
-                    },
-                )
-            }
-            ModuleKind::Reactor => {
-                let instance = self.instantiate(&mut store, &module)?;
 
-                if let Some(export) = instance.get_export(&mut store, "_initialize") {
-                    if let Extern::Func(func) = export {
-                        func.typed::<(), ()>(&store)
-                            .and_then(|f| f.call(&mut store, ()))
-                            .context("calling the Reactor initialization function")?;
-                    }
-                }
 
-                self.instance(store, module_name, instance)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define automatic instantiations of a [`Module`] in this linker.
     ///
@@ -873,60 +873,60 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: Send + 'static,
-    {
-        // NB: this is intended to function the same as `Linker::module`, they
-        // should be kept in sync.
-        assert!(
-            Engine::same(&self.engine, store.as_context().engine()),
-            "different engines for this linker and the store provided"
-        );
-        match ModuleKind::categorize(module)? {
-            ModuleKind::Command => self.command(
-                store,
-                module_name,
-                module,
-                |store, func_ty, export_name, instance_pre| {
-                    let upvars = Arc::new((instance_pre, export_name));
-                    Func::new_async(
-                        store,
-                        func_ty.clone(),
-                        move |mut caller, params, results| {
-                            let upvars = upvars.clone();
-                            Box::new(async move {
-                                let (instance_pre, export_name) = &*upvars;
-                                let instance = instance_pre.instantiate_async(&mut caller).await?;
+    { unreachable!() 
 
-                                instance
-                                    .get_export(&mut caller, &export_name)
-                                    .unwrap()
-                                    .into_func()
-                                    .unwrap()
-                                    .call_async(&mut caller, params, results)
-                                    .await?;
-                                Ok(())
-                            })
-                        },
-                    )
-                },
-            ),
-            ModuleKind::Reactor => {
-                let instance = self.instantiate_async(&mut store, &module).await?;
 
-                if let Some(export) = instance.get_export(&mut store, "_initialize") {
-                    if let Extern::Func(func) = export {
-                        let func = func
-                            .typed::<(), ()>(&store)
-                            .context("loading the Reactor initialization function")?;
-                        func.call_async(&mut store, ())
-                            .await
-                            .context("calling the Reactor initialization function")?;
-                    }
-                }
 
-                self.instance(store, module_name, instance)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn command(
         &mut self,
@@ -937,50 +937,50 @@ impl<T> Linker<T> {
     ) -> Result<&mut Self>
     where
         T: 'static,
-    {
-        let mut store = store.as_context_mut();
-        for export in module.exports() {
-            if let Some(func_ty) = export.ty().func() {
-                let instance_pre = self.instantiate_pre(module)?;
-                let export_name = export.name().to_owned();
-                let func = mk_func(&mut store, func_ty, export_name, instance_pre);
-                let key = self.import_key(module_name, Some(export.name()));
-                self.insert(key, Definition::new(store.0, func.into()))?;
-            } else if export.name() == "memory" && export.ty().memory().is_some() {
-                // Allow an exported "memory" memory for now.
-            } else if export.name() == "__indirect_function_table" && export.ty().table().is_some()
-            {
-                // Allow an exported "__indirect_function_table" table for now.
-            } else if export.name() == "table" && export.ty().table().is_some() {
-                // Allow an exported "table" table for now.
-            } else if export.name() == "__data_end" && export.ty().global().is_some() {
-                // Allow an exported "__data_end" memory for compatibility with toolchains
-                // which use --export-dynamic, which unfortunately doesn't work the way
-                // we want it to.
-                warn!("command module exporting '__data_end' is deprecated");
-            } else if export.name() == "__heap_base" && export.ty().global().is_some() {
-                // Allow an exported "__data_end" memory for compatibility with toolchains
-                // which use --export-dynamic, which unfortunately doesn't work the way
-                // we want it to.
-                warn!("command module exporting '__heap_base' is deprecated");
-            } else if export.name() == "__dso_handle" && export.ty().global().is_some() {
-                // Allow an exported "__dso_handle" memory for compatibility with toolchains
-                // which use --export-dynamic, which unfortunately doesn't work the way
-                // we want it to.
-                warn!("command module exporting '__dso_handle' is deprecated")
-            } else if export.name() == "__rtti_base" && export.ty().global().is_some() {
-                // Allow an exported "__rtti_base" memory for compatibility with
-                // AssemblyScript.
-                warn!(
-                    "command module exporting '__rtti_base' is deprecated; pass `--runtime half` to the AssemblyScript compiler"
-                );
-            } else if !self.allow_unknown_exports {
-                bail!("command export '{}' is not a function", export.name());
-            }
-        }
+    { unreachable!() 
 
-        Ok(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Aliases one item's name as another.
     ///
@@ -997,15 +997,15 @@ impl<T> Linker<T> {
         name: &str,
         as_module: &str,
         as_name: &str,
-    ) -> Result<&mut Self> {
-        let src = self.import_key(module, Some(name));
-        let dst = self.import_key(as_module, Some(as_name));
-        match self.map.get(&src).cloned() {
-            Some(item) => self.insert(dst, item)?,
-            None => bail!("no item named `{}::{}` defined", module, name),
-        }
-        Ok(self)
-    }
+    ) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Aliases one module's name as another.
     ///
@@ -1016,26 +1016,26 @@ impl<T> Linker<T> {
     ///
     /// Returns an error if any shadowing violations happen while defining new
     /// items.
-    pub fn alias_module(&mut self, module: &str, as_module: &str) -> Result<()> {
-        let module = self.intern_str(module);
-        let as_module = self.intern_str(as_module);
-        let items = self
-            .map
-            .iter()
-            .filter(|(key, _def)| key.module == module)
-            .map(|(key, def)| (key.name, def.clone()))
-            .collect::<Vec<_>>();
-        for (name, item) in items {
-            self.insert(
-                ImportKey {
-                    module: as_module,
-                    name,
-                },
-                item,
-            )?;
-        }
-        Ok(())
-    }
+    pub fn alias_module(&mut self, module: &str, as_module: &str) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn insert(&mut self, key: ImportKey, item: Definition) -> Result<()> {
         match self.map.entry(key) {
@@ -1134,10 +1134,10 @@ impl<T> Linker<T> {
     ) -> Result<Instance>
     where
         T: 'static,
-    {
-        self._instantiate_pre(module, Some(store.as_context_mut().0))?
-            .instantiate(store)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Attempts to instantiate the `module` provided. This is the same as
     /// [`Linker::instantiate`], except for async `Store`s.
@@ -1149,11 +1149,11 @@ impl<T> Linker<T> {
     ) -> Result<Instance>
     where
         T: Send + 'static,
-    {
-        self._instantiate_pre(module, Some(store.as_context_mut().0))?
-            .instantiate_async(store)
-            .await
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Performs all checks necessary for instantiating `module` with this
     /// linker, except that instantiation doesn't actually finish.
@@ -1294,11 +1294,11 @@ impl<T> Linker<T> {
     ) -> Option<Extern>
     where
         T: 'static,
-    {
-        let store = store.as_context_mut().0;
-        // Should be safe since `T` is connecting the linker and store
-        Some(unsafe { self._get(module, name)?.to_extern(store) })
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn _get(&self, module: &str, name: &str) -> Option<&Definition> {
         let key = ImportKey {
@@ -1324,11 +1324,11 @@ impl<T> Linker<T> {
     ) -> Option<Extern>
     where
         T: 'static,
-    {
-        let store = store.as_context_mut().0;
-        // Should be safe since `T` is connecting the linker and store
-        Some(unsafe { self._get_by_import(import).ok()?.to_extern(store) })
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn _get_by_import(&self, import: &ImportType) -> Result<Definition, UnknownImportError> {
         match self._get(import.module(), import.name()) {
@@ -1350,42 +1350,42 @@ impl<T> Linker<T> {
     pub fn get_default(&self, mut store: impl AsContextMut<Data = T>, module: &str) -> Result<Func>
     where
         T: 'static,
-    {
-        if let Some(external) = self.get(&mut store, module, "") {
-            if let Extern::Func(func) = external {
-                return Ok(func);
-            }
-            bail!("default export in '{}' is not a function", module);
-        }
+    { unreachable!() 
 
-        // For compatibility, also recognize "_start".
-        if let Some(external) = self.get(&mut store, module, "_start") {
-            if let Extern::Func(func) = external {
-                return Ok(func);
-            }
-            bail!("`_start` in '{}' is not a function", module);
-        }
 
-        // Otherwise return a no-op function.
-        Ok(Func::wrap(store, || {}))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: 'static> Default for Linker<T> {
-    fn default() -> Linker<T> {
-        Linker::new(&Engine::default())
-    }
+    fn default() -> Linker<T> { unreachable!() 
+
+}
 }
 
 impl Definition {
-    fn new(store: &StoreOpaque, item: Extern) -> Definition {
-        let ty = DefinitionType::from(store, &item);
-        Definition::Extern {
-            item,
-            ty,
-            engine: store.engine().clone(),
-        }
-    }
+    fn new(store: &StoreOpaque, item: Extern) -> Definition { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn ty(&self) -> DefinitionType {
         match self {
@@ -1410,15 +1410,15 @@ impl Definition {
     /// Note the unsafety here is due to calling `HostFunc::to_func`. The
     /// requirement here is that the `T` that was originally used to create the
     /// `HostFunc` matches the `T` on the store.
-    pub(crate) unsafe fn to_extern(&self, store: &mut StoreOpaque) -> Extern {
-        match self {
-            Definition::Extern { item, .. } => item.clone(),
-            // SAFETY: the contract of this function is the same as what's
-            // required of `to_func`, that `T` of the store matches the `T` of
-            // this original definition.
-            Definition::HostFunc(func) => unsafe { func.to_func(store).into() },
-        }
-    }
+    pub(crate) unsafe fn to_extern(&self, store: &mut StoreOpaque) -> Extern { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool {
         match self {
@@ -1456,20 +1456,20 @@ impl Definition {
 }
 
 impl DefinitionType {
-    pub(crate) fn from(store: &StoreOpaque, item: &Extern) -> DefinitionType {
-        match item {
-            Extern::Func(f) => DefinitionType::Func(f.type_index(store)),
-            Extern::Table(t) => {
-                DefinitionType::Table(*t.wasmtime_ty(store), t.internal_size(store))
-            }
-            Extern::Global(t) => DefinitionType::Global(*t.wasmtime_ty(store)),
-            Extern::Memory(t) => {
-                DefinitionType::Memory(*t.wasmtime_ty(store), t.internal_size(store))
-            }
-            Extern::SharedMemory(t) => DefinitionType::Memory(*t.ty().wasmtime_memory(), t.size()),
-            Extern::Tag(t) => DefinitionType::Tag(*t.wasmtime_ty(store)),
-        }
-    }
+    pub(crate) fn from(store: &StoreOpaque, item: &Extern) -> DefinitionType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn desc(&self) -> &'static str {
         match self {
@@ -1495,35 +1495,35 @@ enum ModuleKind {
 
 impl ModuleKind {
     /// Determine whether the given module is a Command or a Reactor.
-    fn categorize(module: &Module) -> Result<ModuleKind> {
-        let command_start = module.get_export("_start");
-        let reactor_start = module.get_export("_initialize");
-        match (command_start, reactor_start) {
-            (Some(command_start), None) => {
-                if let Some(_) = command_start.func() {
-                    Ok(ModuleKind::Command)
-                } else {
-                    bail!("`_start` must be a function")
-                }
-            }
-            (None, Some(reactor_start)) => {
-                if let Some(_) = reactor_start.func() {
-                    Ok(ModuleKind::Reactor)
-                } else {
-                    bail!("`_initialize` must be a function")
-                }
-            }
-            (None, None) => {
-                // Module declares neither of the recognized functions, so treat
-                // it as a reactor with no initialization function.
-                Ok(ModuleKind::Reactor)
-            }
-            (Some(_), Some(_)) => {
-                // Module declares itself to be both a Command and a Reactor.
-                bail!("Program cannot be both a Command and a Reactor")
-            }
-        }
-    }
+    fn categorize(module: &Module) -> Result<ModuleKind> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error for an unresolvable import.
@@ -1547,19 +1547,19 @@ impl UnknownImportError {
     }
 
     /// Returns the module name that the unknown import was expected to come from.
-    pub fn module(&self) -> &str {
-        &self.module
-    }
+    pub fn module(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the field name of the module that the unknown import was expected to come from.
-    pub fn name(&self) -> &str {
-        &self.name
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the type of the unknown import.
-    pub fn ty(&self) -> ExternType {
-        self.ty.clone()
-    }
+    pub fn ty(&self) -> ExternType { unreachable!() 
+
+}
 }
 
 impl fmt::Display for UnknownImportError {

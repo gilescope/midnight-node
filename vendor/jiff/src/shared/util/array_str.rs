@@ -48,40 +48,40 @@ impl<const N: usize> ArrayStr<N> {
     }
 
     /// Returns the capacity of this array string.
-    pub(crate) fn capacity() -> usize {
-        N
-    }
+    pub(crate) fn capacity() -> usize { unreachable!() 
+
+}
 
     /// Append the bytes given to the end of this string.
     ///
     /// If the capacity would be exceeded, then this is a no-op and `false`
     /// is returned.
-    pub(crate) fn push_str(&mut self, s: &str) -> bool {
-        let len = usize::from(self.len);
-        let Some(new_len) = len.checked_add(s.len()) else { return false };
-        if new_len > N {
-            return false;
-        }
-        self.bytes[len..new_len].copy_from_slice(s.as_bytes());
-        // OK because we don't ever use anything bigger than u8::MAX for `N`.
-        // And we probably shouldn't, because that would be a pretty chunky
-        // array. If such a thing is needed, please file an issue to discuss.
-        debug_assert!(
-            N <= usize::from(u8::MAX),
-            "size of ArrayStr is too big"
-        );
-        self.len = u8::try_from(new_len).unwrap();
-        true
-    }
+    pub(crate) fn push_str(&mut self, s: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns this array string as a string slice.
-    pub(crate) fn as_str(&self) -> &str {
-        // OK because construction guarantees valid UTF-8.
-        //
-        // This is bullet proof enough to use unchecked `str` construction
-        // here, but I can't dream up of a benchmark where it matters.
-        core::str::from_utf8(&self.bytes[..usize::from(self.len)]).unwrap()
-    }
+    pub(crate) fn as_str(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Easy construction of `ArrayStr` from `&'static str`.
@@ -92,55 +92,55 @@ impl<const N: usize> ArrayStr<N> {
 ///
 /// This impl primarily exists to make writing tests more convenient.
 impl<const N: usize> From<&'static str> for ArrayStr<N> {
-    fn from(s: &'static str) -> ArrayStr<N> {
-        ArrayStr::new(s).unwrap()
-    }
+    fn from(s: &'static str) -> ArrayStr<N> { unreachable!() 
+
+}
 }
 
 impl<const N: usize> PartialEq<str> for ArrayStr<N> {
-    fn eq(&self, rhs: &str) -> bool {
-        self.as_str() == rhs
-    }
+    fn eq(&self, rhs: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<const N: usize> PartialEq<&str> for ArrayStr<N> {
-    fn eq(&self, rhs: &&str) -> bool {
-        self.as_str() == *rhs
-    }
+    fn eq(&self, rhs: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl<const N: usize> PartialEq<ArrayStr<N>> for str {
-    fn eq(&self, rhs: &ArrayStr<N>) -> bool {
-        self == rhs.as_str()
-    }
+    fn eq(&self, rhs: &ArrayStr<N>) -> bool { unreachable!() 
+
+}
 }
 
 impl<const N: usize> core::fmt::Debug for ArrayStr<N> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: usize> core::fmt::Display for ArrayStr<N> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: usize> core::fmt::Write for ArrayStr<N> {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        if self.push_str(s) {
-            Ok(())
-        } else {
-            Err(core::fmt::Error)
-        }
-    }
+    fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> AsRef<str> for ArrayStr<N> {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// A self-imposed limit on the size of a time zone abbreviation, in bytes.

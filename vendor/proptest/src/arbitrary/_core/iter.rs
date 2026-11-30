@@ -42,9 +42,9 @@ impl<
     fn lift1_with<S>(base: S, _args: Self::Parameters) -> BoxedStrategy<Self>
     where
         S: Strategy<Value = A> + 'static,
-    {
-        base.prop_map(Iterator::cloned).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 arbitrary!([A] Empty<A>; empty());
@@ -77,9 +77,9 @@ impl<A: fmt::Debug + Iterator, B: fmt::Debug + Iterator>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        (fst, snd).prop_map(|(a, b)| a.zip(b)).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 arbitrary!(
@@ -116,9 +116,9 @@ impl<
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        (fst, snd).prop_map(|(a, b)| a.chain(b)).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! usize_mod {

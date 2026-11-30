@@ -69,24 +69,24 @@ pin_project! {
 
 impl<S> SinkWriter<S> {
     /// Creates a new [`SinkWriter`].
-    pub fn new(sink: S) -> Self {
-        Self { inner: sink }
-    }
+    pub fn new(sink: S) -> Self { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying sink.
-    pub fn get_ref(&self) -> &S {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying sink.
-    pub fn get_mut(&mut self) -> &mut S {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
     /// Consumes this [`SinkWriter`], returning the underlying sink.
-    pub fn into_inner(self) -> S {
-        self.inner
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 impl<S, E> AsyncWrite for SinkWriter<S>
 where
@@ -97,30 +97,30 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        let mut this = self.project();
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-        ready!(this.inner.as_mut().poll_ready(cx).map_err(Into::into))?;
-        match this.inner.as_mut().start_send(buf) {
-            Ok(()) => Poll::Ready(Ok(buf.len())),
-            Err(e) => Poll::Ready(Err(e.into())),
-        }
-    }
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        self.project().inner.poll_flush(cx).map_err(Into::into)
-    }
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        self.project().inner.poll_close(cx).map_err(Into::into)
-    }
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 }
 
 impl<S: Stream> Stream for SinkWriter<S> {
     type Item = S::Item;
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<S: AsyncRead> AsyncRead for SinkWriter<S> {
@@ -128,7 +128,7 @@ impl<S: AsyncRead> AsyncRead for SinkWriter<S> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        self.project().inner.poll_read(cx, buf)
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+}
 }

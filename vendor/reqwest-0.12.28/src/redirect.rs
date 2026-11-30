@@ -55,11 +55,11 @@ impl Policy {
     }
 
     /// Create a `Policy` that does not follow any redirect.
-    pub fn none() -> Self {
-        Self {
-            inner: PolicyKind::None,
-        }
-    }
+    pub fn none() -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a custom `Policy` using the passed function.
     ///
@@ -102,11 +102,11 @@ impl Policy {
     pub fn custom<T>(policy: T) -> Self
     where
         T: Fn(Attempt) -> Action + Send + Sync + 'static,
-    {
-        Self {
-            inner: PolicyKind::Custom(Box::new(policy)),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Apply this policy to a given [`Attempt`] to produce a [`Action`].
     ///
@@ -166,19 +166,19 @@ impl Default for Policy {
 
 impl<'a> Attempt<'a> {
     /// Get the type of redirect.
-    pub fn status(&self) -> StatusCode {
-        self.status
-    }
+    pub fn status(&self) -> StatusCode { unreachable!() 
+
+}
 
     /// Get the next URL to redirect to.
-    pub fn url(&self) -> &Url {
-        self.next
-    }
+    pub fn url(&self) -> &Url { unreachable!() 
+
+}
 
     /// Get the list of previous URLs that have already been requested in this chain.
-    pub fn previous(&self) -> &[Url] {
-        self.previous
-    }
+    pub fn previous(&self) -> &[Url] { unreachable!() 
+
+}
     /// Returns an action meaning reqwest should follow the next URL.
     pub fn follow(self) -> Action {
         Action {

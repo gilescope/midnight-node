@@ -85,8 +85,8 @@ mod task {
 pub fn spawn_local<F>(future: F)
 where
     F: Future<Output = ()> + 'static,
-{
-    task::Task::spawn(future);
+{ unreachable!() 
+
 }
 
 struct Inner<T = JsValue> {
@@ -121,108 +121,108 @@ unsafe impl<T> ErasableGeneric for JsFuture<T> {
 impl<T, Target> Upcast<JsFuture<Target>> for JsFuture<T> where T: Upcast<Target> {}
 
 impl<T> fmt::Debug for JsFuture<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "JsFuture {{ ... }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: 'static + FromWasmAbi> From<Promise<T>> for JsFuture<T> {
-    fn from(js: Promise<T>) -> JsFuture<T> {
-        // Use the `then` method to schedule two callbacks, one for the
-        // resolved value and one for the rejected value. We're currently
-        // assuming that JS engines will unconditionally invoke precisely one of
-        // these callbacks, no matter what.
-        //
-        // Ideally we'd have a way to cancel the callbacks getting invoked and
-        // free up state ourselves when this `JsFuture` is dropped. We don't
-        // have that, though, and one of the callbacks is likely always going to
-        // be invoked.
-        //
-        // As a result we need to make sure that no matter when the callbacks
-        // are invoked they are valid to be called at any time, which means they
-        // have to be self-contained. Through the `Closure::once` and some
-        // `Rc`-trickery we can arrange for both instances of `Closure`, and the
-        // `Rc`, to all be destroyed once the first one is called.
-        let state = Rc::new(RefCell::new(Inner::<T> {
-            result: None,
-            task: None,
-            callbacks: None,
-        }));
+    fn from(js: Promise<T>) -> JsFuture<T> { unreachable!() 
 
-        fn finish<T>(state: &RefCell<Inner<T>>, val: Result<T, JsValue>) {
-            let task = {
-                let mut state = state.borrow_mut();
-                assert!(
-                    state.callbacks.is_some(),
-                    "finish: callbacks should be Some"
-                );
-                assert!(state.result.is_none(), "finish: result should be None");
 
-                // First up drop our closures as they'll never be invoked again and
-                // this is our chance to clean up their state.
-                drop(state.callbacks.take());
 
-                // Next, store the value into the internal state.
-                state.result = Some(val);
-                state.task.take()
-            };
 
-            // And then finally if any task was waiting on the value wake it up and
-            // let them know it's there.
-            if let Some(task) = task {
-                task.wake()
-            }
-        }
 
-        let resolve = {
-            let state = AssertUnwindSafe(state.clone());
-            Closure::once(move |val: T| {
-                finish(&*state, Ok(val));
-                Ok(())
-            })
-        };
 
-        let reject = {
-            let state = AssertUnwindSafe(state.clone());
-            Closure::once(move |val| {
-                finish(&*state, Err(val));
-                Ok(())
-            })
-        };
 
-        let _ = js.then_with_reject(&resolve, &reject);
 
-        state.borrow_mut().callbacks = Some((resolve, reject));
 
-        JsFuture { inner: state }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Future for JsFuture<T> {
     type Output = Result<T, JsValue>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
-        let mut inner = self.inner.borrow_mut();
+    fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> { unreachable!() 
 
-        // If our value has come in then we return it...
-        if let Some(val) = inner.result.take() {
-            return Poll::Ready(val);
-        }
 
-        // ... otherwise we arrange ourselves to get woken up once the value
-        // does come in
-        inner.task = Some(cx.waker().clone());
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: 'static + FromWasmAbi> IntoFuture for Promise<T> {
     type Output = Result<T, JsValue>;
     type IntoFuture = JsFuture<T>;
 
-    fn into_future(self) -> JsFuture<T> {
-        JsFuture::from(self)
-    }
+    fn into_future(self) -> JsFuture<T> { unreachable!() 
+
+}
 }
 
 /// Converts a Rust `Future` into a JavaScript `Promise`.
@@ -335,20 +335,20 @@ pub fn future_to_promise_typed<F, T>(future: F) -> Promise<T>
 where
     F: Future<Output = Result<T, JsValue>> + 'static,
     T: FromWasmAbi + JsGeneric + Upcast<T> + 'static,
-{
-    let mut future = Some(future);
+{ unreachable!() 
 
-    Promise::new_typed(&mut move |resolve, reject| {
-        let future = future.take().unwrap_throw();
-        spawn_local(async move {
-            match future.await {
-                Ok(val) => {
-                    resolve.call(&JsValue::undefined(), (&val,)).unwrap_throw();
-                }
-                Err(val) => {
-                    reject.call(&JsValue::undefined(), (&val,)).unwrap_throw();
-                }
-            }
-        });
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

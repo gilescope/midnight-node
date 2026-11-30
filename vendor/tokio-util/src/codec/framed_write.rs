@@ -37,30 +37,30 @@ pin_project! {
 
 impl<T, E> FramedWrite<T, E> {
     /// Creates a new `FramedWrite` with the given `encoder`.
-    pub fn new(inner: T, encoder: E) -> FramedWrite<T, E> {
-        FramedWrite {
-            inner: FramedImpl {
-                inner,
-                codec: encoder,
-                state: WriteFrame::default(),
-            },
-        }
-    }
+    pub fn new(inner: T, encoder: E) -> FramedWrite<T, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new `FramedWrite` with the given `encoder` and a buffer of `capacity`
     /// initial size.
-    pub fn with_capacity(inner: T, encoder: E, capacity: usize) -> FramedWrite<T, E> {
-        FramedWrite {
-            inner: FramedImpl {
-                inner,
-                codec: encoder,
-                state: WriteFrame {
-                    buffer: BytesMut::with_capacity(capacity),
-                    backpressure_boundary: capacity,
-                },
-            },
-        }
-    }
+    pub fn with_capacity(inner: T, encoder: E, capacity: usize) -> FramedWrite<T, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the underlying I/O stream wrapped by
     /// `FramedWrite`.
@@ -68,9 +68,9 @@ impl<T, E> FramedWrite<T, E> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_ref(&self) -> &T {
-        &self.inner.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying I/O stream wrapped by
     /// `FramedWrite`.
@@ -78,9 +78,9 @@ impl<T, E> FramedWrite<T, E> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Returns a pinned mutable reference to the underlying I/O stream wrapped by
     /// `FramedWrite`.
@@ -88,86 +88,86 @@ impl<T, E> FramedWrite<T, E> {
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().inner.project().inner
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Consumes the `FramedWrite`, returning its underlying I/O stream.
     ///
     /// Note that care should be taken to not tamper with the underlying stream
     /// of data coming in as it may corrupt the stream of frames otherwise
     /// being worked with.
-    pub fn into_inner(self) -> T {
-        self.inner.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying encoder.
-    pub fn encoder(&self) -> &E {
-        &self.inner.codec
-    }
+    pub fn encoder(&self) -> &E { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying encoder.
-    pub fn encoder_mut(&mut self) -> &mut E {
-        &mut self.inner.codec
-    }
+    pub fn encoder_mut(&mut self) -> &mut E { unreachable!() 
+
+}
 
     /// Maps the encoder `E` to `C`, preserving the write buffer
     /// wrapped by `Framed`.
     pub fn map_encoder<C, F>(self, map: F) -> FramedWrite<T, C>
     where
         F: FnOnce(E) -> C,
-    {
-        // This could be potentially simplified once rust-lang/rust#86555 hits stable
-        let FramedImpl {
-            inner,
-            state,
-            codec,
-        } = self.inner;
-        FramedWrite {
-            inner: FramedImpl {
-                inner,
-                state,
-                codec: map(codec),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the underlying encoder.
-    pub fn encoder_pin_mut(self: Pin<&mut Self>) -> &mut E {
-        self.project().inner.project().codec
-    }
+    pub fn encoder_pin_mut(self: Pin<&mut Self>) -> &mut E { unreachable!() 
+
+}
 
     /// Returns a reference to the write buffer.
-    pub fn write_buffer(&self) -> &BytesMut {
-        &self.inner.state.buffer
-    }
+    pub fn write_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the write buffer.
-    pub fn write_buffer_mut(&mut self) -> &mut BytesMut {
-        &mut self.inner.state.buffer
-    }
+    pub fn write_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
+
+}
 
     /// Returns backpressure boundary
-    pub fn backpressure_boundary(&self) -> usize {
-        self.inner.state.backpressure_boundary
-    }
+    pub fn backpressure_boundary(&self) -> usize { unreachable!() 
+
+}
 
     /// Updates backpressure boundary
-    pub fn set_backpressure_boundary(&mut self, boundary: usize) {
-        self.inner.state.backpressure_boundary = boundary;
-    }
+    pub fn set_backpressure_boundary(&mut self, boundary: usize) { unreachable!() 
+
+}
 
     /// Consumes the `FramedWrite`, returning its underlying I/O stream, the buffer
     /// with unprocessed data, and the codec.
-    pub fn into_parts(self) -> FramedParts<T, E> {
-        FramedParts {
-            io: self.inner.inner,
-            codec: self.inner.codec,
-            read_buf: BytesMut::new(),
-            write_buf: self.inner.state.buffer,
-            _priv: (),
-        }
-    }
+    pub fn into_parts(self) -> FramedParts<T, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // This impl just defers to the underlying FramedImpl
@@ -179,21 +179,21 @@ where
 {
     type Error = E::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_ready(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> {
-        self.project().inner.start_send(item)
-    }
+}
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_flush(cx)
-    }
+    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_close(cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 // This impl just defers to the underlying T: Stream
@@ -203,9 +203,9 @@ where
 {
     type Item = T::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<T, U> fmt::Debug for FramedWrite<T, U>
@@ -213,11 +213,11 @@ where
     T: fmt::Debug,
     U: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FramedWrite")
-            .field("inner", &self.get_ref())
-            .field("encoder", &self.encoder())
-            .field("buffer", &self.inner.state.buffer)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

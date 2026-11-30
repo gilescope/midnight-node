@@ -39,128 +39,128 @@ impl Increment {
     pub(crate) fn for_span(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        // Indexed by `Unit`.
-        static LIMITS: &[MustDivide] = &[
-            MustDivide::NanosPerMicro,
-            MustDivide::MicrosPerMilli,
-            MustDivide::MillisPerSec,
-            MustDivide::SecsPerMin,
-            MustDivide::MinsPerHour,
-            MustDivide::HoursPerCivilDay,
-        ];
+    ) -> Result<Increment, Error> { unreachable!() 
 
-        // We allow any kind of increment for calendar units, but for time
-        // units, they have to divide evenly into the next highest unit (and
-        // also be less than that). The reason for this is that calendar
-        // units vary, where as for time units, given a balanced span, you
-        // know that time units will always spill over into days so that
-        // hours/minutes/... will never exceed 24/60/...
-        if unit < Unit::Day {
-            Increment::for_limits(unit, value, LIMITS)
-                .context(RoundingIncrementError::ForSpan)
-        } else {
-            // For calendar units, just verify that the increment is in the
-            // correct range.
-            let value = b::Increment32::check(value)
-                .context(RoundingIncrementError::ForSpan)?;
-            Ok(Increment { unit, value })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a rounding increment suitable for use when rounding a
     /// `SignedDuration`.
     pub(crate) fn for_signed_duration(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        if unit > Unit::Hour {
-            return Err(Error::from(
-                UnitConfigError::SignedDurationCalendarUnit { smallest: unit },
-            ));
-        }
+    ) -> Result<Increment, Error> { unreachable!() 
 
-        // For signed durations, we allow any increment that is within range.
-        let value = b::Increment32::check(value)
-            .context(RoundingIncrementError::ForSignedDuration)?;
-        Ok(Increment { unit, value })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a rounding increment suitable for use when rounding a
     /// `tz::Offset`.
     pub(crate) fn for_offset(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        if !(Unit::Second <= unit && unit <= Unit::Hour) {
-            return Err(Error::from(UnitConfigError::TimeZoneOffset {
-                given: unit,
-            }));
-        }
+    ) -> Result<Increment, Error> { unreachable!() 
 
-        // For time zone offsets, we allow any increment that is within range.
-        let value = b::Increment32::check(value)
-            .context(RoundingIncrementError::ForOffset)?;
-        Ok(Increment { unit, value })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a rounding increment suitable for use when rounding a
     /// `civil::DateTime` or a `Zoned`.
     pub(crate) fn for_datetime(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        // Indexed by `Unit`.
-        static LIMITS: &[MustDivide] = &[
-            MustDivide::NanosPerMicro,
-            MustDivide::MicrosPerMilli,
-            MustDivide::MillisPerSec,
-            MustDivide::SecsPerMin,
-            MustDivide::MinsPerHour,
-            MustDivide::HoursPerCivilDay,
-            MustDivide::Days,
-        ];
-        Increment::for_limits(unit, value, LIMITS)
-            .context(RoundingIncrementError::ForDateTime)
-    }
+    ) -> Result<Increment, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a rounding increment suitable for use when rounding a
     /// `civil::Time`.
     pub(crate) fn for_time(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        // Indexed by `Unit`.
-        static LIMITS: &[MustDivide] = &[
-            MustDivide::NanosPerMicro,
-            MustDivide::MicrosPerMilli,
-            MustDivide::MillisPerSec,
-            MustDivide::SecsPerMin,
-            MustDivide::MinsPerHour,
-            MustDivide::HoursPerCivilDay,
-        ];
-        Increment::for_limits(unit, value, LIMITS)
-            .context(RoundingIncrementError::ForTime)
-    }
+    ) -> Result<Increment, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a rounding increment suitable for use when rounding a
     /// `civil::Timestamp`.
     pub(crate) fn for_timestamp(
         unit: Unit,
         value: i64,
-    ) -> Result<Increment, Error> {
-        // Indexed by `Unit`.
-        static MAXIMUMS: &[MustDivide] = &[
-            MustDivide::NanosPerCivilDay,
-            MustDivide::MicrosPerCivilDay,
-            MustDivide::MillisPerCivilDay,
-            MustDivide::SecsPerCivilDay,
-            MustDivide::MinsPerCivilDay,
-            MustDivide::HoursPerCivilDay,
-        ];
-        Increment::for_maximums(unit, value, MAXIMUMS)
-            .context(RoundingIncrementError::ForTimestamp)
-    }
+    ) -> Result<Increment, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Rounds the given quantity to the nearest increment value (in terms of
     /// the units given to this increment's constructor). Rounding down or up
@@ -169,21 +169,21 @@ impl Increment {
         &self,
         mode: RoundMode,
         quantity: SignedDuration,
-    ) -> Result<SignedDuration, Error> {
-        // OK because the max for the number of nanoseconds in a unit
-        // is weeks at `604_800_000_000_000` and `increment` cannot be
-        // any larger than `1_000_000_000`. The multiplication of these two
-        // values does not exceed `SignedDuration::MAX`.
-        let increment = self.value() * self.unit().duration();
-        mode.round_by_duration(quantity, increment)
-    }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns this increment's unit.
     ///
     /// The increment value is always in terms of this unit.
-    pub(crate) fn unit(&self) -> Unit {
-        self.unit
-    }
+    pub(crate) fn unit(&self) -> Unit { unreachable!() 
+
+}
 
     /// Returns this increment's value.
     ///
@@ -192,9 +192,9 @@ impl Increment {
     ///
     /// The value returned is guaranteed to be in the range
     /// `1..=1_000_000_000`.
-    pub(crate) fn value(&self) -> i32 {
-        self.value
-    }
+    pub(crate) fn value(&self) -> i32 { unreachable!() 
+
+}
 }
 
 /// Lower level constructors that require the caller to know the precise
@@ -209,23 +209,23 @@ impl Increment {
         unit: Unit,
         value: i64,
         limits: &[MustDivide],
-    ) -> Result<Increment, Error> {
-        let Some(&must_divide) = limits.get(unit as usize) else {
-            return Err(Error::from(
-                UnitConfigError::RoundToUnitUnsupported { unit },
-            ));
-        };
+    ) -> Result<Increment, Error> { unreachable!() 
 
-        let value32 = b::Increment32::check(value)?;
-        let must_divide_i64 = must_divide.as_i64();
-        if value < must_divide_i64 && must_divide_i64 % value == 0 {
-            return Ok(Increment { unit, value: value32 });
-        }
-        Err(Error::from(UnitConfigError::IncrementDivide {
-            unit,
-            must_divide,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validate the `increment` value for the given `unit` and maximums.
     ///
@@ -236,23 +236,23 @@ impl Increment {
         unit: Unit,
         value: i64,
         maximums: &[MustDivide],
-    ) -> Result<Increment, Error> {
-        let Some(&must_divide) = maximums.get(unit as usize) else {
-            return Err(Error::from(
-                UnitConfigError::RoundToUnitUnsupported { unit },
-            ));
-        };
+    ) -> Result<Increment, Error> { unreachable!() 
 
-        let value32 = b::Increment32::check(value)?;
-        let must_divide_i64 = must_divide.as_i64();
-        if value <= must_divide_i64 && must_divide_i64 % value == 0 {
-            return Ok(Increment { unit, value: value32 });
-        }
-        Err(Error::from(UnitConfigError::IncrementDivide {
-            unit,
-            must_divide,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The mode for dealing with the remainder when rounding datetimes or spans.
@@ -357,30 +357,30 @@ impl RoundMode {
         self,
         quantity: SignedDuration,
         increment: SignedDuration,
-    ) -> Result<SignedDuration, Error> {
-        let quantity = quantity.as_nanos();
-        let increment = increment.as_nanos();
-        assert!(increment >= 1);
-        let rounded = self.round_by_i128(quantity, increment);
-        // This can fail in the case where `quantity` is somehow rounded to a
-        // value above/below a signed duration's max/min. This cannot *usually*
-        // happen in practice because our `quantity` is typically limited by
-        // the maximum Jiff datetime span. Even spanning from -9999 to 9999, a
-        // 96-bit integer number of nanoseconds still can't cause an overflow.
-        // Moreover, `increment` is usually capped to `1_000_000_000`. The only
-        // case where it isn't is when we're rounding based on variable length
-        // units (in which case, this lower level rounding routine is called
-        // directly). For example, when rounding to years with an increment
-        // (set by the user) to `15_000`. That will get translated to 15,000
-        // years *in nanoseconds*.
-        //
-        // Even still, the complete span of time supported by Jiff can
-        // comfortably fit into a `SignedDuration`. And because of the limit
-        // placed on `increment`, I don't believe this error can ever actually
-        // occur.
-        SignedDuration::try_from_nanos_i128(rounded)
-            .ok_or_else(|| Error::from(b::SignedDurationSeconds::error()))
-    }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The internal API that does the actual rounding.
     ///
@@ -397,68 +397,68 @@ impl RoundMode {
     /// # Panics
     ///
     /// When `increment < 1`.
-    fn round_by_i128(self, quantity: i128, increment: i128) -> i128 {
-        assert!(increment >= 1);
-        // ref: https://tc39.es/proposal-temporal/#sec-temporal-roundnumbertoincrement
-        let mode = self;
-        let mut quotient = quantity / increment;
-        let remainder = quantity % increment;
-        if remainder == 0 {
-            return quantity;
-        }
-        let sign = if remainder < 0 { -1 } else { 1 };
-        let tiebreaker = (remainder * 2).abs();
-        let tie = tiebreaker == increment;
-        let expand_is_nearer = tiebreaker > increment;
-        // ref: https://tc39.es/proposal-temporal/#sec-temporal-roundnumbertoincrement
-        match mode {
-            RoundMode::Ceil => {
-                if sign > 0 {
-                    quotient += sign;
-                }
-            }
-            RoundMode::Floor => {
-                if sign < 0 {
-                    quotient += sign;
-                }
-            }
-            RoundMode::Expand => {
-                quotient += sign;
-            }
-            RoundMode::Trunc => {}
-            RoundMode::HalfCeil => {
-                if expand_is_nearer || (tie && sign > 0) {
-                    quotient += sign;
-                }
-            }
-            RoundMode::HalfFloor => {
-                if expand_is_nearer || (tie && sign < 0) {
-                    quotient += sign;
-                }
-            }
-            RoundMode::HalfExpand => {
-                if expand_is_nearer || tie {
-                    quotient += sign;
-                }
-            }
-            RoundMode::HalfTrunc => {
-                if expand_is_nearer {
-                    quotient += sign;
-                }
-            }
-            RoundMode::HalfEven => {
-                if expand_is_nearer || (tie && quotient.rem_euclid(2) == 1) {
-                    quotient += sign;
-                }
-            }
-        }
-        // We use saturating arithmetic here because this can overflow when
-        // `quantity` is the max value. Since we're rounding, we just refuse to
-        // go over the maximum. This can't happen in practice because this is
-        // a private API and all paths to this API enforce that we are never
-        // going to round over the `i128` maximum.
-        quotient.saturating_mul(increment)
-    }
+    fn round_by_i128(self, quantity: i128, increment: i128) -> i128 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

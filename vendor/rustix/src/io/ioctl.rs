@@ -23,12 +23,12 @@ use backend::fd::AsFd;
 #[inline]
 #[doc(alias = "FIOCLEX")]
 #[doc(alias = "FD_CLOEXEC")]
-pub fn ioctl_fioclex<Fd: AsFd>(fd: Fd) -> io::Result<()> {
-    // SAFETY: `FIOCLEX` is a no-argument setter opcode.
-    unsafe {
-        let ctl = ioctl::NoArg::<{ c::FIOCLEX }>::new();
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ioctl_fioclex<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// `ioctl(fd, FIONCLEX, NULL)`—Remove the close-on-exec flag.
@@ -41,12 +41,12 @@ pub fn ioctl_fioclex<Fd: AsFd>(fd: Fd) -> io::Result<()> {
 #[cfg(any(apple, linux_kernel))]
 #[inline]
 #[doc(alias = "FIONCLEX")]
-pub fn ioctl_fionclex<Fd: AsFd>(fd: Fd) -> io::Result<()> {
-    // SAFETY: `FIONCLEX` is a no-argument setter opcode.
-    unsafe {
-        let ctl = ioctl::NoArg::<{ c::FIONCLEX }>::new();
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ioctl_fionclex<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// `ioctl(fd, FIONBIO, &value)`—Enables or disables non-blocking mode.
@@ -61,12 +61,12 @@ pub fn ioctl_fionclex<Fd: AsFd>(fd: Fd) -> io::Result<()> {
 /// [OpenBSD]: https://man.openbsd.org/ioctl.2#GENERIC_IOCTLS
 #[inline]
 #[doc(alias = "FIONBIO")]
-pub fn ioctl_fionbio<Fd: AsFd>(fd: Fd, value: bool) -> io::Result<()> {
-    // SAFETY: `FIONBIO` is a pointer setter opcode.
-    unsafe {
-        let ctl = ioctl::Setter::<{ c::FIONBIO }, c::c_int>::new(value.into());
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ioctl_fionbio<Fd: AsFd>(fd: Fd, value: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// `ioctl(fd, FIONREAD)`—Returns the number of bytes ready to be read.

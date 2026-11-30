@@ -49,12 +49,12 @@ pub struct ClientAtBlock<T, Client> {
 
 impl<T, Client> ClientAtBlock<T, Client> {
     /// Construct a new client at some block.
-    pub(crate) fn new(client: Client) -> Self {
-        Self {
-            client,
-            marker: PhantomData,
-        }
-    }
+    pub(crate) fn new(client: Client) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, Client> ClientAtBlock<T, Client>
@@ -64,9 +64,9 @@ where
 {
     /// Construct and submit transactions. This is a
     /// shorthand to [`Self::transactions()`].
-    pub fn tx(&self) -> TransactionsClient<T, Client> {
-        self.transactions()
-    }
+    pub fn tx(&self) -> TransactionsClient<T, Client> { unreachable!() 
+
+}
 
     /// Construct and submit transactions.
     pub fn transactions(&self) -> TransactionsClient<T, Client> {
@@ -79,14 +79,14 @@ where
     }
 
     /// Access constants at this block.
-    pub fn constants(&self) -> ConstantsClient<'_, T, Client> {
-        ConstantsClient::new(&self.client)
-    }
+    pub fn constants(&self) -> ConstantsClient<'_, T, Client> { unreachable!() 
+
+}
 
     /// Access custom values at this block.
-    pub fn custom_values(&self) -> CustomValuesClient<'_, T, Client> {
-        CustomValuesClient::new(&self.client)
-    }
+    pub fn custom_values(&self) -> CustomValuesClient<'_, T, Client> { unreachable!() 
+
+}
 
     /// Work with the extrinsics in this block.
     pub fn extrinsics(&self) -> ExtrinsicsClient<'_, T, Client> {
@@ -104,15 +104,15 @@ where
     }
 
     /// Access Pallet View Functions at this block.
-    pub fn view_functions(&self) -> ViewFunctionsClient<'_, T, Client> {
-        ViewFunctionsClient::new(&self.client)
-    }
+    pub fn view_functions(&self) -> ViewFunctionsClient<'_, T, Client> { unreachable!() 
+
+}
 
     /// Obtain a clone of the metadata. Prefer [`Self::metadata_ref()`]
     /// unless you need to take ownership of the metadata.
-    pub fn metadata(&self) -> ArcMetadata {
-        self.client.metadata()
-    }
+    pub fn metadata(&self) -> ArcMetadata { unreachable!() 
+
+}
 
     /// Obtain a reference to the metadata.
     pub fn metadata_ref(&self) -> &Metadata {
@@ -125,26 +125,26 @@ where
     }
 
     /// The spec version at this block.
-    pub fn spec_version(&self) -> u32 {
-        self.client.spec_version()
-    }
+    pub fn spec_version(&self) -> u32 { unreachable!() 
+
+}
 
     /// The transaction version at this block.
     /// Note: This is different from the value encoded at the start of extrinsics.
-    pub fn transaction_version(&self) -> u32 {
-        self.client.transaction_version()
-    }
+    pub fn transaction_version(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the genesis hash, if it is available. if you're using an
     /// [`OnlineClientAtBlock`], this will always be present.
-    pub fn genesis_hash(&self) -> Option<HashFor<T>> {
-        self.client.genesis_hash()
-    }
+    pub fn genesis_hash(&self) -> Option<HashFor<T>> { unreachable!() 
+
+}
 
     /// Return the hasher that's used at this block.
-    pub fn hasher(&self) -> &T::Hasher {
-        self.client.hasher()
-    }
+    pub fn hasher(&self) -> &T::Hasher { unreachable!() 
+
+}
 }
 
 impl<T, Client> ClientAtBlock<T, Client>
@@ -153,9 +153,9 @@ where
     Client: OnlineClientAtBlockT<T>,
 {
     /// Return the [`OnlineClient`] behind this.
-    pub fn online_client(&self) -> OnlineClient<T> {
-        self.client.client()
-    }
+    pub fn online_client(&self) -> OnlineClient<T> { unreachable!() 
+
+}
 
     /// A reference to the current block.
     ///

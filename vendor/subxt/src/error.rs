@@ -102,26 +102,26 @@ pub enum Error {
 }
 
 impl From<std::convert::Infallible> for Error {
-    fn from(value: std::convert::Infallible) -> Self {
-        match value {}
-    }
+    fn from(value: std::convert::Infallible) -> Self { unreachable!() 
+
+}
 }
 
 impl Error {
     /// Create a generic error. This is a quick workaround when you are using
     /// [`Error`] and have a non-Subxt error to return.
-    pub fn other<E: std::error::Error + Send + Sync + 'static>(error: E) -> Error {
-        Error::Other(Box::new(error))
-    }
+    pub fn other<E: std::error::Error + Send + Sync + 'static>(error: E) -> Error { unreachable!() 
+
+}
 
     /// Create a generic error from a string. This is a quick workaround when you are using
     /// [`Error`] and have a non-Subxt error to return.
-    pub fn other_str(error: impl Into<String>) -> Error {
-        #[derive(thiserror::Error, Debug, Clone)]
-        #[error("{0}")]
-        struct StrError(String);
-        Error::Other(Box::new(StrError(error.into())))
-    }
+    pub fn other_str(error: impl Into<String>) -> Error { unreachable!() 
+
+
+
+
+}
 
     /// Checks whether the error was caused by a RPC re-connection.
     pub fn is_disconnected_will_reconnect(&self) -> bool {
@@ -134,12 +134,12 @@ impl Error {
     }
 
     /// Checks whether the error was caused by a RPC request being rejected.
-    pub fn is_rpc_limit_reached(&self) -> bool {
-        matches!(
-            self.backend_error(),
-            Some(BackendError::Rpc(RpcError::LimitReached))
-        )
-    }
+    pub fn is_rpc_limit_reached(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     fn backend_error(&self) -> Option<&BackendError> {
         match self {
@@ -1080,7 +1080,7 @@ impl TransactionExtensionError {
 }
 
 impl From<core::convert::Infallible> for TransactionExtensionError {
-    fn from(value: core::convert::Infallible) -> Self {
-        match value {}
-    }
+    fn from(value: core::convert::Infallible) -> Self { unreachable!() 
+
+}
 }

@@ -105,12 +105,12 @@ impl InflateState {
     /// # Parameters
     /// `data_format`: Determines whether the compressed data is assumed to wrapped with zlib
     /// metadata.
-    pub fn new(data_format: DataFormat) -> InflateState {
-        InflateState {
-            data_format,
-            ..Default::default()
-        }
-    }
+    pub fn new(data_format: DataFormat) -> InflateState { unreachable!() 
+
+
+
+
+}
 
     /// Create a new state on the heap.
     ///
@@ -140,11 +140,11 @@ impl InflateState {
     /// any positive (>0) value will set the zlib header flag, while a negative one
     /// will not.
     #[cfg(feature = "with-alloc")]
-    pub fn new_boxed_with_window_bits(window_bits: i32) -> Box<InflateState> {
-        let mut b: Box<InflateState> = Box::default();
-        b.data_format = DataFormat::from_window_bits(window_bits);
-        b
-    }
+    pub fn new_boxed_with_window_bits(window_bits: i32) -> Box<InflateState> { unreachable!() 
+
+
+
+}
 
     #[inline]
     /// Reset the decompressor without re-allocating memory, using the given

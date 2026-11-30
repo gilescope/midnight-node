@@ -23,9 +23,9 @@ use wasmtime_environ::{GcStructLayout, VMGcKind};
 pub struct VMStructRef(VMGcRef);
 
 impl fmt::Pointer for VMStructRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Pointer::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<VMStructRef> for VMGcRef {
@@ -37,26 +37,26 @@ impl From<VMStructRef> for VMGcRef {
 
 impl VMGcRef {
     /// Is this `VMGcRef` pointing to a `struct`?
-    pub fn is_structref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> bool {
-        if self.is_i31() {
-            return false;
-        }
+    pub fn is_structref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> bool { unreachable!() 
 
-        let header = gc_heap.header(&self);
-        header.kind().matches(VMGcKind::StructRef)
-    }
+
+
+
+
+
+}
 
     /// Create a new `VMStructRef` from the given `gc_ref`.
     ///
     /// If this is not a GC reference to an `structref`, `Err(self)` is
     /// returned.
-    pub fn into_structref(self, gc_heap: &impl GcHeap) -> Result<VMStructRef, VMGcRef> {
-        if self.is_structref(gc_heap) {
-            Ok(self.into_structref_unchecked())
-        } else {
-            Err(self)
-        }
-    }
+    pub fn into_structref(self, gc_heap: &impl GcHeap) -> Result<VMStructRef, VMGcRef> { unreachable!() 
+
+
+
+
+
+}
 
     /// Create a new `VMStructRef` from `self` without actually checking that
     /// `self` is an `structref`.
@@ -73,26 +73,26 @@ impl VMGcRef {
 
     /// Get this GC reference as an `structref` reference, if it actually is an
     /// `structref` reference.
-    pub fn as_structref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMStructRef> {
-        if self.is_structref(gc_heap) {
-            Some(self.as_structref_unchecked())
-        } else {
-            None
-        }
-    }
+    pub fn as_structref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMStructRef> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get this GC reference as an `structref` reference without checking if it
     /// actually is an `structref` reference.
     ///
     /// Calling this method on a non-`structref` reference is memory safe, but
     /// will lead to general incorrectness like panics and wrong results.
-    pub fn as_structref_unchecked(&self) -> &VMStructRef {
-        debug_assert!(!self.is_i31());
-        let ptr = self as *const VMGcRef;
-        let ret = unsafe { &*ptr.cast() };
-        assert!(matches!(ret, VMStructRef(VMGcRef { .. })));
-        ret
-    }
+    pub fn as_structref_unchecked(&self) -> &VMStructRef { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl VMStructRef {
@@ -102,14 +102,14 @@ impl VMStructRef {
     }
 
     /// Clone this `VMStructRef`, running any GC barriers as necessary.
-    pub fn clone(&self, gc_store: &mut GcStore) -> Self {
-        Self(gc_store.clone_gc_ref(&self.0))
-    }
+    pub fn clone(&self, gc_store: &mut GcStore) -> Self { unreachable!() 
+
+}
 
     /// Explicitly drop this `structref`, running GC drop barriers as necessary.
-    pub fn drop(self, gc_store: &mut GcStore) {
-        gc_store.drop_gc_ref(self.0);
-    }
+    pub fn drop(self, gc_store: &mut GcStore) { unreachable!() 
+
+}
 
     /// Copy this `VMStructRef` without running the GC's clone barriers.
     ///
@@ -119,9 +119,9 @@ impl VMStructRef {
     /// Failure to run GC barriers when they would otherwise be necessary can
     /// lead to leaks, panics, and wrong results. It cannot lead to memory
     /// unsafety, however.
-    pub fn unchecked_copy(&self) -> Self {
-        Self(self.0.unchecked_copy())
-    }
+    pub fn unchecked_copy(&self) -> Self { unreachable!() 
+
+}
 
     /// Read a field of the given `StorageType` into a `Val`.
     ///
@@ -138,10 +138,10 @@ impl VMStructRef {
         layout: &GcStructLayout,
         ty: &StorageType,
         field: usize,
-    ) -> Val {
-        let offset = layout.fields[field].offset;
-        read_field_impl(self.as_gc_ref(), store, ty, offset)
-    }
+    ) -> Val { unreachable!() 
+
+
+}
 
     /// Write the given value into this struct at the given offset.
     ///
@@ -161,77 +161,77 @@ impl VMStructRef {
         ty: &StorageType,
         field: usize,
         val: Val,
-    ) -> Result<()> {
-        debug_assert!(val._matches_ty(&store, &ty.unpack())?);
+    ) -> Result<()> { unreachable!() 
 
-        let offset = layout.fields[field].offset;
-        let data = store.gc_store_mut()?.gc_object_data(self.as_gc_ref());
-        match val {
-            Val::I32(i) if ty.is_i8() => data.write_i8(offset, truncate_i32_to_i8(i)),
-            Val::I32(i) if ty.is_i16() => data.write_i16(offset, truncate_i32_to_i16(i)),
-            Val::I32(i) => data.write_i32(offset, i),
-            Val::I64(i) => data.write_i64(offset, i),
-            Val::F32(f) => data.write_u32(offset, f),
-            Val::F64(f) => data.write_u64(offset, f),
-            Val::V128(v) => data.write_v128(offset, v),
 
-            // For GC-managed references, we need to take care to run the
-            // appropriate barriers, even when we are writing null references
-            // into the struct.
-            //
-            // POD-read the old value into a local copy, run the GC write
-            // barrier on that local copy, and then POD-write the updated
-            // value back into the struct. This avoids transmuting the inner
-            // data, which would probably be fine, but this approach is
-            // Obviously Correct and should get us by for now. If LLVM isn't
-            // able to elide some of these unnecessary copies, and this
-            // method is ever hot enough, we can always come back and clean
-            // it up in the future.
-            Val::ExternRef(e) => {
-                let raw = data.read_u32(offset);
-                let mut gc_ref = VMGcRef::from_raw_u32(raw);
-                let e = match e {
-                    Some(e) => Some(e.try_gc_ref(store)?.unchecked_copy()),
-                    None => None,
-                };
-                store.gc_store_mut()?.write_gc_ref(&mut gc_ref, e.as_ref());
-                let data = store.gc_store_mut()?.gc_object_data(self.as_gc_ref());
-                data.write_u32(offset, gc_ref.map_or(0, |r| r.as_raw_u32()));
-            }
-            Val::AnyRef(a) => {
-                let raw = data.read_u32(offset);
-                let mut gc_ref = VMGcRef::from_raw_u32(raw);
-                let a = match a {
-                    Some(a) => Some(a.try_gc_ref(store)?.unchecked_copy()),
-                    None => None,
-                };
-                store.gc_store_mut()?.write_gc_ref(&mut gc_ref, a.as_ref());
-                let data = store.gc_store_mut()?.gc_object_data(self.as_gc_ref());
-                data.write_u32(offset, gc_ref.map_or(0, |r| r.as_raw_u32()));
-            }
-            Val::ExnRef(e) => {
-                let raw = data.read_u32(offset);
-                let mut gc_ref = VMGcRef::from_raw_u32(raw);
-                let e = match e {
-                    Some(e) => Some(e.try_gc_ref(store)?.unchecked_copy()),
-                    None => None,
-                };
-                store.gc_store_mut()?.write_gc_ref(&mut gc_ref, e.as_ref());
-                let data = store.gc_store_mut()?.gc_object_data(self.as_gc_ref());
-                data.write_u32(offset, gc_ref.map_or(0, |r| r.as_raw_u32()));
-            }
 
-            Val::FuncRef(f) => {
-                let f = f.map(|f| SendSyncPtr::new(f.vm_func_ref(store)));
-                let id = unsafe { store.gc_store_mut()?.func_ref_table.intern(f) };
-                store
-                    .gc_store_mut()?
-                    .gc_object_data(self.as_gc_ref())
-                    .write_u32(offset, id.into_raw());
-            }
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initialize a field in this structref that is currently uninitialized.
     ///
@@ -280,43 +280,43 @@ pub(crate) fn read_field_impl(
     store: &mut AutoAssertNoGc,
     ty: &StorageType,
     offset: u32,
-) -> Val {
-    let data = store.unwrap_gc_store_mut().gc_object_data(gc_ref);
-    match ty {
-        StorageType::I8 => Val::I32(data.read_u8(offset).into()),
-        StorageType::I16 => Val::I32(data.read_u16(offset).into()),
-        StorageType::ValType(ValType::I32) => Val::I32(data.read_i32(offset)),
-        StorageType::ValType(ValType::I64) => Val::I64(data.read_i64(offset)),
-        StorageType::ValType(ValType::F32) => Val::F32(data.read_u32(offset)),
-        StorageType::ValType(ValType::F64) => Val::F64(data.read_u64(offset)),
-        StorageType::ValType(ValType::V128) => Val::V128(data.read_v128(offset)),
-        StorageType::ValType(ValType::Ref(r)) => match r.heap_type().top() {
-            HeapType::Extern => {
-                let raw = data.read_u32(offset);
-                Val::ExternRef(ExternRef::_from_raw(store, raw))
-            }
-            HeapType::Any => {
-                let raw = data.read_u32(offset);
-                Val::AnyRef(AnyRef::_from_raw(store, raw))
-            }
-            HeapType::Exn => {
-                let raw = data.read_u32(offset);
-                Val::ExnRef(ExnRef::_from_raw(store, raw))
-            }
-            HeapType::Func => {
-                let func_ref_id = data.read_u32(offset);
-                let func_ref_id = FuncRefTableId::from_raw(func_ref_id);
-                let func_ref = store
-                    .unwrap_gc_store()
-                    .func_ref_table
-                    .get_untyped(func_ref_id);
-                Val::FuncRef(unsafe {
-                    func_ref.map(|p| Func::from_vm_func_ref(store.id(), p.as_non_null()))
-                })
-            }
-            otherwise => unreachable!("not a top type: {otherwise:?}"),
-        },
-    }
+) -> Val { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn initialize_field_impl(

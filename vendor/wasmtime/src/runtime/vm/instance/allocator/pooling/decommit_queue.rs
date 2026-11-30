@@ -33,12 +33,12 @@ unsafe impl Send for IoVec {}
 unsafe impl Sync for IoVec {}
 
 impl std::fmt::Debug for IoVec {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("IoVec")
-            .field("base", &self.0.iov_base)
-            .field("len", &self.0.iov_len)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "async")]
@@ -65,11 +65,11 @@ pub struct DecommitQueue {
 }
 
 impl std::fmt::Debug for DecommitQueue {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("DecommitQueue")
-            .field("raw", &self.raw)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl DecommitQueue {
@@ -144,9 +144,9 @@ impl DecommitQueue {
     /// This stack should not be in use, and its decommit regions must have
     /// already been enqueued via `self.enqueue_raw`.
     #[cfg(feature = "async")]
-    pub unsafe fn push_stack(&mut self, stack: FiberStack) {
-        self.stacks.push(SendSyncStack(stack));
-    }
+    pub unsafe fn push_stack(&mut self, stack: FiberStack) { unreachable!() 
+
+}
 
     fn decommit_all_raw(&mut self) {
         for iovec in self.raw.drain(..) {

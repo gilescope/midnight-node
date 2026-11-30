@@ -127,9 +127,9 @@ impl<'a> Object<'a> {
 
     /// Return the file format.
     #[inline]
-    pub fn format(&self) -> BinaryFormat {
-        self.format
-    }
+    pub fn format(&self) -> BinaryFormat { unreachable!() 
+
+}
 
     /// Return the architecture.
     #[inline]
@@ -139,26 +139,26 @@ impl<'a> Object<'a> {
 
     /// Return the sub-architecture.
     #[inline]
-    pub fn sub_architecture(&self) -> Option<SubArchitecture> {
-        self.sub_architecture
-    }
+    pub fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
+
+}
 
     /// Specify the sub-architecture.
-    pub fn set_sub_architecture(&mut self, sub_architecture: Option<SubArchitecture>) {
-        self.sub_architecture = sub_architecture;
-    }
+    pub fn set_sub_architecture(&mut self, sub_architecture: Option<SubArchitecture>) { unreachable!() 
+
+}
 
     /// Return the current mangling setting.
     #[inline]
-    pub fn mangling(&self) -> Mangling {
-        self.mangling
-    }
+    pub fn mangling(&self) -> Mangling { unreachable!() 
+
+}
 
     /// Specify the mangling setting.
     #[inline]
-    pub fn set_mangling(&mut self, mangling: Mangling) {
-        self.mangling = mangling;
-    }
+    pub fn set_mangling(&mut self, mangling: Mangling) { unreachable!() 
+
+}
 
     /// Return the name for a standard segment.
     ///
@@ -178,9 +178,9 @@ impl<'a> Object<'a> {
 
     /// Get the section with the given `SectionId`.
     #[inline]
-    pub fn section(&self, section: SectionId) -> &Section<'a> {
-        &self.sections[section.0]
-    }
+    pub fn section(&self, section: SectionId) -> &Section<'a> { unreachable!() 
+
+}
 
     /// Mutably get the section with the given `SectionId`.
     #[inline]
@@ -211,24 +211,24 @@ impl<'a> Object<'a> {
     ///
     /// Must not be called for sections that contain initialized data.
     /// `align` must be a power of two.
-    pub fn append_section_bss(&mut self, section: SectionId, size: u64, align: u64) -> u64 {
-        self.sections[section.0].append_bss(size, align)
-    }
+    pub fn append_section_bss(&mut self, section: SectionId, size: u64, align: u64) -> u64 { unreachable!() 
+
+}
 
     /// Return the `SectionId` of a standard section.
     ///
     /// If the section doesn't already exist then it is created.
-    pub fn section_id(&mut self, section: StandardSection) -> SectionId {
-        self.standard_sections
-            .get(&section)
-            .cloned()
-            .unwrap_or_else(|| {
-                let (segment, name, kind, flags) = self.section_info(section);
-                let id = self.add_section(segment.to_vec(), name.to_vec(), kind);
-                self.section_mut(id).flags = flags;
-                id
-            })
-    }
+    pub fn section_id(&mut self, section: StandardSection) -> SectionId { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a new section and return its `SectionId`.
     ///
@@ -283,20 +283,20 @@ impl<'a> Object<'a> {
     /// For Mach-O, this does not create a subsection, and instead uses the
     /// section from [`Self::section_id`]. Use [`Self::set_subsections_via_symbols`]
     /// to enable subsections via symbols.
-    pub fn add_subsection(&mut self, section: StandardSection, name: &[u8]) -> SectionId {
-        if self.has_subsections_via_symbols() {
-            self.section_id(section)
-        } else {
-            let (segment, name, kind, flags) = self.subsection_info(section, name);
-            let id = self.add_section(segment.to_vec(), name, kind);
-            self.section_mut(id).flags = flags;
-            id
-        }
-    }
+    pub fn add_subsection(&mut self, section: StandardSection, name: &[u8]) -> SectionId { unreachable!() 
 
-    fn has_subsections_via_symbols(&self) -> bool {
-        self.format == BinaryFormat::MachO
-    }
+
+
+
+
+
+
+
+}
+
+    fn has_subsections_via_symbols(&self) -> bool { unreachable!() 
+
+}
 
     /// Enable subsections via symbols if supported.
     ///
@@ -304,34 +304,34 @@ impl<'a> Object<'a> {
     ///
     /// For Mach-O, this sets the `MH_SUBSECTIONS_VIA_SYMBOLS` flag.
     /// For other formats, this does nothing.
-    pub fn set_subsections_via_symbols(&mut self) {
-        #[cfg(feature = "macho")]
-        if self.format == BinaryFormat::MachO {
-            self.macho_subsections_via_symbols = true;
-        }
-    }
+    pub fn set_subsections_via_symbols(&mut self) { unreachable!() 
+
+
+
+
+}
 
     fn subsection_info(
         &self,
         section: StandardSection,
         value: &[u8],
-    ) -> (&'static [u8], Vec<u8>, SectionKind, SectionFlags) {
-        let (segment, section, kind, flags) = self.section_info(section);
-        let name = self.subsection_name(section, value);
-        (segment, name, kind, flags)
-    }
+    ) -> (&'static [u8], Vec<u8>, SectionKind, SectionFlags) { unreachable!() 
+
+
+
+}
 
     #[allow(unused_variables)]
-    fn subsection_name(&self, section: &[u8], value: &[u8]) -> Vec<u8> {
-        debug_assert!(!self.has_subsections_via_symbols());
-        match self.format {
-            #[cfg(feature = "coff")]
-            BinaryFormat::Coff => self.coff_subsection_name(section, value),
-            #[cfg(feature = "elf")]
-            BinaryFormat::Elf => self.elf_subsection_name(section, value),
-            _ => unimplemented!(),
-        }
-    }
+    fn subsection_name(&self, section: &[u8], value: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the default flags for a section.
     ///
@@ -374,40 +374,40 @@ impl<'a> Object<'a> {
     /// If `section.flags` is `SectionFlags::None`, then replace it with
     /// [`Self::default_section_flags`] first.
     /// Otherwise, `&mut section.flags` is returned as is.
-    pub fn section_flags_mut(&mut self, section_id: SectionId) -> &mut SectionFlags {
-        if self.section(section_id).flags != SectionFlags::None {
-            &mut self.section_mut(section_id).flags
-        } else {
-            let flags = self.default_section_flags(self.section(section_id));
-            let section = self.section_mut(section_id);
-            section.flags = flags;
-            &mut section.flags
-        }
-    }
+    pub fn section_flags_mut(&mut self, section_id: SectionId) -> &mut SectionFlags { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the COMDAT section group with the given `ComdatId`.
     #[inline]
-    pub fn comdat(&self, comdat: ComdatId) -> &Comdat {
-        &self.comdats[comdat.0]
-    }
+    pub fn comdat(&self, comdat: ComdatId) -> &Comdat { unreachable!() 
+
+}
 
     /// Mutably get the COMDAT section group with the given `ComdatId`.
     #[inline]
-    pub fn comdat_mut(&mut self, comdat: ComdatId) -> &mut Comdat {
-        &mut self.comdats[comdat.0]
-    }
+    pub fn comdat_mut(&mut self, comdat: ComdatId) -> &mut Comdat { unreachable!() 
+
+}
 
     /// Add a new COMDAT section group and return its `ComdatId`.
-    pub fn add_comdat(&mut self, comdat: Comdat) -> ComdatId {
-        let comdat_id = ComdatId(self.comdats.len());
-        self.comdats.push(comdat);
-        comdat_id
-    }
+    pub fn add_comdat(&mut self, comdat: Comdat) -> ComdatId { unreachable!() 
+
+
+
+}
 
     /// Get the `SymbolId` of the symbol with the given name.
-    pub fn symbol_id(&self, name: &[u8]) -> Option<SymbolId> {
-        self.symbol_map.get(name).cloned()
-    }
+    pub fn symbol_id(&self, name: &[u8]) -> Option<SymbolId> { unreachable!() 
+
+}
 
     /// Get the symbol with the given `SymbolId`.
     #[inline]
@@ -509,60 +509,60 @@ impl<'a> Object<'a> {
     pub fn symbol_flags_mut(
         &mut self,
         symbol_id: SymbolId,
-    ) -> &mut SymbolFlags<SectionId, SymbolId> {
-        if self.symbol(symbol_id).flags != SymbolFlags::None {
-            &mut self.symbol_mut(symbol_id).flags
-        } else {
-            let flags = self.default_symbol_flags(self.symbol(symbol_id));
-            let symbol = self.symbol_mut(symbol_id);
-            symbol.flags = flags;
-            &mut symbol.flags
-        }
-    }
+    ) -> &mut SymbolFlags<SectionId, SymbolId> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return true if the file format supports `StandardSection::UninitializedTls`.
     #[inline]
-    pub fn has_uninitialized_tls(&self) -> bool {
-        self.format != BinaryFormat::Coff
-    }
+    pub fn has_uninitialized_tls(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the file format supports `StandardSection::Common`.
     #[inline]
-    pub fn has_common(&self) -> bool {
-        self.format == BinaryFormat::MachO
-    }
+    pub fn has_common(&self) -> bool { unreachable!() 
+
+}
 
     /// Add a new common symbol and return its `SymbolId`.
     ///
     /// For Mach-O, this appends the symbol to the `__common` section.
     ///
     /// `align` must be a power of two.
-    pub fn add_common_symbol(&mut self, mut symbol: Symbol, size: u64, align: u64) -> SymbolId {
-        if self.has_common() {
-            let symbol_id = self.add_symbol(symbol);
-            let section = self.section_id(StandardSection::Common);
-            self.add_symbol_bss(symbol_id, section, size, align);
-            symbol_id
-        } else {
-            symbol.section = SymbolSection::Common;
-            symbol.size = size;
-            self.add_symbol(symbol)
-        }
-    }
+    pub fn add_common_symbol(&mut self, mut symbol: Symbol, size: u64, align: u64) -> SymbolId { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a new file symbol and return its `SymbolId`.
-    pub fn add_file_symbol(&mut self, name: Vec<u8>) -> SymbolId {
-        self.add_raw_symbol(Symbol {
-            name,
-            value: 0,
-            size: 0,
-            kind: SymbolKind::File,
-            scope: SymbolScope::Compilation,
-            weak: false,
-            section: SymbolSection::None,
-            flags: SymbolFlags::None,
-        })
-    }
+    pub fn add_file_symbol(&mut self, name: Vec<u8>) -> SymbolId { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the symbol for a section.
     pub fn section_symbol(&mut self, section_id: SectionId) -> SymbolId {
@@ -608,15 +608,15 @@ impl<'a> Object<'a> {
         section: SectionId,
         #[cfg_attr(not(feature = "macho"), allow(unused_mut))] mut data: &[u8],
         align: u64,
-    ) -> u64 {
-        #[cfg(feature = "macho")]
-        if data.is_empty() && self.macho_subsections_via_symbols {
-            data = &[0];
-        }
-        let offset = self.append_section_data(section, data, align);
-        self.set_symbol_data(symbol_id, section, offset, data.len() as u64);
-        offset
-    }
+    ) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Append zero-initialized data to an existing section, and update a symbol to refer to it.
     ///
@@ -636,15 +636,15 @@ impl<'a> Object<'a> {
         section: SectionId,
         #[cfg_attr(not(feature = "macho"), allow(unused_mut))] mut size: u64,
         align: u64,
-    ) -> u64 {
-        #[cfg(feature = "macho")]
-        if size == 0 && self.macho_subsections_via_symbols {
-            size = 1;
-        }
-        let offset = self.append_section_bss(section, size, align);
-        self.set_symbol_data(symbol_id, section, offset, size);
-        offset
-    }
+    ) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Update a symbol to refer to the given data within a section.
     ///
@@ -657,33 +657,33 @@ impl<'a> Object<'a> {
         section: SectionId,
         offset: u64,
         size: u64,
-    ) {
-        // Defined symbols must have a scope.
-        debug_assert!(self.symbol(symbol_id).scope != SymbolScope::Unknown);
-        match self.format {
-            #[cfg(feature = "macho")]
-            BinaryFormat::MachO => symbol_id = self.macho_add_thread_var(symbol_id),
-            _ => {}
-        }
-        let symbol = self.symbol_mut(symbol_id);
-        symbol.value = offset;
-        symbol.size = size;
-        symbol.section = SymbolSection::Section(section);
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a symbol to a section symbol and offset.
     ///
     /// Returns `None` if the symbol does not have a section.
-    pub fn symbol_section_and_offset(&mut self, symbol_id: SymbolId) -> Option<(SymbolId, u64)> {
-        let symbol = self.symbol(symbol_id);
-        if symbol.kind == SymbolKind::Section {
-            return Some((symbol_id, 0));
-        }
-        let symbol_offset = symbol.value;
-        let section = symbol.section.id()?;
-        let section_symbol = self.section_symbol(section);
-        Some((section_symbol, symbol_offset))
-    }
+    pub fn symbol_section_and_offset(&mut self, symbol_id: SymbolId) -> Option<(SymbolId, u64)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Add a relocation to a section.
     ///
@@ -759,11 +759,11 @@ impl<'a> Object<'a> {
     }
 
     /// Write the object to a `Vec`.
-    pub fn write(&self) -> Result<Vec<u8>> {
-        let mut buffer = Vec::new();
-        self.emit(&mut buffer)?;
-        Ok(buffer)
-    }
+    pub fn write(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Write the object to a `Write` implementation.
     ///
@@ -772,13 +772,13 @@ impl<'a> Object<'a> {
     /// It is advisable to use a buffered writer like [`BufWriter`](std::io::BufWriter)
     /// instead of an unbuffered writer like [`File`](std::fs::File).
     #[cfg(feature = "std")]
-    pub fn write_stream<W: io::Write>(&self, w: W) -> result::Result<(), Box<dyn error::Error>> {
-        let mut stream = StreamingBuffer::new(w);
-        self.emit(&mut stream)?;
-        stream.result()?;
-        stream.into_inner().flush()?;
-        Ok(())
-    }
+    pub fn write_stream<W: io::Write>(&self, w: W) -> result::Result<(), Box<dyn error::Error>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Write the object to a `WritableBuffer`.
     pub fn emit(&self, buffer: &mut dyn WritableBuffer) -> Result<()> {
@@ -830,21 +830,21 @@ pub enum StandardSection {
 
 impl StandardSection {
     /// Return the section kind of a standard section.
-    pub fn kind(self) -> SectionKind {
-        match self {
-            StandardSection::Text => SectionKind::Text,
-            StandardSection::Data => SectionKind::Data,
-            StandardSection::ReadOnlyData => SectionKind::ReadOnlyData,
-            StandardSection::ReadOnlyDataWithRel => SectionKind::ReadOnlyDataWithRel,
-            StandardSection::ReadOnlyString => SectionKind::ReadOnlyString,
-            StandardSection::UninitializedData => SectionKind::UninitializedData,
-            StandardSection::Tls => SectionKind::Tls,
-            StandardSection::UninitializedTls => SectionKind::UninitializedTls,
-            StandardSection::TlsVariables => SectionKind::TlsVariables,
-            StandardSection::Common => SectionKind::Common,
-            StandardSection::GnuProperty => SectionKind::Note,
-        }
-    }
+    pub fn kind(self) -> SectionKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TODO: remembering to update this is error-prone, can we do better?
     fn all() -> &'static [StandardSection] {
@@ -944,20 +944,20 @@ impl<'a> Section<'a> {
     ///
     /// Must not be called for sections that contain initialized data.
     /// `align` must be a power of two.
-    pub fn append_bss(&mut self, size: u64, align: u64) -> u64 {
-        debug_assert!(self.is_bss());
-        debug_assert_eq!(align & (align - 1), 0);
-        if self.align < align {
-            self.align = align;
-        }
-        let mut offset = self.size;
-        if offset & (align - 1) != 0 {
-            offset += align - (offset & (align - 1));
-            self.size = offset;
-        }
-        self.size += size;
-        offset
-    }
+    pub fn append_bss(&mut self, size: u64, align: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the section as-built so far.
     ///

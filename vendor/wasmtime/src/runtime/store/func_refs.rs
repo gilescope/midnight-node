@@ -83,9 +83,9 @@ mod send_sync_bump {
     pub struct SendSyncBump(bumpalo::Bump);
 
     impl SendSyncBump {
-        pub fn alloc<T>(&mut self, val: T) -> &mut T {
-            self.0.alloc(val)
-        }
+        pub fn alloc<T>(&mut self, val: T) -> &mut T { unreachable!() 
+
+}
     }
 
     // Safety: We require `&mut self` on the only public method, which means it
@@ -107,18 +107,18 @@ impl FuncRefs {
         &mut self,
         func_ref: VMFuncRef,
         modules: &ModuleRegistry,
-    ) -> NonNull<VMFuncRef> {
-        debug_assert!(func_ref.wasm_call.is_none());
-        let func_ref = self.bump.alloc(func_ref);
-        // SAFETY: it's a contract of this function itself that `func_ref` has a
-        // valid vmctx field to read.
-        let has_hole = unsafe { !try_fill(func_ref, modules) };
-        let unpatched = SendSyncPtr::from(func_ref);
-        if has_hole {
-            self.with_holes.push(unpatched);
-        }
-        unpatched.as_non_null()
-    }
+    ) -> NonNull<VMFuncRef> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Patch any `VMFuncRef::wasm_call`s that need filling in.
     pub fn fill(&mut self, modules: &ModuleRegistry) {
@@ -164,26 +164,26 @@ impl FuncRefs {
         &mut self,
         func: Arc<HostFunc>,
         modules: &ModuleRegistry,
-    ) -> NonNull<VMFuncRef> {
-        debug_assert!(func.func_ref().wasm_call.is_none());
-        // SAFETY: the vmctx field in the funcref of `HostFunc` is safe to read.
-        let ret = unsafe { self.push(func.func_ref().clone(), modules) };
-        self.storage.push(Storage::ArcHost { func });
-        ret
-    }
+    ) -> NonNull<VMFuncRef> { unreachable!() 
+
+
+
+
+
+}
 
     /// Same as `push_arc_host`, but for owned host functions.
     pub fn push_box_host(
         &mut self,
         func: Box<HostFunc>,
         modules: &ModuleRegistry,
-    ) -> NonNull<VMFuncRef> {
-        debug_assert!(func.func_ref().wasm_call.is_none());
-        // SAFETY: the vmctx field in the funcref of `HostFunc` is safe to read.
-        let ret = unsafe { self.push(func.func_ref().clone(), modules) };
-        self.storage.push(Storage::BoxHost { func });
-        ret
-    }
+    ) -> NonNull<VMFuncRef> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Attempts to fill the `wasm_call` field of `func_ref` given `modules`

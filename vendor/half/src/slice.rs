@@ -300,162 +300,162 @@ mod private {
 
 impl HalfFloatSliceExt for [f16] {
     #[inline]
-    fn reinterpret_cast(&self) -> &[u16] {
-        transmute_ref!(self)
-    }
+    fn reinterpret_cast(&self) -> &[u16] { unreachable!() 
+
+}
 
     #[inline]
-    fn reinterpret_cast_mut(&mut self) -> &mut [u16] {
-        transmute_mut!(self)
-    }
+    fn reinterpret_cast_mut(&mut self) -> &mut [u16] { unreachable!() 
+
+}
 
     #[inline]
-    fn convert_from_f32_slice(&mut self, src: &[f32]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_from_f32_slice(&mut self, src: &[f32]) { unreachable!() 
 
-        arch::f32_to_f16_slice(src, self.reinterpret_cast_mut())
-    }
 
-    #[inline]
-    fn convert_from_f64_slice(&mut self, src: &[f64]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        arch::f64_to_f16_slice(src, self.reinterpret_cast_mut())
-    }
+
+
+
+
+}
 
     #[inline]
-    fn convert_to_f32_slice(&self, dst: &mut [f32]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_from_f64_slice(&mut self, src: &[f64]) { unreachable!() 
 
-        arch::f16_to_f32_slice(self.reinterpret_cast(), dst)
-    }
+
+
+
+
+
+
+}
 
     #[inline]
-    fn convert_to_f64_slice(&self, dst: &mut [f64]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_to_f32_slice(&self, dst: &mut [f32]) { unreachable!() 
 
-        arch::f16_to_f64_slice(self.reinterpret_cast(), dst)
-    }
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn convert_to_f64_slice(&self, dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
     #[allow(clippy::uninit_vec)]
-    fn to_f32_vec(&self) -> Vec<f32> {
-        let mut vec = vec![0f32; self.len()];
-        self.convert_to_f32_slice(&mut vec);
-        vec
-    }
+    fn to_f32_vec(&self) -> Vec<f32> { unreachable!() 
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
     #[allow(clippy::uninit_vec)]
-    fn to_f64_vec(&self) -> Vec<f64> {
-        let mut vec = vec![0f64; self.len()];
-        self.convert_to_f64_slice(&mut vec);
-        vec
-    }
+    fn to_f64_vec(&self) -> Vec<f64> { unreachable!() 
+
+
+
+}
 }
 
 impl HalfFloatSliceExt for [bf16] {
     #[inline]
-    fn reinterpret_cast(&self) -> &[u16] {
-        transmute_ref!(self)
-    }
+    fn reinterpret_cast(&self) -> &[u16] { unreachable!() 
+
+}
 
     #[inline]
-    fn reinterpret_cast_mut(&mut self) -> &mut [u16] {
-        transmute_mut!(self)
-    }
+    fn reinterpret_cast_mut(&mut self) -> &mut [u16] { unreachable!() 
+
+}
 
     #[inline]
-    fn convert_from_f32_slice(&mut self, src: &[f32]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_from_f32_slice(&mut self, src: &[f32]) { unreachable!() 
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in src.iter().enumerate() {
-            self[i] = bf16::from_f32(*f);
-        }
-    }
 
-    #[inline]
-    fn convert_from_f64_slice(&mut self, src: &[f64]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in src.iter().enumerate() {
-            self[i] = bf16::from_f64(*f);
-        }
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn convert_to_f32_slice(&self, dst: &mut [f32]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_from_f64_slice(&mut self, src: &[f64]) { unreachable!() 
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in self.iter().enumerate() {
-            dst[i] = f.to_f32();
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn convert_to_f64_slice(&self, dst: &mut [f64]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
+    fn convert_to_f32_slice(&self, dst: &mut [f32]) { unreachable!() 
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in self.iter().enumerate() {
-            dst[i] = f.to_f64();
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn convert_to_f64_slice(&self, dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
     #[allow(clippy::uninit_vec)]
-    fn to_f32_vec(&self) -> Vec<f32> {
-        let mut vec = vec![0f32; self.len()];
-        self.convert_to_f32_slice(&mut vec);
-        vec
-    }
+    fn to_f32_vec(&self) -> Vec<f32> { unreachable!() 
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
     #[allow(clippy::uninit_vec)]
-    fn to_f64_vec(&self) -> Vec<f64> {
-        let mut vec = vec![0f64; self.len()];
-        self.convert_to_f64_slice(&mut vec);
-        vec
-    }
+    fn to_f64_vec(&self) -> Vec<f64> { unreachable!() 
+
+
+
+}
 }
 
 impl HalfBitsSliceExt for [u16] {
@@ -464,17 +464,17 @@ impl HalfBitsSliceExt for [u16] {
     fn reinterpret_cast<H>(&self) -> &[H]
     where
         H: crate::private::SealedHalf,
-    {
-        transmute_ref!(self)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn reinterpret_cast_mut<H>(&mut self) -> &mut [H]
     where
         H: crate::private::SealedHalf,
-    {
-        transmute_mut!(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[allow(clippy::float_cmp)]

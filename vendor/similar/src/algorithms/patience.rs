@@ -32,8 +32,8 @@ where
     Old::Output: Hash + Eq,
     New::Output: PartialEq<Old::Output> + Hash + Eq,
     D: DiffHook,
-{
-    diff_deadline(d, old, old_range, new, new_range, None)
+{ unreachable!() 
+
 }
 
 /// Patience diff algorithm with deadline.

@@ -117,9 +117,9 @@ impl si256 {
     }
 
     #[inline]
-    pub fn as_i128x2(self) -> i128x2 {
-        i128x2(self.0)
-    }
+    pub fn as_i128x2(self) -> i128x2 { unreachable!() 
+
+}
 
     #[inline]
     pub fn as_i8x32(self) -> i8x32 {
@@ -388,29 +388,29 @@ impl i128x2 {
     }
 
     #[inline]
-    pub fn as_si256(self) -> si256 {
-        si256(self.0)
-    }
+    pub fn as_si256(self) -> si256 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i8x32(self) -> i8x32 {
-        i8x32(self.0)
-    }
+    pub fn as_i8x32(self) -> i8x32 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i16x16(self) -> i16x16 {
-        i16x16(self.0)
-    }
+    pub fn as_i16x16(self) -> i16x16 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i32x8(self) -> i32x8 {
-        i32x8(self.0)
-    }
+    pub fn as_i32x8(self) -> i32x8 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i64x4(self) -> i64x4 {
-        i64x4(self.0)
-    }
+    pub fn as_i64x4(self) -> i64x4 { unreachable!() 
+
+}
 
     #[target_feature(enable = "avx")]
     #[inline]

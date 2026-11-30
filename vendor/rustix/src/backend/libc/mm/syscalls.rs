@@ -52,15 +52,15 @@ pub(crate) fn madvise(addr: *mut c::c_void, len: usize, advice: Advice) -> io::R
     }
 }
 
-pub(crate) unsafe fn msync(addr: *mut c::c_void, len: usize, flags: MsyncFlags) -> io::Result<()> {
-    let err = c::msync(addr, len, bitflags_bits!(flags));
+pub(crate) unsafe fn msync(addr: *mut c::c_void, len: usize, flags: MsyncFlags) -> io::Result<()> { unreachable!() 
 
-    // `msync` returns its error status rather than using `errno`.
-    if err == 0 {
-        Ok(())
-    } else {
-        Err(io::Errno(err))
-    }
+
+
+
+
+
+
+
 }
 
 /// # Safety
@@ -178,8 +178,8 @@ pub(crate) unsafe fn mremap_fixed(
 /// `mlock` operates on raw pointers and may round out to the nearest page
 /// boundaries.
 #[inline]
-pub(crate) unsafe fn mlock(addr: *mut c::c_void, length: usize) -> io::Result<()> {
-    ret(c::mlock(addr, length))
+pub(crate) unsafe fn mlock(addr: *mut c::c_void, length: usize) -> io::Result<()> { unreachable!() 
+
 }
 
 /// # Safety
@@ -192,16 +192,16 @@ pub(crate) unsafe fn mlock_with(
     addr: *mut c::c_void,
     length: usize,
     flags: MlockFlags,
-) -> io::Result<()> {
-    weak_or_syscall! {
-        fn mlock2(
-            addr: *const c::c_void,
-            len: c::size_t,
-            flags: c::c_int
-        ) via SYS_mlock2 -> c::c_int
-    }
+) -> io::Result<()> { unreachable!() 
 
-    ret(mlock2(addr, length, bitflags_bits!(flags)))
+
+
+
+
+
+
+
+
 }
 
 /// # Safety
@@ -209,18 +209,18 @@ pub(crate) unsafe fn mlock_with(
 /// `munlock` operates on raw pointers and may round out to the nearest page
 /// boundaries.
 #[inline]
-pub(crate) unsafe fn munlock(addr: *mut c::c_void, length: usize) -> io::Result<()> {
-    ret(c::munlock(addr, length))
+pub(crate) unsafe fn munlock(addr: *mut c::c_void, length: usize) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(linux_kernel)]
-pub(crate) unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd> {
-    syscall! {
-        fn userfaultfd(
-            flags: c::c_int
-        ) via SYS_userfaultfd -> c::c_int
-    }
-    ret_owned_fd(userfaultfd(bitflags_bits!(flags)))
+pub(crate) unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Locks all pages mapped into the address space of the calling process.
@@ -232,13 +232,13 @@ pub(crate) unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd>
 /// unlocked.
 #[inline]
 #[cfg(any(linux_kernel, freebsdlike, netbsdlike))]
-pub(crate) fn mlockall(flags: MlockAllFlags) -> io::Result<()> {
-    unsafe { ret(c::mlockall(bitflags_bits!(flags))) }
+pub(crate) fn mlockall(flags: MlockAllFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 /// Unlocks all pages mapped into the address space of the calling process.
 #[inline]
 #[cfg(any(linux_kernel, freebsdlike, netbsdlike))]
-pub(crate) fn munlockall() -> io::Result<()> {
-    unsafe { ret(c::munlockall()) }
+pub(crate) fn munlockall() -> io::Result<()> { unreachable!() 
+
 }

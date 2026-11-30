@@ -118,42 +118,42 @@ impl<Num: RetNumber> RetReg<Num> {
     }
 
     #[inline]
-    pub(super) fn decode_raw_fd(self) -> RawFd {
-        let bits = self.decode_usize();
-        let raw_fd = bits as RawFd;
+    pub(super) fn decode_raw_fd(self) -> RawFd { unreachable!() 
 
-        // Converting `raw` to `RawFd` should be lossless.
-        debug_assert_eq!(raw_fd as usize, bits);
 
-        raw_fd
-    }
 
-    #[inline]
-    pub(super) fn decode_c_int(self) -> c::c_int {
-        let bits = self.decode_usize();
-        let c_int_ = bits as c::c_int;
 
-        // Converting `raw` to `c_int` should be lossless.
-        debug_assert_eq!(c_int_ as usize, bits);
 
-        c_int_
-    }
+
+
+}
 
     #[inline]
-    pub(super) fn decode_c_uint(self) -> c::c_uint {
-        let bits = self.decode_usize();
-        let c_uint_ = bits as c::c_uint;
+    pub(super) fn decode_c_int(self) -> c::c_int { unreachable!() 
 
-        // Converting `raw` to `c_uint` should be lossless.
-        debug_assert_eq!(c_uint_ as usize, bits);
 
-        c_uint_
-    }
+
+
+
+
+
+}
 
     #[inline]
-    pub(super) fn decode_void_star(self) -> *mut c::c_void {
-        self.raw.cast()
-    }
+    pub(super) fn decode_c_uint(self) -> c::c_uint { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    pub(super) fn decode_void_star(self) -> *mut c::c_void { unreachable!() 
+
+}
 
     #[cfg(target_pointer_width = "64")]
     #[inline]
@@ -184,9 +184,9 @@ impl<Num: RetNumber> RetReg<Num> {
     }
 
     #[inline]
-    pub(super) fn is_negative(&self) -> bool {
-        (self.raw as isize) < 0
-    }
+    pub(super) fn is_negative(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     pub(super) fn is_in_range(&self, range: Range<isize>) -> bool {

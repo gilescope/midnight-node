@@ -158,11 +158,11 @@ pub struct Key {
 }
 
 impl core::fmt::Debug for Key {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        f.debug_struct("Key")
-            .field("algorithm", self.algorithm().digest_algorithm())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl Key {
@@ -176,9 +176,9 @@ impl Key {
     pub fn generate(
         algorithm: Algorithm,
         rng: &dyn rand::SecureRandom,
-    ) -> Result<Self, error::Unspecified> {
-        Self::construct(algorithm, |buf| rng.fill(buf), cpu::features())
-    }
+    ) -> Result<Self, error::Unspecified> { unreachable!() 
+
+}
 
     fn construct<F>(
         algorithm: Algorithm,
@@ -187,12 +187,12 @@ impl Key {
     ) -> Result<Self, error::Unspecified>
     where
         F: FnOnce(&mut [u8]) -> Result<(), error::Unspecified>,
-    {
-        let mut key_bytes = [0; digest::MAX_OUTPUT_LEN];
-        let key_bytes = &mut key_bytes[..algorithm.0.output_len()];
-        fill(key_bytes)?;
-        Self::try_new(algorithm, key_bytes, cpu).map_err(error::erase::<InputTooLongError>)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Construct an HMAC signing key using the given digest algorithm and key
     /// value.
@@ -276,25 +276,25 @@ impl Key {
         ctx.try_sign(cpu)
     }
 
-    fn verify(&self, data: &[u8], tag: &[u8], cpu: cpu::Features) -> Result<(), VerifyError> {
-        let computed = self
-            .sign(data, cpu)
-            .map_err(VerifyError::InputTooLongError)?;
-        bb::verify_slices_are_equal(computed.as_ref(), tag)
-            .map_err(|_: error::Unspecified| VerifyError::Mismatch)
-    }
+    fn verify(&self, data: &[u8], tag: &[u8], cpu: cpu::Features) -> Result<(), VerifyError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl hkdf::KeyType for Algorithm {
-    fn len(&self) -> usize {
-        self.digest_algorithm().output_len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl From<hkdf::Okm<'_, Algorithm>> for Key {
-    fn from(okm: hkdf::Okm<Algorithm>) -> Self {
-        Self::construct(*okm.len(), |buf| okm.fill(buf), cpu::features()).unwrap()
-    }
+    fn from(okm: hkdf::Okm<Algorithm>) -> Self { unreachable!() 
+
+}
 }
 
 /// A context for multi-step (Init-Update-Finish) HMAC signing.
@@ -307,11 +307,11 @@ pub struct Context {
 }
 
 impl core::fmt::Debug for Context {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        f.debug_struct("Context")
-            .field("algorithm", self.inner.algorithm())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl Context {
@@ -395,9 +395,9 @@ pub fn sign(key: &Key, data: &[u8]) -> Tag {
 /// `Key` with the same value as `key` and then using `verify`.
 ///
 /// The verification will be done in constant time to prevent timing attacks.
-pub fn verify(key: &Key, data: &[u8], tag: &[u8]) -> Result<(), error::Unspecified> {
-    key.verify(data, tag, cpu::features())
-        .map_err(|_: VerifyError| error::Unspecified)
+pub fn verify(key: &Key, data: &[u8], tag: &[u8]) -> Result<(), error::Unspecified> { unreachable!() 
+
+
 }
 
 enum VerifyError {

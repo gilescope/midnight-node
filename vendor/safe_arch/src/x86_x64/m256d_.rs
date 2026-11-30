@@ -111,14 +111,14 @@ impl Debug for m256d {
   /// let f = format!("{:?}", m256d::default());
   /// assert_eq!(&f, "m256d(0.0, 0.0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "m256d(")?;
-    Debug::fmt(&a[0], f)?;
-    write!(f, ", ")?;
-    Debug::fmt(&a[1], f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Display for m256d {
@@ -128,14 +128,14 @@ impl Display for m256d {
   /// let f = format!("{}", m256d::default());
   /// assert_eq!(&f, "(0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    Display::fmt(&a[0], f)?;
-    write!(f, ", ")?;
-    Display::fmt(&a[1], f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Binary for m256d {
@@ -145,14 +145,14 @@ impl Binary for m256d {
   /// let f = format!("{:b}", m256d::default());
   /// assert_eq!(&f, "(0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    Binary::fmt(&a[0].to_bits(), f)?;
-    write!(f, ", ")?;
-    Binary::fmt(&a[1].to_bits(), f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl LowerExp for m256d {
@@ -162,14 +162,14 @@ impl LowerExp for m256d {
   /// let f = format!("{:e}", m256d::default());
   /// assert_eq!(&f, "(0e0, 0e0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    LowerExp::fmt(&a[0], f)?;
-    write!(f, ", ")?;
-    LowerExp::fmt(&a[1], f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl UpperExp for m256d {
@@ -179,14 +179,14 @@ impl UpperExp for m256d {
   /// let f = format!("{:E}", m256d::default());
   /// assert_eq!(&f, "(0E0, 0E0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    UpperExp::fmt(&a[0], f)?;
-    write!(f, ", ")?;
-    UpperExp::fmt(&a[1], f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl LowerHex for m256d {
@@ -196,14 +196,14 @@ impl LowerHex for m256d {
   /// let f = format!("{:x}", m256d::default());
   /// assert_eq!(&f, "(0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    LowerHex::fmt(&a[0].to_bits(), f)?;
-    write!(f, ", ")?;
-    LowerHex::fmt(&a[1].to_bits(), f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl UpperHex for m256d {
@@ -213,14 +213,14 @@ impl UpperHex for m256d {
   /// let f = format!("{:X}", m256d::default());
   /// assert_eq!(&f, "(0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    UpperHex::fmt(&a[0].to_bits(), f)?;
-    write!(f, ", ")?;
-    UpperHex::fmt(&a[1].to_bits(), f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Octal for m256d {
@@ -230,12 +230,12 @@ impl Octal for m256d {
   /// let f = format!("{:o}", m256d::default());
   /// assert_eq!(&f, "(0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    let a = self.to_array();
-    write!(f, "(")?;
-    Debug::fmt(&a[0].to_bits(), f)?;
-    write!(f, ", ")?;
-    Debug::fmt(&a[1].to_bits(), f)?;
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

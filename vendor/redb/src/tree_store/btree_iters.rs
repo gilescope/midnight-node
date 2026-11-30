@@ -162,9 +162,9 @@ impl<K: Key, V: Value> EntryGuard<K, V> {
         }
     }
 
-    pub(crate) fn key_data(&self) -> Vec<u8> {
-        self.page.memory()[self.key_range.clone()].to_vec()
-    }
+    pub(crate) fn key_data(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     pub(crate) fn key(&self) -> K::SelfType<'_> {
         K::from_bytes(&self.page.memory()[self.key_range.clone()])
@@ -316,30 +316,30 @@ impl<K: Key, V: Value, F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> boo
 impl<K: Key, V: Value, F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> bool>
     DoubleEndedIterator for BtreeExtractIf<'_, K, V, F>
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let mut item = self.inner.next_back();
-        while let Some(Ok(ref entry)) = item {
-            if (self.predicate)(entry.key(), entry.value()) {
-                let mut operation: MutateHelper<'_, '_, K, V> = MutateHelper::new_do_not_modify(
-                    self.root,
-                    self.mem.clone(),
-                    &mut self.free_on_drop,
-                    self.allocated.clone(),
-                );
-                match operation.delete(&entry.key()) {
-                    Ok(x) => {
-                        assert!(x.is_some());
-                    }
-                    Err(x) => {
-                        return Some(Err(x));
-                    }
-                }
-                break;
-            }
-            item = self.inner.next_back();
-        }
-        item
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Key, V: Value, F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> bool> Drop
@@ -546,64 +546,64 @@ impl<K: Key, V: Value> Iterator for BtreeRangeIter<K, V> {
 }
 
 impl<K: Key, V: Value> DoubleEndedIterator for BtreeRangeIter<K, V> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if let (
-            Some(Leaf {
-                page: left_page,
-                entry: left_entry,
-                ..
-            }),
-            Some(Leaf {
-                page: right_page,
-                entry: right_entry,
-                ..
-            }),
-        ) = (&self.left, &self.right)
-            && left_page.get_page_number() == right_page.get_page_number()
-            && (left_entry > right_entry
-                || (left_entry == right_entry && (!self.include_left || !self.include_right)))
-        {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        loop {
-            if !self.include_right {
-                match self.right.take()?.next(true, &self.manager) {
-                    Ok(right) => {
-                        self.right = right;
-                    }
-                    Err(err) => {
-                        return Some(Err(err));
-                    }
-                }
-            }
-            // Return None if the next state is None
-            self.right.as_ref()?;
 
-            if let (
-                Some(Leaf {
-                    page: left_page,
-                    entry: left_entry,
-                    ..
-                }),
-                Some(Leaf {
-                    page: right_page,
-                    entry: right_entry,
-                    ..
-                }),
-            ) = (&self.left, &self.right)
-                && left_page.get_page_number() == right_page.get_page_number()
-                && (left_entry > right_entry || (left_entry == right_entry && !self.include_left))
-            {
-                return None;
-            }
 
-            self.include_right = false;
-            if self.right.as_ref().unwrap().get_entry::<K, V>().is_some() {
-                return self.right.as_ref().map(|s| s.get_entry().unwrap()).map(Ok);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn find_iter_unbounded<K: Key, V: Value>(

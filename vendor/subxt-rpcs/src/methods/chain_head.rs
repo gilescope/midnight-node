@@ -89,14 +89,14 @@ impl<T: RpcConfig> ChainHeadRpcMethods<T> {
         &self,
         follow_subscription: &str,
         operation_id: &str,
-    ) -> Result<(), Error> {
-        self.client
-            .request(
-                "chainHead_v1_stopOperation",
-                rpc_params![follow_subscription, operation_id],
-            )
-            .await
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Call the `chainHead_v1_body` method and return an operation ID to obtain the block's body.
     ///
@@ -230,28 +230,28 @@ impl<T: RpcConfig> ChainHeadRpcMethods<T> {
     }
 
     /// Return a string containing the human-readable name of the chain.
-    pub async fn chainspec_v1_chain_name(&self) -> Result<String, Error> {
-        self.client
-            .request("chainSpec_v1_chainName", rpc_params![])
-            .await
-    }
+    pub async fn chainspec_v1_chain_name(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the JSON payload found in the chain specification under the key properties.
     /// No guarantee is offered about the content of this object, and so it's up to the caller
     /// to decide what to deserialize it into.
     pub async fn chainspec_v1_properties<Props: serde::de::DeserializeOwned>(
         &self,
-    ) -> Result<Props, Error> {
-        self.client
-            .request("chainSpec_v1_properties", rpc_params![])
-            .await
-    }
+    ) -> Result<Props, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns an array of strings indicating the names of all the JSON-RPC functions supported by
     /// the JSON-RPC server.
-    pub async fn rpc_methods(&self) -> Result<Vec<String>, Error> {
-        self.client.request("rpc_methods", rpc_params![]).await
-    }
+    pub async fn rpc_methods(&self) -> Result<Vec<String>, Error> { unreachable!() 
+
+}
 
     /// Attempt to submit a transaction, returning events about its progress.
     pub async fn transactionwatch_v1_submit_and_watch(
@@ -275,22 +275,22 @@ impl<T: RpcConfig> ChainHeadRpcMethods<T> {
     ///
     /// Returns an operation ID that can be used to stop the broadcasting process.
     /// Returns `None` if the server cannot handle the request at the moment.
-    pub async fn transaction_v1_broadcast(&self, tx: &[u8]) -> Result<Option<String>, Error> {
-        self.client
-            .request("transaction_v1_broadcast", rpc_params![to_hex(tx)])
-            .await
-    }
+    pub async fn transaction_v1_broadcast(&self, tx: &[u8]) -> Result<Option<String>, Error> { unreachable!() 
+
+
+
+}
 
     /// Stop the broadcasting process of the transaction.
     ///
     /// The operation ID is obtained from the [`Self::transaction_v1_broadcast`] method.
     ///
     /// Returns an error if the operation ID does not correspond to any active transaction for this connection.
-    pub async fn transaction_v1_stop(&self, operation_id: &str) -> Result<(), Error> {
-        self.client
-            .request("transaction_v1_stop", rpc_params![operation_id])
-            .await
-    }
+    pub async fn transaction_v1_stop(&self, operation_id: &str) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// Fetch the block body (ie the extrinsics in the block) given its hash.
     ///
@@ -761,9 +761,9 @@ pub struct FollowSubscription<Hash> {
 
 impl<H: Hash> FollowSubscription<H> {
     /// Fetch the next item in the stream.
-    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> {
-        <Self as StreamExt>::next(self).await
-    }
+    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> { unreachable!() 
+
+}
     /// Fetch the subscription ID for the stream.
     pub fn subscription_id(&self) -> Option<&str> {
         self.sub.subscription_id()
@@ -800,9 +800,9 @@ pub struct TransactionSubscription<Hash> {
 
 impl<H: Hash> TransactionSubscription<H> {
     /// Fetch the next item in the stream.
-    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> {
-        <Self as StreamExt>::next(self).await
-    }
+    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> { unreachable!() 
+
+}
 }
 
 impl<H: Hash> Stream for TransactionSubscription<H> {
@@ -897,20 +897,20 @@ pub enum ArchiveCallResult {
 
 impl ArchiveCallResult {
     /// Return the bytes on success, or `None` if not an [`ArchiveCallResult::Success`].
-    pub fn as_success(self) -> Option<Bytes> {
-        match self {
-            ArchiveCallResult::Success(bytes) => Some(bytes),
-            _ => None,
-        }
-    }
+    pub fn as_success(self) -> Option<Bytes> { unreachable!() 
+
+
+
+
+}
 
     /// Return the error message on call failure, or `None` if not an [`ArchiveCallResult::Error`].
-    pub fn as_error(self) -> Option<String> {
-        match self {
-            ArchiveCallResult::Success(_) => None,
-            ArchiveCallResult::Error(e) => Some(e),
-        }
-    }
+    pub fn as_error(self) -> Option<String> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A subscription which returns follow events, and ends when a Stop event occurs.
@@ -921,13 +921,13 @@ pub struct ArchiveStorageSubscription<Hash> {
 
 impl<H: Hash> ArchiveStorageSubscription<H> {
     /// Fetch the next item in the stream.
-    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> {
-        <Self as StreamExt>::next(self).await
-    }
+    pub async fn next(&mut self) -> Option<<Self as Stream>::Item> { unreachable!() 
+
+}
     /// Fetch the subscription ID for the stream.
-    pub fn subscription_id(&self) -> Option<&str> {
-        self.sub.subscription_id()
-    }
+    pub fn subscription_id(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl<H: Hash> Stream for ArchiveStorageSubscription<H> {
@@ -971,25 +971,25 @@ pub enum ArchiveStorageEvent<Hash> {
 
 impl<Hash> ArchiveStorageEvent<Hash> {
     /// Return a storage item or `None` if not an [`ArchiveStorageEvent::Item`].
-    pub fn as_item(self) -> Option<ArchiveStorageEventItem<Hash>> {
-        match self {
-            ArchiveStorageEvent::Item(item) => Some(item),
-            _ => None,
-        }
-    }
+    pub fn as_item(self) -> Option<ArchiveStorageEventItem<Hash>> { unreachable!() 
+
+
+
+
+}
 
     /// Return a storage error or `None` if not an [`ArchiveStorageEvent::Error`].
-    pub fn as_error(self) -> Option<ArchiveStorageEventError> {
-        match self {
-            ArchiveStorageEvent::Error(e) => Some(e),
-            _ => None,
-        }
-    }
+    pub fn as_error(self) -> Option<ArchiveStorageEventError> { unreachable!() 
+
+
+
+
+}
 
     /// Is this an [`ArchiveStorageEvent::Done`].
-    pub fn is_done(self) -> bool {
-        matches!(self, ArchiveStorageEvent::Done)
-    }
+    pub fn is_done(self) -> bool { unreachable!() 
+
+}
 }
 
 /// Something went wrong during the [`ChainHeadRpcMethods::archive_v1_storage()`] subscription.
@@ -1025,14 +1025,14 @@ pub struct ArchiveStorageEventItem<Hash> {
 pub struct Bytes(#[serde(with = "impl_serde::serialize")] pub Vec<u8>);
 impl std::ops::Deref for Bytes {
     type Target = [u8];
-    fn deref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn deref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 impl From<Vec<u8>> for Bytes {
-    fn from(s: Vec<u8>) -> Self {
-        Bytes(s)
-    }
+    fn from(s: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 fn to_hex(bytes: impl AsRef<[u8]>) -> String {
@@ -1078,9 +1078,9 @@ pub(crate) mod unsigned_number_as_string {
     pub fn serialize<S>(item: &u64, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(&item.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A temporary shim to decode "spec.apis" if it comes back as an array like:
@@ -1167,13 +1167,13 @@ pub(crate) mod hashmap_as_tuple_list {
     ) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut seq = serializer.serialize_seq(None)?;
-        for i in item {
-            seq.serialize_element(&i)?;
-        }
-        seq.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

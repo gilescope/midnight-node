@@ -47,22 +47,22 @@ pub struct Fuse<T> {
 
 impl<T> Fuse<T> {
     /// Wrap the given `T` in `Fuse`.
-    pub fn new(inner: T) -> Self {
-        Fuse {
-            inner,
-            may_simplify: true,
-            may_complicate: false,
-        }
-    }
+    pub fn new(inner: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Strategy> Strategy for Fuse<T> {
     type Tree = Fuse<T::Tree>;
     type Value = T::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.inner.new_tree(runner).map(Fuse::new)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 impl<T: ValueTree> Fuse<T> {
@@ -74,15 +74,15 @@ impl<T: ValueTree> Fuse<T> {
     /// - The most recent call to `simplify()` returned `true`.
     /// - `complicate()` has been called more recently than `simplify()` and
     ///   the last call returned `true`.
-    pub fn may_simplify(&self) -> bool {
-        self.may_simplify
-    }
+    pub fn may_simplify(&self) -> bool { unreachable!() 
+
+}
 
     /// Disallow any further calls to `simplify()` until a call to
     /// `complicate()` returns `true`.
-    pub fn disallow_simplify(&mut self) {
-        self.may_simplify = false;
-    }
+    pub fn disallow_simplify(&mut self) { unreachable!() 
+
+}
 
     /// Return whether a call to `complicate()` may be productive.
     ///
@@ -91,57 +91,57 @@ impl<T: ValueTree> Fuse<T> {
     /// - The most recent call to `complicate()` returned `true`.
     /// - `simplify()` has been called more recently than `complicate()` and
     ///   the last call returned `true`.
-    pub fn may_complicate(&self) -> bool {
-        self.may_complicate
-    }
+    pub fn may_complicate(&self) -> bool { unreachable!() 
+
+}
 
     /// Disallow any further calls to `complicate()` until a call to
     /// `simplify()` returns `true`.
-    pub fn disallow_complicate(&mut self) {
-        self.may_complicate = false;
-    }
+    pub fn disallow_complicate(&mut self) { unreachable!() 
+
+}
 
     /// Prevent any further shrinking operations from occurring.
-    pub fn freeze(&mut self) {
-        self.disallow_simplify();
-        self.disallow_complicate();
-    }
+    pub fn freeze(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T: ValueTree> ValueTree for Fuse<T> {
     type Value = T::Value;
 
-    fn current(&self) -> T::Value {
-        self.inner.current()
-    }
+    fn current(&self) -> T::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.may_simplify {
-            if self.inner.simplify() {
-                self.may_complicate = true;
-                true
-            } else {
-                self.may_simplify = false;
-                false
-            }
-        } else {
-            false
-        }
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        if self.may_complicate {
-            if self.inner.complicate() {
-                self.may_simplify = true;
-                true
-            } else {
-                self.may_complicate = false;
-                false
-            }
-        } else {
-            false
-        }
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

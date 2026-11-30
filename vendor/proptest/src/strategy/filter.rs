@@ -23,92 +23,92 @@ pub struct Filter<S, F> {
 }
 
 impl<S, F> Filter<S, F> {
-    pub(super) fn new(source: S, whence: Reason, fun: F) -> Self {
-        Self {
-            source,
-            whence,
-            fun: Arc::new(fun),
-        }
-    }
+    pub(super) fn new(source: S, whence: Reason, fun: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for Filter<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Filter")
-            .field("source", &self.source)
-            .field("whence", &self.whence)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for Filter<S, F> {
-    fn clone(&self) -> Self {
-        Filter {
-            source: self.source.clone(),
-            whence: "unused".into(),
-            fun: Arc::clone(&self.fun),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Strategy, F: Fn(&S::Value) -> bool> Strategy for Filter<S, F> {
     type Tree = Filter<S::Tree, F>;
     type Value = S::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        loop {
-            let val = self.source.new_tree(runner)?;
-            if !(self.fun)(&val.current()) {
-                runner.reject_local(self.whence.clone())?;
-            } else {
-                return Ok(Filter {
-                    source: val,
-                    whence: self.whence.clone(),
-                    fun: Arc::clone(&self.fun),
-                });
-            }
-        }
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree, F: Fn(&S::Value) -> bool> Filter<S, F> {
-    fn ensure_acceptable(&mut self) {
-        while !(self.fun)(&self.source.current()) {
-            if !self.source.complicate() {
-                panic!(
-                    "Unable to complicate filtered strategy \
-                     back into acceptable value"
-                );
-            }
-        }
-    }
+    fn ensure_acceptable(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree, F: Fn(&S::Value) -> bool> ValueTree for Filter<S, F> {
     type Value = S::Value;
 
-    fn current(&self) -> S::Value {
-        self.source.current()
-    }
+    fn current(&self) -> S::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.source.simplify() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        if self.source.complicate() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

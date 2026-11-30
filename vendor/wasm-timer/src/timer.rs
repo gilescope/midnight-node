@@ -459,15 +459,15 @@ impl Drop for Timer {
 }
 
 impl fmt::Debug for Timer {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("Timer").field("heap", &"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl PartialEq for HeapTimer {
-    fn eq(&self, other: &HeapTimer) -> bool {
-        self.at == other.at
-    }
+    fn eq(&self, other: &HeapTimer) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for HeapTimer {}
@@ -618,8 +618,8 @@ impl Default for TimerHandle {
 }
 
 impl fmt::Debug for TimerHandle {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("TimerHandle").field("inner", &"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 

@@ -69,64 +69,64 @@ impl BarState {
         let _ = self.draw(true, now);
     }
 
-    pub(crate) fn reset(&mut self, now: Instant, mode: Reset) {
-        // Always reset the estimator; this is the only reset that will occur if mode is
-        // `Reset::Eta`.
-        self.state.est.reset(now);
+    pub(crate) fn reset(&mut self, now: Instant, mode: Reset) { unreachable!() 
 
-        if let Reset::Elapsed | Reset::All = mode {
-            self.state.started = now;
-        }
 
-        if let Reset::All = mode {
-            self.state.pos.reset(now);
-            self.state.status = Status::InProgress;
 
-            for tracker in self.style.format_map.values_mut() {
-                tracker.reset(&self.state, now);
-            }
 
-            let _ = self.draw(false, now);
-        }
-    }
 
-    pub(crate) fn update(&mut self, now: Instant, f: impl FnOnce(&mut ProgressState), tick: bool) {
-        f(&mut self.state);
-        if tick {
-            self.tick(now);
-        }
-    }
 
-    pub(crate) fn unset_length(&mut self, now: Instant) {
-        self.state.len = None;
-        self.update_estimate_and_draw(now);
-    }
 
-    pub(crate) fn set_length(&mut self, now: Instant, len: u64) {
-        self.state.len = Some(len);
-        self.update_estimate_and_draw(now);
-    }
 
-    pub(crate) fn inc_length(&mut self, now: Instant, delta: u64) {
-        if let Some(len) = self.state.len {
-            self.state.len = Some(len.saturating_add(delta));
-        }
-        self.update_estimate_and_draw(now);
-    }
 
-    pub(crate) fn dec_length(&mut self, now: Instant, delta: u64) {
-        if let Some(len) = self.state.len {
-            self.state.len = Some(len.saturating_sub(delta));
-        }
-        self.update_estimate_and_draw(now);
-    }
 
-    pub(crate) fn set_tab_width(&mut self, tab_width: usize) {
-        self.tab_width = tab_width;
-        self.state.message.set_tab_width(tab_width);
-        self.state.prefix.set_tab_width(tab_width);
-        self.style.set_tab_width(tab_width);
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn update(&mut self, now: Instant, f: impl FnOnce(&mut ProgressState), tick: bool) { unreachable!() 
+
+
+
+
+}
+
+    pub(crate) fn unset_length(&mut self, now: Instant) { unreachable!() 
+
+
+}
+
+    pub(crate) fn set_length(&mut self, now: Instant, len: u64) { unreachable!() 
+
+
+}
+
+    pub(crate) fn inc_length(&mut self, now: Instant, delta: u64) { unreachable!() 
+
+
+
+
+}
+
+    pub(crate) fn dec_length(&mut self, now: Instant, delta: u64) { unreachable!() 
+
+
+
+
+}
+
+    pub(crate) fn set_tab_width(&mut self, tab_width: usize) { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn set_style(&mut self, style: ProgressStyle) {
         self.style = style;
@@ -149,46 +149,46 @@ impl BarState {
         let _ = self.draw(false, now);
     }
 
-    pub(crate) fn println(&mut self, now: Instant, msg: &str) {
-        let width = self.draw_target.width();
-        let mut drawable = match self.draw_target.drawable(true, now) {
-            Some(drawable) => drawable,
-            None => return,
-        };
+    pub(crate) fn println(&mut self, now: Instant, msg: &str) { unreachable!() 
 
-        let mut draw_state = drawable.state();
-        let lines: Vec<LineType> = msg.lines().map(|l| LineType::Text(Into::into(l))).collect();
-        // Empty msg should trigger newline as we are in println
-        if lines.is_empty() {
-            draw_state.lines.push(LineType::Empty);
-        } else {
-            draw_state.lines.extend(lines);
-        }
 
-        if let Some(width) = width {
-            if !matches!(self.state.status, Status::DoneHidden(_)) {
-                self.style
-                    .format_state(&self.state, &mut draw_state.lines, width);
-            }
-        }
 
-        drop(draw_state);
-        let _ = drawable.draw();
-    }
 
-    pub(crate) fn suspend<F: FnOnce() -> R, R>(&mut self, now: Instant, f: F) -> R {
-        if let Some((state, _)) = self.draw_target.remote() {
-            return state.write().unwrap().suspend(f, now);
-        }
 
-        if let Some(drawable) = self.draw_target.drawable(true, now) {
-            let _ = drawable.clear();
-        }
 
-        let ret = f();
-        let _ = self.draw(true, Instant::now());
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn suspend<F: FnOnce() -> R, R>(&mut self, now: Instant, f: F) -> R { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn draw(&mut self, mut force_draw: bool, now: Instant) -> io::Result<()> {
         // `|= self.is_finished()` should not be needed here, but we used to always draw for
@@ -337,18 +337,18 @@ impl ProgressState {
         self.pos.pos.load(Ordering::Relaxed)
     }
 
-    pub fn set_pos(&mut self, pos: u64) {
-        self.pos.set(pos);
-    }
+    pub fn set_pos(&mut self, pos: u64) { unreachable!() 
+
+}
 
     #[allow(clippy::len_without_is_empty)]
     pub fn len(&self) -> Option<u64> {
         self.len
     }
 
-    pub fn set_len(&mut self, len: u64) {
-        self.len = Some(len);
-    }
+    pub fn set_len(&mut self, len: u64) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -583,19 +583,19 @@ impl AtomicPosition {
         true
     }
 
-    fn reset(&self, now: Instant) {
-        self.set(0);
-        let elapsed = (now.saturating_duration_since(self.start)).as_nanos() as u64;
-        self.prev.store(elapsed, Ordering::Release);
-    }
+    fn reset(&self, now: Instant) { unreachable!() 
 
-    pub(crate) fn inc(&self, delta: u64) {
-        self.pos.fetch_add(delta, Ordering::SeqCst);
-    }
 
-    pub(crate) fn dec(&self, delta: u64) {
-        self.pos.fetch_sub(delta, Ordering::SeqCst);
-    }
+
+}
+
+    pub(crate) fn inc(&self, delta: u64) { unreachable!() 
+
+}
+
+    pub(crate) fn dec(&self, delta: u64) { unreachable!() 
+
+}
 
     pub(crate) fn set(&self, pos: u64) {
         self.pos.store(pos, Ordering::Release);

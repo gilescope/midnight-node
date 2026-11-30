@@ -74,9 +74,9 @@ impl<Tz: TimeZone> Date<Tz> {
     /// The local date should be constructed via the `TimeZone` trait.
     #[inline]
     #[must_use]
-    pub fn from_utc(date: NaiveDate, offset: Tz::Offset) -> Date<Tz> {
-        Date { date, offset }
-    }
+    pub fn from_utc(date: NaiveDate, offset: Tz::Offset) -> Date<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date and given `NaiveTime`.
     /// The offset in the current date is preserved.
@@ -84,10 +84,10 @@ impl<Tz: TimeZone> Date<Tz> {
     /// Returns `None` on invalid datetime.
     #[inline]
     #[must_use]
-    pub fn and_time(&self, time: NaiveTime) -> Option<DateTime<Tz>> {
-        let localdt = self.naive_local().and_time(time);
-        self.timezone().from_local_datetime(&localdt).single()
-    }
+    pub fn and_time(&self, time: NaiveTime) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute and second.
     /// The offset in the current date is preserved.
@@ -96,9 +96,9 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use and_hms_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn and_hms(&self, hour: u32, min: u32, sec: u32) -> DateTime<Tz> {
-        self.and_hms_opt(hour, min, sec).expect("invalid time")
-    }
+    pub fn and_hms(&self, hour: u32, min: u32, sec: u32) -> DateTime<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute and second.
     /// The offset in the current date is preserved.
@@ -106,9 +106,9 @@ impl<Tz: TimeZone> Date<Tz> {
     /// Returns `None` on invalid hour, minute and/or second.
     #[inline]
     #[must_use]
-    pub fn and_hms_opt(&self, hour: u32, min: u32, sec: u32) -> Option<DateTime<Tz>> {
-        NaiveTime::from_hms_opt(hour, min, sec).and_then(|time| self.and_time(time))
-    }
+    pub fn and_hms_opt(&self, hour: u32, min: u32, sec: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
     /// The millisecond part can exceed 1,000 in order to represent the leap second.
@@ -118,9 +118,9 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use and_hms_milli_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn and_hms_milli(&self, hour: u32, min: u32, sec: u32, milli: u32) -> DateTime<Tz> {
-        self.and_hms_milli_opt(hour, min, sec, milli).expect("invalid time")
-    }
+    pub fn and_hms_milli(&self, hour: u32, min: u32, sec: u32, milli: u32) -> DateTime<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
     /// The millisecond part can exceed 1,000 in order to represent the leap second.
@@ -135,9 +135,9 @@ impl<Tz: TimeZone> Date<Tz> {
         min: u32,
         sec: u32,
         milli: u32,
-    ) -> Option<DateTime<Tz>> {
-        NaiveTime::from_hms_milli_opt(hour, min, sec, milli).and_then(|time| self.and_time(time))
-    }
+    ) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
     /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
@@ -147,9 +147,9 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use and_hms_micro_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn and_hms_micro(&self, hour: u32, min: u32, sec: u32, micro: u32) -> DateTime<Tz> {
-        self.and_hms_micro_opt(hour, min, sec, micro).expect("invalid time")
-    }
+    pub fn and_hms_micro(&self, hour: u32, min: u32, sec: u32, micro: u32) -> DateTime<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
     /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
@@ -164,9 +164,9 @@ impl<Tz: TimeZone> Date<Tz> {
         min: u32,
         sec: u32,
         micro: u32,
-    ) -> Option<DateTime<Tz>> {
-        NaiveTime::from_hms_micro_opt(hour, min, sec, micro).and_then(|time| self.and_time(time))
-    }
+    ) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
     /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
@@ -176,9 +176,9 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use and_hms_nano_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn and_hms_nano(&self, hour: u32, min: u32, sec: u32, nano: u32) -> DateTime<Tz> {
-        self.and_hms_nano_opt(hour, min, sec, nano).expect("invalid time")
-    }
+    pub fn and_hms_nano(&self, hour: u32, min: u32, sec: u32, nano: u32) -> DateTime<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
     /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
@@ -193,9 +193,9 @@ impl<Tz: TimeZone> Date<Tz> {
         min: u32,
         sec: u32,
         nano: u32,
-    ) -> Option<DateTime<Tz>> {
-        NaiveTime::from_hms_nano_opt(hour, min, sec, nano).and_then(|time| self.and_time(time))
-    }
+    ) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `Date` for the next date.
     ///
@@ -203,18 +203,18 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use succ_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn succ(&self) -> Date<Tz> {
-        self.succ_opt().expect("out of bound")
-    }
+    pub fn succ(&self) -> Date<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `Date` for the next date.
     ///
     /// Returns `None` when `self` is the last representable date.
     #[inline]
     #[must_use]
-    pub fn succ_opt(&self) -> Option<Date<Tz>> {
-        self.date.succ_opt().map(|date| Date::from_utc(date, self.offset.clone()))
-    }
+    pub fn succ_opt(&self) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `Date` for the prior date.
     ///
@@ -222,60 +222,60 @@ impl<Tz: TimeZone> Date<Tz> {
     #[deprecated(since = "0.4.23", note = "Use pred_opt() instead")]
     #[inline]
     #[must_use]
-    pub fn pred(&self) -> Date<Tz> {
-        self.pred_opt().expect("out of bound")
-    }
+    pub fn pred(&self) -> Date<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `Date` for the prior date.
     ///
     /// Returns `None` when `self` is the first representable date.
     #[inline]
     #[must_use]
-    pub fn pred_opt(&self) -> Option<Date<Tz>> {
-        self.date.pred_opt().map(|date| Date::from_utc(date, self.offset.clone()))
-    }
+    pub fn pred_opt(&self) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     /// Retrieves an associated offset from UTC.
     #[inline]
     #[must_use]
-    pub fn offset(&self) -> &Tz::Offset {
-        &self.offset
-    }
+    pub fn offset(&self) -> &Tz::Offset { unreachable!() 
+
+}
 
     /// Retrieves an associated time zone.
     #[inline]
     #[must_use]
-    pub fn timezone(&self) -> Tz {
-        TimeZone::from_offset(&self.offset)
-    }
+    pub fn timezone(&self) -> Tz { unreachable!() 
+
+}
 
     /// Changes the associated time zone.
     /// This does not change the actual `Date` (but will change the string representation).
     #[inline]
     #[must_use]
-    pub fn with_timezone<Tz2: TimeZone>(&self, tz: &Tz2) -> Date<Tz2> {
-        tz.from_utc_date(&self.date)
-    }
+    pub fn with_timezone<Tz2: TimeZone>(&self, tz: &Tz2) -> Date<Tz2> { unreachable!() 
+
+}
 
     /// Adds given `TimeDelta` to the current date.
     ///
     /// Returns `None` when it will result in overflow.
     #[inline]
     #[must_use]
-    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> {
-        let date = self.date.checked_add_signed(rhs)?;
-        Some(Date { date, offset: self.offset })
-    }
+    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> { unreachable!() 
+
+
+}
 
     /// Subtracts given `TimeDelta` from the current date.
     ///
     /// Returns `None` when it will result in overflow.
     #[inline]
     #[must_use]
-    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> {
-        let date = self.date.checked_sub_signed(rhs)?;
-        Some(Date { date, offset: self.offset })
-    }
+    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> { unreachable!() 
+
+
+}
 
     /// Subtracts another `Date` from the current date.
     /// Returns a `TimeDelta` of integral numbers.
@@ -284,16 +284,16 @@ impl<Tz: TimeZone> Date<Tz> {
     /// as all possible output fits in the range of `TimeDelta`.
     #[inline]
     #[must_use]
-    pub fn signed_duration_since<Tz2: TimeZone>(self, rhs: Date<Tz2>) -> TimeDelta {
-        self.date.signed_duration_since(rhs.date)
-    }
+    pub fn signed_duration_since<Tz2: TimeZone>(self, rhs: Date<Tz2>) -> TimeDelta { unreachable!() 
+
+}
 
     /// Returns a view to the naive UTC date.
     #[inline]
     #[must_use]
-    pub fn naive_utc(&self) -> NaiveDate {
-        self.date
-    }
+    pub fn naive_utc(&self) -> NaiveDate { unreachable!() 
+
+}
 
     /// Returns a view to the naive local date.
     ///
@@ -302,15 +302,15 @@ impl<Tz: TimeZone> Date<Tz> {
     /// but provided for the consistency.
     #[inline]
     #[must_use]
-    pub fn naive_local(&self) -> NaiveDate {
-        self.date
-    }
+    pub fn naive_local(&self) -> NaiveDate { unreachable!() 
+
+}
 
     /// Returns the number of whole years from the given `base` until `self`.
     #[must_use]
-    pub fn years_since(&self, base: Self) -> Option<u32> {
-        self.date.years_since(base.date)
-    }
+    pub fn years_since(&self, base: Self) -> Option<u32> { unreachable!() 
+
+}
 
     /// The minimum possible `Date`.
     pub const MIN_UTC: Date<Utc> = Date { date: NaiveDate::MIN, offset: Utc };
@@ -322,8 +322,8 @@ impl<Tz: TimeZone> Date<Tz> {
 fn map_local<Tz: TimeZone, F>(d: &Date<Tz>, mut f: F) -> Option<Date<Tz>>
 where
     F: FnMut(NaiveDate) -> Option<NaiveDate>,
-{
-    f(d.naive_local()).and_then(|date| d.timezone().from_local_date(&date).single())
+{ unreachable!() 
+
 }
 
 impl<Tz: TimeZone> Date<Tz>
@@ -338,9 +338,9 @@ where
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new_with_offset(Some(self.naive_local()), None, &self.offset, items)
-    }
+    { unreachable!() 
+
+}
 
     /// Formats the date with the specified format string.
     /// See the [`crate::format::strftime`] module
@@ -348,9 +348,9 @@ where
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_with_items(StrftimeItems::new(fmt))
-    }
+    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Formats the date with the specified formatting items and locale.
     #[cfg(all(feature = "unstable-locales", feature = "alloc"))]
@@ -364,15 +364,15 @@ where
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new_with_offset_and_locale(
-            Some(self.naive_local()),
-            None,
-            &self.offset,
-            items,
-            locale,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Formats the date with the specified format string and locale.
     /// See the [`crate::format::strftime`] module
@@ -384,83 +384,83 @@ where
         &self,
         fmt: &'a str,
         locale: Locale,
-    ) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_localized_with_items(StrftimeItems::new_with_locale(fmt, locale), locale)
-    }
+    ) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Datelike for Date<Tz> {
     #[inline]
-    fn year(&self) -> i32 {
-        self.naive_local().year()
-    }
+    fn year(&self) -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn month(&self) -> u32 {
-        self.naive_local().month()
-    }
+    fn month(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn month0(&self) -> u32 {
-        self.naive_local().month0()
-    }
+    fn month0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn day(&self) -> u32 {
-        self.naive_local().day()
-    }
+    fn day(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn day0(&self) -> u32 {
-        self.naive_local().day0()
-    }
+    fn day0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn ordinal(&self) -> u32 {
-        self.naive_local().ordinal()
-    }
+    fn ordinal(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn ordinal0(&self) -> u32 {
-        self.naive_local().ordinal0()
-    }
+    fn ordinal0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn weekday(&self) -> Weekday {
-        self.naive_local().weekday()
-    }
+    fn weekday(&self) -> Weekday { unreachable!() 
+
+}
     #[inline]
-    fn iso_week(&self) -> IsoWeek {
-        self.naive_local().iso_week()
-    }
+    fn iso_week(&self) -> IsoWeek { unreachable!() 
+
+}
 
     #[inline]
-    fn with_year(&self, year: i32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_year(year))
-    }
+    fn with_year(&self, year: i32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_month(&self, month: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_month(month))
-    }
+    fn with_month(&self, month: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_month0(&self, month0: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_month0(month0))
-    }
+    fn with_month0(&self, month0: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_day(&self, day: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_day(day))
-    }
+    fn with_day(&self, day: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_day0(&self, day0: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_day0(day0))
-    }
+    fn with_day0(&self, day0: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_ordinal(&self, ordinal: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_ordinal(ordinal))
-    }
+    fn with_ordinal(&self, ordinal: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 
     #[inline]
-    fn with_ordinal0(&self, ordinal0: u32) -> Option<Date<Tz>> {
-        map_local(self, |date| date.with_ordinal0(ordinal0))
-    }
+    fn with_ordinal0(&self, ordinal0: u32) -> Option<Date<Tz>> { unreachable!() 
+
+}
 }
 
 // we need them as automatic impls cannot handle associated types
@@ -468,29 +468,29 @@ impl<Tz: TimeZone> Copy for Date<Tz> where <Tz as TimeZone>::Offset: Copy {}
 unsafe impl<Tz: TimeZone> Send for Date<Tz> where <Tz as TimeZone>::Offset: Send {}
 
 impl<Tz: TimeZone, Tz2: TimeZone> PartialEq<Date<Tz2>> for Date<Tz> {
-    fn eq(&self, other: &Date<Tz2>) -> bool {
-        self.date == other.date
-    }
+    fn eq(&self, other: &Date<Tz2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Eq for Date<Tz> {}
 
 impl<Tz: TimeZone> PartialOrd for Date<Tz> {
-    fn partial_cmp(&self, other: &Date<Tz>) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Date<Tz>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Ord for Date<Tz> {
-    fn cmp(&self, other: &Date<Tz>) -> Ordering {
-        self.date.cmp(&other.date)
-    }
+    fn cmp(&self, other: &Date<Tz>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> hash::Hash for Date<Tz> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.date.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Add<TimeDelta> for Date<Tz> {
@@ -498,17 +498,17 @@ impl<Tz: TimeZone> Add<TimeDelta> for Date<Tz> {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: TimeDelta) -> Date<Tz> {
-        self.checked_add_signed(rhs).expect("`Date + TimeDelta` overflowed")
-    }
+    fn add(self, rhs: TimeDelta) -> Date<Tz> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> AddAssign<TimeDelta> for Date<Tz> {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: TimeDelta) {
-        self.date = self.date.checked_add_signed(rhs).expect("`Date + TimeDelta` overflowed");
-    }
+    fn add_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Sub<TimeDelta> for Date<Tz> {
@@ -516,43 +516,43 @@ impl<Tz: TimeZone> Sub<TimeDelta> for Date<Tz> {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> Date<Tz> {
-        self.checked_sub_signed(rhs).expect("`Date - TimeDelta` overflowed")
-    }
+    fn sub(self, rhs: TimeDelta) -> Date<Tz> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> SubAssign<TimeDelta> for Date<Tz> {
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: TimeDelta) {
-        self.date = self.date.checked_sub_signed(rhs).expect("`Date - TimeDelta` overflowed");
-    }
+    fn sub_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Sub<Date<Tz>> for Date<Tz> {
     type Output = TimeDelta;
 
     #[inline]
-    fn sub(self, rhs: Date<Tz>) -> TimeDelta {
-        self.signed_duration_since(rhs)
-    }
+    fn sub(self, rhs: Date<Tz>) -> TimeDelta { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> fmt::Debug for Date<Tz> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.naive_local().fmt(f)?;
-        self.offset.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<Tz: TimeZone> fmt::Display for Date<Tz>
 where
     Tz::Offset: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.naive_local().fmt(f)?;
-        self.offset.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -560,9 +560,9 @@ impl<Tz: TimeZone> defmt::Format for Date<Tz>
 where
     Tz::Offset: defmt::Format,
 {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "{}{}", self.naive_local(), self.offset);
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 // Note that implementation of Arbitrary cannot be automatically derived for Date<Tz>, due to
@@ -573,11 +573,11 @@ where
     Tz: TimeZone,
     <Tz as TimeZone>::Offset: arbitrary::Arbitrary<'a>,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Date<Tz>> {
-        let date = NaiveDate::arbitrary(u)?;
-        let offset = <Tz as TimeZone>::Offset::arbitrary(u)?;
-        Ok(Date::from_utc(date, offset))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Date<Tz>> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -605,24 +605,24 @@ pub struct Guid(pub [u8; 16]);
 
 impl Guid {
     #[inline]
-    pub fn data1(self) -> U32<LE> {
-        U32::from_bytes(self.0[0..4].try_into().unwrap())
-    }
+    pub fn data1(self) -> U32<LE> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn data2(self) -> U16<LE> {
-        U16::from_bytes(self.0[4..6].try_into().unwrap())
-    }
+    pub fn data2(self) -> U16<LE> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn data3(self) -> U16<LE> {
-        U16::from_bytes(self.0[6..8].try_into().unwrap())
-    }
+    pub fn data3(self) -> U16<LE> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn data4(self) -> [u8; 8] {
-        self.0[8..16].try_into().unwrap()
-    }
+    pub fn data4(self) -> [u8; 8] { unreachable!() 
+
+}
 }
 
 pub use Guid as ClsId;
@@ -1934,13 +1934,13 @@ pub struct ImageImportDescriptor {
 impl ImageImportDescriptor {
     /// Tell whether this import descriptor is the null descriptor
     /// (used to mark the end of the iterator array in a PE)
-    pub fn is_null(&self) -> bool {
-        self.original_first_thunk.get(LE) == 0
-            && self.time_date_stamp.get(LE) == 0
-            && self.forwarder_chain.get(LE) == 0
-            && self.name.get(LE) == 0
-            && self.first_thunk.get(LE) == 0
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 //
@@ -1988,16 +1988,16 @@ pub struct ImageDelayloadDescriptor {
 impl ImageDelayloadDescriptor {
     /// Tell whether this delay-load import descriptor is the null descriptor
     /// (used to mark the end of the iterator array in a PE)
-    pub fn is_null(&self) -> bool {
-        self.attributes.get(LE) == 0
-            && self.dll_name_rva.get(LE) == 0
-            && self.module_handle_rva.get(LE) == 0
-            && self.import_address_table_rva.get(LE) == 0
-            && self.import_name_table_rva.get(LE) == 0
-            && self.bound_import_address_table_rva.get(LE) == 0
-            && self.unload_information_table_rva.get(LE) == 0
-            && self.time_date_stamp.get(LE) == 0
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Delay load version 2 flag for `ImageDelayloadDescriptor::attributes`.

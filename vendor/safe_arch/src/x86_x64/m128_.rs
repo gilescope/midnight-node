@@ -106,112 +106,112 @@ impl From<m128> for [f32; 4] {
 
 impl Debug for m128 {
   /// Debug formats each float.
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "m128(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Debug::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for m128 {
   /// Display formats each float, and leaves the type name off of the font.
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Display::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Binary for m128 {
   /// Binary formats each float's bit pattern (via [`f32::to_bits`]).
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Binary::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerExp for m128 {
   /// LowerExp formats each float.
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerExp::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperExp for m128 {
   /// UpperExp formats each float.
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperExp::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerHex for m128 {
   /// LowerHex formats each float's bit pattern (via [`f32::to_bits`]).
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerHex::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperHex for m128 {
   /// UpperHex formats each float's bit pattern (via [`f32::to_bits`]).
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperHex::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Octal for m128 {
   /// Octal formats each float's bit pattern (via [`f32::to_bits`]).
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Octal::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

@@ -37,9 +37,9 @@ pub trait WritableBuffer {
     fn write_pod_slice<T: Pod>(&mut self, val: &[T])
     where
         Self: Sized,
-    {
-        self.write_bytes(bytes_of_slice(val))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> dyn WritableBuffer + 'a {
@@ -49,9 +49,9 @@ impl<'a> dyn WritableBuffer + 'a {
     }
 
     /// Writes the specified `Pod` slice at the end of the buffer.
-    pub fn write_slice<T: Pod>(&mut self, val: &[T]) {
-        self.write_bytes(bytes_of_slice(val))
-    }
+    pub fn write_slice<T: Pod>(&mut self, val: &[T]) { unreachable!() 
+
+}
 }
 
 impl WritableBuffer for Vec<u8> {
@@ -97,53 +97,53 @@ pub struct StreamingBuffer<W> {
 #[cfg(feature = "std")]
 impl<W> StreamingBuffer<W> {
     /// Create a new `StreamingBuffer` backed by the given writer.
-    pub fn new(writer: W) -> Self {
-        StreamingBuffer {
-            writer,
-            len: 0,
-            result: Ok(()),
-        }
-    }
+    pub fn new(writer: W) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Unwraps this [`StreamingBuffer`] giving back the original writer.
-    pub fn into_inner(self) -> W {
-        self.writer
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 
     /// Returns any error that occurred during writing.
-    pub fn result(&mut self) -> Result<(), io::Error> {
-        mem::replace(&mut self.result, Ok(()))
-    }
+    pub fn result(&mut self) -> Result<(), io::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<W: io::Write> WritableBuffer for StreamingBuffer<W> {
     #[inline]
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn reserve(&mut self, _size: usize) -> Result<(), ()> {
-        Ok(())
-    }
+    fn reserve(&mut self, _size: usize) -> Result<(), ()> { unreachable!() 
+
+}
 
     #[inline]
-    fn resize(&mut self, new_len: usize) {
-        debug_assert!(self.len <= new_len);
-        while self.len < new_len {
-            let write_amt = (new_len - self.len - 1) % 1024 + 1;
-            self.write_bytes(&[0; 1024][..write_amt]);
-        }
-    }
+    fn resize(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn write_bytes(&mut self, val: &[u8]) {
-        if self.result.is_ok() {
-            self.result = self.writer.write_all(val);
-        }
-        self.len += val.len();
-    }
+    fn write_bytes(&mut self, val: &[u8]) { unreachable!() 
+
+
+
+
+}
 }
 
 /// A trait for mutable byte slices.
@@ -168,51 +168,51 @@ impl<'a> BytesMut for &'a mut [u8] {
 ///
 /// Returns the number of bytes written.
 #[allow(dead_code)]
-pub(crate) fn write_uleb128(buf: &mut Vec<u8>, mut val: u64) -> usize {
-    let mut len = 0;
-    loop {
-        let mut byte = (val & 0x7f) as u8;
-        val >>= 7;
-        let done = val == 0;
-        if !done {
-            byte |= 0x80;
-        }
+pub(crate) fn write_uleb128(buf: &mut Vec<u8>, mut val: u64) -> usize { unreachable!() 
 
-        buf.push(byte);
-        len += 1;
 
-        if done {
-            return len;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Write a signed number using the LEB128 encoding to a buffer.
 ///
 /// Returns the number of bytes written.
 #[allow(dead_code)]
-pub(crate) fn write_sleb128(buf: &mut Vec<u8>, mut val: i64) -> usize {
-    let mut len = 0;
-    loop {
-        let mut byte = val as u8;
-        // Keep the sign bit for testing
-        val >>= 6;
-        let done = val == 0 || val == -1;
-        if done {
-            byte &= !0x80;
-        } else {
-            // Remove the sign bit
-            val >>= 1;
-            byte |= 0x80;
-        }
+pub(crate) fn write_sleb128(buf: &mut Vec<u8>, mut val: i64) -> usize { unreachable!() 
 
-        buf.push(byte);
-        len += 1;
 
-        if done {
-            return len;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn align(offset: usize, size: usize) -> usize {
@@ -220,8 +220,8 @@ pub(crate) fn align(offset: usize, size: usize) -> usize {
 }
 
 #[allow(dead_code)]
-pub(crate) fn align_u32(offset: u32, size: u32) -> u32 {
-    (offset + (size - 1)) & !(size - 1)
+pub(crate) fn align_u32(offset: u32, size: u32) -> u32 { unreachable!() 
+
 }
 
 #[allow(dead_code)]

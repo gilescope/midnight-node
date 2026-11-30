@@ -284,15 +284,15 @@ impl Uuid {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_slice(b: &[u8]) -> Result<Uuid, Error> {
-        if b.len() != 16 {
-            return Err(Error(ErrorKind::ParseByteLength { len: b.len() }));
-        }
+    pub fn from_slice(b: &[u8]) -> Result<Uuid, Error> { unreachable!() 
 
-        let mut bytes: Bytes = [0; 16];
-        bytes.copy_from_slice(b);
-        Ok(Uuid::from_bytes(bytes))
-    }
+
+
+
+
+
+
+}
 
     /// Creates a UUID using the supplied bytes in little endian order.
     ///
@@ -325,15 +325,15 @@ impl Uuid {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_slice_le(b: &[u8]) -> Result<Uuid, Error> {
-        if b.len() != 16 {
-            return Err(Error(ErrorKind::ParseByteLength { len: b.len() }));
-        }
+    pub fn from_slice_le(b: &[u8]) -> Result<Uuid, Error> { unreachable!() 
 
-        let mut bytes: Bytes = [0; 16];
-        bytes.copy_from_slice(b);
-        Ok(Uuid::from_bytes_le(bytes))
-    }
+
+
+
+
+
+
+}
 
     /// Creates a UUID using the supplied bytes.
     ///
@@ -431,9 +431,9 @@ impl Uuid {
     /// # }
     /// ```
     #[inline]
-    pub fn from_bytes_ref(bytes: &Bytes) -> &Uuid {
-        unsafe_transmute_ref!(bytes)
-    }
+    pub fn from_bytes_ref(bytes: &Bytes) -> &Uuid { unreachable!() 
+
+}
 
     // NOTE: There is no `from_u128_ref` because in little-endian
     // environments the value isn't properly encoded. Callers would
@@ -634,9 +634,9 @@ impl Builder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_slice(b: &[u8]) -> Result<Self, Error> {
-        Ok(Builder(Uuid::from_slice(b)?))
-    }
+    pub fn from_slice(b: &[u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Creates a `Builder` using the supplied bytes in little endian order.
     ///
@@ -669,9 +669,9 @@ impl Builder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_slice_le(b: &[u8]) -> Result<Self, Error> {
-        Ok(Builder(Uuid::from_slice_le(b)?))
-    }
+    pub fn from_slice_le(b: &[u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Creates a `Builder` from four field values.
     ///
@@ -783,10 +783,10 @@ impl Builder {
     }
 
     /// Specifies the variant of the UUID.
-    pub fn set_variant(&mut self, v: Variant) -> &mut Self {
-        *self = Builder(self.0).with_variant(v);
-        self
-    }
+    pub fn set_variant(&mut self, v: Variant) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specifies the variant of the UUID.
     pub const fn with_variant(mut self, v: Variant) -> Self {
@@ -803,10 +803,10 @@ impl Builder {
     }
 
     /// Specifies the version number of the UUID.
-    pub fn set_version(&mut self, v: Version) -> &mut Self {
-        *self = Builder(self.0).with_version(v);
-        self
-    }
+    pub fn set_version(&mut self, v: Version) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specifies the version number of the UUID.
     pub const fn with_version(mut self, v: Version) -> Self {

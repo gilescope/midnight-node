@@ -64,12 +64,12 @@ pub trait FailurePersistence: Send + Sync + fmt::Debug {
     fn load_persisted_failures2(
         &self,
         source_file: Option<&'static str>,
-    ) -> Vec<PersistedSeed> {
-        self.load_persisted_failures(source_file)
-            .into_iter()
-            .map(|seed| PersistedSeed(Seed::XorShift(seed)))
-            .collect()
-    }
+    ) -> Vec<PersistedSeed> { unreachable!() 
+
+
+
+
+}
 
     /// Use `load_persisted_failures2` instead.
     ///
@@ -94,14 +94,14 @@ pub trait FailurePersistence: Send + Sync + fmt::Debug {
         source_file: Option<&'static str>,
         seed: PersistedSeed,
         shrunken_value: &dyn fmt::Debug,
-    ) {
-        match seed.0 {
-            Seed::XorShift(seed) => {
-                self.save_persisted_failure(source_file, seed, shrunken_value)
-            }
-            _ => (),
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Use `save_persisted_failures2` instead.
     ///
@@ -131,9 +131,9 @@ pub trait FailurePersistence: Send + Sync + fmt::Debug {
 impl<'a, 'b> PartialEq<dyn FailurePersistence + 'b>
     for dyn FailurePersistence + 'a
 {
-    fn eq(&self, other: &(dyn FailurePersistence + 'b)) -> bool {
-        FailurePersistence::eq(self, other)
-    }
+    fn eq(&self, other: &(dyn FailurePersistence + 'b)) -> bool { unreachable!() 
+
+}
 }
 
 impl Clone for Box<dyn FailurePersistence> {

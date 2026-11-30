@@ -426,21 +426,21 @@ impl PoolingInstanceAllocator {
     fn validate_component_instance_size(
         &self,
         offsets: &VMComponentOffsets<HostPtr>,
-    ) -> Result<()> {
-        if usize::try_from(offsets.size_of_vmctx()).unwrap() <= self.limits.component_instance_size
-        {
-            return Ok(());
-        }
+    ) -> Result<()> { unreachable!() 
 
-        // TODO: Add context with detailed accounting of what makes up all the
-        // `VMComponentContext`'s space like we do for module instances.
-        bail!(
-            "instance allocation for this component requires {} bytes of `VMComponentContext` \
-             space which exceeds the configured maximum of {} bytes",
-            offsets.size_of_vmctx(),
-            self.limits.component_instance_size
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn flush_decommit_queue(&self, mut locked_queue: MutexGuard<'_, DecommitQueue>) -> bool {
         // Take the queue out of the mutex and drop the lock, to minimize
@@ -508,68 +508,68 @@ unsafe impl InstanceAllocatorImpl for PoolingInstanceAllocator {
         component: &Component,
         offsets: &VMComponentOffsets<HostPtr>,
         get_module: &'a dyn Fn(StaticModuleIndex) -> &'a Module,
-    ) -> Result<()> {
-        self.validate_component_instance_size(offsets)
-            .context("component instance size does not fit in pooling allocator requirements")?;
+    ) -> Result<()> { unreachable!() 
 
-        let mut num_core_instances = 0;
-        let mut num_memories = 0;
-        let mut num_tables = 0;
-        for init in &component.initializers {
-            use wasmtime_environ::component::GlobalInitializer::*;
-            use wasmtime_environ::component::InstantiateModule;
-            match init {
-                InstantiateModule(InstantiateModule::Import(_, _)) => {
-                    num_core_instances += 1;
-                    // Can't statically account for the total vmctx size, number
-                    // of memories, and number of tables in this component.
-                }
-                InstantiateModule(InstantiateModule::Static(static_module_index, _)) => {
-                    let module = get_module(*static_module_index);
-                    let offsets = VMOffsets::new(HostPtr, &module);
-                    self.validate_module_impl(module, &offsets)?;
-                    num_core_instances += 1;
-                    num_memories += module.num_defined_memories();
-                    num_tables += module.num_defined_tables();
-                }
-                LowerImport { .. }
-                | ExtractMemory(_)
-                | ExtractTable(_)
-                | ExtractRealloc(_)
-                | ExtractCallback(_)
-                | ExtractPostReturn(_)
-                | Resource(_) => {}
-            }
-        }
 
-        if num_core_instances
-            > usize::try_from(self.limits.max_core_instances_per_component).unwrap()
-        {
-            bail!(
-                "The component transitively contains {num_core_instances} core module instances, \
-                 which exceeds the configured maximum of {} in the pooling allocator",
-                self.limits.max_core_instances_per_component
-            );
-        }
 
-        if num_memories > usize::try_from(self.limits.max_memories_per_component).unwrap() {
-            bail!(
-                "The component transitively contains {num_memories} Wasm linear memories, which \
-                 exceeds the configured maximum of {} in the pooling allocator",
-                self.limits.max_memories_per_component
-            );
-        }
 
-        if num_tables > usize::try_from(self.limits.max_tables_per_component).unwrap() {
-            bail!(
-                "The component transitively contains {num_tables} tables, which exceeds the \
-                 configured maximum of {} in the pooling allocator",
-                self.limits.max_tables_per_component
-            );
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn validate_module_impl(&self, module: &Module, offsets: &VMOffsets<HostPtr>) -> Result<()> {
         self.validate_memory_plans(module)
@@ -587,23 +587,23 @@ unsafe impl InstanceAllocatorImpl for PoolingInstanceAllocator {
     }
 
     #[cfg(feature = "component-model")]
-    fn increment_component_instance_count(&self) -> Result<()> {
-        let old_count = self.live_component_instances.fetch_add(1, Ordering::AcqRel);
-        if old_count >= u64::from(self.limits.total_component_instances) {
-            self.decrement_component_instance_count();
-            return Err(PoolConcurrencyLimitError::new(
-                usize::try_from(self.limits.total_component_instances).unwrap(),
-                "component instances",
-            )
-            .into());
-        }
-        Ok(())
-    }
+    fn increment_component_instance_count(&self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
-    fn decrement_component_instance_count(&self) {
-        self.live_component_instances.fetch_sub(1, Ordering::AcqRel);
-    }
+    fn decrement_component_instance_count(&self) { unreachable!() 
+
+}
 
     fn increment_core_instance_count(&self) -> Result<()> {
         let old_count = self.live_core_instances.fetch_add(1, Ordering::AcqRel);
@@ -699,26 +699,26 @@ unsafe impl InstanceAllocatorImpl for PoolingInstanceAllocator {
     }
 
     #[cfg(feature = "async")]
-    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> {
-        self.with_flush_and_retry(|| self.stacks.allocate())
-    }
+    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
-    unsafe fn deallocate_fiber_stack(&self, mut stack: wasmtime_fiber::FiberStack) {
-        let mut queue = DecommitQueue::default();
-        // SAFETY: the stack is no longer in use by definition when this
-        // function is called and memory ranges pushed here are otherwise no
-        // longer in use.
-        unsafe {
-            self.stacks
-                .zero_stack(&mut stack, |ptr, len| queue.push_raw(ptr, len));
-        }
-        // SAFETY: this stack's memory regions were enqueued above.
-        unsafe {
-            queue.push_stack(stack);
-        }
-        self.merge_or_flush(queue);
-    }
+    unsafe fn deallocate_fiber_stack(&self, mut stack: wasmtime_fiber::FiberStack) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn purge_module(&self, module: CompiledModuleId) {
         self.memories.purge_module(module);

@@ -18,9 +18,9 @@ impl Engine {
         Self { h: *h }
     }
 
-    pub(super) fn reset(&mut self, h: &[u64; STATE_LEN]) {
-        self.h = *h;
-    }
+    pub(super) fn reset(&mut self, h: &[u64; STATE_LEN]) { unreachable!() 
+
+}
 
     /// Process a block in bytes with the SHA-2 32bits algorithm.
     pub fn blocks(&mut self, block: &[u8]) {
@@ -29,38 +29,38 @@ impl Engine {
     }
 
     #[allow(dead_code)]
-    pub(super) fn output_224bits(&self, out: &mut [u8; 28]) {
-        write_u64v_be(&mut out[0..24], &self.h[0..3]);
-        write_u32_be(&mut out[24..28], (self.h[3] >> 32) as u32);
-    }
+    pub(super) fn output_224bits(&self, out: &mut [u8; 28]) { unreachable!() 
+
+
+}
 
     #[allow(dead_code)]
-    pub(super) fn output_256bits(&self, out: &mut [u8; 32]) {
-        write_u64v_be(out, &self.h[0..4]);
-    }
+    pub(super) fn output_256bits(&self, out: &mut [u8; 32]) { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(super) fn output_384bits(&self, out: &mut [u8; 48]) {
-        write_u64v_be(out, &self.h[0..6])
-    }
+    pub(super) fn output_384bits(&self, out: &mut [u8; 48]) { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(super) fn output_512bits(&self, out: &mut [u8; 64]) {
-        write_u64v_be(out, &self.h[0..8])
-    }
+    pub(super) fn output_512bits(&self, out: &mut [u8; 64]) { unreachable!() 
 
-    pub(super) fn output_224bits_at(&self, out: &mut [u8]) {
-        write_u64v_be(&mut out[0..24], &self.h[0..3]);
-        write_u32_be(&mut out[24..28], (self.h[3] >> 32) as u32);
-    }
+}
 
-    pub(super) fn output_256bits_at(&self, out: &mut [u8]) {
-        write_u64v_be(out, &self.h[0..4]);
-    }
+    pub(super) fn output_224bits_at(&self, out: &mut [u8]) { unreachable!() 
 
-    pub(super) fn output_384bits_at(&self, out: &mut [u8]) {
-        write_u64v_be(out, &self.h[0..6])
-    }
+
+}
+
+    pub(super) fn output_256bits_at(&self, out: &mut [u8]) { unreachable!() 
+
+}
+
+    pub(super) fn output_384bits_at(&self, out: &mut [u8]) { unreachable!() 
+
+}
 
     pub(super) fn output_512bits_at(&self, out: &mut [u8]) {
         write_u64v_be(out, &self.h[0..8])

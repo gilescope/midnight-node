@@ -59,9 +59,9 @@ impl Drop for CodeMemory {
     }
 }
 
-fn _assert() {
-    fn _assert_send_sync<T: Send + Sync>() {}
-    _assert_send_sync::<CodeMemory>();
+fn _assert() { unreachable!() 
+
+
 }
 
 /// Interface implemented by an embedder to provide custom
@@ -412,21 +412,21 @@ impl CodeMemory {
     }
 
     #[cfg(feature = "debug-builtins")]
-    fn register_debug_image(&mut self) -> Result<()> {
-        if !self.has_native_debug_info {
-            return Ok(());
-        }
+    fn register_debug_image(&mut self) -> Result<()> { unreachable!() 
 
-        // TODO-DebugInfo: we're copying the whole image here, which is pretty wasteful.
-        // Use the existing memory by teaching code here about relocations in DWARF sections
-        // and anything else necessary that is done in "create_gdbjit_image" right now.
-        let image = self.mmap().to_vec();
-        let text: &[u8] = self.text();
-        let bytes = crate::debug::create_gdbjit_image(image, (text.as_ptr(), text.len()))?;
-        let reg = crate::runtime::vm::GdbJitImageRegistration::register(bytes);
-        self.debug_registration = Some(reg);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Looks up the given offset within this module's text section and returns
     /// the trap code associated with that instruction, if there is one.

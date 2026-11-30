@@ -49,72 +49,72 @@ pub fn pow_montgomery_form_amm<'a, U>(
 where
     U: UnsignedWithMontyForm,
     <U::MontyForm as MontyForm>::Multiplier<'a>: AmmMultiplier<'a>,
-{
-    let exponent_bits = exponent_bits.min(exponent.bits_precision());
+{ unreachable!() 
 
-    let one = params.as_ref().one().clone();
 
-    if exponent_bits == 0 {
-        return one; // 1 in Montgomery form
-    }
 
-    let mut multiplier = <U::MontyForm as MontyForm>::Multiplier::from(params);
-    let mut power = x.clone();
 
-    // powers[i] contains x^i
-    let powers: [U; WINDOW_COUNT] = array::from_fn(|n| {
-        if n == 0 {
-            one.clone()
-        } else if n == WINDOW_COUNT - 1 {
-            power.clone()
-        } else {
-            let mut new_power = power.clone();
-            multiplier.mul_amm_assign(&mut new_power, x);
 
-            mem::swap(&mut power, &mut new_power);
-            new_power
-        }
-    });
 
-    let (starting_limb, starting_window, starting_window_mask) = pow_init(exponent_bits);
 
-    let mut z = one; // 1 in Montgomery form
-    let mut power = powers[0].clone();
 
-    for limb_num in (0..=starting_limb).rev() {
-        let w = exponent.as_limbs()[limb_num].0;
 
-        let mut window_num = if limb_num == starting_limb {
-            starting_window + 1
-        } else {
-            BITS_PER_WINDOW
-        };
 
-        while window_num > 0 {
-            window_num -= 1;
 
-            let mut idx = (w >> (window_num * WINDOW)) & WINDOW_MASK;
 
-            if limb_num == starting_limb && window_num == starting_window {
-                idx &= starting_window_mask;
-            } else {
-                for _ in 1..=WINDOW {
-                    multiplier.square_amm_assign(&mut z);
-                }
-            }
 
-            // Constant-time lookup in the array of powers
-            power.as_mut_limbs().copy_from_slice(powers[0].as_limbs());
-            for i in 1..WINDOW_COUNT {
-                power.ct_assign(&powers[i], (i as Word).ct_eq(&idx));
-            }
 
-            multiplier.mul_amm_assign(&mut z, &power);
-        }
-    }
 
-    almost_montgomery_reduce(z.as_mut(), params.as_ref().modulus().as_uint_ref());
-    z
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub const fn multi_exponentiate_montgomery_form_array<
@@ -169,24 +169,24 @@ pub fn multi_exponentiate_montgomery_form_slice<
     bases_and_exponents: &[(Uint<LIMBS>, Uint<RHS_LIMBS>)],
     exponent_bits: u32,
     params: &FixedMontyParams<LIMBS>,
-) -> Uint<LIMBS> {
-    let exponent_bits = exponent_bits.min(Uint::<RHS_LIMBS>::BITS);
+) -> Uint<LIMBS> { unreachable!() 
 
-    if exponent_bits == 0 {
-        return *params.one(); // 1 in Montgomery form
-    }
 
-    let powers_and_exponents: Vec<([Uint<LIMBS>; WINDOW_COUNT], Uint<RHS_LIMBS>)> =
-        bases_and_exponents
-            .iter()
-            .map(|(base, exponent)| (compute_powers(base, params), *exponent))
-            .collect();
 
-    multi_exponentiate_montgomery_form_internal::<LIMBS, RHS_LIMBS, VARTIME>(
-        powers_and_exponents.as_slice(),
-        exponent_bits,
-        params,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const fn compute_powers<const LIMBS: usize>(

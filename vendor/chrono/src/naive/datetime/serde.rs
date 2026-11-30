@@ -10,19 +10,19 @@ impl ser::Serialize for NaiveDateTime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        struct FormatWrapped<'a, D: 'a> {
-            inner: &'a D,
-        }
+    { unreachable!() 
 
-        impl<D: fmt::Debug> fmt::Display for FormatWrapped<'_, D> {
-            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                self.inner.fmt(f)
-            }
-        }
 
-        serializer.collect_str(&FormatWrapped { inner: &self })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct NaiveDateTimeVisitor;
@@ -30,25 +30,25 @@ struct NaiveDateTimeVisitor;
 impl de::Visitor<'_> for NaiveDateTimeVisitor {
     type Value = NaiveDateTime;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a formatted date and time string")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        value.parse().map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> de::Deserialize<'de> for NaiveDateTime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        deserializer.deserialize_str(NaiveDateTimeVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Used to serialize/deserialize from nanosecond-precision timestamps
@@ -121,11 +121,11 @@ pub mod ts_nanoseconds {
     pub fn serialize<S>(dt: &NaiveDateTime, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serializer.serialize_i64(dt.and_utc().timestamp_nanos_opt().ok_or(ser::Error::custom(
-            "value out of range for a timestamp with nanosecond precision",
-        ))?)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Deserialize a `NaiveDateTime` from a nanoseconds timestamp
     ///
@@ -155,39 +155,39 @@ pub mod ts_nanoseconds {
     pub fn deserialize<'de, D>(d: D) -> Result<NaiveDateTime, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_i64(NanoSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub(super) struct NanoSecondsTimestampVisitor;
 
     impl de::Visitor<'_> for NanoSecondsTimestampVisitor {
         type Value = NaiveDateTime;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_i64<E>(self, value: i64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp(
-                value.div_euclid(1_000_000_000),
-                (value.rem_euclid(1_000_000_000)) as u32,
-            )
-            .map(|dt| dt.naive_utc())
-            .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+
+
+
+}
 
         fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp((value / 1_000_000_000) as i64, (value % 1_000_000_000) as u32)
-                .map(|dt| dt.naive_utc())
-                .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+}
     }
 }
 
@@ -267,14 +267,14 @@ pub mod ts_nanoseconds_option {
     pub fn serialize<S>(opt: &Option<NaiveDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *opt {
-            Some(ref dt) => serializer.serialize_some(&dt.and_utc().timestamp_nanos_opt().ok_or(
-                ser::Error::custom("value out of range for a timestamp with nanosecond precision"),
-            )?),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Deserialize a `NaiveDateTime` from a nanosecond timestamp or none
     ///
@@ -304,42 +304,42 @@ pub mod ts_nanoseconds_option {
     pub fn deserialize<'de, D>(d: D) -> Result<Option<NaiveDateTime>, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_option(OptionNanoSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     struct OptionNanoSecondsTimestampVisitor;
 
     impl<'de> de::Visitor<'de> for OptionNanoSecondsTimestampVisitor {
         type Value = Option<NaiveDateTime>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp in nanoseconds or none")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in nanoseconds since the epoch
         fn visit_some<D>(self, d: D) -> Result<Self::Value, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            d.deserialize_i64(NanoSecondsTimestampVisitor).map(Some)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in nanoseconds since the epoch
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in nanoseconds since the epoch
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -405,9 +405,9 @@ pub mod ts_microseconds {
     pub fn serialize<S>(dt: &NaiveDateTime, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serializer.serialize_i64(dt.and_utc().timestamp_micros())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize a `NaiveDateTime` from a microseconds timestamp
     ///
@@ -437,39 +437,39 @@ pub mod ts_microseconds {
     pub fn deserialize<'de, D>(d: D) -> Result<NaiveDateTime, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_i64(MicroSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub(super) struct MicroSecondsTimestampVisitor;
 
     impl de::Visitor<'_> for MicroSecondsTimestampVisitor {
         type Value = NaiveDateTime;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_i64<E>(self, value: i64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp_micros(value)
-                .map(|dt| dt.naive_utc())
-                .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp(
-                (value / 1_000_000) as i64,
-                ((value % 1_000_000) * 1_000) as u32,
-            )
-            .map(|dt| dt.naive_utc())
-            .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 
@@ -541,12 +541,12 @@ pub mod ts_microseconds_option {
     pub fn serialize<S>(opt: &Option<NaiveDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *opt {
-            Some(ref dt) => serializer.serialize_some(&dt.and_utc().timestamp_micros()),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Deserialize a `NaiveDateTime` from a nanosecond timestamp or none
     ///
@@ -576,42 +576,42 @@ pub mod ts_microseconds_option {
     pub fn deserialize<'de, D>(d: D) -> Result<Option<NaiveDateTime>, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_option(OptionMicroSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     struct OptionMicroSecondsTimestampVisitor;
 
     impl<'de> de::Visitor<'de> for OptionMicroSecondsTimestampVisitor {
         type Value = Option<NaiveDateTime>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp in microseconds or none")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in microseconds since the epoch
         fn visit_some<D>(self, d: D) -> Result<Self::Value, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            d.deserialize_i64(MicroSecondsTimestampVisitor).map(Some)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in microseconds since the epoch
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in microseconds since the epoch
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -675,9 +675,9 @@ pub mod ts_milliseconds {
     pub fn serialize<S>(dt: &NaiveDateTime, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serializer.serialize_i64(dt.and_utc().timestamp_millis())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize a `NaiveDateTime` from a milliseconds timestamp
     ///
@@ -707,36 +707,36 @@ pub mod ts_milliseconds {
     pub fn deserialize<'de, D>(d: D) -> Result<NaiveDateTime, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_i64(MilliSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub(super) struct MilliSecondsTimestampVisitor;
 
     impl de::Visitor<'_> for MilliSecondsTimestampVisitor {
         type Value = NaiveDateTime;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_i64<E>(self, value: i64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp_millis(value)
-                .map(|dt| dt.naive_utc())
-                .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp((value / 1000) as i64, ((value % 1000) * 1_000_000) as u32)
-                .map(|dt| dt.naive_utc())
-                .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+}
     }
 }
 
@@ -805,12 +805,12 @@ pub mod ts_milliseconds_option {
     pub fn serialize<S>(opt: &Option<NaiveDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *opt {
-            Some(ref dt) => serializer.serialize_some(&dt.and_utc().timestamp_millis()),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Deserialize a `NaiveDateTime` from a millisecond timestamp or none
     ///
@@ -840,42 +840,42 @@ pub mod ts_milliseconds_option {
     pub fn deserialize<'de, D>(d: D) -> Result<Option<NaiveDateTime>, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_option(OptionMilliSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     struct OptionMilliSecondsTimestampVisitor;
 
     impl<'de> de::Visitor<'de> for OptionMilliSecondsTimestampVisitor {
         type Value = Option<NaiveDateTime>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp in milliseconds or none")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in milliseconds since the epoch
         fn visit_some<D>(self, d: D) -> Result<Self::Value, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            d.deserialize_i64(MilliSecondsTimestampVisitor).map(Some)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in milliseconds since the epoch
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in milliseconds since the epoch
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -934,9 +934,9 @@ pub mod ts_seconds {
     pub fn serialize<S>(dt: &NaiveDateTime, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serializer.serialize_i64(dt.and_utc().timestamp())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize a `NaiveDateTime` from a seconds timestamp
     ///
@@ -962,40 +962,40 @@ pub mod ts_seconds {
     pub fn deserialize<'de, D>(d: D) -> Result<NaiveDateTime, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_i64(SecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub(super) struct SecondsTimestampVisitor;
 
     impl de::Visitor<'_> for SecondsTimestampVisitor {
         type Value = NaiveDateTime;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_i64<E>(self, value: i64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            DateTime::from_timestamp_secs(value)
-                .map(|dt| dt.naive_utc())
-                .ok_or_else(|| invalid_ts(value))
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            if value > i64::MAX as u64 {
-                Err(invalid_ts(value))
-            } else {
-                DateTime::from_timestamp_secs(value as i64)
-                    .map(|dt| dt.naive_utc())
-                    .ok_or_else(|| invalid_ts(value))
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -1056,12 +1056,12 @@ pub mod ts_seconds_option {
     pub fn serialize<S>(opt: &Option<NaiveDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *opt {
-            Some(ref dt) => serializer.serialize_some(&dt.and_utc().timestamp()),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Deserialize a `NaiveDateTime` from a second timestamp or none
     ///
@@ -1087,42 +1087,42 @@ pub mod ts_seconds_option {
     pub fn deserialize<'de, D>(d: D) -> Result<Option<NaiveDateTime>, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        d.deserialize_option(OptionSecondsTimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 
     struct OptionSecondsTimestampVisitor;
 
     impl<'de> de::Visitor<'de> for OptionSecondsTimestampVisitor {
         type Value = Option<NaiveDateTime>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a unix timestamp in seconds or none")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in seconds since the epoch
         fn visit_some<D>(self, d: D) -> Result<Self::Value, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            d.deserialize_i64(SecondsTimestampVisitor).map(Some)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in seconds since the epoch
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
 
         /// Deserialize a timestamp in seconds since the epoch
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Ok(None)
-        }
+        { unreachable!() 
+
+}
     }
 }
 

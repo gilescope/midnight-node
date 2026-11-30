@@ -14,9 +14,9 @@ impl Default for Rng {
     ///
     /// This is equivalent to [`Rng::new()`].
     #[inline]
-    fn default() -> Rng {
-        Rng::new()
-    }
+    fn default() -> Rng { unreachable!() 
+
+}
 }
 
 impl Rng {
@@ -33,14 +33,14 @@ std::thread_local! {
 
 /// Run an operation with the current thread-local generator.
 #[inline]
-fn with_rng<R>(f: impl FnOnce(&mut Rng) -> R) -> R {
-    RNG.with(|rng| {
-        let current = rng.replace(Rng(0));
+fn with_rng<R>(f: impl FnOnce(&mut Rng) -> R) -> R { unreachable!() 
 
-        let mut restore = RestoreOnDrop { rng, current };
 
-        f(&mut restore.current)
-    })
+
+
+
+
+
 }
 
 /// Try to run an operation with the current thread-local generator.
@@ -69,44 +69,44 @@ impl Drop for RestoreOnDrop<'_> {
 
 /// Initializes the thread-local generator with the given seed.
 #[inline]
-pub fn seed(seed: u64) {
-    with_rng(|r| r.seed(seed));
+pub fn seed(seed: u64) { unreachable!() 
+
 }
 
 /// Gives back **current** seed that is being held by the thread-local generator.
 #[inline]
-pub fn get_seed() -> u64 {
-    with_rng(|r| r.get_seed())
+pub fn get_seed() -> u64 { unreachable!() 
+
 }
 
 /// Generates a random `bool`.
 #[inline]
-pub fn bool() -> bool {
-    with_rng(|r| r.bool())
+pub fn bool() -> bool { unreachable!() 
+
 }
 
 /// Generates a random `char` in ranges a-z and A-Z.
 #[inline]
-pub fn alphabetic() -> char {
-    with_rng(|r| r.alphabetic())
+pub fn alphabetic() -> char { unreachable!() 
+
 }
 
 /// Generates a random `char` in ranges a-z, A-Z and 0-9.
 #[inline]
-pub fn alphanumeric() -> char {
-    with_rng(|r| r.alphanumeric())
+pub fn alphanumeric() -> char { unreachable!() 
+
 }
 
 /// Generates a random `char` in range a-z.
 #[inline]
-pub fn lowercase() -> char {
-    with_rng(|r| r.lowercase())
+pub fn lowercase() -> char { unreachable!() 
+
 }
 
 /// Generates a random `char` in range A-Z.
 #[inline]
-pub fn uppercase() -> char {
-    with_rng(|r| r.uppercase())
+pub fn uppercase() -> char { unreachable!() 
+
 }
 
 /// Choose an item from an iterator at random.
@@ -119,8 +119,8 @@ pub fn choice<I>(iter: I) -> Option<I::Item>
 where
     I: IntoIterator,
     I::IntoIter: ExactSizeIterator,
-{
-    with_rng(|r| r.choice(iter))
+{ unreachable!() 
+
 }
 
 /// Generates a random digit in the given `base`.
@@ -129,20 +129,20 @@ where
 ///
 /// Panics if the base is zero or greater than 36.
 #[inline]
-pub fn digit(base: u32) -> char {
-    with_rng(|r| r.digit(base))
+pub fn digit(base: u32) -> char { unreachable!() 
+
 }
 
 /// Shuffles a slice randomly.
 #[inline]
-pub fn shuffle<T>(slice: &mut [T]) {
-    with_rng(|r| r.shuffle(slice))
+pub fn shuffle<T>(slice: &mut [T]) { unreachable!() 
+
 }
 
 /// Fill a byte slice with random data.
 #[inline]
-pub fn fill(slice: &mut [u8]) {
-    with_rng(|r| r.fill(slice))
+pub fn fill(slice: &mut [u8]) { unreachable!() 
+
 }
 
 macro_rules! integer {
@@ -172,28 +172,28 @@ integer!(isize, "Generates a random `isize` in the given range.");
 integer!(char, "Generates a random `char` in the given range.");
 
 /// Generates a random `f32` in range `0..1`.
-pub fn f32() -> f32 {
-    with_rng(|r| r.f32())
+pub fn f32() -> f32 { unreachable!() 
+
 }
 
 /// Generates a random `f32` in range `0..=1`.
-pub fn f32_inclusive() -> f32 {
-    with_rng(|r| r.f32_inclusive())
+pub fn f32_inclusive() -> f32 { unreachable!() 
+
 }
 
 /// Generates a random `f64` in range `0..1`.
-pub fn f64() -> f64 {
-    with_rng(|r| r.f64())
+pub fn f64() -> f64 { unreachable!() 
+
 }
 
 /// Generates a random `f64` in range `0..=1`.
-pub fn f64_inclusive() -> f64 {
-    with_rng(|r| r.f64_inclusive())
+pub fn f64_inclusive() -> f64 { unreachable!() 
+
 }
 
 /// Collects `amount` values at random from the iterable into a vector.
-pub fn choose_multiple<I: IntoIterator>(source: I, amount: usize) -> Vec<I::Item> {
-    with_rng(|rng| rng.choose_multiple(source, amount))
+pub fn choose_multiple<I: IntoIterator>(source: I, amount: usize) -> Vec<I::Item> { unreachable!() 
+
 }
 
 #[cfg(not(all(

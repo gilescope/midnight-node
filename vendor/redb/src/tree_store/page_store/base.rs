@@ -48,27 +48,27 @@ impl Hash for PageNumber {
 
 // PageNumbers are ordered as determined by their starting address in the database file
 impl Ord for PageNumber {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match self.region.cmp(&other.region) {
-            Ordering::Less => Ordering::Less,
-            Ordering::Equal => {
-                let self_order0 = self.page_index * 2u32.pow(self.page_order.into());
-                let other_order0 = other.page_index * 2u32.pow(other.page_order.into());
-                assert!(
-                    self_order0 != other_order0 || self.page_order == other.page_order,
-                    "{self:?} overlaps {other:?}, but is not equal"
-                );
-                self_order0.cmp(&other_order0)
-            }
-            Ordering::Greater => Ordering::Greater,
-        }
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for PageNumber {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PageNumber {
@@ -191,9 +191,9 @@ impl PageImpl {
 }
 
 impl Debug for PageImpl {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.write_fmt(format_args!("PageImpl: page_number={:?}", self.page_number))
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(debug_assertions)]

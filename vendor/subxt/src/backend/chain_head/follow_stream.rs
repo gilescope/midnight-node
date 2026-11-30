@@ -21,12 +21,12 @@ pub struct FollowStream<Hash> {
 }
 
 impl<Hash> std::fmt::Debug for FollowStream<Hash> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("FollowStream")
-            .field("stream_getter", &"..")
-            .field("stream", &self.stream)
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A getter function that returns an [`FollowEventStreamFut<Hash>`].
@@ -81,26 +81,26 @@ enum InnerStreamState<Hash> {
 }
 
 impl<Hash> std::fmt::Debug for InnerStreamState<Hash> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::New => write!(f, "New"),
-            Self::Initializing(_) => write!(f, "Initializing(..)"),
-            Self::Ready(_) => write!(f, "Ready(..)"),
-            Self::ReceivingEvents(_) => write!(f, "ReceivingEvents(..)"),
-            Self::Stopped => write!(f, "Stopped"),
-            Self::Finished => write!(f, "Finished"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Hash> FollowStream<Hash> {
     /// Create a new [`FollowStream`] given a function which returns the stream.
-    pub fn new(stream_getter: FollowEventStreamGetter<Hash>) -> Self {
-        Self {
-            stream_getter,
-            stream: InnerStreamState::New,
-        }
-    }
+    pub fn new(stream_getter: FollowEventStreamGetter<Hash>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new [`FollowStream`] given the RPC methods.
     pub fn from_methods<T: Config>(

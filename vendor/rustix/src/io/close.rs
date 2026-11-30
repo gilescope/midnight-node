@@ -51,8 +51,8 @@ use backend::fd::RawFd;
 /// This function takes a `RawFd`, which must be valid before the call, and is
 /// not valid after the call.
 #[inline]
-pub unsafe fn close(raw_fd: RawFd) {
-    backend::io::syscalls::close(raw_fd)
+pub unsafe fn close(raw_fd: RawFd) { unreachable!() 
+
 }
 
 /// `close(raw_fd)`—Closes a `RawFd` directly, and report any errors returned
@@ -66,6 +66,6 @@ pub unsafe fn close(raw_fd: RawFd) {
 /// This function takes a `RawFd`, which must be valid before the call, and is
 /// not valid after the call, even if it fails.
 #[cfg(feature = "try_close")]
-pub unsafe fn try_close(raw_fd: RawFd) -> crate::io::Result<()> {
-    backend::io::syscalls::try_close(raw_fd)
+pub unsafe fn try_close(raw_fd: RawFd) -> crate::io::Result<()> { unreachable!() 
+
 }

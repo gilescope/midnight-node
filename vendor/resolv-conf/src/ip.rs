@@ -85,12 +85,12 @@ impl FromStr for Network {
 }
 
 impl fmt::Display for Network {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::V4(address, mask) => write!(fmt, "{address}/{mask}"),
-            Self::V6(address, mask) => write!(fmt, "{address}/{mask}"),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Represent an IP address. This type is similar to `std::net::IpAddr` but it supports IPv6 scope
@@ -104,12 +104,12 @@ pub enum ScopedIp {
 }
 
 impl From<ScopedIp> for IpAddr {
-    fn from(val: ScopedIp) -> Self {
-        match val {
-            ScopedIp::V4(ip) => Self::from(ip),
-            ScopedIp::V6(ip, _) => Self::from(ip),
-        }
-    }
+    fn from(val: ScopedIp) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&ScopedIp> for IpAddr {
@@ -122,9 +122,9 @@ impl From<&ScopedIp> for IpAddr {
 }
 
 impl From<Ipv6Addr> for ScopedIp {
-    fn from(value: Ipv6Addr) -> Self {
-        Self::V6(value, None)
-    }
+    fn from(value: Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv4Addr> for ScopedIp {
@@ -134,12 +134,12 @@ impl From<Ipv4Addr> for ScopedIp {
 }
 
 impl From<IpAddr> for ScopedIp {
-    fn from(value: IpAddr) -> Self {
-        match value {
-            IpAddr::V4(ip) => Self::from(ip),
-            IpAddr::V6(ip) => Self::from(ip),
-        }
-    }
+    fn from(value: IpAddr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for ScopedIp {
@@ -178,13 +178,13 @@ impl FromStr for ScopedIp {
 }
 
 impl fmt::Display for ScopedIp {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Self::V4(address) => address.fmt(fmt),
-            Self::V6(address, None) => address.fmt(fmt),
-            Self::V6(address, Some(scope)) => write!(fmt, "{address}%{scope}"),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An error which can be returned when parsing an IP address.

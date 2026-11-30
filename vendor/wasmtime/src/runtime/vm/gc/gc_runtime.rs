@@ -678,14 +678,14 @@ impl<'a> Iterator for GcRootsIter<'a> {
     type Item = GcRoot<'a>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let root = GcRoot {
-            raw: self.list.0.get(self.index).copied()?,
-            _phantom: marker::PhantomData,
-        };
-        self.index += 1;
-        Some(root)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A GC root.
@@ -703,23 +703,23 @@ pub struct GcRoot<'a> {
 impl GcRoot<'_> {
     /// Is this root from inside a Wasm stack frame?
     #[inline]
-    pub fn is_on_wasm_stack(&self) -> bool {
-        matches!(self.raw, RawGcRoot::Stack(_))
-    }
+    pub fn is_on_wasm_stack(&self) -> bool { unreachable!() 
+
+}
 
     /// Get this GC root.
     ///
     /// Does NOT run GC barriers.
     #[inline]
-    pub fn get(&self) -> VMGcRef {
-        match self.raw {
-            RawGcRoot::NonStack(ptr) => unsafe { ptr::read(ptr.as_ptr()) },
-            RawGcRoot::Stack(ptr) => unsafe {
-                let raw: u32 = ptr::read(ptr.as_ptr());
-                VMGcRef::from_raw_u32(raw).expect("non-null")
-            },
-        }
-    }
+    pub fn get(&self) -> VMGcRef { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Set this GC root.
     ///
@@ -728,16 +728,16 @@ impl GcRoot<'_> {
     /// Collector implementations should use this method to update GC root
     /// pointers after the collector moves the GC object that the root is
     /// referencing.
-    pub fn set(&mut self, new_ref: VMGcRef) {
-        match self.raw {
-            RawGcRoot::NonStack(ptr) => unsafe {
-                ptr::write(ptr.as_ptr(), new_ref);
-            },
-            RawGcRoot::Stack(ptr) => unsafe {
-                ptr::write(ptr.as_ptr(), new_ref.as_raw_u32());
-            },
-        }
-    }
+    pub fn set(&mut self, new_ref: VMGcRef) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A garbage collection process.
@@ -789,13 +789,13 @@ pub enum GcProgress {
 /// Asynchronously run the given garbage collection process to completion,
 /// cooperatively yielding back to the event loop after each increment of work.
 #[cfg(feature = "async")]
-pub async fn collect_async<'a>(mut collection: Box<dyn GarbageCollection<'a> + 'a>) {
-    loop {
-        match collection.collect_increment() {
-            GcProgress::Continue => crate::runtime::vm::Yield::new().await,
-            GcProgress::Complete => return,
-        }
-    }
+pub async fn collect_async<'a>(mut collection: Box<dyn GarbageCollection<'a> + 'a>) { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(all(test, feature = "async"))]

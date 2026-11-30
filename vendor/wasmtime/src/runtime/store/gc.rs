@@ -5,13 +5,13 @@ use crate::GcHeapOutOfMemory;
 
 impl StoreOpaque {
     /// Collect garbage, potentially growing the GC heap.
-    pub(crate) fn gc(&mut self, why: Option<&GcHeapOutOfMemory<()>>) {
-        assert!(!self.async_support());
-        unsafe {
-            self.maybe_async_gc(None, why.map(|oom| oom.bytes_needed()))
-                .expect("infallible when not async");
-        }
-    }
+    pub(crate) fn gc(&mut self, why: Option<&GcHeapOutOfMemory<()>>) { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to grow the GC heap by `bytes_needed` or, if that fails, perform
     /// a garbage collection.
@@ -157,23 +157,23 @@ impl StoreOpaque {
     ) -> Result<U>
     where
         T: Send + Sync + 'static,
-    {
-        assert!(
-            !self.async_support(),
-            "use the `*_async` versions of methods when async is configured"
-        );
-        match alloc_func(self, value) {
-            Ok(x) => Ok(x),
-            Err(e) => match e.downcast::<crate::GcHeapOutOfMemory<T>>() {
-                Ok(oom) => {
-                    let (value, oom) = oom.take_inner();
-                    self.gc(Some(&oom));
-                    alloc_func(self, value)
-                }
-                Err(e) => Err(e),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `retry_after_gc` but async yielding (if necessary) is transparent.
     ///
@@ -210,25 +210,25 @@ impl StoreOpaque {
 #[cfg(feature = "async")]
 impl StoreOpaque {
     /// Asynchronously collect garbage, potentially growing the GC heap.
-    pub(crate) async fn gc_async(&mut self, why: Option<&GcHeapOutOfMemory<()>>) -> Result<()> {
-        assert!(self.async_support());
-        self.on_fiber(|store| unsafe {
-            store.maybe_async_gc(None, why.map(|oom| oom.bytes_needed()))
-        })
-        .await??;
-        Ok(())
-    }
+    pub(crate) async fn gc_async(&mut self, why: Option<&GcHeapOutOfMemory<()>>) -> Result<()> { unreachable!() 
 
-    async fn grow_or_collect_gc_heap_async(&mut self, bytes_needed: Option<u64>) {
-        assert!(self.async_support());
-        if let Some(bytes_needed) = bytes_needed {
-            if unsafe { self.maybe_async_grow_gc_heap(bytes_needed).is_ok() } {
-                return;
-            }
-        }
 
-        self.do_gc_async().await;
-    }
+
+
+
+
+}
+
+    async fn grow_or_collect_gc_heap_async(&mut self, bytes_needed: Option<u64>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempt an allocation, if it fails due to GC OOM, then do a GC and
     /// retry.
@@ -239,21 +239,21 @@ impl StoreOpaque {
     ) -> Result<U>
     where
         T: Send + Sync + 'static,
-    {
-        assert!(
-            self.async_support(),
-            "you must configure async to use the `*_async` versions of methods"
-        );
-        match alloc_func(self, value) {
-            Ok(x) => Ok(x),
-            Err(e) => match e.downcast::<crate::GcHeapOutOfMemory<T>>() {
-                Ok(oom) => {
-                    let (value, oom) = oom.take_inner();
-                    self.gc_async(Some(&oom)).await?;
-                    alloc_func(self, value)
-                }
-                Err(e) => Err(e),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

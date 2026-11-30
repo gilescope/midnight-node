@@ -120,88 +120,88 @@ impl ExceptionTableBuilder {
         &mut self,
         start_offset: CodeOffset,
         call_sites: impl Iterator<Item = FinalizedMachCallSite<'a>>,
-    ) -> anyhow::Result<()> {
-        // Ensure that we see functions in offset order.
-        assert!(start_offset >= self.last_start_offset);
-        self.last_start_offset = start_offset;
+    ) -> anyhow::Result<()> { unreachable!() 
 
-        // Visit each callsite in turn, translating offsets from
-        // function-local to section-local.
-        let mut handlers = vec![];
-        for call_site in call_sites {
-            let ret_addr = call_site.ret_addr.checked_add(start_offset).unwrap();
-            handlers.extend(call_site.exception_handlers.iter().cloned());
 
-            let start_idx = u32::try_from(self.tags.len()).unwrap();
-            let mut context = u32::MAX;
-            for handler in call_site.exception_handlers {
-                match handler {
-                    FinalizedMachExceptionHandler::Tag(tag, offset) => {
-                        self.tags.push(U32Bytes::new(LittleEndian, tag.as_u32()));
-                        self.contexts.push(U32Bytes::new(LittleEndian, context));
-                        self.handlers.push(U32Bytes::new(
-                            LittleEndian,
-                            offset.checked_add(start_offset).unwrap(),
-                        ));
-                    }
-                    FinalizedMachExceptionHandler::Default(offset) => {
-                        self.tags.push(U32Bytes::new(LittleEndian, u32::MAX));
-                        self.contexts.push(U32Bytes::new(LittleEndian, context));
-                        self.handlers.push(U32Bytes::new(
-                            LittleEndian,
-                            offset.checked_add(start_offset).unwrap(),
-                        ));
-                    }
-                    FinalizedMachExceptionHandler::Context(ExceptionContextLoc::SPOffset(
-                        offset,
-                    )) => {
-                        context = *offset;
-                    }
-                    FinalizedMachExceptionHandler::Context(ExceptionContextLoc::GPR(_)) => {
-                        panic!(
-                            "Wasmtime exception unwind info only supports dynamic contexts on the stack"
-                        );
-                    }
-                }
-            }
-            let end_idx = u32::try_from(self.tags.len()).unwrap();
 
-            // Omit empty callsites for compactness.
-            if end_idx > start_idx {
-                self.ranges.push(U32Bytes::new(LittleEndian, end_idx));
-                self.callsites.push(U32Bytes::new(LittleEndian, ret_addr));
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the exception-handler data section, taking a closure
     /// to consume slices.
-    pub fn serialize<F: FnMut(&[u8])>(&self, mut f: F) {
-        // Serialize the length of `callsites` / `ranges`.
-        let callsite_count = u32::try_from(self.callsites.len()).unwrap();
-        f(&callsite_count.to_le_bytes());
-        // Serialize the length of `tags` / `handlers`.
-        let handler_count = u32::try_from(self.handlers.len()).unwrap();
-        f(&handler_count.to_le_bytes());
+    pub fn serialize<F: FnMut(&[u8])>(&self, mut f: F) { unreachable!() 
 
-        // Serialize `callsites`, `ranges`, `tags`, and `handlers` in
-        // that order.
-        f(object::bytes_of_slice(&self.callsites));
-        f(object::bytes_of_slice(&self.ranges));
-        f(object::bytes_of_slice(&self.tags));
-        f(object::bytes_of_slice(&self.contexts));
-        f(object::bytes_of_slice(&self.handlers));
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the exception-handler data section to a vector of
     /// bytes.
-    pub fn to_vec(&self) -> Vec<u8> {
-        let mut bytes = vec![];
-        self.serialize(|slice| bytes.extend(slice.iter().cloned()));
-        bytes
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 /// ExceptionTable deserialized from a serialized slice.
@@ -225,43 +225,43 @@ pub struct ExceptionTable<'a> {
 impl<'a> ExceptionTable<'a> {
     /// Parse exception tables from a byte-slice as produced by
     /// [`ExceptionTableBuilder::serialize`].
-    pub fn parse(data: &'a [u8]) -> anyhow::Result<ExceptionTable<'a>> {
-        let mut data = Bytes(data);
-        let callsite_count = data
-            .read::<U32Bytes<LittleEndian>>()
-            .map_err(|_| anyhow::anyhow!("Unable to read callsite count prefix"))?;
-        let callsite_count = usize::try_from(callsite_count.get(LittleEndian))?;
-        let handler_count = data
-            .read::<U32Bytes<LittleEndian>>()
-            .map_err(|_| anyhow::anyhow!("Unable to read handler count prefix"))?;
-        let handler_count = usize::try_from(handler_count.get(LittleEndian))?;
-        let (callsites, data) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(data.0, callsite_count)
-                .map_err(|_| anyhow::anyhow!("Unable to read callsites slice"))?;
-        let (ranges, data) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(data, callsite_count)
-                .map_err(|_| anyhow::anyhow!("Unable to read ranges slice"))?;
-        let (tags, data) = object::slice_from_bytes::<U32Bytes<LittleEndian>>(data, handler_count)
-            .map_err(|_| anyhow::anyhow!("Unable to read tags slice"))?;
-        let (contexts, data) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(data, handler_count)
-                .map_err(|_| anyhow::anyhow!("Unable to read contexts slice"))?;
-        let (handlers, data) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(data, handler_count)
-                .map_err(|_| anyhow::anyhow!("Unable to read handlers slice"))?;
+    pub fn parse(data: &'a [u8]) -> anyhow::Result<ExceptionTable<'a>> { unreachable!() 
 
-        if !data.is_empty() {
-            anyhow::bail!("Unexpected data at end of serialized exception table");
-        }
 
-        Ok(ExceptionTable {
-            callsites,
-            ranges,
-            tags,
-            contexts,
-            handlers,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Look up the handler destination, if any, for a given return
     /// address (as an offset into the code section) and exception
@@ -270,41 +270,41 @@ impl<'a> ExceptionTable<'a> {
     /// Note: we use raw `u32` types for code offsets and tags here to
     /// avoid dependencies on `cranelift-codegen` when this crate is
     /// built without compiler backend support (runtime-only config).
-    pub fn lookup(&self, pc: u32, tag: u32) -> Option<u32> {
-        // First, look up the callsite in the sorted callsites list.
-        let callsite_idx = self
-            .callsites
-            .binary_search_by_key(&pc, |callsite| callsite.get(LittleEndian))
-            .ok()?;
-        // Now get the range.
-        let end_idx = self.ranges[callsite_idx].get(LittleEndian);
-        let start_idx = if callsite_idx > 0 {
-            self.ranges[callsite_idx - 1].get(LittleEndian)
-        } else {
-            0
-        };
+    pub fn lookup(&self, pc: u32, tag: u32) -> Option<u32> { unreachable!() 
 
-        // Take the subslices of `tags` and `handlers` corresponding
-        // to this callsite.
-        let start_idx = usize::try_from(start_idx).unwrap();
-        let end_idx = usize::try_from(end_idx).unwrap();
-        let tags = &self.tags[start_idx..end_idx];
-        let handlers = &self.handlers[start_idx..end_idx];
 
-        // Is there any handler with an exact tag match?
-        if let Ok(handler_idx) = tags.binary_search_by_key(&tag, |tag| tag.get(LittleEndian)) {
-            return Some(handlers[handler_idx].get(LittleEndian));
-        }
 
-        // If not, is there a fallback handler? Note that we serialize
-        // it with the tag `u32::MAX`, so it is always last in sorted
-        // order.
-        if tags.last().map(|v| v.get(LittleEndian)) == Some(u32::MAX) {
-            return Some(handlers.last().unwrap().get(LittleEndian));
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "cranelift"))]

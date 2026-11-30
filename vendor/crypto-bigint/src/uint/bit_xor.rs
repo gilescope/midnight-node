@@ -38,46 +38,46 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> BitXor for Uint<LIMBS> {
     type Output = Self;
 
-    fn bitxor(self, rhs: Self) -> Uint<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Self) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        (&self).bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitxor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign for Uint<LIMBS> {
-    fn bitxor_assign(&mut self, other: Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign<&Uint<LIMBS>> for Uint<LIMBS> {
-    fn bitxor_assign(&mut self, other: &Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

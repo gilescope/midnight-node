@@ -163,34 +163,34 @@ impl Platform {
         block_len: u8,
         counter: u64,
         flags: u8,
-    ) -> [u8; 64] {
-        match self {
-            Platform::Portable => portable::compress_xof(cv, block, block_len, counter, flags),
-            // Safe because detect() checked for platform support.
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::SSE2 => unsafe {
-                crate::sse2::compress_xof(cv, block, block_len, counter, flags)
-            },
-            // Safe because detect() checked for platform support.
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::SSE41 | Platform::AVX2 => unsafe {
-                crate::sse41::compress_xof(cv, block, block_len, counter, flags)
-            },
-            // Safe because detect() checked for platform support.
-            #[cfg(blake3_avx512_ffi)]
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::AVX512 => unsafe {
-                crate::avx512::compress_xof(cv, block, block_len, counter, flags)
-            },
-            // No NEON compress_xof() implementation yet.
-            #[cfg(blake3_neon)]
-            Platform::NEON => portable::compress_xof(cv, block, block_len, counter, flags),
-            #[cfg(blake3_wasm32_simd)]
-            Platform::WASM32_SIMD => {
-                crate::wasm32_simd::compress_xof(cv, block, block_len, counter, flags)
-            }
-        }
-    }
+    ) -> [u8; 64] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // IMPLEMENTATION NOTE
     // ===================
@@ -320,38 +320,38 @@ impl Platform {
         mut counter: u64,
         flags: u8,
         out: &mut [u8],
-    ) {
-        debug_assert_eq!(0, out.len() % BLOCK_LEN, "whole blocks only");
-        if out.is_empty() {
-            // The current assembly implementation always outputs at least 1 block.
-            return;
-        }
-        match self {
-            // Safe because detect() checked for platform support.
-            #[cfg(blake3_avx512_ffi)]
-            #[cfg(unix)]
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::AVX512 => unsafe {
-                crate::avx512::xof_many(cv, block, block_len, counter, flags, out)
-            },
-            _ => {
-                // For platforms without an optimized xof_many, fall back to a loop over
-                // compress_xof. This is still faster than portable code.
-                for out_block in out.chunks_exact_mut(BLOCK_LEN) {
-                    // TODO: Use array_chunks_mut here once that's stable.
-                    let out_array: &mut [u8; BLOCK_LEN] = out_block.try_into().unwrap();
-                    *out_array = self.compress_xof(cv, block, block_len, counter, flags);
-                    counter += 1;
-                }
-            }
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Explicit platform constructors, for benchmarks.
 
-    pub fn portable() -> Self {
-        Self::Portable
-    }
+    pub fn portable() -> Self { unreachable!() 
+
+}
 
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     pub fn sse2() -> Option<Self> {
@@ -391,16 +391,16 @@ impl Platform {
     }
 
     #[cfg(blake3_neon)]
-    pub fn neon() -> Option<Self> {
-        // Assumed to be safe if the "neon" feature is on.
-        Some(Self::NEON)
-    }
+    pub fn neon() -> Option<Self> { unreachable!() 
+
+
+}
 
     #[cfg(blake3_wasm32_simd)]
-    pub fn wasm32_simd() -> Option<Self> {
-        // Assumed to be safe if the "wasm32_simd" feature is on.
-        Some(Self::WASM32_SIMD)
-    }
+    pub fn wasm32_simd() -> Option<Self> { unreachable!() 
+
+
+}
 }
 
 // Note that AVX-512 is divided into multiple featuresets, and we use two of

@@ -93,15 +93,15 @@ mod assertions {
 // manual impls where they're especially useful.
 #[cfg(feature = "general")]
 impl PartialEq for general::__kernel_timespec {
-    fn eq(&self, other: &Self) -> bool {
-        ({
-            let Self { tv_sec, tv_nsec } = self;
-            (tv_sec, tv_nsec)
-        }) == ({
-            let Self { tv_sec, tv_nsec } = other;
-            (tv_sec, tv_nsec)
-        })
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 #[cfg(feature = "general")]
 impl Eq for general::__kernel_timespec {}
@@ -138,27 +138,27 @@ pub mod cmsg_macros {
         (*mhdr).msg_control as *mut cmsghdr
     }
 
-    pub unsafe fn CMSG_NXTHDR(mhdr: *const msghdr, cmsg: *const cmsghdr) -> *mut cmsghdr {
-        // We convert from raw pointers to usize here, which may not be sound in a
-        // future version of Rust. Once the provenance rules are set in stone,
-        // it will be a good idea to give this function a once-over.
+    pub unsafe fn CMSG_NXTHDR(mhdr: *const msghdr, cmsg: *const cmsghdr) -> *mut cmsghdr { unreachable!() 
 
-        let cmsg_len = (*cmsg).cmsg_len;
-        let next_cmsg = (cmsg as *mut u8).add(CMSG_ALIGN(cmsg_len as _) as usize) as *mut cmsghdr;
-        let max = ((*mhdr).msg_control as usize) + ((*mhdr).msg_controllen as usize);
 
-        if cmsg_len < size_of::<cmsghdr>() as _ {
-            return ptr::null_mut();
-        }
 
-        if next_cmsg.add(1) as usize > max
-            || next_cmsg as usize + CMSG_ALIGN((*next_cmsg).cmsg_len as _) as usize > max
-        {
-            return ptr::null_mut();
-        }
 
-        next_cmsg
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "general")]
@@ -167,33 +167,33 @@ pub mod select_macros {
     use crate::general::__kernel_fd_set;
     use core::mem::size_of;
 
-    pub unsafe fn FD_CLR(fd: c_int, set: *mut __kernel_fd_set) {
-        let bytes = set as *mut u8;
-        if fd >= 0 {
-            *bytes.add((fd / 8) as usize) &= !(1 << (fd % 8));
-        }
-    }
+    pub unsafe fn FD_CLR(fd: c_int, set: *mut __kernel_fd_set) { unreachable!() 
 
-    pub unsafe fn FD_SET(fd: c_int, set: *mut __kernel_fd_set) {
-        let bytes = set as *mut u8;
-        if fd >= 0 {
-            *bytes.add((fd / 8) as usize) |= 1 << (fd % 8);
-        }
-    }
 
-    pub unsafe fn FD_ISSET(fd: c_int, set: *const __kernel_fd_set) -> bool {
-        let bytes = set as *const u8;
-        if fd >= 0 {
-            *bytes.add((fd / 8) as usize) & (1 << (fd % 8)) != 0
-        } else {
-            false
-        }
-    }
 
-    pub unsafe fn FD_ZERO(set: *mut __kernel_fd_set) {
-        let bytes = set as *mut u8;
-        core::ptr::write_bytes(bytes, 0, size_of::<__kernel_fd_set>());
-    }
+
+}
+
+    pub unsafe fn FD_SET(fd: c_int, set: *mut __kernel_fd_set) { unreachable!() 
+
+
+
+
+}
+
+    pub unsafe fn FD_ISSET(fd: c_int, set: *const __kernel_fd_set) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub unsafe fn FD_ZERO(set: *mut __kernel_fd_set) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "general")]

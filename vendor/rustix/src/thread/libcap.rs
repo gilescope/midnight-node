@@ -120,8 +120,8 @@ bitflags! {
 /// [Linux]: https://man7.org/linux/man-pages/man2/capget.2.html
 #[inline]
 #[doc(alias = "capget")]
-pub fn capabilities(pid: Option<Pid>) -> io::Result<CapabilitySets> {
-    capget(pid)
+pub fn capabilities(pid: Option<Pid>) -> io::Result<CapabilitySets> { unreachable!() 
+
 }
 
 /// `capset(_LINUX_CAPABILITY_VERSION_3, pid, effective, permitted,
@@ -133,57 +133,57 @@ pub fn capabilities(pid: Option<Pid>) -> io::Result<CapabilitySets> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/capget.2.html
 #[inline]
 #[doc(alias = "capset")]
-pub fn set_capabilities(pid: Option<Pid>, sets: CapabilitySets) -> io::Result<()> {
-    capset(pid, sets)
+pub fn set_capabilities(pid: Option<Pid>, sets: CapabilitySets) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
 #[allow(unsafe_code)]
-fn capget(pid: Option<Pid>) -> io::Result<CapabilitySets> {
-    let mut data = [MaybeUninit::<linux_raw_sys::general::__user_cap_data_struct>::uninit(); 2];
+fn capget(pid: Option<Pid>) -> io::Result<CapabilitySets> { unreachable!() 
 
-    let data = {
-        let mut header = linux_raw_sys::general::__user_cap_header_struct {
-            version: linux_raw_sys::general::_LINUX_CAPABILITY_VERSION_3,
-            pid: Pid::as_raw(pid) as backend::c::c_int,
-        };
 
-        backend::thread::syscalls::capget(&mut header, &mut data)?;
-        // SAFETY: v3 is a 64-bit implementation, so the kernel filled in both
-        // data structs.
-        unsafe { (data[0].assume_init(), data[1].assume_init()) }
-    };
 
-    let effective = u64::from(data.0.effective) | (u64::from(data.1.effective) << u32::BITS);
-    let permitted = u64::from(data.0.permitted) | (u64::from(data.1.permitted) << u32::BITS);
-    let inheritable = u64::from(data.0.inheritable) | (u64::from(data.1.inheritable) << u32::BITS);
 
-    // The kernel returns a partitioned bitset that we just combined above.
-    Ok(CapabilitySets {
-        effective: CapabilitySet::from_bits_retain(effective),
-        permitted: CapabilitySet::from_bits_retain(permitted),
-        inheritable: CapabilitySet::from_bits_retain(inheritable),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn capset(pid: Option<Pid>, sets: CapabilitySets) -> io::Result<()> {
-    let mut header = linux_raw_sys::general::__user_cap_header_struct {
-        version: linux_raw_sys::general::_LINUX_CAPABILITY_VERSION_3,
-        pid: Pid::as_raw(pid) as backend::c::c_int,
-    };
-    let data = [
-        linux_raw_sys::general::__user_cap_data_struct {
-            effective: sets.effective.bits() as u32,
-            permitted: sets.permitted.bits() as u32,
-            inheritable: sets.inheritable.bits() as u32,
-        },
-        linux_raw_sys::general::__user_cap_data_struct {
-            effective: (sets.effective.bits() >> u32::BITS) as u32,
-            permitted: (sets.permitted.bits() >> u32::BITS) as u32,
-            inheritable: (sets.inheritable.bits() >> u32::BITS) as u32,
-        },
-    ];
+fn capset(pid: Option<Pid>, sets: CapabilitySets) -> io::Result<()> { unreachable!() 
 
-    backend::thread::syscalls::capset(&mut header, &data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

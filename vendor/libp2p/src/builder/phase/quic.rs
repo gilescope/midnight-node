@@ -61,15 +61,15 @@ impl_quic_builder!("async-std", AsyncStd, async_std);
 impl_quic_builder!("tokio", super::provider::Tokio, tokio);
 
 impl<Provider, T> SwarmBuilder<Provider, QuicPhase<T>> {
-    pub(crate) fn without_quic(self) -> SwarmBuilder<Provider, OtherTransportPhase<T>> {
-        SwarmBuilder {
-            keypair: self.keypair,
-            phantom: PhantomData,
-            phase: OtherTransportPhase {
-                transport: self.phase.transport,
-            },
-        }
-    }
+    pub(crate) fn without_quic(self) -> SwarmBuilder<Provider, OtherTransportPhase<T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Shortcuts
@@ -139,14 +139,14 @@ impl<Provider, T: AuthenticatedMultiplexedTransport> SwarmBuilder<Provider, Quic
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_quic()
-            .without_any_other_transports()
-            .without_dns()
-            .without_websocket()
-            .without_relay()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 #[cfg(all(not(target_arch = "wasm32"), feature = "async-std", feature = "dns"))]
 impl<T: AuthenticatedMultiplexedTransport> SwarmBuilder<super::provider::AsyncStd, QuicPhase<T>> {

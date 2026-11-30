@@ -118,49 +118,49 @@ impl<const LIMBS: usize> BitOps for Uint<LIMBS> {
         Self::BITS
     }
 
-    fn bytes_precision(&self) -> usize {
-        Self::BYTES
-    }
+    fn bytes_precision(&self) -> usize { unreachable!() 
+
+}
 
     fn leading_zeros(&self) -> u32 {
         self.leading_zeros()
     }
 
-    fn bit(&self, index: u32) -> Choice {
-        self.bit(index)
-    }
+    fn bit(&self, index: u32) -> Choice { unreachable!() 
 
-    fn set_bit(&mut self, index: u32, bit_value: Choice) {
-        *self = Self::set_bit(*self, index, bit_value);
-    }
+}
 
-    fn trailing_zeros(&self) -> u32 {
-        self.trailing_zeros()
-    }
+    fn set_bit(&mut self, index: u32, bit_value: Choice) { unreachable!() 
 
-    fn trailing_ones(&self) -> u32 {
-        self.trailing_ones()
-    }
+}
 
-    fn bit_vartime(&self, index: u32) -> bool {
-        self.bit_vartime(index)
-    }
+    fn trailing_zeros(&self) -> u32 { unreachable!() 
 
-    fn bits_vartime(&self) -> u32 {
-        self.bit_width_vartime()
-    }
+}
 
-    fn set_bit_vartime(&mut self, index: u32, bit_value: bool) {
-        *self = Self::set_bit_vartime(*self, index, bit_value);
-    }
+    fn trailing_ones(&self) -> u32 { unreachable!() 
 
-    fn trailing_zeros_vartime(&self) -> u32 {
-        self.trailing_zeros_vartime()
-    }
+}
 
-    fn trailing_ones_vartime(&self) -> u32 {
-        self.trailing_ones_vartime()
-    }
+    fn bit_vartime(&self, index: u32) -> bool { unreachable!() 
+
+}
+
+    fn bits_vartime(&self) -> u32 { unreachable!() 
+
+}
+
+    fn set_bit_vartime(&mut self, index: u32, bit_value: bool) { unreachable!() 
+
+}
+
+    fn trailing_zeros_vartime(&self) -> u32 { unreachable!() 
+
+}
+
+    fn trailing_ones_vartime(&self) -> u32 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

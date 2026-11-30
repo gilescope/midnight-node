@@ -2863,18 +2863,18 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn for_label_no_replacement(label: &[u8]) -> Option<&'static Encoding> {
-        match Encoding::for_label(label) {
-            None => None,
-            Some(encoding) => {
-                if encoding == REPLACEMENT {
-                    None
-                } else {
-                    Some(encoding)
-                }
-            }
-        }
-    }
+    pub fn for_label_no_replacement(label: &[u8]) -> Option<&'static Encoding> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs non-incremental BOM sniffing.
     ///
@@ -2907,27 +2907,27 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn name(&'static self) -> &'static str {
-        self.name
-    }
+    pub fn name(&'static self) -> &'static str { unreachable!() 
+
+}
 
     /// Checks whether the _output encoding_ of this encoding can encode every
     /// `char`. (Only true if the output encoding is UTF-8.)
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn can_encode_everything(&'static self) -> bool {
-        self.output_encoding() == UTF_8
-    }
+    pub fn can_encode_everything(&'static self) -> bool { unreachable!() 
+
+}
 
     /// Checks whether the bytes 0x00...0x7F map exclusively to the characters
     /// U+0000...U+007F and vice versa.
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn is_ascii_compatible(&'static self) -> bool {
-        !(self == REPLACEMENT || self == UTF_16BE || self == UTF_16LE || self == ISO_2022_JP)
-    }
+    pub fn is_ascii_compatible(&'static self) -> bool { unreachable!() 
+
+}
 
     /// Checks whether this encoding maps one byte to one Basic Multilingual
     /// Plane code point (i.e. byte length equals decoded UTF-16 length) and
@@ -2939,9 +2939,9 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn is_single_byte(&'static self) -> bool {
-        self.variant.is_single_byte()
-    }
+    pub fn is_single_byte(&'static self) -> bool { unreachable!() 
+
+}
 
     /// Checks whether the bytes 0x00...0x7F map mostly to the characters
     /// U+0000...U+007F and vice versa.
@@ -2959,13 +2959,13 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn output_encoding(&'static self) -> &'static Encoding {
-        if self == REPLACEMENT || self == UTF_16BE || self == UTF_16LE {
-            UTF_8
-        } else {
-            self
-        }
-    }
+    pub fn output_encoding(&'static self) -> &'static Encoding { unreachable!() 
+
+
+
+
+
+}
 
     /// Decode complete input to `Cow<'a, str>` _with BOM sniffing_ and with
     /// malformed sequences replaced with the REPLACEMENT CHARACTER when the
@@ -3053,18 +3053,18 @@ impl Encoding {
     /// by default).
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn decode_with_bom_removal<'a>(&'static self, bytes: &'a [u8]) -> (Cow<'a, str>, bool) {
-        let without_bom = if self == UTF_8 && bytes.starts_with(b"\xEF\xBB\xBF") {
-            &bytes[3..]
-        } else if (self == UTF_16LE && bytes.starts_with(b"\xFF\xFE"))
-            || (self == UTF_16BE && bytes.starts_with(b"\xFE\xFF"))
-        {
-            &bytes[2..]
-        } else {
-            bytes
-        };
-        self.decode_without_bom_handling(without_bom)
-    }
+    pub fn decode_with_bom_removal<'a>(&'static self, bytes: &'a [u8]) -> (Cow<'a, str>, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode complete input to `Cow<'a, str>` _without BOM handling_ and
     /// with malformed sequences replaced with the REPLACEMENT CHARACTER when
@@ -3201,58 +3201,58 @@ impl Encoding {
     pub fn decode_without_bom_handling_and_without_replacement<'a>(
         &'static self,
         bytes: &'a [u8],
-    ) -> Option<Cow<'a, str>> {
-        if self == UTF_8 {
-            let valid_up_to = utf8_valid_up_to(bytes);
-            if valid_up_to == bytes.len() {
-                let str: &str = unsafe { core::str::from_utf8_unchecked(bytes) };
-                return Some(Cow::Borrowed(str));
-            }
-            return None;
-        }
-        let (mut decoder, mut string, input) = if self.is_potentially_borrowable() {
-            let valid_up_to = if self == ISO_2022_JP {
-                iso_2022_jp_ascii_valid_up_to(bytes)
-            } else {
-                ascii_valid_up_to(bytes)
-            };
-            if valid_up_to == bytes.len() {
-                let str: &str = unsafe { core::str::from_utf8_unchecked(bytes) };
-                return Some(Cow::Borrowed(str));
-            }
-            let decoder = self.new_decoder_without_bom_handling();
-            let mut string = String::with_capacity(
-                checked_add(
-                    valid_up_to,
-                    decoder.max_utf8_buffer_length_without_replacement(bytes.len() - valid_up_to),
-                )
-                .unwrap(),
-            );
-            unsafe {
-                let vec = string.as_mut_vec();
-                vec.set_len(valid_up_to);
-                core::ptr::copy_nonoverlapping(bytes.as_ptr(), vec.as_mut_ptr(), valid_up_to);
-            }
-            (decoder, string, &bytes[valid_up_to..])
-        } else {
-            let decoder = self.new_decoder_without_bom_handling();
-            let string = String::with_capacity(
-                decoder
-                    .max_utf8_buffer_length_without_replacement(bytes.len())
-                    .unwrap(),
-            );
-            (decoder, string, bytes)
-        };
-        let (result, read) = decoder.decode_to_string_without_replacement(input, &mut string, true);
-        match result {
-            DecoderResult::InputEmpty => {
-                debug_assert_eq!(read, input.len());
-                Some(Cow::Owned(string))
-            }
-            DecoderResult::Malformed(_, _) => None,
-            DecoderResult::OutputFull => unreachable!(),
-        }
-    }
+    ) -> Option<Cow<'a, str>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Encode complete input to `Cow<'a, [u8]>` using the
     /// [_output encoding_](Encoding::output_encoding) of this encoding with
@@ -3296,60 +3296,60 @@ impl Encoding {
     /// Available to Rust only and only with the `alloc` feature enabled (enabled
     /// by default).
     #[cfg(feature = "alloc")]
-    pub fn encode<'a>(&'static self, string: &'a str) -> (Cow<'a, [u8]>, &'static Encoding, bool) {
-        let output_encoding = self.output_encoding();
-        if output_encoding == UTF_8 {
-            return (Cow::Borrowed(string.as_bytes()), output_encoding, false);
-        }
-        debug_assert!(output_encoding.is_potentially_borrowable());
-        let bytes = string.as_bytes();
-        let valid_up_to = if output_encoding == ISO_2022_JP {
-            iso_2022_jp_ascii_valid_up_to(bytes)
-        } else {
-            ascii_valid_up_to(bytes)
-        };
-        if valid_up_to == bytes.len() {
-            return (Cow::Borrowed(bytes), output_encoding, false);
-        }
-        let mut encoder = output_encoding.new_encoder();
-        let mut vec: Vec<u8> = Vec::with_capacity(
-            (checked_add(
-                valid_up_to,
-                encoder.max_buffer_length_from_utf8_if_no_unmappables(string.len() - valid_up_to),
-            ))
-            .unwrap()
-            .next_power_of_two(),
-        );
-        unsafe {
-            vec.set_len(valid_up_to);
-            core::ptr::copy_nonoverlapping(bytes.as_ptr(), vec.as_mut_ptr(), valid_up_to);
-        }
-        let mut total_read = valid_up_to;
-        let mut total_had_errors = false;
-        loop {
-            let (result, read, had_errors) =
-                encoder.encode_from_utf8_to_vec(&string[total_read..], &mut vec, true);
-            total_read += read;
-            total_had_errors |= had_errors;
-            match result {
-                CoderResult::InputEmpty => {
-                    debug_assert_eq!(total_read, string.len());
-                    return (Cow::Owned(vec), output_encoding, total_had_errors);
-                }
-                CoderResult::OutputFull => {
-                    // reserve_exact wants to know how much more on top of current
-                    // length--not current capacity.
-                    let needed = encoder
-                        .max_buffer_length_from_utf8_if_no_unmappables(string.len() - total_read);
-                    let rounded = (checked_add(vec.capacity(), needed))
-                        .unwrap()
-                        .next_power_of_two();
-                    let additional = rounded - vec.len();
-                    vec.reserve_exact(additional);
-                }
-            }
-        }
-    }
+    pub fn encode<'a>(&'static self, string: &'a str) -> (Cow<'a, [u8]>, &'static Encoding, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn new_variant_decoder(&'static self) -> VariantDecoder {
         self.variant.new_variant_decoder()
@@ -3363,9 +3363,9 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn new_decoder(&'static self) -> Decoder {
-        Decoder::new(self, self.new_variant_decoder(), BomHandling::Sniff)
-    }
+    pub fn new_decoder(&'static self) -> Decoder { unreachable!() 
+
+}
 
     /// Instantiates a new decoder for this encoding with BOM removal.
     ///
@@ -3377,9 +3377,9 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn new_decoder_with_bom_removal(&'static self) -> Decoder {
-        Decoder::new(self, self.new_variant_decoder(), BomHandling::Remove)
-    }
+    pub fn new_decoder_with_bom_removal(&'static self) -> Decoder { unreachable!() 
+
+}
 
     /// Instantiates a new decoder for this encoding with BOM handling disabled.
     ///
@@ -3405,10 +3405,10 @@ impl Encoding {
     ///
     /// Available via the C wrapper.
     #[inline]
-    pub fn new_encoder(&'static self) -> Encoder {
-        let enc = self.output_encoding();
-        enc.variant.new_encoder(enc)
-    }
+    pub fn new_encoder(&'static self) -> Encoder { unreachable!() 
+
+
+}
 
     /// Validates UTF-8.
     ///
@@ -3420,9 +3420,9 @@ impl Encoding {
     /// library, this method may be removed in the future.
     ///
     /// Available via the C wrapper.
-    pub fn utf8_valid_up_to(bytes: &[u8]) -> usize {
-        utf8_valid_up_to(bytes)
-    }
+    pub fn utf8_valid_up_to(bytes: &[u8]) -> usize { unreachable!() 
+
+}
 
     /// Validates ASCII.
     ///
@@ -3430,9 +3430,9 @@ impl Encoding {
     /// ASCII or the length of the slice if the slice is entirely valid.
     ///
     /// Available via the C wrapper.
-    pub fn ascii_valid_up_to(bytes: &[u8]) -> usize {
-        ascii_valid_up_to(bytes)
-    }
+    pub fn ascii_valid_up_to(bytes: &[u8]) -> usize { unreachable!() 
+
+}
 
     /// Validates ISO-2022-JP ASCII-state data.
     ///
@@ -3442,9 +3442,9 @@ impl Encoding {
     /// ISO-2022-JP.
     ///
     /// Available via the C wrapper.
-    pub fn iso_2022_jp_ascii_valid_up_to(bytes: &[u8]) -> usize {
-        iso_2022_jp_ascii_valid_up_to(bytes)
-    }
+    pub fn iso_2022_jp_ascii_valid_up_to(bytes: &[u8]) -> usize { unreachable!() 
+
+}
 }
 
 impl PartialEq for Encoding {
@@ -3472,16 +3472,16 @@ impl Ord for Encoding {
 
 impl Hash for Encoding {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (self as *const Encoding).hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for Encoding {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "Encoding {{ {} }}", self.name)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -3490,9 +3490,9 @@ impl Serialize for Encoding {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(self.name)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -3502,23 +3502,23 @@ struct EncodingVisitor;
 impl<'de> Visitor<'de> for EncodingVisitor {
     type Value = &'static Encoding;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        formatter.write_str("a valid encoding label")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, value: &str) -> Result<&'static Encoding, E>
     where
         E: serde::de::Error,
-    {
-        if let Some(enc) = Encoding::for_label(value.as_bytes()) {
-            Ok(enc)
-        } else {
-            Err(E::custom(alloc::format!(
-                "invalid encoding label: {}",
-                value
-            )))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -3526,9 +3526,9 @@ impl<'de> Deserialize<'de> for &'static Encoding {
     fn deserialize<D>(deserializer: D) -> Result<&'static Encoding, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_str(EncodingVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Tracks the life cycle of a decoder from BOM sniffing to conversion to end.
@@ -4025,27 +4025,27 @@ impl Decoder {
         src: &[u8],
         dst: &mut str,
         last: bool,
-    ) -> (CoderResult, usize, usize, bool) {
-        let bytes: &mut [u8] = unsafe { dst.as_bytes_mut() };
-        let (result, read, written, replaced) = self.decode_to_utf8(src, bytes, last);
-        let len = bytes.len();
-        let mut trail = written;
-        // Non-UTF-8 ASCII-compatible decoders may write up to `MAX_STRIDE_SIZE`
-        // bytes of trailing garbage. No need to optimize non-ASCII-compatible
-        // encodings to avoid overwriting here.
-        if self.encoding != UTF_8 {
-            let max = core::cmp::min(len, trail + ascii::MAX_STRIDE_SIZE);
-            while trail < max {
-                bytes[trail] = 0;
-                trail += 1;
-            }
-        }
-        while trail < len && ((bytes[trail] & 0xC0) == 0x80) {
-            bytes[trail] = 0;
-            trail += 1;
-        }
-        (result, read, written, replaced)
-    }
+    ) -> (CoderResult, usize, usize, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally decode a byte stream into UTF-8 with malformed sequences
     /// replaced with the REPLACEMENT CHARACTER using a `String` receiver.
@@ -4117,27 +4117,27 @@ impl Decoder {
         src: &[u8],
         dst: &mut str,
         last: bool,
-    ) -> (DecoderResult, usize, usize) {
-        let bytes: &mut [u8] = unsafe { dst.as_bytes_mut() };
-        let (result, read, written) = self.decode_to_utf8_without_replacement(src, bytes, last);
-        let len = bytes.len();
-        let mut trail = written;
-        // Non-UTF-8 ASCII-compatible decoders may write up to `MAX_STRIDE_SIZE`
-        // bytes of trailing garbage. No need to optimize non-ASCII-compatible
-        // encodings to avoid overwriting here.
-        if self.encoding != UTF_8 {
-            let max = core::cmp::min(len, trail + ascii::MAX_STRIDE_SIZE);
-            while trail < max {
-                bytes[trail] = 0;
-                trail += 1;
-            }
-        }
-        while trail < len && ((bytes[trail] & 0xC0) == 0x80) {
-            bytes[trail] = 0;
-            trail += 1;
-        }
-        (result, read, written)
-    }
+    ) -> (DecoderResult, usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally decode a byte stream into UTF-8 using a `String` receiver.
     ///
@@ -4161,18 +4161,18 @@ impl Decoder {
         src: &[u8],
         dst: &mut String,
         last: bool,
-    ) -> (DecoderResult, usize) {
-        unsafe {
-            let vec = dst.as_mut_vec();
-            let old_len = vec.len();
-            let capacity = vec.capacity();
-            vec.set_len(capacity);
-            let (result, read, written) =
-                self.decode_to_utf8_without_replacement(src, &mut vec[old_len..], last);
-            vec.set_len(old_len + written);
-            (result, read)
-        }
-    }
+    ) -> (DecoderResult, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Query the worst-case UTF-16 output size (with or without replacement).
     ///
@@ -4186,81 +4186,81 @@ impl Decoder {
     /// `_without_replacement` case.
     ///
     /// Available via the C wrapper.
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        // Need to consider a) the decoder morphing due to the BOM and b) a partial
-        // BOM getting pushed to the underlying decoder.
-        match self.life_cycle {
-            DecoderLifeCycle::Converting
-            | DecoderLifeCycle::AtUtf8Start
-            | DecoderLifeCycle::AtUtf16LeStart
-            | DecoderLifeCycle::AtUtf16BeStart => {
-                return self.variant.max_utf16_buffer_length(byte_length);
-            }
-            DecoderLifeCycle::AtStart => {
-                if let Some(utf8_bom) = byte_length.checked_add(1) {
-                    if let Some(utf16_bom) =
-                        checked_add(1, checked_div(byte_length.checked_add(1), 2))
-                    {
-                        let utf_bom = core::cmp::max(utf8_bom, utf16_bom);
-                        let encoding = self.encoding();
-                        if encoding == UTF_8 || encoding == UTF_16LE || encoding == UTF_16BE {
-                            // No need to consider the internal state of the underlying decoder,
-                            // because it is at start, because no data has reached it yet.
-                            return Some(utf_bom);
-                        } else if let Some(non_bom) =
-                            self.variant.max_utf16_buffer_length(byte_length)
-                        {
-                            return Some(core::cmp::max(utf_bom, non_bom));
-                        }
-                    }
-                }
-            }
-            DecoderLifeCycle::SeenUtf8First | DecoderLifeCycle::SeenUtf8Second => {
-                // Add two bytes even when only one byte has been seen,
-                // because the one byte can become a lead byte in multibyte
-                // decoders, but only after the decoder has been queried
-                // for max length, so the decoder's own logic for adding
-                // one for a pending lead cannot work.
-                if let Some(sum) = byte_length.checked_add(2) {
-                    if let Some(utf8_bom) = sum.checked_add(1) {
-                        if self.encoding() == UTF_8 {
-                            // No need to consider the internal state of the underlying decoder,
-                            // because it is at start, because no data has reached it yet.
-                            return Some(utf8_bom);
-                        } else if let Some(non_bom) = self.variant.max_utf16_buffer_length(sum) {
-                            return Some(core::cmp::max(utf8_bom, non_bom));
-                        }
-                    }
-                }
-            }
-            DecoderLifeCycle::ConvertingWithPendingBB => {
-                if let Some(sum) = byte_length.checked_add(2) {
-                    return self.variant.max_utf16_buffer_length(sum);
-                }
-            }
-            DecoderLifeCycle::SeenUtf16LeFirst | DecoderLifeCycle::SeenUtf16BeFirst => {
-                // Add two bytes even when only one byte has been seen,
-                // because the one byte can become a lead byte in multibyte
-                // decoders, but only after the decoder has been queried
-                // for max length, so the decoder's own logic for adding
-                // one for a pending lead cannot work.
-                if let Some(sum) = byte_length.checked_add(2) {
-                    if let Some(utf16_bom) = checked_add(1, checked_div(sum.checked_add(1), 2)) {
-                        let encoding = self.encoding();
-                        if encoding == UTF_16LE || encoding == UTF_16BE {
-                            // No need to consider the internal state of the underlying decoder,
-                            // because it is at start, because no data has reached it yet.
-                            return Some(utf16_bom);
-                        } else if let Some(non_bom) = self.variant.max_utf16_buffer_length(sum) {
-                            return Some(core::cmp::max(utf16_bom, non_bom));
-                        }
-                    }
-                }
-            }
-            DecoderLifeCycle::Finished => panic!("Must not use a decoder that has finished."),
-        }
-        None
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally decode a byte stream into UTF-16 with malformed sequences
     /// replaced with the REPLACEMENT CHARACTER.
@@ -4274,45 +4274,45 @@ impl Decoder {
         src: &[u8],
         dst: &mut [u16],
         last: bool,
-    ) -> (CoderResult, usize, usize, bool) {
-        let mut had_errors = false;
-        let mut total_read = 0usize;
-        let mut total_written = 0usize;
-        loop {
-            let (result, read, written) = self.decode_to_utf16_without_replacement(
-                &src[total_read..],
-                &mut dst[total_written..],
-                last,
-            );
-            total_read += read;
-            total_written += written;
-            match result {
-                DecoderResult::InputEmpty => {
-                    return (
-                        CoderResult::InputEmpty,
-                        total_read,
-                        total_written,
-                        had_errors,
-                    );
-                }
-                DecoderResult::OutputFull => {
-                    return (
-                        CoderResult::OutputFull,
-                        total_read,
-                        total_written,
-                        had_errors,
-                    );
-                }
-                DecoderResult::Malformed(_, _) => {
-                    had_errors = true;
-                    // There should always be space for the U+FFFD, because
-                    // otherwise we'd have gotten OutputFull already.
-                    dst[total_written] = 0xFFFD;
-                    total_written += 1;
-                }
-            }
-        }
-    }
+    ) -> (CoderResult, usize, usize, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     public_decode_function!(/// Incrementally decode a byte stream into UTF-16
                             /// _without replacement_.
@@ -4348,15 +4348,15 @@ impl Decoder {
     /// storage optimizations.
     ///
     /// Available via the C wrapper.
-    pub fn latin1_byte_compatible_up_to(&self, bytes: &[u8]) -> Option<usize> {
-        match self.life_cycle {
-            DecoderLifeCycle::Converting => {
-                return self.variant.latin1_byte_compatible_up_to(bytes);
-            }
-            DecoderLifeCycle::Finished => panic!("Must not use a decoder that has finished."),
-            _ => None,
-        }
-    }
+    pub fn latin1_byte_compatible_up_to(&self, bytes: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Result of a (potentially partial) encode operation without replacement.
@@ -4386,9 +4386,9 @@ pub enum EncoderResult {
 }
 
 impl EncoderResult {
-    fn unmappable_from_bmp(bmp: u16) -> EncoderResult {
-        EncoderResult::Unmappable(::core::char::from_u32(u32::from(bmp)).unwrap())
-    }
+    fn unmappable_from_bmp(bmp: u16) -> EncoderResult { unreachable!() 
+
+}
 }
 
 /// A converter that encodes a Unicode stream into bytes according to a
@@ -4507,25 +4507,25 @@ pub struct Encoder {
 }
 
 impl Encoder {
-    fn new(enc: &'static Encoding, encoder: VariantEncoder) -> Encoder {
-        Encoder {
-            encoding: enc,
-            variant: encoder,
-        }
-    }
+    fn new(enc: &'static Encoding, encoder: VariantEncoder) -> Encoder { unreachable!() 
+
+
+
+
+}
 
     /// The `Encoding` this `Encoder` is for.
     #[inline]
-    pub fn encoding(&self) -> &'static Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> &'static Encoding { unreachable!() 
+
+}
 
     /// Returns `true` if this is an ISO-2022-JP encoder that's not in the
     /// ASCII state and `false` otherwise.
     #[inline]
-    pub fn has_pending_state(&self) -> bool {
-        self.variant.has_pending_state()
-    }
+    pub fn has_pending_state(&self) -> bool { unreachable!() 
+
+}
 
     /// Query the worst-case output size when encoding from UTF-8 with
     /// replacement.
@@ -4539,16 +4539,16 @@ impl Encoder {
     pub fn max_buffer_length_from_utf8_if_no_unmappables(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        checked_add(
-            if self.encoding().can_encode_everything() {
-                0
-            } else {
-                NCR_EXTRA
-            },
-            self.max_buffer_length_from_utf8_without_replacement(byte_length),
-        )
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Query the worst-case output size when encoding from UTF-8 without
     /// replacement.
@@ -4561,10 +4561,10 @@ impl Encoder {
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        self.variant
-            .max_buffer_length_from_utf8_without_replacement(byte_length)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Incrementally encode into byte stream from UTF-8 with unmappable
     /// characters replaced with HTML (decimal) numeric character references.
@@ -4578,75 +4578,75 @@ impl Encoder {
         src: &str,
         dst: &mut [u8],
         last: bool,
-    ) -> (CoderResult, usize, usize, bool) {
-        let dst_len = dst.len();
-        let effective_dst_len = if self.encoding().can_encode_everything() {
-            dst_len
-        } else {
-            if dst_len < NCR_EXTRA {
-                if src.is_empty() && !(last && self.has_pending_state()) {
-                    return (CoderResult::InputEmpty, 0, 0, false);
-                }
-                return (CoderResult::OutputFull, 0, 0, false);
-            }
-            dst_len - NCR_EXTRA
-        };
-        let mut had_unmappables = false;
-        let mut total_read = 0usize;
-        let mut total_written = 0usize;
-        loop {
-            let (result, read, written) = self.encode_from_utf8_without_replacement(
-                &src[total_read..],
-                &mut dst[total_written..effective_dst_len],
-                last,
-            );
-            total_read += read;
-            total_written += written;
-            match result {
-                EncoderResult::InputEmpty => {
-                    return (
-                        CoderResult::InputEmpty,
-                        total_read,
-                        total_written,
-                        had_unmappables,
-                    );
-                }
-                EncoderResult::OutputFull => {
-                    return (
-                        CoderResult::OutputFull,
-                        total_read,
-                        total_written,
-                        had_unmappables,
-                    );
-                }
-                EncoderResult::Unmappable(unmappable) => {
-                    had_unmappables = true;
-                    debug_assert!(dst.len() - total_written >= NCR_EXTRA);
-                    debug_assert_ne!(self.encoding(), UTF_16BE);
-                    debug_assert_ne!(self.encoding(), UTF_16LE);
-                    // Additionally, Iso2022JpEncoder is responsible for
-                    // transitioning to ASCII when returning with Unmappable.
-                    total_written += write_ncr(unmappable, &mut dst[total_written..]);
-                    if total_written >= effective_dst_len {
-                        if total_read == src.len() && !(last && self.has_pending_state()) {
-                            return (
-                                CoderResult::InputEmpty,
-                                total_read,
-                                total_written,
-                                had_unmappables,
-                            );
-                        }
-                        return (
-                            CoderResult::OutputFull,
-                            total_read,
-                            total_written,
-                            had_unmappables,
-                        );
-                    }
-                }
-            }
-        }
-    }
+    ) -> (CoderResult, usize, usize, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally encode into byte stream from UTF-8 with unmappable
     /// characters replaced with HTML (decimal) numeric character references.
@@ -4662,17 +4662,17 @@ impl Encoder {
         src: &str,
         dst: &mut Vec<u8>,
         last: bool,
-    ) -> (CoderResult, usize, bool) {
-        unsafe {
-            let old_len = dst.len();
-            let capacity = dst.capacity();
-            dst.set_len(capacity);
-            let (result, read, written, replaced) =
-                self.encode_from_utf8(src, &mut dst[old_len..], last);
-            dst.set_len(old_len + written);
-            (result, read, replaced)
-        }
-    }
+    ) -> (CoderResult, usize, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally encode into byte stream from UTF-8 _without replacement_.
     ///
@@ -4685,9 +4685,9 @@ impl Encoder {
         src: &str,
         dst: &mut [u8],
         last: bool,
-    ) -> (EncoderResult, usize, usize) {
-        self.variant.encode_from_utf8_raw(src, dst, last)
-    }
+    ) -> (EncoderResult, usize, usize) { unreachable!() 
+
+}
 
     /// Incrementally encode into byte stream from UTF-8 _without replacement_.
     ///
@@ -4702,17 +4702,17 @@ impl Encoder {
         src: &str,
         dst: &mut Vec<u8>,
         last: bool,
-    ) -> (EncoderResult, usize) {
-        unsafe {
-            let old_len = dst.len();
-            let capacity = dst.capacity();
-            dst.set_len(capacity);
-            let (result, read, written) =
-                self.encode_from_utf8_without_replacement(src, &mut dst[old_len..], last);
-            dst.set_len(old_len + written);
-            (result, read)
-        }
-    }
+    ) -> (EncoderResult, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Query the worst-case output size when encoding from UTF-16 with
     /// replacement.
@@ -4726,16 +4726,16 @@ impl Encoder {
     pub fn max_buffer_length_from_utf16_if_no_unmappables(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        checked_add(
-            if self.encoding().can_encode_everything() {
-                0
-            } else {
-                NCR_EXTRA
-            },
-            self.max_buffer_length_from_utf16_without_replacement(u16_length),
-        )
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Query the worst-case output size when encoding from UTF-16 without
     /// replacement.
@@ -4748,10 +4748,10 @@ impl Encoder {
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        self.variant
-            .max_buffer_length_from_utf16_without_replacement(u16_length)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Incrementally encode into byte stream from UTF-16 with unmappable
     /// characters replaced with HTML (decimal) numeric character references.
@@ -4765,81 +4765,81 @@ impl Encoder {
         src: &[u16],
         dst: &mut [u8],
         last: bool,
-    ) -> (CoderResult, usize, usize, bool) {
-        let dst_len = dst.len();
-        let effective_dst_len = if self.encoding().can_encode_everything() {
-            dst_len
-        } else {
-            if dst_len < NCR_EXTRA {
-                if src.is_empty() && !(last && self.has_pending_state()) {
-                    return (CoderResult::InputEmpty, 0, 0, false);
-                }
-                return (CoderResult::OutputFull, 0, 0, false);
-            }
-            dst_len - NCR_EXTRA
-        };
-        let mut had_unmappables = false;
-        let mut total_read = 0usize;
-        let mut total_written = 0usize;
-        loop {
-            let (result, read, written) = self.encode_from_utf16_without_replacement(
-                &src[total_read..],
-                &mut dst[total_written..effective_dst_len],
-                last,
-            );
-            total_read += read;
-            total_written += written;
-            match result {
-                EncoderResult::InputEmpty => {
-                    return (
-                        CoderResult::InputEmpty,
-                        total_read,
-                        total_written,
-                        had_unmappables,
-                    );
-                }
-                EncoderResult::OutputFull => {
-                    return (
-                        CoderResult::OutputFull,
-                        total_read,
-                        total_written,
-                        had_unmappables,
-                    );
-                }
-                EncoderResult::Unmappable(unmappable) => {
-                    had_unmappables = true;
-                    debug_assert!(dst.len() - total_written >= NCR_EXTRA);
-                    // There are no UTF-16 encoders and even if there were,
-                    // they'd never have unmappables.
-                    debug_assert_ne!(self.encoding(), UTF_16BE);
-                    debug_assert_ne!(self.encoding(), UTF_16LE);
-                    // Additionally, Iso2022JpEncoder is responsible for
-                    // transitioning to ASCII when returning with Unmappable
-                    // from the jis0208 state. That is, when we encode
-                    // ISO-2022-JP and come here, the encoder is in either the
-                    // ASCII or the Roman state. We are allowed to generate any
-                    // printable ASCII excluding \ and ~.
-                    total_written += write_ncr(unmappable, &mut dst[total_written..]);
-                    if total_written >= effective_dst_len {
-                        if total_read == src.len() && !(last && self.has_pending_state()) {
-                            return (
-                                CoderResult::InputEmpty,
-                                total_read,
-                                total_written,
-                                had_unmappables,
-                            );
-                        }
-                        return (
-                            CoderResult::OutputFull,
-                            total_read,
-                            total_written,
-                            had_unmappables,
-                        );
-                    }
-                }
-            }
-        }
-    }
+    ) -> (CoderResult, usize, usize, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Incrementally encode into byte stream from UTF-16 _without replacement_.
     ///
@@ -4852,48 +4852,48 @@ impl Encoder {
         src: &[u16],
         dst: &mut [u8],
         last: bool,
-    ) -> (EncoderResult, usize, usize) {
-        self.variant.encode_from_utf16_raw(src, dst, last)
-    }
+    ) -> (EncoderResult, usize, usize) { unreachable!() 
+
+}
 }
 
 /// Format an unmappable as NCR without heap allocation.
-fn write_ncr(unmappable: char, dst: &mut [u8]) -> usize {
-    // len is the number of decimal digits needed to represent unmappable plus
-    // 3 (the length of "&#" and ";").
-    let mut number = unmappable as u32;
-    let len = if number >= 1_000_000u32 {
-        10usize
-    } else if number >= 100_000u32 {
-        9usize
-    } else if number >= 10_000u32 {
-        8usize
-    } else if number >= 1_000u32 {
-        7usize
-    } else if number >= 100u32 {
-        6usize
-    } else {
-        // Review the outcome of https://github.com/whatwg/encoding/issues/15
-        // to see if this case is possible
-        5usize
-    };
-    debug_assert!(number >= 10u32);
-    debug_assert!(len <= dst.len());
-    let mut pos = len - 1;
-    dst[pos] = b';';
-    pos -= 1;
-    loop {
-        let rightmost = number % 10;
-        dst[pos] = rightmost as u8 + b'0';
-        pos -= 1;
-        if number < 10 {
-            break;
-        }
-        number /= 10;
-    }
-    dst[1] = b'#';
-    dst[0] = b'&';
-    len
+fn write_ncr(unmappable: char, dst: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline(always)]

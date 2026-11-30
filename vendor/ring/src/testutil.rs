@@ -163,132 +163,132 @@ pub struct TestCase {
 
 impl TestCase {
     /// Maps the string "true" to true and the string "false" to false.
-    pub fn consume_bool(&mut self, key: &str) -> bool {
-        match self.consume_string(key).as_ref() {
-            "true" => true,
-            "false" => false,
-            s => panic!("Invalid bool value: {}", s),
-        }
-    }
+    pub fn consume_bool(&mut self, key: &str) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Maps the strings "SHA1", "SHA256", "SHA384", and "SHA512" to digest
     /// algorithms, maps "SHA224" to `None`, and panics on other (erroneous)
     /// inputs. "SHA224" is mapped to None because *ring* intentionally does
     /// not support SHA224, but we need to consume test vectors from NIST that
     /// have SHA224 vectors in them.
-    pub fn consume_digest_alg(&mut self, key: &str) -> Option<&'static digest::Algorithm> {
-        let name = self.consume_string(key);
-        match name.as_ref() {
-            "SHA1" => Some(&digest::SHA1_FOR_LEGACY_USE_ONLY),
-            "SHA224" => None, // We actively skip SHA-224 support.
-            "SHA256" => Some(&digest::SHA256),
-            "SHA384" => Some(&digest::SHA384),
-            "SHA512" => Some(&digest::SHA512),
-            "SHA512_256" => Some(&digest::SHA512_256),
-            _ => panic!("Unsupported digest algorithm: {}", name),
-        }
-    }
+    pub fn consume_digest_alg(&mut self, key: &str) -> Option<&'static digest::Algorithm> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value of an attribute that is encoded as a sequence of an
     /// even number of hex digits, or as a double-quoted UTF-8 string. The
     /// empty (zero-length) value is represented as "".
-    pub fn consume_bytes(&mut self, key: &str) -> Vec<u8> {
-        self.consume_optional_bytes(key)
-            .unwrap_or_else(|| panic!("No attribute named \"{}\"", key))
-    }
+    pub fn consume_bytes(&mut self, key: &str) -> Vec<u8> { unreachable!() 
+
+
+}
 
     /// Like `consume_bytes()` except it returns `None` if the test case
     /// doesn't have the attribute.
-    pub fn consume_optional_bytes(&mut self, key: &str) -> Option<Vec<u8>> {
-        let s = self.consume_optional_string(key)?;
-        let result = if let [b'\"', s @ ..] = s.as_bytes() {
-            // The value is a quoted UTF-8 string.
-            let mut s = s.iter();
-            let mut bytes = Vec::with_capacity(s.len() - 1);
-            loop {
-                let b = match s.next() {
-                    Some(b'\\') => {
-                        match s.next() {
-                            // We don't allow all octal escape sequences, only "\0" for null.
-                            Some(b'0') => 0u8,
-                            Some(b't') => b'\t',
-                            Some(b'n') => b'\n',
-                            // "\xHH"
-                            Some(b'x') => {
-                                let hi = s.next().expect("Invalid hex escape sequence in string.");
-                                let lo = s.next().expect("Invalid hex escape sequence in string.");
-                                if let (Ok(hi), Ok(lo)) = (from_hex_digit(*hi), from_hex_digit(*lo))
-                                {
-                                    (hi << 4) | lo
-                                } else {
-                                    panic!("Invalid hex escape sequence in string.");
-                                }
-                            }
-                            _ => {
-                                panic!("Invalid hex escape sequence in string.");
-                            }
-                        }
-                    }
-                    Some(b'"') => {
-                        if s.next().is_some() {
-                            panic!("characters after the closing quote of a quoted string.");
-                        }
-                        break;
-                    }
-                    Some(b) => *b,
-                    None => panic!("Missing terminating '\"' in string literal."),
-                };
-                bytes.push(b);
-            }
-            bytes
-        } else {
-            // The value is hex encoded.
-            match from_hex(&s) {
-                Ok(s) => s,
-                Err(err_str) => {
-                    panic!("{} in {}", err_str, s);
-                }
-            }
-        };
-        Some(result)
-    }
+    pub fn consume_optional_bytes(&mut self, key: &str) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value of an attribute that is an integer, in decimal
     /// notation.
-    pub fn consume_usize(&mut self, key: &str) -> usize {
-        let s = self.consume_string(key);
-        s.parse::<usize>().unwrap()
-    }
+    pub fn consume_usize(&mut self, key: &str) -> usize { unreachable!() 
+
+
+}
 
     /// Returns the value of an attribute that is an integer, in decimal
     /// notation, as a bit length.
-    pub fn consume_usize_bits(&mut self, key: &str) -> bits::BitLength {
-        let s = self.consume_string(key);
-        let bits = s.parse::<usize>().unwrap();
-        bits::BitLength::from_bits(bits)
-    }
+    pub fn consume_usize_bits(&mut self, key: &str) -> bits::BitLength { unreachable!() 
+
+
+
+}
 
     /// Returns the raw value of an attribute, without any unquoting or
     /// other interpretation.
-    pub fn consume_string(&mut self, key: &str) -> String {
-        self.consume_optional_string(key)
-            .unwrap_or_else(|| panic!("No attribute named \"{}\"", key))
-    }
+    pub fn consume_string(&mut self, key: &str) -> String { unreachable!() 
+
+
+}
 
     /// Like `consume_string()` except it returns `None` if the test case
     /// doesn't have the attribute.
-    pub fn consume_optional_string(&mut self, key: &str) -> Option<String> {
-        for (name, value, consumed) in &mut self.attributes {
-            if key == name {
-                if *consumed {
-                    panic!("Attribute {} was already consumed", key);
-                }
-                *consumed = true;
-                return Some(value.clone());
-            }
-        }
-        None
-    }
+    pub fn consume_optional_string(&mut self, key: &str) -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// References a test input file.
@@ -317,147 +317,147 @@ pub struct File<'a> {
 pub fn run<F>(test_file: File, mut f: F)
 where
     F: FnMut(&str, &mut TestCase) -> Result<(), error::Unspecified>,
-{
-    let lines = &mut test_file.contents.lines();
+{ unreachable!() 
 
-    let mut current_section = String::from("");
-    let mut failed = false;
 
-    while let Some(mut test_case) = parse_test_case(&mut current_section, lines) {
-        let result = match f(&current_section, &mut test_case) {
-            Ok(()) => {
-                if !test_case
-                    .attributes
-                    .iter()
-                    .any(|&(_, _, consumed)| !consumed)
-                {
-                    Ok(())
-                } else {
-                    failed = true;
-                    Err("Test didn't consume all attributes.")
-                }
-            }
-            Err(error::Unspecified) => Err("Test returned Err(error::Unspecified)."),
-        };
 
-        if result.is_err() {
-            failed = true;
-        }
 
-        #[cfg(feature = "test_logging")]
-        if let Err(msg) = result {
-            std::println!("{}: {}", test_file.file_name, msg);
 
-            for (name, value, consumed) in test_case.attributes {
-                let consumed_str = if consumed { "" } else { " (unconsumed)" };
-                std::println!("{}{} = {}", name, consumed_str, value);
-            }
-        };
-    }
 
-    if failed {
-        panic!("Test failed.")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decode an string of hex digits into a sequence of bytes. The input must
 /// have an even number of digits.
-pub fn from_hex(hex_str: &str) -> Result<Vec<u8>, String> {
-    if hex_str.len() % 2 != 0 {
-        return Err(String::from(
-            "Hex string does not have an even number of digits",
-        ));
-    }
+pub fn from_hex(hex_str: &str) -> Result<Vec<u8>, String> { unreachable!() 
 
-    let mut result = Vec::with_capacity(hex_str.len() / 2);
-    for digits in hex_str.as_bytes().chunks(2) {
-        let hi = from_hex_digit(digits[0])?;
-        let lo = from_hex_digit(digits[1])?;
-        result.push((hi * 0x10) | lo);
-    }
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn from_hex_digit(d: u8) -> Result<u8, String> {
-    use core::ops::RangeInclusive;
-    const DECIMAL: (u8, RangeInclusive<u8>) = (0, b'0'..=b'9');
-    const HEX_LOWER: (u8, RangeInclusive<u8>) = (10, b'a'..=b'f');
-    const HEX_UPPER: (u8, RangeInclusive<u8>) = (10, b'A'..=b'F');
-    for (offset, range) in &[DECIMAL, HEX_LOWER, HEX_UPPER] {
-        if range.contains(&d) {
-            return Ok(d - range.start() + offset);
-        }
-    }
-    Err(format!("Invalid hex digit '{}'", d as char))
+fn from_hex_digit(d: u8) -> Result<u8, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 fn parse_test_case(
     current_section: &mut String,
     lines: &mut dyn Iterator<Item = &str>,
-) -> Option<TestCase> {
-    let mut attributes = Vec::new();
+) -> Option<TestCase> { unreachable!() 
 
-    let mut is_first_line = true;
-    loop {
-        let line = lines.next();
 
-        #[cfg(feature = "test_logging")]
-        if let Some(text) = &line {
-            std::println!("Line: {}", text);
-        }
 
-        match line {
-            // If we get to EOF when we're not in the middle of a test case,
-            // then we're done.
-            None if is_first_line => {
-                return None;
-            }
 
-            // End of the file on a non-empty test cases ends the test case.
-            None => {
-                return Some(TestCase { attributes });
-            }
 
-            // A blank line ends a test case if the test case isn't empty.
-            Some("") => {
-                if !is_first_line {
-                    return Some(TestCase { attributes });
-                }
-                // Ignore leading blank lines.
-            }
 
-            // Comments start with '#'; ignore them.
-            Some(line) if line.starts_with('#') => (),
 
-            Some(line) if line.starts_with('[') => {
-                assert!(is_first_line);
-                assert!(line.ends_with(']'));
-                current_section.truncate(0);
-                current_section.push_str(line);
-                let _ = current_section.pop();
-                let _ = current_section.remove(0);
-            }
 
-            Some(line) => {
-                is_first_line = false;
 
-                let parts: Vec<&str> = line.splitn(2, " = ").collect();
-                if parts.len() != 2 {
-                    panic!("Syntax error: Expected Key = Value.");
-                };
 
-                let key = parts[0].trim();
-                let value = parts[1].trim();
 
-                // Don't allow the value to be omitted. An empty value can be
-                // represented as an empty quoted string.
-                assert_ne!(value.len(), 0);
 
-                // Checking is_none() ensures we don't accept duplicate keys.
-                attributes.push((String::from(key), String::from(value), false));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deterministic implementations of `ring::rand::SecureRandom`.
@@ -478,10 +478,10 @@ pub mod rand {
     }
 
     impl rand::sealed::SecureRandom for FixedByteRandom {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> {
-            dest.fill(self.byte);
-            Ok(())
-        }
+        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
+
+
+}
     }
 
     /// An implementation of `SecureRandom` that always fills the output slice
@@ -493,10 +493,10 @@ pub mod rand {
     }
 
     impl rand::sealed::SecureRandom for FixedSliceRandom<'_> {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> {
-            dest.copy_from_slice(self.bytes);
-            Ok(())
-        }
+        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
+
+
+}
     }
 
     /// An implementation of `SecureRandom` where each slice in `bytes` is a
@@ -516,23 +516,23 @@ pub mod rand {
     }
 
     impl rand::sealed::SecureRandom for FixedSliceSequenceRandom<'_> {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> {
-            let current = unsafe { *self.current.get() };
-            let bytes = self.bytes[current];
-            dest.copy_from_slice(bytes);
-            // Remember that we returned this slice and prepare to return
-            // the next one, if any.
-            unsafe { *self.current.get() += 1 };
-            Ok(())
-        }
+        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl Drop for FixedSliceSequenceRandom<'_> {
-        fn drop(&mut self) {
-            // Ensure that `fill()` was called exactly the right number of
-            // times.
-            assert_eq!(unsafe { *self.current.get() }, self.bytes.len());
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+}
     }
 }
 

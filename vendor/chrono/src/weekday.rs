@@ -167,17 +167,17 @@ impl Weekday {
 }
 
 impl fmt::Display for Weekday {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.pad(match *self {
-            Weekday::Mon => "Mon",
-            Weekday::Tue => "Tue",
-            Weekday::Wed => "Wed",
-            Weekday::Thu => "Thu",
-            Weekday::Fri => "Fri",
-            Weekday::Sat => "Sat",
-            Weekday::Sun => "Sun",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Any weekday can be represented as an integer from 0 to 6, which equals to
@@ -186,18 +186,18 @@ impl fmt::Display for Weekday {
 impl TryFrom<u8> for Weekday {
     type Error = OutOfRange;
 
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match value {
-            0 => Ok(Weekday::Mon),
-            1 => Ok(Weekday::Tue),
-            2 => Ok(Weekday::Wed),
-            3 => Ok(Weekday::Thu),
-            4 => Ok(Weekday::Fri),
-            5 => Ok(Weekday::Sat),
-            6 => Ok(Weekday::Sun),
-            _ => Err(OutOfRange::new()),
-        }
-    }
+    fn try_from(value: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Any weekday can be represented as an integer from 0 to 6, which equals to
@@ -205,32 +205,32 @@ impl TryFrom<u8> for Weekday {
 /// Do not heavily depend on this though; use explicit methods whenever possible.
 impl num_traits::FromPrimitive for Weekday {
     #[inline]
-    fn from_i64(n: i64) -> Option<Weekday> {
-        match n {
-            0 => Some(Weekday::Mon),
-            1 => Some(Weekday::Tue),
-            2 => Some(Weekday::Wed),
-            3 => Some(Weekday::Thu),
-            4 => Some(Weekday::Fri),
-            5 => Some(Weekday::Sat),
-            6 => Some(Weekday::Sun),
-            _ => None,
-        }
-    }
+    fn from_i64(n: i64) -> Option<Weekday> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn from_u64(n: u64) -> Option<Weekday> {
-        match n {
-            0 => Some(Weekday::Mon),
-            1 => Some(Weekday::Tue),
-            2 => Some(Weekday::Wed),
-            3 => Some(Weekday::Thu),
-            4 => Some(Weekday::Fri),
-            5 => Some(Weekday::Sat),
-            6 => Some(Weekday::Sun),
-            _ => None,
-        }
-    }
+    fn from_u64(n: u64) -> Option<Weekday> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error resulting from reading `Weekday` value with `FromStr`.
@@ -246,22 +246,22 @@ impl core::error::Error for ParseWeekdayError {}
 impl std::error::Error for ParseWeekdayError {}
 
 impl fmt::Display for ParseWeekdayError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_fmt(format_args!("{self:?}"))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ParseWeekdayError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ParseWeekdayError {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for ParseWeekdayError {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "ParseWeekdayError {{ .. }}")
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 // the actual `FromStr` implementation is in the `format` module to leverage the existing code
@@ -276,9 +276,9 @@ mod weekday_serde {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: ser::Serializer,
-        {
-            serializer.collect_str(&self)
-        }
+        { unreachable!() 
+
+}
     }
 
     struct WeekdayVisitor;
@@ -286,25 +286,25 @@ mod weekday_serde {
     impl de::Visitor<'_> for WeekdayVisitor {
         type Value = Weekday;
 
-        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.write_str("Weekday")
-        }
+        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            value.parse().map_err(|_| E::custom("short or long weekday names expected"))
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'de> de::Deserialize<'de> for Weekday {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            deserializer.deserialize_str(WeekdayVisitor)
-        }
+        { unreachable!() 
+
+}
     }
 }
 

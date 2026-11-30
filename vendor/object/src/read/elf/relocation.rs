@@ -138,52 +138,52 @@ where
 {
     type Item = (u64, Relocation);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let endian = self.file.endian;
-        loop {
-            if let Some(ref mut relocations) = self.relocations {
-                if let Some(reloc) = relocations.next() {
-                    let relocation =
-                        parse_relocation(self.file.header, endian, reloc, relocations.is_rel());
-                    return Some((reloc.r_offset, relocation));
-                }
-                self.relocations = None;
-            }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            let section = self.file.sections.section(self.section_index).ok()?;
-            self.section_index.0 += 1;
 
-            if section.link(endian) != self.file.dynamic_symbols.section() {
-                continue;
-            }
 
-            match section.sh_type(endian) {
-                elf::SHT_REL => {
-                    if let Ok(relocations) = section.data_as_array(endian, self.file.data) {
-                        self.relocations =
-                            Some(ElfRelocationIterator::Rel(relocations.iter(), endian));
-                    }
-                }
-                elf::SHT_RELA => {
-                    if let Ok(relocations) = section.data_as_array(endian, self.file.data) {
-                        self.relocations = Some(ElfRelocationIterator::Rela(
-                            relocations.iter(),
-                            endian,
-                            self.file.header.is_mips64el(endian),
-                        ));
-                    }
-                }
-                elf::SHT_CREL => {
-                    if let Ok(data) = section.data(endian, self.file.data) {
-                        if let Ok(relocations) = CrelIterator::new(data) {
-                            self.relocations = Some(ElfRelocationIterator::Crel(relocations));
-                        }
-                    }
-                }
-                _ => {}
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, Elf, R> fmt::Debug for ElfDynamicRelocationIterator<'data, 'file, Elf, R>
@@ -191,9 +191,9 @@ where
     Elf: FileHeader,
     R: ReadRef<'data>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ElfDynamicRelocationIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An iterator for the relocations for an [`ElfSection32`](super::ElfSection32).
@@ -270,9 +270,9 @@ where
     Elf: FileHeader,
     R: ReadRef<'data>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ElfSectionRelocationIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 fn parse_relocation<Elf: FileHeader>(
@@ -524,14 +524,14 @@ pub trait Rel: Debug + Pod + Clone {
     /// Get the symbol index referenced by the relocation.
     ///
     /// Returns `None` for the null symbol index.
-    fn symbol(&self, endian: Self::Endian) -> Option<SymbolIndex> {
-        let sym = self.r_sym(endian);
-        if sym == 0 {
-            None
-        } else {
-            Some(SymbolIndex(sym as usize))
-        }
-    }
+    fn symbol(&self, endian: Self::Endian) -> Option<SymbolIndex> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> Rel for elf::Rel32<Endian> {
@@ -540,24 +540,24 @@ impl<Endian: endian::Endian> Rel for elf::Rel32<Endian> {
     type Endian = Endian;
 
     #[inline]
-    fn r_offset(&self, endian: Self::Endian) -> Self::Word {
-        self.r_offset.get(endian)
-    }
+    fn r_offset(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn r_info(&self, endian: Self::Endian) -> Self::Word {
-        self.r_info.get(endian)
-    }
+    fn r_info(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn r_sym(&self, endian: Self::Endian) -> u32 {
-        self.r_sym(endian)
-    }
+    fn r_sym(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn r_type(&self, endian: Self::Endian) -> u32 {
-        self.r_type(endian)
-    }
+    fn r_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> Rel for elf::Rel64<Endian> {
@@ -571,9 +571,9 @@ impl<Endian: endian::Endian> Rel for elf::Rel64<Endian> {
     }
 
     #[inline]
-    fn r_info(&self, endian: Self::Endian) -> Self::Word {
-        self.r_info.get(endian)
-    }
+    fn r_info(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn r_sym(&self, endian: Self::Endian) -> u32 {
@@ -602,14 +602,14 @@ pub trait Rela: Debug + Pod + Clone {
     /// Get the symbol index referenced by the relocation.
     ///
     /// Returns `None` for the null symbol index.
-    fn symbol(&self, endian: Self::Endian, is_mips64el: bool) -> Option<SymbolIndex> {
-        let sym = self.r_sym(endian, is_mips64el);
-        if sym == 0 {
-            None
-        } else {
-            Some(SymbolIndex(sym as usize))
-        }
-    }
+    fn symbol(&self, endian: Self::Endian, is_mips64el: bool) -> Option<SymbolIndex> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> Rela for elf::Rela32<Endian> {
@@ -618,29 +618,29 @@ impl<Endian: endian::Endian> Rela for elf::Rela32<Endian> {
     type Endian = Endian;
 
     #[inline]
-    fn r_offset(&self, endian: Self::Endian) -> Self::Word {
-        self.r_offset.get(endian)
-    }
+    fn r_offset(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn r_info(&self, endian: Self::Endian, _is_mips64el: bool) -> Self::Word {
-        self.r_info.get(endian)
-    }
+    fn r_info(&self, endian: Self::Endian, _is_mips64el: bool) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn r_addend(&self, endian: Self::Endian) -> Self::Sword {
-        self.r_addend.get(endian)
-    }
+    fn r_addend(&self, endian: Self::Endian) -> Self::Sword { unreachable!() 
+
+}
 
     #[inline]
-    fn r_sym(&self, endian: Self::Endian, _is_mips64el: bool) -> u32 {
-        self.r_sym(endian)
-    }
+    fn r_sym(&self, endian: Self::Endian, _is_mips64el: bool) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn r_type(&self, endian: Self::Endian, _is_mips64el: bool) -> u32 {
-        self.r_type(endian)
-    }
+    fn r_type(&self, endian: Self::Endian, _is_mips64el: bool) -> u32 { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> Rela for elf::Rela64<Endian> {
@@ -654,9 +654,9 @@ impl<Endian: endian::Endian> Rela for elf::Rela64<Endian> {
     }
 
     #[inline]
-    fn r_info(&self, endian: Self::Endian, is_mips64el: bool) -> Self::Word {
-        self.get_r_info(endian, is_mips64el)
-    }
+    fn r_info(&self, endian: Self::Endian, is_mips64el: bool) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn r_addend(&self, endian: Self::Endian) -> Self::Sword {
@@ -688,38 +688,38 @@ pub struct RelrIterator<'data, Elf: FileHeader> {
 
 impl<'data, Elf: FileHeader> RelrIterator<'data, Elf> {
     /// Create a new iterator given the `SHT_RELR` section data.
-    pub fn new(endian: Elf::Endian, data: &'data [Elf::Relr]) -> Self {
-        RelrIterator {
-            offset: Elf::Word::default(),
-            bits: Elf::Word::default(),
-            count: 0,
-            iter: data.iter(),
-            endian,
-        }
-    }
+    pub fn new(endian: Elf::Endian, data: &'data [Elf::Relr]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for RelrIterator<'data, Elf> {
     type Item = Elf::Word;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            while self.count > 0 {
-                self.count -= 1;
-                let offset = Elf::Relr::next(&mut self.offset, &mut self.bits);
-                if offset.is_some() {
-                    return offset;
-                }
-            }
-            let next = self.iter.next()?.get(self.endian);
-            if next.into() & 1 == 0 {
-                self.offset = next;
-                return Some(next);
-            }
-            self.bits = next;
-            self.count = Elf::Relr::COUNT;
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`elf::Relr32`] and [`elf::Relr64`].
@@ -750,19 +750,19 @@ impl<Endian: endian::Endian> Relr for elf::Relr32<Endian> {
     type Endian = Endian;
     const COUNT: u8 = 31;
 
-    fn get(&self, endian: Self::Endian) -> Self::Word {
-        self.0.get(endian)
-    }
+    fn get(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
-    fn next(offset: &mut Self::Word, bits: &mut Self::Word) -> Option<Self::Word> {
-        *offset += 4;
-        *bits >>= 1;
-        if *bits & 1 != 0 {
-            Some(*offset)
-        } else {
-            None
-        }
-    }
+}
+
+    fn next(offset: &mut Self::Word, bits: &mut Self::Word) -> Option<Self::Word> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> Relr for elf::Relr64<Endian> {
@@ -770,19 +770,19 @@ impl<Endian: endian::Endian> Relr for elf::Relr64<Endian> {
     type Endian = Endian;
     const COUNT: u8 = 63;
 
-    fn get(&self, endian: Self::Endian) -> Self::Word {
-        self.0.get(endian)
-    }
+    fn get(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
-    fn next(offset: &mut Self::Word, bits: &mut Self::Word) -> Option<Self::Word> {
-        *offset += 8;
-        *bits >>= 1;
-        if *bits & 1 != 0 {
-            Some(*offset)
-        } else {
-            None
-        }
-    }
+}
+
+    fn next(offset: &mut Self::Word, bits: &mut Self::Word) -> Option<Self::Word> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Compact relocation
@@ -907,14 +907,14 @@ impl<'data> CrelIterator<'data> {
     }
 
     /// Return the number of encoded relocations.
-    pub fn len(&self) -> usize {
-        self.header.count - self.state.index
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return true if there are no more relocations to parse.
-    pub fn is_empty(&self) -> bool {
-        self.header.count == self.state.index
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     fn parse(&mut self) -> read::Result<Crel> {
         const DELTA_SYMBOL_INDEX_MASK: u8 = 1 << 0;
@@ -985,7 +985,7 @@ impl<'data> Iterator for CrelIterator<'data> {
         Some(result)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

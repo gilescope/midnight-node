@@ -94,63 +94,63 @@ pub struct EqRef {
 
 impl From<Rooted<StructRef>> for Rooted<EqRef> {
     #[inline]
-    fn from(s: Rooted<StructRef>) -> Self {
-        s.to_eqref()
-    }
+    fn from(s: Rooted<StructRef>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ManuallyRooted<StructRef>> for ManuallyRooted<EqRef> {
     #[inline]
-    fn from(s: ManuallyRooted<StructRef>) -> Self {
-        s.to_eqref()
-    }
+    fn from(s: ManuallyRooted<StructRef>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Rooted<ArrayRef>> for Rooted<EqRef> {
     #[inline]
-    fn from(s: Rooted<ArrayRef>) -> Self {
-        s.to_eqref()
-    }
+    fn from(s: Rooted<ArrayRef>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ManuallyRooted<ArrayRef>> for ManuallyRooted<EqRef> {
     #[inline]
-    fn from(s: ManuallyRooted<ArrayRef>) -> Self {
-        s.to_eqref()
-    }
+    fn from(s: ManuallyRooted<ArrayRef>) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl GcRefImpl for EqRef {
-    fn transmute_ref(index: &GcRootIndex) -> &Self {
-        // Safety: `EqRef` is a newtype of a `GcRootIndex`.
-        let me: &Self = unsafe { mem::transmute(index) };
+    fn transmute_ref(index: &GcRootIndex) -> &Self { unreachable!() 
 
-        // Assert we really are just a newtype of a `GcRootIndex`.
-        assert!(matches!(
-            me,
-            Self {
-                inner: GcRootIndex { .. },
-            }
-        ));
 
-        me
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Rooted<EqRef> {
     /// Upcast this `eqref` into an `anyref`.
     #[inline]
-    pub fn to_anyref(self) -> Rooted<AnyRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_anyref(self) -> Rooted<AnyRef> { unreachable!() 
+
+}
 }
 
 impl ManuallyRooted<EqRef> {
     /// Upcast this `eqref` into an `anyref`.
     #[inline]
-    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> { unreachable!() 
+
+}
 }
 
 impl EqRef {
@@ -162,22 +162,22 @@ impl EqRef {
     pub(crate) fn from_cloned_gc_ref(
         store: &mut AutoAssertNoGc<'_>,
         gc_ref: VMGcRef,
-    ) -> Rooted<Self> {
-        debug_assert!(
-            gc_ref.is_i31()
-                || store
-                    .unwrap_gc_store()
-                    .header(&gc_ref)
-                    .kind()
-                    .matches(VMGcKind::EqRef)
-        );
-        Rooted::new(store, gc_ref)
-    }
+    ) -> Rooted<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool {
-        self.inner.comes_from_same_store(store)
-    }
+    pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     /// Get the type of this reference.
     ///
@@ -188,33 +188,33 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn ty(&self, store: impl AsContext) -> Result<HeapType> {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> Result<HeapType> { unreachable!() 
 
-    pub(crate) fn _ty(&self, store: &StoreOpaque) -> Result<HeapType> {
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        if gc_ref.is_i31() {
-            return Ok(HeapType::I31);
-        }
+}
 
-        let header = store.gc_store()?.header(gc_ref);
+    pub(crate) fn _ty(&self, store: &StoreOpaque) -> Result<HeapType> { unreachable!() 
 
-        if header.kind().matches(VMGcKind::StructRef) {
-            return Ok(HeapType::ConcreteStruct(
-                StructType::from_shared_type_index(store.engine(), header.ty().unwrap()),
-            ));
-        }
 
-        if header.kind().matches(VMGcKind::ArrayRef) {
-            return Ok(HeapType::ConcreteArray(ArrayType::from_shared_type_index(
-                store.engine(),
-                header.ty().unwrap(),
-            )));
-        }
 
-        unreachable!("no other kinds of `eqref`s")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Does this `eqref` match the given type?
     ///
@@ -227,26 +227,26 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn matches_ty(&self, store: impl AsContext, ty: &HeapType) -> Result<bool> {
-        self._matches_ty(store.as_context().0, ty)
-    }
+    pub fn matches_ty(&self, store: impl AsContext, ty: &HeapType) -> Result<bool> { unreachable!() 
 
-    pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &HeapType) -> Result<bool> {
-        assert!(self.comes_from_same_store(store));
-        Ok(self._ty(store)?.matches(ty))
-    }
+}
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &HeapType) -> Result<()> {
-        if !self.comes_from_same_store(store) {
-            bail!("function used with wrong store");
-        }
-        if self._matches_ty(store, ty)? {
-            Ok(())
-        } else {
-            let actual_ty = self._ty(store)?;
-            bail!("type mismatch: expected `(ref {ty})`, found `(ref {actual_ty})`")
-        }
-    }
+    pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &HeapType) -> Result<bool> { unreachable!() 
+
+
+}
+
+    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &HeapType) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Is this `eqref` an `i31`?
     ///
@@ -257,15 +257,15 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn is_i31(&self, store: impl AsContext) -> Result<bool> {
-        self._is_i31(store.as_context().0)
-    }
+    pub fn is_i31(&self, store: impl AsContext) -> Result<bool> { unreachable!() 
 
-    pub(crate) fn _is_i31(&self, store: &StoreOpaque) -> Result<bool> {
-        assert!(self.comes_from_same_store(store));
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        Ok(gc_ref.is_i31())
-    }
+}
+
+    pub(crate) fn _is_i31(&self, store: &StoreOpaque) -> Result<bool> { unreachable!() 
+
+
+
+}
 
     /// Downcast this `eqref` to an `i31`.
     ///
@@ -280,15 +280,15 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn as_i31(&self, store: impl AsContext) -> Result<Option<I31>> {
-        self._as_i31(store.as_context().0)
-    }
+    pub fn as_i31(&self, store: impl AsContext) -> Result<Option<I31>> { unreachable!() 
 
-    pub(crate) fn _as_i31(&self, store: &StoreOpaque) -> Result<Option<I31>> {
-        assert!(self.comes_from_same_store(store));
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        Ok(gc_ref.as_i31().map(Into::into))
-    }
+}
+
+    pub(crate) fn _as_i31(&self, store: &StoreOpaque) -> Result<Option<I31>> { unreachable!() 
+
+
+
+}
 
     /// Downcast this `eqref` to an `i31`, panicking if this `eqref` is not an
     /// `i31`.
@@ -301,9 +301,9 @@ impl EqRef {
     ///
     /// Panics if this reference is associated with a different store, or if
     /// this `eqref` is not an `i31`.
-    pub fn unwrap_i31(&self, store: impl AsContext) -> Result<I31> {
-        Ok(self.as_i31(store)?.expect("EqRef::unwrap_i31 on non-i31"))
-    }
+    pub fn unwrap_i31(&self, store: impl AsContext) -> Result<I31> { unreachable!() 
+
+}
 
     /// Is this `eqref` a `structref`?
     ///
@@ -314,14 +314,14 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn is_struct(&self, store: impl AsContext) -> Result<bool> {
-        self._is_struct(store.as_context().0)
-    }
+    pub fn is_struct(&self, store: impl AsContext) -> Result<bool> { unreachable!() 
 
-    pub(crate) fn _is_struct(&self, store: &StoreOpaque) -> Result<bool> {
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        Ok(!gc_ref.is_i31() && store.gc_store()?.kind(gc_ref).matches(VMGcKind::StructRef))
-    }
+}
+
+    pub(crate) fn _is_struct(&self, store: &StoreOpaque) -> Result<bool> { unreachable!() 
+
+
+}
 
     /// Downcast this `eqref` to a `structref`.
     ///
@@ -336,17 +336,17 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn as_struct(&self, store: impl AsContext) -> Result<Option<Rooted<StructRef>>> {
-        self._as_struct(store.as_context().0)
-    }
+    pub fn as_struct(&self, store: impl AsContext) -> Result<Option<Rooted<StructRef>>> { unreachable!() 
 
-    pub(crate) fn _as_struct(&self, store: &StoreOpaque) -> Result<Option<Rooted<StructRef>>> {
-        if self._is_struct(store)? {
-            Ok(Some(Rooted::from_gc_root_index(self.inner)))
-        } else {
-            Ok(None)
-        }
-    }
+}
+
+    pub(crate) fn _as_struct(&self, store: &StoreOpaque) -> Result<Option<Rooted<StructRef>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Downcast this `eqref` to a `structref`, panicking if this `eqref` is
     /// not a `structref`.
@@ -359,15 +359,15 @@ impl EqRef {
     ///
     /// Panics if this reference is associated with a different store, or if
     /// this `eqref` is not a `struct`.
-    pub fn unwrap_struct(&self, store: impl AsContext) -> Result<Rooted<StructRef>> {
-        self._unwrap_struct(store.as_context().0)
-    }
+    pub fn unwrap_struct(&self, store: impl AsContext) -> Result<Rooted<StructRef>> { unreachable!() 
 
-    pub(crate) fn _unwrap_struct(&self, store: &StoreOpaque) -> Result<Rooted<StructRef>> {
-        Ok(self
-            ._as_struct(store)?
-            .expect("EqRef::unwrap_struct on non-structref"))
-    }
+}
+
+    pub(crate) fn _unwrap_struct(&self, store: &StoreOpaque) -> Result<Rooted<StructRef>> { unreachable!() 
+
+
+
+}
 
     /// Is this `eqref` an `arrayref`?
     ///
@@ -378,14 +378,14 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn is_array(&self, store: impl AsContext) -> Result<bool> {
-        self._is_array(store.as_context().0)
-    }
+    pub fn is_array(&self, store: impl AsContext) -> Result<bool> { unreachable!() 
 
-    pub(crate) fn _is_array(&self, store: &StoreOpaque) -> Result<bool> {
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        Ok(!gc_ref.is_i31() && store.gc_store()?.kind(gc_ref).matches(VMGcKind::ArrayRef))
-    }
+}
+
+    pub(crate) fn _is_array(&self, store: &StoreOpaque) -> Result<bool> { unreachable!() 
+
+
+}
 
     /// Downcast this `eqref` to an `arrayref`.
     ///
@@ -400,17 +400,17 @@ impl EqRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn as_array(&self, store: impl AsContext) -> Result<Option<Rooted<ArrayRef>>> {
-        self._as_array(store.as_context().0)
-    }
+    pub fn as_array(&self, store: impl AsContext) -> Result<Option<Rooted<ArrayRef>>> { unreachable!() 
 
-    pub(crate) fn _as_array(&self, store: &StoreOpaque) -> Result<Option<Rooted<ArrayRef>>> {
-        if self._is_array(store)? {
-            Ok(Some(Rooted::from_gc_root_index(self.inner)))
-        } else {
-            Ok(None)
-        }
-    }
+}
+
+    pub(crate) fn _as_array(&self, store: &StoreOpaque) -> Result<Option<Rooted<ArrayRef>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Downcast this `eqref` to an `arrayref`, panicking if this `eqref` is
     /// not an `arrayref`.
@@ -423,27 +423,27 @@ impl EqRef {
     ///
     /// Panics if this reference is associated with a different store, or if
     /// this `eqref` is not an `array`.
-    pub fn unwrap_array(&self, store: impl AsContext) -> Result<Rooted<ArrayRef>> {
-        self._unwrap_array(store.as_context().0)
-    }
+    pub fn unwrap_array(&self, store: impl AsContext) -> Result<Rooted<ArrayRef>> { unreachable!() 
 
-    pub(crate) fn _unwrap_array(&self, store: &StoreOpaque) -> Result<Rooted<ArrayRef>> {
-        Ok(self
-            ._as_array(store)?
-            .expect("EqRef::unwrap_array on non-arrayref"))
-    }
+}
+
+    pub(crate) fn _unwrap_array(&self, store: &StoreOpaque) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl WasmTy for Rooted<EqRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Eq))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -451,29 +451,29 @@ unsafe impl WasmTy for Rooted<EqRef> {
         store: &StoreOpaque,
         _nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        self.ensure_matches_ty(store, ty)
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), EqRef::from_cloned_gc_ref)
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<Rooted<EqRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::EQREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -481,43 +481,43 @@ unsafe impl WasmTy for Option<Rooted<EqRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => Rooted::<EqRef>::dynamic_concrete_type_check(s, store, nullable, ty),
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <Rooted<EqRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <Rooted<EqRef>>::wasm_ty_option_load(store, ptr.get_anyref(), EqRef::from_cloned_gc_ref)
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for ManuallyRooted<EqRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Eq))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -525,30 +525,30 @@ unsafe impl WasmTy for ManuallyRooted<EqRef> {
         store: &StoreOpaque,
         _: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        self.ensure_matches_ty(store, ty)
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), EqRef::from_cloned_gc_ref)
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<ManuallyRooted<EqRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::EQREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.as_ref()
-            .map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -556,33 +556,33 @@ unsafe impl WasmTy for Option<ManuallyRooted<EqRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => ManuallyRooted::<EqRef>::dynamic_concrete_type_check(s, store, nullable, ty),
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <ManuallyRooted<EqRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <ManuallyRooted<EqRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_anyref(),
-            EqRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

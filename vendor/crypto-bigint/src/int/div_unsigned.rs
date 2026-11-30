@@ -154,21 +154,21 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn div_rem_floor_unsigned<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> (Self, Uint<RHS_LIMBS>) {
-        let (quotient, remainder, lhs_sgn) = self.div_rem_base_unsigned(rhs);
+    ) -> (Self, Uint<RHS_LIMBS>) { unreachable!() 
 
-        // Increase the quotient by one when self is negative and there is a non-zero remainder.
-        let modify = remainder.is_nonzero().and(lhs_sgn);
-        let quotient = Uint::select(&quotient, &quotient.wrapping_add(&Uint::ONE), modify);
 
-        // Invert the remainder when self is negative and there is a non-zero remainder.
-        let remainder = Uint::select(&remainder, &rhs.wrapping_sub(&remainder), modify);
 
-        // Negate if applicable
-        let quotient = Self(quotient).wrapping_neg_if(lhs_sgn);
 
-        (quotient, remainder)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform checked division.
     /// Note: this operation rounds down.
@@ -189,10 +189,10 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn div_floor_unsigned<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Self {
-        let (q, _) = self.div_rem_floor_unsigned(rhs);
-        q
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Compute `self % rhs` and return the result contained in the interval `[0, rhs)`.
     ///
@@ -212,10 +212,10 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn normalized_rem<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Uint<RHS_LIMBS> {
-        let (_, r) = self.div_rem_floor_unsigned(rhs);
-        r
-    }
+    ) -> Uint<RHS_LIMBS> { unreachable!() 
+
+
+}
 }
 
 /// Vartime checked div-floor operations
@@ -230,21 +230,21 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn div_rem_floor_unsigned_vartime<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> (Self, Uint<RHS_LIMBS>) {
-        let (quotient, remainder, lhs_sgn) = self.div_rem_base_unsigned_vartime(rhs);
+    ) -> (Self, Uint<RHS_LIMBS>) { unreachable!() 
 
-        // Increase the quotient by one when self is negative and there is a non-zero remainder.
-        let modify = remainder.is_nonzero().and(lhs_sgn);
-        let quotient = Uint::select(&quotient, &quotient.wrapping_add(&Uint::ONE), modify);
 
-        // Invert the remainder when self is negative and there is a non-zero remainder.
-        let remainder = Uint::select(&remainder, &rhs.wrapping_sub(&remainder), modify);
 
-        // Negate if applicable
-        let quotient = Self(quotient).wrapping_neg_if(lhs_sgn);
 
-        (quotient, remainder)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Variable time equivalent of [`Self::div_floor_unsigned`].
     ///
@@ -256,10 +256,10 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn div_floor_unsigned_vartime<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Self {
-        let (q, _) = self.div_rem_floor_unsigned_vartime(rhs);
-        q
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Variable time equivalent of [`Self::normalized_rem`].
     ///
@@ -271,54 +271,54 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn normalized_rem_vartime<const RHS_LIMBS: usize>(
         &self,
         rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Uint<RHS_LIMBS> {
-        let (_, r) = self.div_rem_floor_unsigned_vartime(rhs);
-        r
-    }
+    ) -> Uint<RHS_LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self / *rhs
-    }
+    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        self / *rhs
-    }
+    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self / rhs
-    }
+    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        self.div_unsigned(&rhs)
-    }
+    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> DivAssign<&NonZero<Uint<LIMBS>>> for Int<LIMBS> {
-    fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) {
-        *self /= *rhs;
-    }
+    fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> DivAssign<NonZero<Uint<LIMBS>>> for Int<LIMBS> {
-    fn div_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) {
-        *self = *self / rhs;
-    }
+    fn div_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
@@ -326,9 +326,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        Wrapping(self.0 / rhs)
-    }
+    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
@@ -336,9 +336,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self / rhs
-    }
+    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
@@ -346,9 +346,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self / *rhs
-    }
+    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
@@ -356,65 +356,65 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        self / *rhs
-    }
+    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> DivAssign<&NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) {
-        *self = Wrapping(self.0 / rhs);
-    }
+    fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> DivAssign<NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn div_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) {
-        *self /= &rhs;
-    }
+    fn div_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
     type Output = Int<RHS_LIMBS>;
 
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self % *rhs
-    }
+    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
     type Output = Int<RHS_LIMBS>;
 
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        self % *rhs
-    }
+    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
     type Output = Int<RHS_LIMBS>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self % rhs
-    }
+    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
     type Output = Int<RHS_LIMBS>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        Self::rem_unsigned(&self, &rhs)
-    }
+    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> RemAssign<&NonZero<Uint<LIMBS>>> for Int<LIMBS> {
-    fn rem_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) {
-        *self %= *rhs;
-    }
+    fn rem_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> RemAssign<NonZero<Uint<LIMBS>>> for Int<LIMBS> {
-    fn rem_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) {
-        *self = *self % rhs;
-    }
+    fn rem_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
@@ -422,9 +422,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        Wrapping(self.0 % rhs)
-    }
+    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
@@ -432,9 +432,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self % rhs
-    }
+    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
@@ -442,9 +442,9 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        *self % *rhs
-    }
+    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
@@ -452,21 +452,21 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
 {
     type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output {
-        self % *rhs
-    }
+    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> RemAssign<NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn rem_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) {
-        *self %= &rhs;
-    }
+    fn rem_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> RemAssign<&NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn rem_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) {
-        *self = Wrapping(self.0 % rhs);
-    }
+    fn rem_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

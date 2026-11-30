@@ -29,9 +29,9 @@ pub unsafe trait Zeroable: Sized {
   /// code. It is a contract of this trait that if you implement it on your type
   /// you **must not** override this method.
   #[inline]
-  fn zeroed() -> Self {
-    unsafe { core::mem::zeroed() }
-  }
+  fn zeroed() -> Self { unreachable!() 
+
+}
 }
 unsafe impl Zeroable for () {}
 unsafe impl Zeroable for bool {}

@@ -47,10 +47,10 @@ mod table;
 /// Computes the CRC32 hash of a byte slice.
 ///
 /// Check out [`Hasher`] for more advanced use-cases.
-pub fn hash(buf: &[u8]) -> u32 {
-    let mut h = Hasher::new();
-    h.update(buf);
-    h.finalize()
+pub fn hash(buf: &[u8]) -> u32 { unreachable!() 
+
+
+
 }
 
 #[derive(Clone)]
@@ -145,20 +145,20 @@ impl Hasher {
     }
 
     /// Combine the hash state with the hash state for the subsequent block of bytes.
-    pub fn combine(&mut self, other: &Self) {
-        self.amount += other.amount;
-        let other_crc = other.clone().finalize();
-        match self.state {
-            State::Baseline(ref mut state) => state.combine(other_crc, other.amount),
-            State::Specialized(ref mut state) => state.combine(other_crc, other.amount),
-        }
-    }
+    pub fn combine(&mut self, other: &Self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Hasher {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("crc32fast::Hasher").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Default for Hasher {
@@ -168,13 +168,13 @@ impl Default for Hasher {
 }
 
 impl hash::Hasher for Hasher {
-    fn write(&mut self, bytes: &[u8]) {
-        self.update(bytes)
-    }
+    fn write(&mut self, bytes: &[u8]) { unreachable!() 
 
-    fn finish(&self) -> u64 {
-        u64::from(self.clone().finalize())
-    }
+}
+
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

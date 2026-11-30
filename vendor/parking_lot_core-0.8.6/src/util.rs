@@ -12,20 +12,20 @@ pub trait UncheckedOptionExt<T> {
 
 impl<T> UncheckedOptionExt<T> for Option<T> {
     #[inline]
-    unsafe fn unchecked_unwrap(self) -> T {
-        match self {
-            Some(x) => x,
-            None => unreachable(),
-        }
-    }
+    unsafe fn unchecked_unwrap(self) -> T { unreachable!() 
+
+
+
+
+}
 }
 
 // hint::unreachable_unchecked() in release mode
 #[inline]
-unsafe fn unreachable() -> ! {
-    if cfg!(debug_assertions) {
-        unreachable!();
-    } else {
-        core::hint::unreachable_unchecked()
-    }
+unsafe fn unreachable() -> ! { unreachable!() 
+
+
+
+
+
 }

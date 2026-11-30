@@ -130,9 +130,9 @@ impl Inner {
 
     /// The public exponent.
     #[inline]
-    pub(super) fn e(&self) -> PublicExponent {
-        self.e
-    }
+    pub(super) fn e(&self) -> PublicExponent { unreachable!() 
+
+}
 
     /// Calculates base**e (mod n), filling the first part of `out_buffer` with
     /// the result.

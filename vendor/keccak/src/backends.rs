@@ -40,21 +40,21 @@ pub trait Backend {
     #[cfg(feature = "parallel")]
     #[inline]
     #[must_use]
-    fn get_par_p1600<const ROUNDS: usize>() -> ParFn1600<Self> {
-        |par_state| par_state.iter_mut().for_each(Self::get_p1600::<ROUNDS>())
-    }
+    fn get_par_p1600<const ROUNDS: usize>() -> ParFn1600<Self> { unreachable!() 
+
+}
 
     /// Get scalar `f1600` function.
     #[must_use]
-    fn get_f1600() -> Fn1600 {
-        Self::get_p1600::<F1600_ROUNDS>()
-    }
+    fn get_f1600() -> Fn1600 { unreachable!() 
+
+}
 
     /// Get parallel `f1600` function.
     #[cfg(feature = "parallel")]
     #[inline]
     #[must_use]
-    fn get_par_f1600() -> ParFn1600<Self> {
-        Self::get_par_p1600::<F1600_ROUNDS>()
-    }
+    fn get_par_f1600() -> ParFn1600<Self> { unreachable!() 
+
+}
 }

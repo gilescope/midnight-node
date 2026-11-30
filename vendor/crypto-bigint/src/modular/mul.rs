@@ -34,16 +34,16 @@ pub(crate) fn almost_montgomery_mul(
     out: &mut UintRef,
     modulus: &UintRef,
     mod_neg_inv: Limb,
-) {
-    let overflow = montgomery_multiply_inner(
-        x.as_limbs(),
-        y.as_limbs(),
-        out.as_mut_limbs(),
-        modulus.as_limbs(),
-        mod_neg_inv,
-    );
-    let overflow = word::choice_from_lsb(overflow.0);
-    out.conditional_borrowing_sub_assign(modulus, overflow);
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Ensure the output of an "almost" Montgomery multiplication is properly reduced.
@@ -59,9 +59,9 @@ pub(crate) fn almost_montgomery_mul(
 ///   to 1.
 ///
 /// We now need to reduce `z` at most twice to bring it within `[0, modulus)`.
-pub(crate) fn almost_montgomery_reduce(z: &mut UintRef, modulus: &UintRef) {
-    z.conditional_borrowing_sub_assign(modulus, !z.ct_lt(modulus));
-    z.conditional_borrowing_sub_assign(modulus, !z.ct_lt(modulus));
+pub(crate) fn almost_montgomery_reduce(z: &mut UintRef, modulus: &UintRef) { unreachable!() 
+
+
 }
 
 /// Based on Algorithm 14.36 in Handbook of Applied Cryptography

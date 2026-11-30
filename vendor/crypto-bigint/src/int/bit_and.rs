@@ -38,48 +38,48 @@ impl<const LIMBS: usize> Int<LIMBS> {
 impl<const LIMBS: usize> BitAnd for Int<LIMBS> {
     type Output = Self;
 
-    fn bitand(self, rhs: Self) -> Int<LIMBS> {
-        self.bitand(&rhs)
-    }
+    fn bitand(self, rhs: Self) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Int<LIMBS>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitand(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        (&self).bitand(rhs)
-    }
+    fn bitand(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitand(self, rhs: Int<LIMBS>) -> Int<LIMBS> {
-        self.bitand(&rhs)
-    }
+    fn bitand(self, rhs: Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitand(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        self.bitand(rhs)
-    }
+    fn bitand(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign for Int<LIMBS> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign<&Int<LIMBS>> for Int<LIMBS> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: &Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

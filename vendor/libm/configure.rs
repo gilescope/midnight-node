@@ -70,11 +70,11 @@ pub fn emit_libm_config(cfg: &Config) {
 
 /// Tests don't need most feature-related config.
 #[allow(dead_code)]
-pub fn emit_test_config(cfg: &Config) {
-    emit_optimization_cfg(cfg);
-    emit_cfg_shorthands(cfg);
-    emit_cfg_env(cfg);
-    emit_f16_f128_cfg(cfg);
+pub fn emit_test_config(cfg: &Config) { unreachable!() 
+
+
+
+
 }
 
 /// Simplify the feature logic for enabling intrinsics so code only needs to use

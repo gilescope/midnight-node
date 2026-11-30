@@ -16,15 +16,15 @@ impl<T> PollSendError<T> {
     ///
     /// If this error was encountered when calling `start_send`/`send_item`, this will be the item
     /// that the caller attempted to send.  Otherwise, it will be `None`.
-    pub fn into_inner(self) -> Option<T> {
-        self.0
-    }
+    pub fn into_inner(self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for PollSendError<T> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "channel closed")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> std::error::Error for PollSendError<T> {}
@@ -54,14 +54,14 @@ pub struct PollSender<T> {
 // ReusableBoxFuture has the same underlying type, and hence the same size and alignment.
 async fn make_acquire_future<T>(
     data: Option<Sender<T>>,
-) -> Result<OwnedPermit<T>, PollSendError<T>> {
-    match data {
-        Some(sender) => sender
-            .reserve_owned()
-            .await
-            .map_err(|_| PollSendError(None)),
-        None => unreachable!("this future should not be pollable in this state"),
-    }
+) -> Result<OwnedPermit<T>, PollSendError<T>> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 type InnerFuture<'a, T> = ReusableBoxFuture<'a, Result<OwnedPermit<T>, PollSendError<T>>>;
@@ -72,54 +72,54 @@ struct PollSenderFuture<T>(InnerFuture<'static, T>);
 
 impl<T> PollSenderFuture<T> {
     /// Create with an empty inner future with no `Send` bound.
-    fn empty() -> Self {
-        // We don't use `make_acquire_future` here because our relaxed bounds on `T` are not
-        // compatible with the transitive bounds required by `Sender<T>`.
-        Self(ReusableBoxFuture::new(async { unreachable!() }))
-    }
+    fn empty() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Send> PollSenderFuture<T> {
     /// Create with an empty inner future.
-    fn new() -> Self {
-        let v = InnerFuture::new(make_acquire_future(None));
-        // This is safe because `make_acquire_future(None)` is actually `'static`
-        Self(unsafe { mem::transmute::<InnerFuture<'_, T>, InnerFuture<'static, T>>(v) })
-    }
+    fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Poll the inner future.
-    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Result<OwnedPermit<T>, PollSendError<T>>> {
-        self.0.poll(cx)
-    }
+    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Result<OwnedPermit<T>, PollSendError<T>>> { unreachable!() 
+
+}
 
     /// Replace the inner future.
-    fn set(&mut self, sender: Option<Sender<T>>) {
-        let inner: *mut InnerFuture<'static, T> = &mut self.0;
-        let inner: *mut InnerFuture<'_, T> = inner.cast();
-        // SAFETY: The `make_acquire_future(sender)` future must not exist after the type `T`
-        // becomes invalid, and this casts away the type-level lifetime check for that. However, the
-        // inner future is never moved out of this `PollSenderFuture<T>`, so the future will not
-        // live longer than the `PollSenderFuture<T>` lives. A `PollSenderFuture<T>` is guaranteed
-        // to not exist after the type `T` becomes invalid, because it is annotated with a `T`, so
-        // this is ok.
-        let inner = unsafe { &mut *inner };
-        inner.set(make_acquire_future(sender));
-    }
+    fn set(&mut self, sender: Option<Sender<T>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Send> PollSender<T> {
     /// Creates a new `PollSender`.
-    pub fn new(sender: Sender<T>) -> Self {
-        Self {
-            sender: Some(sender.clone()),
-            state: State::Idle(sender),
-            acquire: PollSenderFuture::new(),
-        }
-    }
+    pub fn new(sender: Sender<T>) -> Self { unreachable!() 
 
-    fn take_state(&mut self) -> State<T> {
-        mem::replace(&mut self.state, State::Closed)
-    }
+
+
+
+
+}
+
+    fn take_state(&mut self) -> State<T> { unreachable!() 
+
+}
 
     /// Attempts to prepare the sender to receive a value.
     ///
@@ -134,37 +134,37 @@ impl<T: Send> PollSender<T> {
     /// # Errors
     ///
     /// If the channel is closed, an error will be returned.  This is a permanent state.
-    pub fn poll_reserve(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), PollSendError<T>>> {
-        loop {
-            let (result, next_state) = match self.take_state() {
-                State::Idle(sender) => {
-                    // Start trying to acquire a permit to reserve a slot for our send, and
-                    // immediately loop back around to poll it the first time.
-                    self.acquire.set(Some(sender));
-                    (None, State::Acquiring)
-                }
-                State::Acquiring => match self.acquire.poll(cx) {
-                    // Channel has capacity.
-                    Poll::Ready(Ok(permit)) => {
-                        (Some(Poll::Ready(Ok(()))), State::ReadyToSend(permit))
-                    }
-                    // Channel is closed.
-                    Poll::Ready(Err(e)) => (Some(Poll::Ready(Err(e))), State::Closed),
-                    // Channel doesn't have capacity yet, so we need to wait.
-                    Poll::Pending => (Some(Poll::Pending), State::Acquiring),
-                },
-                // We're closed, either by choice or because the underlying sender was closed.
-                s @ State::Closed => (Some(Poll::Ready(Err(PollSendError(None)))), s),
-                // We're already ready to send an item.
-                s @ State::ReadyToSend(_) => (Some(Poll::Ready(Ok(()))), s),
-            };
+    pub fn poll_reserve(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), PollSendError<T>>> { unreachable!() 
 
-            self.state = next_state;
-            if let Some(result) = result {
-                return result;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sends an item to the channel.
     ///
@@ -180,40 +180,40 @@ impl<T: Send> PollSender<T> {
     /// If `poll_reserve` was not successfully called prior to calling `send_item`, then this method
     /// will panic.
     #[track_caller]
-    pub fn send_item(&mut self, value: T) -> Result<(), PollSendError<T>> {
-        let (result, next_state) = match self.take_state() {
-            State::Idle(_) | State::Acquiring => {
-                panic!("`send_item` called without first calling `poll_reserve`")
-            }
-            // We have a permit to send our item, so go ahead, which gets us our sender back.
-            State::ReadyToSend(permit) => (Ok(()), State::Idle(permit.send(value))),
-            // We're closed, either by choice or because the underlying sender was closed.
-            State::Closed => (Err(PollSendError(Some(value))), State::Closed),
-        };
+    pub fn send_item(&mut self, value: T) -> Result<(), PollSendError<T>> { unreachable!() 
 
-        // Handle deferred closing if `close` was called between `poll_reserve` and `send_item`.
-        self.state = if self.sender.is_some() {
-            next_state
-        } else {
-            State::Closed
-        };
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks whether this sender is closed.
     ///
     /// The underlying channel that this sender was wrapping may still be open.
-    pub fn is_closed(&self) -> bool {
-        matches!(self.state, State::Closed) || self.sender.is_none()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets a reference to the `Sender` of the underlying channel.
     ///
     /// If `PollSender` has been closed, `None` is returned. The underlying channel that this sender
     /// was wrapping may still be open.
-    pub fn get_ref(&self) -> Option<&Sender<T>> {
-        self.sender.as_ref()
-    }
+    pub fn get_ref(&self) -> Option<&Sender<T>> { unreachable!() 
+
+}
 
     /// Closes this sender.
     ///
@@ -227,99 +227,99 @@ impl<T: Send> PollSender<T> {
     ///
     /// [`abort_send`]: crate::sync::PollSender::abort_send
     /// [`Receiver`]: tokio::sync::mpsc::Receiver
-    pub fn close(&mut self) {
-        // Mark ourselves officially closed by dropping our main sender.
-        self.sender = None;
+    pub fn close(&mut self) { unreachable!() 
 
-        // If we're already idle, closed, or we haven't yet reserved a slot, we can quickly
-        // transition to the closed state.  Otherwise, leave the existing permit in place for the
-        // caller if they want to complete the send.
-        match self.state {
-            State::Idle(_) => self.state = State::Closed,
-            State::Acquiring => {
-                self.acquire.set(None);
-                self.state = State::Closed;
-            }
-            _ => {}
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Aborts the current in-progress send, if any.
     ///
     /// Returns `true` if a send was aborted.  If the sender was closed prior to calling
     /// `abort_send`, then the sender will remain in the closed state, otherwise the sender will be
     /// ready to attempt another send.
-    pub fn abort_send(&mut self) -> bool {
-        // We may have been closed in the meantime, after a call to `poll_reserve` already
-        // succeeded.  We'll check if `self.sender` is `None` to see if we should transition to the
-        // closed state when we actually abort a send, rather than resetting ourselves back to idle.
+    pub fn abort_send(&mut self) -> bool { unreachable!() 
 
-        let (result, next_state) = match self.take_state() {
-            // We're currently trying to reserve a slot to send into.
-            State::Acquiring => {
-                // Replacing the future drops the in-flight one.
-                self.acquire.set(None);
 
-                // If we haven't closed yet, we have to clone our stored sender since we have no way
-                // to get it back from the acquire future we just dropped.
-                let state = match self.sender.clone() {
-                    Some(sender) => State::Idle(sender),
-                    None => State::Closed,
-                };
-                (true, state)
-            }
-            // We got the permit.  If we haven't closed yet, get the sender back.
-            State::ReadyToSend(permit) => {
-                let state = if self.sender.is_some() {
-                    State::Idle(permit.release())
-                } else {
-                    State::Closed
-                };
-                (true, state)
-            }
-            s => (false, s),
-        };
 
-        self.state = next_state;
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for PollSender<T> {
     /// Clones this `PollSender`.
     ///
     /// The resulting `PollSender` will have an initial state identical to calling `PollSender::new`.
-    fn clone(&self) -> PollSender<T> {
-        let (sender, state) = match self.sender.clone() {
-            Some(sender) => (Some(sender.clone()), State::Idle(sender)),
-            None => (None, State::Closed),
-        };
+    fn clone(&self) -> PollSender<T> { unreachable!() 
 
-        Self {
-            sender,
-            state,
-            acquire: PollSenderFuture::empty(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Send> Sink<T> for PollSender<T> {
     type Error = PollSendError<T>;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Pin::into_inner(self).poll_reserve(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+}
 
-    fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> {
-        Pin::into_inner(self).send_item(item)
-    }
+    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Pin::into_inner(self).close();
-        Poll::Ready(Ok(()))
-    }
+}
+
+    fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 }

@@ -208,19 +208,19 @@ pub struct XgcdOutput<const LIMBS: usize, T: Copy> {
 
 impl<const LIMBS: usize, T: Copy> XgcdOutput<LIMBS, T> {
     /// Return the `gcd`.
-    pub fn gcd(&self) -> T {
-        self.gcd
-    }
+    pub fn gcd(&self) -> T { unreachable!() 
+
+}
 
     /// Return the quotients `lhs.gcd` and `rhs/gcd`.
-    pub fn quotients(&self) -> (Int<LIMBS>, Int<LIMBS>) {
-        (self.lhs_on_gcd, self.rhs_on_gcd)
-    }
+    pub fn quotients(&self) -> (Int<LIMBS>, Int<LIMBS>) { unreachable!() 
+
+}
 
     /// Return the Bézout coefficients `x` and `y` s.t. `lhs * x + rhs * y = gcd`.
-    pub fn bezout_coefficients(&self) -> (Int<LIMBS>, Int<LIMBS>) {
-        (self.x, self.y)
-    }
+    pub fn bezout_coefficients(&self) -> (Int<LIMBS>, Int<LIMBS>) { unreachable!() 
+
+}
 }
 
 macro_rules! impl_int_gcd_abs_lhs {
@@ -284,40 +284,40 @@ impl_int_gcd_abs_rhs!(OddInt<LIMBS>, [Int<LIMBS>, OddInt<LIMBS>], OddUint<LIMBS>
 impl<const LIMBS: usize> Xgcd for Int<LIMBS> {
     type Output = IntXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &Int<LIMBS>) -> Self::Output {
-        self.xgcd(rhs)
-    }
+    fn xgcd(&self, rhs: &Int<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &Int<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs)
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &Int<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Xgcd for NonZeroInt<LIMBS> {
     type Output = NonZeroIntXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output {
-        self.xgcd(rhs)
-    }
+    fn xgcd(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs)
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Xgcd for OddInt<LIMBS> {
     type Output = OddIntXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &OddInt<LIMBS>) -> Self::Output {
-        self.xgcd(rhs.as_nz_ref())
-    }
+    fn xgcd(&self, rhs: &OddInt<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &OddInt<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs.as_nz_ref())
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &OddInt<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(test, not(miri)))]

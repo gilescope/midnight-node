@@ -149,23 +149,23 @@ impl SerializeEmbeddedGroup for ScriptPubkey {
 }
 
 impl Deserialize for ScriptPubkey {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(2)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("ScriptPubkey"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for ScriptPubkey {
@@ -214,23 +214,23 @@ impl SerializeEmbeddedGroup for ScriptAll {
 }
 
 impl Deserialize for ScriptAll {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(2)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("ScriptAll"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for ScriptAll {
@@ -279,23 +279,23 @@ impl SerializeEmbeddedGroup for ScriptAny {
 }
 
 impl Deserialize for ScriptAny {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(2)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("ScriptAny"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for ScriptAny {
@@ -345,23 +345,23 @@ impl SerializeEmbeddedGroup for ScriptNOfK {
 }
 
 impl Deserialize for ScriptNOfK {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(3)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("ScriptNOfK"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for ScriptNOfK {
@@ -412,23 +412,23 @@ impl SerializeEmbeddedGroup for TimelockStart {
 }
 
 impl Deserialize for TimelockStart {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(2)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("TimelockStart"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for TimelockStart {
@@ -476,23 +476,23 @@ impl SerializeEmbeddedGroup for TimelockExpiry {
 }
 
 impl Deserialize for TimelockExpiry {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let mut read_len = CBORReadLen::new(len);
-            read_len.read_elems(2)?;
-            let ret = Self::deserialize_as_embedded_group(raw, /*&mut read_len, */ len);
-            match len {
-                cbor_event::Len::Len(_) => read_len.finish()?,
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break => (),
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-            .map_err(|e| e.annotate("TimelockExpiry"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for TimelockExpiry {

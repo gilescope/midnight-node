@@ -125,50 +125,50 @@ impl<'a> IntoIterator for &'a Vkeywitnesses {
 }
 
 impl PartialEq for Vkeywitnesses {
-    fn eq(&self, other: &Self) -> bool {
-        self.witnesses == other.witnesses
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Vkeywitnesses {}
 
 impl Hash for Vkeywitnesses {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.witnesses.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for Vkeywitnesses {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.witnesses
-            .iter()
-            .map(|x| x.deref())
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Vkeywitnesses {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let vec = <Vec<Vkeywitness> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self::from_vec(vec))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl JsonSchema for Vkeywitnesses {
-    fn schema_name() -> String {
-        String::from("Vkeywitnesses")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<Vkeywitness>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<Vkeywitness>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

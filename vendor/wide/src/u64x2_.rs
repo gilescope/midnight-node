@@ -66,44 +66,44 @@ impl Add for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn add(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="sse2")] {
-        Self { sse: add_i64_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: u64x2_add(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe { Self { neon: vaddq_u64(self.neon, rhs.neon) } }
-      } else {
-        Self { arr: [
-          self.arr[0].wrapping_add(rhs.arr[0]),
-          self.arr[1].wrapping_add(rhs.arr[1]),
-        ]}
-      }
-    }
-  }
+  fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="sse2")] {
-        Self { sse: sub_i64_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: u64x2_sub(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe { Self { neon: vsubq_u64(self.neon, rhs.neon) } }
-      } else {
-        Self { arr: [
-          self.arr[0].wrapping_sub(rhs.arr[0]),
-          self.arr[1].wrapping_sub(rhs.arr[1]),
-        ]}
-      }
-    }
-  }
+  fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 //we should try to implement this on sse2
@@ -111,140 +111,140 @@ impl Mul for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="simd128")] {
-        Self { simd: u64x2_mul(self.simd, rhs.simd) }
-      } else {
-        let arr1: [u64; 2] = cast(self);
-        let arr2: [u64; 2] = cast(rhs);
-        cast([
-          arr1[0].wrapping_mul(arr2[0]),
-          arr1[1].wrapping_mul(arr2[1]),
-        ])
-      }
-    }
-  }
+  fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Add<u64> for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn add(self, rhs: u64) -> Self::Output {
-    self.add(Self::splat(rhs))
-  }
+  fn add(self, rhs: u64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<u64> for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: u64) -> Self::Output {
-    self.sub(Self::splat(rhs))
-  }
+  fn sub(self, rhs: u64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<u64> for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: u64) -> Self::Output {
-    self.mul(Self::splat(rhs))
-  }
+  fn mul(self, rhs: u64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<u64x2> for u64 {
   type Output = u64x2;
   #[inline]
   #[must_use]
-  fn add(self, rhs: u64x2) -> Self::Output {
-    u64x2::splat(self).add(rhs)
-  }
+  fn add(self, rhs: u64x2) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<u64x2> for u64 {
   type Output = u64x2;
   #[inline]
   #[must_use]
-  fn sub(self, rhs: u64x2) -> Self::Output {
-    u64x2::splat(self).sub(rhs)
-  }
+  fn sub(self, rhs: u64x2) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<u64x2> for u64 {
   type Output = u64x2;
   #[inline]
   #[must_use]
-  fn mul(self, rhs: u64x2) -> Self::Output {
-    u64x2::splat(self).mul(rhs)
-  }
+  fn mul(self, rhs: u64x2) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitAnd for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitand(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="sse2")] {
-        Self { sse: bitand_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: v128_and(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: vandq_u64(self.neon, rhs.neon) }}
-      } else {
-        Self { arr: [
-          self.arr[0].bitand(rhs.arr[0]),
-          self.arr[1].bitand(rhs.arr[1]),
-        ]}
-      }
-    }
-  }
+  fn bitand(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitOr for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitor(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="sse2")] {
-        Self { sse: bitor_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: v128_or(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: vorrq_u64(self.neon, rhs.neon) }}
-      } else {
-        Self { arr: [
-          self.arr[0].bitor(rhs.arr[0]),
-          self.arr[1].bitor(rhs.arr[1]),
-        ]}
-      }
-    }
-  }
+  fn bitor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitXor for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn bitxor(self, rhs: Self) -> Self::Output {
-    pick! {
-      if #[cfg(target_feature="sse2")] {
-        Self { sse: bitxor_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: v128_xor(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: veorq_u64(self.neon, rhs.neon) }}
-      } else {
-        Self { arr: [
-          self.arr[0].bitxor(rhs.arr[0]),
-          self.arr[1].bitxor(rhs.arr[1]),
-        ]}
-      }
-    }
-  }
+  fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_shl_t_for_u64x2 {
@@ -311,9 +311,9 @@ impl CmpEq for u64x2 {
   type Output = Self;
   #[inline]
   #[must_use]
-  fn cmp_eq(self, rhs: Self) -> Self::Output {
-    Self::cmp_eq(self, rhs)
-  }
+  fn cmp_eq(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl u64x2 {
@@ -324,81 +324,81 @@ impl u64x2 {
   }
   #[inline]
   #[must_use]
-  pub fn cmp_eq(self, rhs: Self) -> Self {
-    pick! {
-      if #[cfg(target_feature="sse4.1")] {
-        Self { sse: cmp_eq_mask_i64_m128i(self.sse, rhs.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: u64x2_eq(self.simd, rhs.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: vceqq_u64(self.neon, rhs.neon) } }
-      } else {
-        let s: [u64;2] = cast(self);
-        let r: [u64;2] = cast(rhs);
-        cast([
-          if s[0] == r[0] { -1_i64 } else { 0 },
-          if s[1] == r[1] { -1_i64 } else { 0 },
-        ])
-      }
-    }
-  }
-  #[inline]
-  #[must_use]
-  pub fn cmp_gt(self, rhs: Self) -> Self {
-    pick! {
-      if #[cfg(target_feature="sse4.2")] {
-        // no unsigned gt so inverting the high bit will get the correct result
-        let highbit = u64x2::splat(1 << 63);
-        Self { sse: cmp_gt_mask_i64_m128i((self ^ highbit).sse, (rhs ^ highbit).sse) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: vcgtq_u64(self.neon, rhs.neon) }}
-      } else {
-        // u64x2_gt on WASM is not a thing. https://github.com/WebAssembly/simd/pull/414
-        let s: [u64;2] = cast(self);
-        let r: [u64;2] = cast(rhs);
-        cast([
-          if s[0] > r[0] { u64::MAX } else { 0 },
-          if s[1] > r[1] { u64::MAX } else { 0 },
-        ])
-      }
-    }
-  }
+  pub fn cmp_eq(self, rhs: Self) -> Self { unreachable!() 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
   #[inline]
   #[must_use]
-  pub fn cmp_lt(self, rhs: Self) -> Self {
-    // lt is just gt the other way around
-    rhs.cmp_gt(self)
-  }
+  pub fn cmp_gt(self, rhs: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
   #[must_use]
-  pub fn blend(self, t: Self, f: Self) -> Self {
-    pick! {
-      if #[cfg(target_feature="sse4.1")] {
-        Self { sse: blend_varying_i8_m128i(f.sse, t.sse, self.sse) }
-      } else if #[cfg(target_feature="simd128")] {
-        Self { simd: v128_bitselect(t.simd, f.simd, self.simd) }
-      } else if #[cfg(all(target_feature="neon",target_arch="aarch64"))]{
-        unsafe {Self { neon: vbslq_u64(self.neon, t.neon, f.neon) }}
-      } else {
-        generic_bit_blend(self, t, f)
-      }
-    }
-  }
+  pub fn cmp_lt(self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 
   #[inline]
-  pub fn to_array(self) -> [u64; 2] {
-    cast(self)
-  }
+  #[must_use]
+  pub fn blend(self, t: Self, f: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
-  pub fn as_array_ref(&self) -> &[u64; 2] {
-    cast_ref(self)
-  }
+  pub fn to_array(self) -> [u64; 2] { unreachable!() 
+
+}
 
   #[inline]
-  pub fn as_array_mut(&mut self) -> &mut [u64; 2] {
-    cast_mut(self)
-  }
+  pub fn as_array_ref(&self) -> &[u64; 2] { unreachable!() 
+
+}
+
+  #[inline]
+  pub fn as_array_mut(&mut self) -> &mut [u64; 2] { unreachable!() 
+
+}
 }

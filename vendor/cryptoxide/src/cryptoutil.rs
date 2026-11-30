@@ -4,8 +4,8 @@ use core::convert::TryFrom;
 use core::{mem::size_of, ptr};
 
 #[inline]
-pub(crate) fn write_u64_le(dst: &mut [u8], input: u64) {
-    *<&mut [u8; 8]>::try_from(dst).unwrap() = input.to_le_bytes();
+pub(crate) fn write_u64_le(dst: &mut [u8], input: u64) { unreachable!() 
+
 }
 
 #[inline]
@@ -14,8 +14,8 @@ pub(crate) fn write_u32_le(dst: &mut [u8], input: u32) {
 }
 
 #[inline]
-pub(crate) fn write_u32_be(dst: &mut [u8], input: u32) {
-    *<&mut [u8; 4]>::try_from(dst).unwrap() = input.to_be_bytes();
+pub(crate) fn write_u32_be(dst: &mut [u8], input: u32) { unreachable!() 
+
 }
 
 macro_rules! write_array_type {
@@ -70,9 +70,9 @@ read_array_type!(read_u32v_be, u32, from_be_bytes);
 read_array_type!(read_u32v_le, u32, from_le_bytes);
 
 /// Read the value of a vector of bytes as a u32 value in little-endian format.
-pub fn read_u32_le(input: &[u8]) -> u32 {
-    let tmp: [u8; 4] = *<&[u8; 4]>::try_from(input).unwrap();
-    u32::from_le_bytes(tmp)
+pub fn read_u32_le(input: &[u8]) -> u32 { unreachable!() 
+
+
 }
 
 /*
@@ -88,38 +88,38 @@ pub fn read_u32_be(input: &[u8]) -> u32 {
 */
 
 /// XOR plaintext and keystream, storing the result in dst.
-pub fn xor_keystream(dst: &mut [u8], plaintext: &[u8], keystream: &[u8]) {
-    assert!(dst.len() == plaintext.len());
-    assert!(plaintext.len() <= keystream.len());
+pub fn xor_keystream(dst: &mut [u8], plaintext: &[u8], keystream: &[u8]) { unreachable!() 
 
-    // Do one byte at a time, using unsafe to skip bounds checking.
-    let p = plaintext.as_ptr();
-    let k = keystream.as_ptr();
-    let d = dst.as_mut_ptr();
-    for i in 0isize..plaintext.len() as isize {
-        unsafe { *d.offset(i) = *p.offset(i) ^ *k.offset(i) };
-    }
+
+
+
+
+
+
+
+
+
 }
 
 /// XOR a keystream in a buffer
-pub fn xor_keystream_mut(buf: &mut [u8], keystream: &[u8]) {
-    assert!(buf.len() <= keystream.len());
+pub fn xor_keystream_mut(buf: &mut [u8], keystream: &[u8]) { unreachable!() 
 
-    // Do one byte at a time, using unsafe to skip bounds checking.
-    let k = keystream.as_ptr();
-    let d = buf.as_mut_ptr();
-    for i in 0isize..buf.len() as isize {
-        unsafe { *d.offset(i) = *d.offset(i) ^ *k.offset(i) };
-    }
+
+
+
+
+
+
+
 }
 
 /// XOR the content an array of u64 of size N with the right hand side in place:
 ///
 /// Figuratively this does: `lhs ^= rhs`
-pub fn xor_array64_mut<const N: usize>(lhs: &mut [u64; N], rhs: &[u64; N]) {
-    for (left, right) in lhs.iter_mut().zip(rhs.iter()) {
-        *left ^= *right
-    }
+pub fn xor_array64_mut<const N: usize>(lhs: &mut [u64; N], rhs: &[u64; N]) { unreachable!() 
+
+
+
 }
 
 /// Zero all bytes in dst
@@ -138,10 +138,10 @@ pub(crate) struct FixedBuffer<const N: usize> {
 }
 
 impl<const N: usize> PartialEq for FixedBuffer<N> {
-    fn eq(&self, other: &Self) -> bool {
-        self.buffer_idx == other.buffer_idx
-            && self.buffer[0..self.buffer_idx] == other.buffer[0..self.buffer_idx]
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<const N: usize> Eq for FixedBuffer<N> {}

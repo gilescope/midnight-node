@@ -51,25 +51,25 @@ impl<Client: RpcClientT> RoundRobinRpcClient<Client> {
     /// # Panics
     ///
     /// Panics if the `clients` vector is empty.
-    pub fn new(clients: Vec<Client>) -> Self {
-        assert!(!clients.is_empty(), "At least one client must be provided");
-        Self {
-            inner: Arc::new(RoundRobinRpcClientInner {
-                clients,
-                next_index: AtomicUsize::new(0),
-            }),
-        }
-    }
+    pub fn new(clients: Vec<Client>) -> Self { unreachable!() 
 
-    fn next_client(&self) -> &Client {
-        let idx = self.next_index();
-        &self.inner.clients[idx]
-    }
 
-    fn next_index(&self) -> usize {
-        // Note: fetch_add wraps on overflow so no need to handle this.
-        self.inner.next_index.fetch_add(1, Ordering::Relaxed) % self.inner.clients.len()
-    }
+
+
+
+
+
+}
+
+    fn next_client(&self) -> &Client { unreachable!() 
+
+
+}
+
+    fn next_index(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl<Client: RpcClientT> RpcClientT for RoundRobinRpcClient<Client> {
@@ -77,18 +77,18 @@ impl<Client: RpcClientT> RpcClientT for RoundRobinRpcClient<Client> {
         &'a self,
         method: &'a str,
         params: Option<Box<serde_json::value::RawValue>>,
-    ) -> RawRpcFuture<'a, Box<serde_json::value::RawValue>> {
-        let client = self.next_client();
-        client.request_raw(method, params)
-    }
+    ) -> RawRpcFuture<'a, Box<serde_json::value::RawValue>> { unreachable!() 
+
+
+}
 
     fn subscribe_raw<'a>(
         &'a self,
         sub: &'a str,
         params: Option<Box<serde_json::value::RawValue>>,
         unsub: &'a str,
-    ) -> RawRpcFuture<'a, RawRpcSubscription> {
-        let client = self.next_client();
-        client.subscribe_raw(sub, params, unsub)
-    }
+    ) -> RawRpcFuture<'a, RawRpcSubscription> { unreachable!() 
+
+
+}
 }

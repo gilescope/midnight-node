@@ -44,11 +44,11 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> SubMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn sub_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self {
-        debug_assert!(self < p.as_ref());
-        debug_assert!(rhs < p.as_ref());
-        self.sub_mod(rhs, p)
-    }
+    fn sub_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

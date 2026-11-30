@@ -26,15 +26,15 @@ where
     fn ct_find<P>(&self, predicate: P) -> CtOption<T>
     where
         P: Fn(&T) -> Choice,
-    {
-        let mut ret = CtOption::none();
+    { unreachable!() 
 
-        for item in self {
-            ret.insert_if(item, predicate(item) & ret.is_none());
-        }
 
-        ret
-    }
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> CtFind<T> for [T; N]
@@ -45,9 +45,9 @@ where
     fn ct_find<P>(&self, predicate: P) -> CtOption<T>
     where
         P: Fn(&T) -> Choice,
-    {
-        self.as_slice().ct_find(predicate)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -63,9 +63,9 @@ mod alloc {
         fn ct_find<P>(&self, predicate: P) -> CtOption<T>
         where
             P: Fn(&T) -> Choice,
-        {
-            (**self).ct_find(predicate)
-        }
+        { unreachable!() 
+
+}
     }
 
     #[cfg(feature = "alloc")]
@@ -77,9 +77,9 @@ mod alloc {
         fn ct_find<P>(&self, predicate: P) -> CtOption<T>
         where
             P: Fn(&T) -> Choice,
-        {
-            self.as_slice().ct_find(predicate)
-        }
+        { unreachable!() 
+
+}
     }
 }
 

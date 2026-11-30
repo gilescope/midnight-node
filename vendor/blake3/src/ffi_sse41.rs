@@ -26,19 +26,19 @@ pub unsafe fn compress_xof(
     block_len: u8,
     counter: u64,
     flags: u8,
-) -> [u8; 64] {
-    unsafe {
-        let mut out = [0u8; 64];
-        ffi::blake3_compress_xof_sse41(
-            cv.as_ptr(),
-            block.as_ptr(),
-            block_len,
-            counter,
-            flags,
-            out.as_mut_ptr(),
-        );
-        out
-    }
+) -> [u8; 64] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Unsafe because this may only be called on platforms supporting SSE4.1.

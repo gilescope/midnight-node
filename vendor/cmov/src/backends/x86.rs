@@ -53,22 +53,22 @@ impl Cmov for u16 {
     }
 
     #[inline]
-    fn cmovz(&mut self, value: &Self, condition: Condition) {
-        cmov!("cmovz {1:e}, {2:e}", self, value, condition);
-    }
+    fn cmovz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+}
 }
 
 #[cfg_attr(docsrs, doc(cfg(true)))]
 impl Cmov for u32 {
     #[inline]
-    fn cmovnz(&mut self, value: &Self, condition: Condition) {
-        cmov!("cmovnz {1:e}, {2:e}", self, value, condition);
-    }
+    fn cmovnz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+}
 
     #[inline]
-    fn cmovz(&mut self, value: &Self, condition: Condition) {
-        cmov!("cmovz {1:e}, {2:e}", self, value, condition);
-    }
+    fn cmovz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+}
 }
 
 #[cfg(target_arch = "x86")]
@@ -126,43 +126,43 @@ impl CmovEq for u16 {
     }
 
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        cmov_eq!(
-            "xor {0:x}, {1:x}",
-            "cmovnz {2:e}, {3:e}",
-            self,
-            rhs,
-            input,
-            output
-        );
-    }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(docsrs, doc(cfg(true)))]
 impl CmovEq for u32 {
     #[inline]
-    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        cmov_eq!(
-            "xor {0:e}, {1:e}",
-            "cmovz {2:e}, {3:e}",
-            self,
-            rhs,
-            input,
-            output
-        );
-    }
+    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        cmov_eq!(
-            "xor {0:e}, {1:e}",
-            "cmovnz {2:e}, {3:e}",
-            self,
-            rhs,
-            input,
-            output
-        );
-    }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(target_arch = "x86")]

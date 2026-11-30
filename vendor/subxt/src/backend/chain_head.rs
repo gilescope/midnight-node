@@ -42,9 +42,9 @@ pub struct ChainHeadBackendBuilder<T> {
 }
 
 impl<T: Config> Default for ChainHeadBackendBuilder<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> ChainHeadBackendBuilder<T> {
@@ -65,10 +65,10 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
     /// By default, we will never automatically unpin blocks, but if the number of pinned blocks that we
     /// keep hold of exceeds the number that the server can tolerate, then a `stop` event is generated and
     /// we are forced to resubscribe, losing any pinned blocks.
-    pub fn max_block_life(mut self, max_block_life: usize) -> Self {
-        self.max_block_life = max_block_life;
-        self
-    }
+    pub fn max_block_life(mut self, max_block_life: usize) -> Self { unreachable!() 
+
+
+}
 
     /// When a transaction is submitted, we wait for events indicating it's successfully made it into a finalized
     /// block. If it takes too long for this to happen, we assume that something went wrong and that we should
@@ -77,10 +77,10 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
     /// Provide a value here to denote how long, in seconds, to wait before giving up. Defaults to 240 seconds.
     ///
     /// If [`Self::submit_transactions_ignoring_follow_events()`] is called, this timeout is ignored.
-    pub fn transaction_timeout(mut self, timeout_secs: usize) -> Self {
-        self.transaction_timeout_secs = timeout_secs;
-        self
-    }
+    pub fn transaction_timeout(mut self, timeout_secs: usize) -> Self { unreachable!() 
+
+
+}
 
     /// When a transaction is submitted, we normally synchronize the events that we get back with events from
     /// our background `chainHead_follow` subscription, to ensure that any blocks hashes that we see can be
@@ -99,10 +99,10 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
     /// This can lead to errors when calling APIs like `wait_for_finalized_success`, which will try to retrieve events
     /// at the finalized block, because there will be a race and the finalized block may not be available for querying
     /// yet.
-    pub fn submit_transactions_ignoring_follow_events(mut self) -> Self {
-        self.submit_transactions_ignoring_follow_events = true;
-        self
-    }
+    pub fn submit_transactions_ignoring_follow_events(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// A low-level API to build the backend and driver which requires polling the driver for the backend
     /// to make progress.
@@ -149,23 +149,23 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
     /// - On non-wasm targets, this will spawn the driver on `tokio`.
     /// - On wasm targets, this will spawn the driver on `wasm-bindgen-futures`.
     #[cfg(feature = "runtime")]
-    pub fn build_with_background_driver(self, client: impl Into<RpcClient>) -> ChainHeadBackend<T> {
-        let (backend, mut driver) = self.build(client);
+    pub fn build_with_background_driver(self, client: impl Into<RpcClient>) -> ChainHeadBackend<T> { unreachable!() 
 
-        super::utils::spawn(async move {
-            // NOTE: we need to poll the driver until it's done i.e returns None
-            // to ensure that the backend is shutdown properly.
-            while let Some(res) = driver.next().await {
-                if let Err(err) = res {
-                    tracing::debug!(target: "subxt", "chainHead backend error={err}");
-                }
-            }
 
-            tracing::debug!(target: "subxt", "chainHead backend was closed");
-        });
 
-        backend
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Driver for the [`ChainHeadBackend`]. This must be polled in order for the

@@ -23,33 +23,33 @@ pub struct FilterMap<S, F> {
 }
 
 impl<S, F> FilterMap<S, F> {
-    pub(super) fn new(source: S, whence: Reason, fun: F) -> Self {
-        Self {
-            source,
-            whence,
-            fun: Arc::new(fun),
-        }
-    }
+    pub(super) fn new(source: S, whence: Reason, fun: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for FilterMap<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FilterMap")
-            .field("source", &self.source)
-            .field("whence", &self.whence)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for FilterMap<S, F> {
-    fn clone(&self) -> Self {
-        Self {
-            source: self.source.clone(),
-            whence: self.whence.clone(),
-            fun: Arc::clone(&self.fun),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Strategy, F: Fn(S::Value) -> Option<O>, O: fmt::Debug> Strategy
@@ -58,16 +58,16 @@ impl<S: Strategy, F: Fn(S::Value) -> Option<O>, O: fmt::Debug> Strategy
     type Tree = FilterMapValueTree<S::Tree, F, O>;
     type Value = O;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        loop {
-            let val = self.source.new_tree(runner)?;
-            if let Some(current) = (self.fun)(val.current()) {
-                return Ok(FilterMapValueTree::new(val, &self.fun, current));
-            } else {
-                runner.reject_local(self.whence.clone())?;
-            }
-        }
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// `ValueTree` corresponding to `FilterMap`.
@@ -80,51 +80,51 @@ pub struct FilterMapValueTree<V, F, O> {
 impl<V: Clone + ValueTree, F: Fn(V::Value) -> Option<O>, O> Clone
     for FilterMapValueTree<V, F, O>
 {
-    fn clone(&self) -> Self {
-        Self::new(self.source.clone(), &self.fun, self.fresh_current())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<V: fmt::Debug, F, O> fmt::Debug for FilterMapValueTree<V, F, O> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FilterMapValueTree")
-            .field("source", &self.source)
-            .field("current", &"<current>")
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<V: ValueTree, F: Fn(V::Value) -> Option<O>, O>
     FilterMapValueTree<V, F, O>
 {
-    fn new(source: V, fun: &Arc<F>, current: O) -> Self {
-        Self {
-            source,
-            current: Cell::new(Some(current)),
-            fun: Arc::clone(fun),
-        }
-    }
+    fn new(source: V, fun: &Arc<F>, current: O) -> Self { unreachable!() 
 
-    fn fresh_current(&self) -> O {
-        (self.fun)(self.source.current())
-            .expect("internal logic error; this is a bug!")
-    }
 
-    fn ensure_acceptable(&mut self) {
-        loop {
-            if let Some(current) = (self.fun)(self.source.current()) {
-                // Found an acceptable element!
-                self.current = Cell::new(Some(current));
-                break;
-            } else if !self.source.complicate() {
-                panic!(
-                    "Unable to complicate filtered strategy \
-                     back into acceptable value"
-                );
-            }
-        }
-    }
+
+
+
+}
+
+    fn fresh_current(&self) -> O { unreachable!() 
+
+
+}
+
+    fn ensure_acceptable(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<V: ValueTree, F: Fn(V::Value) -> Option<O>, O: fmt::Debug> ValueTree
@@ -132,33 +132,33 @@ impl<V: ValueTree, F: Fn(V::Value) -> Option<O>, O: fmt::Debug> ValueTree
 {
     type Value = O;
 
-    fn current(&self) -> O {
-        // Optimization: we avoid the else branch in most success cases
-        // thereby avoiding to call the closure and the source tree.
-        if let Some(current) = self.current.replace(None) {
-            current
-        } else {
-            self.fresh_current()
-        }
-    }
+    fn current(&self) -> O { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.source.simplify() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
 
-    fn complicate(&mut self) -> bool {
-        if self.source.complicate() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

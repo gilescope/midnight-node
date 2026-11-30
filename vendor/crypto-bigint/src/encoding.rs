@@ -38,12 +38,12 @@ pub trait ArrayEncoding: Encoding {
 
     /// Deserialize from a byte array with the specified [`ByteOrder`].
     #[inline]
-    fn from_byte_array(bytes: ByteArray<Self>, byte_order: ByteOrder) -> Self {
-        match byte_order {
-            ByteOrder::BigEndian => Self::from_be_byte_array(bytes),
-            ByteOrder::LittleEndian => Self::from_le_byte_array(bytes),
-        }
-    }
+    fn from_byte_array(bytes: ByteArray<Self>, byte_order: ByteOrder) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Serialize to a big-endian byte array.
     fn to_be_byte_array(&self) -> ByteArray<Self>;
@@ -53,12 +53,12 @@ pub trait ArrayEncoding: Encoding {
 
     /// Serialize to a byte array with the specified [`ByteOrder`].
     #[inline]
-    fn to_byte_array(&self, byte_order: ByteOrder) -> ByteArray<Self> {
-        match byte_order {
-            ByteOrder::BigEndian => self.to_be_byte_array(),
-            ByteOrder::LittleEndian => self.to_le_byte_array(),
-        }
-    }
+    fn to_byte_array(&self, byte_order: ByteOrder) -> ByteArray<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Support for decoding a `Array` as a big integer.
@@ -95,34 +95,34 @@ pub trait Encoding: Sized {
     /// Decode from bytes using the specified [`ByteOrder`].
     #[inline]
     #[must_use]
-    fn from_bytes(bytes: Self::Repr, byte_order: ByteOrder) -> Self {
-        match byte_order {
-            ByteOrder::BigEndian => Self::from_be_bytes(bytes),
-            ByteOrder::LittleEndian => Self::from_le_bytes(bytes),
-        }
-    }
+    fn from_bytes(bytes: Self::Repr, byte_order: ByteOrder) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Decode from the provided big endian bytes, truncating to the least significant bits in the
     /// event the given amount of data exceeds `bits_precision`.
     ///
     /// Implementations may panic if `bits_precision` exceeds their underlying size.
     #[must_use]
-    fn from_be_slice_truncated(bytes: &[u8], bits_precision: u32) -> Self {
-        assert_eq!(bits_precision, bitlen::from_bytes(size_of::<Self::Repr>()));
-        let bytes = truncate_be(bytes, bits_precision);
-        Self::from_be_bytes(bytes.try_into().expect("input too short"))
-    }
+    fn from_be_slice_truncated(bytes: &[u8], bits_precision: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Decode from the provided little endian bytes, truncating to the least significant bits in
     /// the event the given amount of data exceeds `bits_precision`.
     ///
     /// Implementations may panic if `bits_precision` exceeds their underlying size.
     #[must_use]
-    fn from_le_slice_truncated(bytes: &[u8], bits_precision: u32) -> Self {
-        assert_eq!(bits_precision, bitlen::from_bytes(size_of::<Self::Repr>()));
-        let bytes = truncate_le(bytes, bits_precision);
-        Self::from_le_bytes(bytes.try_into().expect("input too short"))
-    }
+    fn from_le_slice_truncated(bytes: &[u8], bits_precision: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Decode from the provided bytes, interpreting them using the specified [`ByteOrder`],
     /// truncating to the least significant bits in the event the given amount of data exceeds
@@ -149,12 +149,12 @@ pub trait Encoding: Sized {
     /// Encode to bytes using the specified [`ByteOrder`].
     #[inline]
     #[must_use]
-    fn to_bytes(&self, byte_order: ByteOrder) -> Self::Repr {
-        match byte_order {
-            ByteOrder::BigEndian => self.to_be_bytes(),
-            ByteOrder::LittleEndian => self.to_le_bytes(),
-        }
-    }
+    fn to_bytes(&self, byte_order: ByteOrder) -> Self::Repr { unreachable!() 
+
+
+
+
+}
 }
 
 /// A trait mapping between encoded representations of integers.
@@ -180,19 +180,19 @@ pub enum DecodeError {
 }
 
 impl fmt::Display for DecodeError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Empty => write!(f, "empty value provided"),
-            Self::InvalidDigit => {
-                write!(f, "invalid digit character")
-            }
-            Self::InputSize => write!(f, "input size is too small to fit in the given precision"),
-            Self::Precision => write!(
-                f,
-                "the deserialized number is larger than the given precision"
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for DecodeError {}

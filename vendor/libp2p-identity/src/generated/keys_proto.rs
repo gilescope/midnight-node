@@ -40,15 +40,15 @@ impl From<i32> for KeyType {
 }
 
 impl<'a> From<&'a str> for KeyType {
-    fn from(s: &'a str) -> Self {
-        match s {
-            "RSA" => KeyType::RSA,
-            "Ed25519" => KeyType::Ed25519,
-            "Secp256k1" => KeyType::Secp256k1,
-            "ECDSA" => KeyType::ECDSA,
-            _ => Self::default(),
-        }
-    }
+    fn from(s: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[allow(clippy::derive_partial_eq_without_eq)]
@@ -95,31 +95,31 @@ pub struct PrivateKey {
 }
 
 impl<'a> MessageRead<'a> for PrivateKey {
-    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> {
-        let mut msg = Self::default();
-        while !r.is_eof() {
-            match r.next_tag(bytes) {
-                Ok(8) => msg.Type = r.read_enum(bytes)?,
-                Ok(18) => msg.Data = r.read_bytes(bytes)?.to_owned(),
-                Ok(t) => { r.read_unknown(bytes, t)?; }
-                Err(e) => return Err(e),
-            }
-        }
-        Ok(msg)
-    }
+    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl MessageWrite for PrivateKey {
-    fn get_size(&self) -> usize {
-        0
-        + 1 + sizeof_varint(*(&self.Type) as u64)
-        + 1 + sizeof_len((&self.Data).len())
-    }
+    fn get_size(&self) -> usize { unreachable!() 
 
-    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> {
-        w.write_with_tag(8, |w| w.write_enum(*&self.Type as i32))?;
-        w.write_with_tag(18, |w| w.write_bytes(&**&self.Data))?;
-        Ok(())
-    }
+
+
+}
+
+    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 

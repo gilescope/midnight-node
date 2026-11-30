@@ -217,9 +217,9 @@ impl<'data> BorrowedBuffer<'data> {
     /// When the available space is shorter than the UTF-8 encoding of the
     /// given Unicode scalar value (up to and including 4 bytes).
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_char(&mut self, ch: char) {
-        self.write_str(ch.encode_utf8(&mut [0; 4]));
-    }
+    pub(crate) fn write_char(&mut self, ch: char) { unreachable!() 
+
+}
 
     /// Writes the given ASCII byte to this writer.
     ///
@@ -243,27 +243,27 @@ impl<'data> BorrowedBuffer<'data> {
     /// When the available space is insufficient to encode the number of
     /// digits in the decimal representation of `n`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_int(&mut self, n: impl Into<u64>) {
-        let mut n = n.into();
-        let digits = digits(n);
-        let mut remaining_digits = usize::from(digits);
-        let available = self
-            .available()
-            .get_mut(..remaining_digits)
-            .expect("u8 integer digits exceeds available buffer space");
-        while remaining_digits > 0 {
-            remaining_digits -= 1;
-            // SAFETY: The assert above guarantees that `remaining_digits` is
-            // always in bounds.
-            unsafe {
-                available
-                    .get_unchecked_mut(remaining_digits)
-                    .write(b'0' + ((n % 10) as u8));
-            }
-            n /= 10;
-        }
-        self.filled += u16::from(digits);
-    }
+    pub(crate) fn write_int(&mut self, n: impl Into<u64>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given `u8` integer to this buffer using the given padding.
     ///
@@ -279,28 +279,28 @@ impl<'data> BorrowedBuffer<'data> {
     ///
     /// This also panics when `pad_byte` is not ASCII.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_int_pad0(&mut self, n: impl Into<u64>, pad_len: u8) {
-        let mut n = n.into();
-        let pad_len = pad_len.min(MAX_INTEGER_LEN);
-        let digits = pad_len.max(digits(n));
-        let mut remaining_digits = usize::from(digits);
-        let available = self
-            .available()
-            .get_mut(..remaining_digits)
-            .expect("u8 integer digits exceeds available buffer space");
-        while remaining_digits > 0 {
-            remaining_digits -= 1;
-            // SAFETY: The assert above guarantees that `remaining_digits` is
-            // always in bounds.
-            unsafe {
-                available
-                    .get_unchecked_mut(remaining_digits)
-                    .write(b'0' + ((n % 10) as u8));
-            }
-            n /= 10;
-        }
-        self.filled += u16::from(digits);
-    }
+    pub(crate) fn write_int_pad0(&mut self, n: impl Into<u64>, pad_len: u8) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given `u8` integer to this buffer using the given padding.
     ///
@@ -319,41 +319,41 @@ impl<'data> BorrowedBuffer<'data> {
         n: impl Into<u64>,
         pad_byte: u8,
         pad_len: u8,
-    ) {
-        assert!(pad_byte.is_ascii(), "padding byte must be ASCII");
+    ) { unreachable!() 
 
-        let mut n = n.into();
-        let pad_len = pad_len.min(MAX_INTEGER_LEN);
-        let digits = pad_len.max(digits(n));
-        let mut remaining_digits = usize::from(digits);
-        let available = self
-            .available()
-            .get_mut(..remaining_digits)
-            .expect("u8 integer digits exceeds available buffer space");
-        while remaining_digits > 0 {
-            remaining_digits -= 1;
-            // SAFETY: The assert above guarantees that `remaining_digits` is
-            // always in bounds.
-            unsafe {
-                available
-                    .get_unchecked_mut(remaining_digits)
-                    .write(b'0' + ((n % 10) as u8));
-            }
-            n /= 10;
-            if n == 0 {
-                break;
-            }
-        }
-        while remaining_digits > 0 {
-            remaining_digits -= 1;
-            // SAFETY: The assert above guarantees that `remaining_digits` is
-            // always in bounds.
-            unsafe {
-                available.get_unchecked_mut(remaining_digits).write(pad_byte);
-            }
-        }
-        self.filled += u16::from(digits);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given integer as a 1-digit integer.
     ///
@@ -361,16 +361,16 @@ impl<'data> BorrowedBuffer<'data> {
     ///
     /// When the available space is shorter than 1 or if `n > 9`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_int1(&mut self, n: impl Into<u64>) {
-        let n = n.into();
-        // This is required for correctness. When `n > 9`, then the
-        // `n as u8` below could result in writing an invalid UTF-8
-        // byte. We don't mind incorrect results, but writing invalid
-        // UTF-8 can lead to undefined behavior, and we want this API
-        // to be sound.
-        assert!(n <= 9);
-        self.write_ascii_char(b'0' + (n as u8));
-    }
+    pub(crate) fn write_int1(&mut self, n: impl Into<u64>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given integer as a 2-digit zero padded integer to this
     /// buffer.
@@ -416,35 +416,35 @@ impl<'data> BorrowedBuffer<'data> {
     ///
     /// When the available space is shorter than 2 or if `n > 99`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_int_pad2_space(&mut self, n: impl Into<u64>) {
-        let n = n.into();
-        // This is required for correctness. When `n > 99`, then the
-        // last `n as u8` below could result in writing an invalid UTF-8
-        // byte. We don't mind incorrect results, but writing invalid
-        // UTF-8 can lead to undefined behavior, and we want this API
-        // to be sound.
-        //
-        // We omit the final `% 10` because it makes micro-benchmark results
-        // worse. This panicking check has a more modest impact.
-        assert!(n <= 99);
+    pub(crate) fn write_int_pad2_space(&mut self, n: impl Into<u64>) { unreachable!() 
 
-        let dst = self
-            .available()
-            .get_mut(..2)
-            .expect("padded 2 digit integer exceeds available buffer space");
-        let radix_offset = ((n % 100) * 2) as usize;
-        // SAFETY: Valid because of the assertion above. And also,
-        // `RADIX_100_ZERO` always has exactly 200 elements and
-        // `radix_offset` is never greater than 198. (In that case,
-        // we do access element at index 199 below as well.)
-        unsafe {
-            dst.get_unchecked_mut(0)
-                .write(*RADIX_100_SPACE.get_unchecked(radix_offset));
-            dst.get_unchecked_mut(1)
-                .write(*RADIX_100_SPACE.get_unchecked(radix_offset + 1));
-        }
-        self.filled += 2;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the given integer as a 4-digit zero padded integer to this
     /// buffer.
@@ -551,9 +551,9 @@ impl<'data> BorrowedBuffer<'data> {
     /// track of data that has been initialized and data that hasn't been
     /// initialized.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn clear(&mut self) {
-        self.filled = 0;
-    }
+    pub(crate) fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the filled portion of this buffer.
     #[cfg_attr(feature = "perf-inline", inline(always))]
@@ -594,15 +594,15 @@ impl<'data> BorrowedBuffer<'data> {
 
     /// Return the total unused capacity available to this buffer.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn available_capacity(&self) -> usize {
-        self.capacity() - self.len()
-    }
+    fn available_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the total capacity available to this buffer.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn capacity(&self) -> usize {
-        self.data.len()
-    }
+    fn capacity(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Construct a borrowed buffer for writing into a `&mut [u8]`.
@@ -617,18 +617,18 @@ impl<'data> BorrowedBuffer<'data> {
 /// When the slice exceeds the maximum capacity supported by `BorrowedBuffer`.
 impl<'data> From<&'data mut [u8]> for BorrowedBuffer<'data> {
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn from(data: &'data mut [u8]) -> BorrowedBuffer<'data> {
-        assert!(
-            data.len() <= MAX_CAPACITY,
-            "borrowed buffer only supports {MAX_CAPACITY} bytes"
-        );
-        let len = data.len();
-        let data: *mut MaybeUninit<u8> = data.as_mut_ptr().cast();
-        // SAFETY: The length hasn't changed and `MaybeUninit<u8>` and `u8`
-        // are guaranteed to have the same representation in memory.
-        let data = unsafe { core::slice::from_raw_parts_mut(data, len) };
-        BorrowedBuffer { data, filled: 0 }
-    }
+    fn from(data: &'data mut [u8]) -> BorrowedBuffer<'data> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Construct a borrowed buffer directly from a slice of uninitialized data.
@@ -714,65 +714,65 @@ impl<'buffer, 'data, 'write> BorrowedWriter<'buffer, 'data, 'write> {
     pub(crate) fn new(
         bbuf: &'buffer mut BorrowedBuffer<'data>,
         wtr: &'write mut dyn Write,
-    ) -> BorrowedWriter<'buffer, 'data, 'write> {
-        assert!(bbuf.capacity() >= BROAD_MINIMUM_BUFFER_LEN);
-        BorrowedWriter { bbuf, wtr }
-    }
+    ) -> BorrowedWriter<'buffer, 'data, 'write> { unreachable!() 
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn finish(self) -> Result<(), Error> {
-        self.wtr.write_str(self.bbuf.filled())?;
-        self.bbuf.clear();
-        Ok(())
-    }
+    pub(crate) fn finish(self) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cold]
     #[inline(never)]
-    pub(crate) fn flush(&mut self) -> Result<(), Error> {
-        self.wtr.write_str(self.bbuf.filled())?;
-        self.bbuf.clear();
-        Ok(())
-    }
+    pub(crate) fn flush(&mut self) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn if_will_fill_then_flush(
         &mut self,
         additional: impl Into<usize>,
-    ) -> Result<(), Error> {
-        let n = additional.into();
-        if self.bbuf.len().saturating_add(n) > self.bbuf.capacity() {
-            self.flush()?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_str(&mut self, string: &str) -> Result<(), Error> {
-        if string.len() > self.bbuf.available_capacity() {
-            self.flush()?;
-            if string.len() > self.bbuf.available_capacity() {
-                return self.wtr.write_str(string);
-            }
-        }
-        self.bbuf.write_str(string);
-        Ok(())
-    }
+    pub(crate) fn write_str(&mut self, string: &str) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_char(&mut self, ch: char) -> Result<(), Error> {
-        self.if_will_fill_then_flush(ch.len_utf8())?;
-        self.bbuf.write_char(ch);
-        Ok(())
-    }
+    pub(crate) fn write_char(&mut self, ch: char) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn write_ascii_char(&mut self, byte: u8) -> Result<(), Error> {
-        if self.bbuf.available_capacity() == 0 {
-            self.flush()?;
-        }
-        self.bbuf.write_ascii_char(byte);
-        Ok(())
-    }
+    pub(crate) fn write_ascii_char(&mut self, byte: u8) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn write_int_pad(
@@ -780,62 +780,62 @@ impl<'buffer, 'data, 'write> BorrowedWriter<'buffer, 'data, 'write> {
         n: impl Into<u64>,
         pad_byte: u8,
         pad_len: u8,
-    ) -> Result<(), Error> {
-        let n = n.into();
-        let pad_len = pad_len.min(MAX_INTEGER_LEN);
-        let digits = pad_len.max(digits(n));
-        self.if_will_fill_then_flush(digits)?;
-        self.bbuf.write_int_pad(n, pad_byte, pad_len);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn write_int_pad2(
         &mut self,
         n: impl Into<u64>,
-    ) -> Result<(), Error> {
-        self.if_will_fill_then_flush(2usize)?;
-        self.bbuf.write_int_pad2(n);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn write_int_pad2_space(
         &mut self,
         n: impl Into<u64>,
-    ) -> Result<(), Error> {
-        self.if_will_fill_then_flush(2usize)?;
-        self.bbuf.write_int_pad2_space(n);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn write_int_pad4(
         &mut self,
         n: impl Into<u64>,
-    ) -> Result<(), Error> {
-        self.if_will_fill_then_flush(4usize)?;
-        self.bbuf.write_int_pad4(n);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn write_fraction(
         &mut self,
         precision: Option<u8>,
         n: u32,
-    ) -> Result<(), Error> {
-        // It's hard to know up front how many digits we're going to print
-        // without doing the work required to print the digits. So we just
-        // assume this will always write 9 digits when called. We could do
-        // a little better here when `precision` is not `None`, but I'm not
-        // clear if it's worth it or not. I think in practice, for common
-        // cases, our uninit buffer will be big enough anyway even when we're
-        // pessimistic about the number of digits we'll print.
-        self.if_will_fill_then_flush(9usize)?;
-        self.bbuf.write_fraction(precision, n);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// We come full circle and make a `BorrowedWriter` implement
@@ -844,9 +844,9 @@ impl<'buffer, 'data, 'write> BorrowedWriter<'buffer, 'data, 'write> {
 /// This is concretely useful for `strftime` and passing a borrowed writer
 /// to methods on the `Custom` trait.
 impl<'buffer, 'data, 'write> Write for BorrowedWriter<'buffer, 'data, 'write> {
-    fn write_str(&mut self, string: &str) -> Result<(), Error> {
-        BorrowedWriter::write_str(self, string)
-    }
+    fn write_str(&mut self, string: &str) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// Returns the number of digits in the decimal representation of `n`.
@@ -858,17 +858,17 @@ impl<'buffer, 'data, 'write> Write for BorrowedWriter<'buffer, 'data, 'write> {
 /// are fixed 2 or 4 digits, and don't require this extra computation and 2)
 /// writing backwards just overall seems like a pain.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn digits(n: u64) -> u8 {
-    // It's faster by about 1-5% (on microbenchmarks) to make this more
-    // branch-y and specialize the smaller and more common integers in lieu
-    // of calling `ilog10`.
-    match n {
-        0..=9 => 1,
-        10..=99 => 2,
-        100..=999 => 3,
-        1000..=9999 => 4,
-        _ => n.ilog10() as u8 + 1,
-    }
+fn digits(n: u64) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

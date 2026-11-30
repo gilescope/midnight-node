@@ -243,19 +243,19 @@ impl Date {
     /// assert!(Date::new(2023, 2, 29).is_err());
     /// ```
     #[inline]
-    pub fn new(year: i16, month: i8, day: i8) -> Result<Date, Error> {
-        let year = b::Year::check(year)?;
-        let month = b::Month::check(month)?;
-        if day < 1 || day > 28 && day > itime::days_in_month(year, month) {
-            return Err(Error::itime_range(
-                crate::shared::util::itime::RangeError::DateInvalidDays {
-                    year,
-                    month,
-                },
-            ));
-        }
-        Ok(Date::new_unchecked(year, month, day))
-    }
+    pub fn new(year: i16, month: i8, day: i8) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `Date::new`, but constrains the day value to the last day of
     /// `month`.
@@ -263,18 +263,18 @@ impl Date {
     /// This still returns an error when `day < 1` or when `year` or `month`
     /// are invalid.
     #[inline]
-    fn new_constrain(year: i16, month: i8, day: i8) -> Result<Date, Error> {
-        let year = b::Year::check(year)?;
-        let month = b::Month::check(month)?;
-        let day = if day < 1 {
-            return Err(b::Day::error().into());
-        } else if day > 28 {
-            day.min(itime::days_in_month(year, month))
-        } else {
-            day
-        };
-        Ok(Date::new_unchecked(year, month, day))
-    }
+    fn new_constrain(year: i16, month: i8, day: i8) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `Date::new`, but does not checking on the values given when
     /// `debug_assertions` aren't enabled.
@@ -376,15 +376,15 @@ impl Date {
     /// assert_eq!(d, date(9999, 12, 31));
     /// ```
     #[inline]
-    pub fn from_iso_week_date(weekdate: ISOWeekDate) -> Date {
-        let mut days = iso_week_start_from_year(weekdate.year());
-        let week = i32::from(weekdate.week());
-        let weekday = i32::from(weekdate.weekday().to_monday_zero_offset());
+    pub fn from_iso_week_date(weekdate: ISOWeekDate) -> Date { unreachable!() 
 
-        days += (week - 1) * 7;
-        days += weekday;
-        Date::from_unix_epoch_day(days)
-    }
+
+
+
+
+
+
+}
 
     /// Create a builder for constructing a `Date` from the fields of this
     /// date.
@@ -417,9 +417,9 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with(self) -> DateWith {
-        DateWith::new(self)
-    }
+    pub fn with(self) -> DateWith { unreachable!() 
+
+}
 
     /// Returns the year for this date.
     ///
@@ -481,18 +481,18 @@ impl Date {
     /// assert_eq!(d.era_year(), (10_000, Era::BCE));
     /// ```
     #[inline]
-    pub fn era_year(self) -> (i16, Era) {
-        let year = self.year();
-        if year >= 1 {
-            (year, Era::CE)
-        } else {
-            // We specifically ensure our min/max bounds on `Year` always leave
-            // room in its representation to add or subtract 1, so this will
-            // never fail.
-            let era_year = -year + 1;
-            (era_year, Era::BCE)
-        }
-    }
+    pub fn era_year(self) -> (i16, Era) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the month for this date.
     ///
@@ -545,9 +545,9 @@ impl Date {
     /// assert_eq!(d1.weekday().to_sunday_one_offset(), 5);
     /// ```
     #[inline]
-    pub fn weekday(self) -> Weekday {
-        Weekday::from_iweekday(self.to_idate_const().weekday())
-    }
+    pub fn weekday(self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the ordinal day of the year that this date resides in.
     ///
@@ -569,16 +569,16 @@ impl Date {
     /// assert_eq!(d.day_of_year(), 366);
     /// ```
     #[inline]
-    pub fn day_of_year(self) -> i16 {
-        static DAYS_BY_MONTH_NO_LEAP: [i16; 14] =
-            [0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
-        static DAYS_BY_MONTH_LEAP: [i16; 14] =
-            [0, 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
-        static TABLES: [[i16; 14]; 2] =
-            [DAYS_BY_MONTH_NO_LEAP, DAYS_BY_MONTH_LEAP];
-        TABLES[self.in_leap_year() as usize][self.month() as usize]
-            + i16::from(self.day())
-    }
+    pub fn day_of_year(self) -> i16 { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the ordinal day of the year that this date resides in, but
     /// ignores leap years.
@@ -608,18 +608,18 @@ impl Date {
     /// assert_eq!(d.day_of_year_no_leap(), None);
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(self) -> Option<i16> {
-        let mut days = self.day_of_year();
-        if self.in_leap_year() {
-            // day=60 is Feb 29
-            if days == 60 {
-                return None;
-            } else if days > 60 {
-                days -= 1;
-            }
-        }
-        Some(days)
-    }
+    pub fn day_of_year_no_leap(self) -> Option<i16> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the first date of the month that this date resides in.
     ///
@@ -632,10 +632,10 @@ impl Date {
     /// assert_eq!(d.first_of_month(), date(2024, 2, 1));
     /// ```
     #[inline]
-    pub fn first_of_month(self) -> Date {
-        // OK because the first day of the month is always valid.
-        Date::new_unchecked(self.year(), self.month(), 1)
-    }
+    pub fn first_of_month(self) -> Date { unreachable!() 
+
+
+}
 
     /// Returns the last date of the month that this date resides in.
     ///
@@ -648,10 +648,10 @@ impl Date {
     /// assert_eq!(d.last_of_month(), date(2024, 2, 29));
     /// ```
     #[inline]
-    pub fn last_of_month(self) -> Date {
-        // OK because the last day of the month is always valid.
-        Date::new_unchecked(self.year(), self.month(), self.days_in_month())
-    }
+    pub fn last_of_month(self) -> Date { unreachable!() 
+
+
+}
 
     /// Returns the total number of days in the the month in which this date
     /// resides.
@@ -674,9 +674,9 @@ impl Date {
     /// assert_eq!(d.days_in_month(), 31);
     /// ```
     #[inline]
-    pub fn days_in_month(self) -> i8 {
-        itime::days_in_month(self.year(), self.month())
-    }
+    pub fn days_in_month(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the first date of the year that this date resides in.
     ///
@@ -689,10 +689,10 @@ impl Date {
     /// assert_eq!(d.first_of_year(), date(2024, 1, 1));
     /// ```
     #[inline]
-    pub fn first_of_year(self) -> Date {
-        // OK because Jan 1 for all years is valid.
-        Date::new_unchecked(self.year(), 1, 1)
-    }
+    pub fn first_of_year(self) -> Date { unreachable!() 
+
+
+}
 
     /// Returns the last date of the year that this date resides in.
     ///
@@ -705,10 +705,10 @@ impl Date {
     /// assert_eq!(d.last_of_year(), date(2024, 12, 31));
     /// ```
     #[inline]
-    pub fn last_of_year(self) -> Date {
-        // OK because Dec 31 for all years is valid.
-        Date::new_unchecked(self.year(), 12, 31)
-    }
+    pub fn last_of_year(self) -> Date { unreachable!() 
+
+
+}
 
     /// Returns the total number of days in the the year in which this date
     /// resides.
@@ -727,13 +727,13 @@ impl Date {
     /// assert_eq!(d.days_in_year(), 365);
     /// ```
     #[inline]
-    pub fn days_in_year(self) -> i16 {
-        if self.in_leap_year() {
-            366
-        } else {
-            365
-        }
-    }
+    pub fn days_in_year(self) -> i16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if and only if the year in which this date resides is a
     /// leap year.
@@ -747,9 +747,9 @@ impl Date {
     /// assert!(!date(2023, 12, 31).in_leap_year());
     /// ```
     #[inline]
-    pub fn in_leap_year(self) -> bool {
-        itime::is_leap_year(self.year())
-    }
+    pub fn in_leap_year(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the date immediately following this one.
     ///
@@ -771,23 +771,23 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn tomorrow(self) -> Result<Date, Error> {
-        if self.day() >= 28 && self.day() == self.days_in_month() {
-            if self.month() == 12 {
-                let year = b::Year::checked_add(self.year(), 1)?;
-                // OK because Jan 1 is valid for all valid years.
-                return Ok(Date::new_unchecked(year, 1, 1));
-            }
-            // OK because the first of every month for a valid year is valid.
-            // Also, `month + 1` is OK because we know `month` must be less
-            // than `12`.
-            return Ok(Date::new_unchecked(self.year(), self.month() + 1, 1));
-        }
-        // OK because we know `self.day() + 1 <= 28` because of the condition
-        // checked above. Moreover, `28` is a valid day for all valid years
-        // and months.
-        Ok(Date::new_unchecked(self.year(), self.month(), self.day() + 1))
-    }
+    pub fn tomorrow(self) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the date immediately preceding this one.
     ///
@@ -809,29 +809,29 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn yesterday(self) -> Result<Date, Error> {
-        if self.day() == 1 {
-            if self.month() == 1 {
-                let year = b::Year::checked_sub(self.year(), 1)?;
-                // OK because Dec 31 is valid for all valid years.
-                return Ok(Date::new_unchecked(year, 12, 31));
-            }
-            let month = self.month() - 1;
-            // OK because the last of every month for a valid year is valid.
-            // Also, `month - 1` is OK because we know `month` must be greater
-            // than `1`.
-            return Ok(Date::new_unchecked(
-                self.year(),
-                month,
-                itime::days_in_month(self.year(), month),
-            ));
-        }
-        // OK because we know `self.day() - 1 >= 1` because of the condition
-        // checked above. Moreover, since the year/month don't change (since
-        // `self.day() > 1`), subtracting 1 always leads to a valid day for
-        // this month.
-        Ok(Date::new_unchecked(self.year(), self.month(), self.day() - 1))
-    }
+    pub fn yesterday(self) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the "nth" weekday from the beginning or end of the month in
     /// which this date resides.
@@ -900,15 +900,15 @@ impl Date {
         self,
         nth: i8,
         weekday: Weekday,
-    ) -> Result<Date, Error> {
-        let weekday = weekday.to_iweekday();
-        let idate = self.to_idate_const();
-        Ok(Date::from_idate_const(
-            idate
-                .nth_weekday_of_month(nth, weekday)
-                .map_err(Error::itime_range)?,
-        ))
-    }
+    ) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the "nth" weekday from this date, not including itself.
     ///
@@ -1055,29 +1055,29 @@ impl Date {
         self,
         nth: i32,
         weekday: Weekday,
-    ) -> Result<Date, Error> {
-        // ref: http://howardhinnant.github.io/date_algorithms.html#next_weekday
+    ) -> Result<Date, Error> { unreachable!() 
 
-        let nth = b::NthWeekday::check(nth)?;
-        if nth == 0 {
-            Err(b::NthWeekday::error().into())
-        } else if nth > 0 {
-            let weekday_diff = i32::from(weekday.since(self.weekday().next()));
-            let diff = (nth - 1) * 7 + weekday_diff;
-            let start = self.tomorrow()?.to_unix_epoch_day();
-            let end = b::UnixEpochDays::checked_add(start, diff)?;
-            Ok(Date::from_unix_epoch_day(end))
-        } else {
-            let weekday_diff =
-                i32::from(self.weekday().previous().since(weekday));
-            // OK because of the range on `NthWeekday`.
-            let nth = nth.abs();
-            let diff = (nth - 1) * 7 + weekday_diff;
-            let start = self.yesterday()?.to_unix_epoch_day();
-            let end = b::UnixEpochDays::checked_sub(start, diff)?;
-            Ok(Date::from_unix_epoch_day(end))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct an [ISO 8601 week date] from this Gregorian date.
     ///
@@ -1132,29 +1132,29 @@ impl Date {
     /// assert_eq!(weekdate.weekday(), Weekday::Friday);
     /// ```
     #[inline]
-    pub fn iso_week_date(self) -> ISOWeekDate {
-        let days = self.to_unix_epoch_day();
-        let year = self.year();
-        let mut week_start = iso_week_start_from_year(year);
-        if days < week_start {
-            week_start = iso_week_start_from_year(year - 1);
-        } else if year < b::Year::MAX {
-            let next_year_week_start = iso_week_start_from_year(year + 1);
-            if days >= next_year_week_start {
-                week_start = next_year_week_start;
-            }
-        }
+    pub fn iso_week_date(self) -> ISOWeekDate { unreachable!() 
 
-        let weekday =
-            Weekday::from_iweekday(IEpochDay { epoch_day: days }.weekday());
-        let week = i8::try_from(((days - week_start) / 7) + 1).unwrap();
 
-        let unix_epoch_day =
-            week_start + i32::from(Weekday::Thursday.since(Weekday::Monday));
-        let year = Date::from_unix_epoch_day(unix_epoch_day).year();
-        ISOWeekDate::new(year, week, weekday)
-            .expect("all Dates infallibly convert to ISOWeekDates")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a civil date to a [`Zoned`] datetime by adding the given
     /// time zone and setting the clock time to midnight.
@@ -1231,10 +1231,10 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> {
-        let tz = crate::tz::db().get(time_zone_name)?;
-        self.to_zoned(tz)
-    }
+    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// Converts a civil datetime to a [`Zoned`] datetime by adding the given
     /// [`TimeZone`] and setting the clock time to midnight.
@@ -1271,9 +1271,9 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_zoned(self, tz: TimeZone) -> Result<Zoned, Error> {
-        DateTime::from(self).to_zoned(tz)
-    }
+    pub fn to_zoned(self, tz: TimeZone) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Given a [`Time`], this constructs a [`DateTime`] value with its time
     /// component equal to this time.
@@ -1456,69 +1456,69 @@ impl Date {
     pub fn checked_add<A: Into<DateArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Date, Error> {
-        let duration: DateArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<Date, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<Date, Error> {
-        if span.is_zero() {
-            return Ok(self);
-        }
-        if span.units().contains_only(Unit::Day) {
-            let days = span.get_days();
-            return if days == -1 {
-                self.yesterday()
-            } else if days == 1 {
-                self.tomorrow()
-            } else {
-                let epoch_days = self.to_unix_epoch_day();
-                let days = b::UnixEpochDays::checked_add(epoch_days, days)?;
-                Ok(Date::from_unix_epoch_day(days))
-            };
-        }
+    fn checked_add_span(self, span: &Span) -> Result<Date, Error> { unreachable!() 
 
-        let (month, years) =
-            month_add_overflowing(self.month(), span.get_months());
-        let year = b::Year::checked_add(self.year(), years)
-            .and_then(|years| b::Year::checked_add(years, span.get_years()))?;
-        let date = Date::new_constrain(year, month, self.day())?;
-        let epoch_days = date.to_unix_epoch_day();
-        let mut days =
-            b::UnixEpochDays::checked_add(epoch_days, 7 * span.get_weeks())
-                .and_then(|days| {
-                    b::UnixEpochDays::checked_add(days, span.get_days())
-                })?;
-        if !span.units().only_time().is_empty() {
-            let time_days = b::UnixEpochDays::check(
-                span.to_invariant_duration_time_only().as_civil_days(),
-            )?;
-            days = b::UnixEpochDays::checked_add(days, time_days)?;
-        }
-        Ok(Date::from_unix_epoch_day(days))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<Date, Error> {
-        match duration.as_civil_days() {
-            0 => Ok(self),
-            -1 => self.yesterday(),
-            1 => self.tomorrow(),
-            days => {
-                let days = b::UnixEpochDays::check(days)
-                    .context(E::OverflowDaysDuration)?;
-                let days = b::UnixEpochDays::checked_add(
-                    days,
-                    self.to_unix_epoch_day(),
-                )?;
-                Ok(Date::from_unix_epoch_day(days))
-            }
-        }
-    }
+    ) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Date::checked_add`] with the duration
     /// negated.
@@ -1549,10 +1549,10 @@ impl Date {
     pub fn checked_sub<A: Into<DateArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Date, Error> {
-        let duration: DateArithmetic = duration.into();
-        duration.checked_neg().and_then(|da| da.checked_add(self))
-    }
+    ) -> Result<Date, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Date::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -1571,16 +1571,16 @@ impl Date {
     /// assert_eq!(Date::MAX, d.saturating_add(std::time::Duration::MAX));
     /// ```
     #[inline]
-    pub fn saturating_add<A: Into<DateArithmetic>>(self, duration: A) -> Date {
-        let duration: DateArithmetic = duration.into();
-        self.checked_add(duration).unwrap_or_else(|_| {
-            if duration.is_negative() {
-                Date::MIN
-            } else {
-                Date::MAX
-            }
-        })
-    }
+    pub fn saturating_add<A: Into<DateArithmetic>>(self, duration: A) -> Date { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Date::saturating_add`] with the span
     /// parameter negated.
@@ -1598,11 +1598,11 @@ impl Date {
     /// assert_eq!(Date::MIN, d.saturating_sub(std::time::Duration::MAX));
     /// ```
     #[inline]
-    pub fn saturating_sub<A: Into<DateArithmetic>>(self, duration: A) -> Date {
-        let duration: DateArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else { return Date::MIN };
-        self.saturating_add(duration)
-    }
+    pub fn saturating_sub<A: Into<DateArithmetic>>(self, duration: A) -> Date { unreachable!() 
+
+
+
+}
 
     /// Returns a span representing the elapsed time from this date until
     /// the given `other` date.
@@ -1750,15 +1750,15 @@ impl Date {
     pub fn until<A: Into<DateDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: DateDifference = other.into();
-        let span = args.since_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Date::until`], but the order of the
     /// parameters is flipped.
@@ -1786,15 +1786,15 @@ impl Date {
     pub fn since<A: Into<DateDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: DateDifference = other.into();
-        let span = -args.since_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an absolute duration representing the elapsed time from this
     /// date until the given `other` date.
@@ -1894,9 +1894,9 @@ impl Date {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_until(self, other: Date) -> SignedDuration {
-        SignedDuration::date_until(self, other)
-    }
+    pub fn duration_until(self, other: Date) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`Date::duration_until`], but the order of
     /// the parameters is flipped.
@@ -1914,9 +1914,9 @@ impl Date {
     /// );
     /// ```
     #[inline]
-    pub fn duration_since(self, other: Date) -> SignedDuration {
-        SignedDuration::date_until(other, self)
-    }
+    pub fn duration_since(self, other: Date) -> SignedDuration { unreachable!() 
+
+}
 
     /// Return an iterator of periodic dates determined by the given span.
     ///
@@ -2013,9 +2013,9 @@ impl Date {
     /// assert_eq!(found, Some(date(2023, 10, 13)));
     /// ```
     #[inline]
-    pub fn series(self, period: Span) -> DateSeries {
-        DateSeries { start: self, period, step: 0 }
-    }
+    pub fn series(self, period: Span) -> DateSeries { unreachable!() 
+
+}
 }
 
 /// Parsing and formatting using a "printf"-style API.
@@ -2053,9 +2053,9 @@ impl Date {
     pub fn strptime(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<Date, Error> {
-        fmt::strtime::parse(format, input).and_then(|tm| tm.to_date())
-    }
+    ) -> Result<Date, Error> { unreachable!() 
+
+}
 
     /// Formats this civil date according to the given `format`.
     ///
@@ -2088,32 +2088,32 @@ impl Date {
     pub fn strftime<'f, F: 'f + ?Sized + AsRef<[u8]>>(
         &self,
         format: &'f F,
-    ) -> fmt::strtime::Display<'f> {
-        fmt::strtime::Display { fmt: format.as_ref(), tm: (*self).into() }
-    }
+    ) -> fmt::strtime::Display<'f> { unreachable!() 
+
+}
 }
 
 /// Internal APIs.
 impl Date {
     #[inline]
-    pub(crate) fn until_days(self, other: Date) -> i32 {
-        if self == other {
-            return 0;
-        }
-        let start = self.to_unix_epoch_day();
-        let end = other.to_unix_epoch_day();
-        end - start
-    }
+    pub(crate) fn until_days(self, other: Date) -> i32 { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn to_unix_epoch_day(self) -> i32 {
-        self.to_idate_const().to_epoch_day().epoch_day
-    }
+    pub(crate) fn to_unix_epoch_day(self) -> i32 { unreachable!() 
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn from_unix_epoch_day(epoch_day: i32) -> Date {
-        Date::from_idate_const(IEpochDay { epoch_day }.to_date())
-    }
+    pub(crate) fn from_unix_epoch_day(epoch_day: i32) -> Date { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) const fn to_idate_const(self) -> IDate {
@@ -2127,61 +2127,61 @@ impl Date {
 }
 
 impl Default for Date {
-    fn default() -> Date {
-        Date::ZERO
-    }
+    fn default() -> Date { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for Date {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Date {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        DEFAULT_DATETIME_PRINTER
-            .print_date(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+}
 }
 
 impl core::str::FromStr for Date {
     type Err = Error;
 
-    fn from_str(string: &str) -> Result<Date, Error> {
-        DEFAULT_DATETIME_PARSER.parse_date(string)
-    }
+    fn from_str(string: &str) -> Result<Date, Error> { unreachable!() 
+
+}
 }
 
 impl From<ISOWeekDate> for Date {
     #[inline]
-    fn from(weekdate: ISOWeekDate) -> Date {
-        Date::from_iso_week_date(weekdate)
-    }
+    fn from(weekdate: ISOWeekDate) -> Date { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for Date {
     #[inline]
-    fn from(dt: DateTime) -> Date {
-        dt.date()
-    }
+    fn from(dt: DateTime) -> Date { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for Date {
     #[inline]
-    fn from(zdt: Zoned) -> Date {
-        zdt.datetime().date()
-    }
+    fn from(zdt: Zoned) -> Date { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for Date {
     #[inline]
-    fn from(zdt: &'a Zoned) -> Date {
-        zdt.datetime().date()
-    }
+    fn from(zdt: &'a Zoned) -> Date { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a date.
@@ -2192,9 +2192,9 @@ impl core::ops::Add<Span> for Date {
     type Output = Date;
 
     #[inline]
-    fn add(self, rhs: Span) -> Date {
-        self.checked_add(rhs).expect("adding span to date overflowed")
-    }
+    fn add(self, rhs: Span) -> Date { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a date in place.
@@ -2203,9 +2203,9 @@ impl core::ops::Add<Span> for Date {
 /// without panics, use [`Date::checked_add`].
 impl core::ops::AddAssign<Span> for Date {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from a date.
@@ -2216,9 +2216,9 @@ impl core::ops::Sub<Span> for Date {
     type Output = Date;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Date {
-        self.checked_sub(rhs).expect("subing span to date overflowed")
-    }
+    fn sub(self, rhs: Span) -> Date { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from a date in place.
@@ -2227,9 +2227,9 @@ impl core::ops::Sub<Span> for Date {
 /// without panics, use [`Date::checked_sub`].
 impl core::ops::SubAssign<Span> for Date {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two dates.
@@ -2245,9 +2245,9 @@ impl core::ops::Sub for Date {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: Date) -> Span {
-        self.since(rhs).expect("since never fails when given Date")
-    }
+    fn sub(self, rhs: Date) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time to a date.
@@ -2258,10 +2258,10 @@ impl core::ops::Add<SignedDuration> for Date {
     type Output = Date;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Date {
-        self.checked_add(rhs)
-            .expect("adding signed duration to date overflowed")
-    }
+    fn add(self, rhs: SignedDuration) -> Date { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to a date in place.
@@ -2270,9 +2270,9 @@ impl core::ops::Add<SignedDuration> for Date {
 /// without panics, use [`Date::checked_add`].
 impl core::ops::AddAssign<SignedDuration> for Date {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time from a date.
@@ -2283,10 +2283,10 @@ impl core::ops::Sub<SignedDuration> for Date {
     type Output = Date;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Date {
-        self.checked_sub(rhs)
-            .expect("subing signed duration to date overflowed")
-    }
+    fn sub(self, rhs: SignedDuration) -> Date { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a signed duration of time from a date in place.
@@ -2295,9 +2295,9 @@ impl core::ops::Sub<SignedDuration> for Date {
 /// without panics, use [`Date::checked_sub`].
 impl core::ops::SubAssign<SignedDuration> for Date {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time to a date.
@@ -2308,10 +2308,10 @@ impl core::ops::Add<UnsignedDuration> for Date {
     type Output = Date;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Date {
-        self.checked_add(rhs)
-            .expect("adding unsigned duration to date overflowed")
-    }
+    fn add(self, rhs: UnsignedDuration) -> Date { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to a date in place.
@@ -2320,9 +2320,9 @@ impl core::ops::Add<UnsignedDuration> for Date {
 /// without panics, use [`Date::checked_add`].
 impl core::ops::AddAssign<UnsignedDuration> for Date {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a date.
@@ -2333,10 +2333,10 @@ impl core::ops::Sub<UnsignedDuration> for Date {
     type Output = Date;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Date {
-        self.checked_sub(rhs)
-            .expect("subing unsigned duration to date overflowed")
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Date { unreachable!() 
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a date in place.
@@ -2345,9 +2345,9 @@ impl core::ops::Sub<UnsignedDuration> for Date {
 /// without panics, use [`Date::checked_sub`].
 impl core::ops::SubAssign<UnsignedDuration> for Date {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2356,9 +2356,9 @@ impl serde_core::Serialize for Date {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2366,39 +2366,39 @@ impl<'de> serde_core::Deserialize<'de> for Date {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<Date, D::Error> {
-        use serde_core::de;
+    ) -> Result<Date, D::Error> { unreachable!() 
 
-        struct DateVisitor;
 
-        impl<'de> de::Visitor<'de> for DateVisitor {
-            type Value = Date;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a date string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<Date, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_date(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(self, value: &str) -> Result<Date, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(DateVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -2438,12 +2438,12 @@ impl Iterator for DateSeries {
     type Item = Date;
 
     #[inline]
-    fn next(&mut self) -> Option<Date> {
-        let span = self.period.checked_mul(self.step).ok()?;
-        self.step = self.step.checked_add(1)?;
-        let date = self.start.checked_add(span).ok()?;
-        Some(date)
-    }
+    fn next(&mut self) -> Option<Date> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::iter::FusedIterator for DateSeries {}
@@ -2484,62 +2484,62 @@ pub struct DateArithmetic {
 
 impl DateArithmetic {
     #[inline]
-    fn checked_add(self, date: Date) -> Result<Date, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => date.checked_add_span(span),
-            SDuration::Absolute(sdur) => date.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, date: Date) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<DateArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(DateArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<DateArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for DateArithmetic {
-    fn from(span: Span) -> DateArithmetic {
-        let duration = Duration::from(span);
-        DateArithmetic { duration }
-    }
+    fn from(span: Span) -> DateArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for DateArithmetic {
-    fn from(sdur: SignedDuration) -> DateArithmetic {
-        let duration = Duration::from(sdur);
-        DateArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> DateArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for DateArithmetic {
-    fn from(udur: UnsignedDuration) -> DateArithmetic {
-        let duration = Duration::from(udur);
-        DateArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> DateArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for DateArithmetic {
-    fn from(span: &'a Span) -> DateArithmetic {
-        DateArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> DateArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for DateArithmetic {
-    fn from(sdur: &'a SignedDuration) -> DateArithmetic {
-        DateArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> DateArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for DateArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> DateArithmetic {
-        DateArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> DateArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`Date::since`] and [`Date::until`].
@@ -2614,16 +2614,16 @@ impl DateDifference {
     /// the given date and some other date (specified as the receiver in
     /// [`Date::since`] or [`Date::until`]).
     #[inline]
-    pub fn new(date: Date) -> DateDifference {
-        // We use truncation rounding by default since it seems that's
-        // what is generally expected when computing the difference between
-        // datetimes.
-        //
-        // See: https://github.com/tc39/proposal-temporal/issues/1122
-        let round =
-            SpanRound::new().mode(RoundMode::Trunc).smallest(Unit::Day);
-        DateDifference { date, round }
-    }
+    pub fn new(date: Date) -> DateDifference { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the span returned.
     ///
@@ -2662,9 +2662,9 @@ impl DateDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> DateDifference {
-        DateDifference { round: self.round.smallest(unit), ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> DateDifference { unreachable!() 
+
+}
 
     /// Set the largest units allowed in the span returned.
     ///
@@ -2704,9 +2704,9 @@ impl DateDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn largest(self, unit: Unit) -> DateDifference {
-        DateDifference { round: self.round.largest(unit), ..self }
-    }
+    pub fn largest(self, unit: Unit) -> DateDifference { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -2745,9 +2745,9 @@ impl DateDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> DateDifference {
-        DateDifference { round: self.round.mode(mode), ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> DateDifference { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -2796,182 +2796,182 @@ impl DateDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> DateDifference {
-        DateDifference { round: self.round.increment(increment), ..self }
-    }
+    pub fn increment(self, increment: i64) -> DateDifference { unreachable!() 
+
+}
 
     /// Returns true if and only if this configuration could change the span
     /// via rounding.
     #[inline]
-    fn rounding_may_change_span(&self) -> bool {
-        self.round.rounding_calendar_only_may_change_span()
-    }
+    fn rounding_may_change_span(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the span of time since `d1` to the date in this configuration.
     /// The biggest units allowed are determined by the `smallest` and
     /// `largest` settings, but defaults to `Unit::Day`.
     #[inline]
-    fn since_with_largest_unit(&self, d1: Date) -> Result<Span, Error> {
-        // N.B. A logical (but inefficient yet easier to understand)
-        // description of the behavior here can be found in the Temporal spec:
-        // https://tc39.es/proposal-temporal/#sec-temporal-calendardateuntil
-        //
-        // Immense discussion discussing and justifying this behavior:
-        // https://github.com/tc39/proposal-temporal/issues/2535
+    fn since_with_largest_unit(&self, d1: Date) -> Result<Span, Error> { unreachable!() 
 
-        let smallest = self.round.get_smallest();
-        if smallest < Unit::Day {
-            return Err(Error::from(UnitConfigError::CivilDate {
-                given: smallest,
-            }));
-        }
 
-        let largest = self.round.get_largest().unwrap_or(smallest);
-        if largest < Unit::Day {
-            return Err(Error::from(UnitConfigError::CivilDate {
-                given: largest,
-            }));
-        }
 
-        let d2 = self.date;
-        if d1 == d2 {
-            return Ok(Span::new());
-        }
-        if largest <= Unit::Week {
-            let mut weeks: i32 = 0;
-            let mut days = d1.until_days(d2);
-            if largest == Unit::Week {
-                weeks = days / 7;
-                days %= 7;
-            }
-            return Ok(Span::new().weeks(weeks).days(days));
-        }
 
-        let year1 = d1.year();
-        let month1 = d1.month();
-        let day1 = d1.day();
-        let mut year2 = d2.year();
-        let mut month2 = d2.month();
-        let day2 = d2.day();
 
-        let mut years = year2 - year1;
-        let mut months = i32::from(month2 - month1);
-        let mut days = i32::from(day2 - day1);
-        if years != 0 || months != 0 {
-            let sign = if years != 0 {
-                b::Sign::from(years)
-            } else {
-                b::Sign::from(months)
-            };
-            let mut days_in_month2 = d2.days_in_month();
-            let mut day_correct = 0;
-            if b::Sign::from(days) == -sign {
-                // Justifying this operation as infallible is quite tricky.
-                // It can only fail in two cases: year2=9999, month2=12 and
-                // sign=Negative or year2=-9999, month2=1 and sign=Positive. In
-                // both of those cases, year will overflow its boundaries.
-                //
-                // However, neither case is possible. Namely, whenever
-                // sign=Negative, it follows that either `year1 > year2` or
-                // `month1 > month2`. But there are no such values of `year1`
-                // or `month1` that satisfy `year1 > 9999 or month1 > 12`
-                // because `9999` is the maximum legal year value.
-                //
-                // A similar argument follows for sign=Positive and
-                // `year2=-9999` and `month2=1`. Therefore, this `unwrap()` is
-                // okay.
-                let (y, m) = month_add_one(year2, month2, -sign).unwrap();
-                year2 = y;
-                month2 = m;
 
-                years = year2 - year1;
-                months = i32::from(month2 - month1);
-                let original_days_in_month1 = days_in_month2;
-                days_in_month2 = itime::days_in_month(year2, month2);
-                day_correct = if sign.is_negative() {
-                    -original_days_in_month1
-                } else {
-                    days_in_month2
-                };
-            }
 
-            let day0_trunc = i32::from(day1.min(days_in_month2));
-            days = i32::from(day2) - day0_trunc + i32::from(day_correct);
 
-            if years != 0 {
-                months = i32::from(month2 - month1);
-                if b::Sign::from(months) == -sign {
-                    let month_correct = sign * 12;
-                    year2 -= sign.as_i16();
-                    years = year2 - year1;
 
-                    months = i32::from(month2 - month1) + month_correct;
-                }
-            }
-        }
-        if largest == Unit::Month && years != 0 {
-            months =
-                b::SpanMonths::checked_add(months, i32::from(years) * 12)?;
-            years = 0;
-        }
-        Ok(Span::new().years(years).months(months).days(days))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Date> for DateDifference {
     #[inline]
-    fn from(date: Date) -> DateDifference {
-        DateDifference::new(date)
-    }
+    fn from(date: Date) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for DateDifference {
     #[inline]
-    fn from(dt: DateTime) -> DateDifference {
-        DateDifference::from(Date::from(dt))
-    }
+    fn from(dt: DateTime) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for DateDifference {
     #[inline]
-    fn from(zdt: Zoned) -> DateDifference {
-        DateDifference::from(Date::from(zdt))
-    }
+    fn from(zdt: Zoned) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for DateDifference {
     #[inline]
-    fn from(zdt: &'a Zoned) -> DateDifference {
-        DateDifference::from(zdt.datetime())
-    }
+    fn from(zdt: &'a Zoned) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Date)> for DateDifference {
     #[inline]
-    fn from((largest, date): (Unit, Date)) -> DateDifference {
-        DateDifference::from(date).largest(largest)
-    }
+    fn from((largest, date): (Unit, Date)) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, DateTime)> for DateDifference {
     #[inline]
-    fn from((largest, dt): (Unit, DateTime)) -> DateDifference {
-        DateDifference::from((largest, Date::from(dt)))
-    }
+    fn from((largest, dt): (Unit, DateTime)) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Zoned)> for DateDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, Zoned)) -> DateDifference {
-        DateDifference::from((largest, Date::from(zdt)))
-    }
+    fn from((largest, zdt): (Unit, Zoned)) -> DateDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<(Unit, &'a Zoned)> for DateDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, &'a Zoned)) -> DateDifference {
-        DateDifference::from((largest, zdt.datetime()))
-    }
+    fn from((largest, zdt): (Unit, &'a Zoned)) -> DateDifference { unreachable!() 
+
+}
 }
 
 /// A builder for setting the fields on a [`Date`].
@@ -3012,9 +3012,9 @@ pub struct DateWith {
 
 impl DateWith {
     #[inline]
-    fn new(original: Date) -> DateWith {
-        DateWith { original, year: None, month: None, day: None }
-    }
+    fn new(original: Date) -> DateWith { unreachable!() 
+
+}
 
     /// Create a new `Date` from the fields set on this configuration.
     ///
@@ -3060,38 +3060,38 @@ impl DateWith {
     /// assert!(d.with().year(2023).build().is_err());
     /// ```
     #[inline]
-    pub fn build(self) -> Result<Date, Error> {
-        let year = match self.year {
-            None => self.original.year(),
-            Some(DateWithYear::Jiff(year)) => b::Year::check(year)?,
-            Some(DateWithYear::EraYear(year, Era::CE)) => {
-                b::YearCE::check(year)?
-            }
-            Some(DateWithYear::EraYear(year, Era::BCE)) => {
-                let year_bce = b::YearBCE::check(year)?;
-                -year_bce + 1
-            }
-        };
-        let month = match self.month {
-            None => self.original.month(),
-            Some(month) => b::Month::check(month)?,
-        };
-        let day = match self.day {
-            None => self.original.day(),
-            Some(DateWithDay::OfMonth(day)) => b::Day::check(day)?,
-            Some(DateWithDay::OfYear(day)) => {
-                let idate = IDate::from_day_of_year(year, day)
-                    .map_err(Error::itime_range)?;
-                return Ok(Date::from_idate_const(idate));
-            }
-            Some(DateWithDay::OfYearNoLeap(day)) => {
-                let idate = IDate::from_day_of_year_no_leap(year, day)
-                    .map_err(Error::itime_range)?;
-                return Ok(Date::from_idate_const(idate));
-            }
-        };
-        Date::new(year, month, day)
-    }
+    pub fn build(self) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the year field on a [`Date`].
     ///
@@ -3131,9 +3131,9 @@ impl DateWith {
     /// assert!(d1.with().year(2023).build().is_err());
     /// ```
     #[inline]
-    pub fn year(self, year: i16) -> DateWith {
-        DateWith { year: Some(DateWithYear::Jiff(year)), ..self }
-    }
+    pub fn year(self, year: i16) -> DateWith { unreachable!() 
+
+}
 
     /// Set year of a date via its era and its non-negative numeric component.
     ///
@@ -3218,9 +3218,9 @@ impl DateWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn era_year(self, year: i16, era: Era) -> DateWith {
-        DateWith { year: Some(DateWithYear::EraYear(year, era)), ..self }
-    }
+    pub fn era_year(self, year: i16, era: Era) -> DateWith { unreachable!() 
+
+}
 
     /// Set the month field on a [`Date`].
     ///
@@ -3260,9 +3260,9 @@ impl DateWith {
     /// assert!(d.with().month(11).build().is_err());
     /// ```
     #[inline]
-    pub fn month(self, month: i8) -> DateWith {
-        DateWith { month: Some(month), ..self }
-    }
+    pub fn month(self, month: i8) -> DateWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`Date`].
     ///
@@ -3309,9 +3309,9 @@ impl DateWith {
     /// assert!(d1.with().day(31).build().is_err());
     /// ```
     #[inline]
-    pub fn day(self, day: i8) -> DateWith {
-        DateWith { day: Some(DateWithDay::OfMonth(day)), ..self }
-    }
+    pub fn day(self, day: i8) -> DateWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`Date`] via the ordinal number of a day within
     /// a year.
@@ -3368,9 +3368,9 @@ impl DateWith {
     /// assert!(d.with().day_of_year(366).build().is_err());
     /// ```
     #[inline]
-    pub fn day_of_year(self, day: i16) -> DateWith {
-        DateWith { day: Some(DateWithDay::OfYear(day)), ..self }
-    }
+    pub fn day_of_year(self, day: i16) -> DateWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`Date`] via the ordinal number of a day within
     /// a year, but ignoring leap years.
@@ -3447,9 +3447,9 @@ impl DateWith {
     /// assert!(d.with().day_of_year_no_leap(366).build().is_err());
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(self, day: i16) -> DateWith {
-        DateWith { day: Some(DateWithDay::OfYearNoLeap(day)), ..self }
-    }
+    pub fn day_of_year_no_leap(self, day: i16) -> DateWith { unreachable!() 
+
+}
 }
 
 /// Encodes the "with year" option of [`DateWith`].
@@ -3481,16 +3481,16 @@ enum DateWithDay {
 /// week year given.
 ///
 /// Ref: http://howardhinnant.github.io/date_algorithms.html
-fn iso_week_start_from_year(year: i16) -> i32 {
-    // A week's year always corresponds to the Gregorian year in which the
-    // Thursday of that week falls. Therefore, Jan 4 is *always* in the first
-    // week of any ISO week year.
-    let date_in_first_week = Date::new_unchecked(year, 1, 4);
-    // The start of the first week is a Monday, so find the number of days
-    // since Monday from a date that we know is in the first ISO week of
-    // `year`.
-    let diff_from_monday = date_in_first_week.weekday().since(Weekday::Monday);
-    date_in_first_week.to_unix_epoch_day() - i32::from(diff_from_monday)
+fn iso_week_start_from_year(year: i16) -> i32 { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Adds or subtracts `sign` from the given `year`/`month`.
@@ -3501,17 +3501,17 @@ fn month_add_one(
     mut year: i16,
     mut month: i8,
     delta: b::Sign,
-) -> Result<(i16, i8), Error> {
-    month += delta.as_i8();
-    if month < 1 {
-        year -= 1;
-        month += 12;
-    } else if month > 12 {
-        year += 1;
-        month -= 12;
-    }
-    let year = b::Year::check(year)?;
-    Ok((year, month))
+) -> Result<(i16, i8), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Adds the given span of months to the `month` given.
@@ -3524,17 +3524,17 @@ fn month_add_one(
 /// # Preconditions
 ///
 /// Callers must ensure that `span` is in bounds for `b::SpanMonths`.
-fn month_add_overflowing(month: i8, span: i32) -> (i8, i16) {
-    debug_assert!(b::SpanMonths::check(span).is_ok());
-    let month = i32::from(month);
-    let total = month - 1 + span;
-    let years = total.div_euclid(12);
-    let month = total.rem_euclid(12) + 1;
-    // OK because `month` is derived from `% 12`, so must fit into an `i8`. And
-    // becuase `years` is derived from `([1-12] - 1 + SpanMonths) / 12` where
-    // the maximum `SpanMonths` is `239976`. Thus, the result is guaranteed to
-    // fit into an `i16`.
-    (month as i8, years as i16)
+fn month_add_overflowing(month: i8, span: i32) -> (i8, i16) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

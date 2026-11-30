@@ -17,36 +17,36 @@ unsafe impl lock_api::RawMutex for RawFairMutex {
     type GuardMarker = <RawMutex as lock_api::RawMutex>::GuardMarker;
 
     #[inline]
-    fn lock(&self) {
-        self.0.lock()
-    }
+    fn lock(&self) { unreachable!() 
+
+}
 
     #[inline]
-    fn try_lock(&self) -> bool {
-        self.0.try_lock()
-    }
+    fn try_lock(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn unlock(&self) {
-        self.unlock_fair()
-    }
+    unsafe fn unlock(&self) { unreachable!() 
+
+}
 
     #[inline]
-    fn is_locked(&self) -> bool {
-        self.0.is_locked()
-    }
+    fn is_locked(&self) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl lock_api::RawMutexFair for RawFairMutex {
     #[inline]
-    unsafe fn unlock_fair(&self) {
-        self.0.unlock_fair()
-    }
+    unsafe fn unlock_fair(&self) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn bump(&self) {
-        self.0.bump()
-    }
+    unsafe fn bump(&self) { unreachable!() 
+
+}
 }
 
 unsafe impl lock_api::RawMutexTimed for RawFairMutex {
@@ -54,12 +54,12 @@ unsafe impl lock_api::RawMutexTimed for RawFairMutex {
     type Instant = <RawMutex as lock_api::RawMutexTimed>::Instant;
 
     #[inline]
-    fn try_lock_until(&self, timeout: Self::Instant) -> bool {
-        self.0.try_lock_until(timeout)
-    }
+    fn try_lock_until(&self, timeout: Self::Instant) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn try_lock_for(&self, timeout: Self::Duration) -> bool {
-        self.0.try_lock_for(timeout)
-    }
+    fn try_lock_for(&self, timeout: Self::Duration) -> bool { unreachable!() 
+
+}
 }

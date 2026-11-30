@@ -409,12 +409,12 @@ impl Decimal {
     /// assert_eq!(pi.to_string(), "3.141");
     /// ```
     #[must_use]
-    pub fn new(num: i64, scale: u32) -> Decimal {
-        match Self::try_new(num, scale) {
-            Err(e) => panic!("{}", e),
-            Ok(d) => d,
-        }
-    }
+    pub fn new(num: i64, scale: u32) -> Decimal { unreachable!() 
+
+
+
+
+}
 
     /// Checked version of [`Self::new`]. Will return an error instead of panicking at run-time.
     ///
@@ -469,12 +469,12 @@ impl Decimal {
     /// assert_eq!(pi.to_string(), "3.141");
     /// ```
     #[must_use]
-    pub fn from_i128_with_scale(num: i128, scale: u32) -> Decimal {
-        match Self::try_from_i128_with_scale(num, scale) {
-            Ok(d) => d,
-            Err(e) => panic!("{}", e),
-        }
-    }
+    pub fn from_i128_with_scale(num: i128, scale: u32) -> Decimal { unreachable!() 
+
+
+
+
+}
 
     /// Checked version of `Decimal::from_i128_with_scale`. Will return `Err` instead
     /// of panicking at run-time.
@@ -580,66 +580,66 @@ impl Decimal {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn from_scientific(value: &str) -> Result<Decimal, Error> {
-        const ERROR_MESSAGE: &str = "Failed to parse";
+    pub fn from_scientific(value: &str) -> Result<Decimal, Error> { unreachable!() 
 
-        let mut split = value.splitn(2, ['e', 'E']);
 
-        let base = split.next().ok_or_else(|| Error::from(ERROR_MESSAGE))?;
-        let exp = split.next().ok_or_else(|| Error::from(ERROR_MESSAGE))?;
 
-        let mut ret = Decimal::from_str(base)?;
-        let current_scale = ret.scale();
 
-        if let Some(stripped) = exp.strip_prefix('-') {
-            let exp: u32 = stripped.parse().map_err(|_| Error::from(ERROR_MESSAGE))?;
-            if exp > Self::MAX_SCALE {
-                return Err(Error::ScaleExceedsMaximumPrecision(exp));
-            }
-            ret.set_scale(current_scale + exp)?;
-        } else {
-            let exp: u32 = exp.parse().map_err(|_| Error::from(ERROR_MESSAGE))?;
-            if exp <= current_scale {
-                ret.set_scale(current_scale - exp)?;
-            } else if exp > 0 {
-                use crate::constants::BIG_POWERS_10;
 
-                // This is a case whereby the mantissa needs to be larger to be correctly
-                // represented within the decimal type. A good example is 1.2E10. At this point,
-                // we've parsed 1.2 as the base and 10 as the exponent. To represent this within a
-                // Decimal type we effectively store the mantissa as 12,000,000,000 and scale as
-                // zero.
-                if exp > Self::MAX_SCALE {
-                    return Err(Error::ScaleExceedsMaximumPrecision(exp));
-                }
-                let mut exp = exp as usize;
-                // Max two iterations. If exp is 1 then it needs to index position 0 of the array.
-                while exp > 0 {
-                    let pow;
-                    if exp >= BIG_POWERS_10.len() {
-                        pow = BIG_POWERS_10[BIG_POWERS_10.len() - 1];
-                        exp -= BIG_POWERS_10.len();
-                    } else {
-                        pow = BIG_POWERS_10[exp - 1];
-                        exp = 0;
-                    }
 
-                    let pow = Decimal {
-                        flags: 0,
-                        lo: pow as u32,
-                        mid: (pow >> 32) as u32,
-                        hi: 0,
-                    };
-                    match ret.checked_mul(pow) {
-                        Some(r) => ret = r,
-                        None => return Err(Error::ExceedsMaximumPossibleValue),
-                    };
-                }
-                ret.normalize_assign();
-            }
-        }
-        Ok(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a `Result` which if successful contains the `Decimal` constitution of
     /// the scientific notation provided by `value`. If the exponent is negative and
@@ -671,71 +671,71 @@ impl Decimal {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn from_scientific_lossy(value: &str) -> Result<Decimal, Error> {
-        const ERROR_MESSAGE: &str = "Failed to parse";
+    pub fn from_scientific_lossy(value: &str) -> Result<Decimal, Error> { unreachable!() 
 
-        let mut split = value.splitn(2, ['e', 'E']);
 
-        let base = split.next().ok_or_else(|| Error::from(ERROR_MESSAGE))?;
-        let exp = split.next().ok_or_else(|| Error::from(ERROR_MESSAGE))?;
 
-        let mut ret = Decimal::from_str(base)?;
-        let current_scale = ret.scale();
 
-        if let Some(stripped) = exp.strip_prefix('-') {
-            let exp: u32 = stripped.parse().map_err(|_| Error::from(ERROR_MESSAGE))?;
-            if exp > Self::MAX_SCALE {
-                return Err(Error::ScaleExceedsMaximumPrecision(exp));
-            }
-            if current_scale + exp > Self::MAX_SCALE {
-                ret.rescale(Self::MAX_SCALE - exp);
-                ret.set_scale(Self::MAX_SCALE)?;
-            } else {
-                ret.set_scale(current_scale + exp)?;
-            }
-        } else {
-            let exp: u32 = exp.parse().map_err(|_| Error::from(ERROR_MESSAGE))?;
-            if exp <= current_scale {
-                ret.set_scale(current_scale - exp)?;
-            } else if exp > 0 {
-                use crate::constants::BIG_POWERS_10;
 
-                // This is a case whereby the mantissa needs to be larger to be correctly
-                // represented within the decimal type. A good example is 1.2E10. At this point,
-                // we've parsed 1.2 as the base and 10 as the exponent. To represent this within a
-                // Decimal type we effectively store the mantissa as 12,000,000,000 and scale as
-                // zero.
-                if exp > Self::MAX_SCALE {
-                    return Err(Error::ScaleExceedsMaximumPrecision(exp));
-                }
-                let mut exp = exp as usize;
-                // Max two iterations. If exp is 1 then it needs to index position 0 of the array.
-                while exp > 0 {
-                    let pow;
-                    if exp >= BIG_POWERS_10.len() {
-                        pow = BIG_POWERS_10[BIG_POWERS_10.len() - 1];
-                        exp -= BIG_POWERS_10.len();
-                    } else {
-                        pow = BIG_POWERS_10[exp - 1];
-                        exp = 0;
-                    }
 
-                    let pow = Decimal {
-                        flags: 0,
-                        lo: pow as u32,
-                        mid: (pow >> 32) as u32,
-                        hi: 0,
-                    };
-                    match ret.checked_mul(pow) {
-                        Some(r) => ret = r,
-                        None => return Err(Error::ExceedsMaximumPossibleValue),
-                    };
-                }
-                ret.normalize_assign();
-            }
-        }
-        Ok(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a string slice in a given base to a decimal.
     ///
@@ -759,13 +759,13 @@ impl Decimal {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn from_str_radix(str: &str, radix: u32) -> Result<Self, crate::Error> {
-        if radix == 10 {
-            crate::str::parse_str_radix_10(str)
-        } else {
-            crate::str::parse_str_radix_n(str, radix)
-        }
-    }
+    pub fn from_str_radix(str: &str, radix: u32) -> Result<Self, crate::Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses a string slice into a decimal. If the value underflows and cannot be represented with the
     /// given scale then this will return an error.
@@ -785,9 +785,9 @@ impl Decimal {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn from_str_exact(str: &str) -> Result<Self, crate::Error> {
-        crate::str::parse_str_radix_10_exact(str)
-    }
+    pub fn from_str_exact(str: &str) -> Result<Self, crate::Error> { unreachable!() 
+
+}
 
     /// Returns a string representation that is similar to [`alloc::string::ToString`] but
     /// doesn't require a heap allocation.
@@ -876,30 +876,30 @@ impl Decimal {
     /// assert_eq!(dec!(5.1).is_integer(), false);
     /// ```
     #[must_use]
-    pub fn is_integer(&self) -> bool {
-        let scale = self.scale();
-        if scale == 0 || self.is_zero() {
-            return true;
-        }
+    pub fn is_integer(&self) -> bool { unreachable!() 
 
-        // Check if it can be divided by 10^scale without remainder
-        let mut bits = self.mantissa_array3();
-        let mut scale = scale;
-        while scale > 0 {
-            let remainder = if scale > 9 {
-                scale -= 9;
-                ops::array::div_by_u32(&mut bits, POWERS_10[9])
-            } else {
-                let power = POWERS_10[scale as usize];
-                scale = 0;
-                ops::array::div_by_u32(&mut bits, power)
-            };
-            if remainder > 0 {
-                return false;
-            }
-        }
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// An optimized method for changing the sign of a decimal number.
     ///
@@ -917,9 +917,9 @@ impl Decimal {
     /// assert_eq!(one.to_string(), "-1");
     /// ```
     #[deprecated(since = "1.4.0", note = "please use `set_sign_positive` instead")]
-    pub fn set_sign(&mut self, positive: bool) {
-        self.set_sign_positive(positive);
-    }
+    pub fn set_sign(&mut self, positive: bool) { unreachable!() 
+
+}
 
     /// An optimized method for changing the sign of a decimal number.
     ///
@@ -983,13 +983,13 @@ impl Decimal {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn set_scale(&mut self, scale: u32) -> Result<(), Error> {
-        if scale > Self::MAX_SCALE {
-            return Err(Error::ScaleExceedsMaximumPrecision(scale));
-        }
-        self.flags = (scale << SCALE_SHIFT) | (self.flags & SIGN_MASK);
-        Ok(())
-    }
+    pub fn set_scale(&mut self, scale: u32) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Modifies the `Decimal` towards the desired scale, attempting to do so without changing the
     /// underlying number itself.
@@ -1034,15 +1034,15 @@ impl Decimal {
     /// assert_eq!(number.to_string(), "11.764705882352940000000000000");
     /// assert_eq!(number.scale(), 27);
     /// ```
-    pub fn rescale(&mut self, scale: u32) {
-        let mut array = [self.lo, self.mid, self.hi];
-        let mut value_scale = self.scale();
-        ops::array::rescale_internal(&mut array, &mut value_scale, scale);
-        self.lo = array[0];
-        self.mid = array[1];
-        self.hi = array[2];
-        self.flags = flags(self.is_sign_negative(), value_scale);
-    }
+    pub fn rescale(&mut self, scale: u32) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a serialized version of the decimal number.
     /// The resulting byte array will have the following representation:
@@ -1081,58 +1081,58 @@ impl Decimal {
     /// * Bytes 9-12: mid portion of `m`
     /// * Bytes 13-16: high portion of `m`
     #[must_use]
-    pub fn deserialize(bytes: [u8; 16]) -> Decimal {
-        // We can bound flags by a bitwise mask to correspond to:
-        //   Bits 0-15: unused
-        //   Bits 16-23: Contains "e", a value between 0-28 that indicates the scale
-        //   Bits 24-30: unused
-        //   Bit 31: the sign of the Decimal value, 0 meaning positive and 1 meaning negative.
-        let mut raw = Decimal {
-            flags: ((bytes[0] as u32)
-                | ((bytes[1] as u32) << 8)
-                | ((bytes[2] as u32) << 16)
-                | ((bytes[3] as u32) << 24))
-                & 0x801F_0000,
-            lo: (bytes[4] as u32) | ((bytes[5] as u32) << 8) | ((bytes[6] as u32) << 16) | ((bytes[7] as u32) << 24),
-            mid: (bytes[8] as u32) | ((bytes[9] as u32) << 8) | ((bytes[10] as u32) << 16) | ((bytes[11] as u32) << 24),
-            hi: (bytes[12] as u32)
-                | ((bytes[13] as u32) << 8)
-                | ((bytes[14] as u32) << 16)
-                | ((bytes[15] as u32) << 24),
-        };
-        // Scale must be bound to maximum precision. Only two values can be greater than this
-        if raw.scale() > Self::MAX_SCALE {
-            let mut bits = raw.mantissa_array3();
-            let remainder = match raw.scale() {
-                29 => ops::array::div_by_power::<1>(&mut bits),
-                30 => ops::array::div_by_power::<2>(&mut bits),
-                31 => ops::array::div_by_power::<3>(&mut bits),
-                _ => 0,
-            };
-            if remainder >= 5 {
-                ops::array::add_one_internal(&mut bits);
-            }
-            raw.lo = bits[0];
-            raw.mid = bits[1];
-            raw.hi = bits[2];
-            raw.flags = flags(raw.is_sign_negative(), Self::MAX_SCALE);
-        }
-        raw
-    }
+    pub fn deserialize(bytes: [u8; 16]) -> Decimal { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the decimal is negative.
     #[deprecated(since = "0.6.3", note = "please use `is_sign_negative` instead")]
     #[must_use]
-    pub fn is_negative(&self) -> bool {
-        self.is_sign_negative()
-    }
+    pub fn is_negative(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the decimal is positive.
     #[deprecated(since = "0.6.3", note = "please use `is_sign_positive` instead")]
     #[must_use]
-    pub fn is_positive(&self) -> bool {
-        self.is_sign_positive()
-    }
+    pub fn is_positive(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the sign bit of the decimal is negative.
     ///
@@ -1195,17 +1195,17 @@ impl Decimal {
     /// assert_eq!(neg.trunc(), Decimal::NEGATIVE_ONE);
     /// ```
     #[must_use]
-    pub fn trunc(&self) -> Decimal {
-        let mut working = [self.lo, self.mid, self.hi];
-        let mut working_scale = self.scale();
-        ops::array::truncate_internal(&mut working, &mut working_scale, 0);
-        Decimal {
-            lo: working[0],
-            mid: working[1],
-            hi: working[2],
-            flags: flags(self.is_sign_negative(), working_scale),
-        }
-    }
+    pub fn trunc(&self) -> Decimal { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new `Decimal` with the fractional portion delimited by `scale`.
     /// This is a true truncation whereby no rounding is performed.
@@ -1224,17 +1224,17 @@ impl Decimal {
     /// assert_eq!(neg.trunc_with_scale(1), dec!(-1.9));
     /// ```
     #[must_use]
-    pub fn trunc_with_scale(&self, scale: u32) -> Decimal {
-        let mut working = [self.lo, self.mid, self.hi];
-        let mut working_scale = self.scale();
-        ops::array::truncate_internal(&mut working, &mut working_scale, scale);
-        Decimal {
-            lo: working[0],
-            mid: working[1],
-            hi: working[2],
-            flags: flags(self.is_sign_negative(), working_scale),
-        }
-    }
+    pub fn trunc_with_scale(&self, scale: u32) -> Decimal { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new `Decimal` representing the fractional portion of the number.
     ///
@@ -1249,11 +1249,11 @@ impl Decimal {
     /// assert_eq!(pi.fract(), fract);
     /// ```
     #[must_use]
-    pub fn fract(&self) -> Decimal {
-        // This is essentially the original number minus the integral.
-        // Could possibly be optimized in the future
-        *self - self.trunc()
-    }
+    pub fn fract(&self) -> Decimal { unreachable!() 
+
+
+
+}
 
     /// Computes the absolute value of `self`.
     ///
@@ -1266,11 +1266,11 @@ impl Decimal {
     /// assert_eq!(num.abs().to_string(), "3.141");
     /// ```
     #[must_use]
-    pub fn abs(&self) -> Decimal {
-        let mut me = *self;
-        me.set_sign_positive(true);
-        me
-    }
+    pub fn abs(&self) -> Decimal { unreachable!() 
+
+
+
+}
 
     /// Returns the largest integer less than or equal to a number.
     ///
@@ -1283,21 +1283,21 @@ impl Decimal {
     /// assert_eq!(num.floor().to_string(), "3");
     /// ```
     #[must_use]
-    pub fn floor(&self) -> Decimal {
-        let scale = self.scale();
-        if scale == 0 {
-            // Nothing to do
-            return *self;
-        }
+    pub fn floor(&self) -> Decimal { unreachable!() 
 
-        // Opportunity for optimization here
-        let floored = self.trunc();
-        if self.is_sign_negative() && !self.fract().is_zero() {
-            floored - ONE
-        } else {
-            floored
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the smallest integer greater than or equal to a number.
     ///
@@ -1312,20 +1312,20 @@ impl Decimal {
     /// assert_eq!(num.ceil().to_string(), "3");
     /// ```
     #[must_use]
-    pub fn ceil(&self) -> Decimal {
-        let scale = self.scale();
-        if scale == 0 {
-            // Nothing to do
-            return *self;
-        }
+    pub fn ceil(&self) -> Decimal { unreachable!() 
 
-        // Opportunity for optimization here
-        if self.is_sign_positive() && !self.fract().is_zero() {
-            self.trunc() + ONE
-        } else {
-            self.trunc()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the maximum of the two numbers.
     ///
@@ -1337,13 +1337,13 @@ impl Decimal {
     /// assert_eq!(y, x.max(y));
     /// ```
     #[must_use]
-    pub fn max(self, other: Decimal) -> Decimal {
-        if self < other {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn max(self, other: Decimal) -> Decimal { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the minimum of the two numbers.
     ///
@@ -1355,13 +1355,13 @@ impl Decimal {
     /// assert_eq!(x, x.min(y));
     /// ```
     #[must_use]
-    pub fn min(self, other: Decimal) -> Decimal {
-        if self > other {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn min(self, other: Decimal) -> Decimal { unreachable!() 
+
+
+
+
+
+}
 
     /// Strips any trailing zero's from a `Decimal` and converts -0 to 0.
     ///
@@ -1376,11 +1376,11 @@ impl Decimal {
     /// # }
     /// ```
     #[must_use]
-    pub fn normalize(&self) -> Decimal {
-        let mut result = *self;
-        result.normalize_assign();
-        result
-    }
+    pub fn normalize(&self) -> Decimal { unreachable!() 
+
+
+
+}
 
     /// An in place version of `normalize`. Strips any trailing zero's from a `Decimal` and converts -0 to 0.
     ///
@@ -1396,31 +1396,31 @@ impl Decimal {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn normalize_assign(&mut self) {
-        if self.is_zero() {
-            self.flags = 0;
-            return;
-        }
+    pub fn normalize_assign(&mut self) { unreachable!() 
 
-        let mut scale = self.scale();
-        if scale == 0 {
-            return;
-        }
 
-        let mut result = self.mantissa_array3();
-        let mut working = self.mantissa_array3();
-        while scale > 0 {
-            if ops::array::div_by_u32(&mut working, 10) > 0 {
-                break;
-            }
-            scale -= 1;
-            result.copy_from_slice(&working);
-        }
-        self.lo = result[0];
-        self.mid = result[1];
-        self.hi = result[2];
-        self.flags = flags(self.is_sign_negative(), scale);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new `Decimal` number with no fractional portion (i.e. an integer).
     /// Rounding currently follows "Bankers Rounding" rules. e.g. 6.5 -> 6, 7.5 -> 8
@@ -1437,9 +1437,9 @@ impl Decimal {
     /// assert_eq!(number_up.round().to_string(), "8");
     /// ```
     #[must_use]
-    pub fn round(&self) -> Decimal {
-        self.round_dp(0)
-    }
+    pub fn round(&self) -> Decimal { unreachable!() 
+
+}
 
     /// Returns a new `Decimal` number with the specified number of decimal points for fractional
     /// portion.
@@ -1459,142 +1459,142 @@ impl Decimal {
     /// assert_eq!(tax.round_dp_with_strategy(2, RoundingStrategy::MidpointAwayFromZero).to_string(), "3.44");
     /// ```
     #[must_use]
-    pub fn round_dp_with_strategy(&self, dp: u32, strategy: RoundingStrategy) -> Decimal {
-        let old_scale = self.scale();
+    pub fn round_dp_with_strategy(&self, dp: u32, strategy: RoundingStrategy) -> Decimal { unreachable!() 
 
-        // return early if decimal has a smaller number of fractional places than dp
-        // e.g. 2.51 rounded to 3 decimal places is 2.51
-        if old_scale <= dp {
-            return *self;
-        }
 
-        // Short circuit for zero
-        if self.is_zero() {
-            return Decimal {
-                lo: 0,
-                mid: 0,
-                hi: 0,
-                flags: flags(self.is_sign_negative(), dp),
-            };
-        }
 
-        let mut value = [self.lo, self.mid, self.hi];
-        let mut value_scale = self.scale();
-        let negative = self.is_sign_negative();
 
-        value_scale -= dp;
 
-        // Rescale to zero so it's easier to work with
-        while value_scale > 0 {
-            if value_scale < 10 {
-                ops::array::div_by_u32(&mut value, POWERS_10[value_scale as usize]);
-                value_scale = 0;
-            } else {
-                ops::array::div_by_u32(&mut value, POWERS_10[9]);
-                value_scale -= 9;
-            }
-        }
 
-        // Do some midpoint rounding checks
-        // We're actually doing two things here.
-        //  1. Figuring out midpoint rounding when we're right on the boundary. e.g. 2.50000
-        //  2. Figuring out whether to add one or not e.g. 2.51
-        // For this, we need to figure out the fractional portion that is additional to
-        // the rounded number. e.g. for 0.12345 rounding to 2dp we'd want 345.
-        // We're doing the equivalent of losing precision (e.g. to get 0.12)
-        // then increasing the precision back up to 0.12000
-        let mut offset = [self.lo, self.mid, self.hi];
-        let mut diff = old_scale - dp;
 
-        while diff > 0 {
-            if diff < 10 {
-                ops::array::div_by_u32(&mut offset, POWERS_10[diff as usize]);
-                break;
-            } else {
-                ops::array::div_by_u32(&mut offset, POWERS_10[9]);
-                // Only 9 as this array starts with 1
-                diff -= 9;
-            }
-        }
 
-        let mut diff = old_scale - dp;
 
-        while diff > 0 {
-            if diff < 10 {
-                ops::array::mul_by_u32(&mut offset, POWERS_10[diff as usize]);
-                break;
-            } else {
-                ops::array::mul_by_u32(&mut offset, POWERS_10[9]);
-                // Only 9 as this array starts with 1
-                diff -= 9;
-            }
-        }
 
-        let mut decimal_portion = [self.lo, self.mid, self.hi];
-        ops::array::sub_by_internal(&mut decimal_portion, &offset);
 
-        // If the decimal_portion is zero then we round based on the other data
-        let mut cap = [5, 0, 0];
-        for _ in 0..(old_scale - dp - 1) {
-            ops::array::mul_by_u32(&mut cap, 10);
-        }
-        let order = ops::array::cmp_internal(&decimal_portion, &cap);
 
-        #[allow(deprecated)]
-        match strategy {
-            RoundingStrategy::BankersRounding | RoundingStrategy::MidpointNearestEven => {
-                match order {
-                    Ordering::Equal => {
-                        if (value[0] & 1) == 1 {
-                            ops::array::add_one_internal(&mut value);
-                        }
-                    }
-                    Ordering::Greater => {
-                        // Doesn't matter about the decimal portion
-                        ops::array::add_one_internal(&mut value);
-                    }
-                    _ => {}
-                }
-            }
-            RoundingStrategy::RoundHalfDown | RoundingStrategy::MidpointTowardZero => {
-                if let Ordering::Greater = order {
-                    ops::array::add_one_internal(&mut value);
-                }
-            }
-            RoundingStrategy::RoundHalfUp | RoundingStrategy::MidpointAwayFromZero => {
-                // when Ordering::Equal, decimal_portion is 0.5 exactly
-                // when Ordering::Greater, decimal_portion is > 0.5
-                match order {
-                    Ordering::Equal => {
-                        ops::array::add_one_internal(&mut value);
-                    }
-                    Ordering::Greater => {
-                        // Doesn't matter about the decimal portion
-                        ops::array::add_one_internal(&mut value);
-                    }
-                    _ => {}
-                }
-            }
-            RoundingStrategy::RoundUp | RoundingStrategy::AwayFromZero => {
-                if !ops::array::is_all_zero(&decimal_portion) {
-                    ops::array::add_one_internal(&mut value);
-                }
-            }
-            RoundingStrategy::ToPositiveInfinity => {
-                if !negative && !ops::array::is_all_zero(&decimal_portion) {
-                    ops::array::add_one_internal(&mut value);
-                }
-            }
-            RoundingStrategy::ToNegativeInfinity => {
-                if negative && !ops::array::is_all_zero(&decimal_portion) {
-                    ops::array::add_one_internal(&mut value);
-                }
-            }
-            RoundingStrategy::RoundDown | RoundingStrategy::ToZero => (),
-        }
 
-        Decimal::from_parts(value[0], value[1], value[2], negative, dp)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new `Decimal` number with the specified number of decimal points for fractional portion.
     /// Rounding currently follows "Bankers Rounding" rules. e.g. 6.5 -> 6, 7.5 -> 8
@@ -1612,9 +1612,9 @@ impl Decimal {
     /// assert_eq!(pi.round_dp(2).to_string(), "3.14");
     /// ```
     #[must_use]
-    pub fn round_dp(&self, dp: u32) -> Decimal {
-        self.round_dp_with_strategy(dp, RoundingStrategy::MidpointNearestEven)
-    }
+    pub fn round_dp(&self, dp: u32) -> Decimal { unreachable!() 
+
+}
 
     /// Returns `Some(Decimal)` number rounded to the specified number of significant digits. If
     /// the resulting number is unable to be represented by the `Decimal` number then `None` will
@@ -1653,9 +1653,9 @@ impl Decimal {
     /// assert_eq!(value.round_sf(3), Some(dec!(0.0123)));
     /// ```
     #[must_use]
-    pub fn round_sf(&self, digits: u32) -> Option<Decimal> {
-        self.round_sf_with_strategy(digits, RoundingStrategy::MidpointNearestEven)
-    }
+    pub fn round_sf(&self, digits: u32) -> Option<Decimal> { unreachable!() 
+
+}
 
     /// Returns `Some(Decimal)` number rounded to the specified number of significant digits. If
     /// the resulting number is unable to be represented by the `Decimal` number then `None` will
@@ -1695,89 +1695,89 @@ impl Decimal {
     /// assert_eq!(value.round_sf_with_strategy(3, RoundingStrategy::AwayFromZero), Some(dec!(0.0124)));
     /// ```
     #[must_use]
-    pub fn round_sf_with_strategy(&self, digits: u32, strategy: RoundingStrategy) -> Option<Decimal> {
-        if self.is_zero() || digits == 0 {
-            return Some(Decimal::ZERO);
-        }
+    pub fn round_sf_with_strategy(&self, digits: u32, strategy: RoundingStrategy) -> Option<Decimal> { unreachable!() 
 
-        // We start by grabbing the mantissa and figuring out how many significant figures it is
-        // made up of. We do this by just dividing by 10 and checking remainders - effectively
-        // we're performing a naive log10.
-        let mut working = self.mantissa_array3();
-        let mut mantissa_sf = 0;
-        while !ops::array::is_all_zero(&working) {
-            let _remainder = ops::array::div_by_u32(&mut working, 10u32);
-            mantissa_sf += 1;
-            if working[2] == 0 && working[1] == 0 && working[0] == 1 {
-                mantissa_sf += 1;
-                break;
-            }
-        }
-        let scale = self.scale();
 
-        match digits.cmp(&mantissa_sf) {
-            Ordering::Greater => {
-                // If we're requesting a higher number of significant figures, we rescale
-                let mut array = [self.lo, self.mid, self.hi];
-                let mut value_scale = scale;
-                ops::array::rescale_internal(&mut array, &mut value_scale, scale + digits - mantissa_sf);
-                Some(Decimal {
-                    lo: array[0],
-                    mid: array[1],
-                    hi: array[2],
-                    flags: flags(self.is_sign_negative(), value_scale),
-                })
-            }
-            Ordering::Less => {
-                // We're requesting a lower number of significant digits.
-                let diff = mantissa_sf - digits;
-                // If the diff is greater than the scale we're focused on the integral. Otherwise, we can
-                // just round.
-                if diff > scale {
-                    use crate::constants::BIG_POWERS_10;
-                    // We need to adjust the integral portion. This also should be rounded, consequently
-                    // we reduce the number down, round it, and then scale back up.
-                    // E.g. If we have 305.459 scaling to a sf of 2 - we first reduce the number
-                    // down to 30.5459, round it to 31 and then scale it back up to 310.
-                    // Likewise, if we have 12301 scaling to a sf of 3 - we first reduce the number
-                    // down to 123.01, round it to 123 and then scale it back up to 12300.
-                    let mut num = *self;
-                    let mut exp = (diff - scale) as usize;
-                    while exp > 0 {
-                        let pow;
-                        if exp >= BIG_POWERS_10.len() {
-                            pow = Decimal::from(BIG_POWERS_10[BIG_POWERS_10.len() - 1]);
-                            exp -= BIG_POWERS_10.len();
-                        } else {
-                            pow = Decimal::from(BIG_POWERS_10[exp - 1]);
-                            exp = 0;
-                        }
-                        num = num.checked_div(pow)?;
-                    }
-                    let mut num = num.round_dp_with_strategy(0, strategy).trunc();
-                    let mut exp = (mantissa_sf - digits - scale) as usize;
-                    while exp > 0 {
-                        let pow;
-                        if exp >= BIG_POWERS_10.len() {
-                            pow = Decimal::from(BIG_POWERS_10[BIG_POWERS_10.len() - 1]);
-                            exp -= BIG_POWERS_10.len();
-                        } else {
-                            pow = Decimal::from(BIG_POWERS_10[exp - 1]);
-                            exp = 0;
-                        }
-                        num = num.checked_mul(pow)?;
-                    }
-                    Some(num)
-                } else {
-                    Some(self.round_dp_with_strategy(scale - diff, strategy))
-                }
-            }
-            Ordering::Equal => {
-                // Case where significant figures = requested significant digits.
-                Some(*self)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert `Decimal` to an internal representation of the underlying struct. This is useful
     /// for debugging the internal state of the object.
@@ -1856,9 +1856,9 @@ impl Decimal {
     /// // Sometimes, we may want to represent the approximation exactly.
     /// assert_eq!("0.100000001490116119384765625", Decimal::from_f32_retain(0.1_f32).unwrap().to_string());
     /// ```
-    pub fn from_f32_retain(n: f32) -> Option<Self> {
-        from_f32(n, false)
-    }
+    pub fn from_f32_retain(n: f32) -> Option<Self> { unreachable!() 
+
+}
 
     /// Parses a 64-bit float into a Decimal number whilst retaining any non-guaranteed precision.
     ///
@@ -1877,9 +1877,9 @@ impl Decimal {
     /// // Sometimes, we may want to represent the approximation exactly.
     /// assert_eq!("0.1000000000000000055511151231", Decimal::from_f64_retain(0.1_f64).unwrap().to_string());
     /// ```
-    pub fn from_f64_retain(n: f64) -> Option<Self> {
-        from_f64(n, false)
-    }
+    pub fn from_f64_retain(n: f64) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Default for Decimal {
@@ -1887,9 +1887,9 @@ impl Default for Decimal {
     ///
     /// [Read more]: core::default::Default#tymethod.default
     #[inline]
-    fn default() -> Self {
-        ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 pub(crate) enum CalculationResult {
@@ -2006,264 +2006,264 @@ impl_from!(i128, FromPrimitive::from_i128);
 impl_from!(u128, FromPrimitive::from_u128);
 
 impl Zero for Decimal {
-    fn zero() -> Decimal {
-        ZERO
-    }
+    fn zero() -> Decimal { unreachable!() 
 
-    fn is_zero(&self) -> bool {
-        self.is_zero()
-    }
+}
+
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl One for Decimal {
-    fn one() -> Decimal {
-        ONE
-    }
+    fn one() -> Decimal { unreachable!() 
+
+}
 }
 
 impl Signed for Decimal {
-    fn abs(&self) -> Self {
-        self.abs()
-    }
+    fn abs(&self) -> Self { unreachable!() 
 
-    fn abs_sub(&self, other: &Self) -> Self {
-        if self <= other {
-            ZERO
-        } else {
-            self - other
-        }
-    }
+}
 
-    fn signum(&self) -> Self {
-        if self.is_zero() {
-            ZERO
-        } else {
-            let mut value = ONE;
-            if self.is_sign_negative() {
-                value.set_sign_negative(true);
-            }
-            value
-        }
-    }
+    fn abs_sub(&self, other: &Self) -> Self { unreachable!() 
 
-    fn is_positive(&self) -> bool {
-        self.is_sign_positive()
-    }
 
-    fn is_negative(&self) -> bool {
-        self.is_sign_negative()
-    }
+
+
+
+}
+
+    fn signum(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_positive(&self) -> bool { unreachable!() 
+
+}
+
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Num for Decimal {
     type FromStrRadixErr = Error;
 
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        Decimal::from_str_radix(str, radix)
-    }
+    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> { unreachable!() 
+
+}
 }
 
 impl FromStr for Decimal {
     type Err = Error;
 
-    fn from_str(value: &str) -> Result<Decimal, Self::Err> {
-        crate::str::parse_str_radix_10(value)
-    }
+    fn from_str(value: &str) -> Result<Decimal, Self::Err> { unreachable!() 
+
+}
 }
 
 impl FromPrimitive for Decimal {
-    fn from_i32(n: i32) -> Option<Decimal> {
-        let flags: u32;
-        let value_copy: i64;
-        if n >= 0 {
-            flags = 0;
-            value_copy = n as i64;
-        } else {
-            flags = SIGN_MASK;
-            value_copy = -(n as i64);
-        }
-        Some(Decimal {
-            flags,
-            lo: value_copy as u32,
-            mid: 0,
-            hi: 0,
-        })
-    }
+    fn from_i32(n: i32) -> Option<Decimal> { unreachable!() 
 
-    fn from_i64(n: i64) -> Option<Decimal> {
-        let flags: u32;
-        let value_copy: i128;
-        if n >= 0 {
-            flags = 0;
-            value_copy = n as i128;
-        } else {
-            flags = SIGN_MASK;
-            value_copy = -(n as i128);
-        }
-        Some(Decimal {
-            flags,
-            lo: value_copy as u32,
-            mid: (value_copy >> 32) as u32,
-            hi: 0,
-        })
-    }
 
-    fn from_i128(n: i128) -> Option<Decimal> {
-        let flags;
-        let unsigned;
-        if n >= 0 {
-            unsigned = n as u128;
-            flags = 0;
-        } else {
-            unsigned = n.unsigned_abs();
-            flags = SIGN_MASK;
-        };
-        // Check if we overflow
-        if unsigned >> 96 != 0 {
-            return None;
-        }
-        Some(Decimal {
-            flags,
-            lo: unsigned as u32,
-            mid: (unsigned >> 32) as u32,
-            hi: (unsigned >> 64) as u32,
-        })
-    }
 
-    fn from_u32(n: u32) -> Option<Decimal> {
-        Some(Decimal {
-            flags: 0,
-            lo: n,
-            mid: 0,
-            hi: 0,
-        })
-    }
 
-    fn from_u64(n: u64) -> Option<Decimal> {
-        Some(Decimal {
-            flags: 0,
-            lo: n as u32,
-            mid: (n >> 32) as u32,
-            hi: 0,
-        })
-    }
 
-    fn from_u128(n: u128) -> Option<Decimal> {
-        // Check if we overflow
-        if n >> 96 != 0 {
-            return None;
-        }
-        Some(Decimal {
-            flags: 0,
-            lo: n as u32,
-            mid: (n >> 32) as u32,
-            hi: (n >> 64) as u32,
-        })
-    }
 
-    fn from_f32(n: f32) -> Option<Decimal> {
-        // By default, we remove excess bits. This allows 0.1_f64 == dec!(0.1).
-        from_f32(n, true)
-    }
 
-    fn from_f64(n: f64) -> Option<Decimal> {
-        // By default, we remove excess bits. This allows 0.1_f64 == dec!(0.1).
-        from_f64(n, true)
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn from_i64(n: i64) -> Option<Decimal> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn from_i128(n: i128) -> Option<Decimal> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn from_u32(n: u32) -> Option<Decimal> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn from_u64(n: u64) -> Option<Decimal> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn from_u128(n: u128) -> Option<Decimal> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn from_f32(n: f32) -> Option<Decimal> { unreachable!() 
+
+
+}
+
+    fn from_f64(n: f64) -> Option<Decimal> { unreachable!() 
+
+
+}
 }
 
 #[inline]
-fn from_f64(n: f64, remove_excess_bits: bool) -> Option<Decimal> {
-    // Handle the case if it is NaN, Infinity or -Infinity
-    if !n.is_finite() {
-        return None;
-    }
+fn from_f64(n: f64, remove_excess_bits: bool) -> Option<Decimal> { unreachable!() 
 
-    // It's a shame we can't use a union for this due to it being broken up by bits
-    // i.e. 1/11/52 (sign, exponent, mantissa)
-    // See https://en.wikipedia.org/wiki/IEEE_754-1985
-    // n = (sign*-1) * 2^exp * mantissa
-    // Decimal of course stores this differently... 10^-exp * significand
-    let raw = n.to_bits();
-    let positive = (raw >> 63) == 0;
-    let biased_exponent = ((raw >> 52) & 0x7FF) as i32;
-    let mantissa = raw & 0x000F_FFFF_FFFF_FFFF;
 
-    // Handle the special zero case
-    if biased_exponent == 0 && mantissa == 0 {
-        let mut zero = ZERO;
-        if !positive {
-            zero.set_sign_negative(true);
-        }
-        return Some(zero);
-    }
 
-    // Get the bits and exponent2
-    let mut exponent2 = biased_exponent - 1023;
-    let mut bits = [
-        (mantissa & 0xFFFF_FFFF) as u32,
-        ((mantissa >> 32) & 0xFFFF_FFFF) as u32,
-        0u32,
-    ];
-    if biased_exponent == 0 {
-        // Denormalized number - correct the exponent
-        exponent2 += 1;
-    } else {
-        // Add extra hidden bit to mantissa
-        bits[1] |= 0x0010_0000;
-    }
 
-    // The act of copying a mantissa as integer bits is equivalent to shifting
-    // left the mantissa 52 bits. The exponent is reduced to compensate.
-    exponent2 -= 52;
 
-    // Convert to decimal
-    base2_to_decimal(&mut bits, exponent2, positive, true, remove_excess_bits)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn from_f32(n: f32, remove_excess_bits: bool) -> Option<Decimal> {
-    // Handle the case if it is NaN, Infinity or -Infinity
-    if !n.is_finite() {
-        return None;
-    }
+fn from_f32(n: f32, remove_excess_bits: bool) -> Option<Decimal> { unreachable!() 
 
-    // It's a shame we can't use a union for this due to it being broken up by bits
-    // i.e. 1/8/23 (sign, exponent, mantissa)
-    // See https://en.wikipedia.org/wiki/IEEE_754-1985
-    // n = (sign*-1) * 2^exp * mantissa
-    // Decimal of course stores this differently... 10^-exp * significand
-    let raw = n.to_bits();
-    let positive = (raw >> 31) == 0;
-    let biased_exponent = ((raw >> 23) & 0xFF) as i32;
-    let mantissa = raw & 0x007F_FFFF;
 
-    // Handle the special zero case
-    if biased_exponent == 0 && mantissa == 0 {
-        let mut zero = ZERO;
-        if !positive {
-            zero.set_sign_negative(true);
-        }
-        return Some(zero);
-    }
 
-    // Get the bits and exponent2
-    let mut exponent2 = biased_exponent - 127;
-    let mut bits = [mantissa, 0u32, 0u32];
-    if biased_exponent == 0 {
-        // Denormalized number - correct the exponent
-        exponent2 += 1;
-    } else {
-        // Add extra hidden bit to mantissa
-        bits[0] |= 0x0080_0000;
-    }
 
-    // The act of copying a mantissa as integer bits is equivalent to shifting
-    // left the mantissa 23 bits. The exponent is reduced to compensate.
-    exponent2 -= 23;
 
-    // Convert to decimal
-    base2_to_decimal(&mut bits, exponent2, positive, false, remove_excess_bits)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn base2_to_decimal(
@@ -2272,528 +2272,528 @@ fn base2_to_decimal(
     positive: bool,
     is64: bool,
     remove_excess_bits: bool,
-) -> Option<Decimal> {
-    // 2^exponent2 = (10^exponent2)/(5^exponent2)
-    //             = (5^-exponent2)*(10^exponent2)
-    let mut exponent5 = -exponent2;
-    let mut exponent10 = exponent2; // Ultimately, we want this for the scale
+) -> Option<Decimal> { unreachable!() 
 
-    while exponent5 > 0 {
-        // Check to see if the mantissa is divisible by 2
-        if bits[0] & 0x1 == 0 {
-            exponent10 += 1;
-            exponent5 -= 1;
 
-            // We can divide by 2 without losing precision
-            let hi_carry = bits[2] & 0x1 == 1;
-            bits[2] >>= 1;
-            let mid_carry = bits[1] & 0x1 == 1;
-            bits[1] = (bits[1] >> 1) | if hi_carry { SIGN_MASK } else { 0 };
-            bits[0] = (bits[0] >> 1) | if mid_carry { SIGN_MASK } else { 0 };
-        } else {
-            // The mantissa is NOT divisible by 2. Therefore the mantissa should
-            // be multiplied by 5, unless the multiplication overflows.
-            exponent5 -= 1;
 
-            let mut temp = [bits[0], bits[1], bits[2]];
-            if ops::array::mul_by_u32(&mut temp, 5) == 0 {
-                // Multiplication succeeded without overflow, so copy result back
-                bits[0] = temp[0];
-                bits[1] = temp[1];
-                bits[2] = temp[2];
-            } else {
-                // Multiplication by 5 overflows. The mantissa should be divided
-                // by 2, and therefore will lose significant digits.
-                exponent10 += 1;
 
-                // Shift right
-                let hi_carry = bits[2] & 0x1 == 1;
-                bits[2] >>= 1;
-                let mid_carry = bits[1] & 0x1 == 1;
-                bits[1] = (bits[1] >> 1) | if hi_carry { SIGN_MASK } else { 0 };
-                bits[0] = (bits[0] >> 1) | if mid_carry { SIGN_MASK } else { 0 };
-            }
-        }
-    }
 
-    // In order to divide the value by 5, it is best to multiply by 2/10.
-    // Therefore, exponent10 is decremented, and the mantissa should be multiplied by 2
-    while exponent5 < 0 {
-        if bits[2] & SIGN_MASK == 0 {
-            // No far left bit, the mantissa can withstand a shift-left without overflowing
-            exponent10 -= 1;
-            exponent5 += 1;
-            ops::array::shl1_internal(bits, 0);
-        } else if exponent10 * 2 > -exponent5 {
-            // Multiplying by >=2 which, due to the previous condition, means an overflow.
-            return None;
-        } else {
-            // The mantissa would overflow if shifted. Therefore it should be
-            // directly divided by 5. This will lose significant digits, unless
-            // by chance the mantissa happens to be divisible by 5.
-            exponent5 += 1;
-            ops::array::div_by_u32(bits, 5);
-        }
-    }
 
-    // At this point, the mantissa has assimilated the exponent5, but
-    // exponent10 might not be suitable for assignment. exponent10 must be
-    // in the range [-MAX_SCALE..0], so the mantissa must be scaled up or
-    // down appropriately.
-    while exponent10 > 0 {
-        // In order to bring exponent10 down to 0, the mantissa should be
-        // multiplied by 10 to compensate. If the exponent10 is too big, this
-        // will cause the mantissa to overflow.
-        if ops::array::mul_by_u32(bits, 10) == 0 {
-            exponent10 -= 1;
-        } else {
-            // Overflowed - return?
-            return None;
-        }
-    }
 
-    // In order to bring exponent up to -MAX_SCALE, the mantissa should
-    // be divided by 10 to compensate. If the exponent10 is too small, this
-    // will cause the mantissa to underflow and become 0.
-    while exponent10 < -(Decimal::MAX_SCALE as i32) {
-        let rem10 = ops::array::div_by_u32(bits, 10);
-        exponent10 += 1;
-        if ops::array::is_all_zero(bits) {
-            // Underflow, unable to keep dividing
-            exponent10 = 0;
-        } else if rem10 >= 5 {
-            ops::array::add_one_internal(bits);
-        }
-    }
 
-    if remove_excess_bits {
-        // This step is required in order to remove excess bits of precision from the
-        // end of the bit representation, down to the precision guaranteed by the
-        // floating point number (see IEEE-754).
-        if is64 {
-            // Guaranteed to approx 15/16 dp
-            while exponent10 < 0 && (bits[2] != 0 || (bits[1] & 0xFFF0_0000) != 0) {
-                let rem10 = ops::array::div_by_u32(bits, 10);
-                exponent10 += 1;
-                if rem10 >= 5 {
-                    ops::array::add_one_internal(bits);
-                }
-            }
-        } else {
-            // Guaranteed to about 7/8 dp
-            while exponent10 < 0 && ((bits[0] & 0xFF00_0000) != 0 || bits[1] != 0 || bits[2] != 0) {
-                let rem10 = ops::array::div_by_u32(bits, 10);
-                exponent10 += 1;
-                if rem10 >= 5 {
-                    ops::array::add_one_internal(bits);
-                }
-            }
-        }
 
-        // Remove multiples of 10 from the representation
-        while exponent10 < 0 {
-            let mut temp = [bits[0], bits[1], bits[2]];
-            let remainder = ops::array::div_by_u32(&mut temp, 10);
-            if remainder == 0 {
-                exponent10 += 1;
-                bits[0] = temp[0];
-                bits[1] = temp[1];
-                bits[2] = temp[2];
-            } else {
-                break;
-            }
-        }
-    }
 
-    Some(Decimal {
-        lo: bits[0],
-        mid: bits[1],
-        hi: bits[2],
-        flags: flags(!positive, -exponent10 as u32),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Decimal {
     /// Converts this `Decimal` to an `i128`, truncating any fractional part.
     ///
     /// This is the infallible equivalent of [`ToPrimitive::to_i128`].
-    pub fn as_i128(&self) -> i128 {
-        let d = self.trunc();
-        let raw: i128 = ((i128::from(d.hi) << 64) | (i128::from(d.mid) << 32)) | i128::from(d.lo);
-        if self.is_sign_negative() {
-            -raw
-        } else {
-            raw
-        }
-    }
+    pub fn as_i128(&self) -> i128 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Converts this `Decimal` to an `f64`.
     ///
     /// This is the infallible equivalent of [`ToPrimitive::to_f64`].
-    pub fn as_f64(&self) -> f64 {
-        if self.scale() == 0 {
-            // If scale is zero, we are storing a 96-bit integer value, that would
-            // always fit into i128, which in turn is always representable as f64,
-            // albeit with loss of precision for values outside of -2^53..2^53 range.
-            self.as_i128() as f64
-        } else {
-            let neg = self.is_sign_negative();
-            let mut mantissa: u128 = self.lo.into();
-            mantissa |= (self.mid as u128) << 32;
-            mantissa |= (self.hi as u128) << 64;
-            // scale is at most 28, so this fits comfortably into a u128.
-            let scale = self.scale();
-            let precision: u128 = 10_u128.pow(scale);
-            let integral_part = mantissa / precision;
-            let frac_part = mantissa % precision;
-            let frac_f64 = (frac_part as f64) / (precision as f64);
-            let integral = integral_part as f64;
-            // If there is a fractional component then we will need to add that and remove any
-            // inaccuracies that creep in during addition. Otherwise, if the fractional component
-            // is zero we can exit early.
-            if frac_f64.is_zero() {
-                if neg {
-                    return -integral;
-                }
-                return integral;
-            }
-            let value = integral + frac_f64;
-            let round_to = 10f64.powi(self.scale() as i32);
-            let rounded = (value * round_to).round() / round_to;
-            if neg {
-                -rounded
-            } else {
-                rounded
-            }
-        }
-    }
+    pub fn as_f64(&self) -> f64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ToPrimitive for Decimal {
-    fn to_i64(&self) -> Option<i64> {
-        let d = self.trunc();
-        // If it is in the hi bit then it is a clear overflow.
-        if d.hi != 0 {
-            // Overflow
-            return None;
-        }
-        let negative = self.is_sign_negative();
+    fn to_i64(&self) -> Option<i64> { unreachable!() 
 
-        // A bit more convoluted in terms of checking when it comes to the hi bit due to twos-complement
-        if d.mid & 0x8000_0000 > 0 {
-            if negative && d.mid == 0x8000_0000 && d.lo == 0 {
-                // We do this because below we try to convert the i64 to a positive first - of which
-                // doesn't fit into an i64.
-                return Some(i64::MIN);
-            }
-            return None;
-        }
 
-        let raw: i64 = (i64::from(d.mid) << 32) | i64::from(d.lo);
-        if negative {
-            Some(raw.neg())
-        } else {
-            Some(raw)
-        }
-    }
 
-    fn to_i128(&self) -> Option<i128> {
-        Some(self.as_i128())
-    }
 
-    fn to_u64(&self) -> Option<u64> {
-        if self.is_sign_negative() {
-            return None;
-        }
 
-        let d = self.trunc();
-        if d.hi != 0 {
-            // Overflow
-            return None;
-        }
 
-        Some((u64::from(d.mid) << 32) | u64::from(d.lo))
-    }
 
-    fn to_u128(&self) -> Option<u128> {
-        if self.is_sign_negative() {
-            return None;
-        }
 
-        let d = self.trunc();
-        Some((u128::from(d.hi) << 64) | (u128::from(d.mid) << 32) | u128::from(d.lo))
-    }
 
-    fn to_f64(&self) -> Option<f64> {
-        Some(self.as_f64())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+}
+
+    fn to_u64(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Decimal {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        let (rep, additional) = crate::str::to_str_internal(self, false, f.precision());
-        if let Some(additional) = additional {
-            let value = [rep.as_str(), "0".repeat(additional).as_str()].concat();
-            f.pad_integral(self.is_sign_positive(), "", value.as_str())
-        } else {
-            f.pad_integral(self.is_sign_positive(), "", rep.as_str())
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Decimal {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl fmt::LowerExp for Decimal {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        crate::str::fmt_scientific_notation(self, "e", f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::UpperExp for Decimal {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        crate::str::fmt_scientific_notation(self, "E", f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Neg for Decimal {
     type Output = Decimal;
 
-    fn neg(self) -> Decimal {
-        let mut copy = self;
-        copy.set_sign_negative(self.is_sign_positive());
-        copy
-    }
+    fn neg(self) -> Decimal { unreachable!() 
+
+
+
+}
 }
 
 impl Neg for &Decimal {
     type Output = Decimal;
 
-    fn neg(self) -> Decimal {
-        Decimal {
-            flags: flags(!self.is_sign_negative(), self.scale()),
-            hi: self.hi,
-            lo: self.lo,
-            mid: self.mid,
-        }
-    }
+    fn neg(self) -> Decimal { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl AddAssign for Decimal {
-    fn add_assign(&mut self, other: Decimal) {
-        let result = self.add(other);
-        self.lo = result.lo;
-        self.mid = result.mid;
-        self.hi = result.hi;
-        self.flags = result.flags;
-    }
+    fn add_assign(&mut self, other: Decimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> AddAssign<&'a Decimal> for Decimal {
-    fn add_assign(&mut self, other: &'a Decimal) {
-        Decimal::add_assign(self, *other)
-    }
+    fn add_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl AddAssign<Decimal> for &mut Decimal {
-    fn add_assign(&mut self, other: Decimal) {
-        Decimal::add_assign(*self, other)
-    }
+    fn add_assign(&mut self, other: Decimal) { unreachable!() 
+
+}
 }
 
 impl<'a> AddAssign<&'a Decimal> for &'a mut Decimal {
-    fn add_assign(&mut self, other: &'a Decimal) {
-        Decimal::add_assign(*self, *other)
-    }
+    fn add_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl SubAssign for Decimal {
-    fn sub_assign(&mut self, other: Decimal) {
-        let result = self.sub(other);
-        self.lo = result.lo;
-        self.mid = result.mid;
-        self.hi = result.hi;
-        self.flags = result.flags;
-    }
+    fn sub_assign(&mut self, other: Decimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> SubAssign<&'a Decimal> for Decimal {
-    fn sub_assign(&mut self, other: &'a Decimal) {
-        Decimal::sub_assign(self, *other)
-    }
+    fn sub_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl SubAssign<Decimal> for &mut Decimal {
-    fn sub_assign(&mut self, other: Decimal) {
-        Decimal::sub_assign(*self, other)
-    }
+    fn sub_assign(&mut self, other: Decimal) { unreachable!() 
+
+}
 }
 
 impl<'a> SubAssign<&'a Decimal> for &'a mut Decimal {
-    fn sub_assign(&mut self, other: &'a Decimal) {
-        Decimal::sub_assign(*self, *other)
-    }
+    fn sub_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl MulAssign for Decimal {
-    fn mul_assign(&mut self, other: Decimal) {
-        let result = self.mul(other);
-        self.lo = result.lo;
-        self.mid = result.mid;
-        self.hi = result.hi;
-        self.flags = result.flags;
-    }
+    fn mul_assign(&mut self, other: Decimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> MulAssign<&'a Decimal> for Decimal {
-    fn mul_assign(&mut self, other: &'a Decimal) {
-        Decimal::mul_assign(self, *other)
-    }
+    fn mul_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl MulAssign<Decimal> for &mut Decimal {
-    fn mul_assign(&mut self, other: Decimal) {
-        Decimal::mul_assign(*self, other)
-    }
+    fn mul_assign(&mut self, other: Decimal) { unreachable!() 
+
+}
 }
 
 impl<'a> MulAssign<&'a Decimal> for &'a mut Decimal {
-    fn mul_assign(&mut self, other: &'a Decimal) {
-        Decimal::mul_assign(*self, *other)
-    }
+    fn mul_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl DivAssign for Decimal {
-    fn div_assign(&mut self, other: Decimal) {
-        let result = self.div(other);
-        self.lo = result.lo;
-        self.mid = result.mid;
-        self.hi = result.hi;
-        self.flags = result.flags;
-    }
+    fn div_assign(&mut self, other: Decimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> DivAssign<&'a Decimal> for Decimal {
-    fn div_assign(&mut self, other: &'a Decimal) {
-        Decimal::div_assign(self, *other)
-    }
+    fn div_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl DivAssign<Decimal> for &mut Decimal {
-    fn div_assign(&mut self, other: Decimal) {
-        Decimal::div_assign(*self, other)
-    }
+    fn div_assign(&mut self, other: Decimal) { unreachable!() 
+
+}
 }
 
 impl<'a> DivAssign<&'a Decimal> for &'a mut Decimal {
-    fn div_assign(&mut self, other: &'a Decimal) {
-        Decimal::div_assign(*self, *other)
-    }
+    fn div_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl RemAssign for Decimal {
-    fn rem_assign(&mut self, other: Decimal) {
-        let result = self.rem(other);
-        self.lo = result.lo;
-        self.mid = result.mid;
-        self.hi = result.hi;
-        self.flags = result.flags;
-    }
+    fn rem_assign(&mut self, other: Decimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> RemAssign<&'a Decimal> for Decimal {
-    fn rem_assign(&mut self, other: &'a Decimal) {
-        Decimal::rem_assign(self, *other)
-    }
+    fn rem_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl RemAssign<Decimal> for &mut Decimal {
-    fn rem_assign(&mut self, other: Decimal) {
-        Decimal::rem_assign(*self, other)
-    }
+    fn rem_assign(&mut self, other: Decimal) { unreachable!() 
+
+}
 }
 
 impl<'a> RemAssign<&'a Decimal> for &'a mut Decimal {
-    fn rem_assign(&mut self, other: &'a Decimal) {
-        Decimal::rem_assign(*self, *other)
-    }
+    fn rem_assign(&mut self, other: &'a Decimal) { unreachable!() 
+
+}
 }
 
 impl PartialEq for Decimal {
     #[inline]
-    fn eq(&self, other: &Decimal) -> bool {
-        self.cmp(other) == Equal
-    }
+    fn eq(&self, other: &Decimal) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Decimal {}
 
 impl Hash for Decimal {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let n = self.normalize();
-        n.lo.hash(state);
-        n.mid.hash(state);
-        n.hi.hash(state);
-        n.flags.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Decimal {
     #[inline]
-    fn partial_cmp(&self, other: &Decimal) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Decimal) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Decimal {
-    fn cmp(&self, other: &Decimal) -> Ordering {
-        ops::cmp_impl(self, other)
-    }
+    fn cmp(&self, other: &Decimal) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Product for Decimal {
     /// Panics if out-of-bounds
-    fn product<I: Iterator<Item = Decimal>>(iter: I) -> Self {
-        let mut product = ONE;
-        for i in iter {
-            product *= i;
-        }
-        product
-    }
+    fn product<I: Iterator<Item = Decimal>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Product<&'a Decimal> for Decimal {
     /// Panics if out-of-bounds
-    fn product<I: Iterator<Item = &'a Decimal>>(iter: I) -> Self {
-        let mut product = ONE;
-        for i in iter {
-            product *= i;
-        }
-        product
-    }
+    fn product<I: Iterator<Item = &'a Decimal>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Sum for Decimal {
-    fn sum<I: Iterator<Item = Decimal>>(iter: I) -> Self {
-        let mut sum = ZERO;
-        for i in iter {
-            sum += i;
-        }
-        sum
-    }
+    fn sum<I: Iterator<Item = Decimal>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Sum<&'a Decimal> for Decimal {
-    fn sum<I: Iterator<Item = &'a Decimal>>(iter: I) -> Self {
-        let mut sum = ZERO;
-        for i in iter {
-            sum += i;
-        }
-        sum
-    }
+    fn sum<I: Iterator<Item = &'a Decimal>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

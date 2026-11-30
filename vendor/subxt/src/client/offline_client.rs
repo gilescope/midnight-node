@@ -13,42 +13,42 @@ pub struct OfflineClient<T: Config> {
 
 impl<T: Config> OfflineClient<T> {
     /// Create a new [`OfflineClient`] with the given configuration.
-    pub fn new_with_config(config: T) -> Self {
-        OfflineClient { config }
-    }
+    pub fn new_with_config(config: T) -> Self { unreachable!() 
+
+}
 
     /// Pick the block height at which to operate. This references data from the
     /// [`OfflineClient`] it's called on, and so cannot outlive it.
     pub fn at_block(
         &self,
         block_number: impl Into<u64>,
-    ) -> Result<ClientAtBlock<T, OfflineClientAtBlockImpl<T>>, OfflineClientAtBlockError> {
-        let block_number = block_number.into();
-        let (spec_version, transaction_version) = self
-            .config
-            .spec_and_transaction_version_for_block_number(block_number)
-            .ok_or(OfflineClientAtBlockError::SpecVersionNotFound { block_number })?;
+    ) -> Result<ClientAtBlock<T, OfflineClientAtBlockImpl<T>>, OfflineClientAtBlockError> { unreachable!() 
 
-        let metadata = self
-            .config
-            .metadata_for_spec_version(spec_version)
-            .ok_or(OfflineClientAtBlockError::MetadataNotFound { spec_version })?;
 
-        let genesis_hash = self.config.genesis_hash();
 
-        let hasher = <T::Hasher as Hasher>::new(&metadata);
 
-        let offline_client_at_block = OfflineClientAtBlockImpl {
-            metadata,
-            block_number,
-            genesis_hash,
-            spec_version,
-            hasher,
-            transaction_version,
-        };
 
-        Ok(ClientAtBlock::new(offline_client_at_block))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An implementation of the [`OfflineClientAtBlockT`] trait, which is used in conjunction
@@ -87,25 +87,25 @@ pub trait OfflineClientAtBlockT<T: Config>: Clone {
 }
 
 impl<T: Config> OfflineClientAtBlockT<T> for OfflineClientAtBlockImpl<T> {
-    fn metadata_ref(&self) -> &Metadata {
-        &self.metadata
-    }
-    fn metadata(&self) -> ArcMetadata {
-        self.metadata.clone()
-    }
-    fn block_number(&self) -> u64 {
-        self.block_number
-    }
-    fn genesis_hash(&self) -> Option<HashFor<T>> {
-        self.genesis_hash
-    }
-    fn spec_version(&self) -> u32 {
-        self.spec_version
-    }
-    fn transaction_version(&self) -> u32 {
-        self.transaction_version
-    }
-    fn hasher(&self) -> &T::Hasher {
-        &self.hasher
-    }
+    fn metadata_ref(&self) -> &Metadata { unreachable!() 
+
+}
+    fn metadata(&self) -> ArcMetadata { unreachable!() 
+
+}
+    fn block_number(&self) -> u64 { unreachable!() 
+
+}
+    fn genesis_hash(&self) -> Option<HashFor<T>> { unreachable!() 
+
+}
+    fn spec_version(&self) -> u32 { unreachable!() 
+
+}
+    fn transaction_version(&self) -> u32 { unreachable!() 
+
+}
+    fn hasher(&self) -> &T::Hasher { unreachable!() 
+
+}
 }

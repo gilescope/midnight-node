@@ -23,9 +23,9 @@ impl FailurePersistence for NoopFailurePersistence {
     fn load_persisted_failures2(
         &self,
         _source_file: Option<&'static str>,
-    ) -> Vec<PersistedSeed> {
-        Vec::new()
-    }
+    ) -> Vec<PersistedSeed> { unreachable!() 
+
+}
 
     fn save_persisted_failure2(
         &mut self,
@@ -35,20 +35,20 @@ impl FailurePersistence for NoopFailurePersistence {
     ) {
     }
 
-    fn box_clone(&self) -> Box<dyn FailurePersistence> {
-        Box::new(NoopFailurePersistence)
-    }
+    fn box_clone(&self) -> Box<dyn FailurePersistence> { unreachable!() 
 
-    fn eq(&self, other: &dyn FailurePersistence) -> bool {
-        other
-            .as_any()
-            .downcast_ref::<Self>()
-            .map_or(false, |x| x == self)
-    }
+}
 
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
+    fn eq(&self, other: &dyn FailurePersistence) -> bool { unreachable!() 
+
+
+
+
+}
+
+    fn as_any(&self) -> &dyn Any { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

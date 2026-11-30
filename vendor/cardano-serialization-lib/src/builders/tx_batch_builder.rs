@@ -20,9 +20,9 @@ impl<'a> IntoIterator for &'a TransactionBatchList {
     type Item = &'a TransactionBatch;
     type IntoIter = std::slice::Iter<'a, TransactionBatch>;
 
-    fn into_iter(self) -> std::slice::Iter<'a, TransactionBatch> {
-        self.0.iter()
-    }
+    fn into_iter(self) -> std::slice::Iter<'a, TransactionBatch> { unreachable!() 
+
+}
 }
 
 #[wasm_bindgen]
@@ -46,21 +46,21 @@ impl<'a> IntoIterator for &'a TransactionBatch {
     type Item = &'a Transaction;
     type IntoIter = std::slice::Iter<'a, Transaction>;
 
-    fn into_iter(self) -> std::slice::Iter<'a, Transaction> {
-        self.transactions.iter()
-    }
+    fn into_iter(self) -> std::slice::Iter<'a, Transaction> { unreachable!() 
+
+}
 }
 
 impl TransactionBatch {
-    pub fn new() -> Self {
-        Self {
-            transactions: Vec::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn add_transaction(&mut self, transaction: Transaction) {
-        self.transactions.push(transaction);
-    }
+
+
+}
+
+    pub fn add_transaction(&mut self, transaction: Transaction) { unreachable!() 
+
+}
 }
 
 struct TxBatchBuilder {
@@ -73,46 +73,46 @@ impl TxBatchBuilder {
         utxos: &TransactionUnspentOutputs,
         address: &Address,
         config: &TransactionBuilderConfig,
-    ) -> Result<Self, JsError> {
-        let asset_groups = AssetCategorizer::new(config, utxos, address)?;
-        Ok(Self {
-            asset_groups,
-            tx_proposals: Vec::new(),
-        })
-    }
+    ) -> Result<Self, JsError> { unreachable!() 
+
+
+
+
+
+}
 
     pub fn build(
         &mut self,
         utxos: &TransactionUnspentOutputs,
-    ) -> Result<TransactionBatch, JsError> {
-        while self.asset_groups.has_assets() || self.asset_groups.has_ada() {
-            let mut current_tx_proposal = TxProposal::new();
-            while let Some(tx_proposal) = self
-                .asset_groups
-                .try_append_next_utxos(&current_tx_proposal)?
-            {
-                current_tx_proposal = tx_proposal;
-            }
+    ) -> Result<TransactionBatch, JsError> { unreachable!() 
 
-            if current_tx_proposal.is_empty()
-                && (self.asset_groups.has_assets() || self.asset_groups.has_ada())
-            {
-                return Err(JsError::from_str("Unable to build transaction batch"));
-            }
 
-            current_tx_proposal.add_last_ada_to_last_output()?;
-            self.asset_groups
-                .set_min_ada_for_tx(&mut current_tx_proposal)?;
-            self.tx_proposals.push(current_tx_proposal);
-        }
 
-        let mut batch = TransactionBatch::new();
-        for tx_proposal in self.tx_proposals.iter_mut() {
-            batch.add_transaction(tx_proposal.create_tx(&self.asset_groups, utxos)?);
-        }
 
-        Ok(batch)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[wasm_bindgen]

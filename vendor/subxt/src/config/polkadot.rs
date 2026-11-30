@@ -21,9 +21,9 @@ pub struct PolkadotConfigBuilder {
 }
 
 impl Default for PolkadotConfigBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PolkadotConfigBuilder {
@@ -39,19 +39,19 @@ impl PolkadotConfigBuilder {
     /// Use historic types. These are enabled by default, but can be disabled to avoid
     /// loading them in if they are not needed (ie you do not need to access any block
     /// using a runtime which has V14 metadata).
-    pub fn use_historic_types(mut self, b: bool) -> Self {
-        self.use_historic_types = b;
-        self
-    }
+    pub fn use_historic_types(mut self, b: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Set the metadata to be used for decoding blocks at the given spec versions.
     pub fn set_metadata_for_spec_versions(
         mut self,
         ranges: impl IntoIterator<Item = (u32, ArcMetadata)>,
-    ) -> Self {
-        self.inner = self.inner.set_metadata_for_spec_versions(ranges);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Use the current "known" spec version information for the Polkadot Relay Chain. For historic blocks in
     /// the known block range, this will avoid needing to check the spec version at each block.
@@ -60,19 +60,19 @@ impl PolkadotConfigBuilder {
     ///
     /// If you're connecting to anything other than the **live** Polkadot Relay Chain with this configuration,
     /// enabling this will lead to obscure errors.
-    pub fn use_known_spec_versions(self) -> Self {
-        self.set_spec_version_for_block_ranges(polkadot_spec_versions_for_block_ranges())
-    }
+    pub fn use_known_spec_versions(self) -> Self { unreachable!() 
+
+}
 
     /// Given an iterator of block ranges to spec version of the form `(start, end, spec_version)`, add them
     /// to this configuration.
     pub fn set_spec_version_for_block_ranges(
         mut self,
         ranges: impl IntoIterator<Item = SpecVersionForRange>,
-    ) -> Self {
-        self.inner = self.inner.set_spec_version_for_block_ranges(ranges);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Construct the [`PolkadotConfig`] from this builder.
     pub fn build(mut self) -> PolkadotConfig {

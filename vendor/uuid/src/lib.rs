@@ -636,21 +636,21 @@ impl Uuid {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn as_fields(&self) -> (u32, u16, u16, &[u8; 8]) {
-        let bytes = self.as_bytes();
+    pub fn as_fields(&self) -> (u32, u16, u16, &[u8; 8]) { unreachable!() 
 
-        let d1 = (bytes[0] as u32) << 24
-            | (bytes[1] as u32) << 16
-            | (bytes[2] as u32) << 8
-            | (bytes[3] as u32);
 
-        let d2 = (bytes[4] as u16) << 8 | (bytes[5] as u16);
 
-        let d3 = (bytes[6] as u16) << 8 | (bytes[7] as u16);
 
-        let d4: &[u8; 8] = bytes[8..16].try_into().unwrap();
-        (d1, d2, d3, d4)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the four field values of the UUID in little-endian order.
     ///
@@ -679,19 +679,19 @@ impl Uuid {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn to_fields_le(&self) -> (u32, u16, u16, &[u8; 8]) {
-        let d1 = (self.as_bytes()[0] as u32)
-            | (self.as_bytes()[1] as u32) << 8
-            | (self.as_bytes()[2] as u32) << 16
-            | (self.as_bytes()[3] as u32) << 24;
+    pub fn to_fields_le(&self) -> (u32, u16, u16, &[u8; 8]) { unreachable!() 
 
-        let d2 = (self.as_bytes()[4] as u16) | (self.as_bytes()[5] as u16) << 8;
 
-        let d3 = (self.as_bytes()[6] as u16) | (self.as_bytes()[7] as u16) << 8;
 
-        let d4: &[u8; 8] = self.as_bytes()[8..16].try_into().unwrap();
-        (d1, d2, d3, d4)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns a 128bit value containing the value.
     ///
@@ -948,46 +948,46 @@ impl Uuid {
 }
 
 impl Hash for Uuid {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        state.write(&self.0);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Default for Uuid {
     #[inline]
-    fn default() -> Self {
-        Uuid::nil()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<Uuid> for Uuid {
     #[inline]
-    fn as_ref(&self) -> &Uuid {
-        self
-    }
+    fn as_ref(&self) -> &Uuid { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Uuid {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Uuid> for std::vec::Vec<u8> {
-    fn from(value: Uuid) -> Self {
-        value.0.to_vec()
-    }
+    fn from(value: Uuid) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<std::vec::Vec<u8>> for Uuid {
     type Error = Error;
 
-    fn try_from(value: std::vec::Vec<u8>) -> Result<Self, Self::Error> {
-        Uuid::from_slice(&value)
-    }
+    fn try_from(value: std::vec::Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]

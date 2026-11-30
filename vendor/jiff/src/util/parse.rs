@@ -10,22 +10,22 @@ use crate::error::util::{ParseFractionError, ParseIntError};
 /// integers, and because a higher level routine might want to parse the sign
 /// and then apply it to the result of this routine.)
 #[cfg_attr(feature = "perf-inline", inline(always))]
-pub(crate) fn i64(bytes: &[u8]) -> Result<i64, ParseIntError> {
-    if bytes.is_empty() {
-        return Err(ParseIntError::NoDigitsFound);
-    }
-    let mut n: i64 = 0;
-    for &byte in bytes {
-        if !(b'0' <= byte && byte <= b'9') {
-            return Err(ParseIntError::InvalidDigit(byte));
-        }
-        let digit = i64::from(byte - b'0');
-        n = n
-            .checked_mul(10)
-            .and_then(|n| n.checked_add(digit))
-            .ok_or(ParseIntError::TooBig)?;
-    }
-    Ok(n)
+pub(crate) fn i64(bytes: &[u8]) -> Result<i64, ParseIntError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parsed an optional `u64` that is a prefix of `bytes`.
@@ -46,29 +46,29 @@ pub(crate) fn i64(bytes: &[u8]) -> Result<i64, ParseIntError> {
 #[cfg_attr(feature = "perf-inline", inline(always))]
 pub(crate) fn u64_prefix(
     bytes: &[u8],
-) -> Result<(Option<u64>, &[u8]), ParseIntError> {
-    // Discovered via `u64::MAX.to_string().len()`.
-    const MAX_U64_DIGITS: usize = 20;
+) -> Result<(Option<u64>, &[u8]), ParseIntError> { unreachable!() 
 
-    let mut digit_count = 0;
-    let mut n: u64 = 0;
-    while digit_count <= MAX_U64_DIGITS {
-        let Some(&byte) = bytes.get(digit_count) else { break };
-        if !byte.is_ascii_digit() {
-            break;
-        }
-        digit_count += 1;
-        // OK because we confirmed `byte` is an ASCII digit.
-        let digit = u64::from(byte - b'0');
-        n = n
-            .checked_mul(10)
-            .and_then(|n| n.checked_add(digit))
-            .ok_or(ParseIntError::TooBig)?;
-    }
-    if digit_count == 0 {
-        return Ok((None, bytes));
-    }
-    Ok((Some(n), &bytes[digit_count..]))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parses a `u32` fractional number from the beginning to the end of the given
@@ -81,35 +81,35 @@ pub(crate) fn u64_prefix(
 ///
 /// If any byte in the given slice is not `[0-9]`, then this returns an error.
 /// Notably, this routine does not permit parsing a negative integer.
-pub(crate) fn fraction(bytes: &[u8]) -> Result<u32, ParseFractionError> {
-    if bytes.is_empty() {
-        return Err(ParseFractionError::NoDigitsFound);
-    } else if bytes.len() > ParseFractionError::MAX_PRECISION {
-        return Err(ParseFractionError::TooManyDigits);
-    }
-    let mut n: u32 = 0;
-    for &byte in bytes {
-        let digit = match byte.checked_sub(b'0') {
-            None => {
-                return Err(ParseFractionError::InvalidDigit(byte));
-            }
-            Some(digit) if digit > 9 => {
-                return Err(ParseFractionError::InvalidDigit(byte));
-            }
-            Some(digit) => {
-                debug_assert!((0..=9).contains(&digit));
-                u32::from(digit)
-            }
-        };
-        n = n
-            .checked_mul(10)
-            .and_then(|n| n.checked_add(digit))
-            .ok_or_else(|| ParseFractionError::TooBig)?;
-    }
-    for _ in bytes.len()..ParseFractionError::MAX_PRECISION {
-        n = n.checked_mul(10).ok_or_else(|| ParseFractionError::TooBig)?;
-    }
-    Ok(n)
+pub(crate) fn fraction(bytes: &[u8]) -> Result<u32, ParseFractionError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parses an `OsStr` into a `&str` when `&[u8]` isn't easily available.
@@ -122,11 +122,11 @@ pub(crate) fn os_str_utf8<'o, O>(
 ) -> Result<&'o str, crate::error::util::OsStrUtf8Error>
 where
     O: ?Sized + AsRef<std::ffi::OsStr>,
-{
-    let os_str = os_str.as_ref();
-    os_str
-        .to_str()
-        .ok_or_else(|| crate::error::util::OsStrUtf8Error::from(os_str))
+{ unreachable!() 
+
+
+
+
 }
 
 /// Parses an `OsStr` into a `&str` when `&[u8]` isn't easily available.
@@ -140,23 +140,23 @@ pub(crate) fn os_str_bytes<'o, O>(
 ) -> Result<&'o [u8], crate::error::util::OsStrUtf8Error>
 where
     O: ?Sized + AsRef<std::ffi::OsStr>,
-{
-    let os_str = os_str.as_ref();
-    #[cfg(unix)]
-    {
-        use std::os::unix::ffi::OsStrExt;
-        Ok(os_str.as_bytes())
-    }
-    #[cfg(not(unix))]
-    {
-        // It is suspect that we're doing UTF-8 validation and then throwing
-        // away the fact that we did UTF-8 validation. So this could lead
-        // to an extra UTF-8 check if the caller ultimately needs UTF-8. If
-        // that's important, we can add a new API that returns a `&str`. But it
-        // probably won't matter because an `OsStr` in this crate is usually
-        // just an environment variable.
-        Ok(os_str_utf8(os_str)?.as_bytes())
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Splits the given input into two slices at the given position.
@@ -164,12 +164,12 @@ where
 /// If the position is greater than the length of the slice given, then this
 /// returns `None`.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-pub(crate) fn split(input: &[u8], at: usize) -> Option<(&[u8], &[u8])> {
-    if at > input.len() {
-        None
-    } else {
-        Some(input.split_at(at))
-    }
+pub(crate) fn split(input: &[u8], at: usize) -> Option<(&[u8], &[u8])> { unreachable!() 
+
+
+
+
+
 }
 
 /// Returns a function that converts two slices to an offset.

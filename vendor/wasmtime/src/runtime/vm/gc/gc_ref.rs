@@ -41,9 +41,9 @@ pub struct VMGcHeader {
 
 unsafe impl GcHeapObject for VMGcHeader {
     #[inline]
-    fn is(_: &VMGcHeader) -> bool {
-        true
-    }
+    fn is(_: &VMGcHeader) -> bool { unreachable!() 
+
+}
 }
 
 const _: () = {
@@ -101,11 +101,11 @@ impl VMGcHeader {
     ///
     /// The given `value` must only use the lower 26 bits; its upper 6 bits must
     /// be unset.
-    pub unsafe fn unchecked_set_reserved_u26(&mut self, value: u32) {
-        debug_assert_eq!(value & VMGcKind::MASK, 0);
-        self.kind &= VMGcKind::MASK;
-        self.kind |= value;
-    }
+    pub unsafe fn unchecked_set_reserved_u26(&mut self, value: u32) { unreachable!() 
+
+
+
+}
 
     /// Get this object's specific concrete type.
     pub fn ty(&self) -> Option<VMSharedTypeIndex> {
@@ -148,9 +148,9 @@ pub struct VMGcRef(NonZeroU32);
 
 impl<T> From<TypedGcRef<T>> for VMGcRef {
     #[inline]
-    fn from(value: TypedGcRef<T>) -> Self {
-        value.gc_ref
-    }
+    fn from(value: TypedGcRef<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::LowerHex for VMGcRef {
@@ -160,9 +160,9 @@ impl fmt::LowerHex for VMGcRef {
 }
 
 impl fmt::UpperHex for VMGcRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Pointer for VMGcRef {
@@ -269,19 +269,19 @@ impl VMGcRef {
     pub fn into_typed<T>(self, gc_heap: &impl GcHeap) -> Result<TypedGcRef<T>, Self>
     where
         T: GcHeapObject,
-    {
-        if self.is_i31() {
-            return Err(self);
-        }
-        if T::is(gc_heap.header(&self)) {
-            Ok(TypedGcRef {
-                gc_ref: self,
-                _phantom: marker::PhantomData,
-            })
-        } else {
-            Err(self)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a typed GC reference without actually checking that `self` is a
     /// `T`.
@@ -292,13 +292,13 @@ impl VMGcRef {
     pub fn into_typed_unchecked<T>(self) -> TypedGcRef<T>
     where
         T: GcHeapObject,
-    {
-        debug_assert!(!self.is_i31());
-        TypedGcRef {
-            gc_ref: self,
-            _phantom: marker::PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Is this GC reference pointing to a `T`?
     pub fn is_typed<T>(&self, gc_heap: &impl GcHeap) -> bool
@@ -317,25 +317,25 @@ impl VMGcRef {
     pub fn as_typed<T>(&self, gc_heap: &impl GcHeap) -> Option<&TypedGcRef<T>>
     where
         T: GcHeapObject,
-    {
-        if self.is_i31() {
-            return None;
-        }
-        if T::is(gc_heap.header(&self)) {
-            let ptr = self as *const VMGcRef;
-            let ret = unsafe { &*ptr.cast() };
-            assert!(matches!(
-                ret,
-                TypedGcRef {
-                    gc_ref: VMGcRef(_),
-                    _phantom
-                }
-            ));
-            Some(ret)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a typed GC reference without actually checking that `self` is a
     /// `T`.
@@ -382,20 +382,20 @@ impl VMGcRef {
 
     /// Get the underlying `i31`, if any.
     #[inline]
-    pub fn as_i31(&self) -> Option<I31> {
-        if self.is_i31() {
-            let val = self.0.get();
-            Some(I31::wrapping_u32(val >> 1))
-        } else {
-            None
-        }
-    }
+    pub fn as_i31(&self) -> Option<I31> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the underlying `i31`, panicking if this is not an `i31`.
     #[inline]
-    pub fn unwrap_i31(&self) -> I31 {
-        self.as_i31().unwrap()
-    }
+    pub fn unwrap_i31(&self) -> I31 { unreachable!() 
+
+}
 
     /// Is this `VMGcRef` a `VMExternRef`?
     #[inline]
@@ -453,17 +453,17 @@ where
     T: GcHeapObject,
 {
     /// Clone this `VMGcRef`, running any GC barriers as necessary.
-    pub fn clone(&self, gc_store: &mut GcStore) -> Self {
-        Self {
-            gc_ref: gc_store.clone_gc_ref(&self.gc_ref),
-            _phantom: marker::PhantomData,
-        }
-    }
+    pub fn clone(&self, gc_store: &mut GcStore) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Explicitly drop this GC reference, running any GC barriers as necessary.
-    pub fn drop(self, gc_store: &mut GcStore) {
-        gc_store.drop_gc_ref(self.gc_ref);
-    }
+    pub fn drop(self, gc_store: &mut GcStore) { unreachable!() 
+
+}
 
     /// Copy this GC reference without running the GC's clone barriers.
     ///
@@ -473,12 +473,12 @@ where
     /// Failure to run GC barriers when they would otherwise be necessary can
     /// lead to leaks, panics, and wrong results. It cannot lead to memory
     /// unsafety, however.
-    pub fn unchecked_copy(&self) -> Self {
-        Self {
-            gc_ref: self.gc_ref.unchecked_copy(),
-            _phantom: marker::PhantomData,
-        }
-    }
+    pub fn unchecked_copy(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> TypedGcRef<T> {

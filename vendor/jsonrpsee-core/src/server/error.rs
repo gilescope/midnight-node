@@ -67,19 +67,19 @@ impl From<mpsc::error::SendError<String>> for DisconnectError {
 }
 
 impl From<mpsc::error::TrySendError<String>> for TrySendError {
-	fn from(e: mpsc::error::TrySendError<String>) -> Self {
-		match e {
-			mpsc::error::TrySendError::Closed(m) => Self::Closed(SubscriptionMessage::from_complete_message(m)),
-			mpsc::error::TrySendError::Full(m) => Self::Full(SubscriptionMessage::from_complete_message(m)),
-		}
-	}
+	fn from(e: mpsc::error::TrySendError<String>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<mpsc::error::SendTimeoutError<String>> for SendTimeoutError {
-	fn from(e: mpsc::error::SendTimeoutError<String>) -> Self {
-		match e {
-			mpsc::error::SendTimeoutError::Closed(m) => Self::Closed(SubscriptionMessage::from_complete_message(m)),
-			mpsc::error::SendTimeoutError::Timeout(m) => Self::Timeout(SubscriptionMessage::from_complete_message(m)),
-		}
-	}
+	fn from(e: mpsc::error::SendTimeoutError<String>) -> Self { unreachable!() 
+
+
+
+
+}
 }

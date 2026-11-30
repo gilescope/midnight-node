@@ -19,22 +19,22 @@ impl<const LIMBS: usize> Encoding for Int<LIMBS> {
     type Repr = EncodedUint<LIMBS>;
 
     #[inline]
-    fn from_be_bytes(bytes: Self::Repr) -> Self {
-        Self(Uint::from_be_bytes(bytes))
-    }
+    fn from_be_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_le_bytes(bytes: Self::Repr) -> Self {
-        Self(Uint::from_le_bytes(bytes))
-    }
+    fn from_le_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn to_be_bytes(&self) -> Self::Repr {
-        self.0.to_be_bytes()
-    }
+    fn to_be_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 
     #[inline]
-    fn to_le_bytes(&self) -> Self::Repr {
-        self.0.to_le_bytes()
-    }
+    fn to_le_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }

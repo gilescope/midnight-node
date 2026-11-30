@@ -104,28 +104,28 @@ impl YearFlags {
 }
 
 impl fmt::Debug for YearFlags {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let YearFlags(flags) = *self;
-        match flags {
-            0o15 => "A".fmt(f),
-            0o05 => "AG".fmt(f),
-            0o14 => "B".fmt(f),
-            0o04 => "BA".fmt(f),
-            0o13 => "C".fmt(f),
-            0o03 => "CB".fmt(f),
-            0o12 => "D".fmt(f),
-            0o02 => "DC".fmt(f),
-            0o11 => "E".fmt(f),
-            0o01 => "ED".fmt(f),
-            0o10 => "F?".fmt(f),
-            0o00 => "FE?".fmt(f), // non-canonical
-            0o17 => "F".fmt(f),
-            0o07 => "FE".fmt(f),
-            0o16 => "G".fmt(f),
-            0o06 => "GF".fmt(f),
-            _ => write!(f, "YearFlags({flags})"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // OL: (ordinal << 1) | leap year flag
@@ -365,17 +365,17 @@ impl Mdf {
 }
 
 impl fmt::Debug for Mdf {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let Mdf(mdf) = *self;
-        write!(
-            f,
-            "Mdf(({} << 9) | ({} << 4) | {:#04o} /*{:?}*/)",
-            mdf >> 9,
-            (mdf >> 4) & 0b1_1111,
-            mdf & 0b1111,
-            YearFlags((mdf & 0b1111) as u8)
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

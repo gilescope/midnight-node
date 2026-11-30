@@ -14,36 +14,36 @@ impl<T, Provider> SwarmBuilder<Provider, BehaviourPhase<T, libp2p_relay::client:
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair, libp2p_relay::client::Behaviour) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        Ok(SwarmBuilder {
-            phase: SwarmPhase {
-                behaviour: constructor(&self.keypair, self.phase.relay_behaviour)
-                    .try_into_behaviour()?,
-                transport: self.phase.transport,
-            },
-            keypair: self.keypair,
-            phantom: PhantomData,
-        })
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, Provider> SwarmBuilder<Provider, BehaviourPhase<T, NoRelayBehaviour>> {
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        // Discard `NoRelayBehaviour`.
-        let _ = self.phase.relay_behaviour;
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
 
-        Ok(SwarmBuilder {
-            phase: SwarmPhase {
-                behaviour: constructor(&self.keypair).try_into_behaviour()?,
-                transport: self.phase.transport,
-            },
-            keypair: self.keypair,
-            phantom: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait TryIntoBehaviour<B>: private::Sealed<Self::Error> {
@@ -58,9 +58,9 @@ where
 {
     type Error = Infallible;
 
-    fn try_into_behaviour(self) -> Result<B, Self::Error> {
-        Ok(self)
-    }
+    fn try_into_behaviour(self) -> Result<B, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<B> TryIntoBehaviour<B> for Result<B, Box<dyn std::error::Error + Send + Sync>>
@@ -69,9 +69,9 @@ where
 {
     type Error = BehaviourError;
 
-    fn try_into_behaviour(self) -> Result<B, Self::Error> {
-        self.map_err(BehaviourError)
-    }
+    fn try_into_behaviour(self) -> Result<B, Self::Error> { unreachable!() 
+
+}
 }
 
 mod private {

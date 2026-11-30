@@ -200,10 +200,10 @@ impl<'i, V> Parsed<'i, V> {
     fn and_then<U>(
         self,
         map: impl FnOnce(V) -> Result<U, Error>,
-    ) -> Result<Parsed<'i, U>, Error> {
-        let Parsed { value, input } = self;
-        Ok(Parsed { value: map(value)?, input })
-    }
+    ) -> Result<Parsed<'i, U>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'i, V: core::fmt::Display> Parsed<'i, V> {
@@ -213,12 +213,12 @@ impl<'i, V: core::fmt::Display> Parsed<'i, V> {
     /// This is useful when one expects a parsed value to consume the entire
     /// input, and to consider it an error if it doesn't.
     #[inline]
-    fn into_full(self) -> Result<V, Error> {
-        if self.input.is_empty() {
-            return Ok(self.value);
-        }
-        Err(Error::from(E::into_full_error(&self.value, self.input)))
-    }
+    fn into_full(self) -> Result<V, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'i, V> Parsed<'i, V> {
@@ -234,21 +234,21 @@ impl<'i, V> Parsed<'i, V> {
     fn into_full_with(
         self,
         display: impl core::fmt::Display,
-    ) -> Result<V, Error> {
-        if self.input.is_empty() {
-            return Ok(self.value);
-        }
-        Err(Error::from(E::into_full_error(&display, self.input)))
-    }
+    ) -> Result<V, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'i, V: core::fmt::Debug> core::fmt::Debug for Parsed<'i, V> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Parsed")
-            .field("value", &self.value)
-            .field("input", &escape::Bytes(self.input))
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A trait for printing datetimes or spans into Unicode-accepting buffers or
@@ -346,39 +346,39 @@ impl Write for alloc::vec::Vec<u8> {
 }
 
 impl<W: Write> Write for &mut W {
-    fn write_str(&mut self, string: &str) -> Result<(), Error> {
-        (**self).write_str(string)
-    }
+    fn write_str(&mut self, string: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_char(&mut self, char: char) -> Result<(), Error> {
-        (**self).write_char(char)
-    }
+    fn write_char(&mut self, char: char) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    unsafe fn as_mut_vec(&mut self) -> Option<&mut alloc::vec::Vec<u8>> {
-        // SAFETY: The conditions are forwarded to the trait interface.
-        unsafe { (**self).as_mut_vec() }
-    }
+    unsafe fn as_mut_vec(&mut self) -> Option<&mut alloc::vec::Vec<u8>> { unreachable!() 
+
+
+}
 }
 
 impl Write for &mut dyn Write {
-    fn write_str(&mut self, string: &str) -> Result<(), Error> {
-        (**self).write_str(string)
-    }
+    fn write_str(&mut self, string: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_char(&mut self, char: char) -> Result<(), Error> {
-        (**self).write_char(char)
-    }
+    fn write_char(&mut self, char: char) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    unsafe fn as_mut_vec(&mut self) -> Option<&mut alloc::vec::Vec<u8>> {
-        // SAFETY: The conditions are forwarded to the trait interface.
-        unsafe { (**self).as_mut_vec() }
-    }
+    unsafe fn as_mut_vec(&mut self) -> Option<&mut alloc::vec::Vec<u8>> { unreachable!() 
+
+
+}
 }
 
 /// An adapter for using `std::io::Write` implementations with `fmt::Write`.
@@ -414,9 +414,9 @@ pub struct StdIoWrite<W>(pub W);
 #[cfg(feature = "std")]
 impl<W: std::io::Write> Write for StdIoWrite<W> {
     #[inline]
-    fn write_str(&mut self, string: &str) -> Result<(), Error> {
-        self.0.write_all(string.as_bytes()).map_err(Error::io)
-    }
+    fn write_str(&mut self, string: &str) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// An adapter for using `std::fmt::Write` implementations with `fmt::Write`.
@@ -464,7 +464,7 @@ impl<W: core::fmt::Write> Write for StdFmtWrite<W> {
 
 impl<W: Write> core::fmt::Write for StdFmtWrite<W> {
     #[inline]
-    fn write_str(&mut self, string: &str) -> Result<(), core::fmt::Error> {
-        self.0.write_str(string).map_err(|_| core::fmt::Error)
-    }
+    fn write_str(&mut self, string: &str) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }

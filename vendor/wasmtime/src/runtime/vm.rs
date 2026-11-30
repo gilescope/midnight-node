@@ -355,15 +355,15 @@ impl ModuleRuntimeInfo {
         module: Arc<wasmtime_environ::Module>,
         engine: &crate::Engine,
         registered_type: Option<RegisteredType>,
-    ) -> Result<Self> {
-        if let Some(ty) = registered_type.as_ref() {
-            ensure!(
-                crate::Engine::same(engine, ty.engine()),
-                "type used with wrong engine"
-            );
-        }
-        Ok(ModuleRuntimeInfo::new_bare(module, registered_type))
-    }
+    ) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn new_bare(
         module: Arc<wasmtime_environ::Module>,

@@ -486,25 +486,25 @@ impl Config {
     /// Note: this method is not called after parsing, because we think it's
     /// not forward-compatible to rely on such small and ugly limits. Still,
     /// it's useful to keep implementation as close to glibc as possible.
-    pub fn glibc_normalize(&mut self) {
-        self.nameservers.truncate(NAMESERVER_LIMIT);
-        self.search = self.search.take().map(|mut s| {
-            s.truncate(SEARCH_LIMIT);
-            s
-        });
-    }
+    pub fn glibc_normalize(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Get nameserver or on the local machine
-    pub fn get_nameservers_or_local(&self) -> Vec<ScopedIp> {
-        if self.nameservers.is_empty() {
-            vec![
-                ScopedIp::from(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1))),
-                ScopedIp::from(IpAddr::V6(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 1))),
-            ]
-        } else {
-            self.nameservers.to_vec()
-        }
-    }
+    pub fn get_nameservers_or_local(&self) -> Vec<ScopedIp> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get domain from config or fallback to the suffix of a hostname
     ///
@@ -592,145 +592,145 @@ impl Default for Config {
 }
 
 impl fmt::Display for Config {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        let Self {
-            nameservers,
-            last_search,
-            domain,
-            search,
-            sortlist,
-            debug,
-            ndots,
-            timeout,
-            attempts,
-            rotate,
-            no_check_names,
-            inet6,
-            ip6_bytestring,
-            ip6_dotint,
-            edns0,
-            single_request,
-            single_request_reopen,
-            no_tld_query,
-            use_vc,
-            no_reload,
-            trust_ad,
-            lookup,
-            family,
-            no_aaaa,
-        } = self;
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        for nameserver in nameservers.iter() {
-            writeln!(fmt, "nameserver {nameserver}")?;
-        }
 
-        if last_search != &LastSearch::Domain {
-            if let Some(domain) = domain {
-                writeln!(fmt, "domain {domain}")?;
-            }
-        }
 
-        if let Some(search) = search {
-            if !search.is_empty() {
-                write!(fmt, "search")?;
-                for suffix in search.iter() {
-                    write!(fmt, " {suffix}")?;
-                }
-                writeln!(fmt)?;
-            }
-        }
 
-        if last_search == &LastSearch::Domain {
-            if let Some(domain) = &self.domain {
-                writeln!(fmt, "domain {domain}")?;
-            }
-        }
 
-        if !sortlist.is_empty() {
-            write!(fmt, "sortlist")?;
-            for network in sortlist.iter() {
-                write!(fmt, " {network}")?;
-            }
-            writeln!(fmt)?;
-        }
 
-        if !lookup.is_empty() {
-            write!(fmt, "lookup")?;
-            for db in lookup.iter() {
-                match db {
-                    Lookup::File => write!(fmt, " file")?,
-                    Lookup::Bind => write!(fmt, " bind")?,
-                    Lookup::Extra(extra) => write!(fmt, " {extra}")?,
-                }
-            }
-            writeln!(fmt)?;
-        }
 
-        if !family.is_empty() {
-            write!(fmt, "family")?;
-            for fam in family.iter() {
-                match fam {
-                    Family::Inet4 => write!(fmt, " inet4")?,
-                    Family::Inet6 => write!(fmt, " inet6")?,
-                }
-            }
-            writeln!(fmt)?;
-        }
 
-        if *debug {
-            writeln!(fmt, "options debug")?;
-        }
-        if *ndots != 1 {
-            writeln!(fmt, "options ndots:{}", self.ndots)?;
-        }
-        if *timeout != 5 {
-            writeln!(fmt, "options timeout:{}", self.timeout)?;
-        }
-        if *attempts != 2 {
-            writeln!(fmt, "options attempts:{}", self.attempts)?;
-        }
-        if *rotate {
-            writeln!(fmt, "options rotate")?;
-        }
-        if *no_check_names {
-            writeln!(fmt, "options no-check-names")?;
-        }
-        if *inet6 {
-            writeln!(fmt, "options inet6")?;
-        }
-        if *ip6_bytestring {
-            writeln!(fmt, "options ip6-bytestring")?;
-        }
-        if *ip6_dotint {
-            writeln!(fmt, "options ip6-dotint")?;
-        }
-        if *edns0 {
-            writeln!(fmt, "options edns0")?;
-        }
-        if *single_request {
-            writeln!(fmt, "options single-request")?;
-        }
-        if *single_request_reopen {
-            writeln!(fmt, "options single-request-reopen")?;
-        }
-        if *no_tld_query {
-            writeln!(fmt, "options no-tld-query")?;
-        }
-        if *use_vc {
-            writeln!(fmt, "options use-vc")?;
-        }
-        if *no_reload {
-            writeln!(fmt, "options no-reload")?;
-        }
-        if *trust_ad {
-            writeln!(fmt, "options trust-ad")?;
-        }
-        if *no_aaaa {
-            writeln!(fmt, "options no-aaaa")?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error while parsing resolv.conf file
@@ -781,12 +781,12 @@ impl std::fmt::Display for ParseError {
 }
 
 impl std::error::Error for ParseError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            Self::InvalidUtf8(_, err) => Some(err),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator returned by [`Config.get_last_search_or_domain`](struct.Config.html#method.get_last_search_or_domain)

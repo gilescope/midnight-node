@@ -23,9 +23,9 @@ impl Hasher for FastHasher64 {
         self.hash.rotate_left(ROTATE)
     }
 
-    fn write(&mut self, _bytes: &[u8]) {
-        unreachable!("Only hashing 8 bytes is supported");
-    }
+    fn write(&mut self, _bytes: &[u8]) { unreachable!() 
+
+}
 
     fn write_u64(&mut self, x: u64) {
         debug_assert_eq!(self.hash, 0);

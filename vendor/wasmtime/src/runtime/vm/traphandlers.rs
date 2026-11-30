@@ -302,17 +302,17 @@ unsafe impl HostResultHasUnwindSentinel for u32 {
 unsafe impl HostResultHasUnwindSentinel for core::convert::Infallible {
     type Abi = ();
     const SENTINEL: () = ();
-    fn into_abi(self) {
-        match self {}
-    }
+    fn into_abi(self) { unreachable!() 
+
+}
 }
 
 unsafe impl HostResultHasUnwindSentinel for bool {
     type Abi = u32;
     const SENTINEL: Self::Abi = u32::MAX;
-    fn into_abi(self) -> Self::Abi {
-        u32::from(self)
-    }
+    fn into_abi(self) -> Self::Abi { unreachable!() 
+
+}
 }
 
 /// Stores trace message with backtrace.
@@ -592,28 +592,28 @@ mod call_thread_state {
         /// a store to just before this activation was called but saves off the
         /// fields of this activation to get restored/resumed at a later time.
         #[cfg(feature = "async")]
-        pub(super) unsafe fn swap(&self) {
-            unsafe fn swap<T>(a: &core::cell::UnsafeCell<T>, b: &mut T) {
-                unsafe { core::mem::swap(&mut *a.get(), b) }
-            }
+        pub(super) unsafe fn swap(&self) { unreachable!() 
 
-            unsafe {
-                let cx = self.vm_store_context.as_ref();
-                swap(
-                    &cx.last_wasm_exit_fp,
-                    &mut (*self.old_state).last_wasm_exit_fp,
-                );
-                swap(
-                    &cx.last_wasm_exit_pc,
-                    &mut (*self.old_state).last_wasm_exit_pc,
-                );
-                swap(
-                    &cx.last_wasm_entry_fp,
-                    &mut (*self.old_state).last_wasm_entry_fp,
-                );
-                swap(&cx.stack_chain, &mut (*self.old_state).stack_chain);
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 pub use call_thread_state::*;
@@ -954,14 +954,14 @@ pub(crate) mod tls {
         /// lazily by the runtime if users do not perform it eagerly.
         #[cfg_attr(feature = "async", inline(never))] // see module docs
         #[cfg_attr(not(feature = "async"), inline)]
-        pub fn initialize() {
-            let (state, initialized) = tls_get();
-            if initialized {
-                return;
-            }
-            super::super::lazy_per_thread_init();
-            tls_set(state, true);
-        }
+        pub fn initialize() { unreachable!() 
+
+
+
+
+
+
+}
 
         #[cfg_attr(feature = "async", inline(never))] // see module docs
         #[cfg_attr(not(feature = "async"), inline)]
@@ -993,11 +993,11 @@ pub(crate) mod tls {
     #[cfg(feature = "async")]
     impl AsyncWasmCallState {
         /// Creates new state that initially starts as null.
-        pub fn new() -> AsyncWasmCallState {
-            AsyncWasmCallState {
-                state: core::ptr::null_mut(),
-            }
-        }
+        pub fn new() -> AsyncWasmCallState { unreachable!() 
+
+
+
+}
 
         /// Pushes the saved state of this wasm's call onto the current thread's
         /// state.
@@ -1017,45 +1017,45 @@ pub(crate) mod tls {
         /// `PreviousAsyncWasmCallState::restore` and fiber switches to ensure
         /// that this doesn't push stale data and the data is popped
         /// appropriately.
-        pub unsafe fn push(self) -> PreviousAsyncWasmCallState {
-            // First save the state of TLS as-is so when this state is popped
-            // off later on we know where to stop.
-            let ret = PreviousAsyncWasmCallState { state: raw::get() };
+        pub unsafe fn push(self) -> PreviousAsyncWasmCallState { unreachable!() 
 
-            // The oldest activation, if present, has various `VMStoreContext`
-            // fields saved within it. These fields were the state for the
-            // *youngest* activation when a suspension previously happened. By
-            // swapping them back into the store this is an O(1) way of
-            // restoring the state of a store's metadata fields at the time of
-            // the suspension.
-            //
-            // The store's previous values before this function will all get
-            // saved in the oldest activation's state on the stack. The store's
-            // current state then describes the youngest activation which is
-            // restored via the loop below.
-            unsafe {
-                if let Some(state) = self.state.as_ref() {
-                    state.swap();
-                }
-            }
 
-            // Our `state` pointer is a linked list of oldest-to-youngest so by
-            // pushing in order of the list we restore the youngest-to-oldest
-            // list as stored in the state of this current thread.
-            let mut ptr = self.state;
-            unsafe {
-                while let Some(state) = ptr.as_ref() {
-                    ptr = state.prev.replace(core::ptr::null_mut());
-                    state.push();
-                }
-            }
-            ret
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Performs a runtime check that this state is indeed null.
-        pub fn assert_null(&self) {
-            assert!(self.state.is_null());
-        }
+        pub fn assert_null(&self) { unreachable!() 
+
+}
 
         /// Asserts that the current CallThreadState pointer, if present, is not
         /// in the `range` specified.
@@ -1063,10 +1063,10 @@ pub(crate) mod tls {
         /// This is used when exiting a future in Wasmtime to assert that the
         /// current CallThreadState pointer does not point within the stack
         /// we're leaving (e.g. allocated for a fiber).
-        pub fn assert_current_state_not_in_range(range: core::ops::Range<usize>) {
-            let p = raw::get() as usize;
-            assert!(p < range.start || range.end < p);
-        }
+        pub fn assert_current_state_not_in_range(range: core::ops::Range<usize>) { unreachable!() 
+
+
+}
     }
 
     /// Opaque state used to help control TLS state across stack switches for
@@ -1096,62 +1096,62 @@ pub(crate) mod tls {
         ///
         /// Must be paired with a `push` and only performed at a time when a
         /// fiber is being suspended.
-        pub unsafe fn restore(self) -> AsyncWasmCallState {
-            let thread_head = self.state;
-            core::mem::forget(self);
-            let mut ret = AsyncWasmCallState::new();
-            loop {
-                // If the current TLS state is as we originally found it, then
-                // this loop is finished.
-                //
-                // Note, though, that before exiting, if the oldest
-                // `CallThreadState` is present, the current state of
-                // `VMStoreContext` is saved off within it. This will save the
-                // current state, before this function, of `VMStoreContext`
-                // into the `EntryStoreContext` stored with the oldest
-                // activation. This is a bit counter-intuitive where the state
-                // for the youngest activation is stored in the "old" state
-                // of the oldest activation.
-                //
-                // What this does is restores the state of the store to just
-                // before this async fiber was started. The fiber's state will
-                // be entirely self-contained in the fiber itself and the
-                // returned `AsyncWasmCallState`. Resumption above in
-                // `AsyncWasmCallState::push` will perform the swap back into
-                // the store to hook things up again.
-                let ptr = raw::get();
-                if ptr == thread_head {
-                    unsafe {
-                        if let Some(state) = ret.state.as_ref() {
-                            state.swap();
-                        }
-                    }
+        pub unsafe fn restore(self) -> AsyncWasmCallState { unreachable!() 
 
-                    break ret;
-                }
 
-                // Pop this activation from the current thread's TLS state, and
-                // then afterwards push it onto our own linked list within this
-                // `AsyncWasmCallState`. Note that the linked list in
-                // `AsyncWasmCallState` is stored in reverse order so a
-                // subsequent `push` later on pushes everything in the right
-                // order.
-                unsafe {
-                    (*ptr).pop();
-                    if let Some(state) = ret.state.as_ref() {
-                        (*ptr).prev.set(state);
-                    }
-                }
-                ret.state = ptr;
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "async")]
     impl Drop for PreviousAsyncWasmCallState {
-        fn drop(&mut self) {
-            panic!("must be consumed with `restore`");
-        }
+        fn drop(&mut self) { unreachable!() 
+
+}
     }
 
     /// Configures thread local state such that for the duration of the

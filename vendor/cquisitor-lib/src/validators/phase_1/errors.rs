@@ -21,27 +21,27 @@ pub struct ValidationPhase1Error {
 }
 
 impl ValidationPhase1Error {
-    pub fn new(error: Phase1Error, location: String) -> Self {
-        let error_message = error.to_string();
-        let hint = get_error_hint(&error);
-        Self {
-            error,
-            error_message,
-            locations: vec![location],
-            hint,
-        }
-    }
+    pub fn new(error: Phase1Error, location: String) -> Self { unreachable!() 
 
-    pub fn new_with_locations(error: Phase1Error, locations: &[String]) -> Self {
-        let error_message = error.to_string();
-        let hint = get_error_hint(&error);
-        Self {
-            error,
-            error_message,
-            locations: locations.to_vec(),
-            hint,
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn new_with_locations(error: Phase1Error, locations: &[String]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, JsonSchema, Clone, Debug)]
@@ -52,14 +52,14 @@ pub struct ValidationPhase1Warning {
 }
 
 impl ValidationPhase1Warning {
-    pub fn new(warning: Phase1Warning, location: String) -> Self {
-        let hint = get_warning_hint(&warning);
-        Self {
-            warning,
-            locations: vec![location],
-            hint,
-        }
-    }
+    pub fn new(warning: Phase1Warning, location: String) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Phase 1 validation errors
@@ -394,455 +394,455 @@ pub enum Phase1Error {
 }
 
 impl Phase1Error {
-    pub fn to_string(&self) -> String {
-        match self {
-            Self::BadInputsUTxO { invalid_input } => {
-                        format!(
-                            "Transaction contains invalid or already spent input UTxO: {:?}",
-                            invalid_input
-                        )
-                    }
-            Self::OutsideValidityIntervalUTxO {
-                        current_slot,
-                        interval_start,
-                        interval_end,
-                    } => {
-                        format!(
-                            "Transaction validity interval [{}..{}] does not contain current slot {}",
-                            interval_start, interval_end, current_slot
-                        )
-                    }
-            Self::MaxTxSizeUTxO {
-                        actual_size,
-                        max_size,
-                    } => {
-                        format!(
-                            "Transaction size ({} bytes) exceeds maximum allowed size ({} bytes)",
-                            actual_size, max_size
-                        )
-                    }
-            Self::InputSetEmptyUTxO => "Transaction has no inputs".to_string(),
-            Self::FeeTooSmallUTxO {
-                        actual_fee,
-                        min_fee,
-                        fee_decomposition,
-                    } => {
-                        format!(
-                            "Transaction fee ({} lovelace) is below minimum required fee ({} lovelace). Fee decomposition: {:?}",
-                            actual_fee, min_fee, fee_decomposition
-                        )
-                    }
-            Self::ValueNotConservedUTxO {
-                        input_sum,
-                        output_sum,
-                        difference,
-                    } => {
-                        format!(
-                            "Value not conserved. Inputs: {}, Outputs: {}, Difference: {}",
-                            input_sum.to_string(), output_sum.to_string(), difference.to_string()
-                        )
-                    }
-            Self::WrongNetwork { wrong_addresses } => {
-                        format!(
-                            "Output addresses belong to wrong network: {:?}",
-                            wrong_addresses
-                        )
-                    }
-            Self::WrongNetworkWithdrawal { wrong_addresses } => {
-                        format!(
-                            "Withdrawal addresses belong to wrong network: {:?}",
-                            wrong_addresses
-                        )
-                    }
-            Self::WrongNetworkInTxBody {
-                        actual_network,
-                        expected_network,
-                    } => {
-                        format!(
-                            "Transaction network ID mismatch. Expected: {}, Found: {}",
-                            expected_network, actual_network
-                        )
-                    }
-            Self::OutputTooSmallUTxO {
-                        output_amount,
-                        min_amount,
-                    } => {
-                        format!("Output contains {} lovelace, which is below minimum required amount of {} lovelace", output_amount, min_amount)
-                    }
-            Self::OutputBootAddrAttrsTooBig {
-                        output: _,
-                        actual_size,
-                        max_size,
-                    } => {
-                        format!(
-                            "Byron address attributes too large: {} bytes (maximum: {} bytes)",
-                            actual_size, max_size
-                        )
-                    }
-            Self::OutputsValueTooBig {
-                        actual_size,
-                        max_size,
-                    } => {
-                        format!(
-                            "Transaction outputs value exceeds maximum size of {} bytes: {:?}",
-                            max_size, actual_size
-                        )
-                    }
-            Self::InsufficientCollateral {
-                        total_collateral,
-                        required_collateral,
-                    } => {
-                        format!(
-                            "Insufficient collateral: {} lovelace provided, {} lovelace required",
-                            total_collateral, required_collateral
-                        )
-                    }
-            Self::TooManyCollateralInputs {
-                        actual_count,
-                        max_count,
-                    } => {
-                        format!(
-                            "Too many collateral inputs: {} (maximum: {})",
-                            actual_count, max_count
-                        )
-                    }
-            Self::NoCollateralInputs => {
-                        "Transaction requires script execution but has no collateral inputs".to_string()
-                    }
-            Self::IncorrectTotalCollateralField {
-                        declared_total,
-                        actual_sum,
-                    } => {
-                        format!(
-                            "Declared total collateral ({}) does not match actual sum ({})",
-                            declared_total, actual_sum
-                        )
-                    }
-            Self::InvalidSignature { invalid_signature } => {
-                        format!("Invalid signature: {:?}", invalid_signature)
-                    }
-            Self::ExtraneousSignature { extraneous_signature } => {
-                        format!("Extraneous signature: {:?}", extraneous_signature)
-                    }
-            Self::NativeScriptIsUnsuccessful { native_script_hash } => {
-                        format!("Native script is unsuccessful: {:?}", native_script_hash)
-                    }
-            Self::PlutusScriptIsUnsuccessful { plutus_script_hash } => {
-                        format!("Plutus script is unsuccessful: {:?}", plutus_script_hash)
-                    }
-            Self::MissingVKeyWitnesses { missing_key_hash } => {
-                        format!(
-                            "Missing required verification key witnesses: {:?}",
-                            missing_key_hash
-                        )
-                    }
-            Self::MissingScriptWitnesses {
-                        missing_script_hash,
-                    } => {
-                        format!(
-                            "Missing required script witnesses: {:?}",
-                            missing_script_hash
-                        )
-                    }
-            Self::MissingRedeemer { tag, index } => {
-                        format!(
-                            "Missing required redeemer for tag {} at index {}",
-                            tag, index
-                        )
-                    }
-            Self::MissingTxBodyMetadataHash => {
-                        "Transaction metadata present but metadata hash missing from transaction body"
-                            .to_string()
-                    }
-            Self::MissingTxMetadata => {
-                        "Transaction body indicates metadata but no metadata provided".to_string()
-                    }
-            Self::ConflictingMetadataHash {
-                        expected_hash,
-                        actual_hash,
-                    } => {
-                        format!(
-                            "Metadata hash mismatch. Expected: {}, Found: {}",
-                            expected_hash, actual_hash
-                        )
-                    }
-            Self::InvalidMetadata { message } => {
-                        format!("Invalid metadata: {}", message)
-                    }
-            Self::ExtraneousScriptWitnesses { extraneous_script } => {
-                        format!(
-                            "Unnecessary script witness provided: {}",
-                            extraneous_script
-                        )
-                    }
-            Self::StakeAlreadyRegistered { reward_address } => {
-                        format!("Stake key already registered: {:?}", reward_address)
-                    }
-            Self::StakeNotRegistered { reward_address } => {
-                        format!("Stake key not registered: {:?}", reward_address)
-                    }
-            Self::StakeNonZeroAccountBalance {
-                        reward_address,
-                        remaining_balance,
-                    } => {
-                        format!(
-                            "Cannot deregister stake key with non-zero balance ({} lovelace): {:?}",
-                            remaining_balance, reward_address
-                        )
-                    }
-            Self::RewardAccountNotExisting { reward_address } => {
-                        format!("Reward account does not exist: {:?}", reward_address)
-                    }
-            Self::StakePoolNotRegistered { pool_id } => {
-                        format!("Stake pool not registered: {:?}", pool_id)
-                    }
-            Self::WrongRetirementEpoch {
-                        specified_epoch,
-                        current_epoch,
-                        min_epoch,
-                        max_epoch,
-                    } => {
-                        format!("Invalid pool retirement epoch {}. Must be between {} and {} (current epoch: {})", 
-                            specified_epoch, min_epoch, max_epoch, current_epoch)
-                    }
-            Self::StakePoolCostTooLow {
-                        specified_cost,
-                        min_cost,
-                    } => {
-                        format!(
-                            "Stake pool cost {} is below minimum required {}",
-                            specified_cost, min_cost
-                        )
-                    }
-            Self::InsufficientFundsForMir {
-                        requested_amount,
-                        available_amount,
-                    } => {
-                        format!(
-                            "Insufficient funds for MIR. Requested: {}, Available: {}",
-                            requested_amount, available_amount
-                        )
-                    }
-            Self::InvalidCommitteeVote { voter, message } => {
-                        format!("Invalid committee vote by {:?}: {}", voter, message)
-                    }
-            Self::DRepIncorrectDeposit {
-                        supplied_deposit,
-                        required_deposit,
-                    } => {
-                        format!(
-                            "Incorrect DRep deposit. Supplied: {}, Required: {}",
-                            supplied_deposit, required_deposit
-                        )
-                    }
-            Self::CommitteeHasPreviouslyResigned { committee_credential } => {
-                        format!(
-                            "Committee member has previously resigned: {:?}",
-                            committee_credential
-                        )
-                    }
-            Self::TreasuryValueMismatch {
-                        declared_value,
-                        actual_value,
-                    } => {
-                        format!(
-                            "Treasury value mismatch. Declared: {}, Actual: {}",
-                            declared_value, actual_value
-                        )
-                    }
-            Self::RefScriptsSizeTooBig {
-                        actual_size,
-                        max_size,
-                    } => {
-                        format!("Total reference scripts size ({} bytes) exceeds maximum allowed ({} bytes) in the transaction", actual_size, max_size)
-                    }
-            Self::WithdrawalNotAllowedBecauseNotDelegatedToDRep { reward_address } => {
-                        format!(
-                            "Withdrawal attempted from stake credential not delegated to DRep: {:?}",
-                            reward_address
-                        )
-                    }
-            Self::CommitteeIsUnknown { committee_key_hash } => {
-                        format!(
-                            "Unknown committee cold credential: {:?}",
-                            committee_key_hash
-                        )
-                    }
-            Self::GovActionsDoNotExist { invalid_action_ids } => {
-                        format!(
-                            "Referenced governance actions do not exist: {:?}",
-                            invalid_action_ids
-                        )
-                    }
-            Self::MalformedProposal { gov_action } => {
-                        format!("Malformed governance proposal: {:?}", gov_action)
-                    }
-            Self::ProposalProcedureNetworkIdMismatch {
-                        reward_account,
-                        expected_network,
-                    } => {
-                        format!("Network ID mismatch in proposal procedure. Account: {:?}, Expected network: {}", reward_account, expected_network)
-                    }
-            Self::TreasuryWithdrawalsNetworkIdMismatch {
-                        mismatched_account,
-                        expected_network,
-                    } => {
-                        format!("Network ID mismatch in treasury withdrawal. Account: {:?}, Expected network: {}", mismatched_account, expected_network)
-                    }
-            Self::VotingProposalIncorrectDeposit {
-                        supplied_deposit,
-                        required_deposit,
-                        proposal_index,
-                    } => {
-                        format!(
-                            "Incorrect proposal deposit. Supplied: {}, Required: {}, Proposal index: {}",
-                            supplied_deposit, required_deposit, proposal_index
-                        )
-                    }
-            Self::DisallowedVoters { disallowed_pairs } => {
-                        format!(
-                            "Voters not allowed for specified governance actions: {:?}",
-                            disallowed_pairs
-                        )
-                    }
-            Self::ConflictingCommitteeUpdate {
-                        conflicting_credentials,
-                    } => {
-                        format!(
-                            "Conflicting committee update - same credentials in remove and add sets: {:?}",
-                            conflicting_credentials
-                        )
-                    }
-            Self::ExpirationEpochTooSmall {
-                        invalid_expirations,
-                    } => {
-                        format!(
-                            "Committee member expiration epochs are too small: {:?}",
-                            invalid_expirations
-                        )
-                    }
-            Self::InvalidPrevGovActionId { proposal } => {
-                        format!(
-                            "Invalid previous governance action ID in proposal: {:?}",
-                            proposal
-                        )
-                    }
-            Self::VotingOnExpiredGovAction { expired_gov_action } => {
-                        format!(
-                            "Attempted voting on expired governance actions: {:?}",
-                            expired_gov_action
-                        )
-                    }
-            Self::ProposalCantFollow {
-                        prev_gov_action_id,
-                        supplied_version,
-                        expected_versions,
-                    } => {
-                        format!("Invalid protocol version progression. Previous action: {:?}, Supplied: {:?}, Expected: {:?}", 
-                            prev_gov_action_id, supplied_version, expected_versions)
-                    }
-            Self::InvalidConstitutionPolicyHash {
-                        supplied_hash,
-                        expected_hash,
-                    } => {
-                        format!(
-                            "Invalid constitution policy hash. Supplied: {:?}, Expected: {:?}",
-                            supplied_hash, expected_hash
-                        )
-                    }
-            Self::VoterDoNotExist { missing_voter } => {
-                        format!(
-                            "Referenced voters do not exist in ledger state: {:?}",
-                            serde_json::to_string(&missing_voter).unwrap()
-                        )
-                    }
-            Self::ZeroTreasuryWithdrawals { gov_action } => {
-                        format!(
-                            "Treasury withdrawals sum to zero for governance action: {:?}",
-                            gov_action
-                        )
-                    }
-            Self::ProposalReturnAccountDoesNotExist { return_account } => {
-                        format!(
-                            "Proposal return account does not exist: {:?}",
-                            return_account
-                        )
-                    }
-            Self::TreasuryWithdrawalReturnAccountsDoNotExist { missing_account } => {
-                        format!(
-                            "Treasury withdrawal return account does not exist: {:?}",
-                            missing_account
-                        )
-                    }
-            Self::ExUnitsTooBigUTxO { actual_memory_units, actual_steps_units, max_memory_units, max_steps_units } => {
-                        format!("Transaction exec   ution units exceed maximum allowed. Memory units: {}, Steps units: {}, Max memory units: {}, Max steps units: {}", actual_memory_units, actual_steps_units, max_memory_units, max_steps_units)
-                    }
-            Self::AuxiliaryDataHashMismatch {
-                        expected_hash,
-                        actual_hash,
-                    } => {
-                        format!(
-                            "Auxiliary data hash mismatch. Expected: {}, Found: {}",
-                            expected_hash, actual_hash.as_ref().unwrap_or(&"None".to_string())
-                        )
-                    }
-            Self::AuxiliaryDataHashMissing => "Auxiliary data hash is missing".to_string(),
-            Self::AuxiliaryDataHashPresentButNotExpected => {
-                        "Auxiliary data hash is present but not expected".to_string()
-                    }
-            Self::CollateralIsLockedByScript { invalid_collateral } => {
-                        format!(
-                            "Collateral input is locked by a script: {:?}",
-                            invalid_collateral
-                        )
-                    }
-            Self::CollateralReturnTooSmall { output_amount, min_amount } => {
-                format!("Collateral return is too small. Output amount: {}, Min amount: {}", output_amount, min_amount)
-            }
-            Self::CalculatedCollateralContainsNonAdaAssets => {
-                "Calculated collateral contains non-ADA assets".to_string()
-            }
-            Self::CollateralInputContainsNonAdaAssets { collateral_input } => {
-                format!("Collateral input contains non-ADA assets: {:?}", collateral_input)
-            }
-            Self::WrongRequestedWithdrawalAmount { expected_amount, requested_amount, reward_address } => {
-                format!("Wrong requested withdrawal amount. Expected: {}, Requested: {}, Reward address: {}", expected_amount, requested_amount, reward_address)
-            }
-            Self::DRepDeregistrationWrongRefund { supplied_refund, required_refund } => {
-                format!("DRep deregistration refund mismatch. Supplied: {}, Required: {}", supplied_refund, required_refund)
-            }
-            Self::StakeRegistrationWrongDeposit { supplied_deposit, required_deposit } => {
-                format!("Stake registration deposit mismatch. Supplied: {}, Required: {}", supplied_deposit, required_deposit)
-            }
-            Self::StakeDeregistrationWrongRefund { supplied_refund, required_refund } => {
-                format!("Stake deregistration refund mismatch. Supplied: {}, Required: {}", supplied_refund, required_refund)
-            }
-            Self::PoolRegistrationWrongDeposit { supplied_deposit, required_deposit } => {
-                format!("Pool registration deposit mismatch. Supplied: {}, Required: {}", supplied_deposit, required_deposit)
-            }
-            Self::GenesisKeyDelegationCertificateIsNotSupported => {
-                "Genesis key delegation certificate is not supported".to_string()
-            }
-            Self::MoveInstantaneousRewardsCertificateIsNotSupported => {
-                "Move instantaneous rewards certificate is not supported".to_string()
-            }
-            Self::UnknownError { message } => {
-                format!("Unknown error. Seems something went wrong. Message: {}", message)
-            },
-            Self::MissingDatum { datum_hash } => {
-                format!("Missing datum: {}", datum_hash)
-            },
-            Self::ExtraneousDatumWitnesses { datum_hash } => {
-                format!("Extraneous datum witnesses provided: {}", datum_hash)
-            }
-            Self::ScriptDataHashMismatch { expected_hash, provided_hash } => {
-                format!("Script data hash mismatch. Expected: {}, Found: {}", expected_hash.as_ref().unwrap_or(&"None".to_string()), provided_hash.as_ref().unwrap_or(&"None".to_string()))
-            },
-            Self::ReferenceInputOverlapsWithInput { input } => {
-                format!("Reference input overlaps with input: {:?}", input)
-            },
-        }
-    }
+    pub fn to_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, JsonSchema, Clone, Debug)]
@@ -900,53 +900,53 @@ pub enum Phase1Warning {
 }
 
 impl Phase1Warning {
-    pub fn to_string(&self) -> String {
-        match self {
-            Self::FeeIsBiggerThanMinFee { actual_fee, min_fee, fee_decomposition } => {
-                        format!("Transaction fee ({} lovelace) is larger than minimum required fee ({} lovelace). Fee decomposition: {:?}", actual_fee, min_fee, fee_decomposition  )
-                    }
-            Self::InputsAreNotSorted => "Transaction inputs are not in canonical order".to_string(),
-            Self::CollateralIsUnnecessary => "Collateral input is unnecessary".to_string(),
-            Self::TotalCollateralIsNotDeclared => "Total collateral is not declared".to_string(),
-            Self::InputUsesRewardAddress { invalid_input } => {
-                        format!(
-                            "Transaction input uses a reward address: {:?}",
-                            invalid_input
-                        )
-                    }
-            Self::CollateralInputUsesRewardAddress { invalid_collateral } => {
-                        format!(
-                            "Transaction collateral input uses a reward address: {:?}",
-                            invalid_collateral
-                        )
-                    }
-            Self::PoolAlreadyRegistered { pool_id } => {
-                        format!("Pool already registered: {}", pool_id)
-                    }
-            Self::DRepAlreadyRegistered { drep_id } => {
-                        format!("DRep already registered: {}", drep_id)
-                    }
-            Self::CommitteeAlreadyAuthorized { committee_key } => {
-                        format!("Committee already authorized: {}", committee_key)
-                    }
-            Self::DRepNotRegistered { cert_index } => {
-                        format!("DRep not registered for certificate at index: {}", cert_index)
-                    }
-            Self::DuplicateRegistrationInTx { entity_type, entity_id, cert_index } => {
-                        format!("Duplicate registration attempt in the same transaction. Entity type: {}, Entity ID: {}, Certificate index: {}", entity_type, entity_id, cert_index)
-                    }
-            Self::CannotCheckStakeDeregistrationRefund => {
-                "Cannot check stake deregistration refund".to_string()
-            },
-            Self::CannotCheckDRepDeregistrationRefund => {
-                "Cannot check DRep deregistration refund".to_string()
-            },
-            Self::DuplicateCommitteeColdResignationInTx { committee_credential, cert_index } => {
-                format!("Duplicate committee cold resignation in the same transaction. Committee credential: {}, Certificate index: {}", committee_credential, cert_index)
-            },
-            Self::DuplicateCommitteeHotRegistrationInTx { committee_credential, cert_index } => {
-                format!("Duplicate committee hot registration in the same transaction. Committee credential: {}, Certificate index: {}", committee_credential, cert_index)
-            },
-        }
-    }
+    pub fn to_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

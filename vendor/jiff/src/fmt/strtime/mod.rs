@@ -349,8 +349,8 @@ mod printer;
 pub fn parse(
     format: impl AsRef<[u8]>,
     input: impl AsRef<[u8]>,
-) -> Result<BrokenDownTime, Error> {
-    BrokenDownTime::parse(format, input)
+) -> Result<BrokenDownTime, Error> { unreachable!() 
+
 }
 
 /// Format the given broken down time using the format string given.
@@ -492,9 +492,9 @@ impl<C> Config<C> {
     /// Set the implementation of [`Custom`] to use in `strtime`-style APIs
     /// that use this configuration.
     #[inline]
-    pub fn custom<U: Custom>(self, custom: U) -> Config<U> {
-        Config { custom, lenient: self.lenient }
-    }
+    pub fn custom<U: Custom>(self, custom: U) -> Config<U> { unreachable!() 
+
+}
 
     /// Enable lenient formatting.
     ///
@@ -572,9 +572,9 @@ impl<C> Config<C> {
     /// );
     /// ```
     #[inline]
-    pub fn lenient(self, yes: bool) -> Config<C> {
-        Config { lenient: yes, ..self }
-    }
+    pub fn lenient(self, yes: bool) -> Config<C> { unreachable!() 
+
+}
 }
 
 /// An interface for customizing `strtime`-style parsing and formatting.
@@ -671,13 +671,13 @@ pub trait Custom: Sized {
         ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        if matches!(ext.flag, Some(Flag::Uppercase)) {
-            tm.format_with_config(config, "%Y M%m %-d, %^a %H:%M:%S", wtr)
-        } else {
-            tm.format_with_config(config, "%Y M%m %-d, %a %H:%M:%S", wtr)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Called when formatting a datetime with the `%x` flag.
     ///
@@ -688,10 +688,10 @@ pub trait Custom: Sized {
         _ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        // 2025 M04 27
-        tm.format_with_config(config, "%Y M%m %-d", wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Called when formatting a datetime with the `%X` flag.
     ///
@@ -702,9 +702,9 @@ pub trait Custom: Sized {
         _ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        tm.format_with_config(config, "%H:%M:%S", wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Called when formatting a datetime with the `%r` flag.
     ///
@@ -715,13 +715,13 @@ pub trait Custom: Sized {
         ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        if matches!(ext.flag, Some(Flag::Uppercase)) {
-            tm.format_with_config(config, "%-I:%M:%S %^p", wtr)
-        } else {
-            tm.format_with_config(config, "%-I:%M:%S %p", wtr)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The default trait implementation of [`Custom`].
@@ -802,13 +802,13 @@ impl Custom for PosixCustom {
         ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        if matches!(ext.flag, Some(Flag::Uppercase)) {
-            tm.format_with_config(config, "%^a %^b %e %H:%M:%S %Y", wtr)
-        } else {
-            tm.format_with_config(config, "%a %b %e %H:%M:%S %Y", wtr)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn format_date<W: Write>(
         &self,
@@ -816,9 +816,9 @@ impl Custom for PosixCustom {
         _ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        tm.format_with_config(config, "%m/%d/%y", wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn format_time<W: Write>(
         &self,
@@ -826,9 +826,9 @@ impl Custom for PosixCustom {
         _ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        tm.format_with_config(config, "%H:%M:%S", wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn format_12hour_time<W: Write>(
         &self,
@@ -836,13 +836,13 @@ impl Custom for PosixCustom {
         ext: &Extension,
         tm: &BrokenDownTime,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        if matches!(ext.flag, Some(Flag::Uppercase)) {
-            tm.format_with_config(config, "%I:%M:%S %^p", wtr)
-        } else {
-            tm.format_with_config(config, "%I:%M:%S %p", wtr)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The "broken down time" used by parsing and formatting.
@@ -952,20 +952,20 @@ impl BrokenDownTime {
     pub fn parse(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<BrokenDownTime, Error> {
-        BrokenDownTime::parse_mono(format.as_ref(), input.as_ref())
-    }
+    ) -> Result<BrokenDownTime, Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn parse_mono(fmt: &[u8], inp: &[u8]) -> Result<BrokenDownTime, Error> {
-        let mut pieces = BrokenDownTime::default();
-        let mut p = Parser { fmt, inp, tm: &mut pieces };
-        p.parse().context(E::FailedStrptime)?;
-        if !p.inp.is_empty() {
-            return Err(Error::from(E::unconsumed(p.inp)));
-        }
-        Ok(pieces)
-    }
+    fn parse_mono(fmt: &[u8], inp: &[u8]) -> Result<BrokenDownTime, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Parse a prefix of the given `input` according to the given `format`
     /// string. The offset returned corresponds to the number of bytes parsed.
@@ -1053,22 +1053,22 @@ impl BrokenDownTime {
     pub fn parse_prefix(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<(BrokenDownTime, usize), Error> {
-        BrokenDownTime::parse_prefix_mono(format.as_ref(), input.as_ref())
-    }
+    ) -> Result<(BrokenDownTime, usize), Error> { unreachable!() 
+
+}
 
     #[inline]
     fn parse_prefix_mono(
         fmt: &[u8],
         inp: &[u8],
-    ) -> Result<(BrokenDownTime, usize), Error> {
-        let mkoffset = util::parse::offseter(inp);
-        let mut pieces = BrokenDownTime::default();
-        let mut p = Parser { fmt, inp, tm: &mut pieces };
-        p.parse().context(E::FailedStrptime)?;
-        let remainder = mkoffset(p.inp);
-        Ok((pieces, remainder))
-    }
+    ) -> Result<(BrokenDownTime, usize), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Format this broken down time using the format string given.
     ///
@@ -1114,9 +1114,9 @@ impl BrokenDownTime {
         &self,
         format: impl AsRef<[u8]>,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        self.format_with_config(&Config::new(), format, &mut wtr)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Format this broken down time with a specific configuration using the
     /// format string given.
@@ -1165,15 +1165,15 @@ impl BrokenDownTime {
         config: &Config<L>,
         format: impl AsRef<[u8]>,
         wtr: &mut W,
-    ) -> Result<(), Error> {
-        let fmt = format.as_ref();
-        let mut buf = ArrayBuffer::<100>::default();
-        let mut bbuf = buf.as_borrowed();
-        let mut wtr = BorrowedWriter::new(&mut bbuf, wtr);
-        let mut formatter = Formatter { config, fmt, tm: self, wtr: &mut wtr };
-        formatter.format().context(E::FailedStrftime)?;
-        wtr.finish()
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Format this broken down time using the format string given into a new
     /// `String`.
@@ -1215,12 +1215,12 @@ impl BrokenDownTime {
     pub fn to_string(
         &self,
         format: impl AsRef<[u8]>,
-    ) -> Result<alloc::string::String, Error> {
-        let format = format.as_ref();
-        let mut buf = alloc::string::String::with_capacity(format.len());
-        self.format(format, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Format this broken down time with a specific configuration using the
     /// format string given into a new `String`.
@@ -1268,12 +1268,12 @@ impl BrokenDownTime {
         &self,
         config: &Config<L>,
         format: impl AsRef<[u8]>,
-    ) -> Result<alloc::string::String, Error> {
-        let format = format.as_ref();
-        let mut buf = alloc::string::String::with_capacity(format.len());
-        self.format_with_config(config, format, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Extracts a zoned datetime from this broken down time.
     ///
@@ -1375,9 +1375,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_zoned(&self) -> Result<Zoned, Error> {
-        self.to_zoned_with(crate::tz::db())
-    }
+    pub fn to_zoned(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Extracts a zoned datetime from this broken down time and uses the time
     /// zone database given for any IANA time zone identifier lookups.
@@ -1443,70 +1443,70 @@ impl BrokenDownTime {
     pub fn to_zoned_with(
         &self,
         db: &TimeZoneDatabase,
-    ) -> Result<Zoned, Error> {
-        match (self.offset, self.iana_time_zone()) {
-            (None, None) => {
-                if let Some(ts) = self.timestamp {
-                    return Ok(ts.to_zoned(TimeZone::unknown()));
-                }
-                Err(Error::from(E::ZonedOffsetOrTz))
-            }
-            (Some(offset), None) => {
-                let ts = match self.timestamp {
-                    Some(ts) => ts,
-                    None => {
-                        let dt = self
-                            .to_datetime()
-                            .context(E::RequiredDateTimeForZoned)?;
-                        let ts = offset
-                            .to_timestamp(dt)
-                            .context(E::RangeTimestamp)?;
-                        ts
-                    }
-                };
-                Ok(ts.to_zoned(TimeZone::fixed(offset)))
-            }
-            (None, Some(iana)) => {
-                let tz = db.get(iana)?;
-                match self.timestamp {
-                    Some(ts) => Ok(ts.to_zoned(tz)),
-                    None => {
-                        let dt = self
-                            .to_datetime()
-                            .context(E::RequiredDateTimeForZoned)?;
-                        Ok(tz.to_zoned(dt)?)
-                    }
-                }
-            }
-            (Some(offset), Some(iana)) => {
-                let tz = db.get(iana)?;
-                match self.timestamp {
-                    Some(ts) => {
-                        let zdt = ts.to_zoned(tz);
-                        if zdt.offset() != offset {
-                            return Err(Error::from(E::MismatchOffset {
-                                parsed: offset,
-                                got: zdt.offset(),
-                            }));
-                        }
-                        Ok(zdt)
-                    }
-                    None => {
-                        let dt = self
-                            .to_datetime()
-                            .context(E::RequiredDateTimeForZoned)?;
-                        let azdt =
-                            OffsetConflict::Reject.resolve(dt, offset, tz)?;
-                        // Guaranteed that if OffsetConflict::Reject doesn't
-                        // reject, then we get back an unambiguous zoned
-                        // datetime.
-                        let zdt = azdt.unambiguous().unwrap();
-                        Ok(zdt)
-                    }
-                }
-            }
-        }
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extracts a timestamp from this broken down time.
     ///
@@ -1587,22 +1587,22 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_timestamp(&self) -> Result<Timestamp, Error> {
-        // Previously, I had used this as the "fast path" and
-        // put the conversion code below into a cold unlineable
-        // function. But this "fast path" is actually the unusual
-        // case. It's rare to parse a timestamp (as an integer
-        // number of seconds since the Unix epoch) directly.
-        // So the code below, while bigger, is the common case.
-        // So it probably makes sense to keep it inlined.
-        if let Some(timestamp) = self.timestamp() {
-            return Ok(timestamp);
-        }
-        let dt =
-            self.to_datetime().context(E::RequiredDateTimeForTimestamp)?;
-        let offset = self.offset.ok_or(E::RequiredOffsetForTimestamp)?;
-        offset.to_timestamp(dt).context(E::RangeTimestamp)
-    }
+    pub fn to_timestamp(&self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extracts a civil datetime from this broken down time.
     ///
@@ -1630,11 +1630,11 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_datetime(&self) -> Result<DateTime, Error> {
-        let date = self.to_date().context(E::RequiredDateForDateTime)?;
-        let time = self.to_time().context(E::RequiredTimeForDateTime)?;
-        Ok(DateTime::from_parts(date, time))
-    }
+    pub fn to_datetime(&self) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+}
 
     /// Extracts a civil date from this broken down time.
     ///
@@ -1675,172 +1675,172 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_date(&self) -> Result<Date, Error> {
-        #[cold]
-        #[inline(never)]
-        fn to_date(tm: &BrokenDownTime) -> Result<Date, Error> {
-            let Some(year) = tm.year else {
-                // The Gregorian year and ISO week year may be parsed
-                // separately. That is, they are two different fields. So if
-                // the Gregorian year is absent, we might still have an ISO
-                // 8601 week date.
-                if let Some(date) = tm.to_date_from_iso()? {
-                    return Ok(date);
-                }
-                return Err(Error::from(E::RequiredYearForDate));
-            };
-            let mut date = tm.to_date_from_gregorian(year)?;
-            if date.is_none() {
-                date = tm.to_date_from_iso()?;
-            }
-            if date.is_none() {
-                date = tm.to_date_from_day_of_year(year)?;
-            }
-            if date.is_none() {
-                date = tm.to_date_from_week_sun(year)?;
-            }
-            if date.is_none() {
-                date = tm.to_date_from_week_mon(year)?;
-            }
-            let Some(date) = date else {
-                return Err(Error::from(E::RequiredSomeDayForDate));
-            };
-            if let Some(weekday) = tm.weekday {
-                if weekday != date.weekday() {
-                    return Err(Error::from(E::MismatchWeekday {
-                        parsed: weekday,
-                        got: date.weekday(),
-                    }));
-                }
-            }
-            Ok(date)
-        }
+    pub fn to_date(&self) -> Result<Date, Error> { unreachable!() 
 
-        // The common case is a simple Gregorian date.
-        // We put the rest behind a non-inlineable function
-        // to avoid code bloat for very uncommon cases.
-        let (Some(year), Some(month), Some(day)) =
-            (self.year, self.month, self.day)
-        else {
-            return to_date(self);
-        };
-        let date = Date::new(year, month, day).context(E::InvalidDate)?;
-        if let Some(weekday) = self.weekday {
-            if weekday != date.weekday() {
-                return Err(Error::from(E::MismatchWeekday {
-                    parsed: weekday,
-                    got: date.weekday(),
-                }));
-            }
-        }
-        Ok(date)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn to_date_from_gregorian(
         &self,
         year: i16,
-    ) -> Result<Option<Date>, Error> {
-        let (Some(month), Some(day)) = (self.month, self.day) else {
-            return Ok(None);
-        };
-        Ok(Some(Date::new(year, month, day).context(E::InvalidDate)?))
-    }
+    ) -> Result<Option<Date>, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn to_date_from_day_of_year(
         &self,
         year: i16,
-    ) -> Result<Option<Date>, Error> {
-        let Some(doy) = self.day_of_year else { return Ok(None) };
-        Ok(Some({
-            let first = Date::new(year, 1, 1).unwrap();
-            first.with().day_of_year(doy).build().context(E::InvalidDate)?
-        }))
-    }
+    ) -> Result<Option<Date>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn to_date_from_iso(&self) -> Result<Option<Date>, Error> {
-        let (Some(y), Some(w), Some(d)) =
-            (self.iso_week_year, self.iso_week, self.weekday)
-        else {
-            return Ok(None);
-        };
-        let wd = ISOWeekDate::new(y, w, d).context(E::InvalidISOWeekDate)?;
-        Ok(Some(wd.date()))
-    }
+    fn to_date_from_iso(&self) -> Result<Option<Date>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn to_date_from_week_sun(&self, year: i16) -> Result<Option<Date>, Error> {
-        let (Some(week), Some(weekday)) = (self.week_sun, self.weekday) else {
-            return Ok(None);
-        };
-        let week = i16::from(week);
-        let wday = i16::from(weekday.to_sunday_zero_offset());
-        let first_of_year = Date::new(year, 1, 1).context(E::InvalidDate)?;
-        let first_sunday = first_of_year
-            .nth_weekday_of_month(1, Weekday::Sunday)
-            .map(|d| d.day_of_year())
-            .context(E::InvalidDate)?;
-        let doy = if week == 0 {
-            let days_before_first_sunday = 7 - wday;
-            let doy = first_sunday
-                .checked_sub(days_before_first_sunday)
-                .ok_or(E::InvalidWeekdaySunday { got: weekday })?;
-            if doy == 0 {
-                return Err(Error::from(E::InvalidWeekdaySunday {
-                    got: weekday,
-                }));
-            }
-            doy
-        } else {
-            let days_since_first_sunday = (week - 1) * 7 + wday;
-            let doy = first_sunday + days_since_first_sunday;
-            doy
-        };
-        let date = first_of_year
-            .with()
-            .day_of_year(doy)
-            .build()
-            .context(E::InvalidDate)?;
-        Ok(Some(date))
-    }
+    fn to_date_from_week_sun(&self, year: i16) -> Result<Option<Date>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn to_date_from_week_mon(&self, year: i16) -> Result<Option<Date>, Error> {
-        let (Some(week), Some(weekday)) = (self.week_mon, self.weekday) else {
-            return Ok(None);
-        };
-        let week = i16::from(week);
-        let wday = i16::from(weekday.to_monday_zero_offset());
-        let first_of_year = Date::new(year, 1, 1).context(E::InvalidDate)?;
-        let first_monday = first_of_year
-            .nth_weekday_of_month(1, Weekday::Monday)
-            .map(|d| d.day_of_year())
-            .context(E::InvalidDate)?;
-        let doy = if week == 0 {
-            let days_before_first_monday = 7 - wday;
-            let doy = first_monday
-                .checked_sub(days_before_first_monday)
-                .ok_or(E::InvalidWeekdayMonday { got: weekday })?;
-            if doy == 0 {
-                return Err(Error::from(E::InvalidWeekdayMonday {
-                    got: weekday,
-                }));
-            }
-            doy
-        } else {
-            let days_since_first_monday = (week - 1) * 7 + wday;
-            let doy = first_monday + days_since_first_monday;
-            doy
-        };
-        let date = first_of_year
-            .with()
-            .day_of_year(doy)
-            .build()
-            .context(E::InvalidDate)?;
-        Ok(Some(date))
-    }
+    fn to_date_from_week_mon(&self, year: i16) -> Result<Option<Date>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extracts a civil time from this broken down time.
     ///
@@ -1917,39 +1917,39 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_time(&self) -> Result<Time, Error> {
-        let Some(hour) = self.hour() else {
-            if self.minute.is_some() {
-                return Err(Error::from(E::MissingTimeHourForMinute));
-            }
-            if self.second.is_some() {
-                return Err(Error::from(E::MissingTimeHourForSecond));
-            }
-            if self.subsec.is_some() {
-                return Err(Error::from(E::MissingTimeHourForFractional));
-            }
-            return Ok(Time::midnight());
-        };
-        let Some(minute) = self.minute() else {
-            if self.second.is_some() {
-                return Err(Error::from(E::MissingTimeMinuteForSecond));
-            }
-            if self.subsec.is_some() {
-                return Err(Error::from(E::MissingTimeMinuteForFractional));
-            }
-            return Time::new(hour, 0, 0, 0);
-        };
-        let Some(second) = self.second() else {
-            if self.subsec.is_some() {
-                return Err(Error::from(E::MissingTimeSecondForFractional));
-            }
-            return Time::new(hour, minute, 0, 0);
-        };
-        let Some(subsec) = self.subsec else {
-            return Time::new(hour, minute, second, 0);
-        };
-        Time::new(hour, minute, second, subsec)
-    }
+    pub fn to_time(&self) -> Result<Time, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the parsed year, if available.
     ///
@@ -1988,9 +1988,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn year(&self) -> Option<i16> {
-        self.year
-    }
+    pub fn year(&self) -> Option<i16> { unreachable!() 
+
+}
 
     /// Returns the parsed month, if available.
     ///
@@ -2013,9 +2013,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn month(&self) -> Option<i8> {
-        self.month
-    }
+    pub fn month(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed day, if available.
     ///
@@ -2052,9 +2052,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day(&self) -> Option<i8> {
-        self.day
-    }
+    pub fn day(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed day of the year (1-366), if available.
     ///
@@ -2123,9 +2123,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day_of_year(&self) -> Option<i16> {
-        self.day_of_year
-    }
+    pub fn day_of_year(&self) -> Option<i16> { unreachable!() 
+
+}
 
     /// Returns the parsed ISO 8601 week-based year, if available.
     ///
@@ -2164,9 +2164,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn iso_week_year(&self) -> Option<i16> {
-        self.iso_week_year
-    }
+    pub fn iso_week_year(&self) -> Option<i16> { unreachable!() 
+
+}
 
     /// Returns the parsed ISO 8601 week-based number, if available.
     ///
@@ -2190,9 +2190,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn iso_week(&self) -> Option<i8> {
-        self.iso_week
-    }
+    pub fn iso_week(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the Sunday based week number.
     ///
@@ -2214,9 +2214,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn sunday_based_week(&self) -> Option<i8> {
-        self.week_sun
-    }
+    pub fn sunday_based_week(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the Monday based week number.
     ///
@@ -2238,9 +2238,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn monday_based_week(&self) -> Option<i8> {
-        self.week_mon
-    }
+    pub fn monday_based_week(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed hour, if available.
     ///
@@ -2276,9 +2276,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn hour(&self) -> Option<i8> {
-        self.hour
-    }
+    pub fn hour(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed minute, if available.
     ///
@@ -2295,9 +2295,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn minute(&self) -> Option<i8> {
-        self.minute
-    }
+    pub fn minute(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed second, if available.
     ///
@@ -2314,9 +2314,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn second(&self) -> Option<i8> {
-        self.second
-    }
+    pub fn second(&self) -> Option<i8> { unreachable!() 
+
+}
 
     /// Returns the parsed subsecond nanosecond, if available.
     ///
@@ -2349,9 +2349,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(&self) -> Option<i32> {
-        self.subsec
-    }
+    pub fn subsec_nanosecond(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Returns the parsed offset, if available.
     ///
@@ -2383,9 +2383,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Option<Offset> {
-        self.offset
-    }
+    pub fn offset(&self) -> Option<Offset> { unreachable!() 
+
+}
 
     /// Returns the time zone IANA identifier, if available.
     ///
@@ -2413,16 +2413,16 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn iana_time_zone(&self) -> Option<&str> {
-        #[cfg(feature = "alloc")]
-        {
-            self.iana.as_deref()
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            None
-        }
-    }
+    pub fn iana_time_zone(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the parsed weekday, if available.
     ///
@@ -2466,9 +2466,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn weekday(&self) -> Option<Weekday> {
-        self.weekday
-    }
+    pub fn weekday(&self) -> Option<Weekday> { unreachable!() 
+
+}
 
     /// Returns the parsed meridiem, if available.
     ///
@@ -2495,9 +2495,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn meridiem(&self) -> Option<Meridiem> {
-        self.meridiem
-    }
+    pub fn meridiem(&self) -> Option<Meridiem> { unreachable!() 
+
+}
 
     /// Returns the parsed timestamp, if available.
     ///
@@ -2549,9 +2549,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn timestamp(&self) -> Option<Timestamp> {
-        self.timestamp
-    }
+    pub fn timestamp(&self) -> Option<Timestamp> { unreachable!() 
+
+}
 
     /// Set the year on this broken down time.
     ///
@@ -2573,10 +2573,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_year(&mut self, year: Option<i16>) -> Result<(), Error> {
-        self.year = year.map(b::Year::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_year(&mut self, year: Option<i16>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the month on this broken down time.
     ///
@@ -2598,10 +2598,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_month(&mut self, month: Option<i8>) -> Result<(), Error> {
-        self.month = month.map(b::Month::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_month(&mut self, month: Option<i8>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the day on this broken down time.
     ///
@@ -2634,10 +2634,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_day(&mut self, day: Option<i8>) -> Result<(), Error> {
-        self.day = day.map(b::Day::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_day(&mut self, day: Option<i8>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the day of year on this broken down time.
     ///
@@ -2669,10 +2669,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_day_of_year(&mut self, day: Option<i16>) -> Result<(), Error> {
-        self.day_of_year = day.map(b::DayOfYear::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_day_of_year(&mut self, day: Option<i16>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the ISO 8601 week-based year on this broken down time.
     ///
@@ -2697,10 +2697,10 @@ impl BrokenDownTime {
     pub fn set_iso_week_year(
         &mut self,
         year: Option<i16>,
-    ) -> Result<(), Error> {
-        self.iso_week_year = year.map(b::ISOYear::check).transpose()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the ISO 8601 week-based number on this broken down time.
     ///
@@ -2734,10 +2734,10 @@ impl BrokenDownTime {
     pub fn set_iso_week(
         &mut self,
         week_number: Option<i8>,
-    ) -> Result<(), Error> {
-        self.iso_week = week_number.map(b::ISOWeek::check).transpose()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the Sunday based week number.
     ///
@@ -2762,10 +2762,10 @@ impl BrokenDownTime {
     pub fn set_sunday_based_week(
         &mut self,
         week_number: Option<i8>,
-    ) -> Result<(), Error> {
-        self.week_sun = week_number.map(b::WeekNum::check).transpose()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the Monday based week number.
     ///
@@ -2790,10 +2790,10 @@ impl BrokenDownTime {
     pub fn set_monday_based_week(
         &mut self,
         week_number: Option<i8>,
-    ) -> Result<(), Error> {
-        self.week_mon = week_number.map(b::WeekNum::check).transpose()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the hour on this broken down time.
     ///
@@ -2816,13 +2816,13 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_hour(&mut self, hour: Option<i8>) -> Result<(), Error> {
-        self.hour = hour.map(b::Hour::check).transpose()?;
-        if let Some(meridiem) = self.meridiem {
-            self.hour = self.hour.map(|hour| meridiem.adjust_hour(hour));
-        }
-        Ok(())
-    }
+    pub fn set_hour(&mut self, hour: Option<i8>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the minute on this broken down time.
     ///
@@ -2846,10 +2846,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_minute(&mut self, minute: Option<i8>) -> Result<(), Error> {
-        self.minute = minute.map(b::Minute::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_minute(&mut self, minute: Option<i8>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the second on this broken down time.
     ///
@@ -2875,10 +2875,10 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_second(&mut self, second: Option<i8>) -> Result<(), Error> {
-        self.second = second.map(b::Second::check).transpose()?;
-        Ok(())
-    }
+    pub fn set_second(&mut self, second: Option<i8>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Set the subsecond nanosecond on this broken down time.
     ///
@@ -2905,11 +2905,11 @@ impl BrokenDownTime {
     pub fn set_subsec_nanosecond(
         &mut self,
         subsec_nanosecond: Option<i32>,
-    ) -> Result<(), Error> {
-        self.subsec =
-            subsec_nanosecond.map(b::SubsecNanosecond::check).transpose()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// Set the time zone offset on this broken down time.
     ///
@@ -2966,9 +2966,9 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_offset(&mut self, offset: Option<Offset>) {
-        self.offset = offset;
-    }
+    pub fn set_offset(&mut self, offset: Option<Offset>) { unreachable!() 
+
+}
 
     /// Set the IANA time zone identifier on this broken down time.
     ///
@@ -3035,9 +3035,9 @@ impl BrokenDownTime {
     /// ```
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn set_iana_time_zone(&mut self, id: Option<alloc::string::String>) {
-        self.iana = id;
-    }
+    pub fn set_iana_time_zone(&mut self, id: Option<alloc::string::String>) { unreachable!() 
+
+}
 
     /// Set the weekday on this broken down time.
     ///
@@ -3078,9 +3078,9 @@ impl BrokenDownTime {
     /// is useful for interacting with systems that don't do strict error
     /// checking.
     #[inline]
-    pub fn set_weekday(&mut self, weekday: Option<Weekday>) {
-        self.weekday = weekday;
-    }
+    pub fn set_weekday(&mut self, weekday: Option<Weekday>) { unreachable!() 
+
+}
 
     /// Set the meridiem (AM/PM). This is most useful when doing custom
     /// parsing that involves 12-hour time.
@@ -3135,12 +3135,12 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_meridiem(&mut self, meridiem: Option<Meridiem>) {
-        if let Some(meridiem) = meridiem {
-            self.hour = self.hour.map(|hour| meridiem.adjust_hour(hour));
-        }
-        self.meridiem = meridiem;
-    }
+    pub fn set_meridiem(&mut self, meridiem: Option<Meridiem>) { unreachable!() 
+
+
+
+
+}
 
     /// Set an explicit timestamp for this `BrokenDownTime`.
     ///
@@ -3179,91 +3179,91 @@ impl BrokenDownTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn set_timestamp(&mut self, timestamp: Option<Timestamp>) {
-        self.timestamp = timestamp;
-    }
+    pub fn set_timestamp(&mut self, timestamp: Option<Timestamp>) { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for BrokenDownTime {
-    fn from(zdt: &'a Zoned) -> BrokenDownTime {
-        // let offset_info = zdt.time_zone().to_offset_info(zdt.timestamp());
-        #[cfg(feature = "alloc")]
-        let iana = {
-            use alloc::string::ToString;
-            zdt.time_zone().iana_name().map(|s| s.to_string())
-        };
-        BrokenDownTime {
-            offset: Some(zdt.offset()),
-            timestamp: Some(zdt.timestamp()),
-            tz: Some(zdt.time_zone().clone()),
-            #[cfg(feature = "alloc")]
-            iana,
-            ..BrokenDownTime::from(zdt.datetime())
-        }
-    }
+    fn from(zdt: &'a Zoned) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Timestamp> for BrokenDownTime {
-    fn from(ts: Timestamp) -> BrokenDownTime {
-        let dt = Offset::UTC.to_datetime(ts);
-        BrokenDownTime {
-            offset: Some(Offset::UTC),
-            timestamp: Some(ts),
-            ..BrokenDownTime::from(dt)
-        }
-    }
+    fn from(ts: Timestamp) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<DateTime> for BrokenDownTime {
-    fn from(dt: DateTime) -> BrokenDownTime {
-        let (d, t) = (dt.date(), dt.time());
-        BrokenDownTime {
-            year: Some(d.year()),
-            month: Some(d.month()),
-            day: Some(d.day()),
-            hour: Some(t.hour()),
-            minute: Some(t.minute()),
-            second: Some(t.second()),
-            subsec: Some(t.subsec_nanosecond()),
-            meridiem: Some(Meridiem::from(t)),
-            ..BrokenDownTime::default()
-        }
-    }
+    fn from(dt: DateTime) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Date> for BrokenDownTime {
-    fn from(d: Date) -> BrokenDownTime {
-        BrokenDownTime {
-            year: Some(d.year()),
-            month: Some(d.month()),
-            day: Some(d.day()),
-            ..BrokenDownTime::default()
-        }
-    }
+    fn from(d: Date) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<ISOWeekDate> for BrokenDownTime {
-    fn from(wd: ISOWeekDate) -> BrokenDownTime {
-        BrokenDownTime {
-            iso_week_year: Some(wd.year()),
-            iso_week: Some(wd.week()),
-            weekday: Some(wd.weekday()),
-            ..BrokenDownTime::default()
-        }
-    }
+    fn from(wd: ISOWeekDate) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<Time> for BrokenDownTime {
-    fn from(t: Time) -> BrokenDownTime {
-        BrokenDownTime {
-            hour: Some(t.hour()),
-            minute: Some(t.minute()),
-            second: Some(t.second()),
-            subsec: Some(t.subsec_nanosecond()),
-            meridiem: Some(Meridiem::from(t)),
-            ..BrokenDownTime::default()
-        }
-    }
+    fn from(t: Time) -> BrokenDownTime { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A "lazy" implementation of `std::fmt::Display` for `strftime`.
@@ -3331,20 +3331,20 @@ pub struct Display<'f> {
 }
 
 impl<'f> core::fmt::Display for Display<'f> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        self.tm.format(self.fmt, StdFmtWrite(f)).map_err(|_| core::fmt::Error)
-    }
+
+
+}
 }
 
 impl<'f> core::fmt::Debug for Display<'f> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Display")
-            .field("fmt", &escape::Bytes(self.fmt))
-            .field("tm", &self.tm)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A label to disambiguate hours on a 12-hour clock.
@@ -3365,22 +3365,22 @@ pub enum Meridiem {
 
 impl Meridiem {
     /// Adjusts 12-hour to 24-hour based on meridiem.
-    fn adjust_hour(self, hour: i8) -> i8 {
-        match self {
-            Meridiem::AM => hour % 12,
-            Meridiem::PM => (hour % 12) + 12,
-        }
-    }
+    fn adjust_hour(self, hour: i8) -> i8 { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Time> for Meridiem {
-    fn from(t: Time) -> Meridiem {
-        if t.hour() < 12 {
-            Meridiem::AM
-        } else {
-            Meridiem::PM
-        }
-    }
+    fn from(t: Time) -> Meridiem { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// These are "extensions" to the standard `strftime` conversion specifiers.
@@ -3406,23 +3406,23 @@ impl Extension {
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_flag<'i>(
         fmt: &'i [u8],
-    ) -> Result<(Option<Flag>, &'i [u8]), Error> {
-        let (&byte, tail) = fmt.split_first().unwrap();
-        let flag = match byte {
-            b'_' => Flag::PadSpace,
-            b'0' => Flag::PadZero,
-            b'-' => Flag::NoPad,
-            b'^' => Flag::Uppercase,
-            b'#' => Flag::Swapcase,
-            _ => return Ok((None, fmt)),
-        };
-        if tail.is_empty() {
-            return Err(Error::from(E::ExpectedDirectiveAfterFlag {
-                flag: byte,
-            }));
-        }
-        Ok((Some(flag), tail))
-    }
+    ) -> Result<(Option<Flag>, &'i [u8]), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional width that comes after a (possibly absent) flag and
     /// before the specifier directive itself. And if a width is parsed, the
@@ -3436,22 +3436,22 @@ impl Extension {
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_width<'i>(
         fmt: &'i [u8],
-    ) -> Result<(Option<u8>, &'i [u8]), Error> {
-        let mut digits = 0;
-        while digits < fmt.len() && fmt[digits].is_ascii_digit() {
-            digits += 1;
-        }
-        if digits == 0 {
-            return Ok((None, fmt));
-        }
-        let (digits, fmt) = fmt.split_at(digits);
-        let width = util::parse::i64(digits).context(E::FailedWidth)?;
-        let width = u8::try_from(width).map_err(|_| E::RangeWidth)?;
-        if fmt.is_empty() {
-            return Err(Error::from(E::ExpectedDirectiveAfterWidth));
-        }
-        Ok((Some(width), fmt))
-    }
+    ) -> Result<(Option<u8>, &'i [u8]), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional number of colons.
     ///
@@ -3461,17 +3461,17 @@ impl Extension {
     /// This supports parsing up to 3 colons. The colons are used in some cases
     /// for alternate specifiers. e.g., `%:Q` or `%:::z`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_colons<'i>(fmt: &'i [u8]) -> Result<(u8, &'i [u8]), Error> {
-        let mut colons = 0;
-        while colons < 3 && colons < fmt.len() && fmt[colons] == b':' {
-            colons += 1;
-        }
-        let fmt = &fmt[usize::from(colons)..];
-        if colons > 0 && fmt.is_empty() {
-            return Err(Error::from(E::ExpectedDirectiveAfterColons));
-        }
-        Ok((u8::try_from(colons).unwrap(), fmt))
-    }
+    fn parse_colons<'i>(fmt: &'i [u8]) -> Result<(u8, &'i [u8]), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The different flags one can set. They are mutually exclusive.
@@ -3486,30 +3486,30 @@ enum Flag {
 
 /// Returns the "full" weekday name.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn weekday_name_full(wd: Weekday) -> &'static str {
-    match wd {
-        Weekday::Sunday => "Sunday",
-        Weekday::Monday => "Monday",
-        Weekday::Tuesday => "Tuesday",
-        Weekday::Wednesday => "Wednesday",
-        Weekday::Thursday => "Thursday",
-        Weekday::Friday => "Friday",
-        Weekday::Saturday => "Saturday",
-    }
+fn weekday_name_full(wd: Weekday) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns an abbreviated weekday name.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn weekday_name_abbrev(wd: Weekday) -> &'static str {
-    match wd {
-        Weekday::Sunday => "Sun",
-        Weekday::Monday => "Mon",
-        Weekday::Tuesday => "Tue",
-        Weekday::Wednesday => "Wed",
-        Weekday::Thursday => "Thu",
-        Weekday::Friday => "Fri",
-        Weekday::Saturday => "Sat",
-    }
+fn weekday_name_abbrev(wd: Weekday) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the "full" month name.
@@ -3518,22 +3518,22 @@ fn weekday_name_abbrev(wd: Weekday) -> &'static str {
 ///
 /// When the given value is not in the range `1..=12`.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn month_name_full(month: i8) -> &'static str {
-    match month {
-        1 => "January",
-        2 => "February",
-        3 => "March",
-        4 => "April",
-        5 => "May",
-        6 => "June",
-        7 => "July",
-        8 => "August",
-        9 => "September",
-        10 => "October",
-        11 => "November",
-        12 => "December",
-        unk => unreachable!("invalid month {unk}"),
-    }
+fn month_name_full(month: i8) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the abbreviated month name.
@@ -3542,22 +3542,22 @@ fn month_name_full(month: i8) -> &'static str {
 ///
 /// When the given value is not in the range `1..=12`.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn month_name_abbrev(month: i8) -> &'static str {
-    match month {
-        1 => "Jan",
-        2 => "Feb",
-        3 => "Mar",
-        4 => "Apr",
-        5 => "May",
-        6 => "Jun",
-        7 => "Jul",
-        8 => "Aug",
-        9 => "Sep",
-        10 => "Oct",
-        11 => "Nov",
-        12 => "Dec",
-        unk => unreachable!("invalid month {unk}"),
-    }
+fn month_name_abbrev(month: i8) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

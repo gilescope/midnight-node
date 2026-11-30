@@ -94,9 +94,9 @@ impl si128 {
     }
 
     #[inline]
-    pub fn as_i64x2(self) -> i64x2 {
-        i64x2(self.0)
-    }
+    pub fn as_i64x2(self) -> i64x2 { unreachable!() 
+
+}
 
     #[target_feature(enable = "sse2")]
     #[inline]

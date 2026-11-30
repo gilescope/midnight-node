@@ -121,28 +121,28 @@ impl<T> private::Sealed<T> for &mut [T] {
     type Output = usize;
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr(), self.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        len
-    }
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> private::Sealed<T> for &mut [T; N] {
     type Output = usize;
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr(), N)
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        len
-    }
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
+
+}
 }
 
 // `Vec` implements `DerefMut` to `&mut [T]`, however it doesn't get
@@ -153,52 +153,52 @@ impl<T> private::Sealed<T> for &mut Vec<T> {
     type Output = usize;
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr(), self.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        len
-    }
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, T> private::Sealed<T> for &'a mut [MaybeUninit<T>] {
     type Output = (&'a mut [T], &'a mut [MaybeUninit<T>]);
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr().cast(), self.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        let (init, uninit) = self.split_at_mut(len);
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
 
-        // SAFETY: The user asserts that the slice is now initialized.
-        let init = slice::from_raw_parts_mut(init.as_mut_ptr().cast::<T>(), init.len());
 
-        (init, uninit)
-    }
+
+
+
+
+}
 }
 
 impl<'a, T, const N: usize> private::Sealed<T> for &'a mut [MaybeUninit<T>; N] {
     type Output = (&'a mut [T], &'a mut [MaybeUninit<T>]);
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr().cast(), self.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        let (init, uninit) = self.split_at_mut(len);
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
 
-        // SAFETY: The user asserts that the slice is now initialized.
-        let init = slice::from_raw_parts_mut(init.as_mut_ptr().cast::<T>(), init.len());
 
-        (init, uninit)
-    }
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -206,19 +206,19 @@ impl<'a, T> private::Sealed<T> for &'a mut Vec<MaybeUninit<T>> {
     type Output = (&'a mut [T], &'a mut [MaybeUninit<T>]);
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        (self.as_mut_ptr().cast(), self.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        let (init, uninit) = self.split_at_mut(len);
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
 
-        // SAFETY: The user asserts that the slice is now initialized.
-        let init = slice::from_raw_parts_mut(init.as_mut_ptr().cast::<T>(), init.len());
 
-        (init, uninit)
-    }
+
+
+
+
+}
 }
 
 /// A type that implements [`Buffer`] by appending to a `Vec`, up to its
@@ -263,15 +263,15 @@ pub struct SpareCapacity<'a, T>(&'a mut Vec<T>);
 /// ```
 #[cfg(feature = "alloc")]
 #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-pub fn spare_capacity<'a, T>(v: &'a mut Vec<T>) -> SpareCapacity<'a, T> {
-    debug_assert_ne!(
-        v.capacity(),
-        0,
-        "`extend` uses spare capacity, and never allocates new memory, so the `Vec` passed to it \
-         should have some spare capacity."
-    );
+pub fn spare_capacity<'a, T>(v: &'a mut Vec<T>) -> SpareCapacity<'a, T> { unreachable!() 
 
-    SpareCapacity(v)
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
@@ -282,17 +282,17 @@ impl<'a, T> private::Sealed<T> for SpareCapacity<'a, T> {
     type Output = usize;
 
     #[inline]
-    fn parts_mut(&mut self) -> (*mut T, usize) {
-        let spare = self.0.spare_capacity_mut();
-        (spare.as_mut_ptr().cast(), spare.len())
-    }
+    fn parts_mut(&mut self) -> (*mut T, usize) { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn assume_init(self, len: usize) -> Self::Output {
-        // We initialized `len` elements; extend the `Vec` to include them.
-        self.0.set_len(self.0.len() + len);
-        len
-    }
+    unsafe fn assume_init(self, len: usize) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 mod private {

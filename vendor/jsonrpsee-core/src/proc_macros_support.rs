@@ -15,8 +15,8 @@ pub fn log_fail_parse_as_object(err: &ErrorObjectOwned) {
 }
 
 #[cold]
-pub fn panic_fail_serialize(param: &str, err: serde_json::Error) -> ! {
-	panic!("Parameter `{param}` cannot be serialized: {err}");
+pub fn panic_fail_serialize(param: &str, err: serde_json::Error) -> ! { unreachable!() 
+
 }
 
 #[cfg(debug_assertions)]

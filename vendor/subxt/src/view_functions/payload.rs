@@ -42,9 +42,9 @@ pub trait Payload {
     fn args(&self) -> &Self::ArgsType;
 
     /// Returns the statically generated validation hash.
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        None
-    }
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // A reference to a payload is a valid payload.
@@ -52,21 +52,21 @@ impl<P: Payload + ?Sized> Payload for &'_ P {
     type ArgsType = P::ArgsType;
     type ReturnType = P::ReturnType;
 
-    fn pallet_name(&self) -> &str {
-        P::pallet_name(*self)
-    }
+    fn pallet_name(&self) -> &str { unreachable!() 
 
-    fn function_name(&self) -> &str {
-        P::function_name(*self)
-    }
+}
 
-    fn args(&self) -> &Self::ArgsType {
-        P::args(*self)
-    }
+    fn function_name(&self) -> &str { unreachable!() 
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        P::validation_hash(*self)
-    }
+}
+
+    fn args(&self) -> &Self::ArgsType { unreachable!() 
+
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 /// A View Function payload containing the generic argument data
@@ -92,21 +92,21 @@ impl<ArgsType: IntoEncodableValues, ReturnType: DecodeAsType> Payload
     type ArgsType = ArgsType;
     type ReturnType = ReturnType;
 
-    fn pallet_name(&self) -> &str {
-        &self.pallet_name
-    }
+    fn pallet_name(&self) -> &str { unreachable!() 
 
-    fn function_name(&self) -> &str {
-        &self.function_name
-    }
+}
 
-    fn args(&self) -> &Self::ArgsType {
-        &self.args
-    }
+    fn function_name(&self) -> &str { unreachable!() 
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        self.validation_hash
-    }
+}
+
+    fn args(&self) -> &Self::ArgsType { unreachable!() 
+
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 impl<ReturnTy, ArgsType> StaticPayload<ArgsType, ReturnTy> {
@@ -115,15 +115,15 @@ impl<ReturnTy, ArgsType> StaticPayload<ArgsType, ReturnTy> {
         pallet_name: impl Into<String>,
         function_name: impl Into<String>,
         args: ArgsType,
-    ) -> Self {
-        StaticPayload {
-            pallet_name: pallet_name.into().into(),
-            function_name: function_name.into().into(),
-            args,
-            validation_hash: None,
-            _marker: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Create a new static [`StaticPayload`] for a View Function call
     /// using static function name and scale-encoded argument data.
@@ -135,23 +135,23 @@ impl<ReturnTy, ArgsType> StaticPayload<ArgsType, ReturnTy> {
         function_name: &'static str,
         args: ArgsType,
         hash: [u8; 32],
-    ) -> StaticPayload<ArgsType, ReturnTy> {
-        StaticPayload {
-            pallet_name: Cow::Borrowed(pallet_name),
-            function_name: Cow::Borrowed(function_name),
-            args,
-            validation_hash: Some(hash),
-            _marker: core::marker::PhantomData,
-        }
-    }
+    ) -> StaticPayload<ArgsType, ReturnTy> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Do not validate this call prior to submitting it.
-    pub fn unvalidated(self) -> Self {
-        Self {
-            validation_hash: None,
-            ..self
-        }
-    }
+    pub fn unvalidated(self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Create a new [`DynamicPayload`] to call a View Function.
@@ -159,6 +159,6 @@ pub fn dynamic<ArgsType, ReturnType>(
     pallet_name: impl Into<String>,
     function_name: impl Into<String>,
     args: ArgsType,
-) -> DynamicPayload<ArgsType, ReturnType> {
-    DynamicPayload::new(pallet_name, function_name, args)
+) -> DynamicPayload<ArgsType, ReturnType> { unreachable!() 
+
 }

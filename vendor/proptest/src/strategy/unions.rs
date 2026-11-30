@@ -48,23 +48,23 @@ impl<T: Strategy> Union<T> {
     /// ## Panics
     ///
     /// Panics if `options` is empty.
-    pub fn new(options: impl IntoIterator<Item = T>) -> Self {
-        let options: Vec<WA<T>> =
-            options.into_iter().map(|v| (1, Arc::new(v))).collect();
-        assert!(!options.is_empty());
-        Self { options }
-    }
+    pub fn new(options: impl IntoIterator<Item = T>) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn try_new<E>(
         it: impl Iterator<Item = Result<T, E>>,
-    ) -> Result<Self, E> {
-        let options: Vec<WA<T>> = it
-            .map(|r| r.map(|v| (1, Arc::new(v))))
-            .collect::<Result<_, _>>()?;
+    ) -> Result<Self, E> { unreachable!() 
 
-        assert!(!options.is_empty());
-        Ok(Self { options })
-    }
+
+
+
+
+
+}
 
     /// Create a strategy which selects from the given delegate strategies.
     ///
@@ -78,81 +78,81 @@ impl<T: Strategy> Union<T> {
     /// Panics if `options` is empty or any element has a weight of 0.
     ///
     /// Panics if the sum of the weights overflows a `u32`.
-    pub fn new_weighted(options: Vec<W<T>>) -> Self {
-        assert!(!options.is_empty());
-        assert!(
-            !options.iter().any(|&(w, _)| 0 == w),
-            "Union option has a weight of 0"
-        );
-        assert!(
-            options.iter().map(|&(w, _)| u64::from(w)).sum::<u64>()
-                <= u64::from(u32::MAX),
-            "Union weights overflow u32"
-        );
-        let options =
-            options.into_iter().map(|(w, v)| (w, Arc::new(v))).collect();
-        Self { options }
-    }
+    pub fn new_weighted(options: Vec<W<T>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add `other` as an additional alternate strategy with weight 1.
-    pub fn or(mut self, other: T) -> Self {
-        self.options.push((1, Arc::new(other)));
-        self
-    }
+    pub fn or(mut self, other: T) -> Self { unreachable!() 
+
+
+}
 }
 
 fn pick_weighted<I: Iterator<Item = u32>>(
     runner: &mut TestRunner,
     weights1: I,
     weights2: I,
-) -> usize {
-    let sum = weights1.map(u64::from).sum();
-    let weighted_pick = sample_uniform(runner, 0, sum);
-    weights2
-        .scan(0u64, |state, w| {
-            *state += u64::from(w);
-            Some(*state)
-        })
-        .filter(|&v| v <= weighted_pick)
-        .count()
+) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 impl<T: Strategy> Strategy for Union<T> {
     type Tree = UnionValueTree<T>;
     type Value = T::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        fn extract_weight<V>(&(w, _): &WA<V>) -> u32 {
-            w
-        }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        let pick = pick_weighted(
-            runner,
-            self.options.iter().map(extract_weight::<T>),
-            self.options.iter().map(extract_weight::<T>),
-        );
 
-        let mut options = Vec::with_capacity(pick);
 
-        // Delay initialization for all options less than pick.
-        for option in &self.options[0..pick] {
-            options.push(LazyValueTree::new(Arc::clone(&option.1), runner));
-        }
 
-        // Initialize the tree at pick so at least one value is available. Note
-        // that if generation for the value at pick fails, the entire strategy
-        // will fail. This seems like the right call.
-        options.push(LazyValueTree::new_initialized(
-            self.options[pick].1.new_tree(runner)?,
-        ));
 
-        Ok(UnionValueTree {
-            options,
-            pick,
-            min_pick: 0,
-            prev_pick: None,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! access_vec {
@@ -263,28 +263,28 @@ impl<T: Strategy> Clone for UnionValueTree<T>
 where
     T::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            options: self.options.clone(),
-            pick: self.pick,
-            min_pick: self.min_pick,
-            prev_pick: self.prev_pick,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Strategy> fmt::Debug for UnionValueTree<T>
 where
     T::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("UnionValueTree")
-            .field("options", &self.options)
-            .field("pick", &self.pick)
-            .field("min_pick", &self.min_pick)
-            .field("prev_pick", &self.prev_pick)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 macro_rules! def_access_tuple {
@@ -350,9 +350,9 @@ impl<T> TupleUnion<T> {
     ///
     /// Using this constructor directly is discouraged; prefer to use
     /// `prop_oneof!` since it is generally clearer.
-    pub fn new(tuple: T) -> Self {
-        TupleUnion(tuple)
-    }
+    pub fn new(tuple: T) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! tuple_union {
@@ -452,17 +452,17 @@ const WEIGHT_BASE: u32 = 0x8000_0000;
 /// ## Panics
 ///
 /// Panics if `f` is not a real number between 0.0 and 1.0, both exclusive.
-pub fn float_to_weight(f: f64) -> (u32, u32) {
-    assert!(f > 0.0 && f < 1.0, "Invalid probability: {}", f);
+pub fn float_to_weight(f: f64) -> (u32, u32) { unreachable!() 
 
-    // Clamp to 1..WEIGHT_BASE-1 so that we never produce a weight of 0.
-    let pos = max(
-        1,
-        min(WEIGHT_BASE - 1, (f * f64::from(WEIGHT_BASE)).round() as u32),
-    );
-    let neg = WEIGHT_BASE - pos;
 
-    (pos, neg)
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

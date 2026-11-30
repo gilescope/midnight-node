@@ -125,12 +125,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::EmptyRange => "low > high (or equal if exclusive) in uniform distribution",
-            Error::NonFinite => "Non-finite range in uniform distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -247,9 +247,9 @@ impl<X: SampleUniform> Uniform<X> {
     where
         B1: SampleBorrow<X> + Sized,
         B2: SampleBorrow<X> + Sized,
-    {
-        X::Sampler::new_inclusive(low, high).map(Uniform)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<X: SampleUniform> Distribution<X> for Uniform<X> {
@@ -342,10 +342,10 @@ pub trait UniformSampler: Sized {
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let uniform: Self = UniformSampler::new(low, high)?;
-        Ok(uniform.sample(rng))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sample a single value uniformly from a range with inclusive lower bound
     /// and inclusive upper bound `[low, high]`.
@@ -363,26 +363,26 @@ pub trait UniformSampler: Sized {
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let uniform: Self = UniformSampler::new_inclusive(low, high)?;
-        Ok(uniform.sample(rng))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<X: SampleUniform> TryFrom<Range<X>> for Uniform<X> {
     type Error = Error;
 
-    fn try_from(r: Range<X>) -> Result<Uniform<X>, Error> {
-        Uniform::new(r.start, r.end)
-    }
+    fn try_from(r: Range<X>) -> Result<Uniform<X>, Error> { unreachable!() 
+
+}
 }
 
 impl<X: SampleUniform> TryFrom<RangeInclusive<X>> for Uniform<X> {
     type Error = Error;
 
-    fn try_from(r: ::core::ops::RangeInclusive<X>) -> Result<Uniform<X>, Error> {
-        Uniform::new_inclusive(r.start(), r.end())
-    }
+    fn try_from(r: ::core::ops::RangeInclusive<X>) -> Result<Uniform<X>, Error> { unreachable!() 
+
+}
 }
 
 /// Helper trait similar to [`Borrow`] but implemented
@@ -429,26 +429,26 @@ pub trait SampleRange<T> {
 
 impl<T: SampleUniform + PartialOrd> SampleRange<T> for Range<T> {
     #[inline]
-    fn sample_single<R: RngCore + ?Sized>(self, rng: &mut R) -> Result<T, Error> {
-        T::Sampler::sample_single(self.start, self.end, rng)
-    }
+    fn sample_single<R: RngCore + ?Sized>(self, rng: &mut R) -> Result<T, Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        !(self.start < self.end)
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: SampleUniform + PartialOrd> SampleRange<T> for RangeInclusive<T> {
     #[inline]
-    fn sample_single<R: RngCore + ?Sized>(self, rng: &mut R) -> Result<T, Error> {
-        T::Sampler::sample_single_inclusive(self.start(), self.end(), rng)
-    }
+    fn sample_single<R: RngCore + ?Sized>(self, rng: &mut R) -> Result<T, Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        !(self.start() <= self.end())
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! impl_sample_range_u {

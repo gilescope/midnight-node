@@ -46,41 +46,41 @@ impl<'atblock, T: Config, Client: OfflineClientAtBlockT<T>> StorageClient<'atblo
     ///
     /// When the provided `address` is dynamic (and thus does not come with any expectation of the
     /// shape of the constant value), this just returns `Ok(())`
-    pub fn validate<Addr: Address>(&self, address: Addr) -> Result<(), StorageError> {
-        let Some(hash) = address.validation_hash() else {
-            return Ok(());
-        };
+    pub fn validate<Addr: Address>(&self, address: Addr) -> Result<(), StorageError> { unreachable!() 
 
-        let pallet_name = address.pallet_name();
-        let entry_name = address.entry_name();
 
-        let pallet_metadata = self
-            .client
-            .metadata_ref()
-            .pallet_by_name(pallet_name)
-            .ok_or_else(|| StorageError::PalletNameNotFound(pallet_name.to_string()))?;
-        let storage_hash = pallet_metadata.storage_hash(entry_name).ok_or_else(|| {
-            StorageError::StorageEntryNotFound {
-                pallet_name: pallet_name.to_string(),
-                entry_name: entry_name.to_string(),
-            }
-        })?;
 
-        if storage_hash != hash {
-            Err(StorageError::IncompatibleCodegen)
-        } else {
-            Ok(())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This returns a [`StorageEntry`], which allows working with the storage entry at the provided address.
     pub fn entry<Addr: Address>(
         &self,
         address: Addr,
-    ) -> Result<StorageEntry<'atblock, T, Client, Addr>, StorageError> {
-        self.validate(&address)?;
-        StorageEntry::new(self.client, address)
-    }
+    ) -> Result<StorageEntry<'atblock, T, Client, Addr>, StorageError> { unreachable!() 
+
+
+}
 
     /// Iterate over all of the storage entries listed in the metadata for the current block. This does **not** include well known
     /// storage entries like `:code` which are not listed in the metadata.
@@ -103,30 +103,30 @@ impl<'atblock, T: Config, Client: OnlineClientAtBlockT<T>> StorageClient<'atbloc
         &self,
         addr: Addr,
         key_parts: Addr::KeyParts,
-    ) -> Result<StorageValue<'atblock, Addr::Value>, StorageError> {
-        let entry = self.entry(addr)?;
-        entry.fetch(key_parts).await
-    }
+    ) -> Result<StorageValue<'atblock, Addr::Value>, StorageError> { unreachable!() 
+
+
+}
 
     /// This is essentially a shorthand for `client.entry(addr)?.try_fetch(key_parts)`. See [`StorageEntry::try_fetch()`].
     pub async fn try_fetch<Addr: Address>(
         &self,
         addr: Addr,
         key_parts: Addr::KeyParts,
-    ) -> Result<Option<StorageValue<'atblock, Addr::Value>>, StorageError> {
-        let entry = self.entry(addr)?;
-        entry.try_fetch(key_parts).await
-    }
+    ) -> Result<Option<StorageValue<'atblock, Addr::Value>>, StorageError> { unreachable!() 
+
+
+}
 
     /// This is essentially a shorthand for `client.entry(addr)?.iter(key_parts)`. See [`StorageEntry::iter()`].
     pub async fn iter<Addr: Address, KeyParts: PrefixOf<Addr::KeyParts>>(
         &self,
         addr: Addr,
         key_parts: KeyParts,
-    ) -> Result<StorageEntries<'atblock, Addr>, StorageError> {
-        let entry = self.entry(addr)?;
-        entry.iter(key_parts).await
-    }
+    ) -> Result<StorageEntries<'atblock, Addr>, StorageError> { unreachable!() 
+
+
+}
 
     /// In rare cases, you may wish to fetch a storage value that does not live at a typical address. This method
     /// is a fallback for those cases, and allows you to provide the raw storage key bytes corresponding to the
@@ -148,27 +148,27 @@ impl<'atblock, T: Config, Client: OnlineClientAtBlockT<T>> StorageClient<'atbloc
 
     /// The storage version of a pallet.
     /// The storage version refers to the `frame_support::traits::Metadata::StorageVersion` type.
-    pub async fn storage_version(&self, pallet_name: impl AsRef<str>) -> Result<u16, StorageError> {
-        // construct the storage key. This is done similarly in
-        // `frame_support::traits::metadata::StorageVersion::storage_key()`:
-        let key_bytes = frame_decode::storage::encode_storage_key_prefix(
-            pallet_name.as_ref(),
-            ":__STORAGE_VERSION__:",
-        )
-        .to_vec();
+    pub async fn storage_version(&self, pallet_name: impl AsRef<str>) -> Result<u16, StorageError> { unreachable!() 
 
-        // fetch the raw bytes and decode them into the StorageVersion struct:
-        let storage_version_bytes = self.fetch_raw(key_bytes).await?;
 
-        <u16 as codec::Decode>::decode(&mut &storage_version_bytes[..])
-            .map_err(StorageError::CannotDecodeStorageVersion)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fetch the runtime WASM code.
-    pub async fn runtime_wasm_code(&self) -> Result<Vec<u8>, StorageError> {
-        // note: this should match the `CODE` constant in `sp_core::storage::well_known_keys`
-        self.fetch_raw(b":code".to_vec()).await
-    }
+    pub async fn runtime_wasm_code(&self) -> Result<Vec<u8>, StorageError> { unreachable!() 
+
+
+}
 }
 
 /// Working with a specific storage entry.
@@ -185,20 +185,20 @@ where
     Client: OfflineClientAtBlockT<T>,
 {
     /// The pallet name.
-    pub fn pallet_name(&self) -> &str {
-        &self.pallet_name
-    }
+    pub fn pallet_name(&self) -> &str { unreachable!() 
+
+}
 
     /// The storage entry name.
-    pub fn entry_name(&self) -> &str {
-        &self.entry_name
-    }
+    pub fn entry_name(&self) -> &str { unreachable!() 
+
+}
 
     /// Extract the relevant storage information so that we can work with this entry.
     pub fn entry(
         &self,
-    ) -> Result<StorageEntry<'atblock, T, Client, address::DynamicAddress>, StorageError> {
-        let addr = address::dynamic(&*self.pallet_name, &*self.entry_name);
-        StorageEntry::new(self.client, addr)
-    }
+    ) -> Result<StorageEntry<'atblock, T, Client, address::DynamicAddress>, StorageError> { unreachable!() 
+
+
+}
 }

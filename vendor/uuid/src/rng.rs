@@ -6,16 +6,16 @@ trait Rng {
     fn u16() -> u16;
 }
 
-pub(crate) fn u128() -> u128 {
-    imp::RngImp::u128()
+pub(crate) fn u128() -> u128 { unreachable!() 
+
 }
 
-pub(crate) fn u64() -> u64 {
-    imp::RngImp::u64()
+pub(crate) fn u64() -> u64 { unreachable!() 
+
 }
 
-pub(crate) fn u16() -> u16 {
-    imp::RngImp::u16()
+pub(crate) fn u16() -> u16 { unreachable!() 
+
 }
 
 #[cfg(not(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none"))))]

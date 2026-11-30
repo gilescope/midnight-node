@@ -31,13 +31,13 @@ impl BitMask {
     #[inline]
     #[allow(clippy::cast_ptr_alignment)]
     #[cfg(feature = "raw")]
-    pub unsafe fn flip(&mut self, index: usize) -> bool {
-        // NOTE: The + BITMASK_STRIDE - 1 is to set the high bit.
-        let mask = 1 << (index * BITMASK_STRIDE + BITMASK_STRIDE - 1);
-        self.0 ^= mask;
-        // The bit was set if the bit is now 0.
-        self.0 & mask == 0
-    }
+    pub unsafe fn flip(&mut self, index: usize) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a new `BitMask` with the lowest bit removed.
     #[inline]
@@ -65,9 +65,9 @@ impl BitMask {
     /// bitmask must not be empty.
     #[inline]
     #[cfg(feature = "nightly")]
-    pub unsafe fn lowest_set_bit_nonzero(self) -> usize {
-        intrinsics::cttz_nonzero(self.0) as usize / BITMASK_STRIDE
-    }
+    pub unsafe fn lowest_set_bit_nonzero(self) -> usize { unreachable!() 
+
+}
     #[inline]
     #[cfg(not(feature = "nightly"))]
     pub unsafe fn lowest_set_bit_nonzero(self) -> usize {

@@ -43,17 +43,17 @@ pub use fetch_chain_spec::{FetchChainspecError, fetch_chainspec_from_rpc_node};
 pub struct Encoded(pub Vec<u8>);
 
 impl codec::Encode for Encoded {
-    fn encode(&self) -> Vec<u8> {
-        self.0.to_owned()
-    }
+    fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// Decodes a compact encoded value from the beginning of the provided bytes,
 /// returning the value and any remaining bytes.
-pub fn strip_compact_prefix(bytes: &[u8]) -> Result<(u64, &[u8]), codec::Error> {
-    let cursor = &mut &*bytes;
-    let val = <Compact<u64>>::decode(cursor)?;
-    Ok((val.0, *cursor))
+pub fn strip_compact_prefix(bytes: &[u8]) -> Result<(u64, &[u8]), codec::Error> { unreachable!() 
+
+
+
 }
 
 /// A version of [`core::marker::PhantomData`] that is also Send and Sync (which is fine
@@ -66,9 +66,9 @@ pub fn strip_compact_prefix(bytes: &[u8]) -> Result<(u64, &[u8]), codec::Error> 
 pub struct PhantomDataSendSync<T>(core::marker::PhantomData<T>);
 
 impl<T> PhantomDataSendSync<T> {
-    pub fn new() -> Self {
-        Self(core::marker::PhantomData)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl<T> Send for PhantomDataSendSync<T> {}

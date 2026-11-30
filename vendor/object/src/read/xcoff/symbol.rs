@@ -35,13 +35,13 @@ where
     Xcoff: FileHeader,
     R: ReadRef<'data>,
 {
-    fn default() -> Self {
-        Self {
-            symbols: &[],
-            strings: StringTable::default(),
-            header: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'data, Xcoff, R> SymbolTable<'data, Xcoff, R>
@@ -82,9 +82,9 @@ where
 
     /// Return the string table used for the symbol names.
     #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> {
-        self.strings
-    }
+    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
+
+}
 
     /// Iterate over the symbols.
     ///
@@ -99,12 +99,12 @@ where
 
     /// Empty symbol iterator.
     #[inline]
-    pub(super) fn iter_none<'table>(&'table self) -> SymbolIterator<'data, 'table, Xcoff, R> {
-        SymbolIterator {
-            symbols: self,
-            index: self.symbols.len(),
-        }
-    }
+    pub(super) fn iter_none<'table>(&'table self) -> SymbolIterator<'data, 'table, Xcoff, R> { unreachable!() 
+
+
+
+
+}
 
     /// Return the symbol entry at the given index and offset.
     pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> {
@@ -162,17 +162,17 @@ where
 
     /// Return true if the symbol table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.symbols.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of symbol table entries.
     ///
     /// This includes auxiliary symbol table entries.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.symbols.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator for symbol entries in an XCOFF file.
@@ -234,22 +234,22 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbolTable<'data
     type Symbol = XcoffSymbol<'data, 'file, Xcoff, R>;
     type SymbolIterator = XcoffSymbolIterator<'data, 'file, Xcoff, R>;
 
-    fn symbols(&self) -> Self::SymbolIterator {
-        XcoffSymbolIterator {
-            file: self.file,
-            symbols: self.symbols.iter(),
-        }
-    }
+    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<Self::Symbol> {
-        let symbol = self.symbols.symbol(index)?;
-        Ok(XcoffSymbol {
-            file: self.file,
-            symbols: self.symbols,
-            index,
-            symbol,
-        })
-    }
+
+
+
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<Self::Symbol> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the symbols in an [`XcoffFile32`](super::XcoffFile32).
@@ -272,9 +272,9 @@ where
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> fmt::Debug
     for XcoffSymbolIterator<'data, 'file, Xcoff, R>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("XcoffSymbolIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> Iterator
@@ -321,14 +321,14 @@ where
     R: ReadRef<'data>,
 {
     /// Get the XCOFF file containing this symbol.
-    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> {
-        self.file
-    }
+    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> { unreachable!() 
+
+}
 
     /// Get the raw XCOFF symbol structure.
-    pub fn xcoff_symbol(&self) -> &'data Xcoff::Symbol {
-        self.symbol
-    }
+    pub fn xcoff_symbol(&self) -> &'data Xcoff::Symbol { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> read::private::Sealed
@@ -340,9 +340,9 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     for XcoffSymbol<'data, 'file, Xcoff, R>
 {
     #[inline]
-    fn index(&self) -> SymbolIndex {
-        self.index
-    }
+    fn index(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> Result<&'data [u8]> {
         if self.symbol.has_aux_file() {
@@ -431,15 +431,15 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
         }
     }
 
-    fn section(&self) -> SymbolSection {
-        match self.symbol.n_scnum() {
-            xcoff::N_ABS => SymbolSection::Absolute,
-            xcoff::N_UNDEF => SymbolSection::Undefined,
-            xcoff::N_DEBUG => SymbolSection::None,
-            index if index > 0 => SymbolSection::Section(SectionIndex(index as usize)),
-            _ => SymbolSection::Unknown,
-        }
-    }
+    fn section(&self) -> SymbolSection { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_undefined(&self) -> bool {
@@ -468,32 +468,32 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_common(&self) -> bool {
-        self.symbol.n_sclass() == xcoff::C_EXT && self.symbol.n_scnum() == xcoff::N_UNDEF
-    }
+    fn is_common(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_weak(&self) -> bool {
-        self.symbol.n_sclass() == xcoff::C_WEAKEXT
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
 
-    fn scope(&self) -> SymbolScope {
-        if self.symbol.n_scnum() == xcoff::N_UNDEF {
-            SymbolScope::Unknown
-        } else {
-            match self.symbol.n_sclass() {
-                xcoff::C_EXT | xcoff::C_WEAKEXT => {
-                    let visibility = self.symbol.n_type() & xcoff::SYM_V_MASK;
-                    if visibility == xcoff::SYM_V_HIDDEN {
-                        SymbolScope::Linkage
-                    } else {
-                        SymbolScope::Dynamic
-                    }
-                }
-                _ => SymbolScope::Compilation,
-            }
-        }
-    }
+}
+
+    fn scope(&self) -> SymbolScope { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_global(&self) -> bool {
@@ -504,35 +504,35 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_local(&self) -> bool {
-        !self.is_global()
-    }
+    fn is_local(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> {
-        let mut x_smtyp = 0;
-        let mut x_smclas = 0;
-        let mut containing_csect = None;
-        if self.symbol.has_aux_csect() {
-            if let Ok(aux_csect) = self
-                .file
-                .symbols
-                .aux_csect(self.index, self.symbol.n_numaux() as usize)
-            {
-                x_smtyp = aux_csect.x_smtyp();
-                x_smclas = aux_csect.x_smclas();
-                if aux_csect.sym_type() == xcoff::XTY_LD {
-                    containing_csect = Some(SymbolIndex(aux_csect.x_scnlen() as usize))
-                }
-            }
-        }
-        SymbolFlags::Xcoff {
-            n_sclass: self.symbol.n_sclass(),
-            x_smtyp,
-            x_smclas,
-            containing_csect,
-        }
-    }
+    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`xcoff::Symbol32`] and [`xcoff::Symbol64`].
@@ -553,14 +553,14 @@ pub trait Symbol: Debug + Pod {
     ) -> Result<&'data [u8]>;
 
     /// Return the section index for the symbol.
-    fn section(&self) -> Option<SectionIndex> {
-        let index = self.n_scnum();
-        if index > 0 {
-            Some(SectionIndex(index as usize))
-        } else {
-            None
-        }
-    }
+    fn section(&self) -> Option<SectionIndex> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return true if the symbol is a null placeholder.
     #[inline]
@@ -603,9 +603,9 @@ impl Symbol for xcoff::Symbol64 {
         self.n_scnum.get(BE)
     }
 
-    fn n_type(&self) -> u16 {
-        self.n_type.get(BE)
-    }
+    fn n_type(&self) -> u16 { unreachable!() 
+
+}
 
     fn n_sclass(&self) -> u8 {
         self.n_sclass
@@ -615,9 +615,9 @@ impl Symbol for xcoff::Symbol64 {
         self.n_numaux
     }
 
-    fn name_offset(&self) -> Option<u32> {
-        Some(self.n_offset.get(BE))
-    }
+    fn name_offset(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Parse the symbol name for XCOFF64.
     fn name<'data, R: ReadRef<'data>>(
@@ -641,9 +641,9 @@ impl Symbol for xcoff::Symbol32 {
         self.n_scnum.get(BE)
     }
 
-    fn n_type(&self) -> u16 {
-        self.n_type.get(BE)
-    }
+    fn n_type(&self) -> u16 { unreachable!() 
+
+}
 
     fn n_sclass(&self) -> u8 {
         self.n_sclass
@@ -724,9 +724,9 @@ impl FileAux for xcoff::FileAux64 {
         &self.x_fname
     }
 
-    fn x_ftype(&self) -> u8 {
-        self.x_ftype
-    }
+    fn x_ftype(&self) -> u8 { unreachable!() 
+
+}
 
     fn x_auxtype(&self) -> Option<u8> {
         Some(self.x_auxtype)
@@ -738,9 +738,9 @@ impl FileAux for xcoff::FileAux32 {
         &self.x_fname
     }
 
-    fn x_ftype(&self) -> u8 {
-        self.x_ftype
-    }
+    fn x_ftype(&self) -> u8 { unreachable!() 
+
+}
 
     fn x_auxtype(&self) -> Option<u8> {
         None
@@ -759,9 +759,9 @@ pub trait CsectAux: Debug + Pod {
     fn x_snstab(&self) -> Option<u16>;
     fn x_auxtype(&self) -> Option<u8>;
 
-    fn alignment(&self) -> u8 {
-        self.x_smtyp() >> 3
-    }
+    fn alignment(&self) -> u8 { unreachable!() 
+
+}
     fn sym_type(&self) -> u8 {
         self.x_smtyp() & 0x07
     }
@@ -772,13 +772,13 @@ impl CsectAux for xcoff::CsectAux64 {
         self.x_scnlen_lo.get(BE) as u64 | ((self.x_scnlen_hi.get(BE) as u64) << 32)
     }
 
-    fn x_parmhash(&self) -> u32 {
-        self.x_parmhash.get(BE)
-    }
+    fn x_parmhash(&self) -> u32 { unreachable!() 
 
-    fn x_snhash(&self) -> u16 {
-        self.x_snhash.get(BE)
-    }
+}
+
+    fn x_snhash(&self) -> u16 { unreachable!() 
+
+}
 
     fn x_smtyp(&self) -> u8 {
         self.x_smtyp
@@ -788,13 +788,13 @@ impl CsectAux for xcoff::CsectAux64 {
         self.x_smclas
     }
 
-    fn x_stab(&self) -> Option<u32> {
-        None
-    }
+    fn x_stab(&self) -> Option<u32> { unreachable!() 
 
-    fn x_snstab(&self) -> Option<u16> {
-        None
-    }
+}
+
+    fn x_snstab(&self) -> Option<u16> { unreachable!() 
+
+}
 
     fn x_auxtype(&self) -> Option<u8> {
         Some(self.x_auxtype)
@@ -806,13 +806,13 @@ impl CsectAux for xcoff::CsectAux32 {
         self.x_scnlen.get(BE) as u64
     }
 
-    fn x_parmhash(&self) -> u32 {
-        self.x_parmhash.get(BE)
-    }
+    fn x_parmhash(&self) -> u32 { unreachable!() 
 
-    fn x_snhash(&self) -> u16 {
-        self.x_snhash.get(BE)
-    }
+}
+
+    fn x_snhash(&self) -> u16 { unreachable!() 
+
+}
 
     fn x_smtyp(&self) -> u8 {
         self.x_smtyp
@@ -822,13 +822,13 @@ impl CsectAux for xcoff::CsectAux32 {
         self.x_smclas
     }
 
-    fn x_stab(&self) -> Option<u32> {
-        Some(self.x_stab.get(BE))
-    }
+    fn x_stab(&self) -> Option<u32> { unreachable!() 
 
-    fn x_snstab(&self) -> Option<u16> {
-        Some(self.x_snstab.get(BE))
-    }
+}
+
+    fn x_snstab(&self) -> Option<u16> { unreachable!() 
+
+}
 
     fn x_auxtype(&self) -> Option<u8> {
         None

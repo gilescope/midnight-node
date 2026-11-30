@@ -252,45 +252,45 @@ impl BitOps for UintRef {
         self.limbs.len() * Limb::BYTES
     }
 
-    fn leading_zeros(&self) -> u32 {
-        self.leading_zeros()
-    }
+    fn leading_zeros(&self) -> u32 { unreachable!() 
 
-    fn bit(&self, index: u32) -> Choice {
-        self.bit(index)
-    }
+}
 
-    fn set_bit(&mut self, index: u32, bit_value: Choice) {
-        self.set_bit(index, bit_value);
-    }
+    fn bit(&self, index: u32) -> Choice { unreachable!() 
 
-    fn trailing_zeros(&self) -> u32 {
-        self.trailing_zeros()
-    }
+}
 
-    fn trailing_ones(&self) -> u32 {
-        self.trailing_ones()
-    }
+    fn set_bit(&mut self, index: u32, bit_value: Choice) { unreachable!() 
 
-    fn bit_vartime(&self, index: u32) -> bool {
-        self.bit_vartime(index)
-    }
+}
 
-    fn bits_vartime(&self) -> u32 {
-        self.bit_width_vartime()
-    }
+    fn trailing_zeros(&self) -> u32 { unreachable!() 
 
-    fn set_bit_vartime(&mut self, index: u32, bit_value: bool) {
-        self.set_bit_vartime(index, bit_value);
-    }
+}
 
-    fn trailing_zeros_vartime(&self) -> u32 {
-        self.trailing_zeros_vartime()
-    }
+    fn trailing_ones(&self) -> u32 { unreachable!() 
 
-    fn trailing_ones_vartime(&self) -> u32 {
-        self.trailing_ones_vartime()
-    }
+}
+
+    fn bit_vartime(&self, index: u32) -> bool { unreachable!() 
+
+}
+
+    fn bits_vartime(&self) -> u32 { unreachable!() 
+
+}
+
+    fn set_bit_vartime(&mut self, index: u32, bit_value: bool) { unreachable!() 
+
+}
+
+    fn trailing_zeros_vartime(&self) -> u32 { unreachable!() 
+
+}
+
+    fn trailing_ones_vartime(&self) -> u32 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

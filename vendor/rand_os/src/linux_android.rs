@@ -36,59 +36,59 @@ enum OsRngMethod {
 }
 
 impl OsRngImpl for OsRng {
-    fn new() -> Result<OsRng, Error> {
-        if is_getrandom_available() {
-            return Ok(OsRng { method: OsRngMethod::GetRandom,
-                              initialized: false });
-        }
-        random_device::open("/dev/urandom", &|p| File::open(p))?;
-        Ok(OsRng { method: OsRngMethod::RandomDevice, initialized: false })
-    }
+    fn new() -> Result<OsRng, Error> { unreachable!() 
 
-    fn fill_chunk(&mut self, dest: &mut [u8]) -> Result<(), Error> {
-        match self.method {
-            OsRngMethod::GetRandom => getrandom_try_fill(dest, false),
-            OsRngMethod::RandomDevice => random_device::read(dest),
-        }
-    }
+
+
+
+
+
+}
+
+    fn fill_chunk(&mut self, dest: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn test_initialized(&mut self, dest: &mut [u8], blocking: bool)
         -> Result<usize, Error>
-    {
-        #[allow(deprecated)]
-        static OS_RNG_INITIALIZED: AtomicBool = ATOMIC_BOOL_INIT;
-        if !self.initialized {
-            self.initialized = OS_RNG_INITIALIZED.load(Ordering::Relaxed);
-        }
-        if self.initialized { return Ok(0); }
+    { unreachable!() 
 
-        let result = match self.method {
-            OsRngMethod::GetRandom => {
-                getrandom_try_fill(dest, blocking)?;
-                Ok(dest.len())
-            }
-            OsRngMethod::RandomDevice => {
-                info!("OsRng: testing random device /dev/random");
-                let mut file = OpenOptions::new()
-                    .read(true)
-                    .custom_flags(if blocking { 0 } else { libc::O_NONBLOCK })
-                    .open("/dev/random")
-                    .map_err(random_device::map_err)?;
-                file.read(&mut dest[..1]).map_err(random_device::map_err)?;
-                Ok(1)
-            }
-        };
-        OS_RNG_INITIALIZED.store(true, Ordering::Relaxed);
-        self.initialized = true;
-        result
-    }
 
-    fn method_str(&self) -> &'static str {
-        match self.method {
-            OsRngMethod::GetRandom => "getrandom",
-            OsRngMethod::RandomDevice => "/dev/urandom",
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn method_str(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -121,66 +121,66 @@ const NR_GETRANDOM: libc::c_long = 347;
               target_arch = "sparc64")))]
 const NR_GETRANDOM: libc::c_long = 0;
 
-fn getrandom(buf: &mut [u8], blocking: bool) -> libc::c_long {
-    const GRND_NONBLOCK: libc::c_uint = 0x0001;
+fn getrandom(buf: &mut [u8], blocking: bool) -> libc::c_long { unreachable!() 
 
-    if NR_GETRANDOM == 0 { return -1 };
 
-    unsafe {
-        libc::syscall(NR_GETRANDOM, buf.as_mut_ptr(), buf.len(),
-                      if blocking { 0 } else { GRND_NONBLOCK })
-    }
+
+
+
+
+
+
 }
 
-fn getrandom_try_fill(dest: &mut [u8], blocking: bool) -> Result<(), Error> {
-    let mut read = 0;
-    while read < dest.len() {
-        let result = getrandom(&mut dest[read..], blocking);
-        if result == -1 {
-            let err = io::Error::last_os_error();
-            let kind = err.kind();
-            if kind == io::ErrorKind::Interrupted {
-                continue;
-            } else if kind == io::ErrorKind::WouldBlock {
-                return Err(Error::with_cause(
-                    ErrorKind::NotReady,
-                    "getrandom not ready",
-                    err,
-                ));
-            } else {
-                return Err(Error::with_cause(
-                    ErrorKind::Unavailable,
-                    "unexpected getrandom error",
-                    err,
-                ));
-            }
-        } else {
-            read += result as usize;
-        }
-    }
-    Ok(())
+fn getrandom_try_fill(dest: &mut [u8], blocking: bool) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn is_getrandom_available() -> bool {
-    static CHECKER: Once = ONCE_INIT;
-    #[allow(deprecated)]
-    static AVAILABLE: AtomicBool = ATOMIC_BOOL_INIT;
+fn is_getrandom_available() -> bool { unreachable!() 
 
-    if NR_GETRANDOM == 0 { return false };
 
-    CHECKER.call_once(|| {
-        debug!("OsRng: testing getrandom");
-        let mut buf: [u8; 0] = [];
-        let result = getrandom(&mut buf, false);
-        let available = if result == -1 {
-            let err = io::Error::last_os_error().raw_os_error();
-            err != Some(libc::ENOSYS)
-        } else {
-            true
-        };
-        AVAILABLE.store(available, Ordering::Relaxed);
-        info!("OsRng: using {}", if available { "getrandom" } else { "/dev/urandom" });
-    });
 
-    AVAILABLE.load(Ordering::Relaxed)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

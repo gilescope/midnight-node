@@ -76,9 +76,9 @@ pub struct Unspecified;
 
 // This is required for the implementation of `std::error::Error`.
 impl core::fmt::Display for Unspecified {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("ring::error::Unspecified")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

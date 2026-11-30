@@ -25,9 +25,9 @@ pub struct Flatten<S> {
 
 impl<S: Strategy> Flatten<S> {
     /// Wrap `source` to flatten it.
-    pub fn new(source: S) -> Self {
-        Flatten { source }
-    }
+    pub fn new(source: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S: Strategy> Strategy for Flatten<S>
@@ -37,10 +37,10 @@ where
     type Tree = FlattenValueTree<S::Tree>;
     type Value = <S::Value as Strategy>::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let meta = self.source.new_tree(runner)?;
-        FlattenValueTree::new(runner, meta)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+}
 }
 
 /// The `ValueTree` produced by `Flatten`.
@@ -73,15 +73,15 @@ where
     S: Clone,
     <S::Value as Strategy>::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        FlattenValueTree {
-            meta: self.meta.clone(),
-            current: self.current.clone(),
-            final_complication: self.final_complication.clone(),
-            runner: self.runner.clone(),
-            complicate_regen_remaining: self.complicate_regen_remaining,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree> fmt::Debug for FlattenValueTree<S>
@@ -90,33 +90,33 @@ where
     S: fmt::Debug,
     <S::Value as Strategy>::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FlattenValueTree")
-            .field("meta", &self.meta)
-            .field("current", &self.current)
-            .field("final_complication", &self.final_complication)
-            .field(
-                "complicate_regen_remaining",
-                &self.complicate_regen_remaining,
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree> FlattenValueTree<S>
 where
     S::Value: Strategy,
 {
-    fn new(runner: &mut TestRunner, meta: S) -> Result<Self, Reason> {
-        let current = meta.current().new_tree(runner)?;
-        Ok(FlattenValueTree {
-            meta: Fuse::new(meta),
-            current: Fuse::new(current),
-            final_complication: None,
-            runner: runner.partial_clone(),
-            complicate_regen_remaining: 0,
-        })
-    }
+    fn new(runner: &mut TestRunner, meta: S) -> Result<Self, Reason> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree> ValueTree for FlattenValueTree<S>
@@ -125,75 +125,75 @@ where
 {
     type Value = <S::Value as Strategy>::Value;
 
-    fn current(&self) -> Self::Value {
-        self.current.current()
-    }
+    fn current(&self) -> Self::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.complicate_regen_remaining = 0;
+}
 
-        if self.current.simplify() {
-            // Now that we've simplified the derivative value, we can't
-            // re-complicate the meta value unless it gets simplified again.
-            // We also mustn't complicate back to whatever's in
-            // `final_complication` since the new state of `self.current` is
-            // the most complicated state.
-            self.meta.disallow_complicate();
-            self.final_complication = None;
-            true
-        } else if !self.meta.simplify() {
-            false
-        } else if let Ok(v) = self.meta.current().new_tree(&mut self.runner) {
-            // Shift current into final_complication and `v` into
-            // `current`. We also need to prevent that value from
-            // complicating beyond the current point in the future
-            // since we're going to return `true` from `simplify()`
-            // ourselves.
-            self.current.disallow_complicate();
-            self.final_complication = Some(Fuse::new(v));
-            mem::swap(
-                self.final_complication.as_mut().unwrap(),
-                &mut self.current,
-            );
-            // Initially complicate by regenerating the chosen value.
-            self.complicate_regen_remaining = self.runner.config().cases;
-            true
-        } else {
-            false
-        }
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
 
-    fn complicate(&mut self) -> bool {
-        if self.complicate_regen_remaining > 0 {
-            if self.runner.flat_map_regen() {
-                self.complicate_regen_remaining -= 1;
 
-                if let Ok(v) = self.meta.current().new_tree(&mut self.runner) {
-                    self.current = Fuse::new(v);
-                    return true;
-                }
-            } else {
-                self.complicate_regen_remaining = 0;
-            }
-        }
 
-        if self.current.complicate() {
-            return true;
-        } else if self.meta.complicate() {
-            if let Ok(v) = self.meta.current().new_tree(&mut self.runner) {
-                self.complicate_regen_remaining = self.runner.config().cases;
-                self.current = Fuse::new(v);
-                return true;
-            }
-        }
 
-        if let Some(v) = self.final_complication.take() {
-            self.current = v;
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Similar to `Flatten`, but does not shrink the input strategy.
@@ -209,10 +209,10 @@ where
     type Tree = <S::Value as Strategy>::Tree;
     type Value = <S::Value as Strategy>::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let inner = self.0.new_tree(runner)?;
-        inner.current().new_tree(runner)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+}
 }
 
 /// Similar to `Map` plus `Flatten`, but does not shrink the input strategy and
@@ -225,21 +225,21 @@ pub struct IndFlattenMap<S, F> {
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for IndFlattenMap<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("IndFlattenMap")
-            .field("source", &self.source)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for IndFlattenMap<S, F> {
-    fn clone(&self) -> Self {
-        IndFlattenMap {
-            source: self.source.clone(),
-            fun: Arc::clone(&self.fun),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Strategy, R: Strategy, F: Fn(S::Value) -> R> Strategy
@@ -248,13 +248,13 @@ impl<S: Strategy, R: Strategy, F: Fn(S::Value) -> R> Strategy
     type Tree = crate::tuple::TupleValueTree<(S::Tree, R::Tree)>;
     type Value = (S::Value, R::Value);
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let left = self.source.new_tree(runner)?;
-        let right_source = (self.fun)(left.current());
-        let right = right_source.new_tree(runner)?;
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        Ok(crate::tuple::TupleValueTree::new((left, right)))
-    }
+
+
+
+
+}
 }
 
 #[cfg(test)]

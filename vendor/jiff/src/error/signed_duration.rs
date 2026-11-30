@@ -22,26 +22,26 @@ impl error::IntoError for Error {
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::Error::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            ConvertNonFinite => f.write_str(
-                "could not convert non-finite \
-                 floating point seconds to signed duration \
-                 (floating point seconds must be finite)",
-            ),
-            ConvertSystemTime => f.write_str(
-                "failed to get duration between \
-                 `std::time::SystemTime` values",
-            ),
-            RoundOverflowed { unit } => write!(
-                f,
-                "rounding signed duration to nearest {singular} \
-                 resulted in a value outside the supported range \
-                 of a `jiff::SignedDuration`",
-                singular = unit.singular(),
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

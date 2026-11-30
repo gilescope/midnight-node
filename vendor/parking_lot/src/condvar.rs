@@ -469,9 +469,9 @@ impl Condvar {
     where
         T: ?Sized,
         F: FnMut(&mut T) -> bool,
-    {
-        self.wait_while_until_internal(mutex_guard, condition, Some(timeout))
-    }
+    { unreachable!() 
+
+}
 
     /// Waits on this condition variable for a notification, timing out after a
     /// specified duration. If the provided condition evaluates to `false`,
@@ -503,10 +503,10 @@ impl Condvar {
     ) -> WaitTimeoutResult
     where
         F: FnMut(&mut T) -> bool,
-    {
-        let deadline = util::to_deadline(timeout);
-        self.wait_while_until_internal(mutex_guard, condition, deadline)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Default for Condvar {
@@ -517,9 +517,9 @@ impl Default for Condvar {
 }
 
 impl fmt::Debug for Condvar {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Condvar { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

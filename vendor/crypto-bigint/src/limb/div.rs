@@ -70,232 +70,232 @@ impl Limb {
 
 impl CheckedDiv for Limb {
     #[inline]
-    fn checked_div(&self, rhs: &Self) -> CtOption<Self> {
-        (*self).checked_div(*rhs)
-    }
+    fn checked_div(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl DivRemLimb for Limb {
     #[inline]
-    fn div_rem_limb(&self, rhs: NonZero<Limb>) -> (Self, Limb) {
-        self.div_rem(rhs)
-    }
+    fn div_rem_limb(&self, rhs: NonZero<Limb>) -> (Self, Limb) { unreachable!() 
+
+}
 
     #[inline]
-    fn div_rem_limb_with_reciprocal(&self, rhs: &Reciprocal) -> (Self, Limb) {
-        self.div_rem_with_reciprocal(rhs)
-    }
+    fn div_rem_limb_with_reciprocal(&self, rhs: &Reciprocal) -> (Self, Limb) { unreachable!() 
+
+}
 }
 
 impl Div<Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: Limb) -> Self {
-        self.checked_div(rhs).expect("division by zero")
-    }
+    fn div(self, rhs: Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl Div<&Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: &Limb) -> Self {
-        self / (*rhs)
-    }
+    fn div(self, rhs: &Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl Div<Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: Limb) -> Limb {
-        (*self) / rhs
-    }
+    fn div(self, rhs: Limb) -> Limb { unreachable!() 
+
+}
 }
 
 impl Div<&Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: &Limb) -> Limb {
-        (*self) / (*rhs)
-    }
+    fn div(self, rhs: &Limb) -> Limb { unreachable!() 
+
+}
 }
 
 impl Div<NonZero<Limb>> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: NonZero<Limb>) -> Self {
-        self.div_rem(rhs).0
-    }
+    fn div(self, rhs: NonZero<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl Div<&NonZero<Limb>> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: &NonZero<Limb>) -> Self {
-        self / (*rhs)
-    }
+    fn div(self, rhs: &NonZero<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl Div<NonZero<Limb>> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: NonZero<Limb>) -> Limb {
-        (*self) / rhs
-    }
+    fn div(self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
+
+}
 }
 
 impl Div<&NonZero<Limb>> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn div(self, rhs: &NonZero<Limb>) -> Limb {
-        (*self) / (*rhs)
-    }
+    fn div(self, rhs: &NonZero<Limb>) -> Limb { unreachable!() 
+
+}
 }
 
 impl RemLimb for Limb {
     #[inline]
-    fn rem_limb(&self, rhs: NonZero<Limb>) -> Limb {
-        self.div_rem(rhs).1
-    }
+    fn rem_limb(&self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
 
-    fn rem_limb_with_reciprocal(&self, rhs: &Reciprocal) -> Limb {
-        self.div_rem_with_reciprocal(rhs).1
-    }
+}
+
+    fn rem_limb_with_reciprocal(&self, rhs: &Reciprocal) -> Limb { unreachable!() 
+
+}
 }
 
 impl Rem<Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: Limb) -> Self {
-        self.checked_rem(rhs).expect("division by zero")
-    }
+    fn rem(self, rhs: Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl Rem<&Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: &Limb) -> Self {
-        self % (*rhs)
-    }
+    fn rem(self, rhs: &Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl Rem<Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: Limb) -> Limb {
-        (*self) % rhs
-    }
+    fn rem(self, rhs: Limb) -> Limb { unreachable!() 
+
+}
 }
 
 impl Rem<&Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: &Limb) -> Limb {
-        (*self) % (*rhs)
-    }
+    fn rem(self, rhs: &Limb) -> Limb { unreachable!() 
+
+}
 }
 
 impl Rem<NonZero<Limb>> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: NonZero<Limb>) -> Self {
-        self.div_rem(rhs).1
-    }
+    fn rem(self, rhs: NonZero<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl Rem<&NonZero<Limb>> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: &NonZero<Limb>) -> Self {
-        self % (*rhs)
-    }
+    fn rem(self, rhs: &NonZero<Limb>) -> Self { unreachable!() 
+
+}
 }
 
 impl Rem<NonZero<Limb>> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: NonZero<Limb>) -> Limb {
-        (*self) % rhs
-    }
+    fn rem(self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
+
+}
 }
 
 impl Rem<&NonZero<Limb>> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn rem(self, rhs: &NonZero<Limb>) -> Limb {
-        (*self) % (*rhs)
-    }
+    fn rem(self, rhs: &NonZero<Limb>) -> Limb { unreachable!() 
+
+}
 }
 
 impl DivAssign<Limb> for Limb {
     #[inline]
-    fn div_assign(&mut self, rhs: Limb) {
-        *self = (*self) / rhs;
-    }
+    fn div_assign(&mut self, rhs: Limb) { unreachable!() 
+
+}
 }
 
 impl DivAssign<&Limb> for Limb {
     #[inline]
-    fn div_assign(&mut self, rhs: &Limb) {
-        *self = (*self) / (*rhs);
-    }
+    fn div_assign(&mut self, rhs: &Limb) { unreachable!() 
+
+}
 }
 
 impl DivAssign<NonZero<Limb>> for Limb {
     #[inline]
-    fn div_assign(&mut self, rhs: NonZero<Limb>) {
-        *self = (*self) / rhs;
-    }
+    fn div_assign(&mut self, rhs: NonZero<Limb>) { unreachable!() 
+
+}
 }
 
 impl DivAssign<&NonZero<Limb>> for Limb {
     #[inline]
-    fn div_assign(&mut self, rhs: &NonZero<Limb>) {
-        *self = (*self) / (*rhs);
-    }
+    fn div_assign(&mut self, rhs: &NonZero<Limb>) { unreachable!() 
+
+}
 }
 
 impl RemAssign<Limb> for Limb {
     #[inline]
-    fn rem_assign(&mut self, rhs: Limb) {
-        *self = (*self) % rhs;
-    }
+    fn rem_assign(&mut self, rhs: Limb) { unreachable!() 
+
+}
 }
 
 impl RemAssign<&Limb> for Limb {
     #[inline]
-    fn rem_assign(&mut self, rhs: &Limb) {
-        *self = (*self) % (*rhs);
-    }
+    fn rem_assign(&mut self, rhs: &Limb) { unreachable!() 
+
+}
 }
 
 impl RemAssign<NonZero<Limb>> for Limb {
     #[inline]
-    fn rem_assign(&mut self, rhs: NonZero<Limb>) {
-        *self = (*self) % rhs;
-    }
+    fn rem_assign(&mut self, rhs: NonZero<Limb>) { unreachable!() 
+
+}
 }
 
 impl RemAssign<&NonZero<Limb>> for Limb {
     #[inline]
-    fn rem_assign(&mut self, rhs: &NonZero<Limb>) {
-        *self = (*self) % (*rhs);
-    }
+    fn rem_assign(&mut self, rhs: &NonZero<Limb>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

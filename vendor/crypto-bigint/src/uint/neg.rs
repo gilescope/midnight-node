@@ -35,9 +35,9 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 
 impl<const LIMBS: usize> WrappingNeg for Uint<LIMBS> {
     #[inline]
-    fn wrapping_neg(&self) -> Self {
-        self.wrapping_neg()
-    }
+    fn wrapping_neg(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

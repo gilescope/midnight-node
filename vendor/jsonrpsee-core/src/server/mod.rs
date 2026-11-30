@@ -80,9 +80,9 @@ where
 {
 	type Output = Option<T>;
 
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> {
-		ResponsePayload::success(self)
-	}
+	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T> IntoResponse for Vec<T>
@@ -91,9 +91,9 @@ where
 {
 	type Output = Vec<T>;
 
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> {
-		ResponsePayload::success(self)
-	}
+	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> IntoResponse for [T; N]
@@ -102,9 +102,9 @@ where
 {
 	type Output = [T; N];
 
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> {
-		ResponsePayload::success(self)
-	}
+	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T> IntoResponse for jsonrpsee_types::ResponsePayload<'static, T>
@@ -113,9 +113,9 @@ where
 {
 	type Output = T;
 
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> {
-		self.into()
-	}
+	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T> IntoResponse for ResponsePayload<'static, T>
@@ -132,9 +132,9 @@ where
 impl IntoResponse for ErrorObjectOwned {
 	type Output = ();
 
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> {
-		ResponsePayload::error(self)
-	}
+	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_into_response {

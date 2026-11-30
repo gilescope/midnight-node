@@ -94,9 +94,9 @@ impl Frame {
     ///
     /// In the case that a backend cannot recover the stack pointer for this
     /// frame, a null pointer is returned.
-    pub fn sp(&self) -> *mut c_void {
-        self.inner.sp()
-    }
+    pub fn sp(&self) -> *mut c_void { unreachable!() 
+
+}
 
     /// Returns the starting symbol address of the frame of this function.
     ///
@@ -111,18 +111,18 @@ impl Frame {
     }
 
     /// Returns the base address of the module to which the frame belongs.
-    pub fn module_base_address(&self) -> Option<*mut c_void> {
-        self.inner.module_base_address()
-    }
+    pub fn module_base_address(&self) -> Option<*mut c_void> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Frame {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Frame")
-            .field("ip", &self.ip())
-            .field("symbol_address", &self.symbol_address())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(all(target_env = "sgx", target_vendor = "fortanix"))]

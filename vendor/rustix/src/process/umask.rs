@@ -16,6 +16,6 @@ use crate::fs::Mode;
 #[cfg(feature = "fs")]
 #[cfg_attr(docsrs, doc(cfg(feature = "fs")))]
 #[inline]
-pub fn umask(mask: Mode) -> Mode {
-    backend::process::syscalls::umask(mask)
+pub fn umask(mask: Mode) -> Mode { unreachable!() 
+
 }

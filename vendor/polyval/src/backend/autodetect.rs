@@ -38,30 +38,30 @@ impl KeySizeUser for Polyval {
 
 impl Polyval {
     /// Initialize POLYVAL with the given `H` field element and initial block
-    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self {
-        let (token, has_intrinsics) = mul_intrinsics::init_get();
+    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self { unreachable!() 
 
-        let inner = if has_intrinsics {
-            Inner {
-                intrinsics: ManuallyDrop::new(intrinsics::Polyval::new_with_init_block(
-                    h, init_block,
-                )),
-            }
-        } else {
-            Inner {
-                soft: ManuallyDrop::new(soft::Polyval::new_with_init_block(h, init_block)),
-            }
-        };
 
-        Self { inner, token }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl KeyInit for Polyval {
     /// Initialize POLYVAL with the given `H` field element
-    fn new(h: &Key) -> Self {
-        Self::new_with_init_block(h, 0)
-    }
+    fn new(h: &Key) -> Self { unreachable!() 
+
+}
 }
 
 impl BlockSizeUser for Polyval {
@@ -72,53 +72,53 @@ impl UniversalHash for Polyval {
     fn update_with_backend(
         &mut self,
         f: impl universal_hash::UhfClosure<BlockSize = Self::BlockSize>,
-    ) {
-        unsafe {
-            if self.token.get() {
-                f.call(&mut *self.inner.intrinsics)
-            } else {
-                f.call(&mut *self.inner.soft)
-            }
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get POLYVAL result (i.e. computed `S` field element)
-    fn finalize(self) -> Tag {
-        unsafe {
-            if self.token.get() {
-                ManuallyDrop::into_inner(self.inner.intrinsics).finalize()
-            } else {
-                ManuallyDrop::into_inner(self.inner.soft).finalize()
-            }
-        }
-    }
+    fn finalize(self) -> Tag { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for Polyval {
-    fn clone(&self) -> Self {
-        let inner = if self.token.get() {
-            Inner {
-                intrinsics: ManuallyDrop::new(unsafe { (*self.inner.intrinsics).clone() }),
-            }
-        } else {
-            Inner {
-                soft: ManuallyDrop::new(unsafe { (*self.inner.soft).clone() }),
-            }
-        };
+    fn clone(&self) -> Self { unreachable!() 
 
-        Self {
-            inner,
-            token: self.token,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Reset for Polyval {
-    fn reset(&mut self) {
-        if self.token.get() {
-            unsafe { (*self.inner.intrinsics).reset() }
-        } else {
-            unsafe { (*self.inner.soft).reset() }
-        }
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }

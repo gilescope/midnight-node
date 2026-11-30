@@ -70,11 +70,11 @@ bytes_impl!(SharedSecret, 32);
 
 /// Computes a shared secret from the curve25519 private key (n) and public
 /// key (p)
-pub fn dh(n: &SecretKey, p: &PublicKey) -> SharedSecret {
-    SharedSecret(curve25519(&n.0, &p.0))
+pub fn dh(n: &SecretKey, p: &PublicKey) -> SharedSecret { unreachable!() 
+
 }
 
 /// Derives a public key from a private key
-pub fn base(x: &SecretKey) -> PublicKey {
-    PublicKey(curve25519_base(&x.0))
+pub fn base(x: &SecretKey) -> PublicKey { unreachable!() 
+
 }

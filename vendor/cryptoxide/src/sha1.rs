@@ -39,23 +39,23 @@ impl Sha1 {
 }
 
 impl Digest for Sha1 {
-    fn reset(&mut self) {
-        self.ctx.reset();
-        self.computed = false;
-    }
-    fn input(&mut self, msg: &[u8]) {
-        assert!(!self.computed, "context is already finalized, needs reset");
-        self.ctx.update_mut(msg);
-    }
-    fn result(&mut self, slice: &mut [u8]) {
-        assert!(!self.computed, "context is already finalized, needs reset");
-        self.computed = true;
-        slice.copy_from_slice(&self.ctx.finalize_reset());
-    }
-    fn output_bits(&self) -> usize {
-        sha1::Sha1::OUTPUT_BITS
-    }
-    fn block_size(&self) -> usize {
-        sha1::Sha1::BLOCK_BYTES
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+}
+    fn input(&mut self, msg: &[u8]) { unreachable!() 
+
+
+}
+    fn result(&mut self, slice: &mut [u8]) { unreachable!() 
+
+
+
+}
+    fn output_bits(&self) -> usize { unreachable!() 
+
+}
+    fn block_size(&self) -> usize { unreachable!() 
+
+}
 }

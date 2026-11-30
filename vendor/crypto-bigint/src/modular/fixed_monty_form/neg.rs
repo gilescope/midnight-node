@@ -18,14 +18,14 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
 
 impl<const LIMBS: usize> Neg for FixedMontyForm<LIMBS> {
     type Output = Self;
-    fn neg(self) -> Self {
-        FixedMontyForm::neg(&self)
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Neg for &FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
-    fn neg(self) -> FixedMontyForm<LIMBS> {
-        FixedMontyForm::neg(self)
-    }
+    fn neg(self) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }

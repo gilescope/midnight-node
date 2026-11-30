@@ -29,9 +29,9 @@
 pub struct StringError(pub(crate) String);
 
 impl<T: ToString> From<T> for StringError {
-	fn from(val: T) -> Self {
-		StringError(val.to_string())
-	}
+	fn from(val: T) -> Self { unreachable!() 
+
+}
 }
 
 /// The error returned when registering a method or subscription failed.

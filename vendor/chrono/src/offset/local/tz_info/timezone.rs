@@ -102,14 +102,14 @@ impl TimeZone {
     }
 
     /// Construct a time zone with the specified UTC offset in seconds
-    fn fixed(ut_offset: i32) -> Result<Self, Error> {
-        Ok(Self {
-            transitions: Vec::new(),
-            local_time_types: vec![LocalTimeType::with_offset(ut_offset)?],
-            leap_seconds: Vec::new(),
-            extra_rule: None,
-        })
-    }
+    fn fixed(ut_offset: i32) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Construct the time zone associated to UTC
     pub(crate) fn utc() -> Self {
@@ -527,16 +527,16 @@ impl TimeZoneName {
     }
 
     /// Returns time zone name as a byte slice
-    fn as_bytes(&self) -> &[u8] {
-        match self.bytes[0] {
-            3 => &self.bytes[1..4],
-            4 => &self.bytes[1..5],
-            5 => &self.bytes[1..6],
-            6 => &self.bytes[1..7],
-            7 => &self.bytes[1..8],
-            _ => unreachable!(),
-        }
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Check if two time zone names are equal
     fn equal(&self, other: &Self) -> bool {
@@ -545,16 +545,16 @@ impl TimeZoneName {
 }
 
 impl AsRef<str> for TimeZoneName {
-    fn as_ref(&self) -> &str {
-        // SAFETY: ASCII is valid UTF-8
-        unsafe { str::from_utf8_unchecked(self.as_bytes()) }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+}
 }
 
 impl fmt::Debug for TimeZoneName {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.as_ref().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Local time type associated to a time zone

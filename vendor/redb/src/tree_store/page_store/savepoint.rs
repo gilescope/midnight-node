@@ -38,20 +38,20 @@ impl Savepoint {
         id: SavepointId,
         transaction_id: TransactionId,
         user_root: Option<BtreeHeader>,
-    ) -> Self {
-        Self {
-            id,
-            transaction_id,
-            version: mem.get_version(),
-            user_root,
-            transaction_tracker,
-            ephemeral: true,
-        }
-    }
+    ) -> Self { unreachable!() 
 
-    pub(crate) fn get_version(&self) -> u8 {
-        self.version
-    }
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn get_version(&self) -> u8 { unreachable!() 
+
+}
 
     pub(crate) fn get_id(&self) -> SavepointId {
         self.id
@@ -61,17 +61,17 @@ impl Savepoint {
         self.transaction_id
     }
 
-    pub(crate) fn get_user_root(&self) -> Option<BtreeHeader> {
-        self.user_root
-    }
+    pub(crate) fn get_user_root(&self) -> Option<BtreeHeader> { unreachable!() 
 
-    pub(crate) fn db_address(&self) -> *const TransactionTracker {
-        std::ptr::from_ref(self.transaction_tracker.as_ref())
-    }
+}
 
-    pub(crate) fn set_persistent(&mut self) {
-        self.ephemeral = false;
-    }
+    pub(crate) fn db_address(&self) -> *const TransactionTracker { unreachable!() 
+
+}
+
+    pub(crate) fn set_persistent(&mut self) { unreachable!() 
+
+}
 }
 
 impl Drop for Savepoint {
@@ -90,22 +90,22 @@ pub(crate) enum SerializedSavepoint<'a> {
 }
 
 impl SerializedSavepoint<'_> {
-    pub(crate) fn from_savepoint(savepoint: &Savepoint) -> Self {
-        assert_eq!(savepoint.version, FILE_FORMAT_VERSION3);
-        let mut result = vec![savepoint.version];
-        result.extend(savepoint.id.0.to_le_bytes());
-        result.extend(savepoint.transaction_id.raw_id().to_le_bytes());
+    pub(crate) fn from_savepoint(savepoint: &Savepoint) -> Self { unreachable!() 
 
-        if let Some(header) = savepoint.user_root {
-            result.push(1);
-            result.extend(header.to_le_bytes());
-        } else {
-            result.push(0);
-            result.extend([0; BtreeHeader::serialized_size()]);
-        }
 
-        Self::Owned(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn data(&self) -> &[u8] {
         match self {
@@ -185,9 +185,9 @@ impl Value for SerializedSavepoint<'_> {
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> Self::AsBytes<'a>
     where
         Self: 'b,
-    {
-        value.data()
-    }
+    { unreachable!() 
+
+}
 
     fn type_name() -> TypeName {
         TypeName::internal("redb::SerializedSavepoint")

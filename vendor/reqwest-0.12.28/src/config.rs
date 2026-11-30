@@ -41,9 +41,9 @@ pub(crate) trait RequestConfigValue: Copy + Clone + 'static {
 pub(crate) struct RequestConfig<T: RequestConfigValue>(Option<T::Value>);
 
 impl<T: RequestConfigValue> Default for RequestConfig<T> {
-    fn default() -> Self {
-        RequestConfig(None)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> RequestConfig<T>
@@ -57,11 +57,11 @@ where
     /// format request config value as struct field.
     ///
     /// We provide this API directly to avoid leak internal value to callers.
-    pub(crate) fn fmt_as_field(&self, f: &mut std::fmt::DebugStruct<'_, '_>) {
-        if let Some(v) = &self.0 {
-            f.field(type_name::<T>(), v);
-        }
-    }
+    pub(crate) fn fmt_as_field(&self, f: &mut std::fmt::DebugStruct<'_, '_>) { unreachable!() 
+
+
+
+}
 
     /// Retrieve the value from the request-scoped configuration.
     ///
@@ -84,10 +84,10 @@ where
     }
 
     /// Retrieve the mutable value from the request's Extensions.
-    pub(crate) fn get_mut(ext: &mut Extensions) -> &mut Option<T::Value> {
-        let cfg = ext.get_or_insert_default::<RequestConfig<T>>();
-        &mut cfg.0
-    }
+    pub(crate) fn get_mut(ext: &mut Extensions) -> &mut Option<T::Value> { unreachable!() 
+
+
+}
 }
 
 // ================================

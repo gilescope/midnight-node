@@ -188,38 +188,38 @@ impl<T> core::panic::UnwindSafe for Event<T> {}
 impl<T> core::panic::RefUnwindSafe for Event<T> {}
 
 impl<T> fmt::Debug for Event<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.try_inner() {
-            Some(inner) => {
-                let notified_count = inner.notified.load(Ordering::Relaxed);
-                let total_count = match inner.list.try_total_listeners() {
-                    Some(total_count) => total_count,
-                    None => {
-                        return f
-                            .debug_tuple("Event")
-                            .field(&format_args!("<locked>"))
-                            .finish()
-                    }
-                };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                f.debug_struct("Event")
-                    .field("listeners_notified", &notified_count)
-                    .field("listeners_total", &total_count)
-                    .finish()
-            }
-            None => f
-                .debug_tuple("Event")
-                .field(&format_args!("<uninitialized>"))
-                .finish(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Event {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Event<T> {
@@ -244,11 +244,11 @@ impl<T> Event<T> {
     }
     #[cfg(all(feature = "std", loom))]
     #[inline]
-    pub fn with_tag() -> Self {
-        Self {
-            inner: AtomicPtr::new(ptr::null_mut()),
-        }
-    }
+    pub fn with_tag() -> Self { unreachable!() 
+
+
+
+}
 
     /// Tell whether any listeners are currently notified.
     ///
@@ -265,10 +265,10 @@ impl<T> Event<T> {
     /// assert!(event.is_notified());
     /// ```
     #[inline]
-    pub fn is_notified(&self) -> bool {
-        self.try_inner()
-            .map_or(false, |inner| inner.notified.load(Ordering::Acquire) > 0)
-    }
+    pub fn is_notified(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Returns a guard listening for a notification.
     ///
@@ -458,10 +458,10 @@ impl<T> Event<T> {
 
     /// Return a reference to the inner state if it has been initialized.
     #[inline]
-    fn try_inner(&self) -> Option<&Inner<T>> {
-        let inner = self.inner.load(Ordering::Acquire);
-        unsafe { inner.as_ref() }
-    }
+    fn try_inner(&self) -> Option<&Inner<T>> { unreachable!() 
+
+
+}
 
     /// Returns a raw, initialized pointer to the inner state.
     ///
@@ -536,13 +536,13 @@ impl<T> Event<T> {
     /// ```
     #[cfg(feature = "std")]
     #[inline]
-    pub fn total_listeners(&self) -> usize {
-        if let Some(inner) = self.try_inner() {
-            inner.list.total_listeners()
-        } else {
-            0
-        }
-    }
+    pub fn total_listeners(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Event<()> {
@@ -565,11 +565,11 @@ impl Event<()> {
 
     #[inline]
     #[cfg(loom)]
-    pub fn new() -> Self {
-        Self {
-            inner: AtomicPtr::new(ptr::null_mut()),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Notifies a number of active listeners without emitting a `SeqCst` fence.
     ///
@@ -619,9 +619,9 @@ impl Event<()> {
     /// event.notify_relaxed(2);
     /// ```
     #[inline]
-    pub fn notify_relaxed(&self, n: usize) -> usize {
-        self.notify(n.relaxed())
-    }
+    pub fn notify_relaxed(&self, n: usize) -> usize { unreachable!() 
+
+}
 
     /// Notifies a number of active and still unnotified listeners.
     ///
@@ -722,9 +722,9 @@ impl Event<()> {
     /// event.notify_additional_relaxed(1);
     /// ```
     #[inline]
-    pub fn notify_additional_relaxed(&self, n: usize) -> usize {
-        self.notify(n.additional().relaxed())
-    }
+    pub fn notify_additional_relaxed(&self, n: usize) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Event<T> {
@@ -929,16 +929,16 @@ impl<T> core::panic::RefUnwindSafe for EventListener<T> {}
 impl<T> Unpin for EventListener<T> {}
 
 impl<T> fmt::Debug for EventListener<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("EventListener").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> EventListener<T> {
     #[inline]
-    fn listener(&self) -> &InnerListener<T, Arc<Inner<T>>> {
-        &self.listener
-    }
+    fn listener(&self) -> &InnerListener<T, Arc<Inner<T>>> { unreachable!() 
+
+}
 
     #[inline]
     fn listener_mut(&mut self) -> Pin<&mut InnerListener<T, Arc<Inner<T>>>> {
@@ -1172,13 +1172,13 @@ impl<T, B: Borrow<Inner<T>> + Unpin> InnerListener<T, B> {
 
     /// Drops this listener and discards its notification (if any) without notifying another
     /// active listener.
-    fn discard(self: Pin<&mut Self>) -> bool {
-        let this = self.project();
-        (*this.event)
-            .borrow()
-            .remove(this.listener, false)
-            .map_or(false, |state| state.is_notified())
-    }
+    fn discard(self: Pin<&mut Self>) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Poll this listener for a notification.
     fn poll_internal(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> {
@@ -1228,17 +1228,17 @@ enum State<T> {
 }
 
 impl<T> fmt::Debug for State<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Created => f.write_str("Created"),
-            Self::Notified { additional, .. } => f
-                .debug_struct("Notified")
-                .field("additional", additional)
-                .finish(),
-            Self::Task(_) => f.write_str("Task(_)"),
-            Self::NotifiedTaken => f.write_str("NotifiedTaken"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> State<T> {
@@ -1248,13 +1248,13 @@ impl<T> State<T> {
 
     /// If this state was notified, return the tag associated with the notification.
     #[allow(unused)]
-    fn notified(self) -> Option<T> {
-        match self {
-            Self::Notified { tag, .. } => Some(tag),
-            Self::NotifiedTaken => panic!("listener was already notified but taken"),
-            _ => None,
-        }
-    }
+    fn notified(self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The result of registering a listener.
@@ -1315,9 +1315,9 @@ impl Task {
 }
 
 impl PartialEq for Task {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_task_ref().will_wake(other.as_task_ref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// A reference to a task.
@@ -1411,9 +1411,9 @@ mod sync {
             }
 
             #[allow(unused)] // std code does not need this
-            pub(crate) unsafe fn deref_mut(&mut self) -> &mut T {
-                &mut *self.0
-            }
+            pub(crate) unsafe fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
         }
 
         /// This UnsafeCell wrapper exists for interoperability with loom::cell::UnsafeCell, and
@@ -1445,18 +1445,18 @@ mod sync {
     pub(super) use loom::{cell, thread_local};
 }
 
-fn __test_send_and_sync() {
-    fn _assert_send<T: Send>() {}
-    fn _assert_sync<T: Sync>() {}
+fn __test_send_and_sync() { unreachable!() 
 
-    _assert_send::<crate::__private::StackSlot<'_, ()>>();
-    _assert_sync::<crate::__private::StackSlot<'_, ()>>();
-    _assert_send::<crate::__private::StackListener<'_, '_, ()>>();
-    _assert_sync::<crate::__private::StackListener<'_, '_, ()>>();
-    _assert_send::<Event<()>>();
-    _assert_sync::<Event<()>>();
-    _assert_send::<EventListener<()>>();
-    _assert_sync::<EventListener<()>>();
+
+
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]
@@ -1490,9 +1490,9 @@ pub mod __private {
 
     impl<T> fmt::Debug for StackSlot<'_, T> {
         #[inline]
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("StackSlot").finish_non_exhaustive()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<T> core::panic::UnwindSafe for StackSlot<'_, T> {}
@@ -1504,26 +1504,26 @@ pub mod __private {
         /// Create a new `StackSlot` on the stack.
         #[inline]
         #[doc(hidden)]
-        pub fn new(event: &'ev Event<T>) -> Self {
-            let inner = unsafe { &*event.inner() };
-            Self {
-                listener: InnerListener {
-                    event: inner,
-                    listener: None,
-                },
-            }
-        }
+        pub fn new(event: &'ev Event<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
         /// Start listening on this `StackSlot`.
         #[inline]
         #[doc(hidden)]
-        pub fn listen(mut self: Pin<&mut Self>) -> StackListener<'ev, '_, T> {
-            // Insert ourselves into the list.
-            self.as_mut().project().listener.listen();
+        pub fn listen(mut self: Pin<&mut Self>) -> StackListener<'ev, '_, T> { unreachable!() 
 
-            // We are now listening.
-            StackListener { slot: self }
-        }
+
+
+
+
+}
     }
 
     /// A stack-based `EventListener`.
@@ -1538,21 +1538,21 @@ pub mod __private {
 
     impl<T> fmt::Debug for StackListener<'_, '_, T> {
         #[inline]
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("StackListener").finish_non_exhaustive()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<'ev, T> StackListener<'ev, '_, T> {
         #[inline]
-        fn listener(&self) -> &InnerListener<T, &'ev Inner<T>> {
-            &self.slot.listener
-        }
+        fn listener(&self) -> &InnerListener<T, &'ev Inner<T>> { unreachable!() 
+
+}
 
         #[inline]
-        fn listener_mut(&mut self) -> Pin<&mut InnerListener<T, &'ev Inner<T>>> {
-            self.slot.as_mut().project().listener
-        }
+        fn listener_mut(&mut self) -> Pin<&mut InnerListener<T, &'ev Inner<T>>> { unreachable!() 
+
+}
     }
 
     forward_impl_to_listener! { T => StackListener<'_, '_, T> }

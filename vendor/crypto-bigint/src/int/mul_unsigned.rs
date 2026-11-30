@@ -97,59 +97,59 @@ impl<const LIMBS: usize> Int<LIMBS> {
     pub fn checked_mul_unsigned_right<const RHS_LIMBS: usize>(
         &self,
         rhs: &Uint<RHS_LIMBS>,
-    ) -> CtOption<Int<RHS_LIMBS>> {
-        rhs.checked_mul_signed(self)
-    }
+    ) -> CtOption<Int<RHS_LIMBS>> { unreachable!() 
+
+}
 
     /// Checked multiplication with a [`Uint`].
     #[must_use]
     pub fn checked_mul_unsigned<const RHS_LIMBS: usize>(
         &self,
         rhs: &Uint<RHS_LIMBS>,
-    ) -> CtOption<Int<LIMBS>> {
-        let (abs_lhs, lhs_sgn) = self.abs_sign();
-        Self::new_from_abs_opt_sign(abs_lhs.checked_mul(rhs), lhs_sgn)
-    }
+    ) -> CtOption<Int<LIMBS>> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> CheckedMul<Uint<RHS_LIMBS>> for Int<LIMBS> {
     #[inline]
-    fn checked_mul(&self, rhs: &Uint<RHS_LIMBS>) -> CtOption<Self> {
-        self.checked_mul_unsigned(rhs)
-    }
+    fn checked_mul(&self, rhs: &Uint<RHS_LIMBS>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<Uint<RHS_LIMBS>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self {
-        self.mul(&rhs)
-    }
+    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<&Uint<RHS_LIMBS>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self {
-        (&self).mul(rhs)
-    }
+    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<Uint<RHS_LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self::Output {
-        self.mul(&rhs)
-    }
+    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<&Uint<RHS_LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self::Output {
-        self.checked_mul_unsigned(rhs)
-            .expect("attempted to multiply with overflow")
-    }
+    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

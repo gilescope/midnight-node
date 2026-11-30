@@ -520,19 +520,19 @@ impl<const LIMBS: usize> SignedInt<LIMBS> {
 }
 
 impl<const LIMBS: usize> fmt::Debug for SignedInt<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_fmt(format_args!(
-            "{}0x{}",
-            if self.sign.to_bool() { "-" } else { "+" },
-            self.magnitude
-        ))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> PartialEq for SignedInt<LIMBS> {
-    fn eq(&self, other: &Self) -> bool {
-        Self::eq(self, other).to_bool()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

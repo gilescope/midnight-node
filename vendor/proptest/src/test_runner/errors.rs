@@ -81,21 +81,21 @@ impl TestCaseError {
 }
 
 impl fmt::Display for TestCaseError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            TestCaseError::Reject(ref whence) => {
-                write!(f, "Input rejected at {}", whence)
-            }
-            TestCaseError::Fail(ref why) => write!(f, "Case failed: {}", why),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<E: ::std::error::Error> From<E> for TestCaseError {
-    fn from(cause: E) -> Self {
-        TestCaseError::fail(cause.to_string())
-    }
+    fn from(cause: E) -> Self { unreachable!() 
+
+}
 }
 
 /// A failure state from running test cases for a single test.
@@ -125,12 +125,12 @@ impl<T: fmt::Debug> fmt::Display for TestError<T> {
 #[cfg(feature = "std")]
 #[allow(deprecated)] // description()
 impl<T: fmt::Debug> ::std::error::Error for TestError<T> {
-    fn description(&self) -> &str {
-        match *self {
-            TestError::Abort(..) => "Abort",
-            TestError::Fail(..) => "Fail",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+}
 }
 
 mod private {
@@ -180,10 +180,10 @@ impl<T, E> ProptestResultExt<T, E> for Result<T, E> {
     fn prop_assume_ok(self) -> Result<T, TestCaseError>
     where
         E: fmt::Debug,
-    {
-        let location = core::panic::Location::caller();
-        self.map_err(|err| {
-            TestCaseError::reject(format!("{location}: {err:?}"))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

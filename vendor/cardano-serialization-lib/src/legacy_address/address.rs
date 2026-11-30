@@ -33,13 +33,13 @@ pub enum ByronAddressType {
     ATRedeem,
 }
 impl fmt::Display for ByronAddressType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            ByronAddressType::ATPubKey => write!(f, "Public Key"),
-            ByronAddressType::ATScript => write!(f, "Script"),
-            ByronAddressType::ATRedeem => write!(f, "Redeem"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 // [TkListLen 1, TkInt (fromEnum t)]
 impl ByronAddressType {
@@ -84,12 +84,12 @@ pub struct Attributes {
     pub protocol_magic: Option<u32>,
 }
 impl Attributes {
-    pub fn new_bootstrap_era(hdap: Option<HDAddressPayload>, protocol_magic: Option<u32>) -> Self {
-        Attributes {
-            derivation_path: hdap,
-            protocol_magic,
-        }
-    }
+    pub fn new_bootstrap_era(hdap: Option<HDAddressPayload>, protocol_magic: Option<u32>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 const ATTRIBUTE_NAME_TAG_DERIVATION: u64 = 1;
@@ -164,23 +164,23 @@ impl cbor_event::de::Deserialize for Attributes {
 }
 
 // calculate the hash of the data using SHA3 digest then using Blake2b224
-fn sha3_then_blake2b224(data: &[u8]) -> [u8; 28] {
-    let mut sh3 = sha3::Sha3_256::new();
-    let mut sh3_out = [0; 32];
-    sh3.input(data.as_ref());
-    sh3.result(&mut sh3_out);
+fn sha3_then_blake2b224(data: &[u8]) -> [u8; 28] { unreachable!() 
 
-    let mut b2b = Blake2b::new(28);
-    let mut out = [0; 28];
-    b2b.input(&sh3_out[..]);
-    b2b.result(&mut out);
-    out
+
+
+
+
+
+
+
+
+
 }
 
-fn hash_spending_data(addr_type: ByronAddressType, xpub: &XPub, attrs: &Attributes) -> [u8; 28] {
-    let buf = cbor!(&(&addr_type, &SpendingData(xpub), attrs))
-        .expect("serialize the HashedSpendingData's digest data");
-    sha3_then_blake2b224(&buf)
+fn hash_spending_data(addr_type: ByronAddressType, xpub: &XPub, attrs: &Attributes) -> [u8; 28] { unreachable!() 
+
+
+
 }
 
 /// A valid cardano Address that is displayed in base58
@@ -194,86 +194,86 @@ pub enum AddressMatchXPub {
 }
 
 impl Addr {
-    pub fn deconstruct(&self) -> ExtendedAddr {
-        let mut raw = Deserializer::from(std::io::Cursor::new(&self.0));
-        cbor_event::de::Deserialize::deserialize(&mut raw).unwrap() // unwrap should never fail from addr to extended addr
-    }
+    pub fn deconstruct(&self) -> ExtendedAddr { unreachable!() 
+
+
+}
 
     /// Check if the Addr can be reconstructed with a specific xpub
-    pub fn identical_with_pubkey(&self, xpub: &XPub) -> AddressMatchXPub {
-        let ea = self.deconstruct();
-        let newea = ExtendedAddr::new(xpub, ea.attributes);
-        if self == &newea.to_address() {
-            AddressMatchXPub::Yes
-        } else {
-            AddressMatchXPub::No
-        }
-    }
+    pub fn identical_with_pubkey(&self, xpub: &XPub) -> AddressMatchXPub { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// mostly helper of the previous function, so not to have to expose the xpub construction
-    pub fn identical_with_pubkey_raw(&self, xpub: &[u8]) -> AddressMatchXPub {
-        match XPub::from_slice(xpub) {
-            Ok(xpub) => self.identical_with_pubkey(&xpub),
-            _ => AddressMatchXPub::No,
-        }
-    }
+    pub fn identical_with_pubkey_raw(&self, xpub: &[u8]) -> AddressMatchXPub { unreachable!() 
+
+
+
+
+}
 }
 
 impl AsRef<[u8]> for Addr {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for Addr {
     type Error = cbor_event::Error;
 
-    fn try_from(slice: &[u8]) -> Result<Self, Self::Error> {
-        let mut v = Vec::new();
-        // TODO we only want validation of slice here, but we don't have api to do that yet.
-        {
-            let mut raw = Deserializer::from(std::io::Cursor::new(&slice));
-            let _: ExtendedAddr = cbor_event::de::Deserialize::deserialize(&mut raw)?;
-        }
-        v.extend_from_slice(slice);
-        Ok(Addr(v))
-    }
+    fn try_from(slice: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for Addr {
     type Err = ParseExtendedAddrError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let bytes = base58::decode(s).map_err(ParseExtendedAddrError::Base58Error)?;
-        Self::try_from(&bytes[..]).map_err(ParseExtendedAddrError::EncodingError)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+}
 }
 
 impl From<ExtendedAddr> for Addr {
-    fn from(ea: ExtendedAddr) -> Self {
-        ea.to_address()
-    }
+    fn from(ea: ExtendedAddr) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Addr {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", base58::encode(&self.0))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl cbor_event::se::Serialize for Addr {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        // Addr is already serialized
-        serializer.write_raw_bytes(&self.0)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+}
 }
 impl cbor_event::de::Deserialize for Addr {
-    fn deserialize<R: BufRead>(reader: &mut Deserializer<R>) -> cbor_event::Result<Self> {
-        let ea: ExtendedAddr = cbor_event::de::Deserialize::deserialize(reader)?;
-        Ok(ea.to_address())
-    }
+    fn deserialize<R: BufRead>(reader: &mut Deserializer<R>) -> cbor_event::Result<Self> { unreachable!() 
+
+
+}
 }
 
 const EXTENDED_ADDR_LEN: usize = 28;
@@ -286,22 +286,22 @@ pub struct ExtendedAddr {
     pub addr_type: ByronAddressType,
 }
 impl ExtendedAddr {
-    pub fn new(xpub: &XPub, attrs: Attributes) -> Self {
-        ExtendedAddr {
-            addr: hash_spending_data(ByronAddressType::ATPubKey, xpub, &attrs),
-            attributes: attrs,
-            addr_type: ByronAddressType::ATPubKey,
-        }
-    }
+    pub fn new(xpub: &XPub, attrs: Attributes) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     // bootstrap era + no hdpayload address
-    pub fn new_simple(xpub: &XPub, protocol_magic: Option<u32>) -> Self {
-        ExtendedAddr::new(xpub, Attributes::new_bootstrap_era(None, protocol_magic))
-    }
+    pub fn new_simple(xpub: &XPub, protocol_magic: Option<u32>) -> Self { unreachable!() 
 
-    pub fn to_address(&self) -> Addr {
-        Addr(cbor!(self).unwrap()) // unwrap should never fail from strongly typed extended addr to addr
-    }
+}
+
+    pub fn to_address(&self) -> Addr { unreachable!() 
+
+}
 }
 #[derive(Debug)]
 pub enum ParseExtendedAddrError {
@@ -310,23 +310,23 @@ pub enum ParseExtendedAddrError {
 }
 
 impl fmt::Display for ParseExtendedAddrError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use ParseExtendedAddrError::*;
-        match self {
-            EncodingError(_error) => f.write_str("encoding error"),
-            Base58Error(_error) => f.write_str("base58 error"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::error::Error for ParseExtendedAddrError {
-    fn source<'a>(&'a self) -> Option<&'a (dyn std::error::Error + 'static)> {
-        use ParseExtendedAddrError::*;
-        match self {
-            EncodingError(ref error) => Some(error),
-            Base58Error(ref error) => Some(error),
-        }
-    }
+    fn source<'a>(&'a self) -> Option<&'a (dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ExtendedAddr {
@@ -381,9 +381,9 @@ impl cbor_event::de::Deserialize for ExtendedAddr {
     }
 }
 impl fmt::Display for ExtendedAddr {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.to_address())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 const SPENDING_DATA_TAG_PUBKEY: u64 = 0;
@@ -395,13 +395,13 @@ impl<'a> cbor_event::se::Serialize for SpendingData<'a> {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        let ar: [u8; 64] = self.0.clone().into();
-        serializer
-            .write_array(cbor_event::Len::Len(2))?
-            .write_unsigned_integer(SPENDING_DATA_TAG_PUBKEY)?
-            .write_bytes(&ar[..])
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

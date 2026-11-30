@@ -86,28 +86,28 @@ impl<'a> Writer<'a> {
     }
 
     /// Write alignment padding bytes.
-    pub fn write_align(&mut self, align_start: usize) {
-        if align_start > 1 {
-            util::write_align(self.buffer, align_start);
-        }
-    }
+    pub fn write_align(&mut self, align_start: usize) { unreachable!() 
+
+
+
+}
 
     /// Write data.
-    pub fn write(&mut self, data: &[u8]) {
-        self.buffer.write_bytes(data);
-    }
+    pub fn write(&mut self, data: &[u8]) { unreachable!() 
+
+}
 
     /// Reserve the file range up to the given file offset.
-    pub fn reserve_until(&mut self, offset: usize) {
-        debug_assert!(self.len <= offset);
-        self.len = offset;
-    }
+    pub fn reserve_until(&mut self, offset: usize) { unreachable!() 
+
+
+}
 
     /// Write padding up to the given file offset.
-    pub fn pad_until(&mut self, offset: usize) {
-        debug_assert!(self.buffer.len() <= offset);
-        self.buffer.resize(offset);
-    }
+    pub fn pad_until(&mut self, offset: usize) { unreachable!() 
+
+
+}
 
     /// Reserve the range for the file header.
     ///
@@ -253,13 +253,13 @@ impl<'a> Writer<'a> {
     ///
     /// Writes alignment bytes prior to the data.
     /// Does nothing if the length is zero.
-    pub fn write_section_zeroes(&mut self, len: usize) {
-        if len == 0 {
-            return;
-        }
-        self.write_section_align();
-        self.buffer.resize(self.buffer.len() + len);
-    }
+    pub fn write_section_zeroes(&mut self, len: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Reserve a file range for the given number of relocations.
     ///
@@ -312,10 +312,10 @@ impl<'a> Writer<'a> {
     }
 
     /// Reserve a number of symbol table entries.
-    pub fn reserve_symbol_indices(&mut self, count: u32) {
-        debug_assert_eq!(self.symtab_offset, 0);
-        self.symtab_num += count;
-    }
+    pub fn reserve_symbol_indices(&mut self, count: u32) { unreachable!() 
+
+
+}
 
     /// Write a symbol table entry.
     pub fn write_symbol(&mut self, symbol: Symbol) {
@@ -412,9 +412,9 @@ impl<'a> Writer<'a> {
     }
 
     /// Return the number of reserved symbol table entries.
-    pub fn symbol_count(&self) -> u32 {
-        self.symtab_num
-    }
+    pub fn symbol_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Add a string to the string table.
     ///
@@ -488,9 +488,9 @@ impl Default for Name {
 // From isn't useful.
 #[allow(clippy::from_over_into)]
 impl<'a> Into<Name> for &'a [u8; 8] {
-    fn into(self) -> Name {
-        Name::Short(*self)
-    }
+    fn into(self) -> Name { unreachable!() 
+
+}
 }
 
 /// Native endian version of [`pe::ImageSectionHeader`].

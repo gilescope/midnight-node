@@ -50,12 +50,12 @@ impl Body {
     /// Returns a reference to the internal data of the `Body`.
     ///
     /// `None` is returned, if the underlying data is a stream.
-    pub fn as_bytes(&self) -> Option<&[u8]> {
-        match &self.inner {
-            Inner::Reusable(bytes) => Some(bytes.as_ref()),
-            Inner::Streaming(..) => None,
-        }
-    }
+    pub fn as_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+}
 
     /// Wrap a futures `Stream` in a box inside `Body`.
     ///
@@ -87,9 +87,9 @@ impl Body {
         S: futures_core::stream::TryStream + Send + 'static,
         S::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
         Bytes: From<S::Ok>,
-    {
-        Body::stream(stream)
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(any(feature = "stream", feature = "multipart", feature = "blocking"))]
     pub(crate) fn stream<S>(stream: S) -> Body
@@ -140,15 +140,15 @@ impl Body {
         B: HttpBody + Send + Sync + 'static,
         B::Data: Into<Bytes>,
         B::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
-    {
-        use http_body_util::BodyExt;
+    { unreachable!() 
 
-        let boxed = IntoBytesBody { inner }.map_err(Into::into).boxed();
 
-        Body {
-            inner: Inner::Streaming(boxed),
-        }
-    }
+
+
+
+
+
+}
 
     pub(crate) fn try_clone(&self) -> Option<Body> {
         match self.inner {
@@ -158,12 +158,12 @@ impl Body {
     }
 
     #[cfg(feature = "multipart")]
-    pub(crate) fn content_length(&self) -> Option<u64> {
-        match self.inner {
-            Inner::Reusable(ref bytes) => Some(bytes.len() as u64),
-            Inner::Streaming(ref body) => body.size_hint().exact(),
-        }
-    }
+    pub(crate) fn content_length(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for Body {
@@ -188,9 +188,9 @@ impl From<hyper::Body> for Body {
 
 impl From<Bytes> for Body {
     #[inline]
-    fn from(bytes: Bytes) -> Body {
-        Body::reusable(bytes)
-    }
+    fn from(bytes: Bytes) -> Body { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Body {
@@ -202,38 +202,38 @@ impl From<Vec<u8>> for Body {
 
 impl From<&'static [u8]> for Body {
     #[inline]
-    fn from(s: &'static [u8]) -> Body {
-        Body::reusable(Bytes::from_static(s))
-    }
+    fn from(s: &'static [u8]) -> Body { unreachable!() 
+
+}
 }
 
 impl From<String> for Body {
     #[inline]
-    fn from(s: String) -> Body {
-        Body::reusable(s.into())
-    }
+    fn from(s: String) -> Body { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for Body {
     #[inline]
-    fn from(s: &'static str) -> Body {
-        s.as_bytes().into()
-    }
+    fn from(s: &'static str) -> Body { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stream")]
 #[cfg_attr(docsrs, doc(cfg(feature = "stream")))]
 impl From<File> for Body {
     #[inline]
-    fn from(file: File) -> Body {
-        Body::wrap_stream(ReaderStream::new(file))
-    }
+    fn from(file: File) -> Body { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Body {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Body").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl HttpBody for Body {
@@ -434,23 +434,23 @@ where
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context,
-    ) -> Poll<Option<Result<hyper::body::Frame<Self::Data>, Self::Error>>> {
-        match ready!(self.project().inner.poll_frame(cx)) {
-            Some(Ok(f)) => Poll::Ready(Some(Ok(f.map_data(Into::into)))),
-            Some(Err(e)) => Poll::Ready(Some(Err(e))),
-            None => Poll::Ready(None),
-        }
-    }
+    ) -> Poll<Option<Result<hyper::body::Frame<Self::Data>, Self::Error>>> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> http_body::SizeHint {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> http_body::SizeHint { unreachable!() 
+
+}
 
     #[inline]
-    fn is_end_stream(&self) -> bool {
-        self.inner.is_end_stream()
-    }
+    fn is_end_stream(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

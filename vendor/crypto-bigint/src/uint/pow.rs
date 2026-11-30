@@ -218,20 +218,20 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
     for Checked<Uint<LIMBS>>
 {
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self {
-        Checked(
-            self.0
-                .and_then(|base| base.checked_pow_bounded_exp(exponent, exponent_bits)),
-        )
-    }
+    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
     for Wrapping<Uint<LIMBS>>
 {
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self {
-        Wrapping(self.0.wrapping_pow_bounded_exp(exponent, exponent_bits))
-    }
+    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

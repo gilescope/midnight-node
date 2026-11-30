@@ -90,9 +90,9 @@ impl<const LIMBS: usize> PartialOrd for Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> PartialEq for Uint<LIMBS> {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

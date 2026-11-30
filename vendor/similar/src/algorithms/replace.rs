@@ -55,15 +55,15 @@ impl<D: DiffHook> Replace<D> {
 }
 
 impl<D: DiffHook> AsRef<D> for Replace<D> {
-    fn as_ref(&self) -> &D {
-        &self.d
-    }
+    fn as_ref(&self) -> &D { unreachable!() 
+
+}
 }
 
 impl<D: DiffHook> AsMut<D> for Replace<D> {
-    fn as_mut(&mut self) -> &mut D {
-        &mut self.d
-    }
+    fn as_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 }
 
 impl<D: DiffHook> DiffHook for Replace<D> {

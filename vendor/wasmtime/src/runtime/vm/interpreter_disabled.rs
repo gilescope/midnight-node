@@ -20,17 +20,17 @@ const _: () = assert!(mem::size_of::<Interpreter>() == 0);
 const _: () = assert!(mem::size_of::<Option<Interpreter>>() == 0);
 
 impl Interpreter {
-    pub fn new(_engine: &Engine) -> Interpreter {
-        unreachable!()
-    }
+    pub fn new(_engine: &Engine) -> Interpreter { unreachable!() 
 
-    pub fn as_interpreter_ref(&mut self) -> InterpreterRef<'_> {
-        match self.empty {}
-    }
+}
 
-    pub fn unwinder(&self) -> &'static dyn Unwind {
-        match self.empty {}
-    }
+    pub fn as_interpreter_ref(&mut self) -> InterpreterRef<'_> { unreachable!() 
+
+}
+
+    pub fn unwinder(&self) -> &'static dyn Unwind { unreachable!() 
+
+}
 }
 
 pub struct InterpreterRef<'a> {
@@ -48,7 +48,7 @@ impl InterpreterRef<'_> {
         _callee: NonNull<VMOpaqueContext>,
         _caller: NonNull<VMContext>,
         _args_and_results: NonNull<[ValRaw]>,
-    ) -> bool {
-        match self.empty {}
-    }
+    ) -> bool { unreachable!() 
+
+}
 }

@@ -18,53 +18,53 @@ pub struct ByteArray<T: ?Sized> {
 }
 
 impl<T> AsRef<[u8]> for ByteArray<T> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a, T> AsRef<[u8]> for ByteSlice<'a, T> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T> ByteArray<T> {
-    pub fn as_byteslice(&self) -> ByteSlice<'_, T> {
-        ByteSlice {
-            slice: &self.array[..],
-            phantom: self.phantom,
-        }
-    }
-    pub fn as_slice(&self) -> &[u8] {
-        &self.array[..]
-    }
+    pub fn as_byteslice(&self) -> ByteSlice<'_, T> { unreachable!() 
 
-    fn from_vec(v: Vec<u8>) -> Self {
-        ByteArray {
-            array: v.into(),
-            phantom: PhantomData,
-        }
-    }
+
+
+
+}
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
+
+    fn from_vec(v: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<Vec<u8>> for ByteArray<T> {
-    fn from(v: Vec<u8>) -> Self {
-        ByteArray::from_vec(v)
-    }
+    fn from(v: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> ByteSlice<'a, T> {
-    pub fn as_slice(&self) -> &[u8] {
-        self.slice
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
 
-    fn sub_byteslice<U>(&'a self, start: usize, size: usize) -> ByteSlice<'a, U> {
-        ByteSlice {
-            slice: &self.slice[start..start + size],
-            phantom: PhantomData,
-        }
-    }
+}
+
+    fn sub_byteslice<U>(&'a self, start: usize, size: usize) -> ByteSlice<'a, U> { unreachable!() 
+
+
+
+
+}
 }
 
 pub trait ByteAccessor<A> {
@@ -75,23 +75,23 @@ impl<T> ByteArray<T> {
     pub fn sub<U>(&self) -> ByteSlice<'_, U>
     where
         T: ByteAccessor<U>,
-    {
-        let (start, size) = <T as ByteAccessor<U>>::START_SIZE;
-        ByteSlice {
-            slice: &self.array[start..start + size],
-            phantom: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T> ByteSlice<'a, T> {
     pub fn sub<U>(&'a self) -> ByteSlice<'a, U>
     where
         T: ByteAccessor<U>,
-    {
-        let (start, sz) = <T as ByteAccessor<U>>::START_SIZE;
-        self.sub_byteslice(start, sz)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

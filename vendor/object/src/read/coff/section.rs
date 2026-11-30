@@ -54,15 +54,15 @@ impl<'data> SectionTable<'data> {
 
     /// Return true if the section table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.sections.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of section headers.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.sections.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the section header at the given index.
     ///
@@ -82,34 +82,34 @@ impl<'data> SectionTable<'data> {
         &self,
         strings: StringTable<'data, R>,
         name: &[u8],
-    ) -> Option<(SectionIndex, &'data pe::ImageSectionHeader)> {
-        self.enumerate()
-            .find(|(_, section)| section.name(strings) == Ok(name))
-    }
+    ) -> Option<(SectionIndex, &'data pe::ImageSectionHeader)> { unreachable!() 
+
+
+}
 
     /// Compute the maximum file offset used by sections.
     ///
     /// This will usually match the end of file, unless the PE file has a
     /// [data overlay](https://security.stackexchange.com/questions/77336/how-is-the-file-overlay-read-by-an-exe-virus)
-    pub fn max_section_file_offset(&self) -> u64 {
-        let mut max = 0;
-        for section in self.iter() {
-            match (section.pointer_to_raw_data.get(LE) as u64)
-                .checked_add(section.size_of_raw_data.get(LE) as u64)
-            {
-                None => {
-                    // This cannot happen, we're suming two u32 into a u64
-                    continue;
-                }
-                Some(end_of_section) => {
-                    if end_of_section > max {
-                        max = end_of_section;
-                    }
-                }
-            }
-        }
-        max
-    }
+    pub fn max_section_file_offset(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the loadable sections in a [`CoffBigFile`](super::CoffBigFile).
@@ -133,12 +133,12 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> Iterator
 {
     type Item = CoffSegment<'data, 'file, R, Coff>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|section| CoffSegment {
-            file: self.file,
-            section,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A loadable section in a [`CoffBigFile`](super::CoffBigFile).
@@ -163,20 +163,20 @@ pub struct CoffSegment<
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSegment<'data, 'file, R, Coff> {
     /// Get the COFF file containing this segment.
-    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> {
-        self.file
-    }
+    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> { unreachable!() 
+
+}
 
     /// Get the raw COFF section header.
-    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader {
-        self.section
-    }
+    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
 
-    fn bytes(&self) -> Result<&'data [u8]> {
-        self.section
-            .coff_data(self.file.data)
-            .read_error("Invalid COFF section offset or size")
-    }
+}
+
+    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -188,60 +188,60 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSegment<'data>
     for CoffSegment<'data, 'file, R, Coff>
 {
     #[inline]
-    fn address(&self) -> u64 {
-        u64::from(self.section.virtual_address.get(LE))
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        u64::from(self.section.virtual_size.get(LE))
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        self.section.coff_alignment()
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_range(&self) -> (u64, u64) {
-        let (offset, size) = self.section.coff_file_range().unwrap_or((0, 0));
-        (u64::from(offset), u64::from(size))
-    }
+    fn file_range(&self) -> (u64, u64) { unreachable!() 
 
-    fn data(&self) -> Result<&'data [u8]> {
-        self.bytes()
-    }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+}
 
-    #[inline]
-    fn name_bytes(&self) -> Result<Option<&[u8]>> {
-        self.section
-            .name(self.file.common.symbols.strings())
-            .map(Some)
-    }
+    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
+
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn name(&self) -> Result<Option<&str>> {
-        let name = self.section.name(self.file.common.symbols.strings())?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 COFF section name")
-            .map(Some)
-    }
+    fn name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn flags(&self) -> SegmentFlags {
-        let characteristics = self.section.characteristics.get(LE);
-        SegmentFlags::Coff { characteristics }
-    }
+    fn name(&self) -> Result<Option<&str>> { unreachable!() 
+
+
+
+
+
+}
+
+    #[inline]
+    fn flags(&self) -> SegmentFlags { unreachable!() 
+
+
+}
 }
 
 /// An iterator for the sections in a [`CoffBigFile`](super::CoffBigFile).
@@ -297,19 +297,19 @@ pub struct CoffSection<
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSection<'data, 'file, R, Coff> {
     /// Get the COFF file containing this section.
-    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> {
-        self.file
-    }
+    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> { unreachable!() 
+
+}
 
     /// Get the raw COFF section header.
-    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader {
-        self.section
-    }
+    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
+
+}
 
     /// Get the raw COFF relocations for this section.
-    pub fn coff_relocations(&self) -> Result<&'data [pe::ImageRelocation]> {
-        self.section.coff_relocations(self.file.data)
-    }
+    pub fn coff_relocations(&self) -> Result<&'data [pe::ImageRelocation]> { unreachable!() 
+
+}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.section
@@ -329,54 +329,54 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
     type RelocationIterator = CoffRelocationIterator<'data, 'file, R, Coff>;
 
     #[inline]
-    fn index(&self) -> SectionIndex {
-        self.index
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn address(&self) -> u64 {
-        u64::from(self.section.virtual_address.get(LE))
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        // TODO: This may need to be the length from the auxiliary symbol for this section.
-        u64::from(self.section.size_of_raw_data.get(LE))
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        self.section.coff_alignment()
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_range(&self) -> Option<(u64, u64)> {
-        let (offset, size) = self.section.coff_file_range()?;
-        Some((u64::from(offset), u64::from(size)))
-    }
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+
+}
 
     fn data(&self) -> Result<&'data [u8]> {
         self.bytes()
     }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn compressed_file_range(&self) -> Result<CompressedFileRange> {
-        Ok(CompressedFileRange::none(self.file_range()))
-    }
+    fn compressed_file_range(&self) -> Result<CompressedFileRange> { unreachable!() 
+
+}
 
     #[inline]
-    fn compressed_data(&self) -> Result<CompressedData<'data>> {
-        self.data().map(CompressedData::none)
-    }
+    fn compressed_data(&self) -> Result<CompressedData<'data>> { unreachable!() 
+
+}
 
     #[inline]
     fn name_bytes(&self) -> Result<&'data [u8]> {
@@ -392,37 +392,37 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
     }
 
     #[inline]
-    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> {
-        Ok(None)
-    }
+    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn segment_name(&self) -> Result<Option<&str>> {
-        Ok(None)
-    }
+    fn segment_name(&self) -> Result<Option<&str>> { unreachable!() 
+
+}
 
     #[inline]
     fn kind(&self) -> SectionKind {
         self.section.kind()
     }
 
-    fn relocations(&self) -> CoffRelocationIterator<'data, 'file, R, Coff> {
-        let relocations = self.coff_relocations().unwrap_or(&[]);
-        CoffRelocationIterator {
-            file: self.file,
-            iter: relocations.iter(),
-        }
-    }
+    fn relocations(&self) -> CoffRelocationIterator<'data, 'file, R, Coff> { unreachable!() 
 
-    fn relocation_map(&self) -> read::Result<RelocationMap> {
-        RelocationMap::new(self.file, self)
-    }
 
-    fn flags(&self) -> SectionFlags {
-        SectionFlags::Coff {
-            characteristics: self.section.characteristics.get(LE),
-        }
-    }
+
+
+
+}
+
+    fn relocation_map(&self) -> read::Result<RelocationMap> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SectionFlags { unreachable!() 
+
+
+
+}
 }
 
 impl pe::ImageSectionHeader {
@@ -544,25 +544,25 @@ impl pe::ImageSectionHeader {
     /// Return the section alignment in bytes.
     ///
     /// This is only valid for sections in a COFF file.
-    pub fn coff_alignment(&self) -> u64 {
-        match self.characteristics.get(LE) & pe::IMAGE_SCN_ALIGN_MASK {
-            pe::IMAGE_SCN_ALIGN_1BYTES => 1,
-            pe::IMAGE_SCN_ALIGN_2BYTES => 2,
-            pe::IMAGE_SCN_ALIGN_4BYTES => 4,
-            pe::IMAGE_SCN_ALIGN_8BYTES => 8,
-            pe::IMAGE_SCN_ALIGN_16BYTES => 16,
-            pe::IMAGE_SCN_ALIGN_32BYTES => 32,
-            pe::IMAGE_SCN_ALIGN_64BYTES => 64,
-            pe::IMAGE_SCN_ALIGN_128BYTES => 128,
-            pe::IMAGE_SCN_ALIGN_256BYTES => 256,
-            pe::IMAGE_SCN_ALIGN_512BYTES => 512,
-            pe::IMAGE_SCN_ALIGN_1024BYTES => 1024,
-            pe::IMAGE_SCN_ALIGN_2048BYTES => 2048,
-            pe::IMAGE_SCN_ALIGN_4096BYTES => 4096,
-            pe::IMAGE_SCN_ALIGN_8192BYTES => 8192,
-            _ => 16,
-        }
-    }
+    pub fn coff_alignment(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read the relocations in a COFF file.
     ///
@@ -570,28 +570,28 @@ impl pe::ImageSectionHeader {
     pub fn coff_relocations<'data, R: ReadRef<'data>>(
         &self,
         data: R,
-    ) -> read::Result<&'data [pe::ImageRelocation]> {
-        let mut pointer = self.pointer_to_relocations.get(LE).into();
-        let mut number: usize = self.number_of_relocations.get(LE).into();
-        if number == u16::MAX.into()
-            && self.characteristics.get(LE) & pe::IMAGE_SCN_LNK_NRELOC_OVFL != 0
-        {
-            // Extended relocations. Read first relocation (which contains extended count) & adjust
-            // relocations pointer.
-            let extended_relocation_info = data
-                .read_at::<pe::ImageRelocation>(pointer)
-                .read_error("Invalid COFF relocation offset or number")?;
-            number = extended_relocation_info.virtual_address.get(LE) as usize;
-            if number == 0 {
-                return Err(Error("Invalid COFF relocation number"));
-            }
-            pointer += core::mem::size_of::<pe::ImageRelocation>() as u64;
-            // Extended relocation info does not contribute to the count of sections.
-            number -= 1;
-        }
-        data.read_slice_at(pointer, number)
-            .read_error("Invalid COFF relocation offset or number")
-    }
+    ) -> read::Result<&'data [pe::ImageRelocation]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

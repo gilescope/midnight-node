@@ -158,9 +158,9 @@ impl<A: fmt::Debug + Eq + Hash, B: fmt::Debug> functor::ArbitraryF2<A, B>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        hash_map(fst, snd, args).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -177,9 +177,9 @@ impl<A: fmt::Debug + Eq + Hash + 'static, B: fmt::Debug + 'static>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        static_map(hash_map(fst, snd, args), HashMap::into_iter).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 //==============================================================================
@@ -214,9 +214,9 @@ impl<A: fmt::Debug + Ord, B: fmt::Debug> functor::ArbitraryF2<A, B>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        btree_map(fst, snd, args).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 arbitrary!([A: Arbitrary + Ord, B: Arbitrary] btree_map::IntoIter<A, B>,
@@ -237,9 +237,9 @@ impl<A: fmt::Debug + Ord + 'static, B: fmt::Debug + 'static>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        static_map(btree_map(fst, snd, args), BTreeMap::into_iter).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 //==============================================================================

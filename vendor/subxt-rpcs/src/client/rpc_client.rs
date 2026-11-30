@@ -79,22 +79,22 @@ impl RpcClient {
 }
 
 impl<C: RpcClientT> From<C> for RpcClient {
-    fn from(client: C) -> Self {
-        RpcClient::new(client)
-    }
+    fn from(client: C) -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for RpcClient {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("RpcClient").finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for RpcClient {
     type Target = dyn RpcClientT;
-    fn deref(&self) -> &Self::Target {
-        &*self.client
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Create some [`RpcParams`] to pass to our [`RpcClient`]. [`RpcParams`]
@@ -189,12 +189,12 @@ pub struct RpcSubscription<Res> {
 }
 
 impl<Res> std::fmt::Debug for RpcSubscription<Res> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("RpcSubscription")
-            .field("inner", &"RawRpcSubscription")
-            .field("_marker", &self._marker)
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Res> RpcSubscription<Res> {

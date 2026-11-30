@@ -39,32 +39,32 @@ pub struct RichHeaderEntry {
 
 impl<'data> RichHeaderInfo<'data> {
     /// Try to locate a rich header and its entries in the current PE file.
-    pub fn parse<R: ReadRef<'data>>(data: R, nt_header_offset: u64) -> Option<Self> {
-        // Locate the rich header, if any.
-        // It ends with the "Rich" string and an XOR key, before the NT header.
-        let data = data.read_bytes_at(0, nt_header_offset).map(Bytes).ok()?;
-        let end_marker_offset = memmem(data.0, b"Rich", 4)?;
-        let xor_key = *data.read_at::<U32<LE>>(end_marker_offset + 4).ok()?;
+    pub fn parse<R: ReadRef<'data>>(data: R, nt_header_offset: u64) -> Option<Self> { unreachable!() 
 
-        // It starts at the masked "DanS" string and 3 masked zeroes.
-        let masked_start_marker = U32::new(LE, 0x536e_6144 ^ xor_key.get(LE));
-        let start_header = [masked_start_marker, xor_key, xor_key, xor_key];
-        let start_sequence = bytes_of_slice(&start_header);
-        let start_marker_offset = memmem(&data.0[..end_marker_offset], start_sequence, 4)?;
 
-        // Extract the items between the markers.
-        let items_offset = start_marker_offset + start_sequence.len();
-        let items_len = end_marker_offset - items_offset;
-        let item_count = items_len / mem::size_of::<pe::MaskedRichHeaderEntry>();
-        let items = data.read_slice_at(items_offset, item_count).ok()?;
-        Some(RichHeaderInfo {
-            offset: start_marker_offset,
-            // Includes "Rich" marker and the XOR key.
-            length: end_marker_offset - start_marker_offset + 8,
-            xor_key: xor_key.get(LE),
-            masked_entries: items,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator over the unmasked entries.
     pub fn unmasked_entries(&self) -> impl Iterator<Item = RichHeaderEntry> + 'data {
@@ -81,12 +81,12 @@ impl<'data> RichHeaderInfo<'data> {
 /// Find the offset of the first occurrence of needle in the data.
 ///
 /// The offset must have the given alignment.
-fn memmem(data: &[u8], needle: &[u8], align: usize) -> Option<usize> {
-    let mut offset = 0;
-    loop {
-        if data.get(offset..)?.get(..needle.len())? == needle {
-            return Some(offset);
-        }
-        offset += align;
-    }
+fn memmem(data: &[u8], needle: &[u8], align: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
 }

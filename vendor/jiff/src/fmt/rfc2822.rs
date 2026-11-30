@@ -111,10 +111,10 @@ const PRINTER_MAX_BYTES_RFC9110: usize = 29;
 /// ```
 #[cfg(feature = "alloc")]
 #[inline]
-pub fn to_string(zdt: &Zoned) -> Result<alloc::string::String, Error> {
-    let mut buf = alloc::string::String::new();
-    DEFAULT_DATETIME_PRINTER.print_zoned(zdt, &mut buf)?;
-    Ok(buf)
+pub fn to_string(zdt: &Zoned) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
 }
 
 /// Parse an [RFC 2822] datetime string into a [`Zoned`].
@@ -175,8 +175,8 @@ pub fn to_string(zdt: &Zoned) -> Result<alloc::string::String, Error> {
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 #[inline]
-pub fn parse(string: &str) -> Result<Zoned, Error> {
-    DEFAULT_DATETIME_PARSER.parse_zoned(string)
+pub fn parse(string: &str) -> Result<Zoned, Error> { unreachable!() 
+
 }
 
 /// A parser for [RFC 2822] datetimes.
@@ -316,14 +316,14 @@ impl DateTimeParser {
     pub fn parse_zoned<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<Zoned, Error> {
-        let input = input.as_ref();
-        let zdt = self
-            .parse_zoned_internal(input)
-            .context(E::FailedZoned)?
-            .into_full()?;
-        Ok(zdt)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parse an RFC 2822 datetime string into a [`Timestamp`].
     ///
@@ -352,14 +352,14 @@ impl DateTimeParser {
     pub fn parse_timestamp<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<Timestamp, Error> {
-        let input = input.as_ref();
-        let ts = self
-            .parse_timestamp_internal(input)
-            .context(E::FailedTimestamp)?
-            .into_full()?;
-        Ok(ts)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parses an RFC 2822 datetime as a zoned datetime.
     ///
@@ -369,13 +369,13 @@ impl DateTimeParser {
     fn parse_zoned_internal<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Zoned>, Error> {
-        let Parsed { value: (dt, offset), input } =
-            self.parse_datetime_offset(input)?;
-        let ts = offset.to_timestamp(dt)?;
-        let zdt = ts.to_zoned(TimeZone::fixed(offset));
-        Ok(Parsed { value: zdt, input })
-    }
+    ) -> Result<Parsed<'i, Zoned>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses an RFC 2822 datetime as a timestamp.
     ///
@@ -385,12 +385,12 @@ impl DateTimeParser {
     fn parse_timestamp_internal<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Timestamp>, Error> {
-        let Parsed { value: (dt, offset), input } =
-            self.parse_datetime_offset(input)?;
-        let ts = offset.to_timestamp(dt)?;
-        Ok(Parsed { value: ts, input })
-    }
+    ) -> Result<Parsed<'i, Timestamp>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Parse the entirety of the given input into RFC 2822 components: a civil
     /// datetime and its offset.
@@ -400,18 +400,18 @@ impl DateTimeParser {
     fn parse_datetime_offset<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, (DateTime, Offset)>, Error> {
-        let input = input.as_ref();
-        let Parsed { value: dt, input } = self.parse_datetime(input)?;
-        let Parsed { value: offset, input } = self.parse_offset(input)?;
-        let Parsed { input, .. } = self.skip_whitespace(input);
-        let input = if input.is_empty() {
-            input
-        } else {
-            self.skip_comment(input)?.input
-        };
-        Ok(Parsed { value: (dt, offset), input })
-    }
+    ) -> Result<Parsed<'i, (DateTime, Offset)>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a civil datetime from an RFC 2822 string. The input may have
     /// leading whitespace.
@@ -424,56 +424,56 @@ impl DateTimeParser {
     fn parse_datetime<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, DateTime>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::Empty));
-        }
-        let Parsed { input, .. } = self.skip_whitespace(input);
-        if input.is_empty() {
-            return Err(Error::from(E::EmptyAfterWhitespace));
-        }
-        let Parsed { value: wd, input } = self.parse_weekday(input)?;
-        let Parsed { value: day, input } = self.parse_day(input)?;
-        let Parsed { value: month, input } = self.parse_month(input)?;
-        let Parsed { value: year, input } = self.parse_year(input)?;
+    ) -> Result<Parsed<'i, DateTime>, Error> { unreachable!() 
 
-        let Parsed { value: hour, input } = self.parse_hour(input)?;
-        let Parsed { input, .. } = self.skip_whitespace(input);
-        let Parsed { input, .. } = self.parse_time_separator(input)?;
-        let Parsed { input, .. } = self.skip_whitespace(input);
-        let Parsed { value: minute, input } = self.parse_minute(input)?;
 
-        let Parsed { value: whitespace_after_minute, input } =
-            self.skip_whitespace(input);
-        let (second, input) = if !input.starts_with(b":") {
-            if !whitespace_after_minute {
-                return Err(Error::from(E::WhitespaceAfterTime));
-            }
-            (0, input)
-        } else {
-            let Parsed { input, .. } = self.parse_time_separator(input)?;
-            let Parsed { input, .. } = self.skip_whitespace(input);
-            let Parsed { value: second, input } = self.parse_second(input)?;
-            let Parsed { input, .. } = self.parse_whitespace(input)?;
-            (second, input)
-        };
 
-        let date = Date::new(year, month, day).context(E::InvalidDate)?;
-        // OK because hour, minute and second have been verified as being
-        // in bounds. And all combinations of such in-bound values are also
-        // valid `Time` values.
-        let time = Time::new(hour, minute, second, 0).unwrap();
-        let dt = DateTime::from_parts(date, time);
-        if let Some(wd) = wd {
-            if !self.relaxed_weekday && wd != dt.weekday() {
-                return Err(Error::from(E::InconsistentWeekday {
-                    parsed: wd,
-                    from_date: dt.weekday(),
-                }));
-            }
-        }
-        Ok(Parsed { value: dt, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional weekday at the beginning of an RFC 2822 datetime.
     ///
@@ -492,55 +492,55 @@ impl DateTimeParser {
     fn parse_weekday<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<Weekday>>, Error> {
-        // An empty input is invalid, but we let that case be
-        // handled by the caller. Otherwise, we know there MUST
-        // be a present day if the first character isn't an ASCII
-        // digit.
-        if matches!(input[0], b'0'..=b'9') {
-            return Ok(Parsed { value: None, input });
-        }
-        if let Ok(len) = u8::try_from(input.len()) {
-            if len < 4 {
-                return Err(Error::from(E::TooShortWeekday {
-                    got_non_digit: input[0],
-                    len,
-                }));
-            }
-        }
-        let b1 = input[0];
-        let b2 = input[1];
-        let b3 = input[2];
-        let wd = match &[
-            b1.to_ascii_lowercase(),
-            b2.to_ascii_lowercase(),
-            b3.to_ascii_lowercase(),
-        ] {
-            b"sun" => Weekday::Sunday,
-            b"mon" => Weekday::Monday,
-            b"tue" => Weekday::Tuesday,
-            b"wed" => Weekday::Wednesday,
-            b"thu" => Weekday::Thursday,
-            b"fri" => Weekday::Friday,
-            b"sat" => Weekday::Saturday,
-            _ => {
-                return Err(Error::from(E::InvalidWeekday {
-                    got_non_digit: input[0],
-                }));
-            }
-        };
-        let Parsed { input, .. } = self.skip_whitespace(&input[3..]);
-        let Some(should_be_comma) = input.get(0).copied() else {
-            return Err(Error::from(E::EndOfInputComma));
-        };
-        if should_be_comma != b',' {
-            return Err(Error::from(E::UnexpectedByteComma {
-                byte: should_be_comma,
-            }));
-        }
-        let Parsed { input, .. } = self.skip_whitespace(&input[1..]);
-        Ok(Parsed { value: Some(wd), input })
-    }
+    ) -> Result<Parsed<'i, Option<Weekday>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a 1 or 2 digit day.
     ///
@@ -550,20 +550,20 @@ impl DateTimeParser {
     /// This also parses at least one mandatory whitespace character after the
     /// day.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_day<'i>(&self, input: &'i [u8]) -> Result<Parsed<'i, i8>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::EndOfInputDay));
-        }
-        let mut digits = 1;
-        if input.len() >= 2 && matches!(input[1], b'0'..=b'9') {
-            digits = 2;
-        }
-        let (day, input) = input.split_at(digits);
-        let day = b::Day::parse(day).context(E::ParseDay)?;
-        let Parsed { input, .. } =
-            self.parse_whitespace(input).context(E::WhitespaceAfterDay)?;
-        Ok(Parsed { value: day, input })
-    }
+    fn parse_day<'i>(&self, input: &'i [u8]) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an abbreviated month name.
     ///
@@ -576,38 +576,38 @@ impl DateTimeParser {
     fn parse_month<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::EndOfInputMonth));
-        }
-        if let Ok(len) = u8::try_from(input.len()) {
-            if len < 3 {
-                return Err(Error::from(E::TooShortMonth { len }));
-            }
-        }
-        let b1 = input[0].to_ascii_lowercase();
-        let b2 = input[1].to_ascii_lowercase();
-        let b3 = input[2].to_ascii_lowercase();
-        let month = match &[b1, b2, b3] {
-            b"jan" => 1,
-            b"feb" => 2,
-            b"mar" => 3,
-            b"apr" => 4,
-            b"may" => 5,
-            b"jun" => 6,
-            b"jul" => 7,
-            b"aug" => 8,
-            b"sep" => 9,
-            b"oct" => 10,
-            b"nov" => 11,
-            b"dec" => 12,
-            _ => return Err(Error::from(E::InvalidMonth)),
-        };
-        let Parsed { input, .. } = self
-            .parse_whitespace(&input[3..])
-            .context(E::WhitespaceAfterMonth)?;
-        Ok(Parsed { value: month, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a 2, 3 or 4 digit year.
     ///
@@ -630,31 +630,31 @@ impl DateTimeParser {
     fn parse_year<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i16>, Error> {
-        let mut digits = 0;
-        while digits <= 3
-            && !input[digits..].is_empty()
-            && matches!(input[digits], b'0'..=b'9')
-        {
-            digits += 1;
-        }
-        if let Ok(len) = u8::try_from(digits) {
-            if len <= 1 {
-                return Err(Error::from(E::TooShortYear { len }));
-            }
-        }
-        let (year, input) = input.split_at(digits);
-        let year = b::Year::parse(year).context(E::ParseYear)?;
-        let year = match digits {
-            2 if year <= 49 => year + 2000,
-            2 | 3 => year + 1900,
-            4 => year,
-            _ => unreachable!("digits={digits} must be 2, 3 or 4"),
-        };
-        let Parsed { input, .. } =
-            self.parse_whitespace(input).context(E::WhitespaceAfterYear)?;
-        Ok(Parsed { value: year, input })
-    }
+    ) -> Result<Parsed<'i, i16>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a 2-digit hour. This assumes the input begins with what should
     /// be an ASCII digit. (i.e., It doesn't trim leading whitespace.)
@@ -665,11 +665,11 @@ impl DateTimeParser {
     fn parse_hour<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (hour, input) = parse::split(input, 2).ok_or(E::EndOfInputHour)?;
-        let hour = b::Hour::parse(hour).context(E::ParseHour)?;
-        Ok(Parsed { value: hour, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses a 2-digit minute. This assumes the input begins with what should
     /// be an ASCII digit. (i.e., It doesn't trim leading whitespace.)
@@ -677,12 +677,12 @@ impl DateTimeParser {
     fn parse_minute<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (minute, input) =
-            parse::split(input, 2).ok_or(E::EndOfInputMinute)?;
-        let minute = b::Minute::parse(minute).context(E::ParseMinute)?;
-        Ok(Parsed { value: minute, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Parses a 2-digit second. This assumes the input begins with what should
     /// be an ASCII digit. (i.e., It doesn't trim leading whitespace.)
@@ -690,16 +690,16 @@ impl DateTimeParser {
     fn parse_second<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (second, input) =
-            parse::split(input, 2).ok_or(E::EndOfInputSecond)?;
-        let mut second =
-            b::LeapSecond::parse(second).context(E::ParseSecond)?;
-        if second == 60 {
-            second = 59;
-        }
-        Ok(Parsed { value: second, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses a time zone offset (including obsolete offsets like EDT).
     ///
@@ -709,99 +709,99 @@ impl DateTimeParser {
     fn parse_offset<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Offset>, Error> {
-        let sign = input.get(0).copied().ok_or(E::EndOfInputOffset)?;
-        let sign = if sign == b'+' {
-            b::Sign::Positive
-        } else if sign == b'-' {
-            b::Sign::Negative
-        } else {
-            return self.parse_offset_obsolete(input);
-        };
-        let input = &input[1..];
-        let (hhmm, input) = parse::split(input, 4).ok_or(E::TooShortOffset)?;
+    ) -> Result<Parsed<'i, Offset>, Error> { unreachable!() 
 
-        let hh =
-            b::OffsetHours::parse(&hhmm[0..2]).context(E::ParseOffsetHour)?;
-        let mm = b::OffsetMinutes::parse(&hhmm[2..4])
-            .context(E::ParseOffsetMinute)?;
 
-        let seconds = sign * (i32::from(hh) * 3_600 + i32::from(mm) * 60);
-        // OK because we check the bounds of both hours and minutes.
-        let offset = Offset::from_seconds(seconds).unwrap();
-        Ok(Parsed { value: offset, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an obsolete time zone offset.
     #[inline(never)]
     fn parse_offset_obsolete<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Offset>, Error> {
-        let mut letters = [0; 5];
-        let mut len = 0;
-        while len <= 4
-            && !input[len..].is_empty()
-            && !is_whitespace(input[len])
-        {
-            letters[len] = input[len].to_ascii_lowercase();
-            len += 1;
-        }
-        if len == 0 {
-            return Err(Error::from(E::WhitespaceAfterTimeForObsoleteOffset));
-        }
-        let offset = match &letters[..len] {
-            b"ut" | b"gmt" | b"z" => Offset::UTC,
-            b"est" => Offset::constant(-5),
-            b"edt" => Offset::constant(-4),
-            b"cst" => Offset::constant(-6),
-            b"cdt" => Offset::constant(-5),
-            b"mst" => Offset::constant(-7),
-            b"mdt" => Offset::constant(-6),
-            b"pst" => Offset::constant(-8),
-            b"pdt" => Offset::constant(-7),
-            name => {
-                if name.len() == 1
-                    && matches!(name[0], b'a'..=b'i' | b'k'..=b'z')
-                {
-                    // Section 4.3 indicates these as military time:
-                    //
-                    // > The 1 character military time zones were defined in
-                    // > a non-standard way in [RFC822] and are therefore
-                    // > unpredictable in their meaning. The original
-                    // > definitions of the military zones "A" through "I" are
-                    // > equivalent to "+0100" through "+0900" respectively;
-                    // > "K", "L", and "M" are equivalent to "+1000", "+1100",
-                    // > and "+1200" respectively; "N" through "Y" are
-                    // > equivalent to "-0100" through "-1200" respectively;
-                    // > and "Z" is equivalent to "+0000". However, because of
-                    // > the error in [RFC822], they SHOULD all be considered
-                    // > equivalent to "-0000" unless there is out-of-band
-                    // > information confirming their meaning.
-                    //
-                    // So just treat them as UTC.
-                    Offset::UTC
-                } else if name.len() >= 3
-                    && name.iter().all(|&b| matches!(b, b'a'..=b'z'))
-                {
-                    // Section 4.3 also says that anything that _looks_ like a
-                    // zone name should just be -0000 too:
-                    //
-                    // > Other multi-character (usually between 3 and 5)
-                    // > alphabetic time zones have been used in Internet
-                    // > messages. Any such time zone whose meaning is not
-                    // > known SHOULD be considered equivalent to "-0000"
-                    // > unless there is out-of-band information confirming
-                    // > their meaning.
-                    Offset::UTC
-                } else {
-                    // But anything else we throw our hands up I guess.
-                    return Err(Error::from(E::InvalidObsoleteOffset));
-                }
-            }
-        };
-        Ok(Parsed { value: offset, input: &input[len..] })
-    }
+    ) -> Result<Parsed<'i, Offset>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a time separator. This returns an error if one couldn't be
     /// found.
@@ -809,17 +809,17 @@ impl DateTimeParser {
     fn parse_time_separator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::EndOfInputTimeSeparator));
-        }
-        if input[0] != b':' {
-            return Err(Error::from(E::UnexpectedByteTimeSeparator {
-                byte: input[0],
-            }));
-        }
-        Ok(Parsed { value: (), input: &input[1..] })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses at least one whitespace character. If no whitespace was found,
     /// then this returns an error.
@@ -827,14 +827,14 @@ impl DateTimeParser {
     fn parse_whitespace<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Parsed { input, value: had_whitespace } =
-            self.skip_whitespace(input);
-        if !had_whitespace {
-            return Err(Error::from(E::WhitespaceAfterTime));
-        }
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Skips over any ASCII whitespace at the beginning of `input`.
     ///
@@ -842,14 +842,14 @@ impl DateTimeParser {
     /// The resulting value is `true` if any whitespace was consumed,
     /// and `false` if none was.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn skip_whitespace<'i>(&self, mut input: &'i [u8]) -> Parsed<'i, bool> {
-        let mut found_whitespace = false;
-        while input.first().map_or(false, |&b| is_whitespace(b)) {
-            input = &input[1..];
-            found_whitespace = true;
-        }
-        Parsed { value: found_whitespace, input }
-    }
+    fn skip_whitespace<'i>(&self, mut input: &'i [u8]) -> Parsed<'i, bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// This attempts to parse and skip any trailing "comment" in an RFC 2822
     /// datetime.
@@ -864,41 +864,41 @@ impl DateTimeParser {
     fn skip_comment<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        if !input.starts_with(b"(") {
-            return Ok(Parsed { value: (), input });
-        }
-        input = &input[1..];
-        let mut depth: u8 = 1;
-        let mut escape = false;
-        for byte in input.iter().copied() {
-            input = &input[1..];
-            if escape {
-                escape = false;
-            } else if byte == b'\\' {
-                escape = true;
-            } else if byte == b')' {
-                // I believe this error case is actually impossible, since as
-                // soon as we hit 0, we break out. If there is more "comment,"
-                // then it will flag an error as unparsed input.
-                depth = depth
-                    .checked_sub(1)
-                    .ok_or(E::CommentClosingParenWithoutOpen)?;
-                if depth == 0 {
-                    break;
-                }
-            } else if byte == b'(' {
-                depth = depth
-                    .checked_add(1)
-                    .ok_or(E::CommentTooManyNestedParens)?;
-            }
-        }
-        if depth > 0 {
-            return Err(Error::from(E::CommentOpeningParenWithoutClose));
-        }
-        let Parsed { input, .. } = self.skip_whitespace(input);
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A printer for [RFC 2822] datetimes.
@@ -1033,15 +1033,15 @@ impl DateTimePrinter {
     pub fn zoned_to_string(
         &self,
         zdt: &Zoned,
-    ) -> Result<alloc::string::String, Error> {
-        // Writing directly into the unused capacity of a `String` saves about
-        // 40% on a micro-benchmark compared to just passing a `&mut String`
-        // to `print_zoned`.
-        let mut buf =
-            alloc::string::String::with_capacity(PRINTER_MAX_BYTES_RFC2822);
-        self.print_zoned(zdt, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Format a `Timestamp` datetime into a string.
     ///
@@ -1079,12 +1079,12 @@ impl DateTimePrinter {
     pub fn timestamp_to_string(
         &self,
         timestamp: &Timestamp,
-    ) -> Result<alloc::string::String, Error> {
-        let mut buf =
-            alloc::string::String::with_capacity(PRINTER_MAX_BYTES_RFC2822);
-        self.print_timestamp(timestamp, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Format a `Timestamp` datetime into a string in a way that is explicitly
     /// compatible with [RFC 9110]. This is typically useful in contexts where
@@ -1126,12 +1126,12 @@ impl DateTimePrinter {
     pub fn timestamp_to_rfc9110_string(
         &self,
         timestamp: &Timestamp,
-    ) -> Result<alloc::string::String, Error> {
-        let mut buf =
-            alloc::string::String::with_capacity(PRINTER_MAX_BYTES_RFC9110);
-        self.print_timestamp_rfc9110(timestamp, &mut buf)?;
-        Ok(buf)
-    }
+    ) -> Result<alloc::string::String, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Print a `Zoned` datetime to the given writer.
     ///
@@ -1186,19 +1186,19 @@ impl DateTimePrinter {
         &self,
         zdt: &Zoned,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        BorrowedBuffer::with_writer::<PRINTER_MAX_BYTES_RFC2822>(
-            &mut wtr,
-            PRINTER_MAX_BYTES_RFC2822,
-            |bbuf| {
-                self.print_civil_with_offset(
-                    zdt.datetime(),
-                    Some(zdt.offset()),
-                    bbuf,
-                )
-            },
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Print a `Timestamp` datetime to the given writer.
     ///
@@ -1237,14 +1237,14 @@ impl DateTimePrinter {
         &self,
         timestamp: &Timestamp,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let dt = TimeZone::UTC.to_datetime(*timestamp);
-        BorrowedBuffer::with_writer::<PRINTER_MAX_BYTES_RFC2822>(
-            &mut wtr,
-            PRINTER_MAX_BYTES_RFC2822,
-            |bbuf| self.print_civil_with_offset(dt, None, bbuf),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Print a `Timestamp` datetime to the given writer in a way that is
     /// explicitly compatible with [RFC 9110]. This is typically useful in
@@ -1287,14 +1287,14 @@ impl DateTimePrinter {
         &self,
         timestamp: &Timestamp,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let dt = TimeZone::UTC.to_datetime(*timestamp);
-        BorrowedBuffer::with_writer::<PRINTER_MAX_BYTES_RFC9110>(
-            &mut wtr,
-            PRINTER_MAX_BYTES_RFC9110,
-            |bbuf| self.print_civil_always_utc(dt, bbuf),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline(never)]
     fn print_civil_with_offset(
@@ -1302,101 +1302,101 @@ impl DateTimePrinter {
         dt: DateTime,
         offset: Option<Offset>,
         buf: &mut BorrowedBuffer<'_>,
-    ) -> Result<(), Error> {
-        if dt.year() < 0 {
-            // RFC 2822 actually says the year must be at least 1900, but
-            // other implementations (like Chrono) allow any positive 4-digit
-            // year.
-            return Err(Error::from(E::NegativeYear));
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        buf.write_str(weekday_abbrev(dt.weekday()));
-        buf.write_str(", ");
-        buf.write_int(dt.day().unsigned_abs());
-        buf.write_ascii_char(b' ');
-        buf.write_str(month_name(dt.month()));
-        buf.write_ascii_char(b' ');
-        buf.write_int_pad4(dt.year().unsigned_abs());
-        buf.write_ascii_char(b' ');
-        buf.write_int_pad2(dt.hour().unsigned_abs());
-        buf.write_ascii_char(b':');
-        buf.write_int_pad2(dt.minute().unsigned_abs());
-        buf.write_ascii_char(b':');
-        buf.write_int_pad2(dt.second().unsigned_abs());
-        buf.write_ascii_char(b' ');
 
-        let Some(offset) = offset else {
-            buf.write_str("-0000");
-            return Ok(());
-        };
-        buf.write_ascii_char(if offset.is_negative() { b'-' } else { b'+' });
-        let (offset_hours, offset_minutes) = offset.round_to_nearest_minute();
-        buf.write_int_pad2(offset_hours);
-        buf.write_int_pad2(offset_minutes);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(never)]
     fn print_civil_always_utc(
         &self,
         dt: DateTime,
         buf: &mut BorrowedBuffer<'_>,
-    ) -> Result<(), Error> {
-        if dt.year() < 0 {
-            // RFC 2822 actually says the year must be at least 1900, but
-            // other implementations (like Chrono) allow any positive 4-digit
-            // year.
-            return Err(Error::from(E::NegativeYear));
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        buf.write_str(weekday_abbrev(dt.weekday()));
-        buf.write_str(", ");
-        buf.write_int_pad2(dt.day().unsigned_abs());
-        buf.write_str(" ");
-        buf.write_str(month_name(dt.month()));
-        buf.write_str(" ");
-        buf.write_int_pad4(dt.year().unsigned_abs());
-        buf.write_str(" ");
-        buf.write_int_pad2(dt.hour().unsigned_abs());
-        buf.write_str(":");
-        buf.write_int_pad2(dt.minute().unsigned_abs());
-        buf.write_str(":");
-        buf.write_int_pad2(dt.second().unsigned_abs());
-        buf.write_str(" ");
-        buf.write_str("GMT");
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn weekday_abbrev(wd: Weekday) -> &'static str {
-    match wd {
-        Weekday::Sunday => "Sun",
-        Weekday::Monday => "Mon",
-        Weekday::Tuesday => "Tue",
-        Weekday::Wednesday => "Wed",
-        Weekday::Thursday => "Thu",
-        Weekday::Friday => "Fri",
-        Weekday::Saturday => "Sat",
-    }
+fn weekday_abbrev(wd: Weekday) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn month_name(month: i8) -> &'static str {
-    match month {
-        1 => "Jan",
-        2 => "Feb",
-        3 => "Mar",
-        4 => "Apr",
-        5 => "May",
-        6 => "Jun",
-        7 => "Jul",
-        8 => "Aug",
-        9 => "Sep",
-        10 => "Oct",
-        11 => "Nov",
-        12 => "Dec",
-        _ => unreachable!("invalid month value {month}"),
-    }
+fn month_name(month: i8) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns true if the given byte is "whitespace" as defined by RFC 2822.
@@ -1416,8 +1416,8 @@ fn month_name(month: i8) -> &'static str {
 /// we relax this and let it absorb any kind of ASCII whitespace. This also
 /// handles, I believe, most cases of "folding" whitespace. (By treating `\r`
 /// and `\n` as whitespace.)
-fn is_whitespace(byte: u8) -> bool {
-    byte.is_ascii_whitespace()
+fn is_whitespace(byte: u8) -> bool { unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]

@@ -51,18 +51,18 @@ impl MnemonicType {
     ///
     /// let mnemonic_type = MnemonicType::for_word_count(12).unwrap();
     /// ```
-    pub fn for_word_count(size: usize) -> Result<MnemonicType, ErrorKind> {
-        let mnemonic_type = match size {
-            12 => MnemonicType::Words12,
-            15 => MnemonicType::Words15,
-            18 => MnemonicType::Words18,
-            21 => MnemonicType::Words21,
-            24 => MnemonicType::Words24,
-            _ => Err(ErrorKind::InvalidWordLength(size))?,
-        };
+    pub fn for_word_count(size: usize) -> Result<MnemonicType, ErrorKind> { unreachable!() 
 
-        Ok(mnemonic_type)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a `MnemonicType` for a mnemonic phrase representing the given key size as bits
     ///
@@ -75,18 +75,18 @@ impl MnemonicType {
     ///
     /// let mnemonic_type = MnemonicType::for_key_size(128).unwrap();
     /// ```
-    pub fn for_key_size(size: usize) -> Result<MnemonicType, ErrorKind> {
-        let mnemonic_type = match size {
-            128 => MnemonicType::Words12,
-            160 => MnemonicType::Words15,
-            192 => MnemonicType::Words18,
-            224 => MnemonicType::Words21,
-            256 => MnemonicType::Words24,
-            _ => Err(ErrorKind::InvalidKeysize(size))?,
-        };
+    pub fn for_key_size(size: usize) -> Result<MnemonicType, ErrorKind> { unreachable!() 
 
-        Ok(mnemonic_type)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a `MnemonicType` for an existing mnemonic phrase
     ///
@@ -109,11 +109,11 @@ impl MnemonicType {
     /// ```
     ///
     /// [MnemonicType::entropy_bits()]: ./enum.MnemonicType.html#method.entropy_bits
-    pub fn for_phrase(phrase: &str) -> Result<MnemonicType, ErrorKind> {
-        let word_count = phrase.split(' ').count();
+    pub fn for_phrase(phrase: &str) -> Result<MnemonicType, ErrorKind> { unreachable!() 
 
-        Self::for_word_count(word_count)
-    }
+
+
+}
 
     /// Return the number of entropy+checksum bits
     ///
@@ -128,9 +128,9 @@ impl MnemonicType {
     ///
     /// let total_bits = mnemonic_type.total_bits();
     /// ```
-    pub fn total_bits(&self) -> usize {
-        self.entropy_bits() + self.checksum_bits() as usize
-    }
+    pub fn total_bits(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of entropy bits
     ///
@@ -145,9 +145,9 @@ impl MnemonicType {
     ///
     /// let entropy_bits = mnemonic_type.entropy_bits();
     /// ```
-    pub fn entropy_bits(&self) -> usize {
-        (*self as usize) >> ENTROPY_OFFSET
-    }
+    pub fn entropy_bits(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of checksum bits
     ///
@@ -162,9 +162,9 @@ impl MnemonicType {
     ///
     /// let checksum_bits = mnemonic_type.checksum_bits();
     /// ```
-    pub fn checksum_bits(&self) -> u8 {
-        (*self as usize) as u8
-    }
+    pub fn checksum_bits(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the number of words
     ///
@@ -177,20 +177,20 @@ impl MnemonicType {
     ///
     /// let word_count = mnemonic_type.word_count();
     /// ```
-    pub fn word_count(&self) -> usize {
-        self.total_bits() / 11
-    }
+    pub fn word_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl fmt::Display for MnemonicType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "{} words ({}bits)",
-            self.word_count(),
-            self.entropy_bits()
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

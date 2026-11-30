@@ -103,9 +103,9 @@ impl Events {
     /// let events = Events::with_capacity(1024);
     /// assert_eq!(1024, events.capacity());
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.inner.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if `self` contains no `Event` values.
     ///
@@ -117,9 +117,9 @@ impl Events {
     /// let events = Events::with_capacity(1024);
     /// assert!(events.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over the `Event` values.
     ///
@@ -181,9 +181,9 @@ impl Events {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn clear(&mut self) {
-        self.inner.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the inner `sys::Events`.
     pub(crate) fn sys(&mut self) -> &mut sys::Events {
@@ -195,9 +195,9 @@ impl<'a> IntoIterator for &'a Events {
     type Item = &'a Event;
     type IntoIter = Iter<'a>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for Iter<'a> {
@@ -213,18 +213,18 @@ impl<'a> Iterator for Iter<'a> {
         ret
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let size = self.inner.inner.len();
-        (size, Some(size))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn count(self) -> usize {
-        self.inner.inner.len()
-    }
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Events {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

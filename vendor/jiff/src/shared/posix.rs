@@ -17,15 +17,15 @@ impl PosixTimeZone<Abbreviation> {
     /// an implementation defined value, from the given bytes.
     pub fn parse(
         bytes: &[u8],
-    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> {
-        // We enable the IANA v3+ extensions here. (Namely, that the time
-        // specification hour value has the range `-167..=167` instead of
-        // `0..=24`.) Requiring strict POSIX rules doesn't seem necessary
-        // since the extension is a strict superset. Plus, GNU tooling
-        // seems to accept the extension.
-        let parser = Parser { ianav3plus: true, ..Parser::new(bytes) };
-        parser.parse()
-    }
+    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // only-jiff-start
     /// Like parse, but parses a prefix of the input given and returns whatever
@@ -33,10 +33,10 @@ impl PosixTimeZone<Abbreviation> {
     pub fn parse_prefix<'b>(
         bytes: &'b [u8],
     ) -> Result<(PosixTimeZone<Abbreviation>, &'b [u8]), PosixTimeZoneError>
-    {
-        let parser = Parser { ianav3plus: true, ..Parser::new(bytes) };
-        parser.parse_prefix()
-    }
+    { unreachable!() 
+
+
+}
     // only-jiff-end
 }
 
@@ -48,18 +48,18 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     /// the time zone abbreviation, then use `PosixTimeZone::to_offset_info`.
     /// But that API may be more expensive to use, so only use it if you need
     /// the additional data.
-    pub(crate) fn to_offset(&self, timestamp: ITimestamp) -> IOffset {
-        let std_offset = self.std_offset.to_ioffset();
-        if self.dst.is_none() {
-            return std_offset;
-        }
+    pub(crate) fn to_offset(&self, timestamp: ITimestamp) -> IOffset { unreachable!() 
 
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        self.dst_info_utc(dt.date.year)
-            .filter(|dst_info| dst_info.in_dst(dt))
-            .map(|dst_info| dst_info.offset().to_ioffset())
-            .unwrap_or_else(|| std_offset)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the appropriate time zone offset to use for the given
     /// timestamp.
@@ -70,24 +70,24 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     pub(crate) fn to_offset_info(
         &self,
         timestamp: ITimestamp,
-    ) -> (IOffset, &'_ str, bool) {
-        let std_offset = self.std_offset.to_ioffset();
-        if self.dst.is_none() {
-            return (std_offset, self.std_abbrev.as_ref(), false);
-        }
+    ) -> (IOffset, &'_ str, bool) { unreachable!() 
 
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        self.dst_info_utc(dt.date.year)
-            .filter(|dst_info| dst_info.in_dst(dt))
-            .map(|dst_info| {
-                (
-                    dst_info.offset().to_ioffset(),
-                    dst_info.dst.abbrev.as_ref(),
-                    true,
-                )
-            })
-            .unwrap_or_else(|| (std_offset, self.std_abbrev.as_ref(), false))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a possibly ambiguous timestamp for the given civil datetime.
     ///
@@ -100,238 +100,238 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     /// ambiguity can arise as a "fold" (when a particular wall clock time is
     /// repeated) or as a "gap" (when a particular wall clock time is skipped
     /// entirely).
-    pub(crate) fn to_ambiguous_kind(&self, dt: IDateTime) -> IAmbiguousOffset {
-        let year = dt.date.year;
-        let std_offset = self.std_offset.to_ioffset();
-        let Some(dst_info) = self.dst_info_wall(year) else {
-            return IAmbiguousOffset::Unambiguous { offset: std_offset };
-        };
-        let dst_offset = dst_info.offset().to_ioffset();
-        let diff = dst_offset.second - std_offset.second;
-        // When the difference between DST and standard is positive, that means
-        // STD->DST results in a gap while DST->STD results in a fold. However,
-        // when the difference is negative, that means STD->DST results in a
-        // fold while DST->STD results in a gap. The former is by far the most
-        // common. The latter is a bit weird, but real cases do exist. For
-        // example, Dublin has DST in winter (UTC+01) and STD in the summer
-        // (UTC+00).
-        //
-        // When the difference is zero, then we have a weird POSIX time zone
-        // where a DST transition rule was specified, but was set to explicitly
-        // be the same as STD. In this case, there can be no ambiguity. (The
-        // zero case is strictly redundant. Both the diff < 0 and diff > 0
-        // cases handle the zero case correctly. But we write it out for
-        // clarity.)
-        if diff == 0 {
-            debug_assert_eq!(std_offset, dst_offset);
-            IAmbiguousOffset::Unambiguous { offset: std_offset }
-        } else if diff.is_negative() {
-            // For DST transitions that always move behind one hour, ambiguous
-            // timestamps only occur when the given civil datetime falls in the
-            // standard time range.
-            if dst_info.in_dst(dt) {
-                IAmbiguousOffset::Unambiguous { offset: dst_offset }
-            } else {
-                let fold_start = dst_info.start.saturating_add_seconds(diff);
-                let gap_end =
-                    dst_info.end.saturating_add_seconds(diff.saturating_neg());
-                if fold_start <= dt && dt < dst_info.start {
-                    IAmbiguousOffset::Fold {
-                        before: std_offset,
-                        after: dst_offset,
-                    }
-                } else if dst_info.end <= dt && dt < gap_end {
-                    IAmbiguousOffset::Gap {
-                        before: dst_offset,
-                        after: std_offset,
-                    }
-                } else {
-                    IAmbiguousOffset::Unambiguous { offset: std_offset }
-                }
-            }
-        } else {
-            // For DST transitions that always move ahead one hour, ambiguous
-            // timestamps only occur when the given civil datetime falls in the
-            // DST range.
-            if !dst_info.in_dst(dt) {
-                IAmbiguousOffset::Unambiguous { offset: std_offset }
-            } else {
-                // PERF: I wonder if it makes sense to pre-compute these?
-                // Probably not, because we have to do it based on year of
-                // datetime given. But if we ever add a "caching" layer for
-                // POSIX time zones, then it might be worth adding these to it.
-                let gap_end = dst_info.start.saturating_add_seconds(diff);
-                let fold_start =
-                    dst_info.end.saturating_add_seconds(diff.saturating_neg());
-                if dst_info.start <= dt && dt < gap_end {
-                    IAmbiguousOffset::Gap {
-                        before: std_offset,
-                        after: dst_offset,
-                    }
-                } else if fold_start <= dt && dt < dst_info.end {
-                    IAmbiguousOffset::Fold {
-                        before: dst_offset,
-                        after: std_offset,
-                    }
-                } else {
-                    IAmbiguousOffset::Unambiguous { offset: dst_offset }
-                }
-            }
-        }
-    }
+    pub(crate) fn to_ambiguous_kind(&self, dt: IDateTime) -> IAmbiguousOffset { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the timestamp of the most recent time zone transition prior
     /// to the timestamp given. If one doesn't exist, `None` is returned.
     pub(crate) fn previous_transition(
         &self,
         timestamp: ITimestamp,
-    ) -> Option<(ITimestamp, IOffset, &'_ str, bool)> {
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        let dst_info = self.dst_info_utc(dt.date.year)?;
-        let (earlier, later) = dst_info.ordered();
-        let (prev, dst_info) = if dt > later {
-            (later, dst_info)
-        } else if dt > earlier {
-            (earlier, dst_info)
-        } else {
-            let prev_year = dt.date.prev_year().ok()?;
-            let dst_info = self.dst_info_utc(prev_year)?;
-            let (_, later) = dst_info.ordered();
-            (later, dst_info)
-        };
+    ) -> Option<(ITimestamp, IOffset, &'_ str, bool)> { unreachable!() 
 
-        let timestamp = prev.to_timestamp_checked(IOffset::UTC)?;
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        let (offset, abbrev, dst) = if dst_info.in_dst(dt) {
-            (dst_info.offset(), dst_info.dst.abbrev.as_ref(), true)
-        } else {
-            (&self.std_offset, self.std_abbrev.as_ref(), false)
-        };
-        Some((timestamp, offset.to_ioffset(), abbrev, dst))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the timestamp of the soonest time zone transition after the
     /// timestamp given. If one doesn't exist, `None` is returned.
     pub(crate) fn next_transition(
         &self,
         timestamp: ITimestamp,
-    ) -> Option<(ITimestamp, IOffset, &'_ str, bool)> {
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        let dst_info = self.dst_info_utc(dt.date.year)?;
-        let (earlier, later) = dst_info.ordered();
-        let (next, dst_info) = if dt < earlier {
-            (earlier, dst_info)
-        } else if dt < later {
-            (later, dst_info)
-        } else {
-            let next_year = dt.date.next_year().ok()?;
-            let dst_info = self.dst_info_utc(next_year)?;
-            let (earlier, _) = dst_info.ordered();
-            (earlier, dst_info)
-        };
+    ) -> Option<(ITimestamp, IOffset, &'_ str, bool)> { unreachable!() 
 
-        let timestamp = next.to_timestamp_checked(IOffset::UTC)?;
-        let dt = timestamp.to_datetime(IOffset::UTC);
-        let (offset, abbrev, dst) = if dst_info.in_dst(dt) {
-            (dst_info.offset(), dst_info.dst.abbrev.as_ref(), true)
-        } else {
-            (&self.std_offset, self.std_abbrev.as_ref(), false)
-        };
-        Some((timestamp, offset.to_ioffset(), abbrev, dst))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the range in which DST occurs.
     ///
     /// The civil datetimes returned are in UTC. This is useful for determining
     /// whether a timestamp is in DST or not.
-    fn dst_info_utc(&self, year: i16) -> Option<DstInfo<'_, ABBREV>> {
-        let dst = self.dst.as_ref()?;
-        // DST time starts with respect to standard time, so offset it by the
-        // standard offset.
-        let start =
-            dst.rule.start.to_datetime(year, self.std_offset.to_ioffset());
-        // DST time ends with respect to DST time, so offset it by the DST
-        // offset.
-        let mut end = dst.rule.end.to_datetime(year, dst.offset.to_ioffset());
-        // This is a whacky special case when DST is permanent, but the math
-        // using to calculate the start/end datetimes ends up leaving a gap
-        // for standard time to appear. In which case, it's possible for a
-        // timestamp at the end of a calendar year to get standard time when
-        // it really should be DST.
-        //
-        // We detect this case by re-interpreting the end of the boundary using
-        // the standard offset. If we get a datetime that is in a different
-        // year, then it follows that standard time is actually impossible to
-        // occur.
-        //
-        // These weird POSIX time zones can occur as the TZ strings in
-        // a TZif file compiled using rearguard semantics. For example,
-        // `Africa/Casablanca` has:
-        //
-        //     XXX-2<+01>-1,0/0,J365/23
-        //
-        // Notice here that DST is actually one hour *behind* (it is usually
-        // one hour *ahead*) _and_ it ends at 23:00:00 on the last day of the
-        // year. But if it ends at 23:00, then jumping to standard time moves
-        // the clocks *forward*. Which would bring us to 00:00:00 on the first
-        // of the next year... but that is when DST begins! Hence, DST is
-        // permanent.
-        //
-        // Ideally, this could just be handled by our math automatically. But
-        // I couldn't figure out how to make it work. In particular, in the
-        // above example for year 2087, we get
-        //
-        //     start == 2087-01-01T00:00:00Z
-        //     end == 2087-12-31T22:00:00Z
-        //
-        // Which leaves a two hour gap for a timestamp to get erroneously
-        // categorized as standard time.
-        //
-        // ... so we special case this. We could pre-compute whether a POSIX
-        // time zone is in permanent DST at construction time, but it's not
-        // obvious to me that it's worth it. Especially since this is an
-        // exceptionally rare case.
-        //
-        // Note that I did try to consult tzcode's (incredibly inscrutable)
-        // `localtime` implementation to figure out how they deal with it. At
-        // first, it looks like they don't have any special handling for this
-        // case. But looking more closely, they skip any time zone transitions
-        // generated by POSIX time zones whose rule spans more than 1 year:
-        //
-        //     https://github.com/eggert/tz/blob/8d65db9786753f3b263087e31c59d191561d63e3/localtime.c#L1717-L1735
-        //
-        // By just ignoring them, I think it achieves the desired effect of
-        // permanent DST. But I'm not 100% confident in my understanding of
-        // the code.
-        if start.date.month == 1
-            && start.date.day == 1
-            && start.time == ITime::MIN
-            // NOTE: This should come last because it is potentially expensive.
-            && year
-                != end.saturating_add_seconds(self.std_offset.second).date.year
-        {
-            end = IDateTime {
-                date: IDate { year, month: 12, day: 31 },
-                time: ITime::MAX,
-            };
-        }
-        Some(DstInfo { dst, start, end })
-    }
+    fn dst_info_utc(&self, year: i16) -> Option<DstInfo<'_, ABBREV>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the range in which DST occurs.
     ///
     /// The civil datetimes returned are in "wall clock time." That is, they
     /// represent the transitions as they are seen from humans reading a clock
     /// within the geographic location of that time zone.
-    fn dst_info_wall(&self, year: i16) -> Option<DstInfo<'_, ABBREV>> {
-        let dst = self.dst.as_ref()?;
-        // POSIX time zones express their DST transitions in terms of wall
-        // clock time. Since this method specifically is returning wall
-        // clock times, we don't want to offset our datetimes at all.
-        let start = dst.rule.start.to_datetime(year, IOffset::UTC);
-        let end = dst.rule.end.to_datetime(year, IOffset::UTC);
-        Some(DstInfo { dst, start, end })
-    }
+    fn dst_info_wall(&self, year: i16) -> Option<DstInfo<'_, ABBREV>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the DST transition rule. This panics if this time zone doesn't
     /// have DST.
@@ -342,17 +342,17 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
 }
 
 impl<ABBREV: AsRef<str>> core::fmt::Display for PosixTimeZone<ABBREV> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(
-            &AbbreviationDisplay(self.std_abbrev.as_ref()),
-            f,
-        )?;
-        core::fmt::Display::fmt(&self.std_offset, f)?;
-        if let Some(ref dst) = self.dst {
-            dst.display(&self.std_offset, f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<ABBREV: AsRef<str>> PosixDst<ABBREV> {
@@ -360,31 +360,31 @@ impl<ABBREV: AsRef<str>> PosixDst<ABBREV> {
         &self,
         std_offset: &PosixOffset,
         f: &mut core::fmt::Formatter,
-    ) -> core::fmt::Result {
-        core::fmt::Display::fmt(
-            &AbbreviationDisplay(self.abbrev.as_ref()),
-            f,
-        )?;
-        // The overwhelming common case is that DST is exactly one hour ahead
-        // of standard time. So common that this is the default. So don't write
-        // the offset if we don't need to.
-        let default = PosixOffset { second: std_offset.second + 3600 };
-        if self.offset != default {
-            core::fmt::Display::fmt(&self.offset, f)?;
-        }
-        f.write_str(",")?;
-        core::fmt::Display::fmt(&self.rule, f)?;
-        Ok(())
-    }
+    ) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for PosixRule {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.start, f)?;
-        f.write_str(",")?;
-        core::fmt::Display::fmt(&self.end, f)?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl PosixDayTime {
@@ -399,50 +399,50 @@ impl PosixDayTime {
     /// specification (combined with the offset) would extend past the end of
     /// the year (or before the start of the year). In this case, the maximal
     /// (or minimal) datetime for the given year is returned.
-    pub(crate) fn to_datetime(&self, year: i16, offset: IOffset) -> IDateTime {
-        let mkmin = || IDateTime {
-            date: IDate { year, month: 1, day: 1 },
-            time: ITime::MIN,
-        };
-        let mkmax = || IDateTime {
-            date: IDate { year, month: 12, day: 31 },
-            time: ITime::MAX,
-        };
-        let Some(date) = self.date.to_date(year) else { return mkmax() };
-        // The range on `self.time` is `-604799..=604799`, and the range
-        // on `offset.second` is `-93599..=93599`. Therefore, subtracting
-        // them can never overflow an `i32`.
-        let offset = self.time.second - offset.second;
-        // If the time goes negative or above 86400, then we might have
-        // to adjust our date.
-        let days = offset.div_euclid(86400);
-        let second = offset.rem_euclid(86400);
+    pub(crate) fn to_datetime(&self, year: i16, offset: IOffset) -> IDateTime { unreachable!() 
 
-        let Ok(date) = date.checked_add_days(days) else {
-            return if offset < 0 { mkmin() } else { mkmax() };
-        };
-        if date.year < year {
-            mkmin()
-        } else if date.year > year {
-            mkmax()
-        } else {
-            let time = ITimeSecond { second }.to_time();
-            IDateTime { date, time }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for PosixDayTime {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.date, f)?;
-        // This is the default time, so don't write it if we
-        // don't need to.
-        if self.time != PosixTime::DEFAULT {
-            f.write_str("/")?;
-            core::fmt::Display::fmt(&self.time, f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl PosixDay {
@@ -452,77 +452,77 @@ impl PosixDay {
     /// given, then `None` is returned. This happens when `366` is given as
     /// a day, but the year given is not a leap year. In this case, callers may
     /// want to assume a datetime that is maximal for the year given.
-    fn to_date(&self, year: i16) -> Option<IDate> {
-        match *self {
-            PosixDay::JulianOne(day) => {
-                // Parsing validates that our day is 1-365 which will always
-                // succeed for all possible year values. That is, every valid
-                // year has a December 31.
-                Some(
-                    IDate::from_day_of_year_no_leap(year, day)
-                        .expect("Julian `J day` should be in bounds"),
-                )
-            }
-            PosixDay::JulianZero(day) => {
-                // OK because our value for `day` is validated to be `0..=365`,
-                // and since it is an `i16`, it is always valid to add 1.
-                //
-                // Also, while `day+1` is guaranteed to be in `1..=366`, it is
-                // possible that `366` is invalid, for when `year` is not a
-                // leap year. In this case, we throw our hands up, and ask the
-                // caller to make a decision for how to deal with it. Why does
-                // POSIX go out of its way to specifically not specify behavior
-                // in error cases?
-                IDate::from_day_of_year(year, day + 1).ok()
-            }
-            PosixDay::WeekdayOfMonth { month, week, weekday } => {
-                let weekday = IWeekday::from_sunday_zero_offset(weekday);
-                let first = IDate { year, month, day: 1 };
-                let week = if week == 5 { -1 } else { week };
-                debug_assert!(week == -1 || (1..=4).contains(&week));
-                // This is maybe non-obvious, but this will always succeed
-                // because it can only fail when the week number is one of
-                // {-5, 0, 5}. Since we've validated that 'week' is in 1..=5,
-                // we know it can't be 0. Moreover, because of the conditional
-                // above and since `5` actually means "last weekday of month,"
-                // that case will always translate to `-1`.
-                //
-                // Also, I looked at how other libraries deal with this case,
-                // and almost all of them just do a bunch of inline hairy
-                // arithmetic here. I suppose I could be reduced to such
-                // things if perf called for it, but we have a nice civil date
-                // abstraction. So use it, god damn it. (Well, we did, and now
-                // we have a lower level IDate abstraction. But it's still
-                // an abstraction!)
-                Some(
-                    first
-                        .nth_weekday_of_month(week, weekday)
-                        .expect("nth weekday always exists"),
-                )
-            }
-        }
-    }
+    fn to_date(&self, year: i16) -> Option<IDate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for PosixDay {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match *self {
-            PosixDay::JulianOne(n) => {
-                f.write_str("J")?;
-                core::fmt::Display::fmt(&n, f)
-            }
-            PosixDay::JulianZero(n) => core::fmt::Display::fmt(&n, f),
-            PosixDay::WeekdayOfMonth { month, week, weekday } => {
-                f.write_str("M")?;
-                core::fmt::Display::fmt(&month, f)?;
-                f.write_str(".")?;
-                core::fmt::Display::fmt(&week, f)?;
-                f.write_str(".")?;
-                core::fmt::Display::fmt(&weekday, f)?;
-                Ok(())
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PosixTime {
@@ -530,54 +530,54 @@ impl PosixTime {
 }
 
 impl core::fmt::Display for PosixTime {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if self.second.is_negative() {
-            f.write_str("-")?;
-            // The default is positive, so when
-            // positive, we write nothing.
-        }
-        let second = self.second.unsigned_abs();
-        let h = second / 3600;
-        let m = (second / 60) % 60;
-        let s = second % 60;
-        core::fmt::Display::fmt(&h, f)?;
-        if m != 0 || s != 0 {
-            write!(f, ":{m:02}")?;
-            if s != 0 {
-                write!(f, ":{s:02}")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PosixOffset {
-    fn to_ioffset(&self) -> IOffset {
-        IOffset { second: self.second }
-    }
+    fn to_ioffset(&self) -> IOffset { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for PosixOffset {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        // Yes, this is backwards. Blame POSIX.
-        // N.B. `+` is the default, so we don't
-        // need to write that out.
-        if self.second > 0 {
-            f.write_str("-")?;
-        }
-        let second = self.second.unsigned_abs();
-        let h = second / 3600;
-        let m = (second / 60) % 60;
-        let s = second % 60;
-        core::fmt::Display::fmt(&h, f)?;
-        if m != 0 || s != 0 {
-            write!(f, ":{m:02}")?;
-            if s != 0 {
-                write!(f, ":{s:02}")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A helper type for formatting a time zone abbreviation.
@@ -588,16 +588,16 @@ impl core::fmt::Display for PosixOffset {
 struct AbbreviationDisplay<S>(S);
 
 impl<S: AsRef<str>> core::fmt::Display for AbbreviationDisplay<S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let s = self.0.as_ref();
-        if s.chars().any(|ch| ch == '+' || ch == '-') {
-            f.write_str("<")?;
-            core::fmt::Display::fmt(&s, f)?;
-            f.write_str(">")
-        } else {
-            core::fmt::Display::fmt(&s, f)
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The daylight saving time (DST) info for a POSIX time zone in a particular
@@ -629,27 +629,27 @@ struct DstInfo<'a, ABBREV> {
 impl<'a, ABBREV> DstInfo<'a, ABBREV> {
     /// Returns true if and only if the given civil datetime ought to be
     /// considered in DST.
-    fn in_dst(&self, utc_dt: IDateTime) -> bool {
-        if self.start <= self.end {
-            self.start <= utc_dt && utc_dt < self.end
-        } else {
-            !(self.end <= utc_dt && utc_dt < self.start)
-        }
-    }
+    fn in_dst(&self, utc_dt: IDateTime) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the earlier and later times for this DST info.
-    fn ordered(&self) -> (IDateTime, IDateTime) {
-        if self.start <= self.end {
-            (self.start, self.end)
-        } else {
-            (self.end, self.start)
-        }
-    }
+    fn ordered(&self) -> (IDateTime, IDateTime) { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the DST offset.
-    fn offset(&self) -> &PosixOffset {
-        &self.dst.offset
-    }
+    fn offset(&self) -> &PosixOffset { unreachable!() 
+
+}
 }
 
 /// A parser for POSIX time zones.
@@ -678,36 +678,36 @@ struct Parser<'s> {
 impl<'s> Parser<'s> {
     /// Create a new parser for extracting a POSIX time zone from the given
     /// bytes.
-    fn new<B: ?Sized + AsRef<[u8]>>(tz: &'s B) -> Parser<'s> {
-        Parser {
-            tz: tz.as_ref(),
-            pos: core::cell::Cell::new(0),
-            ianav3plus: false,
-        }
-    }
+    fn new<B: ?Sized + AsRef<[u8]>>(tz: &'s B) -> Parser<'s> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses a POSIX time zone from the current position of the parser and
     /// ensures that the entire TZ string corresponds to a single valid POSIX
     /// time zone.
     fn parse(
         &self,
-    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> {
-        let (time_zone, remaining) = self.parse_prefix()?;
-        if !remaining.is_empty() {
-            return Err(ErrorKind::FoundRemaining.into());
-        }
-        Ok(time_zone)
-    }
+    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses a POSIX time zone from the current position of the parser and
     /// returns the remaining input.
     fn parse_prefix(
         &self,
     ) -> Result<(PosixTimeZone<Abbreviation>, &'s [u8]), PosixTimeZoneError>
-    {
-        let time_zone = self.parse_posix_time_zone()?;
-        Ok((time_zone, self.remaining()))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Parse a POSIX time zone from the current position of the parser.
     ///
@@ -715,22 +715,22 @@ impl<'s> Parser<'s> {
     /// TZ string.
     fn parse_posix_time_zone(
         &self,
-    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> {
-        if self.is_done() {
-            return Err(ErrorKind::Empty.into());
-        }
-        let std_abbrev =
-            self.parse_abbreviation().map_err(ErrorKind::AbbreviationStd)?;
-        let std_offset =
-            self.parse_posix_offset().map_err(ErrorKind::OffsetStd)?;
-        let mut dst = None;
-        if !self.is_done()
-            && (self.byte().is_ascii_alphabetic() || self.byte() == b'<')
-        {
-            dst = Some(self.parse_posix_dst(&std_offset)?);
-        }
-        Ok(PosixTimeZone { std_abbrev, std_offset, dst })
-    }
+    ) -> Result<PosixTimeZone<Abbreviation>, PosixTimeZoneError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse a DST zone with an optional explicit transition rule.
     ///
@@ -743,32 +743,32 @@ impl<'s> Parser<'s> {
     fn parse_posix_dst(
         &self,
         std_offset: &PosixOffset,
-    ) -> Result<PosixDst<Abbreviation>, PosixTimeZoneError> {
-        let abbrev =
-            self.parse_abbreviation().map_err(ErrorKind::AbbreviationDst)?;
-        if self.is_done() {
-            return Err(ErrorKind::FoundDstNoRule.into());
-        }
-        // This is the default: one hour ahead of standard time. We may
-        // override this if the DST portion specifies an offset. (But it
-        // usually doesn't.)
-        let mut offset = PosixOffset { second: std_offset.second + 3600 };
-        if self.byte() != b',' {
-            offset =
-                self.parse_posix_offset().map_err(ErrorKind::OffsetDst)?;
-            if self.is_done() {
-                return Err(ErrorKind::FoundDstNoRuleWithOffset.into());
-            }
-        }
-        if self.byte() != b',' {
-            return Err(ErrorKind::ExpectedCommaAfterDst.into());
-        }
-        if !self.bump() {
-            return Err(ErrorKind::FoundEndAfterComma.into());
-        }
-        let rule = self.parse_rule().map_err(ErrorKind::Rule)?;
-        Ok(PosixDst { abbrev, offset, rule })
-    }
+    ) -> Result<PosixDst<Abbreviation>, PosixTimeZoneError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse a time zone abbreviation.
     ///
@@ -782,19 +782,19 @@ impl<'s> Parser<'s> {
     /// The string returned is guaranteed to be no more than 30 bytes.
     /// (This restriction is somewhat arbitrary, but it's so we can put
     /// the abbreviation in a fixed capacity array.)
-    fn parse_abbreviation(&self) -> Result<Abbreviation, AbbreviationError> {
-        if self.byte() == b'<' {
-            if !self.bump() {
-                return Err(AbbreviationError::Quoted(
-                    QuotedAbbreviationError::UnexpectedEndAfterOpening,
-                ));
-            }
-            self.parse_quoted_abbreviation().map_err(AbbreviationError::Quoted)
-        } else {
-            self.parse_unquoted_abbreviation()
-                .map_err(AbbreviationError::Unquoted)
-        }
-    }
+    fn parse_abbreviation(&self) -> Result<Abbreviation, AbbreviationError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an unquoted time zone abbreviation.
     ///
@@ -809,37 +809,37 @@ impl<'s> Parser<'s> {
     /// the abbreviation in a fixed capacity array.)
     fn parse_unquoted_abbreviation(
         &self,
-    ) -> Result<Abbreviation, UnquotedAbbreviationError> {
-        let start = self.pos();
-        for i in 0.. {
-            if !self.byte().is_ascii_alphabetic() {
-                break;
-            }
-            if i >= Abbreviation::capacity() {
-                return Err(UnquotedAbbreviationError::TooLong);
-            }
-            if !self.bump() {
-                break;
-            }
-        }
-        let end = self.pos();
-        let abbrev =
-            core::str::from_utf8(&self.tz[start..end]).map_err(|_| {
-                // NOTE: I believe this error is technically impossible
-                // since the loop above restricts letters in an
-                // abbreviation to ASCII. So everything from `start` to
-                // `end` is ASCII and thus should be UTF-8. But it doesn't
-                // cost us anything to report an error here in case the
-                // code above evolves somehow.
-                UnquotedAbbreviationError::InvalidUtf8
-            })?;
-        if abbrev.len() < 3 {
-            return Err(UnquotedAbbreviationError::TooShort);
-        }
-        // OK because we verified above that the abbreviation
-        // does not exceed `Abbreviation::capacity`.
-        Ok(Abbreviation::new(abbrev).unwrap())
-    }
+    ) -> Result<Abbreviation, UnquotedAbbreviationError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a quoted time zone abbreviation.
     ///
@@ -854,47 +854,47 @@ impl<'s> Parser<'s> {
     /// the abbreviation in a fixed capacity array.)
     fn parse_quoted_abbreviation(
         &self,
-    ) -> Result<Abbreviation, QuotedAbbreviationError> {
-        let start = self.pos();
-        for i in 0.. {
-            if !self.byte().is_ascii_alphanumeric()
-                && self.byte() != b'+'
-                && self.byte() != b'-'
-            {
-                break;
-            }
-            if i >= Abbreviation::capacity() {
-                return Err(QuotedAbbreviationError::TooLong);
-            }
-            if !self.bump() {
-                break;
-            }
-        }
-        let end = self.pos();
-        let abbrev =
-            core::str::from_utf8(&self.tz[start..end]).map_err(|_| {
-                // NOTE: I believe this error is technically impossible
-                // since the loop above restricts letters in an
-                // abbreviation to ASCII. So everything from `start` to
-                // `end` is ASCII and thus should be UTF-8. But it doesn't
-                // cost us anything to report an error here in case the
-                // code above evolves somehow.
-                QuotedAbbreviationError::InvalidUtf8
-            })?;
-        if self.is_done() {
-            return Err(QuotedAbbreviationError::UnexpectedEnd);
-        }
-        if self.byte() != b'>' {
-            return Err(QuotedAbbreviationError::UnexpectedLastByte);
-        }
-        self.bump();
-        if abbrev.len() < 3 {
-            return Err(QuotedAbbreviationError::TooShort);
-        }
-        // OK because we verified above that the abbreviation
-        // does not exceed `Abbreviation::capacity`.
-        Ok(Abbreviation::new(abbrev).unwrap())
-    }
+    ) -> Result<Abbreviation, QuotedAbbreviationError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse a POSIX time offset.
     ///
@@ -904,38 +904,38 @@ impl<'s> Parser<'s> {
     ///
     /// Upon success, the parser will be positioned immediately after the
     /// end of the offset.
-    fn parse_posix_offset(&self) -> Result<PosixOffset, PosixOffsetError> {
-        let sign = self.parse_optional_sign()?.unwrap_or(1);
-        let hour = self.parse_hour_posix()?;
-        let (mut minute, mut second) = (0, 0);
-        if self.maybe_byte() == Some(b':') {
-            if !self.bump() {
-                return Err(PosixOffsetError::IncompleteMinutes);
-            }
-            minute = self.parse_minute()?;
-            if self.maybe_byte() == Some(b':') {
-                if !self.bump() {
-                    return Err(PosixOffsetError::IncompleteSeconds);
-                }
-                second = self.parse_second()?;
-            }
-        }
-        let mut offset = PosixOffset { second: i32::from(hour) * 3600 };
-        offset.second += i32::from(minute) * 60;
-        offset.second += i32::from(second);
-        // Yes, we flip the sign, because POSIX is backwards.
-        // For example, `EST5` corresponds to `-05:00`.
-        offset.second *= i32::from(-sign);
-        // Must be true because the parsing routines for hours, minutes
-        // and seconds enforce they are in the ranges -24..=24, 0..=59
-        // and 0..=59, respectively.
-        assert!(
-            -89999 <= offset.second && offset.second <= 89999,
-            "POSIX offset seconds {} is out of range",
-            offset.second
-        );
-        Ok(offset)
-    }
+    fn parse_posix_offset(&self) -> Result<PosixOffset, PosixOffsetError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX DST transition rule.
     ///
@@ -946,18 +946,18 @@ impl<'s> Parser<'s> {
     /// Upon success, the parser will be positioned immediately after the
     /// DST transition rule. In typical cases, this corresponds to the end
     /// of the TZ string.
-    fn parse_rule(&self) -> Result<PosixRule, PosixRuleError> {
-        let start = self
-            .parse_posix_datetime()
-            .map_err(PosixRuleError::DateTimeStart)?;
-        if self.maybe_byte() != Some(b',') || !self.bump() {
-            return Err(PosixRuleError::ExpectedEnd);
-        }
-        let end = self
-            .parse_posix_datetime()
-            .map_err(PosixRuleError::DateTimeEnd)?;
-        Ok(PosixRule { start, end })
-    }
+    fn parse_rule(&self) -> Result<PosixRule, PosixRuleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX datetime specification.
     ///
@@ -969,20 +969,20 @@ impl<'s> Parser<'s> {
     /// if it's present, the time part of the specification.
     fn parse_posix_datetime(
         &self,
-    ) -> Result<PosixDayTime, PosixDateTimeError> {
-        let mut daytime = PosixDayTime {
-            date: self.parse_posix_date()?,
-            time: PosixTime::DEFAULT,
-        };
-        if self.maybe_byte() != Some(b'/') {
-            return Ok(daytime);
-        }
-        if !self.bump() {
-            return Err(PosixDateTimeError::ExpectedTime);
-        }
-        daytime.time = self.parse_posix_time()?;
-        Ok(daytime)
-    }
+    ) -> Result<PosixDayTime, PosixDateTimeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX date specification.
     ///
@@ -997,27 +997,27 @@ impl<'s> Parser<'s> {
     ///
     /// Upon success, the parser will be positioned immediately after the
     /// date specification.
-    fn parse_posix_date(&self) -> Result<PosixDay, PosixDateError> {
-        match self.byte() {
-            b'J' => {
-                if !self.bump() {
-                    return Err(PosixDateError::ExpectedJulianNoLeap);
-                }
-                Ok(PosixDay::JulianOne(self.parse_posix_julian_day_no_leap()?))
-            }
-            b'0'..=b'9' => Ok(PosixDay::JulianZero(
-                self.parse_posix_julian_day_with_leap()?,
-            )),
-            b'M' => {
-                if !self.bump() {
-                    return Err(PosixDateError::ExpectedMonthWeekWeekday);
-                }
-                let (month, week, weekday) = self.parse_weekday_of_month()?;
-                Ok(PosixDay::WeekdayOfMonth { month, week, weekday })
-            }
-            _ => Err(PosixDateError::UnexpectedByte),
-        }
-    }
+    fn parse_posix_date(&self) -> Result<PosixDay, PosixDateError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX Julian day that does not include leap days
     /// (`1 <= n <= 365`).
@@ -1027,17 +1027,17 @@ impl<'s> Parser<'s> {
     /// positioned immediately following the day number.
     fn parse_posix_julian_day_no_leap(
         &self,
-    ) -> Result<i16, PosixJulianNoLeapError> {
-        let number = self
-            .parse_number_with_upto_n_digits(3)
-            .map_err(PosixJulianNoLeapError::Parse)?;
-        let number = i16::try_from(number)
-            .map_err(|_| PosixJulianNoLeapError::Range)?;
-        if !(1 <= number && number <= 365) {
-            return Err(PosixJulianNoLeapError::Range);
-        }
-        Ok(number)
-    }
+    ) -> Result<i16, PosixJulianNoLeapError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX Julian day that includes leap days (`0 <= n <=
     /// 365`).
@@ -1047,17 +1047,17 @@ impl<'s> Parser<'s> {
     /// following the day number.
     fn parse_posix_julian_day_with_leap(
         &self,
-    ) -> Result<i16, PosixJulianLeapError> {
-        let number = self
-            .parse_number_with_upto_n_digits(3)
-            .map_err(PosixJulianLeapError::Parse)?;
-        let number =
-            i16::try_from(number).map_err(|_| PosixJulianLeapError::Range)?;
-        if !(0 <= number && number <= 365) {
-            return Err(PosixJulianLeapError::Range);
-        }
-        Ok(number)
-    }
+    ) -> Result<i16, PosixJulianLeapError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a POSIX "weekday of month" specification.
     ///
@@ -1070,24 +1070,24 @@ impl<'s> Parser<'s> {
     /// (0..=6 with 0=Sunday).
     fn parse_weekday_of_month(
         &self,
-    ) -> Result<(i8, i8, i8), WeekdayOfMonthError> {
-        let month = self.parse_month()?;
-        if self.maybe_byte() != Some(b'.') {
-            return Err(WeekdayOfMonthError::ExpectedDotAfterMonth);
-        }
-        if !self.bump() {
-            return Err(WeekdayOfMonthError::ExpectedWeekAfterMonth);
-        }
-        let week = self.parse_week()?;
-        if self.maybe_byte() != Some(b'.') {
-            return Err(WeekdayOfMonthError::ExpectedDotAfterWeek);
-        }
-        if !self.bump() {
-            return Err(WeekdayOfMonthError::ExpectedDayOfWeekAfterWeek);
-        }
-        let weekday = self.parse_weekday()?;
-        Ok((month, week, weekday))
-    }
+    ) -> Result<(i8, i8, i8), WeekdayOfMonthError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This parses a POSIX time specification in the format
     /// `[+/-]hh?[:mm[:ss]]`.
@@ -1095,73 +1095,73 @@ impl<'s> Parser<'s> {
     /// This assumes the parser is positioned at the first `h` (or the
     /// sign, if present). Upon success, the parser will be positioned
     /// immediately following the end of the time specification.
-    fn parse_posix_time(&self) -> Result<PosixTime, PosixTimeError> {
-        let (sign, hour) = if self.ianav3plus {
-            let sign = self.parse_optional_sign()?.unwrap_or(1);
-            let hour = self.parse_hour_ianav3plus()?;
-            (sign, hour)
-        } else {
-            (1, i16::from(self.parse_hour_posix()?))
-        };
-        let (mut minute, mut second) = (0, 0);
-        if self.maybe_byte() == Some(b':') {
-            if !self.bump() {
-                return Err(PosixTimeError::IncompleteMinutes);
-            }
-            minute = self.parse_minute()?;
-            if self.maybe_byte() == Some(b':') {
-                if !self.bump() {
-                    return Err(PosixTimeError::IncompleteSeconds);
-                }
-                second = self.parse_second()?;
-            }
-        }
-        let mut time = PosixTime { second: i32::from(hour) * 3600 };
-        time.second += i32::from(minute) * 60;
-        time.second += i32::from(second);
-        time.second *= i32::from(sign);
-        // Must be true because the parsing routines for hours, minutes
-        // and seconds enforce they are in the ranges -167..=167, 0..=59
-        // and 0..=59, respectively.
-        assert!(
-            -604799 <= time.second && time.second <= 604799,
-            "POSIX time seconds {} is out of range",
-            time.second
-        );
-        Ok(time)
-    }
+    fn parse_posix_time(&self) -> Result<PosixTime, PosixTimeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a month.
     ///
     /// This is expected to be positioned at the first digit. Upon success,
     /// the parser will be positioned after the month (which may contain
     /// two digits).
-    fn parse_month(&self) -> Result<i8, MonthError> {
-        let number = self
-            .parse_number_with_upto_n_digits(2)
-            .map_err(MonthError::Parse)?;
-        let number = i8::try_from(number).map_err(|_| MonthError::Range)?;
-        if !(1 <= number && number <= 12) {
-            return Err(MonthError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_month(&self) -> Result<i8, MonthError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses a week-of-month number.
     ///
     /// This is expected to be positioned at the first digit. Upon success,
     /// the parser will be positioned after the week digit.
-    fn parse_week(&self) -> Result<i8, WeekOfMonthError> {
-        let number = self
-            .parse_number_with_exactly_n_digits(1)
-            .map_err(WeekOfMonthError::Parse)?;
-        let number =
-            i8::try_from(number).map_err(|_| WeekOfMonthError::Range)?;
-        if !(1 <= number && number <= 5) {
-            return Err(WeekOfMonthError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_week(&self) -> Result<i8, WeekOfMonthError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a weekday number.
     ///
@@ -1170,16 +1170,16 @@ impl<'s> Parser<'s> {
     ///
     /// The weekday returned is guaranteed to be in the range `0..=6`, with
     /// `0` corresponding to Sunday.
-    fn parse_weekday(&self) -> Result<i8, WeekdayError> {
-        let number = self
-            .parse_number_with_exactly_n_digits(1)
-            .map_err(WeekdayError::Parse)?;
-        let number = i8::try_from(number).map_err(|_| WeekdayError::Range)?;
-        if !(0 <= number && number <= 6) {
-            return Err(WeekdayError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_weekday(&self) -> Result<i8, WeekdayError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses an hour from a POSIX time specification with the IANA
     /// v3+ extension. That is, the hour may be in the range `0..=167`.
@@ -1192,23 +1192,23 @@ impl<'s> Parser<'s> {
     /// This assumes the parser is positioned at the position where the
     /// first hour digit should occur. Upon success, the parser will be
     /// positioned immediately after the last hour digit.
-    fn parse_hour_ianav3plus(&self) -> Result<i16, HourIanaError> {
-        // Callers should only be using this method when IANA v3+ parsing
-        // is enabled.
-        assert!(self.ianav3plus);
-        let number = self
-            .parse_number_with_upto_n_digits(3)
-            .map_err(HourIanaError::Parse)?;
-        let number =
-            i16::try_from(number).map_err(|_| HourIanaError::Range)?;
-        if !(0 <= number && number <= 167) {
-            // The error message says -167 but the check above uses 0.
-            // This is because the caller is responsible for parsing
-            // the sign.
-            return Err(HourIanaError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_hour_ianav3plus(&self) -> Result<i16, HourIanaError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an hour from a POSIX time specification, with the allowed
     /// range being `0..=24`.
@@ -1219,17 +1219,17 @@ impl<'s> Parser<'s> {
     /// This assumes the parser is positioned at the position where the
     /// first hour digit should occur. Upon success, the parser will be
     /// positioned immediately after the last hour digit.
-    fn parse_hour_posix(&self) -> Result<i8, HourPosixError> {
-        let number = self
-            .parse_number_with_upto_n_digits(2)
-            .map_err(HourPosixError::Parse)?;
-        let number =
-            i8::try_from(number).map_err(|_| HourPosixError::Range)?;
-        if !(0 <= number && number <= 24) {
-            return Err(HourPosixError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_hour_posix(&self) -> Result<i8, HourPosixError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a minute from a POSIX time specification.
     ///
@@ -1238,16 +1238,16 @@ impl<'s> Parser<'s> {
     /// This assumes the parser is positioned at the position where the
     /// first minute digit should occur. Upon success, the parser will be
     /// positioned immediately after the second minute digit.
-    fn parse_minute(&self) -> Result<i8, MinuteError> {
-        let number = self
-            .parse_number_with_exactly_n_digits(2)
-            .map_err(MinuteError::Parse)?;
-        let number = i8::try_from(number).map_err(|_| MinuteError::Range)?;
-        if !(0 <= number && number <= 59) {
-            return Err(MinuteError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_minute(&self) -> Result<i8, MinuteError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses a second from a POSIX time specification.
     ///
@@ -1256,16 +1256,16 @@ impl<'s> Parser<'s> {
     /// This assumes the parser is positioned at the position where the
     /// first second digit should occur. Upon success, the parser will be
     /// positioned immediately after the second second digit.
-    fn parse_second(&self) -> Result<i8, SecondError> {
-        let number = self
-            .parse_number_with_exactly_n_digits(2)
-            .map_err(SecondError::Parse)?;
-        let number = i8::try_from(number).map_err(|_| SecondError::Range)?;
-        if !(0 <= number && number <= 59) {
-            return Err(SecondError::Range);
-        }
-        Ok(number)
-    }
+    fn parse_second(&self) -> Result<i8, SecondError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses a signed 64-bit integer expressed in exactly `n` digits.
     ///
@@ -1278,34 +1278,34 @@ impl<'s> Parser<'s> {
     fn parse_number_with_exactly_n_digits(
         &self,
         n: usize,
-    ) -> Result<i32, NumberError> {
-        assert!(n >= 1, "numbers must have at least 1 digit");
-        let mut number: i32 = 0;
-        for _ in 0..n {
-            if self.is_done() {
-                return Err(NumberError::ExpectedLength);
-            }
-            let byte = self.byte();
-            let digit = match byte.checked_sub(b'0') {
-                None => {
-                    return Err(NumberError::InvalidDigit);
-                }
-                Some(digit) if digit > 9 => {
-                    return Err(NumberError::InvalidDigit);
-                }
-                Some(digit) => {
-                    debug_assert!((0..=9).contains(&digit));
-                    i32::from(digit)
-                }
-            };
-            number = number
-                .checked_mul(10)
-                .and_then(|n| n.checked_add(digit))
-                .ok_or(NumberError::TooBig)?;
-            self.bump();
-        }
-        Ok(number)
-    }
+    ) -> Result<i32, NumberError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses a signed 64-bit integer expressed with up to `n` digits and
     /// at least 1 digit.
@@ -1316,25 +1316,25 @@ impl<'s> Parser<'s> {
     fn parse_number_with_upto_n_digits(
         &self,
         n: usize,
-    ) -> Result<i32, NumberError> {
-        assert!(n >= 1, "numbers must have at least 1 digit");
-        let mut number: i32 = 0;
-        for i in 0..n {
-            if self.is_done() || !self.byte().is_ascii_digit() {
-                if i == 0 {
-                    return Err(NumberError::Empty);
-                }
-                break;
-            }
-            let digit = i32::from(self.byte() - b'0');
-            number = number
-                .checked_mul(10)
-                .and_then(|n| n.checked_add(digit))
-                .ok_or(NumberError::TooBig)?;
-            self.bump();
-        }
-        Ok(number)
-    }
+    ) -> Result<i32, NumberError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional sign.
     ///
@@ -1343,26 +1343,26 @@ impl<'s> Parser<'s> {
     /// is consumed and returned. Moreover, if one exists, then this
     /// guarantees that it is not the last byte in the input. That is, upon
     /// success, it is valid to call `self.byte()`.
-    fn parse_optional_sign(&self) -> Result<Option<i8>, OptionalSignError> {
-        if self.is_done() {
-            return Ok(None);
-        }
-        Ok(match self.byte() {
-            b'-' => {
-                if !self.bump() {
-                    return Err(OptionalSignError::ExpectedDigitAfterMinus);
-                }
-                Some(-1)
-            }
-            b'+' => {
-                if !self.bump() {
-                    return Err(OptionalSignError::ExpectedDigitAfterPlus);
-                }
-                Some(1)
-            }
-            _ => None,
-        })
-    }
+    fn parse_optional_sign(&self) -> Result<Option<i8>, OptionalSignError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Helper routines for parsing a POSIX `TZ` string.
@@ -1370,48 +1370,48 @@ impl<'s> Parser<'s> {
     /// Bump the parser to the next byte.
     ///
     /// If the end of the input has been reached, then `false` is returned.
-    fn bump(&self) -> bool {
-        if self.is_done() {
-            return false;
-        }
-        self.pos.set(
-            self.pos().checked_add(1).expect("pos cannot overflow usize"),
-        );
-        !self.is_done()
-    }
+    fn bump(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns true if the next call to `bump` would return false.
-    fn is_done(&self) -> bool {
-        self.pos() == self.tz.len()
-    }
+    fn is_done(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the byte at the current position of the parser.
     ///
     /// This panics if the parser is positioned at the end of the TZ
     /// string.
-    fn byte(&self) -> u8 {
-        self.tz[self.pos()]
-    }
+    fn byte(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the byte at the current position of the parser. If the TZ
     /// string has been exhausted, then this returns `None`.
-    fn maybe_byte(&self) -> Option<u8> {
-        self.tz.get(self.pos()).copied()
-    }
+    fn maybe_byte(&self) -> Option<u8> { unreachable!() 
+
+}
 
     /// Return the current byte offset of the parser.
     ///
     /// The offset starts at `0` from the beginning of the TZ string.
-    fn pos(&self) -> usize {
-        self.pos.get()
-    }
+    fn pos(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the remaining bytes of the TZ string.
     ///
     /// This includes `self.byte()`. It may be empty.
-    fn remaining(&self) -> &'s [u8] {
-        &self.tz[self.pos()..]
-    }
+    fn remaining(&self) -> &'s [u8] { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1435,65 +1435,65 @@ enum ErrorKind {
 }
 
 impl core::fmt::Display for PosixTimeZoneError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::ErrorKind::*;
-        match self.kind {
-            AbbreviationDst(ref err) => {
-                f.write_str("failed to parse DST time zone abbreviation: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            AbbreviationStd(ref err) => {
-                f.write_str(
-                    "failed to parse standard time zone abbreviation: ",
-                )?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Empty => f.write_str(
-                "an empty string is not a valid POSIX time zone \
-                 transition rule",
-            ),
-            ExpectedCommaAfterDst => f.write_str(
-                "expected `,` after parsing DST offset \
-                 in POSIX time zone string",
-            ),
-            FoundDstNoRule => f.write_str(
-                "found DST abbreviation in POSIX time zone string, \
-                 but no transition rule \
-                 (this is technically allowed by POSIX, but has \
-                 unspecified behavior)",
-            ),
-            FoundDstNoRuleWithOffset => f.write_str(
-                "found DST abbreviation and offset in POSIX time zone string, \
-                 but no transition rule \
-                 (this is technically allowed by POSIX, but has \
-                 unspecified behavior)",
-            ),
-            FoundEndAfterComma => f.write_str(
-                "after parsing DST offset in POSIX time zone string, \
-                 found end of string after a trailing `,`",
-            ),
-            FoundRemaining => f.write_str(
-                "expected entire POSIX TZ string to be a valid \
-                 time zone transition rule, but found data after \
-                 parsing a valid time zone transition rule",
-            ),
-            OffsetDst(ref err) => {
-                f.write_str("failed to parse DST offset: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            OffsetStd(ref err) => {
-                f.write_str("failed to parse standard offset: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Rule(ref err) => core::fmt::Display::fmt(err, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ErrorKind> for PosixTimeZoneError {
-    fn from(kind: ErrorKind) -> PosixTimeZoneError {
-        PosixTimeZoneError { kind }
-    }
+    fn from(kind: ErrorKind) -> PosixTimeZoneError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1507,53 +1507,53 @@ enum PosixOffsetError {
 }
 
 impl core::fmt::Display for PosixOffsetError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixOffsetError::*;
-        match *self {
-            HourPosix(ref err) => core::fmt::Display::fmt(err, f),
-            IncompleteMinutes => f.write_str(
-                "incomplete time in \
-                 POSIX time zone string (missing minutes)",
-            ),
-            IncompleteSeconds => f.write_str(
-                "incomplete time in \
-                 POSIX time zone string (missing seconds)",
-            ),
-            Minute(ref err) => core::fmt::Display::fmt(err, f),
-            Second(ref err) => core::fmt::Display::fmt(err, f),
-            OptionalSign(ref err) => {
-                f.write_str(
-                    "failed to parse sign for time offset \
-                     POSIX time zone string",
-                )?;
-                core::fmt::Display::fmt(err, f)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<HourPosixError> for PosixOffsetError {
-    fn from(err: HourPosixError) -> PosixOffsetError {
-        PosixOffsetError::HourPosix(err)
-    }
+    fn from(err: HourPosixError) -> PosixOffsetError { unreachable!() 
+
+}
 }
 
 impl From<MinuteError> for PosixOffsetError {
-    fn from(err: MinuteError) -> PosixOffsetError {
-        PosixOffsetError::Minute(err)
-    }
+    fn from(err: MinuteError) -> PosixOffsetError { unreachable!() 
+
+}
 }
 
 impl From<OptionalSignError> for PosixOffsetError {
-    fn from(err: OptionalSignError) -> PosixOffsetError {
-        PosixOffsetError::OptionalSign(err)
-    }
+    fn from(err: OptionalSignError) -> PosixOffsetError { unreachable!() 
+
+}
 }
 
 impl From<SecondError> for PosixOffsetError {
-    fn from(err: SecondError) -> PosixOffsetError {
-        PosixOffsetError::Second(err)
-    }
+    fn from(err: SecondError) -> PosixOffsetError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1564,23 +1564,23 @@ enum PosixRuleError {
 }
 
 impl core::fmt::Display for PosixRuleError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixRuleError::*;
-        match *self {
-            DateTimeEnd(ref err) => {
-                f.write_str("failed to parse end of DST transition rule: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            DateTimeStart(ref err) => {
-                f.write_str("failed to parse start of DST transition rule: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            ExpectedEnd => f.write_str(
-                "expected end of DST rule after parsing the start \
-                 of the DST rule",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1591,29 +1591,29 @@ enum PosixDateTimeError {
 }
 
 impl core::fmt::Display for PosixDateTimeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixDateTimeError::*;
-        match *self {
-            Date(ref err) => core::fmt::Display::fmt(err, f),
-            ExpectedTime => f.write_str(
-                "expected time specification after `/` following a date
-                 specification in a POSIX time zone DST transition rule",
-            ),
-            Time(ref err) => core::fmt::Display::fmt(err, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<PosixDateError> for PosixDateTimeError {
-    fn from(err: PosixDateError) -> PosixDateTimeError {
-        PosixDateTimeError::Date(err)
-    }
+    fn from(err: PosixDateError) -> PosixDateTimeError { unreachable!() 
+
+}
 }
 
 impl From<PosixTimeError> for PosixDateTimeError {
-    fn from(err: PosixTimeError) -> PosixDateTimeError {
-        PosixDateTimeError::Time(err)
-    }
+    fn from(err: PosixTimeError) -> PosixDateTimeError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1627,46 +1627,46 @@ enum PosixDateError {
 }
 
 impl core::fmt::Display for PosixDateError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixDateError::*;
-        match *self {
-            ExpectedJulianNoLeap => f.write_str(
-                "expected one-based Julian day after `J` in date \
-                 specification of a POSIX time zone DST \
-                 transition rule, but found the end of input",
-            ),
-            ExpectedMonthWeekWeekday => f.write_str(
-                "expected month-week-weekday after `M` in date \
-                 specification of a POSIX time zone DST \
-                 transition rule, but found the end of input",
-            ),
-            JulianLeap(ref err) => core::fmt::Display::fmt(err, f),
-            JulianNoLeap(ref err) => core::fmt::Display::fmt(err, f),
-            UnexpectedByte => f.write_str(
-                "expected `J`, a digit or `M` at the beginning of a date \
-                 specification of a POSIX time zone DST transition rule",
-            ),
-            WeekdayOfMonth(ref err) => core::fmt::Display::fmt(err, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<PosixJulianLeapError> for PosixDateError {
-    fn from(err: PosixJulianLeapError) -> PosixDateError {
-        PosixDateError::JulianLeap(err)
-    }
+    fn from(err: PosixJulianLeapError) -> PosixDateError { unreachable!() 
+
+}
 }
 
 impl From<PosixJulianNoLeapError> for PosixDateError {
-    fn from(err: PosixJulianNoLeapError) -> PosixDateError {
-        PosixDateError::JulianNoLeap(err)
-    }
+    fn from(err: PosixJulianNoLeapError) -> PosixDateError { unreachable!() 
+
+}
 }
 
 impl From<WeekdayOfMonthError> for PosixDateError {
-    fn from(err: WeekdayOfMonthError) -> PosixDateError {
-        PosixDateError::WeekdayOfMonth(err)
-    }
+    fn from(err: WeekdayOfMonthError) -> PosixDateError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1676,19 +1676,19 @@ enum PosixJulianNoLeapError {
 }
 
 impl core::fmt::Display for PosixJulianNoLeapError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixJulianNoLeapError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid one-based Julian day digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed one-based Julian day, but it's not in supported \
-                 range of `1..=365`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1698,19 +1698,19 @@ enum PosixJulianLeapError {
 }
 
 impl core::fmt::Display for PosixJulianLeapError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixJulianLeapError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid zero-based Julian day digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed zero-based Julian day, but it's not in supported \
-                 range of `0..=365`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1720,13 +1720,13 @@ enum AbbreviationError {
 }
 
 impl core::fmt::Display for AbbreviationError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::AbbreviationError::*;
-        match *self {
-            Quoted(ref err) => core::fmt::Display::fmt(err, f),
-            Unquoted(ref err) => core::fmt::Display::fmt(err, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1737,24 +1737,24 @@ enum UnquotedAbbreviationError {
 }
 
 impl core::fmt::Display for UnquotedAbbreviationError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::UnquotedAbbreviationError::*;
-        match *self {
-            InvalidUtf8 => f.write_str(
-                "unquoted time zone abbreviation must be valid UTF-8",
-            ),
-            TooLong => write!(
-                f,
-                "expected unquoted time zone abbreviation with at most \
-                 {} bytes, but found an abbreviation that is longer",
-                Abbreviation::capacity(),
-            ),
-            TooShort => f.write_str(
-                "expected unquoted time zone abbreviation to have length of \
-                 3 or more bytes, but an abbreviation that is shorter",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1768,39 +1768,39 @@ enum QuotedAbbreviationError {
 }
 
 impl core::fmt::Display for QuotedAbbreviationError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::QuotedAbbreviationError::*;
-        match *self {
-            InvalidUtf8 => f.write_str(
-                "quoted time zone abbreviation must be valid UTF-8",
-            ),
-            TooLong => write!(
-                f,
-                "expected quoted time zone abbreviation with at most \
-                 {} bytes, but found an abbreviation that is longer",
-                Abbreviation::capacity(),
-            ),
-            TooShort => f.write_str(
-                "expected quoted time zone abbreviation to have length of \
-                 3 or more bytes, but an abbreviation that is shorter",
-            ),
-            UnexpectedEnd => f.write_str(
-                "found non-empty quoted time zone abbreviation, but \
-                 found end of input before an end-of-quoted abbreviation \
-                 `>` character",
-            ),
-            UnexpectedEndAfterOpening => f.write_str(
-                "found opening `<` quote for time zone abbreviation in \
-                 POSIX time zone transition rule, and expected a name \
-                 following it, but found the end of input instead",
-            ),
-            UnexpectedLastByte => f.write_str(
-                "found non-empty quoted time zone abbreviation, but \
-                 found did not find end-of-quoted abbreviation `>` \
-                 character",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1815,44 +1815,44 @@ enum WeekdayOfMonthError {
 }
 
 impl core::fmt::Display for WeekdayOfMonthError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::WeekdayOfMonthError::*;
-        match *self {
-            ExpectedDayOfWeekAfterWeek => f.write_str(
-                "expected day-of-week after week in POSIX time zone rule",
-            ),
-            ExpectedDotAfterMonth => {
-                f.write_str("expected `.` after month in POSIX time zone rule")
-            }
-            ExpectedWeekAfterMonth => f.write_str(
-                "expected week after month in POSIX time zone rule",
-            ),
-            ExpectedDotAfterWeek => {
-                f.write_str("expected `.` after week in POSIX time zone rule")
-            }
-            Month(ref err) => core::fmt::Display::fmt(err, f),
-            WeekOfMonth(ref err) => core::fmt::Display::fmt(err, f),
-            Weekday(ref err) => core::fmt::Display::fmt(err, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<MonthError> for WeekdayOfMonthError {
-    fn from(err: MonthError) -> WeekdayOfMonthError {
-        WeekdayOfMonthError::Month(err)
-    }
+    fn from(err: MonthError) -> WeekdayOfMonthError { unreachable!() 
+
+}
 }
 
 impl From<WeekOfMonthError> for WeekdayOfMonthError {
-    fn from(err: WeekOfMonthError) -> WeekdayOfMonthError {
-        WeekdayOfMonthError::WeekOfMonth(err)
-    }
+    fn from(err: WeekOfMonthError) -> WeekdayOfMonthError { unreachable!() 
+
+}
 }
 
 impl From<WeekdayError> for WeekdayOfMonthError {
-    fn from(err: WeekdayError) -> WeekdayOfMonthError {
-        WeekdayOfMonthError::Weekday(err)
-    }
+    fn from(err: WeekdayError) -> WeekdayOfMonthError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1867,59 +1867,59 @@ enum PosixTimeError {
 }
 
 impl core::fmt::Display for PosixTimeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::PosixTimeError::*;
-        match *self {
-            HourIana(ref err) => core::fmt::Display::fmt(err, f),
-            HourPosix(ref err) => core::fmt::Display::fmt(err, f),
-            IncompleteMinutes => f.write_str(
-                "incomplete time zone transition time in \
-                 POSIX time zone string (missing minutes)",
-            ),
-            IncompleteSeconds => f.write_str(
-                "incomplete time zone transition time in \
-                 POSIX time zone string (missing seconds)",
-            ),
-            Minute(ref err) => core::fmt::Display::fmt(err, f),
-            Second(ref err) => core::fmt::Display::fmt(err, f),
-            OptionalSign(ref err) => {
-                f.write_str(
-                    "failed to parse sign for time zone transition time",
-                )?;
-                core::fmt::Display::fmt(err, f)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<HourIanaError> for PosixTimeError {
-    fn from(err: HourIanaError) -> PosixTimeError {
-        PosixTimeError::HourIana(err)
-    }
+    fn from(err: HourIanaError) -> PosixTimeError { unreachable!() 
+
+}
 }
 
 impl From<HourPosixError> for PosixTimeError {
-    fn from(err: HourPosixError) -> PosixTimeError {
-        PosixTimeError::HourPosix(err)
-    }
+    fn from(err: HourPosixError) -> PosixTimeError { unreachable!() 
+
+}
 }
 
 impl From<MinuteError> for PosixTimeError {
-    fn from(err: MinuteError) -> PosixTimeError {
-        PosixTimeError::Minute(err)
-    }
+    fn from(err: MinuteError) -> PosixTimeError { unreachable!() 
+
+}
 }
 
 impl From<OptionalSignError> for PosixTimeError {
-    fn from(err: OptionalSignError) -> PosixTimeError {
-        PosixTimeError::OptionalSign(err)
-    }
+    fn from(err: OptionalSignError) -> PosixTimeError { unreachable!() 
+
+}
 }
 
 impl From<SecondError> for PosixTimeError {
-    fn from(err: SecondError) -> PosixTimeError {
-        PosixTimeError::Second(err)
-    }
+    fn from(err: SecondError) -> PosixTimeError { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1929,19 +1929,19 @@ enum MonthError {
 }
 
 impl core::fmt::Display for MonthError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::MonthError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid month digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed month, but it's not in supported \
-                 range of `1..=12`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1951,19 +1951,19 @@ enum WeekOfMonthError {
 }
 
 impl core::fmt::Display for WeekOfMonthError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::WeekOfMonthError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid week-of-month digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed week-of-month, but it's not in supported \
-                 range of `1..=5`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1973,19 +1973,19 @@ enum WeekdayError {
 }
 
 impl core::fmt::Display for WeekdayError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::WeekdayError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid weekday digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed weekday, but it's not in supported \
-                 range of `0..=6` (with `0` corresponding to Sunday)",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1995,19 +1995,19 @@ enum HourIanaError {
 }
 
 impl core::fmt::Display for HourIanaError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::HourIanaError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid hour digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed hours, but it's not in supported \
-                 range of `-167..=167`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -2017,19 +2017,19 @@ enum HourPosixError {
 }
 
 impl core::fmt::Display for HourPosixError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::HourPosixError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid hour digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed hours, but it's not in supported \
-                 range of `0..=24`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -2039,19 +2039,19 @@ enum MinuteError {
 }
 
 impl core::fmt::Display for MinuteError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::MinuteError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid minute digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed minutes, but it's not in supported \
-                 range of `0..=59`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -2061,19 +2061,19 @@ enum SecondError {
 }
 
 impl core::fmt::Display for SecondError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::SecondError::*;
-        match *self {
-            Parse(ref err) => {
-                f.write_str("invalid second digits: ")?;
-                core::fmt::Display::fmt(err, f)
-            }
-            Range => f.write_str(
-                "parsed seconds, but it's not in supported \
-                 range of `0..=59`",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -2085,20 +2085,20 @@ enum NumberError {
 }
 
 impl core::fmt::Display for NumberError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::NumberError::*;
-        match *self {
-            Empty => f.write_str("invalid number, no digits found"),
-            ExpectedLength => f.write_str(
-                "expected a fixed number of digits, \
-                 but found incorrect number",
-            ),
-            InvalidDigit => f.write_str("expected digit in range `0..=9`"),
-            TooBig => f.write_str(
-                "parsed number too big to fit into a 32-bit signed integer",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -2108,19 +2108,19 @@ enum OptionalSignError {
 }
 
 impl core::fmt::Display for OptionalSignError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::OptionalSignError::*;
-        match *self {
-            ExpectedDigitAfterMinus => f.write_str(
-                "expected digit after `-` sign, \
-                 but got end of input",
-            ),
-            ExpectedDigitAfterPlus => f.write_str(
-                "expected digit after `+` sign, \
-                 but got end of input",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

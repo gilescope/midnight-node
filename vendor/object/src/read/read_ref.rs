@@ -124,9 +124,9 @@ pub trait ReadRef<'a>: Clone + Copy {
 }
 
 impl<'a> ReadRef<'a> for &'a [u8] {
-    fn len(self) -> Result<u64> {
-        self.len().try_into().map_err(|_| ())
-    }
+    fn len(self) -> Result<u64> { unreachable!() 
+
+}
 
     fn read_bytes_at(self, offset: u64, size: u64) -> Result<&'a [u8]> {
         if size == 0 {

@@ -66,9 +66,9 @@ impl Join for RayonJoin {
         B: FnOnce() -> RB + Send,
         RA: Send,
         RB: Send,
-    {
-        rayon_core::join(oper_a, oper_b)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

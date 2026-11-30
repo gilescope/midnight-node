@@ -60,9 +60,9 @@ impl bf16 {
     /// other values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub fn from_f32(value: f32) -> bf16 {
-        Self::from_f32_const(value)
-    }
+    pub fn from_f32(value: f32) -> bf16 { unreachable!() 
+
+}
 
     /// Constructs a [`struct@bf16`] value from a 32-bit floating point value.
     ///
@@ -87,9 +87,9 @@ impl bf16 {
     /// values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub fn from_f64(value: f64) -> bf16 {
-        Self::from_f64_const(value)
-    }
+    pub fn from_f64(value: f64) -> bf16 { unreachable!() 
+
+}
 
     /// Constructs a [`struct@bf16`] value from a 64-bit floating point value.
     ///
@@ -228,9 +228,9 @@ impl bf16 {
     /// This conversion is lossless as all values can be represented exactly in [`f32`].
     #[inline]
     #[must_use]
-    pub fn to_f32(self) -> f32 {
-        self.to_f32_const()
-    }
+    pub fn to_f32(self) -> f32 { unreachable!() 
+
+}
 
     /// Converts a [`struct@bf16`] value into an [`f32`] value.
     ///
@@ -250,9 +250,9 @@ impl bf16 {
     /// This conversion is lossless as all values can be represented exactly in [`f64`].
     #[inline]
     #[must_use]
-    pub fn to_f64(self) -> f64 {
-        self.to_f64_const()
-    }
+    pub fn to_f64(self) -> f64 { unreachable!() 
+
+}
 
     /// Converts a [`struct@bf16`] value into an [`f64`] value.
     ///
@@ -506,13 +506,13 @@ impl bf16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn max(self, other: bf16) -> bf16 {
-        if self.is_nan() || other > self {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn max(self, other: bf16) -> bf16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the minimum of the two numbers.
     ///
@@ -529,13 +529,13 @@ impl bf16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn min(self, other: bf16) -> bf16 {
-        if self.is_nan() || other < self {
-            other
-        } else {
-            self
-        }
-    }
+    pub fn min(self, other: bf16) -> bf16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Restrict a value to a certain interval unless it is NaN.
     ///
@@ -558,17 +558,17 @@ impl bf16 {
     /// ```
     #[inline]
     #[must_use]
-    pub fn clamp(self, min: bf16, max: bf16) -> bf16 {
-        assert!(min <= max);
-        let mut x = self;
-        if x < min {
-            x = min;
-        }
-        if x > max {
-            x = max;
-        }
-        x
-    }
+    pub fn clamp(self, min: bf16, max: bf16) -> bf16 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the ordering between `self` and `other`.
     ///
@@ -638,13 +638,13 @@ impl bf16 {
     // Implementation based on: https://doc.rust-lang.org/std/primitive.f32.html#method.total_cmp
     #[inline]
     #[must_use]
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        let mut left = self.to_bits() as i16;
-        let mut right = other.to_bits() as i16;
-        left ^= (((left >> 15) as u16) >> 1) as i16;
-        right ^= (((right >> 15) as u16) >> 1) as i16;
-        left.cmp(&right)
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+}
 
     /// Alternate serialize adapter for serializing as a float.
     ///
@@ -668,9 +668,9 @@ impl bf16 {
     /// }
     /// ```
     #[cfg(feature = "serde")]
-    pub fn serialize_as_f32<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_f32(self.to_f32())
-    }
+    pub fn serialize_as_f32<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 
     /// Alternate serialize adapter for serializing as a string.
     ///
@@ -697,9 +697,9 @@ impl bf16 {
     pub fn serialize_as_string<S: serde::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(&self.to_string())
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 
     /// Approximate number of [`struct@bf16`] significant digits in base 10
     pub const DIGITS: u32 = 2;
@@ -787,131 +787,131 @@ impl bf16 {
 
 impl From<bf16> for f32 {
     #[inline]
-    fn from(x: bf16) -> f32 {
-        x.to_f32()
-    }
+    fn from(x: bf16) -> f32 { unreachable!() 
+
+}
 }
 
 impl From<bf16> for f64 {
     #[inline]
-    fn from(x: bf16) -> f64 {
-        x.to_f64()
-    }
+    fn from(x: bf16) -> f64 { unreachable!() 
+
+}
 }
 
 impl From<i8> for bf16 {
     #[inline]
-    fn from(x: i8) -> bf16 {
-        // Convert to f32, then to bf16
-        bf16::from_f32(f32::from(x))
-    }
+    fn from(x: i8) -> bf16 { unreachable!() 
+
+
+}
 }
 
 impl From<u8> for bf16 {
     #[inline]
-    fn from(x: u8) -> bf16 {
-        // Convert to f32, then to f16
-        bf16::from_f32(f32::from(x))
-    }
+    fn from(x: u8) -> bf16 { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for bf16 {
-    fn eq(&self, other: &bf16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            (self.0 == other.0) || ((self.0 | other.0) & 0x7FFFu16 == 0)
-        }
-    }
+    fn eq(&self, other: &bf16) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for bf16 {
-    fn partial_cmp(&self, other: &bf16) -> Option<Ordering> {
-        if self.is_nan() || other.is_nan() {
-            None
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => Some(self.0.cmp(&other.0)),
-                (false, true) => {
-                    if (self.0 | other.0) & 0x7FFFu16 == 0 {
-                        Some(Ordering::Equal)
-                    } else {
-                        Some(Ordering::Greater)
-                    }
-                }
-                (true, false) => {
-                    if (self.0 | other.0) & 0x7FFFu16 == 0 {
-                        Some(Ordering::Equal)
-                    } else {
-                        Some(Ordering::Less)
-                    }
-                }
-                (true, true) => Some(other.0.cmp(&self.0)),
-            }
-        }
-    }
+    fn partial_cmp(&self, other: &bf16) -> Option<Ordering> { unreachable!() 
 
-    fn lt(&self, other: &bf16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 < other.0,
-                (false, true) => false,
-                (true, false) => (self.0 | other.0) & 0x7FFFu16 != 0,
-                (true, true) => self.0 > other.0,
-            }
-        }
-    }
 
-    fn le(&self, other: &bf16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 <= other.0,
-                (false, true) => (self.0 | other.0) & 0x7FFFu16 == 0,
-                (true, false) => true,
-                (true, true) => self.0 >= other.0,
-            }
-        }
-    }
 
-    fn gt(&self, other: &bf16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 > other.0,
-                (false, true) => (self.0 | other.0) & 0x7FFFu16 != 0,
-                (true, false) => false,
-                (true, true) => self.0 < other.0,
-            }
-        }
-    }
 
-    fn ge(&self, other: &bf16) -> bool {
-        if self.is_nan() || other.is_nan() {
-            false
-        } else {
-            let neg = self.0 & 0x8000u16 != 0;
-            let other_neg = other.0 & 0x8000u16 != 0;
-            match (neg, other_neg) {
-                (false, false) => self.0 >= other.0,
-                (false, true) => true,
-                (true, false) => (self.0 | other.0) & 0x7FFFu16 == 0,
-                (true, true) => self.0 <= other.0,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn lt(&self, other: &bf16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn le(&self, other: &bf16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn gt(&self, other: &bf16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn ge(&self, other: &bf16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(target_arch = "spirv"))]
@@ -981,291 +981,291 @@ impl UpperHex for bf16 {
 impl Neg for bf16 {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        Self(self.0 ^ 0x8000)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Neg for &bf16 {
     type Output = <bf16 as Neg>::Output;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Neg::neg(*self)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add for bf16 {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        Self::from_f32(Self::to_f32(self) + Self::to_f32(rhs))
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<&bf16> for bf16 {
     type Output = <bf16 as Add<bf16>>::Output;
 
     #[inline]
-    fn add(self, rhs: &bf16) -> Self::Output {
-        self.add(*rhs)
-    }
+    fn add(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<&bf16> for &bf16 {
     type Output = <bf16 as Add<bf16>>::Output;
 
     #[inline]
-    fn add(self, rhs: &bf16) -> Self::Output {
-        (*self).add(*rhs)
-    }
+    fn add(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<bf16> for &bf16 {
     type Output = <bf16 as Add<bf16>>::Output;
 
     #[inline]
-    fn add(self, rhs: bf16) -> Self::Output {
-        (*self).add(rhs)
-    }
+    fn add(self, rhs: bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign for bf16 {
     #[inline]
-    fn add_assign(&mut self, rhs: Self) {
-        *self = (*self).add(rhs);
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&bf16> for bf16 {
     #[inline]
-    fn add_assign(&mut self, rhs: &bf16) {
-        *self = (*self).add(rhs);
-    }
+    fn add_assign(&mut self, rhs: &bf16) { unreachable!() 
+
+}
 }
 
 impl Sub for bf16 {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Self::Output {
-        Self::from_f32(Self::to_f32(self) - Self::to_f32(rhs))
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<&bf16> for bf16 {
     type Output = <bf16 as Sub<bf16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: &bf16) -> Self::Output {
-        self.sub(*rhs)
-    }
+    fn sub(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<&bf16> for &bf16 {
     type Output = <bf16 as Sub<bf16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: &bf16) -> Self::Output {
-        (*self).sub(*rhs)
-    }
+    fn sub(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<bf16> for &bf16 {
     type Output = <bf16 as Sub<bf16>>::Output;
 
     #[inline]
-    fn sub(self, rhs: bf16) -> Self::Output {
-        (*self).sub(rhs)
-    }
+    fn sub(self, rhs: bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl SubAssign for bf16 {
     #[inline]
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = (*self).sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&bf16> for bf16 {
     #[inline]
-    fn sub_assign(&mut self, rhs: &bf16) {
-        *self = (*self).sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: &bf16) { unreachable!() 
+
+}
 }
 
 impl Mul for bf16 {
     type Output = Self;
 
-    fn mul(self, rhs: Self) -> Self::Output {
-        Self::from_f32(Self::to_f32(self) * Self::to_f32(rhs))
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&bf16> for bf16 {
     type Output = <bf16 as Mul<bf16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: &bf16) -> Self::Output {
-        self.mul(*rhs)
-    }
+    fn mul(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&bf16> for &bf16 {
     type Output = <bf16 as Mul<bf16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: &bf16) -> Self::Output {
-        (*self).mul(*rhs)
-    }
+    fn mul(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<bf16> for &bf16 {
     type Output = <bf16 as Mul<bf16>>::Output;
 
     #[inline]
-    fn mul(self, rhs: bf16) -> Self::Output {
-        (*self).mul(rhs)
-    }
+    fn mul(self, rhs: bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl MulAssign for bf16 {
     #[inline]
-    fn mul_assign(&mut self, rhs: Self) {
-        *self = (*self).mul(rhs);
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&bf16> for bf16 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &bf16) {
-        *self = (*self).mul(rhs);
-    }
+    fn mul_assign(&mut self, rhs: &bf16) { unreachable!() 
+
+}
 }
 
 impl Div for bf16 {
     type Output = Self;
 
-    fn div(self, rhs: Self) -> Self::Output {
-        Self::from_f32(Self::to_f32(self) / Self::to_f32(rhs))
-    }
+    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<&bf16> for bf16 {
     type Output = <bf16 as Div<bf16>>::Output;
 
     #[inline]
-    fn div(self, rhs: &bf16) -> Self::Output {
-        self.div(*rhs)
-    }
+    fn div(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<&bf16> for &bf16 {
     type Output = <bf16 as Div<bf16>>::Output;
 
     #[inline]
-    fn div(self, rhs: &bf16) -> Self::Output {
-        (*self).div(*rhs)
-    }
+    fn div(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<bf16> for &bf16 {
     type Output = <bf16 as Div<bf16>>::Output;
 
     #[inline]
-    fn div(self, rhs: bf16) -> Self::Output {
-        (*self).div(rhs)
-    }
+    fn div(self, rhs: bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl DivAssign for bf16 {
     #[inline]
-    fn div_assign(&mut self, rhs: Self) {
-        *self = (*self).div(rhs);
-    }
+    fn div_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl DivAssign<&bf16> for bf16 {
     #[inline]
-    fn div_assign(&mut self, rhs: &bf16) {
-        *self = (*self).div(rhs);
-    }
+    fn div_assign(&mut self, rhs: &bf16) { unreachable!() 
+
+}
 }
 
 impl Rem for bf16 {
     type Output = Self;
 
-    fn rem(self, rhs: Self) -> Self::Output {
-        Self::from_f32(Self::to_f32(self) % Self::to_f32(rhs))
-    }
+    fn rem(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<&bf16> for bf16 {
     type Output = <bf16 as Rem<bf16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: &bf16) -> Self::Output {
-        self.rem(*rhs)
-    }
+    fn rem(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<&bf16> for &bf16 {
     type Output = <bf16 as Rem<bf16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: &bf16) -> Self::Output {
-        (*self).rem(*rhs)
-    }
+    fn rem(self, rhs: &bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Rem<bf16> for &bf16 {
     type Output = <bf16 as Rem<bf16>>::Output;
 
     #[inline]
-    fn rem(self, rhs: bf16) -> Self::Output {
-        (*self).rem(rhs)
-    }
+    fn rem(self, rhs: bf16) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl RemAssign for bf16 {
     #[inline]
-    fn rem_assign(&mut self, rhs: Self) {
-        *self = (*self).rem(rhs);
-    }
+    fn rem_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl RemAssign<&bf16> for bf16 {
     #[inline]
-    fn rem_assign(&mut self, rhs: &bf16) {
-        *self = (*self).rem(rhs);
-    }
+    fn rem_assign(&mut self, rhs: &bf16) { unreachable!() 
+
+}
 }
 
 impl Product for bf16 {
     #[inline]
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        bf16::from_f32(iter.map(|f| f.to_f32()).product())
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a bf16> for bf16 {
     #[inline]
-    fn product<I: Iterator<Item = &'a bf16>>(iter: I) -> Self {
-        bf16::from_f32(iter.map(|f| f.to_f32()).product())
-    }
+    fn product<I: Iterator<Item = &'a bf16>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Sum for bf16 {
     #[inline]
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        bf16::from_f32(iter.map(|f| f.to_f32()).sum())
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a bf16> for bf16 {
     #[inline]
-    fn sum<I: Iterator<Item = &'a bf16>>(iter: I) -> Self {
-        bf16::from_f32(iter.map(|f| f.to_f32()).sum())
-    }
+    fn sum<I: Iterator<Item = &'a bf16>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1276,48 +1276,48 @@ impl<'de> Deserialize<'de> for bf16 {
     fn deserialize<D>(deserializer: D) -> Result<bf16, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_newtype_struct("bf16", Visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::de::Visitor<'de> for Visitor {
     type Value = bf16;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(formatter, "tuple struct bf16")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        Ok(bf16(<u16 as Deserialize>::deserialize(deserializer)?))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        v.parse().map_err(|_| {
-            serde::de::Error::invalid_value(serde::de::Unexpected::Str(v), &"a float string")
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_f32<E>(self, v: f32) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(bf16::from_f32(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f64<E>(self, v: f64) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(bf16::from_f64(v))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[allow(

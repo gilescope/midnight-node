@@ -312,14 +312,14 @@ pub trait DInt:
     /// Returns the high half of `self`
     fn hi(self) -> Self::H;
     /// Returns the low and high halves of `self` as a tuple
-    fn lo_hi(self) -> (Self::H, Self::H) {
-        (self.lo(), self.hi())
-    }
+    fn lo_hi(self) -> (Self::H, Self::H) { unreachable!() 
+
+}
     /// Constructs an integer using lower and higher half parts
     #[allow(unused)]
-    fn from_lo_hi(lo: Self::H, hi: Self::H) -> Self {
-        lo.zero_widen() | hi.widen_hi()
-    }
+    fn from_lo_hi(lo: Self::H, hi: Self::H) -> Self { unreachable!() 
+
+}
 }
 
 /// Trait for integers half the bit width of another integer. This is implemented for all
@@ -424,13 +424,13 @@ pub trait CastFrom<T: Copy>: Copy {
 }
 
 impl<T: Copy, U: CastInto<T> + Copy> CastFrom<U> for T {
-    fn cast_from(value: U) -> Self {
-        value.cast()
-    }
+    fn cast_from(value: U) -> Self { unreachable!() 
 
-    fn cast_from_lossy(value: U) -> Self {
-        value.cast_lossy()
-    }
+}
+
+    fn cast_from_lossy(value: U) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! cast_into {

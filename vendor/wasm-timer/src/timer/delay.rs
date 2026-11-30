@@ -95,9 +95,9 @@ impl Delay {
     ///
     /// This is equivalent to calling `reset_at` with `Instant::now() + dur`
     #[inline]
-    pub fn reset(&mut self, dur: Duration) {
-        self.reset_at(Instant::now() + dur)
-    }
+    pub fn reset(&mut self, dur: Duration) { unreachable!() 
+
+}
 
     /// Resets this timeout to an new timeout which will fire at the time
     /// specified by `at`.
@@ -113,45 +113,45 @@ impl Delay {
     /// will be dropped. It is required to call `poll` again after this method
     /// has been called to ensure tha ta task is blocked on this future.
     #[inline]
-    pub fn reset_at(&mut self, at: Instant) {
-        self.when = at;
-        if self._reset(at).is_err() {
-            self.state = None
-        }
-    }
+    pub fn reset_at(&mut self, at: Instant) { unreachable!() 
 
-    fn _reset(&mut self, at: Instant) -> Result<(), ()> {
-        let state = match self.state {
-            Some(ref state) => state,
-            None => return Err(()),
-        };
-        if let Some(timeouts) = state.inner.upgrade() {
-            let mut bits = state.state.load(SeqCst);
-            loop {
-                // If we've been invalidated, cancel this reset
-                if bits & 0b10 != 0 {
-                    return Err(());
-                }
-                let new = bits.wrapping_add(0b100) & !0b11;
-                match state.state.compare_exchange(bits, new, SeqCst, SeqCst) {
-                    Ok(_) => break,
-                    Err(s) => bits = s,
-                }
-            }
-            *state.at.lock().unwrap() = Some(at);
-            // If we fail to push our node then we've become an inert timer, so
-            // we'll want to clear our `state` field accordingly
-            timeouts.list.push(state)?;
-            timeouts.waker.wake();
-        }
 
-        Ok(())
-    }
+
+
+}
+
+    fn _reset(&mut self, at: Instant) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-pub fn fires_at(timeout: &Delay) -> Instant {
-    timeout.when
+pub fn fires_at(timeout: &Delay) -> Instant { unreachable!() 
+
 }
 
 impl Future for Delay {
@@ -202,7 +202,7 @@ impl Drop for Delay {
 }
 
 impl fmt::Debug for Delay {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("Delay").field("when", &self.when).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }

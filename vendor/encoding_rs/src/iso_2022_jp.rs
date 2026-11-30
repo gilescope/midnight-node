@@ -44,13 +44,13 @@ impl Iso2022JpDecoder {
         })
     }
 
-    pub fn in_neutral_state(&self) -> bool {
-        self.decoder_state == Iso2022JpDecoderState::Ascii
-            && self.output_state == Iso2022JpDecoderState::Ascii
-            && self.lead == 0u8
-            && !self.output_flag
-            && !self.pending_prepended
-    }
+    pub fn in_neutral_state(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     fn extra_to_input_from_state(&self, byte_length: usize) -> Option<usize> {
         byte_length.checked_add(
@@ -73,12 +73,12 @@ impl Iso2022JpDecoder {
         }
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        checked_add(
-            self.extra_to_output_from_state(),
-            self.extra_to_input_from_state(byte_length),
-        )
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         // worst case: 1 to 3 (half-width katakana)
@@ -398,41 +398,41 @@ fn is_kanji_mapped(bmp: u16) -> bool {
     feature = "cargo-clippy",
     allow(if_let_redundant_pattern_matching, if_same_then_else)
 )]
-fn is_mapped_for_two_byte_encode(bmp: u16) -> bool {
-    // The code below uses else after return to
-    // keep the same structure as in EUC-JP.
-    // Lunde says 60% Hiragana, 30% Kanji, 10% Katakana
-    let bmp_minus_hiragana = bmp.wrapping_sub(0x3041);
-    if bmp_minus_hiragana < 0x53 {
-        true
-    } else if in_inclusive_range16(bmp, 0x4E00, 0x9FA0) {
-        is_kanji_mapped(bmp)
-    } else {
-        let bmp_minus_katakana = bmp.wrapping_sub(0x30A1);
-        if bmp_minus_katakana < 0x56 {
-            true
-        } else {
-            let bmp_minus_space = bmp.wrapping_sub(0x3000);
-            if bmp_minus_space < 3 {
-                // fast-track common punctuation
-                true
-            } else if in_inclusive_range16(bmp, 0xFF61, 0xFF9F) {
-                true
-            } else if bmp == 0x2212 {
-                true
-            } else if let Some(_) = jis0208_range_encode(bmp) {
-                true
-            } else if in_inclusive_range16(bmp, 0xFA0E, 0xFA2D) || bmp == 0xF929 || bmp == 0xF9DC {
-                true
-            } else if let Some(_) = ibm_symbol_encode(bmp) {
-                true
-            } else if let Some(_) = jis0208_symbol_encode(bmp) {
-                true
-            } else {
-                false
-            }
-        }
-    }
+fn is_mapped_for_two_byte_encode(bmp: u16) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "fast-kanji-encode")]
@@ -473,54 +473,54 @@ pub struct Iso2022JpEncoder {
 }
 
 impl Iso2022JpEncoder {
-    pub fn new(encoding: &'static Encoding) -> Encoder {
-        Encoder::new(
-            encoding,
-            VariantEncoder::Iso2022Jp(Iso2022JpEncoder {
-                state: Iso2022JpEncoderState::Ascii,
-            }),
-        )
-    }
+    pub fn new(encoding: &'static Encoding) -> Encoder { unreachable!() 
 
-    pub fn has_pending_state(&self) -> bool {
-        match self.state {
-            Iso2022JpEncoderState::Ascii => false,
-            _ => true,
-        }
-    }
+
+
+
+
+
+}
+
+    pub fn has_pending_state(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        // Worst case: every other character is ASCII/Roman and every other
-        // JIS0208.
-        // Two UTF-16 input units:
-        // Transition to Roman: 3
-        // Roman/ASCII: 1
-        // Transition to JIS0208: 3
-        // JIS0208: 2
-        // End transition: 3
-        checked_add_opt(
-            checked_add(3, u16_length.checked_mul(4)),
-            checked_div(u16_length.checked_add(1), 2),
-        )
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        // Worst case: every other character is ASCII/Roman and every other
-        // JIS0208.
-        // Three UTF-8 input units: 1 ASCII, 2 JIS0208
-        // Transition to ASCII: 3
-        // Roman/ASCII: 1
-        // Transition to JIS0208: 3
-        // JIS0208: 2
-        // End transition: 3
-        checked_add(3, byte_length.checked_mul(3))
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     encoder_functions!(
         {

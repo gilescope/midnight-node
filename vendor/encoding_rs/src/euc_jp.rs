@@ -52,17 +52,17 @@ impl EucJpDecoder {
         })
     }
 
-    pub fn in_neutral_state(&self) -> bool {
-        self.pending.is_none()
-    }
+    pub fn in_neutral_state(&self) -> bool { unreachable!() 
+
+}
 
     fn plus_one_if_lead(&self, byte_length: usize) -> Option<usize> {
         byte_length.checked_add(if self.pending.is_none() { 0 } else { 1 })
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        self.plus_one_if_lead(byte_length)
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         // worst case: 2 to 3
@@ -251,23 +251,23 @@ fn encode_kanji(bmp: u16) -> Option<(u8, u8)> {
 pub struct EucJpEncoder;
 
 impl EucJpEncoder {
-    pub fn new(encoding: &'static Encoding) -> Encoder {
-        Encoder::new(encoding, VariantEncoder::EucJp(EucJpEncoder))
-    }
+    pub fn new(encoding: &'static Encoding) -> Encoder { unreachable!() 
+
+}
 
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        u16_length.checked_mul(2)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        byte_length.checked_add(1)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+}
 
     ascii_compatible_bmp_encoder_functions!(
         {

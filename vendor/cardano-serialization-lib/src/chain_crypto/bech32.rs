@@ -15,21 +15,21 @@ pub trait Bech32 {
     fn to_bech32_str(&self) -> String;
 }
 
-pub fn to_bech32_from_bytes<B: Bech32>(bytes: &[u8]) -> String {
-    bech32::encode(B::BECH32_HRP, bytes.to_base32())
-        .unwrap_or_else(|e| panic!("Failed to build bech32: {}", e))
-        .to_string()
+pub fn to_bech32_from_bytes<B: Bech32>(bytes: &[u8]) -> String { unreachable!() 
+
+
+
 }
 
-pub fn try_from_bech32_to_bytes<B: Bech32>(bech32_str: &str) -> Result<Vec<u8>> {
-    let (hrp, bech32_data) = bech32::decode(bech32_str)?;
-    if hrp != B::BECH32_HRP {
-        return Err(Error::HrpInvalid {
-            expected: B::BECH32_HRP,
-            actual: hrp,
-        });
-    }
-    Vec::<u8>::from_base32(&bech32_data).map_err(Into::into)
+pub fn try_from_bech32_to_bytes<B: Bech32>(bech32_str: &str) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug)]
@@ -43,37 +43,37 @@ pub enum Error {
 }
 
 impl Error {
-    pub fn data_invalid(cause: impl StdError + Send + Sync + 'static) -> Self {
-        Error::DataInvalid(Box::new(cause))
-    }
+    pub fn data_invalid(cause: impl StdError + Send + Sync + 'static) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Bech32Error> for Error {
-    fn from(error: Bech32Error) -> Self {
-        Error::Bech32Malformed(error)
-    }
+    fn from(error: Bech32Error) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> StdResult<(), fmt::Error> {
-        match self {
-            Error::Bech32Malformed(_) => write!(f, "Failed to parse bech32, invalid data format"),
-            Error::HrpInvalid { expected, actual } => write!(
-                f,
-                "Parsed bech32 has invalid HRP prefix '{}', expected '{}'",
-                actual, expected
-            ),
-            Error::DataInvalid(_) => write!(f, "Failed to parse data decoded from bech32"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> StdResult<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl StdError for Error {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        match self {
-            Error::Bech32Malformed(cause) => Some(cause),
-            Error::DataInvalid(cause) => Some(&**cause),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }

@@ -112,12 +112,12 @@ pub const MAX_DATE: NaiveDate = NaiveDate::MAX;
 
 #[cfg(all(feature = "arbitrary", feature = "std"))]
 impl arbitrary::Arbitrary<'_> for NaiveDate {
-    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<NaiveDate> {
-        let year = u.int_in_range(MIN_YEAR..=MAX_YEAR)?;
-        let max_days = YearFlags::from_year(year).ndays();
-        let ord = u.int_in_range(1..=max_days)?;
-        NaiveDate::from_yo_opt(year, ord).ok_or(arbitrary::Error::IncorrectFormat)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<NaiveDate> { unreachable!() 
+
+
+
+
+}
 }
 
 impl NaiveDate {
@@ -520,11 +520,11 @@ impl NaiveDate {
     /// # let parse_from_str = NaiveDate::parse_from_str;
     /// assert!(parse_from_str("Sat, 09 Aug 2013", "%a, %d %b %Y").is_err());
     /// ```
-    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<NaiveDate> {
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_naive_date()
-    }
+    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<NaiveDate> { unreachable!() 
+
+
+
+}
 
     /// Parses a string from a user-specified format into a new `NaiveDate` value, and a slice with
     /// the remaining portion of the string.
@@ -542,11 +542,11 @@ impl NaiveDate {
     /// assert_eq!(date, NaiveDate::from_ymd_opt(2015, 2, 18).unwrap());
     /// assert_eq!(remainder, " trailing text");
     /// ```
-    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveDate, &'a str)> {
-        let mut parsed = Parsed::new();
-        let remainder = parse_and_remainder(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_naive_date().map(|d| (d, remainder))
-    }
+    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveDate, &'a str)> { unreachable!() 
+
+
+
+}
 
     /// Add a duration in [`Months`] to the date
     ///
@@ -1244,9 +1244,9 @@ impl NaiveDate {
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new(Some(*self), None, items)
-    }
+    { unreachable!() 
+
+}
 
     /// Formats the date with the specified format string.
     /// See the [`format::strftime` module](crate::format::strftime)
@@ -1285,9 +1285,9 @@ impl NaiveDate {
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_with_items(StrftimeItems::new(fmt))
-    }
+    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Formats the date with the specified formatting items and locale.
     #[cfg(all(feature = "unstable-locales", feature = "alloc"))]
@@ -1301,9 +1301,9 @@ impl NaiveDate {
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new_with_locale(Some(*self), None, items, locale)
-    }
+    { unreachable!() 
+
+}
 
     /// Formats the date with the specified format string and locale.
     ///
@@ -1316,9 +1316,9 @@ impl NaiveDate {
         &self,
         fmt: &'a str,
         locale: Locale,
-    ) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_localized_with_items(StrftimeItems::new_with_locale(fmt, locale), locale)
-    }
+    ) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Returns an iterator that steps by days across all representable dates.
     ///
@@ -1619,9 +1619,9 @@ impl Datelike for NaiveDate {
     /// assert_eq!(NaiveDate::from_ymd_opt(-308, 3, 14).unwrap().day0(), 13);
     /// ```
     #[inline]
-    fn day0(&self) -> u32 {
-        self.mdf().day() - 1
-    }
+    fn day0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of year starting from 1.
     ///
@@ -1675,9 +1675,9 @@ impl Datelike for NaiveDate {
     /// assert_eq!(NaiveDate::from_ymd_opt(-308, 3, 14).unwrap().ordinal0(), 73);
     /// ```
     #[inline]
-    fn ordinal0(&self) -> u32 {
-        self.ordinal() - 1
-    }
+    fn ordinal0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of week.
     ///
@@ -1744,16 +1744,16 @@ impl Datelike for NaiveDate {
     /// );
     /// ```
     #[inline]
-    fn with_year(&self, year: i32) -> Option<NaiveDate> {
-        // we need to operate with `mdf` since we should keep the month and day number as is
-        let mdf = self.mdf();
+    fn with_year(&self, year: i32) -> Option<NaiveDate> { unreachable!() 
 
-        // adjust the flags as needed
-        let flags = YearFlags::from_year(year);
-        let mdf = mdf.with_flags(flags);
 
-        NaiveDate::from_mdf(year, mdf)
-    }
+
+
+
+
+
+
+}
 
     /// Makes a new `NaiveDate` with the month number (starting from 1) changed.
     ///
@@ -1795,9 +1795,9 @@ impl Datelike for NaiveDate {
     /// assert_eq!(with_year_month_fixed(d, 2019, 1), NaiveDate::from_ymd_opt(2019, 1, 29));
     /// ```
     #[inline]
-    fn with_month(&self, month: u32) -> Option<NaiveDate> {
-        self.with_mdf(self.mdf().with_month(month)?)
-    }
+    fn with_month(&self, month: u32) -> Option<NaiveDate> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDate` with the month number (starting from 0) changed.
     ///
@@ -1820,10 +1820,10 @@ impl Datelike for NaiveDate {
     /// assert_eq!(NaiveDate::from_ymd_opt(2015, 9, 30).unwrap().with_month0(1), None); // No Feb 30
     /// ```
     #[inline]
-    fn with_month0(&self, month0: u32) -> Option<NaiveDate> {
-        let month = month0.checked_add(1)?;
-        self.with_mdf(self.mdf().with_month(month)?)
-    }
+    fn with_month0(&self, month0: u32) -> Option<NaiveDate> { unreachable!() 
+
+
+}
 
     /// Makes a new `NaiveDate` with the day of month (starting from 1) changed.
     ///
@@ -1846,9 +1846,9 @@ impl Datelike for NaiveDate {
     /// // no September 31
     /// ```
     #[inline]
-    fn with_day(&self, day: u32) -> Option<NaiveDate> {
-        self.with_mdf(self.mdf().with_day(day)?)
-    }
+    fn with_day(&self, day: u32) -> Option<NaiveDate> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDate` with the day of month (starting from 0) changed.
     ///
@@ -1871,10 +1871,10 @@ impl Datelike for NaiveDate {
     /// // no September 31
     /// ```
     #[inline]
-    fn with_day0(&self, day0: u32) -> Option<NaiveDate> {
-        let day = day0.checked_add(1)?;
-        self.with_mdf(self.mdf().with_day(day)?)
-    }
+    fn with_day0(&self, day0: u32) -> Option<NaiveDate> { unreachable!() 
+
+
+}
 
     /// Makes a new `NaiveDate` with the day of year (starting from 1) changed.
     ///
@@ -1935,10 +1935,10 @@ impl Datelike for NaiveDate {
     ///            Some(NaiveDate::from_ymd_opt(2016, 12, 31).unwrap()));
     /// ```
     #[inline]
-    fn with_ordinal0(&self, ordinal0: u32) -> Option<NaiveDate> {
-        let ordinal = ordinal0.checked_add(1)?;
-        self.with_ordinal(ordinal)
-    }
+    fn with_ordinal0(&self, ordinal0: u32) -> Option<NaiveDate> { unreachable!() 
+
+
+}
 }
 
 /// Add `TimeDelta` to `NaiveDate`.
@@ -1983,9 +1983,9 @@ impl Add<TimeDelta> for NaiveDate {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: TimeDelta) -> NaiveDate {
-        self.checked_add_signed(rhs).expect("`NaiveDate + TimeDelta` overflowed")
-    }
+    fn add(self, rhs: TimeDelta) -> NaiveDate { unreachable!() 
+
+}
 }
 
 /// Add-assign of `TimeDelta` to `NaiveDate`.
@@ -2000,9 +2000,9 @@ impl Add<TimeDelta> for NaiveDate {
 impl AddAssign<TimeDelta> for NaiveDate {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: TimeDelta) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 /// Add `Months` to `NaiveDate`.
@@ -2033,9 +2033,9 @@ impl Add<Months> for NaiveDate {
     type Output = NaiveDate;
 
     #[track_caller]
-    fn add(self, months: Months) -> Self::Output {
-        self.checked_add_months(months).expect("`NaiveDate + Months` out of range")
-    }
+    fn add(self, months: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `Months` from `NaiveDate`.
@@ -2063,9 +2063,9 @@ impl Sub<Months> for NaiveDate {
     type Output = NaiveDate;
 
     #[track_caller]
-    fn sub(self, months: Months) -> Self::Output {
-        self.checked_sub_months(months).expect("`NaiveDate - Months` out of range")
-    }
+    fn sub(self, months: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Add `Days` to `NaiveDate`.
@@ -2078,9 +2078,9 @@ impl Add<Days> for NaiveDate {
     type Output = NaiveDate;
 
     #[track_caller]
-    fn add(self, days: Days) -> Self::Output {
-        self.checked_add_days(days).expect("`NaiveDate + Days` out of range")
-    }
+    fn add(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `Days` from `NaiveDate`.
@@ -2093,9 +2093,9 @@ impl Sub<Days> for NaiveDate {
     type Output = NaiveDate;
 
     #[track_caller]
-    fn sub(self, days: Days) -> Self::Output {
-        self.checked_sub_days(days).expect("`NaiveDate - Days` out of range")
-    }
+    fn sub(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `TimeDelta` from `NaiveDate`.
@@ -2141,9 +2141,9 @@ impl Sub<TimeDelta> for NaiveDate {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> NaiveDate {
-        self.checked_sub_signed(rhs).expect("`NaiveDate - TimeDelta` overflowed")
-    }
+    fn sub(self, rhs: TimeDelta) -> NaiveDate { unreachable!() 
+
+}
 }
 
 /// Subtract-assign `TimeDelta` from `NaiveDate`.
@@ -2159,9 +2159,9 @@ impl Sub<TimeDelta> for NaiveDate {
 impl SubAssign<TimeDelta> for NaiveDate {
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: TimeDelta) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 /// Subtracts another `NaiveDate` from the current date.
@@ -2198,15 +2198,15 @@ impl Sub<NaiveDate> for NaiveDate {
     type Output = TimeDelta;
 
     #[inline]
-    fn sub(self, rhs: NaiveDate) -> TimeDelta {
-        self.signed_duration_since(rhs)
-    }
+    fn sub(self, rhs: NaiveDate) -> TimeDelta { unreachable!() 
+
+}
 }
 
 impl From<NaiveDateTime> for NaiveDate {
-    fn from(naive_datetime: NaiveDateTime) -> Self {
-        naive_datetime.date()
-    }
+    fn from(naive_datetime: NaiveDateTime) -> Self { unreachable!() 
+
+}
 }
 
 /// Iterator over `NaiveDate` with a step size of one day.
@@ -2218,29 +2218,29 @@ pub struct NaiveDateDaysIterator {
 impl Iterator for NaiveDateDaysIterator {
     type Item = NaiveDate;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // We return the current value, and have no way to return `NaiveDate::MAX`.
-        let current = self.value;
-        // This can't panic because current is < NaiveDate::MAX:
-        self.value = current.succ_opt()?;
-        Some(current)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let exact_size = NaiveDate::MAX.signed_duration_since(self.value).num_days();
-        (exact_size as usize, Some(exact_size as usize))
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl ExactSizeIterator for NaiveDateDaysIterator {}
 
 impl DoubleEndedIterator for NaiveDateDaysIterator {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        // We return the current value, and have no way to return `NaiveDate::MIN`.
-        let current = self.value;
-        self.value = current.pred_opt()?;
-        Some(current)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl FusedIterator for NaiveDateDaysIterator {}
@@ -2254,26 +2254,26 @@ pub struct NaiveDateWeeksIterator {
 impl Iterator for NaiveDateWeeksIterator {
     type Item = NaiveDate;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let current = self.value;
-        self.value = current.checked_add_days(Days::new(7))?;
-        Some(current)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let exact_size = NaiveDate::MAX.signed_duration_since(self.value).num_weeks();
-        (exact_size as usize, Some(exact_size as usize))
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl ExactSizeIterator for NaiveDateWeeksIterator {}
 
 impl DoubleEndedIterator for NaiveDateWeeksIterator {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let current = self.value;
-        self.value = current.checked_sub_days(Days::new(7))?;
-        Some(current)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl FusedIterator for NaiveDateWeeksIterator {}
@@ -2323,19 +2323,19 @@ impl fmt::Debug for NaiveDate {
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for NaiveDate {
-    fn format(&self, fmt: defmt::Formatter) {
-        let year = self.year();
-        let mdf = self.mdf();
-        if (0..=9999).contains(&year) {
-            defmt::write!(fmt, "{:02}{:02}", year / 100, year % 100);
-        } else {
-            // ISO 8601 requires the explicit sign for out-of-range years
-            let sign = ['+', '-'][(year < 0) as usize];
-            defmt::write!(fmt, "{}{:05}", sign, year.abs());
-        }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
 
-        defmt::write!(fmt, "-{:02}-{:02}", mdf.month(), mdf.day());
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The `Display` output of the naive date `d` is the same as
@@ -2385,22 +2385,22 @@ impl fmt::Display for NaiveDate {
 impl str::FromStr for NaiveDate {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> ParseResult<NaiveDate> {
-        const ITEMS: &[Item<'static>] = &[
-            Item::Numeric(Numeric::Year, Pad::Zero),
-            Item::Space(""),
-            Item::Literal("-"),
-            Item::Numeric(Numeric::Month, Pad::Zero),
-            Item::Space(""),
-            Item::Literal("-"),
-            Item::Numeric(Numeric::Day, Pad::Zero),
-            Item::Space(""),
-        ];
+    fn from_str(s: &str) -> ParseResult<NaiveDate> { unreachable!() 
 
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, ITEMS.iter())?;
-        parsed.to_naive_date()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The default value for a NaiveDate is 1st of January 1970.
@@ -2414,9 +2414,9 @@ impl str::FromStr for NaiveDate {
 /// assert_eq!(default_date, NaiveDate::from_ymd_opt(1970, 1, 1).unwrap());
 /// ```
 impl Default for NaiveDate {
-    fn default() -> Self {
-        NaiveDate::from_ymd_opt(1970, 1, 1).unwrap()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 const fn cycle_to_yo(cycle: u32) -> (u32, u32) {
@@ -2501,19 +2501,19 @@ mod serde {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: ser::Serializer,
-        {
-            struct FormatWrapped<'a, D: 'a> {
-                inner: &'a D,
-            }
+        { unreachable!() 
 
-            impl<D: fmt::Debug> fmt::Display for FormatWrapped<'_, D> {
-                fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                    self.inner.fmt(f)
-                }
-            }
 
-            serializer.collect_str(&FormatWrapped { inner: &self })
-        }
+
+
+
+
+
+
+
+
+
+}
     }
 
     struct NaiveDateVisitor;
@@ -2521,25 +2521,25 @@ mod serde {
     impl de::Visitor<'_> for NaiveDateVisitor {
         type Value = NaiveDate;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a formatted date string")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            value.parse().map_err(E::custom)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'de> de::Deserialize<'de> for NaiveDate {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            deserializer.deserialize_str(NaiveDateVisitor)
-        }
+        { unreachable!() 
+
+}
     }
 
     #[cfg(test)]

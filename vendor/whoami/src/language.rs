@@ -17,12 +17,12 @@ pub enum Country {
 }
 
 impl Display for Country {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Self::Any => "**",
-            Self::Us => "US",
-        })
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A spoken language
@@ -49,34 +49,34 @@ pub enum Language {
 
 impl Language {
     /// Retrieve the country code for this language dialect.
-    pub fn country(&self) -> Country {
-        match self {
-            Self::__(_) => Country::Any,
-            Self::En(country) | Self::Es(country) => *country,
-        }
-    }
+    pub fn country(&self) -> Country { unreachable!() 
+
+
+
+
+}
 }
 
 impl Display for Language {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::__(code) => f.write_str(code.as_str()),
-            Self::En(country) => {
-                if *country != Country::Any {
-                    f.write_str("en/")?;
-                    <Country as Display>::fmt(country, f)
-                } else {
-                    f.write_str("en")
-                }
-            }
-            Self::Es(country) => {
-                if *country != Country::Any {
-                    f.write_str("es/")?;
-                    <Country as Display>::fmt(country, f)
-                } else {
-                    f.write_str("es")
-                }
-            }
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

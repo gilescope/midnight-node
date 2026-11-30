@@ -126,11 +126,11 @@ impl Drop for Bag {
 
 // can't #[derive(Debug)] because Debug is not implemented for arrays 64 items long
 impl fmt::Debug for Bag {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Bag")
-            .field("deferreds", &&self.deferreds[..self.len])
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A pair of an epoch and a bag.
@@ -456,34 +456,34 @@ impl Local {
 
     /// Unpins and then pins the `Local`.
     #[inline]
-    pub(crate) fn repin(&self) {
-        let guard_count = self.guard_count.get();
+    pub(crate) fn repin(&self) { unreachable!() 
 
-        // Update the local epoch only if there's only one guard.
-        if guard_count == 1 {
-            let epoch = self.epoch.load(Ordering::Relaxed);
-            let global_epoch = self.global().epoch.load(Ordering::Relaxed).pinned();
 
-            // Update the local epoch only if the global epoch is greater than the local epoch.
-            if epoch != global_epoch {
-                // We store the new epoch with `Release` because we need to ensure any memory
-                // accesses from the previous epoch do not leak into the new one.
-                self.epoch.store(global_epoch, Ordering::Release);
 
-                // However, we don't need a following `SeqCst` fence, because it is safe for memory
-                // accesses from the new epoch to be executed before updating the local epoch. At
-                // worse, other threads will see the new epoch late and delay GC slightly.
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Increments the handle count.
     #[inline]
-    pub(crate) fn acquire_handle(&self) {
-        let handle_count = self.handle_count.get();
-        debug_assert!(handle_count >= 1);
-        self.handle_count.set(handle_count + 1);
-    }
+    pub(crate) fn acquire_handle(&self) { unreachable!() 
+
+
+
+}
 
     /// Decrements the handle count.
     #[inline]

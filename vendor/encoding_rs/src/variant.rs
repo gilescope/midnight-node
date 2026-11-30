@@ -47,21 +47,21 @@ pub enum VariantDecoder {
 }
 
 impl VariantDecoder {
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        match *self {
-            VariantDecoder::SingleByte(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Utf8(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Gb18030(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Big5(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::EucJp(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Iso2022Jp(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::ShiftJis(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::EucKr(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Replacement(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::UserDefined(ref v) => v.max_utf16_buffer_length(byte_length),
-            VariantDecoder::Utf16(ref v) => v.max_utf16_buffer_length(byte_length),
-        }
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         match *self {
@@ -122,21 +122,21 @@ impl VariantDecoder {
         src: &[u8],
         dst: &mut [u16],
         last: bool,
-    ) -> (DecoderResult, usize, usize) {
-        match *self {
-            VariantDecoder::SingleByte(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Utf8(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Gb18030(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Big5(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::EucJp(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Iso2022Jp(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::ShiftJis(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::EucKr(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Replacement(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::UserDefined(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-            VariantDecoder::Utf16(ref mut v) => v.decode_to_utf16_raw(src, dst, last),
-        }
-    }
+    ) -> (DecoderResult, usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn decode_to_utf8_raw(
         &mut self,
@@ -159,54 +159,54 @@ impl VariantDecoder {
         }
     }
 
-    pub fn latin1_byte_compatible_up_to(&self, buffer: &[u8]) -> Option<usize> {
-        match *self {
-            VariantDecoder::SingleByte(ref v) => {
-                return Some(v.latin1_byte_compatible_up_to(buffer));
-            }
-            VariantDecoder::Utf8(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::Gb18030(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::Big5(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::EucJp(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::Iso2022Jp(ref v) => {
-                if v.in_neutral_state() {
-                    return Some(Encoding::iso_2022_jp_ascii_valid_up_to(buffer));
-                }
-                return None;
-            }
-            VariantDecoder::ShiftJis(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::EucKr(ref v) => {
-                if !v.in_neutral_state() {
-                    return None;
-                }
-            }
-            VariantDecoder::UserDefined(_) => {}
-            VariantDecoder::Replacement(_) | VariantDecoder::Utf16(_) => {
-                return None;
-            }
-        };
-        Some(Encoding::ascii_valid_up_to(buffer))
-    }
+    pub fn latin1_byte_compatible_up_to(&self, buffer: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub enum VariantEncoder {
@@ -222,119 +222,119 @@ pub enum VariantEncoder {
 }
 
 impl VariantEncoder {
-    pub fn has_pending_state(&self) -> bool {
-        match *self {
-            VariantEncoder::Iso2022Jp(ref v) => v.has_pending_state(),
-            _ => false,
-        }
-    }
+    pub fn has_pending_state(&self) -> bool { unreachable!() 
+
+
+
+
+}
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        match *self {
-            VariantEncoder::SingleByte(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::Utf8(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::Gb18030(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::Big5(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::EucJp(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::Iso2022Jp(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::ShiftJis(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::EucKr(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-            VariantEncoder::UserDefined(ref v) => {
-                v.max_buffer_length_from_utf16_without_replacement(u16_length)
-            }
-        }
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        match *self {
-            VariantEncoder::SingleByte(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::Utf8(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::Gb18030(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::Big5(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::EucJp(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::Iso2022Jp(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::ShiftJis(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::EucKr(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-            VariantEncoder::UserDefined(ref v) => {
-                v.max_buffer_length_from_utf8_without_replacement(byte_length)
-            }
-        }
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode_from_utf16_raw(
         &mut self,
         src: &[u16],
         dst: &mut [u8],
         last: bool,
-    ) -> (EncoderResult, usize, usize) {
-        match *self {
-            VariantEncoder::SingleByte(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::Utf8(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::Gb18030(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::Big5(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::EucJp(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::Iso2022Jp(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::ShiftJis(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::EucKr(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-            VariantEncoder::UserDefined(ref mut v) => v.encode_from_utf16_raw(src, dst, last),
-        }
-    }
+    ) -> (EncoderResult, usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode_from_utf8_raw(
         &mut self,
         src: &str,
         dst: &mut [u8],
         last: bool,
-    ) -> (EncoderResult, usize, usize) {
-        match *self {
-            VariantEncoder::SingleByte(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::Utf8(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::Gb18030(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::Big5(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::EucJp(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::Iso2022Jp(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::ShiftJis(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::EucKr(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-            VariantEncoder::UserDefined(ref mut v) => v.encode_from_utf8_raw(src, dst, last),
-        }
-    }
+    ) -> (EncoderResult, usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub enum VariantEncoding {
@@ -371,30 +371,30 @@ impl VariantEncoding {
         }
     }
 
-    pub fn new_encoder(&self, encoding: &'static Encoding) -> Encoder {
-        match *self {
-            VariantEncoding::SingleByte(table, run_bmp_offset, run_byte_offset, run_length) => {
-                SingleByteEncoder::new(encoding, table, run_bmp_offset, run_byte_offset, run_length)
-            }
-            VariantEncoding::Utf8 => Utf8Encoder::new(encoding),
-            VariantEncoding::Gbk => Gb18030Encoder::new(encoding, false),
-            VariantEncoding::Gb18030 => Gb18030Encoder::new(encoding, true),
-            VariantEncoding::Big5 => Big5Encoder::new(encoding),
-            VariantEncoding::EucJp => EucJpEncoder::new(encoding),
-            VariantEncoding::Iso2022Jp => Iso2022JpEncoder::new(encoding),
-            VariantEncoding::ShiftJis => ShiftJisEncoder::new(encoding),
-            VariantEncoding::EucKr => EucKrEncoder::new(encoding),
-            VariantEncoding::UserDefined => UserDefinedEncoder::new(encoding),
-            VariantEncoding::Utf16Be | VariantEncoding::Replacement | VariantEncoding::Utf16Le => {
-                unreachable!()
-            }
-        }
-    }
+    pub fn new_encoder(&self, encoding: &'static Encoding) -> Encoder { unreachable!() 
 
-    pub fn is_single_byte(&self) -> bool {
-        match *self {
-            VariantEncoding::SingleByte(_, _, _, _) | VariantEncoding::UserDefined => true,
-            _ => false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn is_single_byte(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }

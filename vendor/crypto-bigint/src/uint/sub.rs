@@ -45,63 +45,63 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> CheckedSub for Uint<LIMBS> {
-    fn checked_sub(&self, rhs: &Self) -> CtOption<Self> {
-        let (result, underflow) = self.borrowing_sub(rhs, Limb::ZERO);
-        CtOption::new(result, underflow.is_zero())
-    }
+    fn checked_sub(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Sub for Uint<LIMBS> {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Self {
-        self.sub(&rhs)
-    }
+    fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Sub<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Self;
 
-    fn sub(self, rhs: &Self) -> Self {
-        self.checked_sub(rhs)
-            .expect("attempted to subtract with underflow")
-    }
+    fn sub(self, rhs: &Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<Uint<LIMBS>> for Uint<LIMBS> {
-    fn sub_assign(&mut self, rhs: Uint<LIMBS>) {
-        *self = self.sub(&rhs);
-    }
+    fn sub_assign(&mut self, rhs: Uint<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<&Uint<LIMBS>> for Uint<LIMBS> {
-    fn sub_assign(&mut self, rhs: &Uint<LIMBS>) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: &Uint<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign for Wrapping<Uint<LIMBS>> {
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign for Checked<Uint<LIMBS>> {
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<&Checked<Uint<LIMBS>>> for Checked<Uint<LIMBS>> {
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> WrappingSub for Uint<LIMBS> {

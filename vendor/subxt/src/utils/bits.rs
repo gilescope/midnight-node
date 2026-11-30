@@ -58,11 +58,11 @@ impl_order!(Lsb0);
 impl_order!(Msb0);
 
 /// Constructs a run-time format parameters based on the corresponding type-level parameters.
-fn bit_format<Store: BitStore, Order: BitOrder>() -> Format {
-    Format {
-        order: Order::FORMAT,
-        store: Store::FORMAT,
-    }
+fn bit_format<Store: BitStore, Order: BitOrder>() -> Format { unreachable!() 
+
+
+
+
 }
 
 /// `scale_bits::Bits` generic over the bit store (`u8`/`u16`/`u32`/`u64`) and bit order (LSB, MSB)
@@ -75,72 +75,72 @@ pub struct DecodedBits<Store, Order> {
 
 impl<Store, Order> DecodedBits<Store, Order> {
     /// Extracts the underlying `scale_bits::Bits` value.
-    pub fn into_bits(self) -> Bits {
-        self.bits
-    }
+    pub fn into_bits(self) -> Bits { unreachable!() 
+
+}
 
     /// References the underlying `scale_bits::Bits` value.
-    pub fn as_bits(&self) -> &Bits {
-        &self.bits
-    }
+    pub fn as_bits(&self) -> &Bits { unreachable!() 
+
+}
 }
 
 impl<Store, Order> core::iter::FromIterator<bool> for DecodedBits<Store, Order> {
-    fn from_iter<T: IntoIterator<Item = bool>>(iter: T) -> Self {
-        DecodedBits {
-            bits: Bits::from_iter(iter),
-            _marker: PhantomData,
-        }
-    }
+    fn from_iter<T: IntoIterator<Item = bool>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Store: BitStore, Order: BitOrder> codec::Decode for DecodedBits<Store, Order> {
-    fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> {
-        /// Equivalent of `BitSlice::MAX_BITS` on 32bit machine.
-        const ARCH32BIT_BITSLICE_MAX_BITS: u32 = 0x1fff_ffff;
+    fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-        let Compact(bits) = <Compact<u32>>::decode(input)?;
-        // Otherwise it is impossible to store it on 32bit machine.
-        if bits > ARCH32BIT_BITSLICE_MAX_BITS {
-            return Err("Attempt to decode a BitVec with too many bits".into());
-        }
-        // NOTE: Replace with `bits.div_ceil(Store::BITS)` if `int_roundings` is stabilised
-        let elements = (bits / Store::BITS) + u32::from(bits % Store::BITS != 0);
-        let bytes_in_elem = Store::BITS.saturating_div(u8::BITS);
-        let bytes_needed = (elements * bytes_in_elem) as usize;
 
-        // NOTE: We could reduce allocations if it would be possible to directly
-        // decode from an `Input` type using a custom format (rather than default <u8, Lsb0>)
-        // for the `Bits` type.
-        let mut storage = codec::Encode::encode(&Compact(bits));
-        let prefix_len = storage.len();
-        storage.reserve_exact(bytes_needed);
-        storage.extend(vec![0; bytes_needed]);
-        input.read(&mut storage[prefix_len..])?;
 
-        let decoder = scale_bits::decode_using_format_from(&storage, bit_format::<Store, Order>())?;
-        let bits = decoder.collect::<Result<Vec<_>, _>>()?;
-        let bits = Bits::from_iter(bits);
 
-        Ok(DecodedBits {
-            bits,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Store: BitStore, Order: BitOrder> codec::Encode for DecodedBits<Store, Order> {
-    fn size_hint(&self) -> usize {
-        self.bits.size_hint()
-    }
+    fn size_hint(&self) -> usize { unreachable!() 
 
-    fn encoded_size(&self) -> usize {
-        self.bits.encoded_size()
-    }
+}
 
-    fn encode(&self) -> Vec<u8> {
-        scale_bits::encode_using_format(self.bits.iter(), bit_format::<Store, Order>())
-    }
+    fn encoded_size(&self) -> usize { unreachable!() 
+
+}
+
+    fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -159,21 +159,21 @@ impl<Store, Order, R: TypeResolver> scale_decode::Visitor for DecodedBitsVisitor
     ) -> scale_decode::visitor::DecodeAsTypeResult<
         Self,
         Result<Self::Value<'scale, 'info>, Self::Error>,
-    > {
-        let res =
-            scale_decode::visitor::decode_with_visitor(input, type_id, types, Bits::into_visitor())
-                .map(|bits| DecodedBits {
-                    bits,
-                    _marker: PhantomData,
-                });
-        scale_decode::visitor::DecodeAsTypeResult::Decoded(res)
-    }
+    > { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 impl<Store, Order> scale_decode::IntoVisitor for DecodedBits<Store, Order> {
     type AnyVisitor<R: scale_decode::TypeResolver> = DecodedBitsVisitor<Store, Order, R>;
-    fn into_visitor<R: TypeResolver>() -> DecodedBitsVisitor<Store, Order, R> {
-        DecodedBitsVisitor(PhantomData)
-    }
+    fn into_visitor<R: TypeResolver>() -> DecodedBitsVisitor<Store, Order, R> { unreachable!() 
+
+}
 }
 
 impl<Store, Order> scale_encode::EncodeAsType for DecodedBits<Store, Order> {
@@ -182,9 +182,9 @@ impl<Store, Order> scale_encode::EncodeAsType for DecodedBits<Store, Order> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), scale_encode::Error> {
-        self.bits.encode_as_type_to(type_id, types, out)
-    }
+    ) -> Result<(), scale_encode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -49,12 +49,12 @@ impl<M> DerefMut for BoxedLimbs<M> {
 // TODO: `derive(Clone)` after https://github.com/rust-lang/rust/issues/26925
 // is resolved or restrict `M: Clone`.
 impl<M> Clone for BoxedLimbs<M> {
-    fn clone(&self) -> Self {
-        Self {
-            limbs: self.limbs.clone(),
-            m: self.m,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M> BoxedLimbs<M> {

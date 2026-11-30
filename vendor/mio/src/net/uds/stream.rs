@@ -18,10 +18,10 @@ impl UnixStream {
     ///
     /// This may return a `WouldBlock` in which case the socket connection
     /// cannot be completed immediately. Usually it means the backlog is full.
-    pub fn connect<P: AsRef<Path>>(path: P) -> io::Result<UnixStream> {
-        let addr = SocketAddr::from_pathname(path)?;
-        UnixStream::connect_addr(&addr)
-    }
+    pub fn connect<P: AsRef<Path>>(path: P) -> io::Result<UnixStream> { unreachable!() 
+
+
+}
 
     /// Connects to the socket named by `address`.
     ///
@@ -59,14 +59,14 @@ impl UnixStream {
     }
 
     /// Returns the socket address of the local half of this connection.
-    pub fn local_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.local_addr()
-    }
+    pub fn local_addr(&self) -> io::Result<SocketAddr> { unreachable!() 
+
+}
 
     /// Returns the socket address of the remote half of this connection.
-    pub fn peer_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.peer_addr()
-    }
+    pub fn peer_addr(&self) -> io::Result<SocketAddr> { unreachable!() 
+
+}
 
     /// Returns the value of the `SO_ERROR` option.
     pub fn take_error(&self) -> io::Result<Option<io::Error>> {
@@ -146,9 +146,9 @@ impl UnixStream {
     pub fn try_io<F, T>(&self, f: F) -> io::Result<T>
     where
         F: FnOnce() -> io::Result<T>,
-    {
-        self.inner.do_io(|_| f())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Read for UnixStream {
@@ -156,9 +156,9 @@ impl Read for UnixStream {
         self.inner.do_io(|mut inner| inner.read(buf))
     }
 
-    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.read_vectored(bufs))
-    }
+    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl Read for &'_ UnixStream {
@@ -166,23 +166,23 @@ impl Read for &'_ UnixStream {
         self.inner.do_io(|mut inner| inner.read(buf))
     }
 
-    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.read_vectored(bufs))
-    }
+    fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl Write for UnixStream {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.write(buf))
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> {
-        self.inner.do_io(|mut inner| inner.write_vectored(bufs))
-    }
+}
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.do_io(|mut inner| inner.flush())
-    }
+    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Write for &'_ UnixStream {
@@ -194,9 +194,9 @@ impl Write for &'_ UnixStream {
         self.inner.do_io(|mut inner| inner.write_vectored(bufs))
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.do_io(|mut inner| inner.flush())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl event::Source for UnixStream {
@@ -214,9 +214,9 @@ impl event::Source for UnixStream {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
         self.inner.deregister(registry)
@@ -224,15 +224,15 @@ impl event::Source for UnixStream {
 }
 
 impl fmt::Debug for UnixStream {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl IntoRawFd for UnixStream {
-    fn into_raw_fd(self) -> RawFd {
-        self.inner.into_inner().into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl AsRawFd for UnixStream {
@@ -248,34 +248,34 @@ impl FromRawFd for UnixStream {
     ///
     /// The caller is responsible for ensuring that the socket is in
     /// non-blocking mode.
-    unsafe fn from_raw_fd(fd: RawFd) -> UnixStream {
-        UnixStream::from_std(FromRawFd::from_raw_fd(fd))
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> UnixStream { unreachable!() 
+
+}
 }
 
 impl From<UnixStream> for net::UnixStream {
-    fn from(stream: UnixStream) -> Self {
-        // Safety: This is safe since we are extracting the raw fd from a well-constructed
-        // mio::net::uds::UnixStream which ensures that we actually pass in a valid file
-        // descriptor/socket
-        unsafe { net::UnixStream::from_raw_fd(stream.into_raw_fd()) }
-    }
+    fn from(stream: UnixStream) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<UnixStream> for OwnedFd {
-    fn from(unix_stream: UnixStream) -> Self {
-        unix_stream.inner.into_inner().into()
-    }
+    fn from(unix_stream: UnixStream) -> Self { unreachable!() 
+
+}
 }
 
 impl AsFd for UnixStream {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.inner.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl From<OwnedFd> for UnixStream {
-    fn from(fd: OwnedFd) -> Self {
-        UnixStream::from_std(From::from(fd))
-    }
+    fn from(fd: OwnedFd) -> Self { unreachable!() 
+
+}
 }

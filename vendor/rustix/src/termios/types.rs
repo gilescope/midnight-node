@@ -95,32 +95,32 @@ impl Termios {
     #[doc(alias = "cfgetispeed")]
     #[doc(alias = "cfgetspeed")]
     #[inline]
-    pub fn input_speed(&self) -> u32 {
-        // On Linux and BSDs, `input_speed` is the arbitrary integer speed.
-        #[cfg(any(linux_kernel, bsd))]
-        {
-            debug_assert!(u32::try_from(self.input_speed).is_ok());
-            self.input_speed as u32
-        }
+    pub fn input_speed(&self) -> u32 { unreachable!() 
 
-        // On illumos, `input_speed` is not present.
-        #[cfg(any(solarish, all(libc, target_env = "newlib"), target_os = "aix"))]
-        unsafe {
-            speed::decode(c::cfgetispeed(crate::utils::as_ptr(self).cast())).unwrap()
-        }
 
-        // On other platforms, it's the encoded speed.
-        #[cfg(not(any(
-            linux_kernel,
-            bsd,
-            solarish,
-            all(libc, target_env = "newlib"),
-            target_os = "aix"
-        )))]
-        {
-            speed::decode(self.input_speed).unwrap()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the output communication speed.
     ///
@@ -128,32 +128,32 @@ impl Termios {
     /// arbitrary integer value of the speed, rather than the `B*` encoded
     /// constant value.
     #[inline]
-    pub fn output_speed(&self) -> u32 {
-        // On Linux and BSDs, `output_speed` is the arbitrary integer speed.
-        #[cfg(any(linux_kernel, bsd))]
-        {
-            debug_assert!(u32::try_from(self.output_speed).is_ok());
-            self.output_speed as u32
-        }
+    pub fn output_speed(&self) -> u32 { unreachable!() 
 
-        // On illumos, `output_speed` is not present.
-        #[cfg(any(solarish, all(libc, target_env = "newlib"), target_os = "aix"))]
-        unsafe {
-            speed::decode(c::cfgetospeed(crate::utils::as_ptr(self).cast())).unwrap()
-        }
 
-        // On other platforms, it's the encoded speed.
-        #[cfg(not(any(
-            linux_kernel,
-            bsd,
-            solarish,
-            all(libc, target_env = "newlib"),
-            target_os = "aix"
-        )))]
-        {
-            speed::decode(self.output_speed).unwrap()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the input and output communication speeds.
     ///
@@ -187,9 +187,9 @@ impl Termios {
     #[doc(alias = "CIBAUD")]
     #[doc(alias = "CIBAUDEX")]
     #[inline]
-    pub fn set_input_speed(&mut self, new_speed: u32) -> io::Result<()> {
-        backend::termios::syscalls::set_input_speed(self, new_speed)
-    }
+    pub fn set_input_speed(&mut self, new_speed: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Set the output communication speed.
     ///
@@ -205,41 +205,41 @@ impl Termios {
     #[doc(alias = "CBAUD")]
     #[doc(alias = "CBAUDEX")]
     #[inline]
-    pub fn set_output_speed(&mut self, new_speed: u32) -> io::Result<()> {
-        backend::termios::syscalls::set_output_speed(self, new_speed)
-    }
+    pub fn set_output_speed(&mut self, new_speed: u32) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for Termios {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut d = f.debug_struct("Termios");
-        d.field("input_modes", &self.input_modes);
-        d.field("output_modes", &self.output_modes);
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        // This includes any bits set in the `CBAUD` and `CIBAUD` ranges, which
-        // is a little ugly, because we also decode those bits for the speeds
-        // below. However, it seems better to print them here than to hide
-        // them, because hiding them would make the `Termios` debug output
-        // appear to disagree with the `ControlModes` debug output for the same
-        // value, which could be confusing.
-        d.field("control_modes", &self.control_modes);
 
-        d.field("local_modes", &self.local_modes);
-        #[cfg(any(
-            linux_like,
-            target_env = "newlib",
-            target_os = "fuchsia",
-            target_os = "haiku",
-            target_os = "redox"
-        ))]
-        {
-            d.field("line_discipline", &SpecialCode(self.line_discipline));
-        }
-        d.field("special_codes", &self.special_codes);
-        d.field("input_speed", &self.input_speed());
-        d.field("output_speed", &self.output_speed());
-        d.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -1126,56 +1126,56 @@ pub struct SpecialCodes(pub(crate) [c::cc_t; c::NCCS as usize]);
 impl core::ops::Index<SpecialCodeIndex> for SpecialCodes {
     type Output = u8;
 
-    fn index(&self, index: SpecialCodeIndex) -> &Self::Output {
-        &self.0[index.0]
-    }
+    fn index(&self, index: SpecialCodeIndex) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl core::ops::IndexMut<SpecialCodeIndex> for SpecialCodes {
-    fn index_mut(&mut self, index: SpecialCodeIndex) -> &mut Self::Output {
-        &mut self.0[index.0]
-    }
+    fn index_mut(&mut self, index: SpecialCodeIndex) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for SpecialCodes {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "SpecialCodes {{")?;
-        let mut first = true;
-        for i in 0..self.0.len() {
-            if first {
-                write!(f, " ")?;
-            } else {
-                write!(f, ", ")?;
-            }
-            first = false;
-            let index = SpecialCodeIndex(i);
-            write!(f, "{:?}: {:?}", index, SpecialCode(self[index]))?;
-        }
-        if !first {
-            write!(f, " ")?;
-        }
-        write!(f, "}}")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A newtype for pretty printing.
 struct SpecialCode(u8);
 
 impl core::fmt::Debug for SpecialCode {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        if self.0 == 0 {
-            write!(f, "<undef>")
-        } else if self.0 < 0x20 {
-            write!(f, "^{}", (self.0 + 0x40) as char)
-        } else if self.0 == 0x7f {
-            write!(f, "^?")
-        } else if self.0 >= 0x80 {
-            write!(f, "M-")?;
-            SpecialCode(self.0 - 0x80).fmt(f)
-        } else {
-            write!(f, "{}", (self.0 as char))
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Indices for use with [`Termios::special_codes`].
@@ -1271,97 +1271,97 @@ impl SpecialCodeIndex {
 }
 
 impl core::fmt::Debug for SpecialCodeIndex {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match *self {
-            Self::VINTR => write!(f, "VINTR"),
-            Self::VQUIT => write!(f, "VQUIT"),
-            Self::VERASE => write!(f, "VERASE"),
-            Self::VKILL => write!(f, "VKILL"),
-            #[cfg(not(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            )))]
-            Self::VEOF => write!(f, "VEOF"),
-            #[cfg(not(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            )))]
-            Self::VTIME => write!(f, "VTIME"),
-            #[cfg(not(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            )))]
-            Self::VMIN => write!(f, "VMIN"),
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-            // On Solarish platforms, Linux on SPARC, AIX, and Haiku, `VMIN`
-            // and `VTIME` have the same value as `VEOF` and `VEOL`.
-            #[cfg(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            ))]
-            Self::VMIN => write!(f, "VMIN/VEOF"),
-            #[cfg(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            ))]
-            Self::VTIME => write!(f, "VTIME/VEOL"),
 
-            #[cfg(not(any(
-                bsd,
-                solarish,
-                target_os = "aix",
-                target_os = "haiku",
-                target_os = "hurd",
-                target_os = "nto",
-            )))]
-            Self::VSWTC => write!(f, "VSWTC"),
-            Self::VSTART => write!(f, "VSTART"),
-            Self::VSTOP => write!(f, "VSTOP"),
-            Self::VSUSP => write!(f, "VSUSP"),
-            #[cfg(not(any(
-                solarish,
-                all(linux_kernel, any(target_arch = "sparc", target_arch = "sparc64")),
-                target_os = "aix",
-                target_os = "haiku",
-            )))]
-            Self::VEOL => write!(f, "VEOL"),
-            #[cfg(not(target_os = "haiku"))]
-            Self::VREPRINT => write!(f, "VREPRINT"),
-            #[cfg(not(any(target_os = "aix", target_os = "haiku")))]
-            Self::VDISCARD => write!(f, "VDISCARD"),
-            #[cfg(not(any(target_os = "aix", target_os = "haiku")))]
-            Self::VWERASE => write!(f, "VWERASE"),
-            #[cfg(not(target_os = "haiku"))]
-            Self::VLNEXT => write!(f, "VLNEXT"),
-            Self::VEOL2 => write!(f, "VEOL2"),
-            #[cfg(any(solarish, target_os = "haiku", target_os = "nto"))]
-            Self::VSWTCH => write!(f, "VSWTCH"),
-            #[cfg(any(
-                bsd,
-                solarish,
-                target_os = "aix",
-                target_os = "hurd",
-                target_os = "nto"
-            ))]
-            Self::VDSUSP => write!(f, "VDSUSP"),
-            #[cfg(any(bsd, target_os = "hurd", target_os = "illumos"))]
-            Self::VSTATUS => write!(f, "VSTATUS"),
-            #[cfg(any(freebsdlike, target_os = "illumos"))]
-            Self::VERASE2 => write!(f, "VERASE2"),
 
-            _ => write!(f, "unknown"),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `TCSA*` values for use with [`tcsetattr`].

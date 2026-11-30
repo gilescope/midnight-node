@@ -393,40 +393,40 @@ impl_gcd_unsigned_lhs!(OddUint<LIMBS>, [Uint<LIMBS>, NonZeroUint<LIMBS>, OddUint
 impl<const LIMBS: usize> Xgcd for Uint<LIMBS> {
     type Output = UintXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &Uint<LIMBS>) -> Self::Output {
-        self.xgcd(rhs)
-    }
+    fn xgcd(&self, rhs: &Uint<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &Uint<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs)
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &Uint<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Xgcd for NonZeroUint<LIMBS> {
     type Output = NonZeroUintXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output {
-        self.xgcd(rhs)
-    }
+    fn xgcd(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs)
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Xgcd for OddUint<LIMBS> {
     type Output = OddUintXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &OddUint<LIMBS>) -> Self::Output {
-        self.xgcd(rhs)
-    }
+    fn xgcd(&self, rhs: &OddUint<LIMBS>) -> Self::Output { unreachable!() 
 
-    fn xgcd_vartime(&self, rhs: &OddUint<LIMBS>) -> Self::Output {
-        // TODO(#853): implement vartime
-        self.xgcd(rhs)
-    }
+}
+
+    fn xgcd_vartime(&self, rhs: &OddUint<LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(test, not(miri)))]

@@ -63,20 +63,20 @@ impl Waker {
     }
 
     #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn ack_and_reset(&self) {
-        let _ = self.reset();
-    }
+    pub(crate) fn ack_and_reset(&self) { unreachable!() 
+
+}
 
     #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn fd(&self) -> Option<RawFd> {
-        Some(self.as_raw_fd())
-    }
+    pub(crate) fn fd(&self) -> Option<RawFd> { unreachable!() 
+
+}
 
     /// Only ever `true` for the `single_threaded.rs` implementation.
     #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn woken(&self) -> bool {
-        false
-    }
+    pub(crate) fn woken(&self) -> bool { unreachable!() 
+
+}
 
     /// Reset the eventfd object, only need to call this if `wake` fails.
     #[allow(clippy::unused_io_amount)] // Don't care about partial reads.
@@ -93,7 +93,7 @@ impl Waker {
 }
 
 impl AsRawFd for Waker {
-    fn as_raw_fd(&self) -> RawFd {
-        self.fd.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }

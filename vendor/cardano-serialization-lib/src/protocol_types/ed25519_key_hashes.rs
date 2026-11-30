@@ -139,15 +139,15 @@ impl PartialEq for Ed25519KeyHashes {
 impl Eq for Ed25519KeyHashes {}
 
 impl PartialOrd for Ed25519KeyHashes {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.keyhashes.partial_cmp(&other.keyhashes)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Ed25519KeyHashes {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.keyhashes.cmp(&other.keyhashes)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for Ed25519KeyHashes {
@@ -166,35 +166,35 @@ impl serde::Serialize for Ed25519KeyHashes {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        self.keyhashes
-            .iter()
-            .map(|x| x.deref())
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Ed25519KeyHashes {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let vec = <Vec<_> as serde::de::Deserialize>::deserialize(
-            deserializer,
-        )?;
-        Ok(Self::from_vec(vec))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl JsonSchema for Ed25519KeyHashes {
-    fn schema_name() -> String {
-        String::from("Ed25519KeyHashes")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<Ed25519KeyHash>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<Ed25519KeyHash>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

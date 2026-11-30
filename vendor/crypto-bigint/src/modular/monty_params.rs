@@ -68,80 +68,80 @@ impl<U: Unsigned> MontyParams<U> {
 
     /// Core implementation of the debug impl which lets us customize it for various types/type
     /// aliases.
-    pub(crate) fn debug_struct(&self, mut debug: fmt::DebugStruct<'_, '_>) -> fmt::Result {
-        debug
-            .field("modulus", &self.modulus)
-            .field("one", &self.one)
-            .field("r2", &self.r2)
-            .field("mod_inv", &self.mod_inv)
-            .field("mod_leading_zeros", &self.mod_leading_zeros)
-            .finish()
-    }
+    pub(crate) fn debug_struct(&self, mut debug: fmt::DebugStruct<'_, '_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<U: Unsigned> AsRef<Self> for MontyParams<U> {
-    fn as_ref(&self) -> &Self {
-        self
-    }
+    fn as_ref(&self) -> &Self { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned> CtAssign for MontyParams<U> {
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.modulus.ct_assign(&other.modulus, choice);
-        self.one.ct_assign(&other.one, choice);
-        self.r2.ct_assign(&other.r2, choice);
-        self.mod_inv.ct_assign(&other.mod_inv, choice);
-        self.mod_leading_zeros
-            .ct_assign(&other.mod_leading_zeros, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl<U: Unsigned> CtAssignSlice for MontyParams<U> {}
 impl<U: Unsigned> CtSelectUsingCtAssign for MontyParams<U> {}
 
 impl<U: Unsigned> CtEq for MontyParams<U> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.modulus.ct_eq(&other.modulus)
-            & self.one.ct_eq(&other.one)
-            & self.r2.ct_eq(&other.r2)
-            & self.mod_inv.ct_eq(&other.mod_inv)
-            & self.mod_leading_zeros.ct_eq(&other.mod_leading_zeros)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 impl<U: Unsigned> CtEqSlice for MontyParams<U> {}
 
 impl<const LIMBS: usize> Debug for FixedMontyParams<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.debug_struct(f.debug_struct("MontyParams"))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<U: Unsigned> subtle::ConstantTimeEq for MontyParams<U> {
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<U: Unsigned + Copy> subtle::ConditionallySelectable for MontyParams<U> {
-    fn conditional_assign(&mut self, src: &Self, choice: subtle::Choice) {
-        self.ct_assign(src, choice.into());
-    }
+    fn conditional_assign(&mut self, src: &Self, choice: subtle::Choice) { unreachable!() 
 
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+}
+
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl<U: Unsigned + Zeroize> Zeroize for MontyParams<U> {
-    fn zeroize(&mut self) {
-        self.modulus.zeroize();
-        self.one.zeroize();
-        self.r2.zeroize();
-        self.mod_inv.zeroize();
-        self.mod_leading_zeros.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parameters to efficiently go to/from the Montgomery form for an odd modulus provided at runtime.
@@ -229,124 +229,124 @@ pub(crate) mod boxed {
         ///
         /// TODO(tarcieri): DRY out with `MontyParams::new`?
         #[must_use]
-        pub fn new(modulus: Odd<crate::uint::boxed::BoxedUint>) -> Self {
-            let bits_precision = modulus.bits_precision();
+        pub fn new(modulus: Odd<crate::uint::boxed::BoxedUint>) -> Self { unreachable!() 
 
-            // `R mod modulus` where `R = 2^BITS`.
-            // Represents 1 in Montgomery form.
-            let mut one = crate::uint::boxed::BoxedUint::max(bits_precision)
-                .rem(modulus.as_nz_ref())
-                .wrapping_add(Limb::ONE);
-            if one == *modulus.as_ref() {
-                one = crate::uint::boxed::BoxedUint::zero_with_precision(bits_precision);
-            }
 
-            // `R^2 mod modulus`, used to convert integers to Montgomery form.
-            let r2 = one.square_mod(modulus.as_nz_ref());
 
-            // The inverse of the modulus modulo 2**64
-            let mod_inv = U64::from_u64(modulus.as_uint_ref().invert_mod_u64());
 
-            let mod_leading_zeros = modulus.as_ref().leading_zeros().min(Word::BITS - 1);
 
-            Self(
-                MontyParams {
-                    modulus,
-                    one,
-                    r2,
-                    mod_inv,
-                    mod_leading_zeros,
-                }
-                .into(),
-            )
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Instantiates a new set of [`BoxedMontyParams`] representing the given `modulus`.
         /// This version operates in variable-time with respect to the modulus.
         ///
         /// TODO(tarcieri): DRY out with `MontyParams::new_vartime`?
         #[must_use]
-        pub fn new_vartime(modulus: Odd<crate::uint::boxed::BoxedUint>) -> Self {
-            let bits_precision = modulus.bits_precision();
+        pub fn new_vartime(modulus: Odd<crate::uint::boxed::BoxedUint>) -> Self { unreachable!() 
 
-            // `R mod modulus` where `R = 2^BITS`.
-            // Represents 1 in Montgomery form.
-            let mut one = crate::uint::boxed::BoxedUint::max(bits_precision)
-                .rem_vartime(modulus.as_nz_ref())
-                .wrapping_add(Limb::ONE);
-            if one == *modulus.as_ref() {
-                one = crate::uint::boxed::BoxedUint::zero_with_precision(bits_precision);
-            }
 
-            // `R^2 mod modulus`, used to convert integers to Montgomery form.
-            let r2 = one.square_mod_vartime(modulus.as_nz_ref());
 
-            // The inverse of the modulus modulo 2**64
-            let mod_inv = U64::from_u64(modulus.as_uint_ref().invert_mod_u64());
 
-            let mod_leading_zeros = modulus.as_ref().leading_zeros().min(Word::BITS - 1);
 
-            Self(
-                MontyParams {
-                    modulus,
-                    one,
-                    r2,
-                    mod_inv,
-                    mod_leading_zeros,
-                }
-                .into(),
-            )
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Modulus value.
         #[must_use]
-        pub fn modulus(&self) -> &Odd<crate::uint::boxed::BoxedUint> {
-            &self.0.modulus
-        }
+        pub fn modulus(&self) -> &Odd<crate::uint::boxed::BoxedUint> { unreachable!() 
+
+}
 
         /// Bits of precision in the modulus.
         #[must_use]
-        pub fn bits_precision(&self) -> u32 {
-            self.0.modulus.bits_precision()
-        }
+        pub fn bits_precision(&self) -> u32 { unreachable!() 
 
-        pub(crate) fn r2(&self) -> &crate::uint::boxed::BoxedUint {
-            &self.0.r2
-        }
+}
 
-        pub(crate) fn one(&self) -> &crate::uint::boxed::BoxedUint {
-            &self.0.one
-        }
+        pub(crate) fn r2(&self) -> &crate::uint::boxed::BoxedUint { unreachable!() 
 
-        pub(crate) fn mod_inv(&self) -> U64 {
-            self.0.mod_inv
-        }
+}
 
-        pub(crate) fn mod_neg_inv(&self) -> Limb {
-            self.0.mod_inv.limbs[0].wrapping_neg()
-        }
+        pub(crate) fn one(&self) -> &crate::uint::boxed::BoxedUint { unreachable!() 
 
-        pub(crate) fn mod_leading_zeros(&self) -> u32 {
-            self.0.mod_leading_zeros
-        }
+}
+
+        pub(crate) fn mod_inv(&self) -> U64 { unreachable!() 
+
+}
+
+        pub(crate) fn mod_neg_inv(&self) -> Limb { unreachable!() 
+
+}
+
+        pub(crate) fn mod_leading_zeros(&self) -> u32 { unreachable!() 
+
+}
     }
 
     impl AsRef<MontyParams<crate::uint::boxed::BoxedUint>> for BoxedMontyParams {
-        fn as_ref(&self) -> &MontyParams<crate::uint::boxed::BoxedUint> {
-            &self.0
-        }
+        fn as_ref(&self) -> &MontyParams<crate::uint::boxed::BoxedUint> { unreachable!() 
+
+}
     }
 
     impl Debug for BoxedMontyParams {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            self.0.debug_struct(f.debug_struct("BoxedMontyParams"))
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl From<MontyParams<crate::uint::boxed::BoxedUint>> for BoxedMontyParams {
-        fn from(params: MontyParams<crate::uint::boxed::BoxedUint>) -> Self {
-            Self(params.into())
-        }
+        fn from(params: MontyParams<crate::uint::boxed::BoxedUint>) -> Self { unreachable!() 
+
+}
     }
 }
 

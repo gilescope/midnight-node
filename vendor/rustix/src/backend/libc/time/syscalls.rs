@@ -84,22 +84,22 @@ pub(crate) fn clock_getres(id: ClockId) -> Timespec {
 
 #[cfg(fix_y2038)]
 #[must_use]
-fn clock_getres_old(id: ClockId) -> Timespec {
-    let mut old_timespec = MaybeUninit::<c::timespec>::uninit();
+fn clock_getres_old(id: ClockId) -> Timespec { unreachable!() 
 
-    let old_timespec = unsafe {
-        ret(c::clock_getres(
-            id as c::clockid_t,
-            old_timespec.as_mut_ptr(),
-        ))
-        .unwrap();
-        old_timespec.assume_init()
-    };
 
-    Timespec {
-        tv_sec: old_timespec.tv_sec.into(),
-        tv_nsec: old_timespec.tv_nsec.into(),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "wasi"))]
@@ -147,22 +147,22 @@ pub(crate) fn clock_gettime(id: ClockId) -> Timespec {
 
 #[cfg(fix_y2038)]
 #[must_use]
-fn clock_gettime_old(id: ClockId) -> Timespec {
-    let mut old_timespec = MaybeUninit::<c::timespec>::uninit();
+fn clock_gettime_old(id: ClockId) -> Timespec { unreachable!() 
 
-    let old_timespec = unsafe {
-        ret(c::clock_gettime(
-            id as c::clockid_t,
-            old_timespec.as_mut_ptr(),
-        ))
-        .unwrap();
-        old_timespec.assume_init()
-    };
 
-    Timespec {
-        tv_sec: old_timespec.tv_sec.into(),
-        tv_nsec: old_timespec.tv_nsec.into(),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "wasi"))]
@@ -240,22 +240,22 @@ pub(crate) fn clock_gettime_dynamic(id: DynamicClockId<'_>) -> io::Result<Timesp
 
 #[cfg(fix_y2038)]
 #[inline]
-fn clock_gettime_dynamic_old(id: c::clockid_t) -> io::Result<Timespec> {
-    let mut old_timespec = MaybeUninit::<c::timespec>::uninit();
+fn clock_gettime_dynamic_old(id: c::clockid_t) -> io::Result<Timespec> { unreachable!() 
 
-    let old_timespec = unsafe {
-        ret(c::clock_gettime(
-            id as c::clockid_t,
-            old_timespec.as_mut_ptr(),
-        ))?;
 
-        old_timespec.assume_init()
-    };
 
-    Ok(Timespec {
-        tv_sec: old_timespec.tv_sec.into(),
-        tv_nsec: old_timespec.tv_nsec.into(),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(
@@ -518,9 +518,9 @@ fn timerfd_gettime_old(fd: BorrowedFd<'_>) -> io::Result<Itimerspec> {
 /// See [`crate::timespec::fix_negative_nsecs`] for details.
 #[cfg(apple)]
 #[cfg(not(fix_y2038))]
-fn fix_negative_timespec_nsecs(mut ts: Timespec) -> Timespec {
-    let (sec, nsec) = crate::timespec::fix_negative_nsecs(ts.tv_sec as _, ts.tv_nsec as _);
-    ts.tv_sec = sec as _;
-    ts.tv_nsec = nsec as _;
-    ts
+fn fix_negative_timespec_nsecs(mut ts: Timespec) -> Timespec { unreachable!() 
+
+
+
+
 }

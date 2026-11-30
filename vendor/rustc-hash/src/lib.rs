@@ -155,14 +155,14 @@ impl Hasher for FxHasher {
     }
 
     #[inline]
-    fn write_u128(&mut self, i: u128) {
-        self.add_to_hash(i as usize);
-        #[cfg(target_pointer_width = "32")]
-        self.add_to_hash((i >> 32) as usize);
-        self.add_to_hash((i >> 64) as usize);
-        #[cfg(target_pointer_width = "32")]
-        self.add_to_hash((i >> 96) as usize);
-    }
+    fn write_u128(&mut self, i: u128) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     fn write_usize(&mut self, i: usize) {
@@ -171,22 +171,22 @@ impl Hasher for FxHasher {
 
     #[cfg(feature = "nightly")]
     #[inline]
-    fn write_length_prefix(&mut self, _len: usize) {
-        // Most cases will specialize hash_slice to call write(), which encodes
-        // the length already in a more efficient manner than we could here. For
-        // HashDoS-resistance you would still need to include this for the
-        // non-slice collection hashes, but for the purposes of rustc we do not
-        // care and do not wish to pay the performance penalty of mixing in len
-        // for those collections.
-    }
+    fn write_length_prefix(&mut self, _len: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "nightly")]
     #[inline]
-    fn write_str(&mut self, s: &str) {
-        // Similarly here, write already encodes the length, so nothing special
-        // is needed.
-        self.write(s.as_bytes())
-    }
+    fn write_str(&mut self, s: &str) { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn finish(&self) -> u64 {

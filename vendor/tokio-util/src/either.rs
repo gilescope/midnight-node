@@ -87,9 +87,9 @@ where
 {
     type Output = O;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        delegate_call!(self.poll(cx))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl<L, R> AsyncRead for Either<L, R>
@@ -101,9 +101,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<Result<()>> {
-        delegate_call!(self.poll_read(cx, buf))
-    }
+    ) -> Poll<Result<()>> { unreachable!() 
+
+}
 }
 
 impl<L, R> AsyncBufRead for Either<L, R>
@@ -111,13 +111,13 @@ where
     L: AsyncBufRead,
     R: AsyncBufRead,
 {
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> {
-        delegate_call!(self.poll_fill_buf(cx))
-    }
+    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> { unreachable!() 
 
-    fn consume(self: Pin<&mut Self>, amt: usize) {
-        delegate_call!(self.consume(amt));
-    }
+}
+
+    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+}
 }
 
 impl<L, R> AsyncSeek for Either<L, R>
@@ -125,13 +125,13 @@ where
     L: AsyncSeek,
     R: AsyncSeek,
 {
-    fn start_seek(self: Pin<&mut Self>, position: SeekFrom) -> Result<()> {
-        delegate_call!(self.start_seek(position))
-    }
+    fn start_seek(self: Pin<&mut Self>, position: SeekFrom) -> Result<()> { unreachable!() 
 
-    fn poll_complete(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<u64>> {
-        delegate_call!(self.poll_complete(cx))
-    }
+}
+
+    fn poll_complete(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<u64>> { unreachable!() 
+
+}
 }
 
 impl<L, R> AsyncWrite for Either<L, R>
@@ -139,32 +139,32 @@ where
     L: AsyncWrite,
     R: AsyncWrite,
 {
-    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<Result<usize>> {
-        delegate_call!(self.poll_write(cx, buf))
-    }
+    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<Result<usize>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<tokio::io::Result<()>> {
-        delegate_call!(self.poll_flush(cx))
-    }
+}
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<tokio::io::Result<()>> {
-        delegate_call!(self.poll_shutdown(cx))
-    }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<tokio::io::Result<()>> { unreachable!() 
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<tokio::io::Result<()>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[std::io::IoSlice<'_>],
-    ) -> Poll<std::result::Result<usize, std::io::Error>> {
-        delegate_call!(self.poll_write_vectored(cx, bufs))
-    }
+    ) -> Poll<std::result::Result<usize, std::io::Error>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        match self {
-            Self::Left(l) => l.is_write_vectored(),
-            Self::Right(r) => r.is_write_vectored(),
-        }
-    }
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L, R> futures_core::stream::Stream for Either<L, R>
@@ -174,9 +174,9 @@ where
 {
     type Item = L::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        delegate_call!(self.poll_next(cx))
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<L, R, Item, Error> futures_sink::Sink<Item> for Either<L, R>
@@ -189,27 +189,27 @@ where
     fn poll_ready(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<std::result::Result<(), Self::Error>> {
-        delegate_call!(self.poll_ready(cx))
-    }
+    ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: Item) -> std::result::Result<(), Self::Error> {
-        delegate_call!(self.start_send(item))
-    }
+}
+
+    fn start_send(self: Pin<&mut Self>, item: Item) -> std::result::Result<(), Self::Error> { unreachable!() 
+
+}
 
     fn poll_flush(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<std::result::Result<(), Self::Error>> {
-        delegate_call!(self.poll_flush(cx))
-    }
+    ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
+
+}
 
     fn poll_close(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<std::result::Result<(), Self::Error>> {
-        delegate_call!(self.poll_close(cx))
-    }
+    ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, not(loom)))]

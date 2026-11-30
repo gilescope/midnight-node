@@ -90,9 +90,9 @@ impl<const LIMBS: usize> subtle::ConstantTimeEq for Uint<LIMBS> {
     }
 
     #[inline]
-    fn ct_ne(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_ne(self, other).into()
-    }
+    fn ct_ne(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]

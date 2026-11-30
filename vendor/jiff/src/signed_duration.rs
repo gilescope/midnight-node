@@ -1000,16 +1000,16 @@ impl SignedDuration {
     /// Like `SignedDuration::as_nanos()`, but only returns a result when it
     /// fits into a 64-bit integer.
     #[inline]
-    pub(crate) fn as_nanos64(&self) -> Option<i64> {
-        const MIN: SignedDuration = SignedDuration::from_nanos(i64::MIN);
-        const MAX: SignedDuration = SignedDuration::from_nanos(i64::MAX);
-        if MIN <= *self && *self <= MAX {
-            let nanos = self.secs * (NANOS_PER_SEC as i64);
-            Some(nanos + (self.nanos as i64))
-        } else {
-            None
-        }
-    }
+    pub(crate) fn as_nanos64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     // NOTE: We don't provide `abs_diff` here because we can't represent the
     // difference between all possible durations. For example,
@@ -1299,9 +1299,9 @@ impl SignedDuration {
     /// assert_eq!(duration.as_secs_f64(), -12.123456789);
     /// ```
     #[inline]
-    pub fn as_secs_f64(&self) -> f64 {
-        (self.secs as f64) + ((self.nanos as f64) / (NANOS_PER_SEC as f64))
-    }
+    pub fn as_secs_f64(&self) -> f64 { unreachable!() 
+
+}
 
     /// Returns the number of seconds, with a possible fractional nanosecond
     /// component, represented by this signed duration as a 32-bit float.
@@ -1318,9 +1318,9 @@ impl SignedDuration {
     /// assert_eq!(duration.as_secs_f32(), -12.123456789);
     /// ```
     #[inline]
-    pub fn as_secs_f32(&self) -> f32 {
-        (self.secs as f32) + ((self.nanos as f32) / (NANOS_PER_SEC as f32))
-    }
+    pub fn as_secs_f32(&self) -> f32 { unreachable!() 
+
+}
 
     /// Returns the number of milliseconds, with a possible fractional
     /// nanosecond component, represented by this signed duration as a 64-bit
@@ -1338,10 +1338,10 @@ impl SignedDuration {
     /// assert_eq!(duration.as_millis_f64(), -12123.456789);
     /// ```
     #[inline]
-    pub fn as_millis_f64(&self) -> f64 {
-        ((self.secs as f64) * (MILLIS_PER_SEC as f64))
-            + ((self.nanos as f64) / (NANOS_PER_MILLI as f64))
-    }
+    pub fn as_millis_f64(&self) -> f64 { unreachable!() 
+
+
+}
 
     /// Returns the number of milliseconds, with a possible fractional
     /// nanosecond component, represented by this signed duration as a 32-bit
@@ -1359,10 +1359,10 @@ impl SignedDuration {
     /// assert_eq!(duration.as_millis_f32(), -12123.456789);
     /// ```
     #[inline]
-    pub fn as_millis_f32(&self) -> f32 {
-        ((self.secs as f32) * (MILLIS_PER_SEC as f32))
-            + ((self.nanos as f32) / (NANOS_PER_MILLI as f32))
-    }
+    pub fn as_millis_f32(&self) -> f32 { unreachable!() 
+
+
+}
 
     /// Returns a signed duration corresponding to the number of seconds
     /// represented as a 64-bit float. The number given may have a fractional
@@ -1389,10 +1389,10 @@ impl SignedDuration {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_secs_f64(secs: f64) -> SignedDuration {
-        SignedDuration::try_from_secs_f64(secs)
-            .expect("finite and in-bounds f64")
-    }
+    pub fn from_secs_f64(secs: f64) -> SignedDuration { unreachable!() 
+
+
+}
 
     /// Returns a signed duration corresponding to the number of seconds
     /// represented as a 32-bit float. The number given may have a fractional
@@ -1421,10 +1421,10 @@ impl SignedDuration {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_secs_f32(secs: f32) -> SignedDuration {
-        SignedDuration::try_from_secs_f32(secs)
-            .expect("finite and in-bounds f32")
-    }
+    pub fn from_secs_f32(secs: f32) -> SignedDuration { unreachable!() 
+
+
+}
 
     /// Returns a signed duration corresponding to the number of seconds
     /// represented as a 64-bit float. The number given may have a fractional
@@ -1455,31 +1455,31 @@ impl SignedDuration {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn try_from_secs_f64(secs: f64) -> Result<SignedDuration, Error> {
-        #[cfg(not(feature = "std"))]
-        use crate::util::libm::Float;
+    pub fn try_from_secs_f64(secs: f64) -> Result<SignedDuration, Error> { unreachable!() 
 
-        if !secs.is_finite() {
-            return Err(Error::from(E::ConvertNonFinite));
-        }
-        if !((i64::MIN as f64) <= secs && secs <= (i64::MAX as f64)) {
-            return Err(
-                SpecialBoundsError::SignedDurationFloatOutOfRangeF64.into()
-            );
-        }
 
-        let mut int_secs = secs.trunc() as i64;
-        let mut int_nanos =
-            (secs.fract() * (NANOS_PER_SEC as f64)).round() as i32;
-        if int_nanos.unsigned_abs() == 1_000_000_000 {
-            let increment = i64::from(int_nanos.signum());
-            int_secs = int_secs
-                .checked_add(increment)
-                .ok_or_else(b::SignedDurationSeconds::error)?;
-            int_nanos = 0;
-        }
-        Ok(SignedDuration::new_unchecked(int_secs, int_nanos))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a signed duration corresponding to the number of seconds
     /// represented as a 32-bit float. The number given may have a fractional
@@ -1512,32 +1512,32 @@ impl SignedDuration {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn try_from_secs_f32(secs: f32) -> Result<SignedDuration, Error> {
-        #[cfg(not(feature = "std"))]
-        use crate::util::libm::Float;
+    pub fn try_from_secs_f32(secs: f32) -> Result<SignedDuration, Error> { unreachable!() 
 
-        if !secs.is_finite() {
-            return Err(Error::from(E::ConvertNonFinite));
-        }
-        if !((i64::MIN as f32) <= secs && secs <= (i64::MAX as f32)) {
-            return Err(
-                SpecialBoundsError::SignedDurationFloatOutOfRangeF32.into()
-            );
-        }
 
-        let mut int_nanos =
-            (secs.fract() * (NANOS_PER_SEC as f32)).round() as i32;
-        let mut int_secs = secs.trunc() as i64;
-        if int_nanos.unsigned_abs() == 1_000_000_000 {
-            let increment = i64::from(int_nanos.signum());
-            // N.B. I haven't found a way to trigger this error path in tests.
-            int_secs = int_secs
-                .checked_add(increment)
-                .ok_or_else(b::SignedDurationSeconds::error)?;
-            int_nanos = 0;
-        }
-        Ok(SignedDuration::new_unchecked(int_secs, int_nanos))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the result of multiplying this duration by the given 64-bit
     /// float.
@@ -1563,9 +1563,9 @@ impl SignedDuration {
     /// );
     /// ```
     #[inline]
-    pub fn mul_f64(self, rhs: f64) -> SignedDuration {
-        SignedDuration::from_secs_f64(rhs * self.as_secs_f64())
-    }
+    pub fn mul_f64(self, rhs: f64) -> SignedDuration { unreachable!() 
+
+}
 
     /// Returns the result of multiplying this duration by the given 32-bit
     /// float.
@@ -1593,9 +1593,9 @@ impl SignedDuration {
     /// );
     /// ```
     #[inline]
-    pub fn mul_f32(self, rhs: f32) -> SignedDuration {
-        SignedDuration::from_secs_f32(rhs * self.as_secs_f32())
-    }
+    pub fn mul_f32(self, rhs: f32) -> SignedDuration { unreachable!() 
+
+}
 
     /// Returns the result of dividing this duration by the given 64-bit
     /// float.
@@ -1621,9 +1621,9 @@ impl SignedDuration {
     /// );
     /// ```
     #[inline]
-    pub fn div_f64(self, rhs: f64) -> SignedDuration {
-        SignedDuration::from_secs_f64(self.as_secs_f64() / rhs)
-    }
+    pub fn div_f64(self, rhs: f64) -> SignedDuration { unreachable!() 
+
+}
 
     /// Returns the result of dividing this duration by the given 32-bit
     /// float.
@@ -1651,9 +1651,9 @@ impl SignedDuration {
     /// );
     /// ```
     #[inline]
-    pub fn div_f32(self, rhs: f32) -> SignedDuration {
-        SignedDuration::from_secs_f32(self.as_secs_f32() / rhs)
-    }
+    pub fn div_f32(self, rhs: f32) -> SignedDuration { unreachable!() 
+
+}
 
     /// Divides this signed duration by another signed duration and returns the
     /// corresponding 64-bit float result.
@@ -1676,13 +1676,13 @@ impl SignedDuration {
     /// assert_eq!(duration1.div_duration_f64(duration2), 2.0);
     /// ```
     #[inline]
-    pub fn div_duration_f64(self, rhs: SignedDuration) -> f64 {
-        let lhs_nanos =
-            (self.secs as f64) * (NANOS_PER_SEC as f64) + (self.nanos as f64);
-        let rhs_nanos =
-            (rhs.secs as f64) * (NANOS_PER_SEC as f64) + (rhs.nanos as f64);
-        lhs_nanos / rhs_nanos
-    }
+    pub fn div_duration_f64(self, rhs: SignedDuration) -> f64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Divides this signed duration by another signed duration and returns the
     /// corresponding 32-bit float result.
@@ -1705,13 +1705,13 @@ impl SignedDuration {
     /// assert_eq!(duration1.div_duration_f32(duration2), 2.0);
     /// ```
     #[inline]
-    pub fn div_duration_f32(self, rhs: SignedDuration) -> f32 {
-        let lhs_nanos =
-            (self.secs as f32) * (NANOS_PER_SEC as f32) + (self.nanos as f32);
-        let rhs_nanos =
-            (rhs.secs as f32) * (NANOS_PER_SEC as f32) + (rhs.nanos as f32);
-        lhs_nanos / rhs_nanos
-    }
+    pub fn div_duration_f32(self, rhs: SignedDuration) -> f32 { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Additional APIs not found in the standard library.
@@ -2054,55 +2054,55 @@ impl SignedDuration {
     pub(crate) fn zoned_until(
         zoned1: &Zoned,
         zoned2: &Zoned,
-    ) -> SignedDuration {
-        SignedDuration::timestamp_until(zoned1.timestamp(), zoned2.timestamp())
-    }
+    ) -> SignedDuration { unreachable!() 
+
+}
 
     pub(crate) fn timestamp_until(
         timestamp1: Timestamp,
         timestamp2: Timestamp,
-    ) -> SignedDuration {
-        // OK because all the difference between any two timestamp values can
-        // fit into a signed duration.
-        timestamp2.as_duration() - timestamp1.as_duration()
-    }
+    ) -> SignedDuration { unreachable!() 
+
+
+
+}
 
     pub(crate) fn datetime_until(
         datetime1: DateTime,
         datetime2: DateTime,
-    ) -> SignedDuration {
-        let date_until =
-            SignedDuration::date_until(datetime1.date(), datetime2.date());
-        let time_until =
-            SignedDuration::time_until(datetime1.time(), datetime2.time());
-        // OK because the difference between any two datetimes can bit into a
-        // 96-bit integer of nanoseconds.
-        date_until + time_until
-    }
+    ) -> SignedDuration { unreachable!() 
 
-    pub(crate) fn date_until(date1: Date, date2: Date) -> SignedDuration {
-        let days = date1.until_days(date2);
-        // OK because difference in days fits in an i32, and multiplying an
-        // i32 by 24 will never overflow an i64.
-        let hours = 24 * i64::from(days);
-        SignedDuration::from_hours(hours)
-    }
 
-    pub(crate) fn time_until(time1: Time, time2: Time) -> SignedDuration {
-        SignedDuration::from_nanos(time1.until_nanoseconds(time2))
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn date_until(date1: Date, date2: Date) -> SignedDuration { unreachable!() 
+
+
+
+
+
+}
+
+    pub(crate) fn time_until(time1: Time, time2: Time) -> SignedDuration { unreachable!() 
+
+}
 
     pub(crate) fn offset_until(
         offset1: Offset,
         offset2: Offset,
-    ) -> SignedDuration {
-        let secs1 = i64::from(offset1.seconds());
-        let secs2 = i64::from(offset2.seconds());
-        // OK because subtracting any two i32 values will
-        // never overflow an i64.
-        let diff = secs2 - secs1;
-        SignedDuration::from_secs(diff)
-    }
+    ) -> SignedDuration { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the duration from `time1` until `time2` where the times are
     /// [`std::time::SystemTime`] values from the standard library.
@@ -2288,10 +2288,10 @@ impl SignedDuration {
     pub fn round<R: Into<SignedDurationRound>>(
         self,
         options: R,
-    ) -> Result<SignedDuration, Error> {
-        let options: SignedDurationRound = options.into();
-        options.round(self)
-    }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+}
 }
 
 /// Internal helpers used by Jiff.
@@ -2369,16 +2369,16 @@ impl SignedDuration {
     #[inline]
     pub(crate) fn as_civil_weeks_with_remainder(
         &self,
-    ) -> (i64, SignedDuration) {
-        let weeks = self.as_civil_weeks();
-        let secs = self.as_secs()
-            % (DAYS_PER_WEEK
-                * HOURS_PER_CIVIL_DAY
-                * MINS_PER_HOUR
-                * SECS_PER_MINUTE);
-        let rem = SignedDuration::new_unchecked(secs, self.subsec_nanos());
-        (weeks, rem)
-    }
+    ) -> (i64, SignedDuration) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of whole civil days in this duration (equivalent to
     /// `SignedDuration::as_civil_days`) along with a duration equivalent to
@@ -2386,113 +2386,113 @@ impl SignedDuration {
     #[inline]
     pub(crate) fn as_civil_days_with_remainder(
         &self,
-    ) -> (i64, SignedDuration) {
-        let days = self.as_civil_days();
-        let secs = self.as_secs()
-            % (HOURS_PER_CIVIL_DAY * MINS_PER_HOUR * SECS_PER_MINUTE);
-        let rem = SignedDuration::new_unchecked(secs, self.subsec_nanos());
-        (days, rem)
-    }
+    ) -> (i64, SignedDuration) { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of whole hours in this duration (equivalent to
     /// `SignedDuration::as_hours`) along with a duration equivalent to the
     /// fractional remainder.
     #[inline]
-    pub(crate) fn as_hours_with_remainder(&self) -> (i64, SignedDuration) {
-        let hours = self.as_hours();
-        let secs = self.as_secs() % (MINS_PER_HOUR * SECS_PER_MINUTE);
-        let rem = SignedDuration::new_unchecked(secs, self.subsec_nanos());
-        (hours, rem)
-    }
+    pub(crate) fn as_hours_with_remainder(&self) -> (i64, SignedDuration) { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of whole minutes in this duration (equivalent to
     /// `SignedDuration::as_mins`) along with a duration equivalent to the
     /// fractional remainder.
     #[inline]
-    pub(crate) fn as_mins_with_remainder(&self) -> (i64, SignedDuration) {
-        let mins = self.as_mins();
-        let secs = self.as_secs() % SECS_PER_MINUTE;
-        let rem = SignedDuration::new_unchecked(secs, self.subsec_nanos());
-        (mins, rem)
-    }
+    pub(crate) fn as_mins_with_remainder(&self) -> (i64, SignedDuration) { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of whole seconds in this duration (equivalent to
     /// `SignedDuration::as_secs`) along with a duration equivalent to the
     /// fractional remainder.
     #[inline]
-    pub(crate) fn as_secs_with_remainder(&self) -> (i64, SignedDuration) {
-        let secs = self.as_secs();
-        let rem = SignedDuration::new_unchecked(0, self.subsec_nanos());
-        (secs, rem)
-    }
+    pub(crate) fn as_secs_with_remainder(&self) -> (i64, SignedDuration) { unreachable!() 
+
+
+
+}
 
     /// Returns the number of whole milliseconds in this duration (equivalent
     /// to `SignedDuration::as_millis`) along with a duration equivalent to the
     /// fractional remainder.
     #[inline]
-    pub(crate) fn as_millis_with_remainder(&self) -> (i128, SignedDuration) {
-        let millis = self.as_millis();
-        let nanos = self.subsec_nanos() % NANOS_PER_MILLI;
-        let rem = SignedDuration::new_unchecked(0, nanos);
-        (millis, rem)
-    }
+    pub(crate) fn as_millis_with_remainder(&self) -> (i128, SignedDuration) { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of whole microseconds in this duration (equivalent
     /// to `SignedDuration::as_micros`) along with a duration equivalent to the
     /// fractional remainder.
     #[inline]
-    pub(crate) fn as_micros_with_remainder(&self) -> (i128, SignedDuration) {
-        let micros = self.as_micros();
-        let nanos = self.subsec_nanos() % NANOS_PER_MICRO;
-        let rem = SignedDuration::new_unchecked(0, nanos);
-        (micros, rem)
-    }
+    pub(crate) fn as_micros_with_remainder(&self) -> (i128, SignedDuration) { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::fmt::Display for SignedDuration {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        if f.alternate() {
-            friendly::DEFAULT_SPAN_PRINTER
-                .print_duration(self, StdFmtWrite(f))
-                .map_err(|_| core::fmt::Error)
-        } else {
-            temporal::DEFAULT_SPAN_PRINTER
-                .print_duration(self, StdFmtWrite(f))
-                .map_err(|_| core::fmt::Error)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for SignedDuration {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        if f.alternate() {
-            if self.subsec_nanos() == 0 {
-                core::fmt::Display::fmt(&self.as_secs(), f)?;
-                f.write_str("s")
-            } else if self.as_secs() == 0 {
-                core::fmt::Display::fmt(&self.subsec_nanos(), f)?;
-                f.write_str("ns")
-            } else {
-                core::fmt::Display::fmt(&self.as_secs(), f)?;
-                f.write_str("s ")?;
-                core::fmt::Display::fmt(
-                    &self.subsec_nanos().unsigned_abs(),
-                    f,
-                )?;
-                f.write_str("ns")
-            }
-        } else {
-            friendly::DEFAULT_SPAN_PRINTER
-                .print_duration(self, StdFmtWrite(f))
-                .map_err(|_| core::fmt::Error)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Fallibly converts a [`std::time::Duration`] to a `SignedDuration`.
@@ -2561,127 +2561,127 @@ impl TryFrom<Duration> for SignedDuration {
 impl TryFrom<SignedDuration> for Duration {
     type Error = Error;
 
-    fn try_from(sd: SignedDuration) -> Result<Duration, Error> {
-        let secs = u64::try_from(sd.as_secs())
-            .map_err(|_| SpecialBoundsError::SignedToUnsignedDuration)?;
-        // This could still be negative in the case where
-        // `sd.as_secs()` is zero.
-        let nanos = u32::try_from(sd.subsec_nanos())
-            .map_err(|_| SpecialBoundsError::SignedToUnsignedDuration)?;
-        Ok(Duration::new(secs, nanos))
-    }
+    fn try_from(sd: SignedDuration) -> Result<Duration, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<Offset> for SignedDuration {
-    fn from(offset: Offset) -> SignedDuration {
-        SignedDuration::from_secs(i64::from(offset.seconds()))
-    }
+    fn from(offset: Offset) -> SignedDuration { unreachable!() 
+
+}
 }
 
 impl core::str::FromStr for SignedDuration {
     type Err = Error;
 
     #[inline]
-    fn from_str(string: &str) -> Result<SignedDuration, Error> {
-        parse_iso_or_friendly(string.as_bytes())
-    }
+    fn from_str(string: &str) -> Result<SignedDuration, Error> { unreachable!() 
+
+}
 }
 
 impl core::ops::Neg for SignedDuration {
     type Output = SignedDuration;
 
     #[inline]
-    fn neg(self) -> SignedDuration {
-        self.checked_neg().expect("overflow when negating signed duration")
-    }
+    fn neg(self) -> SignedDuration { unreachable!() 
+
+}
 }
 
 impl core::ops::Add for SignedDuration {
     type Output = SignedDuration;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> SignedDuration {
-        self.checked_add(rhs).expect("overflow when adding signed durations")
-    }
+    fn add(self, rhs: SignedDuration) -> SignedDuration { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign for SignedDuration {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub for SignedDuration {
     type Output = SignedDuration;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> SignedDuration {
-        self.checked_sub(rhs)
-            .expect("overflow when subtracting signed durations")
-    }
+    fn sub(self, rhs: SignedDuration) -> SignedDuration { unreachable!() 
+
+
+}
 }
 
 impl core::ops::SubAssign for SignedDuration {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<i32> for SignedDuration {
     type Output = SignedDuration;
 
     #[inline]
-    fn mul(self, rhs: i32) -> SignedDuration {
-        self.checked_mul(rhs)
-            .expect("overflow when multiplying signed duration by scalar")
-    }
+    fn mul(self, rhs: i32) -> SignedDuration { unreachable!() 
+
+
+}
 }
 
 impl core::iter::Sum for SignedDuration {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(Self::new(0, 0), |acc, d| acc + d)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> core::iter::Sum<&'a Self> for SignedDuration {
-    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        iter.fold(Self::new(0, 0), |acc, d| acc + *d)
-    }
+    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<SignedDuration> for i32 {
     type Output = SignedDuration;
 
     #[inline]
-    fn mul(self, rhs: SignedDuration) -> SignedDuration {
-        rhs * self
-    }
+    fn mul(self, rhs: SignedDuration) -> SignedDuration { unreachable!() 
+
+}
 }
 
 impl core::ops::MulAssign<i32> for SignedDuration {
     #[inline]
-    fn mul_assign(&mut self, rhs: i32) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: i32) { unreachable!() 
+
+}
 }
 
 impl core::ops::Div<i32> for SignedDuration {
     type Output = SignedDuration;
 
     #[inline]
-    fn div(self, rhs: i32) -> SignedDuration {
-        self.checked_div(rhs)
-            .expect("overflow when dividing signed duration by scalar")
-    }
+    fn div(self, rhs: i32) -> SignedDuration { unreachable!() 
+
+
+}
 }
 
 impl core::ops::DivAssign<i32> for SignedDuration {
     #[inline]
-    fn div_assign(&mut self, rhs: i32) {
-        *self = *self / rhs;
-    }
+    fn div_assign(&mut self, rhs: i32) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2690,9 +2690,9 @@ impl serde_core::Serialize for SignedDuration {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2700,40 +2700,40 @@ impl<'de> serde_core::Deserialize<'de> for SignedDuration {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<SignedDuration, D::Error> {
-        use serde_core::de;
+    ) -> Result<SignedDuration, D::Error> { unreachable!() 
 
-        struct SignedDurationVisitor;
 
-        impl<'de> de::Visitor<'de> for SignedDurationVisitor {
-            type Value = SignedDuration;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a signed duration string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<SignedDuration, E> {
-                parse_iso_or_friendly(value).map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(
-                self,
-                value: &str,
-            ) -> Result<SignedDuration, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(SignedDurationVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Options for [`SignedDuration::round`].
@@ -2786,13 +2786,13 @@ impl SignedDurationRound {
     ///
     /// The default configuration does no rounding.
     #[inline]
-    pub fn new() -> SignedDurationRound {
-        SignedDurationRound {
-            smallest: Unit::Nanosecond,
-            mode: RoundMode::HalfExpand,
-            increment: 1,
-        }
-    }
+    pub fn new() -> SignedDurationRound { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the duration returned. These are the
     /// units that the duration is rounded to.
@@ -2814,9 +2814,9 @@ impl SignedDurationRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> SignedDurationRound {
-        SignedDurationRound { smallest: unit, ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> SignedDurationRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -2848,9 +2848,9 @@ impl SignedDurationRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> SignedDurationRound {
-        SignedDurationRound { mode, ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> SignedDurationRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -2883,36 +2883,36 @@ impl SignedDurationRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> SignedDurationRound {
-        SignedDurationRound { increment, ..self }
-    }
+    pub fn increment(self, increment: i64) -> SignedDurationRound { unreachable!() 
+
+}
 
     /// Does the actual duration rounding.
-    fn round(&self, dur: SignedDuration) -> Result<SignedDuration, Error> {
-        let increment =
-            Increment::for_signed_duration(self.smallest, self.increment)?;
-        increment
-            .round(self.mode, dur)
-            .with_context(|| E::RoundOverflowed { unit: self.smallest })
-    }
+    fn round(&self, dur: SignedDuration) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Default for SignedDurationRound {
-    fn default() -> SignedDurationRound {
-        SignedDurationRound::new()
-    }
+    fn default() -> SignedDurationRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for SignedDurationRound {
-    fn from(unit: Unit) -> SignedDurationRound {
-        SignedDurationRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> SignedDurationRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for SignedDurationRound {
-    fn from((unit, increment): (Unit, i64)) -> SignedDurationRound {
-        SignedDurationRound::default().smallest(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> SignedDurationRound { unreachable!() 
+
+}
 }
 
 /// A common parsing function that works in bytes.
@@ -2930,29 +2930,29 @@ impl From<(Unit, i64)> for SignedDurationRound {
 ///
 /// (We do the same thing for `Span`.)
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn parse_iso_or_friendly(bytes: &[u8]) -> Result<SignedDuration, Error> {
-    let Some((&byte, tail)) = bytes.split_first() else {
-        return Err(crate::Error::from(
-            crate::error::fmt::Error::HybridDurationEmpty,
-        ));
-    };
-    let mut first = byte;
-    // N.B. Unsigned durations don't support negative durations (of
-    // course), but we still check for it here so that we can defer to
-    // the dedicated parsers. They will provide their own error messages.
-    if first == b'+' || first == b'-' {
-        let Some(&byte) = tail.first() else {
-            return Err(crate::Error::from(
-                crate::error::fmt::Error::HybridDurationPrefix { sign: first },
-            ));
-        };
-        first = byte;
-    }
-    if first == b'P' || first == b'p' {
-        temporal::DEFAULT_SPAN_PARSER.parse_duration(bytes)
-    } else {
-        friendly::DEFAULT_SPAN_PARSER.parse_duration(bytes)
-    }
+fn parse_iso_or_friendly(bytes: &[u8]) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

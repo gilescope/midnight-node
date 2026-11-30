@@ -160,19 +160,19 @@ struct ModuleInner {
 }
 
 impl fmt::Debug for Module {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Module")
-            .field("name", &self.name())
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for ModuleInner {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ModuleInner")
-            .field("name", &self.module.module().name.as_ref())
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl Module {
@@ -276,11 +276,11 @@ impl Module {
     /// # }
     /// ```
     #[cfg(all(feature = "std", any(feature = "cranelift", feature = "winch")))]
-    pub fn from_file(engine: &Engine, file: impl AsRef<Path>) -> Result<Module> {
-        crate::CodeBuilder::new(engine)
-            .wasm_binary_or_text_file(file.as_ref())?
-            .compile_module()
-    }
+    pub fn from_file(engine: &Engine, file: impl AsRef<Path>) -> Result<Module> { unreachable!() 
+
+
+
+}
 
     /// Creates a new WebAssembly `Module` from the given in-memory `binary`
     /// data.
@@ -314,11 +314,11 @@ impl Module {
     /// # }
     /// ```
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn from_binary(engine: &Engine, binary: &[u8]) -> Result<Module> {
-        crate::CodeBuilder::new(engine)
-            .wasm_binary(binary, None)?
-            .compile_module()
-    }
+    pub fn from_binary(engine: &Engine, binary: &[u8]) -> Result<Module> { unreachable!() 
+
+
+
+}
 
     /// Creates a new WebAssembly `Module` from the contents of the given `file`
     /// on disk, but with assumptions that the file is from a trusted source.
@@ -342,18 +342,18 @@ impl Module {
     /// reflect the current state of the file, not necessarily the original
     /// state of the file.
     #[cfg(all(feature = "std", any(feature = "cranelift", feature = "winch")))]
-    pub unsafe fn from_trusted_file(engine: &Engine, file: impl AsRef<Path>) -> Result<Module> {
-        let open_file = open_file_for_mmap(file.as_ref())?;
-        let mmap = crate::runtime::vm::MmapVec::from_file(open_file)?;
-        if &mmap[0..4] == b"\x7fELF" {
-            let code = engine.load_code(mmap, ObjectKind::Module)?;
-            return Module::from_parts(engine, code, None);
-        }
+    pub unsafe fn from_trusted_file(engine: &Engine, file: impl AsRef<Path>) -> Result<Module> { unreachable!() 
 
-        crate::CodeBuilder::new(engine)
-            .wasm_binary_or_text(&mmap[..], Some(file.as_ref()))?
-            .compile_module()
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Deserializes an in-memory compiled module previously created with
     /// [`Module::serialize`] or [`Engine::precompile_module`].
@@ -415,12 +415,12 @@ impl Module {
     /// with the additional constraint that the code memory provide by `memory`
     /// lives for as long as the module and is nevery externally modified for
     /// the lifetime of the deserialized module.
-    pub unsafe fn deserialize_raw(engine: &Engine, memory: NonNull<[u8]>) -> Result<Module> {
-        // SAFETY: the contract required by `load_code_raw` is the same as this
-        // function.
-        let code = unsafe { engine.load_code_raw(memory, ObjectKind::Module)? };
-        Module::from_parts(engine, code, None)
-    }
+    pub unsafe fn deserialize_raw(engine: &Engine, memory: NonNull<[u8]>) -> Result<Module> { unreachable!() 
+
+
+
+
+}
 
     /// Same as [`deserialize`], except that the contents of `path` are read to
     /// deserialize into a [`Module`].
@@ -569,31 +569,31 @@ impl Module {
     /// validation issue will be returned.
     ///
     /// [binary]: https://webassembly.github.io/spec/core/binary/index.html
-    pub fn validate(engine: &Engine, binary: &[u8]) -> Result<()> {
-        let mut validator = Validator::new_with_features(engine.features());
+    pub fn validate(engine: &Engine, binary: &[u8]) -> Result<()> { unreachable!() 
 
-        let mut functions = Vec::new();
-        for payload in Parser::new(0).parse_all(binary) {
-            let payload = payload?;
-            if let ValidPayload::Func(a, b) = validator.payload(&payload)? {
-                functions.push((a, b));
-            }
-            if let wasmparser::Payload::Version { encoding, .. } = &payload {
-                if let wasmparser::Encoding::Component = encoding {
-                    bail!("component passed to module validation");
-                }
-            }
-        }
 
-        engine.run_maybe_parallel(functions, |(validator, body)| {
-            // FIXME: it would be best here to use a rayon-specific parallel
-            // iterator that maintains state-per-thread to share the function
-            // validator allocations (`Default::default` here) across multiple
-            // functions.
-            validator.into_validator(Default::default()).validate(&body)
-        })?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serializes this module to a vector of bytes.
     ///
@@ -605,29 +605,29 @@ impl Module {
     /// this method can be useful to get the serialized version without
     /// compiling twice.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn serialize(&self) -> Result<Vec<u8>> {
-        // The current representation of compiled modules within a compiled
-        // component means that it cannot be serialized. The mmap returned here
-        // is the mmap for the entire component and while it contains all
-        // necessary data to deserialize this particular module it's all
-        // embedded within component-specific information.
-        //
-        // It's not the hardest thing in the world to support this but it's
-        // expected that there's not much of a use case at this time. In theory
-        // all that needs to be done is to edit the `.wasmtime.info` section
-        // to contains this module's metadata instead of the metadata for the
-        // whole component. The metadata itself is fairly trivially
-        // recreateable here it's more that there's no easy one-off API for
-        // editing the sections of an ELF object to use here.
-        //
-        // Overall for now this simply always returns an error in this
-        // situation. If you're reading this and feel that the situation should
-        // be different please feel free to open an issue.
-        if !self.inner.serializable {
-            bail!("cannot serialize a module exported from a component");
-        }
-        Ok(self.compiled_module().mmap().to_vec())
-    }
+    pub fn serialize(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn compiled_module(&self) -> &CompiledModule {
         &self.inner.module
@@ -646,9 +646,9 @@ impl Module {
     }
 
     #[cfg(any(feature = "component-model", feature = "gc-drc"))]
-    pub(crate) fn signatures(&self) -> &crate::type_registry::TypeCollection {
-        self.inner.code.signatures()
-    }
+    pub(crate) fn signatures(&self) -> &crate::type_registry::TypeCollection { unreachable!() 
+
+}
 
     /// Returns identifier/name that this [`Module`] has. This name
     /// is used in traps/backtrace details.
@@ -849,15 +849,15 @@ impl Module {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn get_export(&self, name: &str) -> Option<ExternType> {
-        let module = self.compiled_module().module();
-        let entity_index = module.exports.get(name)?;
-        Some(ExternType::from_wasmtime(
-            self.engine(),
-            self.types(),
-            &module.type_of(*entity_index),
-        ))
-    }
+    pub fn get_export(&self, name: &str) -> Option<ExternType> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Looks up an export in this [`Module`] by name to get its index.
     ///
@@ -865,15 +865,15 @@ impl Module {
     /// to avoid the cost of looking up the export by name multiple times. Instead the
     /// [`ModuleExport`] can be stored and used to look up the export on the
     /// [`Instance`](crate::Instance) later.
-    pub fn get_export_index(&self, name: &str) -> Option<ModuleExport> {
-        let compiled_module = self.compiled_module();
-        let module = compiled_module.module();
-        let entity = *module.exports.get(name)?;
-        Some(ModuleExport {
-            module: self.id(),
-            entity,
-        })
-    }
+    pub fn get_export_index(&self, name: &str) -> Option<ModuleExport> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the [`Engine`] that this [`Module`] was compiled by.
     pub fn engine(&self) -> &Engine {
@@ -925,29 +925,29 @@ impl Module {
     /// assert_eq!(resources.max_initial_table_size, None);
     /// # Ok(()) }
     /// ```
-    pub fn resources_required(&self) -> ResourcesRequired {
-        let em = self.env_module();
-        let num_memories = u32::try_from(em.num_defined_memories()).unwrap();
-        let max_initial_memory_size = em
-            .memories
-            .values()
-            .skip(em.num_imported_memories)
-            .map(|memory| memory.limits.min)
-            .max();
-        let num_tables = u32::try_from(em.num_defined_tables()).unwrap();
-        let max_initial_table_size = em
-            .tables
-            .values()
-            .skip(em.num_imported_tables)
-            .map(|table| table.limits.min)
-            .max();
-        ResourcesRequired {
-            num_memories,
-            max_initial_memory_size,
-            num_tables,
-            max_initial_table_size,
-        }
-    }
+    pub fn resources_required(&self) -> ResourcesRequired { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the range of bytes in memory where this module's compilation
     /// image resides.
@@ -963,9 +963,9 @@ impl Module {
     ///
     /// It is not safe to modify the memory in this range, nor is it safe to
     /// modify the protections of memory in this range.
-    pub fn image_range(&self) -> Range<*const u8> {
-        self.compiled_module().mmap().image_range()
-    }
+    pub fn image_range(&self) -> Range<*const u8> { unreachable!() 
+
+}
 
     /// Force initialization of copy-on-write images to happen here-and-now
     /// instead of when they're requested during first instantiation.
@@ -984,10 +984,10 @@ impl Module {
     /// Also note that this method is not required to be called, it's available
     /// as a performance optimization if required but is otherwise handled
     /// automatically.
-    pub fn initialize_copy_on_write_image(&self) -> Result<()> {
-        self.memory_images()?;
-        Ok(())
-    }
+    pub fn initialize_copy_on_write_image(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Get the map from `.text` section offsets to Wasm binary offsets for this
     /// module.
@@ -1042,9 +1042,9 @@ impl Module {
 
     /// Get this module's code object's `.text` section, containing its compiled
     /// executable code.
-    pub fn text(&self) -> &[u8] {
-        self.code_object().code_memory().text()
-    }
+    pub fn text(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get information about functions in this module's `.text` section: their
     /// index, name, and offset+length.
@@ -1157,9 +1157,9 @@ pub struct ModuleExport {
     pub(crate) entity: EntityIndex,
 }
 
-fn _assert_send_sync() {
-    fn _assert<T: Send + Sync>() {}
-    _assert::<Module>();
+fn _assert_send_sync() { unreachable!() 
+
+
 }
 
 /// Helper method to construct a `ModuleMemoryImages` for an associated

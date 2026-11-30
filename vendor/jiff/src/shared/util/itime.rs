@@ -104,18 +104,18 @@ impl IDateTime {
     /// The offset should correspond to the number of seconds required to
     /// subtract from this datetime in order to get to UTC.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn to_timestamp(&self, offset: IOffset) -> ITimestamp {
-        let epoch_day = self.date.to_epoch_day().epoch_day;
-        let mut second = (epoch_day as i64) * 86_400
-            + (self.time.to_second().second as i64);
-        let mut nanosecond = self.time.subsec_nanosecond;
-        second -= offset.second as i64;
-        if epoch_day < 0 && nanosecond != 0 {
-            second += 1;
-            nanosecond -= 1_000_000_000;
-        }
-        ITimestamp { second, nanosecond }
-    }
+    pub(crate) fn to_timestamp(&self, offset: IOffset) -> ITimestamp { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a Gregorian datetime and its offset to a Unix timestamp.
     ///
@@ -128,42 +128,42 @@ impl IDateTime {
     pub(crate) fn to_timestamp_checked(
         &self,
         offset: IOffset,
-    ) -> Option<ITimestamp> {
-        let ts = self.to_timestamp(offset);
-        if !(ITimestamp::MIN <= ts && ts <= ITimestamp::MAX) {
-            return None;
-        }
-        Some(ts)
-    }
+    ) -> Option<ITimestamp> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn saturating_add_seconds(&self, seconds: i32) -> IDateTime {
-        self.checked_add_seconds(seconds).unwrap_or_else(|_| {
-            if seconds < 0 {
-                IDateTime::MIN
-            } else {
-                IDateTime::MAX
-            }
-        })
-    }
+    pub(crate) fn saturating_add_seconds(&self, seconds: i32) -> IDateTime { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(crate) fn checked_add_seconds(
         &self,
         seconds: i32,
-    ) -> Result<IDateTime, RangeError> {
-        let day_second = self
-            .time
-            .to_second()
-            .second
-            .checked_add(seconds)
-            .ok_or_else(|| RangeError::DateTimeSeconds)?;
-        let days = day_second.div_euclid(86400);
-        let second = day_second.rem_euclid(86400);
-        let date = self.date.checked_add_days(days)?;
-        let time = ITimeSecond { second }.to_time();
-        Ok(IDateTime { date, time })
-    }
+    ) -> Result<IDateTime, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, PartialOrd, Ord)]
@@ -232,17 +232,17 @@ impl IEpochDay {
     pub(crate) fn checked_add(
         &self,
         amount: i32,
-    ) -> Result<IEpochDay, RangeError> {
-        let epoch_day = self.epoch_day;
-        let sum = epoch_day
-            .checked_add(amount)
-            .ok_or_else(|| RangeError::EpochDayI32)?;
-        let ret = IEpochDay { epoch_day: sum };
-        if !(IEpochDay::MIN <= ret && ret <= IEpochDay::MAX) {
-            return Err(RangeError::EpochDayDays);
-        }
-        Ok(ret)
-    }
+    ) -> Result<IEpochDay, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, PartialOrd, Ord)]
@@ -267,15 +267,15 @@ impl IDate {
         year: i16,
         month: i8,
         day: i8,
-    ) -> Result<IDate, RangeError> {
-        if day > 28 {
-            let max_day = days_in_month(year, month);
-            if day > max_day {
-                return Err(RangeError::DateInvalidDays { year, month });
-            }
-        }
-        Ok(IDate { year, month, day })
-    }
+    ) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the date corresponding to the day of the given year. The day
     /// of the year should be a value in `1..=366`, with `366` only being valid
@@ -287,25 +287,25 @@ impl IDate {
     pub(crate) fn from_day_of_year(
         year: i16,
         day: i16,
-    ) -> Result<IDate, RangeError> {
-        if !(1 <= day && day <= 366) {
-            return Err(RangeError::DateInvalidDayOfYear { year });
-        }
-        let start = IDate { year, month: 1, day: 1 }.to_epoch_day();
-        let end = start
-            .checked_add(i32::from(day) - 1)
-            // This can only happen when `year=9999` and `day=366`.
-            .map_err(|_| RangeError::DayOfYear)?
-            .to_date();
-        // If we overflowed into the next year, then `day` is too big.
-        if year != end.year {
-            // Can only happen given day=366 and this is a leap year.
-            debug_assert_eq!(day, 366);
-            debug_assert!(!is_leap_year(year));
-            return Err(RangeError::DateInvalidDayOfYear { year });
-        }
-        Ok(end)
-    }
+    ) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the date corresponding to the day of the given year. The day
     /// of the year should be a value in `1..=365`, with February 29 being
@@ -318,16 +318,16 @@ impl IDate {
     pub(crate) fn from_day_of_year_no_leap(
         year: i16,
         mut day: i16,
-    ) -> Result<IDate, RangeError> {
-        if !(1 <= day && day <= 365) {
-            return Err(RangeError::DateInvalidDayOfYearNoLeap);
-        }
-        if day >= 60 && is_leap_year(year) {
-            day += 1;
-        }
-        // The boundary check above guarantees this always succeeds.
-        Ok(IDate::from_day_of_year(year, day).unwrap())
-    }
+    ) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Converts a Gregorian date to days since the Unix epoch.
     ///
@@ -378,112 +378,112 @@ impl IDate {
         &self,
         nth: i8,
         weekday: IWeekday,
-    ) -> Result<IDate, RangeError> {
-        if nth == 0 || !(-5 <= nth && nth <= 5) {
-            return Err(RangeError::NthWeekdayOfMonth);
-        }
-        if nth > 0 {
-            let first_weekday = self.first_of_month().weekday();
-            let diff = weekday.since(first_weekday);
-            let day = diff + 1 + (nth - 1) * 7;
-            IDate::try_new(self.year, self.month, day)
-        } else {
-            let last = self.last_of_month();
-            let last_weekday = last.weekday();
-            let diff = last_weekday.since(weekday);
-            let day = last.day - diff - (nth.abs() - 1) * 7;
-            // Our math can go below 1 when nth is -5 and there is no "5th from
-            // last" weekday in this month. Since this is outside the bounds
-            // of `Day`, we can't let this boundary condition escape. So we
-            // check it here.
-            if day < 1 {
-                return Err(RangeError::DateInvalidDays {
-                    year: self.year,
-                    month: self.month,
-                });
-            }
-            IDate::try_new(self.year, self.month, day)
-        }
-    }
+    ) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the day before this date.
     #[inline]
-    pub(crate) fn yesterday(self) -> Result<IDate, RangeError> {
-        if self.day == 1 {
-            if self.month == 1 {
-                let year = self.year - 1;
-                if year <= -10000 {
-                    return Err(RangeError::Yesterday);
-                }
-                return Ok(IDate { year, month: 12, day: 31 });
-            }
-            let month = self.month - 1;
-            let day = days_in_month(self.year, month);
-            return Ok(IDate { month, day, ..self });
-        }
-        Ok(IDate { day: self.day - 1, ..self })
-    }
+    pub(crate) fn yesterday(self) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the day after this date.
     #[inline]
-    pub(crate) fn tomorrow(self) -> Result<IDate, RangeError> {
-        if self.day >= 28 && self.day == days_in_month(self.year, self.month) {
-            if self.month == 12 {
-                let year = self.year + 1;
-                if year >= 10000 {
-                    return Err(RangeError::Tomorrow);
-                }
-                return Ok(IDate { year, month: 1, day: 1 });
-            }
-            let month = self.month + 1;
-            return Ok(IDate { month, day: 1, ..self });
-        }
-        Ok(IDate { day: self.day + 1, ..self })
-    }
+    pub(crate) fn tomorrow(self) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the year one year before this date.
     #[inline]
-    pub(crate) fn prev_year(self) -> Result<i16, RangeError> {
-        let year = self.year - 1;
-        if year <= -10_000 {
-            return Err(RangeError::YearPrevious);
-        }
-        Ok(year)
-    }
+    pub(crate) fn prev_year(self) -> Result<i16, RangeError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the year one year from this date.
     #[inline]
-    pub(crate) fn next_year(self) -> Result<i16, RangeError> {
-        let year = self.year + 1;
-        if year >= 10_000 {
-            return Err(RangeError::YearNext);
-        }
-        Ok(year)
-    }
+    pub(crate) fn next_year(self) -> Result<i16, RangeError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Add the number of days to this date.
     #[inline]
     pub(crate) fn checked_add_days(
         &self,
         amount: i32,
-    ) -> Result<IDate, RangeError> {
-        match amount {
-            0 => Ok(*self),
-            -1 => self.yesterday(),
-            1 => self.tomorrow(),
-            n => self.to_epoch_day().checked_add(n).map(|d| d.to_date()),
-        }
-    }
+    ) -> Result<IDate, RangeError> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn first_of_month(&self) -> IDate {
-        IDate { day: 1, ..*self }
-    }
+    fn first_of_month(&self) -> IDate { unreachable!() 
+
+}
 
     #[inline]
-    fn last_of_month(&self) -> IDate {
-        IDate { day: days_in_month(self.year, self.month), ..*self }
-    }
+    fn last_of_month(&self) -> IDate { unreachable!() 
+
+}
 
     #[cfg(test)]
     pub(crate) fn at(
@@ -695,65 +695,65 @@ pub(crate) enum RangeError {
 }
 
 impl core::fmt::Display for RangeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::RangeError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            DateInvalidDayOfYear { year } => write!(
-                f,
-                "number of days for `{year:04}` is invalid, \
-                 must be in range `1..={max_day}`",
-                max_day = days_in_year(year),
-            ),
-            DateInvalidDayOfYearNoLeap => f.write_str(
-                "number of days is invalid, must be in range `1..=365`",
-            ),
-            DateInvalidDays { year, month } => write!(
-                f,
-                "parameter 'day' for `{year:04}-{month:02}` is invalid, \
-                 must be in range `1..={max_day}`",
-                max_day = days_in_month(year, month),
-            ),
-            DateTimeSeconds => {
-                f.write_str("adding seconds to datetime overflowed")
-            }
-            DayOfYear => f.write_str("day of year is invalid"),
-            EpochDayDays => write!(
-                f,
-                "adding to epoch day resulted in a value outside \
-                 the allowed range of `{min}..={max}`",
-                min = IEpochDay::MIN.epoch_day,
-                max = IEpochDay::MAX.epoch_day,
-            ),
-            EpochDayI32 => f.write_str(
-                "adding to epoch day overflowed 32-bit signed integer",
-            ),
-            NthWeekdayOfMonth => f.write_str(
-                "invalid nth weekday of month, \
-                 must be non-zero and in range `-5..=5`",
-            ),
-            Tomorrow => f.write_str(
-                "returning tomorrow for `9999-12-31` is not \
-                 possible because it is greater than Jiff's supported
-                 maximum date",
-            ),
-            YearNext => f.write_str(
-                "creating a date for a year following `9999` is \
-                 not possible because it is greater than Jiff's supported \
-                 maximum date",
-            ),
-            YearPrevious => f.write_str(
-                "creating a date for a year preceding `-9999` is \
-                 not possible because it is less than Jiff's supported \
-                 minimum date",
-            ),
-            Yesterday => f.write_str(
-                "returning yesterday for `-9999-01-01` is not \
-                 possible because it is less than Jiff's supported
-                 minimum date",
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returns true if and only if the given year is a leap year.

@@ -55,63 +55,63 @@ impl Default for ReadFrame {
 }
 
 impl Default for WriteFrame {
-    fn default() -> Self {
-        Self {
-            buffer: BytesMut::with_capacity(INITIAL_CAPACITY),
-            backpressure_boundary: INITIAL_CAPACITY,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<BytesMut> for ReadFrame {
-    fn from(mut buffer: BytesMut) -> Self {
-        let size = buffer.capacity();
-        if size < INITIAL_CAPACITY {
-            buffer.reserve(INITIAL_CAPACITY - size);
-        }
+    fn from(mut buffer: BytesMut) -> Self { unreachable!() 
 
-        Self {
-            buffer,
-            is_readable: size > 0,
-            eof: false,
-            has_errored: false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<BytesMut> for WriteFrame {
-    fn from(mut buffer: BytesMut) -> Self {
-        let size = buffer.capacity();
-        if size < INITIAL_CAPACITY {
-            buffer.reserve(INITIAL_CAPACITY - size);
-        }
+    fn from(mut buffer: BytesMut) -> Self { unreachable!() 
 
-        Self {
-            buffer,
-            backpressure_boundary: INITIAL_CAPACITY,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl Borrow<ReadFrame> for RWFrames {
-    fn borrow(&self) -> &ReadFrame {
-        &self.read
-    }
+    fn borrow(&self) -> &ReadFrame { unreachable!() 
+
+}
 }
 impl BorrowMut<ReadFrame> for RWFrames {
-    fn borrow_mut(&mut self) -> &mut ReadFrame {
-        &mut self.read
-    }
+    fn borrow_mut(&mut self) -> &mut ReadFrame { unreachable!() 
+
+}
 }
 impl Borrow<WriteFrame> for RWFrames {
-    fn borrow(&self) -> &WriteFrame {
-        &self.write
-    }
+    fn borrow(&self) -> &WriteFrame { unreachable!() 
+
+}
 }
 impl BorrowMut<WriteFrame> for RWFrames {
-    fn borrow_mut(&mut self) -> &mut WriteFrame {
-        &mut self.write
-    }
+    fn borrow_mut(&mut self) -> &mut WriteFrame { unreachable!() 
+
+}
 }
 impl<T, U, R> Stream for FramedImpl<T, U, R>
 where
@@ -258,54 +258,54 @@ where
 {
     type Error = U::Error;
 
-    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        if self.state.borrow().buffer.len() >= self.state.borrow().backpressure_boundary {
-            self.as_mut().poll_flush(cx)
-        } else {
-            Poll::Ready(Ok(()))
-        }
-    }
+    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> {
-        let pinned = self.project();
-        pinned
-            .codec
-            .encode(item, &mut pinned.state.borrow_mut().buffer)?;
-        Ok(())
-    }
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        use crate::util::poll_write_buf;
-        trace!("flushing framed transport");
-        let mut pinned = self.project();
 
-        while !pinned.state.borrow_mut().buffer.is_empty() {
-            let WriteFrame { buffer, .. } = pinned.state.borrow_mut();
-            trace!(remaining = buffer.len(), "writing;");
 
-            let n = ready!(poll_write_buf(pinned.inner.as_mut(), cx, buffer))?;
 
-            if n == 0 {
-                return Poll::Ready(Err(io::Error::new(
-                    io::ErrorKind::WriteZero,
-                    "failed to \
-                     write frame to transport",
-                )
-                .into()));
-            }
-        }
+}
 
-        // Try flushing the underlying IO
-        ready!(pinned.inner.poll_flush(cx))?;
+    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> { unreachable!() 
 
-        trace!("framed transport flushed");
-        Poll::Ready(Ok(()))
-    }
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.as_mut().poll_flush(cx))?;
-        ready!(self.project().inner.poll_shutdown(cx))?;
 
-        Poll::Ready(Ok(()))
-    }
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+}
 }

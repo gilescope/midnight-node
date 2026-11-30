@@ -75,71 +75,71 @@ pub trait Visit<'v> {
 
     /// Visit an empty value.
     #[inline]
-    fn visit_empty(&mut self) -> Result<(), Error> {
-        self.visit_any(ValueBag::empty())
-    }
+    fn visit_empty(&mut self) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit an unsigned integer.
     #[inline]
-    fn visit_u64(&mut self, value: u64) -> Result<(), Error> {
-        self.visit_any(value.into())
-    }
+    fn visit_u64(&mut self, value: u64) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a signed integer.
     #[inline]
-    fn visit_i64(&mut self, value: i64) -> Result<(), Error> {
-        self.visit_any(value.into())
-    }
+    fn visit_i64(&mut self, value: i64) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a big unsigned integer.
     #[inline]
-    fn visit_u128(&mut self, value: u128) -> Result<(), Error> {
-        self.visit_any((&value).into())
-    }
+    fn visit_u128(&mut self, value: u128) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a big signed integer.
     #[inline]
-    fn visit_i128(&mut self, value: i128) -> Result<(), Error> {
-        self.visit_any((&value).into())
-    }
+    fn visit_i128(&mut self, value: i128) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a floating point.
     #[inline]
-    fn visit_f64(&mut self, value: f64) -> Result<(), Error> {
-        self.visit_any(value.into())
-    }
+    fn visit_f64(&mut self, value: f64) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a boolean.
     #[inline]
-    fn visit_bool(&mut self, value: bool) -> Result<(), Error> {
-        self.visit_any(value.into())
-    }
+    fn visit_bool(&mut self, value: bool) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a string.
     #[inline]
-    fn visit_str(&mut self, value: &str) -> Result<(), Error> {
-        self.visit_any(value.into())
-    }
+    fn visit_str(&mut self, value: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a string.
     #[inline]
-    fn visit_borrowed_str(&mut self, value: &'v str) -> Result<(), Error> {
-        self.visit_str(value)
-    }
+    fn visit_borrowed_str(&mut self, value: &'v str) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit a Unicode character.
     #[inline]
-    fn visit_char(&mut self, value: char) -> Result<(), Error> {
-        let mut b = [0; 4];
-        self.visit_str(&*value.encode_utf8(&mut b))
-    }
+    fn visit_char(&mut self, value: char) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Visit an error.
     #[inline]
     #[cfg(feature = "error")]
-    fn visit_error(&mut self, err: &(dyn crate::std::error::Error + 'static)) -> Result<(), Error> {
-        self.visit_any(ValueBag::from_dyn_error(err))
-    }
+    fn visit_error(&mut self, err: &(dyn crate::std::error::Error + 'static)) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Visit an error.
     #[inline]
@@ -147,9 +147,9 @@ pub trait Visit<'v> {
     fn visit_borrowed_error(
         &mut self,
         err: &'v (dyn crate::std::error::Error + 'static),
-    ) -> Result<(), Error> {
-        self.visit_any(ValueBag::from_dyn_error(err))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<'a, 'v, T: ?Sized> Visit<'v> for &'a mut T
@@ -157,74 +157,74 @@ where
     T: Visit<'v>,
 {
     #[inline]
-    fn visit_any(&mut self, value: ValueBag) -> Result<(), Error> {
-        (**self).visit_any(value)
-    }
+    fn visit_any(&mut self, value: ValueBag) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_empty(&mut self) -> Result<(), Error> {
-        (**self).visit_empty()
-    }
+    fn visit_empty(&mut self) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_u64(&mut self, value: u64) -> Result<(), Error> {
-        (**self).visit_u64(value)
-    }
+    fn visit_u64(&mut self, value: u64) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_i64(&mut self, value: i64) -> Result<(), Error> {
-        (**self).visit_i64(value)
-    }
+    fn visit_i64(&mut self, value: i64) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_u128(&mut self, value: u128) -> Result<(), Error> {
-        (**self).visit_u128(value)
-    }
+    fn visit_u128(&mut self, value: u128) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_i128(&mut self, value: i128) -> Result<(), Error> {
-        (**self).visit_i128(value)
-    }
+    fn visit_i128(&mut self, value: i128) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_f64(&mut self, value: f64) -> Result<(), Error> {
-        (**self).visit_f64(value)
-    }
+    fn visit_f64(&mut self, value: f64) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_bool(&mut self, value: bool) -> Result<(), Error> {
-        (**self).visit_bool(value)
-    }
+    fn visit_bool(&mut self, value: bool) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_str(&mut self, value: &str) -> Result<(), Error> {
-        (**self).visit_str(value)
-    }
+    fn visit_str(&mut self, value: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_borrowed_str(&mut self, value: &'v str) -> Result<(), Error> {
-        (**self).visit_borrowed_str(value)
-    }
+    fn visit_borrowed_str(&mut self, value: &'v str) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_char(&mut self, value: char) -> Result<(), Error> {
-        (**self).visit_char(value)
-    }
+    fn visit_char(&mut self, value: char) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "error")]
-    fn visit_error(&mut self, err: &(dyn crate::std::error::Error + 'static)) -> Result<(), Error> {
-        (**self).visit_error(err)
-    }
+    fn visit_error(&mut self, err: &(dyn crate::std::error::Error + 'static)) -> Result<(), Error> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "error")]
     fn visit_borrowed_error(
         &mut self,
         err: &'v (dyn crate::std::error::Error + 'static),
-    ) -> Result<(), Error> {
-        (**self).visit_borrowed_error(err)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<'v> ValueBag<'v> {
@@ -233,120 +233,120 @@ impl<'v> ValueBag<'v> {
     /// The visitor isn't strictly required to inspect the contents of a value bag.
     /// It's useful for simple cases where a full framework like `serde` or `sval`
     /// isn't necessary.
-    pub fn visit(&self, visitor: impl Visit<'v>) -> Result<(), Error> {
-        struct Visitor<V>(V);
+    pub fn visit(&self, visitor: impl Visit<'v>) -> Result<(), Error> { unreachable!() 
 
-        impl<'v, V> InternalVisitor<'v> for Visitor<V>
-        where
-            V: Visit<'v>,
-        {
-            fn fill(&mut self, v: &dyn crate::fill::Fill) -> Result<(), Error> {
-                v.fill(crate::fill::Slot::new(self))
-            }
 
-            fn debug(&mut self, v: &dyn internal::fmt::Debug) -> Result<(), Error> {
-                self.0.visit_any(ValueBag::from_dyn_debug(v))
-            }
 
-            fn display(&mut self, v: &dyn internal::fmt::Display) -> Result<(), Error> {
-                self.0.visit_any(ValueBag::from_dyn_display(v))
-            }
 
-            fn u64(&mut self, v: u64) -> Result<(), Error> {
-                self.0.visit_u64(v)
-            }
 
-            fn i64(&mut self, v: i64) -> Result<(), Error> {
-                self.0.visit_i64(v)
-            }
 
-            fn u128(&mut self, v: &u128) -> Result<(), Error> {
-                self.0.visit_u128(*v)
-            }
 
-            fn i128(&mut self, v: &i128) -> Result<(), Error> {
-                self.0.visit_i128(*v)
-            }
 
-            fn f64(&mut self, v: f64) -> Result<(), Error> {
-                self.0.visit_f64(v)
-            }
 
-            fn bool(&mut self, v: bool) -> Result<(), Error> {
-                self.0.visit_bool(v)
-            }
 
-            fn char(&mut self, v: char) -> Result<(), Error> {
-                self.0.visit_char(v)
-            }
 
-            fn str(&mut self, v: &str) -> Result<(), Error> {
-                self.0.visit_str(v)
-            }
 
-            fn borrowed_str(&mut self, v: &'v str) -> Result<(), Error> {
-                self.0.visit_borrowed_str(v)
-            }
 
-            fn none(&mut self) -> Result<(), Error> {
-                self.0.visit_empty()
-            }
 
-            #[cfg(feature = "error")]
-            fn error(&mut self, v: &(dyn internal::error::Error + 'static)) -> Result<(), Error> {
-                self.0.visit_error(v)
-            }
 
-            #[cfg(feature = "error")]
-            fn borrowed_error(
-                &mut self,
-                v: &'v (dyn internal::error::Error + 'static),
-            ) -> Result<(), Error> {
-                self.0.visit_borrowed_error(v)
-            }
 
-            #[cfg(feature = "sval2")]
-            fn sval2(&mut self, v: &dyn internal::sval::v2::Value) -> Result<(), Error> {
-                if internal::sval::v2::internal_visit(v, self) {
-                    Ok(())
-                } else {
-                    self.0.visit_any(ValueBag::from_dyn_sval2(v))
-                }
-            }
 
-            #[cfg(feature = "sval2")]
-            fn borrowed_sval2(
-                &mut self,
-                v: &'v dyn internal::sval::v2::Value,
-            ) -> Result<(), Error> {
-                if internal::sval::v2::borrowed_internal_visit(v, self) {
-                    Ok(())
-                } else {
-                    self.0.visit_any(ValueBag::from_dyn_sval2(v))
-                }
-            }
 
-            #[cfg(feature = "serde1")]
-            fn serde1(&mut self, v: &dyn internal::serde::v1::Serialize) -> Result<(), Error> {
-                if internal::serde::v1::internal_visit(v, self) {
-                    Ok(())
-                } else {
-                    self.0.visit_any(ValueBag::from_dyn_serde1(v))
-                }
-            }
 
-            #[cfg(feature = "seq")]
-            fn seq(&mut self, v: &dyn internal::seq::Seq) -> Result<(), Error> {
-                self.0.visit_any(ValueBag::from_dyn_seq(v))
-            }
 
-            fn poisoned(&mut self, msg: &'static str) -> Result<(), Error> {
-                Err(Error::msg(msg))
-            }
-        }
 
-        self.internal_visit(&mut Visitor(visitor))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

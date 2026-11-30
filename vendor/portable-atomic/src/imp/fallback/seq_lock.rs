@@ -35,62 +35,62 @@ impl SeqLock {
     ///
     /// This method should be called before optimistic reads.
     #[inline]
-    pub(super) fn optimistic_read(&self, order: Ordering) -> Option<State> {
-        if unlikely(order == Ordering::SeqCst) {
-            sc_fence();
-        }
-        let state = self.state.load(Ordering::Acquire);
-        if state == LOCKED { None } else { Some(state) }
-    }
+    pub(super) fn optimistic_read(&self, order: Ordering) -> Option<State> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the current stamp is equal to `stamp`.
     ///
     /// This method should be called after optimistic reads to check whether they are valid. The
     /// argument `stamp` should correspond to the one returned by method `optimistic_read`.
     #[inline]
-    pub(super) fn validate_read(&self, stamp: State, order: Ordering) -> bool {
-        atomic::fence(Ordering::Acquire);
-        let result = self.state.load(Ordering::Relaxed) == stamp;
-        if unlikely(order == Ordering::SeqCst) && result {
-            sc_fence();
-        }
-        result
-    }
+    pub(super) fn validate_read(&self, stamp: State, order: Ordering) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Grabs the lock for writing.
     #[inline]
-    pub(super) fn write(&self, order: Ordering) -> SeqLockWriteGuard<'_> {
-        let emit_sc_fence = order == Ordering::SeqCst;
-        if unlikely(emit_sc_fence) {
-            sc_fence();
-        }
+    pub(super) fn write(&self, order: Ordering) -> SeqLockWriteGuard<'_> { unreachable!() 
 
-        // Get current interrupt state and disable interrupts when the user
-        // explicitly declares that privileged instructions are available.
-        #[cfg(portable_atomic_unsafe_assume_privileged)]
-        let interrupt_state = interrupt::disable();
 
-        let mut backoff = Backoff::new();
-        loop {
-            let previous = self.state.swap(LOCKED, Ordering::Acquire);
 
-            if previous != LOCKED {
-                atomic::fence(Ordering::Release);
 
-                return SeqLockWriteGuard {
-                    lock: self,
-                    state: previous,
-                    #[cfg(portable_atomic_unsafe_assume_privileged)]
-                    interrupt_state,
-                    emit_sc_fence,
-                };
-            }
 
-            while self.state.load(Ordering::Relaxed) == LOCKED {
-                backoff.snooze();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An RAII guard that releases the lock and increments the stamp when dropped.
@@ -112,48 +112,48 @@ pub(super) struct SeqLockWriteGuard<'a> {
 impl SeqLockWriteGuard<'_> {
     /// Releases the lock without incrementing the stamp.
     #[inline]
-    pub(super) fn abort(self) {
-        // We specifically don't want to call drop(), since that's
-        // what increments the stamp.
-        let this = ManuallyDrop::new(self);
+    pub(super) fn abort(self) { unreachable!() 
 
-        // Restore the stamp.
-        //
-        // Release ordering for synchronizing with `optimistic_read`.
-        this.lock.state.store(this.state, Ordering::Release);
 
-        // Restore interrupt state.
-        // SAFETY: the state was retrieved by the previous `disable`.
-        #[cfg(portable_atomic_unsafe_assume_privileged)]
-        unsafe {
-            interrupt::restore(this.interrupt_state);
-        }
 
-        if unlikely(this.emit_sc_fence) {
-            sc_fence();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for SeqLockWriteGuard<'_> {
     #[inline]
-    fn drop(&mut self) {
-        // Release the lock and increment the stamp.
-        //
-        // Release ordering for synchronizing with `optimistic_read`.
-        self.lock.state.store(self.state.wrapping_add(2), Ordering::Release);
+    fn drop(&mut self) { unreachable!() 
 
-        // Restore interrupt state.
-        // SAFETY: the state was retrieved by the previous `disable`.
-        #[cfg(portable_atomic_unsafe_assume_privileged)]
-        unsafe {
-            interrupt::restore(self.interrupt_state);
-        }
 
-        if unlikely(self.emit_sc_fence) {
-            sc_fence();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

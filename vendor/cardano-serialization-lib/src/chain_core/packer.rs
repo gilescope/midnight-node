@@ -7,13 +7,13 @@ const INITIAL_BUFFERED_CAPACITY: usize = 2048;
 
 pub struct Codec<I>(I);
 impl<I> Codec<I> {
-    pub fn new(inner: I) -> Self {
-        Codec(inner)
-    }
+    pub fn new(inner: I) -> Self { unreachable!() 
 
-    pub fn into_inner(self) -> I {
-        self.0
-    }
+}
+
+    pub fn into_inner(self) -> I { unreachable!() 
+
+}
 }
 
 pub struct Buffered<I: std::io::Write>(I, Codec<Vec<u8>>);
@@ -26,165 +26,165 @@ pub struct Hole<T> {
 
 impl<R: std::io::BufRead> Codec<R> {
     #[inline]
-    pub fn get_u8(&mut self) -> std::io::Result<u8> {
-        let mut buf = [0u8; 1];
-        self.0.read_exact(&mut buf)?;
-        Ok(buf[0])
-    }
+    pub fn get_u8(&mut self) -> std::io::Result<u8> { unreachable!() 
+
+
+
+}
     #[inline]
-    pub fn get_u16(&mut self) -> std::io::Result<u16> {
-        let mut buf = [0u8; 2];
-        self.0.read_exact(&mut buf)?;
-        Ok(u16::from_be_bytes(buf))
-    }
+    pub fn get_u16(&mut self) -> std::io::Result<u16> { unreachable!() 
+
+
+
+}
     #[inline]
-    pub fn get_u32(&mut self) -> std::io::Result<u32> {
-        let mut buf = [0u8; 4];
-        self.0.read_exact(&mut buf)?;
-        Ok(u32::from_be_bytes(buf))
-    }
+    pub fn get_u32(&mut self) -> std::io::Result<u32> { unreachable!() 
+
+
+
+}
     #[inline]
-    pub fn get_u64(&mut self) -> std::io::Result<u64> {
-        let mut buf = [0u8; 8];
-        self.0.read_exact(&mut buf)?;
-        Ok(u64::from_be_bytes(buf))
-    }
+    pub fn get_u64(&mut self) -> std::io::Result<u64> { unreachable!() 
+
+
+
+}
     #[inline]
-    pub fn get_u128(&mut self) -> std::io::Result<u128> {
-        let mut buf = [0u8; 16];
-        self.0.read_exact(&mut buf)?;
-        Ok(u128::from_be_bytes(buf))
-    }
+    pub fn get_u128(&mut self) -> std::io::Result<u128> { unreachable!() 
+
+
+
+}
     #[inline]
-    pub fn get_bytes(&mut self, n: usize) -> std::io::Result<Vec<u8>> {
-        let mut buf = vec![0u8; n];
-        self.0.read_exact(&mut buf)?;
-        Ok(buf)
-    }
+    pub fn get_bytes(&mut self, n: usize) -> std::io::Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 }
 impl<W: std::io::Write> Codec<W> {
     #[inline]
-    pub fn buffered(self) -> Buffered<W> {
-        Buffered(self.0, Codec(Vec::with_capacity(INITIAL_BUFFERED_CAPACITY)))
-    }
+    pub fn buffered(self) -> Buffered<W> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn put_u8(&mut self, v: u8) -> std::io::Result<()> {
-        self.0.write_all(&[v])
-    }
+    pub fn put_u8(&mut self, v: u8) -> std::io::Result<()> { unreachable!() 
+
+}
     #[inline]
-    pub fn put_u16(&mut self, v: u16) -> std::io::Result<()> {
-        self.0.write_all(&v.to_be_bytes())
-    }
+    pub fn put_u16(&mut self, v: u16) -> std::io::Result<()> { unreachable!() 
+
+}
     #[inline]
-    pub fn put_u32(&mut self, v: u32) -> std::io::Result<()> {
-        self.0.write_all(&v.to_be_bytes())
-    }
+    pub fn put_u32(&mut self, v: u32) -> std::io::Result<()> { unreachable!() 
+
+}
     #[inline]
-    pub fn put_u64(&mut self, v: u64) -> std::io::Result<()> {
-        self.0.write_all(&v.to_be_bytes())
-    }
+    pub fn put_u64(&mut self, v: u64) -> std::io::Result<()> { unreachable!() 
+
+}
     #[inline]
-    pub fn put_u128(&mut self, v: u128) -> std::io::Result<()> {
-        self.0.write_all(&v.to_be_bytes())
-    }
+    pub fn put_u128(&mut self, v: u128) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 impl<W: std::io::Write> Buffered<W> {
     #[inline]
-    pub fn hole<T>(&mut self, len: usize) -> std::io::Result<Hole<T>> {
-        use std::io::Write;
-        let start = (self.1).0.len();
-        let end = start + len;
-        let buf = vec![0; len];
-        self.write_all(&buf)?;
-        Ok(Hole {
-            _marker: std::marker::PhantomData,
-            start: start,
-            end: end,
-        })
-    }
+    pub fn hole<T>(&mut self, len: usize) -> std::io::Result<Hole<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn into_inner(self) -> std::io::Result<Codec<W>> {
-        let mut codec = Codec(self.0);
-        let buffer = (self.1).0;
-        codec.0.write_all(&buffer)?;
-        Ok(codec)
-    }
+    pub fn into_inner(self) -> std::io::Result<Codec<W>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn fill_hole_u8(&mut self, hole: Hole<u8>, value: u8) {
-        (self.1).0[hole.start..hole.end].copy_from_slice(&[value])
-    }
+    pub fn fill_hole_u8(&mut self, hole: Hole<u8>, value: u8) { unreachable!() 
+
+}
     #[inline]
-    pub fn fill_hole_u16(&mut self, hole: Hole<u16>, value: u16) {
-        (self.1).0[hole.start..hole.end].copy_from_slice(&value.to_be_bytes())
-    }
+    pub fn fill_hole_u16(&mut self, hole: Hole<u16>, value: u16) { unreachable!() 
+
+}
     #[inline]
-    pub fn fill_hole_u32(&mut self, hole: Hole<u32>, value: u32) {
-        (self.1).0[hole.start..hole.end].copy_from_slice(&value.to_be_bytes())
-    }
+    pub fn fill_hole_u32(&mut self, hole: Hole<u32>, value: u32) { unreachable!() 
+
+}
     #[inline]
-    pub fn fill_hole_u64(&mut self, hole: Hole<u64>, value: u64) {
-        (self.1).0[hole.start..hole.end].copy_from_slice(&value.to_be_bytes())
-    }
+    pub fn fill_hole_u64(&mut self, hole: Hole<u64>, value: u64) { unreachable!() 
+
+}
     #[inline]
-    pub fn fill_hole_u128(&mut self, hole: Hole<u128>, value: u128) {
-        (self.1).0[hole.start..hole.end].copy_from_slice(&value.to_be_bytes())
-    }
+    pub fn fill_hole_u128(&mut self, hole: Hole<u128>, value: u128) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn buffered_len(&self) -> usize {
-        (self.1).0.len()
-    }
+    pub fn buffered_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<R: std::io::Read> std::io::Read for Codec<R> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        self.0.read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> { unreachable!() 
+
+}
 }
 impl<BR: std::io::BufRead> std::io::BufRead for Codec<BR> {
     #[inline]
-    fn fill_buf(&mut self) -> std::io::Result<&[u8]> {
-        self.0.fill_buf()
-    }
+    fn fill_buf(&mut self) -> std::io::Result<&[u8]> { unreachable!() 
+
+}
     #[inline]
-    fn consume(&mut self, amt: usize) {
-        self.0.consume(amt)
-    }
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 }
 impl<W: std::io::Write> std::io::Write for Codec<W> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.0.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
+
+}
     #[inline]
-    fn flush(&mut self) -> std::io::Result<()> {
-        self.0.flush()
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 impl<W: std::io::Write> std::io::Write for Buffered<W> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.1.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
+
+}
     #[inline]
-    fn flush(&mut self) -> std::io::Result<()> {
-        self.1.flush()
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 impl<I: std::io::Write> std::ops::Deref for Buffered<I> {
     type Target = Codec<Vec<u8>>;
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.1
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 impl<I: std::io::Write> std::ops::DerefMut for Buffered<I> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.1
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }

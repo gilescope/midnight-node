@@ -101,17 +101,17 @@ impl<T> GcHeapOutOfMemory<T> {
     }
 
     #[cfg(feature = "gc")]
-    pub(crate) fn map_inner<U>(self, f: impl FnOnce(T) -> U) -> GcHeapOutOfMemory<U> {
-        GcHeapOutOfMemory {
-            inner: f(self.inner),
-            bytes_needed: self.bytes_needed,
-        }
-    }
+    pub(crate) fn map_inner<U>(self, f: impl FnOnce(T) -> U) -> GcHeapOutOfMemory<U> { unreachable!() 
+
+
+
+
+}
 
     /// Recover this error's inner host value.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Take this error's inner host value, but also retain this
     /// `GcHeapOutOfMemory` with `T` replaced with `()`.

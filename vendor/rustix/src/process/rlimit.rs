@@ -23,8 +23,8 @@ pub struct Rlimit {
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/getrlimit.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/getrlimit.2.html
 #[inline]
-pub fn getrlimit(resource: Resource) -> Rlimit {
-    backend::process::syscalls::getrlimit(resource)
+pub fn getrlimit(resource: Resource) -> Rlimit { unreachable!() 
+
 }
 
 /// `setrlimit(resource, new)`—Set a process resource limit value.
@@ -36,8 +36,8 @@ pub fn getrlimit(resource: Resource) -> Rlimit {
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/setrlimit.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/setrlimit.2.html
 #[inline]
-pub fn setrlimit(resource: Resource, new: Rlimit) -> io::Result<()> {
-    backend::process::syscalls::setrlimit(resource, new)
+pub fn setrlimit(resource: Resource, new: Rlimit) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `prlimit(pid, resource, new)`—Get and set a process resource limit value.
@@ -48,6 +48,6 @@ pub fn setrlimit(resource: Resource, new: Rlimit) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/prlimit.2.html
 #[cfg(linux_kernel)]
 #[inline]
-pub fn prlimit(pid: Option<Pid>, resource: Resource, new: Rlimit) -> io::Result<Rlimit> {
-    backend::process::syscalls::prlimit(pid, resource, new)
+pub fn prlimit(pid: Option<Pid>, resource: Resource, new: Rlimit) -> io::Result<Rlimit> { unreachable!() 
+
 }

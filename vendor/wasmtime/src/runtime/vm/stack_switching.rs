@@ -51,9 +51,9 @@ pub struct VMContObj {
 }
 
 impl VMContObj {
-    pub fn new(contref: NonNull<VMContRef>, revision: u64) -> Self {
-        Self { contref, revision }
-    }
+    pub fn new(contref: NonNull<VMContRef>, revision: u64) -> Self { unreachable!() 
+
+}
 
     /// Construction a VMContinuationObject from a pointer and revision
     ///
@@ -63,9 +63,9 @@ impl VMContObj {
     ///
     /// Behavior will be undefined if a pointer to data that is not a
     /// VMContRef is provided.
-    pub unsafe fn from_raw_parts(contref: *mut u8, revision: u64) -> Option<Self> {
-        NonNull::new(contref.cast::<VMContRef>()).map(|contref| Self::new(contref, revision))
-    }
+    pub unsafe fn from_raw_parts(contref: *mut u8, revision: u64) -> Option<Self> { unreachable!() 
+
+}
 }
 
 unsafe impl Send for VMContObj {}
@@ -142,12 +142,12 @@ impl VMCommonStackInformation {
 
 impl VMStackLimits {
     /// Default value, but uses the given value for `stack_limit`.
-    pub fn with_stack_limit(stack_limit: usize) -> Self {
-        Self {
-            stack_limit,
-            ..Default::default()
-        }
-    }
+    pub fn with_stack_limit(stack_limit: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[repr(C)]
@@ -175,9 +175,9 @@ impl<T> VMHostArray<T> {
     }
 
     /// Makes `Array` empty.
-    pub fn clear(&mut self) {
-        *self = Self::empty();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 /// Type used for passing payloads to and from continuations. The actual type
@@ -242,54 +242,54 @@ impl VMContRef {
         &self.stack
     }
 
-    pub fn detach_stack(&mut self) -> VMContinuationStack {
-        core::mem::replace(&mut self.stack, VMContinuationStack::unallocated())
-    }
+    pub fn detach_stack(&mut self) -> VMContinuationStack { unreachable!() 
+
+}
 
     /// This is effectively a `Default` implementation, without calling it
     /// so. Used to create `VMContRef`s when initializing pooling allocator.
-    pub fn empty() -> Self {
-        let limits = VMStackLimits::with_stack_limit(Default::default());
-        let state = VMStackState::Fresh;
-        let handlers = VMHandlerList::empty();
-        let common_stack_information = VMCommonStackInformation {
-            limits,
-            state,
-            handlers,
-            first_switch_handler_index: 0,
-        };
-        let parent_chain = VMStackChain::Absent;
-        let last_ancestor = core::ptr::null_mut();
-        let stack = VMContinuationStack::unallocated();
-        let args = VMPayloads::empty();
-        let values = VMPayloads::empty();
-        let revision = 0;
-        let _marker = PhantomPinned;
+    pub fn empty() -> Self { unreachable!() 
 
-        Self {
-            common_stack_information,
-            parent_chain,
-            last_ancestor,
-            stack,
-            args,
-            values,
-            revision,
-            _marker,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for VMContRef {
-    fn drop(&mut self) {
-        // Note that continuation references do not own their parents, and we
-        // don't drop them here.
+    fn drop(&mut self) { unreachable!() 
 
-        // We would like to enforce the invariant that any continuation that
-        // was created for a cont.new (rather than, say, just living in a
-        // pool and never being touched), either ran to completion or was
-        // cancelled. But failing to do so should yield a custom error,
-        // instead of panicking here.
-    }
+
+
+
+
+
+
+
+}
 }
 
 // These are required so the WasmFX pooling allocator can store a Vec of
@@ -447,9 +447,9 @@ pub enum VMStackChain {
 
 impl VMStackChain {
     /// Indicates if `self` is a `InitialStack` variant.
-    pub fn is_initial_stack(&self) -> bool {
-        matches!(self, VMStackChain::InitialStack(_))
-    }
+    pub fn is_initial_stack(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over the continuations in this chain.
     /// We don't implement `IntoIterator` because our iterator is unsafe, so at

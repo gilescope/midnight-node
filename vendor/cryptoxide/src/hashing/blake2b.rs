@@ -39,13 +39,13 @@ impl<const BITS: usize> Blake2b<BITS> {
     pub const BLOCK_BYTES: usize = Engine::BLOCK_BYTES;
 
     /// Create a new context for this algorithm
-    pub fn new() -> Context<BITS> {
-        Context::new()
-    }
+    pub fn new() -> Context<BITS> { unreachable!() 
+
+}
     /// Create a new context with a key for this algorithm
-    pub fn new_keyed(key: &[u8]) -> Context<BITS> {
-        Context::new_keyed(key)
-    }
+    pub fn new_keyed(key: &[u8]) -> Context<BITS> { unreachable!() 
+
+}
 }
 
 /// Blake2b Context
@@ -70,111 +70,111 @@ impl<const BITS: usize> Context<BITS> {
     ///
     /// the size in bytes need to be between 0 (non included) and 64 bytes (included),
     /// which means BITS need to be between 1 and 512.
-    pub fn new() -> Self {
-        assert!(BITS > 0 && ((BITS + 7) / 8) <= Engine::MAX_OUTLEN);
-        Self::new_keyed(&[])
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+}
 
     /// Similar to `new` but also takes a variable size key
     /// to tweak the context initialization
-    pub fn new_keyed(key: &[u8]) -> Self {
-        assert!(BITS > 0 && ((BITS + 7) / 8) <= Engine::MAX_OUTLEN);
-        assert!(key.len() <= Engine::MAX_KEYLEN);
+    pub fn new_keyed(key: &[u8]) -> Self { unreachable!() 
 
-        let mut buf = [0u8; Engine::BLOCK_BYTES];
 
-        let eng = Engine::new((BITS + 7) / 8, key.len());
-        let buflen = if !key.is_empty() {
-            buf[0..key.len()].copy_from_slice(key);
-            Engine::BLOCK_BYTES
-        } else {
-            0
-        };
 
-        Self { eng, buf, buflen }
-    }
 
-    pub fn update(mut self, input: &[u8]) -> Self {
-        self.update_mut(input);
-        self
-    }
 
-    pub fn update_mut(&mut self, mut input: &[u8]) {
-        if input.is_empty() {
-            return;
-        }
-        let fill = Engine::BLOCK_BYTES - self.buflen;
 
-        if input.len() > fill {
-            self.buf[self.buflen..self.buflen + fill].copy_from_slice(&input[0..fill]);
-            self.buflen = 0;
-            self.eng.increment_counter(Engine::BLOCK_BYTES_NATIVE);
-            self.eng
-                .compress(&self.buf[0..Engine::BLOCK_BYTES], LastBlock::No);
 
-            input = &input[fill..];
 
-            while input.len() > Engine::BLOCK_BYTES {
-                self.eng.increment_counter(Engine::BLOCK_BYTES_NATIVE);
-                self.eng
-                    .compress(&input[0..Engine::BLOCK_BYTES], LastBlock::No);
-                input = &input[Engine::BLOCK_BYTES..];
-            }
-        }
-        self.buf[self.buflen..self.buflen + input.len()].copy_from_slice(input);
-        self.buflen += input.len();
-    }
 
-    fn internal_final(&mut self) {
-        self.eng.increment_counter(self.buflen as u64);
-        zero(&mut self.buf[self.buflen..]);
-        self.eng
-            .compress(&self.buf[0..Engine::BLOCK_BYTES], LastBlock::Yes);
 
-        write_u64v_le(&mut self.buf[0..64], &self.eng.h);
-    }
 
-    pub fn finalize_at(mut self, out: &mut [u8]) {
-        assert!(out.len() == ((BITS + 7) / 8));
-        self.internal_final();
-        out.copy_from_slice(&self.buf[0..out.len()]);
-    }
 
-    pub fn finalize_reset_at(&mut self, out: &mut [u8]) {
-        assert!(out.len() == ((BITS + 7) / 8));
-        self.internal_final();
-        out.copy_from_slice(&self.buf[0..out.len()]);
-        self.reset();
-    }
 
-    pub fn finalize_reset_with_key_at(&mut self, key: &[u8], out: &mut [u8]) {
-        assert!(out.len() == ((BITS + 7) / 8));
-        self.internal_final();
-        out.copy_from_slice(&self.buf[0..out.len()]);
-        self.reset_with_key(key);
-    }
+
+}
+
+    pub fn update(mut self, input: &[u8]) -> Self { unreachable!() 
+
+
+}
+
+    pub fn update_mut(&mut self, mut input: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn internal_final(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn finalize_at(mut self, out: &mut [u8]) { unreachable!() 
+
+
+
+}
+
+    pub fn finalize_reset_at(&mut self, out: &mut [u8]) { unreachable!() 
+
+
+
+
+}
+
+    pub fn finalize_reset_with_key_at(&mut self, key: &[u8], out: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Reset the context to the state after calling `new`
-    pub fn reset(&mut self) {
-        self.eng.reset((BITS + 7) / 8, 0);
-        self.buflen = 0;
-        zero(&mut self.buf[..]);
-    }
+    pub fn reset(&mut self) { unreachable!() 
 
-    pub fn reset_with_key(&mut self, key: &[u8]) {
-        assert!(key.len() <= Engine::MAX_KEYLEN);
 
-        self.eng.reset((BITS + 7) / 8, key.len());
-        zero(&mut self.buf[..]);
 
-        if !key.is_empty() {
-            self.buf[0..key.len()].copy_from_slice(key);
-            self.buflen = Engine::BLOCK_BYTES;
-        } else {
-            self.buf = [0; Engine::BLOCK_BYTES];
-            self.buflen = 0;
-        }
-    }
+}
+
+    pub fn reset_with_key(&mut self, key: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ContextDyn {
@@ -209,10 +209,10 @@ impl ContextDyn {
         }
     }
 
-    pub fn update(mut self, input: &[u8]) -> Self {
-        self.update_mut(input);
-        self
-    }
+    pub fn update(mut self, input: &[u8]) -> Self { unreachable!() 
+
+
+}
 
     pub fn update_mut(&mut self, mut input: &[u8]) {
         if input.is_empty() {
@@ -249,11 +249,11 @@ impl ContextDyn {
         write_u64v_le(&mut self.buf[0..64], &self.eng.h);
     }
 
-    pub fn finalize_at(mut self, out: &mut [u8]) {
-        assert!(out.len() == self.outlen);
-        self.internal_final();
-        out.copy_from_slice(&self.buf[0..out.len()]);
-    }
+    pub fn finalize_at(mut self, out: &mut [u8]) { unreachable!() 
+
+
+
+}
 
     pub fn finalize_reset_at(&mut self, out: &mut [u8]) {
         assert!(out.len() == self.outlen);
@@ -262,12 +262,12 @@ impl ContextDyn {
         self.reset();
     }
 
-    pub fn finalize_reset_with_key_at(&mut self, key: &[u8], out: &mut [u8]) {
-        assert!(out.len() == self.outlen);
-        self.internal_final();
-        out.copy_from_slice(&self.buf[0..out.len()]);
-        self.reset_with_key(key);
-    }
+    pub fn finalize_reset_with_key_at(&mut self, key: &[u8], out: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Reset the context to the state after calling `new`
     pub fn reset(&mut self) {
@@ -276,24 +276,24 @@ impl ContextDyn {
         zero(&mut self.buf[..]);
     }
 
-    pub fn reset_with_key(&mut self, key: &[u8]) {
-        assert!(key.len() <= Engine::MAX_KEYLEN);
+    pub fn reset_with_key(&mut self, key: &[u8]) { unreachable!() 
 
-        self.eng.reset(self.outlen, key.len());
-        zero(&mut self.buf[..]);
 
-        if !key.is_empty() {
-            self.buf[0..key.len()].copy_from_slice(key);
-            self.buflen = Engine::BLOCK_BYTES;
-        } else {
-            self.buf = [0; Engine::BLOCK_BYTES];
-            self.buflen = 0;
-        }
-    }
 
-    pub fn output_bits(&self) -> usize {
-        self.outlen * 8
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn output_bits(&self) -> usize { unreachable!() 
+
+}
 }
 
 // Due to limitation of const generic, we can't define finalize in the generic context, so instead

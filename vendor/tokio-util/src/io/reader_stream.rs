@@ -65,13 +65,13 @@ impl<R: AsyncRead> ReaderStream<R> {
     ///
     /// [`AsyncRead`]: tokio::io::AsyncRead
     /// [`Stream`]: futures_core::Stream
-    pub fn new(reader: R) -> Self {
-        ReaderStream {
-            reader: Some(reader),
-            buf: BytesMut::new(),
-            capacity: DEFAULT_CAPACITY,
-        }
-    }
+    pub fn new(reader: R) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert an [`AsyncRead`] into a [`Stream`] with item type
     /// `Result<Bytes, std::io::Error>`,
@@ -79,45 +79,45 @@ impl<R: AsyncRead> ReaderStream<R> {
     ///
     /// [`AsyncRead`]: tokio::io::AsyncRead
     /// [`Stream`]: futures_core::Stream
-    pub fn with_capacity(reader: R, capacity: usize) -> Self {
-        ReaderStream {
-            reader: Some(reader),
-            buf: BytesMut::with_capacity(capacity),
-            capacity,
-        }
-    }
+    pub fn with_capacity(reader: R, capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: AsyncRead> Stream for ReaderStream<R> {
     type Item = std::io::Result<Bytes>;
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        use crate::util::poll_read_buf;
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let mut this = self.as_mut().project();
 
-        let reader = match this.reader.as_pin_mut() {
-            Some(r) => r,
-            None => return Poll::Ready(None),
-        };
 
-        if this.buf.capacity() == 0 {
-            this.buf.reserve(*this.capacity);
-        }
 
-        match poll_read_buf(reader, cx, &mut this.buf) {
-            Poll::Pending => Poll::Pending,
-            Poll::Ready(Err(err)) => {
-                self.project().reader.set(None);
-                Poll::Ready(Some(Err(err)))
-            }
-            Poll::Ready(Ok(0)) => {
-                self.project().reader.set(None);
-                Poll::Ready(None)
-            }
-            Poll::Ready(Ok(_)) => {
-                let chunk = this.buf.split();
-                Poll::Ready(Some(Ok(chunk.freeze())))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

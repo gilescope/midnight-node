@@ -167,47 +167,47 @@ impl Month {
     /// Get the length in days of the month
     ///
     /// Yields `None` if `year` is out of range for `NaiveDate`.
-    pub fn num_days(&self, year: i32) -> Option<u8> {
-        Some(match *self {
-            Month::January => 31,
-            Month::February => match NaiveDate::from_ymd_opt(year, 2, 1)?.leap_year() {
-                true => 29,
-                false => 28,
-            },
-            Month::March => 31,
-            Month::April => 30,
-            Month::May => 31,
-            Month::June => 30,
-            Month::July => 31,
-            Month::August => 31,
-            Month::September => 30,
-            Month::October => 31,
-            Month::November => 30,
-            Month::December => 31,
-        })
-    }
+    pub fn num_days(&self, year: i32) -> Option<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for Month {
     type Error = OutOfRange;
 
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match value {
-            1 => Ok(Month::January),
-            2 => Ok(Month::February),
-            3 => Ok(Month::March),
-            4 => Ok(Month::April),
-            5 => Ok(Month::May),
-            6 => Ok(Month::June),
-            7 => Ok(Month::July),
-            8 => Ok(Month::August),
-            9 => Ok(Month::September),
-            10 => Ok(Month::October),
-            11 => Ok(Month::November),
-            12 => Ok(Month::December),
-            _ => Err(OutOfRange::new()),
-        }
-    }
+    fn try_from(value: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl num_traits::FromPrimitive for Month {
@@ -217,33 +217,33 @@ impl num_traits::FromPrimitive for Month {
     /// ---------------------------| -------------------- | --------------------- | ... | -----
     /// ``:                        | Some(Month::January) | Some(Month::February) | ... | Some(Month::December)
     #[inline]
-    fn from_u64(n: u64) -> Option<Month> {
-        Self::from_u32(n as u32)
-    }
+    fn from_u64(n: u64) -> Option<Month> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_i64(n: i64) -> Option<Month> {
-        Self::from_u32(n as u32)
-    }
+    fn from_i64(n: i64) -> Option<Month> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u32(n: u32) -> Option<Month> {
-        match n {
-            1 => Some(Month::January),
-            2 => Some(Month::February),
-            3 => Some(Month::March),
-            4 => Some(Month::April),
-            5 => Some(Month::May),
-            6 => Some(Month::June),
-            7 => Some(Month::July),
-            8 => Some(Month::August),
-            9 => Some(Month::September),
-            10 => Some(Month::October),
-            11 => Some(Month::November),
-            12 => Some(Month::December),
-            _ => None,
-        }
-    }
+    fn from_u32(n: u32) -> Option<Month> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A duration in calendar months
@@ -278,22 +278,22 @@ impl std::error::Error for ParseMonthError {}
 impl core::error::Error for ParseMonthError {}
 
 impl fmt::Display for ParseMonthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ParseMonthError {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ParseMonthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ParseMonthError {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for ParseMonthError {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "ParseMonthError {{ .. }}")
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -307,9 +307,9 @@ mod month_serde {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: ser::Serializer,
-        {
-            serializer.collect_str(self.name())
-        }
+        { unreachable!() 
+
+}
     }
 
     struct MonthVisitor;
@@ -317,25 +317,25 @@ mod month_serde {
     impl de::Visitor<'_> for MonthVisitor {
         type Value = Month;
 
-        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.write_str("Month")
-        }
+        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            value.parse().map_err(|_| E::custom("short (3-letter) or full month names expected"))
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'de> de::Deserialize<'de> for Month {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: de::Deserializer<'de>,
-        {
-            deserializer.deserialize_str(MonthVisitor)
-        }
+        { unreachable!() 
+
+}
     }
 }
 

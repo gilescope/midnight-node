@@ -214,40 +214,40 @@ impl serde::Serialize for TransactionMetadatum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let json_str = decode_metadatum_to_json_str(self, MetadataJsonSchema::DetailedSchema)
-            .map_err(|e| serde::ser::Error::custom(&format!("{:?}", e)))?;
-        serializer.serialize_str(&json_str)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for TransactionMetadatum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        encode_json_str_to_metadatum(s.clone(), MetadataJsonSchema::DetailedSchema).map_err(|e| {
-            serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&s),
-                &format!("{:?}", e).as_str(),
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // just for now we'll do json-in-json until I can figure this out better
 // TODO: maybe not generate this? or how do we do this?
 impl JsonSchema for TransactionMetadatum {
-    fn schema_name() -> String {
-        String::from("TransactionMetadatum")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 pub type TransactionMetadatumLabel = BigNum;
@@ -321,36 +321,36 @@ impl serde::Serialize for GeneralTransactionMetadata {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let map = self.0.iter().collect::<std::collections::BTreeMap<_, _>>();
-        map.serialize(serializer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for GeneralTransactionMetadata {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let map = <std::collections::BTreeMap<_, _> as serde::de::Deserialize>::deserialize(
-            deserializer,
-        )?;
-        Ok(Self(map.into_iter().collect()))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl JsonSchema for GeneralTransactionMetadata {
-    fn schema_name() -> String {
-        String::from("GeneralTransactionMetadata")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        std::collections::BTreeMap::<TransactionMetadatumLabel, TransactionMetadatum>::json_schema(
-            gen,
-        )
-    }
-    fn is_referenceable() -> bool {
-        std::collections::BTreeMap::<TransactionMetadatumLabel, TransactionMetadatum>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 #[wasm_bindgen]
@@ -363,11 +363,11 @@ pub struct AuxiliaryData {
 }
 
 impl std::cmp::PartialEq<Self> for AuxiliaryData {
-    fn eq(&self, other: &Self) -> bool {
-        self.metadata.eq(&other.metadata)
-            && self.native_scripts.eq(&other.native_scripts)
-            && self.plutus_scripts.eq(&other.plutus_scripts)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl std::cmp::Eq for AuxiliaryData {}
@@ -483,11 +483,11 @@ pub enum MetadataJsonSchema {
     DetailedSchema,
 }
 
-fn supports_tagged_values(schema: MetadataJsonSchema) -> bool {
-    match schema {
-        MetadataJsonSchema::NoConversions | MetadataJsonSchema::BasicConversions => false,
-        MetadataJsonSchema::DetailedSchema => true,
-    }
+fn supports_tagged_values(schema: MetadataJsonSchema) -> bool { unreachable!() 
+
+
+
+
 }
 
 fn hex_string_to_bytes(hex: &str) -> Option<Vec<u8>> {
@@ -498,8 +498,8 @@ fn hex_string_to_bytes(hex: &str) -> Option<Vec<u8>> {
     }
 }
 
-fn bytes_to_hex_string(bytes: &[u8]) -> String {
-    format!("0x{}", hex::encode(bytes))
+fn bytes_to_hex_string(bytes: &[u8]) -> String { unreachable!() 
+
 }
 
 // Converts JSON to Metadata according to MetadataJsonSchema
@@ -639,114 +639,114 @@ pub fn decode_metadatum_to_json_str(
 pub fn decode_metadatum_to_json_value(
     metadatum: &TransactionMetadatum,
     schema: MetadataJsonSchema,
-) -> Result<serde_json::Value, JsError> {
-    use serde_json::Value;
-    use std::convert::TryFrom;
-    fn decode_key(
-        key: &TransactionMetadatum,
-        schema: MetadataJsonSchema,
-    ) -> Result<String, JsError> {
-        match &key.0 {
-            TransactionMetadatumEnum::Text(s) => Ok(s.clone()),
-            TransactionMetadatumEnum::Bytes(b) if schema != MetadataJsonSchema::NoConversions => {
-                Ok(bytes_to_hex_string(b.as_ref()))
-            }
-            TransactionMetadatumEnum::Int(i) if schema != MetadataJsonSchema::NoConversions => {
-                let int_str = if i.0 >= 0 {
-                    u64::try_from(i.0).map(|x| x.to_string())
-                } else {
-                    i64::try_from(i.0).map(|x| x.to_string())
-                };
-                int_str.map_err(|e| JsError::from_str(&e.to_string()))
-            }
-            TransactionMetadatumEnum::MetadataList(list)
-                if schema == MetadataJsonSchema::DetailedSchema =>
-            {
-                decode_metadatum_to_json_str(&TransactionMetadatum::new_list(&list), schema)
-            }
-            TransactionMetadatumEnum::MetadataMap(map)
-                if schema == MetadataJsonSchema::DetailedSchema =>
-            {
-                decode_metadatum_to_json_str(&TransactionMetadatum::new_map(&map), schema)
-            }
-            _ => Err(JsError::from_str(&format!(
-                "key type {:?} not allowed in JSON under specified schema",
-                key.0
-            ))),
-        }
-    }
-    let (type_key, value) = match &metadatum.0 {
-        TransactionMetadatumEnum::MetadataMap(map) => match schema {
-            MetadataJsonSchema::NoConversions | MetadataJsonSchema::BasicConversions => {
-                // treats maps directly as JSON maps
-                let mut json_map = serde_json::map::Map::with_capacity(map.len());
-                for (key, value) in map.0.iter() {
-                    json_map.insert(
-                        decode_key(key, schema)?,
-                        decode_metadatum_to_json_value(value, schema)?,
-                    );
-                }
-                ("map", Value::from(json_map))
-            }
+) -> Result<serde_json::Value, JsError> { unreachable!() 
 
-            MetadataJsonSchema::DetailedSchema => (
-                "map",
-                Value::from(
-                    map.0
-                        .iter()
-                        .map(|(key, value)| {
-                            // must encode maps as JSON lists of objects with k/v keys
-                            // also in these schemas we support more key types than strings
-                            let k = decode_metadatum_to_json_value(key, schema)?;
-                            let v = decode_metadatum_to_json_value(value, schema)?;
-                            let mut kv_obj = serde_json::map::Map::with_capacity(2);
-                            kv_obj.insert(String::from("k"), Value::from(k));
-                            kv_obj.insert(String::from("v"), v);
-                            Ok(Value::from(kv_obj))
-                        })
-                        .collect::<Result<Vec<_>, JsError>>()?,
-                ),
-            ),
-        },
-        TransactionMetadatumEnum::MetadataList(arr) => (
-            "list",
-            Value::from(
-                arr.0
-                    .iter()
-                    .map(|e| decode_metadatum_to_json_value(e, schema))
-                    .collect::<Result<Vec<_>, JsError>>()?,
-            ),
-        ),
-        TransactionMetadatumEnum::Int(x) => (
-            "int",
-            if x.0 >= 0 {
-                Value::from(u64::try_from(x.0).map_err(|e| JsError::from_str(&e.to_string()))?)
-            } else {
-                Value::from(i64::try_from(x.0).map_err(|e| JsError::from_str(&e.to_string()))?)
-            },
-        ),
-        TransactionMetadatumEnum::Bytes(bytes) => (
-            "bytes",
-            match schema {
-                MetadataJsonSchema::NoConversions => Err(JsError::from_str(
-                    "bytes not allowed in JSON in specified schema",
-                )),
-                // 0x prefix
-                MetadataJsonSchema::BasicConversions => {
-                    Ok(Value::from(bytes_to_hex_string(bytes.as_ref())))
-                }
-                // no prefix
-                MetadataJsonSchema::DetailedSchema => Ok(Value::from(hex::encode(bytes))),
-            }?,
-        ),
-        TransactionMetadatumEnum::Text(s) => ("string", Value::from(s.clone())),
-    };
-    // potentially wrap value in a keyed map to represent more types
-    if supports_tagged_values(schema) {
-        let mut wrapper = serde_json::map::Map::with_capacity(1);
-        wrapper.insert(String::from(type_key), value);
-        Ok(Value::from(wrapper))
-    } else {
-        Ok(value)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

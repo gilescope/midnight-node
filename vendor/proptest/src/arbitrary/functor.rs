@@ -94,9 +94,9 @@ pub trait ArbitraryF1<A: fmt::Debug>: fmt::Debug + Sized {
     fn lift1<AS>(base: AS) -> BoxedStrategy<Self>
     where
         AS: Strategy<Value = A> + 'static,
-    {
-        Self::lift1_with(base, Self::Parameters::default())
-    }
+    { unreachable!() 
+
+}
 
     /// Lifts a given [`Strategy`] to a new [`Strategy`] for the (presumably)
     /// bigger type. This is useful for lifting a `Strategy` for `SomeType`
@@ -161,9 +161,9 @@ pub trait ArbitraryF2<A: fmt::Debug, B: fmt::Debug>:
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        Self::lift2_with(fst, snd, Self::Parameters::default())
-    }
+    { unreachable!() 
+
+}
 
     /// Lifts two given strategies to a new [`Strategy`] for the (presumably)
     /// bigger type. This is useful for lifting a `Strategy` for `Type1`

@@ -173,11 +173,11 @@ impl sealed::Sealed for EcdsaVerificationAlgorithm {}
 fn split_rs_fixed<'a>(
     ops: &'static ScalarOps,
     input: &mut untrusted::Reader<'a>,
-) -> Result<(untrusted::Input<'a>, untrusted::Input<'a>), error::Unspecified> {
-    let scalar_len = ops.scalar_bytes_len();
-    let r = input.read_bytes(scalar_len)?;
-    let s = input.read_bytes(scalar_len)?;
-    Ok((r, s))
+) -> Result<(untrusted::Input<'a>, untrusted::Input<'a>), error::Unspecified> { unreachable!() 
+
+
+
+
 }
 
 fn split_rs_asn1<'a>(

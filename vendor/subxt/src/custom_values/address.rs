@@ -23,9 +23,9 @@ pub trait Address {
     fn name(&self) -> &str;
 
     /// An optional hash which, if present, can be checked against node metadata.
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        None
-    }
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // Any reference to an address is a valid address
@@ -33,13 +33,13 @@ impl<A: Address + ?Sized> Address for &'_ A {
     type Target = A::Target;
     type IsDecodable = A::IsDecodable;
 
-    fn name(&self) -> &str {
-        A::name(*self)
-    }
+    fn name(&self) -> &str { unreachable!() 
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        A::validation_hash(*self)
-    }
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // Support plain strings for looking up custom values.
@@ -47,9 +47,9 @@ impl Address for str {
     type Target = scale_value::Value;
     type IsDecodable = Maybe;
 
-    fn name(&self) -> &str {
-        self
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// A static address to a custom value.
@@ -66,49 +66,49 @@ pub type DynamicAddress<ReturnTy> = StaticAddress<ReturnTy, Maybe>;
 impl<ReturnTy, IsDecodable> StaticAddress<ReturnTy, IsDecodable> {
     #[doc(hidden)]
     /// Creates a new StaticAddress.
-    pub fn new_static(name: &'static str, hash: [u8; 32]) -> Self {
-        Self {
-            name: Cow::Borrowed(name),
-            hash: Some(hash),
-            marker: core::marker::PhantomData,
-        }
-    }
+    pub fn new_static(name: &'static str, hash: [u8; 32]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Create a new [`StaticAddress`]
-    pub fn new(name: impl Into<String>) -> Self {
-        Self {
-            name: name.into().into(),
-            hash: None,
-            marker: core::marker::PhantomData,
-        }
-    }
+    pub fn new(name: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not validate this custom value prior to accessing it.
-    pub fn unvalidated(self) -> Self {
-        Self {
-            name: self.name,
-            hash: None,
-            marker: self.marker,
-        }
-    }
+    pub fn unvalidated(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Target: DecodeAsType, IsDecodable: NoMaybe> Address for StaticAddress<Target, IsDecodable> {
     type Target = Target;
     type IsDecodable = IsDecodable;
 
-    fn name(&self) -> &str {
-        &self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        self.hash
-    }
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 /// Construct a new dynamic custom value lookup.
 pub fn dynamic<ReturnTy: DecodeAsType>(
     custom_value_name: impl Into<String>,
-) -> DynamicAddress<ReturnTy> {
-    DynamicAddress::new(custom_value_name)
+) -> DynamicAddress<ReturnTy> { unreachable!() 
+
 }

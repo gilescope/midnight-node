@@ -22,24 +22,24 @@ use crate::fd::{AsRawFd as _, BorrowedFd};
 #[cfg(linux_kernel)]
 #[inline]
 #[doc(alias = "BLKSSZGET")]
-pub fn ioctl_blksszget<Fd: AsFd>(fd: Fd) -> io::Result<u32> {
-    // SAFETY: `BLZSSZGET` is a getter opcode that gets a `u32`.
-    unsafe {
-        let ctl = ioctl::Getter::<{ c::BLKSSZGET }, c::c_uint>::new();
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ioctl_blksszget<Fd: AsFd>(fd: Fd) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
 }
 
 /// `ioctl(fd, BLKPBSZGET)`—Returns the physical block size of a block device.
 #[cfg(linux_kernel)]
 #[inline]
 #[doc(alias = "BLKPBSZGET")]
-pub fn ioctl_blkpbszget<Fd: AsFd>(fd: Fd) -> io::Result<u32> {
-    // SAFETY: `BLKPBSZGET` is a getter opcode that gets a `u32`.
-    unsafe {
-        let ctl = ioctl::Getter::<{ c::BLKPBSZGET }, c::c_uint>::new();
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ioctl_blkpbszget<Fd: AsFd>(fd: Fd) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
 }
 
 /// `ioctl(fd, FICLONE, src_fd)`—Share data between open files.
@@ -61,12 +61,12 @@ pub fn ioctl_ficlone<Fd: AsFd, SrcFd: AsFd>(fd: Fd, src_fd: SrcFd) -> io::Result
 #[cfg(linux_raw_dep)]
 #[inline]
 #[doc(alias = "EXT4_IOC_RESIZE_FS")]
-pub fn ext4_ioc_resize_fs<Fd: AsFd>(fd: Fd, blocks: u64) -> io::Result<()> {
-    // SAFETY: `EXT4_IOC_RESIZE_FS` is a pointer setter opcode.
-    unsafe {
-        let ctl = ioctl::Setter::<{ backend::fs::EXT4_IOC_RESIZE_FS }, u64>::new(blocks);
-        ioctl::ioctl(fd, ctl)
-    }
+pub fn ext4_ioc_resize_fs<Fd: AsFd>(fd: Fd, blocks: u64) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(all(linux_kernel, not(any(target_arch = "sparc", target_arch = "sparc64"))))]
@@ -139,15 +139,15 @@ bitflags! {
 #[cfg(linux_raw_dep)]
 #[inline]
 #[doc(alias = "FS_IOC_GETFLAGS")]
-pub fn ioctl_getflags<Fd: AsFd>(fd: Fd) -> io::Result<IFlags> {
-    unsafe {
-        #[cfg(target_pointer_width = "32")]
-        let ctl = ioctl::Getter::<{ c::FS_IOC32_GETFLAGS }, u32>::new();
-        #[cfg(target_pointer_width = "64")]
-        let ctl = ioctl::Getter::<{ c::FS_IOC_GETFLAGS }, u32>::new();
+pub fn ioctl_getflags<Fd: AsFd>(fd: Fd) -> io::Result<IFlags> { unreachable!() 
 
-        ioctl::ioctl(fd, ctl).map(IFlags::from_bits_retain)
-    }
+
+
+
+
+
+
+
 }
 
 /// `ioctl(fd, FS_IOC_SETFLAGS)`—Modify the [inode flags] attributes
@@ -156,14 +156,14 @@ pub fn ioctl_getflags<Fd: AsFd>(fd: Fd) -> io::Result<IFlags> {
 #[cfg(linux_raw_dep)]
 #[inline]
 #[doc(alias = "FS_IOC_SETFLAGS")]
-pub fn ioctl_setflags<Fd: AsFd>(fd: Fd, flags: IFlags) -> io::Result<()> {
-    unsafe {
-        #[cfg(target_pointer_width = "32")]
-        let ctl = ioctl::Setter::<{ c::FS_IOC32_SETFLAGS }, u32>::new(flags.bits());
+pub fn ioctl_setflags<Fd: AsFd>(fd: Fd, flags: IFlags) -> io::Result<()> { unreachable!() 
 
-        #[cfg(target_pointer_width = "64")]
-        let ctl = ioctl::Setter::<{ c::FS_IOC_SETFLAGS }, u32>::new(flags.bits());
 
-        ioctl::ioctl(fd, ctl)
-    }
+
+
+
+
+
+
+
 }

@@ -37,9 +37,9 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "{self:?}")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for Error {}
@@ -48,16 +48,16 @@ impl core::error::Error for Error {}
 use crate::generator::{MutexGuard, PoisonError};
 #[cfg(all(feature = "lock", not(feature = "parking-lot")))]
 impl<T> From<PoisonError<MutexGuard<'_, T>>> for Error {
-    fn from(_: PoisonError<MutexGuard<'_, T>>) -> Self {
-        Self::LockPoisoned
-    }
+    fn from(_: PoisonError<MutexGuard<'_, T>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(not(feature = "lock"), feature = "parking-lot"))]
 impl From<Error> for core::convert::Infallible {
-    fn from(e: Error) -> Self {
-        match e {
-            Error::Infallible(i) => i,
-        }
-    }
+    fn from(e: Error) -> Self { unreachable!() 
+
+
+
+}
 }

@@ -190,34 +190,34 @@ pub(crate) enum Seed {
 }
 
 impl Seed {
-    pub(crate) fn from_bytes(algorithm: RngAlgorithm, seed: &[u8]) -> Self {
-        match algorithm {
-            RngAlgorithm::XorShift => {
-                assert_eq!(16, seed.len(), "XorShift requires a 16-byte seed");
-                let mut buf = [0; 16];
-                buf.copy_from_slice(seed);
-                Seed::XorShift(buf)
-            }
+    pub(crate) fn from_bytes(algorithm: RngAlgorithm, seed: &[u8]) -> Self { unreachable!() 
 
-            RngAlgorithm::ChaCha => {
-                assert_eq!(32, seed.len(), "ChaCha requires a 32-byte seed");
-                let mut buf = [0; 32];
-                buf.copy_from_slice(seed);
-                Seed::ChaCha(buf)
-            }
 
-            RngAlgorithm::PassThrough => Seed::PassThrough(None, seed.into()),
 
-            RngAlgorithm::Recorder => {
-                assert_eq!(32, seed.len(), "Recorder requires a 32-byte seed");
-                let mut buf = [0; 32];
-                buf.copy_from_slice(seed);
-                Seed::Recorder(buf)
-            }
 
-            RngAlgorithm::_NonExhaustive => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn from_persistence(string: &str) -> Option<Seed> {
         fn from_base16(dst: &mut [u8], src: &str) -> Option<()> {
@@ -362,9 +362,9 @@ impl TestRng {
     /// ## Panics
     ///
     /// Panics if `seed` is not an appropriate length for `algorithm`.
-    pub fn from_seed(algorithm: RngAlgorithm, seed: &[u8]) -> Self {
-        TestRng::from_seed_internal(Seed::from_bytes(algorithm, seed))
-    }
+    pub fn from_seed(algorithm: RngAlgorithm, seed: &[u8]) -> Self { unreachable!() 
+
+}
 
     /// Dumps the bytes obtained from the RNG so far (only works if the RNG is
     /// set to `Recorder`).
@@ -372,12 +372,12 @@ impl TestRng {
     /// ## Panics
     ///
     /// Panics if this RNG does not capture generated data.
-    pub fn bytes_used(&self) -> Vec<u8> {
-        match self.rng {
-            TestRngImpl::Recorder { ref record, .. } => record.clone(),
-            _ => panic!("bytes_used() called on non-Recorder RNG"),
-        }
-    }
+    pub fn bytes_used(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
     /// Construct a default TestRng from entropy.
     pub(crate) fn default_rng(seed: config::RngSeed, algorithm: RngAlgorithm) -> Self {
@@ -501,25 +501,25 @@ impl TestRng {
     /// spurious test failures when the RNG happens to produce a very skewed
     /// distribution. Using this or `TestRunner::deterministic()` avoids such
     /// issues.
-    pub fn deterministic_rng(algorithm: RngAlgorithm) -> Self {
-        Self::from_seed_internal(match algorithm {
-            RngAlgorithm::XorShift => {
-                Seed::XorShift(TestRng::SEED_FOR_XOR_SHIFT)
-            }
-            RngAlgorithm::ChaCha => Seed::ChaCha(TestRng::SEED_FOR_CHA_CHA),
-            RngAlgorithm::PassThrough => {
-                panic!("deterministic RNG not available for PassThrough")
-            }
-            RngAlgorithm::Recorder => Seed::Recorder(TestRng::SEED_FOR_CHA_CHA),
-            RngAlgorithm::_NonExhaustive => unreachable!(),
-        })
-    }
+    pub fn deterministic_rng(algorithm: RngAlgorithm) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a TestRng by the perturbed randomized seed
     /// from an existing TestRng.
-    pub(crate) fn gen_rng(&mut self) -> Self {
-        Self::from_seed_internal(self.new_rng_seed())
-    }
+    pub(crate) fn gen_rng(&mut self) -> Self { unreachable!() 
+
+}
 
     /// Overwrite the given TestRng with the provided seed.
     pub(crate) fn set_seed(&mut self, seed: Seed) {

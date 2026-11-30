@@ -23,37 +23,37 @@ pub struct AttributesSection<'data, Elf: FileHeader> {
 
 impl<'data, Elf: FileHeader> AttributesSection<'data, Elf> {
     /// Parse an ELF attributes section given the section data.
-    pub fn new(endian: Elf::Endian, data: &'data [u8]) -> Result<Self> {
-        let mut data = Bytes(data);
+    pub fn new(endian: Elf::Endian, data: &'data [u8]) -> Result<Self> { unreachable!() 
 
-        // Skip the version field that is one byte long.
-        // If the section is empty then the version doesn't matter.
-        let version = data.read::<u8>().cloned().unwrap_or(b'A');
 
-        Ok(AttributesSection {
-            endian,
-            version,
-            data,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the version of the attributes section.
-    pub fn version(&self) -> u8 {
-        self.version
-    }
+    pub fn version(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return an iterator over the subsections.
-    pub fn subsections(&self) -> Result<AttributesSubsectionIterator<'data, Elf>> {
-        // There is currently only one format version.
-        if self.version != b'A' {
-            return Err(Error("Unsupported ELF attributes section version"));
-        }
+    pub fn subsections(&self) -> Result<AttributesSubsectionIterator<'data, Elf>> { unreachable!() 
 
-        Ok(AttributesSubsectionIterator {
-            endian: self.endian,
-            data: self.data,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the subsections in an [`AttributesSection`].
@@ -65,55 +65,55 @@ pub struct AttributesSubsectionIterator<'data, Elf: FileHeader> {
 
 impl<'data, Elf: FileHeader> AttributesSubsectionIterator<'data, Elf> {
     /// Return the next subsection.
-    pub fn next(&mut self) -> Result<Option<AttributesSubsection<'data, Elf>>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<AttributesSubsection<'data, Elf>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<AttributesSubsection<'data, Elf>> {
-        // First read the subsection length.
-        let mut data = self.data;
-        let length = data
-            .read::<endian::U32Bytes<Elf::Endian>>()
-            .read_error("ELF attributes section is too short")?
-            .get(self.endian);
 
-        // Now read the entire subsection, updating self.data.
-        let mut data = self
-            .data
-            .read_bytes(length as usize)
-            .read_error("Invalid ELF attributes subsection length")?;
-        // Skip the subsection length field.
-        data.skip(4)
-            .read_error("Invalid ELF attributes subsection length")?;
 
-        // TODO: errors here should not prevent reading the next subsection.
-        let vendor = data
-            .read_string()
-            .read_error("Invalid ELF attributes vendor")?;
 
-        Ok(AttributesSubsection {
-            endian: self.endian,
-            length,
-            vendor,
-            data,
-        })
-    }
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<AttributesSubsection<'data, Elf>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for AttributesSubsectionIterator<'data, Elf> {
     type Item = Result<AttributesSubsection<'data, Elf>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A subsection in an [`AttributesSection`].
@@ -130,22 +130,22 @@ pub struct AttributesSubsection<'data, Elf: FileHeader> {
 
 impl<'data, Elf: FileHeader> AttributesSubsection<'data, Elf> {
     /// Return the length of the attributes subsection.
-    pub fn length(&self) -> u32 {
-        self.length
-    }
+    pub fn length(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the vendor name of the attributes subsection.
-    pub fn vendor(&self) -> &'data [u8] {
-        self.vendor
-    }
+    pub fn vendor(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Return an iterator over the sub-subsections.
-    pub fn subsubsections(&self) -> AttributesSubsubsectionIterator<'data, Elf> {
-        AttributesSubsubsectionIterator {
-            endian: self.endian,
-            data: self.data,
-        }
-    }
+    pub fn subsubsections(&self) -> AttributesSubsubsectionIterator<'data, Elf> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator for the sub-subsections in an [`AttributesSubsection`].
@@ -157,68 +157,68 @@ pub struct AttributesSubsubsectionIterator<'data, Elf: FileHeader> {
 
 impl<'data, Elf: FileHeader> AttributesSubsubsectionIterator<'data, Elf> {
     /// Return the next sub-subsection.
-    pub fn next(&mut self) -> Result<Option<AttributesSubsubsection<'data>>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<AttributesSubsubsection<'data>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<AttributesSubsubsection<'data>> {
-        // The format of a sub-section looks like this:
-        //
-        // <file-tag> <size> <attribute>*
-        // | <section-tag> <size> <section-number>* 0 <attribute>*
-        // | <symbol-tag> <size> <symbol-number>* 0 <attribute>*
-        let mut data = self.data;
-        let tag = *data
-            .read::<u8>()
-            .read_error("ELF attributes subsection is too short")?;
-        let length = data
-            .read::<endian::U32Bytes<Elf::Endian>>()
-            .read_error("ELF attributes subsection is too short")?
-            .get(self.endian);
 
-        // Now read the entire sub-subsection, updating self.data.
-        let mut data = self
-            .data
-            .read_bytes(length as usize)
-            .read_error("Invalid ELF attributes sub-subsection length")?;
-        // Skip the tag and sub-subsection size field.
-        data.skip(1 + 4)
-            .read_error("Invalid ELF attributes sub-subsection length")?;
 
-        // TODO: errors here should not prevent reading the next sub-subsection.
-        let indices = if tag == elf::Tag_Section || tag == elf::Tag_Symbol {
-            data.read_string()
-                .map(Bytes)
-                .read_error("Missing ELF attributes sub-subsection indices")?
-        } else if tag == elf::Tag_File {
-            Bytes(&[])
-        } else {
-            return Err(Error("Unimplemented ELF attributes sub-subsection tag"));
-        };
 
-        Ok(AttributesSubsubsection {
-            tag,
-            length,
-            indices,
-            data,
-        })
-    }
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<AttributesSubsubsection<'data>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for AttributesSubsubsectionIterator<'data, Elf> {
     type Item = Result<AttributesSubsubsection<'data>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A sub-subsection in an [`AttributesSubsection`].
@@ -235,38 +235,38 @@ pub struct AttributesSubsubsection<'data> {
 
 impl<'data> AttributesSubsubsection<'data> {
     /// Return the tag of the attributes sub-subsection.
-    pub fn tag(&self) -> u8 {
-        self.tag
-    }
+    pub fn tag(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the length of the attributes sub-subsection.
-    pub fn length(&self) -> u32 {
-        self.length
-    }
+    pub fn length(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the data containing the indices.
-    pub fn indices_data(&self) -> &'data [u8] {
-        self.indices.0
-    }
+    pub fn indices_data(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Return the indices.
     ///
     /// This will be section indices if the tag is `Tag_Section`,
     /// or symbol indices if the tag is `Tag_Symbol`,
     /// and otherwise it will be empty.
-    pub fn indices(&self) -> AttributeIndexIterator<'data> {
-        AttributeIndexIterator { data: self.indices }
-    }
+    pub fn indices(&self) -> AttributeIndexIterator<'data> { unreachable!() 
+
+}
 
     /// Return the data containing the attributes.
-    pub fn attributes_data(&self) -> &'data [u8] {
-        self.data.0
-    }
+    pub fn attributes_data(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Return a parser for the data containing the attributes.
-    pub fn attributes(&self) -> AttributeReader<'data> {
-        AttributeReader { data: self.data }
-    }
+    pub fn attributes(&self) -> AttributeReader<'data> { unreachable!() 
+
+}
 }
 
 /// An iterator over the indices in an [`AttributesSubsubsection`].
@@ -277,35 +277,35 @@ pub struct AttributeIndexIterator<'data> {
 
 impl<'data> AttributeIndexIterator<'data> {
     /// Parse the next index.
-    pub fn next(&mut self) -> Result<Option<u32>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<u32>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<u32> {
-        let err = "Invalid ELF attribute index";
-        self.data
-            .read_uleb128()
-            .read_error(err)?
-            .try_into()
-            .map_err(|_| ())
-            .read_error(err)
-    }
+
+
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'data> Iterator for AttributeIndexIterator<'data> {
     type Item = Result<u32>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A parser for the attributes in an [`AttributesSubsubsection`].
@@ -318,23 +318,23 @@ pub struct AttributeReader<'data> {
 
 impl<'data> AttributeReader<'data> {
     /// Parse a tag.
-    pub fn read_tag(&mut self) -> Result<Option<u64>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
-        let err = "Invalid ELF attribute tag";
-        self.data.read_uleb128().read_error(err).map(Some)
-    }
+    pub fn read_tag(&mut self) -> Result<Option<u64>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse an integer value.
-    pub fn read_integer(&mut self) -> Result<u64> {
-        let err = "Invalid ELF attribute integer value";
-        self.data.read_uleb128().read_error(err)
-    }
+    pub fn read_integer(&mut self) -> Result<u64> { unreachable!() 
+
+
+}
 
     /// Parse a string value.
-    pub fn read_string(&mut self) -> Result<&'data [u8]> {
-        let err = "Invalid ELF attribute string value";
-        self.data.read_string().read_error(err)
-    }
+    pub fn read_string(&mut self) -> Result<&'data [u8]> { unreachable!() 
+
+
+}
 }

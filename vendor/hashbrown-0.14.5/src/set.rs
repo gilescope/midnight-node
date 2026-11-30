@@ -117,15 +117,15 @@ pub struct HashSet<T, S = DefaultHashBuilder, A: Allocator = Global> {
 }
 
 impl<T: Clone, S: Clone, A: Allocator + Clone> Clone for HashSet<T, S, A> {
-    fn clone(&self) -> Self {
-        HashSet {
-            map: self.map.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, source: &Self) {
-        self.map.clone_from(&source.map);
-    }
+
+
+}
+
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ahash")]
@@ -154,11 +154,11 @@ impl<T> HashSet<T, DefaultHashBuilder> {
     /// let set: HashSet<i32> = HashSet::new();
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn new() -> Self {
-        Self {
-            map: HashMap::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates an empty `HashSet` with the specified capacity.
     ///
@@ -185,11 +185,11 @@ impl<T> HashSet<T, DefaultHashBuilder> {
     /// assert!(set.capacity() >= 10);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self {
-            map: HashMap::with_capacity(capacity),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "ahash")]
@@ -218,11 +218,11 @@ impl<T: Hash + Eq, A: Allocator> HashSet<T, DefaultHashBuilder, A> {
     /// let set: HashSet<i32> = HashSet::new();
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn new_in(alloc: A) -> Self {
-        Self {
-            map: HashMap::new_in(alloc),
-        }
-    }
+    pub fn new_in(alloc: A) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates an empty `HashSet` with the specified capacity.
     ///
@@ -249,11 +249,11 @@ impl<T: Hash + Eq, A: Allocator> HashSet<T, DefaultHashBuilder, A> {
     /// assert!(set.capacity() >= 10);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self {
-        Self {
-            map: HashMap::with_capacity_in(capacity, alloc),
-        }
-    }
+    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S, A: Allocator> HashSet<T, S, A> {
@@ -267,9 +267,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert!(set.capacity() >= 100);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn capacity(&self) -> usize {
-        self.map.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// An iterator visiting all elements in arbitrary order.
     /// The iterator element type is `&'a T`.
@@ -288,11 +288,11 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            iter: self.map.keys(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Returns the number of elements in the set.
     ///
@@ -307,9 +307,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert_eq!(v.len(), 1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the set contains no elements.
     ///
@@ -324,9 +324,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert!(!v.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the set, returning all elements in an iterator.
     ///
@@ -346,11 +346,11 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert!(set.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn drain(&mut self) -> Drain<'_, T, A> {
-        Drain {
-            iter: self.map.drain(),
-        }
-    }
+    pub fn drain(&mut self) -> Drain<'_, T, A> { unreachable!() 
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -369,9 +369,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(&T) -> bool,
-    {
-        self.map.retain(|k, _| f(k));
-    }
+    { unreachable!() 
+
+}
 
     /// Drains elements which are true under the given predicate,
     /// and returns an iterator over the removed items.
@@ -405,15 +405,15 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     pub fn extract_if<F>(&mut self, f: F) -> ExtractIf<'_, T, F, A>
     where
         F: FnMut(&T) -> bool,
-    {
-        ExtractIf {
-            f,
-            inner: RawExtractIf {
-                iter: unsafe { self.map.table.iter() },
-                table: &mut self.map.table,
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Clears the set, removing all values.
     ///
@@ -428,9 +428,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert!(v.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T, S> HashSet<T, S, Global> {
@@ -504,11 +504,11 @@ impl<T, S> HashSet<T, S, Global> {
     /// set.insert(1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self {
-        Self {
-            map: HashMap::with_capacity_and_hasher(capacity, hasher),
-        }
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S, A> HashSet<T, S, A>
@@ -517,9 +517,9 @@ where
 {
     /// Returns a reference to the underlying allocator.
     #[inline]
-    pub fn allocator(&self) -> &A {
-        self.map.allocator()
-    }
+    pub fn allocator(&self) -> &A { unreachable!() 
+
+}
 
     /// Creates a new empty hash set which will use the given hasher to hash
     /// keys.
@@ -591,11 +591,11 @@ where
     /// set.insert(1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity_and_hasher_in(capacity: usize, hasher: S, alloc: A) -> Self {
-        Self {
-            map: HashMap::with_capacity_and_hasher_in(capacity, hasher, alloc),
-        }
-    }
+    pub fn with_capacity_and_hasher_in(capacity: usize, hasher: S, alloc: A) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the set's [`BuildHasher`].
     ///
@@ -612,9 +612,9 @@ where
     /// let hasher: &DefaultHashBuilder = set.hasher();
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn hasher(&self) -> &S {
-        self.map.hasher()
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 }
 
 impl<T, S, A> HashSet<T, S, A>
@@ -645,9 +645,9 @@ where
     /// assert!(set.capacity() >= 10);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn reserve(&mut self, additional: usize) {
-        self.map.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Tries to reserve capacity for at least `additional` more elements to be inserted
     /// in the given `HashSet<K,V>`. The collection may reserve more space to avoid
@@ -666,9 +666,9 @@ where
     /// set.try_reserve(10).expect("why is the test harness OOMing on 10 bytes?");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.map.try_reserve(additional)
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the set as much as possible. It will drop
     /// down as much as possible while maintaining the internal rules
@@ -687,9 +687,9 @@ where
     /// assert!(set.capacity() >= 2);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn shrink_to_fit(&mut self) {
-        self.map.shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the set with a lower limit. It will drop
     /// down no lower than the supplied limit while maintaining the internal rules
@@ -713,9 +713,9 @@ where
     /// assert!(set.capacity() >= 2);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn shrink_to(&mut self, min_capacity: usize) {
-        self.map.shrink_to(min_capacity);
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+}
 
     /// Visits the values representing the difference,
     /// i.e., the values that are in `self` but not in `other`.
@@ -741,12 +741,12 @@ where
     /// assert_eq!(diff, [4].iter().collect());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, T, S, A> {
-        Difference {
-            iter: self.iter(),
-            other,
-        }
-    }
+    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, T, S, A> { unreachable!() 
+
+
+
+
+}
 
     /// Visits the values representing the symmetric difference,
     /// i.e., the values that are in `self` or in `other` but not in both.
@@ -770,11 +770,11 @@ where
     /// assert_eq!(diff1, [1, 4].iter().collect());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, T, S, A> {
-        SymmetricDifference {
-            iter: self.difference(other).chain(other.difference(self)),
-        }
-    }
+    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, T, S, A> { unreachable!() 
+
+
+
+}
 
     /// Visits the values representing the intersection,
     /// i.e., the values that are both in `self` and `other`.
@@ -795,17 +795,17 @@ where
     /// assert_eq!(intersection, [2, 3].iter().collect());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, T, S, A> {
-        let (smaller, larger) = if self.len() <= other.len() {
-            (self, other)
-        } else {
-            (other, self)
-        };
-        Intersection {
-            iter: smaller.iter(),
-            other: larger,
-        }
-    }
+    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, T, S, A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Visits the values representing the union,
     /// i.e., all the values in `self` or `other`, without duplicates.
@@ -826,18 +826,18 @@ where
     /// assert_eq!(union, [1, 2, 3, 4].iter().collect());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, T, S, A> {
-        // We'll iterate one set in full, and only the remaining difference from the other.
-        // Use the smaller set for the difference in order to reduce hash lookups.
-        let (smaller, larger) = if self.len() <= other.len() {
-            (self, other)
-        } else {
-            (other, self)
-        };
-        Union {
-            iter: larger.iter().chain(smaller.difference(larger)),
-        }
-    }
+    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, T, S, A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the set contains a value.
     ///
@@ -861,9 +861,9 @@ where
     pub fn contains<Q: ?Sized>(&self, value: &Q) -> bool
     where
         Q: Hash + Equivalent<T>,
-    {
-        self.map.contains_key(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the value in the set, if any, that is equal to the given value.
     ///
@@ -887,13 +887,13 @@ where
     pub fn get<Q: ?Sized>(&self, value: &Q) -> Option<&T>
     where
         Q: Hash + Equivalent<T>,
-    {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.map.get_key_value(value) {
-            Some((k, _)) => Some(k),
-            None => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Inserts the given `value` into the set if it is not present, then
     /// returns a reference to the value in the set.
@@ -910,15 +910,15 @@ where
     /// assert_eq!(set.len(), 4); // 100 was inserted
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get_or_insert(&mut self, value: T) -> &T {
-        // Although the raw entry gives us `&mut T`, we only return `&T` to be consistent with
-        // `get`. Key mutation is "raw" because you're not supposed to affect `Eq` or `Hash`.
-        self.map
-            .raw_entry_mut()
-            .from_key(&value)
-            .or_insert(value, ())
-            .0
-    }
+    pub fn get_or_insert(&mut self, value: T) -> &T { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Inserts an owned copy of the given `value` into the set if it is not
     /// present, then returns a reference to the value in the set.
@@ -942,15 +942,15 @@ where
     pub fn get_or_insert_owned<Q: ?Sized>(&mut self, value: &Q) -> &T
     where
         Q: Hash + Equivalent<T> + ToOwned<Owned = T>,
-    {
-        // Although the raw entry gives us `&mut T`, we only return `&T` to be consistent with
-        // `get`. Key mutation is "raw" because you're not supposed to affect `Eq` or `Hash`.
-        self.map
-            .raw_entry_mut()
-            .from_key(value)
-            .or_insert_with(|| (value.to_owned(), ()))
-            .0
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Inserts a value computed from `f` into the set if the given `value` is
     /// not present, then returns a reference to the value in the set.
@@ -975,15 +975,15 @@ where
     where
         Q: Hash + Equivalent<T>,
         F: FnOnce(&Q) -> T,
-    {
-        // Although the raw entry gives us `&mut T`, we only return `&T` to be consistent with
-        // `get`. Key mutation is "raw" because you're not supposed to affect `Eq` or `Hash`.
-        self.map
-            .raw_entry_mut()
-            .from_key(value)
-            .or_insert_with(|| (f(value), ()))
-            .0
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Gets the given value's corresponding entry in the set for in-place manipulation.
     ///
@@ -1019,12 +1019,12 @@ where
     /// assert!(!singles.contains(&'v') && !dupes.contains(&'v'));
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn entry(&mut self, value: T) -> Entry<'_, T, S, A> {
-        match self.map.entry(value) {
-            map::Entry::Occupied(entry) => Entry::Occupied(OccupiedEntry { inner: entry }),
-            map::Entry::Vacant(entry) => Entry::Vacant(VacantEntry { inner: entry }),
-        }
-    }
+    pub fn entry(&mut self, value: T) -> Entry<'_, T, S, A> { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if `self` has no elements in common with `other`.
     /// This is equivalent to checking for an empty intersection.
@@ -1043,9 +1043,9 @@ where
     /// b.insert(1);
     /// assert_eq!(a.is_disjoint(&b), false);
     /// ```
-    pub fn is_disjoint(&self, other: &Self) -> bool {
-        self.iter().all(|v| !other.contains(v))
-    }
+    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the set is a subset of another,
     /// i.e., `other` contains at least all the values in `self`.
@@ -1064,9 +1064,9 @@ where
     /// set.insert(4);
     /// assert_eq!(set.is_subset(&sup), false);
     /// ```
-    pub fn is_subset(&self, other: &Self) -> bool {
-        self.len() <= other.len() && self.iter().all(|v| other.contains(v))
-    }
+    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the set is a superset of another,
     /// i.e., `self` contains at least all the values in `other`.
@@ -1089,9 +1089,9 @@ where
     /// assert_eq!(set.is_superset(&sub), true);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn is_superset(&self, other: &Self) -> bool {
-        other.is_subset(self)
-    }
+    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Adds a value to the set.
     ///
@@ -1111,9 +1111,9 @@ where
     /// assert_eq!(set.len(), 1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn insert(&mut self, value: T) -> bool {
-        self.map.insert(value, ()).is_none()
-    }
+    pub fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 
     /// Insert a value the set without checking if the value already exists in the set.
     ///
@@ -1135,9 +1135,9 @@ where
     /// For example, when constructing a set from another set, we know
     /// that values are unique.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn insert_unique_unchecked(&mut self, value: T) -> &T {
-        self.map.insert_unique_unchecked(value, ()).0
-    }
+    pub fn insert_unique_unchecked(&mut self, value: T) -> &T { unreachable!() 
+
+}
 
     /// Adds a value to the set, replacing the existing value, if any, that is equal to the given
     /// one. Returns the replaced value.
@@ -1155,15 +1155,15 @@ where
     /// assert_eq!(set.get(&[][..]).unwrap().capacity(), 10);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn replace(&mut self, value: T) -> Option<T> {
-        match self.map.entry(value) {
-            map::Entry::Occupied(occupied) => Some(occupied.replace_key()),
-            map::Entry::Vacant(vacant) => {
-                vacant.insert(());
-                None
-            }
-        }
-    }
+    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Removes a value from the set. Returns whether the value was
     /// present in the set.
@@ -1190,9 +1190,9 @@ where
     pub fn remove<Q: ?Sized>(&mut self, value: &Q) -> bool
     where
         Q: Hash + Equivalent<T>,
-    {
-        self.map.remove(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value in the set, if any, that is equal to the given one.
     ///
@@ -1216,13 +1216,13 @@ where
     pub fn take<Q: ?Sized>(&mut self, value: &Q) -> Option<T>
     where
         Q: Hash + Equivalent<T>,
-    {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.map.remove_entry(value) {
-            Some((k, _)) => Some(k),
-            None => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, S, A: Allocator> HashSet<T, S, A> {
@@ -1242,9 +1242,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// [undefined behavior]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
     #[cfg(feature = "raw")]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn raw_table(&self) -> &RawTable<(T, ()), A> {
-        self.map.raw_table()
-    }
+    pub fn raw_table(&self) -> &RawTable<(T, ()), A> { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the [`RawTable`] used underneath [`HashSet`].
     /// This function is only available if the `raw` feature of the crate is enabled.
@@ -1262,9 +1262,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// [undefined behavior]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
     #[cfg(feature = "raw")]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn raw_table_mut(&mut self) -> &mut RawTable<(T, ()), A> {
-        self.map.raw_table_mut()
-    }
+    pub fn raw_table_mut(&mut self) -> &mut RawTable<(T, ()), A> { unreachable!() 
+
+}
 }
 
 impl<T, S, A> PartialEq for HashSet<T, S, A>
@@ -1273,13 +1273,13 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn eq(&self, other: &Self) -> bool {
-        if self.len() != other.len() {
-            return false;
-        }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-        self.iter().all(|key| other.contains(key))
-    }
+
+
+
+
+}
 }
 
 impl<T, S, A> Eq for HashSet<T, S, A>
@@ -1295,18 +1295,18 @@ where
     T: fmt::Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, S, A> From<HashMap<T, (), S, A>> for HashSet<T, S, A>
 where
     A: Allocator,
 {
-    fn from(map: HashMap<T, (), S, A>) -> Self {
-        Self { map }
-    }
+    fn from(map: HashMap<T, (), S, A>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S, A> FromIterator<T> for HashSet<T, S, A>
@@ -1316,11 +1316,11 @@ where
     A: Default + Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        let mut set = Self::with_hasher_in(Default::default(), Default::default());
-        set.extend(iter);
-        set
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 // The default hasher is used to match the std implementation signature
@@ -1339,9 +1339,9 @@ where
     /// let set2: HashSet<_> = [1, 2, 3, 4].into();
     /// assert_eq!(set1, set2);
     /// ```
-    fn from(arr: [T; N]) -> Self {
-        arr.into_iter().collect()
-    }
+    fn from(arr: [T; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S, A> Extend<T> for HashSet<T, S, A>
@@ -1351,21 +1351,21 @@ where
     A: Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        self.map.extend(iter.into_iter().map(|k| (k, ())));
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_one(&mut self, k: T) {
-        self.map.insert(k, ());
-    }
+    fn extend_one(&mut self, k: T) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_reserve(&mut self, additional: usize) {
-        Extend::<(T, ())>::extend_reserve(&mut self.map, additional);
-    }
+    fn extend_reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 impl<'a, T, S, A> Extend<&'a T> for HashSet<T, S, A>
@@ -1375,21 +1375,21 @@ where
     A: Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) {
-        self.extend(iter.into_iter().copied());
-    }
+    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_one(&mut self, k: &'a T) {
-        self.map.insert(*k, ());
-    }
+    fn extend_one(&mut self, k: &'a T) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_reserve(&mut self, additional: usize) {
-        Extend::<(T, ())>::extend_reserve(&mut self.map, additional);
-    }
+    fn extend_reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 impl<T, S, A> Default for HashSet<T, S, A>
@@ -1399,11 +1399,11 @@ where
 {
     /// Creates an empty `HashSet<T, S>` with the `Default` value for the hasher.
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            map: HashMap::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S, A> BitOr<&HashSet<T, S, A>> for &HashSet<T, S, A>
@@ -1434,9 +1434,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitor(self, rhs: &HashSet<T, S, A>) -> HashSet<T, S> {
-        self.union(rhs).cloned().collect()
-    }
+    fn bitor(self, rhs: &HashSet<T, S, A>) -> HashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S, A> BitAnd<&HashSet<T, S, A>> for &HashSet<T, S, A>
@@ -1467,9 +1467,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitand(self, rhs: &HashSet<T, S, A>) -> HashSet<T, S> {
-        self.intersection(rhs).cloned().collect()
-    }
+    fn bitand(self, rhs: &HashSet<T, S, A>) -> HashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S> BitXor<&HashSet<T, S>> for &HashSet<T, S>
@@ -1499,9 +1499,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitxor(self, rhs: &HashSet<T, S>) -> HashSet<T, S> {
-        self.symmetric_difference(rhs).cloned().collect()
-    }
+    fn bitxor(self, rhs: &HashSet<T, S>) -> HashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S> Sub<&HashSet<T, S>> for &HashSet<T, S>
@@ -1531,9 +1531,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn sub(self, rhs: &HashSet<T, S>) -> HashSet<T, S> {
-        self.difference(rhs).cloned().collect()
-    }
+    fn sub(self, rhs: &HashSet<T, S>) -> HashSet<T, S> { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of a `HashSet`.
@@ -1640,9 +1640,9 @@ impl<'a, T, S, A: Allocator> IntoIterator for &'a HashSet<T, S, A> {
     type IntoIter = Iter<'a, T>;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn into_iter(self) -> Iter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T, S, A: Allocator> IntoIterator for HashSet<T, S, A> {
@@ -1670,131 +1670,131 @@ impl<T, S, A: Allocator> IntoIterator for HashSet<T, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn into_iter(self) -> IntoIter<T, A> {
-        IntoIter {
-            iter: self.map.into_iter(),
-        }
-    }
+    fn into_iter(self) -> IntoIter<T, A> { unreachable!() 
+
+
+
+}
 }
 
 impl<K> Clone for Iter<'_, K> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Iter {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 impl<'a, K> Iterator for Iter<'a, K> {
     type Item = &'a K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a K> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<&'a K> { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 impl<'a, K> ExactSizeIterator for Iter<'a, K> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K> FusedIterator for Iter<'_, K> {}
 
 impl<K: fmt::Debug> fmt::Debug for Iter<'_, K> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, A: Allocator> Iterator for IntoIter<K, A> {
     type Item = K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<K> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.iter.next() {
-            Some((k, _)) => Some(k),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<K> { unreachable!() 
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, |acc, (k, ())| f(acc, k))
-    }
+    { unreachable!() 
+
+}
 }
 impl<K, A: Allocator> ExactSizeIterator for IntoIter<K, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, A: Allocator> FusedIterator for IntoIter<K, A> {}
 
 impl<K: fmt::Debug, A: Allocator> fmt::Debug for IntoIter<K, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let entries_iter = self.iter.iter().map(|(k, _)| k);
-        f.debug_list().entries(entries_iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, A: Allocator> Iterator for Drain<'_, K, A> {
     type Item = K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<K> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.iter.next() {
-            Some((k, _)) => Some(k),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<K> { unreachable!() 
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, |acc, (k, ())| f(acc, k))
-    }
+    { unreachable!() 
+
+}
 }
 impl<K, A: Allocator> ExactSizeIterator for Drain<'_, K, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, A: Allocator> FusedIterator for Drain<'_, K, A> {}
 
 impl<K: fmt::Debug, A: Allocator> fmt::Debug for Drain<'_, K, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let entries_iter = self.iter.iter().map(|(k, _)| k);
-        f.debug_list().entries(entries_iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, F, A: Allocator> Iterator for ExtractIf<'_, K, F, A>
@@ -1804,28 +1804,28 @@ where
     type Item = K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next(|&mut (ref k, ())| (self.f)(k))
-            .map(|(k, ())| k)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.inner.iter.size_hint().1)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, F, A: Allocator> FusedIterator for ExtractIf<'_, K, F, A> where F: FnMut(&K) -> bool {}
 
 impl<T, S, A: Allocator> Clone for Intersection<'_, T, S, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Intersection {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S, A> Iterator for Intersection<'a, T, S, A>
@@ -1837,34 +1837,34 @@ where
     type Item = &'a T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a T> {
-        loop {
-            let elt = self.iter.next()?;
-            if self.other.contains(elt) {
-                return Some(elt);
-            }
-        }
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, |acc, elt| {
-            if self.other.contains(elt) {
-                f(acc, elt)
-            } else {
-                acc
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S, A> fmt::Debug for Intersection<'_, T, S, A>
@@ -1873,9 +1873,9 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, S, A> FusedIterator for Intersection<'_, T, S, A>
@@ -1888,12 +1888,12 @@ where
 
 impl<T, S, A: Allocator> Clone for Difference<'_, T, S, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Difference {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S, A> Iterator for Difference<'a, T, S, A>
@@ -1905,34 +1905,34 @@ where
     type Item = &'a T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a T> {
-        loop {
-            let elt = self.iter.next()?;
-            if !self.other.contains(elt) {
-                return Some(elt);
-            }
-        }
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, |acc, elt| {
-            if self.other.contains(elt) {
-                acc
-            } else {
-                f(acc, elt)
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S, A> FusedIterator for Difference<'_, T, S, A>
@@ -1949,18 +1949,18 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, S, A: Allocator> Clone for SymmetricDifference<'_, T, S, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        SymmetricDifference {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, S, A> Iterator for SymmetricDifference<'a, T, S, A>
@@ -1972,21 +1972,21 @@ where
     type Item = &'a T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a T> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S, A> FusedIterator for SymmetricDifference<'_, T, S, A>
@@ -2003,18 +2003,18 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, S, A: Allocator> Clone for Union<'_, T, S, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Union {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S, A> FusedIterator for Union<'_, T, S, A>
@@ -2031,9 +2031,9 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S, A> Iterator for Union<'a, T, S, A>
@@ -2045,21 +2045,21 @@ where
     type Item = &'a T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a T> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A view into a single entry in a set, which may either be vacant or occupied.
@@ -2134,12 +2134,12 @@ where
 }
 
 impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for Entry<'_, T, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Entry::Vacant(ref v) => f.debug_tuple("Entry").field(v).finish(),
-            Entry::Occupied(ref o) => f.debug_tuple("Entry").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a `HashSet`.
@@ -2183,11 +2183,11 @@ pub struct OccupiedEntry<'a, T, S, A: Allocator = Global> {
 }
 
 impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for OccupiedEntry<'_, T, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OccupiedEntry")
-            .field("value", self.get())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A view into a vacant entry in a `HashSet`.
@@ -2221,9 +2221,9 @@ pub struct VacantEntry<'a, T, S, A: Allocator = Global> {
 }
 
 impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for VacantEntry<'_, T, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("VacantEntry").field(self.get()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
@@ -2244,12 +2244,12 @@ impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
     where
         T: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry,
-            Entry::Vacant(entry) => entry.insert_entry(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting if it was vacant.
     ///
@@ -2274,11 +2274,11 @@ impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
     where
         T: Hash,
         S: BuildHasher,
-    {
-        if let Entry::Vacant(entry) = self {
-            entry.insert();
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to this entry's value.
     ///
@@ -2295,12 +2295,12 @@ impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
     /// assert_eq!(set.entry("horseland").get(), &"horseland");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get(&self) -> &T {
-        match *self {
-            Entry::Occupied(ref entry) => entry.get(),
-            Entry::Vacant(ref entry) => entry.get(),
-        }
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
@@ -2320,9 +2320,9 @@ impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get(&self) -> &T {
-        self.inner.key()
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+}
 
     /// Takes the value out of the entry, and returns it.
     /// Keeps the allocated memory for reuse.
@@ -2349,9 +2349,9 @@ impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
     /// assert!(set.len() == 0 && set.capacity() == capacity_before_remove);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn remove(self) -> T {
-        self.inner.remove_entry().0
-    }
+    pub fn remove(self) -> T { unreachable!() 
+
+}
 
     /// Replaces the entry, returning the old value. The new value in the hash map will be
     /// the value used to create this entry.
@@ -2385,9 +2385,9 @@ impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
     ///  assert!(set.contains(&"Stringthing".to_owned()));
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn replace(self) -> T {
-        self.inner.replace_key()
-    }
+    pub fn replace(self) -> T { unreachable!() 
+
+}
 }
 
 impl<'a, T, S, A: Allocator> VacantEntry<'a, T, S, A> {
@@ -2403,9 +2403,9 @@ impl<'a, T, S, A: Allocator> VacantEntry<'a, T, S, A> {
     /// assert_eq!(set.entry("poneyland").get(), &"poneyland");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get(&self) -> &T {
-        self.inner.key()
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+}
 
     /// Take ownership of the value.
     ///
@@ -2422,9 +2422,9 @@ impl<'a, T, S, A: Allocator> VacantEntry<'a, T, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn into_value(self) -> T {
-        self.inner.into_key()
-    }
+    pub fn into_value(self) -> T { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the VacantEntry's value.
     ///
@@ -2446,56 +2446,56 @@ impl<'a, T, S, A: Allocator> VacantEntry<'a, T, S, A> {
     where
         T: Hash,
         S: BuildHasher,
-    {
-        self.inner.insert(());
-    }
+    { unreachable!() 
+
+}
 
     #[cfg_attr(feature = "inline-more", inline)]
     fn insert_entry(self) -> OccupiedEntry<'a, T, S, A>
     where
         T: Hash,
         S: BuildHasher,
-    {
-        OccupiedEntry {
-            inner: self.inner.insert_entry(()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[allow(dead_code)]
-fn assert_covariance() {
-    fn set<'new>(v: HashSet<&'static str>) -> HashSet<&'new str> {
-        v
-    }
-    fn iter<'a, 'new>(v: Iter<'a, &'static str>) -> Iter<'a, &'new str> {
-        v
-    }
-    fn into_iter<'new, A: Allocator>(v: IntoIter<&'static str, A>) -> IntoIter<&'new str, A> {
-        v
-    }
-    fn difference<'a, 'new, A: Allocator>(
-        v: Difference<'a, &'static str, DefaultHashBuilder, A>,
-    ) -> Difference<'a, &'new str, DefaultHashBuilder, A> {
-        v
-    }
-    fn symmetric_difference<'a, 'new, A: Allocator>(
-        v: SymmetricDifference<'a, &'static str, DefaultHashBuilder, A>,
-    ) -> SymmetricDifference<'a, &'new str, DefaultHashBuilder, A> {
-        v
-    }
-    fn intersection<'a, 'new, A: Allocator>(
-        v: Intersection<'a, &'static str, DefaultHashBuilder, A>,
-    ) -> Intersection<'a, &'new str, DefaultHashBuilder, A> {
-        v
-    }
-    fn union<'a, 'new, A: Allocator>(
-        v: Union<'a, &'static str, DefaultHashBuilder, A>,
-    ) -> Union<'a, &'new str, DefaultHashBuilder, A> {
-        v
-    }
-    fn drain<'new, A: Allocator>(d: Drain<'static, &'static str, A>) -> Drain<'new, &'new str, A> {
-        d
-    }
+fn assert_covariance() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

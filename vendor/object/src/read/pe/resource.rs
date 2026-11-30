@@ -15,14 +15,14 @@ pub struct ResourceDirectory<'data> {
 
 impl<'data> ResourceDirectory<'data> {
     /// Construct from the data of the `.rsrc` section.
-    pub fn new(data: &'data [u8]) -> Self {
-        ResourceDirectory { data }
-    }
+    pub fn new(data: &'data [u8]) -> Self { unreachable!() 
+
+}
 
     /// Parses the root resource directory.
-    pub fn root(&self) -> Result<ResourceDirectoryTable<'data>> {
-        ResourceDirectoryTable::parse(self.data, 0)
-    }
+    pub fn root(&self) -> Result<ResourceDirectoryTable<'data>> { unreachable!() 
+
+}
 }
 
 /// A table of resource entries.
@@ -35,76 +35,76 @@ pub struct ResourceDirectoryTable<'data> {
 }
 
 impl<'data> ResourceDirectoryTable<'data> {
-    fn parse(data: &'data [u8], offset: u32) -> Result<Self> {
-        let mut offset = u64::from(offset);
-        let header = data
-            .read::<pe::ImageResourceDirectory>(&mut offset)
-            .read_error("Invalid resource table header")?;
-        let entries_count = header.number_of_id_entries.get(LE) as usize
-            + header.number_of_named_entries.get(LE) as usize;
-        let entries = data
-            .read_slice::<pe::ImageResourceDirectoryEntry>(&mut offset, entries_count)
-            .read_error("Invalid resource table entries")?;
-        Ok(Self { header, entries })
-    }
+    fn parse(data: &'data [u8], offset: u32) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl pe::ImageResourceDirectoryEntry {
     /// Returns true if the entry has a name, rather than an ID.
-    pub fn has_name(&self) -> bool {
-        self.name_or_id.get(LE) & pe::IMAGE_RESOURCE_NAME_IS_STRING != 0
-    }
+    pub fn has_name(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the section offset of the name.
     ///
     /// Valid if `has_name()` returns true.
-    fn name(&self) -> ResourceName {
-        let offset = self.name_or_id.get(LE) & !pe::IMAGE_RESOURCE_NAME_IS_STRING;
-        ResourceName { offset }
-    }
+    fn name(&self) -> ResourceName { unreachable!() 
+
+
+}
 
     /// Returns the ID.
     ///
     /// Valid if `has_string_name()` returns false.
-    fn id(&self) -> u16 {
-        (self.name_or_id.get(LE) & 0x0000_FFFF) as u16
-    }
+    fn id(&self) -> u16 { unreachable!() 
+
+}
 
     /// Returns the entry name
-    pub fn name_or_id(&self) -> ResourceNameOrId {
-        if self.has_name() {
-            ResourceNameOrId::Name(self.name())
-        } else {
-            ResourceNameOrId::Id(self.id())
-        }
-    }
+    pub fn name_or_id(&self) -> ResourceNameOrId { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the entry is a subtable.
-    pub fn is_table(&self) -> bool {
-        self.offset_to_data_or_directory.get(LE) & pe::IMAGE_RESOURCE_DATA_IS_DIRECTORY != 0
-    }
+    pub fn is_table(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the section offset of the associated table or data.
-    pub fn data_offset(&self) -> u32 {
-        self.offset_to_data_or_directory.get(LE) & !pe::IMAGE_RESOURCE_DATA_IS_DIRECTORY
-    }
+    pub fn data_offset(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the data associated to this directory entry.
     pub fn data<'data>(
         &self,
         section: ResourceDirectory<'data>,
-    ) -> Result<ResourceDirectoryEntryData<'data>> {
-        if self.is_table() {
-            ResourceDirectoryTable::parse(section.data, self.data_offset())
-                .map(ResourceDirectoryEntryData::Table)
-        } else {
-            section
-                .data
-                .read_at::<pe::ImageResourceDataEntry>(self.data_offset().into())
-                .read_error("Invalid resource entry")
-                .map(ResourceDirectoryEntryData::Data)
-        }
-    }
+    ) -> Result<ResourceDirectoryEntryData<'data>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Data associated with a resource directory entry.
@@ -120,22 +120,22 @@ impl<'data> ResourceDirectoryEntryData<'data> {
     /// Converts to an option of table.
     ///
     /// Helper for iterator filtering.
-    pub fn table(self) -> Option<ResourceDirectoryTable<'data>> {
-        match self {
-            Self::Table(dir) => Some(dir),
-            _ => None,
-        }
-    }
+    pub fn table(self) -> Option<ResourceDirectoryTable<'data>> { unreachable!() 
+
+
+
+
+}
 
     /// Converts to an option of data entry.
     ///
     /// Helper for iterator filtering.
-    pub fn data(self) -> Option<&'data pe::ImageResourceDataEntry> {
-        match self {
-            Self::Data(rsc) => Some(rsc),
-            _ => None,
-        }
-    }
+    pub fn data(self) -> Option<&'data pe::ImageResourceDataEntry> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A resource name.
@@ -146,34 +146,34 @@ pub struct ResourceName {
 
 impl ResourceName {
     /// Converts to a `String`.
-    pub fn to_string_lossy(&self, directory: ResourceDirectory<'_>) -> Result<String> {
-        let d = self.data(directory)?.iter().map(|c| c.get(LE));
+    pub fn to_string_lossy(&self, directory: ResourceDirectory<'_>) -> Result<String> { unreachable!() 
 
-        Ok(char::decode_utf16(d)
-            .map(|r| r.unwrap_or(char::REPLACEMENT_CHARACTER))
-            .collect::<String>())
-    }
+
+
+
+
+}
 
     /// Returns the string unicode buffer.
     pub fn data<'data>(
         &self,
         directory: ResourceDirectory<'data>,
-    ) -> Result<&'data [U16Bytes<LE>]> {
-        let mut offset = u64::from(self.offset);
-        let len = directory
-            .data
-            .read::<U16Bytes<LE>>(&mut offset)
-            .read_error("Invalid resource name offset")?;
-        directory
-            .data
-            .read_slice::<U16Bytes<LE>>(&mut offset, len.get(LE).into())
-            .read_error("Invalid resource name length")
-    }
+    ) -> Result<&'data [U16Bytes<LE>]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the string buffer as raw bytes.
-    pub fn raw_data<'data>(&self, directory: ResourceDirectory<'data>) -> Result<&'data [u8]> {
-        self.data(directory).map(crate::pod::bytes_of_slice)
-    }
+    pub fn raw_data<'data>(&self, directory: ResourceDirectory<'data>) -> Result<&'data [u8]> { unreachable!() 
+
+}
 }
 
 /// A resource name or ID.
@@ -191,20 +191,20 @@ impl ResourceNameOrId {
     /// Converts to an option of name.
     ///
     /// Helper for iterator filtering.
-    pub fn name(self) -> Option<ResourceName> {
-        match self {
-            Self::Name(name) => Some(name),
-            _ => None,
-        }
-    }
+    pub fn name(self) -> Option<ResourceName> { unreachable!() 
+
+
+
+
+}
 
     /// Converts to an option of ID.
     ///
     /// Helper for iterator filtering.
-    pub fn id(self) -> Option<u16> {
-        match self {
-            Self::Id(id) => Some(id),
-            _ => None,
-        }
-    }
+    pub fn id(self) -> Option<u16> { unreachable!() 
+
+
+
+
+}
 }

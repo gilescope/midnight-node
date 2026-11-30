@@ -11,21 +11,21 @@ pub enum BlockNumberOrRef<T: Config> {
 }
 
 impl<T: Config> From<u32> for BlockNumberOrRef<T> {
-    fn from(value: u32) -> Self {
-        BlockNumberOrRef::Number(value.into())
-    }
+    fn from(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> From<u64> for BlockNumberOrRef<T> {
-    fn from(value: u64) -> Self {
-        BlockNumberOrRef::Number(value)
-    }
+    fn from(value: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> From<usize> for BlockNumberOrRef<T> {
-    fn from(value: usize) -> Self {
-        BlockNumberOrRef::Number(value as u64)
-    }
+    fn from(value: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> From<BlockRef<HashFor<T>>> for BlockNumberOrRef<T> {

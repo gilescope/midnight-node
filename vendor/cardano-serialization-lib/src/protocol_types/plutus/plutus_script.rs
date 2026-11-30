@@ -119,36 +119,36 @@ impl serde::Serialize for PlutusScript {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        serializer.serialize_str(&hex::encode(&self.bytes))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for PlutusScript {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        hex::decode(&s)
-            .map(|bytes| PlutusScript::new(bytes))
-            .map_err(|_err| {
-                serde::de::Error::invalid_value(
-                    serde::de::Unexpected::Str(&s),
-                    &"PlutusScript as hex string e.g. F8AB28C2 (without CBOR bytes tag)",
-                )
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for PlutusScript {
-    fn schema_name() -> String {
-        String::from("PlutusScript")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

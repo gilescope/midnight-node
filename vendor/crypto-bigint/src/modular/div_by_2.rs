@@ -25,18 +25,18 @@ pub(crate) const fn div_by_2<const LIMBS: usize>(
 }
 
 #[cfg(feature = "alloc")]
-pub(crate) fn div_by_2_boxed(a: &BoxedUint, modulus: &Odd<BoxedUint>) -> BoxedUint {
-    let mut result = a.clone();
-    div_by_2_boxed_assign(&mut result, modulus);
-    result
+pub(crate) fn div_by_2_boxed(a: &BoxedUint, modulus: &Odd<BoxedUint>) -> BoxedUint { unreachable!() 
+
+
+
 }
 
 #[cfg(feature = "alloc")]
-pub(crate) fn div_by_2_boxed_assign(a: &mut BoxedUint, modulus: &Odd<BoxedUint>) {
-    debug_assert_eq!(a.bits_precision(), modulus.bits_precision());
+pub(crate) fn div_by_2_boxed_assign(a: &mut BoxedUint, modulus: &Odd<BoxedUint>) { unreachable!() 
 
-    let is_odd = a.is_odd();
-    let carry = a.conditional_carrying_add_assign(modulus, is_odd);
-    a.shr1_assign();
-    a.set_bit(a.bits_precision() - 1, carry);
+
+
+
+
+
 }

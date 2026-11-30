@@ -155,14 +155,14 @@ mod text {
             old: &'slf [&'data T],
             new: &'slf [&'data T],
             ops: &'slf [DiffOp],
-        ) -> Self {
-            AllChangesIter {
-                old,
-                new,
-                ops,
-                current_iter: None,
-            }
-        }
+        ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl<'slf, 'data, T> Iterator for AllChangesIter<'slf, 'data, T>
@@ -172,22 +172,22 @@ mod text {
     {
         type Item = Change<&'data T>;
 
-        fn next(&mut self) -> Option<Self::Item> {
-            loop {
-                if let Some(ref mut iter) = self.current_iter {
-                    if let Some(rv) = iter.next() {
-                        return Some(rv);
-                    }
-                    self.current_iter.take();
-                }
-                if let Some((&first, rest)) = self.ops.split_first() {
-                    self.current_iter = Some(ChangesIter::new(self.old, self.new, first));
-                    self.ops = rest;
-                } else {
-                    return None;
-                }
-            }
-        }
+        fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

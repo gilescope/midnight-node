@@ -33,7 +33,7 @@ pub use int_traits::{CastFrom, CastInto, DInt, HInt, Int, MinInt, NarrowingDiv};
 pub use modular::linear_mul_reduction;
 
 /// Hint to the compiler that the current path is cold.
-pub fn cold_path() {
-    #[cfg(intrinsics_enabled)]
-    core::intrinsics::cold_path();
+pub fn cold_path() { unreachable!() 
+
+
 }

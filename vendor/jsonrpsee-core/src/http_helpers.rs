@@ -76,10 +76,10 @@ impl From<&'static str> for Body {
 }
 
 impl From<Vec<u8>> for Body {
-	fn from(bytes: Vec<u8>) -> Self {
-		let body = http_body_util::Full::from(bytes);
-		Self::new(body)
-	}
+	fn from(bytes: Vec<u8>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl http_body::Body for Body {
@@ -214,8 +214,8 @@ pub fn read_header_value(headers: &http::header::HeaderMap, header_name: http::h
 pub fn read_header_values<'a>(
 	headers: &'a http::header::HeaderMap,
 	header_name: &str,
-) -> http::header::GetAll<'a, http::header::HeaderValue> {
-	headers.get_all(header_name)
+) -> http::header::GetAll<'a, http::header::HeaderValue> { unreachable!() 
+
 }
 
 #[cfg(test)]

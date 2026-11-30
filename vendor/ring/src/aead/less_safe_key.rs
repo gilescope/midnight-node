@@ -167,15 +167,15 @@ impl LessSafeKey {
         &self,
         type_name: &'static str,
         f: &mut core::fmt::Formatter,
-    ) -> Result<(), core::fmt::Error> {
-        f.debug_struct(type_name)
-            .field("algorithm", &self.algorithm())
-            .finish()
-    }
+    ) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl core::fmt::Debug for LessSafeKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        self.fmt_debug("LessSafeKey", f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }

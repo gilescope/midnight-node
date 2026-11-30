@@ -53,30 +53,30 @@ impl<T> SubsecRound for T
 where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
 {
-    fn round_subsecs(self, digits: u16) -> T {
-        let span = span_for_digits(digits);
-        let delta_down = self.nanosecond() % span;
-        if delta_down > 0 {
-            let delta_up = span - delta_down;
-            if delta_up <= delta_down {
-                self + TimeDelta::nanoseconds(delta_up.into())
-            } else {
-                self - TimeDelta::nanoseconds(delta_down.into())
-            }
-        } else {
-            self // unchanged
-        }
-    }
+    fn round_subsecs(self, digits: u16) -> T { unreachable!() 
 
-    fn trunc_subsecs(self, digits: u16) -> T {
-        let span = span_for_digits(digits);
-        let delta_down = self.nanosecond() % span;
-        if delta_down > 0 {
-            self - TimeDelta::nanoseconds(delta_down.into())
-        } else {
-            self // unchanged
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn trunc_subsecs(self, digits: u16) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Return the maximum span in nanoseconds for the target number of digits.
@@ -188,33 +188,33 @@ pub trait DurationRound: Sized {
 impl<Tz: TimeZone> DurationRound for DateTime<Tz> {
     type Err = RoundingError;
 
-    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_round(self.naive_local(), self, duration)
-    }
+    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
 
-    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_trunc(self.naive_local(), self, duration)
-    }
+}
 
-    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_round_up(self.naive_local(), self, duration)
-    }
+    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
+
+}
+
+    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl DurationRound for NaiveDateTime {
     type Err = RoundingError;
 
-    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_round(self, self, duration)
-    }
+    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
 
-    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_trunc(self, self, duration)
-    }
+}
 
-    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> {
-        duration_round_up(self, self, duration)
-    }
+    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
+
+}
+
+    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 fn duration_round<T>(
@@ -224,31 +224,31 @@ fn duration_round<T>(
 ) -> Result<T, RoundingError>
 where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{
-    if let Some(span) = duration.num_nanoseconds() {
-        if span <= 0 {
-            return Err(RoundingError::DurationExceedsLimit);
-        }
-        let stamp =
-            naive.and_utc().timestamp_nanos_opt().ok_or(RoundingError::TimestampExceedsLimit)?;
-        let delta_down = stamp % span;
-        if delta_down == 0 {
-            Ok(original)
-        } else {
-            let (delta_up, delta_down) = if delta_down < 0 {
-                (delta_down.abs(), span - delta_down.abs())
-            } else {
-                (span - delta_down, delta_down)
-            };
-            if delta_up <= delta_down {
-                Ok(original + TimeDelta::nanoseconds(delta_up))
-            } else {
-                Ok(original - TimeDelta::nanoseconds(delta_down))
-            }
-        }
-    } else {
-        Err(RoundingError::DurationExceedsLimit)
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn duration_trunc<T>(
@@ -258,22 +258,22 @@ fn duration_trunc<T>(
 ) -> Result<T, RoundingError>
 where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{
-    if let Some(span) = duration.num_nanoseconds() {
-        if span <= 0 {
-            return Err(RoundingError::DurationExceedsLimit);
-        }
-        let stamp =
-            naive.and_utc().timestamp_nanos_opt().ok_or(RoundingError::TimestampExceedsLimit)?;
-        let delta_down = stamp % span;
-        match delta_down.cmp(&0) {
-            Ordering::Equal => Ok(original),
-            Ordering::Greater => Ok(original - TimeDelta::nanoseconds(delta_down)),
-            Ordering::Less => Ok(original - TimeDelta::nanoseconds(span - delta_down.abs())),
-        }
-    } else {
-        Err(RoundingError::DurationExceedsLimit)
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn duration_round_up<T>(
@@ -283,22 +283,22 @@ fn duration_round_up<T>(
 ) -> Result<T, RoundingError>
 where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{
-    if let Some(span) = duration.num_nanoseconds() {
-        if span <= 0 {
-            return Err(RoundingError::DurationExceedsLimit);
-        }
-        let stamp =
-            naive.and_utc().timestamp_nanos_opt().ok_or(RoundingError::TimestampExceedsLimit)?;
-        let delta_down = stamp % span;
-        match delta_down.cmp(&0) {
-            Ordering::Equal => Ok(original),
-            Ordering::Greater => Ok(original + TimeDelta::nanoseconds(span - delta_down)),
-            Ordering::Less => Ok(original + TimeDelta::nanoseconds(delta_down.abs())),
-        }
-    } else {
-        Err(RoundingError::DurationExceedsLimit)
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An error from rounding by `TimeDelta`
@@ -344,35 +344,35 @@ pub enum RoundingError {
 }
 
 impl fmt::Display for RoundingError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            RoundingError::DurationExceedsTimestamp => {
-                write!(f, "duration in nanoseconds exceeds timestamp")
-            }
-            RoundingError::DurationExceedsLimit => {
-                write!(f, "duration exceeds num_nanoseconds limit")
-            }
-            RoundingError::TimestampExceedsLimit => {
-                write!(f, "timestamp exceeds num_nanoseconds limit")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for RoundingError {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        "error from rounding or truncating with DurationRound"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(all(not(feature = "std"), feature = "core-error"))]
 impl core::error::Error for RoundingError {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        "error from rounding or truncating with DurationRound"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

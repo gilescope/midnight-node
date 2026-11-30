@@ -7,39 +7,39 @@ use core::ops::{Range, RangeFrom, RangeFull, RangeTo};
 pub trait IndexRange<T = usize> {
     #[inline]
     /// Start index (inclusive)
-    fn start(&self) -> Option<T> {
-        None
-    }
+    fn start(&self) -> Option<T> { unreachable!() 
+
+}
     #[inline]
     /// End index (exclusive)
-    fn end(&self) -> Option<T> {
-        None
-    }
+    fn end(&self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T> IndexRange<T> for RangeFull {}
 
 impl<T: Copy> IndexRange<T> for RangeFrom<T> {
     #[inline]
-    fn start(&self) -> Option<T> {
-        Some(self.start)
-    }
+    fn start(&self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: Copy> IndexRange<T> for RangeTo<T> {
     #[inline]
-    fn end(&self) -> Option<T> {
-        Some(self.end)
-    }
+    fn end(&self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: Copy> IndexRange<T> for Range<T> {
     #[inline]
-    fn start(&self) -> Option<T> {
-        Some(self.start)
-    }
+    fn start(&self) -> Option<T> { unreachable!() 
+
+}
     #[inline]
-    fn end(&self) -> Option<T> {
-        Some(self.end)
-    }
+    fn end(&self) -> Option<T> { unreachable!() 
+
+}
 }

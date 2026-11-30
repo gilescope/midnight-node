@@ -18,33 +18,33 @@ struct Engine256 {
 }
 
 impl Engine256 {
-    fn new(h: &[u32; STATE_LEN]) -> Engine256 {
-        Engine256 {
-            len: 0,
-            buffer: Default::default(),
-            state: *h,
-        }
-    }
+    fn new(h: &[u32; STATE_LEN]) -> Engine256 { unreachable!() 
 
-    fn update(&mut self, input: &[u8]) {
-        // Assumes that input.len() can be converted to u64 without overflow
-        self.len += (input.len() as u64) << 3;
-        let s = &mut self.state;
-        self.buffer.input_blocks(input, |b| compress256(s, b));
-    }
 
-    fn finish(&mut self) {
-        let s = &mut self.state;
-        let l = self.len;
-        self.buffer
-            .len64_padding_be(l, |b| compress256(s, from_ref(b)));
-    }
 
-    fn reset(&mut self, h: &[u32; STATE_LEN]) {
-        self.len = 0;
-        self.buffer.reset();
-        self.state = *h;
-    }
+
+
+}
+
+    fn update(&mut self, input: &[u8]) { unreachable!() 
+
+
+
+
+}
+
+    fn finish(&mut self) { unreachable!() 
+
+
+
+
+}
+
+    fn reset(&mut self, h: &[u32; STATE_LEN]) { unreachable!() 
+
+
+
+}
 }
 
 /// The SHA-256 hash algorithm with the SHA-256 initial hash value.
@@ -54,11 +54,11 @@ pub struct Sha256 {
 }
 
 impl Default for Sha256 {
-    fn default() -> Self {
-        Sha256 {
-            engine: Engine256::new(&H256),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha256 {
@@ -66,27 +66,27 @@ impl BlockInput for Sha256 {
 }
 
 impl Update for Sha256 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha256 {
     type OutputSize = U32;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = self.engine.state;
-        for (chunk, v) in out.chunks_exact_mut(4).zip(s.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Reset for Sha256 {
-    fn reset(&mut self) {
-        self.engine.reset(&H256);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The SHA-256 hash algorithm with the SHA-224 initial hash value. The result
@@ -97,11 +97,11 @@ pub struct Sha224 {
 }
 
 impl Default for Sha224 {
-    fn default() -> Self {
-        Sha224 {
-            engine: Engine256::new(&H224),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha224 {
@@ -109,27 +109,27 @@ impl BlockInput for Sha224 {
 }
 
 impl Update for Sha224 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha224 {
     type OutputSize = U28;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = &self.engine.state[..7];
-        for (chunk, v) in out.chunks_exact_mut(4).zip(s.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Reset for Sha224 {
-    fn reset(&mut self) {
-        self.engine.reset(&H224);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 opaque_debug::implement!(Sha224);
@@ -168,10 +168,10 @@ cfg_if::cfg_if! {
 /// This is a low-level "hazmat" API which provides direct access to the core
 /// functionality of SHA-256.
 #[cfg_attr(docsrs, doc(cfg(feature = "compress")))]
-pub fn compress256(state: &mut [u32; 8], blocks: &[GenericArray<u8, U64>]) {
-    // SAFETY: GenericArray<u8, U64> and [u8; 64] have
-    // exactly the same memory layout
-    #[allow(unsafe_code)]
-    let blocks: &[[u8; 64]] = unsafe { &*(blocks as *const _ as *const [[u8; 64]]) };
-    compress(state, blocks)
+pub fn compress256(state: &mut [u32; 8], blocks: &[GenericArray<u8, U64>]) { unreachable!() 
+
+
+
+
+
 }

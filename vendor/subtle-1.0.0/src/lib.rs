@@ -55,9 +55,9 @@ impl Choice {
     /// where it's not possible to use one of the `subtle`-provided
     /// trait impls.
     #[inline]
-    pub fn unwrap_u8(&self) -> u8 {
-        self.0
-    }
+    pub fn unwrap_u8(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl From<Choice> for bool {
@@ -75,63 +75,63 @@ impl From<Choice> for bool {
     /// a `Choice`) but it is safe to return a `bool` at the end of the
     /// verification.
     #[inline]
-    fn from(source: Choice) -> bool {
-        debug_assert!(source.0 == 0u8 || source.0 == 1u8);
-        source.0 != 0
-    }
+    fn from(source: Choice) -> bool { unreachable!() 
+
+
+}
 }
 
 impl BitAnd for Choice {
     type Output = Choice;
     #[inline]
-    fn bitand(self, rhs: Choice) -> Choice {
-        (self.0 & rhs.0).into()
-    }
+    fn bitand(self, rhs: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl BitAndAssign for Choice {
     #[inline]
-    fn bitand_assign(&mut self, rhs: Choice) {
-        *self = *self & rhs;
-    }
+    fn bitand_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl BitOr for Choice {
     type Output = Choice;
     #[inline]
-    fn bitor(self, rhs: Choice) -> Choice {
-        (self.0 | rhs.0).into()
-    }
+    fn bitor(self, rhs: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl BitOrAssign for Choice {
     #[inline]
-    fn bitor_assign(&mut self, rhs: Choice) {
-        *self = *self | rhs;
-    }
+    fn bitor_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl BitXor for Choice {
     type Output = Choice;
     #[inline]
-    fn bitxor(self, rhs: Choice) -> Choice {
-        (self.0 ^ rhs.0).into()
-    }
+    fn bitxor(self, rhs: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl BitXorAssign for Choice {
     #[inline]
-    fn bitxor_assign(&mut self, rhs: Choice) {
-        *self = *self ^ rhs;
-    }
+    fn bitxor_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl Not for Choice {
     type Output = Choice;
     #[inline]
-    fn not(self) -> Choice {
-        (1u8 & (!self.0)).into()
-    }
+    fn not(self) -> Choice { unreachable!() 
+
+}
 }
 
 /// This function is a best-effort attempt to prevent the compiler
@@ -169,11 +169,11 @@ fn black_box(input: u8) -> u8 {
 
 impl From<u8> for Choice {
     #[inline]
-    fn from(input: u8) -> Choice {
-        // Our goal is to prevent the compiler from inferring that the value held inside the
-        // resulting `Choice` struct is really an `i1` instead of an `i8`.
-        Choice(black_box(input))
-    }
+    fn from(input: u8) -> Choice { unreachable!() 
+
+
+
+}
 }
 
 /// An `Eq`-like trait that produces a `Choice` instead of a `bool`.
@@ -225,25 +225,25 @@ impl<T: ConstantTimeEq> ConstantTimeEq for [T] {
     /// assert_eq!(a_eq_b.unwrap_u8(), 0);
     /// ```
     #[inline]
-    fn ct_eq(&self, _rhs: &[T]) -> Choice {
-        let len = self.len();
+    fn ct_eq(&self, _rhs: &[T]) -> Choice { unreachable!() 
 
-        // Short-circuit on the *lengths* of the slices, not their
-        // contents.
-        if len != _rhs.len() {
-            return Choice::from(0);
-        }
 
-        // This loop shouldn't be shortcircuitable, since the compiler
-        // shouldn't be able to reason about the value of the `u8`
-        // unwrapped from the `ct_eq` result.
-        let mut x = 1u8;
-        for (ai, bi) in self.iter().zip(_rhs.iter()) {
-            x &= ai.ct_eq(bi).unwrap_u8();
-        }
 
-        x.into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Given the bit-width `$bit_width` and the corresponding primitive
@@ -394,11 +394,11 @@ where
     for<'a> &'a T: Neg<Output = T>,
 {
     #[inline]
-    fn conditional_negate(&mut self, choice: Choice) {
-        // Need to cast to eliminate mutability
-        let self_neg: T = -(self as &T);
-        self.conditional_assign(&self_neg, choice);
-    }
+    fn conditional_negate(&mut self, choice: Choice) { unreachable!() 
+
+
+
+}
 }
 
 /// A type which can be conditionally assigned in constant time.
@@ -433,9 +433,9 @@ where
     T: ConditionallySelectable,
 {
     #[inline]
-    fn conditional_assign(&mut self, other: &Self, choice: Choice) {
-        *self = T::conditional_select(self, other, choice);
-    }
+    fn conditional_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 
 /// A type which is conditionally swappable in constant time.
@@ -456,9 +456,9 @@ where
     T: ConditionallyAssignable + Copy,
 {
     #[inline]
-    fn conditional_swap(&mut self, other: &mut T, choice: Choice) {
-        let temp: T = *self;
-        self.conditional_assign(&other, choice);
-        other.conditional_assign(&temp, choice);
-    }
+    fn conditional_swap(&mut self, other: &mut T, choice: Choice) { unreachable!() 
+
+
+
+}
 }

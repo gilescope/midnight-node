@@ -19,10 +19,10 @@ mod sync_impl {
 
     #[cfg(not(feature = "std"))]
     #[inline]
-    pub(crate) fn spin_loop() {
-        #[allow(deprecated)]
-        atomic::spin_loop_hint();
-    }
+    pub(crate) fn spin_loop() { unreachable!() 
+
+
+}
 
     #[cfg(feature = "std")]
     pub(crate) use std::thread::yield_now;

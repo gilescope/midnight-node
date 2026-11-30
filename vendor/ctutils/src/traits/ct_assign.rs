@@ -38,19 +38,19 @@ pub trait CtAssign<Rhs: ?Sized = Self> {
 pub trait CtAssignSlice: CtAssign + Sized {
     /// Conditionally assign `src` to `dst` if `choice` is [`Choice::TRUE`], or leave it unchanged
     /// for [`Choice::FALSE`].
-    fn ct_assign_slice(dst: &mut [Self], src: &[Self], choice: Choice) {
-        assert_eq!(
-            dst.len(),
-            src.len(),
-            "source slice length ({}) does not match destination slice length ({})",
-            src.len(),
-            dst.len()
-        );
+    fn ct_assign_slice(dst: &mut [Self], src: &[Self], choice: Choice) { unreachable!() 
 
-        for (a, b) in dst.iter_mut().zip(src) {
-            a.ct_assign(b, choice);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: CtAssignSlice> CtAssign for [T] {
@@ -135,9 +135,9 @@ impl<T, const N: usize> CtAssignSlice for [T; N] where T: CtAssignSlice {}
 #[cfg(feature = "subtle")]
 impl CtAssign for subtle::Choice {
     #[inline]
-    fn ct_assign(&mut self, rhs: &Self, choice: Choice) {
-        *self = Self::ct_select(self, rhs, choice);
-    }
+    fn ct_assign(&mut self, rhs: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -146,10 +146,10 @@ where
     T: Default + subtle::ConditionallySelectable,
 {
     #[inline]
-    fn ct_assign(&mut self, rhs: &Self, choice: Choice) {
-        use subtle::ConditionallySelectable as _;
-        self.conditional_assign(rhs, choice.into());
-    }
+    fn ct_assign(&mut self, rhs: &Self, choice: Choice) { unreachable!() 
+
+
+}
 }
 #[cfg(feature = "alloc")]
 mod alloc {
@@ -162,9 +162,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_assign(&mut self, rhs: &Self, choice: Choice) {
-            (**self).ct_assign(rhs, choice);
-        }
+        fn ct_assign(&mut self, rhs: &Self, choice: Choice) { unreachable!() 
+
+}
     }
 
     impl<T> CtAssign for Box<[T]>
@@ -173,9 +173,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_assign(&mut self, rhs: &Self, choice: Choice) {
-            self.ct_assign(&**rhs, choice);
-        }
+        fn ct_assign(&mut self, rhs: &Self, choice: Choice) { unreachable!() 
+
+}
     }
 
     impl<T> CtAssign<[T]> for Box<[T]>
@@ -184,9 +184,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_assign(&mut self, rhs: &[T], choice: Choice) {
-            (**self).ct_assign(rhs, choice);
-        }
+        fn ct_assign(&mut self, rhs: &[T], choice: Choice) { unreachable!() 
+
+}
     }
 
     impl<T> CtAssign for Vec<T>
@@ -195,9 +195,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_assign(&mut self, rhs: &Self, choice: Choice) {
-            self.ct_assign(rhs.as_slice(), choice);
-        }
+        fn ct_assign(&mut self, rhs: &Self, choice: Choice) { unreachable!() 
+
+}
     }
 
     impl<T> CtAssign<[T]> for Vec<T>
@@ -206,8 +206,8 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_assign(&mut self, rhs: &[T], choice: Choice) {
-            self.as_mut_slice().ct_assign(rhs, choice);
-        }
+        fn ct_assign(&mut self, rhs: &[T], choice: Choice) { unreachable!() 
+
+}
     }
 }

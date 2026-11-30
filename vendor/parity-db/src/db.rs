@@ -90,9 +90,9 @@ impl AsRef<[u8]> for RcValue {
 }
 
 impl Borrow<[u8]> for RcValue {
-	fn borrow(&self) -> &[u8] {
-		self.as_ref()
-	}
+	fn borrow(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc")]
@@ -104,23 +104,23 @@ impl From<Value> for RcValue {
 
 #[cfg(not(feature = "arc"))]
 impl From<Value> for RcValue {
-	fn from(value: Value) -> Self {
-		Self::Bytes(value.into())
-	}
+	fn from(value: Value) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc")]
 impl From<Arc<Value>> for RcValue {
-	fn from(value: Arc<Value>) -> Self {
-		Self::Arc(value)
-	}
+	fn from(value: Arc<Value>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytes")]
 impl From<Bytes> for RcValue {
-	fn from(value: Bytes) -> Self {
-		Self::Bytes(value)
-	}
+	fn from(value: Bytes) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -364,23 +364,23 @@ impl DbInner {
 		}
 	}
 
-	fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> {
-		if !self.options.columns[col as usize].multitree {
-			return Err(Error::InvalidConfiguration("Not a multitree column.".to_string()))
-		}
-		if !self.options.columns[col as usize].append_only &&
-			!self.options.columns[col as usize].allow_direct_node_access
-		{
-			return Err(Error::InvalidConfiguration(
-				"get_root can only be called on a column with append_only or allow_direct_node_access options.".to_string(),
-			))
-		}
-		let value = self.get(col, key, false)?;
-		if let Some(data) = value {
-			return Ok(Some(unpack_node_data(data)?))
-		}
-		Ok(None)
-	}
+	fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn get_node(
 		&self,
@@ -1412,20 +1412,20 @@ impl DbInner {
 		}
 	}
 
-	fn clear_stats(&self, column: Option<u8>) -> Result<()> {
-		if let Some(col) = column {
-			self.columns[col as usize].clear_stats()
-		} else {
-			for c in self.columns.iter() {
-				c.clear_stats()?;
-			}
-			Ok(())
-		}
-	}
+	fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
 
-	fn stats(&self) -> StatSummary {
-		StatSummary { columns: self.columns.iter().map(|c| c.stats()).collect() }
-	}
+
+
+
+
+
+
+
+}
+
+	fn stats(&self) -> StatSummary { unreachable!() 
+
+}
 
 	fn store_err(&self, result: Result<()>) {
 		if let Err(e) = result {
@@ -1439,21 +1439,21 @@ impl DbInner {
 		}
 	}
 
-	fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> {
-		let _lock = self.iteration_lock.lock();
-		match &self.columns[c as usize] {
-			Column::Hash(column) => column.iter_values(&self.log, f),
-			Column::Tree(_) => unimplemented!(),
-		}
-	}
+	fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
 
-	fn iter_column_index_while(&self, c: ColId, f: impl FnMut(IterState) -> bool) -> Result<()> {
-		let _lock = self.iteration_lock.lock();
-		match &self.columns[c as usize] {
-			Column::Hash(column) => column.iter_index(&self.log, f),
-			Column::Tree(_) => unimplemented!(),
-		}
-	}
+
+
+
+
+}
+
+	fn iter_column_index_while(&self, c: ColId, f: impl FnMut(IterState) -> bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Database instance.
@@ -1474,9 +1474,9 @@ impl Db {
 
 	/// Open the database with given options. An error will be returned if the database does not
 	/// exist.
-	pub fn open(options: &Options) -> Result<Db> {
-		Self::open_inner(options, OpeningMode::Write)
-	}
+	pub fn open(options: &Options) -> Result<Db> { unreachable!() 
+
+}
 
 	/// Open the database using given options. If the database does not exist it will be created
 	/// empty.
@@ -1485,9 +1485,9 @@ impl Db {
 	}
 
 	/// Open an existing database in read-only mode.
-	pub fn open_read_only(options: &Options) -> Result<Db> {
-		Self::open_inner(options, OpeningMode::ReadOnly)
-	}
+	pub fn open_read_only(options: &Options) -> Result<Db> { unreachable!() 
+
+}
 
 	fn open_inner(options: &Options, opening_mode: OpeningMode) -> Result<Db> {
 		assert!(options.is_valid());
@@ -1567,29 +1567,29 @@ impl Db {
 		&self,
 		col: ColId,
 		key: &[u8],
-	) -> Result<Option<Arc<RwLock<Box<dyn TreeReader + Send + Sync>>>>> {
-		self.inner.get_tree(&self.inner, col, key, true)
-	}
+	) -> Result<Option<Arc<RwLock<Box<dyn TreeReader + Send + Sync>>>>> { unreachable!() 
 
-	pub fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> {
-		self.inner.get_root(col, key)
-	}
+}
+
+	pub fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
+
+}
 
 	pub fn get_node(
 		&self,
 		col: ColId,
 		node_address: NodeAddress,
-	) -> Result<Option<(Vec<u8>, Children)>> {
-		self.inner.get_node(col, node_address, true)
-	}
+	) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
+
+}
 
 	pub fn get_node_children(
 		&self,
 		col: ColId,
 		node_address: NodeAddress,
-	) -> Result<Option<Children>> {
-		self.inner.get_node_children(col, node_address, true)
-	}
+	) -> Result<Option<Children>> { unreachable!() 
+
+}
 
 	/// Commit a set of changes to the database.
 	pub fn commit<I, K>(&self, tx: I) -> Result<()>
@@ -1618,9 +1618,9 @@ impl Db {
 	pub fn commit_changes_shared<I>(&self, tx: I) -> Result<()>
 	where
 		I: IntoIterator<Item = (ColId, Operation<Vec<u8>, Arc<Vec<u8>>>)>,
-	{
-		self.inner.commit_changes(tx)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Commit a set of changes to the database.
 	///
@@ -1629,25 +1629,25 @@ impl Db {
 	pub fn commit_changes_bytes<I>(&self, tx: I) -> Result<()>
 	where
 		I: IntoIterator<Item = (ColId, Operation<Vec<u8>, Bytes>)>,
-	{
-		self.inner.commit_changes(tx)
-	}
+	{ unreachable!() 
 
-	pub(crate) fn commit_raw(&self, commit: CommitChangeSet) -> Result<()> {
-		self.inner.commit_raw(commit)
-	}
+}
+
+	pub(crate) fn commit_raw(&self, commit: CommitChangeSet) -> Result<()> { unreachable!() 
+
+}
 
 	/// Returns the number of columns in the database.
-	pub fn num_columns(&self) -> u8 {
-		self.inner.columns.len() as u8
-	}
+	pub fn num_columns(&self) -> u8 { unreachable!() 
+
+}
 
 	/// Iterate a column and call a function for each value. This is only supported for columns with
 	/// `btree_index` set to `false`. Iteration order is unspecified.
 	/// Unlike `get` the iteration may not include changes made in recent `commit` calls.
-	pub fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> {
-		self.inner.iter_column_while(c, f)
-	}
+	pub fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
+
+}
 
 	/// Iterate a column and call a function for each value. This is only supported for columns with
 	/// `btree_index` set to `false`. Iteration order is unspecified. Note that the
@@ -1657,9 +1657,9 @@ impl Db {
 		&self,
 		c: ColId,
 		f: impl FnMut(IterState) -> bool,
-	) -> Result<()> {
-		self.inner.iter_column_index_while(c, f)
-	}
+	) -> Result<()> { unreachable!() 
+
+}
 
 	fn commit_worker(db: Arc<DbInner>) -> Result<()> {
 		let mut more_work = false;
@@ -1723,76 +1723,76 @@ impl Db {
 		&self,
 		writer: &mut impl std::io::Write,
 		column: Option<u8>,
-	) -> Result<()> {
-		self.inner.write_stats_text(writer, column)
-	}
+	) -> Result<()> { unreachable!() 
+
+}
 
 	/// Reset internal database statistics for the database or specified column.
-	pub fn clear_stats(&self, column: Option<u8>) -> Result<()> {
-		self.inner.clear_stats(column)
-	}
+	pub fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
+
+}
 
 	/// Print database contents in text form to stderr.
-	pub fn dump(&self, check_param: check::CheckOptions) -> Result<()> {
-		if let Some(col) = check_param.column {
-			self.inner.columns[col as usize].dump(&self.inner.log, &check_param, col)?;
-		} else {
-			for (ix, c) in self.inner.columns.iter().enumerate() {
-				c.dump(&self.inner.log, &check_param, ix as ColId)?;
-			}
-		}
-		Ok(())
-	}
+	pub fn dump(&self, check_param: check::CheckOptions) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Get database statistics.
-	pub fn stats(&self) -> StatSummary {
-		self.inner.stats()
-	}
+	pub fn stats(&self) -> StatSummary { unreachable!() 
 
-	pub fn get_num_column_value_entries(&self, col: ColId) -> Result<u64> {
-		let column = &self.inner.columns[col as usize];
-		match column {
-			Column::Hash(column) => return column.get_num_value_entries(),
-			Column::Tree(..) =>
-				return Err(Error::InvalidConfiguration(
-					"get_num_column_value_entries not implemented for tree columns.".to_string(),
-				)),
-		}
-	}
+}
+
+	pub fn get_num_column_value_entries(&self, col: ColId) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	// We open the DB before to check metadata validity and make sure there are no pending WAL
 	// logs.
-	fn precheck_column_operation(options: &mut Options) -> Result<[u8; 32]> {
-		let db = Db::open(options)?;
-		let salt = db.inner.options.salt;
-		drop(db);
-		Ok(salt.expect("`salt` is always `Some` after opening the DB; qed"))
-	}
+	fn precheck_column_operation(options: &mut Options) -> Result<[u8; 32]> { unreachable!() 
+
+
+
+
+}
 
 	/// Add a new column with options specified by `new_column_options`.
-	pub fn add_column(options: &mut Options, new_column_options: ColumnOptions) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
+	pub fn add_column(options: &mut Options, new_column_options: ColumnOptions) -> Result<()> { unreachable!() 
 
-		options.columns.push(new_column_options);
-		options.write_metadata_with_version(&options.path, &salt, Some(CURRENT_VERSION))?;
 
-		Ok(())
-	}
+
+
+
+
+}
 
 	/// Remove last column from the database.
 	/// Db must be close when called.
-	pub fn drop_last_column(options: &mut Options) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
-		let nb_column = options.columns.len();
-		if nb_column == 0 {
-			return Ok(())
-		}
-		let index = options.columns.len() - 1;
-		Self::remove_column_files(options, index as u8)?;
-		options.columns.pop();
-		options.write_metadata(&options.path, &salt)?;
-		Ok(())
-	}
+	pub fn drop_last_column(options: &mut Options) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Truncate a column from the database, optionally changing its options.
 	/// Db must be close when called.
@@ -1800,59 +1800,59 @@ impl Db {
 		options: &mut Options,
 		index: u8,
 		new_options: Option<ColumnOptions>,
-	) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
-		Self::remove_column_files(options, index)?;
+	) -> Result<()> { unreachable!() 
 
-		if let Some(new_options) = new_options {
-			options.columns[index as usize] = new_options;
-			options.write_metadata(&options.path, &salt)?;
-		}
 
-		Ok(())
-	}
 
-	fn remove_column_files(options: &mut Options, index: u8) -> Result<()> {
-		if index as usize >= options.columns.len() {
-			return Err(Error::IncompatibleColumnConfig {
-				id: index,
-				reason: "Column not found".to_string(),
-			})
-		}
 
-		Column::drop_files(index, options.path.clone())?;
-		Ok(())
-	}
 
-	#[cfg(feature = "instrumentation")]
-	pub fn process_reindex(&self) -> Result<()> {
-		self.inner.process_reindex()?;
-		Ok(())
-	}
+
+
+
+
+}
+
+	fn remove_column_files(options: &mut Options, index: u8) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn process_commits(&self) -> Result<()> {
-		self.inner.process_commits(&self.inner)?;
-		Ok(())
-	}
+	pub fn process_reindex(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn flush_logs(&self) -> Result<()> {
-		self.inner.flush_logs(0)?;
-		Ok(())
-	}
+	pub fn process_commits(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn enact_logs(&self) -> Result<()> {
-		while self.inner.enact_logs(false)? {}
-		Ok(())
-	}
+	pub fn flush_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn clean_logs(&self) -> Result<()> {
-		self.inner.clean_logs()?;
-		Ok(())
-	}
+	pub fn enact_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
+
+	#[cfg(feature = "instrumentation")]
+	pub fn clean_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl Drop for Db {
@@ -2109,16 +2109,16 @@ impl<Key, Value> Operation<Key, Value> {
 }
 
 impl<K: AsRef<[u8]>, Value> Operation<K, Value> {
-	pub fn to_key_vec(self) -> Operation<Vec<u8>, Value> {
-		match self {
-			Operation::Set(k, v) => Operation::Set(k.as_ref().to_vec(), v),
-			Operation::Dereference(k) => Operation::Dereference(k.as_ref().to_vec()),
-			Operation::Reference(k) => Operation::Reference(k.as_ref().to_vec()),
-			Operation::InsertTree(k, n) => Operation::InsertTree(k.as_ref().to_vec(), n),
-			Operation::ReferenceTree(k) => Operation::ReferenceTree(k.as_ref().to_vec()),
-			Operation::DereferenceTree(k) => Operation::DereferenceTree(k.as_ref().to_vec()),
-		}
-	}
+	pub fn to_key_vec(self) -> Operation<Vec<u8>, Value> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -2405,17 +2405,17 @@ pub mod check {
 			truncate_value_display: Option<u64>,
 			fast: bool,
 			validate_free_refs: bool,
-		) -> Self {
-			let display = if display_content {
-				match truncate_value_display {
-					Some(t) => CheckDisplay::Short(t),
-					None => CheckDisplay::Full,
-				}
-			} else {
-				CheckDisplay::None
-			};
-			CheckOptions { column, from, bound, display, fast, validate_free_refs }
-		}
+		) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 

@@ -23,24 +23,24 @@ pin_project! {
 
 impl<S> CopyToBytes<S> {
     /// Creates a new [`CopyToBytes`].
-    pub fn new(inner: S) -> Self {
-        Self { inner }
-    }
+    pub fn new(inner: S) -> Self { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying sink.
-    pub fn get_ref(&self) -> &S {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying sink.
-    pub fn get_mut(&mut self) -> &mut S {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
     /// Consumes this [`CopyToBytes`], returning the underlying sink.
-    pub fn into_inner(self) -> S {
-        self.inner
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 
 impl<'a, S> Sink<&'a [u8]> for CopyToBytes<S>
@@ -49,28 +49,28 @@ where
 {
     type Error = S::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_ready(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: &'a [u8]) -> Result<(), Self::Error> {
-        self.project()
-            .inner
-            .start_send(Bytes::copy_from_slice(item))
-    }
+}
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_flush(cx)
-    }
+    fn start_send(self: Pin<&mut Self>, item: &'a [u8]) -> Result<(), Self::Error> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_close(cx)
-    }
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 impl<S: Stream> Stream for CopyToBytes<S> {
     type Item = S::Item;
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }

@@ -202,14 +202,14 @@ impl<const LIMBS: usize> PatternMatrix<LIMBS> {
 }
 
 impl<const LIMBS: usize> PartialEq for PatternMatrix<LIMBS> {
-    fn eq(&self, other: &Self) -> bool {
-        (self.m00.ct_eq(&other.m00)
-            & self.m01.ct_eq(&other.m01)
-            & self.m10.ct_eq(&other.m10)
-            & self.m11.ct_eq(&other.m11)
-            & self.pattern.ct_eq(&other.pattern))
-        .into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A matrix whose elements still need to be divided by `2^k`.

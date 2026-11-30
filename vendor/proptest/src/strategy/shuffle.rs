@@ -94,16 +94,16 @@ where
     type Tree = ShuffleValueTree<S::Tree>;
     type Value = S::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let rng = runner.new_rng();
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        self.0.new_tree(runner).map(|inner| ShuffleValueTree {
-            inner,
-            rng,
-            dist: Cell::new(None),
-            simplifying_inner: false,
-        })
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// `ValueTree` shuffling adaptor.
@@ -129,19 +129,19 @@ impl<V: ValueTree> ShuffleValueTree<V>
 where
     V::Value: Shuffleable,
 {
-    fn init_dist(&self, dflt: usize) -> usize {
-        if self.dist.get().is_none() {
-            self.dist.set(Some(num::usize::BinarySearch::new(dflt)));
-        }
+    fn init_dist(&self, dflt: usize) -> usize { unreachable!() 
 
-        self.dist.get().unwrap().current()
-    }
 
-    fn force_init_dist(&self) {
-        if self.dist.get().is_none() {
-            self.init_dist(self.current().shuffle_len());
-        }
-    }
+
+
+
+}
+
+    fn force_init_dist(&self) { unreachable!() 
+
+
+
+}
 }
 
 impl<V: ValueTree> ValueTree for ShuffleValueTree<V>
@@ -150,60 +150,60 @@ where
 {
     type Value = V::Value;
 
-    fn current(&self) -> V::Value {
-        let mut value = self.inner.current();
-        let len = value.shuffle_len();
-        // The maximum distance to swap elements. This could be larger than
-        // `value` if `value` has reduced size during shrinking; that's OK,
-        // since we only use this to filter swaps.
-        let max_swap = self.init_dist(len);
+    fn current(&self) -> V::Value { unreachable!() 
 
-        // If empty collection or all swaps will be filtered out, there's
-        // nothing to shuffle.
-        if 0 == len || 0 == max_swap {
-            return value;
-        }
 
-        let mut rng = self.rng.clone();
 
-        for start_index in 0..len - 1 {
-            // Determine the other index to be swapped, then skip the swap if
-            // it is too far. This ordering is critical, as it ensures that we
-            // generate the same sequence of random numbers every time.
-            let end_index = rng.random_range(start_index..len);
-            if end_index - start_index <= max_swap {
-                value.shuffle_swap(start_index, end_index);
-            }
-        }
 
-        value
-    }
 
-    fn simplify(&mut self) -> bool {
-        if self.simplifying_inner {
-            self.inner.simplify()
-        } else {
-            // Ensure that we've initialised `dist` to *something* to give
-            // consistent non-panicking behaviour even if called in an
-            // unexpected sequence.
-            self.force_init_dist();
-            if self.dist.get_mut().as_mut().unwrap().simplify() {
-                true
-            } else {
-                self.simplifying_inner = true;
-                self.inner.simplify()
-            }
-        }
-    }
 
-    fn complicate(&mut self) -> bool {
-        if self.simplifying_inner {
-            self.inner.complicate()
-        } else {
-            self.force_init_dist();
-            self.dist.get_mut().as_mut().unwrap().complicate()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

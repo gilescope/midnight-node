@@ -238,9 +238,9 @@ impl Default for Ruleset {
 impl Ruleset {
     #[allow(clippy::new_without_default)]
     #[deprecated(note = "Use Ruleset::default() instead")]
-    pub fn new() -> Self {
-        Ruleset::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Attempts to create a real Landlock ruleset (if supported by the running kernel).
     /// The returned [`RulesetCreated`] is also a builder.
@@ -310,9 +310,9 @@ impl OptionCompatLevelMut for Ruleset {
 }
 
 impl OptionCompatLevelMut for &mut Ruleset {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat.level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl Compatible for Ruleset {}
@@ -365,22 +365,22 @@ pub trait RulesetAttr: Sized + AsMut<Ruleset> + Compatible {
     fn scope<T>(mut self, scope: T) -> Result<Self, RulesetError>
     where
         T: Into<BitFlags<Scope>>,
-    {
-        let scope = scope.into();
-        let ruleset = self.as_mut();
-        ruleset.requested_scoped |= scope;
-        if let Some(a) = scope
-            .try_compat(
-                ruleset.compat.abi(),
-                ruleset.compat.level,
-                &mut ruleset.compat.state,
-            )
-            .map_err(ScopeError::Compat)?
-        {
-            ruleset.actual_scoped |= a;
-        }
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RulesetAttr for Ruleset {}
@@ -696,15 +696,15 @@ fn ruleset_created_all_threads() {
 }
 
 impl OptionCompatLevelMut for RulesetCreated {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat.level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl OptionCompatLevelMut for &mut RulesetCreated {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat.level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl Compatible for RulesetCreated {}
@@ -738,9 +738,9 @@ impl RestrictSelfFlagsState for RulesetCreated {
 }
 
 impl RestrictSelfFlagsState for &mut RulesetCreated {
-    fn try_set_flag(&mut self, flag: RestrictSelfFlag, set: bool) -> Result<(), RulesetError> {
-        (**self).try_set_flag(flag, set)
-    }
+    fn try_set_flag(&mut self, flag: RestrictSelfFlag, set: bool) -> Result<(), RulesetError> { unreachable!() 
+
+}
 }
 
 impl RestrictSelfAttr for RulesetCreated {}
@@ -884,16 +884,16 @@ pub trait RulesetCreatedAttr:
     ///
     /// This `prctl(2)` call is never ignored, even if an error was encountered on a [`Ruleset`] or
     /// [`RulesetCreated`] method call while [`CompatLevel::SoftRequirement`] was set.
-    fn no_new_privs(mut self, yes: bool) -> Self {
-        <Self as AsMut<RulesetCreated>>::as_mut(&mut self).no_new_privs = yes;
-        self
-    }
+    fn no_new_privs(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Alias for [`no_new_privs()`](Self::no_new_privs).
     #[deprecated(note = "Use no_new_privs() instead.")]
-    fn set_no_new_privs(self, yes: bool) -> Self {
-        self.no_new_privs(yes)
-    }
+    fn set_no_new_privs(self, yes: bool) -> Self { unreachable!() 
+
+}
 
     /// Controls logging of denied accesses for the creating thread and its children
     /// running the same executable (before `execve(2)`).
@@ -907,10 +907,10 @@ pub trait RulesetCreatedAttr:
     ///
     /// On error, returns a wrapped
     /// [`SyscallFlagError<RestrictSelfFlag>`](crate::SyscallFlagError).
-    fn log_same_exec(mut self, set: bool) -> Result<Self, RulesetError> {
-        self.try_set_flag(RestrictSelfFlag::LogSameExec, set)?;
-        Ok(self)
-    }
+    fn log_same_exec(mut self, set: bool) -> Result<Self, RulesetError> { unreachable!() 
+
+
+}
 
     /// Controls logging of denied accesses after an `execve(2)` call.
     /// Logging is **disabled** by default.  See
@@ -923,10 +923,10 @@ pub trait RulesetCreatedAttr:
     ///
     /// On error, returns a wrapped
     /// [`SyscallFlagError<RestrictSelfFlag>`](crate::SyscallFlagError).
-    fn log_new_exec(mut self, set: bool) -> Result<Self, RulesetError> {
-        self.try_set_flag(RestrictSelfFlag::LogNewExec, set)?;
-        Ok(self)
-    }
+    fn log_new_exec(mut self, set: bool) -> Result<Self, RulesetError> { unreachable!() 
+
+
+}
 }
 
 /// Ruleset created with [`Ruleset::create()`].
@@ -1027,23 +1027,23 @@ impl RulesetCreated {
     /// Rule modification will affect both `RulesetCreated` instances simultaneously.
     ///
     /// On error, returns [`std::io::Error`].
-    pub fn try_clone(&self) -> std::io::Result<Self> {
-        Ok(RulesetCreated {
-            fd: self.fd.as_ref().map(|f| f.try_clone()).transpose()?,
-            no_new_privs: self.no_new_privs,
-            requested_handled_fs: self.requested_handled_fs,
-            requested_handled_net: self.requested_handled_net,
-            requested_restrict_self_flags: self.requested_restrict_self_flags,
-            actual_restrict_self_flags: self.actual_restrict_self_flags,
-            compat: self.compat,
-        })
-    }
+    pub fn try_clone(&self) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<RulesetCreated> for Option<OwnedFd> {
-    fn from(ruleset: RulesetCreated) -> Self {
-        ruleset.fd
-    }
+    fn from(ruleset: RulesetCreated) -> Self { unreachable!() 
+
+}
 }
 
 #[test]

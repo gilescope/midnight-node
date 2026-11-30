@@ -37,28 +37,28 @@ impl Tag {
     ///
     /// Returns an error if `ty` was not created with the same
     /// [`Engine`](crate::Engine) as `store`.
-    pub fn new(mut store: impl AsContextMut, ty: &TagType) -> Result<Tag> {
-        generate_tag_export(store.as_context_mut().0, ty)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: &TagType) -> Result<Tag> { unreachable!() 
+
+}
 
     /// Returns the underlying type of this `tag`.
     ///
     /// # Panics
     ///
     /// Panics if `store` does not own this tag.
-    pub fn ty(&self, store: impl AsContext) -> TagType {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> TagType { unreachable!() 
 
-    pub(crate) fn _ty(&self, store: &StoreOpaque) -> TagType {
-        TagType::from_wasmtime_tag(store.engine(), self.wasmtime_ty(store))
-    }
+}
 
-    pub(crate) fn wasmtime_ty<'a>(&self, store: &'a StoreOpaque) -> &'a wasmtime_environ::Tag {
-        let module = store[self.instance].env_module();
-        let index = module.tag_index(self.index);
-        &module.tags[index]
-    }
+    pub(crate) fn _ty(&self, store: &StoreOpaque) -> TagType { unreachable!() 
+
+}
+
+    pub(crate) fn wasmtime_ty<'a>(&self, store: &'a StoreOpaque) -> &'a wasmtime_environ::Tag { unreachable!() 
+
+
+
+}
 
     pub(crate) fn vmimport(&self, store: &StoreOpaque) -> crate::runtime::vm::VMTagImport {
         let instance = &store[self.instance];
@@ -79,15 +79,15 @@ impl Tag {
     /// # Panics
     ///
     /// Panics if either tag do not belong to the given `store`.
-    pub fn eq(a: &Tag, b: &Tag, store: impl AsContext) -> bool {
-        // make sure both tags belong to the store
-        let store = store.as_context();
-        let _ = &store[a.instance];
-        let _ = &store[b.instance];
+    pub fn eq(a: &Tag, b: &Tag, store: impl AsContext) -> bool { unreachable!() 
 
-        // then compare to see if they have the same definition
-        a.instance == b.instance && a.index == b.index
-    }
+
+
+
+
+
+
+}
 
     /// Get the "index coordinates" for this `Tag`: the raw instance
     /// ID and defined-tag index within that instance. This can be
@@ -95,9 +95,9 @@ impl Tag {
     /// bounds-checked) values, e.g. within the GC store for an
     /// exception object.
     #[cfg(feature = "gc")]
-    pub(crate) fn to_raw_indices(&self) -> (InstanceId, DefinedTagIndex) {
-        (self.instance.instance(), self.index)
-    }
+    pub(crate) fn to_raw_indices(&self) -> (InstanceId, DefinedTagIndex) { unreachable!() 
+
+}
 
     /// Create a new `Tag` from known raw indices as produced by
     /// `to_raw_indices()`.
@@ -110,8 +110,8 @@ impl Tag {
         store: &StoreOpaque,
         instance: InstanceId,
         index: DefinedTagIndex,
-    ) -> Tag {
-        let instance = StoreInstanceId::new(store.id(), instance);
-        Tag { instance, index }
-    }
+    ) -> Tag { unreachable!() 
+
+
+}
 }

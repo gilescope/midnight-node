@@ -11,15 +11,15 @@ pub trait IntoNanoseconds {
 }
 
 impl IntoNanoseconds for u64 {
-    fn into_nanos(self) -> u64 {
-        self
-    }
+    fn into_nanos(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl IntoNanoseconds for Duration {
-    fn into_nanos(self) -> u64 {
-        self.as_nanos() as u64
-    }
+    fn into_nanos(self) -> u64 { unreachable!() 
+
+}
 }
 
 /// Controllable time source for use in tests.
@@ -37,27 +37,27 @@ pub struct Mock {
 }
 
 impl Mock {
-    pub(crate) fn new() -> Self {
-        Self {
-            offset: Arc::new(AtomicCell::new(0)),
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Increments the time by the given amount.
-    pub fn increment<N: IntoNanoseconds>(&self, amount: N) {
-        let amount = amount.into_nanos();
-        self.offset
-            .fetch_update(|current| Some(current + amount))
-            .expect("should never return an error");
-    }
+    pub fn increment<N: IntoNanoseconds>(&self, amount: N) { unreachable!() 
+
+
+
+
+}
 
     /// Decrements the time by the given amount.
-    pub fn decrement<N: IntoNanoseconds>(&self, amount: N) {
-        let amount = amount.into_nanos();
-        self.offset
-            .fetch_update(|current| Some(current - amount))
-            .expect("should never return an error");
-    }
+    pub fn decrement<N: IntoNanoseconds>(&self, amount: N) { unreachable!() 
+
+
+
+
+}
 
     /// Gets the current value of this `Mock`.
     pub fn value(&self) -> u64 {

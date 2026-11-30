@@ -7,9 +7,9 @@ pub trait EmptyToNone: Sized {
 }
 
 impl<T: NoneOrEmpty> NoneOrEmpty for &T {
-    fn is_none_or_empty(&self) -> bool {
-        (*self).is_none_or_empty()
-    }
+    fn is_none_or_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: NoneOrEmpty> NoneOrEmpty for Option<T> {

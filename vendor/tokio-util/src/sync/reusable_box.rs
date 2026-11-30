@@ -82,9 +82,9 @@ impl<T> Future for ReusableBoxFuture<'_, T> {
     type Output = T;
 
     /// Poll the future stored inside this box.
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> {
-        Pin::into_inner(self).get_pin().poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
+
+}
 }
 
 // The only method called on self.boxed is poll, which takes &mut self, so this
@@ -93,9 +93,9 @@ impl<T> Future for ReusableBoxFuture<'_, T> {
 unsafe impl<T> Sync for ReusableBoxFuture<'_, T> {}
 
 impl<T> fmt::Debug for ReusableBoxFuture<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ReusableBoxFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 fn reuse_pin_box<T: ?Sized, U, O, F>(boxed: Pin<Box<T>>, new_value: U, callback: F) -> Result<O, U>

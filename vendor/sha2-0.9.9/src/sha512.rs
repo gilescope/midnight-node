@@ -18,31 +18,31 @@ struct Engine512 {
 }
 
 impl Engine512 {
-    fn new(h: &[u64; STATE_LEN]) -> Engine512 {
-        Engine512 {
-            len: 0,
-            buffer: Default::default(),
-            state: *h,
-        }
-    }
+    fn new(h: &[u64; STATE_LEN]) -> Engine512 { unreachable!() 
 
-    fn update(&mut self, input: &[u8]) {
-        self.len += (input.len() as u128) << 3;
-        let s = &mut self.state;
-        self.buffer.input_blocks(input, |b| compress512(s, b));
-    }
 
-    fn finish(&mut self) {
-        let s = &mut self.state;
-        self.buffer
-            .len128_padding_be(self.len, |d| compress512(s, from_ref(d)));
-    }
 
-    fn reset(&mut self, h: &[u64; STATE_LEN]) {
-        self.len = 0;
-        self.buffer.reset();
-        self.state = *h;
-    }
+
+
+}
+
+    fn update(&mut self, input: &[u8]) { unreachable!() 
+
+
+
+}
+
+    fn finish(&mut self) { unreachable!() 
+
+
+
+}
+
+    fn reset(&mut self, h: &[u64; STATE_LEN]) { unreachable!() 
+
+
+
+}
 }
 
 /// The SHA-512 hash algorithm with the SHA-512 initial hash value.
@@ -52,11 +52,11 @@ pub struct Sha512 {
 }
 
 impl Default for Sha512 {
-    fn default() -> Self {
-        Sha512 {
-            engine: Engine512::new(&H512),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha512 {
@@ -64,27 +64,27 @@ impl BlockInput for Sha512 {
 }
 
 impl Update for Sha512 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha512 {
     type OutputSize = U64;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = self.engine.state;
-        for (chunk, v) in out.chunks_exact_mut(8).zip(s.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Reset for Sha512 {
-    fn reset(&mut self) {
-        self.engine.reset(&H512);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The SHA-512 hash algorithm with the SHA-384 initial hash value. The result
@@ -95,11 +95,11 @@ pub struct Sha384 {
 }
 
 impl Default for Sha384 {
-    fn default() -> Self {
-        Sha384 {
-            engine: Engine512::new(&H384),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha384 {
@@ -107,27 +107,27 @@ impl BlockInput for Sha384 {
 }
 
 impl Update for Sha384 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha384 {
     type OutputSize = U48;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = &self.engine.state[..6];
-        for (chunk, v) in out.chunks_exact_mut(8).zip(s.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Reset for Sha384 {
-    fn reset(&mut self) {
-        self.engine.reset(&H384);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The SHA-512 hash algorithm with the SHA-512/256 initial hash value. The
@@ -138,11 +138,11 @@ pub struct Sha512Trunc256 {
 }
 
 impl Default for Sha512Trunc256 {
-    fn default() -> Self {
-        Sha512Trunc256 {
-            engine: Engine512::new(&H512_TRUNC_256),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha512Trunc256 {
@@ -150,27 +150,27 @@ impl BlockInput for Sha512Trunc256 {
 }
 
 impl Update for Sha512Trunc256 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha512Trunc256 {
     type OutputSize = U32;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = &self.engine.state[..4];
-        for (chunk, v) in out.chunks_exact_mut(8).zip(s.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Reset for Sha512Trunc256 {
-    fn reset(&mut self) {
-        self.engine.reset(&H512_TRUNC_256);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The SHA-512 hash algorithm with the SHA-512/224 initial hash value.
@@ -181,11 +181,11 @@ pub struct Sha512Trunc224 {
 }
 
 impl Default for Sha512Trunc224 {
-    fn default() -> Self {
-        Sha512Trunc224 {
-            engine: Engine512::new(&H512_TRUNC_224),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl BlockInput for Sha512Trunc224 {
@@ -193,28 +193,28 @@ impl BlockInput for Sha512Trunc224 {
 }
 
 impl Update for Sha512Trunc224 {
-    fn update(&mut self, input: impl AsRef<[u8]>) {
-        self.engine.update(input.as_ref());
-    }
+    fn update(&mut self, input: impl AsRef<[u8]>) { unreachable!() 
+
+}
 }
 
 impl FixedOutputDirty for Sha512Trunc224 {
     type OutputSize = U28;
 
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) {
-        self.engine.finish();
-        let s = &self.engine.state;
-        for (chunk, v) in out.chunks_exact_mut(8).zip(s[..3].iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-        out[24..28].copy_from_slice(&s[3].to_be_bytes()[..4]);
-    }
+    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Reset for Sha512Trunc224 {
-    fn reset(&mut self) {
-        self.engine.reset(&H512_TRUNC_224);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 opaque_debug::implement!(Sha384);
@@ -253,10 +253,10 @@ cfg_if::cfg_if! {
 /// This is a low-level "hazmat" API which provides direct access to the core
 /// functionality of SHA-512.
 #[cfg_attr(docsrs, doc(cfg(feature = "compress")))]
-pub fn compress512(state: &mut [u64; 8], blocks: &[GenericArray<u8, U128>]) {
-    // SAFETY: GenericArray<u8, U128> and [u8; 128] have
-    // exactly the same memory layout
-    #[allow(unsafe_code)]
-    let blocks: &[[u8; 128]] = unsafe { &*(blocks as *const _ as *const [[u8; 128]]) };
-    compress(state, blocks)
+pub fn compress512(state: &mut [u64; 8], blocks: &[GenericArray<u8, U128>]) { unreachable!() 
+
+
+
+
+
 }

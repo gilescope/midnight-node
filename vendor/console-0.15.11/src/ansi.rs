@@ -226,14 +226,14 @@ impl<'a> AnsiCodeIterator<'a> {
     }
 
     /// Returns the string slice up to the current match.
-    pub fn current_slice(&self) -> &str {
-        &self.s[..self.cur_idx]
-    }
+    pub fn current_slice(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the string slice from the current match to the end.
-    pub fn rest_slice(&self) -> &str {
-        &self.s[self.cur_idx..]
-    }
+    pub fn rest_slice(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for AnsiCodeIterator<'a> {

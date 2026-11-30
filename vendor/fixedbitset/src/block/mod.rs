@@ -73,9 +73,9 @@ impl Block {
     pub const BITS: usize = core::mem::size_of::<Self>() * 8;
 
     #[inline]
-    pub fn into_usize_array(self) -> [usize; Self::USIZE_COUNT] {
-        unsafe { core::mem::transmute(self.0) }
-    }
+    pub fn into_usize_array(self) -> [usize; Self::USIZE_COUNT] { unreachable!() 
+
+}
 
     #[inline]
     pub const fn from_usize_array(array: [usize; Self::USIZE_COUNT]) -> Self {
@@ -87,28 +87,28 @@ impl Eq for Block {}
 
 impl PartialOrd for Block {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Block {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.into_usize_array().cmp(&other.into_usize_array())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Default for Block {
     #[inline]
-    fn default() -> Self {
-        Self::NONE
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Hash for Block {
     #[inline]
-    fn hash<H: Hasher>(&self, hasher: &mut H) {
-        Hash::hash_slice(&self.into_usize_array(), hasher);
-    }
+    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+}
 }

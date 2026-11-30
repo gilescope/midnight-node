@@ -60,8 +60,8 @@ thread_local! {
 }
 
 #[cfg(feature = "instrumentation")]
-pub fn set_number_of_allowed_io_operations(val: usize) {
-	IO_COUNTER_BEFORE_ERROR.with(|v| v.store(val, Ordering::Relaxed));
+pub fn set_number_of_allowed_io_operations(val: usize) { unreachable!() 
+
 }
 
 #[cfg(feature = "instrumentation")]

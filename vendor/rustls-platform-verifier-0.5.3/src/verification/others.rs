@@ -55,21 +55,21 @@ impl Verifier {
     /// the provided extra root certificates.
     pub fn new_with_extra_roots(
         roots: impl IntoIterator<Item = pki_types::CertificateDer<'static>>,
-    ) -> Result<Self, TlsError> {
-        Ok(Self {
-            inner: OnceCell::new(),
-            extra_roots: roots
-                .into_iter()
-                .flat_map(|root| {
-                    webpki::anchor_from_trusted_cert(&root).map(|anchor| anchor.to_owned())
-                })
-                .collect::<Vec<_>>()
-                .into(),
-            #[cfg(any(test, feature = "ffi-testing", feature = "dbg"))]
-            test_only_root_ca_override: None,
-            crypto_provider: OnceCell::new(),
-        })
-    }
+    ) -> Result<Self, TlsError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a test-only TLS certificate verifier which trusts our fake root CA cert.
     #[cfg(any(test, feature = "ffi-testing", feature = "dbg"))]
@@ -219,9 +219,9 @@ impl ServerCertVerifier for Verifier {
 }
 
 impl Default for Verifier {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 fn map_webpki_errors(err: TlsError) -> TlsError {

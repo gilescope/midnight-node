@@ -36,19 +36,19 @@ const PR_GET_PDEATHSIG: c_int = 2;
 /// [FreeBSD: `procctl(PROC_PDEATHSIG_STATUS,…)`]: https://man.freebsd.org/cgi/man.cgi?query=procctl&sektion=2
 #[inline]
 #[doc(alias = "PR_GET_PDEATHSIG")]
-pub fn parent_process_death_signal() -> io::Result<Option<Signal>> {
-    let raw = unsafe { prctl_get_at_arg2_optional::<c_int>(PR_GET_PDEATHSIG)? };
-    if let Some(non_zero) = NonZeroI32::new(raw) {
-        // SAFETY: The only way to get a libc-reserved signal number in
-        // here would be to do something equivalent to
-        // `set_parent_process_death_signal`, but that would have required
-        // using a `Signal` with a libc-reserved value.
-        Ok(Some(unsafe {
-            Signal::from_raw_nonzero_unchecked(non_zero)
-        }))
-    } else {
-        Ok(None)
-    }
+pub fn parent_process_death_signal() -> io::Result<Option<Signal>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const PR_SET_PDEATHSIG: c_int = 1;
@@ -63,9 +63,9 @@ const PR_SET_PDEATHSIG: c_int = 1;
 /// [FreeBSD: `procctl(PROC_PDEATHSIG_CTL,…)`]: https://man.freebsd.org/cgi/man.cgi?query=procctl&sektion=2
 #[inline]
 #[doc(alias = "PR_SET_PDEATHSIG")]
-pub fn set_parent_process_death_signal(signal: Option<Signal>) -> io::Result<()> {
-    let signal = signal.map_or(0_usize, |signal| signal.as_raw() as usize);
-    unsafe { prctl_2args(PR_SET_PDEATHSIG, signal as *mut _) }.map(|_r| ())
+pub fn set_parent_process_death_signal(signal: Option<Signal>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 //
@@ -97,14 +97,14 @@ pub enum DumpableBehavior {
 impl TryFrom<i32> for DumpableBehavior {
     type Error = io::Errno;
 
-    fn try_from(value: i32) -> Result<Self, Self::Error> {
-        match value {
-            SUID_DUMP_DISABLE => Ok(Self::NotDumpable),
-            SUID_DUMP_USER => Ok(Self::Dumpable),
-            SUID_DUMP_ROOT => Ok(Self::DumpableReadableOnlyByRoot),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Get the current state of the calling process' `dumpable` attribute.
@@ -115,8 +115,8 @@ impl TryFrom<i32> for DumpableBehavior {
 /// [`prctl(PR_GET_DUMPABLE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_DUMPABLE")]
-pub fn dumpable_behavior() -> io::Result<DumpableBehavior> {
-    unsafe { prctl_1arg(PR_GET_DUMPABLE) }.and_then(TryInto::try_into)
+pub fn dumpable_behavior() -> io::Result<DumpableBehavior> { unreachable!() 
+
 }
 
 const PR_SET_DUMPABLE: c_int = 4;
@@ -137,8 +137,8 @@ const PR_SET_DUMPABLE: c_int = 4;
 /// [`prctl(PR_SET_DUMPABLE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_DUMPABLE")]
-pub fn set_dumpable_behavior(config: DumpableBehavior) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_DUMPABLE, config as usize as *mut _) }.map(|_r| ())
+pub fn set_dumpable_behavior(config: DumpableBehavior) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -174,9 +174,9 @@ bitflags! {
 /// [`prctl(PR_GET_UNALIGN,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_UNALIGN")]
-pub fn unaligned_access_control() -> io::Result<UnalignedAccessControl> {
-    let r = unsafe { prctl_get_at_arg2_optional::<c_uint>(PR_GET_UNALIGN)? };
-    UnalignedAccessControl::from_bits(r).ok_or(io::Errno::RANGE)
+pub fn unaligned_access_control() -> io::Result<UnalignedAccessControl> { unreachable!() 
+
+
 }
 
 const PR_SET_UNALIGN: c_int = 6;
@@ -189,8 +189,8 @@ const PR_SET_UNALIGN: c_int = 6;
 /// [`prctl(PR_SET_UNALIGN,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_UNALIGN")]
-pub fn set_unaligned_access_control(config: UnalignedAccessControl) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_UNALIGN, config.bits() as usize as *mut _) }.map(|_r| ())
+pub fn set_unaligned_access_control(config: UnalignedAccessControl) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -223,9 +223,9 @@ bitflags! {
 /// [`prctl(PR_GET_FPEMU,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_FPEMU")]
-pub fn floating_point_emulation_control() -> io::Result<FloatingPointEmulationControl> {
-    let r = unsafe { prctl_get_at_arg2_optional::<c_uint>(PR_GET_FPEMU)? };
-    FloatingPointEmulationControl::from_bits(r).ok_or(io::Errno::RANGE)
+pub fn floating_point_emulation_control() -> io::Result<FloatingPointEmulationControl> { unreachable!() 
+
+
 }
 
 const PR_SET_FPEMU: c_int = 10;
@@ -240,8 +240,8 @@ const PR_SET_FPEMU: c_int = 10;
 #[doc(alias = "PR_SET_FPEMU")]
 pub fn set_floating_point_emulation_control(
     config: FloatingPointEmulationControl,
-) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_FPEMU, config.bits() as usize as *mut _) }.map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -285,9 +285,9 @@ bitflags! {
 /// [`prctl(PR_GET_FPEXC,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_FPEXEC")]
-pub fn floating_point_exception_mode() -> io::Result<Option<FloatingPointExceptionMode>> {
-    unsafe { prctl_get_at_arg2_optional::<c_uint>(PR_GET_FPEXC) }
-        .map(FloatingPointExceptionMode::from_bits)
+pub fn floating_point_exception_mode() -> io::Result<Option<FloatingPointExceptionMode>> { unreachable!() 
+
+
 }
 
 const PR_SET_FPEXC: c_int = 12;
@@ -302,9 +302,9 @@ const PR_SET_FPEXC: c_int = 12;
 #[doc(alias = "PR_SET_FPEXEC")]
 pub fn set_floating_point_exception_mode(
     config: Option<FloatingPointExceptionMode>,
-) -> io::Result<()> {
-    let config = config.as_ref().map_or(0, FloatingPointExceptionMode::bits);
-    unsafe { prctl_2args(PR_SET_FPEXC, config as usize as *mut _) }.map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
 //
@@ -330,13 +330,13 @@ pub enum TimingMethod {
 impl TryFrom<i32> for TimingMethod {
     type Error = io::Errno;
 
-    fn try_from(value: i32) -> Result<Self, Self::Error> {
-        match value {
-            PR_TIMING_STATISTICAL => Ok(Self::Statistical),
-            PR_TIMING_TIMESTAMP => Ok(Self::TimeStamp),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Get which process timing method is currently in use.
@@ -347,8 +347,8 @@ impl TryFrom<i32> for TimingMethod {
 /// [`prctl(PR_GET_TIMING,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_TIMING")]
-pub fn timing_method() -> io::Result<TimingMethod> {
-    unsafe { prctl_1arg(PR_GET_TIMING) }.and_then(TryInto::try_into)
+pub fn timing_method() -> io::Result<TimingMethod> { unreachable!() 
+
 }
 
 const PR_SET_TIMING: c_int = 14;
@@ -362,8 +362,8 @@ const PR_SET_TIMING: c_int = 14;
 /// [`prctl(PR_SET_TIMING,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_TIMING")]
-pub fn set_timing_method(method: TimingMethod) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_TIMING, method as usize as *mut _) }.map(|_r| ())
+pub fn set_timing_method(method: TimingMethod) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -391,14 +391,14 @@ pub enum EndianMode {
 impl TryFrom<u32> for EndianMode {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_ENDIAN_BIG => Ok(Self::Big),
-            PR_ENDIAN_LITTLE => Ok(Self::Little),
-            PR_ENDIAN_PPC_LITTLE => Ok(Self::PowerPCLittle),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Get the endianness of the calling process.
@@ -409,8 +409,8 @@ impl TryFrom<u32> for EndianMode {
 /// [`prctl(PR_GET_ENDIAN,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_ENDIAN")]
-pub fn endian_mode() -> io::Result<EndianMode> {
-    unsafe { prctl_get_at_arg2::<c_uint, _>(PR_GET_ENDIAN) }
+pub fn endian_mode() -> io::Result<EndianMode> { unreachable!() 
+
 }
 
 const PR_SET_ENDIAN: c_int = 20;
@@ -428,8 +428,8 @@ const PR_SET_ENDIAN: c_int = 20;
 /// [`prctl(PR_SET_ENDIAN,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_ENDIAN")]
-pub unsafe fn set_endian_mode(mode: EndianMode) -> io::Result<()> {
-    prctl_2args(PR_SET_ENDIAN, mode as usize as *mut _).map(|_r| ())
+pub unsafe fn set_endian_mode(mode: EndianMode) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -455,13 +455,13 @@ pub enum TimeStampCounterReadability {
 impl TryFrom<u32> for TimeStampCounterReadability {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_TSC_ENABLE => Ok(Self::Readable),
-            PR_TSC_SIGSEGV => Ok(Self::RaiseSIGSEGV),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Get the state of the flag determining if the timestamp counter can be read.
@@ -472,8 +472,8 @@ impl TryFrom<u32> for TimeStampCounterReadability {
 /// [`prctl(PR_GET_TSC,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_TSC")]
-pub fn time_stamp_counter_readability() -> io::Result<TimeStampCounterReadability> {
-    unsafe { prctl_get_at_arg2::<c_uint, _>(PR_GET_TSC) }
+pub fn time_stamp_counter_readability() -> io::Result<TimeStampCounterReadability> { unreachable!() 
+
 }
 
 const PR_SET_TSC: c_int = 26;
@@ -489,8 +489,8 @@ const PR_SET_TSC: c_int = 26;
 #[doc(alias = "PR_SET_TSC")]
 pub fn set_time_stamp_counter_readability(
     readability: TimeStampCounterReadability,
-) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_TSC, readability as usize as *mut _) }.map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -511,14 +511,14 @@ const PR_TASK_PERF_EVENTS_ENABLE: c_int = 32;
 #[inline]
 #[doc(alias = "PR_TASK_PERF_EVENTS_ENABLE")]
 #[doc(alias = "PR_TASK_PERF_EVENTS_DISABLE")]
-pub fn configure_performance_counters(enable: bool) -> io::Result<()> {
-    let option = if enable {
-        PR_TASK_PERF_EVENTS_ENABLE
-    } else {
-        PR_TASK_PERF_EVENTS_DISABLE
-    };
+pub fn configure_performance_counters(enable: bool) -> io::Result<()> { unreachable!() 
 
-    unsafe { prctl_1arg(option) }.map(|_r| ())
+
+
+
+
+
+
 }
 
 //
@@ -551,14 +551,14 @@ pub enum MachineCheckMemoryCorruptionKillPolicy {
 impl TryFrom<u32> for MachineCheckMemoryCorruptionKillPolicy {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_MCE_KILL_LATE => Ok(Self::Late),
-            PR_MCE_KILL_EARLY => Ok(Self::Early),
-            PR_MCE_KILL_DEFAULT => Ok(Self::Default),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Get the current per-process machine check kill policy.
@@ -570,9 +570,9 @@ impl TryFrom<u32> for MachineCheckMemoryCorruptionKillPolicy {
 #[inline]
 #[doc(alias = "PR_MCE_KILL_GET")]
 pub fn machine_check_memory_corruption_kill_policy(
-) -> io::Result<MachineCheckMemoryCorruptionKillPolicy> {
-    let r = unsafe { prctl_1arg(PR_MCE_KILL_GET)? } as c_uint;
-    MachineCheckMemoryCorruptionKillPolicy::try_from(r)
+) -> io::Result<MachineCheckMemoryCorruptionKillPolicy> { unreachable!() 
+
+
 }
 
 const PR_MCE_KILL: c_int = 33;
@@ -590,14 +590,14 @@ const PR_MCE_KILL_SET: usize = 1;
 #[doc(alias = "PR_MCE_KILL")]
 pub fn set_machine_check_memory_corruption_kill_policy(
     policy: Option<MachineCheckMemoryCorruptionKillPolicy>,
-) -> io::Result<()> {
-    let (sub_operation, policy) = if let Some(policy) = policy {
-        (PR_MCE_KILL_SET, policy as usize as *mut _)
-    } else {
-        (PR_MCE_KILL_CLEAR, null_mut())
-    };
+) -> io::Result<()> { unreachable!() 
 
-    unsafe { prctl_3args(PR_MCE_KILL, sub_operation as *mut _, policy) }.map(|_r| ())
+
+
+
+
+
+
 }
 
 //
@@ -670,9 +670,9 @@ pub enum VirtualMemoryMapAddress {
 pub unsafe fn set_virtual_memory_map_address(
     option: VirtualMemoryMapAddress,
     address: Option<NonNull<c_void>>,
-) -> io::Result<()> {
-    let address = address.map_or_else(null_mut, NonNull::as_ptr);
-    prctl_3args(PR_SET_MM, option as usize as *mut _, address).map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
 /// Supersede the `/proc/pid/exe` symbolic link with a new one pointing to a
@@ -685,9 +685,9 @@ pub unsafe fn set_virtual_memory_map_address(
 #[inline]
 #[doc(alias = "PR_SET_MM")]
 #[doc(alias = "PR_SET_MM_EXE_FILE")]
-pub fn set_executable_file(fd: BorrowedFd<'_>) -> io::Result<()> {
-    let fd = usize::try_from(fd.as_raw_fd()).map_err(|_r| io::Errno::RANGE)?;
-    unsafe { prctl_3args(PR_SET_MM, PR_SET_MM_EXE_FILE as *mut _, fd as *mut _) }.map(|_r| ())
+pub fn set_executable_file(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 /// Set a new auxiliary vector.
@@ -704,15 +704,15 @@ pub fn set_executable_file(fd: BorrowedFd<'_>) -> io::Result<()> {
 #[inline]
 #[doc(alias = "PR_SET_MM")]
 #[doc(alias = "PR_SET_MM_AUXV")]
-pub unsafe fn set_auxiliary_vector(auxv: &[*const c_void]) -> io::Result<()> {
-    syscalls::prctl(
-        PR_SET_MM,
-        PR_SET_MM_AUXV as *mut _,
-        auxv.as_ptr() as *mut _,
-        auxv.len() as *mut _,
-        null_mut(),
-    )
-    .map(|_r| ())
+pub unsafe fn set_auxiliary_vector(auxv: &[*const c_void]) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Get the size of the [`PrctlMmMap`] the kernel expects.
@@ -724,11 +724,11 @@ pub unsafe fn set_auxiliary_vector(auxv: &[*const c_void]) -> io::Result<()> {
 #[inline]
 #[doc(alias = "PR_SET_MM")]
 #[doc(alias = "PR_SET_MM_MAP_SIZE")]
-pub fn virtual_memory_map_config_struct_size() -> io::Result<usize> {
-    let mut value: c_uint = 0;
-    let value_ptr = as_mut_ptr(&mut value);
-    unsafe { prctl_3args(PR_SET_MM, PR_SET_MM_MAP_SIZE as *mut _, value_ptr.cast())? };
-    Ok(value as usize)
+pub fn virtual_memory_map_config_struct_size() -> io::Result<usize> { unreachable!() 
+
+
+
+
 }
 
 /// This structure provides new memory descriptor map which mostly modifies
@@ -783,15 +783,15 @@ pub struct PrctlMmMap {
 #[inline]
 #[doc(alias = "PR_SET_MM")]
 #[doc(alias = "PR_SET_MM_MAP")]
-pub unsafe fn configure_virtual_memory_map(config: &PrctlMmMap) -> io::Result<()> {
-    syscalls::prctl(
-        PR_SET_MM,
-        PR_SET_MM_MAP as *mut _,
-        as_ptr(config) as *mut _,
-        size_of::<PrctlMmMap>() as *mut _,
-        null_mut(),
-    )
-    .map(|_r| ())
+pub unsafe fn configure_virtual_memory_map(config: &PrctlMmMap) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 //
@@ -822,14 +822,14 @@ pub enum PTracer {
 /// [`prctl(PR_SET_PTRACER,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_PTRACER")]
-pub fn set_ptracer(tracer: PTracer) -> io::Result<()> {
-    let pid = match tracer {
-        PTracer::None => null_mut(),
-        PTracer::Any => PR_SET_PTRACER_ANY as *mut _,
-        PTracer::ProcessID(pid) => pid.as_raw_nonzero().get() as usize as *mut _,
-    };
+pub fn set_ptracer(tracer: PTracer) -> io::Result<()> { unreachable!() 
 
-    unsafe { prctl_2args(PR_SET_PTRACER, pid) }.map(|_r| ())
+
+
+
+
+
+
 }
 
 //
@@ -846,11 +846,11 @@ const PR_GET_CHILD_SUBREAPER: c_int = 37;
 /// [`prctl(PR_GET_CHILD_SUBREAPER,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_CHILD_SUBREAPER")]
-pub fn child_subreaper() -> io::Result<Option<Pid>> {
-    unsafe {
-        let r = prctl_get_at_arg2_optional::<c_uint>(PR_GET_CHILD_SUBREAPER)?;
-        Ok(Pid::from_raw(r as RawPid))
-    }
+pub fn child_subreaper() -> io::Result<Option<Pid>> { unreachable!() 
+
+
+
+
 }
 
 const PR_SET_CHILD_SUBREAPER: c_int = 36;
@@ -863,9 +863,9 @@ const PR_SET_CHILD_SUBREAPER: c_int = 36;
 /// [`prctl(PR_SET_CHILD_SUBREAPER,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_CHILD_SUBREAPER")]
-pub fn set_child_subreaper(pid: Option<Pid>) -> io::Result<()> {
-    let pid = pid.map_or(0_usize, |pid| pid.as_raw_nonzero().get() as usize);
-    unsafe { prctl_2args(PR_SET_CHILD_SUBREAPER, pid as *mut _) }.map(|_r| ())
+pub fn set_child_subreaper(pid: Option<Pid>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 //
@@ -891,13 +891,13 @@ pub enum FloatingPointMode {
 impl TryFrom<u32> for FloatingPointMode {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_FP_MODE_FR => Ok(Self::FloatingPointRegisters),
-            PR_FP_MODE_FRE => Ok(Self::FloatingPointEmulation),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Get the current floating point mode.
@@ -908,9 +908,9 @@ impl TryFrom<u32> for FloatingPointMode {
 /// [`prctl(PR_GET_FP_MODE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_FP_MODE")]
-pub fn floating_point_mode() -> io::Result<FloatingPointMode> {
-    let r = unsafe { prctl_1arg(PR_GET_FP_MODE)? } as c_uint;
-    FloatingPointMode::try_from(r)
+pub fn floating_point_mode() -> io::Result<FloatingPointMode> { unreachable!() 
+
+
 }
 
 const PR_SET_FP_MODE: c_int = 45;
@@ -923,8 +923,8 @@ const PR_SET_FP_MODE: c_int = 45;
 /// [`prctl(PR_SET_FP_MODE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_FP_MODE")]
-pub fn set_floating_point_mode(mode: FloatingPointMode) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_FP_MODE, mode as usize as *mut _) }.map(|_r| ())
+pub fn set_floating_point_mode(mode: FloatingPointMode) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -953,14 +953,14 @@ pub enum SpeculationFeature {
 impl TryFrom<u32> for SpeculationFeature {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_SPEC_STORE_BYPASS => Ok(Self::SpeculativeStoreBypass),
-            PR_SPEC_INDIRECT_BRANCH => Ok(Self::IndirectBranchSpeculation),
-            PR_SPEC_L1D_FLUSH => Ok(Self::FlushL1DCacheOnContextSwitchOutOfTask),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -1012,9 +1012,9 @@ bitflags! {
 #[doc(alias = "PR_GET_SPECULATION_CTRL")]
 pub fn speculative_feature_state(
     feature: SpeculationFeature,
-) -> io::Result<Option<SpeculationFeatureState>> {
-    let r = unsafe { prctl_2args(PR_GET_SPECULATION_CTRL, feature as usize as *mut _)? } as c_uint;
-    Ok(SpeculationFeatureState::from_bits(r))
+) -> io::Result<Option<SpeculationFeatureState>> { unreachable!() 
+
+
 }
 
 const PR_SET_SPECULATION_CTRL: c_int = 53;
@@ -1030,10 +1030,10 @@ const PR_SET_SPECULATION_CTRL: c_int = 53;
 pub fn control_speculative_feature(
     feature: SpeculationFeature,
     config: SpeculationFeatureControl,
-) -> io::Result<()> {
-    let feature = feature as usize as *mut _;
-    let config = config.bits() as usize as *mut _;
-    unsafe { prctl_3args(PR_SET_SPECULATION_CTRL, feature, config) }.map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 //
@@ -1050,8 +1050,8 @@ const PR_GET_IO_FLUSHER: c_int = 58;
 /// [`prctl(PR_GET_IO_FLUSHER,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_GET_IO_FLUSHER")]
-pub fn is_io_flusher() -> io::Result<bool> {
-    unsafe { prctl_1arg(PR_GET_IO_FLUSHER) }.map(|r| r != 0)
+pub fn is_io_flusher() -> io::Result<bool> { unreachable!() 
+
 }
 
 const PR_SET_IO_FLUSHER: c_int = 57;
@@ -1065,8 +1065,8 @@ const PR_SET_IO_FLUSHER: c_int = 57;
 /// [`prctl(PR_SET_IO_FLUSHER,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
 #[doc(alias = "PR_SET_IO_FLUSHER")]
-pub fn configure_io_flusher_behavior(enable: bool) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_IO_FLUSHER, usize::from(enable) as *mut _) }.map(|_r| ())
+pub fn configure_io_flusher_behavior(enable: bool) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -1084,9 +1084,9 @@ const PR_PAC_GET_ENABLED_KEYS: c_int = 61;
 #[inline]
 #[doc(alias = "PR_PAC_GET_ENABLED_KEYS")]
 #[cfg(linux_raw_dep)]
-pub fn enabled_pointer_authentication_keys() -> io::Result<PointerAuthenticationKeys> {
-    let r = unsafe { prctl_1arg(PR_PAC_GET_ENABLED_KEYS)? } as c_uint;
-    PointerAuthenticationKeys::from_bits(r).ok_or(io::Errno::RANGE)
+pub fn enabled_pointer_authentication_keys() -> io::Result<PointerAuthenticationKeys> { unreachable!() 
+
+
 }
 
 const PR_PAC_SET_ENABLED_KEYS: c_int = 60;
@@ -1109,31 +1109,31 @@ pub unsafe fn configure_pointer_authentication_keys<
     Config: Iterator<Item = (PointerAuthenticationKeys, bool)>,
 >(
     config: Config,
-) -> io::Result<()> {
-    let mut affected_keys: u32 = 0;
-    let mut enabled_keys: u32 = 0;
+) -> io::Result<()> { unreachable!() 
 
-    for (key, enable) in config {
-        let key = key.bits();
-        affected_keys |= key;
 
-        if enable {
-            enabled_keys |= key;
-        } else {
-            enabled_keys &= !key;
-        }
-    }
 
-    if affected_keys == 0 {
-        return Ok(()); // Nothing to do.
-    }
 
-    prctl_3args(
-        PR_PAC_SET_ENABLED_KEYS,
-        affected_keys as usize as *mut _,
-        enabled_keys as usize as *mut _,
-    )
-    .map(|_r| ())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 //
@@ -1153,15 +1153,15 @@ const PR_SET_VMA_ANON_NAME: usize = 0;
 #[inline]
 #[doc(alias = "PR_SET_VMA")]
 #[doc(alias = "PR_SET_VMA_ANON_NAME")]
-pub fn set_virtual_memory_region_name(region: &[u8], name: Option<&CStr>) -> io::Result<()> {
-    unsafe {
-        syscalls::prctl(
-            PR_SET_VMA,
-            PR_SET_VMA_ANON_NAME as *mut _,
-            region.as_ptr() as *mut _,
-            region.len() as *mut _,
-            name.map_or_else(null, CStr::as_ptr) as *mut _,
-        )
-        .map(|_r| ())
-    }
+pub fn set_virtual_memory_region_name(region: &[u8], name: Option<&CStr>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }

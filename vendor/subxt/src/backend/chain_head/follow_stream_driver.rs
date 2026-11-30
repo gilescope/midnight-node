@@ -144,9 +144,9 @@ impl<H: Hash> FollowStreamDriverSubscription<H> {
 }
 
 impl<H: Hash> Clone for FollowStreamDriverSubscription<H> {
-    fn clone(&self) -> Self {
-        self.shared.subscribe()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<H: Hash> Drop for FollowStreamDriverSubscription<H> {

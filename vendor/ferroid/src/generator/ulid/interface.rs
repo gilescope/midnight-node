@@ -30,16 +30,16 @@ where
     fn next_id(&self, f: impl FnMut(ID::Ty)) -> ID
     where
         Self::Err: Into<core::convert::Infallible>,
-    {
-        match self.try_next_id(f) {
-            Ok(id) => id,
-            Err(e) => {
-                #[allow(unreachable_code)]
-                // `into()` satisfies the trait bound at compile time.
-                match e.into() {}
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Generates the next available ID with fallible error handling.
     ///
@@ -64,16 +64,16 @@ where
     fn poll_id(&self) -> Poll<ID>
     where
         Self::Err: Into<core::convert::Infallible>,
-    {
-        match self.try_poll_id() {
-            Ok(status) => status,
-            Err(e) => {
-                #[allow(unreachable_code)]
-                // `into()` satisfies the trait bound at compile time.
-                match e.into() {}
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to generate the next available ID with fallible error handling.
     ///

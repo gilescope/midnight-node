@@ -153,60 +153,60 @@ type SharedOption<T> = Arc<Mutex<Option<T>>>;
 pub fn scope<'env, F, R>(f: F) -> thread::Result<R>
 where
     F: FnOnce(&Scope<'env>) -> R,
-{
-    struct AbortOnPanic;
-    impl Drop for AbortOnPanic {
-        fn drop(&mut self) {
-            if thread::panicking() {
-                std::process::abort();
-            }
-        }
-    }
+{ unreachable!() 
 
-    let wg = WaitGroup::new();
-    let scope = Scope::<'env> {
-        handles: SharedVec::default(),
-        wait_group: wg.clone(),
-        _marker: PhantomData,
-    };
 
-    // Execute the scoped function, but catch any panics.
-    let result = panic::catch_unwind(panic::AssertUnwindSafe(|| f(&scope)));
 
-    // If an unwinding panic occurs before all threads are joined
-    // promote it to an aborting panic to prevent any threads from escaping the scope.
-    let guard = AbortOnPanic;
 
-    // Wait until all nested scopes are dropped.
-    drop(scope.wait_group);
-    wg.wait();
 
-    // Join all remaining spawned threads.
-    let panics: Vec<_> = scope
-        .handles
-        .lock()
-        .unwrap()
-        // Filter handles that haven't been joined, join them, and collect errors.
-        .drain(..)
-        .filter_map(|handle| handle.lock().unwrap().take())
-        .filter_map(|handle| handle.join().err())
-        .collect();
 
-    mem::forget(guard);
 
-    // If `f` has panicked, resume unwinding.
-    // If any of the child threads have panicked, return the panic errors.
-    // Otherwise, everything is OK and return the result of `f`.
-    match result {
-        Err(err) => panic::resume_unwind(err),
-        Ok(res) => {
-            if panics.is_empty() {
-                Ok(res)
-            } else {
-                Err(Box::new(panics))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A scope for spawning threads.
@@ -267,11 +267,11 @@ impl<'env> Scope<'env> {
         F: FnOnce(&Scope<'env>) -> T,
         F: Send + 'env,
         T: Send + 'env,
-    {
-        self.builder()
-            .spawn(f)
-            .expect("failed to spawn scoped thread")
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a builder that can configure a thread before spawning.
     ///
@@ -286,18 +286,18 @@ impl<'env> Scope<'env> {
     ///         .unwrap();
     /// }).unwrap();
     /// ```
-    pub fn builder<'scope>(&'scope self) -> ScopedThreadBuilder<'scope, 'env> {
-        ScopedThreadBuilder {
-            scope: self,
-            builder: thread::Builder::new(),
-        }
-    }
+    pub fn builder<'scope>(&'scope self) -> ScopedThreadBuilder<'scope, 'env> { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for Scope<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Scope { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Configures the properties of a new thread.
@@ -360,10 +360,10 @@ impl<'scope, 'env> ScopedThreadBuilder<'scope, 'env> {
     /// ```
     ///
     /// [naming-threads]: std::thread#naming-threads
-    pub fn name(mut self, name: String) -> ScopedThreadBuilder<'scope, 'env> {
-        self.builder = self.builder.name(name);
-        self
-    }
+    pub fn name(mut self, name: String) -> ScopedThreadBuilder<'scope, 'env> { unreachable!() 
+
+
+}
 
     /// Sets the size of the stack for the new thread.
     ///
@@ -385,10 +385,10 @@ impl<'scope, 'env> ScopedThreadBuilder<'scope, 'env> {
     /// ```
     ///
     /// [stack-size]: std::thread#stack-size
-    pub fn stack_size(mut self, size: usize) -> ScopedThreadBuilder<'scope, 'env> {
-        self.builder = self.builder.stack_size(size);
-        self
-    }
+    pub fn stack_size(mut self, size: usize) -> ScopedThreadBuilder<'scope, 'env> { unreachable!() 
+
+
+}
 
     /// Spawns a scoped thread with this configuration.
     ///
@@ -432,58 +432,58 @@ impl<'scope, 'env> ScopedThreadBuilder<'scope, 'env> {
         F: FnOnce(&Scope<'env>) -> T,
         F: Send + 'env,
         T: Send + 'env,
-    {
-        // The result of `f` will be stored here.
-        let result = SharedOption::default();
+    { unreachable!() 
 
-        // Spawn the thread and grab its join handle and thread handle.
-        let (handle, thread) = {
-            let result = Arc::clone(&result);
 
-            // A clone of the scope that will be moved into the new thread.
-            let scope = Scope::<'env> {
-                handles: Arc::clone(&self.scope.handles),
-                wait_group: self.scope.wait_group.clone(),
-                _marker: PhantomData,
-            };
 
-            // Spawn the thread.
-            let handle = {
-                let closure = move || {
-                    // Make sure the scope is inside the closure with the proper `'env` lifetime.
-                    let scope: Scope<'env> = scope;
 
-                    // Run the closure.
-                    let res = f(&scope);
 
-                    // Store the result if the closure didn't panic.
-                    *result.lock().unwrap() = Some(res);
-                };
 
-                // Allocate `closure` on the heap and erase the `'env` bound.
-                let closure: Box<dyn FnOnce() + Send + 'env> = Box::new(closure);
-                let closure: Box<dyn FnOnce() + Send + 'static> =
-                    unsafe { mem::transmute(closure) };
 
-                // Finally, spawn the closure.
-                self.builder.spawn(closure)?
-            };
 
-            let thread = handle.thread().clone();
-            let handle = Arc::new(Mutex::new(Some(handle)));
-            (handle, thread)
-        };
 
-        // Add the handle to the shared list of join handles.
-        self.scope.handles.lock().unwrap().push(Arc::clone(&handle));
 
-        Ok(ScopedJoinHandle {
-            handle,
-            result,
-            thread,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for ScopedJoinHandle<'_, T> {}
@@ -536,16 +536,16 @@ impl<T> ScopedJoinHandle<'_, T> {
     ///     assert!(res.is_err());
     /// }).unwrap();
     /// ```
-    pub fn join(self) -> thread::Result<T> {
-        // Take out the handle. The handle will surely be available because the root scope waits
-        // for nested scopes before joining remaining threads.
-        let handle = self.handle.lock().unwrap().take().unwrap();
+    pub fn join(self) -> thread::Result<T> { unreachable!() 
 
-        // Join the thread and then take the result out of its inner closure.
-        handle
-            .join()
-            .map(|()| self.result.lock().unwrap().take().unwrap())
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns a handle to the underlying thread.
     ///
@@ -559,9 +559,9 @@ impl<T> ScopedJoinHandle<'_, T> {
     ///     println!("The child thread ID: {:?}", handle.thread().id());
     /// }).unwrap();
     /// ```
-    pub fn thread(&self) -> &thread::Thread {
-        &self.thread
-    }
+    pub fn thread(&self) -> &thread::Thread { unreachable!() 
+
+}
 }
 
 /// Unix-specific extensions.
@@ -605,7 +605,7 @@ mod windows {
 }
 
 impl<T> fmt::Debug for ScopedJoinHandle<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("ScopedJoinHandle { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

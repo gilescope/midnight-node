@@ -24,11 +24,11 @@ pub trait AtomicElisionExt {
 
 // Indicates whether the target architecture supports lock elision
 #[inline]
-pub fn have_elision() -> bool {
-    cfg!(all(
-        feature = "nightly",
-        any(target_arch = "x86", target_arch = "x86_64"),
-    ))
+pub fn have_elision() -> bool { unreachable!() 
+
+
+
+
 }
 
 // This implementation is never actually called because it is guarded by

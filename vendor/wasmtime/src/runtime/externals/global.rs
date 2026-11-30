@@ -92,16 +92,16 @@ impl Global {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn new(mut store: impl AsContextMut, ty: GlobalType, val: Val) -> Result<Global> {
-        Global::_new(store.as_context_mut().0, ty, val)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: GlobalType, val: Val) -> Result<Global> { unreachable!() 
 
-    fn _new(store: &mut StoreOpaque, ty: GlobalType, val: Val) -> Result<Global> {
-        val.ensure_matches_ty(store, ty.content()).context(
-            "type mismatch: initial value provided does not match the type of this global",
-        )?;
-        generate_global_export(store, ty, val)
-    }
+}
+
+    fn _new(store: &mut StoreOpaque, ty: GlobalType, val: Val) -> Result<Global> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn new_host(store: &StoreOpaque, index: DefinedGlobalIndex) -> Global {
         Global {
@@ -128,9 +128,9 @@ impl Global {
     /// # Panics
     ///
     /// Panics if `store` does not own this global.
-    pub fn ty(&self, store: impl AsContext) -> GlobalType {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> GlobalType { unreachable!() 
+
+}
 
     pub(crate) fn _ty(&self, store: &StoreOpaque) -> GlobalType {
         GlobalType::from_wasmtime_global(store.engine(), self.wasmtime_ty(store))
@@ -213,54 +213,54 @@ impl Global {
     /// # Panics
     ///
     /// Panics if `store` does not own this global.
-    pub fn set(&self, mut store: impl AsContextMut, val: Val) -> Result<()> {
-        let mut store = AutoAssertNoGc::new(store.as_context_mut().0);
-        let global_ty = self._ty(&store);
-        if global_ty.mutability() != Mutability::Var {
-            bail!("immutable global cannot be set");
-        }
-        val.ensure_matches_ty(&store, global_ty.content())
-            .context("type mismatch: attempt to set global to value of wrong type")?;
-        unsafe {
-            let definition = self.definition(&store).as_mut();
-            match val {
-                Val::I32(i) => *definition.as_i32_mut() = i,
-                Val::I64(i) => *definition.as_i64_mut() = i,
-                Val::F32(f) => *definition.as_u32_mut() = f,
-                Val::F64(f) => *definition.as_u64_mut() = f,
-                Val::V128(i) => definition.set_u128(i.into()),
-                Val::FuncRef(f) => {
-                    *definition.as_func_ref_mut() =
-                        f.map_or(ptr::null_mut(), |f| f.vm_func_ref(&store).as_ptr().cast());
-                }
-                Val::ExternRef(e) => {
-                    let new = match e {
-                        None => None,
-                        Some(e) => Some(e.try_gc_ref(&store)?.unchecked_copy()),
-                    };
-                    let new = new.as_ref();
-                    definition.write_gc_ref(store.unwrap_gc_store_mut(), new);
-                }
-                Val::AnyRef(a) => {
-                    let new = match a {
-                        None => None,
-                        Some(a) => Some(a.try_gc_ref(&store)?.unchecked_copy()),
-                    };
-                    let new = new.as_ref();
-                    definition.write_gc_ref(store.unwrap_gc_store_mut(), new);
-                }
-                Val::ExnRef(e) => {
-                    let new = match e {
-                        None => None,
-                        Some(e) => Some(e.try_gc_ref(&store)?.unchecked_copy()),
-                    };
-                    let new = new.as_ref();
-                    definition.write_gc_ref(store.unwrap_gc_store_mut(), new);
-                }
-            }
-        }
-        Ok(())
-    }
+    pub fn set(&self, mut store: impl AsContextMut, val: Val) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "gc")]
     pub(crate) fn trace_root(&self, store: &mut StoreOpaque, gc_roots_list: &mut vm::GcRootsList) {
@@ -297,13 +297,13 @@ impl Global {
     pub(crate) fn from_component_flags(
         instance: crate::component::store::StoreComponentInstanceId,
         index: wasmtime_environ::component::RuntimeComponentInstanceIndex,
-    ) -> Global {
-        Global {
-            store: instance.store_id(),
-            instance: instance.instance().as_u32(),
-            kind: VMGlobalKind::ComponentFlags(index),
-        }
-    }
+    ) -> Global { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn wasmtime_ty<'a>(&self, store: &'a StoreOpaque) -> &'a wasmtime_environ::Global {
         self.store.assert_belongs_to(store.id());

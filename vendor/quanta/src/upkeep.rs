@@ -67,23 +67,23 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Error::UpkeepRunning => write!(f, "upkeep thread already running"),
-            Error::FailedToSpawnUpkeepThread(e) => {
-                write!(f, "failed to spawn upkeep thread: {}", e)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            Self::UpkeepRunning => None,
-            Self::FailedToSpawnUpkeepThread(e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Upkeep {
@@ -92,14 +92,14 @@ impl Upkeep {
     /// This creates a new internal clock for acquiring the current time.  If you have an existing
     /// [`Clock`] that is already calibrated, it is slightly faster to clone it and construct the
     /// builder with [`new_with_clock`](Upkeep::new_with_clock) to avoid recalibrating.
-    pub fn new(interval: Duration) -> Upkeep {
-        Self::new_with_clock(interval, Clock::new())
-    }
+    pub fn new(interval: Duration) -> Upkeep { unreachable!() 
+
+}
 
     /// Creates a new [`Upkeep`] with the specified [`Clock`] instance.
-    pub fn new_with_clock(interval: Duration, clock: Clock) -> Upkeep {
-        Upkeep { interval, clock }
-    }
+    pub fn new_with_clock(interval: Duration, clock: Clock) -> Upkeep { unreachable!() 
+
+}
 
     /// Start the upkeep thread, periodically updating the global coarse time.
     ///
@@ -111,60 +111,60 @@ impl Upkeep {
     ///
     /// If either an existing upkeep thread is running, or there was an issue when attempting to
     /// spawn the upkeep thread, an error variant will be returned describing the error.
-    pub fn start(self) -> Result<Handle, Error> {
-        // If another upkeep thread is running, inform the caller.
-        let _ = GLOBAL_UPKEEP_RUNNING
-            .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
-            .map_err(|_| Error::UpkeepRunning)?;
+    pub fn start(self) -> Result<Handle, Error> { unreachable!() 
 
-        let interval = self.interval;
-        let clock = self.clock;
 
-        // Note: spawning `quanta-upkeep` thread may take a significant amount of time. Thus, it is
-        // possible for a user to read a 0 value from `Clock::recent` before `quanta-upkeep` has
-        // started. To avoid that, make sure the recent time is initialized to some measurement.
-        set_recent(clock.now());
 
-        let done = Arc::new(AtomicBool::new(false));
-        let their_done = done.clone();
 
-        let result = thread::Builder::new()
-            .name("quanta-upkeep".to_string())
-            .spawn(move || {
-                while !their_done.load(Ordering::Acquire) {
-                    set_recent(clock.now());
 
-                    thread::sleep(interval);
-                }
 
-                GLOBAL_UPKEEP_RUNNING.store(false, Ordering::SeqCst);
-            })
-            .map_err(Error::FailedToSpawnUpkeepThread);
 
-        // Let another caller attempt to spawn the upkeep thread if we failed to do so.
-        if result.is_err() {
-            GLOBAL_UPKEEP_RUNNING.store(false, Ordering::SeqCst);
-        }
 
-        let handle = result?;
 
-        Ok(Handle {
-            done,
-            handle: Some(handle),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for Handle {
-    fn drop(&mut self) {
-        self.done.store(true, Ordering::Release);
+    fn drop(&mut self) { unreachable!() 
 
-        if let Some(handle) = self.handle.take() {
-            let _result = handle
-                .join()
-                .map_err(|_| io::Error::new(io::ErrorKind::Other, "failed to stop upkeep thread"));
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

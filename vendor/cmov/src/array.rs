@@ -11,9 +11,9 @@ where
     [T]: Cmov,
 {
     #[inline]
-    fn cmovnz(&mut self, value: &Self, condition: Condition) {
-        self.as_mut_slice().cmovnz(value, condition);
-    }
+    fn cmovnz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+}
 }
 
 // Optimized implementation for arrays which coalesces them into word-sized chunks first,
@@ -23,7 +23,7 @@ where
     [T]: CmovEq,
 {
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        self.as_slice().cmovne(rhs, input, output);
-    }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+}
 }

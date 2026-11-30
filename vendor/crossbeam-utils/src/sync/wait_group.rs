@@ -54,14 +54,14 @@ struct Inner {
 }
 
 impl Default for WaitGroup {
-    fn default() -> Self {
-        Self {
-            inner: Arc::new(Inner {
-                cvar: Condvar::new(),
-                count: Mutex::new(1),
-            }),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl WaitGroup {
@@ -74,9 +74,9 @@ impl WaitGroup {
     ///
     /// let wg = WaitGroup::new();
     /// ```
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Drops this reference and waits until all other references are dropped.
     ///
@@ -100,46 +100,46 @@ impl WaitGroup {
     /// wg.wait();
     /// # std::thread::sleep(std::time::Duration::from_millis(500)); // wait for background threads closed: https://github.com/rust-lang/miri/issues/1371
     /// ```
-    pub fn wait(self) {
-        if *self.inner.count.lock().unwrap() == 1 {
-            return;
-        }
+    pub fn wait(self) { unreachable!() 
 
-        let inner = self.inner.clone();
-        drop(self);
 
-        let mut count = inner.count.lock().unwrap();
-        while *count > 0 {
-            count = inner.cvar.wait(count).unwrap();
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for WaitGroup {
-    fn drop(&mut self) {
-        let mut count = self.inner.count.lock().unwrap();
-        *count -= 1;
+    fn drop(&mut self) { unreachable!() 
 
-        if *count == 0 {
-            self.inner.cvar.notify_all();
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl Clone for WaitGroup {
-    fn clone(&self) -> WaitGroup {
-        let mut count = self.inner.count.lock().unwrap();
-        *count += 1;
+    fn clone(&self) -> WaitGroup { unreachable!() 
 
-        WaitGroup {
-            inner: self.inner.clone(),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for WaitGroup {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let count: &usize = &*self.inner.count.lock().unwrap();
-        f.debug_struct("WaitGroup").field("count", count).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }

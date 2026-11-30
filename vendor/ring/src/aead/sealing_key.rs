@@ -35,23 +35,23 @@ pub struct SealingKey<N: NonceSequence> {
 }
 
 impl<N: NonceSequence> BoundKey<N> for SealingKey<N> {
-    fn new(key: UnboundKey, nonce_sequence: N) -> Self {
-        Self {
-            key: key.into_inner(),
-            nonce_sequence,
-        }
-    }
+    fn new(key: UnboundKey, nonce_sequence: N) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn algorithm(&self) -> &'static Algorithm {
-        self.key.algorithm()
-    }
+    fn algorithm(&self) -> &'static Algorithm { unreachable!() 
+
+}
 }
 
 impl<N: NonceSequence> core::fmt::Debug for SealingKey<N> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        self.key.fmt_debug("SealingKey", f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<N: NonceSequence> SealingKey<N> {
@@ -73,10 +73,10 @@ impl<N: NonceSequence> SealingKey<N> {
     where
         A: AsRef<[u8]>,
         InOut: AsMut<[u8]> + for<'in_out> Extend<&'in_out u8>,
-    {
-        self.key
-            .seal_in_place_append_tag(self.nonce_sequence.advance()?, aad, in_out)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Encrypts and signs (“seals”) data in place.
     ///
@@ -97,8 +97,8 @@ impl<N: NonceSequence> SealingKey<N> {
     ) -> Result<Tag, error::Unspecified>
     where
         A: AsRef<[u8]>,
-    {
-        self.key
-            .seal_in_place_separate_tag(self.nonce_sequence.advance()?, aad, in_out)
-    }
+    { unreachable!() 
+
+
+}
 }

@@ -187,21 +187,21 @@ pub enum Spacing {
 }
 
 impl Spacing {
-    fn between_units(self) -> Option<u8> {
-        match self {
-            Spacing::None => None,
-            Spacing::BetweenUnits => Some(b' '),
-            Spacing::BetweenUnitsAndDesignators => Some(b' '),
-        }
-    }
+    fn between_units(self) -> Option<u8> { unreachable!() 
 
-    fn between_units_and_designators(self) -> Option<u8> {
-        match self {
-            Spacing::None => None,
-            Spacing::BetweenUnits => None,
-            Spacing::BetweenUnitsAndDesignators => Some(b' '),
-        }
-    }
+
+
+
+
+}
+
+    fn between_units_and_designators(self) -> Option<u8> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Configuration for [`SpanPrinter::direction`].
@@ -266,52 +266,52 @@ impl Direction {
         printer: &SpanPrinter,
         has_calendar: bool,
         signum: i8,
-    ) -> Option<DirectionSign> {
-        match self {
-            Direction::Auto => match printer.spacing {
-                Spacing::None => {
-                    if signum < 0 {
-                        Some(DirectionSign::Prefix(b'-'))
-                    } else {
-                        None
-                    }
-                }
-                Spacing::BetweenUnits
-                | Spacing::BetweenUnitsAndDesignators => {
-                    if signum < 0 {
-                        if printer.hms && !has_calendar {
-                            Some(DirectionSign::Prefix(b'-'))
-                        } else {
-                            Some(DirectionSign::Suffix)
-                        }
-                    } else {
-                        None
-                    }
-                }
-            },
-            Direction::Sign => {
-                if signum < 0 {
-                    Some(DirectionSign::Prefix(b'-'))
-                } else {
-                    None
-                }
-            }
-            Direction::ForceSign => {
-                Some(DirectionSign::Prefix(if signum < 0 {
-                    b'-'
-                } else {
-                    b'+'
-                }))
-            }
-            Direction::Suffix => {
-                if signum < 0 {
-                    Some(DirectionSign::Suffix)
-                } else {
-                    None
-                }
-            }
-        }
-    }
+    ) -> Option<DirectionSign> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The sign to write and whether it should be a prefix or a suffix.
@@ -376,15 +376,15 @@ pub enum FractionalUnit {
 }
 
 impl From<FractionalUnit> for Unit {
-    fn from(u: FractionalUnit) -> Unit {
-        match u {
-            FractionalUnit::Hour => Unit::Hour,
-            FractionalUnit::Minute => Unit::Minute,
-            FractionalUnit::Second => Unit::Second,
-            FractionalUnit::Millisecond => Unit::Millisecond,
-            FractionalUnit::Microsecond => Unit::Microsecond,
-        }
-    }
+    fn from(u: FractionalUnit) -> Unit { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A printer for Jiff's "friendly" duration format.
@@ -1152,16 +1152,16 @@ impl SpanPrinter {
         &self,
         span: &Span,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_SPAN_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        if self.hms {
-            self.print_span_hms(span, &mut bbuf);
-        } else {
-            self.print_span_designators(span, &mut bbuf);
-        }
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Print a `SignedDuration` to the given writer using the "friendly"
     /// format.
@@ -1199,16 +1199,16 @@ impl SpanPrinter {
         &self,
         duration: &SignedDuration,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_SIGNED_DURATION_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        if self.hms {
-            self.print_signed_duration_hms(duration, &mut bbuf);
-        } else {
-            self.print_signed_duration_designators(duration, &mut bbuf);
-        }
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Print a `std::time::Duration` to the given writer using the "friendly"
     /// format.
@@ -1243,95 +1243,95 @@ impl SpanPrinter {
         &self,
         duration: &core::time::Duration,
         mut wtr: W,
-    ) -> Result<(), Error> {
-        let mut buf = ArrayBuffer::<MAX_UNSIGNED_DURATION_LEN>::default();
-        let mut bbuf = buf.as_borrowed();
-        if self.hms {
-            self.print_unsigned_duration_hms(duration, &mut bbuf);
-        } else {
-            self.print_unsigned_duration_designators(duration, &mut bbuf);
-        }
-        wtr.write_str(bbuf.filled())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn print_span_designators(
         &self,
         span: &Span,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        let mut wtr = DesignatorWriter::new(self, bbuf, false, span.signum());
-        wtr.maybe_write_prefix_sign();
-        match self.fractional {
-            None => {
-                self.print_span_designators_non_fraction(span, &mut wtr);
-            }
-            Some(unit) => {
-                self.print_span_designators_fractional(span, unit, &mut wtr);
-            }
-        }
-        wtr.maybe_write_zero();
-        wtr.maybe_write_suffix_sign();
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_span_designators_non_fraction<'p, 'w, 'd>(
         &self,
         span: &Span,
         wtr: &mut DesignatorWriter<'p, 'w, 'd>,
-    ) {
-        let units = span.units();
+    ) { unreachable!() 
 
-        if units.contains(Unit::Year) {
-            wtr.write(Unit::Year, span.get_years_unsigned().into());
-        }
-        if units.contains(Unit::Month) {
-            wtr.write(Unit::Month, span.get_months_unsigned().into());
-        }
-        if units.contains(Unit::Week) {
-            wtr.write(Unit::Week, span.get_weeks_unsigned().into());
-        }
-        if units.contains(Unit::Day) {
-            wtr.write(Unit::Day, span.get_days_unsigned().into());
-        }
-        if units.contains(Unit::Hour) {
-            wtr.write(Unit::Hour, span.get_hours_unsigned().into());
-        }
-        if units.contains(Unit::Minute) {
-            wtr.write(Unit::Minute, span.get_minutes_unsigned());
-        }
-        if units.contains(Unit::Second) {
-            wtr.write(Unit::Second, span.get_seconds_unsigned());
-        }
-        if units.contains(Unit::Millisecond) {
-            wtr.write(Unit::Millisecond, span.get_milliseconds_unsigned());
-        }
-        if units.contains(Unit::Microsecond) {
-            wtr.write(Unit::Microsecond, span.get_microseconds_unsigned());
-        }
-        if units.contains(Unit::Nanosecond) {
-            wtr.write(Unit::Nanosecond, span.get_nanoseconds_unsigned());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_span_calendar_designators_non_fraction<'p, 'w, 'd>(
         &self,
         span: &Span,
         wtr: &mut DesignatorWriter<'p, 'w, 'd>,
-    ) {
-        let units = span.units();
+    ) { unreachable!() 
 
-        if units.contains(Unit::Year) {
-            wtr.write(Unit::Year, span.get_years_unsigned().into());
-        }
-        if units.contains(Unit::Month) {
-            wtr.write(Unit::Month, span.get_months_unsigned().into());
-        }
-        if units.contains(Unit::Week) {
-            wtr.write(Unit::Week, span.get_weeks_unsigned().into());
-        }
-        if units.contains(Unit::Day) {
-            wtr.write(Unit::Day, span.get_days_unsigned().into());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(never)]
     fn print_span_designators_fractional<'p, 'w, 'd>(
@@ -1339,230 +1339,230 @@ impl SpanPrinter {
         span: &Span,
         unit: FractionalUnit,
         wtr: &mut DesignatorWriter<'p, 'w, 'd>,
-    ) {
-        // OK because the biggest FractionalUnit is Hour, and there is always
-        // a Unit bigger than hour.
-        let split_at = Unit::from(unit).next().unwrap();
-        let non_fractional = span.without_lower(split_at);
-        let fractional = span.only_lower(split_at);
-        self.print_span_designators_non_fraction(&non_fractional, wtr);
-        wtr.write_fractional_duration(
-            unit,
-            &fractional.to_invariant_duration().unsigned_abs(),
-        );
-    }
+    ) { unreachable!() 
 
-    fn print_span_hms(&self, span: &Span, bbuf: &mut BorrowedBuffer<'_>) {
-        let has_cal = !span.units().only_calendar().is_empty();
-        let mut wtr =
-            DesignatorWriter::new(self, bbuf, has_cal, span.signum());
-        let span = span.abs();
 
-        wtr.maybe_write_prefix_sign();
-        if has_cal {
-            self.print_span_calendar_designators_non_fraction(&span, &mut wtr);
-            wtr.finish_preceding();
-            // When spacing is disabled, then `finish_preceding` won't write
-            // any spaces. But this would result in, e.g., `1yr15:00:00`, which
-            // is just totally wrong. So detect that case here and insert a
-            // space forcefully.
-            if matches!(self.spacing, Spacing::None) {
-                wtr.bbuf.write_ascii_char(b' ');
-            }
-        }
 
-        let padding = self.padding.unwrap_or(2);
-        wtr.bbuf.write_int_pad(span.get_hours_unsigned(), b'0', padding);
-        wtr.bbuf.write_ascii_char(b':');
-        wtr.bbuf.write_int_pad(span.get_minutes_unsigned(), b'0', padding);
-        wtr.bbuf.write_ascii_char(b':');
-        // You'd think we could do better here from a code size
-        // perspective. But when I tried to inline the logic to
-        // get a `SignedDuration` from just sub-minute units,
-        // code size actually increased. ¯\_(ツ)_/¯
-        let fp = FractionalPrinter::from_span_seconds(
-            &span.only_lower(Unit::Minute),
-            padding,
-            self.precision,
-        );
-        fp.print(wtr.bbuf);
-        wtr.maybe_write_suffix_sign();
-    }
+
+
+
+
+
+
+
+}
+
+    fn print_span_hms(&self, span: &Span, bbuf: &mut BorrowedBuffer<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_signed_duration_designators(
         &self,
         dur: &SignedDuration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        let mut wtr = DesignatorWriter::new(self, bbuf, false, dur.signum());
-        wtr.maybe_write_prefix_sign();
-        self.print_duration_designators(&dur.unsigned_abs(), &mut wtr);
-        wtr.maybe_write_zero();
-        wtr.maybe_write_suffix_sign();
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     fn print_unsigned_duration_designators(
         &self,
         dur: &core::time::Duration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        let mut wtr = DesignatorWriter::new(self, bbuf, false, 1);
-        wtr.maybe_write_prefix_sign();
-        self.print_duration_designators(dur, &mut wtr);
-        wtr.maybe_write_zero();
-    }
+    ) { unreachable!() 
+
+
+
+
+}
 
     fn print_duration_designators(
         &self,
         dur: &core::time::Duration,
         wtr: &mut DesignatorWriter<'_, '_, '_>,
-    ) {
-        match self.fractional {
-            None => {
-                let mut secs = dur.as_secs();
-                wtr.write(Unit::Hour, secs / SECS_PER_HOUR);
-                secs %= MINS_PER_HOUR * SECS_PER_MIN;
-                wtr.write(Unit::Minute, secs / SECS_PER_MIN);
-                wtr.write(Unit::Second, secs % SECS_PER_MIN);
-                let mut nanos = dur.subsec_nanos();
-                wtr.write(Unit::Millisecond, (nanos / NANOS_PER_MILLI).into());
-                nanos %= NANOS_PER_MILLI;
-                wtr.write(Unit::Microsecond, (nanos / NANOS_PER_MICRO).into());
-                wtr.write(Unit::Nanosecond, (nanos % NANOS_PER_MICRO).into());
-            }
-            Some(FractionalUnit::Hour) => {
-                wtr.write_fractional_duration(FractionalUnit::Hour, &dur);
-            }
-            Some(FractionalUnit::Minute) => {
-                let mut secs = dur.as_secs();
-                wtr.write(Unit::Hour, secs / SECS_PER_HOUR);
-                secs %= MINS_PER_HOUR * SECS_PER_MIN;
+    ) { unreachable!() 
 
-                let leftovers =
-                    core::time::Duration::new(secs, dur.subsec_nanos());
-                wtr.write_fractional_duration(
-                    FractionalUnit::Minute,
-                    &leftovers,
-                );
-            }
-            Some(FractionalUnit::Second) => {
-                let mut secs = dur.as_secs();
-                wtr.write(Unit::Hour, secs / SECS_PER_HOUR);
-                secs %= MINS_PER_HOUR * SECS_PER_MIN;
-                wtr.write(Unit::Minute, secs / SECS_PER_MIN);
-                secs %= SECS_PER_MIN;
 
-                let leftovers =
-                    core::time::Duration::new(secs, dur.subsec_nanos());
-                wtr.write_fractional_duration(
-                    FractionalUnit::Second,
-                    &leftovers,
-                );
-            }
-            Some(FractionalUnit::Millisecond) => {
-                let mut secs = dur.as_secs();
-                wtr.write(Unit::Hour, secs / SECS_PER_HOUR);
-                secs %= MINS_PER_HOUR * SECS_PER_MIN;
-                wtr.write(Unit::Minute, secs / SECS_PER_MIN);
-                wtr.write(Unit::Second, secs % SECS_PER_MIN);
 
-                let leftovers =
-                    core::time::Duration::new(0, dur.subsec_nanos());
-                wtr.write_fractional_duration(
-                    FractionalUnit::Millisecond,
-                    &leftovers,
-                );
-            }
-            Some(FractionalUnit::Microsecond) => {
-                let mut secs = dur.as_secs();
-                wtr.write(Unit::Hour, secs / SECS_PER_HOUR);
-                secs %= MINS_PER_HOUR * SECS_PER_MIN;
-                wtr.write(Unit::Minute, secs / SECS_PER_MIN);
-                wtr.write(Unit::Second, secs % SECS_PER_MIN);
-                let mut nanos = dur.subsec_nanos();
-                wtr.write(Unit::Millisecond, (nanos / NANOS_PER_MILLI).into());
-                nanos %= NANOS_PER_MILLI;
 
-                let leftovers = core::time::Duration::new(0, nanos);
-                wtr.write_fractional_duration(
-                    FractionalUnit::Microsecond,
-                    &leftovers,
-                );
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_signed_duration_hms(
         &self,
         dur: &SignedDuration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        if dur.is_negative() {
-            if !matches!(self.direction, Direction::Suffix) {
-                bbuf.write_ascii_char(b'-');
-            }
-        } else if let Direction::ForceSign = self.direction {
-            bbuf.write_ascii_char(b'+');
-        }
-        self.print_duration_hms(&dur.unsigned_abs(), bbuf);
-        if dur.is_negative() {
-            if matches!(self.direction, Direction::Suffix) {
-                bbuf.write_str(" ago");
-            }
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn print_unsigned_duration_hms(
         &self,
         dur: &core::time::Duration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        if let Direction::ForceSign = self.direction {
-            bbuf.write_ascii_char(b'+');
-        }
-        self.print_duration_hms(dur, bbuf);
-    }
+    ) { unreachable!() 
+
+
+
+
+}
 
     fn print_duration_hms(
         &self,
         udur: &core::time::Duration,
         bbuf: &mut BorrowedBuffer<'_>,
-    ) {
-        // N.B. It should be technically correct to convert a `SignedDuration`
-        // (or `core::time::Duration`) to `Span` (since this process balances)
-        // and then format the `Span` as-is. But this doesn't work because the
-        // range of a `SignedDuration` (and `core::time::Duration`) is much
-        // bigger.
+    ) { unreachable!() 
 
-        let padding = self.padding.unwrap_or(2);
 
-        let mut secs = udur.as_secs();
-        // OK because guaranteed to be bigger than i64::MIN.
-        let hours = secs / (MINS_PER_HOUR * SECS_PER_MIN);
-        secs %= MINS_PER_HOUR * SECS_PER_MIN;
-        // OK because guaranteed to be bigger than i64::MIN.
-        let minutes = secs / SECS_PER_MIN;
-        // OK because guaranteed to be bigger than i64::MIN.
-        secs = secs % SECS_PER_MIN;
 
-        bbuf.write_int_pad(hours, b'0', padding);
-        bbuf.write_ascii_char(b':');
-        bbuf.write_int_pad(minutes, b'0', padding);
-        bbuf.write_ascii_char(b':');
-        let fp = FractionalPrinter::from_duration_seconds(
-            // OK because -999_999_999 <= nanos <= 999_999_999 and secs < 60.
-            &core::time::Duration::new(secs, udur.subsec_nanos()),
-            padding,
-            self.precision,
-        );
-        fp.print(bbuf);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for SpanPrinter {
-    fn default() -> SpanPrinter {
-        SpanPrinter::new()
-    }
+    fn default() -> SpanPrinter { unreachable!() 
+
+}
 }
 
 /// A type that represents the designator choice.
@@ -1638,15 +1638,15 @@ impl Designators {
         }
     }
 
-    fn designator(&self, unit: impl Into<Unit>, plural: bool) -> &'static str {
-        let unit = unit.into();
-        let index = unit as usize;
-        if plural {
-            self.plural[index]
-        } else {
-            self.singular[index]
-        }
-    }
+    fn designator(&self, unit: impl Into<Unit>, plural: bool) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An abstraction for writing the "designator" variant of the friendly format.
@@ -1670,109 +1670,109 @@ impl<'p, 'w, 'd> DesignatorWriter<'p, 'w, 'd> {
         bbuf: &'w mut BorrowedBuffer<'d>,
         has_calendar: bool,
         signum: i8,
-    ) -> DesignatorWriter<'p, 'w, 'd> {
-        let sign = printer.direction.sign(printer, has_calendar, signum);
-        DesignatorWriter {
-            printer,
-            bbuf,
-            sign,
-            padding: printer.padding.unwrap_or(0),
-            precision: printer.precision,
-            written_non_zero_unit: false,
-        }
-    }
+    ) -> DesignatorWriter<'p, 'w, 'd> { unreachable!() 
 
-    fn maybe_write_prefix_sign(&mut self) {
-        if let Some(DirectionSign::Prefix(sign)) = self.sign {
-            self.bbuf.write_ascii_char(sign);
-        }
-    }
 
-    fn maybe_write_suffix_sign(&mut self) {
-        if let Some(DirectionSign::Suffix) = self.sign {
-            self.bbuf.write_str(" ago");
-        }
-    }
 
-    fn maybe_write_zero(&mut self) {
-        #[cold]
-        #[inline(never)]
-        fn imp(wtr: &mut DesignatorWriter<'_, '_, '_>) {
-            wtr.bbuf.write_int_pad(0u64, b'0', wtr.padding);
-            if let Some(byte) =
-                wtr.printer.spacing.between_units_and_designators()
-            {
-                wtr.bbuf.write_ascii_char(byte);
-            }
-            // If a fractional unit is set, then we should use that unit
-            // specifically to express "zero."
-            let unit = wtr
-                .printer
-                .fractional
-                .map(Unit::from)
-                .unwrap_or(wtr.printer.zero_unit);
-            wtr.bbuf.write_str(wtr.printer.designators.designator(unit, true));
-        }
 
-        if !self.written_non_zero_unit {
-            imp(self);
-        }
-    }
+
+
+
+
+
+}
+
+    fn maybe_write_prefix_sign(&mut self) { unreachable!() 
+
+
+
+}
+
+    fn maybe_write_suffix_sign(&mut self) { unreachable!() 
+
+
+
+}
+
+    fn maybe_write_zero(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(never)]
-    fn write(&mut self, unit: Unit, value: u64) {
-        if value == 0 {
-            return;
-        }
-        self.finish_preceding();
-        self.written_non_zero_unit = true;
-        self.bbuf.write_int_pad0(value, self.padding);
-        if let Some(byte) =
-            self.printer.spacing.between_units_and_designators()
-        {
-            self.bbuf.write_ascii_char(byte);
-        }
-        self.bbuf
-            .write_str(self.printer.designators.designator(unit, value != 1));
-    }
+    fn write(&mut self, unit: Unit, value: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn write_fractional_duration(
         &mut self,
         unit: FractionalUnit,
         duration: &core::time::Duration,
-    ) {
-        let fp = FractionalPrinter::from_duration(
-            duration,
-            unit,
-            self.padding,
-            self.precision,
-        );
-        if !fp.must_write_digits() {
-            return;
-        }
-        self.finish_preceding();
-        self.written_non_zero_unit = true;
-        fp.print(&mut *self.bbuf);
-        if let Some(byte) =
-            self.printer.spacing.between_units_and_designators()
-        {
-            self.bbuf.write_ascii_char(byte);
-        }
-        self.bbuf.write_str(
-            self.printer.designators.designator(unit, fp.is_plural()),
-        );
-    }
+    ) { unreachable!() 
 
-    fn finish_preceding(&mut self) {
-        if self.written_non_zero_unit {
-            if self.printer.comma_after_designator {
-                self.bbuf.write_ascii_char(b',');
-            }
-            if let Some(byte) = self.printer.spacing.between_units() {
-                self.bbuf.write_ascii_char(byte);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn finish_preceding(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A printer for a fraction with an integer and fraction component.
@@ -1800,24 +1800,24 @@ impl FractionalPrinter {
         span: &Span,
         padding: u8,
         precision: Option<u8>,
-    ) -> FractionalPrinter {
-        FractionalPrinter::from_duration_seconds(
-            &span.to_invariant_duration().unsigned_abs(),
-            padding,
-            precision,
-        )
-    }
+    ) -> FractionalPrinter { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `from_span_seconds`, but for `SignedDuration`.
     fn from_duration_seconds(
         dur: &core::time::Duration,
         padding: u8,
         precision: Option<u8>,
-    ) -> FractionalPrinter {
-        let integer = dur.as_secs();
-        let fraction = u32::from(dur.subsec_nanos());
-        FractionalPrinter { integer, fraction, padding, precision }
-    }
+    ) -> FractionalPrinter { unreachable!() 
+
+
+
+}
 
     /// Like `from_duration_seconds`, but for any fractional unit.
     fn from_duration(
@@ -1825,74 +1825,74 @@ impl FractionalPrinter {
         unit: FractionalUnit,
         padding: u8,
         precision: Option<u8>,
-    ) -> FractionalPrinter {
-        match unit {
-            FractionalUnit::Hour => {
-                let integer = dur.as_secs() / SECS_PER_HOUR;
-                let mut fraction = dur.as_nanos() % NANOS_PER_HOUR;
-                // Drop precision since we're only allowed 9 decimal places.
-                fraction /= u128::from(SECS_PER_HOUR);
-                // OK because NANOS_PER_HOUR / SECS_PER_HOUR fits in a u32.
-                let fraction = u32::try_from(fraction).unwrap();
-                FractionalPrinter { integer, fraction, padding, precision }
-            }
-            FractionalUnit::Minute => {
-                let integer = dur.as_secs() / SECS_PER_MIN;
-                let mut fraction = dur.as_nanos() % NANOS_PER_MIN;
-                // Drop precision since we're only allowed 9 decimal places.
-                fraction /= u128::from(SECS_PER_MIN);
-                // OK because NANOS_PER_MIN fits in an u32.
-                let fraction = u32::try_from(fraction).unwrap();
-                FractionalPrinter { integer, fraction, padding, precision }
-            }
-            FractionalUnit::Second => {
-                let integer = dur.as_secs();
-                let fraction = u32::from(dur.subsec_nanos());
-                FractionalPrinter { integer, fraction, padding, precision }
-            }
-            FractionalUnit::Millisecond => {
-                // Unwrap is OK, but this is subtle. For printing a
-                // SignedDuration, as_millis() can never return anything
-                // bigger than 1 second, because the duration given is reduced
-                // in a balanced fashion before hitting this routine. But
-                // for printing a Span, it can, since spans can be totally
-                // unbalanced. But Spans have limits on their units such that
-                // each will fit into an i64. So this is also okay in that case
-                // too.
-                let integer = u64::try_from(dur.as_millis()).unwrap();
-                let fraction =
-                    u32::from((dur.subsec_nanos() % NANOS_PER_MILLI) * 1_000);
-                FractionalPrinter { integer, fraction, padding, precision }
-            }
-            FractionalUnit::Microsecond => {
-                // Unwrap is OK, but this is subtle. For printing a
-                // SignedDuration, as_millis() can never return anything
-                // bigger than 1 second, because the duration given is reduced
-                // in a balanced fashion before hitting this routine. But
-                // for printing a Span, it can, since spans can be totally
-                // unbalanced. But Spans have limits on their units such that
-                // each will fit into an i64. So this is also okay in that case
-                // too.
-                let integer = u64::try_from(dur.as_micros()).unwrap();
-                let fraction = u32::from(
-                    (dur.subsec_nanos() % NANOS_PER_MICRO) * 1_000_000,
-                );
-                FractionalPrinter { integer, fraction, padding, precision }
-            }
-        }
-    }
+    ) -> FractionalPrinter { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if both the integer and fractional component are zero.
-    fn is_zero(&self) -> bool {
-        self.integer == 0 && self.fraction == 0
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this integer/fraction should be considered plural
     /// when choosing what designator to use.
-    fn is_plural(&self) -> bool {
-        self.integer != 1
-            || (self.fraction != 0 && !self.has_zero_fixed_precision())
-    }
+    fn is_plural(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Returns true if and only if this printer must write some kind of number
     /// when `print` is called.
@@ -1900,18 +1900,18 @@ impl FractionalPrinter {
     /// The only case where this returns `false` is when both the integer and
     /// fractional component are zero *and* the precision is fixed to a number
     /// greater than zero.
-    fn must_write_digits(&self) -> bool {
-        !self.is_zero() || self.has_non_zero_fixed_precision()
-    }
+    fn must_write_digits(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if at least one digit will be written for the
     /// given value.
     ///
     /// This is useful for callers that need to know whether to write
     /// a decimal separator, e.g., `.`, before the digits.
-    fn will_write_digits(&self) -> bool {
-        self.precision.map_or_else(|| self.fraction != 0, |p| p > 0)
-    }
+    fn will_write_digits(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if this formatter has an explicit non-zero
     /// precision setting.
@@ -1919,28 +1919,28 @@ impl FractionalPrinter {
     /// This is useful for determining whether something like `0.000` needs to
     /// be written in the case of a `precision=Some(3)` setting and a zero
     /// value.
-    fn has_non_zero_fixed_precision(&self) -> bool {
-        self.precision.map_or(false, |p| p > 0)
-    }
+    fn has_non_zero_fixed_precision(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if this formatter has fixed zero precision.
     /// That is, no matter what is given as input, a fraction is never written.
-    fn has_zero_fixed_precision(&self) -> bool {
-        self.precision.map_or(false, |p| p == 0)
-    }
+    fn has_zero_fixed_precision(&self) -> bool { unreachable!() 
+
+}
 
     /// Prints the integer and optional fractional component.
     ///
     /// This will always print the integer, even if it's zero. Therefore, if
     /// the caller wants to omit printing zero, the caller should do their own
     /// conditional logic.
-    fn print(&self, bbuf: &mut BorrowedBuffer<'_>) {
-        bbuf.write_int_pad(self.integer, b'0', self.padding);
-        if self.will_write_digits() {
-            bbuf.write_ascii_char(b'.');
-            bbuf.write_fraction(self.precision, self.fraction);
-        }
-    }
+    fn print(&self, bbuf: &mut BorrowedBuffer<'_>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

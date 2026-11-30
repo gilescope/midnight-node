@@ -56,18 +56,18 @@ impl BitMask {
 
     /// Returns the number of trailing zeroes in the `BitMask`.
     #[inline]
-    pub(crate) fn trailing_zeros(self) -> usize {
-        // ARM doesn't have a trailing_zeroes instruction, and instead uses
-        // reverse_bits (RBIT) + leading_zeroes (CLZ). However older ARM
-        // versions (pre-ARMv7) don't have RBIT and need to emulate it
-        // instead. Since we only have 1 bit set in each byte on ARM, we can
-        // use swap_bytes (REV) + leading_zeroes instead.
-        if cfg!(target_arch = "arm") && BITMASK_STRIDE % 8 == 0 {
-            self.0.swap_bytes().leading_zeros() as usize / BITMASK_STRIDE
-        } else {
-            self.0.trailing_zeros() as usize / BITMASK_STRIDE
-        }
-    }
+    pub(crate) fn trailing_zeros(self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Same as above but takes a `NonZeroBitMaskWord`.
     #[inline]
@@ -83,9 +83,9 @@ impl BitMask {
 
     /// Returns the number of leading zeroes in the `BitMask`.
     #[inline]
-    pub(crate) fn leading_zeros(self) -> usize {
-        self.0.leading_zeros() as usize / BITMASK_STRIDE
-    }
+    pub(crate) fn leading_zeros(self) -> usize { unreachable!() 
+
+}
 }
 
 impl IntoIterator for BitMask {
@@ -112,13 +112,13 @@ impl BitMaskIter {
     #[inline]
     #[allow(clippy::cast_ptr_alignment)]
     #[cfg(feature = "raw")]
-    pub(crate) unsafe fn flip(&mut self, index: usize) -> bool {
-        // NOTE: The + BITMASK_STRIDE - 1 is to set the high bit.
-        let mask = 1 << (index * BITMASK_STRIDE + BITMASK_STRIDE - 1);
-        self.0 .0 ^= mask;
-        // The bit was set if the bit is now 0.
-        self.0 .0 & mask == 0
-    }
+    pub(crate) unsafe fn flip(&mut self, index: usize) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Iterator for BitMaskIter {

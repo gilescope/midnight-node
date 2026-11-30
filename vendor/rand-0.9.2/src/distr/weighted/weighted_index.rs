@@ -101,40 +101,40 @@ impl<X: SampleUniform + PartialOrd> WeightedIndex<X> {
         I: IntoIterator,
         I::Item: SampleBorrow<X>,
         X: Weight,
-    {
-        let mut iter = weights.into_iter();
-        let mut total_weight: X = iter.next().ok_or(Error::InvalidInput)?.borrow().clone();
+    { unreachable!() 
 
-        let zero = X::ZERO;
-        if !(total_weight >= zero) {
-            return Err(Error::InvalidWeight);
-        }
 
-        let mut weights = Vec::<X>::with_capacity(iter.size_hint().0);
-        for w in iter {
-            // Note that `!(w >= x)` is not equivalent to `w < x` for partially
-            // ordered types due to NaNs which are equal to nothing.
-            if !(w.borrow() >= &zero) {
-                return Err(Error::InvalidWeight);
-            }
-            weights.push(total_weight.clone());
 
-            if let Err(()) = total_weight.checked_add_assign(w.borrow()) {
-                return Err(Error::Overflow);
-            }
-        }
 
-        if total_weight == zero {
-            return Err(Error::InsufficientNonZero);
-        }
-        let distr = X::Sampler::new(zero, total_weight.clone()).unwrap();
 
-        Ok(WeightedIndex {
-            cumulative_weights: weights,
-            total_weight,
-            weight_distribution: distr,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Update a subset of weights, without changing the number of weights.
     ///
@@ -162,81 +162,81 @@ impl<X: SampleUniform + PartialOrd> WeightedIndex<X> {
             + for<'a> core::ops::SubAssign<&'a X>
             + Clone
             + Default,
-    {
-        if new_weights.is_empty() {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        let zero = <X as Default>::default();
 
-        let mut total_weight = self.total_weight.clone();
 
-        // Check for errors first, so we don't modify `self` in case something
-        // goes wrong.
-        let mut prev_i = None;
-        for &(i, w) in new_weights {
-            if let Some(old_i) = prev_i {
-                if old_i >= i {
-                    return Err(Error::InvalidInput);
-                }
-            }
-            if !(*w >= zero) {
-                return Err(Error::InvalidWeight);
-            }
-            if i > self.cumulative_weights.len() {
-                return Err(Error::InvalidInput);
-            }
 
-            let mut old_w = if i < self.cumulative_weights.len() {
-                self.cumulative_weights[i].clone()
-            } else {
-                self.total_weight.clone()
-            };
-            if i > 0 {
-                old_w -= &self.cumulative_weights[i - 1];
-            }
 
-            total_weight -= &old_w;
-            total_weight += w;
-            prev_i = Some(i);
-        }
-        if total_weight <= zero {
-            return Err(Error::InsufficientNonZero);
-        }
 
-        // Update the weights. Because we checked all the preconditions in the
-        // previous loop, this should never panic.
-        let mut iter = new_weights.iter();
 
-        let mut prev_weight = zero.clone();
-        let mut next_new_weight = iter.next();
-        let &(first_new_index, _) = next_new_weight.unwrap();
-        let mut cumulative_weight = if first_new_index > 0 {
-            self.cumulative_weights[first_new_index - 1].clone()
-        } else {
-            zero.clone()
-        };
-        for i in first_new_index..self.cumulative_weights.len() {
-            match next_new_weight {
-                Some(&(j, w)) if i == j => {
-                    cumulative_weight += w;
-                    next_new_weight = iter.next();
-                }
-                _ => {
-                    let mut tmp = self.cumulative_weights[i].clone();
-                    tmp -= &prev_weight; // We know this is positive.
-                    cumulative_weight += &tmp;
-                }
-            }
-            prev_weight = cumulative_weight.clone();
-            core::mem::swap(&mut prev_weight, &mut self.cumulative_weights[i]);
-        }
 
-        self.total_weight = total_weight;
-        self.weight_distribution = X::Sampler::new(zero, self.total_weight.clone()).unwrap();
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A lazy-loading iterator over the weights of a `WeightedIndex` distribution.
@@ -251,24 +251,24 @@ where
     X: SampleUniform + PartialOrd + Debug,
     X::Sampler: Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("WeightedIndexIter")
-            .field("weighted_index", &self.weighted_index)
-            .field("index", &self.index)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<X> Clone for WeightedIndexIter<'_, X>
 where
     X: SampleUniform + PartialOrd,
 {
-    fn clone(&self) -> Self {
-        WeightedIndexIter {
-            weighted_index: self.weighted_index,
-            index: self.index,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<X> Iterator for WeightedIndexIter<'_, X>
@@ -277,15 +277,15 @@ where
 {
     type Item = X;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.weighted_index.weight(self.index) {
-            None => None,
-            Some(weight) => {
-                self.index += 1;
-                Some(weight)
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<X: SampleUniform + PartialOrd + Clone> WeightedIndex<X> {
@@ -308,20 +308,20 @@ impl<X: SampleUniform + PartialOrd + Clone> WeightedIndex<X> {
     pub fn weight(&self, index: usize) -> Option<X>
     where
         X: for<'a> core::ops::SubAssign<&'a X>,
-    {
-        use core::cmp::Ordering::*;
+    { unreachable!() 
 
-        let mut weight = match index.cmp(&self.cumulative_weights.len()) {
-            Less => self.cumulative_weights[index].clone(),
-            Equal => self.total_weight.clone(),
-            Greater => return None,
-        };
 
-        if index > 0 {
-            weight -= &self.cumulative_weights[index - 1];
-        }
-        Some(weight)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a lazy-loading iterator containing the current weights of this distribution.
     ///
@@ -342,29 +342,29 @@ impl<X: SampleUniform + PartialOrd + Clone> WeightedIndex<X> {
     pub fn weights(&self) -> WeightedIndexIter<'_, X>
     where
         X: for<'a> core::ops::SubAssign<&'a X>,
-    {
-        WeightedIndexIter {
-            weighted_index: self,
-            index: 0,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the sum of all weights in this distribution.
-    pub fn total_weight(&self) -> X {
-        self.total_weight.clone()
-    }
+    pub fn total_weight(&self) -> X { unreachable!() 
+
+}
 }
 
 impl<X> Distribution<usize> for WeightedIndex<X>
 where
     X: SampleUniform + PartialOrd,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> usize {
-        let chosen_weight = self.weight_distribution.sample(rng);
-        // Find the first item which has a weight *higher* than the chosen weight.
-        self.cumulative_weights
-            .partition_point(|w| w <= &chosen_weight)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -104,9 +104,9 @@ impl<T> ops::Deref for CachePadded<T> {
     type Target = T;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 // Adapted from https://github.com/crossbeam-rs/crossbeam/blob/crossbeam-utils-0.8.21/crossbeam-utils/src/backoff.rs.
@@ -126,40 +126,40 @@ impl Backoff {
     }
 
     #[inline]
-    pub(crate) fn snooze(&mut self) {
-        if self.step <= SPIN_LIMIT {
-            for _ in 0..1 << self.step {
-                #[allow(deprecated)]
-                core::sync::atomic::spin_loop_hint();
-            }
-            self.step += 1;
-        } else {
-            #[cfg(not(feature = "std"))]
-            for _ in 0..1 << self.step {
-                #[allow(deprecated)]
-                core::sync::atomic::spin_loop_hint();
-            }
+    pub(crate) fn snooze(&mut self) { unreachable!() 
 
-            #[cfg(feature = "std")]
-            std::thread::yield_now();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-pub(crate) fn sc_fence() {
-    cfg_sel!({
-        #[cfg(all(
-            any(target_arch = "x86", target_arch = "x86_64"),
-            not(any(miri, portable_atomic_sanitize_thread)),
-            any(not(portable_atomic_no_asm), portable_atomic_unstable_asm),
-        ))]
-        {
-            crate::imp::x86::sc_fence();
-        }
-        #[cfg(else)]
-        {
-            core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
-        }
-    });
+pub(crate) fn sc_fence() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

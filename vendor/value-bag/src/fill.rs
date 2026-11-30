@@ -69,9 +69,9 @@ impl<F> Fill for F
 where
     F: Fn(Slot) -> Result<(), Error>,
 {
-    fn fill(&self, slot: Slot) -> Result<(), Error> {
-        (self)(slot)
-    }
+    fn fill(&self, slot: Slot) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// A value slot to fill using the [`Fill`](trait.Fill.html) trait.
@@ -80,22 +80,22 @@ pub struct Slot<'s, 'f> {
 }
 
 impl<'s, 'f> fmt::Debug for Slot<'s, 'f> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Slot").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'s, 'f> Slot<'s, 'f> {
-    pub(crate) fn new(visitor: &'s mut dyn InternalVisitor<'f>) -> Self {
-        Slot { visitor }
-    }
+    pub(crate) fn new(visitor: &'s mut dyn InternalVisitor<'f>) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn fill<F>(self, f: F) -> Result<(), Error>
     where
         F: FnOnce(&mut dyn InternalVisitor<'f>) -> Result<(), Error>,
-    {
-        f(self.visitor)
-    }
+    { unreachable!() 
+
+}
 
     /// Fill the slot with a value.
     ///
@@ -103,9 +103,9 @@ impl<'s, 'f> Slot<'s, 'f> {
     pub fn fill_any<T>(self, value: T) -> Result<(), Error>
     where
         T: Into<ValueBag<'f>>,
-    {
-        self.fill(|visitor| value.into().inner.internal_visit(visitor))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

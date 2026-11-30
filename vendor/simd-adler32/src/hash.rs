@@ -1,31 +1,31 @@
 use crate::{Adler32, Adler32Hash};
 
 impl Adler32Hash for &[u8] {
-  fn hash(&self) -> u32 {
-    let mut hash = Adler32::new();
+  fn hash(&self) -> u32 { unreachable!() 
 
-    hash.write(self);
-    hash.finish()
-  }
+
+
+
+}
 }
 
 impl Adler32Hash for &str {
-  fn hash(&self) -> u32 {
-    let mut hash = Adler32::new();
+  fn hash(&self) -> u32 { unreachable!() 
 
-    hash.write(self.as_bytes());
-    hash.finish()
-  }
+
+
+
+}
 }
 
 #[cfg(feature = "const-generics")]
 impl<const SIZE: usize> Adler32Hash for [u8; SIZE] {
-  fn hash(&self) -> u32 {
-    let mut hash = Adler32::new();
+  fn hash(&self) -> u32 { unreachable!() 
 
-    hash.write(self);
-    hash.finish()
-  }
+
+
+
+}
 }
 
 macro_rules! array_impl {

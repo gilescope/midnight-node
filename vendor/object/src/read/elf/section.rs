@@ -31,12 +31,12 @@ where
 }
 
 impl<'data, Elf: FileHeader, R: ReadRef<'data>> Default for SectionTable<'data, Elf, R> {
-    fn default() -> Self {
-        SectionTable {
-            sections: &[],
-            strings: StringTable::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
@@ -67,9 +67,9 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
 
     /// Return true if the section table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.sections.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of section headers.
     #[inline]
@@ -158,14 +158,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         endian: Elf::Endian,
         data: R,
         index: SectionIndex,
-    ) -> read::Result<SymbolTable<'data, Elf, R>> {
-        let section = self.section(index)?;
-        match section.sh_type(endian) {
-            elf::SHT_DYNSYM | elf::SHT_SYMTAB => {}
-            _ => return Err(Error("Invalid ELF symbol table section type")),
-        }
-        SymbolTable::parse(endian, data, self, index, section)
-    }
+    ) -> read::Result<SymbolTable<'data, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a mapping from section index to associated relocation sections.
     #[inline]
@@ -187,14 +187,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [Elf::Dyn], SectionIndex)>> {
-        for section in self.sections {
-            if let Some(dynamic) = section.dynamic(endian, data)? {
-                return Ok(Some(dynamic));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(&'data [Elf::Dyn], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the header of a SysV hash section.
     ///
@@ -204,14 +204,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<&'data elf::HashHeader<Elf::Endian>>> {
-        for section in self.sections {
-            if let Some(hash) = section.hash_header(endian, data)? {
-                return Ok(Some(hash));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<&'data elf::HashHeader<Elf::Endian>>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the contents of a SysV hash section.
     ///
@@ -223,14 +223,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(HashTable<'data, Elf>, SectionIndex)>> {
-        for section in self.sections {
-            if let Some(hash) = section.hash(endian, data)? {
-                return Ok(Some(hash));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(HashTable<'data, Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the header of a GNU hash section.
     ///
@@ -240,14 +240,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<&'data elf::GnuHashHeader<Elf::Endian>>> {
-        for section in self.sections {
-            if let Some(hash) = section.gnu_hash_header(endian, data)? {
-                return Ok(Some(hash));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<&'data elf::GnuHashHeader<Elf::Endian>>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the contents of a GNU hash section.
     ///
@@ -259,14 +259,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(GnuHashTable<'data, Elf>, SectionIndex)>> {
-        for section in self.sections {
-            if let Some(hash) = section.gnu_hash(endian, data)? {
-                return Ok(Some(hash));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(GnuHashTable<'data, Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the contents of a `SHT_GNU_VERSYM` section.
     ///
@@ -278,14 +278,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [elf::Versym<Elf::Endian>], SectionIndex)>> {
-        for section in self.sections {
-            if let Some(syms) = section.gnu_versym(endian, data)? {
-                return Ok(Some(syms));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(&'data [elf::Versym<Elf::Endian>], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the contents of a `SHT_GNU_VERDEF` section.
     ///
@@ -297,14 +297,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(VerdefIterator<'data, Elf>, SectionIndex)>> {
-        for section in self.sections {
-            if let Some(defs) = section.gnu_verdef(endian, data)? {
-                return Ok(Some(defs));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(VerdefIterator<'data, Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the contents of a `SHT_GNU_VERNEED` section.
     ///
@@ -316,14 +316,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<(VerneedIterator<'data, Elf>, SectionIndex)>> {
-        for section in self.sections {
-            if let Some(needs) = section.gnu_verneed(endian, data)? {
-                return Ok(Some(needs));
-            }
-        }
-        Ok(None)
-    }
+    ) -> read::Result<Option<(VerneedIterator<'data, Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the symbol version table.
     ///
@@ -333,17 +333,17 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         &self,
         endian: Elf::Endian,
         data: R,
-    ) -> read::Result<Option<VersionTable<'data, Elf>>> {
-        let (versyms, link) = match self.gnu_versym(endian, data)? {
-            Some(val) => val,
-            None => return Ok(None),
-        };
-        let strings = self.symbol_table_by_index(endian, data, link)?.strings();
-        // TODO: check links?
-        let verdefs = self.gnu_verdef(endian, data)?.map(|x| x.0);
-        let verneeds = self.gnu_verneed(endian, data)?.map(|x| x.0);
-        VersionTable::parse(endian, versyms, verdefs, verneeds, strings).map(Some)
-    }
+    ) -> read::Result<Option<VersionTable<'data, Elf>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the sections in an [`ElfFile32`](super::ElfFile32).
@@ -415,71 +415,71 @@ where
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSection<'data, 'file, Elf, R> {
     /// Get the ELF file containing this section.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> {
-        self.file
-    }
+    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get the raw ELF section header.
-    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader {
-        self.section
-    }
+    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader { unreachable!() 
+
+}
 
     /// Get the index of the relocation section that references this section.
     ///
     /// Returns `None` if there are no relocations.
     /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_relocation_section_index(&self) -> read::Result<Option<SectionIndex>> {
-        let Some(relocation_index) = self.file.relocations.get(self.index) else {
-            return Ok(None);
-        };
-        if self.file.relocations.get(relocation_index).is_some() {
-            return Err(Error(
-                "Unsupported ELF section with multiple relocation sections",
-            ));
-        }
-        Ok(Some(relocation_index))
-    }
+    pub fn elf_relocation_section_index(&self) -> read::Result<Option<SectionIndex>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the relocation section that references this section.
     ///
     /// Returns `None` if there are no relocations.
     /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_relocation_section(&self) -> read::Result<Option<&'data Elf::SectionHeader>> {
-        let Some(relocation_index) = self.elf_relocation_section_index()? else {
-            return Ok(None);
-        };
-        self.file.sections.section(relocation_index).map(Some)
-    }
+    pub fn elf_relocation_section(&self) -> read::Result<Option<&'data Elf::SectionHeader>> { unreachable!() 
+
+
+
+
+}
 
     /// Get the `Elf::Rel` entries that apply to this section.
     ///
     /// Returns an empty slice if there are no relocations.
     /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_linked_rel(&self) -> read::Result<&'data [Elf::Rel]> {
-        let Some(relocation_section) = self.elf_relocation_section()? else {
-            return Ok(&[]);
-        };
-        // The linked symbol table was already checked when self.file.relocations was created.
-        let Some((rel, _)) = relocation_section.rel(self.file.endian, self.file.data)? else {
-            return Ok(&[]);
-        };
-        Ok(rel)
-    }
+    pub fn elf_linked_rel(&self) -> read::Result<&'data [Elf::Rel]> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the `Elf::Rela` entries that apply to this section.
     ///
     /// Returns an empty slice if there are no relocations.
     /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_linked_rela(&self) -> read::Result<&'data [Elf::Rela]> {
-        let Some(relocation_section) = self.elf_relocation_section()? else {
-            return Ok(&[]);
-        };
-        // The linked symbol table was already checked when self.file.relocations was created.
-        let Some((rela, _)) = relocation_section.rela(self.file.endian, self.file.data)? else {
-            return Ok(&[]);
-        };
-        Ok(rela)
-    }
+    pub fn elf_linked_rela(&self) -> read::Result<&'data [Elf::Rela]> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn bytes(&self) -> read::Result<&'data [u8]> {
         self.section
@@ -487,42 +487,42 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSection<'data, 'file, 
             .read_error("Invalid ELF section size or offset")
     }
 
-    fn maybe_compressed(&self) -> read::Result<Option<CompressedFileRange>> {
-        let endian = self.file.endian;
-        if let Some((header, offset, compressed_size)) =
-            self.section.compression(endian, self.file.data)?
-        {
-            let format = match header.ch_type(endian) {
-                elf::ELFCOMPRESS_ZLIB => CompressionFormat::Zlib,
-                elf::ELFCOMPRESS_ZSTD => CompressionFormat::Zstandard,
-                _ => return Err(Error("Unsupported ELF compression type")),
-            };
-            let uncompressed_size = header.ch_size(endian).into();
-            Ok(Some(CompressedFileRange {
-                format,
-                offset,
-                compressed_size,
-                uncompressed_size,
-            }))
-        } else {
-            Ok(None)
-        }
-    }
+    fn maybe_compressed(&self) -> read::Result<Option<CompressedFileRange>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Try GNU-style "ZLIB" header decompression.
-    fn maybe_compressed_gnu(&self) -> read::Result<Option<CompressedFileRange>> {
-        if !self
-            .name()
-            .map_or(false, |name| name.starts_with(".zdebug_"))
-        {
-            return Ok(None);
-        }
-        let (section_offset, section_size) = self
-            .file_range()
-            .read_error("Invalid ELF GNU compressed section type")?;
-        gnu_compression::compressed_file_range(self.file.data, section_offset, section_size)
-            .map(Some)
-    }
+    fn maybe_compressed_gnu(&self) -> read::Result<Option<CompressedFileRange>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfSection<'data, 'file, Elf, R>
@@ -540,19 +540,19 @@ where
     type RelocationIterator = ElfSectionRelocationIterator<'data, 'file, Elf, R>;
 
     #[inline]
-    fn index(&self) -> SectionIndex {
-        self.index
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn address(&self) -> u64 {
-        self.section.sh_addr(self.file.endian).into()
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        self.section.sh_size(self.file.endian).into()
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn align(&self) -> u64 {
@@ -560,37 +560,37 @@ where
     }
 
     #[inline]
-    fn file_range(&self) -> Option<(u64, u64)> {
-        self.section.file_range(self.file.endian)
-    }
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+}
 
     #[inline]
     fn data(&self) -> read::Result<&'data [u8]> {
         self.bytes()
     }
 
-    fn data_range(&self, address: u64, size: u64) -> read::Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+    fn data_range(&self, address: u64, size: u64) -> read::Result<Option<&'data [u8]>> { unreachable!() 
 
-    fn compressed_file_range(&self) -> read::Result<CompressedFileRange> {
-        Ok(if let Some(data) = self.maybe_compressed()? {
-            data
-        } else if let Some(data) = self.maybe_compressed_gnu()? {
-            data
-        } else {
-            CompressedFileRange::none(self.file_range())
-        })
-    }
 
-    fn compressed_data(&self) -> read::Result<CompressedData<'data>> {
-        self.compressed_file_range()?.data(self.file.data)
-    }
+
+
+
+
+}
+
+    fn compressed_file_range(&self) -> read::Result<CompressedFileRange> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn compressed_data(&self) -> read::Result<CompressedData<'data>> { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> read::Result<&'data [u8]> {
         self.file
@@ -606,14 +606,14 @@ where
     }
 
     #[inline]
-    fn segment_name_bytes(&self) -> read::Result<Option<&[u8]>> {
-        Ok(None)
-    }
+    fn segment_name_bytes(&self) -> read::Result<Option<&[u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn segment_name(&self) -> read::Result<Option<&str>> {
-        Ok(None)
-    }
+    fn segment_name(&self) -> read::Result<Option<&str>> { unreachable!() 
+
+}
 
     fn kind(&self) -> SectionKind {
         let flags = self.section.sh_flags(self.file.endian).into();
@@ -670,9 +670,9 @@ where
         }
     }
 
-    fn relocation_map(&self) -> read::Result<RelocationMap> {
-        RelocationMap::new(self.file, self)
-    }
+    fn relocation_map(&self) -> read::Result<RelocationMap> { unreachable!() 
+
+}
 
     fn flags(&self) -> SectionFlags {
         SectionFlags::Elf {
@@ -718,9 +718,9 @@ pub trait SectionHeader: Debug + Pod {
     }
 
     /// Return true if the `SHF_INFO_LINK` flag is set.
-    fn has_info_link(&self, endian: Self::Endian) -> bool {
-        self.sh_flags(endian).into() & u64::from(elf::SHF_INFO_LINK) != 0
-    }
+    fn has_info_link(&self, endian: Self::Endian) -> bool { unreachable!() 
+
+}
 
     /// Get the `sh_info` field as a section index.
     ///
@@ -807,13 +807,13 @@ pub trait SectionHeader: Debug + Pod {
         data: R,
         sections: &SectionTable<'data, Self::Elf, R>,
         section_index: SectionIndex,
-    ) -> read::Result<Option<SymbolTable<'data, Self::Elf, R>>> {
-        let sh_type = self.sh_type(endian);
-        if sh_type != elf::SHT_SYMTAB && sh_type != elf::SHT_DYNSYM {
-            return Ok(None);
-        }
-        SymbolTable::parse(endian, data, sections, section_index, self).map(Some)
-    }
+    ) -> read::Result<Option<SymbolTable<'data, Self::Elf, R>>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the `Elf::Rel` entries in the section.
     ///
@@ -825,15 +825,15 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Rel], SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_REL {
-            return Ok(None);
-        }
-        let rel = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF relocation section offset or size")?;
-        Ok(Some((rel, self.link(endian))))
-    }
+    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Rel], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the `Elf::Rela` entries in the section.
     ///
@@ -845,15 +845,15 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Rela], SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_RELA {
-            return Ok(None);
-        }
-        let rela = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF relocation section offset or size")?;
-        Ok(Some((rela, self.link(endian))))
-    }
+    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Rela], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the `Elf::Relr` entries in the section.
     ///
@@ -863,16 +863,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<RelrIterator<'data, Self::Elf>>> {
-        if self.sh_type(endian) != elf::SHT_RELR {
-            return Ok(None);
-        }
-        let data = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF relocation section offset or size")?;
-        let relrs = RelrIterator::new(endian, data);
-        Ok(Some(relrs))
-    }
+    ) -> read::Result<Option<RelrIterator<'data, Self::Elf>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the `Crel` entries in the section.
     ///
@@ -882,16 +882,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(CrelIterator<'data>, SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_CREL {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF relocation section offset or size")?;
-        let relrs = CrelIterator::new(data);
-        Ok(Some((relrs?, self.link(endian))))
-    }
+    ) -> read::Result<Option<(CrelIterator<'data>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return entries in a dynamic section.
     ///
@@ -903,15 +903,15 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Dyn], SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_DYNAMIC {
-            return Ok(None);
-        }
-        let dynamic = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF dynamic section offset or size")?;
-        Ok(Some((dynamic, self.link(endian))))
-    }
+    ) -> read::Result<Option<(&'data [<Self::Elf as FileHeader>::Dyn], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return a note iterator for the section data.
     ///
@@ -943,16 +943,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(u32, &'data [U32Bytes<Self::Endian>])>> {
-        if self.sh_type(endian) != elf::SHT_GROUP {
-            return Ok(None);
-        }
-        let msg = "Invalid ELF group section offset or size";
-        let data = self.data(endian, data).read_error(msg)?;
-        let (flag, data) = pod::from_bytes::<U32Bytes<_>>(data).read_error(msg)?;
-        let sections = pod::slice_from_all_bytes(data).read_error(msg)?;
-        Ok(Some((flag.get(endian), sections)))
-    }
+    ) -> read::Result<Option<(u32, &'data [U32Bytes<Self::Endian>])>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the header of a SysV hash section.
     ///
@@ -962,18 +962,18 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<&'data elf::HashHeader<Self::Endian>>> {
-        if self.sh_type(endian) != elf::SHT_HASH {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF hash section offset or size")?;
-        let header = data
-            .read_at::<elf::HashHeader<Self::Endian>>(0)
-            .read_error("Invalid hash header")?;
-        Ok(Some(header))
-    }
+    ) -> read::Result<Option<&'data elf::HashHeader<Self::Endian>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the contents of a SysV hash section.
     ///
@@ -985,16 +985,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(HashTable<'data, Self::Elf>, SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_HASH {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF hash section offset or size")?;
-        let hash = HashTable::parse(endian, data)?;
-        Ok(Some((hash, self.link(endian))))
-    }
+    ) -> read::Result<Option<(HashTable<'data, Self::Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the header of a GNU hash section.
     ///
@@ -1004,18 +1004,18 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<&'data elf::GnuHashHeader<Self::Endian>>> {
-        if self.sh_type(endian) != elf::SHT_GNU_HASH {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF GNU hash section offset or size")?;
-        let header = data
-            .read_at::<elf::GnuHashHeader<Self::Endian>>(0)
-            .read_error("Invalid GNU hash header")?;
-        Ok(Some(header))
-    }
+    ) -> read::Result<Option<&'data elf::GnuHashHeader<Self::Endian>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the contents of a GNU hash section.
     ///
@@ -1027,16 +1027,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(GnuHashTable<'data, Self::Elf>, SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_GNU_HASH {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF GNU hash section offset or size")?;
-        let hash = GnuHashTable::parse(endian, data)?;
-        Ok(Some((hash, self.link(endian))))
-    }
+    ) -> read::Result<Option<(GnuHashTable<'data, Self::Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the contents of a `SHT_GNU_VERSYM` section.
     ///
@@ -1048,15 +1048,15 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(&'data [elf::Versym<Self::Endian>], SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_GNU_VERSYM {
-            return Ok(None);
-        }
-        let versym = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF GNU versym section offset or size")?;
-        Ok(Some((versym, self.link(endian))))
-    }
+    ) -> read::Result<Option<(&'data [elf::Versym<Self::Endian>], SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return an iterator for the entries of a `SHT_GNU_VERDEF` section.
     ///
@@ -1068,18 +1068,18 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(VerdefIterator<'data, Self::Elf>, SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_GNU_VERDEF {
-            return Ok(None);
-        }
-        let verdef = self
-            .data(endian, data)
-            .read_error("Invalid ELF GNU verdef section offset or size")?;
-        Ok(Some((
-            VerdefIterator::new(endian, verdef),
-            self.link(endian),
-        )))
-    }
+    ) -> read::Result<Option<(VerdefIterator<'data, Self::Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator for the entries of a `SHT_GNU_VERNEED` section.
     ///
@@ -1091,18 +1091,18 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<(VerneedIterator<'data, Self::Elf>, SectionIndex)>> {
-        if self.sh_type(endian) != elf::SHT_GNU_VERNEED {
-            return Ok(None);
-        }
-        let verneed = self
-            .data(endian, data)
-            .read_error("Invalid ELF GNU verneed section offset or size")?;
-        Ok(Some((
-            VerneedIterator::new(endian, verneed),
-            self.link(endian),
-        )))
-    }
+    ) -> read::Result<Option<(VerneedIterator<'data, Self::Elf>, SectionIndex)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the contents of a `SHT_GNU_ATTRIBUTES` section.
     ///
@@ -1112,12 +1112,12 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<AttributesSection<'data, Self::Elf>>> {
-        if self.sh_type(endian) != elf::SHT_GNU_ATTRIBUTES {
-            return Ok(None);
-        }
-        self.attributes(endian, data).map(Some)
-    }
+    ) -> read::Result<Option<AttributesSection<'data, Self::Elf>>> { unreachable!() 
+
+
+
+
+}
 
     /// Parse the contents of the section as attributes.
     ///
@@ -1129,10 +1129,10 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<AttributesSection<'data, Self::Elf>> {
-        let data = self.data(endian, data)?;
-        AttributesSection::new(endian, data)
-    }
+    ) -> read::Result<AttributesSection<'data, Self::Elf>> { unreachable!() 
+
+
+}
 
     /// Parse the compression header if present.
     ///
@@ -1151,22 +1151,22 @@ pub trait SectionHeader: Debug + Pod {
             u64,
             u64,
         )>,
-    > {
-        if (self.sh_flags(endian).into() & u64::from(elf::SHF_COMPRESSED)) == 0 {
-            return Ok(None);
-        }
-        let (section_offset, section_size) = self
-            .file_range(endian)
-            .read_error("Invalid ELF compressed section type")?;
-        let mut offset = section_offset;
-        let header = data
-            .read::<<Self::Elf as FileHeader>::CompressionHeader>(&mut offset)
-            .read_error("Invalid ELF compressed section offset")?;
-        let compressed_size = section_size
-            .checked_sub(offset - section_offset)
-            .read_error("Invalid ELF compressed section size")?;
-        Ok(Some((header, offset, compressed_size)))
-    }
+    > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader32<Endian> {
@@ -1190,9 +1190,9 @@ impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader32<Endian> {
     }
 
     #[inline]
-    fn sh_addr(&self, endian: Self::Endian) -> Self::Word {
-        self.sh_addr.get(endian)
-    }
+    fn sh_addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn sh_offset(&self, endian: Self::Endian) -> Self::Word {
@@ -1215,14 +1215,14 @@ impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader32<Endian> {
     }
 
     #[inline]
-    fn sh_addralign(&self, endian: Self::Endian) -> Self::Word {
-        self.sh_addralign.get(endian)
-    }
+    fn sh_addralign(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn sh_entsize(&self, endian: Self::Endian) -> Self::Word {
-        self.sh_entsize.get(endian)
-    }
+    fn sh_entsize(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader64<Endian> {
@@ -1246,9 +1246,9 @@ impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader64<Endian> {
     }
 
     #[inline]
-    fn sh_addr(&self, endian: Self::Endian) -> Self::Word {
-        self.sh_addr.get(endian)
-    }
+    fn sh_addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn sh_offset(&self, endian: Self::Endian) -> Self::Word {
@@ -1276,7 +1276,7 @@ impl<Endian: endian::Endian> SectionHeader for elf::SectionHeader64<Endian> {
     }
 
     #[inline]
-    fn sh_entsize(&self, endian: Self::Endian) -> Self::Word {
-        self.sh_entsize.get(endian)
-    }
+    fn sh_entsize(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }

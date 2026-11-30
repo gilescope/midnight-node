@@ -59,88 +59,88 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
 
 impl<const LIMBS: usize> Mul<&FixedMontyForm<LIMBS>> for &FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
-    fn mul(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        debug_assert_eq!(self.params, rhs.params);
-        self.mul(rhs)
-    }
+    fn mul(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Mul<FixedMontyForm<LIMBS>> for &FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        self * &rhs
-    }
+    fn mul(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Mul<&FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        &self * rhs
-    }
+    fn mul(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Mul<FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
-    fn mul(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        &self * &rhs
-    }
+    fn mul(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<&FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
-    fn mul_assign(&mut self, rhs: &FixedMontyForm<LIMBS>) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &FixedMontyForm<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
-    fn mul_assign(&mut self, rhs: FixedMontyForm<LIMBS>) {
-        *self *= &rhs;
-    }
+    fn mul_assign(&mut self, rhs: FixedMontyForm<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Square for FixedMontyForm<LIMBS> {
-    fn square(&self) -> Self {
-        FixedMontyForm::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SquareAssign for FixedMontyForm<LIMBS> {
-    fn square_assign(&mut self) {
-        *self = self.square();
-    }
+    fn square_assign(&mut self) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Copy)]
 pub struct FixedMontyMultiplier<'a, const LIMBS: usize>(&'a FixedMontyParams<LIMBS>);
 
 impl<'a, const LIMBS: usize> From<&'a FixedMontyParams<LIMBS>> for FixedMontyMultiplier<'a, LIMBS> {
-    fn from(source: &'a FixedMontyParams<LIMBS>) -> Self {
-        Self(source)
-    }
+    fn from(source: &'a FixedMontyParams<LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, const LIMBS: usize> MontyMultiplier<'a> for FixedMontyMultiplier<'a, LIMBS> {
     type Monty = FixedMontyForm<LIMBS>;
 
     /// Performs a Montgomery multiplication, assigning a fully reduced result to `lhs`.
-    fn mul_assign(&mut self, lhs: &mut Self::Monty, rhs: &Self::Monty) {
-        let product = mul_montgomery_form(
-            &lhs.montgomery_form,
-            &rhs.montgomery_form,
-            &self.0.modulus,
-            self.0.mod_neg_inv(),
-        );
-        lhs.montgomery_form = product;
-    }
+    fn mul_assign(&mut self, lhs: &mut Self::Monty, rhs: &Self::Monty) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Performs a Montgomery squaring, assigning a fully reduced result to `lhs`.
-    fn square_assign(&mut self, lhs: &mut Self::Monty) {
-        let product =
-            square_montgomery_form(&lhs.montgomery_form, &self.0.modulus, self.0.mod_neg_inv());
-        lhs.montgomery_form = product;
-    }
+    fn square_assign(&mut self, lhs: &mut Self::Monty) { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, const LIMBS: usize> AmmMultiplier<'a> for FixedMontyMultiplier<'a, LIMBS> {
@@ -149,34 +149,34 @@ impl<'a, const LIMBS: usize> AmmMultiplier<'a> for FixedMontyMultiplier<'a, LIMB
     /// NOTE: the resulting output will be reduced to the *bit length* of the modulus, but not fully reduced and may
     /// exceed the modulus. A final reduction is required to ensure AMM results are fully reduced, and should not be
     /// exposed outside the internals of this crate.
-    fn mul_amm_assign(&mut self, a: &mut Uint<LIMBS>, b: &Uint<LIMBS>) {
-        let mut product = Uint::<LIMBS>::ZERO;
-        almost_montgomery_mul(
-            a.as_uint_ref(),
-            b.as_uint_ref(),
-            product.as_mut_uint_ref(),
-            self.0.modulus().as_uint_ref(),
-            self.0.mod_neg_inv(),
-        );
-        a.limbs.copy_from_slice(&product.limbs);
-    }
+    fn mul_amm_assign(&mut self, a: &mut Uint<LIMBS>, b: &Uint<LIMBS>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a squaring using "Almost Montgomery Multiplication", assigning the result to `a`.
     ///
     /// NOTE: the resulting output will be reduced to the *bit length* of the modulus, but not fully reduced and may
     /// exceed the modulus. A final reduction is required to ensure AMM results are fully reduced, and should not be
     /// exposed outside the internals of this crate.
-    fn square_amm_assign(&mut self, a: &mut Uint<LIMBS>) {
-        let mut product = Uint::<LIMBS>::ZERO;
-        almost_montgomery_mul(
-            a.as_uint_ref(),
-            a.as_uint_ref(),
-            product.as_mut_uint_ref(),
-            self.0.modulus().as_uint_ref(),
-            self.0.mod_neg_inv(),
-        );
-        a.limbs.copy_from_slice(&product.limbs);
-    }
+    fn square_amm_assign(&mut self, a: &mut Uint<LIMBS>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

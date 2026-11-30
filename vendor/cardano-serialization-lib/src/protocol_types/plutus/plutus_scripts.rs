@@ -149,61 +149,61 @@ impl<'a> IntoIterator for &'a PlutusScripts {
     type Item = &'a PlutusScript;
     type IntoIter = slice::Iter<'a, PlutusScript>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.scripts.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl PartialEq for PlutusScripts {
-    fn eq(&self, other: &Self) -> bool {
-        self.scripts == other.scripts
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for PlutusScripts {}
 
 impl PartialOrd for PlutusScripts {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.scripts.partial_cmp(&other.scripts)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for PlutusScripts {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.scripts.cmp(&other.scripts)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for PlutusScripts {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.scripts
-            .iter()
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for PlutusScripts {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let scripts_vec = <Vec<PlutusScript> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self::from_vec(scripts_vec, None))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl JsonSchema for PlutusScripts {
-    fn schema_name() -> String {
-        String::from("PlutusScripts")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<PlutusScript>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<PlutusScript>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

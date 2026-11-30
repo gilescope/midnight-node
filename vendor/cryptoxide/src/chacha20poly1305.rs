@@ -122,18 +122,18 @@ pub struct ContextDecryption<const ROUNDS: usize>(Context<ROUNDS>);
 pub struct Tag(pub [u8; 16]);
 
 impl CtEqual for &Tag {
-    fn ct_eq(self, other: Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
-    fn ct_ne(self, b: Self) -> Choice {
-        self.ct_eq(b).negate()
-    }
+    fn ct_eq(self, other: Self) -> Choice { unreachable!() 
+
+}
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl PartialEq for Tag {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).is_true()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Tag {}
@@ -148,65 +148,65 @@ impl<const ROUNDS: usize> Context<ROUNDS> {
     /// let nonce : [u8; 8] = [1,2,3,4,5,6,7,8];
     /// let context = Context::<20>::new(&key, &nonce);
     /// ```
-    pub fn new(key: &[u8], nonce: &[u8]) -> Self {
-        assert!(key.len() == 16 || key.len() == 32);
-        assert!(nonce.len() == 8 || nonce.len() == 12);
-        let mut cipher = ChaCha::new(key, nonce);
-        let mut mac_key = [0u8; 64];
-        let zero_key = [0u8; 64];
-        cipher.process(&zero_key, &mut mac_key);
+    pub fn new(key: &[u8], nonce: &[u8]) -> Self { unreachable!() 
 
-        let mac = Poly1305::new(&mac_key[..32]);
-        Context {
-            cipher: cipher,
-            mac: mac,
-            aad_len: 0,
-            data_len: 0,
-        }
-    }
 
-    fn add_encrypted(&mut self, encrypted: &[u8]) {
-        self.mac.input(encrypted);
-        self.data_len += encrypted.len() as u64;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_encrypted(&mut self, encrypted: &[u8]) { unreachable!() 
+
+
+}
 
     /// Add Authenticated Data to the MAC Context
     ///
     /// This can be called multiple times
-    pub fn add_data(&mut self, aad: &[u8]) {
-        self.aad_len += aad.len() as u64;
-        self.mac.input(aad);
-    }
+    pub fn add_data(&mut self, aad: &[u8]) { unreachable!() 
 
-    /// Finish authenticated part and move to the encryption phase
-    pub fn to_encryption(mut self) -> ContextEncryption<ROUNDS> {
-        pad16(&mut self.mac, self.aad_len);
-        ContextEncryption(self)
-    }
 
-    /// Finish authenticated part and move to the decryption phase
-    pub fn to_decryption(mut self) -> ContextDecryption<ROUNDS> {
-        pad16(&mut self.mac, self.aad_len);
-        ContextDecryption(self)
-    }
 }
 
-fn finalize_raw<const ROUNDS: usize>(inner: &mut Context<ROUNDS>) -> [u8; 16] {
-    let mut len_buf = [0u8; 16];
-    pad16(&mut inner.mac, inner.data_len);
-    write_u64_le(&mut len_buf[0..8], inner.aad_len);
-    write_u64_le(&mut len_buf[8..16], inner.data_len);
-    inner.mac.input(&len_buf);
-    inner.mac.raw_result(&mut len_buf);
-    len_buf
+    /// Finish authenticated part and move to the encryption phase
+    pub fn to_encryption(mut self) -> ContextEncryption<ROUNDS> { unreachable!() 
+
+
+}
+
+    /// Finish authenticated part and move to the decryption phase
+    pub fn to_decryption(mut self) -> ContextDecryption<ROUNDS> { unreachable!() 
+
+
+}
+}
+
+fn finalize_raw<const ROUNDS: usize>(inner: &mut Context<ROUNDS>) -> [u8; 16] { unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl<const ROUNDS: usize> ContextEncryption<ROUNDS> {
     /// Encrypt input in place
-    pub fn encrypt_mut(&mut self, buf: &mut [u8]) {
-        self.0.cipher.process_mut(buf);
-        self.0.add_encrypted(buf);
-    }
+    pub fn encrypt_mut(&mut self, buf: &mut [u8]) { unreachable!() 
+
+
+}
 
     /// Encrypt the input slice to the output slice
     ///
@@ -215,18 +215,18 @@ impl<const ROUNDS: usize> ContextEncryption<ROUNDS> {
     ///
     /// Panics:
     ///     if input and output are of different size
-    pub fn encrypt(&mut self, input: &[u8], output: &mut [u8]) {
-        assert_eq!(input.len(), output.len());
-        self.0.cipher.process(input, output);
-        self.0.add_encrypted(output);
-    }
+    pub fn encrypt(&mut self, input: &[u8], output: &mut [u8]) { unreachable!() 
+
+
+
+}
 
     /// Finalize the encryption context and return the tag
     #[must_use]
-    pub fn finalize(mut self) -> Tag {
-        let tag = finalize_raw(&mut self.0);
-        Tag(tag)
-    }
+    pub fn finalize(mut self) -> Tag { unreachable!() 
+
+
+}
 }
 
 /// Whether or not, the decryption was succesful related to the expected tag
@@ -238,32 +238,32 @@ pub enum DecryptionResult {
 
 impl<const ROUNDS: usize> ContextDecryption<ROUNDS> {
     /// Decrypt input in place
-    pub fn decrypt_mut(&mut self, buf: &mut [u8]) {
-        self.0.add_encrypted(buf);
-        self.0.cipher.process_mut(buf);
-    }
+    pub fn decrypt_mut(&mut self, buf: &mut [u8]) { unreachable!() 
+
+
+}
 
     /// Decrypt the input to the output slice
     ///
     /// Panics:
     ///     if input and output are of different size
-    pub fn decrypt(&mut self, input: &[u8], output: &mut [u8]) {
-        assert_eq!(input.len(), output.len());
-        self.0.add_encrypted(input);
-        self.0.cipher.process(input, output);
-    }
+    pub fn decrypt(&mut self, input: &[u8], output: &mut [u8]) { unreachable!() 
+
+
+
+}
 
     /// Finalize the decryption context and check that the tag match the expected value
     ///
     #[must_use = "if the result is not checked, then the data will not be verified against tempering"]
-    pub fn finalize(mut self, expected_tag: &Tag) -> DecryptionResult {
-        let got_tag = Tag(finalize_raw(&mut self.0));
-        if &got_tag == expected_tag {
-            DecryptionResult::Match
-        } else {
-            DecryptionResult::MisMatch
-        }
-    }
+    pub fn finalize(mut self, expected_tag: &Tag) -> DecryptionResult { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A ChaCha20+Poly1305 Context
@@ -273,12 +273,12 @@ pub struct ChaChaPoly1305<const ROUNDS: usize> {
     context: Context<ROUNDS>,
 }
 
-fn pad16(mac: &mut Poly1305, len: u64) {
-    if (len % 16) != 0 {
-        let padding = [0u8; 15];
-        let sz = 16 - (len % 16) as usize;
-        mac.input(&padding[0..sz]);
-    }
+fn pad16(mac: &mut Poly1305, len: u64) { unreachable!() 
+
+
+
+
+
 }
 
 pub type ChaCha20Poly1305 = ChaChaPoly1305<20>;
@@ -289,14 +289,14 @@ impl<const ROUNDS: usize> ChaChaPoly1305<ROUNDS> {
     /// * key needs to be 16 or 32 bytes
     /// * nonce needs to be 8 or 12 bytes
     ///
-    pub fn new(key: &[u8], nonce: &[u8], aad: &[u8]) -> Self {
-        let mut context = Context::new(key, nonce);
-        context.add_data(aad);
-        ChaChaPoly1305 {
-            context: context,
-            finished: false,
-        }
-    }
+    pub fn new(key: &[u8], nonce: &[u8], aad: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encrypt input buffer to output buffer, and write an authenticated tag to out_tag.
     ///
@@ -324,19 +324,19 @@ impl<const ROUNDS: usize> ChaChaPoly1305<ROUNDS> {
     /// cipher.encrypt(input, &mut out[0..12], &mut tag);
     /// out[12..].copy_from_slice(&tag);
     /// ```
-    pub fn encrypt(&mut self, input: &[u8], output: &mut [u8], out_tag: &mut [u8]) {
-        assert!(input.len() == output.len());
-        assert!(!self.finished);
-        assert!(out_tag.len() == 16);
+    pub fn encrypt(&mut self, input: &[u8], output: &mut [u8], out_tag: &mut [u8]) { unreachable!() 
 
-        self.finished = true;
 
-        let mut ctx = self.context.clone().to_encryption();
-        ctx.encrypt(input, output);
 
-        let Tag(tag) = ctx.finalize();
-        out_tag.copy_from_slice(&tag[..])
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Decrypt the input to the output buffer
     ///
@@ -369,21 +369,21 @@ impl<const ROUNDS: usize> ChaChaPoly1305<ROUNDS> {
     /// assert_eq!(&decrypt_msg, b"hello world!");
     ///
     /// ```
-    pub fn decrypt(&mut self, input: &[u8], output: &mut [u8], tag: &[u8]) -> bool {
-        assert!(tag.len() == 16);
-        assert!(input.len() == output.len());
-        assert!(!self.finished);
+    pub fn decrypt(&mut self, input: &[u8], output: &mut [u8], tag: &[u8]) -> bool { unreachable!() 
 
-        self.finished = true;
 
-        let mut tag_data = [0u8; 16];
-        tag_data.copy_from_slice(tag);
 
-        let mut ctx = self.context.clone().to_decryption();
 
-        ctx.decrypt(input, output);
-        ctx.finalize(&Tag(tag_data)) == DecryptionResult::Match
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

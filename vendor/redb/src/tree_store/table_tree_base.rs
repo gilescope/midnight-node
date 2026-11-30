@@ -215,46 +215,46 @@ impl InternalTableDefinition {
         mem: Arc<TransactionalMemory>,
         freed_pages: Arc<Mutex<Vec<PageNumber>>>,
         relocation_map: &HashMap<PageNumber, PageNumber>,
-    ) -> Result<Option<BtreeHeader>> {
-        let original_root = self.private_get_root();
-        let relocated_root = match self {
-            InternalTableDefinition::Normal { table_root, .. } => *table_root,
-            InternalTableDefinition::Multimap {
-                table_root,
-                fixed_key_size,
-                fixed_value_size,
-                ..
-            } => {
-                if let Some(header) = table_root {
-                    let (page_number, checksum) = relocate_subtrees(
-                        (header.root, header.checksum),
-                        *fixed_key_size,
-                        *fixed_value_size,
-                        mem.clone(),
-                        freed_pages.clone(),
-                        relocation_map,
-                    )?;
-                    Some(BtreeHeader::new(page_number, checksum, header.length))
-                } else {
-                    None
-                }
-            }
-        };
-        let mut tree = UntypedBtreeMut::new(
-            relocated_root,
-            mem,
-            freed_pages,
-            self.private_get_fixed_key_size(),
-            self.private_get_fixed_value_size(),
-        );
-        tree.relocate(relocation_map)?;
-        if tree.get_root() != original_root {
-            self.set_header(tree.get_root(), self.get_length());
-            Ok(tree.get_root())
-        } else {
-            Ok(None)
-        }
-    }
+    ) -> Result<Option<BtreeHeader>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn private_get_root(&self) -> Option<BtreeHeader> {
         match self {
@@ -490,7 +490,7 @@ impl Value for InternalTableDefinition {
         result
     }
 
-    fn type_name() -> TypeName {
-        TypeName::internal("redb::InternalTableDefinition")
-    }
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }

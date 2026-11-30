@@ -26,8 +26,8 @@ bitflags::bitflags! {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/pidfd_open.2.html
 #[inline]
-pub fn pidfd_open(pid: Pid, flags: PidfdFlags) -> io::Result<OwnedFd> {
-    backend::process::syscalls::pidfd_open(pid, flags)
+pub fn pidfd_open(pid: Pid, flags: PidfdFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 /// `syscall(SYS_pidfd_send_signal, pidfd, sig, NULL, 0)`—Send a signal to a
@@ -38,6 +38,6 @@ pub fn pidfd_open(pid: Pid, flags: PidfdFlags) -> io::Result<OwnedFd> {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/pidfd_send_signal.2.html
 #[inline]
-pub fn pidfd_send_signal<Fd: AsFd>(pidfd: Fd, sig: Signal) -> io::Result<()> {
-    backend::process::syscalls::pidfd_send_signal(pidfd.as_fd(), sig)
+pub fn pidfd_send_signal<Fd: AsFd>(pidfd: Fd, sig: Signal) -> io::Result<()> { unreachable!() 
+
 }

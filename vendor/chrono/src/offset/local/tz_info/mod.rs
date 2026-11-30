@@ -51,27 +51,27 @@ pub(crate) enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use Error::*;
-        match self {
-            DateTime(error) => write!(f, "invalid date time: {error}"),
-            FindLocalTimeType(error) => error.fmt(f),
-            LocalTimeType(error) => write!(f, "invalid local time type: {error}"),
-            InvalidSlice(error) => error.fmt(f),
-            InvalidTzString(error) => write!(f, "invalid TZ string: {error}"),
-            InvalidTzFile(error) => error.fmt(f),
-            Io(error) => error.fmt(f),
-            OutOfRange(error) => error.fmt(f),
-            ParseInt(error) => error.fmt(f),
-            ProjectDateTime(error) => error.fmt(f),
-            SystemTime(error) => error.fmt(f),
-            TransitionRule(error) => write!(f, "invalid transition rule: {error}"),
-            TimeZone(error) => write!(f, "invalid time zone: {error}"),
-            UnsupportedTzFile(error) => error.fmt(f),
-            UnsupportedTzString(error) => write!(f, "unsupported TZ string: {error}"),
-            Utf8(error) => error.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for Error {}
@@ -89,9 +89,9 @@ impl From<ParseIntError> for Error {
 }
 
 impl From<SystemTimeError> for Error {
-    fn from(error: SystemTimeError) -> Self {
-        Error::SystemTime(error)
-    }
+    fn from(error: SystemTimeError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Utf8Error> for Error {

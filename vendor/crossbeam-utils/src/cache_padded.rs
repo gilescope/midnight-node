@@ -177,9 +177,9 @@ impl<T> CachePadded<T> {
     /// let value = padded_value.into_inner();
     /// assert_eq!(value, 7);
     /// ```
-    pub fn into_inner(self) -> T {
-        self.value
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Deref for CachePadded<T> {
@@ -197,21 +197,21 @@ impl<T> DerefMut for CachePadded<T> {
 }
 
 impl<T: fmt::Debug> fmt::Debug for CachePadded<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CachePadded")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> From<T> for CachePadded<T> {
-    fn from(t: T) -> Self {
-        CachePadded::new(t)
-    }
+    fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Display> fmt::Display for CachePadded<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.value, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

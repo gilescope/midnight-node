@@ -65,19 +65,19 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> CoffFile<'data, R, Coff> {
     }
 
     /// Get the raw COFF file header.
-    pub fn coff_header(&self) -> &'data Coff {
-        self.header
-    }
+    pub fn coff_header(&self) -> &'data Coff { unreachable!() 
+
+}
 
     /// Get the COFF section table.
-    pub fn coff_section_table(&self) -> SectionTable<'data> {
-        self.common.sections
-    }
+    pub fn coff_section_table(&self) -> SectionTable<'data> { unreachable!() 
+
+}
 
     /// Get the COFF symbol table.
-    pub fn coff_symbol_table(&self) -> &SymbolTable<'data, R, Coff> {
-        &self.common.symbols
-    }
+    pub fn coff_symbol_table(&self) -> &SymbolTable<'data, R, Coff> { unreachable!() 
+
+}
 }
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -141,67 +141,67 @@ where
         Self: 'file,
         'data: 'file;
 
-    fn architecture(&self) -> Architecture {
-        match self.header.machine() {
-            pe::IMAGE_FILE_MACHINE_ARMNT => Architecture::Arm,
-            pe::IMAGE_FILE_MACHINE_ARM64 | pe::IMAGE_FILE_MACHINE_ARM64EC => Architecture::Aarch64,
-            pe::IMAGE_FILE_MACHINE_I386 => Architecture::I386,
-            pe::IMAGE_FILE_MACHINE_AMD64 => Architecture::X86_64,
-            pe::IMAGE_FILE_MACHINE_POWERPC
-            | pe::IMAGE_FILE_MACHINE_POWERPCFP
-            | pe::IMAGE_FILE_MACHINE_POWERPCBE => Architecture::PowerPc,
-            _ => Architecture::Unknown,
-        }
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
 
-    fn sub_architecture(&self) -> Option<SubArchitecture> {
-        match self.header.machine() {
-            pe::IMAGE_FILE_MACHINE_ARM64EC => Some(SubArchitecture::Arm64EC),
-            _ => None,
-        }
-    }
 
-    #[inline]
-    fn is_little_endian(&self) -> bool {
-        match self.header.machine() {
-            pe::IMAGE_FILE_MACHINE_POWERPCBE => false,
-            _ => true,
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn is_64(&self) -> bool {
-        // Windows COFF is always 32-bit, even for 64-bit architectures. This could be confusing.
-        false
-    }
+    fn is_little_endian(&self) -> bool { unreachable!() 
 
-    fn kind(&self) -> ObjectKind {
-        ObjectKind::Relocatable
-    }
 
-    fn segments(&self) -> CoffSegmentIterator<'data, '_, R, Coff> {
-        CoffSegmentIterator {
-            file: self,
-            iter: self.common.sections.iter(),
-        }
-    }
+
+
+}
+
+    #[inline]
+    fn is_64(&self) -> bool { unreachable!() 
+
+
+}
+
+    fn kind(&self) -> ObjectKind { unreachable!() 
+
+}
+
+    fn segments(&self) -> CoffSegmentIterator<'data, '_, R, Coff> { unreachable!() 
+
+
+
+
+}
 
     fn section_by_name_bytes<'file>(
         &'file self,
         section_name: &[u8],
-    ) -> Option<CoffSection<'data, 'file, R, Coff>> {
-        self.sections()
-            .find(|section| section.name_bytes() == Ok(section_name))
-    }
+    ) -> Option<CoffSection<'data, 'file, R, Coff>> { unreachable!() 
 
-    fn section_by_index(&self, index: SectionIndex) -> Result<CoffSection<'data, '_, R, Coff>> {
-        let section = self.common.sections.section(index)?;
-        Ok(CoffSection {
-            file: self,
-            index,
-            section,
-        })
-    }
+
+}
+
+    fn section_by_index(&self, index: SectionIndex) -> Result<CoffSection<'data, '_, R, Coff>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn sections(&self) -> CoffSectionIterator<'data, '_, R, Coff> {
         CoffSectionIterator {
@@ -210,72 +210,72 @@ where
         }
     }
 
-    fn comdats(&self) -> CoffComdatIterator<'data, '_, R, Coff> {
-        CoffComdatIterator::new(self)
-    }
+    fn comdats(&self) -> CoffComdatIterator<'data, '_, R, Coff> { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<CoffSymbol<'data, '_, R, Coff>> {
-        let symbol = self.common.symbols.symbol(index)?;
-        Ok(CoffSymbol {
-            file: &self.common,
-            index,
-            symbol,
-        })
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<CoffSymbol<'data, '_, R, Coff>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn symbols(&self) -> CoffSymbolIterator<'data, '_, R, Coff> {
         CoffSymbolIterator::new(&self.common)
     }
 
     #[inline]
-    fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R, Coff>> {
-        Some(CoffSymbolTable { file: &self.common })
-    }
+    fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R, Coff>> { unreachable!() 
 
-    fn dynamic_symbols(&self) -> CoffSymbolIterator<'data, '_, R, Coff> {
-        CoffSymbolIterator::empty(&self.common)
-    }
+}
 
-    #[inline]
-    fn dynamic_symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R, Coff>> {
-        None
-    }
+    fn dynamic_symbols(&self) -> CoffSymbolIterator<'data, '_, R, Coff> { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_relocations(&self) -> Option<NoDynamicRelocationIterator> {
-        None
-    }
+    fn dynamic_symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R, Coff>> { unreachable!() 
+
+}
 
     #[inline]
-    fn imports(&self) -> Result<Vec<Import<'data>>> {
-        // TODO: this could return undefined symbols, but not needed yet.
-        Ok(Vec::new())
-    }
+    fn dynamic_relocations(&self) -> Option<NoDynamicRelocationIterator> { unreachable!() 
+
+}
 
     #[inline]
-    fn exports(&self) -> Result<Vec<Export<'data>>> {
-        // TODO: this could return global symbols, but not needed yet.
-        Ok(Vec::new())
-    }
+    fn imports(&self) -> Result<Vec<Import<'data>>> { unreachable!() 
 
-    fn has_debug_symbols(&self) -> bool {
-        self.section_by_name(".debug_info").is_some()
-    }
 
-    fn relative_address_base(&self) -> u64 {
-        0
-    }
+}
 
     #[inline]
-    fn entry(&self) -> u64 {
-        0
-    }
+    fn exports(&self) -> Result<Vec<Export<'data>>> { unreachable!() 
 
-    fn flags(&self) -> FileFlags {
-        FileFlags::Coff {
-            characteristics: self.header.characteristics(),
-        }
-    }
+
+}
+
+    fn has_debug_symbols(&self) -> bool { unreachable!() 
+
+}
+
+    fn relative_address_base(&self) -> u64 { unreachable!() 
+
+}
+
+    #[inline]
+    fn entry(&self) -> u64 { unreachable!() 
+
+}
+
+    fn flags(&self) -> FileFlags { unreachable!() 
+
+
+
+}
 }
 
 /// Read the `class_id` field from a [`pe::AnonObjectHeader`].
@@ -341,13 +341,13 @@ impl CoffHeader for pe::ImageFileHeader {
     type ImageSymbol = pe::ImageSymbol;
     type ImageSymbolBytes = pe::ImageSymbolBytes;
 
-    fn is_type_bigobj() -> bool {
-        false
-    }
+    fn is_type_bigobj() -> bool { unreachable!() 
 
-    fn machine(&self) -> u16 {
-        self.machine.get(LE)
-    }
+}
+
+    fn machine(&self) -> u16 { unreachable!() 
+
+}
 
     fn number_of_sections(&self) -> u32 {
         self.number_of_sections.get(LE).into()
@@ -361,9 +361,9 @@ impl CoffHeader for pe::ImageFileHeader {
         self.number_of_symbols.get(LE)
     }
 
-    fn characteristics(&self) -> u16 {
-        self.characteristics.get(LE)
-    }
+    fn characteristics(&self) -> u16 { unreachable!() 
+
+}
 
     fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> {
         let header = data
@@ -384,13 +384,13 @@ impl CoffHeader for pe::AnonObjectHeaderBigobj {
     type ImageSymbol = pe::ImageSymbolEx;
     type ImageSymbolBytes = pe::ImageSymbolExBytes;
 
-    fn is_type_bigobj() -> bool {
-        true
-    }
+    fn is_type_bigobj() -> bool { unreachable!() 
 
-    fn machine(&self) -> u16 {
-        self.machine.get(LE)
-    }
+}
+
+    fn machine(&self) -> u16 { unreachable!() 
+
+}
 
     fn number_of_sections(&self) -> u32 {
         self.number_of_sections.get(LE)
@@ -404,9 +404,9 @@ impl CoffHeader for pe::AnonObjectHeaderBigobj {
         self.number_of_symbols.get(LE)
     }
 
-    fn characteristics(&self) -> u16 {
-        0
-    }
+    fn characteristics(&self) -> u16 { unreachable!() 
+
+}
 
     fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> {
         let header = data

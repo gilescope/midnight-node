@@ -34,8 +34,8 @@ pub fn sample_uniform_incl<X: SampleUniform>(
     run: &mut TestRunner,
     start: X,
     end: X,
-) -> X {
-    Uniform::new_inclusive(start, end).expect("not uniform").sample(run.rng())
+) -> X { unreachable!() 
+
 }
 
 macro_rules! sample_uniform {
@@ -465,23 +465,23 @@ bitflags! {
 }
 
 impl FloatTypes {
-    fn normalise(mut self) -> Self {
-        if !self.intersects(FloatTypes::POSITIVE | FloatTypes::NEGATIVE) {
-            self |= FloatTypes::POSITIVE;
-        }
+    fn normalise(mut self) -> Self { unreachable!() 
 
-        if !self.intersects(
-            FloatTypes::NORMAL
-                | FloatTypes::SUBNORMAL
-                | FloatTypes::ZERO
-                | FloatTypes::INFINITE
-                | FloatTypes::QUIET_NAN
-                | FloatTypes::SIGNALING_NAN,
-        ) {
-            self |= FloatTypes::NORMAL;
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 trait FloatLayout

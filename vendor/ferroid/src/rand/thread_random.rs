@@ -14,13 +14,13 @@ use crate::rand::RandSource;
 pub struct ThreadRandom;
 
 impl RandSource<u64> for ThreadRandom {
-    fn rand(&self) -> u64 {
-        rng().random()
-    }
+    fn rand(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl RandSource<u128> for ThreadRandom {
-    fn rand(&self) -> u128 {
-        rng().random()
-    }
+    fn rand(&self) -> u128 { unreachable!() 
+
+}
 }

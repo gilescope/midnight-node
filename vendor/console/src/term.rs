@@ -79,9 +79,9 @@ impl TermFeatures<'_> {
     }
 
     /// Check if true colors are supported by this terminal.
-    pub fn true_colors_supported(&self) -> bool {
-        is_a_true_color_terminal(self.0)
-    }
+    pub fn true_colors_supported(&self) -> bool { unreachable!() 
+
+}
 
     /// Check if this terminal is an msys terminal.
     ///
@@ -101,29 +101,29 @@ impl TermFeatures<'_> {
 
     /// Check if this terminal wants emojis.
     #[inline]
-    pub fn wants_emoji(&self) -> bool {
-        self.is_attended() && wants_emoji()
-    }
+    pub fn wants_emoji(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the family of the terminal.
     #[inline]
-    pub fn family(&self) -> TermFamily {
-        if !self.is_attended() {
-            return TermFamily::File;
-        }
-        #[cfg(windows)]
-        {
-            TermFamily::WindowsConsole
-        }
-        #[cfg(all(unix, not(target_arch = "wasm32")))]
-        {
-            TermFamily::UnixTerm
-        }
-        #[cfg(target_arch = "wasm32")]
-        {
-            TermFamily::Dummy
-        }
-    }
+    pub fn family(&self) -> TermFamily { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Abstraction around a terminal.
@@ -173,14 +173,14 @@ impl Term {
     }
 
     /// Return a new buffered terminal.
-    pub fn buffered_stdout() -> Term {
-        Term::with_inner(TermInner {
-            target: TermTarget::Stdout,
-            buffer: Some(Mutex::new(vec![])),
-            prompt: RwLock::new(String::new()),
-            prompt_guard: Mutex::new(()),
-        })
-    }
+    pub fn buffered_stdout() -> Term { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return a new buffered terminal to stderr.
     pub fn buffered_stderr() -> Term {
@@ -223,14 +223,14 @@ impl Term {
 
     /// Return the style for this terminal.
     #[inline]
-    pub fn style(&self) -> Style {
-        match self.inner.target {
-            TermTarget::Stderr => Style::new().for_stderr(),
-            TermTarget::Stdout => Style::new().for_stdout(),
-            #[cfg(unix)]
-            TermTarget::ReadWritePair(ReadWritePair { ref style, .. }) => style.clone(),
-        }
-    }
+    pub fn style(&self) -> Style { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the target of this terminal.
     #[inline]
@@ -269,53 +269,53 @@ impl Term {
     /// This does not echo the character and blocks until a single character
     /// or complete key chord is entered.  If the terminal is not user attended
     /// the return value will be an error.
-    pub fn read_char(&self) -> io::Result<char> {
-        if !self.is_tty {
-            return Err(io::Error::new(
-                io::ErrorKind::NotConnected,
-                "Not a terminal",
-            ));
-        }
-        loop {
-            match self.read_key()? {
-                Key::Char(c) => {
-                    return Ok(c);
-                }
-                Key::Enter => {
-                    return Ok('\n');
-                }
-                _ => {}
-            }
-        }
-    }
+    pub fn read_char(&self) -> io::Result<char> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a single key from the terminal.
     ///
     /// This does not echo anything.  If the terminal is not user attended
     /// the return value will always be the unknown key.
-    pub fn read_key(&self) -> io::Result<Key> {
-        if !self.is_tty {
-            Ok(Key::Unknown)
-        } else {
-            read_single_key(false)
-        }
-    }
+    pub fn read_key(&self) -> io::Result<Key> { unreachable!() 
 
-    pub fn read_key_raw(&self) -> io::Result<Key> {
-        if !self.is_tty {
-            Ok(Key::Unknown)
-        } else {
-            read_single_key(true)
-        }
-    }
+
+
+
+
+}
+
+    pub fn read_key_raw(&self) -> io::Result<Key> { unreachable!() 
+
+
+
+
+
+}
 
     /// Read one line of input.
     ///
     /// This does not include the trailing newline.  If the terminal is not
     /// user attended the return value will always be an empty string.
-    pub fn read_line(&self) -> io::Result<String> {
-        self.read_line_initial_text("")
-    }
+    pub fn read_line(&self) -> io::Result<String> { unreachable!() 
+
+}
 
     /// Read one line of input with initial text.
     ///
@@ -323,70 +323,70 @@ impl Term {
     /// before reading a line from the terminal.
     /// This does not include the trailing newline.  If the terminal is not
     /// user attended the return value will always be an empty string.
-    pub fn read_line_initial_text(&self, initial: &str) -> io::Result<String> {
-        if !self.is_tty {
-            return Ok("".into());
-        }
-        *self.inner.prompt.write().unwrap() = initial.to_string();
-        // use a guard in order to prevent races with other calls to read_line_initial_text
-        let _guard = self.inner.prompt_guard.lock().unwrap();
+    pub fn read_line_initial_text(&self, initial: &str) -> io::Result<String> { unreachable!() 
 
-        self.write_str(initial)?;
 
-        fn read_line_internal(slf: &Term, initial: &str) -> io::Result<String> {
-            let prefix_len = initial.len();
 
-            let mut chars: Vec<char> = initial.chars().collect();
 
-            loop {
-                match slf.read_key()? {
-                    Key::Backspace => {
-                        if prefix_len < chars.len() {
-                            if let Some(ch) = chars.pop() {
-                                slf.clear_chars(crate::utils::char_width(ch))?;
-                            }
-                        }
-                        slf.flush()?;
-                    }
-                    Key::Char(chr) => {
-                        chars.push(chr);
-                        let mut bytes_char = [0; 4];
-                        chr.encode_utf8(&mut bytes_char);
-                        slf.write_str(chr.encode_utf8(&mut bytes_char))?;
-                        slf.flush()?;
-                    }
-                    Key::Enter => {
-                        slf.write_through(format!("\n{initial}").as_bytes())?;
-                        break;
-                    }
-                    _ => (),
-                }
-            }
-            Ok(chars.iter().skip(prefix_len).collect::<String>())
-        }
-        let ret = read_line_internal(self, initial);
 
-        *self.inner.prompt.write().unwrap() = String::new();
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a line of input securely.
     ///
     /// This is similar to `read_line` but will not echo the output.  This
     /// also switches the terminal into a different mode where not all
     /// characters might be accepted.
-    pub fn read_secure_line(&self) -> io::Result<String> {
-        if !self.is_tty {
-            return Ok("".into());
-        }
-        match read_secure() {
-            Ok(rv) => {
-                self.write_line("")?;
-                Ok(rv)
-            }
-            Err(err) => Err(err),
-        }
-    }
+    pub fn read_secure_line(&self) -> io::Result<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Flush internal buffers.
     ///
@@ -406,9 +406,9 @@ impl Term {
 
     /// Check if the terminal is indeed a terminal.
     #[inline]
-    pub fn is_term(&self) -> bool {
-        self.is_tty
-    }
+    pub fn is_term(&self) -> bool { unreachable!() 
+
+}
 
     /// Check for common terminal features.
     #[inline]
@@ -432,9 +432,9 @@ impl Term {
 
     /// Move the cursor to row `x` and column `y`. Values are 0-based.
     #[inline]
-    pub fn move_cursor_to(&self, x: usize, y: usize) -> io::Result<()> {
-        move_cursor_to(self, x, y)
-    }
+    pub fn move_cursor_to(&self, x: usize, y: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Move the cursor up by `n` lines, if possible.
     ///
@@ -459,18 +459,18 @@ impl Term {
     /// If there are fewer than `n` characters to the left of the current cursor position,
     /// the cursor is moved to the beginning of the line (i.e., as far to the left as possible).
     #[inline]
-    pub fn move_cursor_left(&self, n: usize) -> io::Result<()> {
-        move_cursor_left(self, n)
-    }
+    pub fn move_cursor_left(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Move the cursor `n` characters to the right.
     ///
     /// If there are fewer than `n` characters to the right of the current cursor position,
     /// the cursor is moved to the end of the current line (i.e., as far to the right as possible).
     #[inline]
-    pub fn move_cursor_right(&self, n: usize) -> io::Result<()> {
-        move_cursor_right(self, n)
-    }
+    pub fn move_cursor_right(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Clear the current line.
     ///
@@ -483,56 +483,56 @@ impl Term {
     /// Clear the last `n` lines before the current line.
     ///
     /// Position the cursor at the beginning of the first line that was cleared.
-    pub fn clear_last_lines(&self, n: usize) -> io::Result<()> {
-        self.move_cursor_up(n)?;
-        for _ in 0..n {
-            self.clear_line()?;
-            self.move_cursor_down(1)?;
-        }
-        self.move_cursor_up(n)?;
-        Ok(())
-    }
+    pub fn clear_last_lines(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Clear the entire screen.
     ///
     /// Move the cursor to the upper left corner of the screen.
     #[inline]
-    pub fn clear_screen(&self) -> io::Result<()> {
-        clear_screen(self)
-    }
+    pub fn clear_screen(&self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Clear everything from the current cursor position to the end of the screen.
     /// The cursor stays in its position.
     #[inline]
-    pub fn clear_to_end_of_screen(&self) -> io::Result<()> {
-        clear_to_end_of_screen(self)
-    }
+    pub fn clear_to_end_of_screen(&self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Clear the last `n` characters of the current line.
     #[inline]
-    pub fn clear_chars(&self, n: usize) -> io::Result<()> {
-        clear_chars(self, n)
-    }
+    pub fn clear_chars(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Set the terminal title.
-    pub fn set_title<T: Display>(&self, title: T) {
-        if !self.is_tty {
-            return;
-        }
-        set_title(title);
-    }
+    pub fn set_title<T: Display>(&self, title: T) { unreachable!() 
+
+
+
+
+}
 
     /// Make the cursor visible again.
     #[inline]
-    pub fn show_cursor(&self) -> io::Result<()> {
-        show_cursor(self)
-    }
+    pub fn show_cursor(&self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Hide the cursor.
     #[inline]
-    pub fn hide_cursor(&self) -> io::Result<()> {
-        hide_cursor(self)
-    }
+    pub fn hide_cursor(&self) -> io::Result<()> { unreachable!() 
+
+}
 
     // helpers
 
@@ -580,8 +580,8 @@ impl Term {
 /// file or redirected by other means. This is a shortcut for
 /// checking the `is_attended` feature on the stdout terminal.
 #[inline]
-pub fn user_attended() -> bool {
-    Term::stdout().features().is_attended()
+pub fn user_attended() -> bool { unreachable!() 
+
 }
 
 /// A fast way to check if the application has a user attended for stderr.
@@ -590,8 +590,8 @@ pub fn user_attended() -> bool {
 /// file or redirected by other means. This is a shortcut for
 /// checking the `is_attended` feature on the stderr terminal.
 #[inline]
-pub fn user_attended_stderr() -> bool {
-    Term::stderr().features().is_attended()
+pub fn user_attended_stderr() -> bool { unreachable!() 
+
 }
 
 #[cfg(any(unix, all(target_os = "wasi", target_env = "p1")))]
@@ -625,43 +625,43 @@ impl AsRawHandle for Term {
 }
 
 impl Write for Term {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match self.inner.buffer {
-            Some(ref buffer) => buffer.lock().unwrap().write_all(buf),
-            None => self.write_through(buf),
-        }?;
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        Term::flush(self)
-    }
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Write for &Term {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match self.inner.buffer {
-            Some(ref buffer) => buffer.lock().unwrap().write_all(buf),
-            None => self.write_through(buf),
-        }?;
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        Term::flush(self)
-    }
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Read for Term {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        io::stdin().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl Read for &Term {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        io::stdin().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(all(unix, not(target_arch = "wasm32")))]

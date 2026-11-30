@@ -15,9 +15,9 @@ impl AsyncRead for Upgraded {
         mut self: Pin<&mut Self>,
         cx: &mut task::Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.inner).poll_read(cx, buf)
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+}
 }
 
 impl AsyncWrite for Upgraded {
@@ -25,51 +25,51 @@ impl AsyncWrite for Upgraded {
         mut self: Pin<&mut Self>,
         cx: &mut task::Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        Pin::new(&mut self.inner).poll_write(cx, buf)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         mut self: Pin<&mut Self>,
         cx: &mut task::Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        Pin::new(&mut self.inner).poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.inner).poll_flush(cx)
-    }
+}
 
-    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.inner).poll_shutdown(cx)
-    }
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.inner.is_write_vectored()
-    }
+}
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Upgraded {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Upgraded").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<hyper::upgrade::Upgraded> for Upgraded {
-    fn from(inner: hyper::upgrade::Upgraded) -> Self {
-        Upgraded {
-            inner: TokioIo::new(inner),
-        }
-    }
+    fn from(inner: hyper::upgrade::Upgraded) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl super::response::Response {
     /// Consumes the response and returns a future for a possible HTTP upgrade.
-    pub async fn upgrade(self) -> crate::Result<Upgraded> {
-        hyper::upgrade::on(self.res)
-            .await
-            .map(Upgraded::from)
-            .map_err(crate::error::upgrade)
-    }
+    pub async fn upgrade(self) -> crate::Result<Upgraded> { unreachable!() 
+
+
+
+
+}
 }

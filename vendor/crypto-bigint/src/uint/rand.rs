@@ -7,15 +7,15 @@ use crate::{
 use rand_core::{Rng, TryRng};
 
 impl<const LIMBS: usize> Random for Uint<LIMBS> {
-    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut limbs = [Limb::ZERO; LIMBS];
+    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
-        for limb in &mut limbs {
-            *limb = Limb::try_random_from_rng(rng)?;
-        }
 
-        Ok(limbs.into())
-    }
+
+
+
+
+
+}
 }
 
 /// Fill the given limbs slice with random bits.
@@ -35,69 +35,69 @@ pub(crate) fn random_bits_core<T, R: TryRng + ?Sized>(
 ) -> Result<(), R::Error>
 where
     T: Encoding,
-{
-    if n_bits == 0 {
-        return Ok(());
-    }
+{ unreachable!() 
 
-    let n_bytes = bitlen::to_bytes(n_bits);
-    let hi_mask = u8::MAX >> ((u8::BITS - (n_bits % u8::BITS)) % u8::BITS);
 
-    let mut buffer = x.to_le_bytes();
-    let slice = buffer.as_mut();
-    rng.try_fill_bytes(&mut slice[..n_bytes])?;
-    slice[n_bytes - 1] &= hi_mask;
-    *x = T::from_le_bytes(buffer);
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<const LIMBS: usize> RandomBits for Uint<LIMBS> {
     fn try_random_bits<R: TryRng + ?Sized>(
         rng: &mut R,
         bit_length: u32,
-    ) -> Result<Self, RandomBitsError<R::Error>> {
-        Self::try_random_bits_with_precision(rng, bit_length, Self::BITS)
-    }
+    ) -> Result<Self, RandomBitsError<R::Error>> { unreachable!() 
+
+}
 
     fn try_random_bits_with_precision<R: TryRng + ?Sized>(
         rng: &mut R,
         bit_length: u32,
         bits_precision: u32,
-    ) -> Result<Self, RandomBitsError<R::Error>> {
-        if bits_precision != Self::BITS {
-            return Err(RandomBitsError::BitsPrecisionMismatch {
-                bits_precision,
-                integer_bits: Self::BITS,
-            });
-        }
-        if bit_length > Self::BITS {
-            return Err(RandomBitsError::BitLengthTooLarge {
-                bit_length,
-                bits_precision,
-            });
-        }
-        let mut x = Self::ZERO;
-        random_bits_core(rng, &mut x, bit_length).map_err(RandomBitsError::RandCore)?;
-        Ok(x)
-    }
+    ) -> Result<Self, RandomBitsError<R::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> RandomMod for Uint<LIMBS> {
-    fn random_mod_vartime<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self {
-        let mut x = Self::ZERO;
-        let Ok(()) = random_mod_vartime_core(rng, &mut x, modulus, modulus.bit_width_vartime());
-        x
-    }
+    fn random_mod_vartime<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self { unreachable!() 
+
+
+
+}
 
     fn try_random_mod_vartime<R: TryRng + ?Sized>(
         rng: &mut R,
         modulus: &NonZero<Self>,
-    ) -> Result<Self, R::Error> {
-        let mut x = Self::ZERO;
-        random_mod_vartime_core(rng, &mut x, modulus, modulus.bit_width_vartime())?;
-        Ok(x)
-    }
+    ) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Generic implementation of `random_mod_vartime` which can be shared with `BoxedUint`.
@@ -110,13 +110,13 @@ pub(super) fn random_mod_vartime_core<T, R: TryRng + ?Sized>(
 ) -> Result<(), R::Error>
 where
     T: Encoding + CtLt,
-{
-    loop {
-        random_bits_core(rng, x, n_bits)?;
-        if x.ct_lt(modulus).into() {
-            return Ok(());
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(test)]

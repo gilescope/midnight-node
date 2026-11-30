@@ -78,9 +78,9 @@ impl core::fmt::Debug for Engine {
 }
 
 impl Default for Engine {
-    fn default() -> Engine {
-        Engine::new(&Config::default()).unwrap()
-    }
+    fn default() -> Engine { unreachable!() 
+
+}
 }
 
 impl Engine {
@@ -230,11 +230,11 @@ impl Engine {
     }
 
     /// Take a weak reference to this engine.
-    pub fn weak(&self) -> EngineWeak {
-        EngineWeak {
-            inner: Arc::downgrade(&self.inner),
-        }
-    }
+    pub fn weak(&self) -> EngineWeak { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) fn tunables(&self) -> &Tunables {
@@ -250,9 +250,9 @@ impl Engine {
     /// Returns whether the engine is configured to support async functions.
     #[cfg(feature = "async")]
     #[inline]
-    pub fn is_async(&self) -> bool {
-        self.config().async_support
-    }
+    pub fn is_async(&self) -> bool { unreachable!() 
+
+}
 
     /// Detects whether the bytes provided are a precompiled object produced by
     /// Wasmtime.
@@ -270,15 +270,15 @@ impl Engine {
     /// [`Engine::precompile_module`], or [`Engine::precompile_component`], then
     /// this will return `Some(...)` indicating so. Otherwise `None` is
     /// returned.
-    pub fn detect_precompiled(bytes: &[u8]) -> Option<Precompiled> {
-        serialization::detect_precompiled_bytes(bytes)
-    }
+    pub fn detect_precompiled(bytes: &[u8]) -> Option<Precompiled> { unreachable!() 
+
+}
 
     /// Like [`Engine::detect_precompiled`], but performs the detection on a file.
     #[cfg(feature = "std")]
-    pub fn detect_precompiled_file(path: impl AsRef<Path>) -> Result<Option<Precompiled>> {
-        serialization::detect_precompiled_file(path)
-    }
+    pub fn detect_precompiled_file(path: impl AsRef<Path>) -> Result<Option<Precompiled>> { unreachable!() 
+
+}
 
     /// Returns the target triple which this engine is compiling code for
     /// and/or running code for.
@@ -614,9 +614,9 @@ impl Engine {
     /// Cranelift backend to support them. For example at the time of this
     /// writing 32-bit x86 is not supported in Cranelift so the
     /// `i686-unknown-linux-gnu` target would by default return `true` here.
-    pub fn is_pulley(&self) -> bool {
-        self.target().is_pulley()
-    }
+    pub fn is_pulley(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
@@ -647,20 +647,20 @@ impl Engine {
     ///
     /// [binary]: https://webassembly.github.io/spec/core/binary/index.html
     /// [text]: https://webassembly.github.io/spec/core/text/index.html
-    pub fn precompile_module(&self, bytes: &[u8]) -> Result<Vec<u8>> {
-        crate::CodeBuilder::new(self)
-            .wasm_binary_or_text(bytes, None)?
-            .compile_module_serialized()
-    }
+    pub fn precompile_module(&self, bytes: &[u8]) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Same as [`Engine::precompile_module`] except for a
     /// [`Component`](crate::component::Component)
     #[cfg(feature = "component-model")]
-    pub fn precompile_component(&self, bytes: &[u8]) -> Result<Vec<u8>> {
-        crate::CodeBuilder::new(self)
-            .wasm_binary_or_text(bytes, None)?
-            .compile_component_serialized()
-    }
+    pub fn precompile_component(&self, bytes: &[u8]) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Produces a blob of bytes by serializing the `engine`'s configuration data to
     /// be checked, perhaps in a different process, with the `check_compatible`
@@ -716,9 +716,9 @@ impl Engine {
     /// on calls into WebAssembly. This is provided for use cases where the
     /// latency of WebAssembly calls are extra-important, which is not
     /// necessarily true of all embeddings.
-    pub fn tls_eager_initialize() {
-        crate::runtime::vm::tls_eager_initialize();
-    }
+    pub fn tls_eager_initialize() { unreachable!() 
+
+}
 
     pub(crate) fn allocator(&self) -> &dyn crate::runtime::vm::InstanceAllocator {
         self.inner.allocator.as_ref()
@@ -844,9 +844,9 @@ impl Engine {
         &self,
         memory: NonNull<[u8]>,
         expected: ObjectKind,
-    ) -> Result<Arc<crate::CodeMemory>> {
-        self.load_code(crate::runtime::vm::MmapVec::from_raw(memory)?, expected)
-    }
+    ) -> Result<Arc<crate::CodeMemory>> { unreachable!() 
+
+}
 
     /// Like `load_code_bytes`, but creates a mmap from a file on disk.
     #[cfg(feature = "std")]
@@ -921,13 +921,13 @@ impl Engine {
     /// file an issue to update the documentation here with more preconditions
     /// that must be met.
     #[cfg(has_native_signals)]
-    pub unsafe fn unload_process_handlers(self) {
-        assert_eq!(Arc::weak_count(&self.inner), 0);
-        assert_eq!(Arc::strong_count(&self.inner), 1);
+    pub unsafe fn unload_process_handlers(self) { unreachable!() 
 
-        #[cfg(not(miri))]
-        crate::runtime::vm::deinit_traps();
-    }
+
+
+
+
+}
 }
 
 /// A weak reference to an [`Engine`].
@@ -939,7 +939,7 @@ pub struct EngineWeak {
 impl EngineWeak {
     /// Upgrade this weak reference into an [`Engine`]. Returns `None` if
     /// strong references (the [`Engine`] type itself) no longer exist.
-    pub fn upgrade(&self) -> Option<Engine> {
-        alloc::sync::Weak::upgrade(&self.inner).map(|inner| Engine { inner })
-    }
+    pub fn upgrade(&self) -> Option<Engine> { unreachable!() 
+
+}
 }

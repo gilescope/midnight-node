@@ -17,9 +17,9 @@ use core::{fmt, mem};
 pub struct NoArg<const OPCODE: Opcode> {}
 
 impl<const OPCODE: Opcode> fmt::Debug for NoArg<OPCODE> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("NoArg").field(&OPCODE).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const OPCODE: Opcode> NoArg<OPCODE> {
@@ -39,17 +39,17 @@ unsafe impl<const OPCODE: Opcode> Ioctl for NoArg<OPCODE> {
 
     const IS_MUTATING: bool = false;
 
-    fn opcode(&self) -> self::Opcode {
-        OPCODE
-    }
+    fn opcode(&self) -> self::Opcode { unreachable!() 
 
-    fn as_ptr(&mut self) -> *mut c::c_void {
-        core::ptr::null_mut()
-    }
+}
 
-    unsafe fn output_from_ptr(_: IoctlOutput, _: *mut c::c_void) -> Result<Self::Output> {
-        Ok(())
-    }
+    fn as_ptr(&mut self) -> *mut c::c_void { unreachable!() 
+
+}
+
+    unsafe fn output_from_ptr(_: IoctlOutput, _: *mut c::c_void) -> Result<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Implements the traditional “getter” pattern for `ioctl`s.
@@ -67,9 +67,9 @@ pub struct Getter<const OPCODE: Opcode, Output> {
 }
 
 impl<const OPCODE: Opcode, Output> fmt::Debug for Getter<OPCODE, Output> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Getter").field(&OPCODE).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const OPCODE: Opcode, Output> Getter<OPCODE, Output> {
@@ -93,17 +93,17 @@ unsafe impl<const OPCODE: Opcode, Output> Ioctl for Getter<OPCODE, Output> {
 
     const IS_MUTATING: bool = true;
 
-    fn opcode(&self) -> self::Opcode {
-        OPCODE
-    }
+    fn opcode(&self) -> self::Opcode { unreachable!() 
 
-    fn as_ptr(&mut self) -> *mut c::c_void {
-        self.output.as_mut_ptr().cast()
-    }
+}
 
-    unsafe fn output_from_ptr(_: IoctlOutput, ptr: *mut c::c_void) -> Result<Self::Output> {
-        Ok(ptr.cast::<Output>().read())
-    }
+    fn as_ptr(&mut self) -> *mut c::c_void { unreachable!() 
+
+}
+
+    unsafe fn output_from_ptr(_: IoctlOutput, ptr: *mut c::c_void) -> Result<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Implements the pattern for `ioctl`s where a pointer argument is given to
@@ -121,12 +121,12 @@ pub struct Setter<const OPCODE: Opcode, Input> {
 }
 
 impl<const OPCODE: Opcode, Input: fmt::Debug> fmt::Debug for Setter<OPCODE, Input> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Setter")
-            .field(&OPCODE)
-            .field(&self.input)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const OPCODE: Opcode, Input> Setter<OPCODE, Input> {
@@ -148,17 +148,17 @@ unsafe impl<const OPCODE: Opcode, Input> Ioctl for Setter<OPCODE, Input> {
 
     const IS_MUTATING: bool = false;
 
-    fn opcode(&self) -> self::Opcode {
-        OPCODE
-    }
+    fn opcode(&self) -> self::Opcode { unreachable!() 
 
-    fn as_ptr(&mut self) -> *mut c::c_void {
-        addr_of_mut!(self.input).cast::<c::c_void>()
-    }
+}
 
-    unsafe fn output_from_ptr(_: IoctlOutput, _: *mut c::c_void) -> Result<Self::Output> {
-        Ok(())
-    }
+    fn as_ptr(&mut self) -> *mut c::c_void { unreachable!() 
+
+}
+
+    unsafe fn output_from_ptr(_: IoctlOutput, _: *mut c::c_void) -> Result<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Implements an “updater” pattern for `ioctl`s.
@@ -184,9 +184,9 @@ impl<'a, const OPCODE: Opcode, Value> Updater<'a, OPCODE, Value> {
     ///  - For this opcode, `Value` must be the type that the kernel expects to
     ///    get.
     #[inline]
-    pub unsafe fn new(value: &'a mut Value) -> Self {
-        Self { value }
-    }
+    pub unsafe fn new(value: &'a mut Value) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, const OPCODE: Opcode, T> Ioctl for Updater<'a, OPCODE, T> {
@@ -194,17 +194,17 @@ unsafe impl<'a, const OPCODE: Opcode, T> Ioctl for Updater<'a, OPCODE, T> {
 
     const IS_MUTATING: bool = true;
 
-    fn opcode(&self) -> self::Opcode {
-        OPCODE
-    }
+    fn opcode(&self) -> self::Opcode { unreachable!() 
 
-    fn as_ptr(&mut self) -> *mut c::c_void {
-        (self.value as *mut T).cast()
-    }
+}
 
-    unsafe fn output_from_ptr(_output: IoctlOutput, _ptr: *mut c::c_void) -> Result<()> {
-        Ok(())
-    }
+    fn as_ptr(&mut self) -> *mut c::c_void { unreachable!() 
+
+}
+
+    unsafe fn output_from_ptr(_output: IoctlOutput, _ptr: *mut c::c_void) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// Implements an `ioctl` that passes an integer into the `ioctl`.
@@ -251,18 +251,18 @@ unsafe impl<const OPCODE: Opcode> Ioctl for IntegerSetter<OPCODE> {
 
     const IS_MUTATING: bool = false;
 
-    fn opcode(&self) -> self::Opcode {
-        OPCODE
-    }
+    fn opcode(&self) -> self::Opcode { unreachable!() 
 
-    fn as_ptr(&mut self) -> *mut c::c_void {
-        self.value
-    }
+}
+
+    fn as_ptr(&mut self) -> *mut c::c_void { unreachable!() 
+
+}
 
     unsafe fn output_from_ptr(
         _out: IoctlOutput,
         _extract_output: *mut c::c_void,
-    ) -> Result<Self::Output> {
-        Ok(())
-    }
+    ) -> Result<Self::Output> { unreachable!() 
+
+}
 }

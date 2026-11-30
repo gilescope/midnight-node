@@ -28,9 +28,9 @@ pub trait IndexedRandom: Index<usize> {
 
     /// True when the length is zero
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Uniformly sample one element
     ///
@@ -52,13 +52,13 @@ pub trait IndexedRandom: Index<usize> {
     fn choose<R>(&self, rng: &mut R) -> Option<&Self::Output>
     where
         R: Rng + ?Sized,
-    {
-        if self.is_empty() {
-            None
-        } else {
-            Some(&self[rng.random_range(..self.len())])
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Uniformly sample `amount` distinct elements from self
     ///
@@ -95,14 +95,14 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Sized,
         R: Rng + ?Sized,
-    {
-        let amount = core::cmp::min(amount, self.len());
-        SliceChooseIter {
-            slice: self,
-            _phantom: Default::default(),
-            indices: index::sample(rng, self.len(), amount).into_iter(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Uniformly sample a fixed-size array of distinct elements from self
     ///
@@ -124,10 +124,10 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Clone + Sized,
         R: Rng + ?Sized,
-    {
-        let indices = index::sample_array(rng, self.len())?;
-        Some(indices.map(|index| self[index].clone()))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Biased sampling for one element
     ///
@@ -169,11 +169,11 @@ pub trait IndexedRandom: Index<usize> {
         F: Fn(&Self::Output) -> B,
         B: SampleBorrow<X>,
         X: SampleUniform + Weight + PartialOrd<X>,
-    {
-        use crate::distr::{weighted::WeightedIndex, Distribution};
-        let distr = WeightedIndex::new((0..self.len()).map(|idx| weight(&self[idx])))?;
-        Ok(&self[distr.sample(rng)])
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Biased sampling of `amount` distinct elements
     ///
@@ -219,20 +219,20 @@ pub trait IndexedRandom: Index<usize> {
         R: Rng + ?Sized,
         F: Fn(&Self::Output) -> X,
         X: Into<f64>,
-    {
-        let amount = core::cmp::min(amount, self.len());
-        Ok(SliceChooseIter {
-            slice: self,
-            _phantom: Default::default(),
-            indices: index::sample_weighted(
-                rng,
-                self.len(),
-                |idx| weight(&self[idx]).into(),
-                amount,
-            )?
-            .into_iter(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extension trait on indexable lists, providing random sampling methods.
@@ -249,14 +249,14 @@ pub trait IndexedMutRandom: IndexedRandom + IndexMut<usize> {
     fn choose_mut<R>(&mut self, rng: &mut R) -> Option<&mut Self::Output>
     where
         R: Rng + ?Sized,
-    {
-        if self.is_empty() {
-            None
-        } else {
-            let len = self.len();
-            Some(&mut self[rng.random_range(..len)])
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Biased sampling for one element (mut)
     ///
@@ -287,12 +287,12 @@ pub trait IndexedMutRandom: IndexedRandom + IndexMut<usize> {
         F: Fn(&Self::Output) -> B,
         B: SampleBorrow<X>,
         X: SampleUniform + Weight + PartialOrd<X>,
-    {
-        use crate::distr::{weighted::WeightedIndex, Distribution};
-        let distr = WeightedIndex::new((0..self.len()).map(|idx| weight(&self[idx])))?;
-        let index = distr.sample(rng);
-        Ok(&mut self[index])
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Extension trait on slices, providing shuffling methods.
@@ -362,9 +362,9 @@ pub trait SliceRandom: IndexedMutRandom {
 }
 
 impl<T> IndexedRandom for [T] {
-    fn len(&self) -> usize {
-        self.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<IR: IndexedRandom + IndexMut<usize> + ?Sized> IndexedMutRandom for IR {}
@@ -373,44 +373,44 @@ impl<T> SliceRandom for [T] {
     fn shuffle<R>(&mut self, rng: &mut R)
     where
         R: Rng + ?Sized,
-    {
-        if self.len() <= 1 {
-            // There is no need to shuffle an empty or single element slice
-            return;
-        }
-        self.partial_shuffle(rng, self.len());
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn partial_shuffle<R>(&mut self, rng: &mut R, amount: usize) -> (&mut [T], &mut [T])
     where
         R: Rng + ?Sized,
-    {
-        let m = self.len().saturating_sub(amount);
+    { unreachable!() 
 
-        // The algorithm below is based on Durstenfeld's algorithm for the
-        // [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle#The_modern_algorithm)
-        // for an unbiased permutation.
-        // It ensures that the last `amount` elements of the slice
-        // are randomly selected from the whole slice.
 
-        // `IncreasingUniform::next_index()` is faster than `Rng::random_range`
-        // but only works for 32 bit integers
-        // So we must use the slow method if the slice is longer than that.
-        if self.len() < (u32::MAX as usize) {
-            let mut chooser = IncreasingUniform::new(rng, m as u32);
-            for i in m..self.len() {
-                let index = chooser.next_index();
-                self.swap(i, index);
-            }
-        } else {
-            for i in m..self.len() {
-                let index = rng.random_range(..i + 1);
-                self.swap(i, index);
-            }
-        }
-        let r = self.split_at_mut(m);
-        (r.1, r.0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over multiple slice elements.
@@ -429,23 +429,23 @@ pub struct SliceChooseIter<'a, S: ?Sized + 'a, T: 'a> {
 impl<'a, S: Index<usize, Output = T> + ?Sized + 'a, T: 'a> Iterator for SliceChooseIter<'a, S, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // TODO: investigate using SliceIndex::get_unchecked when stable
-        self.indices.next().map(|i| &self.slice[i])
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.indices.len(), Some(self.indices.len()))
-    }
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, S: Index<usize, Output = T> + ?Sized + 'a, T: 'a> ExactSizeIterator
     for SliceChooseIter<'a, S, T>
 {
-    fn len(&self) -> usize {
-        self.indices.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -32,38 +32,38 @@ impl<T> WrapperKeepOpaque<T> {
     pub fn try_decode(&self) -> Option<T>
     where
         T: Decode,
-    {
-        T::decode_all(&mut &self.data[..]).ok()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the length of the encoded `T`.
-    pub fn encoded_len(&self) -> usize {
-        self.data.len()
-    }
+    pub fn encoded_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the encoded data.
-    pub fn encoded(&self) -> &[u8] {
-        &self.data
-    }
+    pub fn encoded(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Create from the given encoded `data`.
-    pub fn from_encoded(data: Vec<u8>) -> Self {
-        Self {
-            data,
-            _phantom: PhantomDataSendSync::new(),
-        }
-    }
+    pub fn from_encoded(data: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create from some raw value by encoding it.
     pub fn from_value(value: T) -> Self
     where
         T: Encode,
-    {
-        Self {
-            data: value.encode(),
-            _phantom: PhantomDataSendSync::new(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> EncodeAsType for WrapperKeepOpaque<T> {
@@ -72,26 +72,26 @@ impl<T> EncodeAsType for WrapperKeepOpaque<T> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), scale_encode::Error> {
-        use scale_encode::error::{Error, ErrorKind, Kind};
+    ) -> Result<(), scale_encode::Error> { unreachable!() 
 
-        let ctx = (type_id.clone(), out);
-        let visitor = visitor::new(ctx, |(type_id, _out), _| {
-            // Check that the target shape lines up: any other shape but composite is wrong.
-            Err(Error::new(ErrorKind::WrongShape {
-                actual: Kind::Struct,
-                expected_id: format!("{type_id:?}"),
-            }))
-        })
-        .visit_composite(|(_type_id, out), _path, _fields| {
-            self.data.encode_to(out);
-            Ok(())
-        });
 
-        types
-            .resolve_type(type_id.clone(), visitor)
-            .map_err(|_| Error::new(ErrorKind::TypeNotFound(format!("{type_id:?}"))))?
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct WrapperKeepOpaqueVisitor<T, R>(core::marker::PhantomData<(T, R)>);
@@ -104,51 +104,51 @@ impl<T, R: TypeResolver> Visitor for WrapperKeepOpaqueVisitor<T, R> {
         self,
         value: &mut scale_decode::visitor::types::Composite<'scale, 'info, R>,
         _type_id: R::TypeId,
-    ) -> Result<Self::Value<'scale, 'info>, Self::Error> {
-        use scale_decode::error::{Error, ErrorKind};
-        use scale_decode::visitor::DecodeError;
+    ) -> Result<Self::Value<'scale, 'info>, Self::Error> { unreachable!() 
 
-        if value.name() != Some("WrapperKeepOpaque") {
-            return Err(Error::new(ErrorKind::VisitorDecodeError(
-                DecodeError::TypeResolvingError(format!(
-                    "Expected a type named 'WrapperKeepOpaque', got: {:?}",
-                    value.name()
-                )),
-            )));
-        }
 
-        if value.remaining() != 2 {
-            return Err(Error::new(ErrorKind::WrongLength {
-                actual_len: value.remaining(),
-                expected_len: 2,
-            }));
-        }
 
-        // The field to decode is a compact len followed by bytes. Decode the length, then grab the bytes.
-        let Compact(len) = value
-            .decode_item(Compact::<u32>::into_visitor())
-            .expect("length checked")?;
-        let field = value.next().expect("length checked")?;
 
-        // Sanity check that the compact length we decoded lines up with the number of bytes encoded in the next field.
-        if field.bytes().len() != len as usize {
-            return Err(Error::custom_str(
-                "WrapperTypeKeepOpaque compact encoded length doesn't line up with encoded byte len",
-            ));
-        }
 
-        Ok(WrapperKeepOpaque {
-            data: field.bytes().to_vec(),
-            _phantom: PhantomDataSendSync::new(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> IntoVisitor for WrapperKeepOpaque<T> {
     type AnyVisitor<R: TypeResolver> = WrapperKeepOpaqueVisitor<T, R>;
-    fn into_visitor<R: TypeResolver>() -> WrapperKeepOpaqueVisitor<T, R> {
-        WrapperKeepOpaqueVisitor(core::marker::PhantomData)
-    }
+    fn into_visitor<R: TypeResolver>() -> WrapperKeepOpaqueVisitor<T, R> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

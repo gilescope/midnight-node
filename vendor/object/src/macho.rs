@@ -538,58 +538,58 @@ pub struct DyldCacheSlidePointer3(pub u64);
 
 impl DyldCacheSlidePointer3 {
     /// Whether the pointer is authenticated.
-    pub fn is_auth(&self) -> bool {
-        ((self.0 >> 63) & 1) != 0
-    }
+    pub fn is_auth(&self) -> bool { unreachable!() 
+
+}
 
     /// The target of the pointer.
     ///
     /// Only valid if `is_auth` is false.
-    pub fn target(&self) -> u64 {
-        self.0 & ((1 << 43) - 1)
-    }
+    pub fn target(&self) -> u64 { unreachable!() 
+
+}
 
     /// The high 8 bits of the pointer.
     ///
     /// Only valid if `is_auth` is false.
-    pub fn high8(&self) -> u64 {
-        (self.0 >> 43) & 0xff
-    }
+    pub fn high8(&self) -> u64 { unreachable!() 
+
+}
 
     /// The target of the pointer as an offset from the start of the shared cache.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn runtime_offset(&self) -> u64 {
-        self.0 & ((1 << 32) - 1)
-    }
+    pub fn runtime_offset(&self) -> u64 { unreachable!() 
+
+}
 
     /// The diversity value for authentication.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn diversity(&self) -> u16 {
-        ((self.0 >> 32) & 0xffff) as u16
-    }
+    pub fn diversity(&self) -> u16 { unreachable!() 
+
+}
 
     /// Whether to use address diversity for authentication.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn addr_div(&self) -> bool {
-        ((self.0 >> 48) & 1) != 0
-    }
+    pub fn addr_div(&self) -> bool { unreachable!() 
+
+}
 
     /// The key for authentication.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn key(&self) -> u8 {
-        ((self.0 >> 49) & 3) as u8
-    }
+    pub fn key(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset to the next slide pointer in 8-byte units.
     ///
     /// 0 if no next slide pointer.
-    pub fn next(&self) -> u64 {
-        (self.0 >> 51) & ((1 << 11) - 1)
-    }
+    pub fn next(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// Corresponds to struct dyld_cache_slide_info5 from dyld_cache_format.h.
@@ -612,49 +612,49 @@ pub struct DyldCacheSlidePointer5(pub u64);
 
 impl DyldCacheSlidePointer5 {
     /// Whether the pointer is authenticated.
-    pub fn is_auth(&self) -> bool {
-        ((self.0 >> 63) & 1) != 0
-    }
+    pub fn is_auth(&self) -> bool { unreachable!() 
+
+}
 
     /// The target of the pointer as an offset from the start of the shared cache.
-    pub fn runtime_offset(&self) -> u64 {
-        self.0 & 0x3_ffff_ffff
-    }
+    pub fn runtime_offset(&self) -> u64 { unreachable!() 
+
+}
 
     /// The high 8 bits of the pointer.
     ///
     /// Only valid if `is_auth` is false.
-    pub fn high8(&self) -> u64 {
-        (self.0 >> 34) & 0xff
-    }
+    pub fn high8(&self) -> u64 { unreachable!() 
+
+}
 
     /// The diversity value for authentication.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn diversity(&self) -> u16 {
-        ((self.0 >> 34) & 0xffff) as u16
-    }
+    pub fn diversity(&self) -> u16 { unreachable!() 
+
+}
 
     /// Whether to use address diversity for authentication.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn addr_div(&self) -> bool {
-        ((self.0 >> 50) & 1) != 0
-    }
+    pub fn addr_div(&self) -> bool { unreachable!() 
+
+}
 
     /// Whether the key is IA or DA.
     ///
     /// Only valid if `is_auth` is true.
-    pub fn key_is_data(&self) -> bool {
-        ((self.0 >> 51) & 1) != 0
-    }
+    pub fn key_is_data(&self) -> bool { unreachable!() 
+
+}
 
     /// The offset to the next slide pointer in 8-byte units.
     ///
     /// 0 if no next slide pointer.
-    pub fn next(&self) -> u64 {
-        (self.0 >> 52) & 0x7ff
-    }
+    pub fn next(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// Added in dyld-940, which shipped with macOS 12 / iOS 15.
@@ -3001,51 +3001,51 @@ pub struct Relocation<E: Endian> {
 impl<E: Endian> Relocation<E> {
     /// Determine whether this is a scattered relocation.
     #[inline]
-    pub fn r_scattered(self, endian: E, cputype: u32) -> bool {
-        if cputype == CPU_TYPE_X86_64 {
-            false
-        } else {
-            self.r_word0.get(endian) & R_SCATTERED != 0
-        }
-    }
+    pub fn r_scattered(self, endian: E, cputype: u32) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the fields of a plain relocation.
-    pub fn info(self, endian: E) -> RelocationInfo {
-        let r_address = self.r_word0.get(endian);
-        let r_word1 = self.r_word1.get(endian);
-        if endian.is_little_endian() {
-            RelocationInfo {
-                r_address,
-                r_symbolnum: r_word1 & 0x00ff_ffff,
-                r_pcrel: ((r_word1 >> 24) & 0x1) != 0,
-                r_length: ((r_word1 >> 25) & 0x3) as u8,
-                r_extern: ((r_word1 >> 27) & 0x1) != 0,
-                r_type: (r_word1 >> 28) as u8,
-            }
-        } else {
-            RelocationInfo {
-                r_address,
-                r_symbolnum: r_word1 >> 8,
-                r_pcrel: ((r_word1 >> 7) & 0x1) != 0,
-                r_length: ((r_word1 >> 5) & 0x3) as u8,
-                r_extern: ((r_word1 >> 4) & 0x1) != 0,
-                r_type: (r_word1 & 0xf) as u8,
-            }
-        }
-    }
+    pub fn info(self, endian: E) -> RelocationInfo { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the fields of a scattered relocation.
-    pub fn scattered_info(self, endian: E) -> ScatteredRelocationInfo {
-        let r_word0 = self.r_word0.get(endian);
-        let r_value = self.r_word1.get(endian);
-        ScatteredRelocationInfo {
-            r_address: r_word0 & 0x00ff_ffff,
-            r_type: ((r_word0 >> 24) & 0xf) as u8,
-            r_length: ((r_word0 >> 28) & 0x3) as u8,
-            r_pcrel: ((r_word0 >> 30) & 0x1) != 0,
-            r_value,
-        }
-    }
+    pub fn scattered_info(self, endian: E) -> ScatteredRelocationInfo { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /*
@@ -3182,18 +3182,18 @@ pub struct ScatteredRelocationInfo {
 
 impl ScatteredRelocationInfo {
     /// Combine the fields into a `Relocation`.
-    pub fn relocation<E: Endian>(self, endian: E) -> Relocation<E> {
-        let r_word0 = U32::new(
-            endian,
-            self.r_address & 0x00ff_ffff
-                | u32::from(self.r_type & 0xf) << 24
-                | u32::from(self.r_length & 0x3) << 28
-                | u32::from(self.r_pcrel) << 30
-                | R_SCATTERED,
-        );
-        let r_word1 = U32::new(endian, self.r_value);
-        Relocation { r_word0, r_word1 }
-    }
+    pub fn relocation<E: Endian>(self, endian: E) -> Relocation<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /*

@@ -91,15 +91,15 @@ pub trait Float:
 
     /// Returns `self` transmuted to `Self::SignedInt`
     #[allow(dead_code)]
-    fn to_bits_signed(self) -> Self::SignedInt {
-        self.to_bits().signed()
-    }
+    fn to_bits_signed(self) -> Self::SignedInt { unreachable!() 
+
+}
 
     /// Check bitwise equality.
     #[allow(dead_code)]
-    fn biteq(self, rhs: Self) -> bool {
-        self.to_bits() == rhs.to_bits()
-    }
+    fn biteq(self, rhs: Self) -> bool { unreachable!() 
+
+}
 
     /// Checks if two floats have the same bit representation. *Except* for NaNs! NaN can be
     /// represented in multiple different ways.
@@ -107,13 +107,13 @@ pub trait Float:
     /// This method returns `true` if two NaNs are compared. Use [`biteq`](Self::biteq) instead
     /// if `NaN` should not be treated separately.
     #[allow(dead_code)]
-    fn eq_repr(self, rhs: Self) -> bool {
-        if self.is_nan() && rhs.is_nan() {
-            true
-        } else {
-            self.biteq(rhs)
-        }
-    }
+    fn eq_repr(self, rhs: Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the value is NaN.
     fn is_nan(self) -> bool;
@@ -125,48 +125,48 @@ pub trait Float:
     fn is_sign_negative(self) -> bool;
 
     /// Returns true if the sign is positive. Extracts the sign bit regardless of zero or NaN.
-    fn is_sign_positive(self) -> bool {
-        !self.is_sign_negative()
-    }
+    fn is_sign_positive(self) -> bool { unreachable!() 
+
+}
 
     /// Returns if `self` is subnormal.
     #[allow(dead_code)]
-    fn is_subnormal(self) -> bool {
-        (self.to_bits() & Self::EXP_MASK) == Self::Int::ZERO
-    }
+    fn is_subnormal(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the exponent, not adjusting for bias, not accounting for subnormals or zero.
-    fn ex(self) -> u32 {
-        u32::cast_from(self.to_bits() >> Self::SIG_BITS) & Self::EXP_SAT
-    }
+    fn ex(self) -> u32 { unreachable!() 
+
+}
 
     /// Extract the exponent and adjust it for bias, not accounting for subnormals or zero.
-    fn exp_unbiased(self) -> i32 {
-        self.ex().signed() - (Self::EXP_BIAS as i32)
-    }
+    fn exp_unbiased(self) -> i32 { unreachable!() 
+
+}
 
     /// Returns the significand with no implicit bit (or the "fractional" part)
     #[allow(dead_code)]
-    fn frac(self) -> Self::Int {
-        self.to_bits() & Self::SIG_MASK
-    }
+    fn frac(self) -> Self::Int { unreachable!() 
+
+}
 
     /// Returns a `Self::Int` transmuted back to `Self`
     fn from_bits(a: Self::Int) -> Self;
 
     /// Constructs a `Self` from its parts. Inputs are treated as bits and shifted into position.
-    fn from_parts(negative: bool, exponent: u32, significand: Self::Int) -> Self {
-        let sign = if negative {
-            Self::Int::ONE
-        } else {
-            Self::Int::ZERO
-        };
-        Self::from_bits(
-            (sign << (Self::BITS - 1))
-                | (Self::Int::cast_from(exponent & Self::EXP_SAT) << Self::SIG_BITS)
-                | (significand & Self::SIG_MASK),
-        )
-    }
+    fn from_parts(negative: bool, exponent: u32, significand: Self::Int) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(dead_code)]
     fn abs(self) -> Self;
@@ -183,22 +183,22 @@ pub trait Float:
 
     /// Returns a number that represents the sign of self.
     #[allow(dead_code)]
-    fn signum(self) -> Self {
-        if self.is_nan() {
-            self
-        } else {
-            Self::ONE.copysign(self)
-        }
-    }
+    fn signum(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Make a best-effort attempt to canonicalize the number. Note that this is allowed
     /// to be a nop and does not always quiet sNaNs.
-    fn canonicalize(self) -> Self {
-        // FIXME: LLVM often removes this. We should determine whether we can remove the operation,
-        // or switch to something based on `llvm.canonicalize` (which has crashes,
-        // <https://github.com/llvm/llvm-project/issues/32650>).
-        self * Self::ONE
-    }
+    fn canonicalize(self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Access the associated `Int` type from a float (helper to avoid ambiguous associated types).

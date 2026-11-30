@@ -74,17 +74,17 @@ impl NativeScripts {
 impl_to_from!(NativeScripts);
 
 impl PartialEq for NativeScripts {
-    fn eq(&self, other: &Self) -> bool {
-        self.scripts == other.scripts
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for NativeScripts {}
 
 impl PartialOrd for NativeScripts {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.scripts.partial_cmp(&other.scripts)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for NativeScripts {
@@ -103,12 +103,12 @@ impl From<Vec<NativeScript>> for NativeScripts {
 }
 
 impl From<Vec<&NativeScript>> for NativeScripts {
-    fn from(scripts: Vec<&NativeScript>) -> Self {
-        Self {
-            scripts: scripts.into_iter().cloned().collect(),
-            cbor_tag_type: None,
-        }
-    }
+    fn from(scripts: Vec<&NativeScript>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl NoneOrEmpty for NativeScripts {
@@ -132,9 +132,9 @@ impl IntoIterator for NativeScripts {
     type Item = NativeScript;
     type IntoIter = IntoIter<NativeScript>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.scripts.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a NativeScripts {
@@ -150,42 +150,42 @@ impl<'a> IntoIterator for &'a mut NativeScripts {
     type Item = &'a mut NativeScript;
     type IntoIter = IterMut<'a, NativeScript>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.scripts.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for NativeScripts {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.scripts.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for NativeScripts {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let vec = <Vec<_> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self {
-            scripts: vec,
-            cbor_tag_type: None,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl JsonSchema for NativeScripts {
-    fn is_referenceable() -> bool {
-        Vec::<NativeScript>::is_referenceable()
-    }
-    fn schema_name() -> String {
-        String::from("NativeScripts")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<NativeScript>::json_schema(gen)
-    }
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
 }
 

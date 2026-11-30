@@ -5,12 +5,12 @@ use crate::{Choice, CtAssign, CtEq, CtLt};
 
 impl CtAssign for UintRef {
     #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        assert!(self.bits_precision() >= other.bits_precision());
-        let (lo, hi) = self.split_at_mut(other.nlimbs());
-        lo.limbs.ct_assign(&other.limbs, choice);
-        hi.conditional_set_zero(choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Rhs: AsRef<UintRef> + ?Sized> CtEq<Rhs> for UintRef {
@@ -33,9 +33,9 @@ impl<Rhs: AsRef<UintRef> + ?Sized> CtEq<Rhs> for UintRef {
 
 impl CtLt for UintRef {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        Self::lt(self, other)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

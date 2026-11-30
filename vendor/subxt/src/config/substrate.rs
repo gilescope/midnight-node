@@ -27,9 +27,9 @@ pub struct SubstrateConfigBuilder {
 }
 
 impl Default for SubstrateConfigBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl SubstrateConfigBuilder {
@@ -45,10 +45,10 @@ impl SubstrateConfigBuilder {
     }
 
     /// Set the genesis hash for this chain.
-    pub fn set_genesis_hash(mut self, genesis_hash: H256) -> Self {
-        self.genesis_hash = Some(genesis_hash);
-        self
-    }
+    pub fn set_genesis_hash(mut self, genesis_hash: H256) -> Self { unreachable!() 
+
+
+}
 
     /// Set the legacy types to use for this configuration. This enables support for
     /// blocks produced by Runtimes that emit metadata older than V14.
@@ -61,39 +61,39 @@ impl SubstrateConfigBuilder {
     pub fn set_metadata_for_spec_versions(
         self,
         ranges: impl IntoIterator<Item = (u32, ArcMetadata)>,
-    ) -> Self {
-        let mut map = self.metadata_for_spec_version.write().unwrap();
-        for (spec_version, metadata) in ranges.into_iter() {
-            map.insert(spec_version, metadata);
-        }
-        drop(map);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Given an iterator of block ranges to spec version of the form `(start, end, spec_version)`, add them
     /// to this configuration.
     pub fn set_spec_version_for_block_ranges(
         mut self,
         ranges: impl IntoIterator<Item = SpecVersionForRange>,
-    ) -> Self {
-        let mut m = RangeMap::builder();
-        for version_for_range in ranges.into_iter() {
-            let start = version_for_range.block_range.start;
-            let end = version_for_range.block_range.end;
-            let spec_version = version_for_range.spec_version;
-            let transaction_version = version_for_range.transaction_version;
-            m = m.add_range(start, end, (spec_version, transaction_version));
-        }
-        self.spec_and_transaction_version_for_block_number = m.build();
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The storage hasher encoding/decoding changed during V9 metadata. By default we support the "new" version
     /// of things. We can use this option to support the old version of things prior to a given spec version.
-    pub fn use_old_v9_hashers_before_spec_version(mut self, spec_version: u32) -> Self {
-        self.use_old_v9_hashers_before_spec_version = spec_version;
-        self
-    }
+    pub fn use_old_v9_hashers_before_spec_version(mut self, spec_version: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Construct the [`SubstrateConfig`] from this builder.
     pub fn build(self) -> SubstrateConfig {
@@ -421,9 +421,9 @@ impl serde::Serialize for DigestItem {
     fn serialize<S>(&self, seq: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.using_encoded(|bytes| impl_serde::serialize::serialize(bytes, seq))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> serde::Deserialize<'a> for DigestItem {
@@ -440,9 +440,9 @@ impl<'a> serde::Deserialize<'a> for DigestItem {
 fn serialize_number<S, T: Copy + Into<U256>>(val: &T, s: S) -> Result<S::Ok, S::Error>
 where
     S: serde::Serializer,
-{
-    let u256: U256 = (*val).into();
-    serde::Serialize::serialize(&u256, s)
+{ unreachable!() 
+
+
 }
 
 fn deserialize_number<'a, D, T: TryFrom<U256>>(d: D) -> Result<T, D::Error>
@@ -484,9 +484,9 @@ impl NumberOrHex {
 }
 
 impl From<NumberOrHex> for U256 {
-    fn from(num_or_hex: NumberOrHex) -> U256 {
-        num_or_hex.into_u256()
-    }
+    fn from(num_or_hex: NumberOrHex) -> U256 { unreachable!() 
+
+}
 }
 
 macro_rules! into_number_or_hex {
@@ -503,15 +503,15 @@ macro_rules! into_number_or_hex {
 into_number_or_hex!(u8 u16 u32 u64);
 
 impl From<u128> for NumberOrHex {
-    fn from(n: u128) -> Self {
-        NumberOrHex::Hex(n.into())
-    }
+    fn from(n: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl From<U256> for NumberOrHex {
-    fn from(n: U256) -> Self {
-        NumberOrHex::Hex(n)
-    }
+    fn from(n: U256) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

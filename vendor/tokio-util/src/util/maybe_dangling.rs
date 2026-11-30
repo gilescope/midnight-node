@@ -28,26 +28,26 @@ use core::task::{Context, Poll};
 pub(crate) struct MaybeDangling<T>(MaybeUninit<T>);
 
 impl<T> Drop for MaybeDangling<T> {
-    fn drop(&mut self) {
-        // Safety: `0` is always initialized.
-        unsafe { core::ptr::drop_in_place(self.0.as_mut_ptr()) };
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T> MaybeDangling<T> {
-    pub(crate) fn new(inner: T) -> Self {
-        Self(MaybeUninit::new(inner))
-    }
+    pub(crate) fn new(inner: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Future> Future for MaybeDangling<F> {
     type Output = F::Output;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // Safety: `0` is always initialized.
-        let fut = unsafe { self.map_unchecked_mut(|this| this.0.assume_init_mut()) };
-        fut.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+}
 }
 
 #[test]

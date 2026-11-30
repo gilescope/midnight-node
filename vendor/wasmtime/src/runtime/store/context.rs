@@ -143,9 +143,9 @@ impl<T: 'static> AsContextMut for StoreContextMut<'_, T> {
 
 impl<'a, T: 'static> From<StoreContextMut<'a, T>> for StoreContext<'a, T> {
     #[inline]
-    fn from(store: StoreContextMut<'a, T>) -> StoreContext<'a, T> {
-        StoreContext(store.0)
-    }
+    fn from(store: StoreContextMut<'a, T>) -> StoreContext<'a, T> { unreachable!() 
+
+}
 }
 
 // Implementations for internal consumers, but these aren't public types so
@@ -154,18 +154,18 @@ impl<T: 'static> AsContext for &'_ StoreInner<T> {
     type Data = T;
 
     #[inline]
-    fn as_context(&self) -> StoreContext<'_, T> {
-        StoreContext(self)
-    }
+    fn as_context(&self) -> StoreContext<'_, T> { unreachable!() 
+
+}
 }
 
 impl<T: 'static> AsContext for &'_ mut StoreInner<T> {
     type Data = T;
 
     #[inline]
-    fn as_context(&self) -> StoreContext<'_, T> {
-        StoreContext(self)
-    }
+    fn as_context(&self) -> StoreContext<'_, T> { unreachable!() 
+
+}
 }
 
 impl<T: 'static> AsContextMut for &'_ mut StoreInner<T> {
@@ -211,9 +211,9 @@ impl<'a, T: AsContext> From<&'a T> for StoreContext<'a, T::Data> {
 }
 
 impl<'a, T: AsContext> From<&'a mut T> for StoreContext<'a, T::Data> {
-    fn from(t: &'a mut T) -> StoreContext<'a, T::Data> {
-        T::as_context(t)
-    }
+    fn from(t: &'a mut T) -> StoreContext<'a, T::Data> { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsContextMut> From<&'a mut T> for StoreContextMut<'a, T::Data> {

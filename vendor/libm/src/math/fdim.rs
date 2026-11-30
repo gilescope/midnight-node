@@ -8,8 +8,8 @@
 /// A range error may occur.
 #[cfg(f16_enabled)]
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn fdimf16(x: f16, y: f16) -> f16 {
-    super::generic::fdim(x, y)
+pub fn fdimf16(x: f16, y: f16) -> f16 { unreachable!() 
+
 }
 
 /// Positive difference (f32)
@@ -21,8 +21,8 @@ pub fn fdimf16(x: f16, y: f16) -> f16 {
 ///
 /// A range error may occur.
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn fdimf(x: f32, y: f32) -> f32 {
-    super::generic::fdim(x, y)
+pub fn fdimf(x: f32, y: f32) -> f32 { unreachable!() 
+
 }
 
 /// Positive difference (f64)
@@ -34,8 +34,8 @@ pub fn fdimf(x: f32, y: f32) -> f32 {
 ///
 /// A range error may occur.
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn fdim(x: f64, y: f64) -> f64 {
-    super::generic::fdim(x, y)
+pub fn fdim(x: f64, y: f64) -> f64 { unreachable!() 
+
 }
 
 /// Positive difference (f128)
@@ -48,6 +48,6 @@ pub fn fdim(x: f64, y: f64) -> f64 {
 /// A range error may occur.
 #[cfg(f128_enabled)]
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn fdimf128(x: f128, y: f128) -> f128 {
-    super::generic::fdim(x, y)
+pub fn fdimf128(x: f128, y: f128) -> f128 { unreachable!() 
+
 }

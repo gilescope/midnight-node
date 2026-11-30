@@ -13,37 +13,37 @@ pub(crate) enum Error {
 impl From<Error> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: Error) -> error::Error {
-        error::ErrorKind::TzAmbiguous(err).into()
-    }
+    fn from(err: Error) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for Error {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::Error::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            BecauseFold { before, after } => write!(
-                f,
-                "datetime is ambiguous since it falls into a \
-                 fold between offsets {before} and {after}",
-            ),
-            BecauseGap { before, after } => write!(
-                f,
-                "datetime is ambiguous since it falls into a \
-                 gap between offsets {before} and {after}",
-            ),
-            InTimeZone { ref tz } => write!(
-                f,
-                "error converting datetime to instant in time zone {tz}",
-                tz = tz.diagnostic_name(),
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

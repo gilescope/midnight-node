@@ -96,10 +96,10 @@ where
     /// Immediately reseed the generator
     ///
     /// This discards any remaining random data in the cache.
-    pub fn reseed(&mut self) -> Result<(), Rsdr::Error> {
-        self.0.reset();
-        self.0.core.reseed()
-    }
+    pub fn reseed(&mut self) -> Result<(), Rsdr::Error> { unreachable!() 
+
+
+}
 }
 
 // TODO: this should be implemented for any type where the inner type
@@ -119,9 +119,9 @@ where
         self.0.next_u64()
     }
 
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        self.0.fill_bytes(dest)
-    }
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
+
+}
 }
 
 impl<R, Rsdr> Clone for ReseedingRng<R, Rsdr>
@@ -129,11 +129,11 @@ where
     R: BlockRngCore + SeedableRng + Clone,
     Rsdr: TryRngCore + Clone,
 {
-    fn clone(&self) -> ReseedingRng<R, Rsdr> {
-        // Recreating `BlockRng` seems easier than cloning it and resetting
-        // the index.
-        ReseedingRng(BlockRng::new(self.0.core.clone()))
-    }
+    fn clone(&self) -> ReseedingRng<R, Rsdr> { unreachable!() 
+
+
+
+}
 }
 
 impl<R, Rsdr> CryptoRng for ReseedingRng<R, Rsdr>
@@ -233,14 +233,14 @@ where
     R: BlockRngCore + SeedableRng + Clone,
     Rsdr: TryRngCore + Clone,
 {
-    fn clone(&self) -> ReseedingCore<R, Rsdr> {
-        ReseedingCore {
-            inner: self.inner.clone(),
-            reseeder: self.reseeder.clone(),
-            threshold: self.threshold,
-            bytes_until_reseed: 0, // reseed clone on first use
-        }
-    }
+    fn clone(&self) -> ReseedingCore<R, Rsdr> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R, Rsdr> CryptoBlockRng for ReseedingCore<R, Rsdr>

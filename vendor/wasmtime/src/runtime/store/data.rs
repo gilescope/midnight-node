@@ -41,9 +41,9 @@ where
     type Output = <StoreData as Index<I>>::Output;
 
     #[inline]
-    fn index(&self, index: I) -> &Self::Output {
-        self.store_data.index(index)
-    }
+    fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<I> IndexMut<I> for StoreOpaque
@@ -51,9 +51,9 @@ where
     StoreData: IndexMut<I>,
 {
     #[inline]
-    fn index_mut(&mut self, index: I) -> &mut Self::Output {
-        self.store_data.index_mut(index)
-    }
+    fn index_mut(&mut self, index: I) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 // forward StoreContext => StoreOpaque
@@ -87,9 +87,9 @@ where
     StoreOpaque: IndexMut<I>,
 {
     #[inline]
-    fn index_mut(&mut self, index: I) -> &mut Self::Output {
-        self.0.index_mut(index)
-    }
+    fn index_mut(&mut self, index: I) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 // forward dyn VMStore => StoreOpaque
@@ -99,18 +99,18 @@ where
 {
     type Output = <StoreOpaque as Index<I>>::Output;
 
-    fn index(&self, index: I) -> &Self::Output {
-        self.store_opaque().index(index)
-    }
+    fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<I> IndexMut<I> for dyn VMStore + '_
 where
     StoreOpaque: IndexMut<I>,
 {
-    fn index_mut(&mut self, index: I) -> &mut Self::Output {
-        self.store_opaque_mut().index_mut(index)
-    }
+    fn index_mut(&mut self, index: I) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 /// A unique identifier to get attached to a store.
@@ -186,9 +186,9 @@ impl StoreId {
     }
 
     /// Raw constructor for the C API.
-    pub fn from_raw(id: NonZeroU64) -> StoreId {
-        StoreId(id)
-    }
+    pub fn from_raw(id: NonZeroU64) -> StoreId { unreachable!() 
+
+}
 }
 
 #[cold]

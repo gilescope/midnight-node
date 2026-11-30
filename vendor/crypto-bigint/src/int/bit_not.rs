@@ -18,9 +18,9 @@ impl<const LIMBS: usize> Int<LIMBS> {
 impl<const LIMBS: usize> Not for Int<LIMBS> {
     type Output = Self;
 
-    fn not(self) -> Self {
-        Self::not(&self)
-    }
+    fn not(self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

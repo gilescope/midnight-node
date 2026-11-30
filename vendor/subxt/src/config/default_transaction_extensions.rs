@@ -57,10 +57,10 @@ impl<T: Config> DefaultExtrinsicParamsBuilder<T> {
 
     /// Make the transaction immortal, meaning it will never expire. This means that it could, in
     /// theory, be pending for a long time and only be included many blocks into the future.
-    pub fn immortal(mut self) -> Self {
-        self.mortality = transaction_extensions::CheckMortalityParams::<T>::immortal();
-        self
-    }
+    pub fn immortal(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Make the transaction mortal, given a number of blocks it will be mortal for from
     /// the current block at the time of submission.
@@ -73,10 +73,10 @@ impl<T: Config> DefaultExtrinsicParamsBuilder<T> {
     /// When creating offline transactions, you must use [`Self::mortal_from_unchecked`] instead to set
     /// the mortality. This provides all of the necessary information which we must otherwise be online
     /// in order to obtain.
-    pub fn mortal(mut self, for_n_blocks: u64) -> Self {
-        self.mortality = transaction_extensions::CheckMortalityParams::<T>::mortal(for_n_blocks);
-        self
-    }
+    pub fn mortal(mut self, for_n_blocks: u64) -> Self { unreachable!() 
+
+
+}
 
     /// Configure a transaction that will be mortal for the number of blocks given, and from the
     /// block details provided. Prefer to use [`Self::mortal()`] where possible, which prevents
@@ -86,14 +86,14 @@ impl<T: Config> DefaultExtrinsicParamsBuilder<T> {
         for_n_blocks: u64,
         from_block_n: u64,
         from_block_hash: HashFor<T>,
-    ) -> Self {
-        self.mortality = transaction_extensions::CheckMortalityParams::mortal_from_unchecked(
-            for_n_blocks,
-            from_block_n,
-            from_block_hash,
-        );
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Provide a specific nonce for the submitter of the extrinsic
     pub fn nonce(mut self, nonce: u64) -> Self {
@@ -102,22 +102,22 @@ impl<T: Config> DefaultExtrinsicParamsBuilder<T> {
     }
 
     /// Provide a tip to the block author in the chain's native token.
-    pub fn tip(mut self, tip: u128) -> Self {
-        self.tip = tip;
-        self.tip_of = tip;
-        self.tip_of_asset_id = None;
-        self
-    }
+    pub fn tip(mut self, tip: u128) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Provide a tip to the block author using the token denominated by the `asset_id` provided. This
     /// is not applicable on chains which don't use the `ChargeAssetTxPayment` signed extension; in this
     /// case, you can also call [`Self::tip`] to configure a tip in the native asset in case this is not
     /// applicable.
-    pub fn tip_of(mut self, tip: u128, asset_id: T::AssetId) -> Self {
-        self.tip_of = tip;
-        self.tip_of_asset_id = Some(asset_id);
-        self
-    }
+    pub fn tip_of(mut self, tip: u128, asset_id: T::AssetId) -> Self { unreachable!() 
+
+
+
+}
 
     /// Build the extrinsic parameters.
     pub fn build(self) -> <DefaultTransactionExtensions<T> as TransactionExtensions<T>>::Params {

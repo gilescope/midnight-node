@@ -82,24 +82,24 @@ pub struct Extrinsics<'atblock, T, C: Clone> {
 
 impl<'atblock, T: Config, C: OfflineClientAtBlockT<T>> Extrinsics<'atblock, T, C> {
     /// Take ownership of the extrinsics, converting lifetimes to static.
-    pub fn into_owned(self) -> Extrinsics<'static, T, C> {
-        Extrinsics {
-            client: Cow::Owned(self.client.into_owned()),
-            extrinsics: self.extrinsics,
-            marker: self.marker,
-        }
-    }
+    pub fn into_owned(self) -> Extrinsics<'static, T, C> { unreachable!() 
+
+
+
+
+
+}
 
     /// The number of extrinsics.
-    pub fn len(&self) -> usize {
-        self.extrinsics.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Are there no extrinsics in this block?
     // Note: mainly here to satisfy clippy.
-    pub fn is_empty(&self) -> bool {
-        self.extrinsics.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over the extrinsics in the block body. We decode the extrinsics on
     /// demand as we iterate, and so if any fail to decode an error will be returned.
@@ -160,15 +160,15 @@ impl<'atblock, T: Config, C: OfflineClientAtBlockT<T>> Extrinsics<'atblock, T, C
 
     /// Find the first extrinsic matching the given type, returning `None` if it doesn't exist,
     /// and the result of decoding it if it does.
-    pub fn find_first<E: DecodeAsExtrinsic>(&self) -> Option<Result<E, ExtrinsicError>> {
-        self.find::<E>().next()
-    }
+    pub fn find_first<E: DecodeAsExtrinsic>(&self) -> Option<Result<E, ExtrinsicError>> { unreachable!() 
+
+}
 
     /// Find an extrinsic matching the given type, returning true if it exists. This function does _not_
     /// try to actually decode the extrinsic bytes into the given type.
-    pub fn has<E: DecodeAsExtrinsic>(&self) -> bool {
-        self.iter().filter_map(|e| e.ok()).any(|e| e.is::<E>())
-    }
+    pub fn has<E: DecodeAsExtrinsic>(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A single extrinsic in a block.
@@ -192,28 +192,28 @@ where
     C: OfflineClientAtBlockT<T>,
 {
     /// Take ownership of the extrinsic, converting lifetimes to static.
-    pub fn into_owned(self) -> Extrinsic<'static, T, C> {
-        let info = &*self.info;
+    pub fn into_owned(self) -> Extrinsic<'static, T, C> { unreachable!() 
 
-        Extrinsic {
-            client: Cow::Owned(self.client.into_owned()),
-            index: self.index,
-            info: Arc::new(info.clone().into_owned()),
-            extrinsics: self.extrinsics.clone(),
-            hasher: Cow::Owned(self.hasher.into_owned()),
-            metadata: self.metadata,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Calculate and return the hash of the extrinsic, based on the configured hasher.
-    pub fn hash(&self) -> HashFor<T> {
-        self.hasher.hash(&self.extrinsics[self.index])
-    }
+    pub fn hash(&self) -> HashFor<T> { unreachable!() 
+
+}
 
     /// Is the extrinsic signed?
-    pub fn is_signed(&self) -> bool {
-        self.info.is_signed()
-    }
+    pub fn is_signed(&self) -> bool { unreachable!() 
+
+}
 
     /// The index of the extrinsic in the block.
     pub fn index(&self) -> usize {
@@ -221,24 +221,24 @@ where
     }
 
     /// The index of the pallet that the extrinsic originated from.
-    pub fn pallet_index(&self) -> u8 {
-        self.info.pallet_index()
-    }
+    pub fn pallet_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The index of the extrinsic variant that the extrinsic originated from.
-    pub fn call_index(&self) -> u8 {
-        self.info.call_index()
-    }
+    pub fn call_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The name of the pallet from whence the extrinsic originated.
-    pub fn pallet_name(&self) -> &str {
-        self.info.pallet_name()
-    }
+    pub fn pallet_name(&self) -> &str { unreachable!() 
+
+}
 
     /// The name of the call (ie the name of the variant that it corresponds to).
-    pub fn call_name(&self) -> &str {
-        self.info.call_name()
-    }
+    pub fn call_name(&self) -> &str { unreachable!() 
+
+}
 
     /// Return the extrinsic bytes.
     pub fn bytes(&self) -> &[u8] {
@@ -263,27 +263,27 @@ where
     ///
     /// This is a subset of [`Self::call_data_bytes`] that does not include the
     /// first two bytes that denote the pallet index and the variant index.
-    pub fn call_data_field_bytes(&self) -> &[u8] {
-        &self.bytes()[self.info.call_data_args_range()]
-    }
+    pub fn call_data_field_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Return only the bytes of the address that signed this extrinsic.
     ///
     /// # Note
     ///
     /// Returns `None` if the extrinsic is not signed.
-    pub fn address_bytes(&self) -> Option<&[u8]> {
-        self.info
-            .signature_payload()
-            .map(|s| &self.bytes()[s.address_range()])
-    }
+    pub fn address_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+}
 
     /// Returns Some(signature_bytes) if the extrinsic was signed otherwise None is returned.
-    pub fn signature_bytes(&self) -> Option<&[u8]> {
-        self.info
-            .signature_payload()
-            .map(|s| &self.bytes()[s.signature_range()])
-    }
+    pub fn signature_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+}
 
     /// Returns the signed extension `extra` bytes of the extrinsic.
     /// Each signed extension has an `extra` type (May be zero-sized).
@@ -291,26 +291,26 @@ where
     /// They do *not* include the `additional` signed bytes that are used as part of the payload that is signed.
     ///
     /// Note: Returns `None` if the extrinsic is not signed.
-    pub fn transaction_extensions_bytes(&self) -> Option<&[u8]> {
-        self.info
-            .transaction_extension_payload()
-            .map(|t| &self.bytes()[t.range()])
-    }
+    pub fn transaction_extensions_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+}
 
     /// Returns `None` if the extrinsic is not signed.
-    pub fn transaction_extensions(&self) -> Option<ExtrinsicTransactionExtensions<'_, T>> {
-        let bytes = self.bytes();
-        let metadata = &self.metadata;
+    pub fn transaction_extensions(&self) -> Option<ExtrinsicTransactionExtensions<'_, T>> { unreachable!() 
 
-        self.info
-            .transaction_extension_payload()
-            .map(move |t| ExtrinsicTransactionExtensions::new(bytes, metadata.clone(), t))
-    }
+
+
+
+
+
+}
 
     /// Return true if this [`Extrinsic`] matches the provided type.
-    pub fn is<E: DecodeAsExtrinsic>(&self) -> bool {
-        E::is_extrinsic(self.pallet_name(), self.call_name())
-    }
+    pub fn is<E: DecodeAsExtrinsic>(&self) -> bool { unreachable!() 
+
+}
 
     /// Attempt to decode this [`Extrinsic`] into an outer call enum type (which includes
     /// the pallet and extrinsic enum variants as well as the extrinsic fields). One compatible
@@ -334,13 +334,13 @@ where
     /// Extrinsic types generated via the [`macro@crate::subxt`] macro implement this.
     pub fn decode_call_data_fields_as<E: DecodeAsExtrinsic>(
         &self,
-    ) -> Option<Result<E, ExtrinsicError>> {
-        if self.is::<E>() {
-            Some(self.decode_call_data_fields_unchecked_as::<E>())
-        } else {
-            None
-        }
-    }
+    ) -> Option<Result<E, ExtrinsicError>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Decode the extrinsic call data fields into some type which implements [`DecodeAsFields`].
     ///
@@ -350,26 +350,26 @@ where
     /// Prefer to use [`Self::decode_call_data_fields_as`] where possible.
     pub fn decode_call_data_fields_unchecked_as<E: DecodeAsFields>(
         &self,
-    ) -> Result<E, ExtrinsicError> {
-        let bytes = &mut self.call_data_field_bytes();
-        let mut fields = self.info.call_data().map(|d| {
-            let name = if d.name().is_empty() {
-                None
-            } else {
-                Some(d.name())
-            };
-            scale_decode::Field::new(*d.ty(), name)
-        });
-        let decoded =
-            E::decode_as_fields(bytes, &mut fields, self.metadata.types()).map_err(|e| {
-                ExtrinsicError::CannotDecodeFields {
-                    extrinsic_index: self.index,
-                    error: e,
-                }
-            })?;
+    ) -> Result<E, ExtrinsicError> { unreachable!() 
 
-        Ok(decoded)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over each of the fields in the call data.
     pub fn iter_call_data_fields(&self) -> impl Iterator<Item = ExtrinsicCallDataField<'_>> {
@@ -389,9 +389,9 @@ where
     C: OnlineClientAtBlockT<T>,
 {
     /// The events associated with the extrinsic.
-    pub async fn events(&self) -> Result<ExtrinsicEvents<T>, EventsError> {
-        ExtrinsicEvents::fetch(&*self.client, self.hash(), self.index()).await
-    }
+    pub async fn events(&self) -> Result<ExtrinsicEvents<T>, EventsError> { unreachable!() 
+
+}
 }
 
 /// A field in the extrinsic call data.
@@ -404,37 +404,37 @@ pub struct ExtrinsicCallDataField<'extrinsic> {
 
 impl<'extrinsic> ExtrinsicCallDataField<'extrinsic> {
     /// The bytes for this field.
-    pub fn bytes(&self) -> &'extrinsic [u8] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> &'extrinsic [u8] { unreachable!() 
+
+}
 
     /// Name of this field.
-    pub fn name(&self) -> &'extrinsic str {
-        self.name
-    }
+    pub fn name(&self) -> &'extrinsic str { unreachable!() 
+
+}
 
     /// The type ID for this field.
-    pub fn type_id(&self) -> u32 {
-        self.type_id
-    }
+    pub fn type_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Decode this field into the given type.
-    pub fn decode_as<E: DecodeAsType>(&self) -> Result<E, scale_decode::Error> {
-        E::decode_as_type(&mut &*self.bytes, self.type_id, self.metadata.types())
-    }
+    pub fn decode_as<E: DecodeAsType>(&self) -> Result<E, scale_decode::Error> { unreachable!() 
+
+}
 
     /// Visit this field with the provided visitor, returning the output from it.
     pub fn visit<V>(&self, visitor: V) -> Result<V::Value<'extrinsic, '_>, V::Error>
     where
         V: scale_decode::visitor::Visitor<TypeResolver = PortableRegistry>,
-    {
-        scale_decode::visitor::decode_with_visitor(
-            &mut &*self.bytes,
-            self.type_id,
-            self.metadata.types(),
-            visitor,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The events associated with a given extrinsic.
@@ -466,19 +466,19 @@ impl<T: Config> ExtrinsicEvents<T> {
     }
 
     /// The index of the extrinsic that these events are produced from.
-    pub fn extrinsic_index(&self) -> usize {
-        self.extrinsic_index
-    }
+    pub fn extrinsic_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the hash of the extrinsic.
-    pub fn extrinsic_hash(&self) -> HashFor<T> {
-        self.extrinsic_hash
-    }
+    pub fn extrinsic_hash(&self) -> HashFor<T> { unreachable!() 
+
+}
 
     /// Return all of the events in the block that the extrinsic is in.
-    pub fn all_events_in_block(&self) -> &events::Events<T> {
-        &self.events
-    }
+    pub fn all_events_in_block(&self) -> &events::Events<T> { unreachable!() 
+
+}
 
     /// Iterate over all of the raw events associated with this extrinsic.
     ///
@@ -504,13 +504,13 @@ impl<T: Config> ExtrinsicEvents<T> {
 
     /// Find the first event matching the given type, returning `None` if it doesn't exist,
     /// and the result of decoding it if it does.
-    pub fn find_first<E: DecodeAsEvent>(&self) -> Option<Result<E, EventsError>> {
-        self.find::<E>().next()
-    }
+    pub fn find_first<E: DecodeAsEvent>(&self) -> Option<Result<E, EventsError>> { unreachable!() 
+
+}
 
     /// Find an event matching the given type, returning true if it exists. This function does _not_
     /// try to actually decode the event bytes into the given type.
-    pub fn has<E: DecodeAsEvent>(&self) -> bool {
-        self.iter().filter_map(|e| e.ok()).any(|e| e.is::<E>())
-    }
+    pub fn has<E: DecodeAsEvent>(&self) -> bool { unreachable!() 
+
+}
 }

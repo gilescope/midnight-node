@@ -5,34 +5,34 @@ pub(crate) trait IterExt: Iterator {
     where
         R: From<String>,
         Self::Item: Joinable,
-    {
-        let first = match self.next() {
-            Some(first) => first,
-            None => return String::new().into(),
-        };
+    { unreachable!() 
 
-        let (lower, _) = self.size_hint();
 
-        let mut buffer = String::with_capacity(lower * (10 + glue.len()));
 
-        first.write_into(&mut buffer);
 
-        for item in self {
-            buffer.push_str(glue);
-            item.write_into(&mut buffer);
-        }
 
-        buffer.into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn bits<Out>(self) -> BitIter<Self::Item, Out, Self>
     where
         Out: Bits,
         Self::Item: Bits,
         Self: Sized,
-    {
-        BitIter::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 pub(crate) trait Joinable {
@@ -41,16 +41,16 @@ pub(crate) trait Joinable {
 
 /// Allow iterator joining on str slices
 impl Joinable for &str {
-    fn write_into(self, buf: &mut String) {
-        buf.push_str(self);
-    }
+    fn write_into(self, buf: &mut String) { unreachable!() 
+
+}
 }
 
 /// Allow iterator joining on unicode_normalization iterators
 impl<I: Iterator<Item = char>> Joinable for Decompositions<I> {
-    fn write_into(self, buf: &mut String) {
-        buf.extend(self);
-    }
+    fn write_into(self, buf: &mut String) { unreachable!() 
+
+}
 }
 
 impl<I: Iterator> IterExt for I {}
@@ -64,17 +64,17 @@ pub(crate) trait Bits {
 impl Bits for u8 {
     const SIZE: usize = 8;
 
-    fn bits(self) -> u32 {
-        self as u32
-    }
+    fn bits(self) -> u32 { unreachable!() 
+
+}
 }
 
 impl<'a> Bits for &'a u8 {
     const SIZE: usize = 8;
 
-    fn bits(self) -> u32 {
-        *self as u32
-    }
+    fn bits(self) -> u32 { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -83,21 +83,21 @@ pub struct Bits11(u16);
 impl Bits for Bits11 {
     const SIZE: usize = 11;
 
-    fn bits(self) -> u32 {
-        self.0 as u32
-    }
+    fn bits(self) -> u32 { unreachable!() 
+
+}
 }
 
 impl From<u16> for Bits11 {
-    fn from(val: u16) -> Self {
-        Bits11(val)
-    }
+    fn from(val: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Bits11> for u16 {
-    fn from(val: Bits11) -> Self {
-        val.0
-    }
+    fn from(val: Bits11) -> Self { unreachable!() 
+
+}
 }
 
 pub(crate) struct BitWriter {
@@ -107,44 +107,44 @@ pub(crate) struct BitWriter {
 }
 
 impl BitWriter {
-    pub fn with_capacity(capacity: usize) -> Self {
-        let mut bytes = capacity / 8;
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
 
-        if capacity % 8 != 0 {
-            bytes += 1;
-        }
 
-        Self {
-            offset: 0,
-            remainder: 0,
-            inner: Vec::with_capacity(bytes),
-        }
-    }
 
-    pub fn push<B: Bits>(&mut self, source: B) {
-        let shift = 32 - B::SIZE;
 
-        self.remainder |= (source.bits() << shift) >> self.offset;
-        self.offset += B::SIZE;
 
-        while self.offset >= 8 {
-            self.inner.push((self.remainder >> 24) as u8);
-            self.remainder <<= 8;
-            self.offset -= 8;
-        }
-    }
 
-    pub fn len(&self) -> usize {
-        self.inner.len() * 8 + self.offset
-    }
 
-    pub fn into_bytes(mut self) -> Vec<u8> {
-        if self.offset != 0 {
-            self.inner.push((self.remainder >> 24) as u8);
-        }
 
-        self.inner
-    }
+
+
+
+}
+
+    pub fn push<B: Bits>(&mut self, source: B) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+    pub fn into_bytes(mut self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) struct BitIter<In: Bits, Out: Bits, I: Iterator<Item = In> + Sized> {
@@ -160,16 +160,16 @@ where
     Out: Bits,
     I: Iterator<Item = In>,
 {
-    fn new(source: I) -> Self {
-        let source = source.into_iter();
+    fn new(source: I) -> Self { unreachable!() 
 
-        BitIter {
-            _phantom: ::std::marker::PhantomData,
-            source,
-            read: 0,
-            buffer: 0,
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<In, Out, I> Iterator for BitIter<In, Out, I>
@@ -180,35 +180,35 @@ where
 {
     type Item = Out;
 
-    fn next(&mut self) -> Option<Out> {
-        while self.read < Out::SIZE {
-            let bits = self.source.next()?.bits() as u64;
+    fn next(&mut self) -> Option<Out> { unreachable!() 
 
-            self.read += In::SIZE;
-            self.buffer |= bits << (64 - self.read);
-        }
 
-        let result = (self.buffer >> (64 - Out::SIZE)) as u16;
 
-        self.buffer <<= Out::SIZE;
-        self.read -= Out::SIZE;
 
-        Some(result.into())
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, upper) = self.source.size_hint();
 
-        (
-            (lower * In::SIZE) / Out::SIZE,
-            upper.map(|n| (n * In::SIZE) / Out::SIZE),
-        )
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Extract the first `bits` from the `source` byte
-pub(crate) fn checksum(source: u8, bits: u8) -> u8 {
-    debug_assert!(bits <= 8, "Can operate on 8-bit integers only");
+pub(crate) fn checksum(source: u8, bits: u8) -> u8 { unreachable!() 
 
-    source >> (8 - bits)
+
+
 }

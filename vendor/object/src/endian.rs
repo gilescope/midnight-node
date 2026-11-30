@@ -19,9 +19,9 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
     /// Construct a specification for the endianness of some values.
     ///
     /// Returns `None` if the type does not support specifying the given endianness.
-    fn from_little_endian(little_endian: bool) -> Option<Self> {
-        Self::from_big_endian(!little_endian)
-    }
+    fn from_little_endian(little_endian: bool) -> Option<Self> { unreachable!() 
+
+}
 
     /// Return true for big endian byte order.
     fn is_big_endian(self) -> bool;
@@ -34,63 +34,63 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
 
     /// Converts an unsigned 16 bit integer to native endian.
     #[inline]
-    fn read_u16(self, n: u16) -> u16 {
-        if self.is_big_endian() {
-            u16::from_be(n)
-        } else {
-            u16::from_le(n)
-        }
-    }
+    fn read_u16(self, n: u16) -> u16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unsigned 32 bit integer to native endian.
     #[inline]
-    fn read_u32(self, n: u32) -> u32 {
-        if self.is_big_endian() {
-            u32::from_be(n)
-        } else {
-            u32::from_le(n)
-        }
-    }
+    fn read_u32(self, n: u32) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unsigned 64 bit integer to native endian.
     #[inline]
-    fn read_u64(self, n: u64) -> u64 {
-        if self.is_big_endian() {
-            u64::from_be(n)
-        } else {
-            u64::from_le(n)
-        }
-    }
+    fn read_u64(self, n: u64) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 16 bit integer to native endian.
     #[inline]
-    fn read_i16(self, n: i16) -> i16 {
-        if self.is_big_endian() {
-            i16::from_be(n)
-        } else {
-            i16::from_le(n)
-        }
-    }
+    fn read_i16(self, n: i16) -> i16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 32 bit integer to native endian.
     #[inline]
-    fn read_i32(self, n: i32) -> i32 {
-        if self.is_big_endian() {
-            i32::from_be(n)
-        } else {
-            i32::from_le(n)
-        }
-    }
+    fn read_i32(self, n: i32) -> i32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 64 bit integer to native endian.
     #[inline]
-    fn read_i64(self, n: i64) -> i64 {
-        if self.is_big_endian() {
-            i64::from_be(n)
-        } else {
-            i64::from_le(n)
-        }
-    }
+    fn read_i64(self, n: i64) -> i64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned unsigned 16 bit integer to native endian.
     #[inline]
@@ -154,63 +154,63 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
 
     /// Converts an unsigned 16 bit integer from native endian.
     #[inline]
-    fn write_u16(self, n: u16) -> u16 {
-        if self.is_big_endian() {
-            u16::to_be(n)
-        } else {
-            u16::to_le(n)
-        }
-    }
+    fn write_u16(self, n: u16) -> u16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unsigned 32 bit integer from native endian.
     #[inline]
-    fn write_u32(self, n: u32) -> u32 {
-        if self.is_big_endian() {
-            u32::to_be(n)
-        } else {
-            u32::to_le(n)
-        }
-    }
+    fn write_u32(self, n: u32) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unsigned 64 bit integer from native endian.
     #[inline]
-    fn write_u64(self, n: u64) -> u64 {
-        if self.is_big_endian() {
-            u64::to_be(n)
-        } else {
-            u64::to_le(n)
-        }
-    }
+    fn write_u64(self, n: u64) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 16 bit integer from native endian.
     #[inline]
-    fn write_i16(self, n: i16) -> i16 {
-        if self.is_big_endian() {
-            i16::to_be(n)
-        } else {
-            i16::to_le(n)
-        }
-    }
+    fn write_i16(self, n: i16) -> i16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 32 bit integer from native endian.
     #[inline]
-    fn write_i32(self, n: i32) -> i32 {
-        if self.is_big_endian() {
-            i32::to_be(n)
-        } else {
-            i32::to_le(n)
-        }
-    }
+    fn write_i32(self, n: i32) -> i32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a signed 64 bit integer from native endian.
     #[inline]
-    fn write_i64(self, n: i64) -> i64 {
-        if self.is_big_endian() {
-            i64::to_be(n)
-        } else {
-            i64::to_le(n)
-        }
-    }
+    fn write_i64(self, n: i64) -> i64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned unsigned 16 bit integer from native endian.
     #[inline]
@@ -285,15 +285,15 @@ pub enum Endianness {
 impl Default for Endianness {
     #[cfg(target_endian = "little")]
     #[inline]
-    fn default() -> Endianness {
-        Endianness::Little
-    }
+    fn default() -> Endianness { unreachable!() 
+
+}
 
     #[cfg(target_endian = "big")]
     #[inline]
-    fn default() -> Endianness {
-        Endianness::Big
-    }
+    fn default() -> Endianness { unreachable!() 
+
+}
 }
 
 impl Endian for Endianness {
@@ -318,9 +318,9 @@ pub struct LittleEndian;
 
 impl Default for LittleEndian {
     #[inline]
-    fn default() -> LittleEndian {
-        LittleEndian
-    }
+    fn default() -> LittleEndian { unreachable!() 
+
+}
 }
 
 impl Endian for LittleEndian {
@@ -345,20 +345,20 @@ pub struct BigEndian;
 
 impl Default for BigEndian {
     #[inline]
-    fn default() -> BigEndian {
-        BigEndian
-    }
+    fn default() -> BigEndian { unreachable!() 
+
+}
 }
 
 impl Endian for BigEndian {
     #[inline]
-    fn from_big_endian(big_endian: bool) -> Option<Self> {
-        if big_endian {
-            Some(BigEndian)
-        } else {
-            None
-        }
-    }
+    fn from_big_endian(big_endian: bool) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn is_big_endian(self) -> bool {
@@ -408,19 +408,19 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: u16) -> Self {
-            Self(e.write_u16(n), PhantomData)
-        }
+        pub fn new(e: E, n: u16) -> Self { unreachable!() 
+
+}
 
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> u16 {
-            e.read_u16(self.0)
-        }
+        pub fn get(self, e: E) -> u16 { unreachable!() 
+
+}
 
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: u16) {
-            self.0 = e.write_u16(n);
-        }
+        pub fn set(&mut self, e: E, n: u16) { unreachable!() 
+
+}
     }
 
     /// A `u32` value with an externally specified endianness of type `E`.
@@ -435,17 +435,17 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: u32) -> Self {
-            Self(e.write_u32(n), PhantomData)
-        }
+        pub fn new(e: E, n: u32) -> Self { unreachable!() 
+
+}
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> u32 {
-            e.read_u32(self.0)
-        }
+        pub fn get(self, e: E) -> u32 { unreachable!() 
+
+}
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: u32) {
-            self.0 = e.write_u32(n);
-        }
+        pub fn set(&mut self, e: E, n: u32) { unreachable!() 
+
+}
     }
 
     /// A `u64` value with an externally specified endianness of type `E`.
@@ -460,17 +460,17 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: u64) -> Self {
-            Self(e.write_u64(n), PhantomData)
-        }
+        pub fn new(e: E, n: u64) -> Self { unreachable!() 
+
+}
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> u64 {
-            e.read_u64(self.0)
-        }
+        pub fn get(self, e: E) -> u64 { unreachable!() 
+
+}
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: u64) {
-            self.0 = e.write_u64(n);
-        }
+        pub fn set(&mut self, e: E, n: u64) { unreachable!() 
+
+}
     }
 
     /// An `i16` value with an externally specified endianness of type `E`.
@@ -485,17 +485,17 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: i16) -> Self {
-            Self(e.write_i16(n), PhantomData)
-        }
+        pub fn new(e: E, n: i16) -> Self { unreachable!() 
+
+}
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> i16 {
-            e.read_i16(self.0)
-        }
+        pub fn get(self, e: E) -> i16 { unreachable!() 
+
+}
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: i16) {
-            self.0 = e.write_i16(n);
-        }
+        pub fn set(&mut self, e: E, n: i16) { unreachable!() 
+
+}
     }
 
     /// An `i32` value with an externally specified endianness of type `E`.
@@ -510,17 +510,17 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: i32) -> Self {
-            Self(e.write_i32(n), PhantomData)
-        }
+        pub fn new(e: E, n: i32) -> Self { unreachable!() 
+
+}
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> i32 {
-            e.read_i32(self.0)
-        }
+        pub fn get(self, e: E) -> i32 { unreachable!() 
+
+}
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: i32) {
-            self.0 = e.write_i32(n);
-        }
+        pub fn set(&mut self, e: E, n: i32) { unreachable!() 
+
+}
     }
 
     /// An `i64` value with an externally specified endianness of type `E`.
@@ -535,53 +535,53 @@ mod aligned {
         }
 
         /// Construct a new value given a native endian value.
-        pub fn new(e: E, n: i64) -> Self {
-            Self(e.write_i64(n), PhantomData)
-        }
+        pub fn new(e: E, n: i64) -> Self { unreachable!() 
+
+}
         /// Return the value as a native endian value.
-        pub fn get(self, e: E) -> i64 {
-            e.read_i64(self.0)
-        }
+        pub fn get(self, e: E) -> i64 { unreachable!() 
+
+}
         /// Set the value given a native endian value.
-        pub fn set(&mut self, e: E, n: i64) {
-            self.0 = e.write_i64(n);
-        }
+        pub fn set(&mut self, e: E, n: i64) { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for U16<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "U16({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for U32<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "U32({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for U64<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "U64({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for I16<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "I16({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for I32<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "I32({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<E: Endian> fmt::Debug for I64<E> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(f, "I64({:x})", self.0)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     unsafe_impl_endian_pod!(U16, U32, U64, I16, I32, I64);
@@ -636,9 +636,9 @@ impl<E: Endian> U16Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: u16) {
-        self.0 = e.write_u16_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: u16) { unreachable!() 
+
+}
 }
 
 /// An unaligned `u32` value with an externally specified endianness of type `E`.
@@ -663,9 +663,9 @@ impl<E: Endian> U32Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: u32) {
-        self.0 = e.write_u32_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: u32) { unreachable!() 
+
+}
 }
 
 /// An unaligned `u64` value with an externally specified endianness of type `E`.
@@ -690,9 +690,9 @@ impl<E: Endian> U64Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: u64) {
-        self.0 = e.write_u64_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: u64) { unreachable!() 
+
+}
 }
 
 /// An unaligned `i16` value with an externally specified endianness of type `E`.
@@ -717,9 +717,9 @@ impl<E: Endian> I16Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: i16) {
-        self.0 = e.write_i16_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: i16) { unreachable!() 
+
+}
 }
 
 /// An unaligned `i32` value with an externally specified endianness of type `E`.
@@ -744,9 +744,9 @@ impl<E: Endian> I32Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: i32) {
-        self.0 = e.write_i32_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: i32) { unreachable!() 
+
+}
 }
 
 /// An unaligned `i64` value with an externally specified endianness of type `E`.
@@ -771,61 +771,61 @@ impl<E: Endian> I64Bytes<E> {
     }
 
     /// Set the value given a native endian value.
-    pub fn set(&mut self, e: E, n: i64) {
-        self.0 = e.write_i64_bytes(n);
-    }
+    pub fn set(&mut self, e: E, n: i64) { unreachable!() 
+
+}
 }
 
 impl<E: Endian> fmt::Debug for U16Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "U16({:x}, {:x})", self.0[0], self.0[1],)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<E: Endian> fmt::Debug for U32Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "U32({:x}, {:x}, {:x}, {:x})",
-            self.0[0], self.0[1], self.0[2], self.0[3],
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E: Endian> fmt::Debug for U64Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "U64({:x}, {:x}, {:x}, {:x}, {:x}, {:x}, {:x}, {:x})",
-            self.0[0], self.0[1], self.0[2], self.0[3], self.0[4], self.0[5], self.0[6], self.0[7],
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E: Endian> fmt::Debug for I16Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "I16({:x}, {:x})", self.0[0], self.0[1],)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<E: Endian> fmt::Debug for I32Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "I32({:x}, {:x}, {:x}, {:x})",
-            self.0[0], self.0[1], self.0[2], self.0[3],
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E: Endian> fmt::Debug for I64Bytes<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "I64({:x}, {:x}, {:x}, {:x}, {:x}, {:x}, {:x}, {:x})",
-            self.0[0], self.0[1], self.0[2], self.0[3], self.0[4], self.0[5], self.0[6], self.0[7],
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 unsafe_impl_endian_pod!(U16Bytes, U32Bytes, U64Bytes, I16Bytes, I32Bytes, I64Bytes);

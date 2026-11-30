@@ -71,8 +71,8 @@ use lin as sys;
 /// which works incorrectly on Linux, macOS and Windows.
 ///
 /// [`std::env::home_dir`]: https://doc.rust-lang.org/std/env/fn.home_dir.html
-pub fn home_dir() -> Option<PathBuf> {
-    sys::home_dir()
+pub fn home_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's cache directory.
 ///
@@ -83,8 +83,8 @@ pub fn home_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_CACHE_HOME` or `$HOME`/.cache | /home/alice/.cache           |
 /// | macOS   | `$HOME`/Library/Caches              | /Users/Alice/Library/Caches  |
 /// | Windows | `{FOLDERID_LocalAppData}`           | C:\Users\Alice\AppData\Local |
-pub fn cache_dir() -> Option<PathBuf> {
-    sys::cache_dir()
+pub fn cache_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's config directory.
 ///
@@ -95,8 +95,8 @@ pub fn cache_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_CONFIG_HOME` or `$HOME`/.config | /home/alice/.config                      |
 /// | macOS   | `$HOME`/Library/Application Support   | /Users/Alice/Library/Application Support |
 /// | Windows | `{FOLDERID_RoamingAppData}`           | C:\Users\Alice\AppData\Roaming           |
-pub fn config_dir() -> Option<PathBuf> {
-    sys::config_dir()
+pub fn config_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's local config directory.
 ///
@@ -107,8 +107,8 @@ pub fn config_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_CONFIG_HOME` or `$HOME`/.config | /home/alice/.config                      |
 /// | macOS   | `$HOME`/Library/Application Support   | /Users/Alice/Library/Application Support |
 /// | Windows | `{FOLDERID_LocalAppData}`             | C:\Users\Alice\AppData\Local             |
-pub fn config_local_dir() -> Option<PathBuf> {
-    sys::config_local_dir()
+pub fn config_local_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's data directory.
 ///
@@ -119,8 +119,8 @@ pub fn config_local_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_DATA_HOME` or `$HOME`/.local/share | /home/alice/.local/share                 |
 /// | macOS   | `$HOME`/Library/Application Support      | /Users/Alice/Library/Application Support |
 /// | Windows | `{FOLDERID_RoamingAppData}`              | C:\Users\Alice\AppData\Roaming           |
-pub fn data_dir() -> Option<PathBuf> {
-    sys::data_dir()
+pub fn data_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's local data directory.
 ///
@@ -131,8 +131,8 @@ pub fn data_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_DATA_HOME` or `$HOME`/.local/share | /home/alice/.local/share                 |
 /// | macOS   | `$HOME`/Library/Application Support      | /Users/Alice/Library/Application Support |
 /// | Windows | `{FOLDERID_LocalAppData}`                | C:\Users\Alice\AppData\Local             |
-pub fn data_local_dir() -> Option<PathBuf> {
-    sys::data_local_dir()
+pub fn data_local_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's executable directory.
 ///
@@ -143,8 +143,8 @@ pub fn data_local_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_BIN_HOME` or `$XDG_DATA_HOME`/../bin or `$HOME`/.local/bin | /home/alice/.local/bin |
 /// | macOS   | –                                                                | –                      |
 /// | Windows | –                                                                | –                      |
-pub fn executable_dir() -> Option<PathBuf> {
-    sys::executable_dir()
+pub fn executable_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's preference directory.
 ///
@@ -155,8 +155,8 @@ pub fn executable_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_CONFIG_HOME` or `$HOME`/.config | /home/alice/.config              |
 /// | macOS   | `$HOME`/Library/Preferences           | /Users/Alice/Library/Preferences |
 /// | Windows | `{FOLDERID_RoamingAppData}`           | C:\Users\Alice\AppData\Roaming   |
-pub fn preference_dir() -> Option<PathBuf> {
-    sys::preference_dir()
+pub fn preference_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's runtime directory.
 ///
@@ -170,8 +170,8 @@ pub fn preference_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_RUNTIME_DIR` | /run/user/1001/ |
 /// | macOS   | –                  | –               |
 /// | Windows | –                  | –               |
-pub fn runtime_dir() -> Option<PathBuf> {
-    sys::runtime_dir()
+pub fn runtime_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's state directory.
 ///
@@ -186,8 +186,8 @@ pub fn runtime_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_STATE_HOME` or `$HOME`/.local/state | /home/alice/.local/state |
 /// | macOS   | –                                         | –                        |
 /// | Windows | –                                         | –                        |
-pub fn state_dir() -> Option<PathBuf> {
-    sys::state_dir()
+pub fn state_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 
 /// Returns the path to the user's audio directory.
@@ -199,8 +199,8 @@ pub fn state_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_MUSIC_DIR`    | /home/alice/Music    |
 /// | macOS   | `$HOME`/Music      | /Users/Alice/Music   |
 /// | Windows | `{FOLDERID_Music}` | C:\Users\Alice\Music |
-pub fn audio_dir() -> Option<PathBuf> {
-    sys::audio_dir()
+pub fn audio_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's desktop directory.
 ///
@@ -211,8 +211,8 @@ pub fn audio_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_DESKTOP_DIR`    | /home/alice/Desktop    |
 /// | macOS   | `$HOME`/Desktop      | /Users/Alice/Desktop   |
 /// | Windows | `{FOLDERID_Desktop}` | C:\Users\Alice\Desktop |
-pub fn desktop_dir() -> Option<PathBuf> {
-    sys::desktop_dir()
+pub fn desktop_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's document directory.
 ///
@@ -223,8 +223,8 @@ pub fn desktop_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_DOCUMENTS_DIR`    | /home/alice/Documents    |
 /// | macOS   | `$HOME`/Documents      | /Users/Alice/Documents   |
 /// | Windows | `{FOLDERID_Documents}` | C:\Users\Alice\Documents |
-pub fn document_dir() -> Option<PathBuf> {
-    sys::document_dir()
+pub fn document_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's download directory.
 ///
@@ -235,8 +235,8 @@ pub fn document_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_DOWNLOAD_DIR`     | /home/alice/Downloads    |
 /// | macOS   | `$HOME`/Downloads      | /Users/Alice/Downloads   |
 /// | Windows | `{FOLDERID_Downloads}` | C:\Users\Alice\Downloads |
-pub fn download_dir() -> Option<PathBuf> {
-    sys::download_dir()
+pub fn download_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's font directory.
 ///
@@ -247,8 +247,8 @@ pub fn download_dir() -> Option<PathBuf> {
 /// | Linux   | `$XDG_DATA_HOME`/fonts or `$HOME`/.local/share/fonts | /home/alice/.local/share/fonts |
 /// | macOS   | `$HOME/Library/Fonts`                                | /Users/Alice/Library/Fonts     |
 /// | Windows | –                                                    | –                              |
-pub fn font_dir() -> Option<PathBuf> {
-    sys::font_dir()
+pub fn font_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's picture directory.
 ///
@@ -259,8 +259,8 @@ pub fn font_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_PICTURES_DIR`    | /home/alice/Pictures    |
 /// | macOS   | `$HOME`/Pictures      | /Users/Alice/Pictures   |
 /// | Windows | `{FOLDERID_Pictures}` | C:\Users\Alice\Pictures |
-pub fn picture_dir() -> Option<PathBuf> {
-    sys::picture_dir()
+pub fn picture_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's public directory.
 ///
@@ -271,8 +271,8 @@ pub fn picture_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_PUBLICSHARE_DIR` | /home/alice/Public  |
 /// | macOS   | `$HOME`/Public        | /Users/Alice/Public |
 /// | Windows | `{FOLDERID_Public}`   | C:\Users\Public     |
-pub fn public_dir() -> Option<PathBuf> {
-    sys::public_dir()
+pub fn public_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 /// Returns the path to the user's template directory.
 ///
@@ -283,8 +283,8 @@ pub fn public_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_TEMPLATES_DIR`    | /home/alice/Templates                                      |
 /// | macOS   | –                      | –                                                          |
 /// | Windows | `{FOLDERID_Templates}` | C:\Users\Alice\AppData\Roaming\Microsoft\Windows\Templates |
-pub fn template_dir() -> Option<PathBuf> {
-    sys::template_dir()
+pub fn template_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 
 /// Returns the path to the user's video directory.
@@ -296,8 +296,8 @@ pub fn template_dir() -> Option<PathBuf> {
 /// | Linux   | `XDG_VIDEOS_DIR`    | /home/alice/Videos    |
 /// | macOS   | `$HOME`/Movies      | /Users/Alice/Movies   |
 /// | Windows | `{FOLDERID_Videos}` | C:\Users\Alice\Videos |
-pub fn video_dir() -> Option<PathBuf> {
-    sys::video_dir()
+pub fn video_dir() -> Option<PathBuf> { unreachable!() 
+
 }
 
 #[cfg(test)]

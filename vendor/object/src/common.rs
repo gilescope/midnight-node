@@ -138,15 +138,15 @@ impl BinaryFormat {
     /// The target's native binary format for relocatable object files.
     ///
     /// Defaults to `Elf` for unknown platforms.
-    pub fn native_object() -> BinaryFormat {
-        if cfg!(target_os = "windows") {
-            BinaryFormat::Coff
-        } else if cfg!(target_os = "macos") {
-            BinaryFormat::MachO
-        } else {
-            BinaryFormat::Elf
-        }
-    }
+    pub fn native_object() -> BinaryFormat { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// The kind of a section.

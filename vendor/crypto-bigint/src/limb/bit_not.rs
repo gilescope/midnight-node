@@ -15,7 +15,7 @@ impl Limb {
 impl Not for Limb {
     type Output = Limb;
 
-    fn not(self) -> <Self as Not>::Output {
-        self.not()
-    }
+    fn not(self) -> <Self as Not>::Output { unreachable!() 
+
+}
 }

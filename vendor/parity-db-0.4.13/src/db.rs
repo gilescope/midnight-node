@@ -86,9 +86,9 @@ impl Borrow<[u8]> for RcValue {
 }
 
 impl Borrow<Vec<u8>> for RcValue {
-	fn borrow(&self) -> &Vec<u8> {
-		self.value()
-	}
+	fn borrow(&self) -> &Vec<u8> { unreachable!() 
+
+}
 }
 
 impl From<Value> for RcValue {
@@ -289,16 +289,16 @@ impl DbInner {
 		}
 	}
 
-	fn btree_iter(&self, col: ColId) -> Result<BTreeIterator> {
-		match &self.columns[col as usize] {
-			Column::Hash(_column) =>
-				Err(Error::InvalidConfiguration("Not an indexed column.".to_string())),
-			Column::Tree(column) => {
-				let log = self.log.overlays();
-				BTreeIterator::new(column, col, log, &self.commit_overlay)
-			},
-		}
-	}
+	fn btree_iter(&self, col: ColId) -> Result<BTreeIterator> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	// Commit simply adds the data to the queue and to the overlay and
 	// exits as early as possible.
@@ -306,17 +306,17 @@ impl DbInner {
 	where
 		I: IntoIterator<Item = (ColId, K, Option<Value>)>,
 		K: AsRef<[u8]>,
-	{
-		self.commit_changes(tx.into_iter().map(|(c, k, v)| {
-			(
-				c,
-				match v {
-					Some(v) => Operation::Set(k.as_ref().to_vec(), v),
-					None => Operation::Dereference(k.as_ref().to_vec()),
-				},
-			)
-		}))
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	fn commit_changes<I>(&self, tx: I) -> Result<()>
 	where
@@ -846,20 +846,20 @@ impl DbInner {
 		}
 	}
 
-	fn clear_stats(&self, column: Option<u8>) -> Result<()> {
-		if let Some(col) = column {
-			self.columns[col as usize].clear_stats()
-		} else {
-			for c in self.columns.iter() {
-				c.clear_stats()?;
-			}
-			Ok(())
-		}
-	}
+	fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
 
-	fn stats(&self) -> StatSummary {
-		StatSummary { columns: self.columns.iter().map(|c| c.stats()).collect() }
-	}
+
+
+
+
+
+
+
+}
+
+	fn stats(&self) -> StatSummary { unreachable!() 
+
+}
 
 	fn store_err(&self, result: Result<()>) {
 		if let Err(e) = result {
@@ -873,21 +873,21 @@ impl DbInner {
 		}
 	}
 
-	fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> {
-		let _lock = self.iteration_lock.lock();
-		match &self.columns[c as usize] {
-			Column::Hash(column) => column.iter_values(&self.log, f),
-			Column::Tree(_) => unimplemented!(),
-		}
-	}
+	fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
 
-	fn iter_column_index_while(&self, c: ColId, f: impl FnMut(IterState) -> bool) -> Result<()> {
-		let _lock = self.iteration_lock.lock();
-		match &self.columns[c as usize] {
-			Column::Hash(column) => column.iter_index(&self.log, f),
-			Column::Tree(_) => unimplemented!(),
-		}
-	}
+
+
+
+
+}
+
+	fn iter_column_index_while(&self, c: ColId, f: impl FnMut(IterState) -> bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Database instance.
@@ -919,9 +919,9 @@ impl Db {
 	}
 
 	/// Open an existing database in read-only mode.
-	pub fn open_read_only(options: &Options) -> Result<Db> {
-		Self::open_inner(options, OpeningMode::ReadOnly)
-	}
+	pub fn open_read_only(options: &Options) -> Result<Db> { unreachable!() 
+
+}
 
 	fn open_inner(options: &Options, opening_mode: OpeningMode) -> Result<Db> {
 		assert!(options.is_valid());
@@ -992,18 +992,18 @@ impl Db {
 
 	/// Iterate over all ordered key-value pairs. Only supported for columns configured with
 	/// `btree_indexed`.
-	pub fn iter(&self, col: ColId) -> Result<BTreeIterator> {
-		self.inner.btree_iter(col)
-	}
+	pub fn iter(&self, col: ColId) -> Result<BTreeIterator> { unreachable!() 
+
+}
 
 	/// Commit a set of changes to the database.
 	pub fn commit<I, K>(&self, tx: I) -> Result<()>
 	where
 		I: IntoIterator<Item = (ColId, K, Option<Value>)>,
 		K: AsRef<[u8]>,
-	{
-		self.inner.commit(tx)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Commit a set of changes to the database.
 	pub fn commit_changes<I>(&self, tx: I) -> Result<()>
@@ -1013,21 +1013,21 @@ impl Db {
 		self.inner.commit_changes(tx)
 	}
 
-	pub(crate) fn commit_raw(&self, commit: CommitChangeSet) -> Result<()> {
-		self.inner.commit_raw(commit)
-	}
+	pub(crate) fn commit_raw(&self, commit: CommitChangeSet) -> Result<()> { unreachable!() 
+
+}
 
 	/// Returns the number of columns in the database.
-	pub fn num_columns(&self) -> u8 {
-		self.inner.columns.len() as u8
-	}
+	pub fn num_columns(&self) -> u8 { unreachable!() 
+
+}
 
 	/// Iterate a column and call a function for each value. This is only supported for columns with
 	/// `btree_index` set to `false`. Iteration order is unspecified.
 	/// Unlike `get` the iteration may not include changes made in recent `commit` calls.
-	pub fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> {
-		self.inner.iter_column_while(c, f)
-	}
+	pub fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
+
+}
 
 	/// Iterate a column and call a function for each value. This is only supported for columns with
 	/// `btree_index` set to `false`. Iteration order is unspecified. Note that the
@@ -1037,9 +1037,9 @@ impl Db {
 		&self,
 		c: ColId,
 		f: impl FnMut(IterState) -> bool,
-	) -> Result<()> {
-		self.inner.iter_column_index_while(c, f)
-	}
+	) -> Result<()> { unreachable!() 
+
+}
 
 	fn commit_worker(db: Arc<DbInner>) -> Result<()> {
 		let mut more_work = false;
@@ -1103,65 +1103,65 @@ impl Db {
 		&self,
 		writer: &mut impl std::io::Write,
 		column: Option<u8>,
-	) -> Result<()> {
-		self.inner.write_stats_text(writer, column)
-	}
+	) -> Result<()> { unreachable!() 
+
+}
 
 	/// Reset internal database statistics for the database or specified column.
-	pub fn clear_stats(&self, column: Option<u8>) -> Result<()> {
-		self.inner.clear_stats(column)
-	}
+	pub fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
+
+}
 
 	/// Print database contents in text form to stderr.
-	pub fn dump(&self, check_param: check::CheckOptions) -> Result<()> {
-		if let Some(col) = check_param.column {
-			self.inner.columns[col as usize].dump(&self.inner.log, &check_param, col)?;
-		} else {
-			for (ix, c) in self.inner.columns.iter().enumerate() {
-				c.dump(&self.inner.log, &check_param, ix as ColId)?;
-			}
-		}
-		Ok(())
-	}
+	pub fn dump(&self, check_param: check::CheckOptions) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Get database statistics.
-	pub fn stats(&self) -> StatSummary {
-		self.inner.stats()
-	}
+	pub fn stats(&self) -> StatSummary { unreachable!() 
+
+}
 
 	// We open the DB before to check metadata validity and make sure there are no pending WAL
 	// logs.
-	fn precheck_column_operation(options: &mut Options) -> Result<[u8; 32]> {
-		let db = Db::open(options)?;
-		let salt = db.inner.options.salt;
-		drop(db);
-		Ok(salt.expect("`salt` is always `Some` after opening the DB; qed"))
-	}
+	fn precheck_column_operation(options: &mut Options) -> Result<[u8; 32]> { unreachable!() 
+
+
+
+
+}
 
 	/// Add a new column with options specified by `new_column_options`.
-	pub fn add_column(options: &mut Options, new_column_options: ColumnOptions) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
+	pub fn add_column(options: &mut Options, new_column_options: ColumnOptions) -> Result<()> { unreachable!() 
 
-		options.columns.push(new_column_options);
-		options.write_metadata_with_version(&options.path, &salt, Some(CURRENT_VERSION))?;
 
-		Ok(())
-	}
+
+
+
+
+}
 
 	/// Remove last column from the database.
 	/// Db must be close when called.
-	pub fn drop_last_column(options: &mut Options) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
-		let nb_column = options.columns.len();
-		if nb_column == 0 {
-			return Ok(())
-		}
-		let index = options.columns.len() - 1;
-		Self::remove_column_files(options, index as u8)?;
-		options.columns.pop();
-		options.write_metadata(&options.path, &salt)?;
-		Ok(())
-	}
+	pub fn drop_last_column(options: &mut Options) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Truncate a column from the database, optionally changing its options.
 	/// Db must be close when called.
@@ -1169,59 +1169,59 @@ impl Db {
 		options: &mut Options,
 		index: u8,
 		new_options: Option<ColumnOptions>,
-	) -> Result<()> {
-		let salt = Self::precheck_column_operation(options)?;
-		Self::remove_column_files(options, index)?;
+	) -> Result<()> { unreachable!() 
 
-		if let Some(new_options) = new_options {
-			options.columns[index as usize] = new_options;
-			options.write_metadata(&options.path, &salt)?;
-		}
 
-		Ok(())
-	}
 
-	fn remove_column_files(options: &mut Options, index: u8) -> Result<()> {
-		if index as usize >= options.columns.len() {
-			return Err(Error::IncompatibleColumnConfig {
-				id: index,
-				reason: "Column not found".to_string(),
-			})
-		}
 
-		Column::drop_files(index, options.path.clone())?;
-		Ok(())
-	}
 
-	#[cfg(feature = "instrumentation")]
-	pub fn process_reindex(&self) -> Result<()> {
-		self.inner.process_reindex()?;
-		Ok(())
-	}
+
+
+
+
+}
+
+	fn remove_column_files(options: &mut Options, index: u8) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn process_commits(&self) -> Result<()> {
-		self.inner.process_commits()?;
-		Ok(())
-	}
+	pub fn process_reindex(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn flush_logs(&self) -> Result<()> {
-		self.inner.flush_logs(0)?;
-		Ok(())
-	}
+	pub fn process_commits(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn enact_logs(&self) -> Result<()> {
-		while self.inner.enact_logs(false)? {}
-		Ok(())
-	}
+	pub fn flush_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "instrumentation")]
-	pub fn clean_logs(&self) -> Result<()> {
-		self.inner.clean_logs()?;
-		Ok(())
-	}
+	pub fn enact_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
+
+	#[cfg(feature = "instrumentation")]
+	pub fn clean_logs(&self) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl Drop for Db {
@@ -1302,55 +1302,55 @@ impl CommitOverlay {
 	pub fn btree_next(
 		&self,
 		last_key: &crate::btree::LastKey,
-	) -> Option<(RcValue, Option<RcValue>)> {
-		use crate::btree::LastKey;
-		match &last_key {
-			LastKey::Start => self
-				.btree_indexed
-				.range::<Vec<u8>, _>(..)
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::End => None,
-			LastKey::At(key) => self
-				.btree_indexed
-				.range::<Vec<u8>, _>((Bound::Excluded(key), Bound::Unbounded))
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Seeked(key) => self
-				.btree_indexed
-				.range::<Value, _>(key..)
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-		}
-	}
+	) -> Option<(RcValue, Option<RcValue>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn btree_prev(
 		&self,
 		last_key: &crate::btree::LastKey,
-	) -> Option<(RcValue, Option<RcValue>)> {
-		use crate::btree::LastKey;
-		match &last_key {
-			LastKey::End => self
-				.btree_indexed
-				.range::<Vec<u8>, _>(..)
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Start => None,
-			LastKey::At(key) => self
-				.btree_indexed
-				.range::<Vec<u8>, _>(..key)
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Seeked(key) => self
-				.btree_indexed
-				.range::<Vec<u8>, _>(..=key)
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-		}
-	}
+	) -> Option<(RcValue, Option<RcValue>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Different operations allowed for a commit.
@@ -1397,13 +1397,13 @@ impl<Key, Value> Operation<Key, Value> {
 }
 
 impl<K: AsRef<[u8]>, Value> Operation<K, Value> {
-	pub fn to_key_vec(self) -> Operation<Vec<u8>, Value> {
-		match self {
-			Operation::Set(k, v) => Operation::Set(k.as_ref().to_vec(), v),
-			Operation::Dereference(k) => Operation::Dereference(k.as_ref().to_vec()),
-			Operation::Reference(k) => Operation::Reference(k.as_ref().to_vec()),
-		}
-	}
+	pub fn to_key_vec(self) -> Operation<Vec<u8>, Value> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Default)]
@@ -1557,17 +1557,17 @@ pub mod check {
 			truncate_value_display: Option<u64>,
 			fast: bool,
 			validate_free_refs: bool,
-		) -> Self {
-			let display = if display_content {
-				match truncate_value_display {
-					Some(t) => CheckDisplay::Short(t),
-					None => CheckDisplay::Full,
-				}
-			} else {
-				CheckDisplay::None
-			};
-			CheckOptions { column, from, bound, display, fast, validate_free_refs }
-		}
+		) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 

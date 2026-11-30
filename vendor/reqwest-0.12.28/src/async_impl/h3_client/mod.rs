@@ -25,68 +25,68 @@ pub(crate) struct H3Client {
 }
 
 impl H3Client {
-    pub fn new(connector: H3Connector, pool_timeout: Option<Duration>) -> Self {
-        H3Client {
-            pool: Pool::new(pool_timeout),
-            connector,
-        }
-    }
+    pub fn new(connector: H3Connector, pool_timeout: Option<Duration>) -> Self { unreachable!() 
 
-    async fn get_pooled_client(&mut self, key: Key) -> Result<PoolClient, BoxError> {
-        if let Some(client) = self.pool.try_pool(&key) {
-            trace!("getting client from pool with key {key:?}");
-            return Ok(client);
-        }
 
-        trace!("did not find connection {key:?} in pool so connecting...");
 
-        let dest = pool::domain_as_uri(key.clone());
 
-        let lock = match self.pool.connecting(&key) {
-            pool::Connecting::InProgress(waiter) => {
-                trace!("connecting to {key:?} is already in progress, subscribing...");
+}
 
-                match waiter.receive().await {
-                    Some(client) => return Ok(client),
-                    None => return Err("failed to establish connection for HTTP/3 request".into()),
-                }
-            }
-            pool::Connecting::Acquired(lock) => lock,
-        };
-        trace!("connecting to {key:?}...");
-        let (driver, tx) = self.connector.connect(dest).await?;
-        trace!("saving new pooled connection to {key:?}");
-        Ok(self.pool.new_connection(lock, driver, tx))
-    }
+    async fn get_pooled_client(&mut self, key: Key) -> Result<PoolClient, BoxError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn send_request(
         mut self,
         key: Key,
         req: Request<Body>,
-    ) -> Result<Response<ResponseBody>, Error> {
-        let mut pooled = match self.get_pooled_client(key).await {
-            Ok(client) => client,
-            Err(e) => return Err(error::request(e)),
-        };
-        pooled
-            .send_request(req)
-            .await
-            .map_err(|e| Error::new(Kind::Request, Some(e)))
-    }
+    ) -> Result<Response<ResponseBody>, Error> { unreachable!() 
 
-    pub fn request(&self, mut req: Request<Body>) -> H3ResponseFuture {
-        let pool_key = match pool::extract_domain(req.uri_mut()) {
-            Ok(s) => s,
-            Err(e) => {
-                return H3ResponseFuture {
-                    inner: SyncWrapper::new(Box::pin(future::ready(Err(e)))),
-                }
-            }
-        };
-        H3ResponseFuture {
-            inner: SyncWrapper::new(Box::pin(self.clone().send_request(pool_key, req))),
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn request(&self, mut req: Request<Body>) -> H3ResponseFuture { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Service<Request<Body>> for H3Client {
@@ -94,13 +94,13 @@ impl Service<Request<Body>> for H3Client {
     type Error = Error;
     type Future = H3ResponseFuture;
 
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<Body>) -> Self::Future {
-        self.request(req)
-    }
+}
+
+    fn call(&mut self, req: Request<Body>) -> Self::Future { unreachable!() 
+
+}
 }
 
 pub(crate) struct H3ResponseFuture {
@@ -110,7 +110,7 @@ pub(crate) struct H3ResponseFuture {
 impl Future for H3ResponseFuture {
     type Output = Result<Response<ResponseBody>, Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.inner.get_mut().as_mut().poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }

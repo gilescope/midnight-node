@@ -13,9 +13,9 @@ pub trait DefaultParams: Sized {
 }
 
 impl<const N: usize, P: Default> DefaultParams for [P; N] {
-    fn default_params() -> Self {
-        core::array::from_fn(|_| P::default())
-    }
+    fn default_params() -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_default_params_for_tuple {

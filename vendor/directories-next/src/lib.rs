@@ -155,9 +155,9 @@ impl BaseDirs {
     /// which works incorrectly on Linux, macOS and Windows.
     ///
     /// [`std::env::home_dir`]: https://doc.rust-lang.org/std/env/fn.home_dir.html
-    pub fn new() -> Option<BaseDirs> {
-        sys::base_dirs()
-    }
+    pub fn new() -> Option<BaseDirs> { unreachable!() 
+
+}
     /// Returns the path to the user's home directory.
     ///
     /// |Platform | Value                | Example        |
@@ -165,9 +165,9 @@ impl BaseDirs {
     /// | Linux   | `$HOME`              | /home/alice    |
     /// | macOS   | `$HOME`              | /Users/Alice   |
     /// | Windows | `{FOLDERID_Profile}` | C:\Users\Alice |
-    pub fn home_dir(&self) -> &Path {
-        self.home_dir.as_path()
-    }
+    pub fn home_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's cache directory.
     ///
     /// |Platform | Value                               | Example                      |
@@ -175,9 +175,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_CACHE_HOME` or `$HOME`/.cache | /home/alice/.cache           |
     /// | macOS   | `$HOME`/Library/Caches              | /Users/Alice/Library/Caches  |
     /// | Windows | `{FOLDERID_LocalAppData}`           | C:\Users\Alice\AppData\Local |
-    pub fn cache_dir(&self) -> &Path {
-        self.cache_dir.as_path()
-    }
+    pub fn cache_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's config directory.
     ///
     /// |Platform | Value                                 | Example                          |
@@ -185,9 +185,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_CONFIG_HOME` or `$HOME`/.config | /home/alice/.config              |
     /// | macOS   | `$HOME`/Library/Application Support   | /Users/Alice/Library/Application Support |
     /// | Windows | `{FOLDERID_RoamingAppData}`           | C:\Users\Alice\AppData\Roaming   |
-    pub fn config_dir(&self) -> &Path {
-        self.config_dir.as_path()
-    }
+    pub fn config_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's data directory.
     ///
     /// |Platform | Value                                    | Example                                  |
@@ -195,9 +195,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_DATA_HOME` or `$HOME`/.local/share | /home/alice/.local/share                 |
     /// | macOS   | `$HOME`/Library/Application Support      | /Users/Alice/Library/Application Support |
     /// | Windows | `{FOLDERID_RoamingAppData}`              | C:\Users\Alice\AppData\Roaming           |
-    pub fn data_dir(&self) -> &Path {
-        self.data_dir.as_path()
-    }
+    pub fn data_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's local data directory.
     ///
     /// |Platform | Value                                    | Example                                  |
@@ -205,9 +205,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_DATA_HOME` or `$HOME`/.local/share | /home/alice/.local/share                 |
     /// | macOS   | `$HOME`/Library/Application Support      | /Users/Alice/Library/Application Support |
     /// | Windows | `{FOLDERID_LocalAppData}`                | C:\Users\Alice\AppData\Local             |
-    pub fn data_local_dir(&self) -> &Path {
-        self.data_local_dir.as_path()
-    }
+    pub fn data_local_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's executable directory.
     ///
     /// |Platform | Value                                                            | Example                |
@@ -215,9 +215,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_BIN_HOME` or `$XDG_DATA_HOME`/../bin or `$HOME`/.local/bin | /home/alice/.local/bin |
     /// | macOS   | –                                                                | –                      |
     /// | Windows | –                                                                | –                      |
-    pub fn executable_dir(&self) -> Option<&Path> {
-        self.executable_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn executable_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's runtime directory.
     ///
     /// |Platform | Value              | Example         |
@@ -225,9 +225,9 @@ impl BaseDirs {
     /// | Linux   | `$XDG_RUNTIME_DIR` | /run/user/1001/ |
     /// | macOS   | –                  | –               |
     /// | Windows | –                  | –               |
-    pub fn runtime_dir(&self) -> Option<&Path> {
-        self.runtime_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn runtime_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
 }
 
 impl UserDirs {
@@ -238,9 +238,9 @@ impl UserDirs {
     /// - `None`, if no valid home directory path could be retrieved from the operating system.
     ///
     /// To determine whether a system provides a valid `$HOME` path, please refer to [`BaseDirs::new`]
-    pub fn new() -> Option<UserDirs> {
-        sys::user_dirs()
-    }
+    pub fn new() -> Option<UserDirs> { unreachable!() 
+
+}
     /// Returns the path to the user's home directory.
     ///
     /// |Platform | Value                | Example        |
@@ -248,9 +248,9 @@ impl UserDirs {
     /// | Linux   | `$HOME`              | /home/alice    |
     /// | macOS   | `$HOME`              | /Users/Alice   |
     /// | Windows | `{FOLDERID_Profile}` | C:\Users\Alice |
-    pub fn home_dir(&self) -> &Path {
-        self.home_dir.as_path()
-    }
+    pub fn home_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the user's audio directory.
     ///
     /// |Platform | Value              | Example              |
@@ -258,9 +258,9 @@ impl UserDirs {
     /// | Linux   | `XDG_MUSIC_DIR`    | /home/alice/Music    |
     /// | macOS   | `$HOME`/Music      | /Users/Alice/Music   |
     /// | Windows | `{FOLDERID_Music}` | C:\Users\Alice\Music |
-    pub fn audio_dir(&self) -> Option<&Path> {
-        self.audio_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn audio_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's desktop directory.
     ///
     /// |Platform | Value                | Example                |
@@ -268,9 +268,9 @@ impl UserDirs {
     /// | Linux   | `XDG_DESKTOP_DIR`    | /home/alice/Desktop    |
     /// | macOS   | `$HOME`/Desktop      | /Users/Alice/Desktop   |
     /// | Windows | `{FOLDERID_Desktop}` | C:\Users\Alice\Desktop |
-    pub fn desktop_dir(&self) -> Option<&Path> {
-        self.desktop_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn desktop_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's document directory.
     ///
     /// |Platform | Value                  | Example                  |
@@ -278,9 +278,9 @@ impl UserDirs {
     /// | Linux   | `XDG_DOCUMENTS_DIR`    | /home/alice/Documents    |
     /// | macOS   | `$HOME`/Documents      | /Users/Alice/Documents   |
     /// | Windows | `{FOLDERID_Documents}` | C:\Users\Alice\Documents |
-    pub fn document_dir(&self) -> Option<&Path> {
-        self.document_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn document_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's download directory.
     ///
     /// |Platform | Value                  | Example                  |
@@ -288,9 +288,9 @@ impl UserDirs {
     /// | Linux   | `XDG_DOWNLOAD_DIR`     | /home/alice/Downloads    |
     /// | macOS   | `$HOME`/Downloads      | /Users/Alice/Downloads   |
     /// | Windows | `{FOLDERID_Downloads}` | C:\Users\Alice\Downloads |
-    pub fn download_dir(&self) -> Option<&Path> {
-        self.download_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn download_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's font directory.
     ///
     /// |Platform | Value                                                | Example                        |
@@ -298,9 +298,9 @@ impl UserDirs {
     /// | Linux   | `$XDG_DATA_HOME`/fonts or `$HOME`/.local/share/fonts | /home/alice/.local/share/fonts |
     /// | macOS   | `$HOME`/Library/Fonts                                | /Users/Alice/Library/Fonts     |
     /// | Windows | –                                                    | –                              |
-    pub fn font_dir(&self) -> Option<&Path> {
-        self.font_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn font_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's picture directory.
     ///
     /// |Platform | Value                 | Example                 |
@@ -308,9 +308,9 @@ impl UserDirs {
     /// | Linux   | `XDG_PICTURES_DIR`    | /home/alice/Pictures    |
     /// | macOS   | `$HOME`/Pictures      | /Users/Alice/Pictures   |
     /// | Windows | `{FOLDERID_Pictures}` | C:\Users\Alice\Pictures |
-    pub fn picture_dir(&self) -> Option<&Path> {
-        self.picture_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn picture_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's public directory.
     ///
     /// |Platform | Value                 | Example             |
@@ -318,9 +318,9 @@ impl UserDirs {
     /// | Linux   | `XDG_PUBLICSHARE_DIR` | /home/alice/Public  |
     /// | macOS   | `$HOME`/Public        | /Users/Alice/Public |
     /// | Windows | `{FOLDERID_Public}`   | C:\Users\Public     |
-    pub fn public_dir(&self) -> Option<&Path> {
-        self.public_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn public_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's template directory.
     ///
     /// |Platform | Value                  | Example                                                    |
@@ -328,9 +328,9 @@ impl UserDirs {
     /// | Linux   | `XDG_TEMPLATES_DIR`    | /home/alice/Templates                                      |
     /// | macOS   | –                      | –                                                          |
     /// | Windows | `{FOLDERID_Templates}` | C:\Users\Alice\AppData\Roaming\Microsoft\Windows\Templates |
-    pub fn template_dir(&self) -> Option<&Path> {
-        self.template_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn template_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
     /// Returns the path to the user's video directory.
     ///
     /// |Platform | Value               | Example               |
@@ -338,9 +338,9 @@ impl UserDirs {
     /// | Linux   | `XDG_VIDEOS_DIR`    | /home/alice/Videos    |
     /// | macOS   | `$HOME`/Movies      | /Users/Alice/Movies   |
     /// | Windows | `{FOLDERID_Videos}` | C:\Users\Alice\Videos |
-    pub fn video_dir(&self) -> Option<&Path> {
-        self.video_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn video_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
 }
 
 impl ProjectDirs {
@@ -382,9 +382,9 @@ impl ProjectDirs {
     }
     /// Returns the project path fragment used to compute the project's cache/config/data directories.
     /// The value is derived from the `ProjectDirs::from` call and is platform-dependent.
-    pub fn project_path(&self) -> &Path {
-        self.project_path.as_path()
-    }
+    pub fn project_path(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the project's cache directory.
     ///
     /// |Platform | Value                                                                 | Example                                             |
@@ -402,9 +402,9 @@ impl ProjectDirs {
     /// | Linux   | `$XDG_CONFIG_HOME`/`_project_path_` or `$HOME`/.config/`_project_path_` | /home/alice/.config/barapp                             |
     /// | macOS   | `$HOME`/Library/Application Support/`_project_path_`                    | /Users/Alice/Library/Application Support/com.Foo-Corp.Bar-App  |
     /// | Windows | `{FOLDERID_RoamingAppData}`\\`_project_path_`\\config                   | C:\Users\Alice\AppData\Roaming\Foo Corp\Bar App\config |
-    pub fn config_dir(&self) -> &Path {
-        self.config_dir.as_path()
-    }
+    pub fn config_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the project's data directory.
     ///
     /// |Platform | Value                                                                      | Example                                                       |
@@ -412,9 +412,9 @@ impl ProjectDirs {
     /// | Linux   | `$XDG_DATA_HOME`/`_project_path_` or `$HOME`/.local/share/`_project_path_` | /home/alice/.local/share/barapp                               |
     /// | macOS   | `$HOME`/Library/Application Support/`_project_path_`                       | /Users/Alice/Library/Application Support/com.Foo-Corp.Bar-App |
     /// | Windows | `{FOLDERID_RoamingAppData}`\\`_project_path_`\\data                        | C:\Users\Alice\AppData\Roaming\Foo Corp\Bar App\data          |
-    pub fn data_dir(&self) -> &Path {
-        self.data_dir.as_path()
-    }
+    pub fn data_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the project's local data directory.
     ///
     /// |Platform | Value                                                                      | Example                                                       |
@@ -422,9 +422,9 @@ impl ProjectDirs {
     /// | Linux   | `$XDG_DATA_HOME`/`_project_path_` or `$HOME`/.local/share/`_project_path_` | /home/alice/.local/share/barapp                               |
     /// | macOS   | `$HOME`/Library/Application Support/`_project_path_`                       | /Users/Alice/Library/Application Support/com.Foo-Corp.Bar-App |
     /// | Windows | `{FOLDERID_LocalAppData}`\\`_project_path_`\\data                          | C:\Users\Alice\AppData\Local\Foo Corp\Bar App\data            |
-    pub fn data_local_dir(&self) -> &Path {
-        self.data_local_dir.as_path()
-    }
+    pub fn data_local_dir(&self) -> &Path { unreachable!() 
+
+}
     /// Returns the path to the project's runtime directory.
     ///
     /// |Platform | Value                               | Example               |
@@ -432,9 +432,9 @@ impl ProjectDirs {
     /// | Linux   | `$XDG_RUNTIME_DIR`/`_project_path_` | /run/user/1001/barapp |
     /// | macOS   | –                                   | –                     |
     /// | Windows | –                                   | –                     |
-    pub fn runtime_dir(&self) -> Option<&Path> {
-        self.runtime_dir.as_ref().map(|p| p.as_path())
-    }
+    pub fn runtime_dir(&self) -> Option<&Path> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

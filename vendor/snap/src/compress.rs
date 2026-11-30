@@ -70,9 +70,9 @@ pub struct Encoder {
 }
 
 impl fmt::Debug for Encoder {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Encoder(...)")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Encoder {

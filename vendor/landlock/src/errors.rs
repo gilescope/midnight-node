@@ -253,32 +253,32 @@ pub(crate) enum TestRulesetError {
 pub struct Errno(c_int);
 
 impl Errno {
-    pub fn new(value: c_int) -> Self {
-        Self(value)
-    }
+    pub fn new(value: c_int) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for Errno
 where
     T: std::error::Error,
 {
-    fn from(error: T) -> Self {
-        let default = libc::EINVAL;
-        if let Some(e) = error.source() {
-            if let Some(e) = e.downcast_ref::<std::io::Error>() {
-                return Errno(e.raw_os_error().unwrap_or(default));
-            }
-        }
-        Errno(default)
-    }
+    fn from(error: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl std::ops::Deref for Errno {
     type Target = c_int;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

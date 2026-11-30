@@ -46,47 +46,47 @@ pub enum DesktopEnv {
 }
 
 impl Display for DesktopEnv {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        if let Self::Unknown(_) = self {
-            f.write_str("Unknown: ")?;
-        }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.write_str(match self {
-            Self::Gnome => "Gnome",
-            Self::Windows => "Windows",
-            Self::Lxde => "LXDE",
-            Self::Openbox => "Openbox",
-            Self::Mate => "Mate",
-            Self::Xfce => "XFCE",
-            Self::Kde => "KDE",
-            Self::Cinnamon => "Cinnamon",
-            Self::I3 => "I3",
-            Self::Aqua => "Aqua",
-            Self::Ios => "IOS",
-            Self::Android => "Android",
-            Self::WebBrowser => "Web Browser",
-            Self::Console => "Console",
-            Self::Ubuntu => "Ubuntu",
-            Self::Ermine => "Ermine",
-            Self::Orbital => "Orbital",
-            Self::Unknown(a) => a,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DesktopEnv {
     /// Returns true if the desktop environment is based on GTK.
-    pub fn is_gtk(&self) -> bool {
-        *self == Self::Gnome
-            || *self == Self::Ubuntu
-            || *self == Self::Cinnamon
-            || *self == Self::Lxde
-            || *self == Self::Mate
-            || *self == Self::Xfce
-    }
+    pub fn is_gtk(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns true if the desktop environment is based on KDE.
-    pub fn is_kde(&self) -> bool {
-        *self == Self::Kde
-    }
+    pub fn is_kde(&self) -> bool { unreachable!() 
+
+}
 }

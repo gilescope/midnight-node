@@ -21,10 +21,10 @@ pub(crate) fn makedev(maj: u32, min: u32) -> Dev {
 }
 
 #[cfg(solarish)]
-pub(crate) fn makedev(maj: u32, min: u32) -> Dev {
-    // SAFETY: Solarish's `makedev` is marked unsafe but it isn't doing
-    // anything unsafe.
-    unsafe { c::makedev(maj, min) }
+pub(crate) fn makedev(maj: u32, min: u32) -> Dev { unreachable!() 
+
+
+
 }
 
 #[cfg(all(target_os = "android", not(target_pointer_width = "32")))]
@@ -53,9 +53,9 @@ pub(crate) fn makedev(maj: u32, min: u32) -> Dev {
 
 #[cfg(apple)]
 #[inline]
-pub(crate) fn makedev(maj: u32, min: u32) -> Dev {
-    // Apple's `makedev` oddly has signed argument types and is `unsafe`.
-    unsafe { c::makedev(maj as i32, min as i32) }
+pub(crate) fn makedev(maj: u32, min: u32) -> Dev { unreachable!() 
+
+
 }
 
 #[cfg(target_os = "aix")]

@@ -7,22 +7,22 @@ mod inner {
     use core::ptr::NonNull;
 
     #[allow(clippy::map_err_ignore)]
-    pub fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> {
-        match alloc.allocate(layout) {
-            Ok(ptr) => Ok(ptr.as_non_null_ptr()),
-            Err(_) => Err(()),
-        }
-    }
+    pub fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "bumpalo")]
     unsafe impl Allocator for crate::BumpWrapper<'_> {
         #[inline]
-        fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, core::alloc::AllocError> {
-            match self.0.try_alloc_layout(layout) {
-                Ok(ptr) => Ok(NonNull::slice_from_raw_parts(ptr, layout.size())),
-                Err(_) => Err(core::alloc::AllocError),
-            }
-        }
+        fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, core::alloc::AllocError> { unreachable!() 
+
+
+
+
+}
         #[inline]
         unsafe fn deallocate(&self, _ptr: NonNull<u8>, _layout: Layout) {}
     }
@@ -53,9 +53,9 @@ mod inner {
     }
     impl Default for Global {
         #[inline]
-        fn default() -> Self {
-            Global
-        }
+        fn default() -> Self { unreachable!() 
+
+}
     }
 
     pub fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> {
@@ -65,9 +65,9 @@ mod inner {
     #[cfg(feature = "bumpalo")]
     unsafe impl Allocator for crate::BumpWrapper<'_> {
         #[allow(clippy::map_err_ignore)]
-        fn allocate(&self, layout: Layout) -> Result<NonNull<u8>, ()> {
-            self.0.try_alloc_layout(layout).map_err(|_| ())
-        }
+        fn allocate(&self, layout: Layout) -> Result<NonNull<u8>, ()> { unreachable!() 
+
+}
         unsafe fn deallocate(&self, _ptr: NonNull<u8>, _layout: Layout) {}
     }
 }

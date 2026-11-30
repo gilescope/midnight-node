@@ -54,22 +54,22 @@ pub enum InstanceAllocationStrategy {
 impl InstanceAllocationStrategy {
     /// The default pooling instance allocation strategy.
     #[cfg(feature = "pooling-allocator")]
-    pub fn pooling() -> Self {
-        Self::Pooling(Default::default())
-    }
+    pub fn pooling() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for InstanceAllocationStrategy {
-    fn default() -> Self {
-        Self::OnDemand
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pooling-allocator")]
 impl From<PoolingAllocationConfig> for InstanceAllocationStrategy {
-    fn from(cfg: PoolingAllocationConfig) -> InstanceAllocationStrategy {
-        InstanceAllocationStrategy::Pooling(cfg)
-    }
+    fn from(cfg: PoolingAllocationConfig) -> InstanceAllocationStrategy { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]
@@ -313,12 +313,12 @@ impl Config {
     /// # Errors
     ///
     /// This method will error if the given target triple is not supported.
-    pub fn target(&mut self, target: &str) -> Result<&mut Self> {
-        self.target =
-            Some(target_lexicon::Triple::from_str(target).map_err(|e| anyhow::anyhow!(e))?);
+    pub fn target(&mut self, target: &str) -> Result<&mut Self> { unreachable!() 
 
-        Ok(self)
-    }
+
+
+
+}
 
     /// Enables the incremental compilation cache in Cranelift, using the provided `CacheStore`
     /// backend for storage.
@@ -326,10 +326,10 @@ impl Config {
     pub fn enable_incremental_compilation(
         &mut self,
         cache_store: Arc<dyn CacheStore>,
-    ) -> Result<&mut Self> {
-        self.compiler_config.cache_store = Some(cache_store);
-        Ok(self)
-    }
+    ) -> Result<&mut Self> { unreachable!() 
+
+
+}
 
     /// Whether or not to enable support for asynchronous functions in Wasmtime.
     ///
@@ -423,10 +423,10 @@ impl Config {
     /// it. If Wasmtime doesn't support exactly what you'd like just yet, please
     /// feel free to open an issue!
     #[cfg(feature = "async")]
-    pub fn async_support(&mut self, enable: bool) -> &mut Self {
-        self.async_support = enable;
-        self
-    }
+    pub fn async_support(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether DWARF debug information will be emitted during
     /// compilation.
@@ -437,10 +437,10 @@ impl Config {
     ///
     /// By default this option is `false`.
     /// **Note** Enabling this option is not compatible with the Winch compiler.
-    pub fn debug_info(&mut self, enable: bool) -> &mut Self {
-        self.tunables.generate_native_debuginfo = Some(enable);
-        self
-    }
+    pub fn debug_info(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether [`WasmBacktrace`] will be present in the context of
     /// errors returned from Wasmtime.
@@ -466,10 +466,10 @@ impl Config {
     /// This option is `true` by default.
     ///
     /// [`WasmBacktrace`]: crate::WasmBacktrace
-    pub fn wasm_backtrace(&mut self, enable: bool) -> &mut Self {
-        self.wasm_backtrace = enable;
-        self
-    }
+    pub fn wasm_backtrace(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether backtraces in `Trap` will parse debug info in the wasm file to
     /// have filename/line number information.
@@ -527,10 +527,10 @@ impl Config {
     /// process.
     ///
     /// [`WasmBacktrace`]: crate::WasmBacktrace
-    pub fn native_unwind_info(&mut self, enable: bool) -> &mut Self {
-        self.native_unwind_info = Some(enable);
-        self
-    }
+    pub fn native_unwind_info(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether execution of WebAssembly will "consume fuel" to
     /// either halt or yield execution as desired.
@@ -550,10 +550,10 @@ impl Config {
     /// **Note** Enabling this option is not compatible with the Winch compiler.
     ///
     /// [`Store`]: crate::Store
-    pub fn consume_fuel(&mut self, enable: bool) -> &mut Self {
-        self.tunables.consume_fuel = Some(enable);
-        self
-    }
+    pub fn consume_fuel(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Enables epoch-based interruption.
     ///
@@ -664,10 +664,10 @@ impl Config {
     /// - [`Store::epoch_deadline_trap`](crate::Store::epoch_deadline_trap)
     /// - [`Store::epoch_deadline_callback`](crate::Store::epoch_deadline_callback)
     /// - [`Store::epoch_deadline_async_yield_and_update`](crate::Store::epoch_deadline_async_yield_and_update)
-    pub fn epoch_interruption(&mut self, enable: bool) -> &mut Self {
-        self.tunables.epoch_interruption = Some(enable);
-        self
-    }
+    pub fn epoch_interruption(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the maximum amount of stack space available for
     /// executing WebAssembly code.
@@ -737,10 +737,10 @@ impl Config {
     /// The `Engine::new` method will fail if the value for this option is
     /// smaller than the [`Config::max_wasm_stack`] option.
     #[cfg(any(feature = "async", feature = "stack-switching"))]
-    pub fn async_stack_size(&mut self, size: usize) -> &mut Self {
-        self.async_stack_size = size;
-        self
-    }
+    pub fn async_stack_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether or not stacks used for async futures are zeroed
     /// before (re)use.
@@ -771,10 +771,10 @@ impl Config {
     ///
     /// [`call_async`]: crate::TypedFunc::call_async
     #[cfg(feature = "async")]
-    pub fn async_stack_zeroing(&mut self, enable: bool) -> &mut Self {
-        self.async_stack_zeroing = enable;
-        self
-    }
+    pub fn async_stack_zeroing(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     fn wasm_feature(&mut self, flag: WasmFeatures, enable: bool) -> &mut Self {
         self.enabled_features.set(flag, enable);
@@ -818,10 +818,10 @@ impl Config {
     /// Support for this proposal is disabled by default.
     ///
     /// [WebAssembly custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn wasm_custom_page_sizes(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CUSTOM_PAGE_SIZES, enable);
-        self
-    }
+    pub fn wasm_custom_page_sizes(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the WebAssembly [threads] proposal will be enabled
     /// for compilation.
@@ -858,10 +858,10 @@ impl Config {
     ///
     /// [shared-everything-threads]:
     ///     https://github.com/webassembly/shared-everything-threads
-    pub fn wasm_shared_everything_threads(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::SHARED_EVERYTHING_THREADS, enable);
-        self
-    }
+    pub fn wasm_shared_everything_threads(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the [WebAssembly reference types proposal][proposal]
     /// will be enabled for compilation.
@@ -899,10 +899,10 @@ impl Config {
     ///
     /// [proposal]: https://github.com/WebAssembly/function-references
     #[cfg(feature = "gc")]
-    pub fn wasm_function_references(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::FUNCTION_REFERENCES, enable);
-        self
-    }
+    pub fn wasm_function_references(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the [WebAssembly wide-arithmetic][proposal] will be
     /// enabled for compilation.
@@ -910,10 +910,10 @@ impl Config {
     /// This feature is `false` by default.
     ///
     /// [proposal]: https://github.com/WebAssembly/wide-arithmetic
-    pub fn wasm_wide_arithmetic(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::WIDE_ARITHMETIC, enable);
-        self
-    }
+    pub fn wasm_wide_arithmetic(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the [WebAssembly Garbage Collection
     /// proposal][proposal] will be enabled for compilation.
@@ -931,10 +931,10 @@ impl Config {
     ///
     /// [proposal]: https://github.com/WebAssembly/gc
     #[cfg(feature = "gc")]
-    pub fn wasm_gc(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::GC, enable);
-        self
-    }
+    pub fn wasm_gc(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the WebAssembly SIMD proposal will be
     /// enabled for compilation.
@@ -1000,10 +1000,10 @@ impl Config {
     /// This is `false` by default.
     ///
     /// [proposal]: https://github.com/webassembly/relaxed-simd
-    pub fn relaxed_simd_deterministic(&mut self, enable: bool) -> &mut Self {
-        self.tunables.relaxed_simd_deterministic = Some(enable);
-        self
-    }
+    pub fn relaxed_simd_deterministic(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the [WebAssembly bulk memory operations
     /// proposal][proposal] will be enabled for compilation.
@@ -1095,10 +1095,10 @@ impl Config {
     /// # Errors
     ///
     /// [proposal]: https://github.com/webassembly/stack-switching
-    pub fn wasm_stack_switching(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::STACK_SWITCHING, enable);
-        self
-    }
+    pub fn wasm_stack_switching(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the WebAssembly component-model [proposal] will
     /// be enabled for compilation.
@@ -1114,10 +1114,10 @@ impl Config {
     ///
     /// [proposal]: https://github.com/webassembly/component-model
     #[cfg(feature = "component-model")]
-    pub fn wasm_component_model(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::COMPONENT_MODEL, enable);
-        self
-    }
+    pub fn wasm_component_model(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether components support the async ABI [proposal] for
     /// lifting and lowering functions, as well as `stream`, `future`, and
@@ -1129,10 +1129,10 @@ impl Config {
     /// [proposal]:
     ///     https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
     #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CM_ASYNC, enable);
-        self
-    }
+    pub fn wasm_component_model_async(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// This corresponds to the 🚝 emoji in the component model specification.
     ///
@@ -1142,10 +1142,10 @@ impl Config {
     /// [proposal]:
     ///     https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
     #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async_builtins(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CM_ASYNC_BUILTINS, enable);
-        self
-    }
+    pub fn wasm_component_model_async_builtins(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// This corresponds to the 🚟 emoji in the component model specification.
     ///
@@ -1154,10 +1154,10 @@ impl Config {
     ///
     /// [proposal]: https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
     #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async_stackful(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CM_ASYNC_STACKFUL, enable);
-        self
-    }
+    pub fn wasm_component_model_async_stackful(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// This corresponds to the 📝 emoji in the component model specification.
     ///
@@ -1166,10 +1166,10 @@ impl Config {
     ///
     /// [proposal]: https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
     #[cfg(feature = "component-model")]
-    pub fn wasm_component_model_error_context(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CM_ERROR_CONTEXT, enable);
-        self
-    }
+    pub fn wasm_component_model_error_context(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the [GC extension to the component-model
     /// proposal][proposal] is enabled or not.
@@ -1181,25 +1181,25 @@ impl Config {
     ///
     /// [proposal]: https://github.com/WebAssembly/component-model/issues/525
     #[cfg(feature = "component-model")]
-    pub fn wasm_component_model_gc(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::CM_GC, enable);
-        self
-    }
+    pub fn wasm_component_model_gc(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     #[doc(hidden)] // FIXME(#3427) - if/when implemented then un-hide this
-    pub fn wasm_exceptions(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::EXCEPTIONS, enable);
-        self
-    }
+    pub fn wasm_exceptions(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     #[doc(hidden)] // FIXME(#3427) - if/when implemented then un-hide this
     #[deprecated = "This configuration option only exists for internal \
                     usage with the spec testsuite. It may be removed at \
                     any time and without warning. Do not rely on it!"]
-    pub fn wasm_legacy_exceptions(&mut self, enable: bool) -> &mut Self {
-        self.wasm_feature(WasmFeatures::LEGACY_EXCEPTIONS, enable);
-        self
-    }
+    pub fn wasm_legacy_exceptions(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures which compilation strategy will be used for wasm modules.
     ///
@@ -1209,10 +1209,10 @@ impl Config {
     ///
     /// The default value for this is `Strategy::Auto`.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn strategy(&mut self, strategy: Strategy) -> &mut Self {
-        self.compiler_config.strategy = strategy.not_auto();
-        self
-    }
+    pub fn strategy(&mut self, strategy: Strategy) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures which garbage collector will be used for Wasm modules.
     ///
@@ -1222,10 +1222,10 @@ impl Config {
     ///
     /// The default value for this is `Collector::Auto`.
     #[cfg(feature = "gc")]
-    pub fn collector(&mut self, collector: Collector) -> &mut Self {
-        self.collector = collector;
-        self
-    }
+    pub fn collector(&mut self, collector: Collector) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Creates a default profiler based on the profiling strategy chosen.
     ///
@@ -1293,15 +1293,15 @@ impl Config {
     ///
     /// The default value for this is `RegallocAlgorithm::Backtracking`.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_regalloc_algorithm(&mut self, algo: RegallocAlgorithm) -> &mut Self {
-        let val = match algo {
-            RegallocAlgorithm::Backtracking => "backtracking",
-        };
-        self.compiler_config
-            .settings
-            .insert("regalloc_algorithm".to_string(), val.to_string());
-        self
-    }
+    pub fn cranelift_regalloc_algorithm(&mut self, algo: RegallocAlgorithm) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Configures whether Cranelift should perform a NaN-canonicalization pass.
     ///
@@ -1339,13 +1339,13 @@ impl Config {
     /// over a trail of "breadcrumbs" or facts at each intermediate
     /// value. Thus, it is appropriate to enable in production.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_pcc(&mut self, enable: bool) -> &mut Self {
-        let val = if enable { "true" } else { "false" };
-        self.compiler_config
-            .settings
-            .insert("enable_pcc".to_string(), val.to_string());
-        self
-    }
+    pub fn cranelift_pcc(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allows setting a Cranelift boolean flag or preset. This allows
     /// fine-tuning of Cranelift settings.
@@ -1364,10 +1364,10 @@ impl Config {
     /// cause `Engine::new` fail if the flag's name does not exist, or the value is not appropriate
     /// for the flag type.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub unsafe fn cranelift_flag_enable(&mut self, flag: &str) -> &mut Self {
-        self.compiler_config.flags.insert(flag.to_string());
-        self
-    }
+    pub unsafe fn cranelift_flag_enable(&mut self, flag: &str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Allows settings another Cranelift flag defined by a flag name and value. This allows
     /// fine-tuning of Cranelift settings.
@@ -1389,12 +1389,12 @@ impl Config {
     /// For example, feature `wasm_backtrace` will set `unwind_info` to `true`, but if it's
     /// manually set to false then it will fail.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub unsafe fn cranelift_flag_set(&mut self, name: &str, value: &str) -> &mut Self {
-        self.compiler_config
-            .settings
-            .insert(name.to_string(), value.to_string());
-        self
-    }
+    pub unsafe fn cranelift_flag_set(&mut self, name: &str, value: &str) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// Set a custom [`Cache`].
     ///
@@ -1422,20 +1422,20 @@ impl Config {
     /// Custom memory creators are used when creating host `Memory` objects or when
     /// creating instance linear memories for the on-demand instance allocation strategy.
     #[cfg(feature = "runtime")]
-    pub fn with_host_memory(&mut self, mem_creator: Arc<dyn MemoryCreator>) -> &mut Self {
-        self.mem_creator = Some(Arc::new(MemoryCreatorProxy(mem_creator)));
-        self
-    }
+    pub fn with_host_memory(&mut self, mem_creator: Arc<dyn MemoryCreator>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a custom stack creator.
     ///
     /// Custom memory creators are used when creating creating async instance stacks for
     /// the on-demand instance allocation strategy.
     #[cfg(feature = "async")]
-    pub fn with_host_stack(&mut self, stack_creator: Arc<dyn StackCreator>) -> &mut Self {
-        self.stack_creator = Some(Arc::new(StackCreatorProxy(stack_creator)));
-        self
-    }
+    pub fn with_host_stack(&mut self, stack_creator: Arc<dyn StackCreator>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a custom executable-memory publisher.
     ///
@@ -1459,10 +1459,10 @@ impl Config {
     pub fn with_custom_code_memory(
         &mut self,
         custom_code_memory: Option<Arc<dyn CustomCodeMemory>>,
-    ) -> &mut Self {
-        self.custom_code_memory = custom_code_memory;
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the instance allocation strategy to use.
     ///
@@ -1650,10 +1650,10 @@ impl Config {
     ///
     /// For 32-bit platforms this value defaults to 10MiB. This means that
     /// bounds checks will be required on 32-bit platforms.
-    pub fn memory_reservation(&mut self, bytes: u64) -> &mut Self {
-        self.tunables.memory_reservation = Some(bytes);
-        self
-    }
+    pub fn memory_reservation(&mut self, bytes: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Indicates whether linear memories may relocate their base pointer at
     /// runtime.
@@ -1685,10 +1685,10 @@ impl Config {
     ///   the memory configuration works at runtime.
     ///
     /// The default value for this option is `true`.
-    pub fn memory_may_move(&mut self, enable: bool) -> &mut Self {
-        self.tunables.memory_may_move = Some(enable);
-        self
-    }
+    pub fn memory_may_move(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the size, in bytes, of the guard region used at the end of a
     /// linear memory's address space reservation.
@@ -1733,10 +1733,10 @@ impl Config {
     /// allows eliminating almost all bounds checks on loads/stores with an
     /// immediate offset of less than 32MiB. On 32-bit platforms this defaults
     /// to 64KiB.
-    pub fn memory_guard_size(&mut self, bytes: u64) -> &mut Self {
-        self.tunables.memory_guard_size = Some(bytes);
-        self
-    }
+    pub fn memory_guard_size(&mut self, bytes: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the size, in bytes, of the extra virtual memory space
     /// reserved after a linear memory is relocated.
@@ -1798,10 +1798,10 @@ impl Config {
     ///
     /// For 64-bit platforms this defaults to 2GiB, and for 32-bit platforms
     /// this defaults to 1MiB.
-    pub fn memory_reservation_for_growth(&mut self, bytes: u64) -> &mut Self {
-        self.tunables.memory_reservation_for_growth = Some(bytes);
-        self
-    }
+    pub fn memory_reservation_for_growth(&mut self, bytes: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Indicates whether a guard region is present before allocations of
     /// linear memory.
@@ -1822,10 +1822,10 @@ impl Config {
     /// ## Default
     ///
     /// This value defaults to `true`.
-    pub fn guard_before_linear_memory(&mut self, enable: bool) -> &mut Self {
-        self.tunables.guard_before_linear_memory = Some(enable);
-        self
-    }
+    pub fn guard_before_linear_memory(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Indicates whether to initialize tables lazily, so that instantiation
     /// is fast but indirect calls are a little slower. If false, tables
@@ -1837,29 +1837,29 @@ impl Config {
     /// ## Default
     ///
     /// This value defaults to `true`.
-    pub fn table_lazy_init(&mut self, table_lazy_init: bool) -> &mut Self {
-        self.tunables.table_lazy_init = Some(table_lazy_init);
-        self
-    }
+    pub fn table_lazy_init(&mut self, table_lazy_init: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configure the version information used in serialized and deserialized [`crate::Module`]s.
     /// This effects the behavior of [`crate::Module::serialize()`], as well as
     /// [`crate::Module::deserialize()`] and related functions.
     ///
     /// The default strategy is to use the wasmtime crate's Cargo package version.
-    pub fn module_version(&mut self, strategy: ModuleVersionStrategy) -> Result<&mut Self> {
-        match strategy {
-            // This case requires special precondition for assertion in SerializedModule::to_bytes
-            ModuleVersionStrategy::Custom(ref v) => {
-                if v.as_bytes().len() > 255 {
-                    bail!("custom module version cannot be more than 255 bytes: {}", v);
-                }
-            }
-            _ => {}
-        }
-        self.module_version = strategy;
-        Ok(self)
-    }
+    pub fn module_version(&mut self, strategy: ModuleVersionStrategy) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Configure whether wasmtime should compile a module using multiple
     /// threads.
@@ -1883,10 +1883,10 @@ impl Config {
     /// program counters in backtraces as well as generating filenames/line
     /// numbers if so configured as well (and the original wasm module has DWARF
     /// debugging information present).
-    pub fn generate_address_map(&mut self, generate: bool) -> &mut Self {
-        self.tunables.generate_address_map = Some(generate);
-        self
-    }
+    pub fn generate_address_map(&mut self, generate: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether copy-on-write memory-mapped data is used to
     /// initialize a linear memory.
@@ -1962,30 +1962,30 @@ impl Config {
     /// on.
     ///
     /// This option is disabled by default.
-    pub fn force_memory_init_memfd(&mut self, enable: bool) -> &mut Self {
-        self.force_memory_init_memfd = enable;
-        self
-    }
+    pub fn force_memory_init_memfd(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether or not a coredump should be generated and attached to
     /// the anyhow::Error when a trap is raised.
     ///
     /// This option is disabled by default.
     #[cfg(feature = "coredump")]
-    pub fn coredump_on_trap(&mut self, enable: bool) -> &mut Self {
-        self.coredump_on_trap = enable;
-        self
-    }
+    pub fn coredump_on_trap(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Enables memory error checking for wasm programs.
     ///
     /// This option is disabled by default.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn wmemcheck(&mut self, enable: bool) -> &mut Self {
-        self.wmemcheck = enable;
-        self.compiler_config.wmemcheck = enable;
-        self
-    }
+    pub fn wmemcheck(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Configures the "guaranteed dense image size" for copy-on-write
     /// initialized memories.
@@ -2041,10 +2041,10 @@ impl Config {
     ///
     /// Note that inlining is still somewhat experimental at the moment (as of
     /// the Wasmtime version 36).
-    pub fn compiler_inlining(&mut self, inlining: bool) -> &mut Self {
-        self.tunables.inlining = Some(inlining);
-        self
-    }
+    pub fn compiler_inlining(&mut self, inlining: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Returns the set of features that the currently selected compiler backend
     /// does not support at all and may panic on.
@@ -2538,17 +2538,17 @@ impl Config {
     /// extra WebAssembly instructions inserted performing more debug checks
     /// then are necessary.
     #[cfg(feature = "component-model")]
-    pub fn debug_adapter_modules(&mut self, debug: bool) -> &mut Self {
-        self.tunables.debug_adapter_modules = Some(debug);
-        self
-    }
+    pub fn debug_adapter_modules(&mut self, debug: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Enables clif output when compiling a WebAssembly module.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn emit_clif(&mut self, path: &Path) -> &mut Self {
-        self.compiler_config.clif_dir = Some(path.to_path_buf());
-        self
-    }
+    pub fn emit_clif(&mut self, path: &Path) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether, when on macOS, Mach ports are used for exception
     /// handling instead of traditional Unix-based signal handling.
@@ -2577,10 +2577,10 @@ impl Config {
     /// reach out to us if you're in this bucket!
     ///
     /// This option defaults to `true`, using Mach ports by default.
-    pub fn macos_use_mach_ports(&mut self, mach_ports: bool) -> &mut Self {
-        self.macos_use_mach_ports = mach_ports;
-        self
-    }
+    pub fn macos_use_mach_ports(&mut self, mach_ports: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures an embedder-provided function, `detect`, which is used to
     /// determine if an ISA-specific feature is available on the current host.
@@ -2614,10 +2614,10 @@ impl Config {
     /// This function is `unsafe` because it is undefined behavior to execute
     /// instructions that a host does not support. This means that the result of
     /// `detect` must be correct for memory safe execution at runtime.
-    pub unsafe fn detect_host_feature(&mut self, detect: fn(&str) -> Option<bool>) -> &mut Self {
-        self.detect_host_feature = Some(detect);
-        self
-    }
+    pub unsafe fn detect_host_feature(&mut self, detect: fn(&str) -> Option<bool>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures Wasmtime to not use signals-based trap handlers, for example
     /// disables `SIGILL` and `SIGSEGV` handler registration on Unix platforms.
@@ -2671,44 +2671,44 @@ impl Config {
     ///
     /// > **Note:** Disabling this option is not compatible with the Winch
     /// > compiler.
-    pub fn signals_based_traps(&mut self, enable: bool) -> &mut Self {
-        self.tunables.signals_based_traps = Some(enable);
-        self
-    }
+    pub fn signals_based_traps(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl Default for Config {
-    fn default() -> Config {
-        Config::new()
-    }
+    fn default() -> Config { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Config {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_struct("Config");
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        // Not every flag in WasmFeatures can be enabled as part of creating
-        // a Config. This impl gives a complete picture of all WasmFeatures
-        // enabled, and doesn't require maintenance by hand (which has become out
-        // of date in the past), at the cost of possible confusion for why
-        // a flag in this set doesn't have a Config setter.
-        let features = self.features();
-        for flag in WasmFeatures::FLAGS.iter() {
-            f.field(
-                &format!("wasm_{}", flag.name().to_lowercase()),
-                &features.contains(*flag.value()),
-            );
-        }
 
-        f.field("parallel_compilation", &self.parallel_compilation);
-        #[cfg(any(feature = "cranelift", feature = "winch"))]
-        {
-            f.field("compiler_config", &self.compiler_config);
-        }
 
-        self.tunables.format(&mut f);
-        f.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Possible Compilation strategies for a wasm module.
@@ -3063,9 +3063,9 @@ pub struct PoolingAllocationConfig {
 impl PoolingAllocationConfig {
     /// Returns a new configuration builder with all default settings
     /// configured.
-    pub fn new() -> PoolingAllocationConfig {
-        PoolingAllocationConfig::default()
-    }
+    pub fn new() -> PoolingAllocationConfig { unreachable!() 
+
+}
 
     /// Configures the maximum number of "unused warm slots" to retain in the
     /// pooling allocator.
@@ -3132,10 +3132,10 @@ impl PoolingAllocationConfig {
     /// A batch size of one effectively disables batching.
     ///
     /// Defaults to `1`.
-    pub fn decommit_batch_size(&mut self, batch_size: usize) -> &mut Self {
-        self.config.decommit_batch_size = batch_size;
-        self
-    }
+    pub fn decommit_batch_size(&mut self, batch_size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// How much memory, in bytes, to keep resident for async stacks allocated
     /// with the pooling allocator.
@@ -3149,10 +3149,10 @@ impl PoolingAllocationConfig {
     /// Note that when using this option the memory with async stacks will
     /// never be decommitted.
     #[cfg(feature = "async")]
-    pub fn async_stack_keep_resident(&mut self, size: usize) -> &mut Self {
-        self.config.async_stack_keep_resident = size;
-        self
-    }
+    pub fn async_stack_keep_resident(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// How much memory, in bytes, to keep resident for each linear memory
     /// after deallocation.
@@ -3165,10 +3165,10 @@ impl PoolingAllocationConfig {
     /// option can be used to use `memset` instead to set memory back to zero
     /// which can, in some configurations, reduce the number of page faults
     /// taken when a slot is reused.
-    pub fn linear_memory_keep_resident(&mut self, size: usize) -> &mut Self {
-        self.config.linear_memory_keep_resident = size;
-        self
-    }
+    pub fn linear_memory_keep_resident(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// How much memory, in bytes, to keep resident for each table after
     /// deallocation.
@@ -3179,10 +3179,10 @@ impl PoolingAllocationConfig {
     /// This option is the same as
     /// [`PoolingAllocationConfig::linear_memory_keep_resident`] except that it
     /// is applicable to tables instead.
-    pub fn table_keep_resident(&mut self, size: usize) -> &mut Self {
-        self.config.table_keep_resident = size;
-        self
-    }
+    pub fn table_keep_resident(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of concurrent component instances supported (default
     /// is `1000`).
@@ -3197,10 +3197,10 @@ impl PoolingAllocationConfig {
     ///
     /// where `max_component_instance_size` is rounded up to the size and alignment
     /// of the internal representation of the metadata.
-    pub fn total_component_instances(&mut self, count: u32) -> &mut Self {
-        self.config.limits.total_component_instances = count;
-        self
-    }
+    pub fn total_component_instances(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum size, in bytes, allocated for a component instance's
     /// `VMComponentContext` metadata.
@@ -3232,10 +3232,10 @@ impl PoolingAllocationConfig {
     ///
     /// where `max_component_instance_size` is rounded up to the size and alignment
     /// of the internal representation of the metadata.
-    pub fn max_component_instance_size(&mut self, size: usize) -> &mut Self {
-        self.config.limits.component_instance_size = size;
-        self
-    }
+    pub fn max_component_instance_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of core instances a single component may contain
     /// (default is unlimited).
@@ -3248,10 +3248,10 @@ impl PoolingAllocationConfig {
     ///
     /// If a component will instantiate more core instances than `count`, then
     /// the component will fail to instantiate.
-    pub fn max_core_instances_per_component(&mut self, count: u32) -> &mut Self {
-        self.config.limits.max_core_instances_per_component = count;
-        self
-    }
+    pub fn max_core_instances_per_component(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of Wasm linear memories that a single component may
     /// transitively contain (default is unlimited).
@@ -3264,10 +3264,10 @@ impl PoolingAllocationConfig {
     ///
     /// If a component transitively contains more linear memories than `count`,
     /// then the component will fail to instantiate.
-    pub fn max_memories_per_component(&mut self, count: u32) -> &mut Self {
-        self.config.limits.max_memories_per_component = count;
-        self
-    }
+    pub fn max_memories_per_component(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of tables that a single component may transitively
     /// contain (default is unlimited).
@@ -3280,10 +3280,10 @@ impl PoolingAllocationConfig {
     ///
     /// If a component will transitively contains more tables than `count`, then
     /// the component will fail to instantiate.
-    pub fn max_tables_per_component(&mut self, count: u32) -> &mut Self {
-        self.config.limits.max_tables_per_component = count;
-        self
-    }
+    pub fn max_tables_per_component(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of concurrent Wasm linear memories supported (default
     /// is `1000`).
@@ -3328,10 +3328,10 @@ impl PoolingAllocationConfig {
     /// This value has a direct impact on the amount of memory allocated by the
     /// pooling instance allocator.
     #[cfg(feature = "async")]
-    pub fn total_stacks(&mut self, count: u32) -> &mut Self {
-        self.config.limits.total_stacks = count;
-        self
-    }
+    pub fn total_stacks(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum number of concurrent core instances supported (default is
     /// `1000`).
@@ -3394,10 +3394,10 @@ impl PoolingAllocationConfig {
     /// The allocated size of the table will be `tables *
     /// sizeof(VMTableDefinition)` for each instance regardless of how many
     /// tables are defined by an instance's module.
-    pub fn max_tables_per_module(&mut self, tables: u32) -> &mut Self {
-        self.config.limits.max_tables_per_module = tables;
-        self
-    }
+    pub fn max_tables_per_module(&mut self, tables: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum table elements for any table defined in a module (default is
     /// `20000`).
@@ -3427,10 +3427,10 @@ impl PoolingAllocationConfig {
     /// The allocated size of the table will be `memories *
     /// sizeof(VMMemoryDefinition)` for each core instance regardless of how
     /// many memories are defined by the core instance's module.
-    pub fn max_memories_per_module(&mut self, memories: u32) -> &mut Self {
-        self.config.limits.max_memories_per_module = memories;
-        self
-    }
+    pub fn max_memories_per_module(&mut self, memories: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum byte size that any WebAssembly linear memory may grow to.
     ///
@@ -3494,10 +3494,10 @@ impl PoolingAllocationConfig {
     /// regions; you may observe segmentation faults if anything is
     /// misconfigured.
     #[cfg(feature = "memory-protection-keys")]
-    pub fn memory_protection_keys(&mut self, enable: MpkEnabled) -> &mut Self {
-        self.config.memory_protection_keys = enable;
-        self
-    }
+    pub fn memory_protection_keys(&mut self, enable: MpkEnabled) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets an upper limit on how many memory protection keys (MPK) Wasmtime
     /// will use.
@@ -3512,10 +3512,10 @@ impl PoolingAllocationConfig {
     /// limit how many keys are allocated initially and thus available to all
     /// other engines.
     #[cfg(feature = "memory-protection-keys")]
-    pub fn max_memory_protection_keys(&mut self, max: usize) -> &mut Self {
-        self.config.max_memory_protection_keys = max;
-        self
-    }
+    pub fn max_memory_protection_keys(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Check if memory protection keys (MPK) are available on the current host.
     ///
@@ -3524,9 +3524,9 @@ impl PoolingAllocationConfig {
     /// [`PoolingAllocationConfig::memory_protection_keys`] for more
     /// information.
     #[cfg(feature = "memory-protection-keys")]
-    pub fn are_memory_protection_keys_available() -> bool {
-        crate::runtime::vm::mpk::is_supported()
-    }
+    pub fn are_memory_protection_keys_available() -> bool { unreachable!() 
+
+}
 
     /// The maximum number of concurrent GC heaps supported (default is `1000`).
     ///
@@ -3537,10 +3537,10 @@ impl PoolingAllocationConfig {
     /// entry in the pool contains the space needed for each GC heap used by a
     /// store.
     #[cfg(feature = "gc")]
-    pub fn total_gc_heaps(&mut self, count: u32) -> &mut Self {
-        self.config.limits.total_gc_heaps = count;
-        self
-    }
+    pub fn total_gc_heaps(&mut self, count: u32) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]

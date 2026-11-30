@@ -34,9 +34,9 @@ where
 
     /// Determine if `self` is NOT equal to `other` in constant-time.
     #[must_use]
-    fn ct_ne(&self, other: &Rhs) -> Choice {
-        !self.ct_eq(other)
-    }
+    fn ct_ne(&self, other: &Rhs) -> Choice { unreachable!() 
+
+}
 }
 
 /// Implementing this trait enables use of the [`CtEq`] trait for `[T]` where `T` is the
@@ -47,19 +47,19 @@ where
 pub trait CtEqSlice: CtEq + Sized {
     /// Determine if `a` is equal to `b` in constant-time.
     #[must_use]
-    fn ct_eq_slice(a: &[Self], b: &[Self]) -> Choice {
-        let mut ret = a.len().ct_eq(&b.len());
-        for (a, b) in a.iter().zip(b.iter()) {
-            ret &= a.ct_eq(b);
-        }
-        ret
-    }
+    fn ct_eq_slice(a: &[Self], b: &[Self]) -> Choice { unreachable!() 
+
+
+
+
+
+}
 
     /// Determine if `a` is NOT equal to `b` in constant-time.
     #[must_use]
-    fn ct_ne_slice(a: &[Self], b: &[Self]) -> Choice {
-        !Self::ct_eq_slice(a, b)
-    }
+    fn ct_ne_slice(a: &[Self], b: &[Self]) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T: CtEqSlice> CtEq for [T] {
@@ -67,9 +67,9 @@ impl<T: CtEqSlice> CtEq for [T] {
         T::ct_eq_slice(self, other)
     }
 
-    fn ct_ne(&self, other: &Self) -> Choice {
-        T::ct_ne_slice(self, other)
-    }
+    fn ct_ne(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Impl `CtEq` using the `cmov::CmovEq` trait
@@ -142,10 +142,10 @@ impl_ct_eq_for_nonzero_integer!(
 
 impl CtEq for cmp::Ordering {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        // `Ordering` is `repr(i8)`, which has a `CtEq` impl
-        (*self as i8).ct_eq(&(*other as i8))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+}
 }
 
 impl CtEqSlice for cmp::Ordering {}
@@ -155,9 +155,9 @@ where
     T: CtEqSlice,
 {
     #[inline]
-    fn ct_eq(&self, other: &[T; N]) -> Choice {
-        self.as_slice().ct_eq(other.as_slice())
-    }
+    fn ct_eq(&self, other: &[T; N]) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> CtEqSlice for [T; N] where T: CtEqSlice {}
@@ -165,9 +165,9 @@ impl<T, const N: usize> CtEqSlice for [T; N] where T: CtEqSlice {}
 #[cfg(feature = "subtle")]
 impl CtEq for subtle::Choice {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.unwrap_u8().ct_eq(&other.unwrap_u8())
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -176,9 +176,9 @@ where
     T: CtEq + Default + subtle::ConditionallySelectable,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        CtOption::from(*self).ct_eq(&CtOption::from(*other))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -192,9 +192,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_eq(&self, rhs: &Self) -> Choice {
-            (**self).ct_eq(rhs)
-        }
+        fn ct_eq(&self, rhs: &Self) -> Choice { unreachable!() 
+
+}
     }
 
     impl<T> CtEq for Box<[T]>
@@ -203,9 +203,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_eq(&self, rhs: &Self) -> Choice {
-            self.ct_eq(&**rhs)
-        }
+        fn ct_eq(&self, rhs: &Self) -> Choice { unreachable!() 
+
+}
     }
 
     impl<T> CtEq<[T]> for Box<[T]>
@@ -214,9 +214,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_eq(&self, rhs: &[T]) -> Choice {
-            (**self).ct_eq(rhs)
-        }
+        fn ct_eq(&self, rhs: &[T]) -> Choice { unreachable!() 
+
+}
     }
 
     impl<T> CtEq for Vec<T>
@@ -225,9 +225,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_eq(&self, rhs: &Self) -> Choice {
-            self.ct_eq(rhs.as_slice())
-        }
+        fn ct_eq(&self, rhs: &Self) -> Choice { unreachable!() 
+
+}
     }
 
     impl<T> CtEq<[T]> for Vec<T>
@@ -236,9 +236,9 @@ mod alloc {
     {
         #[inline]
         #[track_caller]
-        fn ct_eq(&self, rhs: &[T]) -> Choice {
-            self.as_slice().ct_eq(rhs)
-        }
+        fn ct_eq(&self, rhs: &[T]) -> Choice { unreachable!() 
+
+}
     }
 }
 

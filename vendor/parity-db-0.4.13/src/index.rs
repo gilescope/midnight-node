@@ -170,9 +170,9 @@ impl TableId {
 		format!("index_{:02}_{}", self.col(), self.index_bits())
 	}
 
-	pub fn is_file_name(col: ColId, name: &str) -> bool {
-		name.starts_with(&format!("index_{col:02}_"))
-	}
+	pub fn is_file_name(col: ColId, name: &str) -> bool { unreachable!() 
+
+}
 
 	pub fn as_u16(&self) -> u16 {
 		self.0
@@ -255,13 +255,13 @@ impl IndexTable {
 		Ok(try_io!(Ok(ptr)))
 	}
 
-	fn chunk_entries_at(index: u64, map: &memmap2::MmapMut) -> Result<&[Entry; CHUNK_ENTRIES]> {
-		let offset = META_SIZE + index as usize * CHUNK_LEN;
-		let ptr = unsafe {
-			&*(map[offset..offset + CHUNK_LEN].as_ptr() as *const [Entry; CHUNK_ENTRIES])
-		};
-		Ok(try_io!(Ok(ptr)))
-	}
+	fn chunk_entries_at(index: u64, map: &memmap2::MmapMut) -> Result<&[Entry; CHUNK_ENTRIES]> { unreachable!() 
+
+
+
+
+
+}
 	#[cfg(target_arch = "x86_64")]
 	fn find_entry(&self, key_prefix: u64, sub_index: usize, chunk: &Chunk) -> (Entry, usize) {
 		self.find_entry_sse2(key_prefix, sub_index, chunk)
@@ -373,27 +373,27 @@ impl IndexTable {
 		Ok(EMPTY_ENTRIES)
 	}
 
-	pub fn sorted_entries(&self) -> Result<Vec<Entry>> {
-		log::info!(target: "parity-db", "{}: Loading into memory", self.id);
-		let mut target = Vec::with_capacity(self.id.total_entries() as usize / 2);
-		if let Some(map) = &*self.map.read() {
-			for chunk_index in 0..self.id.total_chunks() {
-				let source = Self::chunk_entries_at(chunk_index, map)?;
-				for e in source {
-					if !e.is_empty() {
-						target.push(*e);
-					}
-				}
-			}
-		}
-		log::info!(target: "parity-db", "{}: Sorting index", self.id);
-		target.sort_unstable_by(|a, b| {
-			let a = a.address(self.id.index_bits());
-			let b = b.address(self.id.index_bits());
-			a.size_tier().cmp(&b.size_tier()).then_with(|| a.offset().cmp(&b.offset()))
-		});
-		Ok(target)
-	}
+	pub fn sorted_entries(&self) -> Result<Vec<Entry>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline(always)]
 	fn transmute_chunk(chunk: &Chunk) -> &[Entry; CHUNK_ENTRIES] {

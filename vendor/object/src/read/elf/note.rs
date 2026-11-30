@@ -99,9 +99,9 @@ where
 impl<'data, Elf: FileHeader> Iterator for NoteIterator<'data, Elf> {
     type Item = read::Result<Note<'data, Elf>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A parsed [`NoteHeader`].
@@ -124,14 +124,14 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
     }
 
     /// Return the `n_namesz` field of the `NoteHeader`.
-    pub fn n_namesz(&self, endian: Elf::Endian) -> u32 {
-        self.header.n_namesz(endian)
-    }
+    pub fn n_namesz(&self, endian: Elf::Endian) -> u32 { unreachable!() 
+
+}
 
     /// Return the `n_descsz` field of the `NoteHeader`.
-    pub fn n_descsz(&self, endian: Elf::Endian) -> u32 {
-        self.header.n_descsz(endian)
-    }
+    pub fn n_descsz(&self, endian: Elf::Endian) -> u32 { unreachable!() 
+
+}
 
     /// Return the bytes for the name field following the `NoteHeader`.
     ///
@@ -139,9 +139,9 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
     /// (but it is not required to be).
     ///
     /// The length of this field is given by `n_namesz`.
-    pub fn name_bytes(&self) -> &'data [u8] {
-        self.name
-    }
+    pub fn name_bytes(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Return the bytes for the name field following the `NoteHeader`,
     /// excluding all trailing null bytes.
@@ -165,19 +165,19 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
     pub fn gnu_properties(
         &self,
         endian: Elf::Endian,
-    ) -> Option<GnuPropertyIterator<'data, Elf::Endian>> {
-        if self.name() != elf::ELF_NOTE_GNU || self.n_type(endian) != elf::NT_GNU_PROPERTY_TYPE_0 {
-            return None;
-        }
-        // Use the ELF class instead of the section alignment.
-        // This matches what other parsers do.
-        let align = if Elf::is_type_64_sized() { 8 } else { 4 };
-        Some(GnuPropertyIterator {
-            endian,
-            align,
-            data: Bytes(self.desc),
-        })
-    }
+    ) -> Option<GnuPropertyIterator<'data, Elf::Endian>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`elf::NoteHeader32`] and [`elf::NoteHeader64`].
@@ -213,19 +213,19 @@ impl<Endian: endian::Endian> NoteHeader for elf::NoteHeader64<Endian> {
     type Endian = Endian;
 
     #[inline]
-    fn n_namesz(&self, endian: Self::Endian) -> u32 {
-        self.n_namesz.get(endian)
-    }
+    fn n_namesz(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn n_descsz(&self, endian: Self::Endian) -> u32 {
-        self.n_descsz.get(endian)
-    }
+    fn n_descsz(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn n_type(&self, endian: Self::Endian) -> u32 {
-        self.n_type.get(endian)
-    }
+    fn n_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 }
 
 /// An iterator for the properties in a [`elf::NT_GNU_PROPERTY_TYPE_0`] note.
@@ -240,36 +240,36 @@ pub struct GnuPropertyIterator<'data, Endian: endian::Endian> {
 
 impl<'data, Endian: endian::Endian> GnuPropertyIterator<'data, Endian> {
     /// Returns the next property.
-    pub fn next(&mut self) -> read::Result<Option<GnuProperty<'data>>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> read::Result<Option<GnuProperty<'data>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> read::Result<GnuProperty<'data>> {
-        (|| -> Result<_, ()> {
-            let pr_type = self.data.read_at::<U32<Endian>>(0)?.get(self.endian);
-            let pr_datasz = self.data.read_at::<U32<Endian>>(4)?.get(self.endian) as usize;
-            let pr_data = self.data.read_bytes_at(8, pr_datasz)?.0;
-            self.data.skip(util::align(8 + pr_datasz, self.align))?;
-            Ok(GnuProperty { pr_type, pr_data })
-        })()
-        .read_error("Invalid ELF GNU property")
-    }
+
+
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> read::Result<GnuProperty<'data>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Endian: endian::Endian> Iterator for GnuPropertyIterator<'data, Endian> {
     type Item = read::Result<GnuProperty<'data>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next().transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A property in a [`elf::NT_GNU_PROPERTY_TYPE_0`] note.
@@ -283,20 +283,20 @@ impl<'data> GnuProperty<'data> {
     /// Return the property type.
     ///
     /// This is one of the `GNU_PROPERTY_*` constants.
-    pub fn pr_type(&self) -> u32 {
-        self.pr_type
-    }
+    pub fn pr_type(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the property data.
-    pub fn pr_data(&self) -> &'data [u8] {
-        self.pr_data
-    }
+    pub fn pr_data(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// Parse the property data as an unsigned 32-bit integer.
-    pub fn data_u32<E: endian::Endian>(&self, endian: E) -> read::Result<u32> {
-        Bytes(self.pr_data)
-            .read_at::<U32<E>>(0)
-            .read_error("Invalid ELF GNU property data")
-            .map(|val| val.get(endian))
-    }
+    pub fn data_u32<E: endian::Endian>(&self, endian: E) -> read::Result<u32> { unreachable!() 
+
+
+
+
+}
 }

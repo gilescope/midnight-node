@@ -50,15 +50,15 @@ pub trait BitSetLike: Clone + fmt::Debug {
     /// This has a default for backwards compatibility, which simply does a
     /// linear scan through the bits. Implementations are strongly encouraged
     /// to override this.
-    fn count(&self) -> usize {
-        let mut n = 0;
-        for i in 0..self.len() {
-            if self.test(i) {
-                n += 1;
-            }
-        }
-        n
-    }
+    fn count(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! int_bitset {
@@ -101,65 +101,65 @@ int_bitset!(isize);
 #[cfg(feature = "bit-set")]
 #[cfg_attr(docsrs, doc(cfg(feature = "bit-set")))]
 impl BitSetLike for BitSet {
-    fn new_bitset(max: usize) -> Self {
-        BitSet::with_capacity(max)
-    }
+    fn new_bitset(max: usize) -> Self { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.capacity()
-    }
+}
 
-    fn test(&self, bit: usize) -> bool {
-        self.contains(bit)
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn set(&mut self, bit: usize) {
-        self.insert(bit);
-    }
+}
 
-    fn clear(&mut self, bit: usize) {
-        self.remove(bit);
-    }
+    fn test(&self, bit: usize) -> bool { unreachable!() 
 
-    fn count(&self) -> usize {
-        self.len()
-    }
+}
+
+    fn set(&mut self, bit: usize) { unreachable!() 
+
+}
+
+    fn clear(&mut self, bit: usize) { unreachable!() 
+
+}
+
+    fn count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl BitSetLike for Vec<bool> {
-    fn new_bitset(max: usize) -> Self {
-        vec![false; max]
-    }
+    fn new_bitset(max: usize) -> Self { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.len()
-    }
+}
 
-    fn test(&self, bit: usize) -> bool {
-        if bit >= self.len() {
-            false
-        } else {
-            self[bit]
-        }
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn set(&mut self, bit: usize) {
-        if bit >= self.len() {
-            self.resize(bit + 1, false);
-        }
+}
 
-        self[bit] = true;
-    }
+    fn test(&self, bit: usize) -> bool { unreachable!() 
 
-    fn clear(&mut self, bit: usize) {
-        if bit < self.len() {
-            self[bit] = false;
-        }
-    }
 
-    fn count(&self) -> usize {
-        self.iter().filter(|&&b| b).count()
-    }
+
+
+
+}
+
+    fn set(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+}
+
+    fn clear(&mut self, bit: usize) { unreachable!() 
+
+
+
+}
+
+    fn count(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Generates values as a set of bits between the two bounds.
@@ -180,46 +180,46 @@ impl<T: BitSetLike> BitSetStrategy<T> {
     ///
     /// Due to the generics, the functions in the typed submodules are usually
     /// preferable to calling this directly.
-    pub fn new(min: usize, max: usize) -> Self {
-        BitSetStrategy {
-            min,
-            max,
-            mask: None,
-        }
-    }
+    pub fn new(min: usize, max: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Create a strategy which generates values where any bits set (and only
     /// those bits) in `mask` may be set.
-    pub fn masked(mask: T) -> Self {
-        BitSetStrategy {
-            min: 0,
-            max: mask.len(),
-            mask: Some(mask),
-        }
-    }
+    pub fn masked(mask: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: BitSetLike> Strategy for BitSetStrategy<T> {
     type Tree = BitSetValueTree<T>;
     type Value = T;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let mut inner = T::new_bitset(self.max);
-        for bit in self.min..self.max {
-            if self.mask.as_ref().map_or(true, |mask| mask.test(bit))
-                && runner.rng().random()
-            {
-                inner.set(bit);
-            }
-        }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        Ok(BitSetValueTree {
-            inner,
-            shrink: self.min,
-            prev_shrink: None,
-            min_count: 0,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Generates bit sets with a particular number of bits set.
@@ -249,54 +249,54 @@ impl<T: BitSetLike> SampledBitSetStrategy<T> {
     ///
     /// Panics if `size` includes a value that is greater than the number of
     /// bits in `bits`.
-    pub fn new(size: impl Into<SizeRange>, bits: impl Into<SizeRange>) -> Self {
-        let size = size.into();
-        let bits = bits.into();
-        size.assert_nonempty();
+    pub fn new(size: impl Into<SizeRange>, bits: impl Into<SizeRange>) -> Self { unreachable!() 
 
-        let available_bits = bits.end_excl() - bits.start();
-        assert!(
-            size.end_excl() <= available_bits + 1,
-            "Illegal SampledBitSetStrategy: have {} bits available, \
-             but requested size is {}..{}",
-            available_bits,
-            size.start(),
-            size.end_excl()
-        );
-        SampledBitSetStrategy {
-            size,
-            bits,
-            _marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: BitSetLike> Strategy for SampledBitSetStrategy<T> {
     type Tree = BitSetValueTree<T>;
     type Value = T;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let mut bits = T::new_bitset(self.bits.end_excl());
-        let count = sample_uniform_incl(
-            runner,
-            self.size.start(),
-            self.size.end_incl(),
-        );
-        if bits.len() < count {
-            panic!("not enough bits to sample");
-        }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        for bit in self.bits.iter().choose_multiple(runner.rng(), count) {
-            bits.set(bit);
-        }
 
-        Ok(BitSetValueTree {
-            inner: bits,
-            shrink: self.bits.start(),
-            prev_shrink: None,
-            min_count: self.size.start(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Value tree produced by `BitSetStrategy` and `SampledBitSetStrategy`.
@@ -311,38 +311,38 @@ pub struct BitSetValueTree<T: BitSetLike> {
 impl<T: BitSetLike> ValueTree for BitSetValueTree<T> {
     type Value = T;
 
-    fn current(&self) -> T {
-        self.inner.clone()
-    }
+    fn current(&self) -> T { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.inner.count() <= self.min_count {
-            return false;
-        }
+}
 
-        while self.shrink < self.inner.len() && !self.inner.test(self.shrink) {
-            self.shrink += 1;
-        }
+    fn simplify(&mut self) -> bool { unreachable!() 
 
-        if self.shrink >= self.inner.len() {
-            self.prev_shrink = None;
-            false
-        } else {
-            self.prev_shrink = Some(self.shrink);
-            self.inner.clear(self.shrink);
-            self.shrink += 1;
-            true
-        }
-    }
 
-    fn complicate(&mut self) -> bool {
-        if let Some(bit) = self.prev_shrink.take() {
-            self.inner.set(bit);
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 macro_rules! int_api {
@@ -457,15 +457,15 @@ pub(crate) mod varsize {
     impl VarBitSet {
         /// Create a bit set of `len` set values.
         #[cfg(not(feature = "bit-set"))]
-        pub fn saturated(len: usize) -> Self {
-            Self(vec![true; len])
-        }
+        pub fn saturated(len: usize) -> Self { unreachable!() 
+
+}
 
         /// Create a bit set of `len` set values.
         #[cfg(feature = "bit-set")]
-        pub fn saturated(len: usize) -> Self {
-            Self(BitSet::from_bit_vec(BitVec::from_elem(len, true)))
-        }
+        pub fn saturated(len: usize) -> Self { unreachable!() 
+
+}
 
         #[cfg(not(feature = "bit-set"))]
         pub(crate) fn iter<'a>(&'a self) -> impl Iterator<Item = usize> + 'a {
@@ -479,41 +479,41 @@ pub(crate) mod varsize {
     }
 
     impl BitSetLike for VarBitSet {
-        fn new_bitset(max: usize) -> Self {
-            VarBitSet(Inner::new_bitset(max))
-        }
+        fn new_bitset(max: usize) -> Self { unreachable!() 
 
-        fn len(&self) -> usize {
-            BitSetLike::len(&self.0)
-        }
+}
 
-        fn test(&self, bit: usize) -> bool {
-            BitSetLike::test(&self.0, bit)
-        }
+        fn len(&self) -> usize { unreachable!() 
 
-        fn set(&mut self, bit: usize) {
-            BitSetLike::set(&mut self.0, bit);
-        }
+}
 
-        fn clear(&mut self, bit: usize) {
-            BitSetLike::clear(&mut self.0, bit);
-        }
+        fn test(&self, bit: usize) -> bool { unreachable!() 
 
-        fn count(&self) -> usize {
-            BitSetLike::count(&self.0)
-        }
+}
+
+        fn set(&mut self, bit: usize) { unreachable!() 
+
+}
+
+        fn clear(&mut self, bit: usize) { unreachable!() 
+
+}
+
+        fn count(&self) -> usize { unreachable!() 
+
+}
     }
 
     impl FromIterator<usize> for VarBitSet {
-        fn from_iter<T: IntoIterator<Item = usize>>(into_iter: T) -> Self {
-            let iter = into_iter.into_iter();
-            let lower_bound = iter.size_hint().0;
-            let mut bits = VarBitSet::new_bitset(lower_bound);
-            for bit in iter {
-                bits.set(bit);
-            }
-            bits
-        }
+        fn from_iter<T: IntoIterator<Item = usize>>(into_iter: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     /*
@@ -529,9 +529,9 @@ pub(crate) mod varsize {
     pub(crate) fn sampled(
         size: impl Into<SizeRange>,
         bits: impl Into<SizeRange>,
-    ) -> SampledBitSetStrategy<VarBitSet> {
-        SampledBitSetStrategy::new(size, bits)
-    }
+    ) -> SampledBitSetStrategy<VarBitSet> { unreachable!() 
+
+}
 }
 
 pub use self::varsize::VarBitSet;

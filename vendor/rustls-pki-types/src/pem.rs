@@ -34,11 +34,11 @@ pub trait PemObject: Sized {
     ///
     /// [`Error::NoItemsFound`] is returned if no such items are found.
     #[cfg(feature = "std")]
-    fn from_pem_file(file_name: impl AsRef<std::path::Path>) -> Result<Self, Error> {
-        Self::pem_file_iter(file_name)?
-            .next()
-            .unwrap_or(Err(Error::NoItemsFound))
-    }
+    fn from_pem_file(file_name: impl AsRef<std::path::Path>) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Iterate over all sections of this type from the PEM contents of the named file.
     ///
@@ -196,9 +196,9 @@ impl<'a, T: PemObject> SliceIter<'a, T> {
     /// This is the slice immediately following the most
     /// recently returned item from `next()`.
     #[doc(hidden)]
-    pub fn remainder(&self) -> &'a [u8] {
-        self.current
-    }
+    pub fn remainder(&self) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<T: PemObject> Iterator for SliceIter<'_, T> {
@@ -219,9 +219,9 @@ impl<T: PemObject> Iterator for SliceIter<'_, T> {
 }
 
 impl PemObject for (SectionKind, Vec<u8>) {
-    fn from_pem(kind: SectionKind, der: Vec<u8>) -> Option<Self> {
-        Some((kind, der))
-    }
+    fn from_pem(kind: SectionKind, der: Vec<u8>) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// Extract and decode the next supported PEM section from `rd`.
@@ -230,10 +230,10 @@ impl PemObject for (SectionKind, Vec<u8>) {
 /// - Underlying IO errors produce a `Err(...)`
 /// - Otherwise each decoded section is returned with a `Ok(Some(...))`
 #[cfg(feature = "std")]
-pub fn from_buf(rd: &mut dyn io::BufRead) -> Result<Option<(SectionKind, Vec<u8>)>, Error> {
-    let mut b64buf = Vec::with_capacity(1024);
-    let mut line = Vec::with_capacity(80);
-    from_buf_inner(rd, &mut line, &mut b64buf)
+pub fn from_buf(rd: &mut dyn io::BufRead) -> Result<Option<(SectionKind, Vec<u8>)>, Error> { unreachable!() 
+
+
+
 }
 
 #[cfg(feature = "std")]

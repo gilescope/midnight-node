@@ -42,27 +42,27 @@ pub enum Dst {
 
 impl Dst {
     /// Returns true when this value is equal to `Dst::Yes`.
-    pub fn is_dst(self) -> bool {
-        matches!(self, Dst::Yes)
-    }
+    pub fn is_dst(self) -> bool { unreachable!() 
+
+}
 
     /// Returns true when this value is equal to `Dst::No`.
     ///
     /// `std` in this context refers to "standard time." That is, it is the
     /// offset from UTC used when DST is not in effect.
-    pub fn is_std(self) -> bool {
-        matches!(self, Dst::No)
-    }
+    pub fn is_std(self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<bool> for Dst {
-    fn from(is_dst: bool) -> Dst {
-        if is_dst {
-            Dst::Yes
-        } else {
-            Dst::No
-        }
-    }
+    fn from(is_dst: bool) -> Dst { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Represents a fixed time zone offset.
@@ -261,9 +261,9 @@ impl Offset {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_hours(hours: i8) -> Result<Offset, Error> {
-        Offset::from_seconds(i32::from(hours) * b::SECS_PER_HOUR_32)
-    }
+    pub fn from_hours(hours: i8) -> Result<Offset, Error> { unreachable!() 
+
+}
 
     /// Creates a new time zone offset in a `const` context from a given number
     /// of seconds.
@@ -291,10 +291,10 @@ impl Offset {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_seconds(seconds: i32) -> Result<Offset, Error> {
-        let span = b::OffsetTotalSeconds::check(seconds)?;
-        Ok(Offset::from_seconds_unchecked(span))
-    }
+    pub fn from_seconds(seconds: i32) -> Result<Offset, Error> { unreachable!() 
+
+
+}
 
     /// Returns the total number of seconds in this offset.
     ///
@@ -337,9 +337,9 @@ impl Offset {
     /// // It's also available via the `-` operator:
     /// assert_eq!(-tz::offset(-5), tz::offset(5));
     /// ```
-    pub fn negate(self) -> Offset {
-        Offset { span: -self.span }
-    }
+    pub fn negate(self) -> Offset { unreachable!() 
+
+}
 
     /// Returns the "sign number" or "signum" of this offset.
     ///
@@ -356,9 +356,9 @@ impl Offset {
     /// assert_eq!(tz::offset(-5).signum(), -1);
     /// ```
     #[inline]
-    pub fn signum(self) -> i8 {
-        b::Sign::from(self.seconds()).as_i8()
-    }
+    pub fn signum(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns true if and only if this offset is positive.
     ///
@@ -373,9 +373,9 @@ impl Offset {
     /// assert!(!tz::offset(0).is_positive());
     /// assert!(!tz::offset(-5).is_positive());
     /// ```
-    pub fn is_positive(self) -> bool {
-        self.seconds() > 0
-    }
+    pub fn is_positive(self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if this offset is less than zero.
     ///
@@ -388,9 +388,9 @@ impl Offset {
     /// assert!(!tz::offset(0).is_negative());
     /// assert!(tz::offset(-5).is_negative());
     /// ```
-    pub fn is_negative(self) -> bool {
-        self.seconds() < 0
-    }
+    pub fn is_negative(self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if this offset is zero.
     ///
@@ -405,9 +405,9 @@ impl Offset {
     /// assert!(tz::offset(0).is_zero());
     /// assert!(!tz::offset(-5).is_zero());
     /// ```
-    pub fn is_zero(self) -> bool {
-        self.seconds() == 0
-    }
+    pub fn is_zero(self) -> bool { unreachable!() 
+
+}
 
     /// Converts this offset into a [`TimeZone`].
     ///
@@ -425,9 +425,9 @@ impl Offset {
     ///     "1969-12-31T20:00:00",
     /// );
     /// ```
-    pub fn to_time_zone(self) -> TimeZone {
-        TimeZone::fixed(self)
-    }
+    pub fn to_time_zone(self) -> TimeZone { unreachable!() 
+
+}
 
     /// Converts the given timestamp to a civil datetime using this offset.
     ///
@@ -508,12 +508,12 @@ impl Offset {
     pub fn to_timestamp(
         self,
         dt: civil::DateTime,
-    ) -> Result<Timestamp, Error> {
-        let its =
-            dt.to_idatetime_const().to_timestamp(self.to_ioffset_const());
-        Timestamp::new(its.second, its.nanosecond)
-            .context(E::ConvertDateTimeToTimestamp { offset: self })
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Adds the given span of time to this offset.
     ///
@@ -614,35 +614,35 @@ impl Offset {
     pub fn checked_add<A: Into<OffsetArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Offset, Error> {
-        let duration: OffsetArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<Offset, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<Offset, Error> {
-        if let Some(err) = span.smallest_non_time_non_zero_unit_error() {
-            return Err(err);
-        }
+    fn checked_add_span(self, span: &Span) -> Result<Offset, Error> { unreachable!() 
 
-        let span = b::OffsetTotalSeconds::check(
-            span.to_invariant_duration().as_secs(),
-        )?;
-        // No overflow is possible here because even `Offset::MIN +
-        // Offset::MIN` fits into an `i32`. And note that the number of seconds
-        // in the span is limited to the range supported by `Offset`.
-        Offset::from_seconds(span + self.seconds())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<Offset, Error> {
-        let duration = b::OffsetTotalSeconds::check(duration.as_secs())
-            .context(E::OverflowAddSignedDuration)?;
-        Offset::from_seconds(duration + self.seconds())
-    }
+    ) -> Result<Offset, Error> { unreachable!() 
+
+
+
+}
 
     /// This routine is identical to [`Offset::checked_add`] with the duration
     /// negated.
@@ -678,10 +678,10 @@ impl Offset {
     pub fn checked_sub<A: Into<OffsetArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Offset, Error> {
-        let duration: OffsetArithmetic = duration.into();
-        duration.checked_neg().and_then(|oa| oa.checked_add(self))
-    }
+    ) -> Result<Offset, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Offset::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -713,16 +713,16 @@ impl Offset {
     pub fn saturating_add<A: Into<OffsetArithmetic>>(
         self,
         duration: A,
-    ) -> Offset {
-        let duration: OffsetArithmetic = duration.into();
-        self.checked_add(duration).unwrap_or_else(|_| {
-            if duration.is_negative() {
-                Offset::MIN
-            } else {
-                Offset::MAX
-            }
-        })
-    }
+    ) -> Offset { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Offset::saturating_add`] with the span
     /// parameter negated.
@@ -753,11 +753,11 @@ impl Offset {
     pub fn saturating_sub<A: Into<OffsetArithmetic>>(
         self,
         duration: A,
-    ) -> Offset {
-        let duration: OffsetArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else { return Offset::MIN };
-        self.saturating_add(duration)
-    }
+    ) -> Offset { unreachable!() 
+
+
+
+}
 
     /// Returns the span of time from this offset until the other given.
     ///
@@ -790,12 +790,12 @@ impl Offset {
     /// );
     /// ```
     #[inline]
-    pub fn until(self, other: Offset) -> Span {
-        // OK because `Offset::MIN - Offset::MAX` will
-        // never overflow `i32`.
-        let diff = other.seconds() - self.seconds();
-        Span::new().seconds(diff)
-    }
+    pub fn until(self, other: Offset) -> Span { unreachable!() 
+
+
+
+
+}
 
     /// Returns the span of time since the other offset given from this offset.
     ///
@@ -823,9 +823,9 @@ impl Offset {
     /// );
     /// ```
     #[inline]
-    pub fn since(self, other: Offset) -> Span {
-        self.until(other).negate()
-    }
+    pub fn since(self, other: Offset) -> Span { unreachable!() 
+
+}
 
     /// Returns an absolute duration representing the difference in time from
     /// this offset until the given `other` offset.
@@ -859,9 +859,9 @@ impl Offset {
     /// );
     /// ```
     #[inline]
-    pub fn duration_until(self, other: Offset) -> SignedDuration {
-        SignedDuration::offset_until(self, other)
-    }
+    pub fn duration_until(self, other: Offset) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`Offset::duration_until`], but the order
     /// of the parameters is flipped.
@@ -881,9 +881,9 @@ impl Offset {
     /// );
     /// ```
     #[inline]
-    pub fn duration_since(self, other: Offset) -> SignedDuration {
-        SignedDuration::offset_until(other, self)
-    }
+    pub fn duration_since(self, other: Offset) -> SignedDuration { unreachable!() 
+
+}
 
     /// Returns a new offset that is rounded according to the given
     /// configuration.
@@ -957,10 +957,10 @@ impl Offset {
     pub fn round<R: Into<OffsetRound>>(
         self,
         options: R,
-    ) -> Result<Offset, Error> {
-        let options: OffsetRound = options.into();
-        options.round(self)
-    }
+    ) -> Result<Offset, Error> { unreachable!() 
+
+
+}
 }
 
 impl Offset {
@@ -1007,19 +1007,19 @@ impl Offset {
     }
 
     #[inline]
-    pub(crate) fn part_hours(self) -> i8 {
-        (self.seconds() / b::SECS_PER_HOUR_32) as i8
-    }
+    pub(crate) fn part_hours(self) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn part_minutes(self) -> i8 {
-        ((self.seconds() / b::SECS_PER_MIN_32) % b::MINS_PER_HOUR_32) as i8
-    }
+    pub(crate) fn part_minutes(self) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn part_seconds(self) -> i8 {
-        (self.seconds() % b::SECS_PER_MIN_32) as i8
-    }
+    pub(crate) fn part_seconds(self) -> i8 { unreachable!() 
+
+}
 
     #[inline]
     const fn to_ioffset_const(self) -> IOffset {
@@ -1037,16 +1037,16 @@ impl Offset {
     }
 
     #[inline]
-    pub(crate) fn to_array_str(&self) -> ArrayStr<9> {
-        use core::fmt::Write;
+    pub(crate) fn to_array_str(&self) -> ArrayStr<9> { unreachable!() 
 
-        let mut dst = ArrayStr::new("").unwrap();
-        // OK because the string representation of an offset
-        // can never exceed 9 bytes. The longest possible, e.g.,
-        // is `-25:59:59`.
-        write!(&mut dst, "{}", self).unwrap();
-        dst
-    }
+
+
+
+
+
+
+
+}
 
     /// Round this offset to the nearest minute and returns the hour/minute
     /// components as unsigned integers.
@@ -1060,76 +1060,76 @@ impl Offset {
     /// A pathological case is the minimum or maximum offset. In this case,
     /// truncation is used instead of rounding to the nearest whole minute.
     #[inline]
-    pub(crate) fn round_to_nearest_minute(self) -> (u8, u8) {
-        #[inline(never)]
-        #[cold]
-        fn round(mut hours: u8, mut minutes: u8) -> (u8, u8) {
-            const MAX_HOURS: u8 = b::OffsetHours::MAX.unsigned_abs();
-            const MAX_MINS: u8 = b::OffsetMinutes::MAX.unsigned_abs();
+    pub(crate) fn round_to_nearest_minute(self) -> (u8, u8) { unreachable!() 
 
-            if minutes == 59 {
-                hours += 1;
-                minutes = 0;
-                // An edge case: if rounding results in an offset beyond
-                // Jiff's boundaries, then we truncate to the max (or min)
-                // offset supported.
-                if hours > MAX_HOURS {
-                    hours = MAX_HOURS;
-                    minutes = MAX_MINS;
-                }
-            } else {
-                minutes += 1;
-            }
-            (hours, minutes)
-        }
 
-        let total_seconds = self.seconds().unsigned_abs();
-        let hours = (total_seconds / (60 * 60)) as u8;
-        let minutes = ((total_seconds / 60) % 60) as u8;
-        let seconds = (total_seconds % 60) as u8;
 
-        // RFCs 2822, 3339 and 9557 require that time zone offsets are an
-        // integral number of minutes. While rounding based on seconds doesn't
-        // seem clearly indicated, the `1937-01-01T12:00:27.87+00:20` example
-        // in RFC 3339 seems to suggest that the number of minutes should be
-        // "as close as possible" to the actual offset. So we just do basic
-        // rounding here.
-        if seconds >= 30 {
-            return round(hours, minutes);
-        }
-        (hours, minutes)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for Offset {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let sign = if self.is_negative() { "-" } else { "" };
-        write!(
-            f,
-            "{sign}{:02}:{:02}:{:02}",
-            self.part_hours().unsigned_abs(),
-            self.part_minutes().unsigned_abs(),
-            self.part_seconds().unsigned_abs(),
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for Offset {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let sign = if self.is_negative() { "-" } else { "+" };
-        let hours = self.part_hours().unsigned_abs();
-        let minutes = self.part_minutes().unsigned_abs();
-        let seconds = self.part_seconds().unsigned_abs();
-        if hours == 0 && minutes == 0 && seconds == 0 {
-            f.write_str("+00")
-        } else if hours != 0 && minutes == 0 && seconds == 0 {
-            write!(f, "{sign}{hours:02}")
-        } else if minutes != 0 && seconds == 0 {
-            write!(f, "{sign}{hours:02}:{minutes:02}")
-        } else {
-            write!(f, "{sign}{hours:02}:{minutes:02}:{seconds:02}")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Adds a span of time to an offset. This panics on overflow.
@@ -1139,10 +1139,10 @@ impl Add<Span> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn add(self, rhs: Span) -> Offset {
-        self.checked_add(rhs)
-            .expect("adding span to offset should not overflow")
-    }
+    fn add(self, rhs: Span) -> Offset { unreachable!() 
+
+
+}
 }
 
 /// Adds a span of time to an offset in place. This panics on overflow.
@@ -1150,9 +1150,9 @@ impl Add<Span> for Offset {
 /// For checked arithmetic, see [`Offset::checked_add`].
 impl AddAssign<Span> for Offset {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from an offset. This panics on overflow.
@@ -1162,10 +1162,10 @@ impl Sub<Span> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Offset {
-        self.checked_sub(rhs)
-            .expect("subtracting span from offsetsshould not overflow")
-    }
+    fn sub(self, rhs: Span) -> Offset { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a span of time from an offset in place. This panics on overflow.
@@ -1173,9 +1173,9 @@ impl Sub<Span> for Offset {
 /// For checked arithmetic, see [`Offset::checked_sub`].
 impl SubAssign<Span> for Offset {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two offsets.
@@ -1186,9 +1186,9 @@ impl Sub for Offset {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: Offset) -> Span {
-        self.since(rhs)
-    }
+    fn sub(self, rhs: Offset) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time to an offset. This panics on overflow.
@@ -1198,10 +1198,10 @@ impl Add<SignedDuration> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Offset {
-        self.checked_add(rhs)
-            .expect("adding signed duration to offset should not overflow")
-    }
+    fn add(self, rhs: SignedDuration) -> Offset { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to an offset in place. This panics on
@@ -1210,9 +1210,9 @@ impl Add<SignedDuration> for Offset {
 /// For checked arithmetic, see [`Offset::checked_add`].
 impl AddAssign<SignedDuration> for Offset {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time from an offset. This panics on
@@ -1223,11 +1223,11 @@ impl Sub<SignedDuration> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Offset {
-        self.checked_sub(rhs).expect(
-            "subtracting signed duration from offsetsshould not overflow",
-        )
-    }
+    fn sub(self, rhs: SignedDuration) -> Offset { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts a signed duration of time from an offset in place. This panics on
@@ -1236,9 +1236,9 @@ impl Sub<SignedDuration> for Offset {
 /// For checked arithmetic, see [`Offset::checked_sub`].
 impl SubAssign<SignedDuration> for Offset {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time to an offset. This panics on overflow.
@@ -1248,10 +1248,10 @@ impl Add<UnsignedDuration> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Offset {
-        self.checked_add(rhs)
-            .expect("adding unsigned duration to offset should not overflow")
-    }
+    fn add(self, rhs: UnsignedDuration) -> Offset { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to an offset in place. This panics on
@@ -1260,9 +1260,9 @@ impl Add<UnsignedDuration> for Offset {
 /// For checked arithmetic, see [`Offset::checked_add`].
 impl AddAssign<UnsignedDuration> for Offset {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time from an offset. This panics on
@@ -1273,11 +1273,11 @@ impl Sub<UnsignedDuration> for Offset {
     type Output = Offset;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Offset {
-        self.checked_sub(rhs).expect(
-            "subtracting unsigned duration from offsetsshould not overflow",
-        )
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Offset { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from an offset in place. This panics
@@ -1286,9 +1286,9 @@ impl Sub<UnsignedDuration> for Offset {
 /// For checked arithmetic, see [`Offset::checked_sub`].
 impl SubAssign<UnsignedDuration> for Offset {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Negate this offset.
@@ -1301,9 +1301,9 @@ impl Neg for Offset {
     type Output = Offset;
 
     #[inline]
-    fn neg(self) -> Offset {
-        self.negate()
-    }
+    fn neg(self) -> Offset { unreachable!() 
+
+}
 }
 
 /// Converts a `SignedDuration` to a time zone offset.
@@ -1335,19 +1335,19 @@ impl Neg for Offset {
 impl TryFrom<SignedDuration> for Offset {
     type Error = Error;
 
-    fn try_from(sdur: SignedDuration) -> Result<Offset, Error> {
-        let mut seconds = sdur.as_secs();
-        let subsec = sdur.subsec_nanos();
-        if subsec >= 500_000_000 {
-            seconds = seconds.saturating_add(1);
-        } else if subsec <= -500_000_000 {
-            seconds = seconds.saturating_sub(1);
-        }
-        let seconds =
-            i32::try_from(seconds).map_err(|_| E::OverflowSignedDuration)?;
-        Offset::from_seconds(seconds)
-            .map_err(|_| Error::from(E::OverflowSignedDuration))
-    }
+    fn try_from(sdur: SignedDuration) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Options for [`Offset::checked_add`] and [`Offset::checked_sub`].
@@ -1386,62 +1386,62 @@ pub struct OffsetArithmetic {
 
 impl OffsetArithmetic {
     #[inline]
-    fn checked_add(self, offset: Offset) -> Result<Offset, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => offset.checked_add_span(span),
-            SDuration::Absolute(sdur) => offset.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, offset: Offset) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<OffsetArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(OffsetArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<OffsetArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for OffsetArithmetic {
-    fn from(span: Span) -> OffsetArithmetic {
-        let duration = Duration::from(span);
-        OffsetArithmetic { duration }
-    }
+    fn from(span: Span) -> OffsetArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for OffsetArithmetic {
-    fn from(sdur: SignedDuration) -> OffsetArithmetic {
-        let duration = Duration::from(sdur);
-        OffsetArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> OffsetArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for OffsetArithmetic {
-    fn from(udur: UnsignedDuration) -> OffsetArithmetic {
-        let duration = Duration::from(udur);
-        OffsetArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> OffsetArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for OffsetArithmetic {
-    fn from(span: &'a Span) -> OffsetArithmetic {
-        OffsetArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> OffsetArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for OffsetArithmetic {
-    fn from(sdur: &'a SignedDuration) -> OffsetArithmetic {
-        OffsetArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> OffsetArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for OffsetArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> OffsetArithmetic {
-        OffsetArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> OffsetArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`Offset::round`].
@@ -1494,13 +1494,13 @@ impl OffsetRound {
     ///
     /// The default configuration does no rounding.
     #[inline]
-    pub fn new() -> OffsetRound {
-        OffsetRound {
-            smallest: Unit::Second,
-            mode: RoundMode::HalfExpand,
-            increment: 1,
-        }
-    }
+    pub fn new() -> OffsetRound { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the offset returned. These are the
     /// units that the offset is rounded to.
@@ -1522,9 +1522,9 @@ impl OffsetRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> OffsetRound {
-        OffsetRound { smallest: unit, ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> OffsetRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -1556,9 +1556,9 @@ impl OffsetRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> OffsetRound {
-        OffsetRound { mode, ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> OffsetRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -1591,39 +1591,39 @@ impl OffsetRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> OffsetRound {
-        OffsetRound { increment, ..self }
-    }
+    pub fn increment(self, increment: i64) -> OffsetRound { unreachable!() 
+
+}
 
     /// Does the actual offset rounding.
-    fn round(&self, offset: Offset) -> Result<Offset, Error> {
-        let increment = Increment::for_offset(self.smallest, self.increment)?;
-        // let rounded_sdur = SignedDuration::from(offset).round(self.0)?;
-        let rounded = increment
-            .round(self.mode, SignedDuration::from(offset))
-            .context(E::RoundOverflow)?;
-        Offset::try_from(rounded)
-            .map_err(|_| b::OffsetTotalSeconds::error())
-            .context(E::RoundOverflow)
-    }
+    fn round(&self, offset: Offset) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for OffsetRound {
-    fn default() -> OffsetRound {
-        OffsetRound::new()
-    }
+    fn default() -> OffsetRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for OffsetRound {
-    fn from(unit: Unit) -> OffsetRound {
-        OffsetRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> OffsetRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for OffsetRound {
-    fn from((unit, increment): (Unit, i64)) -> OffsetRound {
-        OffsetRound::default().smallest(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> OffsetRound { unreachable!() 
+
+}
 }
 
 /// Configuration for resolving disparities between an offset and a time zone.
@@ -1822,9 +1822,9 @@ impl OffsetConflict {
         dt: civil::DateTime,
         offset: Offset,
         tz: TimeZone,
-    ) -> Result<AmbiguousZoned, Error> {
-        self.resolve_with(dt, offset, tz, |off1, off2| off1 == off2)
-    }
+    ) -> Result<AmbiguousZoned, Error> { unreachable!() 
+
+}
 
     /// Resolve a potential conflict between an [`Offset`] and a [`TimeZone`]
     /// using the given definition of equality for an `Offset`.
@@ -1957,29 +1957,29 @@ impl OffsetConflict {
     ) -> Result<AmbiguousZoned, Error>
     where
         F: FnMut(Offset, Offset) -> bool,
-    {
-        match self {
-            // In this case, we ignore any TZ annotation (although still
-            // require that it exists) and always use the provided offset.
-            OffsetConflict::AlwaysOffset => {
-                let kind = AmbiguousOffset::Unambiguous { offset };
-                Ok(AmbiguousTimestamp::new(dt, kind).into_ambiguous_zoned(tz))
-            }
-            // In this case, we ignore any provided offset and always use the
-            // time zone annotation.
-            OffsetConflict::AlwaysTimeZone => Ok(tz.into_ambiguous_zoned(dt)),
-            // In this case, we use the offset if it's correct, but otherwise
-            // fall back to the time zone annotation if it's not.
-            OffsetConflict::PreferOffset => Ok(
-                OffsetConflict::resolve_via_prefer(dt, offset, tz, is_equal),
-            ),
-            // In this case, if the offset isn't possible for the provided time
-            // zone annotation, then we return an error.
-            OffsetConflict::Reject => {
-                OffsetConflict::resolve_via_reject(dt, offset, tz, is_equal)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a parsed datetime, a parsed offset and a parsed time zone, this
     /// attempts to resolve the datetime to a particular instant based on the
@@ -1995,25 +1995,25 @@ impl OffsetConflict {
         given: Offset,
         tz: TimeZone,
         mut is_equal: impl FnMut(Offset, Offset) -> bool,
-    ) -> AmbiguousZoned {
-        use crate::tz::AmbiguousOffset::*;
+    ) -> AmbiguousZoned { unreachable!() 
 
-        let amb = tz.to_ambiguous_timestamp(dt);
-        match amb.offset() {
-            // We only look for folds because we consider all offsets for gaps
-            // to be invalid. Which is consistent with how they're treated as
-            // `OffsetConflict::Reject`. Thus, like any other invalid offset,
-            // we fallback to disambiguation (which is handled by the caller).
-            Fold { before, after }
-                if is_equal(given, before) || is_equal(given, after) =>
-            {
-                let kind = Unambiguous { offset: given };
-                AmbiguousTimestamp::new(dt, kind)
-            }
-            _ => amb,
-        }
-        .into_ambiguous_zoned(tz)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a parsed datetime, a parsed offset and a parsed time zone, this
     /// attempts to resolve the datetime to a particular instant based on the
@@ -2032,51 +2032,51 @@ impl OffsetConflict {
         given: Offset,
         tz: TimeZone,
         mut is_equal: impl FnMut(Offset, Offset) -> bool,
-    ) -> Result<AmbiguousZoned, Error> {
-        use crate::tz::AmbiguousOffset::*;
+    ) -> Result<AmbiguousZoned, Error> { unreachable!() 
 
-        let amb = tz.to_ambiguous_timestamp(dt);
-        match amb.offset() {
-            Unambiguous { offset } if !is_equal(given, offset) => {
-                Err(Error::from(E::ResolveRejectUnambiguous {
-                    given,
-                    offset,
-                    tz,
-                }))
-            }
-            Unambiguous { .. } => Ok(amb.into_ambiguous_zoned(tz)),
-            Gap { before, after } => {
-                // In `jiff 0.1`, we reported an error when we found a gap
-                // where neither offset matched what was given. But now we
-                // report an error whenever we find a gap, as we consider
-                // all offsets to be invalid for the gap. This now matches
-                // Temporal's behavior which I think is more consistent. And in
-                // particular, this makes it more consistent with the behavior
-                // of `PreferOffset` when a gap is found (which was also
-                // changed to treat all offsets in a gap as invalid).
-                //
-                // Ref: https://github.com/tc39/proposal-temporal/issues/2892
-                Err(Error::from(E::ResolveRejectGap {
-                    given,
-                    before,
-                    after,
-                    tz,
-                }))
-            }
-            Fold { before, after }
-                if !is_equal(given, before) && !is_equal(given, after) =>
-            {
-                Err(Error::from(E::ResolveRejectFold {
-                    given,
-                    before,
-                    after,
-                    tz,
-                }))
-            }
-            Fold { .. } => {
-                let kind = Unambiguous { offset: given };
-                Ok(AmbiguousTimestamp::new(dt, kind).into_ambiguous_zoned(tz))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -73,19 +73,19 @@ pub fn tls_config() -> ClientConfig {
 #[deprecated(since = "0.4.0", note = "use the `BuilderVerifierExt` instead")]
 pub fn tls_config_with_provider(
     provider: Arc<rustls::crypto::CryptoProvider>,
-) -> Result<ClientConfig, rustls::Error> {
-    Ok(ClientConfig::builder_with_provider(provider)
-        .with_safe_default_protocol_versions()?
-        .with_platform_verifier()
-        .with_no_client_auth())
+) -> Result<ClientConfig, rustls::Error> { unreachable!() 
+
+
+
+
 }
 
 /// Exposed for debugging certificate issues with standalone tools.
 ///
 /// This is not intended for production use, you should use [tls_config] instead.
 #[cfg(feature = "dbg")]
-pub fn verifier_for_dbg(root: &[u8]) -> Arc<dyn rustls::client::danger::ServerCertVerifier> {
-    Arc::new(Verifier::new_with_fake_root(root))
+pub fn verifier_for_dbg(root: &[u8]) -> Arc<dyn rustls::client::danger::ServerCertVerifier> { unreachable!() 
+
 }
 
 /// Extension trait to help configure [`ClientConfig`]s with the platform verifier.

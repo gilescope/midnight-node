@@ -178,7 +178,7 @@ pub trait Decoder {
     fn framed<T: AsyncRead + AsyncWrite + Sized>(self, io: T) -> Framed<T, Self>
     where
         Self: Sized,
-    {
-        Framed::new(io, self)
-    }
+    { unreachable!() 
+
+}
 }

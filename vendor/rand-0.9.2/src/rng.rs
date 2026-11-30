@@ -121,9 +121,9 @@ pub trait Rng: RngCore {
     where
         Self: Sized,
         StandardUniform: Distribution<T>,
-    {
-        StandardUniform.sample_iter(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Generate a random value in the given range.
     ///
@@ -162,10 +162,10 @@ pub trait Rng: RngCore {
     where
         T: SampleUniform,
         R: SampleRange<T>,
-    {
-        assert!(!range.is_empty(), "cannot sample empty range");
-        range.sample_single(self).unwrap()
-    }
+    { unreachable!() 
+
+
+}
 
     /// Return a bool with a probability `p` of being true.
     ///
@@ -188,12 +188,12 @@ pub trait Rng: RngCore {
     /// [`Bernoulli`]: distr::Bernoulli
     #[inline]
     #[track_caller]
-    fn random_bool(&mut self, p: f64) -> bool {
-        match distr::Bernoulli::new(p) {
-            Ok(d) => self.sample(d),
-            Err(_) => panic!("p={:?} is outside range [0.0, 1.0]", p),
-        }
-    }
+    fn random_bool(&mut self, p: f64) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return a bool with a probability of `numerator/denominator` of being
     /// true.
@@ -222,15 +222,15 @@ pub trait Rng: RngCore {
     /// [`Bernoulli`]: distr::Bernoulli
     #[inline]
     #[track_caller]
-    fn random_ratio(&mut self, numerator: u32, denominator: u32) -> bool {
-        match distr::Bernoulli::from_ratio(numerator, denominator) {
-            Ok(d) => self.sample(d),
-            Err(_) => panic!(
-                "p={}/{} is outside range [0.0, 1.0]",
-                numerator, denominator
-            ),
-        }
-    }
+    fn random_ratio(&mut self, numerator: u32, denominator: u32) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sample a new value, using the given distribution.
     ///
@@ -287,9 +287,9 @@ pub trait Rng: RngCore {
     where
         D: Distribution<T>,
         Self: Sized,
-    {
-        distr.sample_iter(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Fill any type implementing [`Fill`] with random data
     ///
@@ -311,9 +311,9 @@ pub trait Rng: RngCore {
     ///
     /// [`fill_bytes`]: RngCore::fill_bytes
     #[track_caller]
-    fn fill<T: Fill + ?Sized>(&mut self, dest: &mut T) {
-        dest.fill(self)
-    }
+    fn fill<T: Fill + ?Sized>(&mut self, dest: &mut T) { unreachable!() 
+
+}
 
     /// Alias for [`Rng::random`].
     #[inline]
@@ -324,9 +324,9 @@ pub trait Rng: RngCore {
     fn r#gen<T>(&mut self) -> T
     where
         StandardUniform: Distribution<T>,
-    {
-        self.random()
-    }
+    { unreachable!() 
+
+}
 
     /// Alias for [`Rng::random_range`].
     #[inline]
@@ -335,23 +335,23 @@ pub trait Rng: RngCore {
     where
         T: SampleUniform,
         R: SampleRange<T>,
-    {
-        self.random_range(range)
-    }
+    { unreachable!() 
+
+}
 
     /// Alias for [`Rng::random_bool`].
     #[inline]
     #[deprecated(since = "0.9.0", note = "Renamed to `random_bool`")]
-    fn gen_bool(&mut self, p: f64) -> bool {
-        self.random_bool(p)
-    }
+    fn gen_bool(&mut self, p: f64) -> bool { unreachable!() 
+
+}
 
     /// Alias for [`Rng::random_ratio`].
     #[inline]
     #[deprecated(since = "0.9.0", note = "Renamed to `random_ratio`")]
-    fn gen_ratio(&mut self, numerator: u32, denominator: u32) -> bool {
-        self.random_ratio(numerator, denominator)
-    }
+    fn gen_ratio(&mut self, numerator: u32, denominator: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<R: RngCore + ?Sized> Rng for R {}
@@ -388,9 +388,9 @@ macro_rules! impl_fill_each {
 impl_fill_each!(bool, char, f32, f64,);
 
 impl Fill for [u8] {
-    fn fill<R: Rng + ?Sized>(&mut self, rng: &mut R) {
-        rng.fill_bytes(self)
-    }
+    fn fill<R: Rng + ?Sized>(&mut self, rng: &mut R) { unreachable!() 
+
+}
 }
 
 /// Call target for unsafe macros
@@ -471,9 +471,9 @@ impl<T, const N: usize> Fill for [T; N]
 where
     [T]: Fill,
 {
-    fn fill<R: Rng + ?Sized>(&mut self, rng: &mut R) {
-        <[T] as Fill>::fill(self, rng)
-    }
+    fn fill<R: Rng + ?Sized>(&mut self, rng: &mut R) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

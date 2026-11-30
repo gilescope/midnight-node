@@ -30,8 +30,8 @@ pub use crate::ugid::{Gid, RawGid, RawUid, Uid};
 /// [NetBSD]: https://man.netbsd.org/getuid.2
 #[inline]
 #[must_use]
-pub fn getuid() -> Uid {
-    backend::ugid::syscalls::getuid()
+pub fn getuid() -> Uid { unreachable!() 
+
 }
 
 /// `geteuid()`—Returns the process' effective user ID.
@@ -50,8 +50,8 @@ pub fn getuid() -> Uid {
 /// [NetBSD]: https://man.netbsd.org/geteuid.2
 #[inline]
 #[must_use]
-pub fn geteuid() -> Uid {
-    backend::ugid::syscalls::geteuid()
+pub fn geteuid() -> Uid { unreachable!() 
+
 }
 
 /// `getgid()`—Returns the process' real group ID.
@@ -70,8 +70,8 @@ pub fn geteuid() -> Uid {
 /// [NetBSD]: https://man.netbsd.org/getgid.2
 #[inline]
 #[must_use]
-pub fn getgid() -> Gid {
-    backend::ugid::syscalls::getgid()
+pub fn getgid() -> Gid { unreachable!() 
+
 }
 
 /// `getegid()`—Returns the process' effective group ID.
@@ -90,8 +90,8 @@ pub fn getgid() -> Gid {
 /// [NetBSD]: https://man.netbsd.org/getegid.2
 #[inline]
 #[must_use]
-pub fn getegid() -> Gid {
-    backend::ugid::syscalls::getegid()
+pub fn getegid() -> Gid { unreachable!() 
+
 }
 
 /// `getpid()`—Returns the process' ID.
@@ -110,8 +110,8 @@ pub fn getegid() -> Gid {
 /// [NetBSD]: https://man.netbsd.org/getpid.2
 #[inline]
 #[must_use]
-pub fn getpid() -> Pid {
-    backend::pid::syscalls::getpid()
+pub fn getpid() -> Pid { unreachable!() 
+
 }
 
 /// `getppid()`—Returns the parent process' ID.
@@ -134,8 +134,8 @@ pub fn getpid() -> Pid {
 /// [NetBSD]: https://man.netbsd.org/getppid.2
 #[inline]
 #[must_use]
-pub fn getppid() -> Option<Pid> {
-    backend::process::syscalls::getppid()
+pub fn getppid() -> Option<Pid> { unreachable!() 
+
 }
 
 /// `getpgid(pid)`—Returns the process group ID of the given process.
@@ -153,8 +153,8 @@ pub fn getppid() -> Option<Pid> {
 /// [illumos]: https://www.illumos.org/man/2/getpgid
 /// [NetBSD]: https://man.netbsd.org/getpgid.2
 #[inline]
-pub fn getpgid(pid: Option<Pid>) -> io::Result<Pid> {
-    backend::process::syscalls::getpgid(pid)
+pub fn getpgid(pid: Option<Pid>) -> io::Result<Pid> { unreachable!() 
+
 }
 
 /// `setpgid(pid, pgid)`—Sets the process group ID of the given process.
@@ -172,8 +172,8 @@ pub fn getpgid(pid: Option<Pid>) -> io::Result<Pid> {
 /// [illumos]: https://www.illumos.org/man/2/setpgid
 /// [NetBSD]: https://man.netbsd.org/setpgid.2
 #[inline]
-pub fn setpgid(pid: Option<Pid>, pgid: Option<Pid>) -> io::Result<()> {
-    backend::process::syscalls::setpgid(pid, pgid)
+pub fn setpgid(pid: Option<Pid>, pgid: Option<Pid>) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `getpgrp()`—Returns the process' group ID.
@@ -192,8 +192,8 @@ pub fn setpgid(pid: Option<Pid>, pgid: Option<Pid>) -> io::Result<()> {
 /// [NetBSD]: https://man.netbsd.org/getpgrp.2
 #[inline]
 #[must_use]
-pub fn getpgrp() -> Pid {
-    backend::process::syscalls::getpgrp()
+pub fn getpgrp() -> Pid { unreachable!() 
+
 }
 
 /// `getsid(pid)`—Get the session ID of the given process.
@@ -231,8 +231,8 @@ pub fn getsid(pid: Option<Pid>) -> io::Result<Pid> {
 /// [illumos]: https://www.illumos.org/man/2/setsid
 /// [NetBSD]: https://man.netbsd.org/setsid.2
 #[inline]
-pub fn setsid() -> io::Result<Pid> {
-    backend::process::syscalls::setsid()
+pub fn setsid() -> io::Result<Pid> { unreachable!() 
+
 }
 
 /// `getgroups()`—Return a list of the current user's groups.
@@ -249,12 +249,12 @@ pub fn setsid() -> io::Result<Pid> {
 /// [NetBSD]: https://man.netbsd.org/getgroups.2
 #[cfg(feature = "alloc")]
 #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-pub fn getgroups() -> io::Result<Vec<Gid>> {
-    // This code would benefit from having a better way to read into
-    // uninitialized memory, but that requires `unsafe`.
-    let mut buffer = Vec::with_capacity(0);
-    let ngroups = backend::process::syscalls::getgroups(&mut buffer)?;
-    buffer.resize(ngroups, Gid::ROOT);
-    backend::process::syscalls::getgroups(&mut buffer)?;
-    Ok(buffer)
+pub fn getgroups() -> io::Result<Vec<Gid>> { unreachable!() 
+
+
+
+
+
+
+
 }

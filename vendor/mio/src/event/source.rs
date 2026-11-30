@@ -120,20 +120,20 @@ where
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        (**self).register(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn reregister(
         &mut self,
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        (**self).reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
 
-    fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
-        (**self).deregister(registry)
-    }
+}
+
+    fn deregister(&mut self, registry: &Registry) -> io::Result<()> { unreachable!() 
+
+}
 }

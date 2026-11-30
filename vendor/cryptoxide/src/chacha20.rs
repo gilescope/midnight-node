@@ -45,9 +45,9 @@ pub struct ChaCha<const ROUNDS: usize> {
 pub type ChaCha20 = ChaCha<20>;
 
 impl ChaCha<20> {
-    pub fn new_xchacha20(key: &[u8], nonce: &[u8]) -> Self {
-        Self::new_xchacha(key, nonce)
-    }
+    pub fn new_xchacha20(key: &[u8], nonce: &[u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const ROUNDS: usize> ChaCha<ROUNDS> {
@@ -55,107 +55,107 @@ impl<const ROUNDS: usize> ChaCha<ROUNDS> {
     ///
     /// * The key must be 16 or 32 bytes
     /// * The nonce must be 8 or 12 bytes
-    pub fn new(key: &[u8], nonce: &[u8]) -> Self {
-        assert!(key.len() == 16 || key.len() == 32);
-        assert!(nonce.len() == 8 || nonce.len() == 12);
-        assert!(ROUNDS == 8 || ROUNDS == 12 || ROUNDS == 20);
+    pub fn new(key: &[u8], nonce: &[u8]) -> Self { unreachable!() 
 
-        Self {
-            state: ChaChaState::init(key, nonce),
-            output: [0u8; 64],
-            offset: 64,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Create a new XChaCha20 context.
     ///
     /// Key must be 32 bytes and the nonce 24 bytes.
-    pub fn new_xchacha(key: &[u8], nonce: &[u8]) -> Self {
-        assert!(key.len() == 32);
-        assert!(nonce.len() == 24);
-        assert!(ROUNDS == 8 || ROUNDS == 12 || ROUNDS == 20);
+    pub fn new_xchacha(key: &[u8], nonce: &[u8]) -> Self { unreachable!() 
 
-        // HChaCha20 produces a 256-bit output block starting from a 512 bit
-        // input block where (x0,x1,...,x15) where
-        //
-        //  * (x0, x1, x2, x3) is the ChaCha20 constant.
-        //  * (x4, x5, ... x11) is a 256 bit key.
-        //  * (x12, x13, x14, x15) is a 128 bit nonce.
-        let mut xchacha = ChaCha {
-            state: ChaChaState::init(key, &nonce[0..16]),
-            output: [0u8; 64],
-            offset: 64,
-        };
 
-        // Use HChaCha to derive the subkey, and initialize a ChaCha<ROUNDS> instance
-        // with the subkey and the remaining 8 bytes of the nonce.
-        let mut new_key = [0; 32];
-        xchacha.hchacha(&mut new_key);
-        xchacha.state = ChaChaState::init(&new_key, &nonce[16..24]);
 
-        xchacha
-    }
 
-    fn hchacha(&mut self, out: &mut [u8; 32]) {
-        let mut state = self.state.clone();
 
-        // Apply r/2 iterations of the same "double-round" function,
-        // obtaining (z0, z1, ... z15) = doubleround r/2 (x0, x1, ... x15).
-        state.rounds();
 
-        // HChaCha20 then outputs the 256-bit block (z0, z1, z2, z3, z12, z13,
-        // z14, z15).  These correspond to the constant and input positions in
-        // the ChaCha matrix.
-        state.output_ad_bytes(out)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn hchacha(&mut self, out: &mut [u8; 32]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     // put the the next 64 keystream bytes into self.output
-    fn update(&mut self) {
-        let mut state = self.state.clone();
-        state.rounds();
-        state.add_back(&self.state);
+    fn update(&mut self) { unreachable!() 
 
-        state.output_bytes(&mut self.output);
 
-        self.state.increment();
-        self.offset = 0;
-    }
+
+
+
+
+
+
+}
 
     /// Process the input in place through the cipher xoring
     ///
     /// To get only the stream of this cipher, one can just pass the zero
     /// buffer (X xor 0 = X)
-    pub fn process_mut(&mut self, data: &mut [u8]) {
-        let len = data.len();
-        let mut i = 0;
-        while i < len {
-            // If there is no keystream available in the output buffer,
-            // generate the next block.
-            if self.offset == 64 {
-                self.update();
-            }
+    pub fn process_mut(&mut self, data: &mut [u8]) { unreachable!() 
 
-            // Process the min(available keystream, remaining input length).
-            let count = cmp::min(64 - self.offset, len - i);
-            xor_keystream_mut(&mut data[i..i + count], &self.output[self.offset..]);
-            i += count;
-            self.offset += count;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Process the input through the cipher, xoring the byte one-by-one
     ///
     /// the output need to be the same size as the input otherwise
     /// this function will panic.
-    pub fn process(&mut self, input: &[u8], output: &mut [u8]) {
-        assert_eq!(
-            input.len(),
-            output.len(),
-            "chacha::process need to have input and output of the same size"
-        );
-        output.copy_from_slice(input);
-        self.process_mut(output);
-    }
+    pub fn process(&mut self, input: &[u8], output: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

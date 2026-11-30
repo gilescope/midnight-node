@@ -33,10 +33,10 @@ where
     Mach: MachHeader,
     R: ReadRef<'data>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // It's painful to do much better than this
-        f.debug_struct("MachOSectionIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<'data, 'file, Mach, R> Iterator for MachOSectionIterator<'data, 'file, Mach, R>
@@ -80,21 +80,21 @@ where
     R: ReadRef<'data>,
 {
     /// Get the Mach-O file containing this section.
-    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> {
-        self.file
-    }
+    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> { unreachable!() 
+
+}
 
     /// Get the raw Mach-O section structure.
-    pub fn macho_section(&self) -> &'data Mach::Section {
-        self.internal.section
-    }
+    pub fn macho_section(&self) -> &'data Mach::Section { unreachable!() 
+
+}
 
     /// Get the raw Mach-O relocation entries.
-    pub fn macho_relocations(&self) -> Result<&'data [macho::Relocation<Mach::Endian>]> {
-        self.internal
-            .section
-            .relocations(self.file.endian, self.internal.data)
-    }
+    pub fn macho_relocations(&self) -> Result<&'data [macho::Relocation<Mach::Endian>]> { unreachable!() 
+
+
+
+}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.internal
@@ -104,19 +104,19 @@ where
     }
 
     // Try GNU-style "ZLIB" header decompression.
-    fn maybe_compressed_gnu(&self) -> Result<Option<CompressedFileRange>> {
-        if !self
-            .name()
-            .map_or(false, |name| name.starts_with("__zdebug_"))
-        {
-            return Ok(None);
-        }
-        let (section_offset, section_size) = self
-            .file_range()
-            .read_error("Invalid ELF GNU compressed section type")?;
-        gnu_compression::compressed_file_range(self.internal.data, section_offset, section_size)
-            .map(Some)
-    }
+    fn maybe_compressed_gnu(&self) -> Result<Option<CompressedFileRange>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, Mach, R> read::private::Sealed for MachOSection<'data, 'file, Mach, R>
@@ -134,65 +134,65 @@ where
     type RelocationIterator = MachORelocationIterator<'data, 'file, Mach, R>;
 
     #[inline]
-    fn index(&self) -> SectionIndex {
-        self.internal.index
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn address(&self) -> u64 {
-        self.internal.section.addr(self.file.endian).into()
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        self.internal.section.size(self.file.endian).into()
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        let align = self.internal.section.align(self.file.endian);
-        if align < 64 {
-            1 << align
-        } else {
-            0
-        }
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn file_range(&self) -> Option<(u64, u64)> {
-        self.internal.section.file_range(self.file.endian)
-    }
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+}
 
     #[inline]
     fn data(&self) -> Result<&'data [u8]> {
         self.bytes()
     }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
-    fn compressed_file_range(&self) -> Result<CompressedFileRange> {
-        Ok(if let Some(data) = self.maybe_compressed_gnu()? {
-            data
-        } else {
-            CompressedFileRange::none(self.file_range())
-        })
-    }
 
-    fn compressed_data(&self) -> read::Result<CompressedData<'data>> {
-        self.compressed_file_range()?.data(self.file.data)
-    }
+
+
+
+
+}
+
+    fn compressed_file_range(&self) -> Result<CompressedFileRange> { unreachable!() 
+
+
+
+
+
+}
+
+    fn compressed_data(&self) -> read::Result<CompressedData<'data>> { unreachable!() 
+
+}
 
     #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        Ok(self.internal.section.name())
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     #[inline]
     fn name(&self) -> Result<&'data str> {
@@ -202,39 +202,39 @@ where
     }
 
     #[inline]
-    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> {
-        Ok(Some(self.internal.section.segment_name()))
-    }
+    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn segment_name(&self) -> Result<Option<&str>> {
-        Ok(Some(
-            str::from_utf8(self.internal.section.segment_name())
-                .ok()
-                .read_error("Non UTF-8 Mach-O segment name")?,
-        ))
-    }
+    fn segment_name(&self) -> Result<Option<&str>> { unreachable!() 
+
+
+
+
+
+}
 
     fn kind(&self) -> SectionKind {
         self.internal.kind
     }
 
-    fn relocations(&self) -> MachORelocationIterator<'data, 'file, Mach, R> {
-        MachORelocationIterator {
-            file: self.file,
-            relocations: self.macho_relocations().unwrap_or(&[]).iter(),
-        }
-    }
+    fn relocations(&self) -> MachORelocationIterator<'data, 'file, Mach, R> { unreachable!() 
 
-    fn relocation_map(&self) -> read::Result<RelocationMap> {
-        RelocationMap::new(self.file, self)
-    }
 
-    fn flags(&self) -> SectionFlags {
-        SectionFlags::MachO {
-            flags: self.internal.section.flags(self.file.endian),
-        }
-    }
+
+
+}
+
+    fn relocation_map(&self) -> read::Result<RelocationMap> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SectionFlags { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -347,10 +347,10 @@ pub trait Section: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> Result<&'data [macho::Relocation<Self::Endian>]> {
-        data.read_slice_at(self.reloff(endian).into(), self.nreloc(endian) as usize)
-            .read_error("Invalid Mach-O relocations offset or number")
-    }
+    ) -> Result<&'data [macho::Relocation<Self::Endian>]> { unreachable!() 
+
+
+}
 }
 
 impl<Endian: endian::Endian> Section for macho::Section32<Endian> {
@@ -363,24 +363,24 @@ impl<Endian: endian::Endian> Section for macho::Section32<Endian> {
     fn segname(&self) -> &[u8; 16] {
         &self.segname
     }
-    fn addr(&self, endian: Self::Endian) -> Self::Word {
-        self.addr.get(endian)
-    }
+    fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
     fn size(&self, endian: Self::Endian) -> Self::Word {
         self.size.get(endian)
     }
     fn offset(&self, endian: Self::Endian) -> u32 {
         self.offset.get(endian)
     }
-    fn align(&self, endian: Self::Endian) -> u32 {
-        self.align.get(endian)
-    }
-    fn reloff(&self, endian: Self::Endian) -> u32 {
-        self.reloff.get(endian)
-    }
-    fn nreloc(&self, endian: Self::Endian) -> u32 {
-        self.nreloc.get(endian)
-    }
+    fn align(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
+    fn reloff(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
+    fn nreloc(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
     fn flags(&self, endian: Self::Endian) -> u32 {
         self.flags.get(endian)
     }
@@ -396,24 +396,24 @@ impl<Endian: endian::Endian> Section for macho::Section64<Endian> {
     fn segname(&self) -> &[u8; 16] {
         &self.segname
     }
-    fn addr(&self, endian: Self::Endian) -> Self::Word {
-        self.addr.get(endian)
-    }
+    fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
     fn size(&self, endian: Self::Endian) -> Self::Word {
         self.size.get(endian)
     }
     fn offset(&self, endian: Self::Endian) -> u32 {
         self.offset.get(endian)
     }
-    fn align(&self, endian: Self::Endian) -> u32 {
-        self.align.get(endian)
-    }
-    fn reloff(&self, endian: Self::Endian) -> u32 {
-        self.reloff.get(endian)
-    }
-    fn nreloc(&self, endian: Self::Endian) -> u32 {
-        self.nreloc.get(endian)
-    }
+    fn align(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
+    fn reloff(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
+    fn nreloc(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
     fn flags(&self, endian: Self::Endian) -> u32 {
         self.flags.get(endian)
     }

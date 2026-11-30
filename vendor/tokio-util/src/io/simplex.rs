@@ -36,51 +36,51 @@ struct Inner {
 }
 
 impl Inner {
-    fn with_capacity(capacity: usize) -> Self {
-        Self {
-            backpressure_boundary: capacity,
-            is_closed: false,
-            receiver_waker: None,
-            sender_waker: None,
-            buf: BytesMut::with_capacity(capacity),
-        }
-    }
+    fn with_capacity(capacity: usize) -> Self { unreachable!() 
 
-    fn register_receiver_waker(&mut self, waker: &Waker) -> Option<Waker> {
-        match self.receiver_waker.as_mut() {
-            Some(old) if old.will_wake(waker) => None,
-            _ => self.receiver_waker.replace(waker.clone()),
-        }
-    }
 
-    fn register_sender_waker(&mut self, waker: &Waker) -> Option<Waker> {
-        match self.sender_waker.as_mut() {
-            Some(old) if old.will_wake(waker) => None,
-            _ => self.sender_waker.replace(waker.clone()),
-        }
-    }
 
-    fn take_receiver_waker(&mut self) -> Option<Waker> {
-        self.receiver_waker.take()
-    }
 
-    fn take_sender_waker(&mut self) -> Option<Waker> {
-        self.sender_waker.take()
-    }
 
-    fn is_closed(&self) -> bool {
-        self.is_closed
-    }
 
-    fn close_receiver(&mut self) -> Option<Waker> {
-        self.is_closed = true;
-        self.take_sender_waker()
-    }
 
-    fn close_sender(&mut self) -> Option<Waker> {
-        self.is_closed = true;
-        self.take_receiver_waker()
-    }
+}
+
+    fn register_receiver_waker(&mut self, waker: &Waker) -> Option<Waker> { unreachable!() 
+
+
+
+
+}
+
+    fn register_sender_waker(&mut self, waker: &Waker) -> Option<Waker> { unreachable!() 
+
+
+
+
+}
+
+    fn take_receiver_waker(&mut self) -> Option<Waker> { unreachable!() 
+
+}
+
+    fn take_sender_waker(&mut self) -> Option<Waker> { unreachable!() 
+
+}
+
+    fn is_closed(&self) -> bool { unreachable!() 
+
+}
+
+    fn close_receiver(&mut self) -> Option<Waker> { unreachable!() 
+
+
+}
+
+    fn close_sender(&mut self) -> Option<Waker> { unreachable!() 
+
+
+}
 }
 
 /// Receiver of the simplex channel.
@@ -102,16 +102,16 @@ pub struct Receiver {
 
 impl Drop for Receiver {
     /// This also wakes up the [`Sender`].
-    fn drop(&mut self) {
-        let maybe_waker = {
-            let mut inner = self.inner.lock().unwrap();
-            inner.close_receiver()
-        };
+    fn drop(&mut self) { unreachable!() 
 
-        if let Some(waker) = maybe_waker {
-            waker.wake();
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncRead for Receiver {
@@ -119,43 +119,43 @@ impl AsyncRead for Receiver {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<IoResult<()>> {
-        let coop = ready!(poll_proceed(cx));
+    ) -> Poll<IoResult<()>> { unreachable!() 
 
-        let mut inner = self.inner.lock().unwrap();
 
-        let to_read = buf.remaining().min(inner.buf.remaining());
-        if to_read == 0 {
-            if inner.is_closed() || buf.remaining() == 0 {
-                return Poll::Ready(Ok(()));
-            }
 
-            let old_waker = inner.register_receiver_waker(cx.waker());
-            let maybe_waker = inner.take_sender_waker();
 
-            // unlock before waking up and dropping old waker
-            drop(inner);
-            drop(old_waker);
-            if let Some(waker) = maybe_waker {
-                waker.wake();
-            }
-            return Poll::Pending;
-        }
 
-        // this is to avoid starving other tasks
-        coop.made_progress();
 
-        buf.put_slice(&inner.buf[..to_read]);
-        inner.buf.advance(to_read);
 
-        let waker = inner.take_sender_waker();
-        drop(inner); // unlock before waking up
-        if let Some(waker) = waker {
-            waker.wake();
-        }
 
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Sender of the simplex channel.
@@ -177,16 +177,16 @@ pub struct Sender {
 
 impl Drop for Sender {
     /// This also wakes up the [`Receiver`].
-    fn drop(&mut self) {
-        let maybe_waker = {
-            let mut inner = self.inner.lock().unwrap();
-            inner.close_sender()
-        };
+    fn drop(&mut self) { unreachable!() 
 
-        if let Some(waker) = maybe_waker {
-            waker.wake();
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncWrite for Sender {
@@ -194,64 +194,64 @@ impl AsyncWrite for Sender {
     ///
     /// This method will return [`IoErrorKind::BrokenPipe`]
     /// if the channel has been closed.
-    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<IoResult<usize>> {
-        let coop = ready!(poll_proceed(cx));
+    fn poll_write(self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<IoResult<usize>> { unreachable!() 
 
-        let mut inner = self.inner.lock().unwrap();
 
-        if inner.is_closed() {
-            return Poll::Ready(Err(IoError::new(IoErrorKind::BrokenPipe, CLOSED_ERROR_MSG)));
-        }
 
-        let free = inner
-            .backpressure_boundary
-            .checked_sub(inner.buf.len())
-            .expect("backpressure boundary overflow");
-        let to_write = buf.len().min(free);
-        if to_write == 0 {
-            if buf.is_empty() {
-                return Poll::Ready(Ok(0));
-            }
 
-            let old_waker = inner.register_sender_waker(cx.waker());
-            let waker = inner.take_receiver_waker();
 
-            // unlock before waking up and dropping old waker
-            drop(inner);
-            drop(old_waker);
-            if let Some(waker) = waker {
-                waker.wake();
-            }
 
-            return Poll::Pending;
-        }
 
-        // this is to avoid starving other tasks
-        coop.made_progress();
 
-        inner.buf.extend_from_slice(&buf[..to_write]);
 
-        let waker = inner.take_receiver_waker();
-        drop(inner); // unlock before waking up
-        if let Some(waker) = waker {
-            waker.wake();
-        }
 
-        Poll::Ready(Ok(to_write))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// # Errors
     ///
     /// This method will return [`IoErrorKind::BrokenPipe`]
     /// if the channel has been closed.
-    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<IoResult<()>> {
-        let inner = self.inner.lock().unwrap();
-        if inner.is_closed() {
-            Poll::Ready(Err(IoError::new(IoErrorKind::BrokenPipe, CLOSED_ERROR_MSG)))
-        } else {
-            Poll::Ready(Ok(()))
-        }
-    }
+    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<IoResult<()>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// After returns [`Poll::Ready`], all the following call to
     /// [`Sender::poll_write`] and [`Sender::poll_flush`]
@@ -259,81 +259,81 @@ impl AsyncWrite for Sender {
     ///
     /// The [`Receiver`] can still be used to read remaining data
     /// until all bytes have been consumed.
-    fn poll_shutdown(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<IoResult<()>> {
-        let maybe_waker = {
-            let mut inner = self.inner.lock().unwrap();
-            inner.close_sender()
-        };
+    fn poll_shutdown(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<IoResult<()>> { unreachable!() 
 
-        if let Some(waker) = maybe_waker {
-            waker.wake();
-        }
 
-        Poll::Ready(Ok(()))
-    }
 
-    fn is_write_vectored(&self) -> bool {
-        true
-    }
+
+
+
+
+
+
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize, IoError>> {
-        let coop = ready!(poll_proceed(cx));
+    ) -> Poll<Result<usize, IoError>> { unreachable!() 
 
-        let mut inner = self.inner.lock().unwrap();
-        if inner.is_closed() {
-            return Poll::Ready(Err(IoError::new(IoErrorKind::BrokenPipe, CLOSED_ERROR_MSG)));
-        }
 
-        let free = inner
-            .backpressure_boundary
-            .checked_sub(inner.buf.len())
-            .expect("backpressure boundary overflow");
-        if free == 0 {
-            let old_waker = inner.register_sender_waker(cx.waker());
-            let maybe_waker = inner.take_receiver_waker();
 
-            // unlock before waking up and dropping old waker
-            drop(inner);
-            drop(old_waker);
-            if let Some(waker) = maybe_waker {
-                waker.wake();
-            }
 
-            return Poll::Pending;
-        }
 
-        // this is to avoid starving other tasks
-        coop.made_progress();
 
-        let mut rem = free;
-        for buf in bufs {
-            if rem == 0 {
-                break;
-            }
 
-            let to_write = buf.len().min(rem);
-            if to_write == 0 {
-                assert_ne!(rem, 0);
-                assert_eq!(buf.len(), 0);
-                continue;
-            }
 
-            inner.buf.extend_from_slice(&buf[..to_write]);
-            rem -= to_write;
-        }
 
-        let waker = inner.take_receiver_waker();
-        drop(inner); // unlock before waking up
-        if let Some(waker) = waker {
-            waker.wake();
-        }
 
-        Poll::Ready(Ok(free - rem))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a simplex channel.
@@ -345,13 +345,13 @@ impl AsyncWrite for Sender {
 /// # Panics
 ///
 /// This function will panic if `capacity` is zero.
-pub fn new(capacity: usize) -> (Sender, Receiver) {
-    assert_ne!(capacity, 0, "capacity must be greater than zero");
+pub fn new(capacity: usize) -> (Sender, Receiver) { unreachable!() 
 
-    let inner = Arc::new(Mutex::new(Inner::with_capacity(capacity)));
-    let tx = Sender {
-        inner: Arc::clone(&inner),
-    };
-    let rx = Receiver { inner };
-    (tx, rx)
+
+
+
+
+
+
+
 }

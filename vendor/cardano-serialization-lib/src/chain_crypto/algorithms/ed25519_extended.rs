@@ -17,17 +17,17 @@ pub struct Ed25519Extended;
 pub struct ExtendedPriv([u8; ed25519::EXTENDED_KEY_LENGTH]);
 
 impl AsRef<[u8]> for ExtendedPriv {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl ExtendedPriv {
-    pub fn from_xprv(xprv: &XPrv) -> Self {
-        let mut buf = [0; ed25519::EXTENDED_KEY_LENGTH];
-        xprv.get_extended_mut(&mut buf);
-        ExtendedPriv(buf)
-    }
+    pub fn from_xprv(xprv: &XPrv) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl AsymmetricKey for Ed25519Extended {
@@ -36,15 +36,15 @@ impl AsymmetricKey for Ed25519Extended {
 
     const SECRET_BECH32_HRP: &'static str = "ed25519e_sk";
 
-    fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self::Secret {
-        let mut priv_bytes = [0u8; XPRV_SIZE];
-        rng.fill_bytes(&mut priv_bytes);
-        let xprv = XPrv::normalize_bytes_force3rd(priv_bytes);
+    fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self::Secret { unreachable!() 
 
-        let mut out = [0u8; ed25519::EXTENDED_KEY_LENGTH];
-        xprv.get_extended_mut(&mut out);
-        ExtendedPriv(out)
-    }
+
+
+
+
+
+
+}
 
     fn compute_public(key: &Self::Secret) -> <Self::PubAlg as AsymmetricPublicKey>::Public {
         let pk = ed25519::extended_to_public(&key.0);

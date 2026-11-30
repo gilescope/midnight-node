@@ -92,17 +92,17 @@ impl<'a, 'b> BacktraceFmt<'a, 'b> {
     /// This allows information to be inserted between frames,
     /// and won't increment the `frame_index` unlike the `frame`
     /// method.
-    pub fn message(&mut self, msg: &str) -> fmt::Result {
-        self.fmt.write_str(msg)
-    }
+    pub fn message(&mut self, msg: &str) -> fmt::Result { unreachable!() 
+
+}
 
     /// Return the inner formatter.
     ///
     /// This is used for writing custom information between frames with `write!` and `writeln!`,
     /// and won't increment the `frame_index` unlike the `frame` method.
-    pub fn formatter(&mut self) -> &mut fmt::Formatter<'b> {
-        self.fmt
-    }
+    pub fn formatter(&mut self) -> &mut fmt::Formatter<'b> { unreachable!() 
+
+}
 }
 
 /// A formatter for just one frame of a backtrace.
@@ -164,16 +164,16 @@ impl BacktraceFrameFmt<'_, '_, '_> {
 
     /// Prints a raw traced `Frame` and `Symbol`, typically from within the raw
     /// callbacks of this crate.
-    pub fn symbol(&mut self, frame: &Frame, symbol: &super::Symbol) -> fmt::Result {
-        self.print_raw_with_column(
-            frame.ip(),
-            symbol.name(),
-            symbol.filename_raw(),
-            symbol.lineno(),
-            symbol.colno(),
-        )?;
-        Ok(())
-    }
+    pub fn symbol(&mut self, frame: &Frame, symbol: &super::Symbol) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Adds a raw frame to the backtrace output.
     ///
@@ -292,15 +292,15 @@ impl BacktraceFrameFmt<'_, '_, '_> {
         Ok(())
     }
 
-    fn print_raw_fuchsia(&mut self, frame_ip: *mut c_void) -> fmt::Result {
-        // We only care about the first symbol of a frame
-        if self.symbol_index == 0 {
-            self.fmt.fmt.write_str("{{{bt:")?;
-            write!(self.fmt.fmt, "{}:{:?}", self.fmt.frame_index, frame_ip)?;
-            self.fmt.fmt.write_str("}}}\n")?;
-        }
-        Ok(())
-    }
+    fn print_raw_fuchsia(&mut self, frame_ip: *mut c_void) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for BacktraceFrameFmt<'_, '_, '_> {

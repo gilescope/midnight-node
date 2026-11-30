@@ -102,100 +102,100 @@ impl ValidationInputContext {
         network_type: NetworkType,
         current_committee_members: Vec<CommitteeInputContext>,
         potential_committee_members: Vec<CommitteeInputContext>,
-    ) -> Self {
-        Self {
-            utxo_set,
-            protocol_parameters,
-            slot,
-            account_contexts,
-            drep_contexts,
-            pool_contexts,
-            gov_action_contexts,
-            last_enacted_gov_action,
-            treasury_value,
-            network_type,
-            current_committee_members,
-            potential_committee_members,
-        }
-    }
+    ) -> Self { unreachable!() 
 
-    pub fn find_utxo(&self, tx_hash: String, tx_index: u32) -> Option<&UtxoInputContext> {
-        self.utxo_set.iter().find(|utxo| {
-            utxo.utxo.input.tx_hash == tx_hash && utxo.utxo.input.output_index == tx_index
-        })
-    }
 
-    pub fn find_account_context(&self, bech32_address: &String) -> Option<&AccountInputContext> {
-        self.account_contexts
-            .iter()
-            .find(|account| &account.bech32_address == bech32_address)
-    }
 
-    pub fn find_drep_context(&self, bech32_drep: &String) -> Option<&DrepInputContext> {
-        self.drep_contexts
-            .iter()
-            .find(|drep| &drep.bech32_drep == bech32_drep)
-    }
 
-    pub fn find_pool_context(&self, pool_id: &String) -> Option<&PoolInputContext> {
-        self.pool_contexts
-            .iter()
-            .find(|pool| &pool.pool_id == pool_id)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn find_utxo(&self, tx_hash: String, tx_index: u32) -> Option<&UtxoInputContext> { unreachable!() 
+
+
+
+}
+
+    pub fn find_account_context(&self, bech32_address: &String) -> Option<&AccountInputContext> { unreachable!() 
+
+
+
+}
+
+    pub fn find_drep_context(&self, bech32_drep: &String) -> Option<&DrepInputContext> { unreachable!() 
+
+
+
+}
+
+    pub fn find_pool_context(&self, pool_id: &String) -> Option<&PoolInputContext> { unreachable!() 
+
+
+
+}
 
     pub fn find_gov_action_context(
         &self,
         action_id: GovernanceActionId,
-    ) -> Option<&GovActionInputContext> {
-        self.gov_action_contexts
-            .iter()
-            .find(|action| action.action_id == action_id)
-    }
+    ) -> Option<&GovActionInputContext> { unreachable!() 
+
+
+
+}
 
     pub fn find_last_enacted_gov_action(
         &self,
         action_type: GovernanceActionType,
-    ) -> Option<&GovActionInputContext> {
-        self.last_enacted_gov_action
-            .iter()
-            .find(|action| action.action_type == action_type)
-    }
+    ) -> Option<&GovActionInputContext> { unreachable!() 
+
+
+
+}
 
     pub fn find_current_committee_member_by_cold_credential(
         &self,
         credential: &LocalCredential,
-    ) -> Option<&CommitteeInputContext> {
-        self.current_committee_members
-            .iter()
-            .find(|member| member.committee_member_cold == *credential)
-    }
+    ) -> Option<&CommitteeInputContext> { unreachable!() 
+
+
+
+}
 
     pub fn find_potential_committee_member_by_cold_credential(
         &self,
         credential: &LocalCredential,
-    ) -> Option<&CommitteeInputContext> {
-        self.potential_committee_members
-            .iter()
-            .find(|member| member.committee_member_cold == *credential)
-    }
+    ) -> Option<&CommitteeInputContext> { unreachable!() 
+
+
+
+}
 
     pub fn find_current_committee_member_by_hot_credential(
         &self,
         credential: &LocalCredential,
-    ) -> Option<&CommitteeInputContext> {
-        self.current_committee_members
-            .iter()
-            .filter(|member| member.committee_member_hot.is_some())
-            .find(|member| member.committee_member_hot.as_ref().unwrap() == credential)
-    }
+    ) -> Option<&CommitteeInputContext> { unreachable!() 
+
+
+
+
+}
 
     pub fn find_potential_committee_member_by_hot_credential(
         &self,
         credential: &LocalCredential,
-    ) -> Option<&CommitteeInputContext> {
-        self.potential_committee_members
-            .iter()
-            .filter(|member| member.committee_member_hot.is_some())
-            .find(|member| member.committee_member_hot.as_ref().unwrap() == credential)
-    }
+    ) -> Option<&CommitteeInputContext> { unreachable!() 
+
+
+
+
+}
 }

@@ -39,51 +39,51 @@ impl Limb {
 
 impl From<u8> for Limb {
     #[inline]
-    fn from(n: u8) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u8) -> Limb { unreachable!() 
+
+}
 }
 
 impl From<u16> for Limb {
     #[inline]
-    fn from(n: u16) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u16) -> Limb { unreachable!() 
+
+}
 }
 
 impl From<u32> for Limb {
     #[inline]
-    fn from(n: u32) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u32) -> Limb { unreachable!() 
+
+}
 }
 
 impl From<u64> for Limb {
     #[inline]
-    fn from(n: u64) -> Limb {
-        cpubits::cpubits! {
-            32 => {
-                let overflow = (n >> 32) as u32;
-                assert!(Limb(overflow).is_zero().to_bool());
-                Limb(n as u32)
-            }
-            64 => {
-                Limb(n)
-            }
-        }
-    }
+    fn from(n: u64) -> Limb { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Limb> for Word {
     #[inline]
-    fn from(limb: Limb) -> Word {
-        limb.0
-    }
+    fn from(limb: Limb) -> Word { unreachable!() 
+
+}
 }
 
 impl From<Limb> for WideWord {
     #[inline]
-    fn from(limb: Limb) -> WideWord {
-        limb.0.into()
-    }
+    fn from(limb: Limb) -> WideWord { unreachable!() 
+
+}
 }

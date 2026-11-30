@@ -8,12 +8,12 @@ pub(crate) enum ScriptWitnessType {
 
 impl ScriptWitnessType {
     #[allow(dead_code)]
-    pub(crate) fn script_hash(&self) -> ScriptHash {
-        match self {
-            ScriptWitnessType::NativeScriptWitness(script) => script.script_hash(),
-            ScriptWitnessType::PlutusScriptWitness(script) => script.script.script_hash(),
-        }
-    }
+    pub(crate) fn script_hash(&self) -> ScriptHash { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn get_required_signers(&self) -> Option<Ed25519KeyHashes> {
         match self {

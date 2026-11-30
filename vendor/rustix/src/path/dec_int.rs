@@ -157,91 +157,91 @@ const _: () = {
 
 impl DecInt {
     /// Construct a new path component from an integer.
-    pub fn new<Int: Integer>(i: Int) -> Self {
-        use private::Sealed as _;
+    pub fn new<Int: Integer>(i: Int) -> Self { unreachable!() 
 
-        let (is_neg, mut i) = i.as_unsigned();
-        let mut len = 1;
-        let mut buf = [MaybeUninit::uninit(); BUF_LEN];
-        buf[BUF_LEN - 1] = MaybeUninit::new(b'\0');
 
-        // We use `loop { …; if cond { break } }` instead of
-        // `while !cond { … }` so the loop is entered at least once. This way
-        // `0` does not need a special handling.
-        loop {
-            len += 1;
-            if len > BUF_LEN {
-                // SAFETY: A stringified `i64`/`u64` cannot be longer than
-                // `U64_MAX_STR_LEN` bytes.
-                unsafe { unreachable_unchecked() };
-            }
-            buf[BUF_LEN - len] = MaybeUninit::new(b'0' + i.div_mod_10());
-            if i.eq_zero() {
-                break;
-            }
-        }
 
-        if is_neg {
-            len += 1;
-            if len > BUF_LEN {
-                // SAFETY: A stringified `i64`/`u64` cannot be longer than
-                // `U64_MAX_STR_LEN` bytes.
-                unsafe { unreachable_unchecked() };
-            }
-            buf[BUF_LEN - len] = MaybeUninit::new(b'-');
-        }
 
-        Self {
-            buf,
-            len: NonZeroU8::new(len as u8).unwrap(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a new path component from a file descriptor.
     #[inline]
-    pub fn from_fd<Fd: AsFd>(fd: Fd) -> Self {
-        Self::new(fd.as_fd().as_raw_fd())
-    }
+    pub fn from_fd<Fd: AsFd>(fd: Fd) -> Self { unreachable!() 
+
+}
 
     /// Return the raw byte buffer as a `&str`.
     #[inline]
-    pub fn as_str(&self) -> &str {
-        // SAFETY: `DecInt` always holds a formatted decimal number, so it's
-        // always valid UTF-8.
-        unsafe { core::str::from_utf8_unchecked(self.as_bytes()) }
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+
+
+}
 
     /// Return the raw byte buffer as a `&CStr`.
     #[inline]
-    pub fn as_c_str(&self) -> &CStr {
-        let bytes_with_nul = self.as_bytes_with_nul();
-        debug_assert!(CStr::from_bytes_with_nul(bytes_with_nul).is_ok());
+    pub fn as_c_str(&self) -> &CStr { unreachable!() 
 
-        // SAFETY: `self.buf` holds a single decimal ASCII representation and
-        // at least one extra NUL byte.
-        unsafe { CStr::from_bytes_with_nul_unchecked(bytes_with_nul) }
-    }
+
+
+
+
+
+}
 
     /// Return the raw byte buffer including the NUL byte.
     #[inline]
-    pub fn as_bytes_with_nul(&self) -> &[u8] {
-        let len = NonZeroUsize::from(self.len).get();
-        if len > BUF_LEN {
-            // SAFETY: A stringified `i64`/`u64` cannot be longer than
-            // `U64_MAX_STR_LEN` bytes.
-            unsafe { unreachable_unchecked() };
-        }
-        let init = &self.buf[(self.buf.len() - len)..];
-        // SAFETY: We're guaranteed to have initialized `len + 1` bytes.
-        unsafe { mem::transmute::<&[MaybeUninit<u8>], &[u8]>(init) }
-    }
+    pub fn as_bytes_with_nul(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the raw byte buffer.
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        let bytes = self.as_bytes_with_nul();
-        &bytes[..bytes.len() - 1]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -255,7 +255,7 @@ impl AsRef<Path> for DecInt {
 }
 
 impl fmt::Debug for DecInt {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_str().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

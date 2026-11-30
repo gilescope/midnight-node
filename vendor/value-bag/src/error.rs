@@ -16,42 +16,42 @@ enum Inner {
 
 impl Error {
     /// Create an error from a message.
-    pub fn msg(msg: &'static str) -> Self {
-        Error {
-            inner: Inner::Msg(msg),
-        }
-    }
+    pub fn msg(msg: &'static str) -> Self { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "serde1")]
-    pub(crate) fn try_boxed(msg: &'static str, e: impl fmt::Display) -> Self {
-        #[cfg(feature = "std")]
-        {
-            Error::boxed(format!("{msg}: {e}"))
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            let _ = e;
-            Error::msg(msg)
-        }
-    }
+    pub(crate) fn try_boxed(msg: &'static str, e: impl fmt::Display) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use self::Inner::*;
-        match self.inner {
-            #[cfg(feature = "std")]
-            Boxed(ref err) => err.fmt(f),
-            Msg(ref msg) => msg.fmt(f),
-            Fmt => fmt::Error.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<fmt::Error> for Error {
-    fn from(_: fmt::Error) -> Self {
-        Error { inner: Inner::Fmt }
-    }
+    fn from(_: fmt::Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -66,18 +66,18 @@ mod std_support {
         pub fn boxed<E>(err: E) -> Self
         where
             E: Into<BoxedError>,
-        {
-            Error {
-                inner: Inner::Boxed(err.into()),
-            }
-        }
+        { unreachable!() 
+
+
+
+}
     }
 
     impl error::Error for Error {}
 
     impl From<io::Error> for Error {
-        fn from(err: io::Error) -> Self {
-            Error::boxed(err)
-        }
+        fn from(err: io::Error) -> Self { unreachable!() 
+
+}
     }
 }

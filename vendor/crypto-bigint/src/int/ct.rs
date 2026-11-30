@@ -13,71 +13,71 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
 impl<const LIMBS: usize> CtAssign for Int<LIMBS> {
     #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.0.ct_assign(&other.0, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 impl<const LIMBS: usize> CtAssignSlice for Int<LIMBS> {}
 
 impl<const LIMBS: usize> CtEq for Int<LIMBS> {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        CtEq::ct_eq(&self.0, &other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 impl<const LIMBS: usize> CtEqSlice for Int<LIMBS> {}
 
 impl<const LIMBS: usize> CtGt for Int<LIMBS> {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> Choice {
-        Int::gt(self, other)
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> CtLt for Int<LIMBS> {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        Int::lt(self, other)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> CtSelect for Int<LIMBS> {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConditionallySelectable for Int<LIMBS> {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConstantTimeEq for Int<LIMBS> {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConstantTimeGreater for Int<LIMBS> {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> subtle::Choice {
-        CtGt::ct_gt(self, other).into()
-    }
+    fn ct_gt(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl<const LIMBS: usize> subtle::ConstantTimeLess for Int<LIMBS> {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> subtle::Choice {
-        Int::lt(self, other).into()
-    }
+    fn ct_lt(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -21,19 +21,19 @@ pub struct HeapVec {
 impl HeapVec {
     /// Construct an empty vector.
     #[inline]
-    pub fn new() -> Self {
-        Self {
-            data: Vec::with_capacity(bigint::BIGINT_LIMBS),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Construct a vector from an existing slice.
     #[inline]
-    pub fn try_from(x: &[bigint::Limb]) -> Option<Self> {
-        let mut vec = Self::new();
-        vec.try_extend(x)?;
-        Some(vec)
-    }
+    pub fn try_from(x: &[bigint::Limb]) -> Option<Self> { unreachable!() 
+
+
+
+}
 
     /// Sets the length of a vector.
     ///
@@ -45,58 +45,58 @@ impl HeapVec {
     ///
     /// Safe as long as `len` is less than `self.capacity()` and has been initialized.
     #[inline]
-    pub unsafe fn set_len(&mut self, len: usize) {
-        debug_assert!(len <= bigint::BIGINT_LIMBS);
-        unsafe { self.data.set_len(len) };
-    }
+    pub unsafe fn set_len(&mut self, len: usize) { unreachable!() 
+
+
+}
 
     /// The number of elements stored in the vector.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.data.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// If the vector is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of items the vector can hold.
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.data.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Append an item to the vector.
     #[inline]
-    pub fn try_push(&mut self, value: bigint::Limb) -> Option<()> {
-        self.data.push(value);
-        Some(())
-    }
+    pub fn try_push(&mut self, value: bigint::Limb) -> Option<()> { unreachable!() 
+
+
+}
 
     /// Remove an item from the end of the vector and return it, or None if empty.
     #[inline]
-    pub fn pop(&mut self) -> Option<bigint::Limb> {
-        self.data.pop()
-    }
+    pub fn pop(&mut self) -> Option<bigint::Limb> { unreachable!() 
+
+}
 
     /// Copy elements from a slice and append them to the vector.
     #[inline]
-    pub fn try_extend(&mut self, slc: &[bigint::Limb]) -> Option<()> {
-        self.data.extend_from_slice(slc);
-        Some(())
-    }
+    pub fn try_extend(&mut self, slc: &[bigint::Limb]) -> Option<()> { unreachable!() 
+
+
+}
 
     /// Try to resize the buffer.
     ///
     /// If the new length is smaller than the current length, truncate
     /// the input. If it's larger, then append elements to the buffer.
     #[inline]
-    pub fn try_resize(&mut self, len: usize, value: bigint::Limb) -> Option<()> {
-        self.data.resize(len, value);
-        Some(())
-    }
+    pub fn try_resize(&mut self, len: usize, value: bigint::Limb) -> Option<()> { unreachable!() 
+
+
+}
 
     // HI
 
@@ -118,36 +118,36 @@ impl HeapVec {
 
     /// Normalize the integer, so any leading zero values are removed.
     #[inline]
-    pub fn normalize(&mut self) {
-        bigint::normalize(self)
-    }
+    pub fn normalize(&mut self) { unreachable!() 
+
+}
 
     /// Get if the big integer is normalized.
     #[inline]
-    pub fn is_normalized(&self) -> bool {
-        bigint::is_normalized(self)
-    }
+    pub fn is_normalized(&self) -> bool { unreachable!() 
+
+}
 
     /// AddAssign small integer.
     #[inline]
-    pub fn add_small(&mut self, y: bigint::Limb) -> Option<()> {
-        bigint::small_add(self, y)
-    }
+    pub fn add_small(&mut self, y: bigint::Limb) -> Option<()> { unreachable!() 
+
+}
 
     /// MulAssign small integer.
     #[inline]
-    pub fn mul_small(&mut self, y: bigint::Limb) -> Option<()> {
-        bigint::small_mul(self, y)
-    }
+    pub fn mul_small(&mut self, y: bigint::Limb) -> Option<()> { unreachable!() 
+
+}
 }
 
 impl PartialEq for HeapVec {
     #[inline]
     #[allow(clippy::op_ref)]
-    fn eq(&self, other: &Self) -> bool {
-        use core::ops::Deref;
-        self.len() == other.len() && self.deref() == other.deref()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Eq for HeapVec {
@@ -155,36 +155,36 @@ impl Eq for HeapVec {
 
 impl cmp::PartialOrd for HeapVec {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(bigint::compare(self, other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl cmp::Ord for HeapVec {
     #[inline]
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        bigint::compare(self, other)
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl ops::Deref for HeapVec {
     type Target = [bigint::Limb];
     #[inline]
-    fn deref(&self) -> &[bigint::Limb] {
-        &self.data
-    }
+    fn deref(&self) -> &[bigint::Limb] { unreachable!() 
+
+}
 }
 
 impl ops::DerefMut for HeapVec {
     #[inline]
-    fn deref_mut(&mut self) -> &mut [bigint::Limb] {
-        &mut self.data
-    }
+    fn deref_mut(&mut self) -> &mut [bigint::Limb] { unreachable!() 
+
+}
 }
 
 impl ops::MulAssign<&[bigint::Limb]> for HeapVec {
     #[inline]
-    fn mul_assign(&mut self, rhs: &[bigint::Limb]) {
-        bigint::large_mul(self, rhs).unwrap();
-    }
+    fn mul_assign(&mut self, rhs: &[bigint::Limb]) { unreachable!() 
+
+}
 }

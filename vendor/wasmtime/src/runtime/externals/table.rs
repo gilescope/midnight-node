@@ -89,9 +89,9 @@ impl Table {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn new(mut store: impl AsContextMut, ty: TableType, init: Ref) -> Result<Table> {
-        Table::_new(store.as_context_mut().0, ty, init)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: TableType, init: Ref) -> Result<Table> { unreachable!() 
+
+}
 
     /// Async variant of [`Table::new`]. You must use this variant with
     /// [`Store`](`crate::Store`)s which have a
@@ -111,24 +111,24 @@ impl Table {
         mut store: impl AsContextMut<Data: Send>,
         ty: TableType,
         init: Ref,
-    ) -> Result<Table> {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "cannot use `new_async` without enabling async support on the config"
-        );
-        store
-            .on_fiber(|store| Table::_new(store.0, ty, init))
-            .await?
-    }
+    ) -> Result<Table> { unreachable!() 
 
-    fn _new(store: &mut StoreOpaque, ty: TableType, init: Ref) -> Result<Table> {
-        let table = generate_table_export(store, &ty)?;
-        let init = init.into_table_element(store, ty.element())?;
-        let (wasmtime_table, gc_store) = table.wasmtime_table(store, iter::empty());
-        wasmtime_table.fill(gc_store, 0, init, ty.minimum())?;
-        Ok(table)
-    }
+
+
+
+
+
+
+
+}
+
+    fn _new(store: &mut StoreOpaque, ty: TableType, init: Ref) -> Result<Table> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the underlying type of this table, including its element type as
     /// well as the maximum/minimum lower bounds.
@@ -136,9 +136,9 @@ impl Table {
     /// # Panics
     ///
     /// Panics if `store` does not own this table.
-    pub fn ty(&self, store: impl AsContext) -> TableType {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> TableType { unreachable!() 
+
+}
 
     fn _ty(&self, store: &StoreOpaque) -> TableType {
         TableType::from_wasmtime_table(store.engine(), self.wasmtime_ty(store))
@@ -171,52 +171,52 @@ impl Table {
     /// # Panics
     ///
     /// Panics if `store` does not own this table.
-    pub fn get(&self, mut store: impl AsContextMut, index: u64) -> Option<Ref> {
-        let mut store = AutoAssertNoGc::new(store.as_context_mut().0);
-        let (table, gc_store) = self.wasmtime_table(&mut store, iter::once(index));
-        match table.get(gc_store, index)? {
-            runtime::TableElement::FuncRef(f) => {
-                // SAFETY: the `table` belongs to `store`, so elements within
-                // the table must also belong to the store.
-                let func = unsafe { f.map(|f| Func::from_vm_func_ref(store.id(), f)) };
-                Some(func.into())
-            }
+    pub fn get(&self, mut store: impl AsContextMut, index: u64) -> Option<Ref> { unreachable!() 
 
-            runtime::TableElement::UninitFunc => {
-                unreachable!("lazy init above should have converted UninitFunc")
-            }
 
-            runtime::TableElement::GcRef(None) => {
-                Some(Ref::null(self._ty(&store).element().heap_type()))
-            }
 
-            #[cfg_attr(
-                not(feature = "gc"),
-                expect(unreachable_code, unused_variables, reason = "definitions cfg'd off")
-            )]
-            runtime::TableElement::GcRef(Some(x)) => {
-                match self._ty(&store).element().heap_type().top() {
-                    HeapType::Any => {
-                        let x = AnyRef::from_cloned_gc_ref(&mut store, x);
-                        Some(x.into())
-                    }
-                    HeapType::Extern => {
-                        let x = ExternRef::from_cloned_gc_ref(&mut store, x);
-                        Some(x.into())
-                    }
-                    HeapType::Func => {
-                        unreachable!("never have TableElement::GcRef for func tables")
-                    }
-                    ty => unreachable!("not a top type: {ty:?}"),
-                }
-            }
 
-            runtime::TableElement::ContRef(_c) => {
-                // TODO(#10248) Required to support stack switching in the embedder API.
-                unimplemented!()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the `val` provided into `index` within this table.
     ///
@@ -229,24 +229,24 @@ impl Table {
     /// # Panics
     ///
     /// Panics if `store` does not own this table.
-    pub fn set(&self, mut store: impl AsContextMut, index: u64, val: Ref) -> Result<()> {
-        let store = store.as_context_mut().0;
-        let ty = self.ty(&store);
-        let val = val.into_table_element(store, ty.element())?;
-        let (table, _) = self.wasmtime_table(store, iter::empty());
-        table
-            .set(index, val)
-            .map_err(|()| anyhow!("table element index out of bounds"))
-    }
+    pub fn set(&self, mut store: impl AsContextMut, index: u64, val: Ref) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the current size of this table.
     ///
     /// # Panics
     ///
     /// Panics if `store` does not own this table.
-    pub fn size(&self, store: impl AsContext) -> u64 {
-        self.internal_size(store.as_context().0)
-    }
+    pub fn size(&self, store: impl AsContext) -> u64 { unreachable!() 
+
+}
 
     pub(crate) fn internal_size(&self, store: &StoreOpaque) -> u64 {
         // unwrap here should be ok because the runtime should always guarantee
@@ -275,26 +275,26 @@ impl Table {
     /// (see also: [`Store::limiter_async`](`crate::Store::limiter_async`)).
     /// When using an async resource limiter, use [`Table::grow_async`]
     /// instead.
-    pub fn grow(&self, mut store: impl AsContextMut, delta: u64, init: Ref) -> Result<u64> {
-        let store = store.as_context_mut().0;
-        let ty = self.ty(&store);
-        let init = init.into_table_element(store, ty.element())?;
-        let (table, _gc_store) = self.wasmtime_table(store, iter::empty());
-        // FIXME(#11179) shouldn't need to subvert the borrow checker
-        let table: *mut _ = table;
-        unsafe {
-            match (*table).grow(delta, init, store)? {
-                Some(size) => {
-                    let vm = (*table).vmtable();
-                    store[self.instance].table_ptr(self.index).write(vm);
-                    // unwrap here should be ok because the runtime should always guarantee
-                    // that we can fit the table size in a 64-bit integer.
-                    Ok(u64::try_from(size).unwrap())
-                }
-                None => bail!("failed to grow table by `{}`", delta),
-            }
-        }
-    }
+    pub fn grow(&self, mut store: impl AsContextMut, delta: u64, init: Ref) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Async variant of [`Table::grow`]. Required when using a
     /// [`ResourceLimiterAsync`](`crate::ResourceLimiterAsync`).
@@ -309,16 +309,16 @@ impl Table {
         mut store: impl AsContextMut<Data: Send>,
         delta: u64,
         init: Ref,
-    ) -> Result<u64> {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "cannot use `grow_async` without enabling async support on the config"
-        );
-        store
-            .on_fiber(|store| self.grow(store, delta, init))
-            .await?
-    }
+    ) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Copy `len` elements from `src_table[src_index..]` into
     /// `dst_table[dst_index..]`.
@@ -339,25 +339,25 @@ impl Table {
         src_table: &Table,
         src_index: u64,
         len: u64,
-    ) -> Result<()> {
-        let store = store.as_context_mut().0;
+    ) -> Result<()> { unreachable!() 
 
-        let dst_ty = dst_table.ty(&store);
-        let src_ty = src_table.ty(&store);
-        src_ty
-            .element()
-            .ensure_matches(store.engine(), dst_ty.element())
-            .context(
-                "type mismatch: source table's element type does not match \
-                 destination table's element type",
-            )?;
 
-        // SAFETY: the the two tables have the same type, as type-checked above.
-        unsafe {
-            Self::copy_raw(store, dst_table, dst_index, src_table, src_index, len)?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Copies the elements of `src_table` to `dst_table`.
     ///
@@ -455,16 +455,16 @@ impl Table {
     /// # Panics
     ///
     /// Panics if `store` does not own either `dst_table` or `src_table`.
-    pub fn fill(&self, mut store: impl AsContextMut, dst: u64, val: Ref, len: u64) -> Result<()> {
-        let store = store.as_context_mut().0;
-        let ty = self.ty(&store);
-        let val = val.into_table_element(store, ty.element())?;
+    pub fn fill(&self, mut store: impl AsContextMut, dst: u64, val: Ref, len: u64) -> Result<()> { unreachable!() 
 
-        let (table, gc_store) = self.wasmtime_table(store, iter::empty());
-        table.fill(gc_store, dst, val, len)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     #[cfg(feature = "gc")]
     pub(crate) fn trace_roots(

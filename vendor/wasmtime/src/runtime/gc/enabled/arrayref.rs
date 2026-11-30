@@ -73,9 +73,9 @@ impl ArrayRefPre {
     ///
     /// Panics if `ty` was not created with the same
     /// [`Engine`](crate::Engine) as `store`.
-    pub fn new(mut store: impl AsContextMut, ty: ArrayType) -> Self {
-        Self::_new(store.as_context_mut().0, ty)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: ArrayType) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn _new(store: &mut StoreOpaque, ty: ArrayType) -> Self {
         store.insert_gc_host_alloc_type(ty.registered_type().clone());
@@ -213,23 +213,23 @@ impl Rooted<ArrayRef> {
 
     /// Upcast this `arrayref` into an `eqref`.
     #[inline]
-    pub fn to_eqref(self) -> Rooted<EqRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_eqref(self) -> Rooted<EqRef> { unreachable!() 
+
+}
 }
 
 impl ManuallyRooted<ArrayRef> {
     /// Upcast this `arrayref` into an `anyref`.
     #[inline]
-    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> { unreachable!() 
+
+}
 
     /// Upcast this `arrayref` into an `eqref`.
     #[inline]
-    pub fn to_eqref(self) -> ManuallyRooted<EqRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_eqref(self) -> ManuallyRooted<EqRef> { unreachable!() 
+
+}
 }
 
 /// An iterator for elements in `ArrayRef::new[_async].
@@ -251,10 +251,10 @@ impl<'a> Iterator for RepeatN<'a> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl ExactSizeIterator for RepeatN<'_> {
@@ -301,20 +301,20 @@ impl ArrayRef {
         allocator: &ArrayRefPre,
         elem: &Val,
         len: u32,
-    ) -> Result<Rooted<ArrayRef>> {
-        Self::_new(store.as_context_mut().0, allocator, elem, len)
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+}
 
     pub(crate) fn _new(
         store: &mut StoreOpaque,
         allocator: &ArrayRefPre,
         elem: &Val,
         len: u32,
-    ) -> Result<Rooted<ArrayRef>> {
-        store.retry_after_gc((), |store, ()| {
-            Self::new_from_iter(store, allocator, RepeatN(elem, len))
-        })
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+
+
+}
 
     /// Asynchronously allocate a new `array` of the given length, with every
     /// element initialized to `elem`.
@@ -354,9 +354,9 @@ impl ArrayRef {
         allocator: &ArrayRefPre,
         elem: &Val,
         len: u32,
-    ) -> Result<Rooted<ArrayRef>> {
-        Self::_new_async(store.as_context_mut().0, allocator, elem, len).await
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
     pub(crate) async fn _new_async(
@@ -364,13 +364,13 @@ impl ArrayRef {
         allocator: &ArrayRefPre,
         elem: &Val,
         len: u32,
-    ) -> Result<Rooted<ArrayRef>> {
-        store
-            .retry_after_gc_async((), |store, ()| {
-                Self::new_from_iter(store, allocator, RepeatN(elem, len))
-            })
-            .await
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `ArrayRef::new` but when async is configured must only ever be
     /// called from on a fiber stack.
@@ -478,19 +478,19 @@ impl ArrayRef {
         mut store: impl AsContextMut,
         allocator: &ArrayRefPre,
         elems: &[Val],
-    ) -> Result<Rooted<ArrayRef>> {
-        Self::_new_fixed(store.as_context_mut().0, allocator, elems)
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+}
 
     pub(crate) fn _new_fixed(
         store: &mut StoreOpaque,
         allocator: &ArrayRefPre,
         elems: &[Val],
-    ) -> Result<Rooted<ArrayRef>> {
-        store.retry_after_gc((), |store, ()| {
-            Self::new_from_iter(store, allocator, elems.iter())
-        })
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+
+
+}
 
     /// Asynchronously allocate a new `array` containing the given elements.
     ///
@@ -532,22 +532,22 @@ impl ArrayRef {
         mut store: impl AsContextMut,
         allocator: &ArrayRefPre,
         elems: &[Val],
-    ) -> Result<Rooted<ArrayRef>> {
-        Self::_new_fixed_async(store.as_context_mut().0, allocator, elems).await
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
     pub(crate) async fn _new_fixed_async(
         store: &mut StoreOpaque,
         allocator: &ArrayRefPre,
         elems: &[Val],
-    ) -> Result<Rooted<ArrayRef>> {
-        store
-            .retry_after_gc_async((), |store, ()| {
-                Self::new_from_iter(store, allocator, elems.iter())
-            })
-            .await
-    }
+    ) -> Result<Rooted<ArrayRef>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `ArrayRef::new_fixed[_async]` but it is the caller's responsibility
     /// to ensure that when async is enabled, this is only called from on a
@@ -578,9 +578,9 @@ impl ArrayRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn ty(&self, store: impl AsContext) -> Result<ArrayType> {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> Result<ArrayType> { unreachable!() 
+
+}
 
     pub(crate) fn _ty(&self, store: &StoreOpaque) -> Result<ArrayType> {
         assert!(self.comes_from_same_store(store));
@@ -600,26 +600,26 @@ impl ArrayRef {
     ///
     /// Panics if this reference is associated with a different store or if the
     /// type is not associated with the store's engine.
-    pub fn matches_ty(&self, store: impl AsContext, ty: &ArrayType) -> Result<bool> {
-        self._matches_ty(store.as_context().0, ty)
-    }
+    pub fn matches_ty(&self, store: impl AsContext, ty: &ArrayType) -> Result<bool> { unreachable!() 
+
+}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &ArrayType) -> Result<bool> {
         assert!(self.comes_from_same_store(store));
         Ok(self._ty(store)?.matches(ty))
     }
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &ArrayType) -> Result<()> {
-        if !self.comes_from_same_store(store) {
-            bail!("function used with wrong store");
-        }
-        if self._matches_ty(store, ty)? {
-            Ok(())
-        } else {
-            let actual_ty = self._ty(store)?;
-            bail!("type mismatch: expected `(ref {ty})`, found `(ref {actual_ty})`")
-        }
-    }
+    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &ArrayType) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the length of this array.
     ///
@@ -630,9 +630,9 @@ impl ArrayRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn len(&self, store: impl AsContext) -> Result<u32> {
-        self._len(store.as_context().0)
-    }
+    pub fn len(&self, store: impl AsContext) -> Result<u32> { unreachable!() 
+
+}
 
     pub(crate) fn _len(&self, store: &StoreOpaque) -> Result<u32> {
         assert!(self.comes_from_same_store(store));
@@ -768,10 +768,10 @@ impl ArrayRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn get(&self, mut store: impl AsContextMut, index: u32) -> Result<Val> {
-        let mut store = AutoAssertNoGc::new(store.as_context_mut().0);
-        self._get(&mut store, index)
-    }
+    pub fn get(&self, mut store: impl AsContextMut, index: u32) -> Result<Val> { unreachable!() 
+
+
+}
 
     pub(crate) fn _get(&self, store: &mut AutoAssertNoGc<'_>, index: u32) -> Result<Val> {
         assert!(
@@ -808,9 +808,9 @@ impl ArrayRef {
     ///
     /// Panics if either this reference or the given `value` is associated with
     /// a different store.
-    pub fn set(&self, mut store: impl AsContextMut, index: u32, value: Val) -> Result<()> {
-        self._set(store.as_context_mut().0, index, value)
-    }
+    pub fn set(&self, mut store: impl AsContextMut, index: u32, value: Val) -> Result<()> { unreachable!() 
+
+}
 
     pub(crate) fn _set(&self, store: &mut StoreOpaque, index: u32, value: Val) -> Result<()> {
         assert!(
@@ -869,14 +869,14 @@ impl ArrayRef {
 
 unsafe impl WasmTy for Rooted<ArrayRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Array))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -884,51 +884,51 @@ unsafe impl WasmTy for Rooted<ArrayRef> {
         store: &StoreOpaque,
         _nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match ty {
-            HeapType::Any | HeapType::Eq | HeapType::Array => Ok(()),
-            HeapType::ConcreteArray(ty) => self.ensure_matches_ty(store, ty),
+    ) -> Result<()> { unreachable!() 
 
-            HeapType::Extern
-            | HeapType::NoExtern
-            | HeapType::Func
-            | HeapType::ConcreteFunc(_)
-            | HeapType::NoFunc
-            | HeapType::I31
-            | HeapType::Struct
-            | HeapType::ConcreteStruct(_)
-            | HeapType::Cont
-            | HeapType::NoCont
-            | HeapType::ConcreteCont(_)
-            | HeapType::Exn
-            | HeapType::NoExn
-            | HeapType::ConcreteExn(_)
-            | HeapType::None => bail!(
-                "type mismatch: expected `(ref {ty})`, got `(ref {})`",
-                self._ty(store)?,
-            ),
-        }
-    }
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), ArrayRef::from_cloned_gc_ref)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<Rooted<ArrayRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::ARRAYREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -936,47 +936,47 @@ unsafe impl WasmTy for Option<Rooted<ArrayRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => Rooted::<ArrayRef>::dynamic_concrete_type_check(s, store, nullable, ty),
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <Rooted<ArrayRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <Rooted<ArrayRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_anyref(),
-            ArrayRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 unsafe impl WasmTy for ManuallyRooted<ArrayRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Array))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -984,52 +984,52 @@ unsafe impl WasmTy for ManuallyRooted<ArrayRef> {
         store: &StoreOpaque,
         _: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match ty {
-            HeapType::Any | HeapType::Eq | HeapType::Array => Ok(()),
-            HeapType::ConcreteArray(ty) => self.ensure_matches_ty(store, ty),
+    ) -> Result<()> { unreachable!() 
 
-            HeapType::Extern
-            | HeapType::NoExtern
-            | HeapType::Func
-            | HeapType::ConcreteFunc(_)
-            | HeapType::NoFunc
-            | HeapType::I31
-            | HeapType::Struct
-            | HeapType::ConcreteStruct(_)
-            | HeapType::Cont
-            | HeapType::NoCont
-            | HeapType::ConcreteCont(_)
-            | HeapType::Exn
-            | HeapType::NoExn
-            | HeapType::ConcreteExn(_)
-            | HeapType::None => bail!(
-                "type mismatch: expected `(ref {ty})`, got `(ref {})`",
-                self._ty(store)?,
-            ),
-        }
-    }
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), ArrayRef::from_cloned_gc_ref)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<ManuallyRooted<ArrayRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::ARRAYREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.as_ref()
-            .map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -1037,35 +1037,35 @@ unsafe impl WasmTy for Option<ManuallyRooted<ArrayRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => {
-                ManuallyRooted::<ArrayRef>::dynamic_concrete_type_check(s, store, nullable, ty)
-            }
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <ManuallyRooted<ArrayRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <ManuallyRooted<ArrayRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_anyref(),
-            ArrayRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

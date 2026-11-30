@@ -295,234 +295,234 @@ mod private {
 
 impl HalfFloatSliceExt for [f16] {
     #[inline]
-    fn reinterpret_cast(&self) -> &[u16] {
-        let pointer = self.as_ptr() as *const u16;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts(pointer, length) }
-    }
+    fn reinterpret_cast(&self) -> &[u16] { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn reinterpret_cast_mut(&mut self) -> &mut [u16] {
-        let pointer = self.as_ptr() as *mut u16;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts_mut(pointer, length) }
-    }
+    fn reinterpret_cast_mut(&mut self) -> &mut [u16] { unreachable!() 
 
-    fn convert_from_f32_slice(&mut self, src: &[f32]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        let mut chunks = src.chunks_exact(4);
-        let mut chunk_count = 0usize; // Not using .enumerate() because we need this value for remainder
-        for chunk in &mut chunks {
-            let vec = convert::f32x4_to_f16x4(chunk);
-            let dst_idx = chunk_count * 4;
-            self[dst_idx..dst_idx + 4].copy_from_slice(vec.reinterpret_cast());
-            chunk_count += 1;
-        }
 
-        // Process remainder
-        if !chunks.remainder().is_empty() {
-            let mut buf = [0f32; 4];
-            buf[..chunks.remainder().len()].copy_from_slice(chunks.remainder());
-            let vec = convert::f32x4_to_f16x4(&buf);
-            let dst_idx = chunk_count * 4;
-            self[dst_idx..dst_idx + chunks.remainder().len()]
-                .copy_from_slice(vec[..chunks.remainder().len()].reinterpret_cast());
-        }
-    }
 
-    fn convert_from_f64_slice(&mut self, src: &[f64]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        let mut chunks = src.chunks_exact(4);
-        let mut chunk_count = 0usize; // Not using .enumerate() because we need this value for remainder
-        for chunk in &mut chunks {
-            let vec = convert::f64x4_to_f16x4(chunk);
-            let dst_idx = chunk_count * 4;
-            self[dst_idx..dst_idx + 4].copy_from_slice(vec.reinterpret_cast());
-            chunk_count += 1;
-        }
+}
 
-        // Process remainder
-        if !chunks.remainder().is_empty() {
-            let mut buf = [0f64; 4];
-            buf[..chunks.remainder().len()].copy_from_slice(chunks.remainder());
-            let vec = convert::f64x4_to_f16x4(&buf);
-            let dst_idx = chunk_count * 4;
-            self[dst_idx..dst_idx + chunks.remainder().len()]
-                .copy_from_slice(vec[..chunks.remainder().len()].reinterpret_cast());
-        }
-    }
+    fn convert_from_f32_slice(&mut self, src: &[f32]) { unreachable!() 
 
-    fn convert_to_f32_slice(&self, dst: &mut [f32]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
 
-        let mut chunks = self.chunks_exact(4);
-        let mut chunk_count = 0usize; // Not using .enumerate() because we need this value for remainder
-        for chunk in &mut chunks {
-            let vec = convert::f16x4_to_f32x4(chunk.reinterpret_cast());
-            let dst_idx = chunk_count * 4;
-            dst[dst_idx..dst_idx + 4].copy_from_slice(&vec);
-            chunk_count += 1;
-        }
 
-        // Process remainder
-        if !chunks.remainder().is_empty() {
-            let mut buf = [0u16; 4];
-            buf[..chunks.remainder().len()].copy_from_slice(chunks.remainder().reinterpret_cast());
-            let vec = convert::f16x4_to_f32x4(&buf);
-            let dst_idx = chunk_count * 4;
-            dst[dst_idx..dst_idx + chunks.remainder().len()]
-                .copy_from_slice(&vec[..chunks.remainder().len()]);
-        }
-    }
 
-    fn convert_to_f64_slice(&self, dst: &mut [f64]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
 
-        let mut chunks = self.chunks_exact(4);
-        let mut chunk_count = 0usize; // Not using .enumerate() because we need this value for remainder
-        for chunk in &mut chunks {
-            let vec = convert::f16x4_to_f64x4(chunk.reinterpret_cast());
-            let dst_idx = chunk_count * 4;
-            dst[dst_idx..dst_idx + 4].copy_from_slice(&vec);
-            chunk_count += 1;
-        }
 
-        // Process remainder
-        if !chunks.remainder().is_empty() {
-            let mut buf = [0u16; 4];
-            buf[..chunks.remainder().len()].copy_from_slice(chunks.remainder().reinterpret_cast());
-            let vec = convert::f16x4_to_f64x4(&buf);
-            let dst_idx = chunk_count * 4;
-            dst[dst_idx..dst_idx + chunks.remainder().len()]
-                .copy_from_slice(&vec[..chunks.remainder().len()]);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_from_f64_slice(&mut self, src: &[f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_to_f32_slice(&self, dst: &mut [f32]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_to_f64_slice(&self, dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
-    fn to_f32_vec(&self) -> Vec<f32> {
-        let mut vec = vec![0f32; self.len()];
-        self.convert_to_f32_slice(&mut vec);
-        vec
-    }
+    fn to_f32_vec(&self) -> Vec<f32> { unreachable!() 
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
-    fn to_f64_vec(&self) -> Vec<f64> {
-        let mut vec = vec![0f64; self.len()];
-        self.convert_to_f64_slice(&mut vec);
-        vec
-    }
+    fn to_f64_vec(&self) -> Vec<f64> { unreachable!() 
+
+
+
+}
 }
 
 impl HalfFloatSliceExt for [bf16] {
     #[inline]
-    fn reinterpret_cast(&self) -> &[u16] {
-        let pointer = self.as_ptr() as *const u16;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts(pointer, length) }
-    }
+    fn reinterpret_cast(&self) -> &[u16] { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn reinterpret_cast_mut(&mut self) -> &mut [u16] {
-        let pointer = self.as_ptr() as *mut u16;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts_mut(pointer, length) }
-    }
+    fn reinterpret_cast_mut(&mut self) -> &mut [u16] { unreachable!() 
 
-    fn convert_from_f32_slice(&mut self, src: &[f32]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in src.iter().enumerate() {
-            self[i] = bf16::from_f32(*f);
-        }
-    }
 
-    fn convert_from_f64_slice(&mut self, src: &[f64]) {
-        assert_eq!(
-            self.len(),
-            src.len(),
-            "destination and source slices have different lengths"
-        );
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in src.iter().enumerate() {
-            self[i] = bf16::from_f64(*f);
-        }
-    }
 
-    fn convert_to_f32_slice(&self, dst: &mut [f32]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
+}
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in self.iter().enumerate() {
-            dst[i] = f.to_f32();
-        }
-    }
+    fn convert_from_f32_slice(&mut self, src: &[f32]) { unreachable!() 
 
-    fn convert_to_f64_slice(&self, dst: &mut [f64]) {
-        assert_eq!(
-            self.len(),
-            dst.len(),
-            "destination and source slices have different lengths"
-        );
 
-        // Just use regular loop here until there's any bf16 SIMD support.
-        for (i, f) in self.iter().enumerate() {
-            dst[i] = f.to_f64();
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn convert_from_f64_slice(&mut self, src: &[f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_to_f32_slice(&self, dst: &mut [f32]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_to_f64_slice(&self, dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
-    fn to_f32_vec(&self) -> Vec<f32> {
-        let mut vec = vec![0f32; self.len()];
-        self.convert_to_f32_slice(&mut vec);
-        vec
-    }
+    fn to_f32_vec(&self) -> Vec<f32> { unreachable!() 
+
+
+
+}
 
     #[cfg(any(feature = "alloc", feature = "std"))]
     #[inline]
-    fn to_f64_vec(&self) -> Vec<f64> {
-        let mut vec = vec![0f64; self.len()];
-        self.convert_to_f64_slice(&mut vec);
-        vec
-    }
+    fn to_f64_vec(&self) -> Vec<f64> { unreachable!() 
+
+
+
+}
 }
 
 impl HalfBitsSliceExt for [u16] {
@@ -531,25 +531,25 @@ impl HalfBitsSliceExt for [u16] {
     fn reinterpret_cast<H>(&self) -> &[H]
     where
         H: crate::private::SealedHalf,
-    {
-        let pointer = self.as_ptr() as *const H;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts(pointer, length) }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn reinterpret_cast_mut<H>(&mut self) -> &mut [H]
     where
         H: crate::private::SealedHalf,
-    {
-        let pointer = self.as_mut_ptr() as *mut H;
-        let length = self.len();
-        // SAFETY: We are reconstructing full length of original slice, using its same lifetime,
-        // and the size of elements are identical
-        unsafe { slice::from_raw_parts_mut(pointer, length) }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]
@@ -558,8 +558,8 @@ impl HalfBitsSliceExt for [u16] {
     note = "use `HalfBitsSliceExt::reinterpret_cast_mut` instead"
 )]
 #[inline]
-pub fn from_bits_mut(bits: &mut [u16]) -> &mut [f16] {
-    bits.reinterpret_cast_mut()
+pub fn from_bits_mut(bits: &mut [u16]) -> &mut [f16] { unreachable!() 
+
 }
 
 #[doc(hidden)]
@@ -568,8 +568,8 @@ pub fn from_bits_mut(bits: &mut [u16]) -> &mut [f16] {
     note = "use `HalfFloatSliceExt::reinterpret_cast_mut` instead"
 )]
 #[inline]
-pub fn to_bits_mut(bits: &mut [f16]) -> &mut [u16] {
-    bits.reinterpret_cast_mut()
+pub fn to_bits_mut(bits: &mut [f16]) -> &mut [u16] { unreachable!() 
+
 }
 
 #[doc(hidden)]
@@ -578,8 +578,8 @@ pub fn to_bits_mut(bits: &mut [f16]) -> &mut [u16] {
     note = "use `HalfBitsSliceExt::reinterpret_cast` instead"
 )]
 #[inline]
-pub fn from_bits(bits: &[u16]) -> &[f16] {
-    bits.reinterpret_cast()
+pub fn from_bits(bits: &[u16]) -> &[f16] { unreachable!() 
+
 }
 
 #[doc(hidden)]
@@ -588,8 +588,8 @@ pub fn from_bits(bits: &[u16]) -> &[f16] {
     note = "use `HalfFloatSliceExt::reinterpret_cast` instead"
 )]
 #[inline]
-pub fn to_bits(bits: &[f16]) -> &[u16] {
-    bits.reinterpret_cast()
+pub fn to_bits(bits: &[f16]) -> &[u16] { unreachable!() 
+
 }
 
 #[allow(clippy::float_cmp)]

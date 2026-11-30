@@ -75,26 +75,26 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
 
     /// Return true if the symbol table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.symbols.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of symbol table entries.
     ///
     /// This includes auxiliary symbol table entries.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.symbols.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Iterate over the symbols.
     #[inline]
-    pub fn iter<'table>(&'table self) -> SymbolIterator<'data, 'table, R, Coff> {
-        SymbolIterator {
-            symbols: self,
-            index: SymbolIndex(0),
-        }
-    }
+    pub fn iter<'table>(&'table self) -> SymbolIterator<'data, 'table, R, Coff> { unreachable!() 
+
+
+
+
+}
 
     /// Return the symbol table entry at the given index.
     #[inline]
@@ -122,9 +122,9 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
     ///
     /// Note that the index is of the symbol, not the first auxiliary record.
     #[inline]
-    pub fn aux_weak_external(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolWeak> {
-        self.get::<pe::ImageAuxSymbolWeak>(index, 1)
-    }
+    pub fn aux_weak_external(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolWeak> { unreachable!() 
+
+}
 
     /// Return the auxiliary file name for the symbol table entry at the given index.
     ///
@@ -160,18 +160,18 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Coff::ImageSymbol) -> Option<Entry>>(
         &self,
         f: F,
-    ) -> SymbolMap<Entry> {
-        let mut symbols = Vec::with_capacity(self.symbols.len());
-        for (_, symbol) in self.iter() {
-            if !symbol.is_definition() {
-                continue;
-            }
-            if let Some(entry) = f(symbol) {
-                symbols.push(entry);
-            }
-        }
-        SymbolMap::new(symbols)
-    }
+    ) -> SymbolMap<Entry> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for symbol entries in a COFF or PE file.
@@ -192,12 +192,12 @@ impl<'data, 'table, R: ReadRef<'data>, Coff: CoffHeader> Iterator
 {
     type Item = (SymbolIndex, &'data Coff::ImageSymbol);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let index = self.index;
-        let symbol = self.symbols.symbol(index).ok()?;
-        self.index.0 += 1 + symbol.number_of_aux_symbols() as usize;
-        Some((index, symbol))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A symbol table in a [`CoffBigFile`](super::CoffBigFile).
@@ -226,18 +226,18 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbolTable<'data>
     type Symbol = CoffSymbol<'data, 'file, R, Coff>;
     type SymbolIterator = CoffSymbolIterator<'data, 'file, R, Coff>;
 
-    fn symbols(&self) -> Self::SymbolIterator {
-        CoffSymbolIterator::new(self.file)
-    }
+    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> {
-        let symbol = self.file.symbols.symbol(index)?;
-        Ok(CoffSymbol {
-            file: self.file,
-            index,
-            symbol,
-        })
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the symbols in a [`CoffBigFile`](super::CoffBigFile).
@@ -267,20 +267,20 @@ where
         }
     }
 
-    pub(crate) fn empty(file: &'file CoffCommon<'data, R, Coff>) -> Self {
-        Self {
-            file,
-            index: SymbolIndex(file.symbols.len()),
-        }
-    }
+    pub(crate) fn empty(file: &'file CoffCommon<'data, R, Coff>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> fmt::Debug
     for CoffSymbolIterator<'data, 'file, R, Coff>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CoffSymbolIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> Iterator
@@ -324,14 +324,14 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSymbol<'data, 'file,
     #[inline]
     /// Get the raw `ImageSymbol` struct.
     #[deprecated(note = "Use `coff_symbol` instead")]
-    pub fn raw_symbol(&self) -> &'data Coff::ImageSymbol {
-        self.symbol
-    }
+    pub fn raw_symbol(&self) -> &'data Coff::ImageSymbol { unreachable!() 
+
+}
 
     /// Get the raw `ImageSymbol` struct.
-    pub fn coff_symbol(&self) -> &'data Coff::ImageSymbol {
-        self.symbol
-    }
+    pub fn coff_symbol(&self) -> &'data Coff::ImageSymbol { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -343,9 +343,9 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
     for CoffSymbol<'data, 'file, R, Coff>
 {
     #[inline]
-    fn index(&self) -> SymbolIndex {
-        self.index
-    }
+    fn index(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> read::Result<&'data [u8]> {
         if self.symbol.has_aux_file_name() {
@@ -428,33 +428,33 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
         }
     }
 
-    fn section(&self) -> SymbolSection {
-        match self.symbol.section_number() {
-            pe::IMAGE_SYM_UNDEFINED => {
-                if self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_EXTERNAL {
-                    if self.symbol.value() == 0 {
-                        SymbolSection::Undefined
-                    } else {
-                        SymbolSection::Common
-                    }
-                } else if self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_SECTION {
-                    SymbolSection::Undefined
-                } else {
-                    SymbolSection::Unknown
-                }
-            }
-            pe::IMAGE_SYM_ABSOLUTE => SymbolSection::Absolute,
-            pe::IMAGE_SYM_DEBUG => {
-                if self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_FILE {
-                    SymbolSection::None
-                } else {
-                    SymbolSection::Unknown
-                }
-            }
-            index if index > 0 => SymbolSection::Section(SectionIndex(index as usize)),
-            _ => SymbolSection::Unknown,
-        }
-    }
+    fn section(&self) -> SymbolSection { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_undefined(&self) -> bool {
@@ -469,27 +469,27 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_common(&self) -> bool {
-        self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_EXTERNAL
-            && self.symbol.section_number() == pe::IMAGE_SYM_UNDEFINED
-            && self.symbol.value() != 0
-    }
+    fn is_common(&self) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn is_weak(&self) -> bool {
-        self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn scope(&self) -> SymbolScope {
-        match self.symbol.storage_class() {
-            pe::IMAGE_SYM_CLASS_EXTERNAL | pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL => {
-                // TODO: determine if symbol is exported
-                SymbolScope::Linkage
-            }
-            _ => SymbolScope::Compilation,
-        }
-    }
+    fn scope(&self) -> SymbolScope { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_global(&self) -> bool {
@@ -500,30 +500,30 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_local(&self) -> bool {
-        !self.is_global()
-    }
+    fn is_local(&self) -> bool { unreachable!() 
 
-    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> {
-        if self.symbol.has_aux_section() {
-            if let Ok(aux) = self.file.symbols.aux_section(self.index) {
-                let number = if Coff::is_type_bigobj() {
-                    u32::from(aux.number.get(LE)) | (u32::from(aux.high_number.get(LE)) << 16)
-                } else {
-                    u32::from(aux.number.get(LE))
-                };
-                return SymbolFlags::CoffSection {
-                    selection: aux.selection,
-                    associative_section: if number == 0 {
-                        None
-                    } else {
-                        Some(SectionIndex(number as usize))
-                    },
-                };
-            }
-        }
-        SymbolFlags::None
-    }
+}
+
+    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`pe::ImageSymbol`] and [`pe::ImageSymbolEx`].
@@ -624,16 +624,16 @@ pub trait ImageSymbol: Debug + Pod {
     }
 
     /// Return true if the symbol has an auxiliary weak external symbol.
-    fn has_aux_weak_external(&self) -> bool {
-        self.number_of_aux_symbols() > 0
-            && self.storage_class() == pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL
-            && self.section_number() == pe::IMAGE_SYM_UNDEFINED
-            && self.value() == 0
-    }
+    fn has_aux_weak_external(&self) -> bool { unreachable!() 
 
-    fn base_type(&self) -> u16 {
-        self.typ() & pe::N_BTMASK
-    }
+
+
+
+}
+
+    fn base_type(&self) -> u16 { unreachable!() 
+
+}
 
     fn derived_type(&self) -> u16 {
         (self.typ() & pe::N_TMASK) >> pe::N_BTSHFT
@@ -689,7 +689,7 @@ impl ImageSymbol for pe::ImageSymbolEx {
 
 impl pe::ImageAuxSymbolWeak {
     /// Get the symbol index of the default definition.
-    pub fn default_symbol(&self) -> SymbolIndex {
-        SymbolIndex(self.weak_default_sym_index.get(LE) as usize)
-    }
+    pub fn default_symbol(&self) -> SymbolIndex { unreachable!() 
+
+}
 }

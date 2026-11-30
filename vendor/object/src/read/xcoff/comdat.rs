@@ -35,9 +35,9 @@ where
     type Item = XcoffComdat<'data, 'file, Xcoff, R>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A COMDAT section group in a [`XcoffFile32`](super::XcoffFile32).
@@ -76,29 +76,29 @@ where
     type SectionIterator = XcoffComdatSectionIterator<'data, 'file, Xcoff, R>;
 
     #[inline]
-    fn kind(&self) -> ComdatKind {
-        unreachable!();
-    }
+    fn kind(&self) -> ComdatKind { unreachable!() 
+
+}
 
     #[inline]
-    fn symbol(&self) -> SymbolIndex {
-        unreachable!();
-    }
+    fn symbol(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        unreachable!();
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn name(&self) -> Result<&'data str> {
-        unreachable!();
-    }
+    fn name(&self) -> Result<&'data str> { unreachable!() 
+
+}
 
     #[inline]
-    fn sections(&self) -> Self::SectionIterator {
-        unreachable!();
-    }
+    fn sections(&self) -> Self::SectionIterator { unreachable!() 
+
+}
 }
 
 /// An iterator for the sections in a COMDAT section group in a [`XcoffFile32`](super::XcoffFile32).
@@ -128,7 +128,7 @@ where
 {
     type Item = SectionIndex;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }

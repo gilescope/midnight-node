@@ -30,19 +30,19 @@ pub(crate) struct Arc<T>(T);
 
 #[cfg(not(feature = "alloc"))]
 impl<T> Arc<T> {
-    pub(crate) fn new(t: T) -> Arc<T> {
-        Arc(t)
-    }
+    pub(crate) fn new(t: T) -> Arc<T> { unreachable!() 
 
-    pub(crate) fn get_mut(this: &mut Arc<T>) -> Option<&mut T> {
-        Some(&mut this.0)
-    }
+}
+
+    pub(crate) fn get_mut(this: &mut Arc<T>) -> Option<&mut T> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "alloc"))]
 impl<T> core::ops::Deref for Arc<T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        &self.0
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }

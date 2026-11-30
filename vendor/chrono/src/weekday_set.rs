@@ -86,14 +86,14 @@ impl WeekdaySet {
     /// assert!(weekdays.insert(Tue));
     /// assert!(!weekdays.insert(Tue));
     /// ```
-    pub fn insert(&mut self, day: Weekday) -> bool {
-        if self.contains(day) {
-            return false;
-        }
+    pub fn insert(&mut self, day: Weekday) -> bool { unreachable!() 
 
-        self.0 |= Self::single(day).0;
-        true
-    }
+
+
+
+
+
+}
 
     /// Removes a day from the collection.
     ///
@@ -107,14 +107,14 @@ impl WeekdaySet {
     /// assert!(weekdays.remove(Mon));
     /// assert!(!weekdays.remove(Mon));
     /// ```
-    pub fn remove(&mut self, day: Weekday) -> bool {
-        if self.contains(day) {
-            self.0 &= !Self::single(day).0;
-            return true;
-        }
+    pub fn remove(&mut self, day: Weekday) -> bool { unreachable!() 
 
-        false
-    }
+
+
+
+
+
+}
 
     /// Returns `true` if `other` contains all days in `self`.
     ///
@@ -229,16 +229,16 @@ impl WeekdaySet {
     /// assert_eq!(WeekdaySet::from_array([Mon, Tue]).last(), Some(Tue));
     /// assert_eq!(WeekdaySet::EMPTY.last(), None);
     /// ```
-    pub fn last(self) -> Option<Weekday> {
-        if self.is_empty() {
-            return None;
-        }
+    pub fn last(self) -> Option<Weekday> { unreachable!() 
 
-        // Find the last non-zero bit.
-        let bit = 1 << (7 - self.0.leading_zeros());
 
-        Self(bit).single_day()
-    }
+
+
+
+
+
+
+}
 
     /// Split the collection in two at the given day.
     ///
@@ -326,26 +326,26 @@ impl WeekdaySet {
 /// assert_eq!(format!("{:?}", WeekdaySet::ALL), "WeekdaySet(1111111)");
 /// ```
 impl Debug for WeekdaySet {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "WeekdaySet({:0>7b})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for WeekdaySet {
-    fn format(&self, f: defmt::Formatter<'_>) {
-        defmt::write!(
-            f,
-            "WeekdaySet({}{}{}{}{}{}{})",
-            0x1 & (self.0 >> 6),
-            0x1 & (self.0 >> 5),
-            0x1 & (self.0 >> 4),
-            0x1 & (self.0 >> 3),
-            0x1 & (self.0 >> 2),
-            0x1 & (self.0 >> 1),
-            0x1 & (self.0 >> 0),
-        )
-    }
+    fn format(&self, f: defmt::Formatter<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over a collection of weekdays, starting from a given day.
@@ -360,45 +360,45 @@ pub struct WeekdaySetIter {
 impl Iterator for WeekdaySetIter {
     type Item = Weekday;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.days.is_empty() {
-            return None;
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // Split the collection in two at `start`.
-        // Look for the first day among the days after `start` first, including `start` itself.
-        // If there are no days after `start`, look for the first day among the days before `start`.
-        let (before, after) = self.days.split_at(self.start);
-        let days = if after.is_empty() { before } else { after };
 
-        let next = days.first().expect("the collection is not empty");
-        self.days.remove(next);
-        Some(next)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for WeekdaySetIter {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if self.days.is_empty() {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // Split the collection in two at `start`.
-        // Look for the last day among the days before `start` first, NOT including `start` itself.
-        // If there are no days before `start`, look for the last day among the days after `start`.
-        let (before, after) = self.days.split_at(self.start);
-        let days = if before.is_empty() { after } else { before };
 
-        let next_back = days.last().expect("the collection is not empty");
-        self.days.remove(next_back);
-        Some(next_back)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for WeekdaySetIter {
-    fn len(&self) -> usize {
-        self.days.len().into()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl FusedIterator for WeekdaySetIter {}
@@ -414,23 +414,23 @@ impl FusedIterator for WeekdaySetIter {}
 /// assert_eq!("[Mon, Fri, Sun]", WeekdaySet::from_array([Mon, Fri, Sun]).to_string());
 /// ```
 impl fmt::Display for WeekdaySet {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "[")?;
-        let mut iter = self.iter(Weekday::Mon);
-        if let Some(first) = iter.next() {
-            write!(f, "{first}")?;
-        }
-        for weekday in iter {
-            write!(f, ", {weekday}")?;
-        }
-        write!(f, "]")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromIterator<Weekday> for WeekdaySet {
-    fn from_iter<T: IntoIterator<Item = Weekday>>(iter: T) -> Self {
-        iter.into_iter().map(Self::single).fold(Self::EMPTY, Self::union)
-    }
+    fn from_iter<T: IntoIterator<Item = Weekday>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

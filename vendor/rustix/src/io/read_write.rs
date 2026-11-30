@@ -36,11 +36,11 @@ pub use backend::io::types::ReadWriteFlags;
 /// [illumos]: https://illumos.org/man/2/read
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/I_002fO-Primitives.html#index-reading-from-a-file-descriptor
 #[inline]
-pub fn read<Fd: AsFd, Buf: Buffer<u8>>(fd: Fd, mut buf: Buf) -> io::Result<Buf::Output> {
-    // SAFETY: `read` behaves.
-    let len = unsafe { backend::io::syscalls::read(fd.as_fd(), buf.parts_mut())? };
-    // SAFETY: `read` behaves.
-    unsafe { Ok(buf.assume_init(len)) }
+pub fn read<Fd: AsFd, Buf: Buffer<u8>>(fd: Fd, mut buf: Buf) -> io::Result<Buf::Output> { unreachable!() 
+
+
+
+
 }
 
 /// `write(fd, buf)`—Writes to a stream.
@@ -66,8 +66,8 @@ pub fn read<Fd: AsFd, Buf: Buffer<u8>>(fd: Fd, mut buf: Buf) -> io::Result<Buf::
 /// [illumos]: https://illumos.org/man/2/write
 /// [glibc]: https://sourceware.org/glibc/manual/latest/html_node/I_002fO-Primitives.html#index-writing-to-a-file-descriptor
 #[inline]
-pub fn write<Fd: AsFd>(fd: Fd, buf: &[u8]) -> io::Result<usize> {
-    backend::io::syscalls::write(fd.as_fd(), buf)
+pub fn write<Fd: AsFd>(fd: Fd, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
 }
 
 /// `pread(fd, buf, offset)`—Reads from a file at a given position.

@@ -28,40 +28,40 @@ pub struct ExternRefHostDataTable {
 #[repr(transparent)]
 pub struct ExternRefHostDataId(Id);
 
-fn deref_box<T: ?Sized>(b: &Box<T>) -> &T {
-    &**b
+fn deref_box<T: ?Sized>(b: &Box<T>) -> &T { unreachable!() 
+
 }
 
-fn deref_box_mut<T: ?Sized>(b: &mut Box<T>) -> &mut T {
-    &mut **b
+fn deref_box_mut<T: ?Sized>(b: &mut Box<T>) -> &mut T { unreachable!() 
+
 }
 
 impl ExternRefHostDataTable {
     /// Allocate a new `externref` host data value.
-    pub fn alloc(&mut self, value: Box<dyn Any + Send + Sync>) -> ExternRefHostDataId {
-        let id = self.slab.alloc(value);
-        let id = ExternRefHostDataId(id);
-        log::trace!("allocated new externref host data: {id:?}");
-        id
-    }
+    pub fn alloc(&mut self, value: Box<dyn Any + Send + Sync>) -> ExternRefHostDataId { unreachable!() 
+
+
+
+
+}
 
     /// Deallocate an `externref` host data value.
-    pub fn dealloc(&mut self, id: ExternRefHostDataId) -> Box<dyn Any + Send + Sync> {
-        log::trace!("deallocated externref host data: {id:?}");
-        self.slab.dealloc(id.0)
-    }
+    pub fn dealloc(&mut self, id: ExternRefHostDataId) -> Box<dyn Any + Send + Sync> { unreachable!() 
+
+
+}
 
     /// Get a shared borrow of the host data associated with the given ID.
-    pub fn get(&self, id: ExternRefHostDataId) -> &(dyn Any + Send + Sync) {
-        let data: &Box<dyn Any + Send + Sync> = self.slab.get(id.0).unwrap();
-        deref_box(data)
-    }
+    pub fn get(&self, id: ExternRefHostDataId) -> &(dyn Any + Send + Sync) { unreachable!() 
+
+
+}
 
     /// Get a mutable borrow of the host data associated with the given ID.
-    pub fn get_mut(&mut self, id: ExternRefHostDataId) -> &mut (dyn Any + Send + Sync) {
-        let data: &mut Box<dyn Any + Send + Sync> = self.slab.get_mut(id.0).unwrap();
-        deref_box_mut(data)
-    }
+    pub fn get_mut(&mut self, id: ExternRefHostDataId) -> &mut (dyn Any + Send + Sync) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

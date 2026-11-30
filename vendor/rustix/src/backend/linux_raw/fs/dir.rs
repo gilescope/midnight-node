@@ -35,20 +35,20 @@ impl Dir {
     /// Take ownership of `fd` and construct a `Dir` that reads entries from
     /// the given directory file descriptor.
     #[inline]
-    pub fn new<Fd: Into<OwnedFd>>(fd: Fd) -> io::Result<Self> {
-        Self::_new(fd.into())
-    }
+    pub fn new<Fd: Into<OwnedFd>>(fd: Fd) -> io::Result<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn _new(fd: OwnedFd) -> io::Result<Self> {
-        Ok(Self {
-            fd,
-            any_errors: false,
-            rewind: false,
-            buf: Vec::new(),
-            pos: 0,
-        })
-    }
+    fn _new(fd: OwnedFd) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the file descriptor associated with the directory stream.
     ///
@@ -62,38 +62,38 @@ impl Dir {
     /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/dirfd.html
     #[inline]
     #[doc(alias = "dirfd")]
-    pub fn fd<'a>(&'a self) -> io::Result<BorrowedFd<'a>> {
-        Ok(self.fd.as_fd())
-    }
+    pub fn fd<'a>(&'a self) -> io::Result<BorrowedFd<'a>> { unreachable!() 
+
+}
 
     /// Borrow `fd` and construct a `Dir` that reads entries from the given
     /// directory file descriptor.
     #[inline]
-    pub fn read_from<Fd: AsFd>(fd: Fd) -> io::Result<Self> {
-        Self::_read_from(fd.as_fd())
-    }
+    pub fn read_from<Fd: AsFd>(fd: Fd) -> io::Result<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn _read_from(fd: BorrowedFd<'_>) -> io::Result<Self> {
-        let flags = fcntl_getfl(fd)?;
-        let fd_for_dir = openat(fd, cstr!("."), flags | OFlags::CLOEXEC, Mode::empty())?;
+    fn _read_from(fd: BorrowedFd<'_>) -> io::Result<Self> { unreachable!() 
 
-        Ok(Self {
-            fd: fd_for_dir,
-            any_errors: false,
-            rewind: false,
-            buf: Vec::new(),
-            pos: 0,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// `rewinddir(self)`
     #[inline]
-    pub fn rewind(&mut self) {
-        self.any_errors = false;
-        self.rewind = true;
-        self.pos = self.buf.len();
-    }
+    pub fn rewind(&mut self) { unreachable!() 
+
+
+
+}
 
     /// `seekdir(self, offset)`
     ///
@@ -125,195 +125,195 @@ impl Dir {
     }
 
     /// `readdir(self)`, where `None` means the end of the directory.
-    pub fn read(&mut self) -> Option<io::Result<DirEntry>> {
-        // If we've seen errors, don't continue to try to read anything
-        // further.
-        if self.any_errors {
-            return None;
-        }
+    pub fn read(&mut self) -> Option<io::Result<DirEntry>> { unreachable!() 
 
-        // If a rewind was requested, seek to the beginning.
-        if self.rewind {
-            self.rewind = false;
-            match io::retry_on_intr(|| {
-                crate::backend::fs::syscalls::_seek(self.fd.as_fd(), 0, SEEK_SET)
-            }) {
-                Ok(_) => (),
-                Err(err) => {
-                    self.any_errors = true;
-                    return Some(Err(err));
-                }
-            }
-        }
 
-        // Compute linux_dirent64 field offsets.
-        let z = linux_dirent64 {
-            d_ino: 0_u64,
-            d_off: 0_i64,
-            d_type: 0_u8,
-            d_reclen: 0_u16,
-            d_name: Default::default(),
-        };
-        let base = as_ptr(&z) as usize;
-        let offsetof_d_reclen = (as_ptr(&z.d_reclen) as usize) - base;
-        let offsetof_d_name = (as_ptr(&z.d_name) as usize) - base;
-        let offsetof_d_ino = (as_ptr(&z.d_ino) as usize) - base;
-        let offsetof_d_off = (as_ptr(&z.d_off) as usize) - base;
-        let offsetof_d_type = (as_ptr(&z.d_type) as usize) - base;
 
-        // Test if we need more entries, and if so, read more.
-        if self.buf.len() - self.pos < size_of::<linux_dirent64>() {
-            match self.read_more()? {
-                Ok(()) => (),
-                Err(err) => return Some(Err(err)),
-            }
-        }
 
-        // We successfully read an entry. Extract the fields.
-        let pos = self.pos;
 
-        // Do an unaligned u16 load.
-        let d_reclen = u16::from_ne_bytes([
-            self.buf[pos + offsetof_d_reclen],
-            self.buf[pos + offsetof_d_reclen + 1],
-        ]);
-        assert!(self.buf.len() - pos >= d_reclen as usize);
-        self.pos += d_reclen as usize;
 
-        // Read the NUL-terminated name from the `d_name` field. Without
-        // `unsafe`, we need to scan for the NUL twice: once to obtain a size
-        // for the slice, and then once within `CStr::from_bytes_with_nul`.
-        let name_start = pos + offsetof_d_name;
-        let name_len = self.buf[name_start..]
-            .iter()
-            .position(|x| *x == b'\0')
-            .unwrap();
-        let name = CStr::from_bytes_with_nul(&self.buf[name_start..][..=name_len]).unwrap();
-        let name = name.to_owned();
-        assert!(name.as_bytes().len() <= self.buf.len() - name_start);
 
-        // Do an unaligned `u64` load for `d_ino`.
-        let d_ino = u64::from_ne_bytes([
-            self.buf[pos + offsetof_d_ino],
-            self.buf[pos + offsetof_d_ino + 1],
-            self.buf[pos + offsetof_d_ino + 2],
-            self.buf[pos + offsetof_d_ino + 3],
-            self.buf[pos + offsetof_d_ino + 4],
-            self.buf[pos + offsetof_d_ino + 5],
-            self.buf[pos + offsetof_d_ino + 6],
-            self.buf[pos + offsetof_d_ino + 7],
-        ]);
 
-        // Do an unaligned `i64` load for `d_off`.
-        let d_off = i64::from_ne_bytes([
-            self.buf[pos + offsetof_d_off],
-            self.buf[pos + offsetof_d_off + 1],
-            self.buf[pos + offsetof_d_off + 2],
-            self.buf[pos + offsetof_d_off + 3],
-            self.buf[pos + offsetof_d_off + 4],
-            self.buf[pos + offsetof_d_off + 5],
-            self.buf[pos + offsetof_d_off + 6],
-            self.buf[pos + offsetof_d_off + 7],
-        ]);
 
-        let d_type = self.buf[pos + offsetof_d_type];
 
-        // Check that our types correspond to the `linux_dirent64` types.
-        let _ = linux_dirent64 {
-            d_ino,
-            d_off,
-            d_type,
-            d_reclen,
-            d_name: Default::default(),
-        };
 
-        Some(Ok(DirEntry {
-            d_ino,
-            d_off,
-            d_type,
-            name,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    fn read_more(&mut self) -> Option<io::Result<()>> {
-        // The first few times we're called, we allocate a relatively small
-        // buffer, because many directories are small. If we're called more,
-        // use progressively larger allocations, up to a fixed maximum.
-        //
-        // The specific sizes and policy here have not been tuned in detail yet
-        // and may need to be adjusted. In doing so, we should be careful to
-        // avoid unbounded buffer growth. This buffer only exists to share the
-        // cost of a `getdents` call over many entries, so if it gets too big,
-        // cache and heap usage will outweigh the benefit. And ultimately,
-        // directories can contain more entries than we can allocate contiguous
-        // memory for, so we'll always need to cap the size at some point.
-        if self.buf.len() < 1024 * size_of::<linux_dirent64>() {
-            self.buf.reserve(32 * size_of::<linux_dirent64>());
-        }
-        self.buf.resize(self.buf.capacity(), 0);
-        let nread = match io::retry_on_intr(|| {
-            crate::backend::fs::syscalls::getdents(self.fd.as_fd(), &mut self.buf)
-        }) {
-            Ok(nread) => nread,
-            Err(io::Errno::NOENT) => {
-                self.any_errors = true;
-                return None;
-            }
-            Err(err) => {
-                self.any_errors = true;
-                return Some(Err(err));
-            }
-        };
-        self.buf.resize(nread, 0);
-        self.pos = 0;
-        if nread == 0 {
-            None
-        } else {
-            Some(Ok(()))
-        }
-    }
+    fn read_more(&mut self) -> Option<io::Result<()>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// `fstat(self)`
     #[inline]
-    pub fn stat(&self) -> io::Result<Stat> {
-        fstat(&self.fd)
-    }
+    pub fn stat(&self) -> io::Result<Stat> { unreachable!() 
+
+}
 
     /// `fstatfs(self)`
     #[inline]
-    pub fn statfs(&self) -> io::Result<StatFs> {
-        fstatfs(&self.fd)
-    }
+    pub fn statfs(&self) -> io::Result<StatFs> { unreachable!() 
+
+}
 
     /// `fstatvfs(self)`
     #[inline]
-    pub fn statvfs(&self) -> io::Result<StatVfs> {
-        fstatvfs(&self.fd)
-    }
+    pub fn statvfs(&self) -> io::Result<StatVfs> { unreachable!() 
+
+}
 
     /// `fchdir(self)`
     #[cfg(feature = "process")]
     #[cfg_attr(docsrs, doc(cfg(feature = "process")))]
     #[inline]
-    pub fn chdir(&self) -> io::Result<()> {
-        fchdir(&self.fd)
-    }
+    pub fn chdir(&self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Iterator for Dir {
     type Item = io::Result<DirEntry>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        Self::read(self)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Dir {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Dir").field("fd", &self.fd).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// `struct dirent`
@@ -328,29 +328,29 @@ pub struct DirEntry {
 impl DirEntry {
     /// Returns the file name of this directory entry.
     #[inline]
-    pub fn file_name(&self) -> &CStr {
-        &self.name
-    }
+    pub fn file_name(&self) -> &CStr { unreachable!() 
+
+}
 
     /// Returns the “offset” of this directory entry. This is not a true
     /// numerical offset but an opaque cookie that identifies a position in the
     /// given stream.
     #[inline]
-    pub fn offset(&self) -> i64 {
-        self.d_off
-    }
+    pub fn offset(&self) -> i64 { unreachable!() 
+
+}
 
     /// Returns the type of this directory entry.
     #[inline]
-    pub fn file_type(&self) -> FileType {
-        FileType::from_dirent_d_type(self.d_type)
-    }
+    pub fn file_type(&self) -> FileType { unreachable!() 
+
+}
 
     /// Return the inode number of this directory entry.
     #[inline]
-    pub fn ino(&self) -> u64 {
-        self.d_ino
-    }
+    pub fn ino(&self) -> u64 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

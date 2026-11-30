@@ -30,12 +30,12 @@ pub(crate) struct OwnedModulusValue<M> {
 }
 
 impl<M: PublicModulus> Clone for OwnedModulusValue<M> {
-    fn clone(&self) -> Self {
-        Self {
-            limbs: self.limbs.clone(),
-            len_bits: self.len_bits,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M> OwnedModulusValue<M> {

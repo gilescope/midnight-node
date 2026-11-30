@@ -75,14 +75,14 @@ impl<'a> Object<'a> {
         }
     }
 
-    pub(crate) fn coff_subsection_name(&self, section: &[u8], value: &[u8]) -> Vec<u8> {
-        let mut name = section.to_vec();
-        if !value.is_empty() {
-            name.push(b'$');
-            name.extend_from_slice(value);
-        }
-        name
-    }
+    pub(crate) fn coff_subsection_name(&self, section: &[u8], value: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn coff_section_flags(&self, section: &Section<'_>) -> SectionFlags {
         let characteristics = match section.kind {
@@ -364,29 +364,29 @@ impl<'a> Object<'a> {
     /// to export all symbols with `SymbolScope::Dynamic`.
     ///
     /// This must be called after all symbols have been defined.
-    pub fn add_coff_exports(&mut self, style: CoffExportStyle) {
-        assert_eq!(self.format, BinaryFormat::Coff);
+    pub fn add_coff_exports(&mut self, style: CoffExportStyle) { unreachable!() 
 
-        let mut directives = vec![];
-        for symbol in &self.symbols {
-            if symbol.scope == SymbolScope::Dynamic {
-                match style {
-                    CoffExportStyle::Msvc => directives.extend(b" /EXPORT:\""),
-                    CoffExportStyle::Gnu => directives.extend(b" -export:\""),
-                }
-                directives.extend(&symbol.name);
-                directives.extend(b"\"");
-                if symbol.kind != SymbolKind::Text {
-                    match style {
-                        CoffExportStyle::Msvc => directives.extend(b",DATA"),
-                        CoffExportStyle::Gnu => directives.extend(b",data"),
-                    }
-                }
-            }
-        }
-        let drectve = self.add_section(vec![], b".drectve".to_vec(), SectionKind::Linker);
-        self.append_section_data(drectve, &directives, 1);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn coff_write(&self, buffer: &mut dyn WritableBuffer) -> Result<()> {
         let mut writer = writer::Writer::new(buffer);

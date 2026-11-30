@@ -142,10 +142,10 @@ pub struct ModuleError {
 }
 
 impl PartialEq for ModuleError {
-    fn eq(&self, other: &Self) -> bool {
-        // A module error is the same if the raw underlying details are the same.
-        self.bytes == other.bytes
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Eq for ModuleError {}
@@ -202,9 +202,9 @@ impl ModuleError {
     }
 
     /// Return the underlying module error data that was decoded.
-    pub fn bytes(&self) -> [u8; 5] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> [u8; 5] { unreachable!() 
+
+}
 
     /// Obtain the pallet index from the underlying byte data.
     pub fn pallet_index(&self) -> u8 {
@@ -217,16 +217,16 @@ impl ModuleError {
     }
 
     /// Attempts to decode the ModuleError into the top outer Error enum.
-    pub fn as_root_error<E: DecodeAsType>(&self) -> Result<E, ModuleErrorDecodeError> {
-        let decoded = E::decode_as_type(
-            &mut &self.bytes[..],
-            self.metadata.outer_enums().error_enum_ty(),
-            self.metadata.types(),
-        )
-        .map_err(ModuleErrorDecodeError)?;
+    pub fn as_root_error<E: DecodeAsType>(&self) -> Result<E, ModuleErrorDecodeError> { unreachable!() 
 
-        Ok(decoded)
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Details about the module error.

@@ -25,26 +25,26 @@ use crate::std::string::String;
 impl str::FromStr for Uuid {
     type Err = Error;
 
-    fn from_str(uuid_str: &str) -> Result<Self, Self::Err> {
-        Uuid::parse_str(uuid_str)
-    }
+    fn from_str(uuid_str: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&'_ str> for Uuid {
     type Error = Error;
 
-    fn try_from(uuid_str: &'_ str) -> Result<Self, Self::Error> {
-        Uuid::parse_str(uuid_str)
-    }
+    fn try_from(uuid_str: &'_ str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<String> for Uuid {
     type Error = Error;
 
-    fn try_from(uuid_str: String) -> Result<Self, Self::Error> {
-        Uuid::try_from(uuid_str.as_ref())
-    }
+    fn try_from(uuid_str: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl Uuid {
@@ -73,11 +73,11 @@ impl Uuid {
     /// ```
     ///
     /// [`try_parse`]: #method.try_parse
-    pub fn parse_str(input: &str) -> Result<Uuid, Error> {
-        try_parse(input.as_bytes())
-            .map(Uuid::from_bytes)
-            .map_err(InvalidUuid::into_err)
-    }
+    pub fn parse_str(input: &str) -> Result<Uuid, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses a `Uuid` from a string of hexadecimal digits with optional
     /// hyphens.

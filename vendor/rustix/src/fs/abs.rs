@@ -43,8 +43,8 @@ use {
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/open.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/open.2.html
 #[inline]
-pub fn open<P: path::Arg>(path: P, flags: OFlags, mode: Mode) -> io::Result<OwnedFd> {
-    path.into_with_c_str(|path| backend::fs::syscalls::open(path, flags, mode))
+pub fn open<P: path::Arg>(path: P, flags: OFlags, mode: Mode) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 /// `chmod(path, mode)`—Sets file or directory permissions.
@@ -75,8 +75,8 @@ pub fn chmod<P: path::Arg>(path: P, mode: Mode) -> io::Result<()> {
 /// [`Mode::from_raw_mode`]: crate::fs::Mode::from_raw_mode
 /// [`FileType::from_raw_mode`]: crate::fs::FileType::from_raw_mode
 #[inline]
-pub fn stat<P: path::Arg>(path: P) -> io::Result<Stat> {
-    path.into_with_c_str(backend::fs::syscalls::stat)
+pub fn stat<P: path::Arg>(path: P) -> io::Result<Stat> { unreachable!() 
+
 }
 
 /// `lstat(path)`—Queries metadata for a file or directory, without following
@@ -94,8 +94,8 @@ pub fn stat<P: path::Arg>(path: P) -> io::Result<Stat> {
 /// [`Mode::from_raw_mode`]: crate::fs::Mode::from_raw_mode
 /// [`FileType::from_raw_mode`]: crate::fs::FileType::from_raw_mode
 #[inline]
-pub fn lstat<P: path::Arg>(path: P) -> io::Result<Stat> {
-    path.into_with_c_str(backend::fs::syscalls::lstat)
+pub fn lstat<P: path::Arg>(path: P) -> io::Result<Stat> { unreachable!() 
+
 }
 
 /// `readlink(path)`—Reads the contents of a symlink.
@@ -111,31 +111,31 @@ pub fn lstat<P: path::Arg>(path: P) -> io::Result<Stat> {
 #[cfg(feature = "alloc")]
 #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
 #[inline]
-pub fn readlink<P: path::Arg, B: Into<Vec<u8>>>(path: P, reuse: B) -> io::Result<CString> {
-    path.into_with_c_str(|path| _readlink(path, reuse.into()))
+pub fn readlink<P: path::Arg, B: Into<Vec<u8>>>(path: P, reuse: B) -> io::Result<CString> { unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]
-fn _readlink(path: &CStr, mut buffer: Vec<u8>) -> io::Result<CString> {
-    // This code would benefit from having a better way to read into
-    // uninitialized memory, but that requires `unsafe`.
-    buffer.clear();
-    buffer.reserve(SMALL_PATH_BUFFER_SIZE);
-    buffer.resize(buffer.capacity(), 0_u8);
+fn _readlink(path: &CStr, mut buffer: Vec<u8>) -> io::Result<CString> { unreachable!() 
 
-    loop {
-        let nread = backend::fs::syscalls::readlink(path, &mut buffer)?;
 
-        let nread = nread as usize;
-        assert!(nread <= buffer.len());
-        if nread < buffer.len() {
-            buffer.resize(nread, 0_u8);
-            return Ok(CString::new(buffer).unwrap());
-        }
-        // Use `Vec` reallocation strategy to grow capacity exponentially.
-        buffer.reserve(1);
-        buffer.resize(buffer.capacity(), 0_u8);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `rename(old_path, new_path)`—Renames a file or directory.
@@ -175,8 +175,8 @@ pub fn unlink<P: path::Arg>(path: P) -> io::Result<()> {
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/rmdir.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/rmdir.2.html
 #[inline]
-pub fn rmdir<P: path::Arg>(path: P) -> io::Result<()> {
-    path.into_with_c_str(backend::fs::syscalls::rmdir)
+pub fn rmdir<P: path::Arg>(path: P) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `link(old_path, new_path)`—Creates a hard link.
@@ -197,10 +197,10 @@ pub fn rmdir<P: path::Arg>(path: P) -> io::Result<()> {
 /// [`AtFlags`]: crate::fs::AtFlags
 /// [`AtFlags::SYMLINK_FOLLOW`]: crate::fs::AtFlags::SYMLINK_FOLLOW
 #[inline]
-pub fn link<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> {
-    old_path.into_with_c_str(|old_path| {
-        new_path.into_with_c_str(|new_path| backend::fs::syscalls::link(old_path, new_path))
-    })
+pub fn link<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 /// `symlink(old_path, new_path)`—Creates a symlink.
@@ -212,10 +212,10 @@ pub fn link<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/symlink.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/symlink.2.html
 #[inline]
-pub fn symlink<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> {
-    old_path.into_with_c_str(|old_path| {
-        new_path.into_with_c_str(|new_path| backend::fs::syscalls::symlink(old_path, new_path))
-    })
+pub fn symlink<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 /// `mkdir(path, mode)`—Creates a directory.
@@ -227,8 +227,8 @@ pub fn symlink<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Resu
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/mkdir.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/mkdir.2.html
 #[inline]
-pub fn mkdir<P: path::Arg>(path: P, mode: Mode) -> io::Result<()> {
-    path.into_with_c_str(|path| backend::fs::syscalls::mkdir(path, mode))
+pub fn mkdir<P: path::Arg>(path: P, mode: Mode) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `access(path, access)`—Tests permissions for a file or directory.

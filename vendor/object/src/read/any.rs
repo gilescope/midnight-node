@@ -270,35 +270,35 @@ impl<'data, R: ReadRef<'data>> File<'data, R> {
     #[cfg(feature = "macho")]
     pub fn parse_dyld_cache_image<'cache, E: crate::Endian>(
         image: &macho::DyldCacheImage<'data, 'cache, E, R>,
-    ) -> Result<Self> {
-        Ok(match image.cache.architecture().address_size() {
-            Some(read::AddressSize::U64) => {
-                File::MachO64(macho::MachOFile64::parse_dyld_cache_image(image)?)
-            }
-            Some(read::AddressSize::U32) => {
-                File::MachO32(macho::MachOFile32::parse_dyld_cache_image(image)?)
-            }
-            _ => return Err(Error("Unsupported file format")),
-        })
-    }
+    ) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the file format.
-    pub fn format(&self) -> BinaryFormat {
-        match self {
-            #[cfg(feature = "coff")]
-            File::Coff(_) | File::CoffBig(_) => BinaryFormat::Coff,
-            #[cfg(feature = "elf")]
-            File::Elf32(_) | File::Elf64(_) => BinaryFormat::Elf,
-            #[cfg(feature = "macho")]
-            File::MachO32(_) | File::MachO64(_) => BinaryFormat::MachO,
-            #[cfg(feature = "pe")]
-            File::Pe32(_) | File::Pe64(_) => BinaryFormat::Pe,
-            #[cfg(feature = "wasm")]
-            File::Wasm(_) => BinaryFormat::Wasm,
-            #[cfg(feature = "xcoff")]
-            File::Xcoff32(_) | File::Xcoff64(_) => BinaryFormat::Xcoff,
-        }
-    }
+    pub fn format(&self) -> BinaryFormat { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, R: ReadRef<'data>> read::private::Sealed for File<'data, R> {}
@@ -358,45 +358,45 @@ where
         Self: 'file,
         'data: 'file;
 
-    fn architecture(&self) -> Architecture {
-        with_inner!(self, File, |x| x.architecture())
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
 
-    fn sub_architecture(&self) -> Option<SubArchitecture> {
-        with_inner!(self, File, |x| x.sub_architecture())
-    }
+}
 
-    fn is_little_endian(&self) -> bool {
-        with_inner!(self, File, |x| x.is_little_endian())
-    }
+    fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
 
-    fn is_64(&self) -> bool {
-        with_inner!(self, File, |x| x.is_64())
-    }
+}
 
-    fn kind(&self) -> ObjectKind {
-        with_inner!(self, File, |x| x.kind())
-    }
+    fn is_little_endian(&self) -> bool { unreachable!() 
 
-    fn segments(&self) -> SegmentIterator<'data, '_, R> {
-        SegmentIterator {
-            inner: map_inner!(self, File, SegmentIteratorInternal, |x| x.segments()),
-        }
-    }
+}
+
+    fn is_64(&self) -> bool { unreachable!() 
+
+}
+
+    fn kind(&self) -> ObjectKind { unreachable!() 
+
+}
+
+    fn segments(&self) -> SegmentIterator<'data, '_, R> { unreachable!() 
+
+
+
+}
 
     fn section_by_name_bytes<'file>(
         &'file self,
         section_name: &[u8],
-    ) -> Option<Section<'data, 'file, R>> {
-        map_inner_option!(self, File, SectionInternal, |x| x
-            .section_by_name_bytes(section_name))
-        .map(|inner| Section { inner })
-    }
+    ) -> Option<Section<'data, 'file, R>> { unreachable!() 
 
-    fn section_by_index(&self, index: SectionIndex) -> Result<Section<'data, '_, R>> {
-        map_inner_option!(self, File, SectionInternal, |x| x.section_by_index(index))
-            .map(|inner| Section { inner })
-    }
+
+
+}
+
+    fn section_by_index(&self, index: SectionIndex) -> Result<Section<'data, '_, R>> { unreachable!() 
+
+
+}
 
     fn sections(&self) -> SectionIterator<'data, '_, R> {
         SectionIterator {
@@ -404,18 +404,18 @@ where
         }
     }
 
-    fn comdats(&self) -> ComdatIterator<'data, '_, R> {
-        ComdatIterator {
-            inner: map_inner!(self, File, ComdatIteratorInternal, |x| x.comdats()),
-        }
-    }
+    fn comdats(&self) -> ComdatIterator<'data, '_, R> { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Symbol<'data, '_, R>> {
-        map_inner_option!(self, File, SymbolInternal, |x| x
-            .symbol_by_index(index)
-            .map(|x| (x, PhantomData)))
-        .map(|inner| Symbol { inner })
-    }
+
+
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Symbol<'data, '_, R>> { unreachable!() 
+
+
+
+
+}
 
     fn symbols(&self) -> SymbolIterator<'data, '_, R> {
         SymbolIterator {
@@ -426,105 +426,105 @@ where
         }
     }
 
-    fn symbol_table(&self) -> Option<SymbolTable<'data, '_, R>> {
-        map_inner_option!(self, File, SymbolTableInternal, |x| x
-            .symbol_table()
-            .map(|x| (x, PhantomData)))
-        .map(|inner| SymbolTable { inner })
-    }
+    fn symbol_table(&self) -> Option<SymbolTable<'data, '_, R>> { unreachable!() 
 
-    fn dynamic_symbols(&self) -> SymbolIterator<'data, '_, R> {
-        SymbolIterator {
-            inner: map_inner!(self, File, SymbolIteratorInternal, |x| (
-                x.dynamic_symbols(),
-                PhantomData
-            )),
-        }
-    }
 
-    fn dynamic_symbol_table(&self) -> Option<SymbolTable<'data, '_, R>> {
-        map_inner_option!(self, File, SymbolTableInternal, |x| x
-            .dynamic_symbol_table()
-            .map(|x| (x, PhantomData)))
-        .map(|inner| SymbolTable { inner })
-    }
+
+
+}
+
+    fn dynamic_symbols(&self) -> SymbolIterator<'data, '_, R> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn dynamic_symbol_table(&self) -> Option<SymbolTable<'data, '_, R>> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "elf")]
-    fn dynamic_relocations(&self) -> Option<DynamicRelocationIterator<'data, '_, R>> {
-        let inner = match self {
-            File::Elf32(ref elf) => {
-                DynamicRelocationIteratorInternal::Elf32(elf.dynamic_relocations()?)
-            }
-            File::Elf64(ref elf) => {
-                DynamicRelocationIteratorInternal::Elf64(elf.dynamic_relocations()?)
-            }
-            #[allow(unreachable_patterns)]
-            _ => return None,
-        };
-        Some(DynamicRelocationIterator { inner })
-    }
+    fn dynamic_relocations(&self) -> Option<DynamicRelocationIterator<'data, '_, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "elf"))]
-    fn dynamic_relocations(&self) -> Option<DynamicRelocationIterator<'data, '_, R>> {
-        None
-    }
+    fn dynamic_relocations(&self) -> Option<DynamicRelocationIterator<'data, '_, R>> { unreachable!() 
 
-    fn symbol_map(&self) -> SymbolMap<SymbolMapName<'data>> {
-        with_inner!(self, File, |x| x.symbol_map())
-    }
+}
 
-    fn object_map(&self) -> ObjectMap<'data> {
-        with_inner!(self, File, |x| x.object_map())
-    }
+    fn symbol_map(&self) -> SymbolMap<SymbolMapName<'data>> { unreachable!() 
 
-    fn imports(&self) -> Result<Vec<Import<'data>>> {
-        with_inner!(self, File, |x| x.imports())
-    }
+}
 
-    fn exports(&self) -> Result<Vec<Export<'data>>> {
-        with_inner!(self, File, |x| x.exports())
-    }
+    fn object_map(&self) -> ObjectMap<'data> { unreachable!() 
 
-    fn has_debug_symbols(&self) -> bool {
-        with_inner!(self, File, |x| x.has_debug_symbols())
-    }
+}
 
-    #[inline]
-    fn mach_uuid(&self) -> Result<Option<[u8; 16]>> {
-        with_inner!(self, File, |x| x.mach_uuid())
-    }
+    fn imports(&self) -> Result<Vec<Import<'data>>> { unreachable!() 
+
+}
+
+    fn exports(&self) -> Result<Vec<Export<'data>>> { unreachable!() 
+
+}
+
+    fn has_debug_symbols(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn build_id(&self) -> Result<Option<&'data [u8]>> {
-        with_inner!(self, File, |x| x.build_id())
-    }
+    fn mach_uuid(&self) -> Result<Option<[u8; 16]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn gnu_debuglink(&self) -> Result<Option<(&'data [u8], u32)>> {
-        with_inner!(self, File, |x| x.gnu_debuglink())
-    }
+    fn build_id(&self) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn gnu_debugaltlink(&self) -> Result<Option<(&'data [u8], &'data [u8])>> {
-        with_inner!(self, File, |x| x.gnu_debugaltlink())
-    }
+    fn gnu_debuglink(&self) -> Result<Option<(&'data [u8], u32)>> { unreachable!() 
+
+}
 
     #[inline]
-    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> {
-        with_inner!(self, File, |x| x.pdb_info())
-    }
+    fn gnu_debugaltlink(&self) -> Result<Option<(&'data [u8], &'data [u8])>> { unreachable!() 
 
-    fn relative_address_base(&self) -> u64 {
-        with_inner!(self, File, |x| x.relative_address_base())
-    }
+}
 
-    fn entry(&self) -> u64 {
-        with_inner!(self, File, |x| x.entry())
-    }
+    #[inline]
+    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> { unreachable!() 
 
-    fn flags(&self) -> FileFlags {
-        with_inner!(self, File, |x| x.flags())
-    }
+}
+
+    fn relative_address_base(&self) -> u64 { unreachable!() 
+
+}
+
+    fn entry(&self) -> u64 { unreachable!() 
+
+}
+
+    fn flags(&self) -> FileFlags { unreachable!() 
+
+}
 }
 
 /// An iterator for the loadable segments in a [`File`].
@@ -562,10 +562,10 @@ enum SegmentIteratorInternal<'data, 'file, R: ReadRef<'data>> {
 impl<'data, 'file, R: ReadRef<'data>> Iterator for SegmentIterator<'data, 'file, R> {
     type Item = Segment<'data, 'file, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        next_inner!(self.inner, SegmentIteratorInternal, SegmentInternal)
-            .map(|inner| Segment { inner })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 /// A loadable segment in a [`File`].
@@ -602,62 +602,62 @@ enum SegmentInternal<'data, 'file, R: ReadRef<'data>> {
 }
 
 impl<'data, 'file, R: ReadRef<'data>> fmt::Debug for Segment<'data, 'file, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // It's painful to do much better than this
-        let mut s = f.debug_struct("Segment");
-        match self.name() {
-            Ok(Some(ref name)) => {
-                s.field("name", name);
-            }
-            Ok(None) => {}
-            Err(_) => {
-                s.field("name", &"<invalid>");
-            }
-        }
-        s.field("address", &self.address())
-            .field("size", &self.size())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Segment<'data, 'file, R> {}
 
 impl<'data, 'file, R: ReadRef<'data>> ObjectSegment<'data> for Segment<'data, 'file, R> {
-    fn address(&self) -> u64 {
-        with_inner!(self.inner, SegmentInternal, |x| x.address())
-    }
+    fn address(&self) -> u64 { unreachable!() 
 
-    fn size(&self) -> u64 {
-        with_inner!(self.inner, SegmentInternal, |x| x.size())
-    }
+}
 
-    fn align(&self) -> u64 {
-        with_inner!(self.inner, SegmentInternal, |x| x.align())
-    }
+    fn size(&self) -> u64 { unreachable!() 
 
-    fn file_range(&self) -> (u64, u64) {
-        with_inner!(self.inner, SegmentInternal, |x| x.file_range())
-    }
+}
 
-    fn data(&self) -> Result<&'data [u8]> {
-        with_inner!(self.inner, SegmentInternal, |x| x.data())
-    }
+    fn align(&self) -> u64 { unreachable!() 
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        with_inner!(self.inner, SegmentInternal, |x| x.data_range(address, size))
-    }
+}
 
-    fn name_bytes(&self) -> Result<Option<&[u8]>> {
-        with_inner!(self.inner, SegmentInternal, |x| x.name_bytes())
-    }
+    fn file_range(&self) -> (u64, u64) { unreachable!() 
 
-    fn name(&self) -> Result<Option<&str>> {
-        with_inner!(self.inner, SegmentInternal, |x| x.name())
-    }
+}
 
-    fn flags(&self) -> SegmentFlags {
-        with_inner!(self.inner, SegmentInternal, |x| x.flags())
-    }
+    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
+
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+}
+
+    fn name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
+
+}
+
+    fn name(&self) -> Result<Option<&str>> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SegmentFlags { unreachable!() 
+
+}
 }
 
 /// An iterator for the sections in a [`File`].
@@ -735,26 +735,26 @@ enum SectionInternal<'data, 'file, R: ReadRef<'data>> {
 }
 
 impl<'data, 'file, R: ReadRef<'data>> fmt::Debug for Section<'data, 'file, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // It's painful to do much better than this
-        let mut s = f.debug_struct("Section");
-        match self.segment_name() {
-            Ok(Some(ref name)) => {
-                s.field("segment", name);
-            }
-            Ok(None) => {}
-            Err(_) => {
-                s.field("segment", &"<invalid>");
-            }
-        }
-        s.field("name", &self.name().unwrap_or("<invalid>"))
-            .field("address", &self.address())
-            .field("size", &self.size())
-            .field("align", &self.align())
-            .field("kind", &self.kind())
-            .field("flags", &self.flags())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Section<'data, 'file, R> {}
@@ -762,80 +762,80 @@ impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Section<'data, '
 impl<'data, 'file, R: ReadRef<'data>> ObjectSection<'data> for Section<'data, 'file, R> {
     type RelocationIterator = SectionRelocationIterator<'data, 'file, R>;
 
-    fn index(&self) -> SectionIndex {
-        with_inner!(self.inner, SectionInternal, |x| x.index())
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
 
-    fn address(&self) -> u64 {
-        with_inner!(self.inner, SectionInternal, |x| x.address())
-    }
+}
 
-    fn size(&self) -> u64 {
-        with_inner!(self.inner, SectionInternal, |x| x.size())
-    }
+    fn address(&self) -> u64 { unreachable!() 
 
-    fn align(&self) -> u64 {
-        with_inner!(self.inner, SectionInternal, |x| x.align())
-    }
+}
 
-    fn file_range(&self) -> Option<(u64, u64)> {
-        with_inner!(self.inner, SectionInternal, |x| x.file_range())
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
+
+    fn align(&self) -> u64 { unreachable!() 
+
+}
+
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+}
 
     fn data(&self) -> Result<&'data [u8]> {
         with_inner!(self.inner, SectionInternal, |x| x.data())
     }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        with_inner!(self.inner, SectionInternal, |x| x.data_range(address, size))
-    }
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
-    fn compressed_file_range(&self) -> Result<CompressedFileRange> {
-        with_inner!(self.inner, SectionInternal, |x| x.compressed_file_range())
-    }
+}
 
-    fn compressed_data(&self) -> Result<CompressedData<'data>> {
-        with_inner!(self.inner, SectionInternal, |x| x.compressed_data())
-    }
+    fn compressed_file_range(&self) -> Result<CompressedFileRange> { unreachable!() 
 
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        with_inner!(self.inner, SectionInternal, |x| x.name_bytes())
-    }
+}
+
+    fn compressed_data(&self) -> Result<CompressedData<'data>> { unreachable!() 
+
+}
+
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     fn name(&self) -> Result<&'data str> {
         with_inner!(self.inner, SectionInternal, |x| x.name())
     }
 
-    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> {
-        with_inner!(self.inner, SectionInternal, |x| x.segment_name_bytes())
-    }
+    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
 
-    fn segment_name(&self) -> Result<Option<&str>> {
-        with_inner!(self.inner, SectionInternal, |x| x.segment_name())
-    }
+}
+
+    fn segment_name(&self) -> Result<Option<&str>> { unreachable!() 
+
+}
 
     fn kind(&self) -> SectionKind {
         with_inner!(self.inner, SectionInternal, |x| x.kind())
     }
 
-    fn relocations(&self) -> SectionRelocationIterator<'data, 'file, R> {
-        SectionRelocationIterator {
-            inner: map_inner!(
-                self.inner,
-                SectionInternal,
-                SectionRelocationIteratorInternal,
-                |x| x.relocations()
-            ),
-        }
-    }
+    fn relocations(&self) -> SectionRelocationIterator<'data, 'file, R> { unreachable!() 
 
-    fn relocation_map(&self) -> Result<RelocationMap> {
-        with_inner!(self.inner, SectionInternal, |x| x.relocation_map())
-    }
 
-    fn flags(&self) -> SectionFlags {
-        with_inner!(self.inner, SectionInternal, |x| x.flags())
-    }
+
+
+
+
+
+
+}
+
+    fn relocation_map(&self) -> Result<RelocationMap> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SectionFlags { unreachable!() 
+
+}
 }
 
 /// An iterator for the COMDAT section groups in a [`File`].
@@ -873,10 +873,10 @@ enum ComdatIteratorInternal<'data, 'file, R: ReadRef<'data>> {
 impl<'data, 'file, R: ReadRef<'data>> Iterator for ComdatIterator<'data, 'file, R> {
     type Item = Comdat<'data, 'file, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        next_inner!(self.inner, ComdatIteratorInternal, ComdatInternal)
-            .map(|inner| Comdat { inner })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 /// A COMDAT section group in a [`File`].
@@ -912,13 +912,13 @@ enum ComdatInternal<'data, 'file, R: ReadRef<'data>> {
 }
 
 impl<'data, 'file, R: ReadRef<'data>> fmt::Debug for Comdat<'data, 'file, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut s = f.debug_struct("Comdat");
-        s.field("symbol", &self.symbol())
-            .field("name", &self.name().unwrap_or("<invalid>"))
-            .field("kind", &self.kind())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Comdat<'data, 'file, R> {}
@@ -926,32 +926,32 @@ impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Comdat<'data, 'f
 impl<'data, 'file, R: ReadRef<'data>> ObjectComdat<'data> for Comdat<'data, 'file, R> {
     type SectionIterator = ComdatSectionIterator<'data, 'file, R>;
 
-    fn kind(&self) -> ComdatKind {
-        with_inner!(self.inner, ComdatInternal, |x| x.kind())
-    }
+    fn kind(&self) -> ComdatKind { unreachable!() 
 
-    fn symbol(&self) -> SymbolIndex {
-        with_inner!(self.inner, ComdatInternal, |x| x.symbol())
-    }
+}
 
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        with_inner!(self.inner, ComdatInternal, |x| x.name_bytes())
-    }
+    fn symbol(&self) -> SymbolIndex { unreachable!() 
 
-    fn name(&self) -> Result<&'data str> {
-        with_inner!(self.inner, ComdatInternal, |x| x.name())
-    }
+}
 
-    fn sections(&self) -> ComdatSectionIterator<'data, 'file, R> {
-        ComdatSectionIterator {
-            inner: map_inner!(
-                self.inner,
-                ComdatInternal,
-                ComdatSectionIteratorInternal,
-                |x| x.sections()
-            ),
-        }
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
+
+    fn name(&self) -> Result<&'data str> { unreachable!() 
+
+}
+
+    fn sections(&self) -> ComdatSectionIterator<'data, 'file, R> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the sections in a [`Comdat`].
@@ -989,9 +989,9 @@ enum ComdatSectionIteratorInternal<'data, 'file, R: ReadRef<'data>> {
 impl<'data, 'file, R: ReadRef<'data>> Iterator for ComdatSectionIterator<'data, 'file, R> {
     type Item = SectionIndex;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        with_inner_mut!(self.inner, ComdatSectionIteratorInternal, |x| x.next())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A symbol table in a [`File`].
@@ -1060,24 +1060,24 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbolTable<'data> for SymbolTable<'
     type Symbol = Symbol<'data, 'file, R>;
     type SymbolIterator = SymbolIterator<'data, 'file, R>;
 
-    fn symbols(&self) -> Self::SymbolIterator {
-        SymbolIterator {
-            inner: map_inner!(
-                self.inner,
-                SymbolTableInternal,
-                SymbolIteratorInternal,
-                |x| (x.0.symbols(), PhantomData)
-            ),
-        }
-    }
+    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> {
-        map_inner_option!(self.inner, SymbolTableInternal, SymbolInternal, |x| x
-            .0
-            .symbol_by_index(index)
-            .map(|x| (x, PhantomData)))
-        .map(|inner| Symbol { inner })
-    }
+
+
+
+
+
+
+
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An iterator for the symbols in a [`SymbolTable`].
@@ -1218,26 +1218,26 @@ where
 }
 
 impl<'data, 'file, R: ReadRef<'data>> fmt::Debug for Symbol<'data, 'file, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Symbol")
-            .field("name", &self.name().unwrap_or("<invalid>"))
-            .field("address", &self.address())
-            .field("size", &self.size())
-            .field("kind", &self.kind())
-            .field("section", &self.section())
-            .field("scope", &self.scope())
-            .field("weak", &self.is_weak())
-            .field("flags", &self.flags())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>> read::private::Sealed for Symbol<'data, 'file, R> {}
 
 impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'file, R> {
-    fn index(&self) -> SymbolIndex {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.index())
-    }
+    fn index(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> Result<&'data [u8]> {
         with_inner!(self.inner, SymbolInternal, |x| x.0.name_bytes())
@@ -1259,9 +1259,9 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'fil
         with_inner!(self.inner, SymbolInternal, |x| x.0.kind())
     }
 
-    fn section(&self) -> SymbolSection {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.section())
-    }
+    fn section(&self) -> SymbolSection { unreachable!() 
+
+}
 
     fn is_undefined(&self) -> bool {
         with_inner!(self.inner, SymbolInternal, |x| x.0.is_undefined())
@@ -1271,29 +1271,29 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'fil
         with_inner!(self.inner, SymbolInternal, |x| x.0.is_definition())
     }
 
-    fn is_common(&self) -> bool {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.is_common())
-    }
+    fn is_common(&self) -> bool { unreachable!() 
 
-    fn is_weak(&self) -> bool {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.is_weak())
-    }
+}
 
-    fn scope(&self) -> SymbolScope {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.scope())
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
+
+}
+
+    fn scope(&self) -> SymbolScope { unreachable!() 
+
+}
 
     fn is_global(&self) -> bool {
         with_inner!(self.inner, SymbolInternal, |x| x.0.is_global())
     }
 
-    fn is_local(&self) -> bool {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.is_local())
-    }
+    fn is_local(&self) -> bool { unreachable!() 
 
-    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.flags())
-    }
+}
+
+    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> { unreachable!() 
+
+}
 }
 
 /// An iterator for the dynamic relocation entries in a [`File`].
@@ -1322,15 +1322,15 @@ where
 impl<'data, 'file, R: ReadRef<'data>> Iterator for DynamicRelocationIterator<'data, 'file, R> {
     type Item = (u64, Relocation);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.inner {
-            #[cfg(feature = "elf")]
-            DynamicRelocationIteratorInternal::Elf32(ref mut elf) => elf.next(),
-            #[cfg(feature = "elf")]
-            DynamicRelocationIteratorInternal::Elf64(ref mut elf) => elf.next(),
-            DynamicRelocationIteratorInternal::None(_) => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the relocation entries in a [`Section`].
@@ -1368,7 +1368,7 @@ enum SectionRelocationIteratorInternal<'data, 'file, R: ReadRef<'data>> {
 impl<'data, 'file, R: ReadRef<'data>> Iterator for SectionRelocationIterator<'data, 'file, R> {
     type Item = (u64, Relocation);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        with_inner_mut!(self.inner, SectionRelocationIteratorInternal, |x| x.next())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }

@@ -97,9 +97,9 @@ impl<'a> Bytes<'a> {
     }
 
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     pub fn slice(&mut self) -> &'a [u8] {
@@ -132,35 +132,35 @@ impl<'a> Bytes<'a> {
     ///
     /// see [`Bytes::advance`] safety comment.
     #[inline]
-    pub unsafe fn advance_and_commit(&mut self, n: usize) {
-        self.advance(n);
-        self.commit();
-    }
+    pub unsafe fn advance_and_commit(&mut self, n: usize) { unreachable!() 
+
+
+}
 
     #[inline]
-    pub fn as_ptr(&self) -> *const u8 {
-        self.cursor
-    }
+    pub fn as_ptr(&self) -> *const u8 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn start(&self) -> *const u8 {
-        self.start
-    }
+    pub fn start(&self) -> *const u8 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn end(&self) -> *const u8 {
-        self.end
-    }
+    pub fn end(&self) -> *const u8 { unreachable!() 
+
+}
 
     /// # Safety
     ///
     /// Must ensure invariant `bytes.start() <= ptr && ptr <= bytes.end()`.
     #[inline]
-    pub unsafe fn set_cursor(&mut self, ptr: *const u8) {
-        debug_assert!(ptr >= self.start);
-        debug_assert!(ptr <= self.end);
-        self.cursor = ptr;
-    }
+    pub unsafe fn set_cursor(&mut self, ptr: *const u8) { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<[u8]> for Bytes<'_> {

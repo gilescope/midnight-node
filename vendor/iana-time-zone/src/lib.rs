@@ -82,23 +82,23 @@ pub enum GetTimezoneError {
 }
 
 impl std::error::Error for GetTimezoneError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            GetTimezoneError::FailedParsingString => None,
-            GetTimezoneError::IoError(err) => Some(err),
-            GetTimezoneError::OsError => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::fmt::Display for GetTimezoneError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
-        f.write_str(match self {
-            GetTimezoneError::FailedParsingString => "GetTimezoneError::FailedParsingString",
-            GetTimezoneError::IoError(err) => return err.fmt(f),
-            GetTimezoneError::OsError => "OsError",
-        })
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<std::io::Error> for GetTimezoneError {

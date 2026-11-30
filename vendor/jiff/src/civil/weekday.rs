@@ -118,25 +118,25 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_monday_zero_offset(offset: i8) -> Result<Weekday, Error> {
-        Ok(Weekday::from_monday_zero_offset_unchecked(
-            b::WeekdayMondayZero::check(offset)?,
-        ))
-    }
+    pub fn from_monday_zero_offset(offset: i8) -> Result<Weekday, Error> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn from_monday_zero_offset_unchecked(offset: impl Into<i64>) -> Weekday {
-        match offset.into() {
-            0 => Weekday::Monday,
-            1 => Weekday::Tuesday,
-            2 => Weekday::Wednesday,
-            3 => Weekday::Thursday,
-            4 => Weekday::Friday,
-            5 => Weekday::Saturday,
-            6 => Weekday::Sunday,
-            _ => unreachable!(),
-        }
-    }
+    fn from_monday_zero_offset_unchecked(offset: impl Into<i64>) -> Weekday { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert an offset to a structured `Weekday`.
     ///
@@ -162,10 +162,10 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_monday_one_offset(offset: i8) -> Result<Weekday, Error> {
-        let offset = b::WeekdayMondayOne::check(offset)?;
-        Weekday::from_monday_zero_offset(offset - 1)
-    }
+    pub fn from_monday_one_offset(offset: i8) -> Result<Weekday, Error> { unreachable!() 
+
+
+}
 
     /// Convert an offset to a structured `Weekday`.
     ///
@@ -193,10 +193,10 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_sunday_zero_offset(offset: i8) -> Result<Weekday, Error> {
-        let offset = b::WeekdaySundayZero::check(offset)?;
-        Weekday::from_monday_zero_offset((offset - 1).rem_euclid(7))
-    }
+    pub fn from_sunday_zero_offset(offset: i8) -> Result<Weekday, Error> { unreachable!() 
+
+
+}
 
     /// Convert an offset to a structured `Weekday`.
     ///
@@ -222,10 +222,10 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn from_sunday_one_offset(offset: i8) -> Result<Weekday, Error> {
-        let offset = b::WeekdaySundayOne::check(offset)?;
-        Weekday::from_monday_zero_offset((offset - 2).rem_euclid(7))
-    }
+    pub fn from_sunday_one_offset(offset: i8) -> Result<Weekday, Error> { unreachable!() 
+
+
+}
 
     /// Returns this weekday as an offset.
     ///
@@ -242,9 +242,9 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_monday_zero_offset(self) -> i8 {
-        self.to_monday_one_offset() - 1
-    }
+    pub fn to_monday_zero_offset(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns this weekday as an offset.
     ///
@@ -261,9 +261,9 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_monday_one_offset(self) -> i8 {
-        self as i8
-    }
+    pub fn to_monday_one_offset(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns this weekday as an offset.
     ///
@@ -280,14 +280,14 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_sunday_zero_offset(self) -> i8 {
-        let offset = self.to_monday_one_offset();
-        if offset == 7 {
-            0
-        } else {
-            offset
-        }
-    }
+    pub fn to_sunday_zero_offset(self) -> i8 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns this weekday as an offset.
     ///
@@ -304,9 +304,9 @@ impl Weekday {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_sunday_one_offset(self) -> i8 {
-        self.to_sunday_zero_offset() + 1
-    }
+    pub fn to_sunday_one_offset(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the next weekday, wrapping around at the end of week to the
     /// beginning of the week.
@@ -324,9 +324,9 @@ impl Weekday {
     /// assert_eq!(Weekday::Saturday.next(), Weekday::Sunday);
     /// ```
     #[inline]
-    pub fn next(self) -> Weekday {
-        self.wrapping_add(1)
-    }
+    pub fn next(self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the previous weekday, wrapping around at the beginning of week
     /// to the end of the week.
@@ -344,9 +344,9 @@ impl Weekday {
     /// assert_eq!(Weekday::Saturday.previous(), Weekday::Friday);
     /// ```
     #[inline]
-    pub fn previous(self) -> Weekday {
-        self.wrapping_sub(1)
-    }
+    pub fn previous(self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the number of days from `other` to this weekday.
     ///
@@ -365,10 +365,10 @@ impl Weekday {
     /// assert_eq!(Weekday::Sunday.since(Weekday::Monday), 6);
     /// ```
     #[inline]
-    pub fn since(self, other: Weekday) -> i8 {
-        (self.to_monday_zero_offset() - other.to_monday_zero_offset())
-            .rem_euclid(7)
-    }
+    pub fn since(self, other: Weekday) -> i8 { unreachable!() 
+
+
+}
 
     /// Returns the number of days until `other` from this weekday.
     ///
@@ -387,9 +387,9 @@ impl Weekday {
     /// assert_eq!(Weekday::Sunday.until(Weekday::Monday), 1);
     /// ```
     #[inline]
-    pub fn until(self, other: Weekday) -> i8 {
-        other.since(self)
-    }
+    pub fn until(self, other: Weekday) -> i8 { unreachable!() 
+
+}
 
     /// Add the given number of days to this weekday, using wrapping arithmetic,
     /// and return the resulting weekday.
@@ -425,13 +425,13 @@ impl Weekday {
     /// assert_eq!(1 + Weekday::Sunday, Weekday::Monday);
     /// ```
     #[inline]
-    pub fn wrapping_add<D: Into<i64>>(self, days: D) -> Weekday {
-        let start = i64::from(self.to_monday_zero_offset());
-        let rhs = days.into();
-        let end = start.wrapping_add(rhs).rem_euclid(7);
-        // Always valid because of the mod 7 above.
-        Weekday::from_monday_zero_offset_unchecked(end)
-    }
+    pub fn wrapping_add<D: Into<i64>>(self, days: D) -> Weekday { unreachable!() 
+
+
+
+
+
+}
 
     /// Subtract the given number of days from this weekday, using wrapping
     /// arithmetic, and return the resulting weekday.
@@ -469,9 +469,9 @@ impl Weekday {
     /// weekday has no semantic meaning, the weekday cannot be on the right
     /// hand side of the `-` operator.
     #[inline]
-    pub fn wrapping_sub<D: Into<i64>>(self, days: D) -> Weekday {
-        self.wrapping_add(-days.into())
-    }
+    pub fn wrapping_sub<D: Into<i64>>(self, days: D) -> Weekday { unreachable!() 
+
+}
 
     /// Starting with this weekday, this returns an unending iterator that
     /// cycles forward through the days of the week.
@@ -492,18 +492,18 @@ impl Weekday {
     /// assert_eq!(it.next(), Some(Weekday::Tuesday));
     /// ```
     #[inline]
-    pub fn cycle_forward(self) -> WeekdaysForward {
-        let nexts = [
-            self,
-            self.wrapping_add(1),
-            self.wrapping_add(2),
-            self.wrapping_add(3),
-            self.wrapping_add(4),
-            self.wrapping_add(5),
-            self.wrapping_add(6),
-        ];
-        WeekdaysForward { it: nexts.into_iter().cycle() }
-    }
+    pub fn cycle_forward(self) -> WeekdaysForward { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Starting with this weekday, this returns an unending iterator that
     /// cycles backward through the days of the week.
@@ -524,75 +524,75 @@ impl Weekday {
     /// assert_eq!(it.next(), Some(Weekday::Tuesday));
     /// ```
     #[inline]
-    pub fn cycle_reverse(self) -> WeekdaysReverse {
-        let nexts = [
-            self,
-            self.wrapping_sub(1),
-            self.wrapping_sub(2),
-            self.wrapping_sub(3),
-            self.wrapping_sub(4),
-            self.wrapping_sub(5),
-            self.wrapping_sub(6),
-        ];
-        WeekdaysReverse { it: nexts.into_iter().cycle() }
-    }
+    pub fn cycle_reverse(self) -> WeekdaysReverse { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Weekday {
     #[inline]
-    pub(crate) fn from_iweekday(iweekday: IWeekday) -> Weekday {
-        match iweekday.to_monday_one_offset() {
-            1 => Weekday::Monday,
-            2 => Weekday::Tuesday,
-            3 => Weekday::Wednesday,
-            4 => Weekday::Thursday,
-            5 => Weekday::Friday,
-            6 => Weekday::Saturday,
-            7 => Weekday::Sunday,
-            _ => unreachable!(),
-        }
-    }
+    pub(crate) fn from_iweekday(iweekday: IWeekday) -> Weekday { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn to_iweekday(self) -> IWeekday {
-        IWeekday::from_monday_one_offset(self.to_monday_one_offset())
-    }
+    pub(crate) fn to_iweekday(self) -> IWeekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<i8> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: i8) -> Weekday {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: i8) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<i16> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: i16) -> Weekday {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: i16) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<i32> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: i32) -> Weekday {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: i32) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<i64> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: i64) -> Weekday {
-        self.wrapping_add(rhs)
-    }
+    fn add(self, rhs: i64) -> Weekday { unreachable!() 
+
+}
 }
 
 // Since addition is commutative, we don't might if users write `n + weekday`
@@ -602,64 +602,64 @@ impl core::ops::Add<Weekday> for i8 {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: Weekday) -> Weekday {
-        rhs.wrapping_add(self)
-    }
+    fn add(self, rhs: Weekday) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<Weekday> for i16 {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: Weekday) -> Weekday {
-        rhs.wrapping_add(self)
-    }
+    fn add(self, rhs: Weekday) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<Weekday> for i32 {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: Weekday) -> Weekday {
-        rhs.wrapping_add(self)
-    }
+    fn add(self, rhs: Weekday) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<Weekday> for i64 {
     type Output = Weekday;
 
     #[inline]
-    fn add(self, rhs: Weekday) -> Weekday {
-        rhs.wrapping_add(self)
-    }
+    fn add(self, rhs: Weekday) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign<i8> for Weekday {
     #[inline]
-    fn add_assign(&mut self, rhs: i8) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: i8) { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign<i16> for Weekday {
     #[inline]
-    fn add_assign(&mut self, rhs: i16) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: i16) { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign<i32> for Weekday {
     #[inline]
-    fn add_assign(&mut self, rhs: i32) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: i32) { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign<i64> for Weekday {
     #[inline]
-    fn add_assign(&mut self, rhs: i64) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: i64) { unreachable!() 
+
+}
 }
 
 // Subtraction isn't commutative, so we only define it when the right hand
@@ -670,64 +670,64 @@ impl core::ops::Sub<i8> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn sub(self, rhs: i8) -> Weekday {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: i8) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub<i16> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn sub(self, rhs: i16) -> Weekday {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: i16) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub<i32> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn sub(self, rhs: i32) -> Weekday {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: i32) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub<i64> for Weekday {
     type Output = Weekday;
 
     #[inline]
-    fn sub(self, rhs: i64) -> Weekday {
-        self.wrapping_sub(rhs)
-    }
+    fn sub(self, rhs: i64) -> Weekday { unreachable!() 
+
+}
 }
 
 impl core::ops::SubAssign<i8> for Weekday {
     #[inline]
-    fn sub_assign(&mut self, rhs: i8) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: i8) { unreachable!() 
+
+}
 }
 
 impl core::ops::SubAssign<i16> for Weekday {
     #[inline]
-    fn sub_assign(&mut self, rhs: i16) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: i16) { unreachable!() 
+
+}
 }
 
 impl core::ops::SubAssign<i32> for Weekday {
     #[inline]
-    fn sub_assign(&mut self, rhs: i32) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: i32) { unreachable!() 
+
+}
 }
 
 impl core::ops::SubAssign<i64> for Weekday {
     #[inline]
-    fn sub_assign(&mut self, rhs: i64) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: i64) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -758,9 +758,9 @@ impl Iterator for WeekdaysForward {
     type Item = Weekday;
 
     #[inline]
-    fn next(&mut self) -> Option<Weekday> {
-        self.it.next()
-    }
+    fn next(&mut self) -> Option<Weekday> { unreachable!() 
+
+}
 }
 
 impl core::iter::FusedIterator for WeekdaysForward {}
@@ -777,9 +777,9 @@ impl Iterator for WeekdaysReverse {
     type Item = Weekday;
 
     #[inline]
-    fn next(&mut self) -> Option<Weekday> {
-        self.it.next()
-    }
+    fn next(&mut self) -> Option<Weekday> { unreachable!() 
+
+}
 }
 
 impl core::iter::FusedIterator for WeekdaysReverse {}

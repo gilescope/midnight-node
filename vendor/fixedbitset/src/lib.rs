@@ -124,13 +124,13 @@ impl FixedBitSet {
     /// let bs = fixedbitset::FixedBitSet::with_capacity_and_blocks(4, data);
     /// assert_eq!(format!("{:b}", bs), "0010");
     /// ```
-    pub fn with_capacity_and_blocks<I: IntoIterator<Item = Block>>(bits: usize, blocks: I) -> Self {
-        let mut bitset = Self::with_capacity(bits);
-        for (subblock, value) in bitset.as_mut_slice().iter_mut().zip(blocks.into_iter()) {
-            *subblock = value;
-        }
-        bitset
-    }
+    pub fn with_capacity_and_blocks<I: IntoIterator<Item = Block>>(bits: usize, blocks: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Grow capacity to **bits**, all new bits initialized to zero
     #[inline]
@@ -178,11 +178,11 @@ impl FixedBitSet {
     }
 
     #[inline]
-    fn usize_len(&self) -> usize {
-        let (mut blocks, rem) = div_rem(self.length, BITS);
-        blocks += (rem > 0) as usize;
-        blocks
-    }
+    fn usize_len(&self) -> usize { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn simd_block_len(&self) -> usize {
@@ -192,16 +192,16 @@ impl FixedBitSet {
     }
 
     #[inline]
-    fn batch_count_ones(blocks: impl IntoIterator<Item = Block>) -> usize {
-        blocks.into_iter().map(|x| x.count_ones() as usize).sum()
-    }
+    fn batch_count_ones(blocks: impl IntoIterator<Item = Block>) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn as_simd_slice(&self) -> &[SimdBlock] {
-        // SAFETY: The slice constructed is within bounds of the underlying allocation. This function
-        // is called with a read-only borrow so no other write can happen as long as the returned borrow lives.
-        unsafe { core::slice::from_raw_parts(self.data.as_ptr().cast(), self.simd_block_len()) }
-    }
+    fn as_simd_slice(&self) -> &[SimdBlock] { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn as_mut_simd_slice(&mut self) -> &mut [SimdBlock] {
@@ -211,18 +211,18 @@ impl FixedBitSet {
     }
 
     #[inline]
-    fn as_simd_slice_uninit(&self) -> &[MaybeUninit<SimdBlock>] {
-        // SAFETY: The slice constructed is within bounds of the underlying allocation. This function
-        // is called with a read-only borrow so no other write can happen as long as the returned borrow lives.
-        unsafe { core::slice::from_raw_parts(self.data.as_ptr(), self.simd_block_len()) }
-    }
+    fn as_simd_slice_uninit(&self) -> &[MaybeUninit<SimdBlock>] { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn as_mut_simd_slice_uninit(&mut self) -> &mut [MaybeUninit<SimdBlock>] {
-        // SAFETY: The slice constructed is within bounds of the underlying allocation. This function
-        // is called with a mutable borrow so no other read or write can happen as long as the returned borrow lives.
-        unsafe { core::slice::from_raw_parts_mut(self.data.as_ptr(), self.simd_block_len()) }
-    }
+    fn as_mut_simd_slice_uninit(&mut self) -> &mut [MaybeUninit<SimdBlock>] { unreachable!() 
+
+
+
+}
 
     /// Grows the internal size of the bitset before inserting a bit
     ///
@@ -230,15 +230,15 @@ impl FixedBitSet {
     ///
     /// This is faster than calling `grow` then `insert` in succession.
     #[inline]
-    pub fn grow_and_insert(&mut self, bits: usize) {
-        self.grow(bits + 1);
+    pub fn grow_and_insert(&mut self, bits: usize) { unreachable!() 
 
-        let (blocks, rem) = div_rem(bits, BITS);
-        // SAFETY: The above grow ensures that the block is inside the Vec's allocation.
-        unsafe {
-            *self.get_unchecked_mut(blocks) |= 1 << rem;
-        }
-    }
+
+
+
+
+
+
+}
 
     /// The length of the [`FixedBitSet`] in bits.
     ///
@@ -252,9 +252,9 @@ impl FixedBitSet {
     /// `len` does not return the count of set bits. For that, use
     /// [`bitset.count_ones(..)`](FixedBitSet::count_ones) instead.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.length
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// `true` if the [`FixedBitSet`] is empty.
     ///
@@ -271,9 +271,9 @@ impl FixedBitSet {
     /// assert!(bitset.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// `true` if all bits in the [`FixedBitSet`] are unset.
     ///
@@ -291,9 +291,9 @@ impl FixedBitSet {
     ///
     /// This is equivalent to [`bitset.count_ones(..) == 0`](FixedBitSet::count_ones).
     #[inline]
-    pub fn is_clear(&self) -> bool {
-        self.as_simd_slice().iter().all(|block| block.is_empty())
-    }
+    pub fn is_clear(&self) -> bool { unreachable!() 
+
+}
 
     /// Finds the lowest set bit in the bitset.
     ///
@@ -310,24 +310,24 @@ impl FixedBitSet {
     /// assert_eq!(bitset.minimum(), Some(2));
     /// ```
     #[inline]
-    pub fn minimum(&self) -> Option<usize> {
-        let (block_idx, block) = self
-            .as_simd_slice()
-            .iter()
-            .enumerate()
-            .find(|&(_, block)| !block.is_empty())?;
-        let mut inner = 0;
-        let mut trailing = 0;
-        for subblock in block.into_usize_array() {
-            if subblock != 0 {
-                trailing = subblock.trailing_zeros() as usize;
-                break;
-            } else {
-                inner += BITS;
-            }
-        }
-        Some(block_idx * SimdBlock::BITS + inner + trailing)
-    }
+    pub fn minimum(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Finds the highest set bit in the bitset.
     ///
@@ -344,26 +344,26 @@ impl FixedBitSet {
     /// assert_eq!(bitset.maximum(), Some(8));
     /// ```
     #[inline]
-    pub fn maximum(&self) -> Option<usize> {
-        let (block_idx, block) = self
-            .as_simd_slice()
-            .iter()
-            .rev()
-            .enumerate()
-            .find(|&(_, block)| !block.is_empty())?;
-        let mut inner = 0;
-        let mut leading = 0;
-        for subblock in block.into_usize_array().iter().rev() {
-            if *subblock != 0 {
-                leading = subblock.leading_zeros() as usize;
-                break;
-            } else {
-                inner += BITS;
-            }
-        }
-        let max = self.simd_block_len() * SimdBlock::BITS;
-        Some(max - block_idx * SimdBlock::BITS - inner - leading - 1)
-    }
+    pub fn maximum(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// `true` if all bits in the [`FixedBitSet`] are set.
     ///
@@ -378,9 +378,9 @@ impl FixedBitSet {
     ///
     /// This is equivalent to [`bitset.count_ones(..) == bitset.len()`](FixedBitSet::count_ones).
     #[inline]
-    pub fn is_full(&self) -> bool {
-        self.contains_all_in_range(..)
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Return **true** if the bit is enabled in the **FixedBitSet**,
     /// **false** otherwise.
@@ -422,61 +422,61 @@ impl FixedBitSet {
     ///
     /// **Panics** if **bit** is out of bounds.
     #[inline]
-    pub fn insert(&mut self, bit: usize) {
-        assert!(
-            bit < self.length,
-            "insert at index {} exceeds fixedbitset size {}",
-            bit,
-            self.length
-        );
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            self.insert_unchecked(bit);
-        }
-    }
+    pub fn insert(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Enable `bit` without any length checks.
     ///
     /// # Safety
     /// `bit` must be less than `self.len()`
     #[inline]
-    pub unsafe fn insert_unchecked(&mut self, bit: usize) {
-        let (block, i) = div_rem(bit, BITS);
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            *self.get_unchecked_mut(block) |= 1 << i;
-        }
-    }
+    pub unsafe fn insert_unchecked(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Disable `bit`.
     ///
     /// **Panics** if **bit** is out of bounds.
     #[inline]
-    pub fn remove(&mut self, bit: usize) {
-        assert!(
-            bit < self.length,
-            "remove at index {} exceeds fixedbitset size {}",
-            bit,
-            self.length
-        );
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            self.remove_unchecked(bit);
-        }
-    }
+    pub fn remove(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Disable `bit` without any bounds checking.
     ///
     /// # Safety
     /// `bit` must be less than `self.len()`
     #[inline]
-    pub unsafe fn remove_unchecked(&mut self, bit: usize) {
-        let (block, i) = div_rem(bit, BITS);
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            *self.get_unchecked_mut(block) &= !(1 << i);
-        }
-    }
+    pub unsafe fn remove_unchecked(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Enable `bit`, and return its previous value.
     ///
@@ -513,64 +513,64 @@ impl FixedBitSet {
     ///
     /// ***Panics*** if **bit** is out of bounds
     #[inline]
-    pub fn toggle(&mut self, bit: usize) {
-        assert!(
-            bit < self.length,
-            "toggle at index {} exceeds fixedbitset size {}",
-            bit,
-            self.length
-        );
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            self.toggle_unchecked(bit);
-        }
-    }
+    pub fn toggle(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Toggle `bit` (inverting its state) without any bounds checking.
     ///
     /// # Safety
     /// `bit` must be less than `self.len()`
     #[inline]
-    pub unsafe fn toggle_unchecked(&mut self, bit: usize) {
-        let (block, i) = div_rem(bit, BITS);
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            *self.get_unchecked_mut(block) ^= 1 << i;
-        }
-    }
+    pub unsafe fn toggle_unchecked(&mut self, bit: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets a bit to the provided `enabled` value.
     ///
     /// **Panics** if **bit** is out of bounds.
     #[inline]
-    pub fn set(&mut self, bit: usize, enabled: bool) {
-        assert!(
-            bit < self.length,
-            "set at index {} exceeds fixedbitset size {}",
-            bit,
-            self.length
-        );
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe {
-            self.set_unchecked(bit, enabled);
-        }
-    }
+    pub fn set(&mut self, bit: usize, enabled: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets a bit to the provided `enabled` value without doing any bounds checking.
     ///
     /// # Safety
     /// `bit` must be less than `self.len()`
     #[inline]
-    pub unsafe fn set_unchecked(&mut self, bit: usize, enabled: bool) {
-        let (block, i) = div_rem(bit, BITS);
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        let elt = unsafe { self.get_unchecked_mut(block) };
-        if enabled {
-            *elt |= 1 << i;
-        } else {
-            *elt &= !(1 << i);
-        }
-    }
+    pub unsafe fn set_unchecked(&mut self, bit: usize, enabled: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Copies boolean value from specified bit to the specified bit.
     ///
@@ -578,17 +578,17 @@ impl FixedBitSet {
     ///
     /// **Panics** if **to** is out of bounds.
     #[inline]
-    pub fn copy_bit(&mut self, from: usize, to: usize) {
-        assert!(
-            to < self.length,
-            "copy to index {} exceeds fixedbitset size {}",
-            to,
-            self.length
-        );
-        let enabled = self.contains(from);
-        // SAFETY: The above assertion ensures that the block is inside the Vec's allocation.
-        unsafe { self.set_unchecked(to, enabled) };
-    }
+    pub fn copy_bit(&mut self, from: usize, to: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Copies boolean value from specified bit to the specified bit.
     ///
@@ -598,12 +598,12 @@ impl FixedBitSet {
     /// # Safety
     /// `to` must both be less than `self.len()`
     #[inline]
-    pub unsafe fn copy_bit_unchecked(&mut self, from: usize, to: usize) {
-        // SAFETY: Caller must ensure that `from` is within bounds.
-        let enabled = self.contains_unchecked(from);
-        // SAFETY: Caller must ensure that `to` is within bounds.
-        self.set_unchecked(to, enabled);
-    }
+    pub unsafe fn copy_bit_unchecked(&mut self, from: usize, to: usize) { unreachable!() 
+
+
+
+
+}
 
     /// Count the number of set bits in the given bit range.
     ///
@@ -612,12 +612,12 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn count_ones<T: IndexRange>(&self, range: T) -> usize {
-        Self::batch_count_ones(Masks::new(range, self.length).map(|(block, mask)| {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            unsafe { *self.get_unchecked(block) & mask }
-        }))
-    }
+    pub fn count_ones<T: IndexRange>(&self, range: T) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Count the number of unset bits in the given bit range.
     ///
@@ -626,12 +626,12 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn count_zeroes<T: IndexRange>(&self, range: T) -> usize {
-        Self::batch_count_ones(Masks::new(range, self.length).map(|(block, mask)| {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            unsafe { !*self.get_unchecked(block) & mask }
-        }))
-    }
+    pub fn count_zeroes<T: IndexRange>(&self, range: T) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Sets every bit in the given range to the given state (`enabled`)
     ///
@@ -639,13 +639,13 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn set_range<T: IndexRange>(&mut self, range: T, enabled: bool) {
-        if enabled {
-            self.insert_range(range);
-        } else {
-            self.remove_range(range);
-        }
-    }
+    pub fn set_range<T: IndexRange>(&mut self, range: T, enabled: bool) { unreachable!() 
+
+
+
+
+
+}
 
     /// Enables every bit in the given range.
     ///
@@ -653,13 +653,13 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn insert_range<T: IndexRange>(&mut self, range: T) {
-        for (block, mask) in Masks::new(range, self.length) {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            let block = unsafe { self.get_unchecked_mut(block) };
-            *block |= mask;
-        }
-    }
+    pub fn insert_range<T: IndexRange>(&mut self, range: T) { unreachable!() 
+
+
+
+
+
+}
 
     /// Disables every bit in the given range.
     ///
@@ -667,13 +667,13 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn remove_range<T: IndexRange>(&mut self, range: T) {
-        for (block, mask) in Masks::new(range, self.length) {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            let block = unsafe { self.get_unchecked_mut(block) };
-            *block &= !mask;
-        }
-    }
+    pub fn remove_range<T: IndexRange>(&mut self, range: T) { unreachable!() 
+
+
+
+
+
+}
 
     /// Toggles (inverts) every bit in the given range.
     ///
@@ -681,248 +681,248 @@ impl FixedBitSet {
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn toggle_range<T: IndexRange>(&mut self, range: T) {
-        for (block, mask) in Masks::new(range, self.length) {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            let block = unsafe { self.get_unchecked_mut(block) };
-            *block ^= mask;
-        }
-    }
+    pub fn toggle_range<T: IndexRange>(&mut self, range: T) { unreachable!() 
+
+
+
+
+
+}
 
     /// Checks if the bitset contains every bit in the given range.
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn contains_all_in_range<T: IndexRange>(&self, range: T) -> bool {
-        for (block, mask) in Masks::new(range, self.length) {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            let block = unsafe { self.get_unchecked(block) };
-            if block & mask != mask {
-                return false;
-            }
-        }
-        true
-    }
+    pub fn contains_all_in_range<T: IndexRange>(&self, range: T) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Checks if the bitset contains at least one set bit in the given range.
     ///
     /// **Panics** if the range extends past the end of the bitset.
     #[inline]
-    pub fn contains_any_in_range<T: IndexRange>(&self, range: T) -> bool {
-        for (block, mask) in Masks::new(range, self.length) {
-            // SAFETY: Masks cannot return a block index that is out of range.
-            let block = unsafe { self.get_unchecked(block) };
-            if block & mask != 0 {
-                return true;
-            }
-        }
-        false
-    }
+    pub fn contains_any_in_range<T: IndexRange>(&self, range: T) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// View the bitset as a slice of `Block` blocks
     #[inline]
-    pub fn as_slice(&self) -> &[Block] {
-        // SAFETY: The bits from both usize and Block are required to be reinterprettable, and
-        // neither have any padding or alignment issues. The slice constructed is within bounds
-        // of the underlying allocation. This function is called with a read-only  borrow so
-        // no other write can happen as long as the returned borrow lives.
-        unsafe {
-            let ptr = self.data.as_ptr().cast::<Block>();
-            core::slice::from_raw_parts(ptr, self.usize_len())
-        }
-    }
+    pub fn as_slice(&self) -> &[Block] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// View the bitset as a mutable slice of `Block` blocks. Writing past the bitlength in the last
     /// will cause `contains` to return potentially incorrect results for bits past the bitlength.
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [Block] {
-        // SAFETY: The bits from both usize and Block are required to be reinterprettable, and
-        // neither have any padding or alignment issues. The slice constructed is within bounds
-        // of the underlying allocation. This function is called with a mutable borrow so
-        // no other read or write can happen as long as the returned borrow lives.
-        unsafe {
-            let ptr = self.data.as_ptr().cast::<Block>();
-            core::slice::from_raw_parts_mut(ptr, self.usize_len())
-        }
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [Block] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Iterates over all enabled bits.
     ///
     /// Iterator element is the index of the `1` bit, type `usize`.
     #[inline]
-    pub fn ones(&self) -> Ones {
-        match self.as_slice().split_first() {
-            Some((&first_block, rem)) => {
-                let (&last_block, rem) = rem.split_last().unwrap_or((&0, rem));
-                Ones {
-                    bitset_front: first_block,
-                    bitset_back: last_block,
-                    block_idx_front: 0,
-                    block_idx_back: (1 + rem.len()) * BITS,
-                    remaining_blocks: rem.iter(),
-                }
-            }
-            None => Ones {
-                bitset_front: 0,
-                bitset_back: 0,
-                block_idx_front: 0,
-                block_idx_back: 0,
-                remaining_blocks: [].iter(),
-            },
-        }
-    }
+    pub fn ones(&self) -> Ones { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterates over all enabled bits.
     ///
     /// Iterator element is the index of the `1` bit, type `usize`.
     /// Unlike `ones`, this function consumes the `FixedBitset`.
-    pub fn into_ones(self) -> IntoOnes {
-        let ptr = self.data.as_ptr().cast();
-        let len = self.simd_block_len() * SimdBlock::USIZE_COUNT;
-        // SAFETY:
-        // - ptr comes from self.data, so it is valid;
-        // - self.data is valid for self.data.len() SimdBlocks,
-        //   which is exactly self.data.len() * SimdBlock::USIZE_COUNT usizes;
-        // - we will keep this slice around only as long as self.data is,
-        //   so it won't become dangling.
-        let slice = unsafe { core::slice::from_raw_parts(ptr, len) };
-        // SAFETY: The data pointer and capacity were created from a Vec initially. The block
-        // len is identical to that of the original.
-        let data: Vec<SimdBlock> = unsafe {
-            Vec::from_raw_parts(
-                self.data.as_ptr().cast(),
-                self.simd_block_len(),
-                self.capacity,
-            )
-        };
-        let mut iter = slice.iter().copied();
+    pub fn into_ones(self) -> IntoOnes { unreachable!() 
 
-        core::mem::forget(self);
 
-        IntoOnes {
-            bitset_front: iter.next().unwrap_or(0),
-            bitset_back: iter.next_back().unwrap_or(0),
-            block_idx_front: 0,
-            block_idx_back: len.saturating_sub(1) * BITS,
-            remaining_blocks: iter,
-            _buf: data,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterates over all disabled bits.
     ///
     /// Iterator element is the index of the `0` bit, type `usize`.
     #[inline]
-    pub fn zeroes(&self) -> Zeroes {
-        match self.as_slice().split_first() {
-            Some((&block, rem)) => Zeroes {
-                bitset: !block,
-                block_idx: 0,
-                len: self.len(),
-                remaining_blocks: rem.iter(),
-            },
-            None => Zeroes {
-                bitset: !0,
-                block_idx: 0,
-                len: self.len(),
-                remaining_blocks: [].iter(),
-            },
-        }
-    }
+    pub fn zeroes(&self) -> Zeroes { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a lazy iterator over the intersection of two `FixedBitSet`s
-    pub fn intersection<'a>(&'a self, other: &'a FixedBitSet) -> Intersection<'a> {
-        Intersection {
-            iter: self.ones(),
-            other,
-        }
-    }
+    pub fn intersection<'a>(&'a self, other: &'a FixedBitSet) -> Intersection<'a> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a lazy iterator over the union of two `FixedBitSet`s.
-    pub fn union<'a>(&'a self, other: &'a FixedBitSet) -> Union<'a> {
-        Union {
-            iter: self.ones().chain(other.difference(self)),
-        }
-    }
+    pub fn union<'a>(&'a self, other: &'a FixedBitSet) -> Union<'a> { unreachable!() 
+
+
+
+}
 
     /// Returns a lazy iterator over the difference of two `FixedBitSet`s. The difference of `a`
     /// and `b` is the elements of `a` which are not in `b`.
-    pub fn difference<'a>(&'a self, other: &'a FixedBitSet) -> Difference<'a> {
-        Difference {
-            iter: self.ones(),
-            other,
-        }
-    }
+    pub fn difference<'a>(&'a self, other: &'a FixedBitSet) -> Difference<'a> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a lazy iterator over the symmetric difference of two `FixedBitSet`s.
     /// The symmetric difference of `a` and `b` is the elements of one, but not both, sets.
-    pub fn symmetric_difference<'a>(&'a self, other: &'a FixedBitSet) -> SymmetricDifference<'a> {
-        SymmetricDifference {
-            iter: self.difference(other).chain(other.difference(self)),
-        }
-    }
+    pub fn symmetric_difference<'a>(&'a self, other: &'a FixedBitSet) -> SymmetricDifference<'a> { unreachable!() 
+
+
+
+}
 
     /// In-place union of two `FixedBitSet`s.
     ///
     /// On calling this method, `self`'s capacity may be increased to match `other`'s.
-    pub fn union_with(&mut self, other: &FixedBitSet) {
-        if other.len() >= self.len() {
-            self.grow(other.len());
-        }
-        self.as_mut_simd_slice()
-            .iter_mut()
-            .zip(other.as_simd_slice().iter())
-            .for_each(|(x, y)| *x |= *y);
-    }
+    pub fn union_with(&mut self, other: &FixedBitSet) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// In-place intersection of two `FixedBitSet`s.
     ///
     /// On calling this method, `self`'s capacity will remain the same as before.
-    pub fn intersect_with(&mut self, other: &FixedBitSet) {
-        let me = self.as_mut_simd_slice();
-        let other = other.as_simd_slice();
-        me.iter_mut().zip(other.iter()).for_each(|(x, y)| {
-            *x &= *y;
-        });
-        let mn = core::cmp::min(me.len(), other.len());
-        for wd in &mut me[mn..] {
-            *wd = SimdBlock::NONE;
-        }
-    }
+    pub fn intersect_with(&mut self, other: &FixedBitSet) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// In-place difference of two `FixedBitSet`s.
     ///
     /// On calling this method, `self`'s capacity will remain the same as before.
-    pub fn difference_with(&mut self, other: &FixedBitSet) {
-        self.as_mut_simd_slice()
-            .iter_mut()
-            .zip(other.as_simd_slice().iter())
-            .for_each(|(x, y)| {
-                *x &= !*y;
-            });
+    pub fn difference_with(&mut self, other: &FixedBitSet) { unreachable!() 
 
-        // There's no need to grow self or do any other adjustments.
-        //
-        // * If self is longer than other, the bits at the end of self won't be affected since other
-        //   has them implicitly set to 0.
-        // * If other is longer than self, the bits at the end of other are irrelevant since self
-        //   has them set to 0 anyway.
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// In-place symmetric difference of two `FixedBitSet`s.
     ///
     /// On calling this method, `self`'s capacity may be increased to match `other`'s.
-    pub fn symmetric_difference_with(&mut self, other: &FixedBitSet) {
-        if other.len() >= self.len() {
-            self.grow(other.len());
-        }
-        self.as_mut_simd_slice()
-            .iter_mut()
-            .zip(other.as_simd_slice().iter())
-            .for_each(|(x, y)| {
-                *x ^= *y;
-            });
-    }
+    pub fn symmetric_difference_with(&mut self, other: &FixedBitSet) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes how many bits would be set in the union between two bitsets.
     ///
@@ -930,16 +930,16 @@ impl FixedBitSet {
     /// other methods like using [`union_with`] followed by [`count_ones`], this
     /// does not mutate in place or require separate allocations.
     #[inline]
-    pub fn union_count(&self, other: &FixedBitSet) -> usize {
-        let me = self.as_slice();
-        let other = other.as_slice();
-        let count = Self::batch_count_ones(me.iter().zip(other.iter()).map(|(x, y)| (*x | *y)));
-        match other.len().cmp(&me.len()) {
-            Ordering::Greater => count + Self::batch_count_ones(other[me.len()..].iter().copied()),
-            Ordering::Less => count + Self::batch_count_ones(me[other.len()..].iter().copied()),
-            Ordering::Equal => count,
-        }
-    }
+    pub fn union_count(&self, other: &FixedBitSet) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Computes how many bits would be set in the intersection between two bitsets.
     ///
@@ -947,14 +947,14 @@ impl FixedBitSet {
     /// other methods like using [`intersect_with`] followed by [`count_ones`], this
     /// does not mutate in place or require separate allocations.
     #[inline]
-    pub fn intersection_count(&self, other: &FixedBitSet) -> usize {
-        Self::batch_count_ones(
-            self.as_slice()
-                .iter()
-                .zip(other.as_slice())
-                .map(|(x, y)| (*x & *y)),
-        )
-    }
+    pub fn intersection_count(&self, other: &FixedBitSet) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Computes how many bits would be set in the difference between two bitsets.
     ///
@@ -962,14 +962,14 @@ impl FixedBitSet {
     /// other methods like using [`difference_with`] followed by [`count_ones`], this
     /// does not mutate in place or require separate allocations.
     #[inline]
-    pub fn difference_count(&self, other: &FixedBitSet) -> usize {
-        Self::batch_count_ones(
-            self.as_slice()
-                .iter()
-                .zip(other.as_slice().iter())
-                .map(|(x, y)| (*x & !*y)),
-        )
-    }
+    pub fn difference_count(&self, other: &FixedBitSet) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Computes how many bits would be set in the symmetric difference between two bitsets.
     ///
@@ -977,75 +977,75 @@ impl FixedBitSet {
     /// other methods like using [`symmetric_difference_with`] followed by [`count_ones`], this
     /// does not mutate in place or require separate allocations.
     #[inline]
-    pub fn symmetric_difference_count(&self, other: &FixedBitSet) -> usize {
-        let me = self.as_slice();
-        let other = other.as_slice();
-        let count = Self::batch_count_ones(me.iter().zip(other.iter()).map(|(x, y)| (*x ^ *y)));
-        match other.len().cmp(&me.len()) {
-            Ordering::Greater => count + Self::batch_count_ones(other[me.len()..].iter().copied()),
-            Ordering::Less => count + Self::batch_count_ones(me[other.len()..].iter().copied()),
-            Ordering::Equal => count,
-        }
-    }
+    pub fn symmetric_difference_count(&self, other: &FixedBitSet) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if `self` has no elements in common with `other`. This
     /// is equivalent to checking for an empty intersection.
-    pub fn is_disjoint(&self, other: &FixedBitSet) -> bool {
-        self.as_simd_slice()
-            .iter()
-            .zip(other.as_simd_slice())
-            .all(|(x, y)| (*x & *y).is_empty())
-    }
+    pub fn is_disjoint(&self, other: &FixedBitSet) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the set is a subset of another, i.e. `other` contains
     /// at least all the values in `self`.
-    pub fn is_subset(&self, other: &FixedBitSet) -> bool {
-        let me = self.as_simd_slice();
-        let other = other.as_simd_slice();
-        me.iter()
-            .zip(other.iter())
-            .all(|(x, y)| x.andnot(*y).is_empty())
-            && me.iter().skip(other.len()).all(|x| x.is_empty())
-    }
+    pub fn is_subset(&self, other: &FixedBitSet) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns `true` if the set is a superset of another, i.e. `self` contains
     /// at least all the values in `other`.
-    pub fn is_superset(&self, other: &FixedBitSet) -> bool {
-        other.is_subset(self)
-    }
+    pub fn is_superset(&self, other: &FixedBitSet) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for FixedBitSet {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.length.hash(state);
-        self.as_simd_slice().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for FixedBitSet {
-    fn eq(&self, other: &Self) -> bool {
-        self.length == other.length && self.as_simd_slice().eq(other.as_simd_slice())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for FixedBitSet {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for FixedBitSet {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.length
-            .cmp(&other.length)
-            .then_with(|| self.as_simd_slice().cmp(other.as_simd_slice()))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl Default for FixedBitSet {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Drop for FixedBitSet {
@@ -1059,27 +1059,27 @@ impl Drop for FixedBitSet {
 }
 
 impl Binary for FixedBitSet {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
-        if f.alternate() {
-            f.write_str("0b")?;
-        }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> { unreachable!() 
 
-        for i in 0..self.length {
-            if self[i] {
-                f.write_char('1')?;
-            } else {
-                f.write_char('0')?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for FixedBitSet {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
-        Binary::fmt(&self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// An iterator producing elements in the difference of two sets.
@@ -1094,23 +1094,23 @@ impl<'a> Iterator for Difference<'a> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.by_ref().find(|&nxt| !self.other.contains(nxt))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Difference<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter
-            .by_ref()
-            .rev()
-            .find(|&nxt| !self.other.contains(nxt))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 // Difference will continue to return None once it first returns None.
@@ -1127,20 +1127,20 @@ impl<'a> Iterator for SymmetricDifference<'a> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for SymmetricDifference<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 // SymmetricDifference will continue to return None once it first returns None.
@@ -1158,23 +1158,23 @@ impl<'a> Iterator for Intersection<'a> {
     type Item = usize; // the bit position of the '1'
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.by_ref().find(|&nxt| self.other.contains(nxt))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Intersection<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter
-            .by_ref()
-            .rev()
-            .find(|&nxt| self.other.contains(nxt))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 // Intersection will continue to return None once it first returns None.
@@ -1191,20 +1191,20 @@ impl<'a> Iterator for Union<'a> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Union<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 // Union will continue to return None once it first returns None.
@@ -1219,60 +1219,60 @@ struct Masks {
 
 impl Masks {
     #[inline]
-    fn new<T: IndexRange>(range: T, length: usize) -> Masks {
-        let start = range.start().unwrap_or(0);
-        let end = range.end().unwrap_or(length);
-        assert!(
-            start <= end && end <= length,
-            "invalid range {}..{} for a fixedbitset of size {}",
-            start,
-            end,
-            length
-        );
+    fn new<T: IndexRange>(range: T, length: usize) -> Masks { unreachable!() 
 
-        let (first_block, first_rem) = div_rem(start, BITS);
-        let (last_block, last_rem) = div_rem(end, BITS);
 
-        Masks {
-            first_block,
-            first_mask: usize::MAX << first_rem,
-            last_block,
-            last_mask: (usize::MAX >> 1) >> (BITS - last_rem - 1),
-            // this is equivalent to `MAX >> (BITS - x)` with correct semantics when x == 0.
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for Masks {
     type Item = (usize, usize);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.first_block.cmp(&self.last_block) {
-            Ordering::Less => {
-                let res = (self.first_block, self.first_mask);
-                self.first_block += 1;
-                self.first_mask = !0;
-                Some(res)
-            }
-            Ordering::Equal => {
-                let mask = self.first_mask & self.last_mask;
-                let res = if mask == 0 {
-                    None
-                } else {
-                    Some((self.first_block, mask))
-                };
-                self.first_block += 1;
-                res
-            }
-            Ordering::Greater => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.first_block..=self.last_block).size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // Masks will continue to return None once it first returns None.
@@ -1295,101 +1295,101 @@ pub struct Ones<'a> {
 
 impl<'a> Ones<'a> {
     #[inline]
-    pub fn last_positive_bit_and_unset(n: &mut usize) -> usize {
-        // Find the last set bit using x & -x
-        let last_bit = *n & n.wrapping_neg();
+    pub fn last_positive_bit_and_unset(n: &mut usize) -> usize { unreachable!() 
 
-        // Find the position of the last set bit
-        let position = last_bit.trailing_zeros();
 
-        // Unset the last set bit
-        *n &= *n - 1;
 
-        position as usize
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn first_positive_bit_and_unset(n: &mut usize) -> usize {
-        /* Identify the first non zero bit */
-        let bit_idx = n.leading_zeros();
+    fn first_positive_bit_and_unset(n: &mut usize) -> usize { unreachable!() 
 
-        /* set that bit to zero */
-        let mask = !((1_usize) << (BITS as u32 - bit_idx - 1));
-        n.bitand_assign(mask);
 
-        bit_idx as usize
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Ones<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while self.bitset_back == 0 {
-            match self.remaining_blocks.next_back() {
-                None => {
-                    if self.bitset_front != 0 {
-                        self.bitset_back = 0;
-                        self.block_idx_back = self.block_idx_front;
-                        return Some(
-                            self.block_idx_front + BITS
-                                - Self::first_positive_bit_and_unset(&mut self.bitset_front)
-                                - 1,
-                        );
-                    } else {
-                        return None;
-                    }
-                }
-                Some(next_block) => {
-                    self.bitset_back = *next_block;
-                    self.block_idx_back -= BITS;
-                }
-            };
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        Some(
-            self.block_idx_back - Self::first_positive_bit_and_unset(&mut self.bitset_back) + BITS
-                - 1,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for Ones<'a> {
     type Item = usize; // the bit position of the '1'
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        while self.bitset_front == 0 {
-            match self.remaining_blocks.next() {
-                Some(next_block) => {
-                    self.bitset_front = *next_block;
-                    self.block_idx_front += BITS;
-                }
-                None => {
-                    if self.bitset_back != 0 {
-                        // not needed for iteration, but for size_hint
-                        self.block_idx_front = self.block_idx_back;
-                        self.bitset_front = 0;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                        return Some(
-                            self.block_idx_back
-                                + Self::last_positive_bit_and_unset(&mut self.bitset_back),
-                        );
-                    } else {
-                        return None;
-                    }
-                }
-            };
-        }
 
-        Some(self.block_idx_front + Self::last_positive_bit_and_unset(&mut self.bitset_front))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (
-            0,
-            (Some(self.block_idx_back - self.block_idx_front + 2 * BITS)),
-        )
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 // Ones will continue to return None once it first returns None.
@@ -1409,27 +1409,27 @@ impl<'a> Iterator for Zeroes<'a> {
     type Item = usize; // the bit position of the '1'
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        while self.bitset == 0 {
-            self.bitset = !*self.remaining_blocks.next()?;
-            self.block_idx += BITS;
-        }
-        let t = self.bitset & (0_usize).wrapping_sub(self.bitset);
-        let r = self.bitset.trailing_zeros() as usize;
-        self.bitset ^= t;
-        let bit = self.block_idx + r;
-        // The remaining zeroes beyond the length of the bitset must be excluded.
-        if bit < self.len {
-            Some(bit)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(self.len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // Zeroes will stop returning Some when exhausted.
@@ -1437,31 +1437,31 @@ impl<'a> FusedIterator for Zeroes<'a> {}
 
 impl Clone for FixedBitSet {
     #[inline]
-    fn clone(&self) -> Self {
-        Self::from_blocks_and_len(Vec::from(self.as_simd_slice()), self.length)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn clone_from(&mut self, source: &Self) {
-        if self.length < source.length {
-            // SAFETY: `fill` is uninitialized, but is immediately initialized from `source`.
-            unsafe { self.grow_inner(source.length, MaybeUninit::uninit()) };
-        }
-        let me = self.as_mut_simd_slice_uninit();
-        let them = source.as_simd_slice_uninit();
-        match me.len().cmp(&them.len()) {
-            Ordering::Greater => {
-                let (head, tail) = me.split_at_mut(them.len());
-                head.copy_from_slice(them);
-                tail.fill(MaybeUninit::new(SimdBlock::NONE));
-            }
-            Ordering::Equal => me.copy_from_slice(them),
-            // The grow_inner above ensures that self is at least as large as source.
-            // so this branch is unreachable.
-            Ordering::Less => {}
-        }
-        self.length = source.length;
-    }
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Return **true** if the bit is enabled in the bitset,
@@ -1473,36 +1473,36 @@ impl Index<usize> for FixedBitSet {
     type Output = bool;
 
     #[inline]
-    fn index(&self, bit: usize) -> &bool {
-        if self.contains(bit) {
-            &true
-        } else {
-            &false
-        }
-    }
+    fn index(&self, bit: usize) -> &bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Sets the bit at index **i** to **true** for each item **i** in the input **src**.
 impl Extend<usize> for FixedBitSet {
-    fn extend<I: IntoIterator<Item = usize>>(&mut self, src: I) {
-        let iter = src.into_iter();
-        for i in iter {
-            if i >= self.len() {
-                self.grow(i + 1);
-            }
-            self.put(i);
-        }
-    }
+    fn extend<I: IntoIterator<Item = usize>>(&mut self, src: I) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Return a FixedBitSet containing bits set to **true** for every bit index in
 /// the iterator, other bits are set to **false**.
 impl FromIterator<usize> for FixedBitSet {
-    fn from_iter<I: IntoIterator<Item = usize>>(src: I) -> Self {
-        let mut fbs = FixedBitSet::with_capacity(0);
-        fbs.extend(src);
-        fbs
-    }
+    fn from_iter<I: IntoIterator<Item = usize>>(src: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 pub struct IntoOnes {
@@ -1517,101 +1517,101 @@ pub struct IntoOnes {
 
 impl IntoOnes {
     #[inline]
-    pub fn last_positive_bit_and_unset(n: &mut Block) -> usize {
-        // Find the last set bit using x & -x
-        let last_bit = *n & n.wrapping_neg();
+    pub fn last_positive_bit_and_unset(n: &mut Block) -> usize { unreachable!() 
 
-        // Find the position of the last set bit
-        let position = last_bit.trailing_zeros();
 
-        // Unset the last set bit
-        *n &= *n - 1;
 
-        position as usize
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn first_positive_bit_and_unset(n: &mut Block) -> usize {
-        /* Identify the first non zero bit */
-        let bit_idx = n.leading_zeros();
+    fn first_positive_bit_and_unset(n: &mut Block) -> usize { unreachable!() 
 
-        /* set that bit to zero */
-        let mask = !((1_usize) << (BITS as u32 - bit_idx - 1));
-        n.bitand_assign(mask);
 
-        bit_idx as usize
-    }
+
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for IntoOnes {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while self.bitset_back == 0 {
-            match self.remaining_blocks.next_back() {
-                None => {
-                    if self.bitset_front != 0 {
-                        self.bitset_back = 0;
-                        self.block_idx_back = self.block_idx_front;
-                        return Some(
-                            self.block_idx_front + BITS
-                                - Self::first_positive_bit_and_unset(&mut self.bitset_front)
-                                - 1,
-                        );
-                    } else {
-                        return None;
-                    }
-                }
-                Some(next_block) => {
-                    self.bitset_back = next_block;
-                    self.block_idx_back -= BITS;
-                }
-            };
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        Some(
-            self.block_idx_back - Self::first_positive_bit_and_unset(&mut self.bitset_back) + BITS
-                - 1,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for IntoOnes {
     type Item = usize; // the bit position of the '1'
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        while self.bitset_front == 0 {
-            match self.remaining_blocks.next() {
-                Some(next_block) => {
-                    self.bitset_front = next_block;
-                    self.block_idx_front += BITS;
-                }
-                None => {
-                    if self.bitset_back != 0 {
-                        // not needed for iteration, but for size_hint
-                        self.block_idx_front = self.block_idx_back;
-                        self.bitset_front = 0;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                        return Some(
-                            self.block_idx_back
-                                + Self::last_positive_bit_and_unset(&mut self.bitset_back),
-                        );
-                    } else {
-                        return None;
-                    }
-                }
-            };
-        }
 
-        Some(self.block_idx_front + Self::last_positive_bit_and_unset(&mut self.bitset_front))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (
-            0,
-            (Some(self.block_idx_back - self.block_idx_front + 2 * BITS)),
-        )
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 // Ones will continue to return None once it first returns None.
@@ -1619,93 +1619,93 @@ impl FusedIterator for IntoOnes {}
 
 impl<'a> BitAnd for &'a FixedBitSet {
     type Output = FixedBitSet;
-    fn bitand(self, other: &FixedBitSet) -> FixedBitSet {
-        let (short, long) = {
-            if self.len() <= other.len() {
-                (self.as_simd_slice(), other.as_simd_slice())
-            } else {
-                (other.as_simd_slice(), self.as_simd_slice())
-            }
-        };
-        let mut data = Vec::from(short);
-        for (data, block) in data.iter_mut().zip(long.iter()) {
-            *data &= *block;
-        }
-        let len = core::cmp::min(self.len(), other.len());
-        FixedBitSet::from_blocks_and_len(data, len)
-    }
+    fn bitand(self, other: &FixedBitSet) -> FixedBitSet { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitAndAssign for FixedBitSet {
-    fn bitand_assign(&mut self, other: Self) {
-        self.intersect_with(&other);
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl BitAndAssign<&Self> for FixedBitSet {
-    fn bitand_assign(&mut self, other: &Self) {
-        self.intersect_with(other);
-    }
+    fn bitand_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<'a> BitOr for &'a FixedBitSet {
     type Output = FixedBitSet;
-    fn bitor(self, other: &FixedBitSet) -> FixedBitSet {
-        let (short, long) = {
-            if self.len() <= other.len() {
-                (self.as_simd_slice(), other.as_simd_slice())
-            } else {
-                (other.as_simd_slice(), self.as_simd_slice())
-            }
-        };
-        let mut data = Vec::from(long);
-        for (data, block) in data.iter_mut().zip(short.iter()) {
-            *data |= *block;
-        }
-        let len = core::cmp::max(self.len(), other.len());
-        FixedBitSet::from_blocks_and_len(data, len)
-    }
+    fn bitor(self, other: &FixedBitSet) -> FixedBitSet { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitOrAssign for FixedBitSet {
-    fn bitor_assign(&mut self, other: Self) {
-        self.union_with(&other);
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl BitOrAssign<&Self> for FixedBitSet {
-    fn bitor_assign(&mut self, other: &Self) {
-        self.union_with(other);
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<'a> BitXor for &'a FixedBitSet {
     type Output = FixedBitSet;
-    fn bitxor(self, other: &FixedBitSet) -> FixedBitSet {
-        let (short, long) = {
-            if self.len() <= other.len() {
-                (self.as_simd_slice(), other.as_simd_slice())
-            } else {
-                (other.as_simd_slice(), self.as_simd_slice())
-            }
-        };
-        let mut data = Vec::from(long);
-        for (data, block) in data.iter_mut().zip(short.iter()) {
-            *data ^= *block;
-        }
-        let len = core::cmp::max(self.len(), other.len());
-        FixedBitSet::from_blocks_and_len(data, len)
-    }
+    fn bitxor(self, other: &FixedBitSet) -> FixedBitSet { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BitXorAssign for FixedBitSet {
-    fn bitxor_assign(&mut self, other: Self) {
-        self.symmetric_difference_with(&other);
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl BitXorAssign<&Self> for FixedBitSet {
-    fn bitxor_assign(&mut self, other: &Self) {
-        self.symmetric_difference_with(other);
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }

@@ -370,39 +370,39 @@ unsafe fn get_trap_registers(cx: *mut libc::c_void, _signum: libc::c_int) -> Tra
 // function to ensure that we return from the signal handler.
 //
 // See more comments above where this is called for what it's doing.
-unsafe fn set_pc(cx: *mut libc::c_void, pc: usize, arg1: usize) {
-    cfg_if::cfg_if! {
-        if #[cfg(not(target_vendor = "apple"))] {
-            let _ = (cx, pc, arg1);
-            unreachable!(); // not used on these platforms
-        } else if #[cfg(target_arch = "x86_64")] {
-            unsafe {
-                let cx = &mut *(cx as *mut libc::ucontext_t);
-                (*cx.uc_mcontext).__ss.__rip = pc as u64;
-                (*cx.uc_mcontext).__ss.__rdi = arg1 as u64;
-                // We're simulating a "pseudo-call" so we need to ensure
-                // stack alignment is properly respected, notably that on a
-                // `call` instruction the stack is 8/16-byte aligned, then
-                // the function adjusts itself to be 16-byte aligned.
-                //
-                // Most of the time the stack pointer is 16-byte aligned at
-                // the time of the trap but for more robust-ness with JIT
-                // code where it may ud2 in a prologue check before the
-                // stack is aligned we double-check here.
-                if (*cx.uc_mcontext).__ss.__rsp % 16 == 0 {
-                    (*cx.uc_mcontext).__ss.__rsp -= 8;
-                }
-            }
-        } else if #[cfg(target_arch = "aarch64")] {
-            unsafe {
-                let cx = &mut *(cx as *mut libc::ucontext_t);
-                (*cx.uc_mcontext).__ss.__pc = pc as u64;
-                (*cx.uc_mcontext).__ss.__x[0] = arg1 as u64;
-            }
-        } else {
-            compile_error!("unsupported apple target architecture");
-        }
-    }
+unsafe fn set_pc(cx: *mut libc::c_void, pc: usize, arg1: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A function for registering a custom alternate signal stack (sigaltstack).

@@ -260,25 +260,25 @@ impl Reciprocal {
 }
 
 impl CtSelect for Reciprocal {
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self {
-            divisor_normalized: Word::ct_select(
-                &self.divisor_normalized,
-                &other.divisor_normalized,
-                choice,
-            ),
-            shift: u32::ct_select(&self.shift, &other.shift, choice),
-            reciprocal: Word::ct_select(&self.reciprocal, &other.reciprocal, choice),
-        }
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // `CtOption.map()` needs this; for some reason it doesn't use the value it already has
 // for the `None` branch.
 impl Default for Reciprocal {
-    fn default() -> Self {
-        Self::default()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Divides `u` by the divisor encoded in the `reciprocal`, and returns the remainder.

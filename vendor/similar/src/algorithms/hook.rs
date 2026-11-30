@@ -7,12 +7,12 @@ pub trait DiffHook: Sized {
     /// Called when lines with indices `old_index` (in the old version) and
     /// `new_index` (in the new version) start an section equal in both
     /// versions, of length `len`.
-    fn equal(&mut self, old_index: usize, new_index: usize, len: usize) -> Result<(), Self::Error> {
-        let _ = old_index;
-        let _ = new_index;
-        let _ = len;
-        Ok(())
-    }
+    fn equal(&mut self, old_index: usize, new_index: usize, len: usize) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Called when a section of length `old_len`, starting at `old_index`,
     /// needs to be deleted from the old version.
@@ -128,9 +128,9 @@ impl<D: DiffHook> NoFinishHook<D> {
     }
 
     /// Extracts the inner hook.
-    pub fn into_inner(self) -> D {
-        self.0
-    }
+    pub fn into_inner(self) -> D { unreachable!() 
+
+}
 }
 
 impl<D: DiffHook> DiffHook for NoFinishHook<D> {

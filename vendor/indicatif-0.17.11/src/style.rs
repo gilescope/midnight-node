@@ -29,10 +29,10 @@ pub struct ProgressStyle {
 }
 
 #[cfg(feature = "unicode-segmentation")]
-fn segment(s: &str) -> Vec<Box<str>> {
-    UnicodeSegmentation::graphemes(s, true)
-        .map(|s| s.into())
-        .collect()
+fn segment(s: &str) -> Vec<Box<str>> { unreachable!() 
+
+
+
 }
 
 #[cfg(not(feature = "unicode-segmentation"))]
@@ -46,8 +46,8 @@ fn measure(s: &str) -> usize {
 }
 
 #[cfg(not(feature = "unicode-width"))]
-fn measure(s: &str) -> usize {
-    s.chars().count()
+fn measure(s: &str) -> usize { unreachable!() 
+
 }
 
 /// finds the unicode-aware width of the passed grapheme cluters
@@ -79,9 +79,9 @@ impl ProgressStyle {
     /// Sets the template string for the progress bar
     ///
     /// Review the [list of template keys](../index.html#templates) for more information.
-    pub fn with_template(template: &str) -> Result<Self, TemplateError> {
-        Ok(Self::new(Template::from_str(template)?))
-    }
+    pub fn with_template(template: &str) -> Result<Self, TemplateError> { unreachable!() 
+
+}
 
     pub(crate) fn set_tab_width(&mut self, new_tab_width: usize) {
         self.tab_width = new_tab_width;
@@ -108,61 +108,61 @@ impl ProgressStyle {
     ///
     /// Note that the last character is used as the [final tick string][Self::get_final_tick_str()].
     /// At least two characters are required to provide a non-final and final state.
-    pub fn tick_chars(mut self, s: &str) -> Self {
-        self.tick_strings = s.chars().map(|c| c.to_string().into()).collect();
-        // Format bar will panic with some potentially confusing message, better to panic here
-        // with a message explicitly informing of the problem
-        assert!(
-            self.tick_strings.len() >= 2,
-            "at least 2 tick chars required"
-        );
-        self
-    }
+    pub fn tick_chars(mut self, s: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets the tick string sequence for spinners
     ///
     /// Note that the last string is used as the [final tick string][Self::get_final_tick_str()].
     /// At least two strings are required to provide a non-final and final state.
-    pub fn tick_strings(mut self, s: &[&str]) -> Self {
-        self.tick_strings = s.iter().map(|s| s.to_string().into()).collect();
-        // Format bar will panic with some potentially confusing message, better to panic here
-        // with a message explicitly informing of the problem
-        assert!(
-            self.progress_chars.len() >= 2,
-            "at least 2 tick strings required"
-        );
-        self
-    }
+    pub fn tick_strings(mut self, s: &[&str]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets the progress characters `(filled, current, to do)`
     ///
     /// You can pass more than three for a more detailed display.
     /// All passed grapheme clusters need to be of equal width.
-    pub fn progress_chars(mut self, s: &str) -> Self {
-        self.progress_chars = segment(s);
-        // Format bar will panic with some potentially confusing message, better to panic here
-        // with a message explicitly informing of the problem
-        assert!(
-            self.progress_chars.len() >= 2,
-            "at least 2 progress chars required"
-        );
-        self.char_width = width(&self.progress_chars);
-        self
-    }
+    pub fn progress_chars(mut self, s: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds a custom key that owns a [`ProgressTracker`] to the template
-    pub fn with_key<S: ProgressTracker + 'static>(mut self, key: &'static str, f: S) -> Self {
-        self.format_map.insert(key, Box::new(f));
-        self
-    }
+    pub fn with_key<S: ProgressTracker + 'static>(mut self, key: &'static str, f: S) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the template string for the progress bar
     ///
     /// Review the [list of template keys](../index.html#templates) for more information.
-    pub fn template(mut self, s: &str) -> Result<Self, TemplateError> {
-        self.template = Template::from_str(s)?;
-        Ok(self)
-    }
+    pub fn template(mut self, s: &str) -> Result<Self, TemplateError> { unreachable!() 
+
+
+}
 
     fn current_tick_str(&self, state: &ProgressState) -> &str {
         match state.is_finished() {
@@ -619,13 +619,13 @@ pub struct TemplateError {
 }
 
 impl fmt::Display for TemplateError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "TemplateError: unexpected character {:?} in state {:?}",
-            self.next, self.state
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::error::Error for TemplateError {}
@@ -753,26 +753,26 @@ pub trait ProgressTracker: Send + Sync {
 }
 
 impl Clone for Box<dyn ProgressTracker> {
-    fn clone(&self) -> Self {
-        self.clone_box()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ProgressTracker for F
 where
     F: Fn(&ProgressState, &mut dyn fmt::Write) + Send + Sync + Clone + 'static,
 {
-    fn clone_box(&self) -> Box<dyn ProgressTracker> {
-        Box::new(self.clone())
-    }
+    fn clone_box(&self) -> Box<dyn ProgressTracker> { unreachable!() 
+
+}
 
     fn tick(&mut self, _: &ProgressState, _: Instant) {}
 
     fn reset(&mut self, _: &ProgressState, _: Instant) {}
 
-    fn write(&self, state: &ProgressState, w: &mut dyn fmt::Write) {
-        (self)(state, w);
-    }
+    fn write(&self, state: &ProgressState, w: &mut dyn fmt::Write) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

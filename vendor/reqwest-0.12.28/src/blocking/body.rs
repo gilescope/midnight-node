@@ -57,11 +57,11 @@ impl Body {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn new<R: Read + Send + 'static>(reader: R) -> Body {
-        Body {
-            kind: Kind::Reader(Box::from(reader), None),
-        }
-    }
+    pub fn new<R: Read + Send + 'static>(reader: R) -> Body { unreachable!() 
+
+
+
+}
 
     /// Create a `Body` from a `Read` where the size is known in advance
     /// but the data should not be fully loaded into memory. This will
@@ -77,20 +77,20 @@ impl Body {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn sized<R: Read + Send + 'static>(reader: R, len: u64) -> Body {
-        Body {
-            kind: Kind::Reader(Box::from(reader), Some(len)),
-        }
-    }
+    pub fn sized<R: Read + Send + 'static>(reader: R, len: u64) -> Body { unreachable!() 
+
+
+
+}
 
     /// Returns the body as a byte slice if the body is already buffered in
     /// memory. For streamed requests this method returns `None`.
-    pub fn as_bytes(&self) -> Option<&[u8]> {
-        match self.kind {
-            Kind::Reader(_, _) => None,
-            Kind::Bytes(ref bytes) => Some(bytes.as_ref()),
-        }
-    }
+    pub fn as_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+}
 
     /// Converts streamed requests to their buffered equivalent and
     /// returns a reference to the buffer. If the request is already
@@ -98,37 +98,37 @@ impl Body {
     ///
     /// Be aware that for large requests this method is expensive
     /// and may cause your program to run out of memory.
-    pub fn buffer(&mut self) -> Result<&[u8], crate::Error> {
-        match self.kind {
-            Kind::Reader(ref mut reader, maybe_len) => {
-                let mut bytes = if let Some(len) = maybe_len {
-                    Vec::with_capacity(len as usize)
-                } else {
-                    Vec::new()
-                };
-                io::copy(reader, &mut bytes).map_err(crate::error::builder)?;
-                self.kind = Kind::Bytes(bytes.into());
-                self.buffer()
-            }
-            Kind::Bytes(ref bytes) => Ok(bytes.as_ref()),
-        }
-    }
+    pub fn buffer(&mut self) -> Result<&[u8], crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "multipart")]
-    pub(crate) fn len(&self) -> Option<u64> {
-        match self.kind {
-            Kind::Reader(_, len) => len,
-            Kind::Bytes(ref bytes) => Some(bytes.len() as u64),
-        }
-    }
+    pub(crate) fn len(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "multipart")]
-    pub(crate) fn into_reader(self) -> Reader {
-        match self.kind {
-            Kind::Reader(r, _) => Reader::Reader(r),
-            Kind::Bytes(b) => Reader::Bytes(Cursor::new(b)),
-        }
-    }
+    pub(crate) fn into_reader(self) -> Reader { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn into_async(self) -> (Option<Sender>, async_impl::Body, Option<u64>) {
         match self.kind {
@@ -147,9 +147,9 @@ impl Body {
         }
     }
 
-    pub(crate) fn try_clone(&self) -> Option<Body> {
-        self.kind.try_clone().map(|kind| Body { kind })
-    }
+    pub(crate) fn try_clone(&self) -> Option<Body> { unreachable!() 
+
+}
 }
 
 enum Kind {
@@ -158,12 +158,12 @@ enum Kind {
 }
 
 impl Kind {
-    fn try_clone(&self) -> Option<Kind> {
-        match self {
-            Kind::Reader(..) => None,
-            Kind::Bytes(v) => Some(Kind::Bytes(v.clone())),
-        }
-    }
+    fn try_clone(&self) -> Option<Kind> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Vec<u8>> for Body {
@@ -184,59 +184,59 @@ impl From<String> for Body {
 
 impl From<&'static [u8]> for Body {
     #[inline]
-    fn from(s: &'static [u8]) -> Body {
-        Body {
-            kind: Kind::Bytes(Bytes::from_static(s)),
-        }
-    }
+    fn from(s: &'static [u8]) -> Body { unreachable!() 
+
+
+
+}
 }
 
 impl From<&'static str> for Body {
     #[inline]
-    fn from(s: &'static str) -> Body {
-        s.as_bytes().into()
-    }
+    fn from(s: &'static str) -> Body { unreachable!() 
+
+}
 }
 
 impl From<File> for Body {
     #[inline]
-    fn from(f: File) -> Body {
-        let len = f.metadata().map(|m| m.len()).ok();
-        Body {
-            kind: Kind::Reader(Box::new(f), len),
-        }
-    }
+    fn from(f: File) -> Body { unreachable!() 
+
+
+
+
+}
 }
 impl From<Bytes> for Body {
     #[inline]
-    fn from(b: Bytes) -> Body {
-        Body {
-            kind: Kind::Bytes(b),
-        }
-    }
+    fn from(b: Bytes) -> Body { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for Kind {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Kind::Reader(_, ref v) => f
-                .debug_struct("Reader")
-                .field("length", &DebugLength(v))
-                .finish(),
-            Kind::Bytes(ref v) => fmt::Debug::fmt(v, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 struct DebugLength<'a>(&'a Option<u64>);
 
 impl<'a> fmt::Debug for DebugLength<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self.0 {
-            Some(ref len) => fmt::Debug::fmt(len, f),
-            None => f.write_str("Unknown"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "multipart")]
@@ -247,12 +247,12 @@ pub(crate) enum Reader {
 
 #[cfg(feature = "multipart")]
 impl Read for Reader {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        match *self {
-            Reader::Reader(ref mut rdr) => rdr.read(buf),
-            Reader::Bytes(ref mut rdr) => rdr.read(buf),
-        }
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct Sender {

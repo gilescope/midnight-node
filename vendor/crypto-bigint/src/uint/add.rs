@@ -67,67 +67,67 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> Add for Uint<LIMBS> {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self {
-        self.add(&rhs)
-    }
+    fn add(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Add<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Self;
 
-    fn add(self, rhs: &Self) -> Self {
-        self.checked_add(rhs)
-            .expect("attempted to add with overflow")
-    }
+    fn add(self, rhs: &Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign for Uint<LIMBS> {
-    fn add_assign(&mut self, other: Self) {
-        *self += &other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<&Uint<LIMBS>> for Uint<LIMBS> {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign for Wrapping<Uint<LIMBS>> {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign for Checked<Uint<LIMBS>> {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<&Checked<Uint<LIMBS>>> for Checked<Uint<LIMBS>> {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> CheckedAdd for Uint<LIMBS> {
-    fn checked_add(&self, rhs: &Self) -> CtOption<Self> {
-        let (result, carry) = self.carrying_add(rhs, Limb::ZERO);
-        CtOption::new(result, carry.is_zero())
-    }
+    fn checked_add(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> WrappingAdd for Uint<LIMBS> {
-    fn wrapping_add(&self, v: &Self) -> Self {
-        self.wrapping_add(v)
-    }
+    fn wrapping_add(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -49,9 +49,9 @@ impl Choice {
     pub fn is_true(self) -> bool {
         self.0 == 1
     }
-    pub fn is_false(self) -> bool {
-        self.0 == 0
-    }
+    pub fn is_false(self) -> bool { unreachable!() 
+
+}
     pub fn negate(self) -> Self {
         Choice(1 ^ self.0)
     }
@@ -65,42 +65,42 @@ impl From<Choice> for bool {
 
 impl core::ops::BitAnd for Choice {
     type Output = Choice;
-    fn bitand(self, b: Choice) -> Choice {
-        Choice(self.0 & b.0)
-    }
+    fn bitand(self, b: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl core::ops::BitOr for Choice {
     type Output = Choice;
-    fn bitor(self, b: Choice) -> Choice {
-        Choice(self.0 | b.0)
-    }
+    fn bitor(self, b: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl core::ops::BitXor for Choice {
     type Output = Choice;
-    fn bitxor(self, b: Choice) -> Choice {
-        Choice(self.0 ^ b.0)
-    }
+    fn bitxor(self, b: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T> From<(Choice, T)> for CtOption<T> {
-    fn from(c: (Choice, T)) -> CtOption<T> {
-        CtOption {
-            present: c.0,
-            t: c.1,
-        }
-    }
+    fn from(c: (Choice, T)) -> CtOption<T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> CtOption<T> {
-    pub fn into_option(self) -> Option<T> {
-        if self.present.is_true() {
-            Some(self.t)
-        } else {
-            None
-        }
-    }
+    pub fn into_option(self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Check in constant time if the object is zero or non-zero
@@ -117,9 +117,9 @@ pub trait CtZero {
 /// This equivalent to the > operator found in the core library.
 pub trait CtGreater: Sized {
     fn ct_gt(a: Self, b: Self) -> Choice;
-    fn ct_le(a: Self, b: Self) -> Choice {
-        Self::ct_gt(b, a)
-    }
+    fn ct_le(a: Self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Check in constant time if the left object is lesser than right object
@@ -127,9 +127,9 @@ pub trait CtGreater: Sized {
 /// This equivalent to the < operator found in the core library.
 pub trait CtLesser: Sized {
     fn ct_lt(a: Self, b: Self) -> Choice;
-    fn ct_ge(a: Self, b: Self) -> Choice {
-        Self::ct_lt(b, a)
-    }
+    fn ct_ge(a: Self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Check in constant time if the left object is equal to the right object
@@ -153,15 +153,15 @@ impl CtEqual for u64 {
     fn ct_eq(self, b: Self) -> Choice {
         Self::ct_zero(self ^ b)
     }
-    fn ct_ne(self, b: Self) -> Choice {
-        Self::ct_nonzero(self ^ b)
-    }
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtZero for u8 {
-    fn ct_zero(self) -> Choice {
-        (self as u64).ct_zero()
-    }
+    fn ct_zero(self) -> Choice { unreachable!() 
+
+}
     fn ct_nonzero(self) -> Choice {
         (self as u64).ct_nonzero()
     }
@@ -171,72 +171,72 @@ impl CtEqual for u8 {
     fn ct_eq(self, b: Self) -> Choice {
         (self as u64).ct_eq(b as u64)
     }
-    fn ct_ne(self, b: Self) -> Choice {
-        (self as u64).ct_ne(b as u64)
-    }
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtLesser for u64 {
-    fn ct_lt(a: Self, b: Self) -> Choice {
-        Choice((a ^ ((a ^ b) | ((a.wrapping_sub(b)) ^ b))) >> 63)
-    }
+    fn ct_lt(a: Self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtGreater for u64 {
-    fn ct_gt(a: Self, b: Self) -> Choice {
-        Self::ct_lt(b, a)
-    }
+    fn ct_gt(a: Self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const N: usize> CtZero for &[u8; N] {
-    fn ct_zero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= *b as u64
-        }
-        acc.ct_zero()
-    }
-    fn ct_nonzero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= *b as u64
-        }
-        acc.ct_nonzero()
-    }
+    fn ct_zero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
+    fn ct_nonzero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> CtZero for &[u64; N] {
-    fn ct_zero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= b
-        }
-        acc.ct_zero()
-    }
-    fn ct_nonzero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= b
-        }
-        acc.ct_nonzero()
-    }
+    fn ct_zero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
+    fn ct_nonzero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl CtZero for &[u64] {
-    fn ct_zero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= b
-        }
-        acc.ct_zero()
-    }
-    fn ct_nonzero(self) -> Choice {
-        let mut acc = 0u64;
-        for b in self.iter() {
-            acc |= b
-        }
-        acc.ct_nonzero()
-    }
+    fn ct_zero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
+    fn ct_nonzero(self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> CtEqual for &[u8; N] {
@@ -252,58 +252,58 @@ impl<const N: usize> CtEqual for &[u8; N] {
     }
 }
 impl<const N: usize> CtEqual for &[u64; N] {
-    fn ct_eq(self, b: Self) -> Choice {
-        let mut acc = 0u64;
-        for (x, y) in self.iter().zip(b.iter()) {
-            acc |= x ^ y;
-        }
-        acc.ct_zero()
-    }
-    fn ct_ne(self, b: Self) -> Choice {
-        self.ct_eq(b).negate()
-    }
+    fn ct_eq(self, b: Self) -> Choice { unreachable!() 
+
+
+
+
+
+}
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtEqual for &[u8] {
-    fn ct_eq(self, b: &[u8]) -> Choice {
-        assert_eq!(self.len(), b.len());
-        let mut acc = 0u64;
-        for (x, y) in self.iter().zip(b.iter()) {
-            acc |= (*x as u64) ^ (*y as u64);
-        }
-        acc.ct_zero()
-    }
-    fn ct_ne(self, b: Self) -> Choice {
-        self.ct_eq(b).negate()
-    }
+    fn ct_eq(self, b: &[u8]) -> Choice { unreachable!() 
+
+
+
+
+
+
+}
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtEqual for &[u64] {
-    fn ct_eq(self, b: Self) -> Choice {
-        assert_eq!(self.len(), b.len());
-        let mut acc = 0u64;
-        for (x, y) in self.iter().zip(b.iter()) {
-            acc |= x ^ y;
-        }
-        acc.ct_zero()
-    }
-    fn ct_ne(self, b: Self) -> Choice {
-        self.ct_eq(b).negate()
-    }
+    fn ct_eq(self, b: Self) -> Choice { unreachable!() 
+
+
+
+
+
+
+}
+    fn ct_ne(self, b: Self) -> Choice { unreachable!() 
+
+}
 }
 
 // big endian representation of a number, but also leading byte of a array being the MSB.
 impl<const N: usize> CtLesser for &[u8; N] {
-    fn ct_lt(a: Self, b: Self) -> Choice {
-        let mut borrow = 0u8;
-        for (x, y) in a.iter().rev().zip(b.iter().rev()) {
-            let x1: i16 = ((*x as i16) - (borrow as i16)) - (*y as i16);
-            let x2: i8 = (x1 >> 8) as i8;
-            borrow = (0x0 - x2) as u8;
-        }
-        let borrow = borrow as u64;
-        Choice((borrow | borrow.wrapping_neg()) >> 63)
-    }
+    fn ct_lt(a: Self, b: Self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(unused)]
@@ -311,18 +311,18 @@ pub(crate) fn ct_array64_maybe_swap_with<const N: usize>(
     a: &mut [u64; N],
     b: &mut [u64; N],
     swap: Choice,
-) {
-    let mut tmp = [0; N];
-    let mask = swap.0.wrapping_neg(); // 0 | -1
-    for (xo, (xa, xb)) in tmp.iter_mut().zip(a.iter().zip(b.iter())) {
-        *xo = (*xa ^ *xb) & mask; // 0 if mask is 0 or xa^xb
-    }
-    for (xa, xo) in a.iter_mut().zip(tmp.iter()) {
-        *xa ^= xo;
-    }
-    for (xb, xo) in b.iter_mut().zip(tmp.iter()) {
-        *xb ^= xo;
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(unused)]
@@ -330,18 +330,18 @@ pub(crate) fn ct_array32_maybe_swap_with<const N: usize>(
     a: &mut [i32; N],
     b: &mut [i32; N],
     swap: Choice,
-) {
-    let mut tmp = [0; N];
-    let mask = (swap.0 as u32).wrapping_neg(); // 0 | -1
-    for (xo, (xa, xb)) in tmp.iter_mut().zip(a.iter().zip(b.iter())) {
-        *xo = (*xa ^ *xb) & (mask as i32); // 0 if mask is 0 or xa^xb
-    }
-    for (xa, xo) in a.iter_mut().zip(tmp.iter()) {
-        *xa ^= xo;
-    }
-    for (xb, xo) in b.iter_mut().zip(tmp.iter()) {
-        *xb ^= xo;
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(unused)]
@@ -357,15 +357,15 @@ pub(crate) fn ct_array64_maybe_set<const N: usize>(a: &mut [u64; N], b: &[u64; N
 }
 
 #[allow(unused)]
-pub(crate) fn ct_array32_maybe_set<const N: usize>(a: &mut [i32; N], b: &[i32; N], swap: Choice) {
-    let mut tmp = [0; N];
-    let mask = (swap.0 as u32).wrapping_neg(); // 0 | -1
-    for (xo, (xa, xb)) in tmp.iter_mut().zip(a.iter().zip(b.iter())) {
-        *xo = (*xa ^ *xb) & (mask as i32); // 0 if mask is 0 or xa^xb
-    }
-    for (xa, xo) in a.iter_mut().zip(tmp.iter()) {
-        *xa ^= xo;
-    }
+pub(crate) fn ct_array32_maybe_set<const N: usize>(a: &mut [i32; N], b: &[i32; N], swap: Choice) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

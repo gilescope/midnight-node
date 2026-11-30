@@ -103,6 +103,6 @@ pub use self::response::Response;
 /// - a redirect loop was detected,
 /// - the redirect limit was exhausted, or
 /// - the total download time exceeds 30 seconds.
-pub fn get<T: crate::IntoUrl>(url: T) -> crate::Result<Response> {
-    Client::builder().build()?.get(url).send()
+pub fn get<T: crate::IntoUrl>(url: T) -> crate::Result<Response> { unreachable!() 
+
 }

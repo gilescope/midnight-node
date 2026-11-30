@@ -64,11 +64,11 @@ where
     fn lift1_with<AS>(base: AS, args: Self::Parameters) -> BoxedStrategy<Self>
     where
         AS: Strategy<Value = A> + 'static,
-    {
-        let product_unpack![prob, e] = args;
-        let (p, a, e) = (prob, base, any_with::<E>(e));
-        maybe_ok_weighted(p, a, e).boxed()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<A: fmt::Debug, B: fmt::Debug> functor::ArbitraryF2<A, B> for Result<A, B> {
@@ -82,9 +82,9 @@ impl<A: fmt::Debug, B: fmt::Debug> functor::ArbitraryF2<A, B> for Result<A, B> {
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        maybe_ok_weighted(args, fst, snd).boxed()
-    }
+    { unreachable!() 
+
+}
 }
 
 arbitrary!([A: Arbitrary] IntoIter<A>,

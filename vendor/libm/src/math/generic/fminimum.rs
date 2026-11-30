@@ -12,16 +12,16 @@
 use crate::support::Float;
 
 #[inline]
-pub fn fminimum<F: Float>(x: F, y: F) -> F {
-    let res = if x.is_nan() {
-        x
-    } else if y.is_nan() {
-        y
-    } else if x < y || (x.biteq(F::NEG_ZERO) && y.is_sign_positive()) {
-        x
-    } else {
-        y
-    };
+pub fn fminimum<F: Float>(x: F, y: F) -> F { unreachable!() 
 
-    res.canonicalize()
+
+
+
+
+
+
+
+
+
+
 }

@@ -169,11 +169,11 @@ pub fn derive(
     salt: &[u8],
     secret: &[u8],
     out: &mut [u8],
-) {
-    let cpu = cpu::features();
-    try_derive(algorithm, iterations, salt, secret, out, cpu)
-        .map_err(error::erase::<DeriveError>)
-        .unwrap()
+) { unreachable!() 
+
+
+
+
 }
 
 fn try_derive(
@@ -183,34 +183,34 @@ fn try_derive(
     secret: &[u8],
     out: &mut [u8],
     cpu: cpu::Features,
-) -> Result<(), DeriveError> {
-    let digest_alg = algorithm.0.digest_algorithm();
-    let output_len = digest_alg.output_len();
+) -> Result<(), DeriveError> { unreachable!() 
 
-    // This implementation's performance is asymptotically optimal as described
-    // in https://jbp.io/2015/08/11/pbkdf2-performance-matters/. However, it
-    // hasn't been optimized to the same extent as fastpbkdf2. In particular,
-    // this implementation is probably doing a lot of unnecessary copying.
 
-    let secret =
-        hmac::Key::try_new(algorithm.0, secret, cpu).map_err(DeriveError::secret_too_long)?;
 
-    // Clear |out|.
-    out.fill(0);
 
-    let mut idx: u32 = 0;
 
-    let out_len = out.len();
-    for chunk in out.chunks_mut(output_len) {
-        idx = idx.checked_add(1).ok_or_else(|| {
-            DeriveError::too_much_output_requested(TooMuchOutputRequestedError::new(out_len))
-        })?;
-        // If the salt is too long, then we'll detect this on the first
-        // iteration before we've written any output.
-        derive_block(&secret, iterations, salt, idx, chunk, cpu)
-            .map_err(DeriveError::salt_too_long)?;
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn derive_block(
@@ -220,28 +220,28 @@ fn derive_block(
     idx: u32,
     out: &mut [u8],
     cpu: cpu::Features,
-) -> Result<(), InputTooLongError> {
-    let mut ctx = hmac::Context::with_key(secret);
-    ctx.update(salt);
-    ctx.update(&u32::to_be_bytes(idx));
+) -> Result<(), InputTooLongError> { unreachable!() 
 
-    let mut u = ctx.try_sign(cpu)?;
 
-    let mut remaining: u32 = iterations.into();
-    loop {
-        bb::xor_assign_at_start(&mut out[..], u.as_ref());
 
-        if remaining == 1 {
-            break;
-        }
-        remaining -= 1;
 
-        // This will not fail, because the output of HMAC is never too long to
-        // be an input for the same algorithm, but we can't prove that with
-        // only locally-available information.
-        u = secret.sign(u.as_ref(), cpu)?
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 cold_exhaustive_error! {
@@ -282,10 +282,10 @@ pub fn verify(
     salt: &[u8],
     secret: &[u8],
     previously_derived: &[u8],
-) -> Result<(), error::Unspecified> {
-    let cpu = cpu::features();
-    try_verify(algorithm, iterations, salt, secret, previously_derived, cpu)
-        .map_err(error::erase::<VerifyError>)
+) -> Result<(), error::Unspecified> { unreachable!() 
+
+
+
 }
 
 fn try_verify(
@@ -295,50 +295,50 @@ fn try_verify(
     secret: &[u8],
     previously_derived: &[u8],
     cpu: cpu::Features,
-) -> Result<(), VerifyError> {
-    let digest_alg = algorithm.0.digest_algorithm();
+) -> Result<(), VerifyError> { unreachable!() 
 
-    if previously_derived.is_empty() {
-        return Err(VerifyError::previously_derived_empty(0));
-    }
 
-    let mut derived_buf = [0u8; digest::MAX_OUTPUT_LEN];
 
-    let output_len = digest_alg.output_len();
-    let secret =
-        hmac::Key::try_new(algorithm.0, secret, cpu).map_err(VerifyError::secret_too_long)?;
-    let mut idx: u32 = 0;
 
-    let mut matches = 1;
 
-    for previously_derived_chunk in previously_derived.chunks(output_len) {
-        idx = idx.checked_add(1).ok_or_else(|| {
-            // `previously_derived` is so gigantic that PBKDF2 couldn't
-            // have been used to compute it.
-            VerifyError::mismatch(())
-        })?;
 
-        let derived_chunk = &mut derived_buf[..previously_derived_chunk.len()];
-        derived_chunk.fill(0);
 
-        derive_block(&secret, iterations, salt, idx, derived_chunk, cpu)
-            .map_err(VerifyError::salt_too_long)?;
 
-        // XXX: This isn't fully constant-time-safe. TODO: Fix that.
-        #[allow(clippy::bool_to_int_with_if)]
-        let current_block_matches =
-            if bb::verify_slices_are_equal(derived_chunk, previously_derived_chunk).is_ok() {
-                1
-            } else {
-                0
-            };
 
-        matches &= current_block_matches;
-    }
 
-    if matches == 0 {
-        return Err(VerifyError::mismatch(()));
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

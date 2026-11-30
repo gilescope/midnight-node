@@ -39,13 +39,13 @@ unsafe impl Send for TracePtr {}
 unsafe impl Sync for TracePtr {}
 
 impl TracePtr {
-    fn into_void(self) -> *mut c_void {
-        self.0
-    }
+    fn into_void(self) -> *mut c_void { unreachable!() 
+
+}
     #[cfg(feature = "serde")]
-    fn from_addr(addr: usize) -> Self {
-        TracePtr(addr as *mut c_void)
-    }
+    fn from_addr(addr: usize) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -54,65 +54,65 @@ impl<'de> Deserialize<'de> for TracePtr {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        struct PrimitiveVisitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for PrimitiveVisitor {
-            type Value = TracePtr;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("usize")
-            }
 
-            #[inline]
-            fn visit_u8<E>(self, v: u8) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                Ok(TracePtr(v as usize as *mut c_void))
-            }
 
-            #[inline]
-            fn visit_u16<E>(self, v: u16) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                Ok(TracePtr(v as usize as *mut c_void))
-            }
 
-            #[inline]
-            fn visit_u32<E>(self, v: u32) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if usize::BITS >= 32 {
-                    Ok(TracePtr(v as usize as *mut c_void))
-                } else {
-                    Err(E::invalid_type(
-                        serde::de::Unexpected::Unsigned(v as _),
-                        &self,
-                    ))
-                }
-            }
 
-            #[inline]
-            fn visit_u64<E>(self, v: u64) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if usize::BITS >= 64 {
-                    Ok(TracePtr(v as usize as *mut c_void))
-                } else {
-                    Err(E::invalid_type(
-                        serde::de::Unexpected::Unsigned(v as _),
-                        &self,
-                    ))
-                }
-            }
-        }
 
-        deserializer.deserialize_u64(PrimitiveVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -121,14 +121,14 @@ impl Serialize for TracePtr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serializer.serialize_u64(self.0 as usize as u64)
-    }
+    { unreachable!() 
+
+}
 }
 
-fn _assert_send_sync() {
-    fn _assert<T: Send + Sync>() {}
-    _assert::<Backtrace>();
+fn _assert_send_sync() { unreachable!() 
+
+
 }
 
 /// Captured version of a frame in a backtrace.
@@ -166,24 +166,24 @@ impl Frame {
         }
     }
 
-    fn symbol_address(&self) -> *mut c_void {
-        match *self {
-            Frame::Raw(ref f) => f.symbol_address(),
-            #[cfg(feature = "serde")]
-            Frame::Deserialized { symbol_address, .. } => symbol_address.into_void(),
-        }
-    }
+    fn symbol_address(&self) -> *mut c_void { unreachable!() 
 
-    fn module_base_address(&self) -> Option<*mut c_void> {
-        match *self {
-            Frame::Raw(ref f) => f.module_base_address(),
-            #[cfg(feature = "serde")]
-            Frame::Deserialized {
-                module_base_address,
-                ..
-            } => module_base_address.map(|addr| addr.into_void()),
-        }
-    }
+
+
+
+
+}
+
+    fn module_base_address(&self) -> Option<*mut c_void> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Resolve all addresses in the frame to their symbolic names.
     fn resolve_symbols(&self) -> Box<[BacktraceSymbol]> {
@@ -285,9 +285,9 @@ impl Backtrace {
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
     #[inline(never)] // want to make sure there's a frame here to remove
-    pub fn new_unresolved() -> Backtrace {
-        Self::create(Self::new_unresolved as usize)
-    }
+    pub fn new_unresolved() -> Backtrace { unreachable!() 
+
+}
 
     fn create(ip: usize) -> Backtrace {
         let mut frames = Vec::new();
@@ -321,9 +321,9 @@ impl Backtrace {
     ///
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
-    pub fn frames(&self) -> &[BacktraceFrame] {
-        self.frames.as_ref()
-    }
+    pub fn frames(&self) -> &[BacktraceFrame] { unreachable!() 
+
+}
 
     /// If this backtrace was created from `new_unresolved` then this function
     /// will resolve all addresses in the backtrace to their symbolic names.
@@ -341,29 +341,29 @@ impl Backtrace {
 }
 
 impl From<Vec<BacktraceFrame>> for Backtrace {
-    fn from(frames: Vec<BacktraceFrame>) -> Self {
-        Backtrace {
-            frames: frames.into_boxed_slice(),
-        }
-    }
+    fn from(frames: Vec<BacktraceFrame>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<crate::Frame> for BacktraceFrame {
-    fn from(frame: crate::Frame) -> Self {
-        BacktraceFrame {
-            frame: Frame::Raw(frame),
-            symbols: None,
-        }
-    }
+    fn from(frame: crate::Frame) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // we don't want to implement `impl From<Backtrace> for Vec<BacktraceFrame>` on purpose,
 // because "... additional directions for Vec<T> can weaken type inference ..."
 // more information on https://github.com/rust-lang/backtrace-rs/pull/526
 impl Into<Vec<BacktraceFrame>> for Backtrace {
-    fn into(self) -> Vec<BacktraceFrame> {
-        self.frames.into_vec()
-    }
+    fn into(self) -> Vec<BacktraceFrame> { unreachable!() 
+
+}
 }
 
 impl BacktraceFrame {
@@ -383,9 +383,9 @@ impl BacktraceFrame {
     ///
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
-    pub fn symbol_address(&self) -> *mut c_void {
-        self.frame.symbol_address()
-    }
+    pub fn symbol_address(&self) -> *mut c_void { unreachable!() 
+
+}
 
     /// Same as `Frame::module_base_address`
     ///
@@ -393,9 +393,9 @@ impl BacktraceFrame {
     ///
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
-    pub fn module_base_address(&self) -> Option<*mut c_void> {
-        self.frame.module_base_address()
-    }
+    pub fn module_base_address(&self) -> Option<*mut c_void> { unreachable!() 
+
+}
 
     /// Returns the list of symbols that this frame corresponds to.
     ///
@@ -447,9 +447,9 @@ impl BacktraceSymbol {
     ///
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
-    pub fn addr(&self) -> Option<*mut c_void> {
-        self.addr.map(|s| s.into_void())
-    }
+    pub fn addr(&self) -> Option<*mut c_void> { unreachable!() 
+
+}
 
     /// Same as `Symbol::filename`
     ///
@@ -519,30 +519,30 @@ impl fmt::Debug for Backtrace {
 }
 
 impl Default for Backtrace {
-    fn default() -> Backtrace {
-        Backtrace::new()
-    }
+    fn default() -> Backtrace { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for BacktraceFrame {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("BacktraceFrame")
-            .field("ip", &self.ip())
-            .field("symbol_address", &self.symbol_address())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for BacktraceSymbol {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("BacktraceSymbol")
-            .field("name", &self.name())
-            .field("addr", &self.addr())
-            .field("filename", &self.filename())
-            .field("lineno", &self.lineno())
-            .field("colno", &self.colno())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -564,33 +564,33 @@ mod serde_impls {
         fn serialize<S>(&self, s: S) -> Result<S::Ok, S::Error>
         where
             S: Serializer,
-        {
-            let BacktraceFrame { frame, symbols } = self;
-            SerializedFrame {
-                ip: frame.ip() as usize,
-                symbol_address: frame.symbol_address() as usize,
-                module_base_address: frame.module_base_address().map(|sym_a| sym_a as usize),
-                symbols: symbols.clone(),
-            }
-            .serialize(s)
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     impl<'a> Deserialize<'a> for BacktraceFrame {
         fn deserialize<D>(d: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'a>,
-        {
-            let frame: SerializedFrame = SerializedFrame::deserialize(d)?;
-            Ok(BacktraceFrame {
-                frame: Frame::Deserialized {
-                    ip: TracePtr::from_addr(frame.ip),
-                    symbol_address: TracePtr::from_addr(frame.symbol_address),
-                    module_base_address: frame.module_base_address.map(TracePtr::from_addr),
-                },
-                symbols: frame.symbols,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

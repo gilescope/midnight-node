@@ -59,9 +59,9 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
 
     /// Raises to the `exponent` power using Almost Montgomery Multiplication (AMM).
     #[must_use]
-    pub fn pow_amm(&self, exponent: &Uint<LIMBS>) -> Self {
-        self.pow_amm_bounded_exp(exponent, Uint::<LIMBS>::BITS)
-    }
+    pub fn pow_amm(&self, exponent: &Uint<LIMBS>) -> Self { unreachable!() 
+
+}
 
     /// Raises to the `exponent` power using Almost Montgomery Multiplication (AMM)
     /// with `exponent_bits` representing the number of (least significant) bits
@@ -69,25 +69,25 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
     ///
     /// NOTE: `exponent_bits` may be leaked in the time pattern.
     #[must_use]
-    pub fn pow_amm_bounded_exp(&self, exponent: &Uint<LIMBS>, exponent_bits: u32) -> Self {
-        Self {
-            montgomery_form: pow_montgomery_form_amm(
-                &self.montgomery_form,
-                exponent,
-                exponent_bits,
-                &self.params,
-            ),
-            params: self.params,
-        }
-    }
+    pub fn pow_amm_bounded_exp(&self, exponent: &Uint<LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
     for FixedMontyForm<LIMBS>
 {
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self {
-        self.pow_bounded_exp(exponent, exponent_bits)
-    }
+    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, const LIMBS: usize, const RHS_LIMBS: usize>
@@ -97,29 +97,29 @@ impl<const N: usize, const LIMBS: usize, const RHS_LIMBS: usize>
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>); N],
         exponent_bits: u32,
-    ) -> Self {
-        assert!(N != 0, "bases_and_exponents must not be empty");
-        let params = bases_and_exponents[0].0.params;
+    ) -> Self { unreachable!() 
 
-        let mut bases_and_exponents_montgomery_form =
-            [(Uint::<LIMBS>::ZERO, Uint::<RHS_LIMBS>::ZERO); N];
 
-        let mut i = 0;
-        while i < N {
-            let (base, exponent) = bases_and_exponents[i];
-            bases_and_exponents_montgomery_form[i] = (base.montgomery_form, exponent);
-            i += 1;
-        }
 
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_array::<LIMBS, RHS_LIMBS, N, false>(
-                &bases_and_exponents_montgomery_form,
-                exponent_bits,
-                &params,
-            ),
-            params,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -130,26 +130,26 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize>
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>)],
         exponent_bits: u32,
-    ) -> Self {
-        assert!(
-            !bases_and_exponents.is_empty(),
-            "bases_and_exponents must not be empty"
-        );
-        let params = bases_and_exponents[0].0.params;
+    ) -> Self { unreachable!() 
 
-        let bases_and_exponents: Vec<(Uint<LIMBS>, Uint<RHS_LIMBS>)> = bases_and_exponents
-            .iter()
-            .map(|(base, exp)| (base.montgomery_form, *exp))
-            .collect();
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_slice::<LIMBS, RHS_LIMBS, false>(
-                &bases_and_exponents,
-                exponent_bits,
-                &params,
-            ),
-            params,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

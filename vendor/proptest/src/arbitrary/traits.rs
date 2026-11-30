@@ -71,9 +71,9 @@ pub trait Arbitrary: Sized + fmt::Debug {
     /// [`Strategy`]: ../strategy/trait.Strategy.html
     /// [`X::arbitrary_with(Default::default())`]:
     ///     trait.Arbitrary.html#tymethod.arbitrary_with
-    fn arbitrary() -> Self::Strategy {
-        Self::arbitrary_with(Default::default())
-    }
+    fn arbitrary() -> Self::Strategy { unreachable!() 
+
+}
 
     /// Generates a [`Strategy`] for producing arbitrary values of type the
     /// implementing type (`Self`). The strategy is passed the arguments given
@@ -161,9 +161,9 @@ pub type ParamsFor<A> = <A as Arbitrary>::Parameters;
 /// [trait Arbitrary]: trait.Arbitrary.html
 /// [`Strategy`]: ../strategy/trait.Strategy.html
 #[must_use = "strategies do nothing unless used"]
-pub fn any<A: Arbitrary>() -> StrategyFor<A> {
-    // ^-- We use a shorter name so that turbofish becomes more ergonomic.
-    A::arbitrary()
+pub fn any<A: Arbitrary>() -> StrategyFor<A> { unreachable!() 
+
+
 }
 
 /// Generates a [`Strategy`] producing [`Arbitrary`] values of `A` with the
@@ -205,9 +205,9 @@ pub fn any<A: Arbitrary>() -> StrategyFor<A> {
 /// [`Arbitrary`]: trait.Arbitrary.html
 /// [`Strategy`]: ../strategy/trait.Strategy.html
 #[must_use = "strategies do nothing unless used"]
-pub fn any_with<A: Arbitrary>(args: ParamsFor<A>) -> StrategyFor<A> {
-    // ^-- We use a shorter name so that turbofish becomes more ergonomic.
-    A::arbitrary_with(args)
+pub fn any_with<A: Arbitrary>(args: ParamsFor<A>) -> StrategyFor<A> { unreachable!() 
+
+
 }
 
 /// Generates a [`Strategy`] producing [`Arbitrary`] values of `A`.
@@ -249,8 +249,8 @@ where
     // The backlinking here cause an injection which helps type inference.
     S: Strategy<Value = A>,
     A: Arbitrary<Strategy = S>,
-{
-    A::arbitrary()
+{ unreachable!() 
+
 }
 
 /// Generates a [`Strategy`] producing [`Arbitrary`] values of `A` with the
@@ -295,6 +295,6 @@ where
     // The backlinking here cause an injection which helps type inference.
     S: Strategy<Value = A>,
     A: Arbitrary<Strategy = S, Parameters = P>,
-{
-    A::arbitrary_with(args)
+{ unreachable!() 
+
 }

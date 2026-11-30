@@ -7,19 +7,19 @@ pub use backend::fs::types::*;
 
 impl FileType {
     /// Returns `true` if this `FileType` is a regular file.
-    pub fn is_file(self) -> bool {
-        self == Self::RegularFile
-    }
+    pub fn is_file(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this `FileType` is a directory.
-    pub fn is_dir(self) -> bool {
-        self == Self::Directory
-    }
+    pub fn is_dir(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this `FileType` is a symlink.
-    pub fn is_symlink(self) -> bool {
-        self == Self::Symlink
-    }
+    pub fn is_symlink(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this `FileType` is a fifo.
     #[cfg(not(target_os = "wasi"))]
@@ -34,14 +34,14 @@ impl FileType {
     }
 
     /// Returns `true` if this `FileType` is a character device.
-    pub fn is_char_device(self) -> bool {
-        self == Self::CharacterDevice
-    }
+    pub fn is_char_device(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this `FileType` is a block device.
-    pub fn is_block_device(self) -> bool {
-        self == Self::BlockDevice
-    }
+    pub fn is_block_device(self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

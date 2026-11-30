@@ -47,77 +47,77 @@ pub struct Duration(StdDuration);
 pub struct Timestamp(SystemTime);
 
 impl AsRef<StdDuration> for Duration {
-    fn as_ref(&self) -> &StdDuration {
-        &self.0
-    }
+    fn as_ref(&self) -> &StdDuration { unreachable!() 
+
+}
 }
 
 impl Deref for Duration {
     type Target = StdDuration;
-    fn deref(&self) -> &StdDuration {
-        &self.0
-    }
+    fn deref(&self) -> &StdDuration { unreachable!() 
+
+}
 }
 
 impl From<Duration> for StdDuration {
-    fn from(val: Duration) -> Self {
-        val.0
-    }
+    fn from(val: Duration) -> Self { unreachable!() 
+
+}
 }
 
 impl From<StdDuration> for Duration {
-    fn from(dur: StdDuration) -> Duration {
-        Duration(dur)
-    }
+    fn from(dur: StdDuration) -> Duration { unreachable!() 
+
+}
 }
 
 impl FromStr for Duration {
     type Err = duration::Error;
-    fn from_str(s: &str) -> Result<Duration, Self::Err> {
-        parse_duration(s).map(Duration)
-    }
+    fn from_str(s: &str) -> Result<Duration, Self::Err> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Duration {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        format_duration(self.0).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<SystemTime> for Timestamp {
-    fn as_ref(&self) -> &SystemTime {
-        &self.0
-    }
+    fn as_ref(&self) -> &SystemTime { unreachable!() 
+
+}
 }
 
 impl Deref for Timestamp {
     type Target = SystemTime;
-    fn deref(&self) -> &SystemTime {
-        &self.0
-    }
+    fn deref(&self) -> &SystemTime { unreachable!() 
+
+}
 }
 
 impl From<Timestamp> for SystemTime {
-    fn from(val: Timestamp) -> Self {
-        val.0
-    }
+    fn from(val: Timestamp) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SystemTime> for Timestamp {
-    fn from(dur: SystemTime) -> Timestamp {
-        Timestamp(dur)
-    }
+    fn from(dur: SystemTime) -> Timestamp { unreachable!() 
+
+}
 }
 
 impl FromStr for Timestamp {
     type Err = date::Error;
-    fn from_str(s: &str) -> Result<Timestamp, Self::Err> {
-        parse_rfc3339_weak(s).map(Timestamp)
-    }
+    fn from_str(s: &str) -> Result<Timestamp, Self::Err> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Timestamp {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        format_rfc3339(self.0).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

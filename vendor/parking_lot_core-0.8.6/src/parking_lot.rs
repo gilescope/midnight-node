@@ -43,23 +43,23 @@ struct HashTable {
 
 impl HashTable {
     #[inline]
-    fn new(num_threads: usize, prev: *const HashTable) -> Box<HashTable> {
-        let new_size = (num_threads * LOAD_FACTOR).next_power_of_two();
-        let hash_bits = 0usize.leading_zeros() - new_size.leading_zeros() - 1;
+    fn new(num_threads: usize, prev: *const HashTable) -> Box<HashTable> { unreachable!() 
 
-        let now = Instant::now();
-        let mut entries = Vec::with_capacity(new_size);
-        for i in 0..new_size {
-            // We must ensure the seed is not zero
-            entries.push(Bucket::new(now, i as u32 + 1));
-        }
 
-        Box::new(HashTable {
-            entries: entries.into_boxed_slice(),
-            hash_bits,
-            _prev: prev,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[repr(align(64))]
@@ -77,14 +77,14 @@ struct Bucket {
 
 impl Bucket {
     #[inline]
-    pub fn new(timeout: Instant, seed: u32) -> Self {
-        Self {
-            mutex: WordLock::new(),
-            queue_head: Cell::new(ptr::null()),
-            queue_tail: Cell::new(ptr::null()),
-            fair_timeout: UnsafeCell::new(FairTimeout::new(timeout, seed)),
-        }
-    }
+    pub fn new(timeout: Instant, seed: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct FairTimeout {
@@ -97,31 +97,31 @@ struct FairTimeout {
 
 impl FairTimeout {
     #[inline]
-    fn new(timeout: Instant, seed: u32) -> FairTimeout {
-        FairTimeout { timeout, seed }
-    }
+    fn new(timeout: Instant, seed: u32) -> FairTimeout { unreachable!() 
+
+}
 
     // Determine whether we should force a fair unlock, and update the timeout
     #[inline]
-    fn should_timeout(&mut self) -> bool {
-        let now = Instant::now();
-        if now > self.timeout {
-            // Time between 0 and 1ms.
-            let nanos = self.gen_u32() % 1_000_000;
-            self.timeout = now + Duration::new(0, nanos);
-            true
-        } else {
-            false
-        }
-    }
+    fn should_timeout(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // Pseudorandom number generator from the "Xorshift RNGs" paper by George Marsaglia.
-    fn gen_u32(&mut self) -> u32 {
-        self.seed ^= self.seed << 13;
-        self.seed ^= self.seed >> 17;
-        self.seed ^= self.seed << 5;
-        self.seed
-    }
+    fn gen_u32(&mut self) -> u32 { unreachable!() 
+
+
+
+
+}
 }
 
 struct ThreadData {
@@ -149,23 +149,23 @@ struct ThreadData {
 }
 
 impl ThreadData {
-    fn new() -> ThreadData {
-        // Keep track of the total number of live ThreadData objects and resize
-        // the hash table accordingly.
-        let num_threads = NUM_THREADS.fetch_add(1, Ordering::Relaxed) + 1;
-        grow_hashtable(num_threads);
+    fn new() -> ThreadData { unreachable!() 
 
-        ThreadData {
-            parker: ThreadParker::new(),
-            key: AtomicUsize::new(0),
-            next_in_queue: Cell::new(ptr::null()),
-            unpark_token: Cell::new(DEFAULT_UNPARK_TOKEN),
-            park_token: Cell::new(DEFAULT_PARK_TOKEN),
-            parked_with_timeout: Cell::new(false),
-            #[cfg(feature = "deadlock_detection")]
-            deadlock_data: deadlock::DeadlockData::new(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Invokes the given closure with a reference to the current thread `ThreadData`.
@@ -184,109 +184,109 @@ fn with_thread_data<T>(f: impl FnOnce(&ThreadData) -> T) -> T {
 }
 
 impl Drop for ThreadData {
-    fn drop(&mut self) {
-        NUM_THREADS.fetch_sub(1, Ordering::Relaxed);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Returns a reference to the latest hash table, creating one if it doesn't exist yet.
 /// The reference is valid forever. However, the `HashTable` it references might become stale
 /// at any point. Meaning it still exists, but it is not the instance in active use.
 #[inline]
-fn get_hashtable() -> &'static HashTable {
-    let table = HASHTABLE.load(Ordering::Acquire);
+fn get_hashtable() -> &'static HashTable { unreachable!() 
 
-    // If there is no table, create one
-    if table.is_null() {
-        create_hashtable()
-    } else {
-        // SAFETY: when not null, `HASHTABLE` always points to a `HashTable` that is never freed.
-        unsafe { &*table }
-    }
+
+
+
+
+
+
+
+
 }
 
 /// Returns a reference to the latest hash table, creating one if it doesn't exist yet.
 /// The reference is valid forever. However, the `HashTable` it references might become stale
 /// at any point. Meaning it still exists, but it is not the instance in active use.
 #[cold]
-fn create_hashtable() -> &'static HashTable {
-    let new_table = Box::into_raw(HashTable::new(LOAD_FACTOR, ptr::null()));
+fn create_hashtable() -> &'static HashTable { unreachable!() 
 
-    // If this fails then it means some other thread created the hash table first.
-    let table = match HASHTABLE.compare_exchange(
-        ptr::null_mut(),
-        new_table,
-        Ordering::AcqRel,
-        Ordering::Acquire,
-    ) {
-        Ok(_) => new_table,
-        Err(old_table) => {
-            // Free the table we created
-            // SAFETY: `new_table` is created from `Box::into_raw` above and only freed here.
-            unsafe {
-                Box::from_raw(new_table);
-            }
-            old_table
-        }
-    };
-    // SAFETY: The `HashTable` behind `table` is never freed. It is either the table pointer we
-    // created here, or it is one loaded from `HASHTABLE`.
-    unsafe { &*table }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Grow the hash table so that it is big enough for the given number of threads.
 // This isn't performance-critical since it is only done when a ThreadData is
 // created, which only happens once per thread.
-fn grow_hashtable(num_threads: usize) {
-    // Lock all buckets in the existing table and get a reference to it
-    let old_table = loop {
-        let table = get_hashtable();
+fn grow_hashtable(num_threads: usize) { unreachable!() 
 
-        // Check if we need to resize the existing table
-        if table.entries.len() >= LOAD_FACTOR * num_threads {
-            return;
-        }
 
-        // Lock all buckets in the old table
-        for bucket in &table.entries[..] {
-            bucket.mutex.lock();
-        }
 
-        // Now check if our table is still the latest one. Another thread could
-        // have grown the hash table between us reading HASHTABLE and locking
-        // the buckets.
-        if HASHTABLE.load(Ordering::Relaxed) == table as *const _ as *mut _ {
-            break table;
-        }
 
-        // Unlock buckets and try again
-        for bucket in &table.entries[..] {
-            // SAFETY: We hold the lock here, as required
-            unsafe { bucket.mutex.unlock() };
-        }
-    };
 
-    // Create the new table
-    let mut new_table = HashTable::new(num_threads, old_table);
 
-    // Move the entries from the old table to the new one
-    for bucket in &old_table.entries[..] {
-        // SAFETY: The park, unpark* and check_wait_graph_fast functions create only correct linked
-        // lists. All `ThreadData` instances in these lists will remain valid as long as they are
-        // present in the lists, meaning as long as their threads are parked.
-        unsafe { rehash_bucket_into(bucket, &mut new_table) };
-    }
 
-    // Publish the new table. No races are possible at this point because
-    // any other thread trying to grow the hash table is blocked on the bucket
-    // locks in the old table.
-    HASHTABLE.store(Box::into_raw(new_table), Ordering::Release);
 
-    // Unlock all buckets in the old table
-    for bucket in &old_table.entries[..] {
-        // SAFETY: We hold the lock here, as required
-        unsafe { bucket.mutex.unlock() };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Iterate through all `ThreadData` objects in the bucket and insert them into the given table
@@ -298,22 +298,22 @@ fn grow_hashtable(num_threads: usize) {
 /// `ThreadData` instances that must stay valid at least as long as the given `table` is in use.
 ///
 /// The given `table` must only contain buckets with correctly constructed linked lists.
-unsafe fn rehash_bucket_into(bucket: &'static Bucket, table: &mut HashTable) {
-    let mut current: *const ThreadData = bucket.queue_head.get();
-    while !current.is_null() {
-        let next = (*current).next_in_queue.get();
-        let hash = hash((*current).key.load(Ordering::Relaxed), table.hash_bits);
-        if table.entries[hash].queue_tail.get().is_null() {
-            table.entries[hash].queue_head.set(current);
-        } else {
-            (*table.entries[hash].queue_tail.get())
-                .next_in_queue
-                .set(current);
-        }
-        table.entries[hash].queue_tail.set(current);
-        (*current).next_in_queue.set(ptr::null());
-        current = next;
-    }
+unsafe fn rehash_bucket_into(bucket: &'static Bucket, table: &mut HashTable) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Hash function for addresses
@@ -331,56 +331,56 @@ fn hash(key: usize, bits: u32) -> usize {
 /// Locks the bucket for the given key and returns a reference to it.
 /// The returned bucket must be unlocked again in order to not cause deadlocks.
 #[inline]
-fn lock_bucket(key: usize) -> &'static Bucket {
-    loop {
-        let hashtable = get_hashtable();
+fn lock_bucket(key: usize) -> &'static Bucket { unreachable!() 
 
-        let hash = hash(key, hashtable.hash_bits);
-        let bucket = &hashtable.entries[hash];
 
-        // Lock the bucket
-        bucket.mutex.lock();
 
-        // If no other thread has rehashed the table before we grabbed the lock
-        // then we are good to go! The lock we grabbed prevents any rehashes.
-        if HASHTABLE.load(Ordering::Relaxed) == hashtable as *const _ as *mut _ {
-            return bucket;
-        }
 
-        // Unlock the bucket and try again
-        // SAFETY: We hold the lock here, as required
-        unsafe { bucket.mutex.unlock() };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Locks the bucket for the given key and returns a reference to it. But checks that the key
 /// hasn't been changed in the meantime due to a requeue.
 /// The returned bucket must be unlocked again in order to not cause deadlocks.
 #[inline]
-fn lock_bucket_checked(key: &AtomicUsize) -> (usize, &'static Bucket) {
-    loop {
-        let hashtable = get_hashtable();
-        let current_key = key.load(Ordering::Relaxed);
+fn lock_bucket_checked(key: &AtomicUsize) -> (usize, &'static Bucket) { unreachable!() 
 
-        let hash = hash(current_key, hashtable.hash_bits);
-        let bucket = &hashtable.entries[hash];
 
-        // Lock the bucket
-        bucket.mutex.lock();
 
-        // Check that both the hash table and key are correct while the bucket
-        // is locked. Note that the key can't change once we locked the proper
-        // bucket for it, so we just keep trying until we have the correct key.
-        if HASHTABLE.load(Ordering::Relaxed) == hashtable as *const _ as *mut _
-            && key.load(Ordering::Relaxed) == current_key
-        {
-            return (current_key, bucket);
-        }
 
-        // Unlock the bucket and try again
-        // SAFETY: We hold the lock here, as required
-        unsafe { bucket.mutex.unlock() };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Locks the two buckets for the given pair of keys and returns references to them.
@@ -389,44 +389,44 @@ fn lock_bucket_checked(key: &AtomicUsize) -> (usize, &'static Bucket) {
 /// If both keys hash to the same value, both returned references will be to the same bucket. Be
 /// careful to only unlock it once in this case, always use `unlock_bucket_pair`.
 #[inline]
-fn lock_bucket_pair(key1: usize, key2: usize) -> (&'static Bucket, &'static Bucket) {
-    loop {
-        let hashtable = get_hashtable();
+fn lock_bucket_pair(key1: usize, key2: usize) -> (&'static Bucket, &'static Bucket) { unreachable!() 
 
-        let hash1 = hash(key1, hashtable.hash_bits);
-        let hash2 = hash(key2, hashtable.hash_bits);
 
-        // Get the bucket at the lowest hash/index first
-        let bucket1 = if hash1 <= hash2 {
-            &hashtable.entries[hash1]
-        } else {
-            &hashtable.entries[hash2]
-        };
 
-        // Lock the first bucket
-        bucket1.mutex.lock();
 
-        // If no other thread has rehashed the table before we grabbed the lock
-        // then we are good to go! The lock we grabbed prevents any rehashes.
-        if HASHTABLE.load(Ordering::Relaxed) == hashtable as *const _ as *mut _ {
-            // Now lock the second bucket and return the two buckets
-            if hash1 == hash2 {
-                return (bucket1, bucket1);
-            } else if hash1 < hash2 {
-                let bucket2 = &hashtable.entries[hash2];
-                bucket2.mutex.lock();
-                return (bucket1, bucket2);
-            } else {
-                let bucket2 = &hashtable.entries[hash1];
-                bucket2.mutex.lock();
-                return (bucket2, bucket1);
-            }
-        }
 
-        // Unlock the bucket and try again
-        // SAFETY: We hold the lock here, as required
-        unsafe { bucket1.mutex.unlock() };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Unlock a pair of buckets
@@ -435,11 +435,11 @@ fn lock_bucket_pair(key1: usize, key2: usize) -> (&'static Bucket, &'static Buck
 ///
 /// Both buckets must be locked
 #[inline]
-unsafe fn unlock_bucket_pair(bucket1: &Bucket, bucket2: &Bucket) {
-    bucket1.mutex.unlock();
-    if !ptr::eq(bucket1, bucket2) {
-        bucket2.mutex.unlock();
-    }
+unsafe fn unlock_bucket_pair(bucket1: &Bucket, bucket2: &Bucket) { unreachable!() 
+
+
+
+
 }
 
 /// Result of a park operation.
@@ -458,13 +458,13 @@ pub enum ParkResult {
 impl ParkResult {
     /// Returns true if we were unparked by another thread.
     #[inline]
-    pub fn is_unparked(self) -> bool {
-        if let ParkResult::Unparked(_) = self {
-            true
-        } else {
-            false
-        }
-    }
+    pub fn is_unparked(self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Result of an unpark operation.
@@ -571,114 +571,114 @@ pub unsafe fn park(
     timed_out: impl FnOnce(usize, bool),
     park_token: ParkToken,
     timeout: Option<Instant>,
-) -> ParkResult {
-    // Grab our thread data, this also ensures that the hash table exists
-    with_thread_data(|thread_data| {
-        // Lock the bucket for the given key
-        let bucket = lock_bucket(key);
+) -> ParkResult { unreachable!() 
 
-        // If the validation function fails, just return
-        if !validate() {
-            // SAFETY: We hold the lock here, as required
-            bucket.mutex.unlock();
-            return ParkResult::Invalid;
-        }
 
-        // Append our thread data to the queue and unlock the bucket
-        thread_data.parked_with_timeout.set(timeout.is_some());
-        thread_data.next_in_queue.set(ptr::null());
-        thread_data.key.store(key, Ordering::Relaxed);
-        thread_data.park_token.set(park_token);
-        thread_data.parker.prepare_park();
-        if !bucket.queue_head.get().is_null() {
-            (*bucket.queue_tail.get()).next_in_queue.set(thread_data);
-        } else {
-            bucket.queue_head.set(thread_data);
-        }
-        bucket.queue_tail.set(thread_data);
-        // SAFETY: We hold the lock here, as required
-        bucket.mutex.unlock();
 
-        // Invoke the pre-sleep callback
-        before_sleep();
 
-        // Park our thread and determine whether we were woken up by an unpark
-        // or by our timeout. Note that this isn't precise: we can still be
-        // unparked since we are still in the queue.
-        let unparked = match timeout {
-            Some(timeout) => thread_data.parker.park_until(timeout),
-            None => {
-                thread_data.parker.park();
-                // call deadlock detection on_unpark hook
-                deadlock::on_unpark(thread_data);
-                true
-            }
-        };
 
-        // If we were unparked, return now
-        if unparked {
-            return ParkResult::Unparked(thread_data.unpark_token.get());
-        }
 
-        // Lock our bucket again. Note that the hashtable may have been rehashed in
-        // the meantime. Our key may also have changed if we were requeued.
-        let (key, bucket) = lock_bucket_checked(&thread_data.key);
 
-        // Now we need to check again if we were unparked or timed out. Unlike the
-        // last check this is precise because we hold the bucket lock.
-        if !thread_data.parker.timed_out() {
-            // SAFETY: We hold the lock here, as required
-            bucket.mutex.unlock();
-            return ParkResult::Unparked(thread_data.unpark_token.get());
-        }
 
-        // We timed out, so we now need to remove our thread from the queue
-        let mut link = &bucket.queue_head;
-        let mut current = bucket.queue_head.get();
-        let mut previous = ptr::null();
-        let mut was_last_thread = true;
-        while !current.is_null() {
-            if current == thread_data {
-                let next = (*current).next_in_queue.get();
-                link.set(next);
-                if bucket.queue_tail.get() == current {
-                    bucket.queue_tail.set(previous);
-                } else {
-                    // Scan the rest of the queue to see if there are any other
-                    // entries with the given key.
-                    let mut scan = next;
-                    while !scan.is_null() {
-                        if (*scan).key.load(Ordering::Relaxed) == key {
-                            was_last_thread = false;
-                            break;
-                        }
-                        scan = (*scan).next_in_queue.get();
-                    }
-                }
 
-                // Callback to indicate that we timed out, and whether we were the
-                // last thread on the queue.
-                timed_out(key, was_last_thread);
-                break;
-            } else {
-                if (*current).key.load(Ordering::Relaxed) == key {
-                    was_last_thread = false;
-                }
-                link = &(*current).next_in_queue;
-                previous = current;
-                current = link.get();
-            }
-        }
 
-        // There should be no way for our thread to have been removed from the queue
-        // if we timed out.
-        debug_assert!(!current.is_null());
 
-        // Unlock the bucket, we are done
-        // SAFETY: We hold the lock here, as required
-        bucket.mutex.unlock();
-        ParkResult::TimedOut
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Unparks one thread from the queue associated with the given key.
@@ -704,66 +704,66 @@ pub unsafe fn park(
 pub unsafe fn unpark_one(
     key: usize,
     callback: impl FnOnce(UnparkResult) -> UnparkToken,
-) -> UnparkResult {
-    // Lock the bucket for the given key
-    let bucket = lock_bucket(key);
+) -> UnparkResult { unreachable!() 
 
-    // Find a thread with a matching key and remove it from the queue
-    let mut link = &bucket.queue_head;
-    let mut current = bucket.queue_head.get();
-    let mut previous = ptr::null();
-    let mut result = UnparkResult::default();
-    while !current.is_null() {
-        if (*current).key.load(Ordering::Relaxed) == key {
-            // Remove the thread from the queue
-            let next = (*current).next_in_queue.get();
-            link.set(next);
-            if bucket.queue_tail.get() == current {
-                bucket.queue_tail.set(previous);
-            } else {
-                // Scan the rest of the queue to see if there are any other
-                // entries with the given key.
-                let mut scan = next;
-                while !scan.is_null() {
-                    if (*scan).key.load(Ordering::Relaxed) == key {
-                        result.have_more_threads = true;
-                        break;
-                    }
-                    scan = (*scan).next_in_queue.get();
-                }
-            }
 
-            // Invoke the callback before waking up the thread
-            result.unparked_threads = 1;
-            result.be_fair = (*bucket.fair_timeout.get()).should_timeout();
-            let token = callback(result);
 
-            // Set the token for the target thread
-            (*current).unpark_token.set(token);
 
-            // This is a bit tricky: we first lock the ThreadParker to prevent
-            // the thread from exiting and freeing its ThreadData if its wait
-            // times out. Then we unlock the queue since we don't want to keep
-            // the queue locked while we perform a system call. Finally we wake
-            // up the parked thread.
-            let handle = (*current).parker.unpark_lock();
-            // SAFETY: We hold the lock here, as required
-            bucket.mutex.unlock();
-            handle.unpark();
 
-            return result;
-        } else {
-            link = &(*current).next_in_queue;
-            previous = current;
-            current = link.get();
-        }
-    }
 
-    // No threads with a matching key were found in the bucket
-    callback(result);
-    // SAFETY: We hold the lock here, as required
-    bucket.mutex.unlock();
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Unparks all threads in the queue associated with the given key.
@@ -778,51 +778,51 @@ pub unsafe fn unpark_one(
 /// you could otherwise interfere with the operation of other synchronization
 /// primitives.
 #[inline]
-pub unsafe fn unpark_all(key: usize, unpark_token: UnparkToken) -> usize {
-    // Lock the bucket for the given key
-    let bucket = lock_bucket(key);
+pub unsafe fn unpark_all(key: usize, unpark_token: UnparkToken) -> usize { unreachable!() 
 
-    // Remove all threads with the given key in the bucket
-    let mut link = &bucket.queue_head;
-    let mut current = bucket.queue_head.get();
-    let mut previous = ptr::null();
-    let mut threads = SmallVec::<[_; 8]>::new();
-    while !current.is_null() {
-        if (*current).key.load(Ordering::Relaxed) == key {
-            // Remove the thread from the queue
-            let next = (*current).next_in_queue.get();
-            link.set(next);
-            if bucket.queue_tail.get() == current {
-                bucket.queue_tail.set(previous);
-            }
 
-            // Set the token for the target thread
-            (*current).unpark_token.set(unpark_token);
 
-            // Don't wake up threads while holding the queue lock. See comment
-            // in unpark_one. For now just record which threads we need to wake
-            // up.
-            threads.push((*current).parker.unpark_lock());
-            current = next;
-        } else {
-            link = &(*current).next_in_queue;
-            previous = current;
-            current = link.get();
-        }
-    }
 
-    // Unlock the bucket
-    // SAFETY: We hold the lock here, as required
-    bucket.mutex.unlock();
 
-    // Now that we are outside the lock, wake up all the threads that we removed
-    // from the queue.
-    let num_threads = threads.len();
-    for handle in threads.into_iter() {
-        handle.unpark();
-    }
 
-    num_threads
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Removes all threads from the queue associated with `key_from`, optionally
@@ -858,104 +858,104 @@ pub unsafe fn unpark_requeue(
     key_to: usize,
     validate: impl FnOnce() -> RequeueOp,
     callback: impl FnOnce(RequeueOp, UnparkResult) -> UnparkToken,
-) -> UnparkResult {
-    // Lock the two buckets for the given key
-    let (bucket_from, bucket_to) = lock_bucket_pair(key_from, key_to);
+) -> UnparkResult { unreachable!() 
 
-    // If the validation function fails, just return
-    let mut result = UnparkResult::default();
-    let op = validate();
-    if op == RequeueOp::Abort {
-        // SAFETY: Both buckets are locked, as required.
-        unlock_bucket_pair(bucket_from, bucket_to);
-        return result;
-    }
 
-    // Remove all threads with the given key in the source bucket
-    let mut link = &bucket_from.queue_head;
-    let mut current = bucket_from.queue_head.get();
-    let mut previous = ptr::null();
-    let mut requeue_threads: *const ThreadData = ptr::null();
-    let mut requeue_threads_tail: *const ThreadData = ptr::null();
-    let mut wakeup_thread = None;
-    while !current.is_null() {
-        if (*current).key.load(Ordering::Relaxed) == key_from {
-            // Remove the thread from the queue
-            let next = (*current).next_in_queue.get();
-            link.set(next);
-            if bucket_from.queue_tail.get() == current {
-                bucket_from.queue_tail.set(previous);
-            }
 
-            // Prepare the first thread for wakeup and requeue the rest.
-            if (op == RequeueOp::UnparkOneRequeueRest || op == RequeueOp::UnparkOne)
-                && wakeup_thread.is_none()
-            {
-                wakeup_thread = Some(current);
-                result.unparked_threads = 1;
-            } else {
-                if !requeue_threads.is_null() {
-                    (*requeue_threads_tail).next_in_queue.set(current);
-                } else {
-                    requeue_threads = current;
-                }
-                requeue_threads_tail = current;
-                (*current).key.store(key_to, Ordering::Relaxed);
-                result.requeued_threads += 1;
-            }
-            if op == RequeueOp::UnparkOne || op == RequeueOp::RequeueOne {
-                // Scan the rest of the queue to see if there are any other
-                // entries with the given key.
-                let mut scan = next;
-                while !scan.is_null() {
-                    if (*scan).key.load(Ordering::Relaxed) == key_from {
-                        result.have_more_threads = true;
-                        break;
-                    }
-                    scan = (*scan).next_in_queue.get();
-                }
-                break;
-            }
-            current = next;
-        } else {
-            link = &(*current).next_in_queue;
-            previous = current;
-            current = link.get();
-        }
-    }
 
-    // Add the requeued threads to the destination bucket
-    if !requeue_threads.is_null() {
-        (*requeue_threads_tail).next_in_queue.set(ptr::null());
-        if !bucket_to.queue_head.get().is_null() {
-            (*bucket_to.queue_tail.get())
-                .next_in_queue
-                .set(requeue_threads);
-        } else {
-            bucket_to.queue_head.set(requeue_threads);
-        }
-        bucket_to.queue_tail.set(requeue_threads_tail);
-    }
 
-    // Invoke the callback before waking up the thread
-    if result.unparked_threads != 0 {
-        result.be_fair = (*bucket_from.fair_timeout.get()).should_timeout();
-    }
-    let token = callback(op, result);
 
-    // See comment in unpark_one for why we mess with the locking
-    if let Some(wakeup_thread) = wakeup_thread {
-        (*wakeup_thread).unpark_token.set(token);
-        let handle = (*wakeup_thread).parker.unpark_lock();
-        // SAFETY: Both buckets are locked, as required.
-        unlock_bucket_pair(bucket_from, bucket_to);
-        handle.unpark();
-    } else {
-        // SAFETY: Both buckets are locked, as required.
-        unlock_bucket_pair(bucket_from, bucket_to);
-    }
 
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Unparks a number of threads from the front of the queue associated with
@@ -989,75 +989,75 @@ pub unsafe fn unpark_filter(
     key: usize,
     mut filter: impl FnMut(ParkToken) -> FilterOp,
     callback: impl FnOnce(UnparkResult) -> UnparkToken,
-) -> UnparkResult {
-    // Lock the bucket for the given key
-    let bucket = lock_bucket(key);
+) -> UnparkResult { unreachable!() 
 
-    // Go through the queue looking for threads with a matching key
-    let mut link = &bucket.queue_head;
-    let mut current = bucket.queue_head.get();
-    let mut previous = ptr::null();
-    let mut threads = SmallVec::<[_; 8]>::new();
-    let mut result = UnparkResult::default();
-    while !current.is_null() {
-        if (*current).key.load(Ordering::Relaxed) == key {
-            // Call the filter function with the thread's ParkToken
-            let next = (*current).next_in_queue.get();
-            match filter((*current).park_token.get()) {
-                FilterOp::Unpark => {
-                    // Remove the thread from the queue
-                    link.set(next);
-                    if bucket.queue_tail.get() == current {
-                        bucket.queue_tail.set(previous);
-                    }
 
-                    // Add the thread to our list of threads to unpark
-                    threads.push((current, None));
 
-                    current = next;
-                }
-                FilterOp::Skip => {
-                    result.have_more_threads = true;
-                    link = &(*current).next_in_queue;
-                    previous = current;
-                    current = link.get();
-                }
-                FilterOp::Stop => {
-                    result.have_more_threads = true;
-                    break;
-                }
-            }
-        } else {
-            link = &(*current).next_in_queue;
-            previous = current;
-            current = link.get();
-        }
-    }
 
-    // Invoke the callback before waking up the threads
-    result.unparked_threads = threads.len();
-    if result.unparked_threads != 0 {
-        result.be_fair = (*bucket.fair_timeout.get()).should_timeout();
-    }
-    let token = callback(result);
 
-    // Pass the token to all threads that are going to be unparked and prepare
-    // them for unparking.
-    for t in threads.iter_mut() {
-        (*t.0).unpark_token.set(token);
-        t.1 = Some((*t.0).parker.unpark_lock());
-    }
 
-    // SAFETY: We hold the lock here, as required
-    bucket.mutex.unlock();
 
-    // Now that we are outside the lock, wake up all the threads that we removed
-    // from the queue.
-    for (_, handle) in threads.into_iter() {
-        handle.unchecked_unwrap().unpark();
-    }
 
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// \[Experimental\] Deadlock detection
@@ -1077,10 +1077,10 @@ pub mod deadlock {
     ///
     /// Call after the resource is acquired
     #[inline]
-    pub unsafe fn acquire_resource(_key: usize) {
-        #[cfg(feature = "deadlock_detection")]
-        deadlock_impl::acquire_resource(_key);
-    }
+    pub unsafe fn acquire_resource(_key: usize) { unreachable!() 
+
+
+}
 
     /// Release a resource identified by key in the deadlock detector.
     /// Noop if deadlock_detection feature isn't enabled.
@@ -1093,10 +1093,10 @@ pub mod deadlock {
     ///
     /// Call before the resource is released
     #[inline]
-    pub unsafe fn release_resource(_key: usize) {
-        #[cfg(feature = "deadlock_detection")]
-        deadlock_impl::release_resource(_key);
-    }
+    pub unsafe fn release_resource(_key: usize) { unreachable!() 
+
+
+}
 
     /// Returns all deadlocks detected *since* the last call.
     /// Each cycle consist of a vector of `DeadlockedThread`.
@@ -1107,10 +1107,10 @@ pub mod deadlock {
     }
 
     #[inline]
-    pub(super) unsafe fn on_unpark(_td: &super::ThreadData) {
-        #[cfg(feature = "deadlock_detection")]
-        deadlock_impl::on_unpark(_td);
-    }
+    pub(super) unsafe fn on_unpark(_td: &super::ThreadData) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "deadlock_detection")]
@@ -1135,14 +1135,14 @@ mod deadlock_impl {
 
     impl DeadlockedThread {
         /// The system thread id
-        pub fn thread_id(&self) -> usize {
-            self.thread_id
-        }
+        pub fn thread_id(&self) -> usize { unreachable!() 
+
+}
 
         /// The thread backtrace
-        pub fn backtrace(&self) -> &Backtrace {
-            &self.backtrace
-        }
+        pub fn backtrace(&self) -> &Backtrace { unreachable!() 
+
+}
     }
 
     pub struct DeadlockData {
@@ -1160,97 +1160,97 @@ mod deadlock_impl {
     }
 
     impl DeadlockData {
-        pub fn new() -> Self {
-            DeadlockData {
-                resources: UnsafeCell::new(Vec::new()),
-                deadlocked: Cell::new(false),
-                backtrace_sender: UnsafeCell::new(None),
-                thread_id: thread_id::get(),
-            }
-        }
+        pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+}
     }
 
-    pub(super) unsafe fn on_unpark(td: &ThreadData) {
-        if td.deadlock_data.deadlocked.get() {
-            let sender = (*td.deadlock_data.backtrace_sender.get()).take().unwrap();
-            sender
-                .send(DeadlockedThread {
-                    thread_id: td.deadlock_data.thread_id,
-                    backtrace: Backtrace::new(),
-                })
-                .unwrap();
-            // make sure to close this sender
-            drop(sender);
+    pub(super) unsafe fn on_unpark(td: &ThreadData) { unreachable!() 
 
-            // park until the end of the time
-            td.parker.prepare_park();
-            td.parker.park();
-            unreachable!("unparked deadlocked thread!");
-        }
-    }
 
-    pub unsafe fn acquire_resource(key: usize) {
-        with_thread_data(|thread_data| {
-            (*thread_data.deadlock_data.resources.get()).push(key);
-        });
-    }
 
-    pub unsafe fn release_resource(key: usize) {
-        with_thread_data(|thread_data| {
-            let resources = &mut (*thread_data.deadlock_data.resources.get());
 
-            // There is only one situation where we can fail to find the
-            // resource: we are currently running TLS destructors and our
-            // ThreadData has already been freed. There isn't much we can do
-            // about it at this point, so just ignore it.
-            if let Some(p) = resources.iter().rposition(|x| *x == key) {
-                resources.swap_remove(p);
-            }
-        });
-    }
 
-    pub fn check_deadlock() -> Vec<Vec<DeadlockedThread>> {
-        unsafe {
-            // fast pass
-            if check_wait_graph_fast() {
-                // double check
-                check_wait_graph_slow()
-            } else {
-                Vec::new()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub unsafe fn acquire_resource(key: usize) { unreachable!() 
+
+
+
+}
+
+    pub unsafe fn release_resource(key: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn check_deadlock() -> Vec<Vec<DeadlockedThread>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // Simple algorithm that builds a wait graph f the threads and the resources,
     // then checks for the presence of cycles (deadlocks).
     // This variant isn't precise as it doesn't lock the entire table before checking
-    unsafe fn check_wait_graph_fast() -> bool {
-        let table = get_hashtable();
-        let thread_count = NUM_THREADS.load(Ordering::Relaxed);
-        let mut graph = DiGraphMap::<usize, ()>::with_capacity(thread_count * 2, thread_count * 2);
+    unsafe fn check_wait_graph_fast() -> bool { unreachable!() 
 
-        for b in &(*table).entries[..] {
-            b.mutex.lock();
-            let mut current = b.queue_head.get();
-            while !current.is_null() {
-                if !(*current).parked_with_timeout.get()
-                    && !(*current).deadlock_data.deadlocked.get()
-                {
-                    // .resources are waiting for their owner
-                    for &resource in &(*(*current).deadlock_data.resources.get()) {
-                        graph.add_edge(resource, current as usize, ());
-                    }
-                    // owner waits for resource .key
-                    graph.add_edge(current as usize, (*current).key.load(Ordering::Relaxed), ());
-                }
-                current = (*current).next_in_queue.get();
-            }
-            // SAFETY: We hold the lock here, as required
-            b.mutex.unlock();
-        }
 
-        petgraph::algo::is_cyclic_directed(&graph)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[derive(Hash, PartialEq, Eq, PartialOrd, Ord, Copy, Clone)]
     enum WaitGraphNode {
@@ -1263,135 +1263,135 @@ mod deadlock_impl {
     // Contrary to the _fast variant this locks the entries table before looking for cycles.
     // Returns all detected thread wait cycles.
     // Note that once a cycle is reported it's never reported again.
-    unsafe fn check_wait_graph_slow() -> Vec<Vec<DeadlockedThread>> {
-        static DEADLOCK_DETECTION_LOCK: WordLock = WordLock::new();
-        DEADLOCK_DETECTION_LOCK.lock();
+    unsafe fn check_wait_graph_slow() -> Vec<Vec<DeadlockedThread>> { unreachable!() 
 
-        let mut table = get_hashtable();
-        loop {
-            // Lock all buckets in the old table
-            for b in &table.entries[..] {
-                b.mutex.lock();
-            }
 
-            // Now check if our table is still the latest one. Another thread could
-            // have grown the hash table between us getting and locking the hash table.
-            let new_table = get_hashtable();
-            if new_table as *const _ == table as *const _ {
-                break;
-            }
 
-            // Unlock buckets and try again
-            for b in &table.entries[..] {
-                // SAFETY: We hold the lock here, as required
-                b.mutex.unlock();
-            }
 
-            table = new_table;
-        }
 
-        let thread_count = NUM_THREADS.load(Ordering::Relaxed);
-        let mut graph =
-            DiGraphMap::<WaitGraphNode, ()>::with_capacity(thread_count * 2, thread_count * 2);
 
-        for b in &table.entries[..] {
-            let mut current = b.queue_head.get();
-            while !current.is_null() {
-                if !(*current).parked_with_timeout.get()
-                    && !(*current).deadlock_data.deadlocked.get()
-                {
-                    // .resources are waiting for their owner
-                    for &resource in &(*(*current).deadlock_data.resources.get()) {
-                        graph.add_edge(Resource(resource), Thread(current), ());
-                    }
-                    // owner waits for resource .key
-                    graph.add_edge(
-                        Thread(current),
-                        Resource((*current).key.load(Ordering::Relaxed)),
-                        (),
-                    );
-                }
-                current = (*current).next_in_queue.get();
-            }
-        }
 
-        for b in &table.entries[..] {
-            // SAFETY: We hold the lock here, as required
-            b.mutex.unlock();
-        }
 
-        // find cycles
-        let cycles = graph_cycles(&graph);
 
-        let mut results = Vec::with_capacity(cycles.len());
 
-        for cycle in cycles {
-            let (sender, receiver) = mpsc::channel();
-            for td in cycle {
-                let bucket = lock_bucket((*td).key.load(Ordering::Relaxed));
-                (*td).deadlock_data.deadlocked.set(true);
-                *(*td).deadlock_data.backtrace_sender.get() = Some(sender.clone());
-                let handle = (*td).parker.unpark_lock();
-                // SAFETY: We hold the lock here, as required
-                bucket.mutex.unlock();
-                // unpark the deadlocked thread!
-                // on unpark it'll notice the deadlocked flag and report back
-                handle.unpark();
-            }
-            // make sure to drop our sender before collecting results
-            drop(sender);
-            results.push(receiver.iter().collect());
-        }
 
-        DEADLOCK_DETECTION_LOCK.unlock();
 
-        results
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // normalize a cycle to start with the "smallest" node
-    fn normalize_cycle<T: Ord + Copy + Clone>(input: &[T]) -> Vec<T> {
-        let min_pos = input
-            .iter()
-            .enumerate()
-            .min_by_key(|&(_, &t)| t)
-            .map(|(p, _)| p)
-            .unwrap_or(0);
-        input
-            .iter()
-            .cycle()
-            .skip(min_pos)
-            .take(input.len())
-            .cloned()
-            .collect()
-    }
+    fn normalize_cycle<T: Ord + Copy + Clone>(input: &[T]) -> Vec<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // returns all thread cycles in the wait graph
-    fn graph_cycles(g: &DiGraphMap<WaitGraphNode, ()>) -> Vec<Vec<*const ThreadData>> {
-        use petgraph::visit::depth_first_search;
-        use petgraph::visit::DfsEvent;
-        use petgraph::visit::NodeIndexable;
+    fn graph_cycles(g: &DiGraphMap<WaitGraphNode, ()>) -> Vec<Vec<*const ThreadData>> { unreachable!() 
 
-        let mut cycles = HashSet::new();
-        let mut path = Vec::with_capacity(g.node_bound());
-        // start from threads to get the correct threads cycle
-        let threads = g
-            .nodes()
-            .filter(|n| if let &Thread(_) = n { true } else { false });
 
-        depth_first_search(g, threads, |e| match e {
-            DfsEvent::Discover(Thread(n), _) => path.push(n),
-            DfsEvent::Finish(Thread(_), _) => {
-                path.pop();
-            }
-            DfsEvent::BackEdge(_, Thread(n)) => {
-                let from = path.iter().rposition(|&i| i == n).unwrap();
-                cycles.insert(normalize_cycle(&path[from..]));
-            }
-            _ => (),
-        });
 
-        cycles.iter().cloned().collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

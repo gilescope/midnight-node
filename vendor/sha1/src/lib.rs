@@ -127,21 +127,21 @@ impl Default for Sha1Core {
 
 impl Reset for Sha1Core {
     #[inline]
-    fn reset(&mut self) {
-        *self = Default::default();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl AlgorithmName for Sha1Core {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha1")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Sha1Core {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha1Core { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "oid")]

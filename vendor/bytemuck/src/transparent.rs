@@ -128,58 +128,58 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that `Self` and `Inner` have
-    // identical representations.
-    unsafe { transmute!(s) }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Convert a reference to the inner type into a reference to the wrapper
   /// type.
   #[inline]
-  fn wrap_ref(s: &Inner) -> &Self {
-    // The unsafe contract requires that these two have
-    // identical representations, and thus identical pointer metadata.
-    // Assert that Self and Inner have the same pointer size,
-    // which is the best we can do to assert their metadata is the same type
-    // on stable.
-    assert!(size_of::<*const Inner>() == size_of::<*const Self>());
-    unsafe {
-      // A pointer cast doesn't work here because rustc can't tell that
-      // the vtables match (because of the `?Sized` restriction relaxation).
-      // A `transmute` doesn't work because the sizes are unspecified.
-      //
-      // SAFETY: The unsafe contract requires that these two have
-      // identical representations.
-      let inner_ptr = s as *const Inner;
-      let wrapper_ptr: *const Self = transmute!(inner_ptr);
-      &*wrapper_ptr
-    }
-  }
+  fn wrap_ref(s: &Inner) -> &Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Convert a mutable reference to the inner type into a mutable reference to
   /// the wrapper type.
   #[inline]
-  fn wrap_mut(s: &mut Inner) -> &mut Self {
-    // The unsafe contract requires that these two have
-    // identical representations, and thus identical pointer metadata.
-    // Assert that Self and Inner have the same pointer size,
-    // which is about the best we can do on stable.
-    assert!(size_of::<*mut Inner>() == size_of::<*mut Self>());
-    unsafe {
-      // A pointer cast doesn't work here because rustc can't tell that
-      // the vtables match (because of the `?Sized` restriction relaxation).
-      // A `transmute` doesn't work because the sizes are unspecified.
-      //
-      // SAFETY: The unsafe contract requires that these two have
-      // identical representations.
-      let inner_ptr = s as *mut Inner;
-      let wrapper_ptr: *mut Self = transmute!(inner_ptr);
-      &mut *wrapper_ptr
-    }
-  }
+  fn wrap_mut(s: &mut Inner) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Convert a slice to the inner type into a slice to the wrapper type.
   #[inline]
@@ -187,13 +187,13 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that these two have
-    // identical representations (size and alignment).
-    unsafe { core::slice::from_raw_parts(s.as_ptr() as *const Self, s.len()) }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Convert a mutable slice to the inner type into a mutable slice to the
   /// wrapper type.
@@ -202,15 +202,15 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that these two have
-    // identical representations (size and alignment).
-    unsafe {
-      core::slice::from_raw_parts_mut(s.as_mut_ptr() as *mut Self, s.len())
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// Convert the wrapper type into the inner type.
   #[inline]
@@ -218,57 +218,57 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that `Self` and `Inner` have
-    // identical representations.
-    unsafe { transmute!(s) }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Convert a reference to the wrapper type into a reference to the inner
   /// type.
   #[inline]
-  fn peel_ref(s: &Self) -> &Inner {
-    // The unsafe contract requires that these two have
-    // identical representations, and thus identical pointer metadata.
-    // Assert that Self and Inner have the same pointer size,
-    // which is about the best we can do on stable.
-    assert!(size_of::<*const Inner>() == size_of::<*const Self>());
-    unsafe {
-      // A pointer cast doesn't work here because rustc can't tell that
-      // the vtables match (because of the `?Sized` restriction relaxation).
-      // A `transmute` doesn't work because the sizes are unspecified.
-      //
-      // SAFETY: The unsafe contract requires that these two have
-      // identical representations.
-      let wrapper_ptr = s as *const Self;
-      let inner_ptr: *const Inner = transmute!(wrapper_ptr);
-      &*inner_ptr
-    }
-  }
+  fn peel_ref(s: &Self) -> &Inner { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Convert a mutable reference to the wrapper type into a mutable reference
   /// to the inner type.
   #[inline]
-  fn peel_mut(s: &mut Self) -> &mut Inner {
-    // The unsafe contract requires that these two have
-    // identical representations, and thus identical pointer metadata.
-    // Assert that Self and Inner have the same pointer size,
-    // which is about the best we can do on stable.
-    assert!(size_of::<*mut Inner>() == size_of::<*mut Self>());
-    unsafe {
-      // A pointer cast doesn't work here because rustc can't tell that
-      // the vtables match (because of the `?Sized` restriction relaxation).
-      // A `transmute` doesn't work because the sizes are unspecified.
-      //
-      // SAFETY: The unsafe contract requires that these two have
-      // identical representations.
-      let wrapper_ptr = s as *mut Self;
-      let inner_ptr: *mut Inner = transmute!(wrapper_ptr);
-      &mut *inner_ptr
-    }
-  }
+  fn peel_mut(s: &mut Self) -> &mut Inner { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Convert a slice to the wrapped type into a slice to the inner type.
   #[inline]
@@ -276,13 +276,13 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that these two have
-    // identical representations (size and alignment).
-    unsafe { core::slice::from_raw_parts(s.as_ptr() as *const Inner, s.len()) }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Convert a mutable slice to the wrapped type into a mutable slice to the
   /// inner type.
@@ -291,15 +291,15 @@ pub unsafe trait TransparentWrapper<Inner: ?Sized> {
   where
     Self: Sized,
     Inner: Sized,
-  {
-    assert!(size_of::<Inner>() == size_of::<Self>());
-    assert!(align_of::<Inner>() == align_of::<Self>());
-    // SAFETY: The unsafe contract requires that these two have
-    // identical representations (size and alignment).
-    unsafe {
-      core::slice::from_raw_parts_mut(s.as_mut_ptr() as *mut Inner, s.len())
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> TransparentWrapper<T> for core::num::Wrapping<T> {}

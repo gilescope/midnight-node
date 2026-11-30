@@ -104,9 +104,9 @@ impl FileTime {
     /// ```
     ///
     /// Equivalent to `FileTime::from_system_time(SystemTime::now())`.
-    pub fn now() -> FileTime {
-        FileTime::from_system_time(SystemTime::now())
-    }
+    pub fn now() -> FileTime { unreachable!() 
+
+}
 
     /// Creates a new instance of `FileTime` with a number of seconds and
     /// nanoseconds relative to the Unix epoch, 1970-01-01T00:00:00Z.
@@ -151,42 +151,42 @@ impl FileTime {
     /// Unix platforms and the `ftCreationTime` field on Windows platforms. Note
     /// that not all Unix platforms have this field available and may return
     /// `None` in some circumstances.
-    pub fn from_creation_time(meta: &fs::Metadata) -> Option<FileTime> {
-        imp::from_creation_time(meta).map(|x| x.emulate_second_only_system())
-    }
+    pub fn from_creation_time(meta: &fs::Metadata) -> Option<FileTime> { unreachable!() 
+
+}
 
     /// Creates a new timestamp from the given SystemTime.
     ///
     /// Windows counts file times since 1601-01-01T00:00:00Z, and cannot
     /// represent times before this, but it's possible to create a SystemTime
     /// that does. This function will error if passed such a SystemTime.
-    pub fn from_system_time(time: SystemTime) -> FileTime {
-        let epoch = if cfg!(windows) {
-            UNIX_EPOCH - Duration::from_secs(11644473600)
-        } else {
-            UNIX_EPOCH
-        };
+    pub fn from_system_time(time: SystemTime) -> FileTime { unreachable!() 
 
-        time.duration_since(epoch)
-            .map(|d| FileTime {
-                seconds: d.as_secs() as i64,
-                nanos: d.subsec_nanos(),
-            })
-            .unwrap_or_else(|e| {
-                let until_epoch = e.duration();
-                let (sec_offset, nanos) = if until_epoch.subsec_nanos() == 0 {
-                    (0, 0)
-                } else {
-                    (-1, 1_000_000_000 - until_epoch.subsec_nanos())
-                };
 
-                FileTime {
-                    seconds: -1 * until_epoch.as_secs() as i64 + sec_offset,
-                    nanos,
-                }
-            })
-            .emulate_second_only_system()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the whole number of seconds represented by this timestamp.
     ///
@@ -217,15 +217,15 @@ impl FileTime {
 }
 
 impl fmt::Display for FileTime {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}.{:09}s", self.seconds, self.nanos)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<SystemTime> for FileTime {
-    fn from(time: SystemTime) -> FileTime {
-        FileTime::from_system_time(time)
-    }
+    fn from(time: SystemTime) -> FileTime { unreachable!() 
+
+}
 }
 
 /// Set the last access and modification times for a file on the filesystem.
@@ -235,8 +235,8 @@ impl From<SystemTime> for FileTime {
 pub fn set_file_times<P>(p: P, atime: FileTime, mtime: FileTime) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    imp::set_file_times(p.as_ref(), atime, mtime)
+{ unreachable!() 
+
 }
 
 /// Set the last access and modification times for a file handle.
@@ -249,8 +249,8 @@ pub fn set_file_handle_times(
     f: &fs::File,
     atime: Option<FileTime>,
     mtime: Option<FileTime>,
-) -> io::Result<()> {
-    imp::set_file_handle_times(f, atime, mtime)
+) -> io::Result<()> { unreachable!() 
+
 }
 
 /// Set the last access and modification times for a file on the filesystem.
@@ -261,8 +261,8 @@ pub fn set_file_handle_times(
 pub fn set_symlink_file_times<P>(p: P, atime: FileTime, mtime: FileTime) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    imp::set_symlink_file_times(p.as_ref(), atime, mtime)
+{ unreachable!() 
+
 }
 
 /// Set the last modification time for a file on the filesystem.
@@ -295,8 +295,8 @@ where
 pub fn set_file_atime<P>(p: P, atime: FileTime) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    imp::set_file_atime(p.as_ref(), atime)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

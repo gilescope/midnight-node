@@ -202,9 +202,9 @@ impl MemoryBase {
     /// Creates a new `MemoryBase` from a raw pointer.
     ///
     /// The pointer must be non-null, and it must be logically `Send + Sync`.
-    pub fn new_raw(ptr: *mut u8) -> Self {
-        Self::Raw(NonNull::new(ptr).expect("pointer is non-null").into())
-    }
+    pub fn new_raw(ptr: *mut u8) -> Self { unreachable!() 
+
+}
 
     /// Returns the actual memory address in memory that is represented by this
     /// base.
@@ -433,9 +433,9 @@ impl Memory {
     }
 
     /// Is this a shared memory?
-    pub fn is_shared_memory(&self) -> bool {
-        matches!(self, Memory::Shared(_))
-    }
+    pub fn is_shared_memory(&self) -> bool { unreachable!() 
+
+}
 
     /// If the [Memory] is a [SharedMemory], unwrap it and return a clone to
     /// that shared memory.

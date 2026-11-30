@@ -101,12 +101,12 @@ impl<'a> CodeBuilder<'a> {
     /// Same as [`CodeBuilder::compile_module`] except that it compiles a
     /// [`Component`] instead of a module.
     #[cfg(feature = "component-model")]
-    pub fn compile_component(&self) -> Result<Component> {
-        let custom_alignment = self.custom_alignment();
-        let (code, artifacts) =
-            self.compile_cached(super::build_component_artifacts, &custom_alignment)?;
-        Component::from_parts(self.engine, code, artifacts)
-    }
+    pub fn compile_component(&self) -> Result<Component> { unreachable!() 
+
+
+
+
+}
 
     fn custom_alignment(&self) -> CustomAlignment {
         CustomAlignment {

@@ -16,13 +16,13 @@ use crossbeam_utils::atomic::AtomicConsume;
 /// Given ordering for the success case in a compare-exchange operation, returns the strongest
 /// appropriate ordering for the failure case.
 #[inline]
-fn strongest_failure_ordering(ord: Ordering) -> Ordering {
-    use self::Ordering::*;
-    match ord {
-        Relaxed | Release => Relaxed,
-        Acquire | AcqRel => Acquire,
-        _ => SeqCst,
-    }
+fn strongest_failure_ordering(ord: Ordering) -> Ordering { unreachable!() 
+
+
+
+
+
+
 }
 
 /// The error returned on failed compare-and-set operation.
@@ -40,12 +40,12 @@ pub struct CompareExchangeError<'g, T: ?Sized + Pointable, P: Pointer<T>> {
 }
 
 impl<T, P: Pointer<T> + fmt::Debug> fmt::Debug for CompareExchangeError<'_, T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CompareExchangeError")
-            .field("current", &self.current)
-            .field("new", &self.new)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Memory orderings for compare-and-set operations.
@@ -78,27 +78,27 @@ pub trait CompareAndSetOrdering {
 #[allow(deprecated)]
 impl CompareAndSetOrdering for Ordering {
     #[inline]
-    fn success(&self) -> Ordering {
-        *self
-    }
+    fn success(&self) -> Ordering { unreachable!() 
+
+}
 
     #[inline]
-    fn failure(&self) -> Ordering {
-        strongest_failure_ordering(*self)
-    }
+    fn failure(&self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[allow(deprecated)]
 impl CompareAndSetOrdering for (Ordering, Ordering) {
     #[inline]
-    fn success(&self) -> Ordering {
-        self.0
-    }
+    fn success(&self) -> Ordering { unreachable!() 
+
+}
 
     #[inline]
-    fn failure(&self) -> Ordering {
-        self.1
-    }
+    fn failure(&self) -> Ordering { unreachable!() 
+
+}
 }
 
 /// Returns a bitmask containing the unused least significant bits of an aligned pointer to `T`.
@@ -241,13 +241,13 @@ struct Array<T> {
 }
 
 impl<T> Array<T> {
-    fn layout(len: usize) -> Layout {
-        Layout::new::<Self>()
-            .extend(Layout::array::<MaybeUninit<T>>(len).unwrap())
-            .unwrap()
-            .0
-            .pad_to_align()
-    }
+    fn layout(len: usize) -> Layout { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Pointable for [MaybeUninit<T>] {
@@ -255,31 +255,31 @@ impl<T> Pointable for [MaybeUninit<T>] {
 
     type Init = usize;
 
-    unsafe fn init(len: Self::Init) -> usize {
-        let layout = Array::<T>::layout(len);
-        let ptr = alloc::alloc::alloc(layout).cast::<Array<T>>();
-        if ptr.is_null() {
-            alloc::alloc::handle_alloc_error(layout);
-        }
-        ptr::addr_of_mut!((*ptr).len).write(len);
-        ptr as usize
-    }
+    unsafe fn init(len: Self::Init) -> usize { unreachable!() 
 
-    unsafe fn deref<'a>(ptr: usize) -> &'a Self {
-        let array = &*(ptr as *const Array<T>);
-        slice::from_raw_parts(array.elements.as_ptr() as *const _, array.len)
-    }
 
-    unsafe fn deref_mut<'a>(ptr: usize) -> &'a mut Self {
-        let array = &*(ptr as *mut Array<T>);
-        slice::from_raw_parts_mut(array.elements.as_ptr() as *mut _, array.len)
-    }
 
-    unsafe fn drop(ptr: usize) {
-        let len = (*(ptr as *mut Array<T>)).len;
-        let layout = Array::<T>::layout(len);
-        alloc::alloc::dealloc(ptr as *mut u8, layout);
-    }
+
+
+
+
+}
+
+    unsafe fn deref<'a>(ptr: usize) -> &'a Self { unreachable!() 
+
+
+}
+
+    unsafe fn deref_mut<'a>(ptr: usize) -> &'a mut Self { unreachable!() 
+
+
+}
+
+    unsafe fn drop(ptr: usize) { unreachable!() 
+
+
+
+}
 }
 
 /// An atomic pointer that can be safely shared between threads.
@@ -356,12 +356,12 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     }
     /// Returns a new null atomic pointer.
     #[cfg(crossbeam_loom)]
-    pub fn null() -> Atomic<T> {
-        Self {
-            data: AtomicUsize::new(0),
-            _marker: PhantomData,
-        }
-    }
+    pub fn null() -> Atomic<T> { unreachable!() 
+
+
+
+
+}
 
     /// Loads a `Shared` from the atomic pointer.
     ///
@@ -631,16 +631,16 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     ) -> Result<Shared<'g, T>, Shared<'g, T>>
     where
         F: FnMut(Shared<'g, T>) -> Option<Shared<'g, T>>,
-    {
-        let mut prev = self.load(fail_order, guard);
-        while let Some(next) = func(prev) {
-            match self.compare_exchange_weak(prev, next, set_order, fail_order, guard) {
-                Ok(shared) => return Ok(shared),
-                Err(next_prev) => prev = next_prev.current,
-            }
-        }
-        Err(prev)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Stores the pointer `new` (either `Shared` or `Owned`) into the atomic pointer if the current
     /// value is the same as `current`. The tag is also taken into account, so two pointers to the
@@ -694,9 +694,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     where
         O: CompareAndSetOrdering,
         P: Pointer<T>,
-    {
-        self.compare_exchange(current, new, ord.success(), ord.failure(), guard)
-    }
+    { unreachable!() 
+
+}
 
     /// Stores the pointer `new` (either `Shared` or `Owned`) into the atomic pointer if the current
     /// value is the same as `current`. The tag is also taken into account, so two pointers to the
@@ -773,9 +773,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     where
         O: CompareAndSetOrdering,
         P: Pointer<T>,
-    {
-        self.compare_exchange_weak(current, new, ord.success(), ord.failure(), guard)
-    }
+    { unreachable!() 
+
+}
 
     /// Bitwise "and" with the current tag.
     ///
@@ -796,9 +796,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     /// assert_eq!(a.fetch_and(2, SeqCst, guard).tag(), 3);
     /// assert_eq!(a.load(SeqCst, guard).tag(), 2);
     /// ```
-    pub fn fetch_and<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> {
-        unsafe { Shared::from_usize(self.data.fetch_and(val | !low_bits::<T>(), ord)) }
-    }
+    pub fn fetch_and<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
+
+}
 
     /// Bitwise "or" with the current tag.
     ///
@@ -842,9 +842,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     /// assert_eq!(a.fetch_xor(3, SeqCst, guard).tag(), 1);
     /// assert_eq!(a.load(SeqCst, guard).tag(), 2);
     /// ```
-    pub fn fetch_xor<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> {
-        unsafe { Shared::from_usize(self.data.fetch_xor(val & low_bits::<T>(), ord)) }
-    }
+    pub fn fetch_xor<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
+
+}
 
     /// Takes ownership of the pointee.
     ///
@@ -880,9 +880,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     ///     }
     /// }
     /// ```
-    pub unsafe fn into_owned(self) -> Owned<T> {
-        Owned::from_usize(self.data.into_inner())
-    }
+    pub unsafe fn into_owned(self) -> Owned<T> { unreachable!() 
+
+}
 
     /// Takes ownership of the pointee if it is non-null.
     ///
@@ -917,34 +917,34 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     ///     }
     /// }
     /// ```
-    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> {
-        let data = self.data.into_inner();
-        if decompose_tag::<T>(data).0 == 0 {
-            None
-        } else {
-            Some(Owned::from_usize(data))
-        }
-    }
+    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> fmt::Debug for Atomic<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let data = self.data.load(Ordering::SeqCst);
-        let (raw, tag) = decompose_tag::<T>(data);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Atomic")
-            .field("raw", &raw)
-            .field("tag", &tag)
-            .finish()
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> fmt::Pointer for Atomic<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let data = self.data.load(Ordering::SeqCst);
-        let (raw, _) = decompose_tag::<T>(data);
-        fmt::Pointer::fmt(&(unsafe { T::deref(raw) as *const _ }), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> Clone for Atomic<T> {
@@ -952,16 +952,16 @@ impl<T: ?Sized + Pointable> Clone for Atomic<T> {
     ///
     /// Note that a `Relaxed` load is used here. If you need synchronization, use it with other
     /// atomics or fences.
-    fn clone(&self) -> Self {
-        let data = self.data.load(Ordering::Relaxed);
-        Atomic::from_usize(data)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> Default for Atomic<T> {
-    fn default() -> Self {
-        Atomic::null()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> From<Owned<T>> for Atomic<T> {
@@ -983,15 +983,15 @@ impl<T: ?Sized + Pointable> From<Owned<T>> for Atomic<T> {
 }
 
 impl<T> From<Box<T>> for Atomic<T> {
-    fn from(b: Box<T>) -> Self {
-        Self::from(Owned::from(b))
-    }
+    fn from(b: Box<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for Atomic<T> {
-    fn from(t: T) -> Self {
-        Self::new(t)
-    }
+    fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'g, T: ?Sized + Pointable> From<Shared<'g, T>> for Atomic<T> {
@@ -1004,9 +1004,9 @@ impl<'g, T: ?Sized + Pointable> From<Shared<'g, T>> for Atomic<T> {
     ///
     /// let a = Atomic::<i32>::from(Shared::<i32>::null());
     /// ```
-    fn from(ptr: Shared<'g, T>) -> Self {
-        Self::from_usize(ptr.data)
-    }
+    fn from(ptr: Shared<'g, T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<*const T> for Atomic<T> {
@@ -1020,9 +1020,9 @@ impl<T> From<*const T> for Atomic<T> {
     ///
     /// let a = Atomic::<i32>::from(ptr::null::<i32>());
     /// ```
-    fn from(raw: *const T) -> Self {
-        Self::from_usize(raw as usize)
-    }
+    fn from(raw: *const T) -> Self { unreachable!() 
+
+}
 }
 
 /// A trait for either `Owned` or `Shared` pointers.
@@ -1096,11 +1096,11 @@ impl<T> Owned<T> {
     ///
     /// let o = unsafe { Owned::from_raw(Box::into_raw(Box::new(1234))) };
     /// ```
-    pub unsafe fn from_raw(raw: *mut T) -> Owned<T> {
-        let raw = raw as usize;
-        ensure_aligned::<T>(raw);
-        Self::from_usize(raw)
-    }
+    pub unsafe fn from_raw(raw: *mut T) -> Owned<T> { unreachable!() 
+
+
+
+}
 
     /// Converts the owned pointer into a `Box`.
     ///
@@ -1173,10 +1173,10 @@ impl<T: ?Sized + Pointable> Owned<T> {
     ///
     /// assert_eq!(Owned::new(1234).tag(), 0);
     /// ```
-    pub fn tag(&self) -> usize {
-        let (_, tag) = decompose_tag::<T>(self.data);
-        tag
-    }
+    pub fn tag(&self) -> usize { unreachable!() 
+
+
+}
 
     /// Returns the same pointer, but tagged with `tag`. `tag` is truncated to be fit into the
     /// unused bits of the pointer to `T`.
@@ -1191,10 +1191,10 @@ impl<T: ?Sized + Pointable> Owned<T> {
     /// let o = o.with_tag(2);
     /// assert_eq!(o.tag(), 2);
     /// ```
-    pub fn with_tag(self, tag: usize) -> Owned<T> {
-        let data = self.into_usize();
-        unsafe { Self::from_usize(compose_tag::<T>(data, tag)) }
-    }
+    pub fn with_tag(self, tag: usize) -> Owned<T> { unreachable!() 
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> Drop for Owned<T> {
@@ -1207,20 +1207,20 @@ impl<T: ?Sized + Pointable> Drop for Owned<T> {
 }
 
 impl<T: ?Sized + Pointable> fmt::Debug for Owned<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let (raw, tag) = decompose_tag::<T>(self.data);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Owned")
-            .field("raw", &raw)
-            .field("tag", &tag)
-            .finish()
-    }
+
+
+
+
+
+}
 }
 
 impl<T: Clone> Clone for Owned<T> {
-    fn clone(&self) -> Self {
-        Owned::new((**self).clone()).with_tag(self.tag())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> Deref for Owned<T> {
@@ -1240,9 +1240,9 @@ impl<T: ?Sized + Pointable> DerefMut for Owned<T> {
 }
 
 impl<T> From<T> for Owned<T> {
-    fn from(t: T) -> Self {
-        Owned::new(t)
-    }
+    fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Box<T>> for Owned<T> {
@@ -1259,33 +1259,33 @@ impl<T> From<Box<T>> for Owned<T> {
     ///
     /// let o = unsafe { Owned::from_raw(Box::into_raw(Box::new(1234))) };
     /// ```
-    fn from(b: Box<T>) -> Self {
-        unsafe { Self::from_raw(Box::into_raw(b)) }
-    }
+    fn from(b: Box<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> Borrow<T> for Owned<T> {
-    fn borrow(&self) -> &T {
-        self.deref()
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> BorrowMut<T> for Owned<T> {
-    fn borrow_mut(&mut self) -> &mut T {
-        self.deref_mut()
-    }
+    fn borrow_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> AsRef<T> for Owned<T> {
-    fn as_ref(&self) -> &T {
-        self.deref()
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> AsMut<T> for Owned<T> {
-    fn as_mut(&mut self) -> &mut T {
-        self.deref_mut()
-    }
+    fn as_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 /// A pointer to an object protected by the epoch GC.
@@ -1300,9 +1300,9 @@ pub struct Shared<'g, T: 'g + ?Sized + Pointable> {
 }
 
 impl<T: ?Sized + Pointable> Clone for Shared<'_, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> Copy for Shared<'_, T> {}
@@ -1555,13 +1555,13 @@ impl<'g, T: ?Sized + Pointable> Shared<'g, T> {
     ///     }
     /// }
     /// ```
-    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> {
-        if self.is_null() {
-            None
-        } else {
-            Some(Owned::from_usize(self.data))
-        }
-    }
+    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the tag stored within the pointer.
     ///
@@ -1638,38 +1638,38 @@ impl<'g, T: ?Sized + Pointable> PartialEq<Shared<'g, T>> for Shared<'g, T> {
 impl<T: ?Sized + Pointable> Eq for Shared<'_, T> {}
 
 impl<'g, T: ?Sized + Pointable> PartialOrd<Shared<'g, T>> for Shared<'g, T> {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        self.data.partial_cmp(&other.data)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> Ord for Shared<'_, T> {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.data.cmp(&other.data)
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> fmt::Debug for Shared<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let (raw, tag) = decompose_tag::<T>(self.data);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Shared")
-            .field("raw", &raw)
-            .field("tag", &tag)
-            .finish()
-    }
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> fmt::Pointer for Shared<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Pointer::fmt(&(unsafe { self.deref() as *const _ }), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Pointable> Default for Shared<'_, T> {
-    fn default() -> Self {
-        Shared::null()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, not(crossbeam_loom)))]

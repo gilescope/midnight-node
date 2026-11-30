@@ -34,13 +34,13 @@ enum KeyInner {
 }
 
 impl From<hkdf::Okm<'_, &'static Algorithm>> for HeaderProtectionKey {
-    fn from(okm: hkdf::Okm<&'static Algorithm>) -> Self {
-        let mut key_bytes = [0; super::MAX_KEY_LEN];
-        let algorithm = *okm.len();
-        let key_bytes = &mut key_bytes[..algorithm.key_len()];
-        okm.fill(key_bytes).unwrap();
-        Self::new(algorithm, key_bytes).unwrap()
-    }
+    fn from(okm: hkdf::Okm<&'static Algorithm>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl HeaderProtectionKey {
@@ -91,9 +91,9 @@ pub struct Algorithm {
 
 impl hkdf::KeyType for &'static Algorithm {
     #[inline]
-    fn len(&self) -> usize {
-        self.key_len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Algorithm {
@@ -120,9 +120,9 @@ enum AlgorithmID {
 }
 
 impl PartialEq for Algorithm {
-    fn eq(&self, other: &Self) -> bool {
-        self.id == other.id
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Algorithm {}

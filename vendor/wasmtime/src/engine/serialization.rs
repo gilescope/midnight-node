@@ -145,31 +145,31 @@ pub fn append_compiler_info(engine: &Engine, obj: &mut Object<'_>, metadata: &Me
 
 fn detect_precompiled<'data, R: object::ReadRef<'data>>(
     obj: ElfFile64<'data, Endianness, R>,
-) -> Option<Precompiled> {
-    match obj.flags() {
-        FileFlags::Elf {
-            os_abi: obj::ELFOSABI_WASMTIME,
-            abi_version: 0,
-            e_flags,
-        } if e_flags & obj::EF_WASMTIME_MODULE != 0 => Some(Precompiled::Module),
-        FileFlags::Elf {
-            os_abi: obj::ELFOSABI_WASMTIME,
-            abi_version: 0,
-            e_flags,
-        } if e_flags & obj::EF_WASMTIME_COMPONENT != 0 => Some(Precompiled::Component),
-        _ => None,
-    }
+) -> Option<Precompiled> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn detect_precompiled_bytes(bytes: &[u8]) -> Option<Precompiled> {
-    detect_precompiled(ElfFile64::parse(bytes).ok()?)
+pub fn detect_precompiled_bytes(bytes: &[u8]) -> Option<Precompiled> { unreachable!() 
+
 }
 
 #[cfg(feature = "std")]
-pub fn detect_precompiled_file(path: impl AsRef<std::path::Path>) -> Result<Option<Precompiled>> {
-    let read_cache = object::ReadCache::new(std::fs::File::open(path)?);
-    let obj = ElfFile64::parse(&read_cache)?;
-    Ok(detect_precompiled(obj))
+pub fn detect_precompiled_file(path: impl AsRef<std::path::Path>) -> Result<Option<Precompiled>> { unreachable!() 
+
+
+
 }
 
 #[derive(Serialize, Deserialize)]

@@ -31,9 +31,9 @@ impl<'a> ResultCacheKey<'a> {
     }
 
     /// Return the test input value as an `&dyn Debug`.
-    pub fn value_debug(&self) -> &dyn fmt::Debug {
-        self.value
-    }
+    pub fn value_debug(&self) -> &dyn fmt::Debug { unreachable!() 
+
+}
 }
 
 /// An object which can cache the outcomes of tests.
@@ -62,35 +62,35 @@ struct BasicResultCache {
 
 #[cfg(feature = "std")]
 impl ResultCache for BasicResultCache {
-    fn key(&self, val: &ResultCacheKey) -> u64 {
-        use std::collections::hash_map::DefaultHasher;
-        use std::hash::Hasher;
-        use std::io::{self, Write};
+    fn key(&self, val: &ResultCacheKey) -> u64 { unreachable!() 
 
-        struct HashWriter(DefaultHasher);
-        impl io::Write for HashWriter {
-            fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-                self.0.write(buf);
-                Ok(buf.len())
-            }
 
-            fn flush(&mut self) -> io::Result<()> {
-                Ok(())
-            }
-        }
 
-        let mut hash = HashWriter(DefaultHasher::default());
-        write!(hash, "{:?}", val).expect("Debug format returned Err");
-        hash.0.finish()
-    }
 
-    fn put(&mut self, key: u64, result: &TestCaseResult) {
-        self.entries.insert(key, result.clone());
-    }
 
-    fn get(&self, key: u64) -> Option<&TestCaseResult> {
-        self.entries.get(&key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn put(&mut self, key: u64, result: &TestCaseResult) { unreachable!() 
+
+}
+
+    fn get(&self, key: u64) -> Option<&TestCaseResult> { unreachable!() 
+
+}
 }
 
 /// A basic result cache.
@@ -98,8 +98,8 @@ impl ResultCache for BasicResultCache {
 /// Values are identified by their `Debug` string representation.
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
-pub fn basic_result_cache() -> Box<dyn ResultCache> {
-    Box::new(BasicResultCache::default())
+pub fn basic_result_cache() -> Box<dyn ResultCache> { unreachable!() 
+
 }
 
 pub(crate) struct NoOpResultCache;

@@ -49,13 +49,13 @@ macro_rules! debug_assert_outline_atomics {
 }
 
 #[cold]
-pub(crate) unsafe fn atomic_load(src: *mut Udw, order: Ordering) -> Udw {
-    debug_assert_outline_atomics!();
-    #[allow(clippy::cast_ptr_alignment)]
-    // SAFETY: the caller must uphold the safety contract.
-    unsafe {
-        (*(src as *const AtomicUdw)).load(order)
-    }
+pub(crate) unsafe fn atomic_load(src: *mut Udw, order: Ordering) -> Udw { unreachable!() 
+
+
+
+
+
+
 }
 fn_alias! {
     #[cold]
@@ -92,16 +92,16 @@ pub(crate) unsafe fn atomic_compare_exchange(
     new: Udw,
     success: Ordering,
     failure: Ordering,
-) -> (Udw, bool) {
-    debug_assert_outline_atomics!();
-    #[allow(clippy::cast_ptr_alignment)]
-    // SAFETY: the caller must uphold the safety contract.
-    unsafe {
-        match (*(dst as *const AtomicUdw)).compare_exchange(old, new, success, failure) {
-            Ok(v) => (v, true),
-            Err(v) => (v, false),
-        }
-    }
+) -> (Udw, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 fn_alias! {
     #[cold]

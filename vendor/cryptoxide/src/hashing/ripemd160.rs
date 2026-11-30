@@ -353,10 +353,10 @@ impl Context {
         });
     }
 
-    pub fn update(mut self, input: &[u8]) -> Self {
-        self.update_mut(input);
-        self
-    }
+    pub fn update(mut self, input: &[u8]) -> Self { unreachable!() 
+
+
+}
 
     pub fn reset(&mut self) {
         self.processed_bytes = 0;
@@ -384,9 +384,9 @@ impl Context {
         out
     }
 
-    pub fn finalize(mut self) -> [u8; 20] {
-        self.finalize_reset()
-    }
+    pub fn finalize(mut self) -> [u8; 20] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

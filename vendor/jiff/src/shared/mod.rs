@@ -417,23 +417,23 @@ impl TzifDateTime {
 }
 
 impl core::fmt::Debug for TzifDateTime {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if !f.alternate() {
-            f.debug_struct("TzifDateTime").field("bits", &self.bits).finish()
-        } else {
-            f.debug_tuple("TzifDateTime")
-                .field(&format_args!(
-                    "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
-                    self.year(),
-                    self.month(),
-                    self.day(),
-                    self.hour(),
-                    self.minute(),
-                    self.second(),
-                ))
-                .finish()
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

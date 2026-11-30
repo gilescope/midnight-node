@@ -12,8 +12,8 @@ use crate::term::{wants_emoji, Term};
 use crate::ansi::{strip_ansi_codes, AnsiCodeIterator};
 
 #[cfg(not(feature = "ansi-parsing"))]
-fn strip_ansi_codes(s: &str) -> &str {
-    s
+fn strip_ansi_codes(s: &str) -> &str { unreachable!() 
+
 }
 
 fn default_colors_enabled(out: &Term) -> bool {
@@ -166,9 +166,9 @@ pub struct Style {
 }
 
 impl Default for Style {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Style {
@@ -390,9 +390,9 @@ impl Style {
         self.attr(Attribute::Dim)
     }
     #[inline]
-    pub fn italic(self) -> Self {
-        self.attr(Attribute::Italic)
-    }
+    pub fn italic(self) -> Self { unreachable!() 
+
+}
     #[inline]
     pub fn underlined(self) -> Self {
         self.attr(Attribute::Underlined)
@@ -451,26 +451,26 @@ impl<D> StyledObject<D> {
     ///
     /// This overrides the automatic detection.
     #[inline]
-    pub fn force_styling(mut self, value: bool) -> StyledObject<D> {
-        self.style = self.style.force_styling(value);
-        self
-    }
+    pub fn force_styling(mut self, value: bool) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Specifies that style is applying to something being written on stderr
     #[inline]
-    pub fn for_stderr(mut self) -> StyledObject<D> {
-        self.style = self.style.for_stderr();
-        self
-    }
+    pub fn for_stderr(mut self) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Specifies that style is applying to something being written on stdout
     ///
     /// This is the default
     #[inline]
-    pub fn for_stdout(mut self) -> StyledObject<D> {
-        self.style = self.style.for_stdout();
-        self
-    }
+    pub fn for_stdout(mut self) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Sets a foreground color.
     #[inline]
@@ -481,10 +481,10 @@ impl<D> StyledObject<D> {
 
     /// Sets a background color.
     #[inline]
-    pub fn bg(mut self, color: Color) -> StyledObject<D> {
-        self.style = self.style.bg(color);
-        self
-    }
+    pub fn bg(mut self, color: Color) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     /// Adds a attr.
     #[inline]
@@ -494,9 +494,9 @@ impl<D> StyledObject<D> {
     }
 
     #[inline]
-    pub fn black(self) -> StyledObject<D> {
-        self.fg(Color::Black)
-    }
+    pub fn black(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
     pub fn red(self) -> StyledObject<D> {
         self.fg(Color::Red)
@@ -518,103 +518,103 @@ impl<D> StyledObject<D> {
         self.fg(Color::Magenta)
     }
     #[inline]
-    pub fn cyan(self) -> StyledObject<D> {
-        self.fg(Color::Cyan)
-    }
+    pub fn cyan(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
     pub fn white(self) -> StyledObject<D> {
         self.fg(Color::White)
     }
     #[inline]
-    pub fn color256(self, color: u8) -> StyledObject<D> {
-        self.fg(Color::Color256(color))
-    }
+    pub fn color256(self, color: u8) -> StyledObject<D> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn bright(mut self) -> StyledObject<D> {
-        self.style = self.style.bright();
-        self
-    }
+    pub fn bright(mut self) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     #[inline]
-    pub fn on_black(self) -> StyledObject<D> {
-        self.bg(Color::Black)
-    }
+    pub fn on_black(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_red(self) -> StyledObject<D> {
-        self.bg(Color::Red)
-    }
+    pub fn on_red(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_green(self) -> StyledObject<D> {
-        self.bg(Color::Green)
-    }
+    pub fn on_green(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_yellow(self) -> StyledObject<D> {
-        self.bg(Color::Yellow)
-    }
+    pub fn on_yellow(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_blue(self) -> StyledObject<D> {
-        self.bg(Color::Blue)
-    }
+    pub fn on_blue(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_magenta(self) -> StyledObject<D> {
-        self.bg(Color::Magenta)
-    }
+    pub fn on_magenta(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_cyan(self) -> StyledObject<D> {
-        self.bg(Color::Cyan)
-    }
+    pub fn on_cyan(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_white(self) -> StyledObject<D> {
-        self.bg(Color::White)
-    }
+    pub fn on_white(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn on_color256(self, color: u8) -> StyledObject<D> {
-        self.bg(Color::Color256(color))
-    }
+    pub fn on_color256(self, color: u8) -> StyledObject<D> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn on_bright(mut self) -> StyledObject<D> {
-        self.style = self.style.on_bright();
-        self
-    }
+    pub fn on_bright(mut self) -> StyledObject<D> { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn bold(self) -> StyledObject<D> {
         self.attr(Attribute::Bold)
     }
     #[inline]
-    pub fn dim(self) -> StyledObject<D> {
-        self.attr(Attribute::Dim)
-    }
+    pub fn dim(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn italic(self) -> StyledObject<D> {
-        self.attr(Attribute::Italic)
-    }
+    pub fn italic(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn underlined(self) -> StyledObject<D> {
-        self.attr(Attribute::Underlined)
-    }
+    pub fn underlined(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn blink(self) -> StyledObject<D> {
-        self.attr(Attribute::Blink)
-    }
+    pub fn blink(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn blink_fast(self) -> StyledObject<D> {
-        self.attr(Attribute::BlinkFast)
-    }
+    pub fn blink_fast(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn reverse(self) -> StyledObject<D> {
-        self.attr(Attribute::Reverse)
-    }
+    pub fn reverse(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn hidden(self) -> StyledObject<D> {
-        self.attr(Attribute::Hidden)
-    }
+    pub fn hidden(self) -> StyledObject<D> { unreachable!() 
+
+}
     #[inline]
-    pub fn strikethrough(self) -> StyledObject<D> {
-        self.attr(Attribute::StrikeThrough)
-    }
+    pub fn strikethrough(self) -> StyledObject<D> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_fmt {
@@ -691,19 +691,19 @@ impl_fmt!(UpperHex);
 pub struct Emoji<'a, 'b>(pub &'a str, pub &'b str);
 
 impl<'a, 'b> Emoji<'a, 'b> {
-    pub fn new(emoji: &'a str, fallback: &'b str) -> Emoji<'a, 'b> {
-        Emoji(emoji, fallback)
-    }
+    pub fn new(emoji: &'a str, fallback: &'b str) -> Emoji<'a, 'b> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Emoji<'_, '_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if wants_emoji() {
-            write!(f, "{}", self.0)
-        } else {
-            write!(f, "{}", self.1)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn str_width(s: &str) -> usize {
@@ -719,22 +719,22 @@ fn str_width(s: &str) -> usize {
 }
 
 #[cfg(feature = "ansi-parsing")]
-pub(crate) fn char_width(c: char) -> usize {
-    #[cfg(feature = "unicode-width")]
-    {
-        use unicode_width::UnicodeWidthChar;
-        c.width().unwrap_or(0)
-    }
-    #[cfg(not(feature = "unicode-width"))]
-    {
-        let _c = c;
-        1
-    }
+pub(crate) fn char_width(c: char) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "ansi-parsing"))]
-pub(crate) fn char_width(_c: char) -> usize {
-    1
+pub(crate) fn char_width(_c: char) -> usize { unreachable!() 
+
 }
 
 /// Truncates a string to a certain number of characters.
@@ -743,72 +743,72 @@ pub(crate) fn char_width(_c: char) -> usize {
 /// If the maximum length is hit the string will be truncated but
 /// escapes code will still be honored.  If truncation takes place
 /// the tail string will be appended.
-pub fn truncate_str<'a>(s: &'a str, width: usize, tail: &str) -> Cow<'a, str> {
-    #[cfg(feature = "ansi-parsing")]
-    {
-        use std::cmp::Ordering;
-        let mut iter = AnsiCodeIterator::new(s);
-        let mut length = 0;
-        let mut rv = None;
+pub fn truncate_str<'a>(s: &'a str, width: usize, tail: &str) -> Cow<'a, str> { unreachable!() 
 
-        while let Some(item) = iter.next() {
-            match item {
-                (s, false) => {
-                    if rv.is_none() {
-                        if str_width(s) + length > width - str_width(tail) {
-                            let ts = iter.current_slice();
 
-                            let mut s_byte = 0;
-                            let mut s_width = 0;
-                            let rest_width = width - str_width(tail) - length;
-                            for c in s.chars() {
-                                s_byte += c.len_utf8();
-                                s_width += char_width(c);
-                                match s_width.cmp(&rest_width) {
-                                    Ordering::Equal => break,
-                                    Ordering::Greater => {
-                                        s_byte -= c.len_utf8();
-                                        break;
-                                    }
-                                    Ordering::Less => continue,
-                                }
-                            }
 
-                            let idx = ts.len() - s.len() + s_byte;
-                            let mut buf = ts[..idx].to_string();
-                            buf.push_str(tail);
-                            rv = Some(buf);
-                        }
-                        length += str_width(s);
-                    }
-                }
-                (s, true) => {
-                    if let Some(ref mut rv) = rv {
-                        rv.push_str(s);
-                    }
-                }
-            }
-        }
 
-        if let Some(buf) = rv {
-            Cow::Owned(buf)
-        } else {
-            Cow::Borrowed(s)
-        }
-    }
 
-    #[cfg(not(feature = "ansi-parsing"))]
-    {
-        if s.len() <= width - tail.len() {
-            Cow::Borrowed(s)
-        } else {
-            Cow::Owned(format!(
-                "{}{}",
-                s.get(..width - tail.len()).unwrap_or_default(),
-                tail
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Pads a string to fill a certain number of characters.
@@ -822,8 +822,8 @@ pub fn pad_str<'a>(
     width: usize,
     align: Alignment,
     truncate: Option<&str>,
-) -> Cow<'a, str> {
-    pad_str_with(s, width, align, truncate, ' ')
+) -> Cow<'a, str> { unreachable!() 
+
 }
 /// Pads a string with specific padding to fill a certain number of characters.
 ///
@@ -837,33 +837,33 @@ pub fn pad_str_with<'a>(
     align: Alignment,
     truncate: Option<&str>,
     pad: char,
-) -> Cow<'a, str> {
-    let cols = measure_text_width(s);
+) -> Cow<'a, str> { unreachable!() 
 
-    if cols >= width {
-        return match truncate {
-            None => Cow::Borrowed(s),
-            Some(tail) => truncate_str(s, width, tail),
-        };
-    }
 
-    let diff = width - cols;
 
-    let (left_pad, right_pad) = match align {
-        Alignment::Left => (0, diff),
-        Alignment::Right => (diff, 0),
-        Alignment::Center => (diff / 2, diff - diff / 2),
-    };
 
-    let mut rv = String::new();
-    for _ in 0..left_pad {
-        rv.push(pad);
-    }
-    rv.push_str(s);
-    for _ in 0..right_pad {
-        rv.push(pad);
-    }
-    Cow::Owned(rv)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

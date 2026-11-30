@@ -157,26 +157,26 @@ impl DRep {
 impl TryFrom<&DRep> for Credential {
     type Error = JsError;
 
-    fn try_from(drep: &DRep) -> Result<Self, Self::Error> {
-        match &drep.0 {
-            DRepEnum::KeyHash(keyhash) => Ok(Credential(CredType::Key(keyhash.clone()))),
-            DRepEnum::ScriptHash(scripthash) => Ok(Credential(CredType::Script(scripthash.clone()))),
-            DRepEnum::AlwaysAbstain => Err(JsError::from_str("Cannot convert AlwaysAbstain to Credential")),
-            DRepEnum::AlwaysNoConfidence => Err(JsError::from_str("Cannot convert AlwaysNoConfidence to Credential")),
-        }
-    }
+    fn try_from(drep: &DRep) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&DRep> for GovernanceIdentifier {
     type Error = JsError;
 
-    fn try_from(drep: &DRep) -> Result<Self, Self::Error> {
-        let credential = drep.try_into()?;
-        Ok(GovernanceIdentifier::GovCredential {
-            gov_id_type: GovIdType::DRep,
-            credential,
-        })
-    }
+    fn try_from(drep: &DRep) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<GovernanceIdentifier> for DRep {

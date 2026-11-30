@@ -280,106 +280,106 @@ impl<'a, V: Value + 'static> AccessGuardMut<'a, V> {
         allocated: Arc<Mutex<PageTrackerPolicy>>,
         root_ref: &'a mut BtreeHeader,
         key_width: Option<usize>,
-    ) -> Self {
-        assert!(mem.uncommitted(page.get_page_number()));
-        if let Some((ref parent_page, _)) = parent {
-            assert!(mem.uncommitted(parent_page.get_page_number()));
-        }
-        let value = page.memory()[offset..(offset + len)].to_vec();
-        AccessGuardMut {
-            value,
-            page: page.get_page_number(),
-            offset,
-            len,
-            entry_index,
-            parent: parent.map(|(p, i)| (p.get_page_number(), i)),
-            mem,
-            allocated,
-            root_ref,
-            key_width,
-            _value_type: Default::default(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Access the stored value
-    pub fn value(&self) -> V::SelfType<'_> {
-        V::from_bytes(&self.value)
-    }
+    pub fn value(&self) -> V::SelfType<'_> { unreachable!() 
+
+}
 
     /// Replace the stored value
-    pub fn insert<'v>(&mut self, value: impl Borrow<V::SelfType<'v>>) -> Result<()> {
-        let value_bytes = V::as_bytes(value.borrow());
-        self.value = value_bytes.as_ref().to_vec();
+    pub fn insert<'v>(&mut self, value: impl Borrow<V::SelfType<'v>>) -> Result<()> { unreachable!() 
 
-        let mut page = self.mem.get_page_mut(self.page)?;
 
-        // TODO: optimize this to avoid copying the key
-        let key_bytes = {
-            let accessor = LeafAccessor::new(page.memory(), self.key_width, V::fixed_width());
-            accessor.key_unchecked(self.entry_index).to_vec()
-        };
 
-        if LeafMutator::sufficient_insert_inplace_space(
-            &page,
-            self.entry_index,
-            true,
-            self.key_width,
-            V::fixed_width(),
-            key_bytes.as_slice(),
-            value_bytes.as_ref(),
-        ) {
-            let mut mutator = LeafMutator::new(page.memory_mut(), self.key_width, V::fixed_width());
-            mutator.insert(self.entry_index, true, &key_bytes, value_bytes.as_ref());
-        } else {
-            let accessor = LeafAccessor::new(page.memory(), self.key_width, V::fixed_width());
-            let mut builder = LeafBuilder::new(
-                &self.mem,
-                &self.allocated,
-                accessor.num_pairs(),
-                self.key_width,
-                V::fixed_width(),
-            );
 
-            for i in 0..accessor.num_pairs() {
-                if i == self.entry_index {
-                    builder.push(&key_bytes, value_bytes.as_ref());
-                } else {
-                    let entry = accessor.entry(i).unwrap();
-                    builder.push(entry.key(), entry.value());
-                }
-            }
 
-            let new_page = builder.build()?;
 
-            // Update parent branch page if it exists, otherwise update root
-            if let Some((ref mut parent_page_number, parent_entry_index)) = self.parent {
-                let mut parent_page = self.mem.get_page_mut(*parent_page_number)?;
-                let mut mutator = BranchMutator::new(parent_page.memory_mut());
-                mutator.write_child_page(parent_entry_index, new_page.get_page_number(), DEFERRED);
-            } else {
-                self.root_ref.root = new_page.get_page_number();
-                self.root_ref.checksum = DEFERRED;
-            }
 
-            let old_page_number = page.get_page_number();
-            self.page = new_page.get_page_number();
-            page = new_page;
-            let mut allocated = self.allocated.lock().unwrap();
-            assert!(
-                self.mem
-                    .free_if_uncommitted(old_page_number, &mut allocated)
-            );
-        }
 
-        // Update our page reference to the new page and recalculate offset/length
-        let new_accessor = LeafAccessor::new(page.memory(), self.key_width, V::fixed_width());
-        let (new_start, new_end) = new_accessor.value_range(self.entry_index).unwrap();
 
-        self.offset = new_start;
-        self.len = new_end - new_start;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct AccessGuardMutInPlace<'a, V: Value + 'static> {
@@ -455,16 +455,16 @@ impl<'a> LeafAccessor<'a> {
         }
     }
 
-    pub(super) fn print_node<K: Key, V: Value>(&self, include_value: bool) {
-        let mut i = 0;
-        while let Some(entry) = self.entry(i) {
-            eprint!(" key_{i}={:?}", K::from_bytes(entry.key()));
-            if include_value {
-                eprint!(" value_{i}={:?}", V::from_bytes(entry.value()));
-            }
-            i += 1;
-        }
-    }
+    pub(super) fn print_node<K: Key, V: Value>(&self, include_value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn position<K: Key>(&self, query: &[u8]) -> (usize, bool) {
         // inclusive
@@ -1265,21 +1265,21 @@ impl<'a: 'b, 'b, T: Page + 'a> BranchAccessor<'a, 'b, T> {
         }
     }
 
-    pub(super) fn print_node<K: Key>(&self) {
-        eprint!(
-            "Internal[ (page={:?}), child_0={:?}",
-            self.page.get_page_number(),
-            self.child_page(0).unwrap()
-        );
-        for i in 0..(self.count_children() - 1) {
-            if let Some(child) = self.child_page(i + 1) {
-                let key = self.key(i).unwrap();
-                eprint!(" key_{i}={:?}", K::from_bytes(key));
-                eprint!(" child_{}={child:?}", i + 1);
-            }
-        }
-        eprint!("]");
-    }
+    pub(super) fn print_node<K: Key>(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn total_length(&self) -> usize {
         // Keys are stored at the end

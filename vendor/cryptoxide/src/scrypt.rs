@@ -26,93 +26,93 @@ use crate::pbkdf2::pbkdf2;
 use crate::sha2::Sha256;
 
 // The salsa20/8 core function.
-fn salsa20_8(input: &[u8], output: &mut [u8]) {
-    let mut x = [0u32; 16];
-    read_u32v_le(&mut x, input);
+fn salsa20_8(input: &[u8], output: &mut [u8]) { unreachable!() 
 
-    let rounds = 8;
 
-    macro_rules! run_round (
-        ($($set_idx:expr, $idx_a:expr, $idx_b:expr, $rot:expr);*) => { {
-            $( x[$set_idx] ^= x[$idx_a].wrapping_add(x[$idx_b]).rotate_left($rot); )*
-        } }
-    );
 
-    for _ in 0..rounds / 2 {
-        run_round!(
-            0x4, 0x0, 0xc, 7;
-            0x8, 0x4, 0x0, 9;
-            0xc, 0x8, 0x4, 13;
-            0x0, 0xc, 0x8, 18;
-            0x9, 0x5, 0x1, 7;
-            0xd, 0x9, 0x5, 9;
-            0x1, 0xd, 0x9, 13;
-            0x5, 0x1, 0xd, 18;
-            0xe, 0xa, 0x6, 7;
-            0x2, 0xe, 0xa, 9;
-            0x6, 0x2, 0xe, 13;
-            0xa, 0x6, 0x2, 18;
-            0x3, 0xf, 0xb, 7;
-            0x7, 0x3, 0xf, 9;
-            0xb, 0x7, 0x3, 13;
-            0xf, 0xb, 0x7, 18;
-            0x1, 0x0, 0x3, 7;
-            0x2, 0x1, 0x0, 9;
-            0x3, 0x2, 0x1, 13;
-            0x0, 0x3, 0x2, 18;
-            0x6, 0x5, 0x4, 7;
-            0x7, 0x6, 0x5, 9;
-            0x4, 0x7, 0x6, 13;
-            0x5, 0x4, 0x7, 18;
-            0xb, 0xa, 0x9, 7;
-            0x8, 0xb, 0xa, 9;
-            0x9, 0x8, 0xb, 13;
-            0xa, 0x9, 0x8, 18;
-            0xc, 0xf, 0xe, 7;
-            0xd, 0xc, 0xf, 9;
-            0xe, 0xd, 0xc, 13;
-            0xf, 0xe, 0xd, 18
-        )
-    }
 
-    for i in 0..16 {
-        write_u32_le(
-            &mut output[i * 4..(i + 1) * 4],
-            x[i].wrapping_add(read_u32_le(&input[i * 4..(i + 1) * 4])),
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn xor(x: &[u8], y: &[u8], output: &mut [u8]) {
-    for ((out, &x_i), &y_i) in output.iter_mut().zip(x.iter()).zip(y.iter()) {
-        *out = x_i ^ y_i;
-    }
+fn xor(x: &[u8], y: &[u8], output: &mut [u8]) { unreachable!() 
+
+
+
 }
 
 // Execute the BlockMix operation
 // input - the input vector. The length must be a multiple of 128.
 // output - the output vector. Must be the same length as input.
-fn scrypt_block_mix(input: &[u8], output: &mut [u8]) {
-    let mut x = [0u8; 64];
-    let left_over = input.len() % 64;
-    if left_over > 0 {
-        x[0..left_over].copy_from_slice(&input[input.len() - 64..]);
-    } else {
-        x.copy_from_slice(&input[input.len() - 64..]);
-    }
+fn scrypt_block_mix(input: &[u8], output: &mut [u8]) { unreachable!() 
 
-    let mut t = [0u8; 64];
 
-    for (i, chunk) in input.chunks(64).enumerate() {
-        xor(&x, chunk, &mut t);
-        salsa20_8(&t, &mut x);
-        let pos = if i % 2 == 0 {
-            (i / 2) * 64
-        } else {
-            (i / 2) * 64 + input.len() / 2
-        };
-        output[pos..pos + 64].copy_from_slice(&x);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Execute the ROMix operation in-place.
@@ -120,29 +120,29 @@ fn scrypt_block_mix(input: &[u8], output: &mut [u8]) {
 // v - a temporary variable to store the vector V
 // t - a temporary variable to store the result of the xor
 // n - the scrypt parameter N
-fn scrypt_ro_mix(b: &mut [u8], v: &mut [u8], t: &mut [u8], n: usize) {
-    fn integerify(x: &[u8], n: usize) -> usize {
-        // n is a power of 2, so n - 1 gives us a bitmask that we can use to perform a calculation
-        // mod n using a simple bitwise and.
-        let mask = n - 1;
-        // This cast is safe since we're going to get the value mod n (which is a power of 2), so we
-        // don't have to care about truncating any of the high bits off
-        let result = (read_u32_le(&x[x.len() - 64..x.len() - 60]) as usize) & mask;
-        result
-    }
+fn scrypt_ro_mix(b: &mut [u8], v: &mut [u8], t: &mut [u8], n: usize) { unreachable!() 
 
-    let len = b.len();
 
-    for chunk in v.chunks_mut(len) {
-        chunk[0..b.len()].copy_from_slice(b);
-        scrypt_block_mix(chunk, b);
-    }
 
-    for _ in 0..n {
-        let j = integerify(b, n);
-        xor(b, &v[j * len..(j + 1) * len], t);
-        scrypt_block_mix(t, b);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /**
@@ -166,56 +166,56 @@ impl ScryptParams {
      * * p - The Scrypt parameter p
      *
      */
-    pub fn new(log_n: u8, r: u32, p: u32) -> ScryptParams {
-        assert!(r > 0);
-        assert!(p > 0);
-        assert!(log_n > 0);
-        assert!((log_n as usize) < size_of::<usize>() * 8);
-        assert!(
-            size_of::<usize>() >= size_of::<u32>()
-                || (r <= core::usize::MAX as u32 && p < core::usize::MAX as u32)
-        );
+    pub fn new(log_n: u8, r: u32, p: u32) -> ScryptParams { unreachable!() 
 
-        let r = r as usize;
-        let p = p as usize;
 
-        let n: usize = 1 << log_n;
 
-        // check that r * 128 doesn't overflow
-        let r128 = match r.checked_mul(128) {
-            Some(x) => x,
-            None => panic!("Invalid Scrypt parameters."),
-        };
 
-        // check that n * r * 128 doesn't overflow
-        match r128.checked_mul(n) {
-            Some(_) => {}
-            None => panic!("Invalid Scrypt parameters."),
-        };
 
-        // check that p * r * 128 doesn't overflow
-        match r128.checked_mul(p) {
-            Some(_) => {}
-            None => panic!("Invalid Scrypt parameters."),
-        };
 
-        // This check required by Scrypt:
-        // check: n < 2^(128 * r / 8)
-        // r * 16 won't overflow since r128 didn't
-        assert!((log_n as usize) < r * 16);
 
-        // This check required by Scrypt:
-        // check: p <= ((2^32-1) * 32) / (128 * r)
-        // It takes a bit of re-arranging to get the check above into this form, but, it is indeed
-        // the same.
-        assert!(r * p < 0x40000000);
 
-        ScryptParams {
-            log_n: log_n,
-            r: r as u32,
-            p: p as u32,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /**
@@ -229,31 +229,31 @@ impl ScryptParams {
  * * output - The resulting derived key is returned in this byte vector.
  *
  */
-pub fn scrypt(password: &[u8], salt: &[u8], params: &ScryptParams, output: &mut [u8]) {
-    // This check required by Scrypt:
-    // check output.len() > 0 && output.len() <= (2^32 - 1) * 32
-    assert!(output.len() > 0);
-    assert!(output.len() / 32 <= 0xffffffff);
+pub fn scrypt(password: &[u8], salt: &[u8], params: &ScryptParams, output: &mut [u8]) { unreachable!() 
 
-    // The checks in the ScryptParams constructor guarantee that the following is safe:
-    let n = 1 << params.log_n;
-    let r128 = (params.r as usize) * 128;
-    let pr128 = (params.p as usize) * r128;
-    let nr128 = n * r128;
 
-    let mut mac = Hmac::new(Sha256::new(), password);
 
-    let mut b: Vec<u8> = repeat(0).take(pr128).collect();
-    pbkdf2(&mut mac, salt, 1, &mut b);
 
-    let mut v: Vec<u8> = repeat(0).take(nr128).collect();
-    let mut t: Vec<u8> = repeat(0).take(r128).collect();
 
-    for chunk in &mut b.chunks_mut(r128) {
-        scrypt_ro_mix(chunk, &mut v, &mut t, n);
-    }
 
-    pbkdf2(&mut mac, &*b, 1, output);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

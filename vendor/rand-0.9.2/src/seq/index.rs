@@ -42,56 +42,56 @@ pub enum IndexVec {
 impl IndexVec {
     /// Returns the number of indices
     #[inline]
-    pub fn len(&self) -> usize {
-        match self {
-            IndexVec::U32(v) => v.len(),
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => v.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the length is 0.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        match self {
-            IndexVec::U32(v) => v.is_empty(),
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => v.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the value at the given `index`.
     ///
     /// (Note: we cannot implement [`std::ops::Index`] because of lifetime
     /// restrictions.)
     #[inline]
-    pub fn index(&self, index: usize) -> usize {
-        match self {
-            IndexVec::U32(v) => v[index] as usize,
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => v[index] as usize,
-        }
-    }
+    pub fn index(&self, index: usize) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return result as a `Vec<usize>`. Conversion may or may not be trivial.
     #[inline]
-    pub fn into_vec(self) -> Vec<usize> {
-        match self {
-            IndexVec::U32(v) => v.into_iter().map(|i| i as usize).collect(),
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => v.into_iter().map(|i| i as usize).collect(),
-        }
-    }
+    pub fn into_vec(self) -> Vec<usize> { unreachable!() 
+
+
+
+
+
+}
 
     /// Iterate over the indices as a sequence of `usize` values
     #[inline]
-    pub fn iter(&self) -> IndexVecIter<'_> {
-        match self {
-            IndexVec::U32(v) => IndexVecIter::U32(v.iter()),
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => IndexVecIter::U64(v.iter()),
-        }
-    }
+    pub fn iter(&self) -> IndexVecIter<'_> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl IntoIterator for IndexVec {
@@ -100,39 +100,39 @@ impl IntoIterator for IndexVec {
 
     /// Convert into an iterator over the indices as a sequence of `usize` values
     #[inline]
-    fn into_iter(self) -> IndexVecIntoIter {
-        match self {
-            IndexVec::U32(v) => IndexVecIntoIter::U32(v.into_iter()),
-            #[cfg(target_pointer_width = "64")]
-            IndexVec::U64(v) => IndexVecIntoIter::U64(v.into_iter()),
-        }
-    }
+    fn into_iter(self) -> IndexVecIntoIter { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialEq for IndexVec {
-    fn eq(&self, other: &IndexVec) -> bool {
-        use self::IndexVec::*;
-        match (self, other) {
-            (U32(v1), U32(v2)) => v1 == v2,
-            #[cfg(target_pointer_width = "64")]
-            (U64(v1), U64(v2)) => v1 == v2,
-            #[cfg(target_pointer_width = "64")]
-            (U32(v1), U64(v2)) => {
-                (v1.len() == v2.len()) && (v1.iter().zip(v2.iter()).all(|(x, y)| *x as u64 == *y))
-            }
-            #[cfg(target_pointer_width = "64")]
-            (U64(v1), U32(v2)) => {
-                (v1.len() == v2.len()) && (v1.iter().zip(v2.iter()).all(|(x, y)| *x == *y as u64))
-            }
-        }
-    }
+    fn eq(&self, other: &IndexVec) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Vec<u32>> for IndexVec {
     #[inline]
-    fn from(v: Vec<u32>) -> Self {
-        IndexVec::U32(v)
-    }
+    fn from(v: Vec<u32>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -157,23 +157,23 @@ impl Iterator for IndexVecIter<'_> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        use self::IndexVecIter::*;
-        match self {
-            U32(iter) => iter.next().map(|i| *i as usize),
-            #[cfg(target_pointer_width = "64")]
-            U64(iter) => iter.next().map(|i| *i as usize),
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match self {
-            IndexVecIter::U32(v) => v.size_hint(),
-            #[cfg(target_pointer_width = "64")]
-            IndexVecIter::U64(v) => v.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for IndexVecIter<'_> {}
@@ -192,24 +192,24 @@ impl Iterator for IndexVecIntoIter {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        use self::IndexVecIntoIter::*;
-        match self {
-            U32(v) => v.next().map(|i| i as usize),
-            #[cfg(target_pointer_width = "64")]
-            U64(v) => v.next().map(|i| i as usize),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        use self::IndexVecIntoIter::*;
-        match self {
-            U32(v) => v.size_hint(),
-            #[cfg(target_pointer_width = "64")]
-            U64(v) => v.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for IndexVecIntoIter {}
@@ -240,46 +240,46 @@ impl ExactSizeIterator for IndexVecIntoIter {}
 pub fn sample<R>(rng: &mut R, length: usize, amount: usize) -> IndexVec
 where
     R: Rng + ?Sized,
-{
-    if amount > length {
-        panic!("`amount` of samples must be less than or equal to `length`");
-    }
-    if length > (u32::MAX as usize) {
-        #[cfg(target_pointer_width = "32")]
-        unreachable!();
+{ unreachable!() 
 
-        // We never want to use inplace here, but could use floyd's alg
-        // Lazy version: always use the cache alg.
-        #[cfg(target_pointer_width = "64")]
-        return sample_rejection(rng, length as u64, amount as u64);
-    }
-    let amount = amount as u32;
-    let length = length as u32;
 
-    // Choice of algorithm here depends on both length and amount. See:
-    // https://github.com/rust-random/rand/pull/479
-    // We do some calculations with f32. Accuracy is not very important.
 
-    if amount < 163 {
-        const C: [[f32; 2]; 2] = [[1.6, 8.0 / 45.0], [10.0, 70.0 / 9.0]];
-        let j = usize::from(length >= 500_000);
-        let amount_fp = amount as f32;
-        let m4 = C[0][j] * amount_fp;
-        // Short-cut: when amount < 12, floyd's is always faster
-        if amount > 11 && (length as f32) < (C[1][j] + m4) * amount_fp {
-            sample_inplace(rng, length, amount)
-        } else {
-            sample_floyd(rng, length, amount)
-        }
-    } else {
-        const C: [f32; 2] = [270.0, 330.0 / 9.0];
-        let j = usize::from(length >= 500_000);
-        if (length as f32) < C[j] * (amount as f32) {
-            sample_inplace(rng, length, amount)
-        } else {
-            sample_rejection(rng, length, amount)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample `amount` distinct indices from `0..length`
@@ -309,23 +309,23 @@ where
     R: Rng + ?Sized,
     F: Fn(usize) -> X,
     X: Into<f64>,
-{
-    if length > (u32::MAX as usize) {
-        #[cfg(target_pointer_width = "32")]
-        unreachable!();
+{ unreachable!() 
 
-        #[cfg(target_pointer_width = "64")]
-        {
-            let amount = amount as u64;
-            let length = length as u64;
-            sample_efraimidis_spirakis(rng, length, weight, amount)
-        }
-    } else {
-        assert!(amount <= u32::MAX as usize);
-        let amount = amount as u32;
-        let length = length as u32;
-        sample_efraimidis_spirakis(rng, length, weight, amount)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample `amount` distinct indices from `0..length`
@@ -355,81 +355,81 @@ where
     X: Into<f64>,
     N: UInt,
     IndexVec: From<Vec<N>>,
-{
-    use std::{cmp::Ordering, collections::BinaryHeap};
+{ unreachable!() 
 
-    if amount == N::zero() {
-        return Ok(IndexVec::U32(Vec::new()));
-    }
 
-    struct Element<N> {
-        index: N,
-        key: f64,
-    }
 
-    impl<N> PartialOrd for Element<N> {
-        fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-            Some(self.cmp(other))
-        }
-    }
 
-    impl<N> Ord for Element<N> {
-        fn cmp(&self, other: &Self) -> Ordering {
-            // unwrap() should not panic since weights should not be NaN
-            // We reverse so that BinaryHeap::peek shows the smallest item
-            self.key.partial_cmp(&other.key).unwrap().reverse()
-        }
-    }
 
-    impl<N> PartialEq for Element<N> {
-        fn eq(&self, other: &Self) -> bool {
-            self.key == other.key
-        }
-    }
 
-    impl<N> Eq for Element<N> {}
 
-    let mut candidates = BinaryHeap::with_capacity(amount.as_usize());
-    let mut index = N::zero();
-    while index < length && candidates.len() < amount.as_usize() {
-        let weight = weight(index.as_usize()).into();
-        if weight > 0.0 {
-            // We use the log of the key used in A-ExpJ to improve precision
-            // for small weights:
-            let key = rng.random::<f64>().ln() / weight;
-            candidates.push(Element { index, key });
-        } else if !(weight >= 0.0) {
-            return Err(WeightError::InvalidWeight);
-        }
 
-        index += N::one();
-    }
 
-    if index < length {
-        let mut x = rng.random::<f64>().ln() / candidates.peek().unwrap().key;
-        while index < length {
-            let weight = weight(index.as_usize()).into();
-            if weight > 0.0 {
-                x -= weight;
-                if x <= 0.0 {
-                    let min_candidate = candidates.pop().unwrap();
-                    let t = (min_candidate.key * weight).exp();
-                    let key = rng.random_range(t..1.0).ln() / weight;
-                    candidates.push(Element { index, key });
 
-                    x = rng.random::<f64>().ln() / candidates.peek().unwrap().key;
-                }
-            } else if !(weight >= 0.0) {
-                return Err(WeightError::InvalidWeight);
-            }
 
-            index += N::one();
-        }
-    }
 
-    Ok(IndexVec::from(
-        candidates.iter().map(|elt| elt.index).collect(),
-    ))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample exactly `amount` indices from `0..length`, using Floyd's
@@ -441,20 +441,20 @@ where
 fn sample_floyd<R>(rng: &mut R, length: u32, amount: u32) -> IndexVec
 where
     R: Rng + ?Sized,
-{
-    // Note that the values returned by `rng.random_range()` can be
-    // inferred from the returned vector by working backwards from
-    // the last entry. This bijection proves the algorithm fair.
-    debug_assert!(amount <= length);
-    let mut indices = Vec::with_capacity(amount as usize);
-    for j in length - amount..length {
-        let t = rng.random_range(..=j);
-        if let Some(pos) = indices.iter().position(|&x| x == t) {
-            indices[pos] = j;
-        }
-        indices.push(t);
-    }
-    IndexVec::from(indices)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample exactly `amount` indices from `0..length`, using an inplace
@@ -472,17 +472,17 @@ where
 fn sample_inplace<R>(rng: &mut R, length: u32, amount: u32) -> IndexVec
 where
     R: Rng + ?Sized,
-{
-    debug_assert!(amount <= length);
-    let mut indices: Vec<u32> = Vec::with_capacity(length as usize);
-    indices.extend(0..length);
-    for i in 0..amount {
-        let j: u32 = rng.random_range(i..length);
-        indices.swap(i as usize, j as usize);
-    }
-    indices.truncate(amount as usize);
-    debug_assert_eq!(indices.len(), amount as usize);
-    IndexVec::from(indices)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 trait UInt: Copy + PartialOrd + Ord + PartialEq + Eq + SampleUniform + Hash + AddAssign {
@@ -494,19 +494,19 @@ trait UInt: Copy + PartialOrd + Ord + PartialEq + Eq + SampleUniform + Hash + Ad
 
 impl UInt for u32 {
     #[inline]
-    fn zero() -> Self {
-        0
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn one() -> Self {
-        1
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn as_usize(self) -> usize {
-        self as usize
-    }
+    fn as_usize(self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -540,24 +540,24 @@ fn sample_rejection<X: UInt, R>(rng: &mut R, length: X, amount: X) -> IndexVec
 where
     R: Rng + ?Sized,
     IndexVec: From<Vec<X>>,
-{
-    debug_assert!(amount < length);
-    #[cfg(feature = "std")]
-    let mut cache = HashSet::with_capacity(amount.as_usize());
-    #[cfg(not(feature = "std"))]
-    let mut cache = BTreeSet::new();
-    let distr = Uniform::new(X::zero(), length).unwrap();
-    let mut indices = Vec::with_capacity(amount.as_usize());
-    for _ in 0..amount.as_usize() {
-        let mut pos = distr.sample(rng);
-        while !cache.insert(pos) {
-            pos = distr.sample(rng);
-        }
-        indices.push(pos);
-    }
+{ unreachable!() 
 
-    debug_assert_eq!(indices.len(), amount.as_usize());
-    IndexVec::from(indices)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

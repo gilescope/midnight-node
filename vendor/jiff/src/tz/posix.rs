@@ -110,37 +110,37 @@ pub(crate) enum PosixTzEnv {
 #[cfg(feature = "tz-system")]
 impl PosixTzEnv {
     /// Parse a POSIX `TZ` environment variable string from the given bytes.
-    fn parse(bytes: impl AsRef<[u8]>) -> Result<PosixTzEnv, Error> {
-        let bytes = bytes.as_ref();
-        if bytes.get(0) == Some(&b':') {
-            let Ok(string) = core::str::from_utf8(&bytes[1..]) else {
-                return Err(Error::from(E::ColonPrefixInvalidUtf8));
-            };
-            Ok(PosixTzEnv::Implementation(string.into()))
-        } else {
-            PosixTimeZone::parse(bytes).map(PosixTzEnv::Rule)
-        }
-    }
+    fn parse(bytes: impl AsRef<[u8]>) -> Result<PosixTzEnv, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse a POSIX `TZ` environment variable string from the given `OsStr`.
     pub(crate) fn parse_os_str(
         osstr: impl AsRef<std::ffi::OsStr>,
-    ) -> Result<PosixTzEnv, Error> {
-        PosixTzEnv::parse(parse::os_str_bytes(osstr.as_ref())?)
-    }
+    ) -> Result<PosixTzEnv, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "tz-system")]
 impl core::fmt::Display for PosixTzEnv {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match *self {
-            PosixTzEnv::Rule(ref tz) => core::fmt::Display::fmt(tz, f),
-            PosixTzEnv::Implementation(ref imp) => {
-                f.write_str(":")?;
-                core::fmt::Display::fmt(imp, f)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An owned POSIX time zone.
@@ -207,35 +207,35 @@ impl PosixTimeZone<Abbreviation> {
     #[cfg(feature = "alloc")]
     pub(crate) fn parse(
         bytes: impl AsRef<[u8]>,
-    ) -> Result<PosixTimeZoneOwned, Error> {
-        let bytes = bytes.as_ref();
-        let inner = shared::PosixTimeZone::parse(bytes.as_ref())
-            .map_err(Error::posix_tz)
-            .context(E::InvalidPosixTz)?;
-        Ok(PosixTimeZone { inner })
-    }
+    ) -> Result<PosixTimeZoneOwned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `parse`, but parses a POSIX TZ string from a prefix of the
     /// given input. And remaining input is returned.
     #[cfg(feature = "alloc")]
     pub(crate) fn parse_prefix<'b, B: AsRef<[u8]> + ?Sized + 'b>(
         bytes: &'b B,
-    ) -> Result<(PosixTimeZoneOwned, &'b [u8]), Error> {
-        let bytes = bytes.as_ref();
-        let (inner, remaining) =
-            shared::PosixTimeZone::parse_prefix(bytes.as_ref())
-                .map_err(Error::posix_tz)
-                .context(E::InvalidPosixTz)?;
-        Ok((PosixTimeZone { inner }, remaining))
-    }
+    ) -> Result<(PosixTimeZoneOwned, &'b [u8]), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts from the shared-but-internal API for use in proc macros.
     #[cfg(feature = "alloc")]
     pub(crate) fn from_shared_owned(
         sh: shared::PosixTimeZone<Abbreviation>,
-    ) -> PosixTimeZoneOwned {
-        PosixTimeZone { inner: sh }
-    }
+    ) -> PosixTimeZoneOwned { unreachable!() 
+
+}
 }
 
 impl PosixTimeZone<&'static str> {
@@ -259,11 +259,11 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     /// the time zone abbreviation, then use `PosixTimeZone::to_offset_info`.
     /// But that API may be more expensive to use, so only use it if you need
     /// the additional data.
-    pub(crate) fn to_offset(&self, timestamp: Timestamp) -> Offset {
-        Offset::from_ioffset_const(
-            self.inner.to_offset(timestamp.to_itimestamp_const()),
-        )
-    }
+    pub(crate) fn to_offset(&self, timestamp: Timestamp) -> Offset { unreachable!() 
+
+
+
+}
 
     /// Returns the appropriate time zone offset to use for the given
     /// timestamp.
@@ -274,13 +274,13 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     pub(crate) fn to_offset_info(
         &self,
         timestamp: Timestamp,
-    ) -> TimeZoneOffsetInfo<'_> {
-        let (ioff, abbrev, is_dst) =
-            self.inner.to_offset_info(timestamp.to_itimestamp_const());
-        let offset = Offset::from_ioffset_const(ioff);
-        let abbreviation = TimeZoneAbbreviation::Borrowed(abbrev);
-        TimeZoneOffsetInfo { offset, dst: Dst::from(is_dst), abbreviation }
-    }
+    ) -> TimeZoneOffsetInfo<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a possibly ambiguous timestamp for the given civil datetime.
     ///
@@ -293,44 +293,44 @@ impl<ABBREV: AsRef<str> + Debug> PosixTimeZone<ABBREV> {
     /// ambiguity can arise as a "fold" (when a particular wall clock time is
     /// repeated) or as a "gap" (when a particular wall clock time is skipped
     /// entirely).
-    pub(crate) fn to_ambiguous_kind(&self, dt: DateTime) -> AmbiguousOffset {
-        let iamoff = self.inner.to_ambiguous_kind(dt.to_idatetime_const());
-        AmbiguousOffset::from_iambiguous_offset_const(iamoff)
-    }
+    pub(crate) fn to_ambiguous_kind(&self, dt: DateTime) -> AmbiguousOffset { unreachable!() 
+
+
+}
 
     /// Returns the timestamp of the most recent time zone transition prior
     /// to the timestamp given. If one doesn't exist, `None` is returned.
     pub(crate) fn previous_transition<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> Option<TimeZoneTransition<'t>> {
-        let (its, ioff, abbrev, is_dst) =
-            self.inner.previous_transition(timestamp.to_itimestamp_const())?;
-        let timestamp = Timestamp::from_itimestamp_const(its);
-        let offset = Offset::from_ioffset_const(ioff);
-        let dst = Dst::from(is_dst);
-        Some(TimeZoneTransition { timestamp, offset, abbrev, dst })
-    }
+    ) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the timestamp of the soonest time zone transition after the
     /// timestamp given. If one doesn't exist, `None` is returned.
     pub(crate) fn next_transition<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> Option<TimeZoneTransition<'t>> {
-        let (its, ioff, abbrev, is_dst) =
-            self.inner.next_transition(timestamp.to_itimestamp_const())?;
-        let timestamp = Timestamp::from_itimestamp_const(its);
-        let offset = Offset::from_ioffset_const(ioff);
-        let dst = Dst::from(is_dst);
-        Some(TimeZoneTransition { timestamp, offset, abbrev, dst })
-    }
+    ) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<ABBREV: AsRef<str>> core::fmt::Display for PosixTimeZone<ABBREV> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.inner, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // The tests below require parsing which requires alloc.

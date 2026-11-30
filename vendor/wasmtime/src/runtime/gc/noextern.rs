@@ -70,65 +70,65 @@ pub struct NoExtern {
 impl NoExtern {
     /// Get the null `(ref null noextern)` (aka `nullexternref`) reference.
     #[inline]
-    pub fn null() -> Option<Self> {
-        None
-    }
+    pub fn null() -> Option<Self> { unreachable!() 
+
+}
 
     /// Get the null `(ref null noextern)` (aka `nullexternref`) reference as a
     /// [`Ref`].
     #[inline]
-    pub fn null_ref() -> Ref {
-        Ref::Extern(None)
-    }
+    pub fn null_ref() -> Ref { unreachable!() 
+
+}
 
     /// Get the null `(ref null noextern)` (aka `nullexternref`) reference as a
     /// [`Val`].
     #[inline]
-    pub fn null_val() -> Val {
-        Val::ExternRef(None)
-    }
+    pub fn null_val() -> Val { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for NoExtern {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::NoExtern))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        match self._inner {}
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        match self._inner {}
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        match self._inner {}
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, _store: &mut AutoAssertNoGc<'_>, _ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        match self._inner {}
-    }
+}
 
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self {
-        unreachable!("NoExtern is uninhabited")
-    }
+    fn store(self, _store: &mut AutoAssertNoGc<'_>, _ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<NoExtern> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(true, HeapType::NoExtern))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        true
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -136,19 +136,19 @@ unsafe impl WasmTy for Option<NoExtern> {
         _store: &StoreOpaque,
         _nullable: bool,
         _ty: &HeapType,
-    ) -> Result<()> {
-        unreachable!()
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        ptr.write(ValRaw::externref(0));
-        Ok(())
-    }
+    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        debug_assert_eq!(ptr.get_externref(), 0);
-        None
-    }
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+}
 }

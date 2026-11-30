@@ -636,24 +636,24 @@ impl<T: Strategy> Strategy for NoShrink<T> {
     type Tree = NoShrink<T::Tree>;
     type Value = T::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.0.new_tree(runner).map(NoShrink)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 impl<T: ValueTree> ValueTree for NoShrink<T> {
     type Value = T::Value;
 
-    fn current(&self) -> T::Value {
-        self.0.current()
-    }
+    fn current(&self) -> T::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        false
-    }
-    fn complicate(&mut self) -> bool {
-        false
-    }
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 //==============================================================================
@@ -680,15 +680,15 @@ proxy_strategy!(Arc<S>);
 
 impl<T: ValueTree + ?Sized> ValueTree for Box<T> {
     type Value = T::Value;
-    fn current(&self) -> Self::Value {
-        (**self).current()
-    }
-    fn simplify(&mut self) -> bool {
-        (**self).simplify()
-    }
-    fn complicate(&mut self) -> bool {
-        (**self).complicate()
-    }
+    fn current(&self) -> Self::Value { unreachable!() 
+
+}
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 /// A boxed `ValueTree`.
@@ -714,58 +714,58 @@ pub struct SBoxedStrategy<T>(
 );
 
 impl<T> Clone for BoxedStrategy<T> {
-    fn clone(&self) -> Self {
-        BoxedStrategy(Arc::clone(&self.0))
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Clone for SBoxedStrategy<T> {
-    fn clone(&self) -> Self {
-        SBoxedStrategy(Arc::clone(&self.0))
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> Strategy for BoxedStrategy<T> {
     type Tree = BoxedVT<T>;
     type Value = T;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.0.new_tree(runner)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 
     // Optimization: Don't rebox the strategy.
 
     fn boxed(self) -> BoxedStrategy<Self::Value>
     where
         Self: Sized + 'static,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> Strategy for SBoxedStrategy<T> {
     type Tree = BoxedVT<T>;
     type Value = T;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.0.new_tree(runner)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 
     // Optimization: Don't rebox the strategy.
 
     fn sboxed(self) -> SBoxedStrategy<Self::Value>
     where
         Self: Sized + Send + Sync + 'static,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     fn boxed(self) -> BoxedStrategy<Self::Value>
     where
         Self: Sized + 'static,
-    {
-        BoxedStrategy(self.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -777,9 +777,9 @@ where
     type Tree = Box<dyn ValueTree<Value = T::Value>>;
     type Value = T::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(Box::new(self.0.new_tree(runner)?))
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 //==============================================================================
@@ -807,13 +807,13 @@ pub struct CheckStrategySanityOptions {
 }
 
 impl Default for CheckStrategySanityOptions {
-    fn default() -> Self {
-        CheckStrategySanityOptions {
-            strict_complicate_after_simplify: true,
-            error_on_local_rejects: false,
-            _non_exhaustive: (),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Run some tests on the given `Strategy` to ensure that it upholds the
@@ -836,219 +836,219 @@ pub fn check_strategy_sanity<S: Strategy>(
 ) where
     S::Tree: Clone + fmt::Debug,
     S::Value: cmp::PartialEq,
-{
-    // Like assert_eq!, but also pass if both values do not equal themselves.
-    // This allows the test to work correctly with things like NaN.
-    macro_rules! assert_same {
-        ($a:expr, $b:expr, $($stuff:tt)*) => { {
-            let a = $a;
-            let b = $b;
-            if a == a || b == b {
-                assert_eq!(a, b, $($stuff)*);
-            }
-        } }
-    }
+{ unreachable!() 
 
-    let options = options.unwrap_or_else(CheckStrategySanityOptions::default);
-    let mut config = Config::default();
-    if options.error_on_local_rejects {
-        config.max_local_rejects = 0;
-    }
-    let mut runner = TestRunner::new(config);
 
-    for _ in 0..1024 {
-        let mut gen_tries = 0;
-        let mut state;
-        loop {
-            let err = match strategy.new_tree(&mut runner) {
-                Ok(s) => {
-                    state = s;
-                    break;
-                }
-                Err(e) => e,
-            };
 
-            gen_tries += 1;
-            if gen_tries > 100 {
-                panic!(
-                    "Strategy passed to check_strategy_sanity failed \
-                     to generate a value over 100 times in a row; \
-                     last failure reason: {}",
-                    err
-                );
-            }
-        }
 
-        {
-            let mut state = state.clone();
-            let mut count = 0;
-            while state.simplify() || state.complicate() {
-                count += 1;
-                if count > 65536 {
-                    panic!(
-                        "Failed to converge on any value. State:\n{:#?}",
-                        state
-                    );
-                }
-            }
-        }
 
-        let mut num_simplifies = 0;
-        let mut before_simplified;
-        loop {
-            before_simplified = state.clone();
-            if !state.simplify() {
-                break;
-            }
 
-            let mut complicated = state.clone();
-            let before_complicated = state.clone();
-            if options.strict_complicate_after_simplify {
-                assert!(
-                    complicated.complicate(),
-                    "complicate() returned false immediately after \
-                     simplify() returned true. internal state after \
-                     {} calls to simplify():\n\
-                     {:#?}\n\
-                     simplified to:\n\
-                     {:#?}\n\
-                     complicated to:\n\
-                     {:#?}",
-                    num_simplifies,
-                    before_simplified,
-                    state,
-                    complicated
-                );
-            }
 
-            let mut prev_complicated = complicated.clone();
-            let mut num_complications = 0;
-            loop {
-                if !complicated.complicate() {
-                    break;
-                }
-                prev_complicated = complicated.clone();
-                num_complications += 1;
 
-                if num_complications > 65_536 {
-                    panic!(
-                        "complicate() returned true over 65536 times in a \
-                         row; aborting due to possible infinite loop. \
-                         If this is not an infinite loop, it may be \
-                         necessary to reconsider how shrinking is \
-                         implemented or use a simpler test strategy. \
-                         Internal state:\n{:#?}",
-                        state
-                    );
-                }
-            }
 
-            assert_same!(
-                before_simplified.current(),
-                complicated.current(),
-                "Calling simplify(), then complicate() until it \
-                 returned false, did not return to the value before \
-                 simplify. Expected:\n\
-                 {:#?}\n\
-                 Actual:\n\
-                 {:#?}\n\
-                 Internal state after {} calls to simplify():\n\
-                 {:#?}\n\
-                 Internal state after another call to simplify():\n\
-                 {:#?}\n\
-                 Internal state after {} subsequent calls to \
-                 complicate():\n\
-                 {:#?}",
-                before_simplified.current(),
-                complicated.current(),
-                num_simplifies,
-                before_simplified,
-                before_complicated,
-                num_complications + 1,
-                complicated
-            );
 
-            for iter in 1..16 {
-                assert_same!(
-                    prev_complicated.current(),
-                    complicated.current(),
-                    "complicate() returned false but changed the output \
-                     value anyway.\n\
-                     Old value:\n\
-                     {:#?}\n\
-                     New value:\n\
-                     {:#?}\n\
-                     Old internal state:\n\
-                     {:#?}\n\
-                     New internal state after {} calls to complicate()\
-                     including the :\n\
-                     {:#?}",
-                    prev_complicated.current(),
-                    complicated.current(),
-                    prev_complicated,
-                    iter,
-                    complicated
-                );
 
-                assert!(
-                    !complicated.complicate(),
-                    "complicate() returned true after having returned \
-                     false;\n\
-                     Internal state before:\n{:#?}\n\
-                     Internal state after calling complicate() {} times:\n\
-                     {:#?}",
-                    prev_complicated,
-                    iter + 1,
-                    complicated
-                );
-            }
 
-            num_simplifies += 1;
-            if num_simplifies > 65_536 {
-                panic!(
-                    "simplify() returned true over 65536 times in a row, \
-                     aborting due to possible infinite loop. If this is not \
-                     an infinite loop, it may be necessary to reconsider \
-                     how shrinking is implemented or use a simpler test \
-                     strategy. Internal state:\n{:#?}",
-                    state
-                );
-            }
-        }
 
-        for iter in 0..16 {
-            assert_same!(
-                before_simplified.current(),
-                state.current(),
-                "simplify() returned false but changed the output \
-                 value anyway.\n\
-                 Old value:\n\
-                 {:#?}\n\
-                 New value:\n\
-                 {:#?}\n\
-                 Previous internal state:\n\
-                 {:#?}\n\
-                 New internal state after calling simplify() {} times:\n\
-                 {:#?}",
-                before_simplified.current(),
-                state.current(),
-                before_simplified,
-                iter,
-                state
-            );
 
-            if state.simplify() {
-                panic!(
-                    "simplify() returned true after having returned false. \
-                     Previous internal state:\n\
-                     {:#?}\n\
-                     New internal state after calling simplify() {} times:\n\
-                     {:#?}",
-                    before_simplified,
-                    iter + 1,
-                    state
-                );
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

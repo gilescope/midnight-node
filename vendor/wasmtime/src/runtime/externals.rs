@@ -64,12 +64,12 @@ impl Extern {
     ///
     /// Returns `None` if this is not a table.
     #[inline]
-    pub fn into_table(self) -> Option<Table> {
-        match self {
-            Extern::Table(table) => Some(table),
-            _ => None,
-        }
-    }
+    pub fn into_table(self) -> Option<Table> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the underlying `Memory`, if this external is a memory.
     ///
@@ -87,23 +87,23 @@ impl Extern {
     ///
     /// Returns `None` if this is not a shared memory.
     #[inline]
-    pub fn into_shared_memory(self) -> Option<SharedMemory> {
-        match self {
-            Extern::SharedMemory(memory) => Some(memory),
-            _ => None,
-        }
-    }
+    pub fn into_shared_memory(self) -> Option<SharedMemory> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the underlying `Tag`, if this external is a tag.
     ///
     /// Returns `None` if this is not a tag.
     #[inline]
-    pub fn into_tag(self) -> Option<Tag> {
-        match self {
-            Extern::Tag(tag) => Some(tag),
-            _ => None,
-        }
-    }
+    pub fn into_tag(self) -> Option<Tag> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the type associated with this `Extern`.
     ///
@@ -113,17 +113,17 @@ impl Extern {
     /// # Panics
     ///
     /// Panics if this item does not belong to the `store` provided.
-    pub fn ty(&self, store: impl AsContext) -> ExternType {
-        let store = store.as_context();
-        match self {
-            Extern::Func(ft) => ExternType::Func(ft.ty(store)),
-            Extern::Memory(ft) => ExternType::Memory(ft.ty(store)),
-            Extern::SharedMemory(ft) => ExternType::Memory(ft.ty()),
-            Extern::Table(tt) => ExternType::Table(tt.ty(store)),
-            Extern::Global(gt) => ExternType::Global(gt.ty(store)),
-            Extern::Tag(tt) => ExternType::Tag(tt.ty(store)),
-        }
-    }
+    pub fn ty(&self, store: impl AsContext) -> ExternType { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) unsafe fn from_wasmtime_export(
         wasmtime_export: crate::runtime::vm::Export,
@@ -163,33 +163,33 @@ impl From<Func> for Extern {
 }
 
 impl From<Global> for Extern {
-    fn from(r: Global) -> Self {
-        Extern::Global(r)
-    }
+    fn from(r: Global) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Memory> for Extern {
-    fn from(r: Memory) -> Self {
-        Extern::Memory(r)
-    }
+    fn from(r: Memory) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SharedMemory> for Extern {
-    fn from(r: SharedMemory) -> Self {
-        Extern::SharedMemory(r)
-    }
+    fn from(r: SharedMemory) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Table> for Extern {
-    fn from(r: Table) -> Self {
-        Extern::Table(r)
-    }
+    fn from(r: Table) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Tag> for Extern {
-    fn from(t: Tag) -> Self {
-        Extern::Tag(t)
-    }
+    fn from(t: Tag) -> Self { unreachable!() 
+
+}
 }
 
 // Exports
@@ -211,56 +211,56 @@ pub struct Export<'instance> {
 impl<'instance> Export<'instance> {
     /// Creates a new export which is exported with the given `name` and has the
     /// given `definition`.
-    pub(crate) fn new(name: &'instance str, definition: Extern) -> Export<'instance> {
-        Export { name, definition }
-    }
+    pub(crate) fn new(name: &'instance str, definition: Extern) -> Export<'instance> { unreachable!() 
+
+}
 
     /// Returns the name by which this export is known.
-    pub fn name(&self) -> &'instance str {
-        self.name
-    }
+    pub fn name(&self) -> &'instance str { unreachable!() 
+
+}
 
     /// Return the `ExternType` of this export.
     ///
     /// # Panics
     ///
     /// Panics if `store` does not own this `Extern`.
-    pub fn ty(&self, store: impl AsContext) -> ExternType {
-        self.definition.ty(store)
-    }
+    pub fn ty(&self, store: impl AsContext) -> ExternType { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Extern`.
-    pub fn into_extern(self) -> Extern {
-        self.definition
-    }
+    pub fn into_extern(self) -> Extern { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Func`, if it's a function,
     /// or `None` otherwise.
-    pub fn into_func(self) -> Option<Func> {
-        self.definition.into_func()
-    }
+    pub fn into_func(self) -> Option<Func> { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Table`, if it's a table,
     /// or `None` otherwise.
-    pub fn into_table(self) -> Option<Table> {
-        self.definition.into_table()
-    }
+    pub fn into_table(self) -> Option<Table> { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Memory`, if it's a memory,
     /// or `None` otherwise.
-    pub fn into_memory(self) -> Option<Memory> {
-        self.definition.into_memory()
-    }
+    pub fn into_memory(self) -> Option<Memory> { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Global`, if it's a global,
     /// or `None` otherwise.
-    pub fn into_global(self) -> Option<Global> {
-        self.definition.into_global()
-    }
+    pub fn into_global(self) -> Option<Global> { unreachable!() 
+
+}
 
     /// Consume this `Export` and return the contained `Tag`, if it's a tag,
     /// or `None` otherwise.
-    pub fn into_tag(self) -> Option<Tag> {
-        self.definition.into_tag()
-    }
+    pub fn into_tag(self) -> Option<Tag> { unreachable!() 
+
+}
 }

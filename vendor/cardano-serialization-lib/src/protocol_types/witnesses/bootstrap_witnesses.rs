@@ -114,56 +114,56 @@ impl<'a> IntoIterator for &'a BootstrapWitnesses {
         fn(&'a Arc<BootstrapWitness>) -> &'a BootstrapWitness,
     >;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.witnesses.iter().map(|rc| rc.as_ref())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl PartialEq for BootstrapWitnesses {
-    fn eq(&self, other: &Self) -> bool {
-        self.witnesses == other.witnesses
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for BootstrapWitnesses {}
 
 impl Hash for BootstrapWitnesses {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.witnesses.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for BootstrapWitnesses {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.witnesses
-            .iter()
-            .map(|x| x.deref())
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for BootstrapWitnesses {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let witnesses_vec = <Vec<BootstrapWitness> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self::from_vec(witnesses_vec))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl JsonSchema for BootstrapWitnesses {
-    fn schema_name() -> String {
-        String::from("BootstrapWitnesses")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<BootstrapWitness>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<BootstrapWitness>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

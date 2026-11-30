@@ -26,16 +26,16 @@ impl NativeScriptSourceEnum {
         }
     }
 
-    pub fn set_required_signers(&mut self, key_hashes: &Ed25519KeyHashes) {
-        match self {
-            NativeScriptSourceEnum::NativeScript(_, required_signers) => {
-                *required_signers = Some(key_hashes.clone());
-            }
-            NativeScriptSourceEnum::RefInput(_, _, required_signers, _) => {
-                *required_signers = Some(key_hashes.clone());
-            }
-        }
-    }
+    pub fn set_required_signers(&mut self, key_hashes: &Ed25519KeyHashes) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[wasm_bindgen]

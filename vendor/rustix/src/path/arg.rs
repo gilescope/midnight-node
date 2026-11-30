@@ -97,44 +97,44 @@ pub fn option_into_with_c_str<T, F, A>(arg: Option<A>, f: F) -> io::Result<T>
 where
     A: Arg + Sized,
     F: FnOnce(Option<&CStr>) -> io::Result<T>,
-{
-    if let Some(arg) = arg {
-        arg.into_with_c_str(|p| f(Some(p)))
-    } else {
-        f(None)
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl Arg for &str {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        Ok(self)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(*self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
@@ -149,112 +149,112 @@ impl Arg for &str {
 #[cfg(feature = "alloc")]
 impl Arg for &String {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        Ok(self)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(String::as_str(self)).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_str().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        with_c_str(self.as_bytes(), f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Arg for String {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        Ok(self)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(self.as_str()).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(&CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Arg for &OsStr {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        OsStr::to_string_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        #[cfg(all(target_os = "wasi", target_env = "p2", not(wasip2)))]
-        return self.to_str().ok_or(io::Errno::INVAL)?.into_c_str();
-        #[cfg(any(wasip2, not(all(target_os = "wasi", target_env = "p2"))))]
-        return self.as_bytes().into_c_str();
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
@@ -273,103 +273,103 @@ impl Arg for &OsStr {
 #[cfg(feature = "std")]
 impl Arg for &OsString {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        OsString::as_os_str(self).to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_os_str().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_os_str().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.as_os_str().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Arg for OsString {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_os_str().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_os_str().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        #[cfg(all(target_os = "wasi", target_env = "p2", not(wasip2)))]
-        return self
-            .into_string()
-            .map_err(|_strng_err| io::Errno::INVAL)?
-            .into_c_str();
-        #[cfg(any(wasip2, not(all(target_os = "wasi", target_env = "p2"))))]
-        self.into_vec().into_c_str()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(&self.into_c_str()?)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Arg for &Path {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_os_str().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Path::to_string_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_os_str().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
@@ -384,432 +384,432 @@ impl Arg for &Path {
 #[cfg(feature = "std")]
 impl Arg for &PathBuf {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_os_str().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_path().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_path().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.as_os_str().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Arg for PathBuf {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_os_str().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_os_str().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.into_os_string().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.into_os_string().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Arg for &CStr {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.to_str().map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        CStr::to_string_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Borrowed(self))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Borrowed(self))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Arg for &CString {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.to_str().map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        CStr::to_string_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Borrowed(self))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Borrowed(self))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Arg for CString {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.to_str().map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        CStr::to_string_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Borrowed(self))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(self))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(&self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> Arg for Cow<'a, str> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        Ok(self)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(self.as_ref()).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            match self {
-                Cow::Owned(s) => CString::new(s),
-                Cow::Borrowed(s) => CString::new(s),
-            }
-            .map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        with_c_str(self.as_bytes(), f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> Arg for Cow<'a, OsStr> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        (**self).to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        (**self).to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        (&**self).into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        match self {
-            Cow::Owned(os) => os.into_c_str(),
-            Cow::Borrowed(os) => os.into_c_str(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        (&*self).into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> Arg for Cow<'a, CStr> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.to_str().map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        let borrow: &CStr = core::borrow::Borrow::borrow(self);
-        borrow.to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Borrowed(self))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(self)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(&self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> Arg for Component<'a> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_os_str().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_os_str().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_os_str().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_os_str().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.as_os_str().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> Arg for Components<'a> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_path().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_path().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_path().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_path().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.as_path().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> Arg for Iter<'a> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        self.as_path().to_str().ok_or(io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        self.as_path().to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        self.as_path().into_c_str()
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        self.as_path().into_c_str()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        self.as_path().into_with_c_str(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Arg for &[u8] {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        str::from_utf8(self).map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        String::from_utf8_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(*self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
@@ -824,122 +824,122 @@ impl Arg for &[u8] {
 #[cfg(feature = "alloc")]
 impl Arg for &Vec<u8> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        str::from_utf8(self).map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        String::from_utf8_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(self.as_slice()).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            CString::new(self.as_slice()).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        with_c_str(self, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Arg for Vec<u8> {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        str::from_utf8(self).map_err(|_utf8_err| io::Errno::INVAL)
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        String::from_utf8_lossy(self)
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Owned(
-            CString::new(self.as_slice()).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(
-            CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(&CString::new(self).map_err(|_cstr_err| io::Errno::INVAL)?)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Arg for DecInt {
     #[inline]
-    fn as_str(&self) -> io::Result<&str> {
-        Ok(self.as_str())
-    }
+    fn as_str(&self) -> io::Result<&str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self.as_str())
-    }
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> {
-        Ok(Cow::Borrowed(self.as_c_str()))
-    }
+    fn as_cow_c_str(&self) -> io::Result<Cow<'_, CStr>> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
     fn into_c_str<'b>(self) -> io::Result<Cow<'b, CStr>>
     where
         Self: 'b,
-    {
-        Ok(Cow::Owned(self.as_c_str().to_owned()))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_with_c_str<T, F>(self, f: F) -> io::Result<T>
     where
         Self: Sized,
         F: FnOnce(&CStr) -> io::Result<T>,
-    {
-        f(self.as_c_str())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Runs a closure with `bytes` passed in as a `&CStr`.

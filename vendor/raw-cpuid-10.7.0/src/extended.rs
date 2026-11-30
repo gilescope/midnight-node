@@ -42,9 +42,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn extended_signature(&self) -> u32 {
-        self.eax
-    }
+    pub fn extended_signature(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns package type on AMD.
     ///
@@ -53,9 +53,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn pkg_type(&self) -> u32 {
-        get_bits(self.ebx, 28, 31)
-    }
+    pub fn pkg_type(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns brand ID on AMD.
     ///
@@ -64,33 +64,33 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn brand_id(&self) -> u32 {
-        get_bits(self.ebx, 0, 15)
-    }
+    pub fn brand_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Is LAHF/SAHF available in 64-bit mode?
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_lahf_sahf(&self) -> bool {
-        self.ecx.contains(ExtendedFunctionInfoEcx::LAHF_SAHF)
-    }
+    pub fn has_lahf_sahf(&self) -> bool { unreachable!() 
+
+}
 
     /// Check support legacy cmp.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_cmp_legacy(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::CMP_LEGACY)
-    }
+    pub fn has_cmp_legacy(&self) -> bool { unreachable!() 
+
+}
 
     /// Secure virtual machine supported.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_svm(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::SVM)
-    }
+    pub fn has_svm(&self) -> bool { unreachable!() 
+
+}
 
     /// Extended APIC space.
     ///
@@ -99,17 +99,17 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_ext_apic_space(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::EXT_APIC_SPACE)
-    }
+    pub fn has_ext_apic_space(&self) -> bool { unreachable!() 
+
+}
 
     /// LOCK MOV CR0 means MOV CR8. See “MOV(CRn)” in APM3.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_alt_mov_cr8(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::ALTMOVCR8)
-    }
+    pub fn has_alt_mov_cr8(&self) -> bool { unreachable!() 
+
+}
 
     /// Is LZCNT available?
     ///
@@ -119,9 +119,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_lzcnt(&self) -> bool {
-        self.ecx.contains(ExtendedFunctionInfoEcx::LZCNT)
-    }
+    pub fn has_lzcnt(&self) -> bool { unreachable!() 
+
+}
 
     /// XTRQ, INSERTQ, MOVNTSS, and MOVNTSD instruction support.
     ///
@@ -129,18 +129,18 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_sse4a(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::SSE4A)
-    }
+    pub fn has_sse4a(&self) -> bool { unreachable!() 
+
+}
 
     /// Misaligned SSE mode. See “Misaligned Access Support Added for SSE Instructions” in
     /// APM1.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_misaligned_sse_mode(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::MISALIGNSSE)
-    }
+    pub fn has_misaligned_sse_mode(&self) -> bool { unreachable!() 
+
+}
 
     /// Is PREFETCHW available?
     ///
@@ -149,33 +149,33 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_prefetchw(&self) -> bool {
-        self.ecx.contains(ExtendedFunctionInfoEcx::PREFETCHW)
-    }
+    pub fn has_prefetchw(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates OS-visible workaround support
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_osvw(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::OSVW)
-    }
+    pub fn has_osvw(&self) -> bool { unreachable!() 
+
+}
 
     /// Instruction based sampling.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_ibs(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::IBS)
-    }
+    pub fn has_ibs(&self) -> bool { unreachable!() 
+
+}
 
     /// Extended operation support.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_xop(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::XOP)
-    }
+    pub fn has_xop(&self) -> bool { unreachable!() 
+
+}
 
     /// SKINIT and STGI are supported.
     ///
@@ -184,9 +184,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_skinit(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::SKINIT)
-    }
+    pub fn has_skinit(&self) -> bool { unreachable!() 
+
+}
 
     /// Watchdog timer support.
     ///
@@ -194,33 +194,33 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_wdt(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::WDT)
-    }
+    pub fn has_wdt(&self) -> bool { unreachable!() 
+
+}
 
     /// Lightweight profiling support
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_lwp(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::LWP)
-    }
+    pub fn has_lwp(&self) -> bool { unreachable!() 
+
+}
 
     /// Four-operand FMA instruction support.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_fma4(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::FMA4)
-    }
+    pub fn has_fma4(&self) -> bool { unreachable!() 
+
+}
 
     /// Trailing bit manipulation instruction support.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_tbm(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::TBM)
-    }
+    pub fn has_tbm(&self) -> bool { unreachable!() 
+
+}
 
     /// Topology extensions support.
     ///
@@ -228,9 +228,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_topology_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::TOPEXT)
-    }
+    pub fn has_topology_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// Processor performance counter extensions support.
     ///
@@ -238,9 +238,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_perf_cntr_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::PERFCTREXT)
-    }
+    pub fn has_perf_cntr_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// NB performance counter extensions support.
     ///
@@ -248,9 +248,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_nb_perf_cntr_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::PERFCTREXTNB)
-    }
+    pub fn has_nb_perf_cntr_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// Data access breakpoint extension.
     ///
@@ -258,9 +258,9 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_data_access_bkpt_extension(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::DATABRKPEXT)
-    }
+    pub fn has_data_access_bkpt_extension(&self) -> bool { unreachable!() 
+
+}
 
     /// Performance time-stamp counter.
     ///
@@ -268,73 +268,73 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_perf_tsc(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::PERFTSC)
-    }
+    pub fn has_perf_tsc(&self) -> bool { unreachable!() 
+
+}
 
     /// Support for L3 performance counter extension.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_perf_cntr_llc_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::PERFCTREXTLLC)
-    }
+    pub fn has_perf_cntr_llc_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// Support for MWAITX and MONITORX instructions.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_monitorx_mwaitx(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::MONITORX)
-    }
+    pub fn has_monitorx_mwaitx(&self) -> bool { unreachable!() 
+
+}
 
     /// Breakpoint Addressing masking extended to bit 31.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_addr_mask_extension(&self) -> bool {
-        self.vendor == Vendor::Amd && self.ecx.contains(ExtendedFunctionInfoEcx::ADDRMASKEXT)
-    }
+    pub fn has_addr_mask_extension(&self) -> bool { unreachable!() 
+
+}
 
     /// Are fast system calls available.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_syscall_sysret(&self) -> bool {
-        self.edx.contains(ExtendedFunctionInfoEdx::SYSCALL_SYSRET)
-    }
+    pub fn has_syscall_sysret(&self) -> bool { unreachable!() 
+
+}
 
     /// Is there support for execute disable bit.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_execute_disable(&self) -> bool {
-        self.edx.contains(ExtendedFunctionInfoEdx::EXECUTE_DISABLE)
-    }
+    pub fn has_execute_disable(&self) -> bool { unreachable!() 
+
+}
 
     /// AMD extensions to MMX instructions.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_mmx_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.edx.contains(ExtendedFunctionInfoEdx::MMXEXT)
-    }
+    pub fn has_mmx_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// FXSAVE and FXRSTOR instruction optimizations.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_fast_fxsave_fxstor(&self) -> bool {
-        self.vendor == Vendor::Amd && self.edx.contains(ExtendedFunctionInfoEdx::FFXSR)
-    }
+    pub fn has_fast_fxsave_fxstor(&self) -> bool { unreachable!() 
+
+}
 
     /// Is there support for 1GiB pages.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_1gib_pages(&self) -> bool {
-        self.edx.contains(ExtendedFunctionInfoEdx::GIB_PAGES)
-    }
+    pub fn has_1gib_pages(&self) -> bool { unreachable!() 
+
+}
 
     /// Check support for rdtscp instruction.
     ///
@@ -348,40 +348,40 @@ impl ExtendedProcessorFeatureIdentifiers {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_64bit_mode(&self) -> bool {
-        self.edx.contains(ExtendedFunctionInfoEdx::I64BIT_MODE)
-    }
+    pub fn has_64bit_mode(&self) -> bool { unreachable!() 
+
+}
 
     /// 3DNow AMD extensions.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_amd_3dnow_extensions(&self) -> bool {
-        self.vendor == Vendor::Amd && self.edx.contains(ExtendedFunctionInfoEdx::THREEDNOWEXT)
-    }
+    pub fn has_amd_3dnow_extensions(&self) -> bool { unreachable!() 
+
+}
 
     /// 3DNow extensions.
     ///
     /// # Platform
     /// ✅ AMD ❌ Intel (will return false)
-    pub fn has_3dnow(&self) -> bool {
-        self.vendor == Vendor::Amd && self.edx.contains(ExtendedFunctionInfoEdx::THREEDNOW)
-    }
+    pub fn has_3dnow(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Debug for ExtendedProcessorFeatureIdentifiers {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let mut ds = f.debug_struct("ExtendedProcessorFeatureIdentifiers");
-        ds.field("extended_signature", &self.extended_signature());
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        if self.vendor == Vendor::Amd {
-            ds.field("pkg_type", &self.pkg_type());
-            ds.field("brand_id", &self.brand_id());
-        }
-        ds.field("ecx_features", &self.ecx);
-        ds.field("edx_features", &self.edx);
-        ds.finish()
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -442,38 +442,38 @@ pub struct ProcessorBrandString {
 }
 
 impl ProcessorBrandString {
-    pub(crate) fn new(data: [CpuIdResult; 3]) -> Self {
-        Self { data }
-    }
+    pub(crate) fn new(data: [CpuIdResult; 3]) -> Self { unreachable!() 
+
+}
 
     /// Return the processor brand string as a rust string.
     ///
     /// For example:
     /// "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz".
-    pub fn as_str(&self) -> &str {
-        // Safety: CpuIdResult is laid out with repr(C), and the array
-        // self.data contains 3 contiguous elements.
-        let slice: &[u8] = unsafe {
-            slice::from_raw_parts(
-                self.data.as_ptr() as *const u8,
-                self.data.len() * size_of::<CpuIdResult>(),
-            )
-        };
+    pub fn as_str(&self) -> &str { unreachable!() 
 
-        // Brand terminated at nul byte or end, whichever comes first.
-        let slice = slice.split(|&x| x == 0).next().unwrap();
-        str::from_utf8(slice)
-            .unwrap_or("Invalid Processor Brand String")
-            .trim()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for ProcessorBrandString {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ProcessorBrandString")
-            .field("as_str", &self.as_str())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// L1 Cache and TLB Information (LEAF=0x8000_0005).
@@ -490,108 +490,108 @@ pub struct L1CacheTlbInfo {
 }
 
 impl L1CacheTlbInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: data.ebx,
-            ecx: data.ecx,
-            edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Data TLB associativity for 2-MB and 4-MB pages.
-    pub fn dtlb_2m_4m_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 24, 31) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn dtlb_2m_4m_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Data TLB number of entries for 2-MB and 4-MB pages.
     ///
     /// The value returned is for the number of entries available for the 2-MB page size;
     /// 4-MB pages require two 2-MB entries, so the number of entries available for the
     /// 4-MB page size is one-half the returned value.
-    pub fn dtlb_2m_4m_size(&self) -> u8 {
-        get_bits(self.eax, 16, 23) as u8
-    }
+    pub fn dtlb_2m_4m_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// Instruction TLB associativity for 2-MB and 4-MB pages.
-    pub fn itlb_2m_4m_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 8, 15) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn itlb_2m_4m_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Instruction TLB number of entries for 2-MB and 4-MB pages.
     ///
     /// The value returned is for the number of entries available for the 2-MB page size;
     /// 4-MB pages require two 2-MB entries, so the number of entries available for the
     /// 4-MB page size is one-half the returned value.
-    pub fn itlb_2m_4m_size(&self) -> u8 {
-        get_bits(self.eax, 0, 7) as u8
-    }
+    pub fn itlb_2m_4m_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// Data TLB associativity for 4K pages.
-    pub fn dtlb_4k_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 24, 31) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn dtlb_4k_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Data TLB number of entries for 4K pages.
-    pub fn dtlb_4k_size(&self) -> u8 {
-        get_bits(self.ebx, 16, 23) as u8
-    }
+    pub fn dtlb_4k_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// Instruction TLB associativity for 4K pages.
-    pub fn itlb_4k_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 8, 15) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn itlb_4k_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Instruction TLB number of entries for 4K pages.
-    pub fn itlb_4k_size(&self) -> u8 {
-        get_bits(self.ebx, 0, 7) as u8
-    }
+    pub fn itlb_4k_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 data cache size in KB
-    pub fn dcache_size(&self) -> u8 {
-        get_bits(self.ecx, 24, 31) as u8
-    }
+    pub fn dcache_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 data cache associativity.
-    pub fn dcache_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ecx, 16, 23) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn dcache_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L1 data cache lines per tag.
-    pub fn dcache_lines_per_tag(&self) -> u8 {
-        get_bits(self.ecx, 8, 15) as u8
-    }
+    pub fn dcache_lines_per_tag(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 data cache line size in bytes.
-    pub fn dcache_line_size(&self) -> u8 {
-        get_bits(self.ecx, 0, 7) as u8
-    }
+    pub fn dcache_line_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 instruction cache size in KB
-    pub fn icache_size(&self) -> u8 {
-        get_bits(self.edx, 24, 31) as u8
-    }
+    pub fn icache_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 instruction cache associativity.
-    pub fn icache_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.edx, 16, 23) as u8;
-        Associativity::for_l1(assoc_bits)
-    }
+    pub fn icache_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L1 instruction cache lines per tag.
-    pub fn icache_lines_per_tag(&self) -> u8 {
-        get_bits(self.edx, 8, 15) as u8
-    }
+    pub fn icache_lines_per_tag(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 instruction cache line size in bytes.
-    pub fn icache_line_size(&self) -> u8 {
-        get_bits(self.edx, 0, 7) as u8
-    }
+    pub fn icache_line_size(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// L2/L3 Cache and TLB Information (LEAF=0x8000_0006).
@@ -608,23 +608,23 @@ pub struct L2And3CacheTlbInfo {
 }
 
 impl L2And3CacheTlbInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: data.ebx,
-            ecx: data.ecx,
-            edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// L2 Data TLB associativity for 2-MB and 4-MB pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn dtlb_2m_4m_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 28, 31) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn dtlb_2m_4m_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Data TLB number of entries for 2-MB and 4-MB pages.
     ///
@@ -634,18 +634,18 @@ impl L2And3CacheTlbInfo {
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn dtlb_2m_4m_size(&self) -> u16 {
-        get_bits(self.eax, 16, 27) as u16
-    }
+    pub fn dtlb_2m_4m_size(&self) -> u16 { unreachable!() 
+
+}
 
     /// L2 Instruction TLB associativity for 2-MB and 4-MB pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn itlb_2m_4m_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 12, 15) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn itlb_2m_4m_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Instruction TLB number of entries for 2-MB and 4-MB pages.
     ///
@@ -655,101 +655,101 @@ impl L2And3CacheTlbInfo {
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn itlb_2m_4m_size(&self) -> u16 {
-        get_bits(self.eax, 0, 11) as u16
-    }
+    pub fn itlb_2m_4m_size(&self) -> u16 { unreachable!() 
+
+}
 
     /// L2 Data TLB associativity for 4K pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn dtlb_4k_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 28, 31) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn dtlb_4k_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Data TLB number of entries for 4K pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn dtlb_4k_size(&self) -> u16 {
-        get_bits(self.ebx, 16, 27) as u16
-    }
+    pub fn dtlb_4k_size(&self) -> u16 { unreachable!() 
+
+}
 
     /// L2 Instruction TLB associativity for 4K pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn itlb_4k_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 12, 15) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn itlb_4k_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Instruction TLB number of entries for 4K pages.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn itlb_4k_size(&self) -> u16 {
-        get_bits(self.ebx, 0, 11) as u16
-    }
+    pub fn itlb_4k_size(&self) -> u16 { unreachable!() 
+
+}
 
     /// L2 Cache Line size in bytes
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn l2cache_line_size(&self) -> u8 {
-        get_bits(self.ecx, 0, 7) as u8
-    }
+    pub fn l2cache_line_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 cache lines per tag.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn l2cache_lines_per_tag(&self) -> u8 {
-        get_bits(self.ecx, 8, 11) as u8
-    }
+    pub fn l2cache_lines_per_tag(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 Associativity field
     ///
     /// # Availability
     /// ✅ AMD ✅ Intel
-    pub fn l2cache_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ecx, 12, 15) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn l2cache_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Cache size in KB.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn l2cache_size(&self) -> u16 {
-        get_bits(self.ecx, 16, 31) as u16
-    }
+    pub fn l2cache_size(&self) -> u16 { unreachable!() 
+
+}
 
     /// L2 Cache Line size in bytes
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn l3cache_line_size(&self) -> u8 {
-        get_bits(self.edx, 0, 7) as u8
-    }
+    pub fn l3cache_line_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 cache lines per tag.
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn l3cache_lines_per_tag(&self) -> u8 {
-        get_bits(self.edx, 8, 11) as u8
-    }
+    pub fn l3cache_lines_per_tag(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 Associativity field
     ///
     /// # Availability
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn l3cache_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.edx, 12, 15) as u8;
-        Associativity::for_l3(assoc_bits)
-    }
+    pub fn l3cache_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// Specifies the L3 cache size range
     ///
@@ -757,9 +757,9 @@ impl L2And3CacheTlbInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn l3cache_size(&self) -> u16 {
-        get_bits(self.edx, 18, 31) as u16
-    }
+    pub fn l3cache_size(&self) -> u16 { unreachable!() 
+
+}
 }
 
 /// Info about cache Associativity.
@@ -774,57 +774,57 @@ pub enum Associativity {
 }
 
 impl Display for Associativity {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        let s = match self {
-            Associativity::Disabled => "Disabled",
-            Associativity::DirectMapped => "Direct mapped",
-            Associativity::NWay(n) => {
-                return write!(f, "NWay({})", n);
-            }
-            Associativity::FullyAssociative => "Fully associative",
-            Associativity::Unknown => "Unknown (check leaf 0x8000_001d)",
-        };
-        f.write_str(s)
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Associativity {
     /// Constructor for L1 Cache and TLB Associativity Field Encodings
-    fn for_l1(n: u8) -> Associativity {
-        match n {
-            0x0 => Associativity::Disabled, // Intel only, AMD is reserved
-            0x1 => Associativity::DirectMapped,
-            0x2..=0xfe => Associativity::NWay(n),
-            0xff => Associativity::FullyAssociative,
-        }
-    }
+    fn for_l1(n: u8) -> Associativity { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Constructor for L2 Cache and TLB Associativity Field Encodings
-    fn for_l2(n: u8) -> Associativity {
-        match n {
-            0x0 => Associativity::Disabled,
-            0x1 => Associativity::DirectMapped,
-            0x2 => Associativity::NWay(2),
-            0x4 => Associativity::NWay(4),
-            0x5 => Associativity::NWay(6), // Reserved on Intel
-            0x6 => Associativity::NWay(8),
-            // 0x7 => SDM states: "See CPUID leaf 04H, sub-leaf 2"
-            0x8 => Associativity::NWay(16),
-            0x9 => Associativity::Unknown, // Intel: Reserved, AMD: Value for all fields should be determined from Fn8000_001D
-            0xa => Associativity::NWay(32),
-            0xb => Associativity::NWay(48),
-            0xc => Associativity::NWay(64),
-            0xd => Associativity::NWay(96),
-            0xe => Associativity::NWay(128),
-            0xF => Associativity::FullyAssociative,
-            _ => Associativity::Unknown,
-        }
-    }
+    fn for_l2(n: u8) -> Associativity { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructor for L2 Cache and TLB Associativity Field Encodings
-    fn for_l3(n: u8) -> Associativity {
-        Associativity::for_l2(n)
-    }
+    fn for_l3(n: u8) -> Associativity { unreachable!() 
+
+}
 }
 
 /// Processor Power Management and RAS Capabilities (LEAF=0x8000_0007).
@@ -859,9 +859,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_mca_overflow_recovery(&self) -> bool {
-        self.ebx.contains(RasCapabilities::MCAOVFLRECOV)
-    }
+    pub fn has_mca_overflow_recovery(&self) -> bool { unreachable!() 
+
+}
 
     /// Has Software uncorrectable error containment and recovery capability?
     ///
@@ -871,9 +871,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_succor(&self) -> bool {
-        self.ebx.contains(RasCapabilities::SUCCOR)
-    }
+    pub fn has_succor(&self) -> bool { unreachable!() 
+
+}
 
     /// Has Hardware assert supported?
     ///
@@ -881,9 +881,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_hwa(&self) -> bool {
-        self.ebx.contains(RasCapabilities::HWA)
-    }
+    pub fn has_hwa(&self) -> bool { unreachable!() 
+
+}
 
     /// Specifies the ratio of the compute unit power accumulator sample period
     /// to the TSC counter period.
@@ -892,17 +892,17 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn cpu_pwr_sample_time_ratio(&self) -> u32 {
-        self.ecx
-    }
+    pub fn cpu_pwr_sample_time_ratio(&self) -> u32 { unreachable!() 
+
+}
 
     /// Is Temperature Sensor available?
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_ts(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::TS)
-    }
+    pub fn has_ts(&self) -> bool { unreachable!() 
+
+}
 
     /// Frequency ID control.
     ///
@@ -911,9 +911,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_freq_id_ctrl(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::FID)
-    }
+    pub fn has_freq_id_ctrl(&self) -> bool { unreachable!() 
+
+}
 
     /// Voltage ID control.
     ///
@@ -922,33 +922,33 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_volt_id_ctrl(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::VID)
-    }
+    pub fn has_volt_id_ctrl(&self) -> bool { unreachable!() 
+
+}
 
     /// Has THERMTRIP?
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_thermtrip(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::TTP)
-    }
+    pub fn has_thermtrip(&self) -> bool { unreachable!() 
+
+}
 
     /// Hardware thermal control (HTC)?
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_tm(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::TM)
-    }
+    pub fn has_tm(&self) -> bool { unreachable!() 
+
+}
 
     /// Has 100 MHz multiplier Control?
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_100mhz_steps(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::MHZSTEPS100)
-    }
+    pub fn has_100mhz_steps(&self) -> bool { unreachable!() 
+
+}
 
     /// Has Hardware P-state control?
     ///
@@ -957,9 +957,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_hw_pstate(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::HWPSTATE)
-    }
+    pub fn has_hw_pstate(&self) -> bool { unreachable!() 
+
+}
 
     /// Is Invariant TSC available?
     ///
@@ -973,9 +973,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_cpb(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::CPB)
-    }
+    pub fn has_cpb(&self) -> bool { unreachable!() 
+
+}
 
     /// Has Read-only effective frequency interface?
     ///
@@ -985,9 +985,9 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_ro_effective_freq_iface(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::EFFFREQRO)
-    }
+    pub fn has_ro_effective_freq_iface(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for processor feedback interface.
     ///
@@ -996,17 +996,17 @@ impl ApmInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_feedback_iface(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::PROCFEEDBACKIF)
-    }
+    pub fn has_feedback_iface(&self) -> bool { unreachable!() 
+
+}
 
     /// Has Processor power reporting interface?
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_power_reporting_iface(&self) -> bool {
-        self.edx.contains(ApmInfoEdx::PROCPWRREPORT)
-    }
+    pub fn has_power_reporting_iface(&self) -> bool { unreachable!() 
+
+}
 }
 
 bitflags! {
@@ -1055,30 +1055,30 @@ pub struct ProcessorCapacityAndFeatureInfo {
 }
 
 impl ProcessorCapacityAndFeatureInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: ProcessorCapacityAndFeatureEbx::from_bits_truncate(data.ebx),
-            ecx: data.ecx,
-            edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Physical Address Bits
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn physical_address_bits(&self) -> u8 {
-        get_bits(self.eax, 0, 7) as u8
-    }
+    pub fn physical_address_bits(&self) -> u8 { unreachable!() 
+
+}
 
     /// Linear Address Bits
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn linear_address_bits(&self) -> u8 {
-        get_bits(self.eax, 8, 15) as u8
-    }
+    pub fn linear_address_bits(&self) -> u8 { unreachable!() 
+
+}
 
     /// Guest Physical Address Bits
     ///
@@ -1088,94 +1088,94 @@ impl ProcessorCapacityAndFeatureInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn guest_physical_address_bits(&self) -> u8 {
-        get_bits(self.eax, 16, 23) as u8
-    }
+    pub fn guest_physical_address_bits(&self) -> u8 { unreachable!() 
+
+}
 
     /// CLZERO instruction supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_cl_zero(&self) -> bool {
-        self.ebx.contains(ProcessorCapacityAndFeatureEbx::CLZERO)
-    }
+    pub fn has_cl_zero(&self) -> bool { unreachable!() 
+
+}
 
     /// Instruction Retired Counter MSR available if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_inst_ret_cntr_msr(&self) -> bool {
-        self.ebx
-            .contains(ProcessorCapacityAndFeatureEbx::INST_RETCNT_MSR)
-    }
+    pub fn has_inst_ret_cntr_msr(&self) -> bool { unreachable!() 
+
+
+}
 
     /// FP Error Pointers Restored by XRSTOR if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_restore_fp_error_ptrs(&self) -> bool {
-        self.ebx
-            .contains(ProcessorCapacityAndFeatureEbx::RSTR_FP_ERR_PTRS)
-    }
+    pub fn has_restore_fp_error_ptrs(&self) -> bool { unreachable!() 
+
+
+}
 
     /// INVLPGB and TLBSYNC instruction supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_invlpgb(&self) -> bool {
-        self.ebx.contains(ProcessorCapacityAndFeatureEbx::INVLPGB)
-    }
+    pub fn has_invlpgb(&self) -> bool { unreachable!() 
+
+}
 
     /// RDPRU instruction supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_rdpru(&self) -> bool {
-        self.ebx.contains(ProcessorCapacityAndFeatureEbx::RDPRU)
-    }
+    pub fn has_rdpru(&self) -> bool { unreachable!() 
+
+}
 
     /// MCOMMIT instruction supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_mcommit(&self) -> bool {
-        self.ebx.contains(ProcessorCapacityAndFeatureEbx::MCOMMIT)
-    }
+    pub fn has_mcommit(&self) -> bool { unreachable!() 
+
+}
 
     /// WBNOINVD instruction supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_wbnoinvd(&self) -> bool {
-        self.ebx.contains(ProcessorCapacityAndFeatureEbx::WBNOINVD)
-    }
+    pub fn has_wbnoinvd(&self) -> bool { unreachable!() 
+
+}
 
     /// WBINVD/WBNOINVD are interruptible if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_int_wbinvd(&self) -> bool {
-        self.ebx
-            .contains(ProcessorCapacityAndFeatureEbx::INT_WBINVD)
-    }
+    pub fn has_int_wbinvd(&self) -> bool { unreachable!() 
+
+
+}
 
     /// EFER.LMSLE is unsupported if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_unsupported_efer_lmsle(&self) -> bool {
-        self.ebx
-            .contains(ProcessorCapacityAndFeatureEbx::EFER_LMSLE_UNSUPP)
-    }
+    pub fn has_unsupported_efer_lmsle(&self) -> bool { unreachable!() 
+
+
+}
 
     /// INVLPGB support for invalidating guest nested translations if set.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn has_invlpgb_nested(&self) -> bool {
-        self.ebx
-            .contains(ProcessorCapacityAndFeatureEbx::INVLPGB_NESTED)
-    }
+    pub fn has_invlpgb_nested(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Performance time-stamp counter size (in bits).
     ///
@@ -1183,16 +1183,16 @@ impl ProcessorCapacityAndFeatureInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=false)
-    pub fn perf_tsc_size(&self) -> usize {
-        let s = get_bits(self.ecx, 16, 17) as u8;
-        match s & 0b11 {
-            0b00 => 40,
-            0b01 => 48,
-            0b10 => 56,
-            0b11 => 64,
-            _ => unreachable!("AND with 0b11 in match"),
-        }
-    }
+    pub fn perf_tsc_size(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// APIC ID size.
     ///
@@ -1202,9 +1202,9 @@ impl ProcessorCapacityAndFeatureInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn apic_id_size(&self) -> u8 {
-        get_bits(self.ecx, 12, 15) as u8
-    }
+    pub fn apic_id_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// The size of the `apic_id_size` field determines the maximum number of
     /// logical processors (MNLP) that the package could theoretically support,
@@ -1215,71 +1215,71 @@ impl ProcessorCapacityAndFeatureInfo {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn maximum_logical_processors(&self) -> usize {
-        usize::pow(2, self.apic_id_size() as u32)
-    }
+    pub fn maximum_logical_processors(&self) -> usize { unreachable!() 
+
+}
 
     /// Number of physical threads in the processor.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn num_phys_threads(&self) -> usize {
-        get_bits(self.ecx, 0, 7) as usize + 1
-    }
+    pub fn num_phys_threads(&self) -> usize { unreachable!() 
+
+}
 
     /// Maximum page count for INVLPGB instruction.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn invlpgb_max_pages(&self) -> u16 {
-        get_bits(self.edx, 0, 15) as u16
-    }
+    pub fn invlpgb_max_pages(&self) -> u16 { unreachable!() 
+
+}
 
     /// The maximum ECX value recognized by RDPRU.
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved=0)
-    pub fn max_rdpru_id(&self) -> u16 {
-        get_bits(self.edx, 16, 31) as u16
-    }
+    pub fn max_rdpru_id(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl Debug for ProcessorCapacityAndFeatureInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ProcessorCapacityAndFeatureInfo")
-            .field("physical_address_bits", &self.physical_address_bits())
-            .field("linear_address_bits", &self.linear_address_bits())
-            .field(
-                "guest_physical_address_bits",
-                &self.guest_physical_address_bits(),
-            )
-            .field("has_cl_zero", &self.has_cl_zero())
-            .field("has_inst_ret_cntr_msr", &self.has_inst_ret_cntr_msr())
-            .field(
-                "has_restore_fp_error_ptrs",
-                &self.has_restore_fp_error_ptrs(),
-            )
-            .field("has_invlpgb", &self.has_invlpgb())
-            .field("has_rdpru", &self.has_rdpru())
-            .field("has_mcommit", &self.has_mcommit())
-            .field("has_wbnoinvd", &self.has_wbnoinvd())
-            .field("has_int_wbinvd", &self.has_int_wbinvd())
-            .field(
-                "has_unsupported_efer_lmsle",
-                &self.has_unsupported_efer_lmsle(),
-            )
-            .field("has_invlpgb_nested", &self.has_invlpgb_nested())
-            .field("perf_tsc_size", &self.perf_tsc_size())
-            .field("apic_id_size", &self.apic_id_size())
-            .field(
-                "maximum_logical_processors",
-                &self.maximum_logical_processors(),
-            )
-            .field("num_phys_threads", &self.num_phys_threads())
-            .field("invlpgb_max_pages", &self.invlpgb_max_pages())
-            .field("max_rdpru_id", &self.max_rdpru_id())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -1317,119 +1317,119 @@ pub struct SvmFeatures {
 }
 
 impl SvmFeatures {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: data.ebx,
-            _ecx: data.ecx,
-            edx: SvmFeaturesEdx::from_bits_truncate(data.edx),
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// SVM revision number.
-    pub fn revision(&self) -> u8 {
-        get_bits(self.eax, 0, 7) as u8
-    }
+    pub fn revision(&self) -> u8 { unreachable!() 
+
+}
 
     /// Number of available address space identifiers (ASID).
-    pub fn supported_asids(&self) -> u32 {
-        self.ebx
-    }
+    pub fn supported_asids(&self) -> u32 { unreachable!() 
+
+}
 
     /// Nested paging supported if set.
-    pub fn has_nested_paging(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::NP)
-    }
+    pub fn has_nested_paging(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for LBR Virtualization.
-    pub fn has_lbr_virtualization(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::LBR_VIRT)
-    }
+    pub fn has_lbr_virtualization(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for SVM-Lock if set.
-    pub fn has_svm_lock(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::SVML)
-    }
+    pub fn has_svm_lock(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for NRIP save on #VMEXIT if set.
-    pub fn has_nrip(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::NRIPS)
-    }
+    pub fn has_nrip(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for MSR TSC ratio (MSR `0xC000_0104`) if set.
-    pub fn has_tsc_rate_msr(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::TSC_RATE_MSR)
-    }
+    pub fn has_tsc_rate_msr(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for VMCB clean bits if set.
-    pub fn has_vmcb_clean_bits(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::VMCB_CLEAN)
-    }
+    pub fn has_vmcb_clean_bits(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates that TLB flush events, including CR3 writes and CR4.PGE toggles, flush
     /// only the current ASID's TLB entries.
     ///
     /// Also indicates support for the extended VMCB TLB_Control.
-    pub fn has_flush_by_asid(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::FLUSH_BY_ASID)
-    }
+    pub fn has_flush_by_asid(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for the decode assists if set.
-    pub fn has_decode_assists(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::DECODE_ASSISTS)
-    }
+    pub fn has_decode_assists(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for the pause intercept filter if set.
-    pub fn has_pause_filter(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::PAUSE_FILTER)
-    }
+    pub fn has_pause_filter(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates support for the PAUSE filter cycle count threshold if set.
-    pub fn has_pause_filter_threshold(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::PAUSE_FILTER_THRESHOLD)
-    }
+    pub fn has_pause_filter_threshold(&self) -> bool { unreachable!() 
+
+}
 
     /// Support for the AMD advanced virtual interrupt controller if set.
-    pub fn has_avic(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::AVIC)
-    }
+    pub fn has_avic(&self) -> bool { unreachable!() 
+
+}
 
     /// VMSAVE and VMLOAD virtualization supported if set.
-    pub fn has_vmsave_virtualization(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::VMSAVE_VIRT)
-    }
+    pub fn has_vmsave_virtualization(&self) -> bool { unreachable!() 
+
+}
 
     /// GIF -- virtualized global interrupt flag if set.
-    pub fn has_gif(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::VGIF)
-    }
+    pub fn has_gif(&self) -> bool { unreachable!() 
+
+}
 
     /// Guest Mode Execution Trap supported if set.
-    pub fn has_gmet(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::GMET)
-    }
+    pub fn has_gmet(&self) -> bool { unreachable!() 
+
+}
 
     /// SVM supervisor shadow stack restrictions if set.
-    pub fn has_sss_check(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::SSS_CHECK)
-    }
+    pub fn has_sss_check(&self) -> bool { unreachable!() 
+
+}
 
     /// SPEC_CTRL virtualization supported if set.
-    pub fn has_spec_ctrl(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::SPEC_CTRL)
-    }
+    pub fn has_spec_ctrl(&self) -> bool { unreachable!() 
+
+}
 
     /// When host `CR4.MCE=1` and guest `CR4.MCE=0`, machine check exceptions (`#MC`) in a
     /// guest do not cause shutdown and are always intercepted if set.
-    pub fn has_host_mce_override(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::HOST_MCE_OVERRIDE)
-    }
+    pub fn has_host_mce_override(&self) -> bool { unreachable!() 
+
+}
 
     /// Support for INVLPGB/TLBSYNC hypervisor enable in VMCB and TLBSYNC intercept if
     /// set.
-    pub fn has_tlb_ctrl(&self) -> bool {
-        self.edx.contains(SvmFeaturesEdx::TLB_CTL)
-    }
+    pub fn has_tlb_ctrl(&self) -> bool { unreachable!() 
+
+}
 }
 
 bitflags! {
@@ -1472,58 +1472,58 @@ pub struct Tlb1gbPageInfo {
 }
 
 impl Tlb1gbPageInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: data.ebx,
-            _ecx: data.ecx,
-            _edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// L1 Data TLB associativity for 1-GB pages.
-    pub fn dtlb_l1_1gb_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 28, 31) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn dtlb_l1_1gb_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L1 Data TLB number of entries for 1-GB pages.
-    pub fn dtlb_l1_1gb_size(&self) -> u8 {
-        get_bits(self.eax, 16, 27) as u8
-    }
+    pub fn dtlb_l1_1gb_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L1 Instruction TLB associativity for 1-GB pages.
-    pub fn itlb_l1_1gb_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.eax, 12, 15) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn itlb_l1_1gb_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L1 Instruction TLB number of entries for 1-GB pages.
-    pub fn itlb_l1_1gb_size(&self) -> u8 {
-        get_bits(self.eax, 0, 11) as u8
-    }
+    pub fn itlb_l1_1gb_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 Data TLB associativity for 1-GB pages.
-    pub fn dtlb_l2_1gb_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 28, 31) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn dtlb_l2_1gb_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Data TLB number of entries for 1-GB pages.
-    pub fn dtlb_l2_1gb_size(&self) -> u8 {
-        get_bits(self.ebx, 16, 27) as u8
-    }
+    pub fn dtlb_l2_1gb_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// L2 Instruction TLB associativity for 1-GB pages.
-    pub fn itlb_l2_1gb_associativity(&self) -> Associativity {
-        let assoc_bits = get_bits(self.ebx, 12, 15) as u8;
-        Associativity::for_l2(assoc_bits)
-    }
+    pub fn itlb_l2_1gb_associativity(&self) -> Associativity { unreachable!() 
+
+
+}
 
     /// L2 Instruction TLB number of entries for 1-GB pages.
-    pub fn itlb_l2_1gb_size(&self) -> u8 {
-        get_bits(self.ebx, 0, 11) as u8
-    }
+    pub fn itlb_l2_1gb_size(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Performance Optimization Identifier (LEAF=0x8000_001A).
@@ -1543,30 +1543,30 @@ pub struct PerformanceOptimizationInfo {
 }
 
 impl PerformanceOptimizationInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: PerformanceOptimizationInfoEax::from_bits_truncate(data.eax),
-            _ebx: data.ebx,
-            _ecx: data.ecx,
-            _edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The internal FP/SIMD execution datapath is 128 bits wide if set.
-    pub fn has_fp128(&self) -> bool {
-        self.eax.contains(PerformanceOptimizationInfoEax::FP128)
-    }
+    pub fn has_fp128(&self) -> bool { unreachable!() 
+
+}
 
     /// MOVU (Move Unaligned) SSE instructions are efficient more than
     /// MOVL/MOVH SSE if set.
-    pub fn has_movu(&self) -> bool {
-        self.eax.contains(PerformanceOptimizationInfoEax::MOVU)
-    }
+    pub fn has_movu(&self) -> bool { unreachable!() 
+
+}
 
     /// The internal FP/SIMD execution datapath is 256 bits wide if set.
-    pub fn has_fp256(&self) -> bool {
-        self.eax.contains(PerformanceOptimizationInfoEax::FP256)
-    }
+    pub fn has_fp256(&self) -> bool { unreachable!() 
+
+}
 }
 
 bitflags! {
@@ -1593,57 +1593,57 @@ pub struct ProcessorTopologyInfo {
 }
 
 impl ProcessorTopologyInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: data.eax,
-            ebx: data.ebx,
-            ecx: data.ecx,
-            _edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// x2APIC ID
-    pub fn x2apic_id(&self) -> u32 {
-        self.eax
-    }
+    pub fn x2apic_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Core ID
     ///
     /// # Note
     /// `Core ID` means `Compute Unit ID` if AMD Family 15h-16h Processors.
-    pub fn core_id(&self) -> u8 {
-        get_bits(self.ebx, 0, 7) as u8
-    }
+    pub fn core_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Threads per core
     ///
     /// # Note
     /// `Threads per Core` means `Cores per Compute Unit` if AMD Family 15h-16h Processors.
-    pub fn threads_per_core(&self) -> u8 {
-        get_bits(self.ebx, 8, 15) as u8 + 1
-    }
+    pub fn threads_per_core(&self) -> u8 { unreachable!() 
+
+}
 
     /// Node ID
-    pub fn node_id(&self) -> u8 {
-        get_bits(self.ecx, 0, 7) as u8
-    }
+    pub fn node_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Nodes per processor
-    pub fn nodes_per_processor(&self) -> u8 {
-        get_bits(self.ecx, 8, 10) as u8 + 1
-    }
+    pub fn nodes_per_processor(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl Debug for ProcessorTopologyInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ProcessorTopologyInfo")
-            .field("x2apic_id", &self.x2apic_id())
-            .field("core_id", &self.core_id())
-            .field("threads_per_core", &self.threads_per_core())
-            .field("node_id", &self.node_id())
-            .field("nodes_per_processor", &self.nodes_per_processor())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Encrypted Memory Capabilities (LEAF=0x8000_001F).
@@ -1660,99 +1660,99 @@ pub struct MemoryEncryptionInfo {
 }
 
 impl MemoryEncryptionInfo {
-    pub(crate) fn new(data: CpuIdResult) -> Self {
-        Self {
-            eax: MemoryEncryptionInfoEax::from_bits_truncate(data.eax),
-            ebx: data.ebx,
-            ecx: data.ecx,
-            edx: data.edx,
-        }
-    }
+    pub(crate) fn new(data: CpuIdResult) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Secure Memory Encryption is supported if set.
-    pub fn has_sme(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::SME)
-    }
+    pub fn has_sme(&self) -> bool { unreachable!() 
+
+}
 
     /// Secure Encrypted Virtualization is supported if set.
-    pub fn has_sev(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::SEV)
-    }
+    pub fn has_sev(&self) -> bool { unreachable!() 
+
+}
 
     /// The Page Flush MSR is available if set.
-    pub fn has_page_flush_msr(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::PAGE_FLUSH_MSR)
-    }
+    pub fn has_page_flush_msr(&self) -> bool { unreachable!() 
+
+}
 
     /// SEV Encrypted State is supported if set.
-    pub fn has_sev_es(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::SEV_ES)
-    }
+    pub fn has_sev_es(&self) -> bool { unreachable!() 
+
+}
 
     /// SEV Secure Nested Paging supported if set.
-    pub fn has_sev_snp(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::SEV_SNP)
-    }
+    pub fn has_sev_snp(&self) -> bool { unreachable!() 
+
+}
 
     /// VM Permission Levels supported if set.
-    pub fn has_vmpl(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::VMPL)
-    }
+    pub fn has_vmpl(&self) -> bool { unreachable!() 
+
+}
 
     /// Hardware cache coherency across encryption domains enforced if set.
-    pub fn has_hw_enforced_cache_coh(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::HWENFCACHECOH)
-    }
+    pub fn has_hw_enforced_cache_coh(&self) -> bool { unreachable!() 
+
+}
 
     /// SEV guest execution only allowed from a 64-bit host if set.
-    pub fn has_64bit_mode(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::HOST64)
-    }
+    pub fn has_64bit_mode(&self) -> bool { unreachable!() 
+
+}
 
     /// Restricted Injection supported if set.
-    pub fn has_restricted_injection(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::RESTINJECT)
-    }
+    pub fn has_restricted_injection(&self) -> bool { unreachable!() 
+
+}
 
     /// Alternate Injection supported if set.
-    pub fn has_alternate_injection(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::ALTINJECT)
-    }
+    pub fn has_alternate_injection(&self) -> bool { unreachable!() 
+
+}
 
     /// Full debug state swap supported for SEV-ES guests.
-    pub fn has_debug_swap(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::DBGSWP)
-    }
+    pub fn has_debug_swap(&self) -> bool { unreachable!() 
+
+}
 
     /// Disallowing IBS use by the host supported if set.
-    pub fn has_prevent_host_ibs(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::PREVHOSTIBS)
-    }
+    pub fn has_prevent_host_ibs(&self) -> bool { unreachable!() 
+
+}
 
     /// Virtual Transparent Encryption supported if set.
-    pub fn has_vte(&self) -> bool {
-        self.eax.contains(MemoryEncryptionInfoEax::VTE)
-    }
+    pub fn has_vte(&self) -> bool { unreachable!() 
+
+}
 
     /// C-bit location in page table entry
-    pub fn c_bit_position(&self) -> u8 {
-        get_bits(self.ebx, 0, 5) as u8
-    }
+    pub fn c_bit_position(&self) -> u8 { unreachable!() 
+
+}
 
     /// Physical Address bit reduction
-    pub fn physical_address_reduction(&self) -> u8 {
-        get_bits(self.ebx, 6, 11) as u8
-    }
+    pub fn physical_address_reduction(&self) -> u8 { unreachable!() 
+
+}
 
     /// Number of encrypted guests supported simultaneouslys
-    pub fn max_encrypted_guests(&self) -> u32 {
-        self.ecx
-    }
+    pub fn max_encrypted_guests(&self) -> u32 { unreachable!() 
+
+}
 
     /// Minimum ASID value for an SEV enabled, SEV-ES disabled guest
-    pub fn min_sev_no_es_asid(&self) -> u32 {
-        self.edx
-    }
+    pub fn min_sev_no_es_asid(&self) -> u32 { unreachable!() 
+
+}
 }
 
 bitflags! {

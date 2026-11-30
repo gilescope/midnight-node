@@ -119,24 +119,24 @@ pub unsafe trait Contiguous: Copy + 'static {
   /// demons at that point anyway ;).
   #[inline]
   #[cfg_attr(feature = "track_caller", track_caller)]
-  fn from_integer(value: Self::Int) -> Option<Self> {
-    // Guard against an illegal implementation of Contiguous. Annoyingly we
-    // can't rely on `transmute` to do this for us (see below), but
-    // whatever, this gets compiled into nothing in release.
-    assert!(size_of::<Self>() == size_of::<Self::Int>());
-    if Self::MIN_VALUE <= value && value <= Self::MAX_VALUE {
-      // SAFETY: We've checked their bounds (and their size, even though
-      // they've sworn under the Oath Of Unsafe Rust that that already
-      // matched) so this is allowed by `Contiguous`'s unsafe contract.
-      //
-      // So, the `transmute!`. ideally we'd use transmute here, which
-      // is more obviously safe. Sadly, we can't, as these types still
-      // have unspecified sizes.
-      Some(unsafe { transmute!(value) })
-    } else {
-      None
-    }
-  }
+  fn from_integer(value: Self::Int) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Perform the conversion from `C` into the underlying integral type. This
   /// mostly exists otherwise generic code would need unsafe for the `value as
@@ -155,19 +155,19 @@ pub unsafe trait Contiguous: Copy + 'static {
   /// demons at that point anyway ;).
   #[inline]
   #[cfg_attr(feature = "track_caller", track_caller)]
-  fn into_integer(self) -> Self::Int {
-    // Guard against an illegal implementation of Contiguous. Annoyingly we
-    // can't rely on `transmute` to do the size check for us (see
-    // `from_integer's comment`), but whatever, this gets compiled into
-    // nothing in release. Note that we don't check the result of cast
-    assert!(size_of::<Self>() == size_of::<Self::Int>());
+  fn into_integer(self) -> Self::Int { unreachable!() 
 
-    // SAFETY: The unsafe contract requires that these have identical
-    // representations, and that the range be entirely valid. Using
-    // transmute! instead of transmute here is annoying, but is required
-    // as `Self` and `Self::Int` have unspecified sizes still.
-    unsafe { transmute!(self) }
-  }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_contiguous {

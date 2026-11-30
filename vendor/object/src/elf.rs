@@ -886,15 +886,15 @@ impl<E: Endian> Sym32<E> {
 
     /// Set the `st_info` field given the `st_bind` and `st_type` components.
     #[inline]
-    pub fn set_st_info(&mut self, st_bind: u8, st_type: u8) {
-        self.st_info = (st_bind << 4) + (st_type & 0xf);
-    }
+    pub fn set_st_info(&mut self, st_bind: u8, st_type: u8) { unreachable!() 
+
+}
 
     /// Get the `st_visibility` component of the `st_info` field.
     #[inline]
-    pub fn st_visibility(&self) -> u8 {
-        self.st_other & 0x3
-    }
+    pub fn st_visibility(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Symbol table entry.
@@ -936,15 +936,15 @@ impl<E: Endian> Sym64<E> {
 
     /// Set the `st_info` field given the `st_bind` and `st_type` components.
     #[inline]
-    pub fn set_st_info(&mut self, st_bind: u8, st_type: u8) {
-        self.st_info = (st_bind << 4) + (st_type & 0xf);
-    }
+    pub fn set_st_info(&mut self, st_bind: u8, st_type: u8) { unreachable!() 
+
+}
 
     /// Get the `st_visibility` component of the `st_info` field.
     #[inline]
-    pub fn st_visibility(&self) -> u8 {
-        self.st_other & 0x3
-    }
+    pub fn st_visibility(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Additional information about a `Sym32`.
@@ -1057,15 +1057,15 @@ pub struct Rel32<E: Endian> {
 impl<E: Endian> Rel32<E> {
     /// Get the `r_sym` component of the `r_info` field.
     #[inline]
-    pub fn r_sym(&self, endian: E) -> u32 {
-        self.r_info.get(endian) >> 8
-    }
+    pub fn r_sym(&self, endian: E) -> u32 { unreachable!() 
+
+}
 
     /// Get the `r_type` component of the `r_info` field.
     #[inline]
-    pub fn r_type(&self, endian: E) -> u32 {
-        self.r_info.get(endian) & 0xff
-    }
+    pub fn r_type(&self, endian: E) -> u32 { unreachable!() 
+
+}
 
     /// Calculate the `r_info` field given the `r_sym` and `r_type` components.
     pub fn r_info(endian: E, r_sym: u32, r_type: u8) -> U32<E> {
@@ -1073,9 +1073,9 @@ impl<E: Endian> Rel32<E> {
     }
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u8) {
-        self.r_info = Self::r_info(endian, r_sym, r_type)
-    }
+    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u8) { unreachable!() 
+
+}
 }
 
 /// Relocation table entry with explicit addend.
@@ -1093,35 +1093,35 @@ pub struct Rela32<E: Endian> {
 impl<E: Endian> Rela32<E> {
     /// Get the `r_sym` component of the `r_info` field.
     #[inline]
-    pub fn r_sym(&self, endian: E) -> u32 {
-        self.r_info.get(endian) >> 8
-    }
+    pub fn r_sym(&self, endian: E) -> u32 { unreachable!() 
+
+}
 
     /// Get the `r_type` component of the `r_info` field.
     #[inline]
-    pub fn r_type(&self, endian: E) -> u32 {
-        self.r_info.get(endian) & 0xff
-    }
+    pub fn r_type(&self, endian: E) -> u32 { unreachable!() 
+
+}
 
     /// Calculate the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn r_info(endian: E, r_sym: u32, r_type: u8) -> U32<E> {
-        U32::new(endian, (r_sym << 8) | u32::from(r_type))
-    }
+    pub fn r_info(endian: E, r_sym: u32, r_type: u8) -> U32<E> { unreachable!() 
+
+}
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u8) {
-        self.r_info = Self::r_info(endian, r_sym, r_type)
-    }
+    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u8) { unreachable!() 
+
+}
 }
 
 impl<E: Endian> From<Rel32<E>> for Rela32<E> {
-    fn from(rel: Rel32<E>) -> Self {
-        Rela32 {
-            r_offset: rel.r_offset,
-            r_info: rel.r_info,
-            r_addend: I32::default(),
-        }
-    }
+    fn from(rel: Rel32<E>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Relocation table entry without explicit addend.
@@ -1153,19 +1153,19 @@ impl<E: Endian> Rel64<E> {
     }
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u32) {
-        self.r_info = Self::r_info(endian, r_sym, r_type)
-    }
+    pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u32) { unreachable!() 
+
+}
 }
 
 impl<E: Endian> From<Rel64<E>> for Rela64<E> {
-    fn from(rel: Rel64<E>) -> Self {
-        Rela64 {
-            r_offset: rel.r_offset,
-            r_info: rel.r_info,
-            r_addend: I64::default(),
-        }
-    }
+    fn from(rel: Rel64<E>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Relocation table entry with explicit addend.
@@ -1219,9 +1219,9 @@ impl<E: Endian> Rela64<E> {
     }
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn set_r_info(&mut self, endian: E, is_mips64el: bool, r_sym: u32, r_type: u32) {
-        self.r_info = Self::r_info(endian, is_mips64el, r_sym, r_type);
-    }
+    pub fn set_r_info(&mut self, endian: E, is_mips64el: bool, r_sym: u32, r_type: u32) { unreachable!() 
+
+}
 }
 
 /// 32-bit relative relocation table entry.
@@ -2015,13 +2015,13 @@ pub struct HashHeader<E: Endian> {
 /// Calculate the SysV hash for a symbol name.
 ///
 /// Used for `SHT_HASH`.
-pub fn hash(name: &[u8]) -> u32 {
-    let mut hash = 0u32;
-    for byte in name {
-        hash = hash.wrapping_mul(16).wrapping_add(u32::from(*byte));
-        hash ^= (hash >> 24) & 0xf0;
-    }
-    hash & 0xfff_ffff
+pub fn hash(name: &[u8]) -> u32 { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Header of `SHT_GNU_HASH` section.
@@ -2049,12 +2049,12 @@ pub struct GnuHashHeader<E: Endian> {
 /// Calculate the GNU hash for a symbol name.
 ///
 /// Used for `SHT_GNU_HASH`.
-pub fn gnu_hash(name: &[u8]) -> u32 {
-    let mut hash = 5381u32;
-    for byte in name {
-        hash = hash.wrapping_mul(33).wrapping_add(u32::from(*byte));
-    }
-    hash
+pub fn gnu_hash(name: &[u8]) -> u32 { unreachable!() 
+
+
+
+
+
 }
 
 // Motorola 68k specific definitions.

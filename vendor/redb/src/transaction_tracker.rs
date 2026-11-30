@@ -36,9 +36,9 @@ impl TransactionId {
 pub(crate) struct SavepointId(pub u64);
 
 impl SavepointId {
-    pub(crate) fn next(self) -> SavepointId {
-        SavepointId(self.0 + 1)
-    }
+    pub(crate) fn next(self) -> SavepointId { unreachable!() 
+
+}
 }
 
 impl Value for SavepointId {
@@ -230,13 +230,13 @@ impl TransactionTracker {
         !self.state.lock().unwrap().valid_savepoints.is_empty()
     }
 
-    pub(crate) fn allocate_savepoint(&self, transaction_id: TransactionId) -> SavepointId {
-        let mut state = self.state.lock().unwrap();
-        let id = state.next_savepoint_id.next();
-        state.next_savepoint_id = id;
-        state.valid_savepoints.insert(id, transaction_id);
-        id
-    }
+    pub(crate) fn allocate_savepoint(&self, transaction_id: TransactionId) -> SavepointId { unreachable!() 
+
+
+
+
+
+}
 
     // Deallocates the given savepoint and its matching reference count on the transcation
     pub(crate) fn deallocate_savepoint(&self, savepoint: SavepointId, transaction: TransactionId) {
@@ -248,21 +248,21 @@ impl TransactionTracker {
         self.deallocate_read_transaction(transaction);
     }
 
-    pub(crate) fn is_valid_savepoint(&self, id: SavepointId) -> bool {
-        self.state
-            .lock()
-            .unwrap()
-            .valid_savepoints
-            .contains_key(&id)
-    }
+    pub(crate) fn is_valid_savepoint(&self, id: SavepointId) -> bool { unreachable!() 
 
-    pub(crate) fn invalidate_savepoints_after(&self, id: SavepointId) {
-        self.state
-            .lock()
-            .unwrap()
-            .valid_savepoints
-            .retain(|x, _| *x <= id);
-    }
+
+
+
+
+}
+
+    pub(crate) fn invalidate_savepoints_after(&self, id: SavepointId) { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn oldest_savepoint(&self) -> Option<(SavepointId, TransactionId)> {
         self.state

@@ -122,55 +122,55 @@ pub trait IntoProxy {
 }
 
 impl<S: IntoUrl> IntoProxy for S {
-    fn into_proxy(self) -> crate::Result<Url> {
-        match self.as_str().into_url() {
-            Ok(mut url) => {
-                // If the scheme is a SOCKS protocol and no port is specified, set the default
-                if url.port().is_none()
-                    && matches!(url.scheme(), "socks4" | "socks4a" | "socks5" | "socks5h")
-                {
-                    let _ = url.set_port(Some(1080));
-                }
-                Ok(url)
-            }
-            Err(e) => {
-                let mut presumed_to_have_scheme = true;
-                let mut source = e.source();
-                while let Some(err) = source {
-                    if let Some(parse_error) = err.downcast_ref::<url::ParseError>() {
-                        if *parse_error == url::ParseError::RelativeUrlWithoutBase {
-                            presumed_to_have_scheme = false;
-                            break;
-                        }
-                    } else if err.downcast_ref::<crate::error::BadScheme>().is_some() {
-                        presumed_to_have_scheme = false;
-                        break;
-                    }
-                    source = err.source();
-                }
-                if presumed_to_have_scheme {
-                    return Err(crate::error::builder(e));
-                }
-                // the issue could have been caused by a missing scheme, so we try adding http://
-                let try_this = format!("http://{}", self.as_str());
-                try_this.into_url().map_err(|_| {
-                    // return the original error
-                    crate::error::builder(e)
-                })
-            }
-        }
-    }
+    fn into_proxy(self) -> crate::Result<Url> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // These bounds are accidentally leaked by the blanket impl of IntoProxy
 // for all types that implement IntoUrl. So, this function exists to detect
 // if we were to break those bounds for a user.
-fn _implied_bounds() {
-    fn prox<T: IntoProxy>(_t: T) {}
+fn _implied_bounds() { unreachable!() 
 
-    fn url<T: IntoUrl>(t: T) {
-        prox(t);
-    }
+
+
+
+
 }
 
 impl Proxy {
@@ -188,9 +188,9 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn http<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> {
-        Ok(Proxy::new(Intercept::Http(proxy_scheme.into_proxy()?)))
-    }
+    pub fn http<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> { unreachable!() 
+
+}
 
     /// Proxy all HTTPS traffic to the passed URL.
     ///
@@ -206,9 +206,9 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn https<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> {
-        Ok(Proxy::new(Intercept::Https(proxy_scheme.into_proxy()?)))
-    }
+    pub fn https<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> { unreachable!() 
+
+}
 
     /// Proxy **all** traffic to the passed URL.
     ///
@@ -227,9 +227,9 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn all<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> {
-        Ok(Proxy::new(Intercept::All(proxy_scheme.into_proxy()?)))
-    }
+    pub fn all<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> { unreachable!() 
+
+}
 
     /// Provide a custom function to determine what traffic to proxy to where.
     ///
@@ -255,23 +255,23 @@ impl Proxy {
     pub fn custom<F, U: IntoProxy>(fun: F) -> Proxy
     where
         F: Fn(&Url) -> Option<U> + Send + Sync + 'static,
-    {
-        Proxy::new(Intercept::Custom(Custom {
-            func: Arc::new(move |url| fun(url).map(IntoProxy::into_proxy)),
-            no_proxy: None,
-        }))
-    }
+    { unreachable!() 
 
-    fn new(intercept: Intercept) -> Proxy {
-        Proxy {
-            extra: Extra {
-                auth: None,
-                misc: None,
-            },
-            intercept,
-            no_proxy: None,
-        }
-    }
+
+
+
+}
+
+    fn new(intercept: Intercept) -> Proxy { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Set the `Proxy-Authorization` header using Basic auth.
     ///
@@ -286,19 +286,19 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn basic_auth(mut self, username: &str, password: &str) -> Proxy {
-        match self.intercept {
-            Intercept::All(ref mut s)
-            | Intercept::Http(ref mut s)
-            | Intercept::Https(ref mut s) => url_auth(s, username, password),
-            Intercept::Custom(_) => {
-                let header = encode_basic_auth(username, password);
-                self.extra.auth = Some(header);
-            }
-        }
+    pub fn basic_auth(mut self, username: &str, password: &str) -> Proxy { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the `Proxy-Authorization` header to a specified value.
     ///
@@ -314,10 +314,10 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn custom_http_auth(mut self, header_value: HeaderValue) -> Proxy {
-        self.extra.auth = Some(header_value);
-        self
-    }
+    pub fn custom_http_auth(mut self, header_value: HeaderValue) -> Proxy { unreachable!() 
+
+
+}
 
     /// Adds a Custom Headers to Proxy
     /// Adds custom headers to this Proxy
@@ -335,15 +335,15 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn headers(mut self, headers: HeaderMap) -> Proxy {
-        match self.intercept {
-            Intercept::All(_) | Intercept::Http(_) | Intercept::Https(_) | Intercept::Custom(_) => {
-                self.extra.misc = Some(headers);
-            }
-        }
+    pub fn headers(mut self, headers: HeaderMap) -> Proxy { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+}
 
     /// Adds a `No Proxy` exclusion list to this Proxy
     ///
@@ -358,70 +358,70 @@ impl Proxy {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn no_proxy(mut self, no_proxy: Option<NoProxy>) -> Proxy {
-        self.no_proxy = no_proxy;
-        self
-    }
+    pub fn no_proxy(mut self, no_proxy: Option<NoProxy>) -> Proxy { unreachable!() 
 
-    pub(crate) fn into_matcher(self) -> Matcher {
-        let Proxy {
-            intercept,
-            extra,
-            no_proxy,
-        } = self;
 
-        let maybe_has_http_auth;
-        let maybe_has_http_custom_headers;
+}
 
-        let inner = match intercept {
-            Intercept::All(url) => {
-                maybe_has_http_auth = cache_maybe_has_http_auth(&url, &extra.auth);
-                maybe_has_http_custom_headers =
-                    cache_maybe_has_http_custom_headers(&url, &extra.misc);
-                Matcher_::Util(
-                    matcher::Matcher::builder()
-                        .all(String::from(url))
-                        .no(no_proxy.as_ref().map(|n| n.inner.as_ref()).unwrap_or(""))
-                        .build(),
-                )
-            }
-            Intercept::Http(url) => {
-                maybe_has_http_auth = cache_maybe_has_http_auth(&url, &extra.auth);
-                maybe_has_http_custom_headers =
-                    cache_maybe_has_http_custom_headers(&url, &extra.misc);
-                Matcher_::Util(
-                    matcher::Matcher::builder()
-                        .http(String::from(url))
-                        .no(no_proxy.as_ref().map(|n| n.inner.as_ref()).unwrap_or(""))
-                        .build(),
-                )
-            }
-            Intercept::Https(url) => {
-                maybe_has_http_auth = cache_maybe_has_http_auth(&url, &extra.auth);
-                maybe_has_http_custom_headers =
-                    cache_maybe_has_http_custom_headers(&url, &extra.misc);
-                Matcher_::Util(
-                    matcher::Matcher::builder()
-                        .https(String::from(url))
-                        .no(no_proxy.as_ref().map(|n| n.inner.as_ref()).unwrap_or(""))
-                        .build(),
-                )
-            }
-            Intercept::Custom(mut custom) => {
-                maybe_has_http_auth = true; // never know
-                maybe_has_http_custom_headers = true;
-                custom.no_proxy = no_proxy;
-                Matcher_::Custom(custom)
-            }
-        };
+    pub(crate) fn into_matcher(self) -> Matcher { unreachable!() 
 
-        Matcher {
-            inner,
-            extra,
-            maybe_has_http_auth,
-            maybe_has_http_custom_headers,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /*
     pub(crate) fn maybe_has_http_auth(&self) -> bool {
@@ -452,37 +452,37 @@ impl Proxy {
     */
 }
 
-fn cache_maybe_has_http_auth(url: &Url, extra: &Option<HeaderValue>) -> bool {
-    (url.scheme() == "http" || url.scheme() == "https")
-        && (url.username().len() > 0 || url.password().is_some() || extra.is_some())
+fn cache_maybe_has_http_auth(url: &Url, extra: &Option<HeaderValue>) -> bool { unreachable!() 
+
+
 }
 
-fn cache_maybe_has_http_custom_headers(url: &Url, extra: &Option<HeaderMap>) -> bool {
-    (url.scheme() == "http" || url.scheme() == "https") && extra.is_some()
+fn cache_maybe_has_http_custom_headers(url: &Url, extra: &Option<HeaderMap>) -> bool { unreachable!() 
+
 }
 
 impl fmt::Debug for Proxy {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_tuple("Proxy")
-            .field(&self.intercept)
-            .field(&self.no_proxy)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl NoProxy {
     /// Returns a new no-proxy configuration based on environment variables (or `None` if no variables are set)
     /// see [self::NoProxy::from_string()] for the string format
-    pub fn from_env() -> Option<NoProxy> {
-        let raw = std::env::var("NO_PROXY")
-            .or_else(|_| std::env::var("no_proxy"))
-            .ok()?;
+    pub fn from_env() -> Option<NoProxy> { unreachable!() 
 
-        // Per the docs, this returns `None` if no environment variable is set. We can only reach
-        // here if an env var is set, so we return `Some(NoProxy::default)` if `from_string`
-        // returns None, which occurs with an empty string.
-        Some(Self::from_string(&raw).unwrap_or_default())
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns a new no-proxy configuration based on a `no_proxy` string (or `None` if no variables
     /// are set)
@@ -503,12 +503,12 @@ impl NoProxy {
     /// * `http://192.168.1.42/`
     ///
     /// The URL `http://notgoogle.com/` would not match.
-    pub fn from_string(no_proxy_list: &str) -> Option<Self> {
-        // lazy parsed, to not make the type public in hyper-util
-        Some(NoProxy {
-            inner: no_proxy_list.into(),
-        })
-    }
+    pub fn from_string(no_proxy_list: &str) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Matcher {
@@ -578,12 +578,12 @@ impl Matcher {
 }
 
 impl fmt::Debug for Matcher {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.inner {
-            Matcher_::Util(ref m) => m.fmt(f),
-            Matcher_::Custom(ref m) => m.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Intercepted {
@@ -606,9 +606,9 @@ impl Intercepted {
     }
 
     #[cfg(feature = "socks")]
-    pub(crate) fn raw_auth(&self) -> Option<(&str, &str)> {
-        self.inner.raw_auth()
-    }
+    pub(crate) fn raw_auth(&self) -> Option<(&str, &str)> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Intercepted {
@@ -764,9 +764,9 @@ enum Intercept {
     Custom(Custom),
 }
 
-fn url_auth(url: &mut Url, username: &str, password: &str) {
-    url.set_username(username).expect("is a base");
-    url.set_password(Some(password)).expect("is a base");
+fn url_auth(url: &mut Url, username: &str, password: &str) { unreachable!() 
+
+
 }
 
 #[derive(Clone)]
@@ -801,13 +801,13 @@ impl Custom {
 }
 
 impl fmt::Debug for Custom {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("_")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
-pub(crate) fn encode_basic_auth(username: &str, password: &str) -> HeaderValue {
-    crate::util::basic_auth(username, Some(password))
+pub(crate) fn encode_basic_auth(username: &str, password: &str) -> HeaderValue { unreachable!() 
+
 }
 
 #[cfg(test)]

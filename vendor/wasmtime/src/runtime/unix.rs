@@ -37,9 +37,9 @@ impl<T> StoreExt for Store<T> {
             + Fn(libc::c_int, *const libc::siginfo_t, *const libc::c_void) -> bool
             + Send
             + Sync,
-    {
-        self.as_context_mut()
-            .0
-            .set_signal_handler(Some(Box::new(handler)));
-    }
+    { unreachable!() 
+
+
+
+}
 }

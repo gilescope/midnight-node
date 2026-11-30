@@ -6,44 +6,44 @@ pub(crate) struct CpuInfo(u32);
 
 impl CpuInfo {
     #[inline]
-    fn set(&mut self, bit: CpuInfoFlag) {
-        self.0 = set(self.0, bit as u32);
-    }
+    fn set(&mut self, bit: CpuInfoFlag) { unreachable!() 
+
+}
     #[inline]
     #[must_use]
-    fn test(self, bit: CpuInfoFlag) -> bool {
-        test(self.0, bit as u32)
-    }
+    fn test(self, bit: CpuInfoFlag) -> bool { unreachable!() 
+
+}
 }
 
 #[inline]
 #[must_use]
-fn set(x: u32, bit: u32) -> u32 {
-    x | (1 << bit)
+fn set(x: u32, bit: u32) -> u32 { unreachable!() 
+
 }
 #[inline]
 #[must_use]
-fn test(x: u32, bit: u32) -> bool {
-    x & (1 << bit) != 0
+fn test(x: u32, bit: u32) -> bool { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn detect() -> CpuInfo {
-    use core::sync::atomic::{AtomicU32, Ordering};
+pub(crate) fn detect() -> CpuInfo { unreachable!() 
 
-    static CACHE: AtomicU32 = AtomicU32::new(0);
-    let mut info = CpuInfo(CACHE.load(Ordering::Relaxed));
-    if info.0 != 0 {
-        return info;
-    }
-    info.set(CpuInfoFlag::Init);
-    // Note: detect_false cfg is intended to make it easy for developers to test
-    // cases where features usually available is not available, and is not a public API.
-    if !cfg!(portable_atomic_test_detect_false) {
-        _detect(&mut info);
-    }
-    CACHE.store(info.0, Ordering::Relaxed);
-    info
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 macro_rules! flags {

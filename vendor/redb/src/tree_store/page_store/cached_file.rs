@@ -36,15 +36,15 @@ impl Drop for WritablePage {
 impl<I: SliceIndex<[u8]>> Index<I> for WritablePage {
     type Output = I::Output;
 
-    fn index(&self, index: I) -> &Self::Output {
-        self.mem().index(index)
-    }
+    fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<I: SliceIndex<[u8]>> IndexMut<I> for WritablePage {
-    fn index_mut(&mut self, index: I) -> &mut Self::Output {
-        self.mem_mut().index_mut(index)
-    }
+    fn index_mut(&mut self, index: I) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 #[derive(Default)]
@@ -246,37 +246,37 @@ impl PagedCachedFile {
     }
 
     #[allow(clippy::unused_self)]
-    pub(crate) fn cache_stats(&self) -> CacheStats {
-        #[cfg(not(feature = "cache_metrics"))]
-        {
-            CacheStats {
-                evictions: 0,
-                read_hits: 0,
-                read_misses: 0,
-                write_hits: 0,
-                write_misses: 0,
-                used_bytes: 0,
-            }
-        }
+    pub(crate) fn cache_stats(&self) -> CacheStats { unreachable!() 
 
-        #[cfg(feature = "cache_metrics")]
-        {
-            let read_hits = self.reads_hits.load(Ordering::Acquire);
-            let read_total = self.reads_total.load(Ordering::Acquire);
-            let write_hits = self.writes_hits.load(Ordering::Acquire);
-            let write_total = self.writes_total.load(Ordering::Acquire);
-            let read_bytes = self.read_cache_bytes.load(Ordering::Acquire);
-            let write_bytes = self.write_buffer_bytes.load(Ordering::Acquire);
-            CacheStats {
-                evictions: self.evictions.load(Ordering::Acquire),
-                read_hits,
-                read_misses: read_total - read_hits,
-                write_hits,
-                write_misses: write_total - write_hits,
-                used_bytes: read_bytes + write_bytes,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn close(&self) -> Result {
         self.file.close()

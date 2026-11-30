@@ -878,9 +878,9 @@ impl Parsed {
     /// This method returns:
     /// - `OUT_OF_RANGE` if the offset is out of range for a `FixedOffset`.
     /// - `NOT_ENOUGH` if the offset field is not set.
-    pub fn to_fixed_offset(&self) -> ParseResult<FixedOffset> {
-        FixedOffset::east_opt(self.offset.ok_or(NOT_ENOUGH)?).ok_or(OUT_OF_RANGE)
-    }
+    pub fn to_fixed_offset(&self) -> ParseResult<FixedOffset> { unreachable!() 
+
+}
 
     /// Returns a parsed timezone-aware date and time out of given fields.
     ///
@@ -942,74 +942,74 @@ impl Parsed {
     ///   - if the value would be outside the range of a [`NaiveDateTime`] or [`FixedOffset`].
     ///   - if any of the fields of `Parsed` are set to a value beyond their acceptable range.
     ///   - if the date does not exist.
-    pub fn to_datetime_with_timezone<Tz: TimeZone>(&self, tz: &Tz) -> ParseResult<DateTime<Tz>> {
-        // if we have `timestamp` specified, guess an offset from that.
-        let mut guessed_offset = 0;
-        if let Some(timestamp) = self.timestamp {
-            // make a naive `DateTime` from given timestamp and (if any) nanosecond.
-            // an empty `nanosecond` is always equal to zero, so missing nanosecond is fine.
-            let nanosecond = self.nanosecond.unwrap_or(0);
-            let dt =
-                DateTime::from_timestamp(timestamp, nanosecond).ok_or(OUT_OF_RANGE)?.naive_utc();
-            guessed_offset = tz.offset_from_utc_datetime(&dt).fix().local_minus_utc();
-        }
+    pub fn to_datetime_with_timezone<Tz: TimeZone>(&self, tz: &Tz) -> ParseResult<DateTime<Tz>> { unreachable!() 
 
-        // checks if the given `DateTime` has a consistent `Offset` with given `self.offset`.
-        let check_offset = |dt: &DateTime<Tz>| {
-            if let Some(offset) = self.offset {
-                dt.offset().fix().local_minus_utc() == offset
-            } else {
-                true
-            }
-        };
 
-        // `guessed_offset` should be correct when `self.timestamp` is given.
-        // it will be 0 otherwise, but this is fine as the algorithm ignores offset for that case.
-        let datetime = self.to_naive_datetime_with_offset(guessed_offset)?;
-        match tz.from_local_datetime(&datetime) {
-            MappedLocalTime::None => Err(IMPOSSIBLE),
-            MappedLocalTime::Single(t) => {
-                if check_offset(&t) {
-                    Ok(t)
-                } else {
-                    Err(IMPOSSIBLE)
-                }
-            }
-            MappedLocalTime::Ambiguous(min, max) => {
-                // try to disambiguate two possible local dates by offset.
-                match (check_offset(&min), check_offset(&max)) {
-                    (false, false) => Err(IMPOSSIBLE),
-                    (false, true) => Ok(max),
-                    (true, false) => Ok(min),
-                    (true, true) => Err(NOT_ENOUGH),
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the `year` field if set.
     ///
     /// See also [`set_year()`](Parsed::set_year).
     #[inline]
-    pub fn year(&self) -> Option<i32> {
-        self.year
-    }
+    pub fn year(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `year_div_100` field if set.
     ///
     /// See also [`set_year_div_100()`](Parsed::set_year_div_100).
     #[inline]
-    pub fn year_div_100(&self) -> Option<i32> {
-        self.year_div_100
-    }
+    pub fn year_div_100(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `year_mod_100` field if set.
     ///
     /// See also [`set_year_mod_100()`](Parsed::set_year_mod_100).
     #[inline]
-    pub fn year_mod_100(&self) -> Option<i32> {
-        self.year_mod_100
-    }
+    pub fn year_mod_100(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `isoyear` field that is part of an [ISO 8601 week date] if set.
     ///
@@ -1017,9 +1017,9 @@ impl Parsed {
     ///
     /// [ISO 8601 week date]: crate::NaiveDate#week-date
     #[inline]
-    pub fn isoyear(&self) -> Option<i32> {
-        self.isoyear
-    }
+    pub fn isoyear(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `isoyear_div_100` field that is part of an [ISO 8601 week date] if set.
     ///
@@ -1027,9 +1027,9 @@ impl Parsed {
     ///
     /// [ISO 8601 week date]: crate::NaiveDate#week-date
     #[inline]
-    pub fn isoyear_div_100(&self) -> Option<i32> {
-        self.isoyear_div_100
-    }
+    pub fn isoyear_div_100(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `isoyear_mod_100` field that is part of an [ISO 8601 week date] if set.
     ///
@@ -1037,41 +1037,41 @@ impl Parsed {
     ///
     /// [ISO 8601 week date]: crate::NaiveDate#week-date
     #[inline]
-    pub fn isoyear_mod_100(&self) -> Option<i32> {
-        self.isoyear_mod_100
-    }
+    pub fn isoyear_mod_100(&self) -> Option<i32> { unreachable!() 
+
+}
 
     /// Get the `quarter` field if set.
     ///
     /// See also [`set_quarter()`](Parsed::set_quarter).
     #[inline]
-    pub fn quarter(&self) -> Option<u32> {
-        self.quarter
-    }
+    pub fn quarter(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `month` field if set.
     ///
     /// See also [`set_month()`](Parsed::set_month).
     #[inline]
-    pub fn month(&self) -> Option<u32> {
-        self.month
-    }
+    pub fn month(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `week_from_sun` field if set.
     ///
     /// See also [`set_week_from_sun()`](Parsed::set_week_from_sun).
     #[inline]
-    pub fn week_from_sun(&self) -> Option<u32> {
-        self.week_from_sun
-    }
+    pub fn week_from_sun(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `week_from_mon` field if set.
     ///
     /// See also [`set_week_from_mon()`](Parsed::set_week_from_mon).
     #[inline]
-    pub fn week_from_mon(&self) -> Option<u32> {
-        self.week_from_mon
-    }
+    pub fn week_from_mon(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `isoweek` field that is part of an [ISO 8601 week date] if set.
     ///
@@ -1079,33 +1079,33 @@ impl Parsed {
     ///
     /// [ISO 8601 week date]: crate::NaiveDate#week-date
     #[inline]
-    pub fn isoweek(&self) -> Option<u32> {
-        self.isoweek
-    }
+    pub fn isoweek(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `weekday` field if set.
     ///
     /// See also [`set_weekday()`](Parsed::set_weekday).
     #[inline]
-    pub fn weekday(&self) -> Option<Weekday> {
-        self.weekday
-    }
+    pub fn weekday(&self) -> Option<Weekday> { unreachable!() 
+
+}
 
     /// Get the `ordinal` (day of the year) field if set.
     ///
     /// See also [`set_ordinal()`](Parsed::set_ordinal).
     #[inline]
-    pub fn ordinal(&self) -> Option<u32> {
-        self.ordinal
-    }
+    pub fn ordinal(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `day` of the month field if set.
     ///
     /// See also [`set_day()`](Parsed::set_day).
     #[inline]
-    pub fn day(&self) -> Option<u32> {
-        self.day
-    }
+    pub fn day(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `hour_div_12` field (am/pm) if set.
     ///
@@ -1113,56 +1113,56 @@ impl Parsed {
     ///
     /// See also [`set_ampm()`](Parsed::set_ampm) and [`set_hour()`](Parsed::set_hour).
     #[inline]
-    pub fn hour_div_12(&self) -> Option<u32> {
-        self.hour_div_12
-    }
+    pub fn hour_div_12(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `hour_mod_12` field if set.
     ///
     /// See also [`set_hour12()`](Parsed::set_hour12) and [`set_hour()`](Parsed::set_hour).
-    pub fn hour_mod_12(&self) -> Option<u32> {
-        self.hour_mod_12
-    }
+    pub fn hour_mod_12(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `minute` field if set.
     ///
     /// See also [`set_minute()`](Parsed::set_minute).
     #[inline]
-    pub fn minute(&self) -> Option<u32> {
-        self.minute
-    }
+    pub fn minute(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `second` field if set.
     ///
     /// See also [`set_second()`](Parsed::set_second).
     #[inline]
-    pub fn second(&self) -> Option<u32> {
-        self.second
-    }
+    pub fn second(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `nanosecond` field if set.
     ///
     /// See also [`set_nanosecond()`](Parsed::set_nanosecond).
     #[inline]
-    pub fn nanosecond(&self) -> Option<u32> {
-        self.nanosecond
-    }
+    pub fn nanosecond(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Get the `timestamp` field if set.
     ///
     /// See also [`set_timestamp()`](Parsed::set_timestamp).
     #[inline]
-    pub fn timestamp(&self) -> Option<i64> {
-        self.timestamp
-    }
+    pub fn timestamp(&self) -> Option<i64> { unreachable!() 
+
+}
 
     /// Get the `offset` field if set.
     ///
     /// See also [`set_offset()`](Parsed::set_offset).
     #[inline]
-    pub fn offset(&self) -> Option<i32> {
-        self.offset
-    }
+    pub fn offset(&self) -> Option<i32> { unreachable!() 
+
+}
 }
 
 /// Create a `NaiveDate` when given a year, week, weekday, and the definition at which day of the

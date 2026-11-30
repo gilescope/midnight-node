@@ -28,69 +28,69 @@ const S4_PIO2: f64 = 4. * FRAC_PI_2; /* 0x401921FB, 0x54442D18 */
 ///
 /// `x` is specified in radians.
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn sinf(x: f32) -> f32 {
-    let x64 = x as f64;
+pub fn sinf(x: f32) -> f32 { unreachable!() 
 
-    let x1p120 = f32::from_bits(0x7b800000); // 0x1p120f === 2 ^ 120
 
-    let mut ix = x.to_bits();
-    let sign = (ix >> 31) != 0;
-    ix &= 0x7fffffff;
 
-    if ix <= 0x3f490fda {
-        /* |x| ~<= pi/4 */
-        if ix < 0x39800000 {
-            /* |x| < 2**-12 */
-            /* raise inexact if x!=0 and underflow if subnormal */
-            force_eval!(if ix < 0x00800000 {
-                x / x1p120
-            } else {
-                x + x1p120
-            });
-            return x;
-        }
-        return k_sinf(x64);
-    }
-    if ix <= 0x407b53d1 {
-        /* |x| ~<= 5*pi/4 */
-        if ix <= 0x4016cbe3 {
-            /* |x| ~<= 3pi/4 */
-            if sign {
-                return -k_cosf(x64 + S1_PIO2);
-            } else {
-                return k_cosf(x64 - S1_PIO2);
-            }
-        }
-        return k_sinf(if sign {
-            -(x64 + S2_PIO2)
-        } else {
-            -(x64 - S2_PIO2)
-        });
-    }
-    if ix <= 0x40e231d5 {
-        /* |x| ~<= 9*pi/4 */
-        if ix <= 0x40afeddf {
-            /* |x| ~<= 7*pi/4 */
-            if sign {
-                return k_cosf(x64 + S3_PIO2);
-            } else {
-                return -k_cosf(x64 - S3_PIO2);
-            }
-        }
-        return k_sinf(if sign { x64 + S4_PIO2 } else { x64 - S4_PIO2 });
-    }
 
-    /* sin(Inf or NaN) is NaN */
-    if ix >= 0x7f800000 {
-        return x - x;
-    }
 
-    /* general argument reduction needed */
-    let (n, y) = rem_pio2f(x);
-    match n & 3 {
-        0 => k_sinf(y),
-        1 => k_cosf(y),
-        2 => k_sinf(-y),
-        _ => -k_cosf(y),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

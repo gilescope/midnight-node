@@ -44,12 +44,12 @@ struct NativeMints {
 impl NativeMints {
 
     #[allow(dead_code)]
-    fn script_hash(&self) -> PolicyID {
-        match &self.script {
-            NativeScriptSourceEnum::NativeScript(script, _) => script.hash(),
-            NativeScriptSourceEnum::RefInput(_, script_hash, _, _) => script_hash.clone(),
-        }
-    }
+    fn script_hash(&self) -> PolicyID { unreachable!() 
+
+
+
+
+}
 
     fn ref_input(&self) -> Option<&TransactionInput> {
         match &self.script {

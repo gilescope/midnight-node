@@ -222,28 +222,28 @@ pub trait HasherExt {
 }
 
 impl HasherExt for Hasher {
-    fn new_from_context_key(context_key: &[u8; KEY_LEN]) -> Hasher {
-        let context_key_words = crate::platform::words_from_le_bytes_32(context_key);
-        Hasher::new_internal(&context_key_words, crate::DERIVE_KEY_MATERIAL)
-    }
+    fn new_from_context_key(context_key: &[u8; KEY_LEN]) -> Hasher { unreachable!() 
 
-    fn set_input_offset(&mut self, offset: u64) -> &mut Hasher {
-        assert_eq!(self.count(), 0, "hasher has already accepted input");
-        assert_eq!(
-            offset % CHUNK_LEN as u64,
-            0,
-            "offset ({offset}) must be a chunk boundary (divisible by {CHUNK_LEN})",
-        );
-        let counter = offset / CHUNK_LEN as u64;
-        self.chunk_state.chunk_counter = counter;
-        self.initial_chunk_counter = counter;
-        self
-    }
 
-    fn finalize_non_root(&self) -> ChainingValue {
-        assert_ne!(self.count(), 0, "empty subtrees are never valid");
-        self.final_output().chaining_value()
-    }
+}
+
+    fn set_input_offset(&mut self, offset: u64) -> &mut Hasher { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn finalize_non_root(&self) -> ChainingValue { unreachable!() 
+
+
+}
 }
 
 /// The maximum length of a subtree in bytes, given its starting offset in bytes
@@ -410,21 +410,21 @@ pub enum Mode<'a> {
 }
 
 impl<'a> Mode<'a> {
-    fn key_words(&self) -> CVWords {
-        match self {
-            Mode::Hash => *IV,
-            Mode::KeyedHash(key) => crate::platform::words_from_le_bytes_32(key),
-            Mode::DeriveKeyMaterial(cx_key) => crate::platform::words_from_le_bytes_32(cx_key),
-        }
-    }
+    fn key_words(&self) -> CVWords { unreachable!() 
 
-    fn flags_byte(&self) -> u8 {
-        match self {
-            Mode::Hash => 0,
-            Mode::KeyedHash(_) => crate::KEYED_HASH,
-            Mode::DeriveKeyMaterial(_) => crate::DERIVE_KEY_MATERIAL,
-        }
-    }
+
+
+
+
+}
+
+    fn flags_byte(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// "Chaining value" is the academic term for a non-root or non-final hash.
@@ -438,14 +438,14 @@ fn merge_subtrees_inner(
     left_child: &ChainingValue,
     right_child: &ChainingValue,
     mode: Mode,
-) -> crate::Output {
-    crate::parent_node_output(
-        &left_child,
-        &right_child,
-        &mode.key_words(),
-        mode.flags_byte(),
-        Platform::detect(),
-    )
+) -> crate::Output { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Compute a non-root parent node chaining value from two child chaining values.
@@ -459,8 +459,8 @@ pub fn merge_subtrees_non_root(
     left_child: &ChainingValue,
     right_child: &ChainingValue,
     mode: Mode,
-) -> ChainingValue {
-    merge_subtrees_inner(left_child, right_child, mode).chaining_value()
+) -> ChainingValue { unreachable!() 
+
 }
 
 /// Compute a root hash from two child chaining values.
@@ -477,8 +477,8 @@ pub fn merge_subtrees_root(
     left_child: &ChainingValue,
     right_child: &ChainingValue,
     mode: Mode,
-) -> crate::Hash {
-    merge_subtrees_inner(left_child, right_child, mode).root_hash()
+) -> crate::Hash { unreachable!() 
+
 }
 
 /// Build a root [`OutputReader`](crate::OutputReader) from two child chaining values.
@@ -527,8 +527,8 @@ pub fn merge_subtrees_root_xof(
     left_child: &ChainingValue,
     right_child: &ChainingValue,
     mode: Mode,
-) -> crate::OutputReader {
-    crate::OutputReader::new(merge_subtrees_inner(left_child, right_child, mode))
+) -> crate::OutputReader { unreachable!() 
+
 }
 
 /// An alias to distinguish [`hash_derive_key_context`] outputs from other keys.
@@ -556,14 +556,14 @@ pub type ContextKey = [u8; KEY_LEN];
 ///
 /// assert_eq!(derived_key, blake3::derive_key("foo", b"bar"));
 /// ```
-pub fn hash_derive_key_context(context: &str) -> ContextKey {
-    crate::hash_all_at_once::<crate::join::SerialJoin>(
-        context.as_bytes(),
-        IV,
-        crate::DERIVE_KEY_CONTEXT,
-    )
-    .root_hash()
-    .0
+pub fn hash_derive_key_context(context: &str) -> ContextKey { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -52,38 +52,38 @@ impl<W: Write + Unpin + Send> Builder<W> {
     /// `HeaderMode::Complete` by default.
     ///
     /// The [`TERMINATION`] symbol would not be written to the archive in the end.
-    pub fn new_non_terminated(obj: W) -> Builder<W> {
-        Builder {
-            mode: HeaderMode::Complete,
-            follow: true,
-            finished: false,
-            obj: Some(obj),
-            cancellation: None,
-        }
-    }
+    pub fn new_non_terminated(obj: W) -> Builder<W> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Changes the HeaderMode that will be used when reading fs Metadata for
     /// methods that implicitly read metadata for an input Path. Notably, this
     /// does _not_ apply to `append(Header)`.
-    pub fn mode(&mut self, mode: HeaderMode) {
-        self.mode = mode;
-    }
+    pub fn mode(&mut self, mode: HeaderMode) { unreachable!() 
+
+}
 
     /// Follow symlinks, archiving the contents of the file they point to rather
     /// than adding a symlink to the archive. Defaults to true.
-    pub fn follow_symlinks(&mut self, follow: bool) {
-        self.follow = follow;
-    }
+    pub fn follow_symlinks(&mut self, follow: bool) { unreachable!() 
+
+}
 
     /// Skip writing final termination bytes into the archive.
-    pub fn skip_termination(&mut self) {
-        drop(self.cancellation.take());
-    }
+    pub fn skip_termination(&mut self) { unreachable!() 
+
+}
 
     /// Gets shared reference to the underlying object.
-    pub fn get_ref(&self) -> &W {
-        self.obj.as_ref().unwrap()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Gets mutable reference to the underlying object.
     ///
@@ -242,12 +242,12 @@ impl<W: Write + Unpin + Send> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
-    pub async fn append_path<P: AsRef<Path>>(&mut self, path: P) -> io::Result<()> {
-        let mode = self.mode;
-        let follow = self.follow;
-        append_path_with_name(self.get_mut(), path.as_ref(), None, mode, follow).await?;
-        Ok(())
-    }
+    pub async fn append_path<P: AsRef<Path>>(&mut self, path: P) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Adds a file on the local filesystem to this archive under another name.
     ///
@@ -282,19 +282,19 @@ impl<W: Write + Unpin + Send> Builder<W> {
         &mut self,
         path: P,
         name: N,
-    ) -> io::Result<()> {
-        let mode = self.mode;
-        let follow = self.follow;
-        append_path_with_name(
-            self.get_mut(),
-            path.as_ref(),
-            Some(name.as_ref()),
-            mode,
-            follow,
-        )
-        .await?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds a file to this archive with the given path as the name of the file
     /// in the archive.
@@ -330,11 +330,11 @@ impl<W: Write + Unpin + Send> Builder<W> {
         &mut self,
         path: P,
         file: &mut fs::File,
-    ) -> io::Result<()> {
-        let mode = self.mode;
-        append_file(self.get_mut(), path.as_ref(), file, mode).await?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+}
 
     /// Adds a directory to this archive with the given path as the name of the
     /// directory in the archive.
@@ -369,11 +369,11 @@ impl<W: Write + Unpin + Send> Builder<W> {
     where
         P: AsRef<Path>,
         Q: AsRef<Path>,
-    {
-        let mode = self.mode;
-        append_dir(self.get_mut(), path.as_ref(), src_path.as_ref(), mode).await?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Adds a directory and all of its contents (recursively) to this archive
     /// with the given path as the name of the directory in the archive.
@@ -462,59 +462,59 @@ async fn append_path_with_name<Dst: Write + Unpin + ?Sized>(
     name: Option<&Path>,
     mode: HeaderMode,
     follow: bool,
-) -> io::Result<()> {
-    let stat = if follow {
-        fs::metadata(path).await.map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting metadata for {}", err, path.display()),
-            )
-        })?
-    } else {
-        fs::symlink_metadata(path).await.map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting metadata for {}", err, path.display()),
-            )
-        })?
-    };
-    let ar_name = name.unwrap_or(path);
-    if stat.is_file() {
-        append_fs(
-            dst,
-            ar_name,
-            &stat,
-            &mut fs::File::open(path).await?,
-            mode,
-            None,
-        )
-        .await?;
-        Ok(())
-    } else if stat.is_dir() {
-        append_fs(dst, ar_name, &stat, &mut io::empty(), mode, None).await?;
-        Ok(())
-    } else if stat.file_type().is_symlink() {
-        let link_name = fs::read_link(path).await?;
-        append_fs(
-            dst,
-            ar_name,
-            &stat,
-            &mut io::empty(),
-            mode,
-            Some(&link_name),
-        )
-        .await?;
-        Ok(())
-    } else {
-        #[cfg(unix)]
-        {
-            append_special(dst, path, &stat, mode).await
-        }
-        #[cfg(not(unix))]
-        {
-            Err(other(&format!("{} has unknown file type", path.display())))
-        }
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(unix)]

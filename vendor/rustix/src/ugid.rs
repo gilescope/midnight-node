@@ -28,10 +28,10 @@ impl Uid {
     ///
     /// `raw` must be the value of a valid Unix user ID, and not `-1`.
     #[inline]
-    pub fn from_raw(raw: RawUid) -> Self {
-        debug_assert_ne!(raw, !0);
-        Self(raw)
-    }
+    pub fn from_raw(raw: RawUid) -> Self { unreachable!() 
+
+
+}
 
     /// Converts a `RawUid` into a `Uid`.
     ///
@@ -62,10 +62,10 @@ impl Gid {
     ///
     /// `raw` must be the value of a valid Unix group ID, and not `-1`.
     #[inline]
-    pub fn from_raw(raw: RawGid) -> Self {
-        debug_assert_ne!(raw, !0);
-        Self(raw)
-    }
+    pub fn from_raw(raw: RawGid) -> Self { unreachable!() 
+
+
+}
 
     /// Converts a `RawGid` into a `Gid`.
     ///
@@ -89,75 +89,75 @@ impl Gid {
 }
 
 impl fmt::Display for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::Binary for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::Octal for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::LowerHex for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::UpperHex for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::LowerExp for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::UpperExp for Uid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::Binary for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::Octal for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::LowerHex for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::UpperHex for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::LowerExp for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::UpperExp for Gid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Return the raw value of the IDs. In case of `None` it returns `!0` since it
@@ -165,18 +165,18 @@ impl fmt::UpperExp for Gid {
 pub(crate) fn translate_fchown_args(
     owner: Option<Uid>,
     group: Option<Gid>,
-) -> (c::uid_t, c::gid_t) {
-    let ow = match owner {
-        Some(o) => o.as_raw(),
-        None => !0,
-    };
+) -> (c::uid_t, c::gid_t) { unreachable!() 
 
-    let gr = match group {
-        Some(g) => g.as_raw(),
-        None => !0,
-    };
 
-    (ow as c::uid_t, gr as c::gid_t)
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

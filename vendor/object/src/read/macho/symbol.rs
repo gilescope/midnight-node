@@ -45,131 +45,131 @@ impl<'data, Mach: MachHeader, R: ReadRef<'data>> SymbolTable<'data, Mach, R> {
 
     /// Return the string table used for the symbol names.
     #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> {
-        self.strings
-    }
+    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
+
+}
 
     /// Iterate over the symbols.
     #[inline]
-    pub fn iter(&self) -> slice::Iter<'data, Mach::Nlist> {
-        self.symbols.iter()
-    }
+    pub fn iter(&self) -> slice::Iter<'data, Mach::Nlist> { unreachable!() 
+
+}
 
     /// Return true if the symbol table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.symbols.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of symbols.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.symbols.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the symbol at the given index.
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Mach::Nlist> {
-        self.symbols
-            .get(index.0)
-            .read_error("Invalid Mach-O symbol index")
-    }
+    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Mach::Nlist> { unreachable!() 
+
+
+
+}
 
     /// Construct a map from addresses to a user-defined map entry.
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Mach::Nlist) -> Option<Entry>>(
         &self,
         f: F,
-    ) -> SymbolMap<Entry> {
-        let mut symbols = Vec::new();
-        for nlist in self.symbols {
-            if !nlist.is_definition() {
-                continue;
-            }
-            if let Some(entry) = f(nlist) {
-                symbols.push(entry);
-            }
-        }
-        SymbolMap::new(symbols)
-    }
+    ) -> SymbolMap<Entry> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a map from addresses to symbol names and object file names.
-    pub fn object_map(&self, endian: Mach::Endian) -> ObjectMap<'data> {
-        let mut symbols = Vec::new();
-        let mut objects = Vec::new();
-        let mut object = None;
-        let mut current_function = None;
-        // Each module starts with one or two N_SO symbols (path, or directory + filename)
-        // and one N_OSO symbol. The module is terminated by an empty N_SO symbol.
-        for nlist in self.symbols {
-            let n_type = nlist.n_type();
-            if n_type & macho::N_STAB == 0 {
-                continue;
-            }
-            // TODO: includes global symbols too (N_GSYM). These may need to get their
-            // address from regular symbols though.
-            match n_type {
-                macho::N_SO => {
-                    object = None;
-                }
-                macho::N_OSO => {
-                    object = None;
-                    if let Ok(name) = nlist.name(endian, self.strings) {
-                        if !name.is_empty() {
-                            object = Some(objects.len());
-                            // `N_OSO` symbol names can be either `/path/to/object.o`
-                            // or `/path/to/archive.a(object.o)`.
-                            let (path, member) = name
-                                .split_last()
-                                .and_then(|(last, head)| {
-                                    if *last != b')' {
-                                        return None;
-                                    }
-                                    let index = head.iter().position(|&x| x == b'(')?;
-                                    let (archive, rest) = head.split_at(index);
-                                    Some((archive, Some(&rest[1..])))
-                                })
-                                .unwrap_or((name, None));
-                            objects.push(ObjectMapFile::new(path, member));
-                        }
-                    }
-                }
-                macho::N_FUN => {
-                    if let Ok(name) = nlist.name(endian, self.strings) {
-                        if !name.is_empty() {
-                            current_function = Some((name, nlist.n_value(endian).into()))
-                        } else if let Some((name, address)) = current_function.take() {
-                            if let Some(object) = object {
-                                symbols.push(ObjectMapEntry {
-                                    address,
-                                    size: nlist.n_value(endian).into(),
-                                    name,
-                                    object,
-                                });
-                            }
-                        }
-                    }
-                }
-                macho::N_STSYM => {
-                    // Static symbols have a single entry with the address of the symbol
-                    // but no size
-                    if let Ok(name) = nlist.name(endian, self.strings) {
-                        if let Some(object) = object {
-                            symbols.push(ObjectMapEntry {
-                                address: nlist.n_value(endian).into(),
-                                size: 0,
-                                name,
-                                object,
-                            })
-                        }
-                    }
-                }
-                _ => {}
-            }
-        }
-        ObjectMap {
-            symbols: SymbolMap::new(symbols),
-            objects,
-        }
-    }
+    pub fn object_map(&self, endian: Mach::Endian) -> ObjectMap<'data> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol table in a [`MachOFile32`](super::MachOFile32).
@@ -204,14 +204,14 @@ where
     type Symbol = MachOSymbol<'data, 'file, Mach, R>;
     type SymbolIterator = MachOSymbolIterator<'data, 'file, Mach, R>;
 
-    fn symbols(&self) -> Self::SymbolIterator {
-        MachOSymbolIterator::new(self.file)
-    }
+    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> {
-        let nlist = self.file.symbols.symbol(index)?;
-        MachOSymbol::new(self.file, index, nlist).read_error("Unsupported Mach-O symbol index")
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> { unreachable!() 
+
+
+}
 }
 
 /// An iterator for the symbols in a [`MachOFile32`](super::MachOFile32).
@@ -243,12 +243,12 @@ where
         }
     }
 
-    pub(super) fn empty(file: &'file MachOFile<'data, Mach, R>) -> Self {
-        MachOSymbolIterator {
-            file,
-            index: SymbolIndex(file.symbols.len()),
-        }
-    }
+    pub(super) fn empty(file: &'file MachOFile<'data, Mach, R>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, 'file, Mach, R> fmt::Debug for MachOSymbolIterator<'data, 'file, Mach, R>
@@ -256,9 +256,9 @@ where
     Mach: MachHeader,
     R: ReadRef<'data>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MachOSymbolIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Mach, R> Iterator for MachOSymbolIterator<'data, 'file, Mach, R>
@@ -318,14 +318,14 @@ where
     }
 
     /// Get the Mach-O file containing this symbol.
-    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> {
-        self.file
-    }
+    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> { unreachable!() 
+
+}
 
     /// Get the raw Mach-O symbol structure.
-    pub fn macho_symbol(&self) -> &'data Mach::Nlist {
-        self.nlist
-    }
+    pub fn macho_symbol(&self) -> &'data Mach::Nlist { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Mach, R> read::private::Sealed for MachOSymbol<'data, 'file, Mach, R>
@@ -341,9 +341,9 @@ where
     R: ReadRef<'data>,
 {
     #[inline]
-    fn index(&self) -> SymbolIndex {
-        self.index
-    }
+    fn index(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> Result<&'data [u8]> {
         self.nlist.name(self.file.endian, self.file.symbols.strings)
@@ -412,15 +412,15 @@ where
     }
 
     #[inline]
-    fn is_common(&self) -> bool {
-        // Mach-O common symbols are based on section, not symbol
-        false
-    }
+    fn is_common(&self) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_weak(&self) -> bool {
-        self.nlist.n_desc(self.file.endian) & (macho::N_WEAK_REF | macho::N_WEAK_DEF) != 0
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
+
+}
 
     fn scope(&self) -> SymbolScope {
         let n_type = self.nlist.n_type();
@@ -441,15 +441,15 @@ where
     }
 
     #[inline]
-    fn is_local(&self) -> bool {
-        self.scope() == SymbolScope::Compilation
-    }
+    fn is_local(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> {
-        let n_desc = self.nlist.n_desc(self.file.endian);
-        SymbolFlags::MachO { n_desc }
-    }
+    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> { unreachable!() 
+
+
+}
 }
 
 /// A trait for generic access to [`macho::Nlist32`] and [`macho::Nlist64`].
@@ -477,15 +477,15 @@ pub trait Nlist: Debug + Pod {
     /// Return true if this is a STAB symbol.
     ///
     /// This determines the meaning of the `n_type` field.
-    fn is_stab(&self) -> bool {
-        self.n_type() & macho::N_STAB != 0
-    }
+    fn is_stab(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this is an undefined symbol.
-    fn is_undefined(&self) -> bool {
-        let n_type = self.n_type();
-        n_type & macho::N_STAB == 0 && n_type & macho::N_TYPE == macho::N_UNDF
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Return true if the symbol is a definition of a function or data object.
     fn is_definition(&self) -> bool {
@@ -498,9 +498,9 @@ pub trait Nlist: Debug + Pod {
     /// This is either a 1-based index into the dylib load commands,
     /// or a special ordinal.
     #[inline]
-    fn library_ordinal(&self, endian: Self::Endian) -> u8 {
-        (self.n_desc(endian) >> 8) as u8
-    }
+    fn library_ordinal(&self, endian: Self::Endian) -> u8 { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> Nlist for macho::Nlist32<Endian> {
@@ -516,9 +516,9 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist32<Endian> {
     fn n_sect(&self) -> u8 {
         self.n_sect
     }
-    fn n_desc(&self, endian: Self::Endian) -> u16 {
-        self.n_desc.get(endian)
-    }
+    fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
     fn n_value(&self, endian: Self::Endian) -> Self::Word {
         self.n_value.get(endian)
     }
@@ -537,9 +537,9 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist64<Endian> {
     fn n_sect(&self) -> u8 {
         self.n_sect
     }
-    fn n_desc(&self, endian: Self::Endian) -> u16 {
-        self.n_desc.get(endian)
-    }
+    fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
+
+}
     fn n_value(&self, endian: Self::Endian) -> Self::Word {
         self.n_value.get(endian)
     }

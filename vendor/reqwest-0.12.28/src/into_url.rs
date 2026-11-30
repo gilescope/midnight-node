@@ -38,9 +38,9 @@ impl IntoUrlSealed for Url {
         }
     }
 
-    fn as_str(&self) -> &str {
-        self.as_ref()
-    }
+    fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> IntoUrlSealed for &'a str {
@@ -48,9 +48,9 @@ impl<'a> IntoUrlSealed for &'a str {
         Url::parse(self).map_err(crate::error::builder)?.into_url()
     }
 
-    fn as_str(&self) -> &str {
-        self
-    }
+    fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> IntoUrlSealed for &'a String {
@@ -58,9 +58,9 @@ impl<'a> IntoUrlSealed for &'a String {
         (&**self).into_url()
     }
 
-    fn as_str(&self) -> &str {
-        self.as_ref()
-    }
+    fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl IntoUrlSealed for String {
@@ -68,9 +68,9 @@ impl IntoUrlSealed for String {
         (&*self).into_url()
     }
 
-    fn as_str(&self) -> &str {
-        self.as_ref()
-    }
+    fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 if_hyper! {

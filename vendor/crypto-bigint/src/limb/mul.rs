@@ -61,114 +61,114 @@ impl Limb {
 
 impl CheckedMul for Limb {
     #[inline]
-    fn checked_mul(&self, rhs: &Self) -> CtOption<Self> {
-        let (lo, hi) = self.widening_mul(*rhs);
-        CtOption::new(lo, hi.is_zero())
-    }
+    fn checked_mul(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl Mul<Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn mul(self, rhs: Limb) -> Self {
-        self.checked_mul(&rhs)
-            .expect("attempted to multiply with overflow")
-    }
+    fn mul(self, rhs: Limb) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Mul<&Limb> for Limb {
     type Output = Limb;
 
     #[inline]
-    fn mul(self, rhs: &Limb) -> Self {
-        self * *rhs
-    }
+    fn mul(self, rhs: &Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl Mul<Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn mul(self, rhs: Limb) -> Self::Output {
-        *self * rhs
-    }
+    fn mul(self, rhs: Limb) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&Limb> for &Limb {
     type Output = Limb;
 
     #[inline]
-    fn mul(self, rhs: &Limb) -> Self::Output {
-        *self * *rhs
-    }
+    fn mul(self, rhs: &Limb) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl MulAssign for Limb {
     #[inline]
-    fn mul_assign(&mut self, other: Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Limb> for Limb {
     #[inline]
-    fn mul_assign(&mut self, other: &Self) {
-        *self = *self * *other;
-    }
+    fn mul_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign for Wrapping<Limb> {
     #[inline]
-    fn mul_assign(&mut self, other: Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Wrapping<Limb>> for Wrapping<Limb> {
     #[inline]
-    fn mul_assign(&mut self, other: &Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign for Checked<Limb> {
     #[inline]
-    fn mul_assign(&mut self, other: Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Checked<Limb>> for Checked<Limb> {
     #[inline]
-    fn mul_assign(&mut self, other: &Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl WrappingMul for Limb {
     #[inline]
-    fn wrapping_mul(&self, v: &Self) -> Self {
-        Self::wrapping_mul(*self, *v)
-    }
+    fn wrapping_mul(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl MulMod for Limb {
     type Output = Self;
 
-    fn mul_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self::Output {
-        let lo_hi = self.widening_mul(*rhs);
-        Self::rem_wide(lo_hi, *p)
-    }
+    fn mul_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl SquareMod for Limb {
     type Output = Self;
 
-    fn square_mod(&self, p: &NonZero<Self>) -> Self::Output {
-        let lo_hi = self.widening_square();
-        Self::rem_wide(lo_hi, *p)
-    }
+    fn square_mod(&self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

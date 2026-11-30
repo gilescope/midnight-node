@@ -19,18 +19,18 @@ pub struct State {
 
 impl State {
     #[cfg(not(feature = "std"))]
-    pub fn new(state: u32) -> Option<Self> {
-        if cfg!(target_feature = "pclmulqdq")
-            && cfg!(target_feature = "sse2")
-            && cfg!(target_feature = "sse4.1")
-        {
-            // SAFETY: The conditions above ensure that all
-            //         required instructions are supported by the CPU.
-            Some(Self { state })
-        } else {
-            None
-        }
-    }
+    pub fn new(state: u32) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "std")]
     pub fn new(state: u32) -> Option<Self> {
@@ -60,9 +60,9 @@ impl State {
         self.state = 0;
     }
 
-    pub fn combine(&mut self, other: u32, amount: u64) {
-        self.state = crate::combine::combine(self.state, other, amount);
-    }
+    pub fn combine(&mut self, other: u32, amount: u64) { unreachable!() 
+
+}
 }
 
 const K1: i64 = 0x154442bd4;

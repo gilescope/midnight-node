@@ -109,16 +109,16 @@ impl Debug for m256 {
   /// let f = format!("{:?}", m256::default());
   /// assert_eq!(&f, "m256(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "m256(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Debug::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for m256 {
@@ -128,16 +128,16 @@ impl Display for m256 {
   /// let f = format!("{}", m256::default());
   /// assert_eq!(&f, "(0, 0, 0, 0, 0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Display::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Binary for m256 {
@@ -147,16 +147,16 @@ impl Binary for m256 {
   /// let f = format!("{:b}", m256::default());
   /// assert_eq!(&f, "(0, 0, 0, 0, 0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Binary::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerExp for m256 {
@@ -166,16 +166,16 @@ impl LowerExp for m256 {
   /// let f = format!("{:e}", m256::default());
   /// assert_eq!(&f, "(0e0, 0e0, 0e0, 0e0, 0e0, 0e0, 0e0, 0e0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerExp::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperExp for m256 {
@@ -185,16 +185,16 @@ impl UpperExp for m256 {
   /// let f = format!("{:E}", m256::default());
   /// assert_eq!(&f, "(0E0, 0E0, 0E0, 0E0, 0E0, 0E0, 0E0, 0E0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperExp::fmt(float, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerHex for m256 {
@@ -204,16 +204,16 @@ impl LowerHex for m256 {
   /// let f = format!("{:x}", m256::default());
   /// assert_eq!(&f, "(0, 0, 0, 0, 0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerHex::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperHex for m256 {
@@ -223,16 +223,16 @@ impl UpperHex for m256 {
   /// let f = format!("{:X}", m256::default());
   /// assert_eq!(&f, "(0, 0, 0, 0, 0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperHex::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Octal for m256 {
@@ -242,14 +242,14 @@ impl Octal for m256 {
   /// let f = format!("{:o}", m256::default());
   /// assert_eq!(&f, "(0, 0, 0, 0, 0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, float) in self.to_array().iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Octal::fmt(&float.to_bits(), f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

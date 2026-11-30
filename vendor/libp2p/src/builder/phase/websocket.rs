@@ -135,15 +135,15 @@ impl_websocket_builder!(
 );
 
 impl<Provider, T: AuthenticatedMultiplexedTransport> SwarmBuilder<Provider, WebsocketPhase<T>> {
-    pub(crate) fn without_websocket(self) -> SwarmBuilder<Provider, RelayPhase<T>> {
-        SwarmBuilder {
-            keypair: self.keypair,
-            phantom: PhantomData,
-            phase: RelayPhase {
-                transport: self.phase.transport,
-            },
-        }
-    }
+    pub(crate) fn without_websocket(self) -> SwarmBuilder<Provider, RelayPhase<T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Shortcuts
@@ -205,12 +205,12 @@ impl<Provider, T: AuthenticatedMultiplexedTransport> SwarmBuilder<Provider, Webs
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_websocket()
-            .without_relay()
-            .without_bandwidth_logging()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, thiserror::Error)]

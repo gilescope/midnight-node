@@ -50,15 +50,15 @@ impl<T> Odd<T> {
     pub fn new(mut n: T) -> CtOption<Self>
     where
         T: Integer,
-    {
-        let is_odd = n.is_odd();
+    { unreachable!() 
 
-        // Use one as a placeholder in the event an even number is provided, so functions that
-        // operate on `NonZero` values really can expect the value to never be zero, even in the
-        // case `CtOption::is_some` is false.
-        n.ct_assign(&T::one_like(&n), !is_odd);
-        CtOption::new(Self(n), is_odd)
-    }
+
+
+
+
+
+
+}
 
     /// Create a new [`Odd<T>`] without first checking that the contained value is odd.
     ///
@@ -94,9 +94,9 @@ impl<T> Odd<T> {
 
     /// All odd integers are definitionally non-zero, so we can convert into
     /// the equivalent [`NonZero`] type.
-    pub fn into_nz(self) -> NonZero<T> {
-        NonZero::new_unchecked(self.0)
-    }
+    pub fn into_nz(self) -> NonZero<T> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Odd<T> {
@@ -186,9 +186,9 @@ impl<const LIMBS: usize> OddUint<LIMBS> {
 }
 
 impl<const LIMBS: usize> AsRef<OddUintRef> for OddUint<LIMBS> {
-    fn as_ref(&self) -> &OddUintRef {
-        self.as_uint_ref()
-    }
+    fn as_ref(&self) -> &OddUintRef { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Odd<Int<LIMBS>> {
@@ -208,24 +208,24 @@ impl<const LIMBS: usize> Odd<Int<LIMBS>> {
 }
 
 impl<T: ?Sized> AsRef<T> for Odd<T> {
-    fn as_ref(&self) -> &T {
-        &self.0
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<[Limb]> for Odd<T>
 where
     T: AsRef<[Limb]>,
 {
-    fn as_ref(&self) -> &[Limb] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[Limb] { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> AsRef<NonZero<T>> for Odd<T> {
-    fn as_ref(&self) -> &NonZero<T> {
-        self.as_nz_ref()
-    }
+    fn as_ref(&self) -> &NonZero<T> { unreachable!() 
+
+}
 }
 
 impl<T> CtAssign for Odd<T>
@@ -233,9 +233,9 @@ where
     T: CtAssign,
 {
     #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.0.ct_assign(&other.0, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 impl<T> CtAssignSlice for Odd<T> where T: CtAssignSlice {}
 
@@ -244,9 +244,9 @@ where
     T: CtEq + ?Sized,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        CtEq::ct_eq(&self.0, &other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 impl<T> CtEqSlice for Odd<T> where T: CtEq {}
 
@@ -255,9 +255,9 @@ where
     T: CtSelect,
 {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Default for Odd<T>
@@ -265,9 +265,9 @@ where
     T: One,
 {
     #[inline]
-    fn default() -> Self {
-        Odd(T::one())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Deref for Odd<T> {
@@ -290,9 +290,9 @@ where
     T: One,
 {
     #[inline]
-    fn one() -> Self {
-        Self(T::one())
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> num_traits::One for Odd<T>
@@ -300,13 +300,13 @@ where
     T: One + Mul<T, Output = T>,
 {
     #[inline]
-    fn one() -> Self {
-        Self(T::one())
-    }
+    fn one() -> Self { unreachable!() 
 
-    fn is_one(&self) -> bool {
-        self.0.is_one().into()
-    }
+}
+
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Any odd integer multiplied by another odd integer is definitionally odd.
@@ -316,21 +316,21 @@ where
 {
     type Output = Self;
 
-    fn mul(self, rhs: Self) -> Self {
-        Self(self.0 * rhs.0)
-    }
+    fn mul(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> PartialEq<Odd<Uint<LIMBS>>> for Uint<LIMBS> {
-    fn eq(&self, other: &Odd<Uint<LIMBS>>) -> bool {
-        self.eq(&other.0)
-    }
+    fn eq(&self, other: &Odd<Uint<LIMBS>>) -> bool { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> PartialOrd<Odd<Uint<LIMBS>>> for Uint<LIMBS> {
-    fn partial_cmp(&self, other: &Odd<Uint<LIMBS>>) -> Option<Ordering> {
-        Some(self.cmp(&other.0))
-    }
+    fn partial_cmp(&self, other: &Odd<Uint<LIMBS>>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl OddUintRef {
@@ -354,113 +354,113 @@ impl OddBoxedUint {
 
     /// Generate a random `Odd<Uint<T>>`.
     #[cfg(feature = "rand_core")]
-    pub fn random<R: TryRng + ?Sized>(rng: &mut R, bit_length: u32) -> Self {
-        let mut ret = BoxedUint::random_bits(rng, bit_length);
-        ret.limbs[0] |= Limb::ONE;
-        Odd(ret)
-    }
+    pub fn random<R: TryRng + ?Sized>(rng: &mut R, bit_length: u32) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl AsRef<OddUintRef> for OddBoxedUint {
-    fn as_ref(&self) -> &OddUintRef {
-        self.as_uint_ref()
-    }
+    fn as_ref(&self) -> &OddUintRef { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl PartialEq<OddBoxedUint> for BoxedUint {
-    fn eq(&self, other: &OddBoxedUint) -> bool {
-        self.eq(&other.0)
-    }
+    fn eq(&self, other: &OddBoxedUint) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl PartialOrd<OddBoxedUint> for BoxedUint {
-    fn partial_cmp(&self, other: &OddBoxedUint) -> Option<Ordering> {
-        Some(self.cmp(&other.0))
-    }
+    fn partial_cmp(&self, other: &OddBoxedUint) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Resize for OddBoxedUint {
     type Output = Self;
 
-    fn resize_unchecked(self, at_least_bits_precision: u32) -> Self::Output {
-        Odd(self.0.resize_unchecked(at_least_bits_precision))
-    }
+    fn resize_unchecked(self, at_least_bits_precision: u32) -> Self::Output { unreachable!() 
 
-    fn try_resize(self, at_least_bits_precision: u32) -> Option<Self::Output> {
-        self.0.try_resize(at_least_bits_precision).map(Odd)
-    }
+}
+
+    fn try_resize(self, at_least_bits_precision: u32) -> Option<Self::Output> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Resize for &OddBoxedUint {
     type Output = OddBoxedUint;
 
-    fn resize_unchecked(self, at_least_bits_precision: u32) -> Self::Output {
-        Odd((&self.0).resize_unchecked(at_least_bits_precision))
-    }
+    fn resize_unchecked(self, at_least_bits_precision: u32) -> Self::Output { unreachable!() 
 
-    fn try_resize(self, at_least_bits_precision: u32) -> Option<Self::Output> {
-        (&self.0).try_resize(at_least_bits_precision).map(Odd)
-    }
+}
+
+    fn try_resize(self, at_least_bits_precision: u32) -> Option<Self::Output> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand_core")]
 impl<const LIMBS: usize> Random for Odd<Uint<LIMBS>> {
     /// Generate a random `Odd<Uint<T>>`.
-    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut ret = Uint::try_random_from_rng(rng)?;
-        ret.limbs[0] |= Limb::ONE;
-        Ok(Odd(ret))
-    }
+    fn try_random_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Display for Odd<T>
 where
     T: fmt::Display + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Binary for Odd<T>
 where
     T: fmt::Binary + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Binary::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Octal for Odd<T>
 where
     T: fmt::Octal + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Octal::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::LowerHex for Odd<T>
 where
     T: fmt::LowerHex + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::UpperHex for Odd<T>
 where
     T: fmt::UpperHex + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -468,13 +468,13 @@ impl<'de, T: Deserialize<'de> + Integer + Zero> Deserialize<'de> for Odd<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let value: T = T::deserialize(deserializer)?;
-        Option::<Self>::from(Self::new(value)).ok_or(D::Error::invalid_value(
-            Unexpected::Other("even"),
-            &"a non-zero odd value",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -482,9 +482,9 @@ impl<T: Serialize + Zero> Serialize for Odd<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -493,9 +493,9 @@ where
     T: Copy,
     Self: CtSelect,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -504,17 +504,17 @@ where
     T: ?Sized,
     Self: CtEq,
 {
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl<T: zeroize::Zeroize + One> zeroize::Zeroize for Odd<T> {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-        self.0 = T::one_like(&self.0);
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

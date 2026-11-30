@@ -40,13 +40,13 @@ where
 {
     type Output = Uint<WIDE_LIMBS>;
 
-    fn lcm(&self, rhs: &Self) -> Self::Output {
-        self.lcm(rhs)
-    }
+    fn lcm(&self, rhs: &Self) -> Self::Output { unreachable!() 
 
-    fn lcm_vartime(&self, rhs: &Self) -> Self::Output {
-        self.lcm_vartime(rhs)
-    }
+}
+
+    fn lcm_vartime(&self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

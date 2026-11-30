@@ -53,9 +53,9 @@ pub trait StorageBackend: 'static + Debug + Send + Sync {
     ///
     /// Note: redb will not access the backend after calling this method and will call it exactly
     /// once when the [`Database`] is dropped
-    fn close(&self) -> std::result::Result<(), io::Error> {
-        Ok(())
-    }
+    fn close(&self) -> std::result::Result<(), io::Error> { unreachable!() 
+
+}
 }
 
 pub trait TableHandle: Sealed {
@@ -69,15 +69,15 @@ pub struct UntypedTableHandle {
 }
 
 impl UntypedTableHandle {
-    pub(crate) fn new(name: String) -> Self {
-        Self { name }
-    }
+    pub(crate) fn new(name: String) -> Self { unreachable!() 
+
+}
 }
 
 impl TableHandle for UntypedTableHandle {
-    fn name(&self) -> &str {
-        &self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Sealed for UntypedTableHandle {}
@@ -93,15 +93,15 @@ pub struct UntypedMultimapTableHandle {
 }
 
 impl UntypedMultimapTableHandle {
-    pub(crate) fn new(name: String) -> Self {
-        Self { name }
-    }
+    pub(crate) fn new(name: String) -> Self { unreachable!() 
+
+}
 }
 
 impl MultimapTableHandle for UntypedMultimapTableHandle {
-    fn name(&self) -> &str {
-        &self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Sealed for UntypedMultimapTableHandle {}
@@ -151,15 +151,15 @@ impl<K: Key + 'static, V: Value + 'static> Clone for TableDefinition<'_, K, V> {
 impl<K: Key + 'static, V: Value + 'static> Copy for TableDefinition<'_, K, V> {}
 
 impl<K: Key + 'static, V: Value + 'static> Display for TableDefinition<'_, K, V> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}<{}, {}>",
-            self.name,
-            K::type_name().name(),
-            V::type_name().name()
-        )
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Defines the name and types of a multimap table
@@ -188,31 +188,31 @@ impl<'a, K: Key + 'static, V: Key + 'static> MultimapTableDefinition<'a, K, V> {
 }
 
 impl<K: Key + 'static, V: Key + 'static> MultimapTableHandle for MultimapTableDefinition<'_, K, V> {
-    fn name(&self) -> &str {
-        self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<K: Key, V: Key> Sealed for MultimapTableDefinition<'_, K, V> {}
 
 impl<K: Key + 'static, V: Key + 'static> Clone for MultimapTableDefinition<'_, K, V> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: Key + 'static> Copy for MultimapTableDefinition<'_, K, V> {}
 
 impl<K: Key + 'static, V: Key + 'static> Display for MultimapTableDefinition<'_, K, V> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}<{}, {}>",
-            self.name,
-            K::type_name().name(),
-            V::type_name().name()
-        )
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Information regarding the usage of the in-memory cache
@@ -232,34 +232,34 @@ impl CacheStats {
     /// Number of times that data has been evicted, due to the cache being full
     ///
     /// To increase the cache size use [`Builder::set_cache_size`]
-    pub fn evictions(&self) -> u64 {
-        self.evictions
-    }
+    pub fn evictions(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of times that unmodified data has been read from the cache
-    pub fn read_hits(&self) -> u64 {
-        self.read_hits
-    }
+    pub fn read_hits(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of times that unmodified data was not in the cache and was read from storage
-    pub fn read_misses(&self) -> u64 {
-        self.read_misses
-    }
+    pub fn read_misses(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of times that data modified in a transaction has been read from the cache
-    pub fn write_hits(&self) -> u64 {
-        self.write_hits
-    }
+    pub fn write_hits(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of times that data modified in a transaction was not in the cache and was read from storage
-    pub fn write_misses(&self) -> u64 {
-        self.write_misses
-    }
+    pub fn write_misses(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes in the cache
-    pub fn used_bytes(&self) -> usize {
-        self.used_bytes
-    }
+    pub fn used_bytes(&self) -> usize { unreachable!() 
+
+}
 }
 
 pub(crate) struct TransactionGuard {
@@ -304,9 +304,9 @@ impl TransactionGuard {
         self.transaction_id.unwrap()
     }
 
-    pub(crate) fn leak(mut self) -> TransactionId {
-        self.transaction_id.take().unwrap()
-    }
+    pub(crate) fn leak(mut self) -> TransactionId { unreachable!() 
+
+}
 }
 
 impl Drop for TransactionGuard {
@@ -392,70 +392,70 @@ pub struct ReadOnlyDatabase {
 }
 
 impl ReadableDatabase for ReadOnlyDatabase {
-    fn begin_read(&self) -> Result<ReadTransaction, TransactionError> {
-        let id = self
-            .transaction_tracker
-            .register_read_transaction(&self.mem)?;
-        #[cfg(feature = "logging")]
-        debug!("Beginning read transaction id={id:?}");
+    fn begin_read(&self) -> Result<ReadTransaction, TransactionError> { unreachable!() 
 
-        let guard = TransactionGuard::new_read(id, self.transaction_tracker.clone());
 
-        ReadTransaction::new(self.mem.clone(), guard)
-    }
 
-    fn cache_stats(&self) -> CacheStats {
-        self.mem.cache_stats()
-    }
+
+
+
+
+
+
+}
+
+    fn cache_stats(&self) -> CacheStats { unreachable!() 
+
+}
 }
 
 impl ReadOnlyDatabase {
     /// Opens an existing redb database.
-    pub fn open(path: impl AsRef<Path>) -> Result<ReadOnlyDatabase, DatabaseError> {
-        Builder::new().open_read_only(path)
-    }
+    pub fn open(path: impl AsRef<Path>) -> Result<ReadOnlyDatabase, DatabaseError> { unreachable!() 
+
+}
 
     fn new(
         file: Box<dyn StorageBackend>,
         page_size: usize,
         region_size: Option<u64>,
         read_cache_size_bytes: usize,
-    ) -> Result<Self, DatabaseError> {
-        #[cfg(feature = "logging")]
-        let file_path = format!("{:?}", &file);
-        #[cfg(feature = "logging")]
-        info!("Opening database in read-only {:?}", &file_path);
-        let mem = TransactionalMemory::new(
-            Box::new(ReadOnlyBackend::new(file)),
-            false,
-            page_size,
-            region_size,
-            read_cache_size_bytes,
-            0,
-            true,
-        )?;
-        let mem = Arc::new(mem);
-        // If the last transaction used 2-phase commit and updated the allocator state table, then
-        // we can just load the allocator state from there. Otherwise, we need a full repair
-        if let Some(tree) = Database::get_allocator_state_table(&mem)? {
-            mem.load_allocator_state(&tree)?;
-        } else {
-            #[cfg(feature = "logging")]
-            warn!(
-                "Database {:?} not shutdown cleanly. Repair required",
-                &file_path
-            );
-            return Err(DatabaseError::RepairAborted);
-        }
+    ) -> Result<Self, DatabaseError> { unreachable!() 
 
-        let next_transaction_id = mem.get_last_committed_transaction_id()?.next();
-        let db = Self {
-            mem,
-            transaction_tracker: Arc::new(TransactionTracker::new(next_transaction_id)),
-        };
 
-        Ok(db)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Opened redb database file
@@ -504,9 +504,9 @@ impl ReadableDatabase for Database {
         ReadTransaction::new(self.get_memory(), guard)
     }
 
-    fn cache_stats(&self) -> CacheStats {
-        self.mem.cache_stats()
-    }
+    fn cache_stats(&self) -> CacheStats { unreachable!() 
+
+}
 }
 
 impl Database {
@@ -519,9 +519,9 @@ impl Database {
     }
 
     /// Opens an existing redb database.
-    pub fn open(path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
-        Self::builder().open(path)
-    }
+    pub fn open(path: impl AsRef<Path>) -> Result<Database, DatabaseError> { unreachable!() 
+
+}
 
     pub(crate) fn get_memory(&self) -> Arc<TransactionalMemory> {
         self.mem.clone()
@@ -596,77 +596,77 @@ impl Database {
     /// Compacts the database file
     ///
     /// Returns `true` if compaction was performed, and `false` if no futher compaction was possible
-    pub fn compact(&mut self) -> Result<bool, CompactionError> {
-        if self
-            .transaction_tracker
-            .oldest_live_read_transaction()
-            .is_some()
-        {
-            return Err(CompactionError::TransactionInProgress);
-        }
-        // Commit to free up any pending free pages
-        // Use 2-phase commit to avoid any possible security issues. Plus this compaction is going to be so slow that it doesn't matter.
-        // Once https://github.com/cberner/redb/issues/829 is fixed, we should upgrade this to use quick-repair -- that way the user
-        // can cancel the compaction without requiring a full repair afterwards
-        let mut txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-        if txn.list_persistent_savepoints()?.next().is_some() {
-            return Err(CompactionError::PersistentSavepointExists);
-        }
-        if self.transaction_tracker.any_savepoint_exists() {
-            return Err(CompactionError::EphemeralSavepointExists);
-        }
-        txn.set_two_phase_commit(true);
-        txn.commit().map_err(|e| e.into_storage_error())?;
-        // Repeat, just in case executing list_persistent_savepoints() created a new table
-        let mut txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-        txn.set_two_phase_commit(true);
-        txn.commit().map_err(|e| e.into_storage_error())?;
-        // There can't be any outstanding transactions because we have a `&mut self`, so all pending free pages
-        // should have been cleared out by the above commit()
-        let txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-        assert!(!txn.pending_free_pages()?);
-        txn.abort()?;
+    pub fn compact(&mut self) -> Result<bool, CompactionError> { unreachable!() 
 
-        let mut compacted = false;
-        // Iteratively compact until no progress is made
-        loop {
-            let mut progress = false;
 
-            let mut txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-            if txn.compact_pages()? {
-                progress = true;
-                txn.commit().map_err(|e| e.into_storage_error())?;
-            } else {
-                txn.abort()?;
-            }
 
-            // Double commit to free up the relocated pages for reuse
-            let mut txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-            txn.set_two_phase_commit(true);
-            // Also shrink the database file by the maximum amount
-            txn.set_shrink_policy(ShrinkPolicy::Maximum);
-            txn.commit().map_err(|e| e.into_storage_error())?;
-            // Triple commit to free up the relocated pages for reuse
-            // TODO: this really shouldn't be necessary, but the data freed tree is a system table
-            // and so free'ing up its pages causes more deletes from the system tree
-            let mut txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-            txn.set_two_phase_commit(true);
-            // Also shrink the database file by the maximum amount
-            txn.set_shrink_policy(ShrinkPolicy::Maximum);
-            txn.commit().map_err(|e| e.into_storage_error())?;
-            let txn = self.begin_write().map_err(|e| e.into_storage_error())?;
-            assert!(!txn.pending_free_pages()?);
-            txn.abort()?;
 
-            if !progress {
-                break;
-            }
 
-            compacted = true;
-        }
 
-        Ok(compacted)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(not(debug_assertions), expect(dead_code))]
     fn check_repaired_allocated_pages_table(
@@ -1082,14 +1082,14 @@ impl RepairSession {
     }
 
     /// Abort the repair process. The coorresponding call to [`Builder::open`] or [`Builder::create`] will return an error
-    pub fn abort(&mut self) {
-        self.aborted = true;
-    }
+    pub fn abort(&mut self) { unreachable!() 
+
+}
 
     /// Returns an estimate of the repair progress in the range [0.0, 1.0). At 1.0 the repair is complete.
-    pub fn progress(&self) -> f64 {
-        self.progress
-    }
+    pub fn progress(&self) -> f64 { unreachable!() 
+
+}
 }
 
 /// Configuration builder of a redb [Database].
@@ -1136,10 +1136,10 @@ impl Builder {
     pub fn set_repair_callback(
         &mut self,
         callback: impl Fn(&mut RepairSession) + 'static,
-    ) -> &mut Self {
-        self.repair_callback = Box::new(callback);
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the internal page size of the database
     ///
@@ -1194,19 +1194,19 @@ impl Builder {
     }
 
     /// Opens an existing redb database.
-    pub fn open(&self, path: impl AsRef<Path>) -> Result<Database, DatabaseError> {
-        let file = OpenOptions::new().read(true).write(true).open(path)?;
+    pub fn open(&self, path: impl AsRef<Path>) -> Result<Database, DatabaseError> { unreachable!() 
 
-        Database::new(
-            Box::new(FileBackend::new(file)?),
-            false,
-            self.page_size,
-            None,
-            self.read_cache_size_bytes,
-            self.write_cache_size_bytes,
-            &self.repair_callback,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Opens an existing redb database.
     ///
@@ -1216,53 +1216,53 @@ impl Builder {
     pub fn open_read_only(
         &self,
         path: impl AsRef<Path>,
-    ) -> Result<ReadOnlyDatabase, DatabaseError> {
-        let file = OpenOptions::new().read(true).open(path)?;
+    ) -> Result<ReadOnlyDatabase, DatabaseError> { unreachable!() 
 
-        ReadOnlyDatabase::new(
-            Box::new(FileBackend::new_internal(file, true)?),
-            self.page_size,
-            None,
-            self.read_cache_size_bytes,
-        )
-    }
+
+
+
+
+
+
+
+}
 
     /// Open an existing or create a new database in the given `file`.
     ///
     /// The file must be empty or contain a valid database.
-    pub fn create_file(&self, file: File) -> Result<Database, DatabaseError> {
-        Database::new(
-            Box::new(FileBackend::new(file)?),
-            true,
-            self.page_size,
-            self.region_size,
-            self.read_cache_size_bytes,
-            self.write_cache_size_bytes,
-            &self.repair_callback,
-        )
-    }
+    pub fn create_file(&self, file: File) -> Result<Database, DatabaseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Open an existing or create a new database with the given backend.
     pub fn create_with_backend(
         &self,
         backend: impl StorageBackend,
-    ) -> Result<Database, DatabaseError> {
-        Database::new(
-            Box::new(backend),
-            true,
-            self.page_size,
-            self.region_size,
-            self.read_cache_size_bytes,
-            self.write_cache_size_bytes,
-            &self.repair_callback,
-        )
-    }
+    ) -> Result<Database, DatabaseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::fmt::Debug for Database {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Database").finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

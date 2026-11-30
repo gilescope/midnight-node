@@ -31,18 +31,18 @@ impl<'a> StringTable<'a> {
     ///
     /// Panics if the string is not in the string table.
     #[allow(dead_code)]
-    pub fn get_id(&self, string: &[u8]) -> StringId {
-        let id = self.strings.get_index_of(string).unwrap();
-        StringId(id)
-    }
+    pub fn get_id(&self, string: &[u8]) -> StringId { unreachable!() 
+
+
+}
 
     /// Return the string for the given id.
     ///
     /// Panics if the string is not in the string table.
     #[allow(dead_code)]
-    pub fn get_string(&self, id: StringId) -> &'a [u8] {
-        self.strings.get_index(id.0).unwrap()
-    }
+    pub fn get_string(&self, id: StringId) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Return the offset of the given string.
     ///
@@ -89,22 +89,22 @@ impl<'a> StringTable<'a> {
     /// this should be 1 for ELF, to account for the initial
     /// null byte.
     #[allow(dead_code)]
-    pub fn size(&self, base: usize) -> usize {
-        // TODO: cache this result?
-        let mut ids: Vec<_> = (0..self.strings.len()).collect();
-        sort(&mut ids, 1, &self.strings);
+    pub fn size(&self, base: usize) -> usize { unreachable!() 
 
-        let mut size = base;
-        let mut previous = &[][..];
-        for id in ids {
-            let string = self.strings.get_index(id).unwrap();
-            if !previous.ends_with(string) {
-                size += string.len() + 1;
-                previous = string;
-            }
-        }
-        size
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Multi-key quicksort.

@@ -25,6 +25,6 @@ pub use backend::mm::types::UserfaultfdFlags;
 /// [Linux]: https://man7.org/linux/man-pages/man2/userfaultfd.2.html
 /// [Linux userfaultfd]: https://www.kernel.org/doc/Documentation/vm/userfaultfd.txt
 #[inline]
-pub unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd> {
-    backend::mm::syscalls::userfaultfd(flags)
+pub unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }

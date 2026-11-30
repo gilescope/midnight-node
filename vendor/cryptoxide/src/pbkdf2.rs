@@ -38,34 +38,34 @@ fn calculate_block<M: Mac>(
     idx: u32,
     scratch: &mut [u8],
     block: &mut [u8],
-) {
-    // Perform the 1st iteration. The output goes directly into block
-    mac.input(salt);
-    mac.input(&idx.to_be_bytes());
-    mac.raw_result(block);
-    mac.reset();
+) { unreachable!() 
 
-    // Perform the 2nd iteration. The input comes from block and is output into scratch. scratch is
-    // then exclusive-or added into block. After all this, the input to the next step is now in
-    // scratch and block is left to just accumulate the exclusive-of sum of remaining iterations.
-    if c > 1 {
-        mac.input(block);
-        mac.raw_result(scratch);
-        mac.reset();
-        for (output, &input) in block.iter_mut().zip(scratch.iter()) {
-            *output ^= input;
-        }
-    }
 
-    // Perform all remaining iterations
-    for _ in 2..c {
-        mac.input(scratch);
-        mac.raw_result(scratch);
-        mac.reset();
-        for (output, &input) in block.iter_mut().zip(scratch.iter()) {
-            *output ^= input;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /**
@@ -81,32 +81,32 @@ fn calculate_block<M: Mac>(
  * * `output` - The output buffer to fill with the derived key value.
  *
  */
-pub fn pbkdf2<M: Mac>(mac: &mut M, salt: &[u8], c: u32, output: &mut [u8]) {
-    assert!(c > 0);
+pub fn pbkdf2<M: Mac>(mac: &mut M, salt: &[u8], c: u32, output: &mut [u8]) { unreachable!() 
 
-    let os = mac.output_bytes();
 
-    // A temporary storage array needed by calculate_block. This is really only necessary if c > 1.
-    // Most users of pbkdf2 should use a value much larger than 1, so, this allocation should almost
-    // always be necessary. A big exception is Scrypt. However, this allocation is unlikely to be
-    // the bottleneck in Scrypt performance.
-    let mut scratch: Vec<u8> = repeat(0).take(os).collect();
 
-    let mut idx: u32 = 0;
 
-    for chunk in output.chunks_mut(os) {
-        // The block index starts at 1. So, this is supposed to run on the first execution.
-        idx = idx.checked_add(1).expect("PBKDF2 size limit exceeded.");
 
-        if chunk.len() == os {
-            calculate_block(mac, salt, c, idx, &mut scratch, chunk);
-        } else {
-            let mut tmp: Vec<u8> = repeat(0).take(os).collect();
-            calculate_block(mac, salt, c, idx, &mut scratch[..], &mut tmp[..]);
-            let chunk_len = chunk.len();
-            chunk[0..chunk_len].copy_from_slice(&tmp[..chunk_len]);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

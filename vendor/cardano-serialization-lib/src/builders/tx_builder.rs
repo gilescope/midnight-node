@@ -99,24 +99,24 @@ pub(crate) fn fake_full_tx(
 fn assert_required_mint_scripts(
     mint: &Mint,
     maybe_mint_scripts: Option<&NativeScripts>,
-) -> Result<(), JsError> {
-    if maybe_mint_scripts.is_none_or_empty() {
-        return Err(JsError::from_str(
-            "Mint is present in the builder, but witness scripts are not provided!",
-        ));
-    }
-    let mint_scripts = maybe_mint_scripts.unwrap();
-    let witness_hashes: HashSet<ScriptHash> =
-        mint_scripts.iter().map(|script| script.hash()).collect();
-    for mint_hash in mint.keys().0.iter() {
-        if !witness_hashes.contains(mint_hash) {
-            return Err(JsError::from_str(&format!(
-                "No witness script is found for mint policy '{:?}'! Script is required!",
-                hex::encode(mint_hash.to_bytes()),
-            )));
-        }
-    }
-    Ok(())
+) -> Result<(), JsError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn min_fee(tx_builder: &TransactionBuilder) -> Result<Coin, JsError> {

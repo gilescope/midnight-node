@@ -38,10 +38,10 @@ impl IoSourceState {
         token: Token,
         interests: Interest,
         fd: RawFd,
-    ) -> io::Result<()> {
-        // Pass through, we don't have any state.
-        registry.selector().reregister(fd, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+}
 
     pub(crate) fn deregister(&mut self, registry: &Registry, fd: RawFd) -> io::Result<()> {
         // Pass through, we don't have any state.

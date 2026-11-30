@@ -322,19 +322,19 @@ impl TimeZone {
     /// [`GetDynamicTimeZoneInformation`]: https://learn.microsoft.com/en-us/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformation
     /// [CLDR XML data]: https://github.com/unicode-org/cldr/raw/main/common/supplemental/windowsZones.xml
     #[inline]
-    pub fn system() -> TimeZone {
-        match TimeZone::try_system() {
-            Ok(tz) => tz,
-            Err(_err) => {
-                warn!(
-                    "failed to get system time zone, \
-                     falling back to `Etc/Unknown` \
-                     (which behaves like UTC): {_err}",
-                );
-                TimeZone::unknown()
-            }
-        }
-    }
+    pub fn system() -> TimeZone { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the system configured time zone, if available.
     ///
@@ -388,17 +388,17 @@ impl TimeZone {
     /// [`GetDynamicTimeZoneInformation`]: https://learn.microsoft.com/en-us/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformation
     /// [CLDR XML data]: https://github.com/unicode-org/cldr/raw/main/common/supplemental/windowsZones.xml
     #[inline]
-    pub fn try_system() -> Result<TimeZone, Error> {
-        #[cfg(not(feature = "tz-system"))]
-        {
-            Err(Error::from(crate::error::CrateFeatureError::TzSystem)
-                .context(E::FailedSystem))
-        }
-        #[cfg(feature = "tz-system")]
-        {
-            crate::tz::system::get(crate::tz::db())
-        }
-    }
+    pub fn try_system() -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// A convenience function for performing a time zone database lookup for
     /// the given time zone identifier. It uses the default global time zone
@@ -427,9 +427,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn get(time_zone_name: &str) -> Result<TimeZone, Error> {
-        crate::tz::db().get(time_zone_name)
-    }
+    pub fn get(time_zone_name: &str) -> Result<TimeZone, Error> { unreachable!() 
+
+}
 
     /// Returns a time zone with a fixed offset.
     ///
@@ -503,18 +503,18 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn posix(posix_tz_string: &str) -> Result<TimeZone, Error> {
-        let posix_tz = PosixTimeZoneOwned::parse(posix_tz_string)?;
-        Ok(TimeZone::from_posix_tz(posix_tz))
-    }
+    pub fn posix(posix_tz_string: &str) -> Result<TimeZone, Error> { unreachable!() 
+
+
+}
 
     /// Creates a time zone from a POSIX tz. Expose so that other parts of Jiff
     /// can create a `TimeZone` from a POSIX tz. (Kinda sloppy to be honest.)
     #[cfg(feature = "alloc")]
-    pub(crate) fn from_posix_tz(posix: PosixTimeZoneOwned) -> TimeZone {
-        let repr = Repr::arc_posix(Arc::new(posix));
-        TimeZone { repr }
-    }
+    pub(crate) fn from_posix_tz(posix: PosixTimeZoneOwned) -> TimeZone { unreachable!() 
+
+
+}
 
     /// Creates a time zone from TZif binary data, whose format is specified
     /// in [RFC 8536]. All versions of TZif (up through version 4) are
@@ -534,14 +534,14 @@ impl TimeZone {
     /// This returns an error if the given data was not recognized as valid
     /// TZif.
     #[cfg(feature = "alloc")]
-    pub fn tzif(name: &str, data: &[u8]) -> Result<TimeZone, Error> {
-        use alloc::string::ToString;
+    pub fn tzif(name: &str, data: &[u8]) -> Result<TimeZone, Error> { unreachable!() 
 
-        let name = name.to_string();
-        let tzif = crate::tz::tzif::Tzif::parse(Some(name), data)?;
-        let repr = Repr::arc_tzif(Arc::new(tzif));
-        Ok(TimeZone { repr })
-    }
+
+
+
+
+
+}
 
     /// Returns a `TimeZone` that is specifically marked as "unknown."
     ///
@@ -615,16 +615,16 @@ impl TimeZone {
     ///
     /// This returns an error if the given TZif data is invalid.
     #[cfg(feature = "tz-system")]
-    pub(crate) fn tzif_system(data: &[u8]) -> Result<TimeZone, Error> {
-        let tzif = crate::tz::tzif::Tzif::parse(None, data)?;
-        let repr = Repr::arc_tzif(Arc::new(tzif));
-        Ok(TimeZone { repr })
-    }
+    pub(crate) fn tzif_system(data: &[u8]) -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn diagnostic_name(&self) -> DiagnosticName<'_> {
-        DiagnosticName(self)
-    }
+    pub(crate) fn diagnostic_name(&self) -> DiagnosticName<'_> { unreachable!() 
+
+}
 
     /// Returns true if and only if this `TimeZone` can be succinctly
     /// serialized.
@@ -634,17 +634,17 @@ impl TimeZone {
     /// not be extracted.
     #[cfg(feature = "serde")]
     #[inline]
-    pub(crate) fn has_succinct_serialization(&self) -> bool {
-        repr::each! {
-            &self.repr,
-            UTC => true,
-            UNKNOWN => true,
-            FIXED(_offset) => true,
-            STATIC_TZIF(tzif) => tzif.name().is_some(),
-            ARC_TZIF(tzif) => tzif.name().is_some(),
-            ARC_POSIX(_posix) => true,
-        }
-    }
+    pub(crate) fn has_succinct_serialization(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// When this time zone was loaded from an IANA time zone database entry,
     /// then this returns the canonicalized name for that time zone.
@@ -660,21 +660,21 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn iana_name(&self) -> Option<&str> {
-        repr::each! {
-            &self.repr,
-            UTC => Some("UTC"),
-            // Note that while `Etc/Unknown` looks like an IANA time zone
-            // identifier, it is specifically and explicitly NOT an IANA time
-            // zone identifier. So we do not return it here if we have an
-            // unknown time zone identifier.
-            UNKNOWN => None,
-            FIXED(_offset) => None,
-            STATIC_TZIF(tzif) => tzif.name(),
-            ARC_TZIF(tzif) => tzif.name(),
-            ARC_POSIX(_posix) => None,
-        }
-    }
+    pub fn iana_name(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if and only if this time zone is unknown.
     ///
@@ -699,9 +699,9 @@ impl TimeZone {
     /// assert!(tz.is_unknown());
     /// ```
     #[inline]
-    pub fn is_unknown(&self) -> bool {
-        self.repr.is_unknown()
-    }
+    pub fn is_unknown(&self) -> bool { unreachable!() 
+
+}
 
     /// When this time zone is a POSIX time zone, return it.
     ///
@@ -710,17 +710,17 @@ impl TimeZone {
     /// zones). Instead, this only returns something when the actual
     /// representation of the time zone is a POSIX time zone.
     #[inline]
-    pub(crate) fn posix_tz(&self) -> Option<&PosixTimeZoneOwned> {
-        repr::each! {
-            &self.repr,
-            UTC => None,
-            UNKNOWN => None,
-            FIXED(_offset) => None,
-            STATIC_TZIF(_tzif) => None,
-            ARC_TZIF(_tzif) => None,
-            ARC_POSIX(posix) => Some(posix),
-        }
-    }
+    pub(crate) fn posix_tz(&self) -> Option<&PosixTimeZoneOwned> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the civil datetime corresponding to the given timestamp in this
     /// time zone.
@@ -758,9 +758,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_datetime(&self, timestamp: Timestamp) -> DateTime {
-        self.to_offset(timestamp).to_datetime(timestamp)
-    }
+    pub fn to_datetime(&self, timestamp: Timestamp) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the offset corresponding to the given timestamp in this time
     /// zone.
@@ -798,17 +798,17 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_offset(&self, timestamp: Timestamp) -> Offset {
-        repr::each! {
-            &self.repr,
-            UTC => Offset::UTC,
-            UNKNOWN => Offset::UTC,
-            FIXED(offset) => offset,
-            STATIC_TZIF(tzif) => tzif.to_offset(timestamp),
-            ARC_TZIF(tzif) => tzif.to_offset(timestamp),
-            ARC_POSIX(posix) => posix.to_offset(timestamp),
-        }
-    }
+    pub fn to_offset(&self, timestamp: Timestamp) -> Offset { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the offset information corresponding to the given timestamp in
     /// this time zone. This includes the offset along with daylight saving
@@ -853,37 +853,37 @@ impl TimeZone {
     pub fn to_offset_info<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> TimeZoneOffsetInfo<'t> {
-        repr::each! {
-            &self.repr,
-            UTC => TimeZoneOffsetInfo {
-                offset: Offset::UTC,
-                dst: Dst::No,
-                abbreviation: TimeZoneAbbreviation::Borrowed("UTC"),
-            },
-            UNKNOWN => TimeZoneOffsetInfo {
-                offset: Offset::UTC,
-                dst: Dst::No,
-                // It'd be kinda nice if this were just `ERR` to
-                // indicate an error, but I can't find any precedent
-                // for that. And CLDR says `Etc/Unknown` should behave
-                // like UTC, so... I guess we use UTC here.
-                abbreviation: TimeZoneAbbreviation::Borrowed("UTC"),
-            },
-            FIXED(offset) => {
-                let abbreviation =
-                    TimeZoneAbbreviation::Owned(offset.to_array_str());
-                TimeZoneOffsetInfo {
-                    offset,
-                    dst: Dst::No,
-                    abbreviation,
-                }
-            },
-            STATIC_TZIF(tzif) => tzif.to_offset_info(timestamp),
-            ARC_TZIF(tzif) => tzif.to_offset_info(timestamp),
-            ARC_POSIX(posix) => posix.to_offset_info(timestamp),
-        }
-    }
+    ) -> TimeZoneOffsetInfo<'t> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If this time zone is a fixed offset, then this returns the offset.
     /// If this time zone is not a fixed offset, then an error is returned.
@@ -929,20 +929,20 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_fixed_offset(&self) -> Result<Offset, Error> {
-        let mkerr = || {
-            Error::from(E::ConvertNonFixed { kind: self.kind_description() })
-        };
-        repr::each! {
-            &self.repr,
-            UTC => Ok(Offset::UTC),
-            UNKNOWN => Ok(Offset::UTC),
-            FIXED(offset) => Ok(offset),
-            STATIC_TZIF(_tzif) => Err(mkerr()),
-            ARC_TZIF(_tzif) => Err(mkerr()),
-            ARC_POSIX(_posix) => Err(mkerr()),
-        }
-    }
+    pub fn to_fixed_offset(&self) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a civil datetime to a [`Zoned`] in this time zone.
     ///
@@ -986,9 +986,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_zoned(&self, dt: DateTime) -> Result<Zoned, Error> {
-        self.to_ambiguous_zoned(dt).compatible()
-    }
+    pub fn to_zoned(&self, dt: DateTime) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Converts a civil datetime to a possibly ambiguous zoned datetime in
     /// this time zone.
@@ -1035,9 +1035,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_ambiguous_zoned(&self, dt: DateTime) -> AmbiguousZoned {
-        self.clone().into_ambiguous_zoned(dt)
-    }
+    pub fn to_ambiguous_zoned(&self, dt: DateTime) -> AmbiguousZoned { unreachable!() 
+
+}
 
     /// Converts a civil datetime to a possibly ambiguous zoned datetime in
     /// this time zone, and does so by assuming ownership of this `TimeZone`.
@@ -1063,9 +1063,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn into_ambiguous_zoned(self, dt: DateTime) -> AmbiguousZoned {
-        self.to_ambiguous_timestamp(dt).into_ambiguous_zoned(self)
-    }
+    pub fn into_ambiguous_zoned(self, dt: DateTime) -> AmbiguousZoned { unreachable!() 
+
+}
 
     /// Converts a civil datetime to a [`Timestamp`] in this time zone.
     ///
@@ -1116,9 +1116,9 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_timestamp(&self, dt: DateTime) -> Result<Timestamp, Error> {
-        self.to_ambiguous_timestamp(dt).compatible()
-    }
+    pub fn to_timestamp(&self, dt: DateTime) -> Result<Timestamp, Error> { unreachable!() 
+
+}
 
     /// Converts a civil datetime to a possibly ambiguous timestamp in
     /// this time zone.
@@ -1174,18 +1174,18 @@ impl TimeZone {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_ambiguous_timestamp(&self, dt: DateTime) -> AmbiguousTimestamp {
-        let ambiguous_kind = repr::each! {
-            &self.repr,
-            UTC => AmbiguousOffset::Unambiguous { offset: Offset::UTC },
-            UNKNOWN => AmbiguousOffset::Unambiguous { offset: Offset::UTC },
-            FIXED(offset) => AmbiguousOffset::Unambiguous { offset },
-            STATIC_TZIF(tzif) => tzif.to_ambiguous_kind(dt),
-            ARC_TZIF(tzif) => tzif.to_ambiguous_kind(dt),
-            ARC_POSIX(posix) => posix.to_ambiguous_kind(dt),
-        };
-        AmbiguousTimestamp::new(dt, ambiguous_kind)
-    }
+    pub fn to_ambiguous_timestamp(&self, dt: DateTime) -> AmbiguousTimestamp { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator of time zone transitions preceding the given
     /// timestamp. The iterator returned yields [`TimeZoneTransition`]
@@ -1263,9 +1263,9 @@ impl TimeZone {
     pub fn preceding<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> TimeZonePrecedingTransitions<'t> {
-        TimeZonePrecedingTransitions { tz: self, cur: timestamp }
-    }
+    ) -> TimeZonePrecedingTransitions<'t> { unreachable!() 
+
+}
 
     /// Returns an iterator of time zone transitions following the given
     /// timestamp. The iterator returned yields [`TimeZoneTransition`]
@@ -1343,58 +1343,58 @@ impl TimeZone {
     pub fn following<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> TimeZoneFollowingTransitions<'t> {
-        TimeZoneFollowingTransitions { tz: self, cur: timestamp }
-    }
+    ) -> TimeZoneFollowingTransitions<'t> { unreachable!() 
+
+}
 
     /// Used by the "preceding transitions" iterator.
     #[inline]
     fn previous_transition<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> Option<TimeZoneTransition<'t>> {
-        repr::each! {
-            &self.repr,
-            UTC => None,
-            UNKNOWN => None,
-            FIXED(_offset) => None,
-            STATIC_TZIF(tzif) => tzif.previous_transition(timestamp),
-            ARC_TZIF(tzif) => tzif.previous_transition(timestamp),
-            ARC_POSIX(posix) => posix.previous_transition(timestamp),
-        }
-    }
+    ) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Used by the "following transitions" iterator.
     #[inline]
     fn next_transition<'t>(
         &'t self,
         timestamp: Timestamp,
-    ) -> Option<TimeZoneTransition<'t>> {
-        repr::each! {
-            &self.repr,
-            UTC => None,
-            UNKNOWN => None,
-            FIXED(_offset) => None,
-            STATIC_TZIF(tzif) => tzif.next_transition(timestamp),
-            ARC_TZIF(tzif) => tzif.next_transition(timestamp),
-            ARC_POSIX(posix) => posix.next_transition(timestamp),
-        }
-    }
+    ) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a short description about the kind of this time zone.
     ///
     /// This is useful in error messages.
-    fn kind_description(&self) -> &'static str {
-        repr::each! {
-            &self.repr,
-            UTC => "UTC",
-            UNKNOWN => "Etc/Unknown",
-            FIXED(_offset) => "fixed",
-            STATIC_TZIF(_tzif) => "IANA",
-            ARC_TZIF(_tzif) => "IANA",
-            ARC_POSIX(_posix) => "POSIX",
-        }
-    }
+    fn kind_description(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Exposed APIs for Jiff's time zone proc macro.
@@ -1430,9 +1430,9 @@ impl TimeZone {
 
 impl core::fmt::Debug for TimeZone {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_tuple("TimeZone").field(&self.repr).finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A representation a single time zone transition.
@@ -1514,9 +1514,9 @@ impl<'t> TimeZoneTransition<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn timestamp(&self) -> Timestamp {
-        self.timestamp
-    }
+    pub fn timestamp(&self) -> Timestamp { unreachable!() 
+
+}
 
     /// Returns the offset corresponding to this time zone transition. All
     /// instants at and following this transition's timestamp (and before the
@@ -1541,9 +1541,9 @@ impl<'t> TimeZoneTransition<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> Offset { unreachable!() 
+
+}
 
     /// Returns the time zone abbreviation corresponding to this time
     /// zone transition. All instants at and following this transition's
@@ -1578,9 +1578,9 @@ impl<'t> TimeZoneTransition<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn abbreviation<'a>(&'a self) -> &'a str {
-        self.abbrev
-    }
+    pub fn abbreviation<'a>(&'a self) -> &'a str { unreachable!() 
+
+}
 
     /// Returns whether daylight saving time is enabled for this time zone
     /// transition.
@@ -1608,9 +1608,9 @@ impl<'t> TimeZoneTransition<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn dst(&self) -> Dst {
-        self.dst
-    }
+    pub fn dst(&self) -> Dst { unreachable!() 
+
+}
 }
 
 /// An offset along with DST status and a time zone abbreviation.
@@ -1700,9 +1700,9 @@ impl<'t> TimeZoneOffsetInfo<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> Offset { unreachable!() 
+
+}
 
     /// Returns the time zone abbreviation corresponding to this offset info.
     ///
@@ -1732,9 +1732,9 @@ impl<'t> TimeZoneOffsetInfo<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn abbreviation(&self) -> &str {
-        self.abbreviation.as_str()
-    }
+    pub fn abbreviation(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns whether daylight saving time is enabled for this offset
     /// info.
@@ -1758,9 +1758,9 @@ impl<'t> TimeZoneOffsetInfo<'t> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn dst(&self) -> Dst {
-        self.dst
-    }
+    pub fn dst(&self) -> Dst { unreachable!() 
+
+}
 }
 
 /// An iterator over time zone transitions going backward in time.
@@ -1805,11 +1805,11 @@ pub struct TimeZonePrecedingTransitions<'t> {
 impl<'t> Iterator for TimeZonePrecedingTransitions<'t> {
     type Item = TimeZoneTransition<'t>;
 
-    fn next(&mut self) -> Option<TimeZoneTransition<'t>> {
-        let trans = self.tz.previous_transition(self.cur)?;
-        self.cur = trans.timestamp();
-        Some(trans)
-    }
+    fn next(&mut self) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+}
 }
 
 impl<'t> core::iter::FusedIterator for TimeZonePrecedingTransitions<'t> {}
@@ -1856,11 +1856,11 @@ pub struct TimeZoneFollowingTransitions<'t> {
 impl<'t> Iterator for TimeZoneFollowingTransitions<'t> {
     type Item = TimeZoneTransition<'t>;
 
-    fn next(&mut self) -> Option<TimeZoneTransition<'t>> {
-        let trans = self.tz.next_transition(self.cur)?;
-        self.cur = trans.timestamp();
-        Some(trans)
-    }
+    fn next(&mut self) -> Option<TimeZoneTransition<'t>> { unreachable!() 
+
+
+
+}
 }
 
 impl<'t> core::iter::FusedIterator for TimeZoneFollowingTransitions<'t> {}
@@ -1876,17 +1876,17 @@ impl<'t> core::iter::FusedIterator for TimeZoneFollowingTransitions<'t> {}
 pub(crate) struct DiagnosticName<'a>(&'a TimeZone);
 
 impl<'a> core::fmt::Display for DiagnosticName<'a> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        repr::each! {
-            &self.0.repr,
-            UTC => f.write_str("UTC"),
-            UNKNOWN => f.write_str("Etc/Unknown"),
-            FIXED(offset) => offset.fmt(f),
-            STATIC_TZIF(tzif) => f.write_str(tzif.name().unwrap_or("Local")),
-            ARC_TZIF(tzif) => f.write_str(tzif.name().unwrap_or("Local")),
-            ARC_POSIX(posix) => posix.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A light abstraction over different representations of a time zone
@@ -1919,12 +1919,12 @@ impl<'t> TimeZoneAbbreviation<'t> {
     ///
     /// Notice that, like `Cow`, the lifetime of the string returned is
     /// tied to `self` and thus may be shorter than `'t`.
-    fn as_str<'a>(&'a self) -> &'a str {
-        match *self {
-            TimeZoneAbbreviation::Borrowed(s) => s,
-            TimeZoneAbbreviation::Owned(ref s) => s.as_str(),
-        }
-    }
+    fn as_str<'a>(&'a self) -> &'a str { unreachable!() 
+
+
+
+
+}
 }
 
 /// This module defines the internal representation of a `TimeZone`.
@@ -2106,26 +2106,26 @@ mod repr {
         /// Creates a representation for a TZif time zone.
         #[cfg(feature = "alloc")]
         #[inline]
-        pub(super) fn arc_tzif(tzif: Arc<TzifOwned>) -> Repr {
-            assert!(core::mem::align_of::<TzifOwned>() >= Repr::ALIGN);
-            let tzif = Arc::into_raw(tzif).cast::<u8>();
-            assert!(tzif.addr() % 4 == 0);
-            let ptr = tzif.map_addr(|addr| addr | Repr::ARC_TZIF);
-            Repr { ptr }
-        }
+        pub(super) fn arc_tzif(tzif: Arc<TzifOwned>) -> Repr { unreachable!() 
+
+
+
+
+
+}
 
         /// Creates a representation for a POSIX time zone.
         #[cfg(feature = "alloc")]
         #[inline]
-        pub(super) fn arc_posix(posix_tz: Arc<PosixTimeZoneOwned>) -> Repr {
-            assert!(
-                core::mem::align_of::<PosixTimeZoneOwned>() >= Repr::ALIGN
-            );
-            let posix_tz = Arc::into_raw(posix_tz).cast::<u8>();
-            assert!(posix_tz.addr() % 4 == 0);
-            let ptr = posix_tz.map_addr(|addr| addr | Repr::ARC_POSIX);
-            Repr { ptr }
-        }
+        pub(super) fn arc_posix(posix_tz: Arc<PosixTimeZoneOwned>) -> Repr { unreachable!() 
+
+
+
+
+
+
+
+}
 
         /// Gets the offset representation.
         ///
@@ -2133,20 +2133,20 @@ mod repr {
         ///
         /// Callers must ensure that the pointer tag is `FIXED`.
         #[inline]
-        pub(super) unsafe fn get_fixed(&self) -> Offset {
-            #[allow(unstable_name_collisions)]
-            let addr = self.ptr.addr();
-            // NOTE: Because of sign extension, we need to cast to `i32`
-            // before shifting.
-            Offset::from_seconds_unchecked((addr as i32) >> 4)
-        }
+        pub(super) unsafe fn get_fixed(&self) -> Offset { unreachable!() 
+
+
+
+
+
+}
 
         /// Returns true if and only if this representation corresponds to the
         /// `Etc/Unknown` time zone.
         #[inline]
-        pub(super) fn is_unknown(&self) -> bool {
-            self.tag() == Repr::UNKNOWN
-        }
+        pub(super) fn is_unknown(&self) -> bool { unreachable!() 
+
+}
 
         /// Gets the static TZif representation.
         ///
@@ -2154,16 +2154,16 @@ mod repr {
         ///
         /// Callers must ensure that the pointer tag is `STATIC_TZIF`.
         #[inline]
-        pub(super) unsafe fn get_static_tzif(&self) -> &'static TzifStatic {
-            #[allow(unstable_name_collisions)]
-            let ptr = self.ptr.map_addr(|addr| addr & !Repr::BITS);
-            // SAFETY: Getting a `STATIC_TZIF` tag is only possible when
-            // `self.ptr` was constructed from a valid and aligned (to at least
-            // 4 bytes) `&TzifStatic` borrow. Which must be guaranteed by the
-            // caller. We've also removed the tag bits above, so we must now
-            // have the original pointer.
-            unsafe { &*ptr.cast::<TzifStatic>() }
-        }
+        pub(super) unsafe fn get_static_tzif(&self) -> &'static TzifStatic { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         /// Gets the `Arc` TZif representation.
         ///
@@ -2172,24 +2172,24 @@ mod repr {
         /// Callers must ensure that the pointer tag is `ARC_TZIF`.
         #[cfg(feature = "alloc")]
         #[inline]
-        pub(super) unsafe fn get_arc_tzif<'a>(&'a self) -> &'a TzifOwned {
-            let ptr = self.ptr.map_addr(|addr| addr & !Repr::BITS);
-            // SAFETY: Getting a `ARC_TZIF` tag is only possible when
-            // `self.ptr` was constructed from a valid and aligned
-            // (to at least 4 bytes) `Arc<TzifOwned>`. We've removed
-            // the tag bits above, so we must now have the original
-            // pointer.
-            let arc = ManuallyDrop::new(unsafe {
-                Arc::from_raw(ptr.cast::<TzifOwned>())
-            });
-            // SAFETY: The lifetime of the pointer returned is always
-            // valid as long as the strong count on `arc` is at least
-            // 1. Since the lifetime is no longer than `Repr` itself,
-            // and a `Repr` being alive implies there is at least 1
-            // for the strong `Arc` count, it follows that the lifetime
-            // returned here is correct.
-            unsafe { &*Arc::as_ptr(&arc) }
-        }
+        pub(super) unsafe fn get_arc_tzif<'a>(&'a self) -> &'a TzifOwned { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Gets the `Arc` POSIX time zone representation.
         ///
@@ -2200,23 +2200,23 @@ mod repr {
         #[inline]
         pub(super) unsafe fn get_arc_posix<'a>(
             &'a self,
-        ) -> &'a PosixTimeZoneOwned {
-            let ptr = self.ptr.map_addr(|addr| addr & !Repr::BITS);
-            // SAFETY: Getting a `ARC_POSIX` tag is only possible when
-            // `self.ptr` was constructed from a valid and aligned (to at least
-            // 4 bytes) `Arc<PosixTimeZoneOwned>`. We've removed the tag
-            // bits above, so we must now have the original pointer.
-            let arc = ManuallyDrop::new(unsafe {
-                Arc::from_raw(ptr.cast::<PosixTimeZoneOwned>())
-            });
-            // SAFETY: The lifetime of the pointer returned is always
-            // valid as long as the strong count on `arc` is at least
-            // 1. Since the lifetime is no longer than `Repr` itself,
-            // and a `Repr` being alive implies there is at least 1
-            // for the strong `Arc` count, it follows that the lifetime
-            // returned here is correct.
-            unsafe { &*Arc::as_ptr(&arc) }
-        }
+        ) -> &'a PosixTimeZoneOwned { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Returns the tag on the representation's pointer.
         ///
@@ -2260,80 +2260,80 @@ mod repr {
     unsafe impl Sync for Repr {}
 
     impl core::fmt::Debug for Repr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            each! {
-                self,
-                UTC => f.write_str("UTC"),
-                UNKNOWN => f.write_str("Etc/Unknown"),
-                FIXED(offset) => core::fmt::Debug::fmt(&offset, f),
-                STATIC_TZIF(tzif) => {
-                    // The full debug output is a bit much, so constrain it.
-                    let field = tzif.name().unwrap_or("Local");
-                    f.debug_tuple("TZif").field(&field).finish()
-                },
-                ARC_TZIF(tzif) => {
-                    // The full debug output is a bit much, so constrain it.
-                    let field = tzif.name().unwrap_or("Local");
-                    f.debug_tuple("TZif").field(&field).finish()
-                },
-                ARC_POSIX(posix) => {
-                    f.write_str("Posix(")?;
-                    core::fmt::Display::fmt(&posix, f)?;
-                    f.write_str(")")
-                },
-            }
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Clone for Repr {
         #[inline]
-        fn clone(&self) -> Repr {
-            // This `match` is written in an exhaustive fashion so that if
-            // a new tag is added, it should be explicitly considered here.
-            match self.tag() {
-                // These are all `Copy` and can just be memcpy'd as-is.
-                Repr::UTC
-                | Repr::UNKNOWN
-                | Repr::FIXED
-                | Repr::STATIC_TZIF => Repr { ptr: self.ptr },
-                #[cfg(feature = "alloc")]
-                Repr::ARC_TZIF => {
-                    let ptr = self.ptr.map_addr(|addr| addr & !Repr::BITS);
-                    // SAFETY: Getting a `ARC_TZIF` tag is only possible when
-                    // `self.ptr` was constructed from a valid and aligned
-                    // (to at least 4 bytes) `Arc<TzifOwned>`. We've removed
-                    // the tag bits above, so we must now have the original
-                    // pointer.
-                    unsafe {
-                        Arc::increment_strong_count(ptr.cast::<TzifOwned>());
-                    }
-                    Repr { ptr: self.ptr }
-                }
-                #[cfg(feature = "alloc")]
-                Repr::ARC_POSIX => {
-                    let ptr = self.ptr.map_addr(|addr| addr & !Repr::BITS);
-                    // SAFETY: Getting a `ARC_POSIX` tag is only possible when
-                    // `self.ptr` was constructed from a valid and aligned (to
-                    // at least 4 bytes) `Arc<PosixTimeZoneOwned>`. We've
-                    // removed the tag bits above, so we must now have the
-                    // original pointer.
-                    unsafe {
-                        Arc::increment_strong_count(
-                            ptr.cast::<PosixTimeZoneOwned>(),
-                        );
-                    }
-                    Repr { ptr: self.ptr }
-                }
-                _ => {
-                    debug_assert!(false, "clone: invalid time zone repr tag!");
-                    // SAFETY: The constructors for `Repr` guarantee that the
-                    // tag is always one of the values matched above.
-                    unsafe {
-                        core::hint::unreachable_unchecked();
-                    }
-                }
-            }
-        }
+        fn clone(&self) -> Repr { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Drop for Repr {
@@ -2388,28 +2388,28 @@ mod repr {
     impl Eq for Repr {}
 
     impl PartialEq for Repr {
-        fn eq(&self, other: &Repr) -> bool {
-            if self.tag() != other.tag() {
-                return false;
-            }
-            each! {
-                self,
-                UTC => true,
-                UNKNOWN => true,
-                // SAFETY: OK, because we know the tags are equivalent and
-                // `self` has a `FIXED` tag.
-                FIXED(offset) => offset == unsafe { other.get_fixed() },
-                // SAFETY: OK, because we know the tags are equivalent and
-                // `self` has a `STATIC_TZIF` tag.
-                STATIC_TZIF(tzif) => tzif == unsafe { other.get_static_tzif() },
-                // SAFETY: OK, because we know the tags are equivalent and
-                // `self` has an `ARC_TZIF` tag.
-                ARC_TZIF(tzif) => tzif == unsafe { other.get_arc_tzif() },
-                // SAFETY: OK, because we know the tags are equivalent and
-                // `self` has an `ARC_POSIX` tag.
-                ARC_POSIX(posix) => posix == unsafe { other.get_arc_posix() },
-            }
-        }
+        fn eq(&self, other: &Repr) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// This is a polyfill for a small subset of std's strict provenance APIs.
@@ -2438,28 +2438,28 @@ mod repr {
         {
             fn addr(&self) -> usize;
             fn with_addr(&self, addr: usize) -> Self;
-            fn map_addr(&self, map: impl FnOnce(usize) -> usize) -> Self {
-                self.with_addr(map(self.addr()))
-            }
+            fn map_addr(&self, map: impl FnOnce(usize) -> usize) -> Self { unreachable!() 
+
+}
         }
 
         impl StrictProvenancePolyfill for *const u8 {
-            fn addr(&self) -> usize {
-                // SAFETY: Pointer-to-integer transmutes are valid (if you are
-                // okay with losing the provenance).
-                //
-                // The implementation in std says that this isn't guaranteed to
-                // be sound outside of std, but I'm not sure how else to do it.
-                // In practice, this seems likely fine?
-                unsafe { core::mem::transmute(self.cast::<()>()) }
-            }
+            fn addr(&self) -> usize { unreachable!() 
 
-            fn with_addr(&self, address: usize) -> Self {
-                let self_addr = self.addr() as isize;
-                let dest_addr = address as isize;
-                let offset = dest_addr.wrapping_sub(self_addr);
-                self.wrapping_offset(offset)
-            }
+
+
+
+
+
+
+}
+
+            fn with_addr(&self, address: usize) -> Self { unreachable!() 
+
+
+
+
+}
         }
     }
 }

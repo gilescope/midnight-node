@@ -68,53 +68,53 @@ impl NoneOrEmpty for Redeemers {
 }
 
 impl PartialEq<Redeemers> for Redeemers {
-    fn eq(&self, other: &Redeemers) -> bool {
-        self.redeemers == other.redeemers
-    }
+    fn eq(&self, other: &Redeemers) -> bool { unreachable!() 
+
+}
 
 }
 
 impl Eq for Redeemers {}
 
 impl From<Vec<Redeemer>> for Redeemers {
-    fn from(values: Vec<Redeemer>) -> Self {
-        Self {
-            redeemers: values,
-            serialization_format: None,
-        }
-    }
+    fn from(values: Vec<Redeemer>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl serde::Serialize for Redeemers {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.redeemers.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Redeemers {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let vec = <Vec<_> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self {
-            redeemers: vec,
-            serialization_format: None,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl JsonSchema for Redeemers {
-    fn is_referenceable() -> bool {
-        Vec::<Redeemer>::is_referenceable()
-    }
-    fn schema_name() -> String {
-        String::from("Redeemers")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<Redeemer>::json_schema(gen)
-    }
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
 }

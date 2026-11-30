@@ -77,10 +77,10 @@ impl GcStore {
 
     /// Asynchronously perform garbage collection within this heap.
     #[cfg(feature = "async")]
-    pub async fn gc_async(&mut self, roots: GcRootsIter<'_>) {
-        let collection = self.gc_heap.gc(roots, &mut self.host_data_table);
-        collect_async(collection).await;
-    }
+    pub async fn gc_async(&mut self, roots: GcRootsIter<'_>) { unreachable!() 
+
+
+}
 
     /// Get the kind of the given GC reference.
     pub fn kind(&self, gc_ref: &VMGcRef) -> VMGcKind {
@@ -168,23 +168,23 @@ impl GcStore {
     pub fn alloc_externref(
         &mut self,
         value: Box<dyn Any + Send + Sync>,
-    ) -> Result<Result<VMExternRef, (Box<dyn Any + Send + Sync>, u64)>> {
-        let host_data_id = self.host_data_table.alloc(value);
-        match self.gc_heap.alloc_externref(host_data_id)? {
-            Ok(x) => Ok(Ok(x)),
-            Err(n) => Ok(Err((self.host_data_table.dealloc(host_data_id), n))),
-        }
-    }
+    ) -> Result<Result<VMExternRef, (Box<dyn Any + Send + Sync>, u64)>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get a shared borrow of the given `externref`'s host data.
     ///
     /// Passing invalid `VMExternRef`s (eg garbage values or `externref`s
     /// associated with a different heap is memory safe but will lead to general
     /// incorrectness such as panics and wrong results.
-    pub fn externref_host_data(&self, externref: &VMExternRef) -> &(dyn Any + Send + Sync) {
-        let host_data_id = self.gc_heap.externref_host_data(externref);
-        self.host_data_table.get(host_data_id)
-    }
+    pub fn externref_host_data(&self, externref: &VMExternRef) -> &(dyn Any + Send + Sync) { unreachable!() 
+
+
+}
 
     /// Get a mutable borrow of the given `externref`'s host data.
     ///
@@ -194,19 +194,19 @@ impl GcStore {
     pub fn externref_host_data_mut(
         &mut self,
         externref: &VMExternRef,
-    ) -> &mut (dyn Any + Send + Sync) {
-        let host_data_id = self.gc_heap.externref_host_data(externref);
-        self.host_data_table.get_mut(host_data_id)
-    }
+    ) -> &mut (dyn Any + Send + Sync) { unreachable!() 
+
+
+}
 
     /// Allocate a raw object with the given header and layout.
     pub fn alloc_raw(
         &mut self,
         header: VMGcHeader,
         layout: Layout,
-    ) -> Result<Result<VMGcRef, u64>> {
-        self.gc_heap.alloc_raw(header, layout)
-    }
+    ) -> Result<Result<VMGcRef, u64>> { unreachable!() 
+
+}
 
     /// Allocate an uninitialized struct with the given type index and layout.
     ///
@@ -241,10 +241,10 @@ impl GcStore {
         &mut self,
         a: &VMGcRef,
         b: &VMGcRef,
-    ) -> (&mut VMGcObjectData, &mut VMGcObjectData) {
-        assert_ne!(a, b);
-        self.gc_heap.gc_object_data_pair(a, b)
-    }
+    ) -> (&mut VMGcObjectData, &mut VMGcObjectData) { unreachable!() 
+
+
+}
 
     /// Allocate an uninitialized array with the given type index.
     ///
@@ -282,12 +282,12 @@ impl GcStore {
         &mut self,
         ty: VMSharedTypeIndex,
         layout: &GcExceptionLayout,
-    ) -> Result<Result<VMExnRef, u64>> {
-        self.gc_heap.alloc_uninit_exn(ty, layout)
-    }
+    ) -> Result<Result<VMExnRef, u64>> { unreachable!() 
+
+}
 
     /// Deallocate an uninitialized exception object.
-    pub fn dealloc_uninit_exn(&mut self, exnref: VMExnRef) {
-        self.gc_heap.dealloc_uninit_exn(exnref);
-    }
+    pub fn dealloc_uninit_exn(&mut self, exnref: VMExnRef) { unreachable!() 
+
+}
 }

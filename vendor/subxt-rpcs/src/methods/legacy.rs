@@ -66,11 +66,11 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
         keys: impl IntoIterator<Item = &[u8]>,
         from: T::Hash,
         to: Option<T::Hash>,
-    ) -> Result<Vec<StorageChangeSet<T::Hash>>, Error> {
-        let keys: Vec<String> = keys.into_iter().map(to_hex).collect();
-        let params = rpc_params![keys, from, to];
-        self.client.request("state_queryStorage", params).await
-    }
+    ) -> Result<Vec<StorageChangeSet<T::Hash>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Query storage entries at some block, using the best block if none is given.
     /// This essentially provides a way to ask for a batch of values given a batch of keys,
@@ -98,38 +98,38 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
     pub async fn state_get_metadata(
         &self,
         at: Option<T::Hash>,
-    ) -> Result<StateGetMetadataResponse, Error> {
-        let bytes: Bytes = self
-            .client
-            .request("state_getMetadata", rpc_params![at])
-            .await?;
-        Ok(StateGetMetadataResponse(bytes.0))
-    }
+    ) -> Result<StateGetMetadataResponse, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Fetch system health
-    pub async fn system_health(&self) -> Result<SystemHealth, Error> {
-        self.client.request("system_health", rpc_params![]).await
-    }
+    pub async fn system_health(&self) -> Result<SystemHealth, Error> { unreachable!() 
+
+}
 
     /// Fetch system chain
-    pub async fn system_chain(&self) -> Result<String, Error> {
-        self.client.request("system_chain", rpc_params![]).await
-    }
+    pub async fn system_chain(&self) -> Result<String, Error> { unreachable!() 
+
+}
 
     /// Fetch system name
-    pub async fn system_name(&self) -> Result<String, Error> {
-        self.client.request("system_name", rpc_params![]).await
-    }
+    pub async fn system_name(&self) -> Result<String, Error> { unreachable!() 
+
+}
 
     /// Fetch system version
-    pub async fn system_version(&self) -> Result<String, Error> {
-        self.client.request("system_version", rpc_params![]).await
-    }
+    pub async fn system_version(&self) -> Result<String, Error> { unreachable!() 
+
+}
 
     /// Fetch system chain type
-    pub async fn system_chain_type(&self) -> Result<String, Error> {
-        self.client.request("system_chainType", rpc_params![]).await
-    }
+    pub async fn system_chain_type(&self) -> Result<String, Error> { unreachable!() 
+
+}
 
     /// Fetch system properties
     pub async fn system_properties(&self) -> Result<SystemProperties, Error> {
@@ -194,36 +194,36 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
     pub async fn dev_get_block_stats(
         &self,
         block_hash: T::Hash,
-    ) -> Result<Option<BlockStats>, Error> {
-        let params = rpc_params![block_hash];
-        let stats = self.client.request("dev_getBlockStats", params).await?;
-        Ok(stats)
-    }
+    ) -> Result<Option<BlockStats>, Error> { unreachable!() 
+
+
+
+}
 
     /// Get proof of storage entries at a specific block's state.
     pub async fn state_get_read_proof(
         &self,
         keys: impl IntoIterator<Item = &[u8]>,
         hash: Option<T::Hash>,
-    ) -> Result<ReadProof<T::Hash>, Error> {
-        let keys: Vec<String> = keys.into_iter().map(to_hex).collect();
-        let params = rpc_params![keys, hash];
-        let proof = self.client.request("state_getReadProof", params).await?;
-        Ok(proof)
-    }
+    ) -> Result<ReadProof<T::Hash>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Fetch the runtime version
     pub async fn state_get_runtime_version(
         &self,
         at: Option<T::Hash>,
-    ) -> Result<RuntimeVersion, Error> {
-        let params = rpc_params![at];
-        let version = self
-            .client
-            .request("state_getRuntimeVersion", params)
-            .await?;
-        Ok(version)
-    }
+    ) -> Result<RuntimeVersion, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Subscribe to all new best block headers.
     pub async fn chain_subscribe_new_heads(&self) -> Result<RpcSubscription<T::Header>, Error> {
@@ -283,27 +283,27 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
     /// The first item emitted by the stream is the current runtime version.
     pub async fn state_subscribe_runtime_version(
         &self,
-    ) -> Result<RpcSubscription<RuntimeVersion>, Error> {
-        let subscription = self
-            .client
-            .subscribe(
-                "state_subscribeRuntimeVersion",
-                rpc_params![],
-                "state_unsubscribeRuntimeVersion",
-            )
-            .await?;
-        Ok(subscription)
-    }
+    ) -> Result<RpcSubscription<RuntimeVersion>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Create and submit an extrinsic and return corresponding Hash if successful
-    pub async fn author_submit_extrinsic(&self, extrinsic: &[u8]) -> Result<T::Hash, Error> {
-        let params = rpc_params![to_hex(extrinsic)];
-        let xt_hash = self
-            .client
-            .request("author_submitExtrinsic", params)
-            .await?;
-        Ok(xt_hash)
-    }
+    pub async fn author_submit_extrinsic(&self, extrinsic: &[u8]) -> Result<T::Hash, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create and submit an extrinsic and return a subscription to the events triggered.
     pub async fn author_submit_and_watch_extrinsic(
@@ -328,29 +328,29 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
         key_type: String,
         suri: String,
         public: Vec<u8>,
-    ) -> Result<(), Error> {
-        let params = rpc_params![key_type, suri, Bytes(public)];
-        self.client.request("author_insertKey", params).await
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Generate new session keys and returns the corresponding public keys.
-    pub async fn author_rotate_keys(&self) -> Result<Vec<u8>, Error> {
-        let bytes: Bytes = self
-            .client
-            .request("author_rotateKeys", rpc_params![])
-            .await?;
-        Ok(bytes.0)
-    }
+    pub async fn author_rotate_keys(&self) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Checks if the keystore has private keys for the given session public keys.
     ///
     /// `session_keys` is the SCALE encoded session keys object from the runtime.
     ///
     /// Returns `true` if all private keys could be found.
-    pub async fn author_has_session_keys(&self, session_keys: Vec<u8>) -> Result<bool, Error> {
-        let params = rpc_params![Bytes(session_keys)];
-        self.client.request("author_hasSessionKeys", params).await
-    }
+    pub async fn author_has_session_keys(&self, session_keys: Vec<u8>) -> Result<bool, Error> { unreachable!() 
+
+
+}
 
     /// Checks if the keystore has private keys for the given public key and key type.
     ///
@@ -359,10 +359,10 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
         &self,
         public_key: Vec<u8>,
         key_type: String,
-    ) -> Result<bool, Error> {
-        let params = rpc_params![Bytes(public_key), key_type];
-        self.client.request("author_hasKey", params).await
-    }
+    ) -> Result<bool, Error> { unreachable!() 
+
+
+}
 
     /// Execute a runtime API call via `state_call` RPC method.
     pub async fn state_call(
@@ -389,11 +389,11 @@ impl<T: RpcConfig> LegacyRpcMethods<T> {
         &self,
         encoded_signed: &[u8],
         at: Option<T::Hash>,
-    ) -> Result<DryRunResultBytes, Error> {
-        let params = rpc_params![to_hex(encoded_signed), at];
-        let result_bytes: Bytes = self.client.request("system_dryRun", params).await?;
-        Ok(DryRunResultBytes(result_bytes.0))
-    }
+    ) -> Result<DryRunResultBytes, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Response from the legacy `state_get_metadata` RPC call.
@@ -401,15 +401,15 @@ pub struct StateGetMetadataResponse(Vec<u8>);
 
 impl StateGetMetadataResponse {
     /// Return the raw SCALE encoded metadata bytes
-    pub fn into_raw(self) -> Vec<u8> {
-        self.0
-    }
+    pub fn into_raw(self) -> Vec<u8> { unreachable!() 
+
+}
     /// Decode and return [`frame_metadata::RuntimeMetadataPrefixed`].
     pub fn to_frame_metadata(
         &self,
-    ) -> Result<frame_metadata::RuntimeMetadataPrefixed, codec::Error> {
-        RuntimeMetadataPrefixed::decode(&mut &*self.0)
-    }
+    ) -> Result<frame_metadata::RuntimeMetadataPrefixed, codec::Error> { unreachable!() 
+
+}
 }
 
 /// Storage key.
@@ -548,31 +548,31 @@ pub struct DryRunResultBytes(pub Vec<u8>);
 
 impl DryRunResultBytes {
     /// Attempt to decode the error bytes into a [`DryRunResult`].
-    pub fn into_dry_run_result(&self) -> Result<DryRunResult<'_>, DryRunDecodeError> {
-        // dryRun returns an ApplyExtrinsicResult, which is basically a
-        // `Result<Result<(), DispatchError>, TransactionValidityError>`.
-        let bytes = &*self.0;
+    pub fn into_dry_run_result(&self) -> Result<DryRunResult<'_>, DryRunDecodeError> { unreachable!() 
 
-        // We expect at least 2 bytes. In case we got a naff response back (or
-        // manually constructed this struct), just error to avoid a panic:
-        if bytes.len() < 2 {
-            return Err(DryRunDecodeError::WrongNumberOfBytes);
-        }
 
-        if bytes[0] == 0 && bytes[1] == 0 {
-            // Ok(Ok(())); transaction is valid and executed ok
-            Ok(DryRunResult::Success)
-        } else if bytes[0] == 0 && bytes[1] == 1 {
-            // Ok(Err(dispatch_error)); transaction is valid but execution failed
-            Ok(DryRunResult::DispatchError(&bytes[2..]))
-        } else if bytes[0] == 1 {
-            // Err(transaction_error); some transaction validity error (we ignore the details at the moment)
-            Ok(DryRunResult::TransactionValidityError)
-        } else {
-            // unable to decode the bytes; they aren't what we expect.
-            Err(DryRunDecodeError::InvalidBytes)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error which can be emitted when calling [`DryRunResultBytes::into_dry_run_result`].
@@ -647,18 +647,18 @@ pub enum NumberOrHex {
 
 impl NumberOrHex {
     /// Converts this number into an U256.
-    pub fn into_u256(self) -> U256 {
-        match self {
-            NumberOrHex::Number(n) => n.into(),
-            NumberOrHex::Hex(h) => h,
-        }
-    }
+    pub fn into_u256(self) -> U256 { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<NumberOrHex> for U256 {
-    fn from(num_or_hex: NumberOrHex) -> U256 {
-        num_or_hex.into_u256()
-    }
+    fn from(num_or_hex: NumberOrHex) -> U256 { unreachable!() 
+
+}
 }
 
 macro_rules! into_number_or_hex {
@@ -675,15 +675,15 @@ macro_rules! into_number_or_hex {
 into_number_or_hex!(u8 u16 u32 u64);
 
 impl From<u128> for NumberOrHex {
-    fn from(n: u128) -> Self {
-        NumberOrHex::Hex(n.into())
-    }
+    fn from(n: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl From<U256> for NumberOrHex {
-    fn from(n: U256) -> Self {
-        NumberOrHex::Hex(n)
-    }
+    fn from(n: U256) -> Self { unreachable!() 
+
+}
 }
 
 /// A quick helper to encode some bytes to hex.
@@ -696,12 +696,12 @@ fn to_hex(bytes: impl AsRef<[u8]>) -> String {
 pub struct Bytes(#[serde(with = "impl_serde::serialize")] pub Vec<u8>);
 impl std::ops::Deref for Bytes {
     type Target = [u8];
-    fn deref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn deref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 impl From<Vec<u8>> for Bytes {
-    fn from(s: Vec<u8>) -> Self {
-        Bytes(s)
-    }
+    fn from(s: Vec<u8>) -> Self { unreachable!() 
+
+}
 }

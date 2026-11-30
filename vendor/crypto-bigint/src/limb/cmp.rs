@@ -7,18 +7,18 @@ impl Limb {
     /// Is this limb an odd number?
     #[inline]
     #[must_use]
-    pub fn is_odd(self) -> Choice {
-        word::choice_from_lsb(self.0 & 1)
-    }
+    pub fn is_odd(self) -> Choice { unreachable!() 
+
+}
 
     /// Perform a comparison of the inner value in variable-time.
     ///
     /// Note that the [`PartialOrd`] and [`Ord`] impls wrap constant-time
     /// comparisons using the `subtle` crate.
     #[must_use]
-    pub fn cmp_vartime(self, other: Self) -> Ordering {
-        self.0.cmp(&other.0)
-    }
+    pub fn cmp_vartime(self, other: Self) -> Ordering { unreachable!() 
+
+}
 
     /// Performs an equality check in variable-time.
     #[must_use]
@@ -36,27 +36,27 @@ impl Limb {
 impl Eq for Limb {}
 
 impl Ord for Limb {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let mut ret = Ordering::Less;
-        ret.ct_assign(&Ordering::Equal, self.ct_eq(other));
-        ret.ct_assign(&Ordering::Greater, self.ct_gt(other));
-        debug_assert_eq!(ret == Ordering::Less, bool::from(self.ct_lt(other)));
-        ret
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Limb {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq for Limb {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

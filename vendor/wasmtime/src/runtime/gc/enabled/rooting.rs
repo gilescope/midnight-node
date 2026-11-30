@@ -166,10 +166,10 @@ mod sealed {
         /// its associated `RootedScope` was dropped).
         ///
         /// Panics if this root is not associated with the given store.
-        fn clone_gc_ref(&self, store: &mut AutoAssertNoGc<'_>) -> Option<VMGcRef> {
-            let gc_ref = self.get_gc_ref(store)?.unchecked_copy();
-            Some(store.unwrap_gc_store_mut().clone_gc_ref(&gc_ref))
-        }
+        fn clone_gc_ref(&self, store: &mut AutoAssertNoGc<'_>) -> Option<VMGcRef> { unreachable!() 
+
+
+}
 
         /// Same as `clone_gc_ref` but returns an error instead of `None` for
         /// objects that have been unrooted.
@@ -311,16 +311,16 @@ impl PackedIndex {
         packed
     }
 
-    fn new_manual(id: SlabId) -> PackedIndex {
-        let raw = id.into_raw();
-        assert_eq!(raw & Self::DISCRIMINANT_MASK, 0);
-        let packed = PackedIndex(Self::MANUAL_DISCRIMINANT | raw);
-        debug_assert!(packed.is_manual());
-        debug_assert_eq!(packed.as_manual(), Some(id));
-        debug_assert!(!packed.is_lifo());
-        debug_assert!(packed.as_lifo().is_none());
-        packed
-    }
+    fn new_manual(id: SlabId) -> PackedIndex { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn discriminant(&self) -> u32 {
         self.0 & Self::DISCRIMINANT_MASK
@@ -668,12 +668,12 @@ pub struct Rooted<T: GcRef> {
 }
 
 impl<T: GcRef> Clone for Rooted<T> {
-    fn clone(&self) -> Self {
-        Rooted {
-            inner: self.inner,
-            _phantom: marker::PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: GcRef> Copy for Rooted<T> {}
@@ -796,15 +796,15 @@ impl<T: GcRef> Rooted<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn to_manually_rooted(&self, mut store: impl AsContextMut) -> Result<ManuallyRooted<T>> {
-        self._to_manually_rooted(store.as_context_mut().0)
-    }
+    pub fn to_manually_rooted(&self, mut store: impl AsContextMut) -> Result<ManuallyRooted<T>> { unreachable!() 
 
-    pub(crate) fn _to_manually_rooted(&self, store: &mut StoreOpaque) -> Result<ManuallyRooted<T>> {
-        let mut store = AutoAssertNoGc::new(store);
-        let gc_ref = self.try_clone_gc_ref(&mut store)?;
-        Ok(ManuallyRooted::new(&mut store, gc_ref))
-    }
+}
+
+    pub(crate) fn _to_manually_rooted(&self, store: &mut StoreOpaque) -> Result<ManuallyRooted<T>> { unreachable!() 
+
+
+
+}
 
     /// Are these two `Rooted<T>`s the same GC root?
     ///
@@ -843,9 +843,9 @@ impl<T: GcRef> Rooted<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn rooted_eq(a: Self, b: Self) -> bool {
-        a.inner == b.inner
-    }
+    pub fn rooted_eq(a: Self, b: Self) -> bool { unreachable!() 
+
+}
 
     /// Are these two GC roots referencing the same underlying GC object?
     ///
@@ -905,20 +905,20 @@ impl<T: GcRef> Rooted<T> {
         store: impl AsContext,
         a: &impl RootedGcRef<T>,
         b: &impl RootedGcRef<T>,
-    ) -> Result<bool> {
-        let store = store.as_context().0;
-        Self::_ref_eq(store, a, b)
-    }
+    ) -> Result<bool> { unreachable!() 
+
+
+}
 
     pub(crate) fn _ref_eq(
         store: &StoreOpaque,
         a: &impl RootedGcRef<T>,
         b: &impl RootedGcRef<T>,
-    ) -> Result<bool> {
-        let a = a.try_gc_ref(store)?;
-        let b = b.try_gc_ref(store)?;
-        Ok(a == b)
-    }
+    ) -> Result<bool> { unreachable!() 
+
+
+
+}
 
     /// Hash this root.
     ///
@@ -930,9 +930,9 @@ impl<T: GcRef> Rooted<T> {
     pub fn rooted_hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.inner.hash(state);
-    }
+    { unreachable!() 
+
+}
 
     /// Hash the underlying rooted object reference.
     ///
@@ -944,11 +944,11 @@ impl<T: GcRef> Rooted<T> {
     pub fn ref_hash<H>(&self, store: impl AsContext, state: &mut H) -> Result<()>
     where
         H: Hasher,
-    {
-        let gc_ref = self.try_gc_ref(store.as_context().0)?;
-        gc_ref.hash(state);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Cast `self` to a `Rooted<U>`.
     ///
@@ -966,22 +966,22 @@ impl<T: GcRef> Rooted<T> {
         store: &mut AutoAssertNoGc<'_>,
         ptr: &mut MaybeUninit<ValRaw>,
         val_raw: impl Fn(u32) -> ValRaw,
-    ) -> Result<()> {
-        let gc_ref = self.inner.try_clone_gc_ref(store)?;
+    ) -> Result<()> { unreachable!() 
 
-        let raw = match store.optional_gc_store_mut() {
-            Some(s) => s.expose_gc_ref_to_wasm(gc_ref),
-            None => {
-                // NB: do not force the allocation of a GC heap just because the
-                // program is using `i31ref`s.
-                debug_assert!(gc_ref.is_i31());
-                gc_ref.as_raw_non_zero_u32()
-            }
-        };
 
-        ptr.write(val_raw(raw.get()));
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::load` trait method for all
     /// `Rooted<T>`s.
@@ -989,22 +989,22 @@ impl<T: GcRef> Rooted<T> {
         store: &mut AutoAssertNoGc<'_>,
         raw_gc_ref: u32,
         from_cloned_gc_ref: impl Fn(&mut AutoAssertNoGc<'_>, VMGcRef) -> Self,
-    ) -> Self {
-        debug_assert_ne!(raw_gc_ref, 0);
-        let gc_ref = VMGcRef::from_raw_u32(raw_gc_ref).expect("non-null");
+    ) -> Self { unreachable!() 
 
-        let gc_ref = match store.optional_gc_store_mut() {
-            Some(s) => s.clone_gc_ref(&gc_ref),
-            None => {
-                // NB: do not force the allocation of a GC heap just because the
-                // program is using `i31ref`s.
-                debug_assert!(gc_ref.is_i31());
-                gc_ref.unchecked_copy()
-            }
-        };
 
-        from_cloned_gc_ref(store, gc_ref)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::store` trait method for all
     /// `Option<Rooted<T>>`s.
@@ -1013,15 +1013,15 @@ impl<T: GcRef> Rooted<T> {
         store: &mut AutoAssertNoGc<'_>,
         ptr: &mut MaybeUninit<ValRaw>,
         val_raw: impl Fn(u32) -> ValRaw,
-    ) -> Result<()> {
-        match me {
-            Some(me) => me.wasm_ty_store(store, ptr, val_raw),
-            None => {
-                ptr.write(val_raw(0));
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::load` trait method for all
     /// `Option<Rooted<T>>`s.
@@ -1029,11 +1029,11 @@ impl<T: GcRef> Rooted<T> {
         store: &mut AutoAssertNoGc<'_>,
         raw_gc_ref: u32,
         from_cloned_gc_ref: impl Fn(&mut AutoAssertNoGc<'_>, VMGcRef) -> Self,
-    ) -> Option<Self> {
-        let gc_ref = VMGcRef::from_raw_u32(raw_gc_ref)?;
-        let gc_ref = store.unwrap_gc_store_mut().clone_gc_ref(&gc_ref);
-        Some(from_cloned_gc_ref(store, gc_ref))
-    }
+    ) -> Option<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Nested rooting scopes.
@@ -1128,9 +1128,9 @@ impl<C> Drop for RootScope<C>
 where
     C: AsContextMut,
 {
-    fn drop(&mut self) {
-        self.store.as_context_mut().0.exit_gc_lifo_scope(self.scope);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<C> RootScope<C>
@@ -1166,18 +1166,18 @@ where
     ///     // Temporarily root GC objects in this nested rooting scope...
     /// }
     /// ```
-    pub fn new(store: C) -> Self {
-        let scope = store.as_context().0.gc_roots().enter_lifo_scope();
-        RootScope { store, scope }
-    }
+    pub fn new(store: C) -> Self { unreachable!() 
 
-    fn gc_roots(&mut self) -> &mut RootSet {
-        self.store.as_context_mut().0.gc_roots_mut()
-    }
 
-    fn lifo_roots(&mut self) -> &mut Vec<LifoRoot> {
-        &mut self.gc_roots().lifo_roots
-    }
+}
+
+    fn gc_roots(&mut self) -> &mut RootSet { unreachable!() 
+
+}
+
+    fn lifo_roots(&mut self) -> &mut Vec<LifoRoot> { unreachable!() 
+
+}
 
     /// Reserve enough capacity for `additional` GC roots in this scope.
     ///
@@ -1197,9 +1197,9 @@ where
     ///     // ...
     /// }
     /// ```
-    pub fn reserve(&mut self, additional: usize) {
-        self.lifo_roots().reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 impl<T> AsContext for RootScope<T>
@@ -1208,18 +1208,18 @@ where
 {
     type Data = T::Data;
 
-    fn as_context(&self) -> crate::StoreContext<'_, Self::Data> {
-        self.store.as_context()
-    }
+    fn as_context(&self) -> crate::StoreContext<'_, Self::Data> { unreachable!() 
+
+}
 }
 
 impl<T> AsContextMut for RootScope<T>
 where
     T: AsContextMut,
 {
-    fn as_context_mut(&mut self) -> crate::StoreContextMut<'_, Self::Data> {
-        self.store.as_context_mut()
-    }
+    fn as_context_mut(&mut self) -> crate::StoreContextMut<'_, Self::Data> { unreachable!() 
+
+}
 }
 
 pub(crate) trait AsStoreOpaqueMut {
@@ -1236,15 +1236,15 @@ where
 }
 
 impl AsStoreOpaqueMut for StoreOpaque {
-    fn as_store_opaque_mut(&mut self) -> &mut StoreOpaque {
-        self
-    }
+    fn as_store_opaque_mut(&mut self) -> &mut StoreOpaque { unreachable!() 
+
+}
 }
 
 impl<'a> AsStoreOpaqueMut for &'a mut dyn VMStore {
-    fn as_store_opaque_mut(&mut self) -> &mut StoreOpaque {
-        self.store_opaque_mut()
-    }
+    fn as_store_opaque_mut(&mut self) -> &mut StoreOpaque { unreachable!() 
+
+}
 }
 
 /// Internal version of `RootScope` that only wraps a `&mut StoreOpaque` rather
@@ -1419,18 +1419,18 @@ const _: () = {
 };
 
 impl<T: GcRef> Debug for ManuallyRooted<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let name = format!("ManuallyRooted<{}>", any::type_name::<T>());
-        f.debug_struct(&name).field("inner", &self.inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T: GcRef> Deref for ManuallyRooted<T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        T::transmute_ref(&self.inner)
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> ManuallyRooted<T>
@@ -1446,23 +1446,23 @@ where
     /// `gc_ref` should be a GC reference pointing to an instance of the GC type
     /// that `T` represents. Failure to uphold this invariant is memory safe but
     /// will result in general incorrectness such as panics and wrong results.
-    pub(crate) fn new(store: &mut AutoAssertNoGc<'_>, gc_ref: VMGcRef) -> Self {
-        let id = store.gc_roots_mut().manually_rooted.alloc(gc_ref);
-        ManuallyRooted {
-            inner: GcRootIndex {
-                store_id: store.id(),
-                generation: 0,
-                index: PackedIndex::new_manual(id),
-            },
-            _phantom: marker::PhantomData,
-        }
-    }
+    pub(crate) fn new(store: &mut AutoAssertNoGc<'_>, gc_ref: VMGcRef) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool {
-        debug_assert!(self.inner.index.is_manual());
-        self.inner.comes_from_same_store(store)
-    }
+    pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+}
 
     /// Clone this `ManuallyRooted`.
     ///
@@ -1496,17 +1496,17 @@ where
     /// # Ok(())
     /// # }
     /// ```
-    pub fn clone(&self, mut store: impl AsContextMut) -> Self {
-        self._clone(store.as_context_mut().0)
-    }
+    pub fn clone(&self, mut store: impl AsContextMut) -> Self { unreachable!() 
 
-    pub(crate) fn _clone(&self, store: &mut StoreOpaque) -> Self {
-        let mut store = AutoAssertNoGc::new(store);
-        let gc_ref = self
-            .clone_gc_ref(&mut store)
-            .expect("ManuallyRooted always has a gc ref");
-        Self::new(&mut store, gc_ref)
-    }
+}
+
+    pub(crate) fn _clone(&self, store: &mut StoreOpaque) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Unroot this GC object.
     ///
@@ -1515,22 +1515,22 @@ where
     /// entirety of the store's lifetime.
     ///
     /// See the type-level docs for example usage.
-    pub fn unroot(self, mut store: impl AsContextMut) {
-        self._unroot(store.as_context_mut().0)
-    }
+    pub fn unroot(self, mut store: impl AsContextMut) { unreachable!() 
 
-    pub(crate) fn _unroot(self, store: &mut StoreOpaque) {
-        assert!(
-            self.comes_from_same_store(store),
-            "object used with wrong store"
-        );
+}
 
-        let mut store = AutoAssertNoGc::new(store);
-        let id = self.inner.index.as_manual().unwrap();
-        let roots = store.gc_roots_mut();
-        let gc_ref = roots.manually_rooted.dealloc(id);
-        store.unwrap_gc_store_mut().drop_gc_ref(gc_ref);
-    }
+    pub(crate) fn _unroot(self, store: &mut StoreOpaque) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clone this `ManuallyRooted<T>` into a `Rooted<T>`.
     ///
@@ -1577,19 +1577,19 @@ where
     /// # Ok(())
     /// # }
     /// ```
-    pub fn to_rooted(&self, mut context: impl AsContextMut) -> Rooted<T> {
-        self._to_rooted(context.as_context_mut().0)
-    }
+    pub fn to_rooted(&self, mut context: impl AsContextMut) -> Rooted<T> { unreachable!() 
 
-    pub(crate) fn _to_rooted(&self, store: &mut StoreOpaque) -> Rooted<T> {
-        assert!(
-            self.comes_from_same_store(store),
-            "object used with wrong store"
-        );
-        let mut store = AutoAssertNoGc::new(store);
-        let gc_ref = self.clone_gc_ref(&mut store).unwrap();
-        Rooted::new(&mut store, gc_ref)
-    }
+}
+
+    pub(crate) fn _to_rooted(&self, store: &mut StoreOpaque) -> Rooted<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Convert this `ManuallyRooted<T>` into a `Rooted<T>`.
     ///
@@ -1632,19 +1632,19 @@ where
     /// # Ok(())
     /// # }
     /// ```
-    pub fn into_rooted(self, mut context: impl AsContextMut) -> Rooted<T> {
-        self._into_rooted(context.as_context_mut().0)
-    }
+    pub fn into_rooted(self, mut context: impl AsContextMut) -> Rooted<T> { unreachable!() 
 
-    pub(crate) fn _into_rooted(self, store: &mut StoreOpaque) -> Rooted<T> {
-        assert!(
-            self.comes_from_same_store(store),
-            "object used with wrong store"
-        );
-        let rooted = self._to_rooted(store);
-        self._unroot(store);
-        rooted
-    }
+}
+
+    pub(crate) fn _into_rooted(self, store: &mut StoreOpaque) -> Rooted<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Are these two GC roots referencing the same underlying GC object?
     ///
@@ -1702,9 +1702,9 @@ where
         store: impl AsContext,
         a: &impl RootedGcRef<T>,
         b: &impl RootedGcRef<T>,
-    ) -> Result<bool> {
-        Rooted::ref_eq(store, a, b)
-    }
+    ) -> Result<bool> { unreachable!() 
+
+}
 
     /// Hash this root.
     ///
@@ -1716,9 +1716,9 @@ where
     pub fn rooted_hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.inner.hash(state);
-    }
+    { unreachable!() 
+
+}
 
     /// Hash the underlying rooted object reference.
     ///
@@ -1730,47 +1730,47 @@ where
     pub fn ref_hash<H>(&self, store: impl AsContext, state: &mut H)
     where
         H: Hasher,
-    {
-        let gc_ref = self
-            .get_gc_ref(store.as_context().0)
-            .expect("ManuallyRooted's get_gc_ref is infallible");
-        gc_ref.hash(state);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[doc(hidden)]
-    pub fn into_parts_for_c_api(self) -> (NonZeroU64, u32, u32) {
-        (
-            self.inner.store_id.as_raw(),
-            self.inner.generation,
-            self.inner.index.0,
-        )
-    }
+    pub fn into_parts_for_c_api(self) -> (NonZeroU64, u32, u32) { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
-    pub unsafe fn from_raw_parts_for_c_api(a: NonZeroU64, b: u32, c: u32) -> ManuallyRooted<T> {
-        ManuallyRooted {
-            inner: GcRootIndex {
-                store_id: StoreId::from_raw(a),
-                generation: b,
-                index: PackedIndex(c),
-            },
-            _phantom: marker::PhantomData,
-        }
-    }
+    pub unsafe fn from_raw_parts_for_c_api(a: NonZeroU64, b: u32, c: u32) -> ManuallyRooted<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Cast `self` to a `ManuallyRooted<U>`.
     ///
     /// It is the caller's responsibility to ensure that `self` is actually a
     /// `U`. Failure to uphold this invariant will be memory safe but will
     /// result in general incorrectness such as panics and wrong results.
-    pub(crate) fn unchecked_cast<U: GcRef>(self) -> ManuallyRooted<U> {
-        let u = ManuallyRooted {
-            inner: self.inner,
-            _phantom: core::marker::PhantomData,
-        };
-        core::mem::forget(self);
-        u
-    }
+    pub(crate) fn unchecked_cast<U: GcRef>(self) -> ManuallyRooted<U> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::store` trait method for all
     /// `ManuallyRooted<T>`s.
@@ -1779,12 +1779,12 @@ where
         store: &mut AutoAssertNoGc<'_>,
         ptr: &mut MaybeUninit<ValRaw>,
         val_raw: impl Fn(u32) -> ValRaw,
-    ) -> Result<()> {
-        let gc_ref = self.try_clone_gc_ref(store)?;
-        let raw = store.gc_store_mut()?.expose_gc_ref_to_wasm(gc_ref);
-        ptr.write(val_raw(raw.get()));
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::load` trait method for all
     /// `ManuallyRooted<T>`s.
@@ -1792,17 +1792,17 @@ where
         store: &mut AutoAssertNoGc<'_>,
         raw_gc_ref: u32,
         from_cloned_gc_ref: impl Fn(&mut AutoAssertNoGc<'_>, VMGcRef) -> Rooted<T>,
-    ) -> Self {
-        debug_assert_ne!(raw_gc_ref, 0);
-        let gc_ref = VMGcRef::from_raw_u32(raw_gc_ref).expect("non-null");
-        let gc_ref = store.unwrap_gc_store_mut().clone_gc_ref(&gc_ref);
-        RootSet::with_lifo_scope(store, |store| {
-            let rooted = from_cloned_gc_ref(store, gc_ref);
-            rooted
-                ._to_manually_rooted(store)
-                .expect("rooted is in scope")
-        })
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::store` trait method for all
     /// `Option<ManuallyRooted<T>>`s.
@@ -1811,15 +1811,15 @@ where
         store: &mut AutoAssertNoGc<'_>,
         ptr: &mut MaybeUninit<ValRaw>,
         val_raw: impl Fn(u32) -> ValRaw,
-    ) -> Result<()> {
-        match me {
-            Some(me) => me.wasm_ty_store(store, ptr, val_raw),
-            None => {
-                ptr.write(val_raw(0));
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Common implementation of the `WasmTy::load` trait method for all
     /// `Option<ManuallyRooted<T>>`s.
@@ -1827,30 +1827,30 @@ where
         store: &mut AutoAssertNoGc<'_>,
         raw_gc_ref: u32,
         from_cloned_gc_ref: impl Fn(&mut AutoAssertNoGc<'_>, VMGcRef) -> Rooted<T>,
-    ) -> Option<Self> {
-        let gc_ref = VMGcRef::from_raw_u32(raw_gc_ref)?;
-        let gc_ref = store.unwrap_gc_store_mut().clone_gc_ref(&gc_ref);
-        RootSet::with_lifo_scope(store, |store| {
-            let rooted = from_cloned_gc_ref(store, gc_ref);
-            Some(
-                rooted
-                    ._to_manually_rooted(store)
-                    .expect("rooted is in scope"),
-            )
-        })
-    }
+    ) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: GcRef> RootedGcRefImpl<T> for ManuallyRooted<T> {
-    fn get_gc_ref<'a>(&self, store: &'a StoreOpaque) -> Option<&'a VMGcRef> {
-        assert!(
-            self.comes_from_same_store(store),
-            "object used with wrong store"
-        );
+    fn get_gc_ref<'a>(&self, store: &'a StoreOpaque) -> Option<&'a VMGcRef> { unreachable!() 
 
-        let id = self.inner.index.as_manual().unwrap();
-        store.gc_roots().manually_rooted.get(id)
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -7,39 +7,39 @@ impl<const LIMBS: usize> Int<LIMBS> {
     /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
     /// only if the integer is non-negative and the square root is exact.
     #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> {
-        self.as_uint()
-            .checked_sqrt()
-            .map(|rt| Self::new(rt.limbs))
-            .filter_by(self.is_negative().not())
-    }
+    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
     /// only if the integer is non-negative and the square root is exact.
     ///
     /// Variable time with respect to `self`.
     #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> {
-        if self.is_negative().not().to_bool() {
-            self.as_uint()
-                .checked_sqrt_vartime()
-                .map(|rt| Self::new(rt.limbs))
-        } else {
-            None
-        }
-    }
+    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> CheckedSquareRoot for Int<LIMBS> {
     type Output = Self;
 
-    fn checked_sqrt(&self) -> CtOption<Self::Output> {
-        self.checked_sqrt()
-    }
+    fn checked_sqrt(&self) -> CtOption<Self::Output> { unreachable!() 
 
-    fn checked_sqrt_vartime(&self) -> Option<Self::Output> {
-        self.checked_sqrt_vartime()
-    }
+}
+
+    fn checked_sqrt_vartime(&self) -> Option<Self::Output> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

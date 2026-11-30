@@ -29,17 +29,17 @@ pub struct TxOutput {
 }
 
 impl TxOutput {
-    pub fn find_ada_asset(&self) -> Option<&Asset> {
-        self.amount
-            .iter()
-            .find(|asset| asset.unit == "lovelace" || asset.unit == "")
-    }
+    pub fn find_ada_asset(&self) -> Option<&Asset> { unreachable!() 
 
-    pub fn has_non_ada_assets(&self) -> bool {
-        self.amount
-            .iter()
-            .any(|asset| asset.unit != "lovelace" && asset.unit != "")
-    }
+
+
+}
+
+    pub fn has_non_ada_assets(&self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
@@ -65,9 +65,9 @@ pub struct ExUnitPrices {
 }
 
 impl ExUnitPrices {
-    pub fn to_csl(&self) -> csl::ExUnitPrices {
-        csl::ExUnitPrices::new(&self.mem_price.to_csl(), &self.step_price.to_csl())
-    }
+    pub fn to_csl(&self) -> csl::ExUnitPrices { unreachable!() 
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]
@@ -78,12 +78,12 @@ pub struct SubCoin {
 }
 
 impl SubCoin {
-    pub fn to_csl(&self) -> csl::UnitInterval {
-        csl::UnitInterval::new(
-            &csl::BigNum::from(self.numerator),
-            &csl::BigNum::from(self.denominator),
-        )
-    }
+    pub fn to_csl(&self) -> csl::UnitInterval { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]

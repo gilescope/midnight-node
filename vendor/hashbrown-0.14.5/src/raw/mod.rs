@@ -299,9 +299,9 @@ unsafe impl<T> Send for Bucket<T> {}
 
 impl<T> Clone for Bucket<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self { ptr: self.ptr }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Bucket<T> {
@@ -607,9 +607,9 @@ impl<T> Bucket<T> {
     /// [`RawTable`]: crate::raw::RawTable
     /// [`RawTable::remove`]: crate::raw::RawTable::remove
     #[inline]
-    pub(crate) unsafe fn read(&self) -> T {
-        self.as_ptr().read()
-    }
+    pub(crate) unsafe fn read(&self) -> T { unreachable!() 
+
+}
 
     /// Overwrites a memory location with the given `value` without reading
     /// or dropping the old value (like [`ptr::write`] function).
@@ -777,9 +777,9 @@ impl<T> Bucket<T> {
     /// [`Eq`]: https://doc.rust-lang.org/core/cmp/trait.Eq.html
     #[cfg(feature = "raw")]
     #[inline]
-    pub unsafe fn copy_from_nonoverlapping(&self, other: &Self) {
-        self.as_ptr().copy_from_nonoverlapping(other.as_ptr(), 1);
-    }
+    pub unsafe fn copy_from_nonoverlapping(&self, other: &Self) { unreachable!() 
+
+}
 }
 
 /// A raw hash table with an unsafe API.
@@ -826,9 +826,9 @@ impl<T> RawTable<T, Global> {
     /// Attempts to allocate a new hash table with at least enough capacity
     /// for inserting the given number of elements without reallocating.
     #[cfg(feature = "raw")]
-    pub fn try_with_capacity(capacity: usize) -> Result<Self, TryReserveError> {
-        Self::try_with_capacity_in(capacity, Global)
-    }
+    pub fn try_with_capacity(capacity: usize) -> Result<Self, TryReserveError> { unreachable!() 
+
+}
 
     /// Allocates a new hash table with at least enough capacity for inserting
     /// the given number of elements without reallocating.
@@ -881,18 +881,18 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// Attempts to allocate a new hash table using the given allocator, with at least enough
     /// capacity for inserting the given number of elements without reallocating.
     #[cfg(feature = "raw")]
-    pub fn try_with_capacity_in(capacity: usize, alloc: A) -> Result<Self, TryReserveError> {
-        Ok(Self {
-            table: RawTableInner::fallible_with_capacity(
-                &alloc,
-                Self::TABLE_LAYOUT,
-                capacity,
-                Fallibility::Fallible,
-            )?,
-            alloc,
-            marker: PhantomData,
-        })
-    }
+    pub fn try_with_capacity_in(capacity: usize, alloc: A) -> Result<Self, TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Allocates a new hash table using the given allocator, with at least enough capacity for
     /// inserting the given number of elements without reallocating.
@@ -906,9 +906,9 @@ impl<T, A: Allocator> RawTable<T, A> {
 
     /// Returns a reference to the underlying allocator.
     #[inline]
-    pub fn allocator(&self) -> &A {
-        &self.alloc
-    }
+    pub fn allocator(&self) -> &A { unreachable!() 
+
+}
 
     /// Returns pointer to one past last `data` element in the table as viewed from
     /// the start point of the allocation.
@@ -942,9 +942,9 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// Returns pointer to start of data table.
     #[inline]
     #[cfg(any(feature = "raw", feature = "nightly"))]
-    pub unsafe fn data_start(&self) -> NonNull<T> {
-        NonNull::new_unchecked(self.data_end().as_ptr().wrapping_sub(self.buckets()))
-    }
+    pub unsafe fn data_start(&self) -> NonNull<T> { unreachable!() 
+
+}
 
     /// Return the information about memory allocated by the table.
     ///
@@ -955,11 +955,11 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// This function might be useful for memory profiling.
     #[inline]
     #[cfg(feature = "raw")]
-    pub fn allocation_info(&self) -> (NonNull<u8>, Layout) {
-        // SAFETY: We use the same `table_layout` that was used to allocate
-        // this table.
-        unsafe { self.table.allocation_info_or_zero(Self::TABLE_LAYOUT) }
-    }
+    pub fn allocation_info(&self) -> (NonNull<u8>, Layout) { unreachable!() 
+
+
+
+}
 
     /// Returns the index of a bucket from a `Bucket`.
     #[inline]
@@ -1024,148 +1024,148 @@ impl<T, A: Allocator> RawTable<T, A> {
 
     /// Erases an element from the table without dropping it.
     #[cfg_attr(feature = "inline-more", inline)]
-    unsafe fn erase_no_drop(&mut self, item: &Bucket<T>) {
-        let index = self.bucket_index(item);
-        self.table.erase(index);
-    }
+    unsafe fn erase_no_drop(&mut self, item: &Bucket<T>) { unreachable!() 
+
+
+}
 
     /// Erases an element from the table, dropping it in place.
     #[cfg_attr(feature = "inline-more", inline)]
     #[allow(clippy::needless_pass_by_value)]
-    pub unsafe fn erase(&mut self, item: Bucket<T>) {
-        // Erase the element from the table first since drop might panic.
-        self.erase_no_drop(&item);
-        item.drop();
-    }
+    pub unsafe fn erase(&mut self, item: Bucket<T>) { unreachable!() 
+
+
+
+}
 
     /// Finds and erases an element from the table, dropping it in place.
     /// Returns true if an element was found.
     #[cfg(feature = "raw")]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn erase_entry(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> bool {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        if let Some(bucket) = self.find(hash, eq) {
-            unsafe {
-                self.erase(bucket);
-            }
-            true
-        } else {
-            false
-        }
-    }
+    pub fn erase_entry(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes an element from the table, returning it.
     ///
     /// This also returns an `InsertSlot` pointing to the newly free bucket.
     #[cfg_attr(feature = "inline-more", inline)]
     #[allow(clippy::needless_pass_by_value)]
-    pub unsafe fn remove(&mut self, item: Bucket<T>) -> (T, InsertSlot) {
-        self.erase_no_drop(&item);
-        (
-            item.read(),
-            InsertSlot {
-                index: self.bucket_index(&item),
-            },
-        )
-    }
+    pub unsafe fn remove(&mut self, item: Bucket<T>) -> (T, InsertSlot) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Finds and removes an element from the table, returning it.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn remove_entry(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<T> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.find(hash, eq) {
-            Some(bucket) => Some(unsafe { self.remove(bucket).0 }),
-            None => None,
-        }
-    }
+    pub fn remove_entry(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Marks all table buckets as empty without dropping their contents.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn clear_no_drop(&mut self) {
-        self.table.clear_no_drop();
-    }
+    pub fn clear_no_drop(&mut self) { unreachable!() 
+
+}
 
     /// Removes all elements from the table without freeing the backing memory.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn clear(&mut self) {
-        if self.is_empty() {
-            // Special case empty table to avoid surprising O(capacity) time.
-            return;
-        }
-        // Ensure that the table is reset even if one of the drops panic
-        let mut self_ = guard(self, |self_| self_.clear_no_drop());
-        unsafe {
-            // SAFETY: ScopeGuard sets to zero the `items` field of the table
-            // even in case of panic during the dropping of the elements so
-            // that there will be no double drop of the elements.
-            self_.table.drop_elements::<T>();
-        }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Shrinks the table to fit `max(self.len(), min_size)` elements.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn shrink_to(&mut self, min_size: usize, hasher: impl Fn(&T) -> u64) {
-        // Calculate the minimal number of elements that we need to reserve
-        // space for.
-        let min_size = usize::max(self.table.items, min_size);
-        if min_size == 0 {
-            let mut old_inner = mem::replace(&mut self.table, RawTableInner::NEW);
-            unsafe {
-                // SAFETY:
-                // 1. We call the function only once;
-                // 2. We know for sure that `alloc` and `table_layout` matches the [`Allocator`]
-                //    and [`TableLayout`] that were used to allocate this table.
-                // 3. If any elements' drop function panics, then there will only be a memory leak,
-                //    because we have replaced the inner table with a new one.
-                old_inner.drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT);
-            }
-            return;
-        }
+    pub fn shrink_to(&mut self, min_size: usize, hasher: impl Fn(&T) -> u64) { unreachable!() 
 
-        // Calculate the number of buckets that we need for this number of
-        // elements. If the calculation overflows then the requested bucket
-        // count must be larger than what we have right and nothing needs to be
-        // done.
-        let min_buckets = match capacity_to_buckets(min_size) {
-            Some(buckets) => buckets,
-            None => return,
-        };
 
-        // If we have more buckets than we need, shrink the table.
-        if min_buckets < self.buckets() {
-            // Fast path if the table is empty
-            if self.table.items == 0 {
-                let new_inner =
-                    RawTableInner::with_capacity(&self.alloc, Self::TABLE_LAYOUT, min_size);
-                let mut old_inner = mem::replace(&mut self.table, new_inner);
-                unsafe {
-                    // SAFETY:
-                    // 1. We call the function only once;
-                    // 2. We know for sure that `alloc` and `table_layout` matches the [`Allocator`]
-                    //    and [`TableLayout`] that were used to allocate this table.
-                    // 3. If any elements' drop function panics, then there will only be a memory leak,
-                    //    because we have replaced the inner table with a new one.
-                    old_inner.drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT);
-                }
-            } else {
-                // Avoid `Result::unwrap_or_else` because it bloats LLVM IR.
-                unsafe {
-                    // SAFETY:
-                    // 1. We know for sure that `min_size >= self.table.items`.
-                    // 2. The [`RawTableInner`] must already have properly initialized control bytes since
-                    //    we will never expose RawTable::new_uninitialized in a public API.
-                    if self
-                        .resize(min_size, hasher, Fallibility::Infallible)
-                        .is_err()
-                    {
-                        // SAFETY: The result of calling the `resize` function cannot be an error
-                        // because `fallibility == Fallibility::Infallible.
-                        hint::unreachable_unchecked()
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensures that at least `additional` items can be inserted into the table
     /// without reallocation.
@@ -1194,15 +1194,15 @@ impl<T, A: Allocator> RawTable<T, A> {
         &mut self,
         additional: usize,
         hasher: impl Fn(&T) -> u64,
-    ) -> Result<(), TryReserveError> {
-        if additional > self.table.growth_left {
-            // SAFETY: The [`RawTableInner`] must already have properly initialized control
-            // bytes since we will never expose RawTable::new_uninitialized in a public API.
-            unsafe { self.reserve_rehash(additional, hasher, Fallibility::Fallible) }
-        } else {
-            Ok(())
-        }
-    }
+    ) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Out-of-line slow path for `reserve` and `try_reserve`.
     ///
@@ -1275,21 +1275,21 @@ impl<T, A: Allocator> RawTable<T, A> {
         capacity: usize,
         hasher: impl Fn(&T) -> u64,
         fallibility: Fallibility,
-    ) -> Result<(), TryReserveError> {
-        // SAFETY:
-        // 1. The caller of this function guarantees that `capacity >= self.table.items`.
-        // 2. We know for sure that `alloc` and `layout` matches the [`Allocator`] and
-        //    [`TableLayout`] that were used to allocate this table.
-        // 3. The caller ensures that the control bytes of the `RawTableInner`
-        //    are already initialized.
-        self.table.resize_inner(
-            &self.alloc,
-            capacity,
-            &|table, index| hasher(table.bucket::<T>(index).as_ref()),
-            fallibility,
-            Self::TABLE_LAYOUT,
-        )
-    }
+    ) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a new element into the table, and returns its raw bucket.
     ///
@@ -1329,18 +1329,18 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// This does not check if the given element already exists in the table.
     #[cfg(feature = "raw")]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn try_insert_no_grow(&mut self, hash: u64, value: T) -> Result<Bucket<T>, T> {
-        unsafe {
-            match self.table.prepare_insert_no_grow(hash) {
-                Ok(index) => {
-                    let bucket = self.bucket(index);
-                    bucket.write(value);
-                    Ok(bucket)
-                }
-                Err(()) => Err(value),
-            }
-        }
-    }
+    pub fn try_insert_no_grow(&mut self, hash: u64, value: T) -> Result<Bucket<T>, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a new element into the table, and returns a mutable reference to it.
     ///
@@ -1357,18 +1357,18 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// This does not check if the given element already exists in the table.
     #[cfg_attr(feature = "inline-more", inline)]
     #[cfg(any(feature = "raw", feature = "rustc-internal-api"))]
-    pub unsafe fn insert_no_grow(&mut self, hash: u64, value: T) -> Bucket<T> {
-        let (index, old_ctrl) = self.table.prepare_insert_slot(hash);
-        let bucket = self.table.bucket(index);
+    pub unsafe fn insert_no_grow(&mut self, hash: u64, value: T) -> Bucket<T> { unreachable!() 
 
-        // If we are replacing a DELETED entry then we don't need to update
-        // the load counter.
-        self.table.growth_left -= special_is_empty(old_ctrl) as usize;
 
-        bucket.write(value);
-        self.table.items += 1;
-        bucket
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Temporary removes a bucket, applying the given function to the removed
     /// element and optionally put back the returned value in the same bucket.
@@ -1380,22 +1380,22 @@ impl<T, A: Allocator> RawTable<T, A> {
     pub unsafe fn replace_bucket_with<F>(&mut self, bucket: Bucket<T>, f: F) -> bool
     where
         F: FnOnce(T) -> Option<T>,
-    {
-        let index = self.bucket_index(&bucket);
-        let old_ctrl = *self.table.ctrl(index);
-        debug_assert!(self.is_bucket_full(index));
-        let old_growth_left = self.table.growth_left;
-        let item = self.remove(bucket).0;
-        if let Some(new_item) = f(item) {
-            self.table.growth_left = old_growth_left;
-            self.table.set_ctrl(index, old_ctrl);
-            self.table.items += 1;
-            self.bucket(index).write(new_item);
-            true
-        } else {
-            false
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Searches for an element in the table. If the element is not found,
     /// returns `Err` with the position of a slot where an element with the
@@ -1484,13 +1484,13 @@ impl<T, A: Allocator> RawTable<T, A> {
 
     /// Gets a mutable reference to an element in the table.
     #[inline]
-    pub fn get_mut(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<&mut T> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.find(hash, eq) {
-            Some(bucket) => Some(unsafe { bucket.as_mut() }),
-            None => None,
-        }
-    }
+    pub fn get_mut(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<&mut T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempts to get mutable references to `N` entries in the table at once.
     ///
@@ -1505,58 +1505,58 @@ impl<T, A: Allocator> RawTable<T, A> {
         &mut self,
         hashes: [u64; N],
         eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> {
-        unsafe {
-            let ptrs = self.get_many_mut_pointers(hashes, eq)?;
+    ) -> Option<[&'_ mut T; N]> { unreachable!() 
 
-            for (i, &cur) in ptrs.iter().enumerate() {
-                if ptrs[..i].iter().any(|&prev| ptr::eq::<T>(prev, cur)) {
-                    return None;
-                }
-            }
-            // All bucket are distinct from all previous buckets so we're clear to return the result
-            // of the lookup.
 
-            // TODO use `MaybeUninit::array_assume_init` here instead once that's stable.
-            Some(mem::transmute_copy(&ptrs))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub unsafe fn get_many_unchecked_mut<const N: usize>(
         &mut self,
         hashes: [u64; N],
         eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> {
-        let ptrs = self.get_many_mut_pointers(hashes, eq)?;
-        Some(mem::transmute_copy(&ptrs))
-    }
+    ) -> Option<[&'_ mut T; N]> { unreachable!() 
+
+
+}
 
     unsafe fn get_many_mut_pointers<const N: usize>(
         &mut self,
         hashes: [u64; N],
         mut eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[*mut T; N]> {
-        // TODO use `MaybeUninit::uninit_array` here instead once that's stable.
-        let mut outs: MaybeUninit<[*mut T; N]> = MaybeUninit::uninit();
-        let outs_ptr = outs.as_mut_ptr();
+    ) -> Option<[*mut T; N]> { unreachable!() 
 
-        for (i, &hash) in hashes.iter().enumerate() {
-            let cur = self.find(hash, |k| eq(i, k))?;
-            *(*outs_ptr).get_unchecked_mut(i) = cur.as_mut();
-        }
 
-        // TODO use `MaybeUninit::array_assume_init` here instead once that's stable.
-        Some(outs.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of elements the map can hold without reallocating.
     ///
     /// This number is a lower bound; the table might be able to hold
     /// more, but is guaranteed to be able to hold at least this many.
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.table.items + self.table.growth_left
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of elements in the table.
     #[inline]
@@ -1582,9 +1582,9 @@ impl<T, A: Allocator> RawTable<T, A> {
     ///
     /// The caller must ensure `index` is less than the number of buckets.
     #[inline]
-    pub unsafe fn is_bucket_full(&self, index: usize) -> bool {
-        self.table.is_bucket_full(index)
-    }
+    pub unsafe fn is_bucket_full(&self, index: usize) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over every element in the table. It is up to
     /// the caller to ensure that the `RawTable` outlives the `RawIter`.
@@ -1610,19 +1610,19 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// `RawIterHash` struct, we have to make the `iter_hash` method unsafe.
     #[cfg_attr(feature = "inline-more", inline)]
     #[cfg(feature = "raw")]
-    pub unsafe fn iter_hash(&self, hash: u64) -> RawIterHash<T> {
-        RawIterHash::new(self, hash)
-    }
+    pub unsafe fn iter_hash(&self, hash: u64) -> RawIterHash<T> { unreachable!() 
+
+}
 
     /// Returns an iterator which removes all elements from the table without
     /// freeing the memory.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn drain(&mut self) -> RawDrain<'_, T, A> {
-        unsafe {
-            let iter = self.iter();
-            self.drain_iter_from(iter)
-        }
-    }
+    pub fn drain(&mut self) -> RawDrain<'_, T, A> { unreachable!() 
+
+
+
+
+}
 
     /// Returns an iterator which removes all elements from the table without
     /// freeing the memory.
@@ -1632,15 +1632,15 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// It is up to the caller to ensure that the iterator is valid for this
     /// `RawTable` and covers all items that remain in the table.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub unsafe fn drain_iter_from(&mut self, iter: RawIter<T>) -> RawDrain<'_, T, A> {
-        debug_assert_eq!(iter.len(), self.len());
-        RawDrain {
-            iter,
-            table: mem::replace(&mut self.table, RawTableInner::NEW),
-            orig_table: NonNull::from(&mut self.table),
-            marker: PhantomData,
-        }
-    }
+    pub unsafe fn drain_iter_from(&mut self, iter: RawIter<T>) -> RawDrain<'_, T, A> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator which consumes all elements from the table.
     ///
@@ -1648,39 +1648,39 @@ impl<T, A: Allocator> RawTable<T, A> {
     ///
     /// It is up to the caller to ensure that the iterator is valid for this
     /// `RawTable` and covers all items that remain in the table.
-    pub unsafe fn into_iter_from(self, iter: RawIter<T>) -> RawIntoIter<T, A> {
-        debug_assert_eq!(iter.len(), self.len());
+    pub unsafe fn into_iter_from(self, iter: RawIter<T>) -> RawIntoIter<T, A> { unreachable!() 
 
-        let allocation = self.into_allocation();
-        RawIntoIter {
-            iter,
-            allocation,
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+}
 
     /// Converts the table into a raw allocation. The contents of the table
     /// should be dropped using a `RawIter` before freeing the allocation.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(crate) fn into_allocation(self) -> Option<(NonNull<u8>, Layout, A)> {
-        let alloc = if self.table.is_empty_singleton() {
-            None
-        } else {
-            // Avoid `Option::unwrap_or_else` because it bloats LLVM IR.
-            let (layout, ctrl_offset) =
-                match Self::TABLE_LAYOUT.calculate_layout_for(self.table.buckets()) {
-                    Some(lco) => lco,
-                    None => unsafe { hint::unreachable_unchecked() },
-                };
-            Some((
-                unsafe { NonNull::new_unchecked(self.table.ctrl.as_ptr().sub(ctrl_offset)) },
-                layout,
-                unsafe { ptr::read(&self.alloc) },
-            ))
-        };
-        mem::forget(self);
-        alloc
-    }
+    pub(crate) fn into_allocation(self) -> Option<(NonNull<u8>, Layout, A)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T, A: Allocator> Send for RawTable<T, A>
@@ -2615,16 +2615,16 @@ impl RawTableInner {
     /// in the table, otherwise returns error
     #[cfg(feature = "raw")]
     #[inline]
-    unsafe fn prepare_insert_no_grow(&mut self, hash: u64) -> Result<usize, ()> {
-        let index = self.find_insert_slot(hash).index;
-        let old_ctrl = *self.ctrl(index);
-        if unlikely(self.growth_left == 0 && special_is_empty(old_ctrl)) {
-            Err(())
-        } else {
-            self.record_item_insert_at(index, old_ctrl, hash);
-            Ok(index)
-        }
-    }
+    unsafe fn prepare_insert_no_grow(&mut self, hash: u64) -> Result<usize, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn record_item_insert_at(&mut self, index: usize, old_ctrl: u8, hash: u64) {
@@ -3315,29 +3315,29 @@ impl RawTableInner {
     /// [`GlobalAlloc::dealloc`]: https://doc.rust-lang.org/alloc/alloc/trait.GlobalAlloc.html#tymethod.dealloc
     /// [`Allocator::deallocate`]: https://doc.rust-lang.org/alloc/alloc/trait.Allocator.html#tymethod.deallocate
     #[cfg(feature = "raw")]
-    unsafe fn allocation_info_or_zero(&self, table_layout: TableLayout) -> (NonNull<u8>, Layout) {
-        if self.is_empty_singleton() {
-            (NonNull::dangling(), Layout::new::<()>())
-        } else {
-            // SAFETY:
-            // 1. We have checked that our table is allocated.
-            // 2. The caller ensures that `table_layout` matches the [`TableLayout`]
-            // that was used to allocate this table.
-            unsafe { self.allocation_info(table_layout) }
-        }
-    }
+    unsafe fn allocation_info_or_zero(&self, table_layout: TableLayout) -> (NonNull<u8>, Layout) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Marks all table buckets as empty without dropping their contents.
     #[inline]
-    fn clear_no_drop(&mut self) {
-        if !self.is_empty_singleton() {
-            unsafe {
-                self.ctrl(0).write_bytes(EMPTY, self.num_ctrl_bytes());
-            }
-        }
-        self.items = 0;
-        self.growth_left = bucket_mask_to_capacity(self.bucket_mask);
-    }
+    fn clear_no_drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Erases the [`Bucket`]'s control byte at the given index so that it does not
     /// triggered as full, decreases the `items` of the table and, if it can be done,
@@ -3373,64 +3373,64 @@ impl RawTableInner {
     /// [`Bucket::as_ptr`]: Bucket::as_ptr
     /// [`undefined behavior`]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
     #[inline]
-    unsafe fn erase(&mut self, index: usize) {
-        debug_assert!(self.is_bucket_full(index));
+    unsafe fn erase(&mut self, index: usize) { unreachable!() 
 
-        // This is the same as `index.wrapping_sub(Group::WIDTH) % self.buckets()` because
-        // the number of buckets is a power of two, and `self.bucket_mask = self.buckets() - 1`.
-        let index_before = index.wrapping_sub(Group::WIDTH) & self.bucket_mask;
-        // SAFETY:
-        // - The caller must uphold the safety contract for `erase` method;
-        // - `index_before` is guaranteed to be in range due to masking with `self.bucket_mask`
-        let empty_before = Group::load(self.ctrl(index_before)).match_empty();
-        let empty_after = Group::load(self.ctrl(index)).match_empty();
 
-        // Inserting and searching in the map is performed by two key functions:
-        //
-        // - The `find_insert_slot` function that looks up the index of any `EMPTY` or `DELETED`
-        //   slot in a group to be able to insert. If it doesn't find an `EMPTY` or `DELETED`
-        //   slot immediately in the first group, it jumps to the next `Group` looking for it,
-        //   and so on until it has gone through all the groups in the control bytes.
-        //
-        // - The `find_inner` function that looks for the index of the desired element by looking
-        //   at all the `FULL` bytes in the group. If it did not find the element right away, and
-        //   there is no `EMPTY` byte in the group, then this means that the `find_insert_slot`
-        //   function may have found a suitable slot in the next group. Therefore, `find_inner`
-        //   jumps further, and if it does not find the desired element and again there is no `EMPTY`
-        //   byte, then it jumps further, and so on. The search stops only if `find_inner` function
-        //   finds the desired element or hits an `EMPTY` slot/byte.
-        //
-        // Accordingly, this leads to two consequences:
-        //
-        // - The map must have `EMPTY` slots (bytes);
-        //
-        // - You can't just mark the byte to be erased as `EMPTY`, because otherwise the `find_inner`
-        //   function may stumble upon an `EMPTY` byte before finding the desired element and stop
-        //   searching.
-        //
-        // Thus it is necessary to check all bytes after and before the erased element. If we are in
-        // a contiguous `Group` of `FULL` or `DELETED` bytes (the number of `FULL` or `DELETED` bytes
-        // before and after is greater than or equal to `Group::WIDTH`), then we must mark our byte as
-        // `DELETED` in order for the `find_inner` function to go further. On the other hand, if there
-        // is at least one `EMPTY` slot in the `Group`, then the `find_inner` function will still stumble
-        // upon an `EMPTY` byte, so we can safely mark our erased byte as `EMPTY` as well.
-        //
-        // Finally, since `index_before == (index.wrapping_sub(Group::WIDTH) & self.bucket_mask) == index`
-        // and given all of the above, tables smaller than the group width (self.buckets() < Group::WIDTH)
-        // cannot have `DELETED` bytes.
-        //
-        // Note that in this context `leading_zeros` refers to the bytes at the end of a group, while
-        // `trailing_zeros` refers to the bytes at the beginning of a group.
-        let ctrl = if empty_before.leading_zeros() + empty_after.trailing_zeros() >= Group::WIDTH {
-            DELETED
-        } else {
-            self.growth_left += 1;
-            EMPTY
-        };
-        // SAFETY: the caller must uphold the safety contract for `erase` method.
-        self.set_ctrl(index, ctrl);
-        self.items -= 1;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone, A: Allocator + Clone> Clone for RawTable<T, A> {
@@ -3467,71 +3467,71 @@ impl<T: Clone, A: Allocator + Clone> Clone for RawTable<T, A> {
         }
     }
 
-    fn clone_from(&mut self, source: &Self) {
-        if source.table.is_empty_singleton() {
-            let mut old_inner = mem::replace(&mut self.table, RawTableInner::NEW);
-            unsafe {
-                // SAFETY:
-                // 1. We call the function only once;
-                // 2. We know for sure that `alloc` and `table_layout` matches the [`Allocator`]
-                //    and [`TableLayout`] that were used to allocate this table.
-                // 3. If any elements' drop function panics, then there will only be a memory leak,
-                //    because we have replaced the inner table with a new one.
-                old_inner.drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT);
-            }
-        } else {
-            unsafe {
-                // Make sure that if any panics occurs, we clear the table and
-                // leave it in an empty state.
-                let mut self_ = guard(self, |self_| {
-                    self_.clear_no_drop();
-                });
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
 
-                // First, drop all our elements without clearing the control
-                // bytes. If this panics then the scope guard will clear the
-                // table, leaking any elements that were not dropped yet.
-                //
-                // This leak is unavoidable: we can't try dropping more elements
-                // since this could lead to another panic and abort the process.
-                //
-                // SAFETY: If something gets wrong we clear our table right after
-                // dropping the elements, so there is no double drop, since `items`
-                // will be equal to zero.
-                self_.table.drop_elements::<T>();
 
-                // If necessary, resize our table to match the source.
-                if self_.buckets() != source.buckets() {
-                    let new_inner = match RawTableInner::new_uninitialized(
-                        &self_.alloc,
-                        Self::TABLE_LAYOUT,
-                        source.buckets(),
-                        Fallibility::Infallible,
-                    ) {
-                        Ok(table) => table,
-                        Err(_) => hint::unreachable_unchecked(),
-                    };
-                    // Replace the old inner with new uninitialized one. It's ok, since if something gets
-                    // wrong `ScopeGuard` will initialize all control bytes and leave empty table.
-                    let mut old_inner = mem::replace(&mut self_.table, new_inner);
-                    if !old_inner.is_empty_singleton() {
-                        // SAFETY:
-                        // 1. We have checked that our table is allocated.
-                        // 2. We know for sure that `alloc` and `table_layout` matches
-                        // the [`Allocator`] and [`TableLayout`] that were used to allocate this table.
-                        old_inner.free_buckets(&self_.alloc, Self::TABLE_LAYOUT);
-                    }
-                }
 
-                // Cloning elements may fail (the clone function may panic), but the `ScopeGuard`
-                // inside the `clone_from_impl` function will take care of that, dropping all
-                // cloned elements if necessary. Our `ScopeGuard` will clear the table.
-                self_.clone_from_spec(source);
 
-                // Disarm the scope guard if cloning was successful.
-                ScopeGuard::into_inner(self_);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Specialization of `clone_from` for `Copy` types
@@ -3549,19 +3549,19 @@ impl<T: Clone, A: Allocator + Clone> RawTableClone for RawTable<T, A> {
 #[cfg(feature = "nightly")]
 impl<T: Copy, A: Allocator + Clone> RawTableClone for RawTable<T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    unsafe fn clone_from_spec(&mut self, source: &Self) {
-        source
-            .table
-            .ctrl(0)
-            .copy_to_nonoverlapping(self.table.ctrl(0), self.table.num_ctrl_bytes());
-        source
-            .data_start()
-            .as_ptr()
-            .copy_to_nonoverlapping(self.data_start().as_ptr(), self.table.buckets());
+    unsafe fn clone_from_spec(&mut self, source: &Self) { unreachable!() 
 
-        self.table.items = source.table.items;
-        self.table.growth_left = source.table.growth_left;
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone, A: Allocator + Clone> RawTable<T, A> {
@@ -3608,72 +3608,72 @@ impl<T: Clone, A: Allocator + Clone> RawTable<T, A> {
 
     /// Variant of `clone_from` to use when a hasher is available.
     #[cfg(feature = "raw")]
-    pub fn clone_from_with_hasher(&mut self, source: &Self, hasher: impl Fn(&T) -> u64) {
-        // If we have enough capacity in the table, just clear it and insert
-        // elements one by one. We don't do this if we have the same number of
-        // buckets as the source since we can just copy the contents directly
-        // in that case.
-        if self.table.buckets() != source.table.buckets()
-            && bucket_mask_to_capacity(self.table.bucket_mask) >= source.len()
-        {
-            self.clear();
+    pub fn clone_from_with_hasher(&mut self, source: &Self, hasher: impl Fn(&T) -> u64) { unreachable!() 
 
-            let mut guard_self = guard(&mut *self, |self_| {
-                // Clear the partially copied table if a panic occurs, otherwise
-                // items and growth_left will be out of sync with the contents
-                // of the table.
-                self_.clear();
-            });
 
-            unsafe {
-                for item in source.iter() {
-                    // This may panic.
-                    let item = item.as_ref().clone();
-                    let hash = hasher(&item);
 
-                    // We can use a simpler version of insert() here since:
-                    // - there are no DELETED entries.
-                    // - we know there is enough space in the table.
-                    // - all elements are unique.
-                    let (index, _) = guard_self.table.prepare_insert_slot(hash);
-                    guard_self.bucket(index).write(item);
-                }
-            }
 
-            // Successfully cloned all items, no need to clean up.
-            mem::forget(guard_self);
 
-            self.table.items = source.table.items;
-            self.table.growth_left -= source.table.items;
-        } else {
-            self.clone_from(source);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, A: Allocator + Default> Default for RawTable<T, A> {
     #[inline]
-    fn default() -> Self {
-        Self::new_in(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "nightly")]
 unsafe impl<#[may_dangle] T, A: Allocator> Drop for RawTable<T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn drop(&mut self) {
-        unsafe {
-            // SAFETY:
-            // 1. We call the function only once;
-            // 2. We know for sure that `alloc` and `table_layout` matches the [`Allocator`]
-            //    and [`TableLayout`] that were used to allocate this table.
-            // 3. If the drop function of any elements fails, then only a memory leak will occur,
-            //    and we don't care because we are inside the `Drop` function of the `RawTable`,
-            //    so there won't be any table left in an inconsistent state.
-            self.table
-                .drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 #[cfg(not(feature = "nightly"))]
 impl<T, A: Allocator> Drop for RawTable<T, A> {
@@ -3698,12 +3698,12 @@ impl<T, A: Allocator> IntoIterator for RawTable<T, A> {
     type IntoIter = RawIntoIter<T, A>;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn into_iter(self) -> RawIntoIter<T, A> {
-        unsafe {
-            let iter = self.iter();
-            self.into_iter_from(iter)
-        }
-    }
+    fn into_iter(self) -> RawIntoIter<T, A> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Iterator over a sub-range of a table. Unlike `RawIter` this iterator does
@@ -3777,43 +3777,43 @@ impl<T> RawIterRange<T> {
     /// group width.
     #[cfg_attr(feature = "inline-more", inline)]
     #[cfg(feature = "rayon")]
-    pub(crate) fn split(mut self) -> (Self, Option<RawIterRange<T>>) {
-        unsafe {
-            if self.end <= self.next_ctrl {
-                // Nothing to split if the group that we are current processing
-                // is the last one.
-                (self, None)
-            } else {
-                // len is the remaining number of elements after the group that
-                // we are currently processing. It must be a multiple of the
-                // group size (small tables are caught by the check above).
-                let len = offset_from(self.end, self.next_ctrl);
-                debug_assert_eq!(len % Group::WIDTH, 0);
+    pub(crate) fn split(mut self) -> (Self, Option<RawIterRange<T>>) { unreachable!() 
 
-                // Split the remaining elements into two halves, but round the
-                // midpoint down in case there is an odd number of groups
-                // remaining. This ensures that:
-                // - The tail is at least 1 group long.
-                // - The split is roughly even considering we still have the
-                //   current group to process.
-                let mid = (len / 2) & !(Group::WIDTH - 1);
 
-                let tail = Self::new(
-                    self.next_ctrl.add(mid),
-                    self.data.next_n(Group::WIDTH).next_n(mid),
-                    len - mid,
-                );
-                debug_assert_eq!(
-                    self.data.next_n(Group::WIDTH).next_n(mid).ptr,
-                    tail.data.ptr
-                );
-                debug_assert_eq!(self.end, tail.end);
-                self.end = self.next_ctrl.add(mid);
-                debug_assert_eq!(self.end.add(Group::WIDTH), tail.next_ctrl);
-                (self, Some(tail))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// # Safety
     /// If DO_CHECK_PTR_RANGE is false, caller must ensure that we never try to iterate
@@ -3870,54 +3870,54 @@ impl<T> RawIterRange<T> {
     unsafe fn fold_impl<F, B>(mut self, mut n: usize, mut acc: B, mut f: F) -> B
     where
         F: FnMut(B, Bucket<T>) -> B,
-    {
-        loop {
-            while let Some(index) = self.current_group.next() {
-                // The returned `index` will always be in the range `0..Group::WIDTH`,
-                // so that calling `self.data.next_n(index)` is safe (see detailed explanation below).
-                debug_assert!(n != 0);
-                let bucket = self.data.next_n(index);
-                acc = f(acc, bucket);
-                n -= 1;
-            }
+    { unreachable!() 
 
-            if n == 0 {
-                return acc;
-            }
 
-            // SAFETY: The caller of this function ensures that:
-            //
-            // 1. The provided `n` value matches the actual number of items in the table;
-            // 2. The table is alive and did not moved.
-            //
-            // Taking the above into account, we always stay within the bounds, because:
-            //
-            // 1. For tables smaller than the group width (self.buckets() <= Group::WIDTH),
-            //    we will never end up in the given branch, since we should have already
-            //    yielded all the elements of the table.
-            //
-            // 2. For tables larger than the group width. The number of buckets is a
-            //    power of two (2 ^ n), Group::WIDTH is also power of two (2 ^ k). Since
-            //    `(2 ^ n) > (2 ^ k)`, than `(2 ^ n) % (2 ^ k) = 0`. As we start from the
-            //    start of the array of control bytes, and never try to iterate after
-            //    getting all the elements, the last `self.current_group` will read bytes
-            //    from the `self.buckets() - Group::WIDTH` index.  We know also that
-            //    `self.current_group.next()` will always retun indices within the range
-            //    `0..Group::WIDTH`.
-            //
-            //    Knowing all of the above and taking into account that we are synchronizing
-            //    the `self.data` index with the index we used to read the `self.current_group`,
-            //    the subsequent `self.data.next_n(index)` will always return a bucket with
-            //    an index number less than `self.buckets()`.
-            //
-            //    The last `self.next_ctrl`, whose index would be `self.buckets()`, will never
-            //    actually be read, since we should have already yielded all the elements of
-            //    the table.
-            self.current_group = Group::load_aligned(self.next_ctrl).match_full().into_iter();
-            self.data = self.data.next_n(Group::WIDTH);
-            self.next_ctrl = self.next_ctrl.add(Group::WIDTH);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // We make raw iterators unconditionally Send and Sync, and let the PhantomData
@@ -3927,39 +3927,39 @@ unsafe impl<T> Sync for RawIterRange<T> {}
 
 impl<T> Clone for RawIterRange<T> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Self {
-            data: self.data.clone(),
-            next_ctrl: self.next_ctrl,
-            current_group: self.current_group,
-            end: self.end,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> Iterator for RawIterRange<T> {
     type Item = Bucket<T>;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<Bucket<T>> {
-        unsafe {
-            // SAFETY: We set checker flag to true.
-            self.next_impl::<true>()
-        }
-    }
+    fn next(&mut self) -> Option<Bucket<T>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // We don't have an item count, so just guess based on the range size.
-        let remaining_buckets = if self.end > self.next_ctrl {
-            unsafe { offset_from(self.end, self.next_ctrl) }
-        } else {
-            0
-        };
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        // Add a group width to include the group we are currently processing.
-        (0, Some(Group::WIDTH + remaining_buckets))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> FusedIterator for RawIterRange<T> {}
@@ -3990,9 +3990,9 @@ impl<T> RawIter<T> {
     /// This method should be called _before_ the removal is made. It is not necessary to call this
     /// method if you are removing an item that this iterator yielded in the past.
     #[cfg(feature = "raw")]
-    pub unsafe fn reflect_remove(&mut self, b: &Bucket<T>) {
-        self.reflect_toggle_full(b, false);
-    }
+    pub unsafe fn reflect_remove(&mut self, b: &Bucket<T>) { unreachable!() 
+
+}
 
     /// Refresh the iterator so that it reflects an insertion into the given bucket.
     ///
@@ -4004,115 +4004,115 @@ impl<T> RawIter<T> {
     ///
     /// This method should be called _after_ the given insert is made.
     #[cfg(feature = "raw")]
-    pub unsafe fn reflect_insert(&mut self, b: &Bucket<T>) {
-        self.reflect_toggle_full(b, true);
-    }
+    pub unsafe fn reflect_insert(&mut self, b: &Bucket<T>) { unreachable!() 
+
+}
 
     /// Refresh the iterator so that it reflects a change to the state of the given bucket.
     #[cfg(feature = "raw")]
-    unsafe fn reflect_toggle_full(&mut self, b: &Bucket<T>, is_insert: bool) {
-        if b.as_ptr() > self.iter.data.as_ptr() {
-            // The iterator has already passed the bucket's group.
-            // So the toggle isn't relevant to this iterator.
-            return;
-        }
+    unsafe fn reflect_toggle_full(&mut self, b: &Bucket<T>, is_insert: bool) { unreachable!() 
 
-        if self.iter.next_ctrl < self.iter.end
-            && b.as_ptr() <= self.iter.data.next_n(Group::WIDTH).as_ptr()
-        {
-            // The iterator has not yet reached the bucket's group.
-            // We don't need to reload anything, but we do need to adjust the item count.
 
-            if cfg!(debug_assertions) {
-                // Double-check that the user isn't lying to us by checking the bucket state.
-                // To do that, we need to find its control byte. We know that self.iter.data is
-                // at self.iter.next_ctrl - Group::WIDTH, so we work from there:
-                let offset = offset_from(self.iter.data.as_ptr(), b.as_ptr());
-                let ctrl = self.iter.next_ctrl.sub(Group::WIDTH).add(offset);
-                // This method should be called _before_ a removal, or _after_ an insert,
-                // so in both cases the ctrl byte should indicate that the bucket is full.
-                assert!(is_full(*ctrl));
-            }
 
-            if is_insert {
-                self.items += 1;
-            } else {
-                self.items -= 1;
-            }
 
-            return;
-        }
 
-        // The iterator is at the bucket group that the toggled bucket is in.
-        // We need to do two things:
-        //
-        //  - Determine if the iterator already yielded the toggled bucket.
-        //    If it did, we're done.
-        //  - Otherwise, update the iterator cached group so that it won't
-        //    yield a to-be-removed bucket, or _will_ yield a to-be-added bucket.
-        //    We'll also need to update the item count accordingly.
-        if let Some(index) = self.iter.current_group.0.lowest_set_bit() {
-            let next_bucket = self.iter.data.next_n(index);
-            if b.as_ptr() > next_bucket.as_ptr() {
-                // The toggled bucket is "before" the bucket the iterator would yield next. We
-                // therefore don't need to do anything --- the iterator has already passed the
-                // bucket in question.
-                //
-                // The item count must already be correct, since a removal or insert "prior" to
-                // the iterator's position wouldn't affect the item count.
-            } else {
-                // The removed bucket is an upcoming bucket. We need to make sure it does _not_
-                // get yielded, and also that it's no longer included in the item count.
-                //
-                // NOTE: We can't just reload the group here, both since that might reflect
-                // inserts we've already passed, and because that might inadvertently unset the
-                // bits for _other_ removals. If we do that, we'd have to also decrement the
-                // item count for those other bits that we unset. But the presumably subsequent
-                // call to reflect for those buckets might _also_ decrement the item count.
-                // Instead, we _just_ flip the bit for the particular bucket the caller asked
-                // us to reflect.
-                let our_bit = offset_from(self.iter.data.as_ptr(), b.as_ptr());
-                let was_full = self.iter.current_group.flip(our_bit);
-                debug_assert_ne!(was_full, is_insert);
 
-                if is_insert {
-                    self.items += 1;
-                } else {
-                    self.items -= 1;
-                }
 
-                if cfg!(debug_assertions) {
-                    if b.as_ptr() == next_bucket.as_ptr() {
-                        // The removed bucket should no longer be next
-                        debug_assert_ne!(self.iter.current_group.0.lowest_set_bit(), Some(index));
-                    } else {
-                        // We should not have changed what bucket comes next.
-                        debug_assert_eq!(self.iter.current_group.0.lowest_set_bit(), Some(index));
-                    }
-                }
-            }
-        } else {
-            // We must have already iterated past the removed item.
-        }
-    }
 
-    unsafe fn drop_elements(&mut self) {
-        if T::NEEDS_DROP && self.items != 0 {
-            for item in self {
-                item.drop();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    unsafe fn drop_elements(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Clone for RawIter<T> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Self {
-            iter: self.iter.clone(),
-            items: self.items,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Iterator for RawIter<T> {
@@ -4138,18 +4138,18 @@ impl<T> Iterator for RawIter<T> {
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.items, Some(self.items))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        unsafe { self.iter.fold_impl(self.items, init, f) }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for RawIter<T> {}
@@ -4283,9 +4283,9 @@ pub struct RawIntoIter<T, A: Allocator = Global> {
 
 impl<T, A: Allocator> RawIntoIter<T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter(&self) -> RawIter<T> {
-        self.iter.clone()
-    }
+    pub fn iter(&self) -> RawIter<T> { unreachable!() 
+
+}
 }
 
 unsafe impl<T, A: Allocator> Send for RawIntoIter<T, A>
@@ -4304,46 +4304,46 @@ where
 #[cfg(feature = "nightly")]
 unsafe impl<#[may_dangle] T, A: Allocator> Drop for RawIntoIter<T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn drop(&mut self) {
-        unsafe {
-            // Drop all remaining elements
-            self.iter.drop_elements();
+    fn drop(&mut self) { unreachable!() 
 
-            // Free the table
-            if let Some((ptr, layout, ref alloc)) = self.allocation {
-                alloc.deallocate(ptr, layout);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 #[cfg(not(feature = "nightly"))]
 impl<T, A: Allocator> Drop for RawIntoIter<T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn drop(&mut self) {
-        unsafe {
-            // Drop all remaining elements
-            self.iter.drop_elements();
+    fn drop(&mut self) { unreachable!() 
 
-            // Free the table
-            if let Some((ptr, layout, ref alloc)) = self.allocation {
-                alloc.deallocate(ptr, layout);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, A: Allocator> Iterator for RawIntoIter<T, A> {
     type Item = T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<T> {
-        unsafe { Some(self.iter.next()?.read()) }
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, A: Allocator> ExactSizeIterator for RawIntoIter<T, A> {}
@@ -4366,9 +4366,9 @@ pub struct RawDrain<'a, T, A: Allocator = Global> {
 
 impl<T, A: Allocator> RawDrain<'_, T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter(&self) -> RawIter<T> {
-        self.iter.clone()
-    }
+    pub fn iter(&self) -> RawIter<T> { unreachable!() 
+
+}
 }
 
 unsafe impl<T, A: Allocator> Send for RawDrain<'_, T, A>
@@ -4386,38 +4386,38 @@ where
 
 impl<T, A: Allocator> Drop for RawDrain<'_, T, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn drop(&mut self) {
-        unsafe {
-            // Drop all remaining elements. Note that this may panic.
-            self.iter.drop_elements();
+    fn drop(&mut self) { unreachable!() 
 
-            // Reset the contents of the table now that all elements have been
-            // dropped.
-            self.table.clear_no_drop();
 
-            // Move the now empty table back to its original location.
-            self.orig_table
-                .as_ptr()
-                .copy_from_nonoverlapping(&self.table, 1);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, A: Allocator> Iterator for RawDrain<'_, T, A> {
     type Item = T;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<T> {
-        unsafe {
-            let item = self.iter.next()?;
-            Some(item.read())
-        }
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, A: Allocator> ExactSizeIterator for RawDrain<'_, T, A> {}
@@ -4466,78 +4466,78 @@ struct RawIterHashInner {
 impl<T> RawIterHash<T> {
     #[cfg_attr(feature = "inline-more", inline)]
     #[cfg(feature = "raw")]
-    unsafe fn new<A: Allocator>(table: &RawTable<T, A>, hash: u64) -> Self {
-        RawIterHash {
-            inner: RawIterHashInner::new(&table.table, hash),
-            _marker: PhantomData,
-        }
-    }
+    unsafe fn new<A: Allocator>(table: &RawTable<T, A>, hash: u64) -> Self { unreachable!() 
+
+
+
+
+}
 }
 impl RawIterHashInner {
     #[cfg_attr(feature = "inline-more", inline)]
     #[cfg(feature = "raw")]
-    unsafe fn new(table: &RawTableInner, hash: u64) -> Self {
-        let h2_hash = h2(hash);
-        let probe_seq = table.probe_seq(hash);
-        let group = Group::load(table.ctrl(probe_seq.pos));
-        let bitmask = group.match_byte(h2_hash).into_iter();
+    unsafe fn new(table: &RawTableInner, hash: u64) -> Self { unreachable!() 
 
-        RawIterHashInner {
-            bucket_mask: table.bucket_mask,
-            ctrl: table.ctrl,
-            h2_hash,
-            probe_seq,
-            group,
-            bitmask,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Iterator for RawIterHash<T> {
     type Item = Bucket<T>;
 
-    fn next(&mut self) -> Option<Bucket<T>> {
-        unsafe {
-            match self.inner.next() {
-                Some(index) => {
-                    // Can't use `RawTable::bucket` here as we don't have
-                    // an actual `RawTable` reference to use.
-                    debug_assert!(index <= self.inner.bucket_mask);
-                    let bucket = Bucket::from_base_index(self.inner.ctrl.cast(), index);
-                    Some(bucket)
-                }
-                None => None,
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Bucket<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for RawIterHashInner {
     type Item = usize;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        unsafe {
-            loop {
-                if let Some(bit) = self.bitmask.next() {
-                    let index = (self.probe_seq.pos + bit) & self.bucket_mask;
-                    return Some(index);
-                }
-                if likely(self.group.match_empty().any_bit_set()) {
-                    return None;
-                }
-                self.probe_seq.move_next(self.bucket_mask);
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // Can't use `RawTableInner::ctrl` here as we don't have
-                // an actual `RawTableInner` reference to use.
-                let index = self.probe_seq.pos;
-                debug_assert!(index < self.bucket_mask + 1 + Group::WIDTH);
-                let group_ctrl = self.ctrl.as_ptr().add(index);
 
-                self.group = Group::load(group_ctrl);
-                self.bitmask = self.group.match_byte(self.h2_hash).into_iter();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct RawExtractIf<'a, T, A: Allocator> {
@@ -4550,16 +4550,16 @@ impl<T, A: Allocator> RawExtractIf<'_, T, A> {
     pub(crate) fn next<F>(&mut self, mut f: F) -> Option<T>
     where
         F: FnMut(&mut T) -> bool,
-    {
-        unsafe {
-            for item in &mut self.iter {
-                if f(item.as_mut()) {
-                    return Some(self.table.remove(item).0);
-                }
-            }
-        }
-        None
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -224,18 +224,18 @@ pub struct NaiveTime {
 
 #[cfg(feature = "arbitrary")]
 impl arbitrary::Arbitrary<'_> for NaiveTime {
-    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<NaiveTime> {
-        let mins = u.int_in_range(0..=1439)?;
-        let mut secs = u.int_in_range(0..=60)?;
-        let mut nano = u.int_in_range(0..=999_999_999)?;
-        if secs == 60 {
-            secs = 59;
-            nano += 1_000_000_000;
-        }
-        let time = NaiveTime::from_num_seconds_from_midnight_opt(mins * 60 + secs, nano)
-            .expect("Could not generate a valid chrono::NaiveTime. It looks like implementation of Arbitrary for NaiveTime is erroneous.");
-        Ok(time)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<NaiveTime> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl NaiveTime {
@@ -550,11 +550,11 @@ impl NaiveTime {
     /// # let parse_from_str = NaiveTime::parse_from_str;
     /// assert!(parse_from_str("13:07 AM", "%H:%M %p").is_err());
     /// ```
-    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<NaiveTime> {
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_naive_time()
-    }
+    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<NaiveTime> { unreachable!() 
+
+
+
+}
 
     /// Parses a string from a user-specified format into a new `NaiveTime` value, and a slice with
     /// the remaining portion of the string.
@@ -572,11 +572,11 @@ impl NaiveTime {
     /// assert_eq!(time, NaiveTime::from_hms_opt(3, 4, 33).unwrap());
     /// assert_eq!(remainder, " trailing text");
     /// ```
-    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveTime, &'a str)> {
-        let mut parsed = Parsed::new();
-        let remainder = parse_and_remainder(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_naive_time().map(|t| (t, remainder))
-    }
+    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveTime, &'a str)> { unreachable!() 
+
+
+
+}
 
     /// Adds given `TimeDelta` to the current time, and also returns the number of *seconds*
     /// in the integral number of days ignored from the addition.
@@ -825,9 +825,9 @@ impl NaiveTime {
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new(None, Some(*self), items)
-    }
+    { unreachable!() 
+
+}
 
     /// Formats the time with the specified format string.
     /// See the [`format::strftime` module](crate::format::strftime)
@@ -866,9 +866,9 @@ impl NaiveTime {
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_with_items(StrftimeItems::new(fmt))
-    }
+    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Returns a triple of the hour, minute and second numbers.
     pub(crate) fn hms(&self) -> (u32, u32, u32) {
@@ -987,9 +987,9 @@ impl Timelike for NaiveTime {
     /// # }
     /// ```
     #[inline]
-    fn nanosecond(&self) -> u32 {
-        self.frac
-    }
+    fn nanosecond(&self) -> u32 { unreachable!() 
+
+}
 
     /// Makes a new `NaiveTime` with the hour number changed.
     ///
@@ -1007,13 +1007,13 @@ impl Timelike for NaiveTime {
     /// assert_eq!(dt.with_hour(24), None);
     /// ```
     #[inline]
-    fn with_hour(&self, hour: u32) -> Option<NaiveTime> {
-        if hour >= 24 {
-            return None;
-        }
-        let secs = hour * 3600 + self.secs % 3600;
-        Some(NaiveTime { secs, ..*self })
-    }
+    fn with_hour(&self, hour: u32) -> Option<NaiveTime> { unreachable!() 
+
+
+
+
+
+}
 
     /// Makes a new `NaiveTime` with the minute number changed.
     ///
@@ -1034,13 +1034,13 @@ impl Timelike for NaiveTime {
     /// assert_eq!(dt.with_minute(60), None);
     /// ```
     #[inline]
-    fn with_minute(&self, min: u32) -> Option<NaiveTime> {
-        if min >= 60 {
-            return None;
-        }
-        let secs = self.secs / 3600 * 3600 + min * 60 + self.secs % 60;
-        Some(NaiveTime { secs, ..*self })
-    }
+    fn with_minute(&self, min: u32) -> Option<NaiveTime> { unreachable!() 
+
+
+
+
+
+}
 
     /// Makes a new `NaiveTime` with the second number changed.
     ///
@@ -1064,13 +1064,13 @@ impl Timelike for NaiveTime {
     /// assert_eq!(dt.with_second(60), None);
     /// ```
     #[inline]
-    fn with_second(&self, sec: u32) -> Option<NaiveTime> {
-        if sec >= 60 {
-            return None;
-        }
-        let secs = self.secs / 60 * 60 + sec;
-        Some(NaiveTime { secs, ..*self })
-    }
+    fn with_second(&self, sec: u32) -> Option<NaiveTime> { unreachable!() 
+
+
+
+
+
+}
 
     /// Makes a new `NaiveTime` with nanoseconds since the whole non-leap second changed.
     ///
@@ -1106,12 +1106,12 @@ impl Timelike for NaiveTime {
     /// assert_eq!(strange_leap_second.nanosecond(), 1_333_333_333);
     /// ```
     #[inline]
-    fn with_nanosecond(&self, nano: u32) -> Option<NaiveTime> {
-        if nano >= 2_000_000_000 {
-            return None;
-        }
-        Some(NaiveTime { frac: nano, ..*self })
-    }
+    fn with_nanosecond(&self, nano: u32) -> Option<NaiveTime> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of non-leap seconds past the last midnight.
     ///
@@ -1131,9 +1131,9 @@ impl Timelike for NaiveTime {
     /// );
     /// ```
     #[inline]
-    fn num_seconds_from_midnight(&self) -> u32 {
-        self.secs // do not repeat the calculation!
-    }
+    fn num_seconds_from_midnight(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Add `TimeDelta` to `NaiveTime`.
@@ -1207,9 +1207,9 @@ impl Add<TimeDelta> for NaiveTime {
     type Output = NaiveTime;
 
     #[inline]
-    fn add(self, rhs: TimeDelta) -> NaiveTime {
-        self.overflowing_add_signed(rhs).0
-    }
+    fn add(self, rhs: TimeDelta) -> NaiveTime { unreachable!() 
+
+}
 }
 
 /// Add-assign `TimeDelta` to `NaiveTime`.
@@ -1218,9 +1218,9 @@ impl Add<TimeDelta> for NaiveTime {
 /// In particular the addition ignores integral number of days.
 impl AddAssign<TimeDelta> for NaiveTime {
     #[inline]
-    fn add_assign(&mut self, rhs: TimeDelta) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 /// Add `std::time::Duration` to `NaiveTime`.
@@ -1231,14 +1231,14 @@ impl Add<Duration> for NaiveTime {
     type Output = NaiveTime;
 
     #[inline]
-    fn add(self, rhs: Duration) -> NaiveTime {
-        // We don't care about values beyond `24 * 60 * 60`, so we can take a modulus and avoid
-        // overflow during the conversion to `TimeDelta`.
-        // But we limit to double that just in case `self` is a leap-second.
-        let secs = rhs.as_secs() % (2 * 24 * 60 * 60);
-        let d = TimeDelta::new(secs as i64, rhs.subsec_nanos()).unwrap();
-        self.overflowing_add_signed(d).0
-    }
+    fn add(self, rhs: Duration) -> NaiveTime { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Add-assign `std::time::Duration` to `NaiveTime`.
@@ -1247,9 +1247,9 @@ impl Add<Duration> for NaiveTime {
 /// In particular the addition ignores integral number of days.
 impl AddAssign<Duration> for NaiveTime {
     #[inline]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 /// Add `FixedOffset` to `NaiveTime`.
@@ -1329,9 +1329,9 @@ impl Sub<TimeDelta> for NaiveTime {
     type Output = NaiveTime;
 
     #[inline]
-    fn sub(self, rhs: TimeDelta) -> NaiveTime {
-        self.overflowing_sub_signed(rhs).0
-    }
+    fn sub(self, rhs: TimeDelta) -> NaiveTime { unreachable!() 
+
+}
 }
 
 /// Subtract-assign `TimeDelta` from `NaiveTime`.
@@ -1340,9 +1340,9 @@ impl Sub<TimeDelta> for NaiveTime {
 /// In particular the subtraction ignores integral number of days.
 impl SubAssign<TimeDelta> for NaiveTime {
     #[inline]
-    fn sub_assign(&mut self, rhs: TimeDelta) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 /// Subtract `std::time::Duration` from `NaiveTime`.
@@ -1353,14 +1353,14 @@ impl Sub<Duration> for NaiveTime {
     type Output = NaiveTime;
 
     #[inline]
-    fn sub(self, rhs: Duration) -> NaiveTime {
-        // We don't care about values beyond `24 * 60 * 60`, so we can take a modulus and avoid
-        // overflow during the conversion to `TimeDelta`.
-        // But we limit to double that just in case `self` is a leap-second.
-        let secs = rhs.as_secs() % (2 * 24 * 60 * 60);
-        let d = TimeDelta::new(secs as i64, rhs.subsec_nanos()).unwrap();
-        self.overflowing_sub_signed(d).0
-    }
+    fn sub(self, rhs: Duration) -> NaiveTime { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Subtract-assign `std::time::Duration` from `NaiveTime`.
@@ -1369,9 +1369,9 @@ impl Sub<Duration> for NaiveTime {
 /// In particular the subtraction ignores integral number of days.
 impl SubAssign<Duration> for NaiveTime {
     #[inline]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 /// Subtract `FixedOffset` from `NaiveTime`.
@@ -1382,9 +1382,9 @@ impl Sub<FixedOffset> for NaiveTime {
     type Output = NaiveTime;
 
     #[inline]
-    fn sub(self, rhs: FixedOffset) -> NaiveTime {
-        self.overflowing_sub_offset(rhs).0
-    }
+    fn sub(self, rhs: FixedOffset) -> NaiveTime { unreachable!() 
+
+}
 }
 
 /// Subtracts another `NaiveTime` from the current time.
@@ -1456,9 +1456,9 @@ impl Sub<NaiveTime> for NaiveTime {
     type Output = TimeDelta;
 
     #[inline]
-    fn sub(self, rhs: NaiveTime) -> TimeDelta {
-        self.signed_duration_since(rhs)
-    }
+    fn sub(self, rhs: NaiveTime) -> TimeDelta { unreachable!() 
+
+}
 }
 
 /// The `Debug` output of the naive time `t` is the same as
@@ -1531,27 +1531,27 @@ impl fmt::Debug for NaiveTime {
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for NaiveTime {
-    fn format(&self, fmt: defmt::Formatter) {
-        let (hour, min, sec) = self.hms();
-        let (sec, nano) = if self.frac >= 1_000_000_000 {
-            (sec + 1, self.frac - 1_000_000_000)
-        } else {
-            (sec, self.frac)
-        };
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
 
-        let (hour, min, sec) = (hour as u8, min as u8, sec as u8);
-        defmt::write!(fmt, "{:02}:{:02}:{:02}", hour, min, sec);
 
-        if nano == 0 {
-            return;
-        } else if nano % 1_000_000 == 0 {
-            defmt::write!(fmt, ".{:03}", nano / 1_000_000);
-        } else if nano % 1_000 == 0 {
-            defmt::write!(fmt, ".{:06}", nano / 1_000);
-        } else {
-            defmt::write!(fmt, ".{:09}", nano);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The `Display` output of the naive time `t` is the same as
@@ -1626,29 +1626,29 @@ impl fmt::Display for NaiveTime {
 impl str::FromStr for NaiveTime {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> ParseResult<NaiveTime> {
-        const HOUR_AND_MINUTE: &[Item<'static>] = &[
-            Item::Numeric(Numeric::Hour, Pad::Zero),
-            Item::Space(""),
-            Item::Literal(":"),
-            Item::Numeric(Numeric::Minute, Pad::Zero),
-        ];
-        const SECOND_AND_NANOS: &[Item<'static>] = &[
-            Item::Space(""),
-            Item::Literal(":"),
-            Item::Numeric(Numeric::Second, Pad::Zero),
-            Item::Fixed(Fixed::Nanosecond),
-            Item::Space(""),
-        ];
-        const TRAILING_WHITESPACE: [Item<'static>; 1] = [Item::Space("")];
+    fn from_str(s: &str) -> ParseResult<NaiveTime> { unreachable!() 
 
-        let mut parsed = Parsed::new();
-        let s = parse_and_remainder(&mut parsed, s, HOUR_AND_MINUTE.iter())?;
-        // Seconds are optional, don't fail if parsing them doesn't succeed.
-        let s = parse_and_remainder(&mut parsed, s, SECOND_AND_NANOS.iter()).unwrap_or(s);
-        parse(&mut parsed, s, TRAILING_WHITESPACE.iter())?;
-        parsed.to_naive_time()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The default value for a NaiveTime is midnight, 00:00:00 exactly.
@@ -1662,7 +1662,7 @@ impl str::FromStr for NaiveTime {
 /// assert_eq!(default_time, NaiveTime::from_hms_opt(0, 0, 0).unwrap());
 /// ```
 impl Default for NaiveTime {
-    fn default() -> Self {
-        NaiveTime::from_hms_opt(0, 0, 0).unwrap()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

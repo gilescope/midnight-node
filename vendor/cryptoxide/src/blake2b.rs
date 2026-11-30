@@ -79,15 +79,15 @@ impl Blake2b {
     }
 
     /// Reset the context to the state after calling `new`
-    pub fn reset(&mut self) {
-        self.ctx.reset();
-        self.computed = false;
-    }
+    pub fn reset(&mut self) { unreachable!() 
 
-    pub fn reset_with_key(&mut self, key: &[u8]) {
-        self.ctx.reset_with_key(key);
-        self.computed = false;
-    }
+
+}
+
+    pub fn reset_with_key(&mut self, key: &[u8]) { unreachable!() 
+
+
+}
 
     pub fn blake2b(out: &mut [u8], input: &[u8], key: &[u8]) {
         let mut hasher: Blake2b = if !key.is_empty() {
@@ -105,43 +105,43 @@ impl Digest for Blake2b {
     fn input(&mut self, msg: &[u8]) {
         self.update(msg);
     }
-    fn reset(&mut self) {
-        Blake2b::reset(self);
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
     fn result(&mut self, out: &mut [u8]) {
         self.finalize(out);
     }
-    fn output_bits(&self) -> usize {
-        self.ctx.output_bits()
-    }
-    fn block_size(&self) -> usize {
-        // hack : this is a constant, not related to the number of bit
-        blake2b::Blake2b::<0>::BLOCK_BYTES
-    }
+    fn output_bits(&self) -> usize { unreachable!() 
+
+}
+    fn block_size(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl Mac for Blake2b {
-    fn input(&mut self, data: &[u8]) {
-        self.update(data);
-    }
+    fn input(&mut self, data: &[u8]) { unreachable!() 
 
-    fn reset(&mut self) {
-        Blake2b::reset(self);
-    }
+}
 
-    fn result(&mut self) -> MacResult {
-        let mut mac: Vec<u8> = repeat(0).take(self.ctx.output_bits() / 8).collect();
-        self.raw_result(&mut mac);
-        MacResult::new_from_owned(mac)
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn result(&mut self) -> MacResult { unreachable!() 
+
+
+
+}
 
     fn raw_result(&mut self, output: &mut [u8]) {
         self.finalize(output);
     }
 
-    fn output_bytes(&self) -> usize {
-        self.ctx.output_bits() / 8
-    }
+    fn output_bytes(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

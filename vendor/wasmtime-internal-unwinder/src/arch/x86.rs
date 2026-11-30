@@ -26,20 +26,20 @@ pub unsafe fn resume_to_exception_handler(
     fp: usize,
     payload1: usize,
     payload2: usize,
-) -> ! {
-    unsafe {
-        core::arch::asm!(
-            "mov rsp, {}",
-            "mov rbp, {}",
-            "jmp {}",
-            in(reg) sp,
-            in(reg) fp,
-            in(reg) pc,
-            in("rax") payload1,
-            in("rdx") payload2,
-            options(nostack, nomem, noreturn),
-        );
-    }
+) -> ! { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // And the current frame pointer points to the next older frame pointer.

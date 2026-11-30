@@ -42,12 +42,12 @@ pub enum LocalCredential {
 }
 
 impl Display for LocalCredential {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            LocalCredential::KeyHash(key_hash) => write!(f, "KeyHash({})", hex::encode(key_hash)),
-            LocalCredential::ScriptHash(script_hash) => write!(f, "ScriptHash({})", hex::encode(script_hash)),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]

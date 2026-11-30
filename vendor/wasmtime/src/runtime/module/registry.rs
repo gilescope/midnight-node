@@ -75,15 +75,15 @@ impl<'a> ModuleOrComponent<'a> {
 
 impl ModuleRegistry {
     /// Get a previously-registered module by id.
-    pub fn lookup_module_by_id(&self, id: RegisteredModuleId) -> Option<&Module> {
-        match id {
-            RegisteredModuleId::WithoutCode(idx) => self.modules_without_code.get(idx),
-            RegisteredModuleId::LoadedCode(pc) => {
-                let (module, _) = self.module_and_offset(pc)?;
-                Some(module)
-            }
-        }
-    }
+    pub fn lookup_module_by_id(&self, id: RegisteredModuleId) -> Option<&Module> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Fetches a registered module given a program counter value.
     #[cfg(feature = "gc")]
@@ -131,10 +131,10 @@ impl ModuleRegistry {
     ///
     /// Returns an error if `component` was not compiled by `engine`.
     #[cfg(feature = "component-model")]
-    pub fn register_component(&mut self, component: &Component, engine: &Engine) -> Result<()> {
-        self.register(ModuleOrComponent::Component(component), engine)?;
-        Ok(())
-    }
+    pub fn register_component(&mut self, component: &Component, engine: &Engine) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Registers a new module or component with the registry.
     ///

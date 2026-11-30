@@ -233,9 +233,9 @@ impl rand::CryptoRng for Rng {}
 impl snow::types::Random for Rng {}
 
 impl Default for Keypair {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Promote a X25519 secret key into a keypair.

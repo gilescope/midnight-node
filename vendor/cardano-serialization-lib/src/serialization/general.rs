@@ -89,91 +89,91 @@ impl cbor_event::se::Serialize for Transaction {
 }
 
 impl Deserialize for Transaction {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let ret = Self::deserialize_as_embedded_group(raw, len);
-            match len {
-                cbor_event::Len::Len(_) =>
-                /* TODO: check finite len somewhere */
-                {
-                    ()
-                }
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break =>
-                    /* it's ok */
-                    {
-                        ()
-                    }
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-        .map_err(|e| e.annotate("Transaction"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for Transaction {
     fn deserialize_as_embedded_group<R: BufRead + Seek>(
         raw: &mut Deserializer<R>,
         _: cbor_event::Len,
-    ) -> Result<Self, DeserializeError> {
-        let body = (|| -> Result<_, DeserializeError> { Ok(TransactionBody::deserialize(raw)?) })()
-            .map_err(|e| e.annotate("body"))?;
-        let witness_set =
-            (|| -> Result<_, DeserializeError> { Ok(TransactionWitnessSet::deserialize(raw)?) })()
-                .map_err(|e| e.annotate("witness_set"))?;
-        let mut checked_auxiliary_data = false;
-        let mut auxiliary_data = None;
-        let is_valid = (|| -> Result<_, DeserializeError> {
-            match raw.cbor_type()? == CBORType::Special {
-                true => {
-                    // if it's special it can be either a bool or null. if it's null, then it's empty auxiliary data, otherwise not a valid encoding
-                    let special = raw.special()?;
-                    if let CBORSpecial::Bool(b) = special {
-                        return Ok(b);
-                    } else if special == CBORSpecial::Null {
-                        checked_auxiliary_data = true;
-                        return Ok(true);
-                    } else {
-                        return Err(DeserializeFailure::ExpectedBool.into());
-                    }
-                }
-                false => {
-                    // if no special symbol was detected, it must have auxiliary data
-                    auxiliary_data = (|| -> Result<_, DeserializeError> {
-                        Ok(Some(AuxiliaryData::deserialize(raw)?))
-                    })()
-                    .map_err(|e| e.annotate("auxiliary_data"))?;
-                    checked_auxiliary_data = true;
-                    return Ok(true);
-                }
-            }
-        })()
-        .map_err(|e| e.annotate("is_valid"))?;
-        if !checked_auxiliary_data {
-            // this branch is reached, if the 3rd argument was a bool. then it simply follows the rules for checking auxiliary data
-            auxiliary_data = (|| -> Result<_, DeserializeError> {
-                Ok(match raw.cbor_type()? != CBORType::Special {
-                    true => Some(AuxiliaryData::deserialize(raw)?),
-                    false => {
-                        if raw.special()? != CBORSpecial::Null {
-                            return Err(DeserializeFailure::ExpectedNull.into());
-                        }
-                        None
-                    }
-                })
-            })()
-            .map_err(|e| e.annotate("auxiliary_data"))?;
-        }
-        Ok(Transaction {
-            body,
-            witness_set,
-            is_valid,
-            auxiliary_data,
-        })
-    }
+    ) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for TransactionOutputs {
@@ -605,29 +605,29 @@ impl SerializeEmbeddedGroup for SingleHostAddr {
 }
 
 impl Deserialize for SingleHostAddr {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let ret = Self::deserialize_as_embedded_group(raw, len);
-            match len {
-                cbor_event::Len::Len(_) =>
-                /* TODO: check finite len somewhere */
-                {
-                    ()
-                }
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break =>
-                    /* it's ok */
-                    {
-                        ()
-                    }
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-        .map_err(|e| e.annotate("SingleHostAddr"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for SingleHostAddr {
@@ -713,29 +713,29 @@ impl SerializeEmbeddedGroup for SingleHostName {
 }
 
 impl Deserialize for SingleHostName {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let ret = Self::deserialize_as_embedded_group(raw, len);
-            match len {
-                cbor_event::Len::Len(_) =>
-                /* TODO: check finite len somewhere */
-                {
-                    ()
-                }
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break =>
-                    /* it's ok */
-                    {
-                        ()
-                    }
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-        .map_err(|e| e.annotate("SingleHostName"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for SingleHostName {
@@ -796,29 +796,29 @@ impl SerializeEmbeddedGroup for MultiHostName {
 }
 
 impl Deserialize for MultiHostName {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            let ret = Self::deserialize_as_embedded_group(raw, len);
-            match len {
-                cbor_event::Len::Len(_) =>
-                /* TODO: check finite len somewhere */
-                {
-                    ()
-                }
-                cbor_event::Len::Indefinite => match raw.special()? {
-                    CBORSpecial::Break =>
-                    /* it's ok */
-                    {
-                        ()
-                    }
-                    _ => return Err(DeserializeFailure::EndingBreakMissing.into()),
-                },
-            }
-            ret
-        })()
-        .map_err(|e| e.annotate("MultiHostName"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DeserializeEmbeddedGroup for MultiHostName {
@@ -1001,34 +1001,34 @@ impl cbor_event::se::Serialize for RewardAddresses {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(self.0.len() as u64))?;
-        for element in &self.0 {
-            element.serialize(serializer)?;
-        }
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Deserialize for RewardAddresses {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        let mut arr = Vec::new();
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            while match len {
-                cbor_event::Len::Len(n) => arr.len() < n as usize,
-                cbor_event::Len::Indefinite => true,
-            } {
-                if is_break_tag(raw, "RewardAddresses")? {
-                    break;
-                }
-                arr.push(RewardAddress::deserialize(raw)?);
-            }
-            Ok(())
-        })()
-        .map_err(|e| e.annotate("RewardAddresses"))?;
-        Ok(Self(arr))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for Withdrawals {
@@ -1134,68 +1134,68 @@ impl cbor_event::se::Serialize for GenesisHashes {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(self.0.len() as u64))?;
-        for element in &self.0 {
-            element.serialize(serializer)?;
-        }
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Deserialize for GenesisHashes {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        let mut arr = Vec::new();
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            while match len {
-                cbor_event::Len::Len(n) => arr.len() < n as usize,
-                cbor_event::Len::Indefinite => true,
-            } {
-                if is_break_tag(raw, "GenesisHashes")? {
-                    break;
-                }
-                arr.push(GenesisHash::deserialize(raw)?);
-            }
-            Ok(())
-        })()
-        .map_err(|e| e.annotate("Genesishashes"))?;
-        Ok(Self(arr))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for ScriptHashes {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(self.0.len() as u64))?;
-        for element in &self.0 {
-            element.serialize(serializer)?;
-        }
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Deserialize for ScriptHashes {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        let mut arr = Vec::new();
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            while match len {
-                cbor_event::Len::Len(n) => arr.len() < n as usize,
-                cbor_event::Len::Indefinite => true,
-            } {
-                if is_break_tag(raw, "ScriptHashes")? {
-                    break;
-                }
-                arr.push(ScriptHash::deserialize(raw)?);
-            }
-            Ok(())
-        })()
-        .map_err(|e| e.annotate("ScriptHashes"))?;
-        Ok(Self(arr))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for ProposedProtocolParameterUpdates {
@@ -1304,42 +1304,42 @@ impl cbor_event::se::Serialize for AuxiliaryDataSet {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_map(cbor_event::Len::Len(self.0.len() as u64))?;
-        for (key, value) in &self.0 {
-            key.serialize(serializer)?;
-            value.serialize(serializer)?;
-        }
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Deserialize for AuxiliaryDataSet {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        let mut table = LinkedHashMap::new();
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.map()?;
-            while match len {
-                cbor_event::Len::Len(n) => table.len() < n as usize,
-                cbor_event::Len::Indefinite => true,
-            } {
-                if is_break_tag(raw, "AuxiliaryDataSet")? {
-                    break;
-                }
-                let key = TransactionIndex::deserialize(raw)?;
-                let value = AuxiliaryData::deserialize(raw)?;
-                if table.insert(key.clone(), value).is_some() {
-                    return Err(DeserializeFailure::DuplicateKey(Key::Str(String::from(
-                        "some complicated/unsupported type",
-                    )))
-                    .into());
-                }
-            }
-            Ok(())
-        })()
-        .map_err(|e| e.annotate("AuxiliaryDataSet"))?;
-        Ok(Self(table))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for AssetName {
@@ -1361,34 +1361,34 @@ impl cbor_event::se::Serialize for AssetNames {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(self.0.len() as u64))?;
-        for element in &self.0 {
-            element.serialize(serializer)?;
-        }
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Deserialize for AssetNames {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        let mut arr = Vec::new();
-        (|| -> Result<_, DeserializeError> {
-            let len = raw.array()?;
-            while match len {
-                cbor_event::Len::Len(n) => arr.len() < n as usize,
-                cbor_event::Len::Indefinite => true,
-            } {
-                if is_break_tag(raw, "AssetNames")? {
-                    break;
-                }
-                arr.push(AssetName::deserialize(raw)?);
-            }
-            Ok(())
-        })()
-        .map_err(|e| e.annotate("AssetNames"))?;
-        Ok(Self(arr))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cbor_event::se::Serialize for Assets {

@@ -158,34 +158,34 @@ unsafe fn strlen(cs: *const c_void) -> usize {
     len
 }
 
-unsafe fn strlen_gecos(cs: *const c_void) -> usize {
-    let mut len = 0;
-    let mut cs: *const u8 = cs.cast();
-    while *cs != 0 && *cs != b',' {
-        len += 1;
-        cs = cs.offset(1);
-    }
-    len
+unsafe fn strlen_gecos(cs: *const c_void) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }
 
-fn os_from_cstring_gecos(string: *const c_void) -> Result<OsString> {
-    if string.is_null() {
-        return Err(super::err_null_record());
-    }
+fn os_from_cstring_gecos(string: *const c_void) -> Result<OsString> { unreachable!() 
 
-    // Get a byte slice of the c string.
-    let slice = unsafe {
-        let length = strlen_gecos(string);
 
-        if length == 0 {
-            return Err(super::err_empty_record());
-        }
 
-        slice::from_raw_parts(string.cast(), length)
-    };
 
-    // Turn byte slice into Rust String.
-    Ok(OsString::from_vec(slice.to_vec()))
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn os_from_cstring(string: *const c_void) -> Result<OsString> {
@@ -420,9 +420,9 @@ struct UtsName {
 
 // Buffer initialization
 impl Default for UtsName {
-    fn default() -> Self {
-        unsafe { mem::zeroed() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[inline(always)]
@@ -454,233 +454,233 @@ unsafe fn uname(buf: *mut UtsName) -> c_int {
 }
 
 impl Target for Os {
-    fn langs(self) -> Result<String> {
-        super::unix_lang()
-    }
+    fn langs(self) -> Result<String> { unreachable!() 
 
-    fn realname(self) -> Result<OsString> {
-        getpwuid(Name::Real)
-    }
+}
+
+    fn realname(self) -> Result<OsString> { unreachable!() 
+
+}
 
     fn username(self) -> Result<OsString> {
         getpwuid(Name::User)
     }
 
-    fn devicename(self) -> Result<OsString> {
-        #[cfg(target_os = "macos")]
-        {
-            let out = os_from_cfstring(unsafe {
-                SCDynamicStoreCopyComputerName(null_mut(), null_mut())
-            });
+    fn devicename(self) -> Result<OsString> { unreachable!() 
 
-            if out.as_bytes().is_empty() {
-                return Err(super::err_empty_record());
-            }
 
-            Ok(out)
-        }
 
-        #[cfg(target_os = "illumos")]
-        {
-            let mut nodename = fs::read("/etc/nodename")?;
 
-            // Remove all at and after the first newline (before end of file)
-            if let Some(slice) = nodename.split(|x| *x == b'\n').next() {
-                nodename.drain(slice.len()..);
-            }
 
-            if nodename.is_empty() {
-                return Err(super::err_empty_record());
-            }
 
-            Ok(OsString::from_vec(nodename))
-        }
 
-        #[cfg(any(
-            target_os = "linux",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "hurd",
-        ))]
-        {
-            let machine_info = fs::read("/etc/machine-info")?;
 
-            for i in machine_info.split(|b| *b == b'\n') {
-                let mut j = i.split(|b| *b == b'=');
 
-                if j.next() == Some(b"PRETTY_HOSTNAME") {
-                    let pretty_hostname = j.next().ok_or(Error::new(
-                        ErrorKind::InvalidData,
-                        "parsing failed",
-                    ))?;
-                    let pretty_hostname = if pretty_hostname.starts_with(b"\"")
-                        && pretty_hostname.ends_with(b"\"")
-                    {
-                        &pretty_hostname[1..pretty_hostname.len() - 1]
-                    } else {
-                        pretty_hostname
-                    };
-                    let pretty_hostname = {
-                        let mut vec = Vec::with_capacity(pretty_hostname.len());
-                        let mut pretty_hostname = pretty_hostname.iter();
 
-                        while let Some(&c) = pretty_hostname.next() {
-                            if c == b'\\' {
-                                vec.push(match pretty_hostname.next() {
-                                    Some(b'\\') => b'\\',
-                                    Some(b't') => b'\t',
-                                    Some(b'r') => b'\r',
-                                    Some(b'n') => b'\n',
-                                    Some(b'\'') => b'\'',
-                                    Some(b'"') => b'"',
-                                    _ => {
-                                        return Err(Error::new(
-                                            ErrorKind::InvalidData,
-                                            "parsing failed",
-                                        ));
-                                    }
-                                });
-                            } else {
-                                vec.push(c);
-                            }
-                        }
 
-                        vec
-                    };
 
-                    return Ok(OsString::from_vec(pretty_hostname));
-                }
-            }
 
-            Err(super::err_missing_record())
-        }
-    }
 
-    fn hostname(self) -> Result<String> {
-        // Maximum hostname length = 255, plus a NULL byte.
-        let mut string = Vec::<u8>::with_capacity(256);
 
-        unsafe {
-            if gethostname(string.as_mut_ptr().cast(), 255) == -1 {
-                return Err(Error::last_os_error());
-            }
 
-            string.set_len(strlen(string.as_ptr().cast()));
-        };
 
-        String::from_utf8(string).map_err(|_| {
-            Error::new(ErrorKind::InvalidData, "Hostname not valid UTF-8")
-        })
-    }
 
-    fn distro(self) -> Result<String> {
-        #[cfg(target_os = "macos")]
-        {
-            if let Ok(data) = fs::read_to_string(
-                "/System/Library/CoreServices/ServerVersion.plist",
-            ) {
-                distro_xml(data)
-            } else if let Ok(data) = fs::read_to_string(
-                "/System/Library/CoreServices/SystemVersion.plist",
-            ) {
-                distro_xml(data)
-            } else {
-                Err(super::err_missing_record())
-            }
-        }
 
-        #[cfg(any(
-            target_os = "linux",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "illumos",
-            target_os = "hurd",
-        ))]
-        {
-            let program = fs::read("/etc/os-release")?;
-            let distro = String::from_utf8_lossy(&program);
-            let err = || Error::new(ErrorKind::InvalidData, "Parsing failed");
-            let mut fallback = None;
 
-            for i in distro.split('\n') {
-                let mut j = i.split('=');
 
-                match j.next().ok_or_else(err)? {
-                    "PRETTY_NAME" => {
-                        return Ok(j
-                            .next()
-                            .ok_or_else(err)?
-                            .trim_matches('"')
-                            .to_string());
-                    }
-                    "NAME" => {
-                        fallback = Some(
-                            j.next()
-                                .ok_or_else(err)?
-                                .trim_matches('"')
-                                .to_string(),
-                        )
-                    }
-                    _ => {}
-                }
-            }
 
-            fallback.ok_or_else(err)
-        }
-    }
 
-    fn desktop_env(self) -> DesktopEnv {
-        #[cfg(target_os = "macos")]
-        let env = "Aqua";
 
-        // FIXME: WhoAmI 2.0: use `let else`
-        #[cfg(any(
-            target_os = "linux",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "illumos",
-            target_os = "hurd",
-        ))]
-        let env = env::var_os("DESKTOP_SESSION");
-        #[cfg(any(
-            target_os = "linux",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "illumos",
-            target_os = "hurd",
-        ))]
-        let env = if let Some(ref env) = env {
-            env.to_string_lossy()
-        } else {
-            return DesktopEnv::Unknown("Unknown".to_string());
-        };
 
-        if env.eq_ignore_ascii_case("AQUA") {
-            DesktopEnv::Aqua
-        } else if env.eq_ignore_ascii_case("GNOME") {
-            DesktopEnv::Gnome
-        } else if env.eq_ignore_ascii_case("LXDE") {
-            DesktopEnv::Lxde
-        } else if env.eq_ignore_ascii_case("OPENBOX") {
-            DesktopEnv::Openbox
-        } else if env.eq_ignore_ascii_case("I3") {
-            DesktopEnv::I3
-        } else if env.eq_ignore_ascii_case("UBUNTU") {
-            DesktopEnv::Ubuntu
-        } else if env.eq_ignore_ascii_case("PLASMA5") {
-            DesktopEnv::Kde
-        } else {
-            DesktopEnv::Unknown(env.to_string())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn hostname(self) -> Result<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn distro(self) -> Result<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn desktop_env(self) -> DesktopEnv { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn platform(self) -> Platform {

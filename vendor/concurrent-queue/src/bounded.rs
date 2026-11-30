@@ -97,43 +97,43 @@ impl<T> Bounded<T> {
     }
 
     /// Pushes an item into the queue, displacing another item if needed.
-    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> {
-        let result = self.push_or_else(value, |value, tail, new_tail, slot| {
-            let head = tail.wrapping_sub(self.one_lap);
-            let new_head = new_tail.wrapping_sub(self.one_lap);
+    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> { unreachable!() 
 
-            // Try to move the head.
-            if self
-                .head
-                .compare_exchange_weak(head, new_head, Ordering::SeqCst, Ordering::Relaxed)
-                .is_ok()
-            {
-                // Move the tail.
-                self.tail.store(new_tail, Ordering::SeqCst);
 
-                // Swap out the old value.
-                // SAFETY: We know this is initialized, since it's covered by the current queue.
-                let old = unsafe {
-                    slot.value
-                        .with_mut(|slot| slot.replace(MaybeUninit::new(value)).assume_init())
-                };
 
-                // Update the stamp.
-                slot.stamp.store(tail + 1, Ordering::Release);
 
-                // Return a PushError.
-                Err(PushError::Full(old))
-            } else {
-                Ok(value)
-            }
-        });
 
-        match result {
-            Ok(()) => Ok(None),
-            Err(PushError::Full(old_value)) => Ok(Some(old_value)),
-            Err(PushError::Closed(value)) => Err(ForcePushError(value)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to push an item into the queue, running a closure on failure.
     ///
@@ -328,21 +328,21 @@ impl<T> Bounded<T> {
     }
 
     /// Returns `true` if the queue is full.
-    pub fn is_full(&self) -> bool {
-        let tail = self.tail.load(Ordering::SeqCst);
-        let head = self.head.load(Ordering::SeqCst);
+    pub fn is_full(&self) -> bool { unreachable!() 
 
-        // Is the head lagging one lap behind tail?
-        //
-        // Note: If the tail changes just before we load the head, that means there was a moment
-        // when the queue was not full, so it is safe to just return `false`.
-        head.wrapping_add(self.one_lap) == tail & !self.mark_bit
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns the capacity of the queue.
-    pub fn capacity(&self) -> usize {
-        self.buffer.len()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Closes the queue.
     ///

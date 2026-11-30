@@ -131,17 +131,17 @@ macro_rules! cpuid {
     };
 }
 
-fn get_bits(r: u32, from: u32, to: u32) -> u32 {
-    assert!(from <= 31);
-    assert!(to <= 31);
-    assert!(from <= to);
+fn get_bits(r: u32, from: u32, to: u32) -> u32 { unreachable!() 
 
-    let mask = match to {
-        31 => 0xffffffff,
-        _ => (1 << (to + 1)) - 1,
-    };
 
-    (r & mask) >> from
+
+
+
+
+
+
+
+
 }
 
 macro_rules! check_flag {
@@ -182,9 +182,9 @@ impl<F> CpuIdReader for F
 where
     F: Fn(u32, u32) -> CpuIdResult + Clone,
 {
-    fn cpuid2(&self, eax: u32, ecx: u32) -> CpuIdResult {
-        self(eax, ecx)
-    }
+    fn cpuid2(&self, eax: u32, ecx: u32) -> CpuIdResult { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Eq, PartialEq, Clone, Copy)]
@@ -263,20 +263,20 @@ pub struct CpuIdResult {
 }
 
 impl CpuIdResult {
-    pub fn all_zero(&self) -> bool {
-        self.eax == 0 && self.ebx == 0 && self.ecx == 0 && self.edx == 0
-    }
+    pub fn all_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Debug for CpuIdResult {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("CpuIdResult")
-            .field("eax", &(self.eax as *const u32))
-            .field("ebx", &(self.ebx as *const u32))
-            .field("ecx", &(self.ecx as *const u32))
-            .field("edx", &(self.edx as *const u32))
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 //
@@ -377,76 +377,76 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn get_vendor_info(&self) -> Option<VendorInfo> {
-        if self.leaf_is_supported(EAX_VENDOR_INFO) {
-            let res = self.read.cpuid1(EAX_VENDOR_INFO);
-            Some(VendorInfo {
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_vendor_info(&self) -> Option<VendorInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Query a set of features that are available on this CPU (LEAF=0x01).
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn get_feature_info(&self) -> Option<FeatureInfo> {
-        if self.leaf_is_supported(EAX_FEATURE_INFO) {
-            let res = self.read.cpuid1(EAX_FEATURE_INFO);
-            Some(FeatureInfo {
-                vendor: self.vendor,
-                eax: res.eax,
-                ebx: res.ebx,
-                edx_ecx: FeatureInfoFlags::from_bits_truncate(
-                    ((res.edx as u64) << 32) | (res.ecx as u64),
-                ),
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_feature_info(&self) -> Option<FeatureInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Query basic information about caches (LEAF=0x02).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_cache_info(&self) -> Option<CacheInfoIter> {
-        if self.leaf_is_supported(EAX_CACHE_INFO) {
-            let res = self.read.cpuid1(EAX_CACHE_INFO);
-            Some(CacheInfoIter {
-                current: 1,
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_cache_info(&self) -> Option<CacheInfoIter> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieve serial number of processor (LEAF=0x03).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_processor_serial(&self) -> Option<ProcessorSerial> {
-        if self.leaf_is_supported(EAX_PROCESSOR_SERIAL) {
-            // upper 64-96 bits are in res1.eax:
-            let res1 = self.read.cpuid1(EAX_FEATURE_INFO);
-            let res = self.read.cpuid1(EAX_PROCESSOR_SERIAL);
-            Some(ProcessorSerial {
-                ecx: res.ecx,
-                edx: res.edx,
-                eax: res1.eax,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_processor_serial(&self) -> Option<ProcessorSerial> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieve more elaborate information about caches (LEAF=0x04 or 0x8000_001D).
     ///
@@ -456,113 +456,113 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// 🟡 AMD ✅ Intel
-    pub fn get_cache_parameters(&self) -> Option<CacheParametersIter<R>> {
-        if self.leaf_is_supported(EAX_CACHE_PARAMETERS)
-            || (self.vendor == Vendor::Amd && self.leaf_is_supported(EAX_CACHE_PARAMETERS_AMD))
-        {
-            Some(CacheParametersIter {
-                read: self.read.clone(),
-                leaf: if self.vendor == Vendor::Amd {
-                    EAX_CACHE_PARAMETERS_AMD
-                } else {
-                    EAX_CACHE_PARAMETERS
-                },
-                current: 0,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_cache_parameters(&self) -> Option<CacheParametersIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Information about how monitor/mwait works on this CPU (LEAF=0x05).
     ///
     /// # Platforms
     /// 🟡 AMD ✅ Intel
-    pub fn get_monitor_mwait_info(&self) -> Option<MonitorMwaitInfo> {
-        if self.leaf_is_supported(EAX_MONITOR_MWAIT_INFO) {
-            let res = self.read.cpuid1(EAX_MONITOR_MWAIT_INFO);
-            Some(MonitorMwaitInfo {
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_monitor_mwait_info(&self) -> Option<MonitorMwaitInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Query information about thermal and power management features of the CPU (LEAF=0x06).
     ///
     /// # Platforms
     /// 🟡 AMD ✅ Intel
-    pub fn get_thermal_power_info(&self) -> Option<ThermalPowerInfo> {
-        if self.leaf_is_supported(EAX_THERMAL_POWER_INFO) {
-            let res = self.read.cpuid1(EAX_THERMAL_POWER_INFO);
-            Some(ThermalPowerInfo {
-                eax: ThermalPowerFeaturesEax::from_bits_truncate(res.eax),
-                ebx: res.ebx,
-                ecx: ThermalPowerFeaturesEcx::from_bits_truncate(res.ecx),
-                _edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_thermal_power_info(&self) -> Option<ThermalPowerInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Find out about more features supported by this CPU (LEAF=0x07).
     ///
     /// # Platforms
     /// 🟡 AMD ✅ Intel
-    pub fn get_extended_feature_info(&self) -> Option<ExtendedFeatures> {
-        if self.leaf_is_supported(EAX_STRUCTURED_EXTENDED_FEATURE_INFO) {
-            let res = self.read.cpuid1(EAX_STRUCTURED_EXTENDED_FEATURE_INFO);
-            let res1 = self.read.cpuid2(EAX_STRUCTURED_EXTENDED_FEATURE_INFO, 1);
-            Some(ExtendedFeatures {
-                _eax: res.eax,
-                ebx: ExtendedFeaturesEbx::from_bits_truncate(res.ebx),
-                ecx: ExtendedFeaturesEcx::from_bits_truncate(res.ecx),
-                edx: ExtendedFeaturesEdx::from_bits_truncate(res.edx),
-                eax1: ExtendedFeaturesEax1::from_bits_truncate(res1.eax),
-                _ebx1: res1.ebx,
-                _ecx1: res1.ecx,
-                edx1: ExtendedFeaturesEdx1::from_bits_truncate(res1.edx),
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_feature_info(&self) -> Option<ExtendedFeatures> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Direct cache access info (LEAF=0x09).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_direct_cache_access_info(&self) -> Option<DirectCacheAccessInfo> {
-        if self.leaf_is_supported(EAX_DIRECT_CACHE_ACCESS_INFO) {
-            let res = self.read.cpuid1(EAX_DIRECT_CACHE_ACCESS_INFO);
-            Some(DirectCacheAccessInfo { eax: res.eax })
-        } else {
-            None
-        }
-    }
+    pub fn get_direct_cache_access_info(&self) -> Option<DirectCacheAccessInfo> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Info about performance monitoring (LEAF=0x0A).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_performance_monitoring_info(&self) -> Option<PerformanceMonitoringInfo> {
-        if self.leaf_is_supported(EAX_PERFORMANCE_MONITOR_INFO) {
-            let res = self.read.cpuid1(EAX_PERFORMANCE_MONITOR_INFO);
-            Some(PerformanceMonitoringInfo {
-                eax: res.eax,
-                ebx: PerformanceMonitoringFeaturesEbx::from_bits_truncate(res.ebx),
-                _ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_performance_monitoring_info(&self) -> Option<PerformanceMonitoringInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Information about topology (LEAF=0x0B).
     ///
@@ -572,239 +572,239 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn get_extended_topology_info(&self) -> Option<ExtendedTopologyIter<R>> {
-        if self.leaf_is_supported(EAX_EXTENDED_TOPOLOGY_INFO) {
-            Some(ExtendedTopologyIter {
-                read: self.read.clone(),
-                level: 0,
-                is_v2: false,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_topology_info(&self) -> Option<ExtendedTopologyIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Extended information about topology (LEAF=0x1F).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_extended_topology_info_v2(&self) -> Option<ExtendedTopologyIter<R>> {
-        if self.leaf_is_supported(EAX_EXTENDED_TOPOLOGY_INFO_V2) {
-            Some(ExtendedTopologyIter {
-                read: self.read.clone(),
-                level: 0,
-                is_v2: true,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_topology_info_v2(&self) -> Option<ExtendedTopologyIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Information for saving/restoring extended register state (LEAF=0x0D).
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn get_extended_state_info(&self) -> Option<ExtendedStateInfo<R>> {
-        if self.leaf_is_supported(EAX_EXTENDED_STATE_INFO) {
-            let res = self.read.cpuid2(EAX_EXTENDED_STATE_INFO, 0);
-            let res1 = self.read.cpuid2(EAX_EXTENDED_STATE_INFO, 1);
-            Some(ExtendedStateInfo {
-                read: self.read.clone(),
-                eax: ExtendedStateInfoXCR0Flags::from_bits_truncate(res.eax),
-                ebx: res.ebx,
-                ecx: res.ecx,
-                _edx: res.edx,
-                eax1: res1.eax,
-                ebx1: res1.ebx,
-                ecx1: ExtendedStateInfoXSSFlags::from_bits_truncate(res1.ecx),
-                _edx1: res1.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_state_info(&self) -> Option<ExtendedStateInfo<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Quality of service monitoring information (LEAF=0x0F).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_rdt_monitoring_info(&self) -> Option<RdtMonitoringInfo<R>> {
-        let res = self.read.cpuid1(EAX_RDT_MONITORING);
+    pub fn get_rdt_monitoring_info(&self) -> Option<RdtMonitoringInfo<R>> { unreachable!() 
 
-        if self.leaf_is_supported(EAX_RDT_MONITORING) {
-            Some(RdtMonitoringInfo {
-                read: self.read.clone(),
-                ebx: res.ebx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Quality of service enforcement information (LEAF=0x10).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_rdt_allocation_info(&self) -> Option<RdtAllocationInfo<R>> {
-        let res = self.read.cpuid1(EAX_RDT_ALLOCATION);
+    pub fn get_rdt_allocation_info(&self) -> Option<RdtAllocationInfo<R>> { unreachable!() 
 
-        if self.leaf_is_supported(EAX_RDT_ALLOCATION) {
-            Some(RdtAllocationInfo {
-                read: self.read.clone(),
-                ebx: res.ebx,
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Information about secure enclave support (LEAF=0x12).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_sgx_info(&self) -> Option<SgxInfo<R>> {
-        // Leaf 12H sub-leaf 0 (ECX = 0) is supported if CPUID.(EAX=07H, ECX=0H):EBX[SGX] = 1.
-        self.get_extended_feature_info().and_then(|info| {
-            if self.leaf_is_supported(EAX_SGX) && info.has_sgx() {
-                let res = self.read.cpuid2(EAX_SGX, 0);
-                let res1 = self.read.cpuid2(EAX_SGX, 1);
-                Some(SgxInfo {
-                    read: self.read.clone(),
-                    eax: res.eax,
-                    ebx: res.ebx,
-                    _ecx: res.ecx,
-                    edx: res.edx,
-                    eax1: res1.eax,
-                    ebx1: res1.ebx,
-                    ecx1: res1.ecx,
-                    edx1: res1.edx,
-                })
-            } else {
-                None
-            }
-        })
-    }
+    pub fn get_sgx_info(&self) -> Option<SgxInfo<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Intel Processor Trace Enumeration Information (LEAF=0x14).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_processor_trace_info(&self) -> Option<ProcessorTraceInfo> {
-        if self.leaf_is_supported(EAX_TRACE_INFO) {
-            let res = self.read.cpuid2(EAX_TRACE_INFO, 0);
-            let res1 = if res.eax >= 1 {
-                Some(self.read.cpuid2(EAX_TRACE_INFO, 1))
-            } else {
-                None
-            };
+    pub fn get_processor_trace_info(&self) -> Option<ProcessorTraceInfo> { unreachable!() 
 
-            Some(ProcessorTraceInfo {
-                _eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                _edx: res.edx,
-                leaf1: res1,
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Time Stamp Counter/Core Crystal Clock Information (LEAF=0x15).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_tsc_info(&self) -> Option<TscInfo> {
-        if self.leaf_is_supported(EAX_TIME_STAMP_COUNTER_INFO) {
-            let res = self.read.cpuid2(EAX_TIME_STAMP_COUNTER_INFO, 0);
-            Some(TscInfo {
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_tsc_info(&self) -> Option<TscInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Processor Frequency Information (LEAF=0x16).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_processor_frequency_info(&self) -> Option<ProcessorFrequencyInfo> {
-        if self.leaf_is_supported(EAX_FREQUENCY_INFO) {
-            let res = self.read.cpuid1(EAX_FREQUENCY_INFO);
-            Some(ProcessorFrequencyInfo {
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_processor_frequency_info(&self) -> Option<ProcessorFrequencyInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Contains SoC vendor specific information (LEAF=0x17).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_soc_vendor_info(&self) -> Option<SoCVendorInfo<R>> {
-        if self.leaf_is_supported(EAX_SOC_VENDOR_INFO) {
-            let res = self.read.cpuid1(EAX_SOC_VENDOR_INFO);
-            Some(SoCVendorInfo {
-                read: self.read.clone(),
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_soc_vendor_info(&self) -> Option<SoCVendorInfo<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Query deterministic address translation feature (LEAF=0x18).
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn get_deterministic_address_translation_info(&self) -> Option<DatIter<R>> {
-        if self.leaf_is_supported(EAX_DETERMINISTIC_ADDRESS_TRANSLATION_INFO) {
-            let res = self
-                .read
-                .cpuid2(EAX_DETERMINISTIC_ADDRESS_TRANSLATION_INFO, 0);
-            Some(DatIter {
-                read: self.read.clone(),
-                current: 0,
-                count: res.eax,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_deterministic_address_translation_info(&self) -> Option<DatIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns information provided by the hypervisor, if running
     /// in a virtual environment (LEAF=0x4000_00xx).
     ///
     /// # Platform
     /// Needs to be a virtual CPU to be supported.
-    pub fn get_hypervisor_info(&self) -> Option<HypervisorInfo<R>> {
-        // We only fetch HypervisorInfo, if the Hypervisor-Flag is set.
-        // See https://github.com/gz/rust-cpuid/issues/52
-        self.get_feature_info()
-            .filter(|fi| fi.has_hypervisor())
-            .and_then(|_| {
-                let res = self.read.cpuid1(EAX_HYPERVISOR_INFO);
-                if res.eax > 0 {
-                    Some(HypervisorInfo {
-                        read: self.read.clone(),
-                        res,
-                    })
-                } else {
-                    None
-                }
-            })
-    }
+    pub fn get_hypervisor_info(&self) -> Option<HypervisorInfo<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extended Processor and Processor Feature Identifiers (LEAF=0x8000_0001).
     ///
@@ -828,46 +828,46 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn get_processor_brand_string(&self) -> Option<ProcessorBrandString> {
-        if self.leaf_is_supported(EAX_EXTENDED_BRAND_STRING)
-            && self.leaf_is_supported(EAX_EXTENDED_BRAND_STRING + 1)
-            && self.leaf_is_supported(EAX_EXTENDED_BRAND_STRING + 2)
-        {
-            Some(ProcessorBrandString::new([
-                self.read.cpuid1(EAX_EXTENDED_BRAND_STRING),
-                self.read.cpuid1(EAX_EXTENDED_BRAND_STRING + 1),
-                self.read.cpuid1(EAX_EXTENDED_BRAND_STRING + 2),
-            ]))
-        } else {
-            None
-        }
-    }
+    pub fn get_processor_brand_string(&self) -> Option<ProcessorBrandString> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// L1 Instruction Cache Information (LEAF=0x8000_0005)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_l1_cache_and_tlb_info(&self) -> Option<L1CacheTlbInfo> {
-        if self.vendor == Vendor::Amd && self.leaf_is_supported(EAX_L1_CACHE_INFO) {
-            Some(L1CacheTlbInfo::new(self.read.cpuid1(EAX_L1_CACHE_INFO)))
-        } else {
-            None
-        }
-    }
+    pub fn get_l1_cache_and_tlb_info(&self) -> Option<L1CacheTlbInfo> { unreachable!() 
+
+
+
+
+
+}
 
     /// L2/L3 Cache and TLB Information (LEAF=0x8000_0006).
     ///
     /// # Platforms
     /// ✅ AMD 🟡 Intel
-    pub fn get_l2_l3_cache_and_tlb_info(&self) -> Option<L2And3CacheTlbInfo> {
-        if self.leaf_is_supported(EAX_L2_L3_CACHE_INFO) {
-            Some(L2And3CacheTlbInfo::new(
-                self.read.cpuid1(EAX_L2_L3_CACHE_INFO),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_l2_l3_cache_and_tlb_info(&self) -> Option<L2And3CacheTlbInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Advanced Power Management Information (LEAF=0x8000_0007).
     ///
@@ -885,15 +885,15 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// ✅ AMD 🟡 Intel
-    pub fn get_processor_capacity_feature_info(&self) -> Option<ProcessorCapacityAndFeatureInfo> {
-        if self.leaf_is_supported(EAX_PROCESSOR_CAPACITY_INFO) {
-            Some(ProcessorCapacityAndFeatureInfo::new(
-                self.read.cpuid1(EAX_PROCESSOR_CAPACITY_INFO),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_processor_capacity_feature_info(&self) -> Option<ProcessorCapacityAndFeatureInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This function provides information about the SVM features that the processor
     /// supports. (LEAF=0x8000_000A)
@@ -903,42 +903,42 @@ impl<R: CpuIdReader> CpuId<R> {
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel
-    pub fn get_svm_info(&self) -> Option<SvmFeatures> {
-        let has_svm = self
-            .get_extended_processor_and_feature_identifiers()
-            .map_or(false, |f| f.has_svm());
-        if has_svm && self.leaf_is_supported(EAX_SVM_FEATURES) {
-            Some(SvmFeatures::new(self.read.cpuid1(EAX_SVM_FEATURES)))
-        } else {
-            None
-        }
-    }
+    pub fn get_svm_info(&self) -> Option<SvmFeatures> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// TLB 1-GiB Pages Information (LEAF=0x8000_0019)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel
-    pub fn get_tlb_1gb_page_info(&self) -> Option<Tlb1gbPageInfo> {
-        if self.leaf_is_supported(EAX_TLB_1GB_PAGE_INFO) {
-            Some(Tlb1gbPageInfo::new(self.read.cpuid1(EAX_TLB_1GB_PAGE_INFO)))
-        } else {
-            None
-        }
-    }
+    pub fn get_tlb_1gb_page_info(&self) -> Option<Tlb1gbPageInfo> { unreachable!() 
+
+
+
+
+
+}
 
     /// Informations about performance optimization (LEAF=0x8000_001A)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_performance_optimization_info(&self) -> Option<PerformanceOptimizationInfo> {
-        if self.leaf_is_supported(EAX_PERFORMANCE_OPTIMIZATION_INFO) {
-            Some(PerformanceOptimizationInfo::new(
-                self.read.cpuid1(EAX_PERFORMANCE_OPTIMIZATION_INFO),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_performance_optimization_info(&self) -> Option<PerformanceOptimizationInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Instruction-Based Sampling Capabilities (LEAF=0x8000_001B)
     ///
@@ -946,70 +946,70 @@ impl<R: CpuIdReader> CpuId<R> {
     /// ✅ AMD ❌ Intel (reserved)
     pub fn get_instruction_based_sampling_capabilities(
         &self,
-    ) -> Option<InstructionBasedSamplingCapabilities> {
-        if self.leaf_is_supported(EAX_INSTRUCTION_BASED_SAMPLING_CAPABILITIES) {
-            Some(InstructionBasedSamplingCapabilities::new(
-                self.read
-                    .cpuid1(EAX_INSTRUCTION_BASED_SAMPLING_CAPABILITIES),
-            ))
-        } else {
-            None
-        }
-    }
+    ) -> Option<InstructionBasedSamplingCapabilities> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Informations about processor topology (LEAF=0x8000_001E)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_processor_topology_info(&self) -> Option<ProcessorTopologyInfo> {
-        if self.leaf_is_supported(EAX_PROCESSOR_TOPOLOGY_INFO) {
-            Some(ProcessorTopologyInfo::new(
-                self.read.cpuid1(EAX_PROCESSOR_TOPOLOGY_INFO),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_processor_topology_info(&self) -> Option<ProcessorTopologyInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Informations about memory encryption support (LEAF=0x8000_001F)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_memory_encryption_info(&self) -> Option<MemoryEncryptionInfo> {
-        if self.leaf_is_supported(EAX_MEMORY_ENCRYPTION_INFO) {
-            Some(MemoryEncryptionInfo::new(
-                self.read.cpuid1(EAX_MEMORY_ENCRYPTION_INFO),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_memory_encryption_info(&self) -> Option<MemoryEncryptionInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Informations about Platform Quality of Service (LEAF=0x8000_0020)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_pqos_extended_feature_info(&self) -> Option<PqosExtendedFeatureInfo<R>> {
-        if self.leaf_is_supported(EAX_PQOS_EXTENDED_FEATURES) {
-            Some(PqosExtendedFeatureInfo::new(self.read.clone()))
-        } else {
-            None
-        }
-    }
+    pub fn get_pqos_extended_feature_info(&self) -> Option<PqosExtendedFeatureInfo<R>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Extended Feature Identification 2 (LEAF=0x8000_0021)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_extended_feature_identification_2(&self) -> Option<ExtendedFeatureIdentification2> {
-        if self.leaf_is_supported(EAX_EXTENDED_FEATURE_IDENTIFICATION_2) {
-            Some(ExtendedFeatureIdentification2::new(
-                self.read.cpuid1(EAX_EXTENDED_FEATURE_IDENTIFICATION_2),
-            ))
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_feature_identification_2(&self) -> Option<ExtendedFeatureIdentification2> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Extended Performance Monitoring and Debug (LEAF=0x8000_0022)
     ///
@@ -1017,16 +1017,16 @@ impl<R: CpuIdReader> CpuId<R> {
     /// ✅ AMD ❌ Intel (reserved)
     pub fn get_extended_performance_monitoring_and_debug(
         &self,
-    ) -> Option<ExtendedPerformanceMonitoringDebug> {
-        if self.leaf_is_supported(EAX_EXTENDED_PERFORMANCE_MONITORING_AND_DEBUG) {
-            Some(ExtendedPerformanceMonitoringDebug::new(
-                self.read
-                    .cpuid1(EAX_EXTENDED_PERFORMANCE_MONITORING_AND_DEBUG),
-            ))
-        } else {
-            None
-        }
-    }
+    ) -> Option<ExtendedPerformanceMonitoringDebug> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Multi-Key Encrypted Memory Capabilities (LEAF=0x8000_0023)
     ///
@@ -1034,100 +1034,100 @@ impl<R: CpuIdReader> CpuId<R> {
     /// ✅ AMD ❌ Intel (reserved)
     pub fn get_multi_key_encrypted_memory_capabilities(
         &self,
-    ) -> Option<MultiKeyEncryptedMemoryCapabilities> {
-        if self.leaf_is_supported(EAX_MULTI_KEY_ENCRYPTED_MEMORY_CAPABILITIES) {
-            Some(MultiKeyEncryptedMemoryCapabilities::new(
-                self.read
-                    .cpuid1(EAX_MULTI_KEY_ENCRYPTED_MEMORY_CAPABILITIES),
-            ))
-        } else {
-            None
-        }
-    }
+    ) -> Option<MultiKeyEncryptedMemoryCapabilities> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Extended CPU Topology (LEAF=0x8000_0026)
     ///
     /// # Platforms
     /// ✅ AMD ❌ Intel (reserved)
-    pub fn get_extended_cpu_topology(&self) -> Option<ExtendedCpuTopologyIter<R>> {
-        if self.leaf_is_supported(EAX_EXTENDED_CPU_TOPOLOGY) {
-            Some(ExtendedCpuTopologyIter::new(self.read.clone()))
-        } else {
-            None
-        }
-    }
+    pub fn get_extended_cpu_topology(&self) -> Option<ExtendedCpuTopologyIter<R>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for CpuId<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("CpuId")
-            .field("vendor", &self.vendor)
-            // .field("supported_leafs", &(self.supported_leafs as *const u32))
-            // .field("supported_extended_leafs", &(self.supported_extended_leafs as *const u32))
-            .field("vendor_info", &self.get_vendor_info())
-            .field("feature_info", &self.get_feature_info())
-            .field("cache_info", &self.get_cache_info())
-            .field("processor_serial", &self.get_processor_serial())
-            .field("cache_parameters", &self.get_cache_parameters())
-            .field("monitor_mwait_info", &self.get_monitor_mwait_info())
-            .field("thermal_power_info", &self.get_thermal_power_info())
-            .field("extended_feature_info", &self.get_extended_feature_info())
-            .field(
-                "direct_cache_access_info",
-                &self.get_direct_cache_access_info(),
-            )
-            .field(
-                "performance_monitoring_info",
-                &self.get_performance_monitoring_info(),
-            )
-            .field("extended_topology_info", &self.get_extended_topology_info())
-            .field("extended_state_info", &self.get_extended_state_info())
-            .field("rdt_monitoring_info", &self.get_rdt_monitoring_info())
-            .field("rdt_allocation_info", &self.get_rdt_allocation_info())
-            .field("sgx_info", &self.get_sgx_info())
-            .field("processor_trace_info", &self.get_processor_trace_info())
-            .field("tsc_info", &self.get_tsc_info())
-            .field(
-                "processor_frequency_info",
-                &self.get_processor_frequency_info(),
-            )
-            .field(
-                "deterministic_address_translation_info",
-                &self.get_deterministic_address_translation_info(),
-            )
-            .field("soc_vendor_info", &self.get_soc_vendor_info())
-            .field("hypervisor_info", &self.get_hypervisor_info())
-            .field(
-                "extended_processor_and_feature_identifiers",
-                &self.get_extended_processor_and_feature_identifiers(),
-            )
-            .field("processor_brand_string", &self.get_processor_brand_string())
-            .field("l1_cache_and_tlb_info", &self.get_l1_cache_and_tlb_info())
-            .field(
-                "l2_l3_cache_and_tlb_info",
-                &self.get_l2_l3_cache_and_tlb_info(),
-            )
-            .field(
-                "advanced_power_mgmt_info",
-                &self.get_advanced_power_mgmt_info(),
-            )
-            .field(
-                "processor_capacity_feature_info",
-                &self.get_processor_capacity_feature_info(),
-            )
-            .field("svm_info", &self.get_svm_info())
-            .field("tlb_1gb_page_info", &self.get_tlb_1gb_page_info())
-            .field(
-                "performance_optimization_info",
-                &self.get_performance_optimization_info(),
-            )
-            .field(
-                "processor_topology_info",
-                &self.get_processor_topology_info(),
-            )
-            .field("memory_encryption_info", &self.get_memory_encryption_info())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Vendor Info String (LEAF=0x0)
@@ -1166,23 +1166,23 @@ impl VendorInfo {
         since = "10.0.0",
         note = "Use idiomatic function name `as_str` instead"
     )]
-    pub fn as_string(&self) -> &str {
-        self.as_str()
-    }
+    pub fn as_string(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Debug for VendorInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("VendorInfo")
-            .field("brand_string", &self.as_str())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for VendorInfo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Iterates over cache information (LEAF=0x02).
@@ -1205,56 +1205,56 @@ impl Iterator for CacheInfoIter {
     type Item = CacheInfo;
 
     /// Iterate over all cache information.
-    fn next(&mut self) -> Option<CacheInfo> {
-        // Every byte of the 4 register values returned by cpuid
-        // can contain information about a cache (except the
-        // very first one).
-        if self.current >= 4 * 4 {
-            return None;
-        }
-        let reg_index = self.current % 4;
-        let byte_index = self.current / 4;
+    fn next(&mut self) -> Option<CacheInfo> { unreachable!() 
 
-        let reg = match reg_index {
-            0 => self.eax,
-            1 => self.ebx,
-            2 => self.ecx,
-            3 => self.edx,
-            _ => unreachable!(),
-        };
 
-        let byte = match byte_index {
-            0 => reg,
-            1 => reg >> 8,
-            2 => reg >> 16,
-            3 => reg >> 24,
-            _ => unreachable!(),
-        } as u8;
 
-        if byte == 0 {
-            self.current += 1;
-            return self.next();
-        }
 
-        for cache_info in CACHE_INFO_TABLE.iter() {
-            if cache_info.num == byte {
-                self.current += 1;
-                return Some(*cache_info);
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for CacheInfoIter {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// What type of cache are we dealing with?
@@ -1279,148 +1279,148 @@ pub struct CacheInfo {
 
 impl CacheInfo {
     /// Description of the cache (from Intel Manual)
-    pub fn desc(&self) -> &'static str {
-        match self.num {
-            0x00 => "Null descriptor, this byte contains no information",
-            0x01 => "Instruction TLB: 4 KByte pages, 4-way set associative, 32 entries",
-            0x02 => "Instruction TLB: 4 MByte pages, fully associative, 2 entries",
-            0x03 => "Data TLB: 4 KByte pages, 4-way set associative, 64 entries",
-            0x04 => "Data TLB: 4 MByte pages, 4-way set associative, 8 entries",
-            0x05 => "Data TLB1: 4 MByte pages, 4-way set associative, 32 entries",
-            0x06 => "1st-level instruction cache: 8 KBytes, 4-way set associative, 32 byte line size",
-            0x08 => "1st-level instruction cache: 16 KBytes, 4-way set associative, 32 byte line size",
-            0x09 => "1st-level instruction cache: 32KBytes, 4-way set associative, 64 byte line size",
-            0x0A => "1st-level data cache: 8 KBytes, 2-way set associative, 32 byte line size",
-            0x0B => "Instruction TLB: 4 MByte pages, 4-way set associative, 4 entries",
-            0x0C => "1st-level data cache: 16 KBytes, 4-way set associative, 32 byte line size",
-            0x0D => "1st-level data cache: 16 KBytes, 4-way set associative, 64 byte line size",
-            0x0E => "1st-level data cache: 24 KBytes, 6-way set associative, 64 byte line size",
-            0x1D => "2nd-level cache: 128 KBytes, 2-way set associative, 64 byte line size",
-            0x21 => "2nd-level cache: 256 KBytes, 8-way set associative, 64 byte line size",
-            0x22 => "3rd-level cache: 512 KBytes, 4-way set associative, 64 byte line size, 2 lines per sector",
-            0x23 => "3rd-level cache: 1 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x24 => "2nd-level cache: 1 MBytes, 16-way set associative, 64 byte line size",
-            0x25 => "3rd-level cache: 2 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x29 => "3rd-level cache: 4 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x2C => "1st-level data cache: 32 KBytes, 8-way set associative, 64 byte line size",
-            0x30 => "1st-level instruction cache: 32 KBytes, 8-way set associative, 64 byte line size",
-            0x40 => "No 2nd-level cache or, if processor contains a valid 2nd-level cache, no 3rd-level cache",
-            0x41 => "2nd-level cache: 128 KBytes, 4-way set associative, 32 byte line size",
-            0x42 => "2nd-level cache: 256 KBytes, 4-way set associative, 32 byte line size",
-            0x43 => "2nd-level cache: 512 KBytes, 4-way set associative, 32 byte line size",
-            0x44 => "2nd-level cache: 1 MByte, 4-way set associative, 32 byte line size",
-            0x45 => "2nd-level cache: 2 MByte, 4-way set associative, 32 byte line size",
-            0x46 => "3rd-level cache: 4 MByte, 4-way set associative, 64 byte line size",
-            0x47 => "3rd-level cache: 8 MByte, 8-way set associative, 64 byte line size",
-            0x48 => "2nd-level cache: 3MByte, 12-way set associative, 64 byte line size",
-            0x49 => "3rd-level cache: 4MB, 16-way set associative, 64-byte line size (Intel Xeon processor MP, Family 0FH, Model 06H); 2nd-level cache: 4 MByte, 16-way set ssociative, 64 byte line size",
-            0x4A => "3rd-level cache: 6MByte, 12-way set associative, 64 byte line size",
-            0x4B => "3rd-level cache: 8MByte, 16-way set associative, 64 byte line size",
-            0x4C => "3rd-level cache: 12MByte, 12-way set associative, 64 byte line size",
-            0x4D => "3rd-level cache: 16MByte, 16-way set associative, 64 byte line size",
-            0x4E => "2nd-level cache: 6MByte, 24-way set associative, 64 byte line size",
-            0x4F => "Instruction TLB: 4 KByte pages, 32 entries",
-            0x50 => "Instruction TLB: 4 KByte and 2-MByte or 4-MByte pages, 64 entries",
-            0x51 => "Instruction TLB: 4 KByte and 2-MByte or 4-MByte pages, 128 entries",
-            0x52 => "Instruction TLB: 4 KByte and 2-MByte or 4-MByte pages, 256 entries",
-            0x55 => "Instruction TLB: 2-MByte or 4-MByte pages, fully associative, 7 entries",
-            0x56 => "Data TLB0: 4 MByte pages, 4-way set associative, 16 entries",
-            0x57 => "Data TLB0: 4 KByte pages, 4-way associative, 16 entries",
-            0x59 => "Data TLB0: 4 KByte pages, fully associative, 16 entries",
-            0x5A => "Data TLB0: 2-MByte or 4 MByte pages, 4-way set associative, 32 entries",
-            0x5B => "Data TLB: 4 KByte and 4 MByte pages, 64 entries",
-            0x5C => "Data TLB: 4 KByte and 4 MByte pages,128 entries",
-            0x5D => "Data TLB: 4 KByte and 4 MByte pages,256 entries",
-            0x60 => "1st-level data cache: 16 KByte, 8-way set associative, 64 byte line size",
-            0x61 => "Instruction TLB: 4 KByte pages, fully associative, 48 entries",
-            0x63 => "Data TLB: 2 MByte or 4 MByte pages, 4-way set associative, 32 entries and a separate array with 1 GByte pages, 4-way set associative, 4 entries",
-            0x64 => "Data TLB: 4 KByte pages, 4-way set associative, 512 entries",
-            0x66 => "1st-level data cache: 8 KByte, 4-way set associative, 64 byte line size",
-            0x67 => "1st-level data cache: 16 KByte, 4-way set associative, 64 byte line size",
-            0x68 => "1st-level data cache: 32 KByte, 4-way set associative, 64 byte line size",
-            0x6A => "uTLB: 4 KByte pages, 8-way set associative, 64 entries",
-            0x6B => "DTLB: 4 KByte pages, 8-way set associative, 256 entries",
-            0x6C => "DTLB: 2M/4M pages, 8-way set associative, 128 entries",
-            0x6D => "DTLB: 1 GByte pages, fully associative, 16 entries",
-            0x70 => "Trace cache: 12 K-μop, 8-way set associative",
-            0x71 => "Trace cache: 16 K-μop, 8-way set associative",
-            0x72 => "Trace cache: 32 K-μop, 8-way set associative",
-            0x76 => "Instruction TLB: 2M/4M pages, fully associative, 8 entries",
-            0x78 => "2nd-level cache: 1 MByte, 4-way set associative, 64byte line size",
-            0x79 => "2nd-level cache: 128 KByte, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x7A => "2nd-level cache: 256 KByte, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x7B => "2nd-level cache: 512 KByte, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x7C => "2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size, 2 lines per sector",
-            0x7D => "2nd-level cache: 2 MByte, 8-way set associative, 64byte line size",
-            0x7F => "2nd-level cache: 512 KByte, 2-way set associative, 64-byte line size",
-            0x80 => "2nd-level cache: 512 KByte, 8-way set associative, 64-byte line size",
-            0x82 => "2nd-level cache: 256 KByte, 8-way set associative, 32 byte line size",
-            0x83 => "2nd-level cache: 512 KByte, 8-way set associative, 32 byte line size",
-            0x84 => "2nd-level cache: 1 MByte, 8-way set associative, 32 byte line size",
-            0x85 => "2nd-level cache: 2 MByte, 8-way set associative, 32 byte line size",
-            0x86 => "2nd-level cache: 512 KByte, 4-way set associative, 64 byte line size",
-            0x87 => "2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size",
-            0xA0 => "DTLB: 4k pages, fully associative, 32 entries",
-            0xB0 => "Instruction TLB: 4 KByte pages, 4-way set associative, 128 entries",
-            0xB1 => "Instruction TLB: 2M pages, 4-way, 8 entries or 4M pages, 4-way, 4 entries",
-            0xB2 => "Instruction TLB: 4KByte pages, 4-way set associative, 64 entries",
-            0xB3 => "Data TLB: 4 KByte pages, 4-way set associative, 128 entries",
-            0xB4 => "Data TLB1: 4 KByte pages, 4-way associative, 256 entries",
-            0xB5 => "Instruction TLB: 4KByte pages, 8-way set associative, 64 entries",
-            0xB6 => "Instruction TLB: 4KByte pages, 8-way set associative, 128 entries",
-            0xBA => "Data TLB1: 4 KByte pages, 4-way associative, 64 entries",
-            0xC0 => "Data TLB: 4 KByte and 4 MByte pages, 4-way associative, 8 entries",
-            0xC1 => "Shared 2nd-Level TLB: 4 KByte/2MByte pages, 8-way associative, 1024 entries",
-            0xC2 => "DTLB: 2 MByte/$MByte pages, 4-way associative, 16 entries",
-            0xC3 => "Shared 2nd-Level TLB: 4 KByte /2 MByte pages, 6-way associative, 1536 entries. Also 1GBbyte pages, 4-way, 16 entries.",
-            0xC4 => "DTLB: 2M/4M Byte pages, 4-way associative, 32 entries",
-            0xCA => "Shared 2nd-Level TLB: 4 KByte pages, 4-way associative, 512 entries",
-            0xD0 => "3rd-level cache: 512 KByte, 4-way set associative, 64 byte line size",
-            0xD1 => "3rd-level cache: 1 MByte, 4-way set associative, 64 byte line size",
-            0xD2 => "3rd-level cache: 2 MByte, 4-way set associative, 64 byte line size",
-            0xD6 => "3rd-level cache: 1 MByte, 8-way set associative, 64 byte line size",
-            0xD7 => "3rd-level cache: 2 MByte, 8-way set associative, 64 byte line size",
-            0xD8 => "3rd-level cache: 4 MByte, 8-way set associative, 64 byte line size",
-            0xDC => "3rd-level cache: 1.5 MByte, 12-way set associative, 64 byte line size",
-            0xDD => "3rd-level cache: 3 MByte, 12-way set associative, 64 byte line size",
-            0xDE => "3rd-level cache: 6 MByte, 12-way set associative, 64 byte line size",
-            0xE2 => "3rd-level cache: 2 MByte, 16-way set associative, 64 byte line size",
-            0xE3 => "3rd-level cache: 4 MByte, 16-way set associative, 64 byte line size",
-            0xE4 => "3rd-level cache: 8 MByte, 16-way set associative, 64 byte line size",
-            0xEA => "3rd-level cache: 12MByte, 24-way set associative, 64 byte line size",
-            0xEB => "3rd-level cache: 18MByte, 24-way set associative, 64 byte line size",
-            0xEC => "3rd-level cache: 24MByte, 24-way set associative, 64 byte line size",
-            0xF0 => "64-Byte prefetching",
-            0xF1 => "128-Byte prefetching",
-            0xFE => "CPUID leaf 2 does not report TLB descriptor information; use CPUID leaf 18H to query TLB and other address translation parameters.",
-            0xFF => "CPUID leaf 2 does not report cache descriptor information, use CPUID leaf 4 to query cache parameters",
-            _ => "Unknown cache type!"
-        }
-    }
+    pub fn desc(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for CacheInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CacheInfo")
-            .field("typ", &self.typ)
-            .field("desc", &self.desc())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for CacheInfo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let typ = match self.typ {
-            CacheInfoType::General => "N/A",
-            CacheInfoType::Cache => "Cache",
-            CacheInfoType::TLB => "TLB",
-            CacheInfoType::STLB => "STLB",
-            CacheInfoType::DTLB => "DTLB",
-            CacheInfoType::Prefetch => "Prefetcher",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        write!(f, "{:x}:\t {}: {}", self.num, typ, self.desc())
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This table is taken from Intel manual (Section CPUID instruction).
@@ -1883,42 +1883,42 @@ impl ProcessorSerial {
     /// Bits 00-31 of 96 bit processor serial number.
     ///
     /// (Available in Pentium III processor only; otherwise, the value in this register is reserved.)
-    pub fn serial_lower(&self) -> u32 {
-        self.ecx
-    }
+    pub fn serial_lower(&self) -> u32 { unreachable!() 
+
+}
 
     /// Bits 32-63 of 96 bit processor serial number.
     ///
     /// (Available in Pentium III processor only; otherwise, the value in this register is reserved.)
-    pub fn serial_middle(&self) -> u32 {
-        self.edx
-    }
+    pub fn serial_middle(&self) -> u32 { unreachable!() 
+
+}
 
     /// Bits 64-96 of 96 bit processor serial number.
-    pub fn serial_upper(&self) -> u32 {
-        self.eax
-    }
+    pub fn serial_upper(&self) -> u32 { unreachable!() 
+
+}
 
     /// Combination of bits 00-31 and 32-63 of 96 bit processor serial number.
-    pub fn serial(&self) -> u64 {
-        (self.serial_lower() as u64) | (self.serial_middle() as u64) << 32
-    }
+    pub fn serial(&self) -> u64 { unreachable!() 
+
+}
 
     /// 96 bit processor serial number.
-    pub fn serial_all(&self) -> u128 {
-        (self.serial_lower() as u128)
-            | ((self.serial_middle() as u128) << 32)
-            | ((self.serial_upper() as u128) << 64)
-    }
+    pub fn serial_all(&self) -> u128 { unreachable!() 
+
+
+
+}
 }
 
 impl Debug for ProcessorSerial {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ProcessorSerial")
-            .field("serial_lower", &self.serial_lower())
-            .field("serial_middle", &self.serial_middle())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Processor and Processor Feature Identifiers (LEAF=0x01).
@@ -1934,76 +1934,76 @@ pub struct FeatureInfo {
 
 impl FeatureInfo {
     /// Version Information: Extended Family
-    pub fn extended_family_id(&self) -> u8 {
-        get_bits(self.eax, 20, 27) as u8
-    }
+    pub fn extended_family_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Version Information: Extended Model
-    pub fn extended_model_id(&self) -> u8 {
-        get_bits(self.eax, 16, 19) as u8
-    }
+    pub fn extended_model_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Version Information: Family
-    pub fn base_family_id(&self) -> u8 {
-        get_bits(self.eax, 8, 11) as u8
-    }
+    pub fn base_family_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Version Information: Model
-    pub fn base_model_id(&self) -> u8 {
-        get_bits(self.eax, 4, 7) as u8
-    }
+    pub fn base_model_id(&self) -> u8 { unreachable!() 
 
-    pub fn family_id(&self) -> u8 {
-        let base_family_id = self.base_family_id();
-        let extended_family_id = self.extended_family_id();
-        let just_use_base = (self.vendor == Vendor::Amd && base_family_id < 0xf)
-            || (self.vendor == Vendor::Intel && base_family_id != 0xf);
+}
 
-        if just_use_base {
-            base_family_id
-        } else {
-            base_family_id + extended_family_id
-        }
-    }
+    pub fn family_id(&self) -> u8 { unreachable!() 
 
-    pub fn model_id(&self) -> u8 {
-        let base_family_id = self.base_family_id();
-        let base_model_id = self.base_model_id();
-        let extended_model_id = self.extended_model_id();
-        let just_use_base = (self.vendor == Vendor::Amd && base_family_id < 0xf)
-            || (self.vendor == Vendor::Intel && base_family_id != 0xf && base_family_id != 0x6);
 
-        if just_use_base {
-            base_model_id
-        } else {
-            (extended_model_id << 4) | base_model_id
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn model_id(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Version Information: Stepping ID
-    pub fn stepping_id(&self) -> u8 {
-        get_bits(self.eax, 0, 3) as u8
-    }
+    pub fn stepping_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Brand Index
-    pub fn brand_index(&self) -> u8 {
-        get_bits(self.ebx, 0, 7) as u8
-    }
+    pub fn brand_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// CLFLUSH line size (Value ∗ 8 = cache line size in bytes)
-    pub fn cflush_cache_line_size(&self) -> u8 {
-        get_bits(self.ebx, 8, 15) as u8
-    }
+    pub fn cflush_cache_line_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// Initial APIC ID
-    pub fn initial_local_apic_id(&self) -> u8 {
-        get_bits(self.ebx, 24, 31) as u8
-    }
+    pub fn initial_local_apic_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Maximum number of addressable IDs for logical processors in this physical package.
-    pub fn max_logical_processor_ids(&self) -> u8 {
-        get_bits(self.ebx, 16, 23) as u8
-    }
+    pub fn max_logical_processor_ids(&self) -> u8 { unreachable!() 
+
+}
 
     check_flag!(
         doc = "Streaming SIMD Extensions 3 (SSE3). A value of 1 indicates the processor \
@@ -2505,23 +2505,23 @@ impl FeatureInfo {
 }
 
 impl Debug for FeatureInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("FeatureInfo")
-            .field("extended_family_id", &self.extended_family_id())
-            .field("extended_model_id", &self.extended_model_id())
-            .field("family_id", &self.family_id())
-            .field("model_id", &self.model_id())
-            .field("stepping_id", &self.stepping_id())
-            .field("brand_index", &self.brand_index())
-            .field("cflush_cache_line_size", &self.cflush_cache_line_size())
-            .field("initial_local_apic_id", &self.initial_local_apic_id())
-            .field(
-                "max_logical_processor_ids",
-                &self.max_logical_processor_ids(),
-            )
-            .field("edx_ecx", &self.edx_ecx)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -2674,34 +2674,34 @@ impl<R: CpuIdReader> Iterator for CacheParametersIter<R> {
     /// # Note
     /// cpuid is called every-time we advance the iterator to get information
     /// about the next cache.
-    fn next(&mut self) -> Option<CacheParameter> {
-        let res = self.read.cpuid2(self.leaf, self.current);
-        let cp = CacheParameter {
-            eax: res.eax,
-            ebx: res.ebx,
-            ecx: res.ecx,
-            edx: res.edx,
-        };
+    fn next(&mut self) -> Option<CacheParameter> { unreachable!() 
 
-        match cp.cache_type() {
-            CacheType::Null => None,
-            CacheType::Reserved => None,
-            _ => {
-                self.current += 1;
-                Some(cp)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for CacheParametersIter<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Information about an individual cache in the hierarchy.
@@ -2732,17 +2732,17 @@ pub enum CacheType {
 }
 
 impl fmt::Display for CacheType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let typ = match self {
-            CacheType::Null => "Null",
-            CacheType::Data => "Data",
-            CacheType::Instruction => "Instruction",
-            CacheType::Unified => "Unified",
-            CacheType::Reserved => "Reserved",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        f.write_str(typ)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl CacheParameter {
@@ -2750,88 +2750,88 @@ impl CacheParameter {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn cache_type(&self) -> CacheType {
-        let typ = get_bits(self.eax, 0, 4) as u8;
-        match typ {
-            0 => CacheType::Null,
-            1 => CacheType::Data,
-            2 => CacheType::Instruction,
-            3 => CacheType::Unified,
-            _ => CacheType::Reserved,
-        }
-    }
+    pub fn cache_type(&self) -> CacheType { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Cache Level (starts at 1)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn level(&self) -> u8 {
-        get_bits(self.eax, 5, 7) as u8
-    }
+    pub fn level(&self) -> u8 { unreachable!() 
+
+}
 
     /// Self Initializing cache level (does not need SW initialization).
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn is_self_initializing(&self) -> bool {
-        get_bits(self.eax, 8, 8) == 1
-    }
+    pub fn is_self_initializing(&self) -> bool { unreachable!() 
+
+}
 
     /// Fully Associative cache
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn is_fully_associative(&self) -> bool {
-        get_bits(self.eax, 9, 9) == 1
-    }
+    pub fn is_fully_associative(&self) -> bool { unreachable!() 
+
+}
 
     /// Maximum number of addressable IDs for logical processors sharing this cache
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn max_cores_for_cache(&self) -> usize {
-        (get_bits(self.eax, 14, 25) + 1) as usize
-    }
+    pub fn max_cores_for_cache(&self) -> usize { unreachable!() 
+
+}
 
     /// Maximum number of addressable IDs for processor cores in the physical package
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn max_cores_for_package(&self) -> usize {
-        (get_bits(self.eax, 26, 31) + 1) as usize
-    }
+    pub fn max_cores_for_package(&self) -> usize { unreachable!() 
+
+}
 
     /// System Coherency Line Size (Bits 11-00)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn coherency_line_size(&self) -> usize {
-        (get_bits(self.ebx, 0, 11) + 1) as usize
-    }
+    pub fn coherency_line_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Physical Line partitions (Bits 21-12)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn physical_line_partitions(&self) -> usize {
-        (get_bits(self.ebx, 12, 21) + 1) as usize
-    }
+    pub fn physical_line_partitions(&self) -> usize { unreachable!() 
+
+}
 
     /// Ways of associativity (Bits 31-22)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn associativity(&self) -> usize {
-        (get_bits(self.ebx, 22, 31) + 1) as usize
-    }
+    pub fn associativity(&self) -> usize { unreachable!() 
+
+}
 
     /// Number of Sets (Bits 31-00)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn sets(&self) -> usize {
-        (self.ecx + 1) as usize
-    }
+    pub fn sets(&self) -> usize { unreachable!() 
+
+}
 
     /// Write-Back Invalidate/Invalidate (Bit 0)
     /// False: WBINVD/INVD from threads sharing this cache acts upon lower level caches for threads sharing this cache.
@@ -2839,9 +2839,9 @@ impl CacheParameter {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn is_write_back_invalidate(&self) -> bool {
-        get_bits(self.edx, 0, 0) == 1
-    }
+    pub fn is_write_back_invalidate(&self) -> bool { unreachable!() 
+
+}
 
     /// Cache Inclusiveness (Bit 1)
     /// False: Cache is not inclusive of lower cache levels.
@@ -2849,9 +2849,9 @@ impl CacheParameter {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn is_inclusive(&self) -> bool {
-        get_bits(self.edx, 1, 1) == 1
-    }
+    pub fn is_inclusive(&self) -> bool { unreachable!() 
+
+}
 
     /// Complex Cache Indexing (Bit 2)
     /// False: Direct mapped cache.
@@ -2859,29 +2859,29 @@ impl CacheParameter {
     ///
     /// # Platforms
     /// ❌ AMD ✅ Intel
-    pub fn has_complex_indexing(&self) -> bool {
-        get_bits(self.edx, 2, 2) == 1
-    }
+    pub fn has_complex_indexing(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Debug for CacheParameter {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("CacheParameter")
-            .field("cache_type", &self.cache_type())
-            .field("level", &self.level())
-            .field("is_self_initializing", &self.is_self_initializing())
-            .field("is_fully_associative", &self.is_fully_associative())
-            .field("max_cores_for_cache", &self.max_cores_for_cache())
-            .field("max_cores_for_package", &self.max_cores_for_package())
-            .field("coherency_line_size", &self.coherency_line_size())
-            .field("physical_line_partitions", &self.physical_line_partitions())
-            .field("associativity", &self.associativity())
-            .field("sets", &self.sets())
-            .field("is_write_back_invalidate", &self.is_write_back_invalidate())
-            .field("is_inclusive", &self.is_inclusive())
-            .field("has_complex_indexing", &self.has_complex_indexing())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Information about how monitor/mwait works on this CPU (LEAF=0x05).
@@ -2901,119 +2901,119 @@ impl MonitorMwaitInfo {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn smallest_monitor_line(&self) -> u16 {
-        get_bits(self.eax, 0, 15) as u16
-    }
+    pub fn smallest_monitor_line(&self) -> u16 { unreachable!() 
+
+}
 
     /// Largest monitor-line size in bytes (default is processor's monitor granularity)
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn largest_monitor_line(&self) -> u16 {
-        get_bits(self.ebx, 0, 15) as u16
-    }
+    pub fn largest_monitor_line(&self) -> u16 { unreachable!() 
+
+}
 
     ///  Enumeration of Monitor-Mwait extensions (beyond EAX and EBX registers) supported
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn extensions_supported(&self) -> bool {
-        get_bits(self.ecx, 0, 0) == 1
-    }
+    pub fn extensions_supported(&self) -> bool { unreachable!() 
+
+}
 
     ///  Supports treating interrupts as break-event for MWAIT, even when interrupts disabled
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn interrupts_as_break_event(&self) -> bool {
-        get_bits(self.ecx, 1, 1) == 1
-    }
+    pub fn interrupts_as_break_event(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of C0 sub C-states supported using MWAIT (Bits 03 - 00)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c0_states(&self) -> u16 {
-        get_bits(self.edx, 0, 3) as u16
-    }
+    pub fn supported_c0_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C1 sub C-states supported using MWAIT (Bits 07 - 04)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c1_states(&self) -> u16 {
-        get_bits(self.edx, 4, 7) as u16
-    }
+    pub fn supported_c1_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C2 sub C-states supported using MWAIT (Bits 11 - 08)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c2_states(&self) -> u16 {
-        get_bits(self.edx, 8, 11) as u16
-    }
+    pub fn supported_c2_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C3 sub C-states supported using MWAIT (Bits 15 - 12)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c3_states(&self) -> u16 {
-        get_bits(self.edx, 12, 15) as u16
-    }
+    pub fn supported_c3_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C4 sub C-states supported using MWAIT (Bits 19 - 16)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c4_states(&self) -> u16 {
-        get_bits(self.edx, 16, 19) as u16
-    }
+    pub fn supported_c4_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C5 sub C-states supported using MWAIT (Bits 23 - 20)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c5_states(&self) -> u16 {
-        get_bits(self.edx, 20, 23) as u16
-    }
+    pub fn supported_c5_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C6 sub C-states supported using MWAIT (Bits 27 - 24)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c6_states(&self) -> u16 {
-        get_bits(self.edx, 24, 27) as u16
-    }
+    pub fn supported_c6_states(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of C7 sub C-states supported using MWAIT (Bits 31 - 28)
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn supported_c7_states(&self) -> u16 {
-        get_bits(self.edx, 28, 31) as u16
-    }
+    pub fn supported_c7_states(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl Debug for MonitorMwaitInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("MonitorMwaitInfo")
-            .field("smallest_monitor_line", &self.smallest_monitor_line())
-            .field("largest_monitor_line", &self.largest_monitor_line())
-            .field("extensions_supported", &self.extensions_supported())
-            .field(
-                "interrupts_as_break_event",
-                &self.interrupts_as_break_event(),
-            )
-            .field("supported_c0_states", &self.supported_c0_states())
-            .field("supported_c1_states", &self.supported_c1_states())
-            .field("supported_c2_states", &self.supported_c2_states())
-            .field("supported_c3_states", &self.supported_c3_states())
-            .field("supported_c4_states", &self.supported_c4_states())
-            .field("supported_c5_states", &self.supported_c5_states())
-            .field("supported_c6_states", &self.supported_c6_states())
-            .field("supported_c7_states", &self.supported_c7_states())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Query information about thermal and power management features of the CPU (LEAF=0x06).
@@ -3032,163 +3032,163 @@ impl ThermalPowerInfo {
     ///
     /// # Platforms
     /// ❌ AMD (undefined/reserved) ✅ Intel
-    pub fn dts_irq_threshold(&self) -> u8 {
-        get_bits(self.ebx, 0, 3) as u8
-    }
+    pub fn dts_irq_threshold(&self) -> u8 { unreachable!() 
+
+}
 
     /// Digital temperature sensor is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_dts(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::DTS)
-    }
+    pub fn has_dts(&self) -> bool { unreachable!() 
+
+}
 
     /// Intel Turbo Boost Technology Available (see description of
     /// IA32_MISC_ENABLE\[38\]).
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_turbo_boost(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::TURBO_BOOST)
-    }
+    pub fn has_turbo_boost(&self) -> bool { unreachable!() 
+
+}
 
     /// ARAT. APIC-Timer-always-running feature is supported if set.
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_arat(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::ARAT)
-    }
+    pub fn has_arat(&self) -> bool { unreachable!() 
+
+}
 
     /// PLN. Power limit notification controls are supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_pln(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::PLN)
-    }
+    pub fn has_pln(&self) -> bool { unreachable!() 
+
+}
 
     /// ECMD. Clock modulation duty cycle extension is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_ecmd(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::ECMD)
-    }
+    pub fn has_ecmd(&self) -> bool { unreachable!() 
+
+}
 
     /// PTM. Package thermal management is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_ptm(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::PTM)
-    }
+    pub fn has_ptm(&self) -> bool { unreachable!() 
+
+}
 
     /// HWP. HWP base registers (IA32_PM_ENABLE[bit 0], IA32_HWP_CAPABILITIES,
     /// IA32_HWP_REQUEST, IA32_HWP_STATUS) are supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::HWP)
-    }
+    pub fn has_hwp(&self) -> bool { unreachable!() 
+
+}
 
     /// HWP Notification. IA32_HWP_INTERRUPT MSR is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_notification(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::HWP_NOTIFICATION)
-    }
+    pub fn has_hwp_notification(&self) -> bool { unreachable!() 
+
+}
 
     /// HWP Activity Window. IA32_HWP_REQUEST[bits 41:32] is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_activity_window(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::HWP_ACTIVITY_WINDOW)
-    }
+    pub fn has_hwp_activity_window(&self) -> bool { unreachable!() 
+
+
+}
 
     /// HWP Energy Performance Preference. IA32_HWP_REQUEST[bits 31:24] is
     /// supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_energy_performance_preference(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::HWP_ENERGY_PERFORMANCE_PREFERENCE)
-    }
+    pub fn has_hwp_energy_performance_preference(&self) -> bool { unreachable!() 
+
+
+}
 
     /// HWP Package Level Request. IA32_HWP_REQUEST_PKG MSR is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_package_level_request(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::HWP_PACKAGE_LEVEL_REQUEST)
-    }
+    pub fn has_hwp_package_level_request(&self) -> bool { unreachable!() 
+
+
+}
 
     /// HDC. HDC base registers IA32_PKG_HDC_CTL, IA32_PM_CTL1,
     /// IA32_THREAD_STALL MSRs are supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hdc(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::HDC)
-    }
+    pub fn has_hdc(&self) -> bool { unreachable!() 
+
+}
 
     /// Intel® Turbo Boost Max Technology 3.0 available.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_turbo_boost3(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::TURBO_BOOST_3)
-    }
+    pub fn has_turbo_boost3(&self) -> bool { unreachable!() 
+
+}
 
     /// HWP Capabilities. Highest Performance change is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_capabilities(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::HWP_CAPABILITIES)
-    }
+    pub fn has_hwp_capabilities(&self) -> bool { unreachable!() 
+
+}
 
     /// HWP PECI override is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_peci_override(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::HWP_PECI_OVERRIDE)
-    }
+    pub fn has_hwp_peci_override(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Flexible HWP is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_flexible_hwp(&self) -> bool {
-        self.eax.contains(ThermalPowerFeaturesEax::FLEXIBLE_HWP)
-    }
+    pub fn has_flexible_hwp(&self) -> bool { unreachable!() 
+
+}
 
     /// Fast access mode for the IA32_HWP_REQUEST MSR is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_hwp_fast_access_mode(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::HWP_REQUEST_MSR_FAST_ACCESS)
-    }
+    pub fn has_hwp_fast_access_mode(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Ignoring Idle Logical Processor HWP request is supported if set.
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_ignore_idle_processor_hwp_request(&self) -> bool {
-        self.eax
-            .contains(ThermalPowerFeaturesEax::IGNORE_IDLE_PROCESSOR_HWP_REQUEST)
-    }
+    pub fn has_ignore_idle_processor_hwp_request(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Hardware Coordination Feedback Capability
     ///
@@ -3201,10 +3201,10 @@ impl ThermalPowerInfo {
     ///
     /// # Platforms
     /// ✅ AMD ✅ Intel
-    pub fn has_hw_coord_feedback(&self) -> bool {
-        self.ecx
-            .contains(ThermalPowerFeaturesEcx::HW_COORD_FEEDBACK)
-    }
+    pub fn has_hw_coord_feedback(&self) -> bool { unreachable!() 
+
+
+}
 
     /// The processor supports performance-energy bias preference if
     /// CPUID.06H:ECX.SETBH[bit 3] is set and it also implies the presence of a
@@ -3212,45 +3212,45 @@ impl ThermalPowerInfo {
     ///
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
-    pub fn has_energy_bias_pref(&self) -> bool {
-        self.ecx.contains(ThermalPowerFeaturesEcx::ENERGY_BIAS_PREF)
-    }
+    pub fn has_energy_bias_pref(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Debug for ThermalPowerInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ThermalPowerInfo")
-            .field("dts_irq_threshold", &self.dts_irq_threshold())
-            .field("has_dts", &self.has_dts())
-            .field("has_arat", &self.has_arat())
-            .field("has_pln", &self.has_pln())
-            .field("has_ecmd", &self.has_ecmd())
-            .field("has_ptm", &self.has_ptm())
-            .field("has_hwp", &self.has_hwp())
-            .field("has_hwp_notification", &self.has_hwp_notification())
-            .field("has_hwp_activity_window", &self.has_hwp_activity_window())
-            .field(
-                "has_hwp_energy_performance_preference",
-                &self.has_hwp_energy_performance_preference(),
-            )
-            .field(
-                "has_hwp_package_level_request",
-                &self.has_hwp_package_level_request(),
-            )
-            .field("has_hdc", &self.has_hdc())
-            .field("has_turbo_boost3", &self.has_turbo_boost3())
-            .field("has_hwp_capabilities", &self.has_hwp_capabilities())
-            .field("has_hwp_peci_override", &self.has_hwp_peci_override())
-            .field("has_flexible_hwp", &self.has_flexible_hwp())
-            .field("has_hwp_fast_access_mode", &self.has_hwp_fast_access_mode())
-            .field(
-                "has_ignore_idle_processor_hwp_request",
-                &self.has_ignore_idle_processor_hwp_request(),
-            )
-            .field("has_hw_coord_feedback", &self.has_hw_coord_feedback())
-            .field("has_energy_bias_pref", &self.has_energy_bias_pref())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -3783,9 +3783,9 @@ impl ExtendedFeatures {
     /// # Platforms
     /// ❌ AMD (reserved) ✅ Intel
     #[inline]
-    pub fn mawau_value(&self) -> u8 {
-        get_bits(self.ecx.bits(), 17, 21) as u8
-    }
+    pub fn mawau_value(&self) -> u8 { unreachable!() 
+
+}
 
     /// Supports AVX512_4VNNIW.
     ///
@@ -4006,13 +4006,13 @@ impl ExtendedFeatures {
 }
 
 impl Debug for ExtendedFeatures {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ExtendedFeatures")
-            .field("ebx", &self.ebx)
-            .field("ecx", &self.ecx)
-            .field("mawau_value", &self.mawau_value())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -4222,17 +4222,17 @@ pub struct DirectCacheAccessInfo {
 
 impl DirectCacheAccessInfo {
     /// Value of bits \[31:0\] of IA32_PLATFORM_DCA_CAP MSR (address 1F8H)
-    pub fn get_dca_cap_value(&self) -> u32 {
-        self.eax
-    }
+    pub fn get_dca_cap_value(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Debug for DirectCacheAccessInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("DirectCacheAccessInfo")
-            .field("dca_cap_value", &self.get_dca_cap_value())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Info about performance monitoring -- how many counters etc. (LEAF=0x0A)
@@ -4248,34 +4248,34 @@ pub struct PerformanceMonitoringInfo {
 
 impl PerformanceMonitoringInfo {
     /// Version ID of architectural performance monitoring. (Bits 07 - 00)
-    pub fn version_id(&self) -> u8 {
-        get_bits(self.eax, 0, 7) as u8
-    }
+    pub fn version_id(&self) -> u8 { unreachable!() 
+
+}
 
     /// Number of general-purpose performance monitoring counter per logical processor. (Bits 15- 08)
-    pub fn number_of_counters(&self) -> u8 {
-        get_bits(self.eax, 8, 15) as u8
-    }
+    pub fn number_of_counters(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bit width of general-purpose, performance monitoring counter. (Bits 23 - 16)
-    pub fn counter_bit_width(&self) -> u8 {
-        get_bits(self.eax, 16, 23) as u8
-    }
+    pub fn counter_bit_width(&self) -> u8 { unreachable!() 
+
+}
 
     /// Length of EBX bit vector to enumerate architectural performance monitoring events. (Bits 31 - 24)
-    pub fn ebx_length(&self) -> u8 {
-        get_bits(self.eax, 24, 31) as u8
-    }
+    pub fn ebx_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Number of fixed-function performance counters (if Version ID > 1). (Bits 04 - 00)
-    pub fn fixed_function_counters(&self) -> u8 {
-        get_bits(self.edx, 0, 4) as u8
-    }
+    pub fn fixed_function_counters(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bit width of fixed-function performance counters (if Version ID > 1). (Bits 12- 05)
-    pub fn fixed_function_counters_bit_width(&self) -> u8 {
-        get_bits(self.edx, 5, 12) as u8
-    }
+    pub fn fixed_function_counters_bit_width(&self) -> u8 { unreachable!() 
+
+}
 
     check_bit_fn!(
         doc = "AnyThread deprecation",
@@ -4335,19 +4335,19 @@ impl PerformanceMonitoringInfo {
 }
 
 impl Debug for PerformanceMonitoringInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("PerformanceMonitoringInfo")
-            .field("version_id", &self.version_id())
-            .field("number_of_counters", &self.number_of_counters())
-            .field("counter_bit_width", &self.counter_bit_width())
-            .field("ebx_length", &self.ebx_length())
-            .field("fixed_function_counters", &self.fixed_function_counters())
-            .field(
-                "fixed_function_counters_bit_width",
-                &self.fixed_function_counters_bit_width(),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -4398,52 +4398,52 @@ pub struct ExtendedTopologyLevel {
 }
 
 impl fmt::Debug for ExtendedTopologyLevel {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("ExtendedTopologyLevel")
-            .field("processors", &self.processors())
-            .field("number", &self.level_number())
-            .field("type", &self.level_type())
-            .field("x2apic_id", &self.x2apic_id())
-            .field("next_apic_id", &self.shift_right_for_next_apic_id())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ExtendedTopologyLevel {
     /// Number of logical processors at this level type.
     /// The number reflects configuration as shipped.
-    pub fn processors(&self) -> u16 {
-        get_bits(self.ebx, 0, 15) as u16
-    }
+    pub fn processors(&self) -> u16 { unreachable!() 
+
+}
 
     /// Level number.
-    pub fn level_number(&self) -> u8 {
-        get_bits(self.ecx, 0, 7) as u8
-    }
+    pub fn level_number(&self) -> u8 { unreachable!() 
+
+}
 
     // Level type.
-    pub fn level_type(&self) -> TopologyType {
-        match get_bits(self.ecx, 8, 15) {
-            0 => TopologyType::Invalid,
-            1 => TopologyType::SMT,
-            2 => TopologyType::Core,
-            3 => TopologyType::Module,
-            4 => TopologyType::Tile,
-            5 => TopologyType::Die,
-            _ => unreachable!(),
-        }
-    }
+    pub fn level_type(&self) -> TopologyType { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// x2APIC ID the current logical processor. (Bits 31-00)
-    pub fn x2apic_id(&self) -> u32 {
-        self.edx
-    }
+    pub fn x2apic_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Number of bits to shift right on x2APIC ID to get a unique topology ID of the next level type. (Bits 04-00)
     /// All logical processors with the same next level ID share current level.
-    pub fn shift_right_for_next_apic_id(&self) -> u32 {
-        get_bits(self.eax, 0, 4)
-    }
+    pub fn shift_right_for_next_apic_id(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// What type of core we have at this level in the topology (real CPU or hyper-threaded).
@@ -4459,53 +4459,53 @@ pub enum TopologyType {
 }
 
 impl fmt::Display for TopologyType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let data = match self {
-            TopologyType::Invalid => "Invalid",
-            TopologyType::SMT => "SMT",
-            TopologyType::Core => "Core",
-            TopologyType::Module => "Module",
-            TopologyType::Tile => "Tile",
-            TopologyType::Die => "Die",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        f.write_str(data)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Iterator for ExtendedTopologyIter<R> {
     type Item = ExtendedTopologyLevel;
 
-    fn next(&mut self) -> Option<ExtendedTopologyLevel> {
-        let res = if self.is_v2 {
-            self.read.cpuid2(EAX_EXTENDED_TOPOLOGY_INFO_V2, self.level)
-        } else {
-            self.read.cpuid2(EAX_EXTENDED_TOPOLOGY_INFO, self.level)
-        };
-        self.level += 1;
+    fn next(&mut self) -> Option<ExtendedTopologyLevel> { unreachable!() 
 
-        let et = ExtendedTopologyLevel {
-            eax: res.eax,
-            ebx: res.ebx,
-            ecx: res.ecx,
-            edx: res.edx,
-        };
 
-        match et.level_type() {
-            TopologyType::Invalid => None,
-            _ => Some(et),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for ExtendedTopologyIter<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -4677,74 +4677,74 @@ impl<F: CpuIdReader> ExtendedStateInfo<F> {
     /// Maximum size (bytes, from the beginning of the XSAVE/XRSTOR save area) required by
     /// enabled features in XCR0. May be different than ECX if some features at the end of the XSAVE save area
     /// are not enabled.
-    pub fn xsave_area_size_enabled_features(&self) -> u32 {
-        self.ebx
-    }
+    pub fn xsave_area_size_enabled_features(&self) -> u32 { unreachable!() 
+
+}
 
     /// Maximum size (bytes, from the beginning of the XSAVE/XRSTOR save area) of the
     /// XSAVE/XRSTOR save area required by all supported features in the processor,
     /// i.e all the valid bit fields in XCR0.
-    pub fn xsave_area_size_supported_features(&self) -> u32 {
-        self.ecx
-    }
+    pub fn xsave_area_size_supported_features(&self) -> u32 { unreachable!() 
+
+}
 
     /// CPU has xsaveopt feature.
-    pub fn has_xsaveopt(&self) -> bool {
-        self.eax1 & 0x1 > 0
-    }
+    pub fn has_xsaveopt(&self) -> bool { unreachable!() 
+
+}
 
     /// Supports XSAVEC and the compacted form of XRSTOR if set.
-    pub fn has_xsavec(&self) -> bool {
-        self.eax1 & 0b10 > 0
-    }
+    pub fn has_xsavec(&self) -> bool { unreachable!() 
+
+}
 
     /// Supports XGETBV with ECX = 1 if set.
-    pub fn has_xgetbv(&self) -> bool {
-        self.eax1 & 0b100 > 0
-    }
+    pub fn has_xgetbv(&self) -> bool { unreachable!() 
+
+}
 
     /// Supports XSAVES/XRSTORS and IA32_XSS if set.
-    pub fn has_xsaves_xrstors(&self) -> bool {
-        self.eax1 & 0b1000 > 0
-    }
+    pub fn has_xsaves_xrstors(&self) -> bool { unreachable!() 
+
+}
 
     /// The size in bytes of the XSAVE area containing all states enabled by XCRO | IA32_XSS.
-    pub fn xsave_size(&self) -> u32 {
-        self.ebx1
-    }
+    pub fn xsave_size(&self) -> u32 { unreachable!() 
+
+}
 
     /// Iterator over extended state enumeration levels >= 2.
-    pub fn iter(&self) -> ExtendedStateIter<F> {
-        ExtendedStateIter {
-            read: self.read.clone(),
-            level: 1,
-            supported_xcr0: self.eax.bits(),
-            supported_xss: self.ecx1.bits(),
-        }
-    }
+    pub fn iter(&self) -> ExtendedStateIter<F> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for ExtendedStateInfo<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ExtendedStateInfo")
-            .field("eax", &self.eax)
-            .field("ecx1", &self.ecx1)
-            .field(
-                "xsave_area_size_enabled_features",
-                &self.xsave_area_size_enabled_features(),
-            )
-            .field(
-                "xsave_area_size_supported_features",
-                &self.xsave_area_size_supported_features(),
-            )
-            .field("has_xsaveopt", &self.has_xsaveopt())
-            .field("has_xsavec", &self.has_xsavec())
-            .field("has_xgetbv", &self.has_xgetbv())
-            .field("has_xsaves_xrstors", &self.has_xsaves_xrstors())
-            .field("xsave_size", &self.xsave_size())
-            .field("extended_state_iter", &self.iter())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Yields [ExtendedState] structs.
@@ -4765,35 +4765,35 @@ pub struct ExtendedStateIter<R: CpuIdReader> {
 impl<R: CpuIdReader> Iterator for ExtendedStateIter<R> {
     type Item = ExtendedState;
 
-    fn next(&mut self) -> Option<ExtendedState> {
-        self.level += 1;
-        if self.level > 31 {
-            return None;
-        }
+    fn next(&mut self) -> Option<ExtendedState> { unreachable!() 
 
-        let bit = 1 << self.level;
-        if (self.supported_xcr0 & bit > 0) || (self.supported_xss & bit > 0) {
-            let res = self.read.cpuid2(EAX_EXTENDED_STATE_INFO, self.level);
-            return Some(ExtendedState {
-                subleaf: self.level,
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-            });
-        }
 
-        self.next()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for ExtendedStateIter<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// What kidn of extended register state this is.
@@ -4813,41 +4813,41 @@ pub enum ExtendedRegisterType {
 }
 
 impl From<u32> for ExtendedRegisterType {
-    fn from(value: u32) -> ExtendedRegisterType {
-        match value {
-            0x2 => ExtendedRegisterType::Avx,
-            0x3 => ExtendedRegisterType::MpxBndregs,
-            0x4 => ExtendedRegisterType::MpxBndcsr,
-            0x5 => ExtendedRegisterType::Avx512Opmask,
-            0x6 => ExtendedRegisterType::Avx512ZmmHi256,
-            0x7 => ExtendedRegisterType::Avx512ZmmHi16,
-            0x8 => ExtendedRegisterType::Pt,
-            0x9 => ExtendedRegisterType::Pkru,
-            0xd => ExtendedRegisterType::Hdc,
-            x => ExtendedRegisterType::Unknown(x),
-        }
-    }
+    fn from(value: u32) -> ExtendedRegisterType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ExtendedRegisterType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let data = match self {
-            ExtendedRegisterType::Avx => "AVX/YMM",
-            ExtendedRegisterType::MpxBndregs => "MPX BNDREGS",
-            ExtendedRegisterType::MpxBndcsr => "MPX BNDCSR",
-            ExtendedRegisterType::Avx512Opmask => "AVX-512 opmask",
-            ExtendedRegisterType::Avx512ZmmHi256 => "AVX-512 ZMM_Hi256",
-            ExtendedRegisterType::Avx512ZmmHi16 => "AVX-512 Hi16_ZMM",
-            ExtendedRegisterType::Pkru => "PKRU",
-            ExtendedRegisterType::Pt => "PT",
-            ExtendedRegisterType::Hdc => "HDC",
-            ExtendedRegisterType::Unknown(t) => {
-                return write!(f, "Unknown({})", t);
-            }
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        f.write_str(data)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Where the extended register state is stored.
@@ -4858,14 +4858,14 @@ pub enum ExtendedRegisterStateLocation {
 }
 
 impl fmt::Display for ExtendedRegisterStateLocation {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let data = match self {
-            ExtendedRegisterStateLocation::Xcr0 => "XCR0 (user state)",
-            ExtendedRegisterStateLocation::Ia32Xss => "IA32_XSS (supervisor state)",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        f.write_str(data)
-    }
+
+
+
+
+
+}
 }
 
 /// ExtendedState subleaf structure for things that need to be restored.
@@ -4878,67 +4878,67 @@ pub struct ExtendedState {
 
 impl ExtendedState {
     /// Returns which register this specific extended subleaf contains information for.
-    pub fn register(&self) -> ExtendedRegisterType {
-        self.subleaf.into()
-    }
+    pub fn register(&self) -> ExtendedRegisterType { unreachable!() 
+
+}
 
     /// The size in bytes (from the offset specified in EBX) of the save area
     /// for an extended state feature associated with a valid sub-leaf index, n.
     /// This field reports 0 if the sub-leaf index, n, is invalid.
-    pub fn size(&self) -> u32 {
-        self.eax
-    }
+    pub fn size(&self) -> u32 { unreachable!() 
+
+}
 
     /// The offset in bytes of this extended state components save area
     /// from the beginning of the XSAVE/XRSTOR area.
-    pub fn offset(&self) -> u32 {
-        self.ebx
-    }
+    pub fn offset(&self) -> u32 { unreachable!() 
 
-    pub fn location(&self) -> ExtendedRegisterStateLocation {
-        if self.is_in_xcr0() {
-            ExtendedRegisterStateLocation::Xcr0
-        } else {
-            ExtendedRegisterStateLocation::Ia32Xss
-        }
-    }
+}
+
+    pub fn location(&self) -> ExtendedRegisterStateLocation { unreachable!() 
+
+
+
+
+
+}
 
     /// True if the bit n (corresponding to the sub-leaf index)
     /// is supported in the IA32_XSS MSR;
     ///
     /// # Deprecation note
     /// This will likely be removed in the future. Use `location()` instead.
-    pub fn is_in_ia32_xss(&self) -> bool {
-        self.ecx & 0b1 > 0
-    }
+    pub fn is_in_ia32_xss(&self) -> bool { unreachable!() 
+
+}
 
     /// True if bit n is supported in XCR0.
     ///
     /// # Deprecation note
     /// This will likely be removed in the future. Use `location()` instead.
-    pub fn is_in_xcr0(&self) -> bool {
-        self.ecx & 0b1 == 0
-    }
+    pub fn is_in_xcr0(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true when the compacted format of an XSAVE area is used,
     /// this extended state component located on the next 64-byte
     /// boundary following the preceding state component
     /// (otherwise, it is located immediately following the preceding state component).
-    pub fn is_compacted_format(&self) -> bool {
-        self.ecx & 0b10 > 0
-    }
+    pub fn is_compacted_format(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Debug for ExtendedState {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ExtendedState")
-            .field("size", &self.size())
-            .field("offset", &self.offset())
-            .field("is_in_ia32_xss", &self.is_in_ia32_xss())
-            .field("is_in_xcr0", &self.is_in_xcr0())
-            .field("is_compacted_format", &self.is_compacted_format())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Intel Resource Director Technology RDT (LEAF=0x0F).
@@ -4954,9 +4954,9 @@ pub struct RdtMonitoringInfo<R: CpuIdReader> {
 
 impl<R: CpuIdReader> RdtMonitoringInfo<R> {
     /// Maximum range (zero-based) of RMID within this physical processor of all types.
-    pub fn rmid_range(&self) -> u32 {
-        self.ebx
-    }
+    pub fn rmid_range(&self) -> u32 { unreachable!() 
+
+}
 
     check_bit_fn!(
         doc = "Supports L3 Cache Intel RDT Monitoring.",
@@ -4966,27 +4966,27 @@ impl<R: CpuIdReader> RdtMonitoringInfo<R> {
     );
 
     /// L3 Cache Monitoring.
-    pub fn l3_monitoring(&self) -> Option<L3MonitoringInfo> {
-        if self.has_l3_monitoring() {
-            let res = self.read.cpuid2(EAX_RDT_MONITORING, 1);
-            Some(L3MonitoringInfo {
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn l3_monitoring(&self) -> Option<L3MonitoringInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for RdtMonitoringInfo<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("RdtMonitoringInfo")
-            .field("rmid_range", &self.rmid_range())
-            .field("l3_monitoring", &self.l3_monitoring())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Information about L3 cache monitoring.
@@ -4998,14 +4998,14 @@ pub struct L3MonitoringInfo {
 
 impl L3MonitoringInfo {
     /// Conversion factor from reported IA32_QM_CTR value to occupancy metric (bytes).
-    pub fn conversion_factor(&self) -> u32 {
-        self.ebx
-    }
+    pub fn conversion_factor(&self) -> u32 { unreachable!() 
+
+}
 
     /// Maximum range (zero-based) of RMID of L3.
-    pub fn maximum_rmid_range(&self) -> u32 {
-        self.ecx
-    }
+    pub fn maximum_rmid_range(&self) -> u32 { unreachable!() 
+
+}
 
     check_bit_fn!(
         doc = "Supports occupancy monitoring.",
@@ -5030,12 +5030,12 @@ impl L3MonitoringInfo {
 }
 
 impl Debug for L3MonitoringInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("L3MonitoringInfo")
-            .field("conversion_factor", &self.conversion_factor())
-            .field("maximum_rmid_range", &self.maximum_rmid_range())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Quality of service enforcement information (LEAF=0x10).
@@ -5060,60 +5060,60 @@ impl<R: CpuIdReader> RdtAllocationInfo<R> {
     );
 
     /// L3 Cache Allocation Information.
-    pub fn l3_cat(&self) -> Option<L3CatInfo> {
-        if self.has_l3_cat() {
-            let res = self.read.cpuid2(EAX_RDT_ALLOCATION, 1);
-            Some(L3CatInfo {
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn l3_cat(&self) -> Option<L3CatInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// L2 Cache Allocation Information.
-    pub fn l2_cat(&self) -> Option<L2CatInfo> {
-        if self.has_l2_cat() {
-            let res = self.read.cpuid2(EAX_RDT_ALLOCATION, 2);
-            Some(L2CatInfo {
-                eax: res.eax,
-                ebx: res.ebx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn l2_cat(&self) -> Option<L2CatInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Memory Bandwidth Allocation Information.
-    pub fn memory_bandwidth_allocation(&self) -> Option<MemBwAllocationInfo> {
-        if self.has_memory_bandwidth_allocation() {
-            let res = self.read.cpuid2(EAX_RDT_ALLOCATION, 3);
-            Some(MemBwAllocationInfo {
-                eax: res.eax,
-                ecx: res.ecx,
-                edx: res.edx,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn memory_bandwidth_allocation(&self) -> Option<MemBwAllocationInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for RdtAllocationInfo<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("RdtAllocationInfo")
-            .field("l3_cat", &self.l3_cat())
-            .field("l2_cat", &self.l2_cat())
-            .field(
-                "memory_bandwidth_allocation",
-                &self.memory_bandwidth_allocation(),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// L3 Cache Allocation Technology Enumeration Sub-leaf (LEAF=0x10, SUBLEAF=1).
@@ -5126,19 +5126,19 @@ pub struct L3CatInfo {
 
 impl L3CatInfo {
     /// Length of the capacity bit mask.
-    pub fn capacity_mask_length(&self) -> u8 {
-        (get_bits(self.eax, 0, 4) + 1) as u8
-    }
+    pub fn capacity_mask_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bit-granular map of isolation/contention of allocation units.
-    pub fn isolation_bitmap(&self) -> u32 {
-        self.ebx
-    }
+    pub fn isolation_bitmap(&self) -> u32 { unreachable!() 
+
+}
 
     /// Highest COS number supported for this Leaf.
-    pub fn highest_cos(&self) -> u16 {
-        get_bits(self.edx, 0, 15) as u16
-    }
+    pub fn highest_cos(&self) -> u16 { unreachable!() 
+
+}
 
     check_bit_fn!(
         doc = "Is Code and Data Prioritization Technology supported?",
@@ -5149,13 +5149,13 @@ impl L3CatInfo {
 }
 
 impl Debug for L3CatInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("L3CatInfo")
-            .field("capacity_mask_length", &self.capacity_mask_length())
-            .field("isolation_bitmap", &self.isolation_bitmap())
-            .field("highest_cos", &self.highest_cos())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// L2 Cache Allocation Technology Enumeration Sub-leaf (LEAF=0x10, SUBLEAF=2).
@@ -5168,29 +5168,29 @@ pub struct L2CatInfo {
 
 impl L2CatInfo {
     /// Length of the capacity bit mask.
-    pub fn capacity_mask_length(&self) -> u8 {
-        (get_bits(self.eax, 0, 4) + 1) as u8
-    }
+    pub fn capacity_mask_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bit-granular map of isolation/contention of allocation units.
-    pub fn isolation_bitmap(&self) -> u32 {
-        self.ebx
-    }
+    pub fn isolation_bitmap(&self) -> u32 { unreachable!() 
+
+}
 
     /// Highest COS number supported for this Leaf.
-    pub fn highest_cos(&self) -> u16 {
-        get_bits(self.edx, 0, 15) as u16
-    }
+    pub fn highest_cos(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl Debug for L2CatInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("L2CatInfo")
-            .field("capacity_mask_length", &self.capacity_mask_length())
-            .field("isolation_bitmap", &self.isolation_bitmap())
-            .field("highest_cos", &self.highest_cos())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Memory Bandwidth Allocation Enumeration Sub-leaf (LEAF=0x10, SUBLEAF=3).
@@ -5203,14 +5203,14 @@ pub struct MemBwAllocationInfo {
 
 impl MemBwAllocationInfo {
     /// Reports the maximum MBA throttling value supported for the corresponding ResID.
-    pub fn max_hba_throttling(&self) -> u16 {
-        (get_bits(self.eax, 0, 11) + 1) as u16
-    }
+    pub fn max_hba_throttling(&self) -> u16 { unreachable!() 
+
+}
 
     /// Highest COS number supported for this Leaf.
-    pub fn highest_cos(&self) -> u16 {
-        get_bits(self.edx, 0, 15) as u16
-    }
+    pub fn highest_cos(&self) -> u16 { unreachable!() 
+
+}
 
     check_bit_fn!(
         doc = "Reports whether the response of the delay values is linear.",
@@ -5221,16 +5221,16 @@ impl MemBwAllocationInfo {
 }
 
 impl Debug for MemBwAllocationInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("MemBwAllocationInfo")
-            .field("max_hba_throttling", &self.max_hba_throttling())
-            .field("highest_cos", &self.highest_cos())
-            .field(
-                "has_linear_response_delay",
-                &self.has_linear_response_delay(),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Intel SGX Capability Enumeration Leaf (LEAF=0x12).
@@ -5270,57 +5270,57 @@ impl<F: CpuIdReader> SgxInfo<F> {
     );
 
     /// Bit vector of supported extended SGX features.
-    pub fn miscselect(&self) -> u32 {
-        self.ebx
-    }
+    pub fn miscselect(&self) -> u32 { unreachable!() 
+
+}
 
     ///  The maximum supported enclave size in non-64-bit mode is 2^retval.
-    pub fn max_enclave_size_non_64bit(&self) -> u8 {
-        get_bits(self.edx, 0, 7) as u8
-    }
+    pub fn max_enclave_size_non_64bit(&self) -> u8 { unreachable!() 
+
+}
 
     ///  The maximum supported enclave size in 64-bit mode is 2^retval.
-    pub fn max_enclave_size_64bit(&self) -> u8 {
-        get_bits(self.edx, 8, 15) as u8
-    }
+    pub fn max_enclave_size_64bit(&self) -> u8 { unreachable!() 
+
+}
 
     /// Reports the valid bits of SECS.ATTRIBUTES\[127:0\] that software can set with ECREATE.
-    pub fn secs_attributes(&self) -> (u64, u64) {
-        let lower = self.eax1 as u64 | (self.ebx1 as u64) << 32;
-        let upper = self.ecx1 as u64 | (self.edx1 as u64) << 32;
-        (lower, upper)
-    }
+    pub fn secs_attributes(&self) -> (u64, u64) { unreachable!() 
+
+
+
+}
     /// Iterator over SGX sub-leafs.
-    pub fn iter(&self) -> SgxSectionIter<F> {
-        SgxSectionIter {
-            read: self.read.clone(),
-            current: 2,
-        }
-    }
+    pub fn iter(&self) -> SgxSectionIter<F> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for SgxInfo<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("SgxInfo")
-            .field("has_sgx1", &self.has_sgx1())
-            .field("has_sgx2", &self.has_sgx2())
-            .field("miscselect", &self.miscselect())
-            .field(
-                "max_enclave_size_non_64bit",
-                &self.max_enclave_size_non_64bit(),
-            )
-            .field("max_enclave_size_64bit", &self.max_enclave_size_64bit())
-            .field(
-                "has_encls_leaves_etrackc_erdinfo_eldbc_elduc",
-                &self.has_encls_leaves_etrackc_erdinfo_eldbc_elduc(),
-            )
-            .field(
-                "has_enclv_leaves_einvirtchild_edecvirtchild_esetcontext",
-                &self.has_enclv_leaves_einvirtchild_edecvirtchild_esetcontext(),
-            )
-            .field("sgx_section_iter", &self.iter())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over the SGX sub-leafs (ECX >= 2).
@@ -5333,29 +5333,29 @@ pub struct SgxSectionIter<R: CpuIdReader> {
 impl<R: CpuIdReader> Iterator for SgxSectionIter<R> {
     type Item = SgxSectionInfo;
 
-    fn next(&mut self) -> Option<SgxSectionInfo> {
-        let res = self.read.cpuid2(EAX_SGX, self.current);
-        self.current += 1;
-        match get_bits(res.eax, 0, 3) {
-            0b0001 => Some(SgxSectionInfo::Epc(EpcSection {
-                eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            })),
-            _ => None,
-        }
-    }
+    fn next(&mut self) -> Option<SgxSectionInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for SgxSectionIter<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Intel SGX EPC Enumeration Leaf
@@ -5378,18 +5378,18 @@ pub struct EpcSection {
 
 impl EpcSection {
     /// The physical address of the base of the EPC section
-    pub fn physical_base(&self) -> u64 {
-        let lower = (get_bits(self.eax, 12, 31) << 12) as u64;
-        let upper = (get_bits(self.ebx, 0, 19) as u64) << 32;
-        lower | upper
-    }
+    pub fn physical_base(&self) -> u64 { unreachable!() 
+
+
+
+}
 
     /// Size of the corresponding EPC section within the Processor Reserved Memory.
-    pub fn size(&self) -> u64 {
-        let lower = (get_bits(self.ecx, 12, 31) << 12) as u64;
-        let upper = (get_bits(self.edx, 0, 19) as u64) << 32;
-        lower | upper
-    }
+    pub fn size(&self) -> u64 { unreachable!() 
+
+
+
+}
 }
 
 /// Intel Processor Trace Information (LEAF=0x14).
@@ -5488,47 +5488,47 @@ impl ProcessorTraceInfo {
     );
 
     /// Number of configurable Address Ranges for filtering (Bits 2:0).
-    pub fn configurable_address_ranges(&self) -> u8 {
-        self.leaf1.map_or(0, |res| get_bits(res.eax, 0, 2) as u8)
-    }
+    pub fn configurable_address_ranges(&self) -> u8 { unreachable!() 
+
+}
 
     /// Bitmap of supported MTC period encodings (Bit 31:16).
-    pub fn supported_mtc_period_encodings(&self) -> u16 {
-        self.leaf1.map_or(0, |res| get_bits(res.eax, 16, 31) as u16)
-    }
+    pub fn supported_mtc_period_encodings(&self) -> u16 { unreachable!() 
+
+}
 
     /// Bitmap of supported Cycle Threshold value encodings (Bits 15-0).
-    pub fn supported_cycle_threshold_value_encodings(&self) -> u16 {
-        self.leaf1.map_or(0, |res| get_bits(res.ebx, 0, 15) as u16)
-    }
+    pub fn supported_cycle_threshold_value_encodings(&self) -> u16 { unreachable!() 
+
+}
 
     /// Bitmap of supported Configurable PSB frequency encodings (Bit 31:16)
-    pub fn supported_psb_frequency_encodings(&self) -> u16 {
-        self.leaf1.map_or(0, |res| get_bits(res.ebx, 16, 31) as u16)
-    }
+    pub fn supported_psb_frequency_encodings(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl Debug for ProcessorTraceInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ProcessorTraceInfo")
-            .field(
-                "configurable_address_ranges",
-                &self.configurable_address_ranges(),
-            )
-            .field(
-                "supported_mtc_period_encodings",
-                &self.supported_mtc_period_encodings(),
-            )
-            .field(
-                "supported_cycle_threshold_value_encodings",
-                &self.supported_cycle_threshold_value_encodings(),
-            )
-            .field(
-                "supported_psb_frequency_encodings",
-                &self.supported_psb_frequency_encodings(),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Time Stamp Counter/Core Crystal Clock Information (LEAF=0x15).
@@ -5542,46 +5542,46 @@ pub struct TscInfo {
 }
 
 impl fmt::Debug for TscInfo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("TscInfo")
-            .field("denominator", &self.denominator())
-            .field("numerator", &self.numerator())
-            .field("nominal_frequency", &self.nominal_frequency())
-            .field("tsc_frequency", &self.tsc_frequency())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TscInfo {
     /// An unsigned integer which is the denominator of the TSC/”core crystal clock” ratio.
-    pub fn denominator(&self) -> u32 {
-        self.eax
-    }
+    pub fn denominator(&self) -> u32 { unreachable!() 
+
+}
 
     /// An unsigned integer which is the numerator of the TSC/”core crystal clock” ratio.
     ///
     /// If this is 0, the TSC/”core crystal clock” ratio is not enumerated.
-    pub fn numerator(&self) -> u32 {
-        self.ebx
-    }
+    pub fn numerator(&self) -> u32 { unreachable!() 
+
+}
 
     /// An unsigned integer which is the nominal frequency of the core crystal clock in Hz.
     ///
     /// If this is 0, the nominal core crystal clock frequency is not enumerated.
-    pub fn nominal_frequency(&self) -> u32 {
-        self.ecx
-    }
+    pub fn nominal_frequency(&self) -> u32 { unreachable!() 
+
+}
 
     /// “TSC frequency” = “core crystal clock frequency” * EBX/EAX.
-    pub fn tsc_frequency(&self) -> Option<u64> {
-        // In some case TscInfo is a valid leaf, but the values reported are still 0
-        // we should avoid a division by zero in case denominator ends up being 0.
-        if self.nominal_frequency() == 0 || self.numerator() == 0 || self.denominator() == 0 {
-            return None;
-        }
+    pub fn tsc_frequency(&self) -> Option<u64> { unreachable!() 
 
-        Some(self.nominal_frequency() as u64 * self.numerator() as u64 / self.denominator() as u64)
-    }
+
+
+
+
+
+
+}
 }
 
 /// Processor Frequency Information (LEAF=0x16).
@@ -5596,29 +5596,29 @@ pub struct ProcessorFrequencyInfo {
 
 impl ProcessorFrequencyInfo {
     /// Processor Base Frequency (in MHz).
-    pub fn processor_base_frequency(&self) -> u16 {
-        get_bits(self.eax, 0, 15) as u16
-    }
+    pub fn processor_base_frequency(&self) -> u16 { unreachable!() 
+
+}
 
     /// Maximum Frequency (in MHz).
-    pub fn processor_max_frequency(&self) -> u16 {
-        get_bits(self.ebx, 0, 15) as u16
-    }
+    pub fn processor_max_frequency(&self) -> u16 { unreachable!() 
+
+}
 
     /// Bus (Reference) Frequency (in MHz).
-    pub fn bus_frequency(&self) -> u16 {
-        get_bits(self.ecx, 0, 15) as u16
-    }
+    pub fn bus_frequency(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ProcessorFrequencyInfo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("ProcessorFrequencyInfo")
-            .field("processor_base_frequency", &self.processor_base_frequency())
-            .field("processor_max_frequency", &self.processor_max_frequency())
-            .field("bus_frequency", &self.bus_frequency())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Deterministic Address Translation Structure Iterator (LEAF=0x18).
@@ -5636,44 +5636,44 @@ impl<R: CpuIdReader> Iterator for DatIter<R> {
     type Item = DatInfo;
 
     /// Iterate over each sub-leaf with an address translation structure.
-    fn next(&mut self) -> Option<DatInfo> {
-        loop {
-            // Sub-leaf index n is invalid if n exceeds the value that sub-leaf 0 returns in EAX
-            if self.current > self.count {
-                return None;
-            }
+    fn next(&mut self) -> Option<DatInfo> { unreachable!() 
 
-            let res = self
-                .read
-                .cpuid2(EAX_DETERMINISTIC_ADDRESS_TRANSLATION_INFO, self.current);
-            self.current += 1;
 
-            // A sub-leaf index is also invalid if EDX[4:0] returns 0.
-            if get_bits(res.edx, 0, 4) == 0 {
-                // Valid sub-leaves do not need to be contiguous or in any particular order.
-                // A valid sub-leaf may be in a higher input ECX value than an invalid sub-leaf
-                // or than a valid sub-leaf of a higher or lower-level struc-ture
-                continue;
-            }
 
-            return Some(DatInfo {
-                _eax: res.eax,
-                ebx: res.ebx,
-                ecx: res.ecx,
-                edx: res.edx,
-            });
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Debug for DatIter<R> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let mut debug = f.debug_list();
-        self.clone().for_each(|ref item| {
-            debug.entry(item);
-        });
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Deterministic Address Translation Structure
@@ -5721,55 +5721,55 @@ impl DatInfo {
     );
 
     /// Partitioning (0: Soft partitioning between the logical processors sharing this structure).
-    pub fn partitioning(&self) -> u8 {
-        get_bits(self.ebx, 8, 10) as u8
-    }
+    pub fn partitioning(&self) -> u8 { unreachable!() 
+
+}
 
     /// Ways of associativity.
-    pub fn ways(&self) -> u16 {
-        get_bits(self.ebx, 16, 31) as u16
-    }
+    pub fn ways(&self) -> u16 { unreachable!() 
+
+}
 
     /// Number of Sets.
-    pub fn sets(&self) -> u32 {
-        self.ecx
-    }
+    pub fn sets(&self) -> u32 { unreachable!() 
+
+}
 
     /// Translation cache type field.
-    pub fn cache_type(&self) -> DatType {
-        match get_bits(self.edx, 0, 4) as u8 {
-            0b00001 => DatType::DataTLB,
-            0b00010 => DatType::InstructionTLB,
-            0b00011 => DatType::UnifiedTLB,
-            0b00000 => DatType::Null, // should never be returned as this indicates invalid struct!
-            0b00100 => DatType::LoadOnly,
-            0b00101 => DatType::StoreOnly,
-            _ => DatType::Unknown,
-        }
-    }
+    pub fn cache_type(&self) -> DatType { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Translation cache level (starts at 1)
-    pub fn cache_level(&self) -> u8 {
-        get_bits(self.edx, 5, 7) as u8
-    }
+    pub fn cache_level(&self) -> u8 { unreachable!() 
+
+}
 
     /// Maximum number of addressable IDs for logical processors sharing this translation cache
-    pub fn max_addressable_ids(&self) -> u16 {
-        // Add one to the return value to get the result:
-        (get_bits(self.edx, 14, 25) + 1) as u16
-    }
+    pub fn max_addressable_ids(&self) -> u16 { unreachable!() 
+
+
+}
 }
 
 impl Debug for DatInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("DatInfo")
-            .field("has_4k_entries", &self.has_4k_entries())
-            .field("has_2mb_entries", &self.has_2mb_entries())
-            .field("has_4mb_entries", &self.has_4mb_entries())
-            .field("has_1gb_entries", &self.has_1gb_entries())
-            .field("is_fully_associative", &self.is_fully_associative())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Deterministic Address Translation cache type (EDX bits 04 -- 00)
@@ -5791,18 +5791,18 @@ pub enum DatType {
 }
 
 impl fmt::Display for DatType {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let t = match self {
-            DatType::Null => "invalid (0)",
-            DatType::DataTLB => "Data TLB",
-            DatType::InstructionTLB => "Instruction TLB",
-            DatType::UnifiedTLB => "Unified TLB",
-            DatType::LoadOnly => "Load Only",
-            DatType::StoreOnly => "Store Only",
-            DatType::Unknown => "Unknown",
-        };
-        f.write_str(t)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// SoC vendor specific information (LEAF=0x17).
@@ -5819,53 +5819,53 @@ pub struct SoCVendorInfo<R: CpuIdReader> {
 }
 
 impl<R: CpuIdReader> SoCVendorInfo<R> {
-    pub fn get_soc_vendor_id(&self) -> u16 {
-        get_bits(self.ebx, 0, 15) as u16
-    }
+    pub fn get_soc_vendor_id(&self) -> u16 { unreachable!() 
 
-    pub fn get_project_id(&self) -> u32 {
-        self.ecx
-    }
+}
 
-    pub fn get_stepping_id(&self) -> u32 {
-        self.edx
-    }
+    pub fn get_project_id(&self) -> u32 { unreachable!() 
 
-    pub fn get_vendor_brand(&self) -> Option<SoCVendorBrand> {
-        // Leaf 17H is valid if MaxSOCID_Index >= 3.
-        if self.eax >= 3 {
-            let r1 = self.read.cpuid2(EAX_SOC_VENDOR_INFO, 1);
-            let r2 = self.read.cpuid2(EAX_SOC_VENDOR_INFO, 2);
-            let r3 = self.read.cpuid2(EAX_SOC_VENDOR_INFO, 3);
-            Some(SoCVendorBrand { data: [r1, r2, r3] })
-        } else {
-            None
-        }
-    }
+}
 
-    pub fn get_vendor_attributes(&self) -> Option<SoCVendorAttributesIter<R>> {
-        if self.eax > 3 {
-            Some(SoCVendorAttributesIter {
-                read: self.read.clone(),
-                count: self.eax,
-                current: 3,
-            })
-        } else {
-            None
-        }
-    }
+    pub fn get_stepping_id(&self) -> u32 { unreachable!() 
+
+}
+
+    pub fn get_vendor_brand(&self) -> Option<SoCVendorBrand> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn get_vendor_attributes(&self) -> Option<SoCVendorAttributesIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> fmt::Debug for SoCVendorInfo<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("SoCVendorInfo")
-            .field("soc_vendor_id", &self.get_soc_vendor_id())
-            .field("project_id", &self.get_project_id())
-            .field("stepping_id", &self.get_stepping_id())
-            .field("vendor_brand", &self.get_vendor_brand())
-            .field("vendor_attributes", &self.get_vendor_attributes())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator for SoC vendor attributes.
@@ -5876,25 +5876,25 @@ pub struct SoCVendorAttributesIter<R: CpuIdReader> {
 }
 
 impl<R: CpuIdReader> fmt::Debug for SoCVendorAttributesIter<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("SocVendorAttributesIter")
-            .field("count", &self.count)
-            .field("current", &self.current)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: CpuIdReader> Iterator for SoCVendorAttributesIter<R> {
     type Item = CpuIdResult;
 
     /// Iterate over all SoC vendor specific attributes.
-    fn next(&mut self) -> Option<CpuIdResult> {
-        if self.current > self.count {
-            return None;
-        }
-        self.count += 1;
-        Some(self.read.cpuid2(EAX_SOC_VENDOR_INFO, self.count))
-    }
+    fn next(&mut self) -> Option<CpuIdResult> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A vendor brand string as queried from the cpuid leaf.
@@ -5906,28 +5906,28 @@ pub struct SoCVendorBrand {
 
 impl SoCVendorBrand {
     /// Return the SocVendorBrand as a string.
-    pub fn as_str(&self) -> &str {
-        let brand_string_start = self as *const SoCVendorBrand as *const u8;
-        let slice = unsafe {
-            // Safety: SoCVendorBrand is laid out with repr(C).
-            slice::from_raw_parts(brand_string_start, size_of::<SoCVendorBrand>())
-        };
-        str::from_utf8(slice).unwrap_or("InvalidSoCVendorString")
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 
     #[deprecated(
         since = "10.0.0",
         note = "Use idiomatic function name `as_str` instead"
     )]
-    pub fn as_string(&self) -> &str {
-        self.as_str()
-    }
+    pub fn as_string(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl fmt::Display for SoCVendorBrand {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Information about Hypervisor (LEAF=0x4000_0001)
@@ -5940,13 +5940,13 @@ pub struct HypervisorInfo<R: CpuIdReader> {
 }
 
 impl<R: CpuIdReader> fmt::Debug for HypervisorInfo<R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("HypervisorInfo")
-            .field("identify", &self.identify())
-            .field("tsc_frequency", &self.tsc_frequency())
-            .field("apic_frequency", &self.apic_frequency())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Identifies the different Hypervisor products.
@@ -5976,58 +5976,58 @@ impl<R: CpuIdReader> HypervisorInfo<R> {
     /// Github relatively easy (if the project is open source). Once you
     /// have an ID, you find cumulated lists with all kinds of IDs on Github
     /// relatively easy.
-    pub fn identify(&self) -> Hypervisor {
-        match (self.res.ebx, self.res.ecx, self.res.edx) {
-            // "VMwareVMware" (0x56 => V, 0x4d => M, ...)
-            (0x61774d56, 0x4d566572, 0x65726177) => Hypervisor::VMware,
-            // "XenVMMXenVMM"
-            (0x566e6558, 0x65584d4d, 0x4d4d566e) => Hypervisor::Xen,
-            // "Microsoft Hv"
-            (0x7263694d, 0x666f736f, 0x76482074) => Hypervisor::HyperV,
-            // "KVMKVMKVM\0\0\0"
-            (0x4b4d564b, 0x564b4d56, 0x0000004d) => Hypervisor::KVM,
-            // "TCGTCGTCGTCG"
-            // see https://github.com/qemu/qemu/blob/6512fa497c2fa9751b9d774ab32d87a9764d1958/target/i386/cpu.c
-            (0x54474354, 0x43544743, 0x47435447) => Hypervisor::QEMU,
-            // "bhyve bhyve "
-            // found this in another library ("heim-virt")
-            (0x76796862, 0x68622065, 0x20657679) => Hypervisor::Bhyve,
-            // "BHyVE BHyVE "
-            // But this value is in the original source code. To be safe, we keep both.
-            // See https://github.com/lattera/bhyve/blob/5946a9115d2771a1d27f14a835c7fbc05b30f7f9/sys/amd64/vmm/x86.c#L165
-            (0x56794842, 0x48422045, 0x20455679) => Hypervisor::Bhyve,
-            // "QNXQVMBSQG"
-            // This can be verified in multiple Git repos (e.g. by Intel)
-            // https://github.com/search?q=QNXQVMBSQG&type=code
-            (0x51584e51, 0x53424d56, 0x00004751) => Hypervisor::QNX,
-            // "ACRNACRNACRN"
-            (0x4e524341, 0x4e524341, 0x4e524341) => Hypervisor::ACRN,
-            (ebx, ecx, edx) => Hypervisor::Unknown(ebx, ecx, edx),
-        }
-    }
+    pub fn identify(&self) -> Hypervisor { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// TSC frequency in kHz.
-    pub fn tsc_frequency(&self) -> Option<u32> {
-        // vm aware tsc frequency retrieval:
-        // # EAX: (Virtual) TSC frequency in kHz.
-        if self.res.eax >= 0x40000010 {
-            let virt_tinfo = self.read.cpuid2(0x40000010, 0);
-            Some(virt_tinfo.eax)
-        } else {
-            None
-        }
-    }
+    pub fn tsc_frequency(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// (Virtual) Bus (local apic timer) frequency in kHz.
-    pub fn apic_frequency(&self) -> Option<u32> {
-        // # EBX: (Virtual) Bus (local apic timer) frequency in kHz.
-        if self.res.eax >= 0x40000010 {
-            let virt_tinfo = self.read.cpuid2(0x40000010, 0);
-            Some(virt_tinfo.ebx)
-        } else {
-            None
-        }
-    }
+    pub fn apic_frequency(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(doctest)]

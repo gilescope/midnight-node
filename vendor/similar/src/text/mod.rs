@@ -59,10 +59,10 @@ impl TextDiffConfig {
     /// By default a diff will take as long as it takes.  For certain diff
     /// algorithms like Myer's and Patience a maximum running time can be
     /// defined after which the algorithm gives up and approximates.
-    pub fn deadline(&mut self, deadline: Instant) -> &mut Self {
-        self.deadline = Some(Deadline::Absolute(deadline));
-        self
-    }
+    pub fn deadline(&mut self, deadline: Instant) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a timeout for thediff operation.
     ///
@@ -152,13 +152,13 @@ impl TextDiffConfig {
         &self,
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        self.diff(
-            Cow::Owned(old.as_diffable_str().tokenize_words()),
-            Cow::Owned(new.as_diffable_str().tokenize_words()),
-            false,
-        )
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a diff of characters.
     ///
@@ -192,13 +192,13 @@ impl TextDiffConfig {
         &self,
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        self.diff(
-            Cow::Owned(old.as_diffable_str().tokenize_chars()),
-            Cow::Owned(new.as_diffable_str().tokenize_chars()),
-            false,
-        )
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a diff of unicode words.
     ///
@@ -237,13 +237,13 @@ impl TextDiffConfig {
         &self,
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        self.diff(
-            Cow::Owned(old.as_diffable_str().tokenize_unicode_words()),
-            Cow::Owned(new.as_diffable_str().tokenize_unicode_words()),
-            false,
-        )
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a diff of graphemes.
     ///
@@ -277,13 +277,13 @@ impl TextDiffConfig {
         &self,
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        self.diff(
-            Cow::Owned(old.as_diffable_str().tokenize_graphemes()),
-            Cow::Owned(new.as_diffable_str().tokenize_graphemes()),
-            false,
-        )
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a diff of arbitrary slices.
     ///
@@ -309,9 +309,9 @@ impl TextDiffConfig {
         &self,
         old: &'bufs [&'old T],
         new: &'bufs [&'new T],
-    ) -> TextDiff<'old, 'new, 'bufs, T> {
-        self.diff(Cow::Borrowed(old), Cow::Borrowed(new), false)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T> { unreachable!() 
+
+}
 
     fn diff<'old, 'new, 'bufs, T: DiffableStr + ?Sized>(
         &self,
@@ -378,9 +378,9 @@ impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     pub fn from_lines<T: DiffableStrRef + ?Sized>(
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        TextDiff::configure().diff_lines(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+}
 
     /// Creates a diff of words.
     ///
@@ -388,9 +388,9 @@ impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     pub fn from_words<T: DiffableStrRef + ?Sized>(
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        TextDiff::configure().diff_words(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+}
 
     /// Creates a diff of chars.
     ///
@@ -398,9 +398,9 @@ impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     pub fn from_chars<T: DiffableStrRef + ?Sized>(
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        TextDiff::configure().diff_chars(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+}
 
     /// Creates a diff of unicode words.
     ///
@@ -411,9 +411,9 @@ impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     pub fn from_unicode_words<T: DiffableStrRef + ?Sized>(
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        TextDiff::configure().diff_unicode_words(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+}
 
     /// Creates a diff of graphemes.
     ///
@@ -424,9 +424,9 @@ impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     pub fn from_graphemes<T: DiffableStrRef + ?Sized>(
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        TextDiff::configure().diff_graphemes(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+}
 }
 
 impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'new, 'bufs, T> {
@@ -436,22 +436,22 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
     pub fn from_slices(
         old: &'bufs [&'old T],
         new: &'bufs [&'new T],
-    ) -> TextDiff<'old, 'new, 'bufs, T> {
-        TextDiff::configure().diff_slices(old, new)
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T> { unreachable!() 
+
+}
 
     /// The name of the algorithm that created the diff.
-    pub fn algorithm(&self) -> Algorithm {
-        self.algorithm
-    }
+    pub fn algorithm(&self) -> Algorithm { unreachable!() 
+
+}
 
     /// Returns `true` if items in the slice are newline terminated.
     ///
     /// This flag is used by the unified diff writer to determine if extra
     /// newlines have to be added.
-    pub fn newline_terminated(&self) -> bool {
-        self.newline_terminated
-    }
+    pub fn newline_terminated(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns all old slices.
     pub fn old_slices(&self) -> &[&'old T] {
@@ -473,9 +473,9 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
     /// let diff = TextDiff::from_chars("abcd", "bcde");
     /// assert_eq!(diff.ratio(), 0.75);
     /// ```
-    pub fn ratio(&self) -> f32 {
-        get_diff_ratio(self.ops(), self.old.len(), self.new.len())
-    }
+    pub fn ratio(&self) -> f32 { unreachable!() 
+
+}
 
     /// Iterates over the changes the op expands to.
     ///
@@ -503,9 +503,9 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
     /// Isolate change clusters by eliminating ranges with no changes.
     ///
     /// This is equivalent to calling [`group_diff_ops`] on [`TextDiff::ops`].
-    pub fn grouped_ops(&self, n: usize) -> Vec<Vec<DiffOp>> {
-        group_diff_ops(self.ops().to_vec(), n)
-    }
+    pub fn grouped_ops(&self, n: usize) -> Vec<Vec<DiffOp>> { unreachable!() 
+
+}
 
     /// Flattens out the diff into all changes.
     ///
@@ -516,14 +516,14 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
         'x: 'slf + 'old + 'new,
         'old: 'x,
         'new: 'x,
-    {
-        AllChangesIter::new(&self.old[..], &self.new[..], self.ops())
-    }
+    { unreachable!() 
+
+}
 
     /// Utility to return a unified diff formatter.
-    pub fn unified_diff<'diff>(&'diff self) -> UnifiedDiff<'diff, 'old, 'new, 'bufs, T> {
-        UnifiedDiff::from_text_diff(self)
-    }
+    pub fn unified_diff<'diff>(&'diff self) -> UnifiedDiff<'diff, 'old, 'new, 'bufs, T> { unreachable!() 
+
+}
 
     /// Iterates over the changes the op expands to with inline emphasis.
     ///
@@ -591,37 +591,37 @@ pub fn get_close_matches<'a, T: DiffableStr + ?Sized>(
     possibilities: &[&'a T],
     n: usize,
     cutoff: f32,
-) -> Vec<&'a T> {
-    let mut matches = BinaryHeap::new();
-    let seq1 = word.tokenize_chars();
-    let quick_ratio = QuickSeqRatio::new(&seq1);
+) -> Vec<&'a T> { unreachable!() 
 
-    for &possibility in possibilities {
-        let seq2 = possibility.tokenize_chars();
 
-        if upper_seq_ratio(&seq1, &seq2) < cutoff || quick_ratio.calc(&seq2) < cutoff {
-            continue;
-        }
 
-        let diff = TextDiff::from_slices(&seq1, &seq2);
-        let ratio = diff.ratio();
-        if ratio >= cutoff {
-            // we're putting the word itself in reverse in so that matches with
-            // the same ratio are ordered lexicographically.
-            matches.push(((ratio * u32::MAX as f32) as u32, Reverse(possibility)));
-        }
-    }
 
-    let mut rv = vec![];
-    for _ in 0..n {
-        if let Some((_, elt)) = matches.pop() {
-            rv.push(elt.0);
-        } else {
-            break;
-        }
-    }
 
-    rv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

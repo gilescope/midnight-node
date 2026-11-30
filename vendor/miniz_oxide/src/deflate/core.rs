@@ -336,14 +336,14 @@ impl CompressorOxide {
     ///
     /// # Notes
     /// This function may be changed to take different parameters in the future.
-    pub fn new(flags: u32) -> Self {
-        CompressorOxide {
-            lz: LZOxide::new(),
-            params: ParamsOxide::new(flags),
-            huff: Box::default(),
-            dict: DictOxide::new(flags),
-        }
-    }
+    pub fn new(flags: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the adler32 checksum of the currently encoded data.
     pub const fn adler32(&self) -> u32 {
@@ -376,34 +376,34 @@ impl CompressorOxide {
     /// Reset the state of the compressor, keeping the same parameters.
     ///
     /// This avoids re-allocating data.
-    pub fn reset(&mut self) {
-        // LZ buf and huffman has no settings or dynamic memory
-        // that needs to be saved, so we simply replace them.
-        self.lz = LZOxide::new();
-        self.params.reset();
-        *self.huff = HuffmanOxide::default();
-        self.dict.reset();
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set the compression level of the compressor.
     ///
     /// Using this to change level after compression has started is supported.
     /// # Notes
     /// The compression strategy will be reset to the default one when this is called.
-    pub fn set_compression_level(&mut self, level: CompressionLevel) {
-        let format = self.data_format();
-        self.set_format_and_level(format, level as u8);
-    }
+    pub fn set_compression_level(&mut self, level: CompressionLevel) { unreachable!() 
+
+
+}
 
     /// Set the compression level of the compressor using an integer value.
     ///
     /// Using this to change level after compression has started is supported.
     /// # Notes
     /// The compression strategy will be reset to the default one when this is called.
-    pub fn set_compression_level_raw(&mut self, level: u8) {
-        let format = self.data_format();
-        self.set_format_and_level(format, level);
-    }
+    pub fn set_compression_level_raw(&mut self, level: u8) { unreachable!() 
+
+
+}
 
     /// Update the compression settings of the compressor.
     ///
@@ -542,14 +542,14 @@ impl<'a> CallbackOxide<'a> {
         }
     }
 
-    fn new_callback_func(in_buf: &'a [u8], callback_func: CallbackFunc<'a>) -> Self {
-        CallbackOxide {
-            in_buf: Some(in_buf),
-            in_buf_size: None,
-            out_buf_size: None,
-            out: CallbackOut::Func(callback_func),
-        }
-    }
+    fn new_callback_func(in_buf: &'a [u8], callback_func: CallbackFunc<'a>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     fn update_size(&mut self, in_size: Option<usize>, out_size: Option<usize>) {
         if let (Some(in_size), Some(size)) = (in_size, self.in_buf_size.as_mut()) {
@@ -1165,13 +1165,13 @@ impl DictOxide {
         self.max_probes = probes_from_flags(flags);
     }
 
-    fn reset(&mut self) {
-        self.b.reset();
-        self.code_buf_dict_pos = 0;
-        self.lookahead_size = 0;
-        self.lookahead_pos = 0;
-        self.size = 0;
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Do an unaligned read of the data at `pos` in the dictionary and treat it as if it was of
     /// type T.
@@ -1395,23 +1395,23 @@ impl ParamsOxide {
     }
 
     /// Reset state, saving settings.
-    fn reset(&mut self) {
-        self.block_index = 0;
-        self.saved_match_len = 0;
-        self.saved_match_dist = 0;
-        self.saved_lit = 0;
-        self.flush = TDEFLFlush::None;
-        self.flush_ofs = 0;
-        self.flush_remaining = 0;
-        self.finished = false;
-        self.adler32 = MZ_ADLER32_INIT;
-        self.src_pos = 0;
-        self.out_buf_ofs = 0;
-        self.prev_return_status = TDEFLStatus::Okay;
-        self.saved_bit_buffer = 0;
-        self.saved_bits_in = 0;
-        self.local_buf.b = [0; OUT_BUF_SIZE];
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct LZOxide {
@@ -2219,19 +2219,19 @@ pub fn compress_to_output(
     in_buf: &[u8],
     flush: TDEFLFlush,
     mut callback_func: impl FnMut(&[u8]) -> bool,
-) -> (TDEFLStatus, usize) {
-    let res = compress_inner(
-        d,
-        &mut CallbackOxide::new_callback_func(
-            in_buf,
-            CallbackFunc {
-                put_buf_func: &mut callback_func,
-            },
-        ),
-        flush,
-    );
+) -> (TDEFLStatus, usize) { unreachable!() 
 
-    (res.0, res.1)
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn compress_inner(

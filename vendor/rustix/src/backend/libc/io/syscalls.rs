@@ -24,50 +24,50 @@ use {
     crate::io::{IoSlice, IoSliceMut},
 };
 
-pub(crate) unsafe fn read(fd: BorrowedFd<'_>, buf: (*mut u8, usize)) -> io::Result<usize> {
-    ret_usize(c::read(
-        borrowed_fd(fd),
-        buf.0.cast(),
-        min(buf.1, READ_LIMIT),
-    ))
+pub(crate) unsafe fn read(fd: BorrowedFd<'_>, buf: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
 }
 
-pub(crate) fn write(fd: BorrowedFd<'_>, buf: &[u8]) -> io::Result<usize> {
-    unsafe {
-        ret_usize(c::write(
-            borrowed_fd(fd),
-            buf.as_ptr().cast(),
-            min(buf.len(), READ_LIMIT),
-        ))
-    }
+pub(crate) fn write(fd: BorrowedFd<'_>, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub(crate) unsafe fn pread(
     fd: BorrowedFd<'_>,
     buf: (*mut u8, usize),
     offset: u64,
-) -> io::Result<usize> {
-    let len = min(buf.1, READ_LIMIT);
+) -> io::Result<usize> { unreachable!() 
 
-    // Silently cast; we'll get `EINVAL` if the value is negative.
-    let offset = offset as i64;
 
-    // ESP-IDF and Vita don't support 64-bit offsets, for example.
-    let offset = offset.try_into().map_err(|_| io::Errno::OVERFLOW)?;
 
-    ret_usize(c::pread(borrowed_fd(fd), buf.0.cast(), len, offset))
+
+
+
+
+
+
 }
 
-pub(crate) fn pwrite(fd: BorrowedFd<'_>, buf: &[u8], offset: u64) -> io::Result<usize> {
-    let len = min(buf.len(), READ_LIMIT);
+pub(crate) fn pwrite(fd: BorrowedFd<'_>, buf: &[u8], offset: u64) -> io::Result<usize> { unreachable!() 
 
-    // Silently cast; we'll get `EINVAL` if the value is negative.
-    let offset = offset as i64;
 
-    // ESP-IDF and Vita don't support 64-bit offsets, for example.
-    let offset = offset.try_into().map_err(|_| io::Errno::OVERFLOW)?;
 
-    unsafe { ret_usize(c::pwrite(borrowed_fd(fd), buf.as_ptr().cast(), len, offset)) }
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "horizon")))]
@@ -206,13 +206,13 @@ const READ_LIMIT: usize = c::c_int::MAX as usize - 1;
 #[cfg(not(target_os = "macos"))]
 const READ_LIMIT: usize = c::ssize_t::MAX as usize;
 
-pub(crate) unsafe fn close(raw_fd: RawFd) {
-    let _ = c::close(raw_fd as c::c_int);
+pub(crate) unsafe fn close(raw_fd: RawFd) { unreachable!() 
+
 }
 
 #[cfg(feature = "try_close")]
-pub(crate) unsafe fn try_close(raw_fd: RawFd) -> io::Result<()> {
-    ret(c::close(raw_fd as c::c_int))
+pub(crate) unsafe fn try_close(raw_fd: RawFd) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
@@ -220,8 +220,8 @@ pub(crate) unsafe fn ioctl(
     fd: BorrowedFd<'_>,
     request: Opcode,
     arg: *mut c::c_void,
-) -> io::Result<IoctlOutput> {
-    ret_c_int(c::ioctl(borrowed_fd(fd), request, arg))
+) -> io::Result<IoctlOutput> { unreachable!() 
+
 }
 
 #[inline]
@@ -229,17 +229,17 @@ pub(crate) unsafe fn ioctl_readonly(
     fd: BorrowedFd<'_>,
     request: Opcode,
     arg: *mut c::c_void,
-) -> io::Result<IoctlOutput> {
-    ioctl(fd, request, arg)
+) -> io::Result<IoctlOutput> { unreachable!() 
+
 }
 
-pub(crate) fn fcntl_getfd(fd: BorrowedFd<'_>) -> io::Result<FdFlags> {
-    let flags = unsafe { ret_c_int(c::fcntl(borrowed_fd(fd), c::F_GETFD))? };
-    Ok(FdFlags::from_bits_retain(bitcast!(flags)))
+pub(crate) fn fcntl_getfd(fd: BorrowedFd<'_>) -> io::Result<FdFlags> { unreachable!() 
+
+
 }
 
-pub(crate) fn fcntl_setfd(fd: BorrowedFd<'_>, flags: FdFlags) -> io::Result<()> {
-    unsafe { ret(c::fcntl(borrowed_fd(fd), c::F_SETFD, flags.bits())) }
+pub(crate) fn fcntl_setfd(fd: BorrowedFd<'_>, flags: FdFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "wasi")))]

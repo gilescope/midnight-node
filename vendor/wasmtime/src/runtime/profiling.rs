@@ -110,51 +110,51 @@ impl GuestProfiler {
         module_name: &str,
         interval: Duration,
         modules: impl IntoIterator<Item = (String, Module)>,
-    ) -> Self {
-        let zero = ReferenceTimestamp::from_millis_since_unix_epoch(0.0);
-        let mut profile = Profile::new(module_name, zero, interval.into());
+    ) -> Self { unreachable!() 
 
-        // Past this point, we just need to think about modules as we pull out
-        // the disparate module information from components.
-        let mut modules: Vec<_> = modules
-            .into_iter()
-            .filter_map(|(name, module)| {
-                let compiled = module.compiled_module();
-                let text_range = {
-                    // Assumption: within text, the code for a given module is packed linearly and
-                    // is non-overlapping; if this is violated, it should be safe but might result
-                    // in incorrect profiling results.
-                    let start =
-                        compiled.finished_functions().next()?.1.as_ptr_range().start as usize;
-                    let end = compiled.finished_functions().last()?.1.as_ptr_range().end as usize;
-                    start..end
-                };
 
-                module_symbols(name, compiled).map(|lib| {
-                    let libhandle = profile.add_lib(lib);
-                    ProfiledModule {
-                        module,
-                        fxprof_libhandle: libhandle,
-                        text_range,
-                    }
-                })
-            })
-            .collect();
 
-        modules.sort_unstable_by_key(|m| m.text_range.start);
 
-        profile.set_reference_timestamp(std::time::SystemTime::now().into());
-        let process = profile.add_process(module_name, 0, Timestamp::from_nanos_since_reference(0));
-        let thread = profile.add_thread(process, 0, Timestamp::from_nanos_since_reference(0), true);
-        let start = Instant::now();
-        Self {
-            profile,
-            modules,
-            process,
-            thread,
-            start,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new profiler for the provided component
     ///
@@ -167,13 +167,13 @@ impl GuestProfiler {
         interval: Duration,
         component: Component,
         extra_modules: impl IntoIterator<Item = (String, Module)>,
-    ) -> Self {
-        let modules = component
-            .static_modules()
-            .map(|m| (m.name().unwrap_or("<unknown>").to_string(), m.clone()))
-            .chain(extra_modules);
-        Self::new(component_name, interval, modules)
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a sample to the profile. This function collects a backtrace from
     /// any stack frames for allowed modules on the current stack. It should
@@ -183,47 +183,47 @@ impl GuestProfiler {
     /// The `delta` parameter is the amount of CPU time that was used by this
     /// guest since the previous sample. It is allowed to pass `Duration::ZERO`
     /// here if recording CPU usage information is not needed.
-    pub fn sample(&mut self, store: impl AsContext, delta: Duration) {
-        let now = Timestamp::from_nanos_since_reference(
-            self.start.elapsed().as_nanos().try_into().unwrap(),
-        );
-        let backtrace = Backtrace::new(store.as_context().0);
-        let frames = lookup_frames(&self.modules, &backtrace);
-        self.profile
-            .add_sample(self.thread, now, frames, delta.into(), 1);
-    }
+    pub fn sample(&mut self, store: impl AsContext, delta: Duration) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add a marker for transitions between guest and host to the profile.
     /// This function should typically be called from a callback registered
     /// using [`Store::call_hook()`](crate::Store::call_hook), and the `kind`
     /// parameter should be the value of the same type passed into that hook.
-    pub fn call_hook(&mut self, store: impl AsContext, kind: CallHook) {
-        let now = Timestamp::from_nanos_since_reference(
-            self.start.elapsed().as_nanos().try_into().unwrap(),
-        );
-        match kind {
-            CallHook::CallingWasm | CallHook::ReturningFromWasm => {}
-            CallHook::CallingHost => {
-                let backtrace = Backtrace::new(store.as_context().0);
-                let frames = lookup_frames(&self.modules, &backtrace);
-                self.profile.add_marker_with_stack(
-                    self.thread,
-                    "hostcall",
-                    CallMarker,
-                    MarkerTiming::IntervalStart(now),
-                    frames,
-                );
-            }
-            CallHook::ReturningFromHost => {
-                self.profile.add_marker(
-                    self.thread,
-                    "hostcall",
-                    CallMarker,
-                    MarkerTiming::IntervalEnd(now),
-                );
-            }
-        }
-    }
+    pub fn call_hook(&mut self, store: impl AsContext, kind: CallHook) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// When the guest finishes running, call this function to write the
     /// profile to the given `output`. The output is a JSON-formatted object in
@@ -231,49 +231,49 @@ impl GuestProfiler {
     /// be visualized at <https://profiler.firefox.com/>.
     ///
     /// [fmt]: https://github.com/firefox-devtools/profiler/blob/main/docs-developer/processed-profile-format.md
-    pub fn finish(mut self, output: impl std::io::Write) -> Result<()> {
-        let now = Timestamp::from_nanos_since_reference(
-            self.start.elapsed().as_nanos().try_into().unwrap(),
-        );
-        self.profile.set_thread_end_time(self.thread, now);
-        self.profile.set_process_end_time(self.process, now);
+    pub fn finish(mut self, output: impl std::io::Write) -> Result<()> { unreachable!() 
 
-        serde_json::to_writer(output, &self.profile)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
-fn module_symbols(name: String, compiled: &CompiledModule) -> Option<LibraryInfo> {
-    let symbols = Vec::from_iter(compiled.finished_functions().map(|(defined_idx, _)| {
-        let loc = compiled.func_loc(defined_idx);
-        let func_idx = compiled.module().func_index(defined_idx);
-        let mut name = String::new();
-        demangle_function_name_or_index(
-            &mut name,
-            compiled.func_name(func_idx),
-            defined_idx.as_u32() as usize,
-        )
-        .unwrap();
-        Symbol {
-            address: loc.start,
-            size: Some(loc.length),
-            name,
-        }
-    }));
-    if symbols.is_empty() {
-        return None;
-    }
+fn module_symbols(name: String, compiled: &CompiledModule) -> Option<LibraryInfo> { unreachable!() 
 
-    Some(LibraryInfo {
-        name,
-        debug_name: String::new(),
-        path: String::new(),
-        debug_path: String::new(),
-        debug_id: DebugId::nil(),
-        code_id: None,
-        arch: None,
-        symbol_table: Some(Arc::new(SymbolTable::new(symbols))),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn lookup_frames<'a>(
@@ -317,22 +317,22 @@ struct CallMarker;
 impl ProfilerMarker for CallMarker {
     const MARKER_TYPE_NAME: &'static str = "hostcall";
 
-    fn schema() -> MarkerSchema {
-        MarkerSchema {
-            type_name: Self::MARKER_TYPE_NAME,
-            locations: vec![
-                MarkerLocation::MarkerChart,
-                MarkerLocation::MarkerTable,
-                MarkerLocation::TimelineOverview,
-            ],
-            chart_label: None,
-            tooltip_label: None,
-            table_label: None,
-            fields: vec![],
-        }
-    }
+    fn schema() -> MarkerSchema { unreachable!() 
 
-    fn json_marker_data(&self) -> serde_json::Value {
-        serde_json::json!({ "type": Self::MARKER_TYPE_NAME })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn json_marker_data(&self) -> serde_json::Value { unreachable!() 
+
+}
 }

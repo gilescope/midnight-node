@@ -56,16 +56,16 @@ impl Clone for Collector {
 }
 
 impl fmt::Debug for Collector {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Collector { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialEq for Collector {
     /// Checks if both handles point to the same collector.
-    fn eq(&self, rhs: &Collector) -> bool {
-        Arc::ptr_eq(&self.global, &rhs.global)
-    }
+    fn eq(&self, rhs: &Collector) -> bool { unreachable!() 
+
+}
 }
 impl Eq for Collector {}
 
@@ -89,9 +89,9 @@ impl LocalHandle {
 
     /// Returns the `Collector` associated with this handle.
     #[inline]
-    pub fn collector(&self) -> &Collector {
-        unsafe { (*self.local).collector() }
-    }
+    pub fn collector(&self) -> &Collector { unreachable!() 
+
+}
 }
 
 impl Drop for LocalHandle {
@@ -104,9 +104,9 @@ impl Drop for LocalHandle {
 }
 
 impl fmt::Debug for LocalHandle {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("LocalHandle { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, not(crossbeam_loom)))]

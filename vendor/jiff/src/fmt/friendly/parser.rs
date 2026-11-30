@@ -178,18 +178,18 @@ impl SpanParser {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn parse_span<I: AsRef<[u8]>>(&self, input: I) -> Result<Span, Error> {
-        #[inline(never)]
-        fn imp(span_parser: &SpanParser, input: &[u8]) -> Result<Span, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = span_parser.parse(input, &mut builder)?;
-            let parsed = parsed.and_then(|_| builder.to_span())?;
-            parsed.into_full()
-        }
+    pub fn parse_span<I: AsRef<[u8]>>(&self, input: I) -> Result<Span, Error> { unreachable!() 
 
-        let input = input.as_ref();
-        imp(self, input).context(E::Failed)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Run the parser on the given string (which may be plain bytes) and,
     /// if successful, return the parsed `SignedDuration`.
@@ -230,21 +230,21 @@ impl SpanParser {
     pub fn parse_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<SignedDuration, Error> {
-        #[inline(never)]
-        fn imp(
-            span_parser: &SpanParser,
-            input: &[u8],
-        ) -> Result<SignedDuration, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = span_parser.parse(input, &mut builder)?;
-            let parsed = parsed.and_then(|_| builder.to_signed_duration())?;
-            parsed.into_full()
-        }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
 
-        let input = input.as_ref();
-        imp(self, input).context(E::Failed)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Run the parser on the given string (which may be plain bytes) and,
     /// if successful, return the parsed `std::time::Duration`.
@@ -287,63 +287,63 @@ impl SpanParser {
     pub fn parse_unsigned_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<core::time::Duration, Error> {
-        #[inline(never)]
-        fn imp(
-            span_parser: &SpanParser,
-            input: &[u8],
-        ) -> Result<core::time::Duration, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = span_parser.parse(input, &mut builder)?;
-            let parsed =
-                parsed.and_then(|_| builder.to_unsigned_duration())?;
-            let d = parsed.value;
-            parsed.into_full_with(format_args!("{d:?}"))
-        }
+    ) -> Result<core::time::Duration, Error> { unreachable!() 
 
-        let input = input.as_ref();
-        imp(self, input).context(E::Failed)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse<'i>(
         &self,
         input: &'i [u8],
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::Empty));
-        }
-        // Guard prefix sign parsing to avoid the function call, which is
-        // marked unlineable to keep the fast path tighter.
-        let (sign, input) =
-            if !input.first().map_or(false, |&b| matches!(b, b'+' | b'-')) {
-                (None, input)
-            } else {
-                let Parsed { value: sign, input } =
-                    self.parse_prefix_sign(input);
-                (sign, input)
-            };
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        let Parsed { value, input } = self.parse_unit_value(input)?;
-        let Some(first_unit_value) = value else {
-            return Err(Error::from(E::ExpectedIntegerAfterSign));
-        };
 
-        let Parsed { input, .. } =
-            self.parse_duration_units(input, first_unit_value, builder)?;
 
-        // As with the prefix sign parsing, guard it to avoid calling the
-        // function.
-        let (sign, input) = if !input.first().map_or(false, is_whitespace) {
-            (sign.unwrap_or(Sign::Positive), input)
-        } else {
-            let parsed = self.parse_suffix_sign(sign, input)?;
-            (parsed.value, parsed.input)
-        };
-        builder.set_sign(sign);
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_duration_units<'i>(
@@ -351,74 +351,74 @@ impl SpanParser {
         mut input: &'i [u8],
         first_unit_value: u64,
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let mut parsed_any_after_comma = true;
-        let mut value = first_unit_value;
-        loop {
-            let parsed = self.parse_hms_maybe(input, value)?;
-            input = parsed.input;
-            if let Some(hms) = parsed.value {
-                builder.set_hms(
-                    hms.hour,
-                    hms.minute,
-                    hms.second,
-                    hms.fraction,
-                )?;
-                break;
-            }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-            let fraction =
-                if input.first().map_or(false, |&b| b == b'.' || b == b',') {
-                    let parsed = parse_temporal_fraction(input)?;
-                    input = parsed.input;
-                    parsed.value
-                } else {
-                    None
-                };
 
-            // Eat any optional whitespace between the unit value and label.
-            input = self.parse_optional_whitespace(input).input;
 
-            // Parse the actual unit label/designator.
-            let parsed = self.parse_unit_designator(input)?;
-            input = parsed.input;
-            let unit = parsed.value;
 
-            // A comma is allowed to immediately follow the designator.
-            // Since this is a rarer case, we guard it with a check to see
-            // if the comma is there and only then call the function (which is
-            // marked unlineable to try and keep the hot path tighter).
-            if input.first().map_or(false, |&b| b == b',') {
-                input = self.parse_optional_comma(input)?.input;
-                parsed_any_after_comma = false;
-            }
 
-            builder.set_unit_value(unit, value)?;
-            if let Some(fraction) = fraction {
-                builder.set_fraction(fraction)?;
-                // Once we see a fraction, we are done. We don't permit parsing
-                // any more units. That is, a fraction can only occur on the
-                // lowest unit of time.
-                break;
-            }
 
-            // Eat any optional whitespace after the designator (or comma) and
-            // before the next unit value. But if we don't see a unit value,
-            // we don't eat the whitespace.
-            let after_whitespace = self.parse_optional_whitespace(input).input;
-            let parsed = self.parse_unit_value(after_whitespace)?;
-            value = match parsed.value {
-                None => break,
-                Some(value) => value,
-            };
-            input = parsed.input;
-            parsed_any_after_comma = true;
-        }
-        if !parsed_any_after_comma {
-            return Err(Error::from(E::ExpectedOneMoreUnitAfterComma));
-        }
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This possibly parses a `HH:MM:SS[.fraction]`.
     ///
@@ -430,16 +430,16 @@ impl SpanParser {
         &self,
         input: &'i [u8],
         hour: u64,
-    ) -> Result<Parsed<'i, Option<HMS>>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Ok(Parsed { input, value: None });
-        };
-        if first != b':' {
-            return Ok(Parsed { input, value: None });
-        }
-        let Parsed { input, value } = self.parse_hms(tail, hour)?;
-        Ok(Parsed { input, value: Some(value) })
-    }
+    ) -> Result<Parsed<'i, Option<HMS>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This parses a `HH:MM:SS[.fraction]` when it is known/expected to be
     /// present.
@@ -455,28 +455,28 @@ impl SpanParser {
         &self,
         input: &'i [u8],
         hour: u64,
-    ) -> Result<Parsed<'i, HMS>, Error> {
-        let Parsed { input, value } = self.parse_unit_value(input)?;
-        let minute = value.ok_or(E::ExpectedMinuteAfterHour)?;
+    ) -> Result<Parsed<'i, HMS>, Error> { unreachable!() 
 
-        let (&first, input) =
-            input.split_first().ok_or(E::ExpectedColonAfterMinute)?;
-        if first != b':' {
-            return Err(Error::from(E::ExpectedColonAfterMinute));
-        }
 
-        let Parsed { input, value } = self.parse_unit_value(input)?;
-        let second = value.ok_or(E::ExpectedSecondAfterMinute)?;
-        let (fraction, input) =
-            if input.first().map_or(false, |&b| b == b'.' || b == b',') {
-                let parsed = parse_temporal_fraction(input)?;
-                (parsed.value, parsed.input)
-            } else {
-                (None, input)
-            };
-        let hms = HMS { hour, minute, second, fraction };
-        Ok(Parsed { input, value: hms })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parsed a unit value, i.e., an integer.
     ///
@@ -494,10 +494,10 @@ impl SpanParser {
     fn parse_unit_value<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<u64>>, Error> {
-        let (value, input) = parse::u64_prefix(input)?;
-        Ok(Parsed { value, input })
-    }
+    ) -> Result<Parsed<'i, Option<u64>>, Error> { unreachable!() 
+
+
+}
 
     /// Parse a unit designator, e.g., `years` or `nano`.
     ///
@@ -509,11 +509,11 @@ impl SpanParser {
     fn parse_unit_designator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Unit>, Error> {
-        let (unit, len) =
-            parser_label::find(input).ok_or(E::ExpectedUnitSuffix)?;
-        Ok(Parsed { value: unit, input: &input[len..] })
-    }
+    ) -> Result<Parsed<'i, Unit>, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses an optional prefix sign from the given input.
     ///
@@ -523,19 +523,19 @@ impl SpanParser {
     fn parse_prefix_sign<'i>(
         &self,
         input: &'i [u8],
-    ) -> Parsed<'i, Option<Sign>> {
-        let Some(sign) = input.first().copied() else {
-            return Parsed { value: None, input };
-        };
-        let sign = if sign == b'+' {
-            Sign::Positive
-        } else if sign == b'-' {
-            Sign::Negative
-        } else {
-            return Parsed { value: None, input };
-        };
-        Parsed { value: Some(sign), input: &input[1..] }
-    }
+    ) -> Parsed<'i, Option<Sign>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional suffix sign from the given input.
     ///
@@ -555,29 +555,29 @@ impl SpanParser {
         &self,
         prefix_sign: Option<Sign>,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, Sign>, Error> {
-        if !input.first().map_or(false, is_whitespace) {
-            let sign = prefix_sign.unwrap_or(Sign::Positive);
-            return Ok(Parsed { value: sign, input });
-        }
-        // Eat any additional whitespace we find before looking for 'ago'.
-        input = self.parse_optional_whitespace(&input[1..]).input;
-        let (suffix_sign, input) =
-            if let Some(tail) = input.strip_prefix(b"ago") {
-                (Some(Sign::Negative), tail)
-            } else {
-                (None, input)
-            };
-        let sign = match (prefix_sign, suffix_sign) {
-            (Some(_), Some(_)) => {
-                return Err(Error::from(E::ExpectedOneSign));
-            }
-            (Some(sign), None) => sign,
-            (None, Some(sign)) => sign,
-            (None, None) => Sign::Positive,
-        };
-        Ok(Parsed { value: sign, input })
-    }
+    ) -> Result<Parsed<'i, Sign>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an optional comma following a unit designator.
     ///
@@ -592,36 +592,36 @@ impl SpanParser {
     fn parse_optional_comma<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Ok(Parsed { value: (), input });
-        };
-        if first != b',' {
-            return Ok(Parsed { value: (), input });
-        }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        let (second, input) = tail
-            .split_first()
-            .ok_or(E::ExpectedWhitespaceAfterCommaEndOfInput)?;
-        if !is_whitespace(second) {
-            return Err(Error::from(E::ExpectedWhitespaceAfterComma {
-                byte: *second,
-            }));
-        }
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses zero or more bytes of ASCII whitespace.
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_optional_whitespace<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Parsed<'i, ()> {
-        while input.first().map_or(false, is_whitespace) {
-            input = &input[1..];
-        }
-        Parsed { value: (), input }
-    }
+    ) -> Parsed<'i, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A type that represents the parsed components of `HH:MM:SS[.fraction]`.
@@ -635,8 +635,8 @@ struct HMS {
 
 /// Returns true if the byte is ASCII whitespace.
 #[cfg_attr(feature = "perf-inline", inline(always))]
-fn is_whitespace(byte: &u8) -> bool {
-    matches!(*byte, b' ' | b'\t' | b'\n' | b'\r' | b'\x0C')
+fn is_whitespace(byte: &u8) -> bool { unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]

@@ -86,8 +86,8 @@ pub fn clock_nanosleep_absolute(id: ClockId, request: &Timespec) -> io::Result<(
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/nanosleep.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/nanosleep.2.html
 #[inline]
-pub fn nanosleep(request: &Timespec) -> NanosleepRelativeResult {
-    backend::thread::syscalls::nanosleep(request)
+pub fn nanosleep(request: &Timespec) -> NanosleepRelativeResult { unreachable!() 
+
 }
 
 /// A return type for `nanosleep` and `clock_nanosleep_relative`.
@@ -103,15 +103,15 @@ pub enum NanosleepRelativeResult {
 }
 
 impl fmt::Debug for NanosleepRelativeResult {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Ok => f.write_str("Ok"),
-            Self::Interrupted(remaining) => write!(
-                f,
-                "Interrupted(Timespec {{ tv_sec: {:?}, tv_nsec: {:?} }})",
-                remaining.tv_sec, remaining.tv_nsec
-            ),
-            Self::Err(err) => write!(f, "Err({:?})", err),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

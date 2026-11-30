@@ -41,9 +41,9 @@ impl Keypair {
     /// Convert the keypair into a byte array by concatenating the bytes
     /// of the secret scalar and the compressed public point,
     /// an informal standard for encoding Ed25519 keypairs.
-    pub fn to_bytes(&self) -> [u8; 64] {
-        self.0.to_keypair_bytes()
-    }
+    pub fn to_bytes(&self) -> [u8; 64] { unreachable!() 
+
+}
 
     /// Try to parse a keypair from the [binary format](https://datatracker.ietf.org/doc/html/rfc8032#section-5.1.5)
     /// produced by [`Keypair::to_bytes`], zeroing the input on success.
@@ -78,18 +78,18 @@ impl Keypair {
 }
 
 impl fmt::Debug for Keypair {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Keypair")
-            .field("public", &self.0.verifying_key())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Demote an Ed25519 keypair to a secret key.
 impl From<Keypair> for SecretKey {
-    fn from(kp: Keypair) -> SecretKey {
-        SecretKey(kp.0.to_bytes())
-    }
+    fn from(kp: Keypair) -> SecretKey { unreachable!() 
+
+}
 }
 
 /// Promote an Ed25519 secret key into a keypair.
@@ -115,27 +115,27 @@ impl fmt::Debug for PublicKey {
 }
 
 impl cmp::PartialEq for PublicKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.0.as_bytes().eq(other.0.as_bytes())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl hash::Hash for PublicKey {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.0.as_bytes().hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl cmp::PartialOrd for PublicKey {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl cmp::Ord for PublicKey {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.0.as_bytes().cmp(other.0.as_bytes())
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PublicKey {
@@ -175,9 +175,9 @@ impl AsRef<[u8]> for SecretKey {
 }
 
 impl fmt::Debug for SecretKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "SecretKey")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl SecretKey {
@@ -203,9 +203,9 @@ impl SecretKey {
         Ok(SecretKey(secret))
     }
 
-    pub(crate) fn to_bytes(&self) -> [u8; 32] {
-        self.0
-    }
+    pub(crate) fn to_bytes(&self) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

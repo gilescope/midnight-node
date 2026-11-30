@@ -139,8 +139,8 @@ pub fn tcsetattr<Fd: AsFd>(
 /// [Linux `termios`]: https://man7.org/linux/man-pages/man3/termios.3.html
 #[inline]
 #[doc(alias = "TCSBRK")]
-pub fn tcsendbreak<Fd: AsFd>(fd: Fd) -> io::Result<()> {
-    backend::termios::syscalls::tcsendbreak(fd.as_fd())
+pub fn tcsendbreak<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `tcdrain(fd, duration)`—Wait until all pending output has been written.
@@ -205,8 +205,8 @@ pub fn tcflow<Fd: AsFd>(fd: Fd, action: Action) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man3/tcgetsid.3.html
 #[inline]
 #[doc(alias = "TIOCGSID")]
-pub fn tcgetsid<Fd: AsFd>(fd: Fd) -> io::Result<Pid> {
-    backend::termios::syscalls::tcgetsid(fd.as_fd())
+pub fn tcgetsid<Fd: AsFd>(fd: Fd) -> io::Result<Pid> { unreachable!() 
+
 }
 
 /// `tcsetwinsize(fd)`—Set the current terminal window size.

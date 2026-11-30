@@ -16,108 +16,108 @@ mod fake {
     impl Add for u32x4 {
         type Output = u32x4;
 
-        fn add(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0.wrapping_add(rhs.0),
-                self.1.wrapping_add(rhs.1),
-                self.2.wrapping_add(rhs.2),
-                self.3.wrapping_add(rhs.3),
-            )
-        }
+        fn add(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl Sub for u32x4 {
         type Output = u32x4;
 
-        fn sub(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0.wrapping_sub(rhs.0),
-                self.1.wrapping_sub(rhs.1),
-                self.2.wrapping_sub(rhs.2),
-                self.3.wrapping_sub(rhs.3),
-            )
-        }
+        fn sub(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl BitAnd for u32x4 {
         type Output = u32x4;
 
-        fn bitand(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0 & rhs.0,
-                self.1 & rhs.1,
-                self.2 & rhs.2,
-                self.3 & rhs.3,
-            )
-        }
+        fn bitand(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl BitOr for u32x4 {
         type Output = u32x4;
 
-        fn bitor(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0 | rhs.0,
-                self.1 | rhs.1,
-                self.2 | rhs.2,
-                self.3 | rhs.3,
-            )
-        }
+        fn bitor(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl BitXor for u32x4 {
         type Output = u32x4;
 
-        fn bitxor(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0 ^ rhs.0,
-                self.1 ^ rhs.1,
-                self.2 ^ rhs.2,
-                self.3 ^ rhs.3,
-            )
-        }
+        fn bitxor(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl Shl<usize> for u32x4 {
         type Output = u32x4;
 
-        fn shl(self, amt: usize) -> u32x4 {
-            u32x4(self.0 << amt, self.1 << amt, self.2 << amt, self.3 << amt)
-        }
+        fn shl(self, amt: usize) -> u32x4 { unreachable!() 
+
+}
     }
 
     impl Shl<u32x4> for u32x4 {
         type Output = u32x4;
 
-        fn shl(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0 << rhs.0,
-                self.1 << rhs.1,
-                self.2 << rhs.2,
-                self.3 << rhs.3,
-            )
-        }
+        fn shl(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl Shr<usize> for u32x4 {
         type Output = u32x4;
 
-        fn shr(self, amt: usize) -> u32x4 {
-            u32x4(self.0 >> amt, self.1 >> amt, self.2 >> amt, self.3 >> amt)
-        }
+        fn shr(self, amt: usize) -> u32x4 { unreachable!() 
+
+}
     }
 
     impl Shr<u32x4> for u32x4 {
         type Output = u32x4;
 
-        fn shr(self, rhs: u32x4) -> u32x4 {
-            u32x4(
-                self.0 >> rhs.0,
-                self.1 >> rhs.1,
-                self.2 >> rhs.2,
-                self.3 >> rhs.3,
-            )
-        }
+        fn shr(self, rhs: u32x4) -> u32x4 { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     #[derive(Clone, Copy)]

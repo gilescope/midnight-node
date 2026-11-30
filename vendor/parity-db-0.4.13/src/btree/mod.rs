@@ -182,11 +182,11 @@ impl BTreeTable {
 		key: TableKeyQuery,
 		address: Address,
 		log: &impl LogQuery,
-	) -> Result<Option<(u8, Value)>> {
-		let tables = self.tables.read();
-		let btree = self.locked(&tables);
-		Column::get_value(key, address, btree, log)
-	}
+	) -> Result<Option<(u8, Value)>> { unreachable!() 
+
+
+
+}
 
 	pub fn flush(&self) -> Result<()> {
 		let tables = self.tables.read();

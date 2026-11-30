@@ -94,9 +94,9 @@ impl<R: Rounds, V: Variant> Generator for ChaChaCore<R, V> {
     // `Drop` impl of `BlockRng` calls this method and passes reference to
     // its internal buffer in `output`. So we zeroize its contents here.
     #[cfg(feature = "zeroize")]
-    fn drop(&mut self, output: &mut Self::Output) {
-        output.zeroize();
-    }
+    fn drop(&mut self, output: &mut Self::Output) { unreachable!() 
+
+}
 }
 
 macro_rules! impl_chacha_rng {

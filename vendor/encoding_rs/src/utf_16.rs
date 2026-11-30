@@ -33,12 +33,12 @@ impl Utf16Decoder {
             + if self.lead_surrogate == 0 { 0 } else { 2 }
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        checked_add(
-            1,
-            checked_div(byte_length.checked_add(self.additional_from_state()), 2),
-        )
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         checked_add(

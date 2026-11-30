@@ -282,23 +282,23 @@ impl<K: Key + 'static, V: Value + 'static> TableHandle for SystemTableDefinition
 impl<K: Key, V: Value> Sealed for SystemTableDefinition<'_, K, V> {}
 
 impl<K: Key + 'static, V: Value + 'static> Clone for SystemTableDefinition<'_, K, V> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: Value + 'static> Copy for SystemTableDefinition<'_, K, V> {}
 
 impl<K: Key + 'static, V: Value + 'static> Display for SystemTableDefinition<'_, K, V> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}<{}, {}>",
-            self.name,
-            K::type_name().name(),
-            V::type_name().name()
-        )
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Informational storage stats about the database
@@ -316,45 +316,45 @@ pub struct DatabaseStats {
 
 impl DatabaseStats {
     /// Maximum traversal distance to reach the deepest (key, value) pair, across all tables
-    pub fn tree_height(&self) -> u32 {
-        self.tree_height
-    }
+    pub fn tree_height(&self) -> u32 { unreachable!() 
+
+}
 
     /// Number of pages allocated
-    pub fn allocated_pages(&self) -> u64 {
-        self.allocated_pages
-    }
+    pub fn allocated_pages(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of leaf pages that store user data
-    pub fn leaf_pages(&self) -> u64 {
-        self.leaf_pages
-    }
+    pub fn leaf_pages(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of branch pages in btrees that store user data
-    pub fn branch_pages(&self) -> u64 {
-        self.branch_pages
-    }
+    pub fn branch_pages(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by keys and values that have been inserted.
     /// Does not include indexing overhead
-    pub fn stored_bytes(&self) -> u64 {
-        self.stored_leaf_bytes
-    }
+    pub fn stored_bytes(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by keys in internal branch pages, plus other metadata
-    pub fn metadata_bytes(&self) -> u64 {
-        self.metadata_bytes
-    }
+    pub fn metadata_bytes(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by fragmentation, both in data pages and internal metadata tables
-    pub fn fragmented_bytes(&self) -> u64 {
-        self.fragmented_bytes
-    }
+    pub fn fragmented_bytes(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes per page
-    pub fn page_size(&self) -> usize {
-        self.page_size
-    }
+    pub fn page_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -438,20 +438,20 @@ impl<'db, 's, K: Key + 'static, V: Value + 'static> SystemTable<'db, 's, K, V> {
         &mut self,
         key: impl Borrow<K::SelfType<'k>>,
         value: impl Borrow<V::SelfType<'v>>,
-    ) -> Result<Option<AccessGuard<'_, V>>> {
-        let value_len = V::as_bytes(value.borrow()).as_ref().len();
-        if value_len > MAX_VALUE_LENGTH {
-            return Err(StorageError::ValueTooLarge(value_len));
-        }
-        let key_len = K::as_bytes(key.borrow()).as_ref().len();
-        if key_len > MAX_VALUE_LENGTH {
-            return Err(StorageError::ValueTooLarge(key_len));
-        }
-        if value_len + key_len > MAX_PAIR_LENGTH {
-            return Err(StorageError::ValueTooLarge(value_len + key_len));
-        }
-        self.tree.insert(key.borrow(), value.borrow())
-    }
+    ) -> Result<Option<AccessGuard<'_, V>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn remove<'a>(
         &mut self,
@@ -602,10 +602,10 @@ impl TableNamespace<'_> {
         }
     }
 
-    fn set_root(&mut self, root: Option<BtreeHeader>) {
-        assert!(self.open_tables.is_empty());
-        self.table_tree.set_root(root);
-    }
+    fn set_root(&mut self, root: Option<BtreeHeader>) { unreachable!() 
+
+
+}
 
     #[track_caller]
     fn inner_open<K: Key + 'static, V: Value + 'static>(
@@ -631,22 +631,22 @@ impl TableNamespace<'_> {
         &mut self,
         transaction: &'txn WriteTransaction,
         definition: MultimapTableDefinition<K, V>,
-    ) -> Result<MultimapTable<'txn, K, V>, TableError> {
-        #[cfg(feature = "logging")]
-        debug!("Opening multimap table: {definition}");
-        let (root, length) = self.inner_open::<K, V>(definition.name(), TableType::Multimap)?;
-        self.set_dirty(transaction);
+    ) -> Result<MultimapTable<'txn, K, V>, TableError> { unreachable!() 
 
-        Ok(MultimapTable::new(
-            definition.name(),
-            root,
-            length,
-            self.freed_pages.clone(),
-            self.allocated_pages.clone(),
-            transaction.mem.clone(),
-            transaction,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[track_caller]
     pub fn open_table<'txn, K: Key + 'static, V: Value + 'static>(
@@ -675,13 +675,13 @@ impl TableNamespace<'_> {
         name: &str,
         new_name: &str,
         table_type: TableType,
-    ) -> Result<(), TableError> {
-        if let Some(location) = self.open_tables.get(name) {
-            return Err(TableError::TableAlreadyOpen(name.to_string(), location));
-        }
+    ) -> Result<(), TableError> { unreachable!() 
 
-        self.table_tree.rename_table(name, new_name, table_type)
-    }
+
+
+
+
+}
 
     #[track_caller]
     fn rename_table(
@@ -689,12 +689,12 @@ impl TableNamespace<'_> {
         transaction: &WriteTransaction,
         name: &str,
         new_name: &str,
-    ) -> Result<(), TableError> {
-        #[cfg(feature = "logging")]
-        debug!("Renaming table: {name} to {new_name}");
-        self.set_dirty(transaction);
-        self.inner_rename(name, new_name, TableType::Normal)
-    }
+    ) -> Result<(), TableError> { unreachable!() 
+
+
+
+
+}
 
     #[track_caller]
     fn rename_multimap_table(
@@ -702,45 +702,45 @@ impl TableNamespace<'_> {
         transaction: &WriteTransaction,
         name: &str,
         new_name: &str,
-    ) -> Result<(), TableError> {
-        #[cfg(feature = "logging")]
-        debug!("Renaming multimap table: {name} to {new_name}");
-        self.set_dirty(transaction);
-        self.inner_rename(name, new_name, TableType::Multimap)
-    }
+    ) -> Result<(), TableError> { unreachable!() 
+
+
+
+
+}
 
     #[track_caller]
-    fn inner_delete(&mut self, name: &str, table_type: TableType) -> Result<bool, TableError> {
-        if let Some(location) = self.open_tables.get(name) {
-            return Err(TableError::TableAlreadyOpen(name.to_string(), location));
-        }
+    fn inner_delete(&mut self, name: &str, table_type: TableType) -> Result<bool, TableError> { unreachable!() 
 
-        self.table_tree.delete_table(name, table_type)
-    }
+
+
+
+
+}
 
     #[track_caller]
     fn delete_table(
         &mut self,
         transaction: &WriteTransaction,
         name: &str,
-    ) -> Result<bool, TableError> {
-        #[cfg(feature = "logging")]
-        debug!("Deleting table: {name}");
-        self.set_dirty(transaction);
-        self.inner_delete(name, TableType::Normal)
-    }
+    ) -> Result<bool, TableError> { unreachable!() 
+
+
+
+
+}
 
     #[track_caller]
     fn delete_multimap_table(
         &mut self,
         transaction: &WriteTransaction,
         name: &str,
-    ) -> Result<bool, TableError> {
-        #[cfg(feature = "logging")]
-        debug!("Deleting multimap table: {name}");
-        self.set_dirty(transaction);
-        self.inner_delete(name, TableType::Multimap)
-    }
+    ) -> Result<bool, TableError> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn close_table<K: Key + 'static, V: Value + 'static>(
         &mut self,
@@ -812,27 +812,27 @@ impl WriteTransaction {
         self.shrink_policy = shrink_policy;
     }
 
-    pub(crate) fn pending_free_pages(&self) -> Result<bool> {
-        let mut system_tables = self.system_tables.lock().unwrap();
-        if system_tables
-            .open_system_table(self, DATA_FREED_TABLE)?
-            .tree
-            .get_root()
-            .is_some()
-        {
-            return Ok(true);
-        }
-        if system_tables
-            .open_system_table(self, SYSTEM_FREED_TABLE)?
-            .tree
-            .get_root()
-            .is_some()
-        {
-            return Ok(true);
-        }
+    pub(crate) fn pending_free_pages(&self) -> Result<bool> { unreachable!() 
 
-        Ok(false)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(debug_assertions)]
     pub fn print_allocated_page_debug(&self) {
@@ -946,34 +946,34 @@ impl WriteTransaction {
     ///
     /// Returns `[SavepointError::InvalidSavepoint`], if the transaction is "dirty" (any tables have been opened)
     /// or if the transaction's durability is less than `[Durability::Immediate]`
-    pub fn persistent_savepoint(&self) -> Result<u64, SavepointError> {
-        if self.durability != InternalDurability::Immediate {
-            return Err(SavepointError::InvalidSavepoint);
-        }
+    pub fn persistent_savepoint(&self) -> Result<u64, SavepointError> { unreachable!() 
 
-        let mut savepoint = self.ephemeral_savepoint()?;
 
-        let mut system_tables = self.system_tables.lock().unwrap();
 
-        let mut next_table = system_tables.open_system_table(self, NEXT_SAVEPOINT_TABLE)?;
-        next_table.insert((), savepoint.get_id().next())?;
-        drop(next_table);
 
-        let mut savepoint_table = system_tables.open_system_table(self, SAVEPOINT_TABLE)?;
-        savepoint_table.insert(
-            savepoint.get_id(),
-            SerializedSavepoint::from_savepoint(&savepoint),
-        )?;
 
-        savepoint.set_persistent();
 
-        self.created_persistent_savepoints
-            .lock()
-            .unwrap()
-            .insert(savepoint.get_id());
 
-        Ok(savepoint.get_id().0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn transaction_guard(&self) -> Arc<TransactionGuard> {
         self.transaction_guard.clone()
@@ -1040,165 +1040,165 @@ impl WriteTransaction {
     }
 
     // TODO: deduplicate this with the one in Database
-    fn allocate_read_transaction(&self) -> Result<TransactionGuard> {
-        let id = self
-            .transaction_tracker
-            .register_read_transaction(&self.mem)?;
+    fn allocate_read_transaction(&self) -> Result<TransactionGuard> { unreachable!() 
 
-        Ok(TransactionGuard::new_read(
-            id,
-            self.transaction_tracker.clone(),
-        ))
-    }
 
-    fn allocate_savepoint(&self) -> Result<(SavepointId, TransactionId)> {
-        let transaction_id = self.allocate_read_transaction()?.leak();
-        let id = self.transaction_tracker.allocate_savepoint(transaction_id);
-        Ok((id, transaction_id))
-    }
+
+
+
+
+
+
+}
+
+    fn allocate_savepoint(&self) -> Result<(SavepointId, TransactionId)> { unreachable!() 
+
+
+
+}
 
     /// Creates a snapshot of the current database state, which can be used to rollback the database
     ///
     /// This savepoint will be freed as soon as the returned `[Savepoint]` is dropped.
     ///
     /// Returns `[SavepointError::InvalidSavepoint`], if the transaction is "dirty" (any tables have been opened)
-    pub fn ephemeral_savepoint(&self) -> Result<Savepoint, SavepointError> {
-        if self.dirty.load(Ordering::Acquire) {
-            return Err(SavepointError::InvalidSavepoint);
-        }
+    pub fn ephemeral_savepoint(&self) -> Result<Savepoint, SavepointError> { unreachable!() 
 
-        let (id, transaction_id) = self.allocate_savepoint()?;
-        #[cfg(feature = "logging")]
-        debug!("Creating savepoint id={id:?}, txn_id={transaction_id:?}");
 
-        let root = self.mem.get_data_root();
-        let savepoint = Savepoint::new_ephemeral(
-            &self.mem,
-            self.transaction_tracker.clone(),
-            id,
-            transaction_id,
-            root,
-        );
 
-        Ok(savepoint)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Restore the state of the database to the given [`Savepoint`]
     ///
     /// Calling this method invalidates all [`Savepoint`]s created after savepoint
-    pub fn restore_savepoint(&mut self, savepoint: &Savepoint) -> Result<(), SavepointError> {
-        // Ensure that user does not try to restore a Savepoint that is from a different Database
-        assert_eq!(
-            std::ptr::from_ref(self.transaction_tracker.as_ref()),
-            savepoint.db_address()
-        );
+    pub fn restore_savepoint(&mut self, savepoint: &Savepoint) -> Result<(), SavepointError> { unreachable!() 
 
-        if !self
-            .transaction_tracker
-            .is_valid_savepoint(savepoint.get_id())
-        {
-            return Err(SavepointError::InvalidSavepoint);
-        }
-        #[cfg(feature = "logging")]
-        debug!(
-            "Beginning savepoint restore (id={:?}) in transaction id={:?}",
-            savepoint.get_id(),
-            self.transaction_id
-        );
-        // Restoring a savepoint that reverted a file format or checksum type change could corrupt
-        // the database
-        assert_eq!(self.mem.get_version(), savepoint.get_version());
-        self.dirty.store(true, Ordering::Release);
 
-        // Restoring a savepoint needs to accomplish the following:
-        // 1) restore the table tree. This is trivial, since we have the old root
-        // 1a) we also filter the freed tree to remove any pages referenced by the old root
-        // 2) free all pages that were allocated since the savepoint and are unreachable
-        //    from the restored table tree root. Here we diff the reachable pages from the old
-        //    and new roots
-        // 3) update the system tree to remove invalid persistent savepoints.
 
-        // 1) restore the table tree
-        {
-            self.tables
-                .lock()
-                .unwrap()
-                .set_root(savepoint.get_user_root());
-        }
 
-        // 1a) purge all transactions that happened after the savepoint from the data freed tree
-        let txn_id = savepoint.get_transaction_id().next().raw_id();
-        {
-            let lower = TransactionIdWithPagination {
-                transaction_id: txn_id,
-                pagination_id: 0,
-            };
-            let mut system_tables = self.system_tables.lock().unwrap();
-            let mut data_freed = system_tables.open_system_table(self, DATA_FREED_TABLE)?;
-            for entry in data_freed.extract_from_if(lower.., |_, _| true)? {
-                entry?;
-            }
-            // No need to process the system freed table, because it only rolls forward
-        }
 
-        // 2) queue all pages that became unreachable
-        {
-            let tables = self.tables.lock().unwrap();
-            let mut data_freed_pages = tables.freed_pages.lock().unwrap();
-            let mut system_tables = self.system_tables.lock().unwrap();
-            let data_allocated = system_tables.open_system_table(self, DATA_ALLOCATED_TABLE)?;
-            let lower = TransactionIdWithPagination {
-                transaction_id: txn_id,
-                pagination_id: 0,
-            };
-            for entry in data_allocated.range(lower..)? {
-                let (_, value) = entry?;
-                for i in 0..value.value().len() {
-                    data_freed_pages.push(value.value().get(i));
-                }
-            }
-        }
 
-        // 3) Invalidate all savepoints that are newer than the one being applied to prevent the user
-        // from later trying to restore a savepoint "on another timeline"
-        self.transaction_tracker
-            .invalidate_savepoints_after(savepoint.get_id());
-        for persistent_savepoint in self.list_persistent_savepoints()? {
-            if persistent_savepoint > savepoint.get_id().0 {
-                self.delete_persistent_savepoint(persistent_savepoint)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the desired durability level for writes made in this transaction
     /// Defaults to [`Durability::Immediate`]
     ///
     /// If a persistent savepoint has been created or deleted, in this transaction, the durability may not
     /// be reduced below [`Durability::Immediate`]
-    pub fn set_durability(&mut self, durability: Durability) -> Result<(), SetDurabilityError> {
-        let created = !self
-            .created_persistent_savepoints
-            .lock()
-            .unwrap()
-            .is_empty();
-        let deleted = !self
-            .deleted_persistent_savepoints
-            .lock()
-            .unwrap()
-            .is_empty();
-        if (created || deleted) && !matches!(durability, Durability::Immediate) {
-            return Err(SetDurabilityError::PersistentSavepointModified);
-        }
+    pub fn set_durability(&mut self, durability: Durability) -> Result<(), SetDurabilityError> { unreachable!() 
 
-        self.durability = match durability {
-            Durability::None => InternalDurability::None,
-            Durability::Immediate => InternalDurability::Immediate,
-        };
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Enable or disable 2-phase commit (defaults to disabled)
     ///
@@ -1239,9 +1239,9 @@ impl WriteTransaction {
     /// database process to crash, can cause the database to crash with the god byte primary bit
     /// pointing to an invalid commit slot, leaving the database in an invalid, potentially attacker-
     /// controlled state.
-    pub fn set_two_phase_commit(&mut self, enabled: bool) {
-        self.two_phase_commit = enabled;
-    }
+    pub fn set_two_phase_commit(&mut self, enabled: bool) { unreachable!() 
+
+}
 
     /// Enable or disable quick-repair (defaults to disabled)
     ///
@@ -1275,12 +1275,12 @@ impl WriteTransaction {
     pub fn open_multimap_table<'txn, K: Key + 'static, V: Key + 'static>(
         &'txn self,
         definition: MultimapTableDefinition<K, V>,
-    ) -> Result<MultimapTable<'txn, K, V>, TableError> {
-        self.tables
-            .lock()
-            .unwrap()
-            .open_multimap_table(self, definition)
-    }
+    ) -> Result<MultimapTable<'txn, K, V>, TableError> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn close_table<K: Key + 'static, V: Value + 'static>(
         &self,
@@ -1296,40 +1296,40 @@ impl WriteTransaction {
         &self,
         definition: impl TableHandle,
         new_name: impl TableHandle,
-    ) -> Result<(), TableError> {
-        let name = definition.name().to_string();
-        // Drop the definition so that callers can pass in a `Table` to rename, without getting a TableAlreadyOpen error
-        drop(definition);
-        self.tables
-            .lock()
-            .unwrap()
-            .rename_table(self, &name, new_name.name())
-    }
+    ) -> Result<(), TableError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Rename the given multimap table
     pub fn rename_multimap_table(
         &self,
         definition: impl MultimapTableHandle,
         new_name: impl MultimapTableHandle,
-    ) -> Result<(), TableError> {
-        let name = definition.name().to_string();
-        // Drop the definition so that callers can pass in a `MultimapTable` to rename, without getting a TableAlreadyOpen error
-        drop(definition);
-        self.tables
-            .lock()
-            .unwrap()
-            .rename_multimap_table(self, &name, new_name.name())
-    }
+    ) -> Result<(), TableError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Delete the given table
     ///
     /// Returns a bool indicating whether the table existed
-    pub fn delete_table(&self, definition: impl TableHandle) -> Result<bool, TableError> {
-        let name = definition.name().to_string();
-        // Drop the definition so that callers can pass in a `Table` or `MultimapTable` to delete, without getting a TableAlreadyOpen error
-        drop(definition);
-        self.tables.lock().unwrap().delete_table(self, &name)
-    }
+    pub fn delete_table(&self, definition: impl TableHandle) -> Result<bool, TableError> { unreachable!() 
+
+
+
+
+}
 
     /// Delete the given table
     ///
@@ -1337,15 +1337,15 @@ impl WriteTransaction {
     pub fn delete_multimap_table(
         &self,
         definition: impl MultimapTableHandle,
-    ) -> Result<bool, TableError> {
-        let name = definition.name().to_string();
-        // Drop the definition so that callers can pass in a `Table` or `MultimapTable` to delete, without getting a TableAlreadyOpen error
-        drop(definition);
-        self.tables
-            .lock()
-            .unwrap()
-            .delete_multimap_table(self, &name)
-    }
+    ) -> Result<bool, TableError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// List all the tables
     pub fn list_tables(&self) -> Result<impl Iterator<Item = UntypedTableHandle> + '_> {
@@ -1686,63 +1686,63 @@ impl WriteTransaction {
 
     // Relocate pages to lower number regions/pages
     // Returns true if a page(s) was moved
-    pub(crate) fn compact_pages(&mut self) -> Result<bool> {
-        let mut progress = false;
+    pub(crate) fn compact_pages(&mut self) -> Result<bool> { unreachable!() 
 
-        // Find the 1M highest pages
-        let mut highest_pages = BTreeMap::new();
-        let mut tables = self.tables.lock().unwrap();
-        let table_tree = &mut tables.table_tree;
-        table_tree.highest_index_pages(MAX_PAGES_PER_COMPACTION, &mut highest_pages)?;
-        let mut system_tables = self.system_tables.lock().unwrap();
-        let system_table_tree = &mut system_tables.table_tree;
-        system_table_tree.highest_index_pages(MAX_PAGES_PER_COMPACTION, &mut highest_pages)?;
 
-        // Calculate how many of them can be relocated to lower pages, starting from the last page
-        let mut relocation_map = HashMap::new();
-        for path in highest_pages.into_values().rev() {
-            if relocation_map.contains_key(&path.page_number()) {
-                continue;
-            }
-            let old_page = self.mem.get_page(path.page_number())?;
-            let mut new_page = self.mem.allocate_lowest(old_page.memory().len())?;
-            let new_page_number = new_page.get_page_number();
-            // We have to copy at least the page type into the new page.
-            // Otherwise its cache priority will be calculated incorrectly
-            new_page.memory_mut()[0] = old_page.memory()[0];
-            drop(new_page);
-            // We're able to move this to a lower page, so insert it and rewrite all its parents
-            if new_page_number < path.page_number() {
-                relocation_map.insert(path.page_number(), new_page_number);
-                for parent in path.parents() {
-                    if relocation_map.contains_key(parent) {
-                        continue;
-                    }
-                    let old_parent = self.mem.get_page(*parent)?;
-                    let mut new_page = self.mem.allocate_lowest(old_parent.memory().len())?;
-                    let new_page_number = new_page.get_page_number();
-                    // We have to copy at least the page type into the new page.
-                    // Otherwise its cache priority will be calculated incorrectly
-                    new_page.memory_mut()[0] = old_parent.memory()[0];
-                    drop(new_page);
-                    relocation_map.insert(*parent, new_page_number);
-                }
-            } else {
-                self.mem
-                    .free(new_page_number, &mut PageTrackerPolicy::Ignore);
-                break;
-            }
-        }
 
-        if !relocation_map.is_empty() {
-            progress = true;
-        }
 
-        table_tree.relocate_tables(&relocation_map)?;
-        system_table_tree.relocate_tables(&relocation_map)?;
 
-        Ok(progress)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // NOTE: must be called before store_system_freed_pages() during commit, since this can create
     // more pages freed by the current transaction
@@ -1930,76 +1930,76 @@ impl WriteTransaction {
     }
 
     /// Retrieves information about storage usage in the database
-    pub fn stats(&self) -> Result<DatabaseStats> {
-        let tables = self.tables.lock().unwrap();
-        let table_tree = &tables.table_tree;
-        let data_tree_stats = table_tree.stats()?;
+    pub fn stats(&self) -> Result<DatabaseStats> { unreachable!() 
 
-        let system_tables = self.system_tables.lock().unwrap();
-        let system_table_tree = &system_tables.table_tree;
-        let system_tree_stats = system_table_tree.stats()?;
 
-        let total_metadata_bytes = data_tree_stats.metadata_bytes()
-            + system_tree_stats.metadata_bytes
-            + system_tree_stats.stored_leaf_bytes;
-        let total_fragmented = data_tree_stats.fragmented_bytes()
-            + system_tree_stats.fragmented_bytes
-            + self.mem.count_free_pages()? * (self.mem.get_page_size() as u64);
 
-        Ok(DatabaseStats {
-            tree_height: data_tree_stats.tree_height(),
-            allocated_pages: self.mem.count_allocated_pages()?,
-            leaf_pages: data_tree_stats.leaf_pages(),
-            branch_pages: data_tree_stats.branch_pages(),
-            stored_leaf_bytes: data_tree_stats.stored_bytes(),
-            metadata_bytes: total_metadata_bytes,
-            fragmented_bytes: total_fragmented,
-            page_size: self.mem.get_page_size(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn print_debug(&self) -> Result {
-        // Flush any pending updates to make sure we get the latest root
-        let mut tables = self.tables.lock().unwrap();
-        if let Some(page) = tables
-            .table_tree
-            .flush_table_root_updates()
-            .unwrap()
-            .finalize_dirty_checksums()
-            .unwrap()
-        {
-            eprintln!("Master tree:");
-            let master_tree: Btree<&str, InternalTableDefinition> = Btree::new(
-                Some(page),
-                PageHint::None,
-                self.transaction_guard.clone(),
-                self.mem.clone(),
-            )?;
-            master_tree.print_debug(true)?;
-        }
+    pub(crate) fn print_debug(&self) -> Result { unreachable!() 
 
-        // Flush any pending updates to make sure we get the latest root
-        let mut system_tables = self.system_tables.lock().unwrap();
-        if let Some(page) = system_tables
-            .table_tree
-            .flush_table_root_updates()
-            .unwrap()
-            .finalize_dirty_checksums()
-            .unwrap()
-        {
-            eprintln!("System tree:");
-            let master_tree: Btree<&str, InternalTableDefinition> = Btree::new(
-                Some(page),
-                PageHint::None,
-                self.transaction_guard.clone(),
-                self.mem.clone(),
-            )?;
-            master_tree.print_debug(true)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for WriteTransaction {
@@ -2068,81 +2068,81 @@ impl ReadTransaction {
     pub fn open_untyped_table(
         &self,
         handle: impl TableHandle,
-    ) -> Result<ReadOnlyUntypedTable, TableError> {
-        let header = self
-            .tree
-            .get_table_untyped(handle.name(), TableType::Normal)?
-            .ok_or_else(|| TableError::TableDoesNotExist(handle.name().to_string()))?;
+    ) -> Result<ReadOnlyUntypedTable, TableError> { unreachable!() 
 
-        match header {
-            InternalTableDefinition::Normal {
-                table_root,
-                fixed_key_size,
-                fixed_value_size,
-                ..
-            } => Ok(ReadOnlyUntypedTable::new(
-                table_root,
-                fixed_key_size,
-                fixed_value_size,
-                self.mem.clone(),
-            )),
-            InternalTableDefinition::Multimap { .. } => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Open the given table
     pub fn open_multimap_table<K: Key + 'static, V: Key + 'static>(
         &self,
         definition: MultimapTableDefinition<K, V>,
-    ) -> Result<ReadOnlyMultimapTable<K, V>, TableError> {
-        let header = self
-            .tree
-            .get_table::<K, V>(definition.name(), TableType::Multimap)?
-            .ok_or_else(|| TableError::TableDoesNotExist(definition.name().to_string()))?;
+    ) -> Result<ReadOnlyMultimapTable<K, V>, TableError> { unreachable!() 
 
-        match header {
-            InternalTableDefinition::Normal { .. } => unreachable!(),
-            InternalTableDefinition::Multimap {
-                table_root,
-                table_length,
-                ..
-            } => Ok(ReadOnlyMultimapTable::new(
-                table_root,
-                table_length,
-                PageHint::Clean,
-                self.tree.transaction_guard().clone(),
-                self.mem.clone(),
-            )?),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Open the given table without a type
     pub fn open_untyped_multimap_table(
         &self,
         handle: impl MultimapTableHandle,
-    ) -> Result<ReadOnlyUntypedMultimapTable, TableError> {
-        let header = self
-            .tree
-            .get_table_untyped(handle.name(), TableType::Multimap)?
-            .ok_or_else(|| TableError::TableDoesNotExist(handle.name().to_string()))?;
+    ) -> Result<ReadOnlyUntypedMultimapTable, TableError> { unreachable!() 
 
-        match header {
-            InternalTableDefinition::Normal { .. } => unreachable!(),
-            InternalTableDefinition::Multimap {
-                table_root,
-                table_length,
-                fixed_key_size,
-                fixed_value_size,
-                ..
-            } => Ok(ReadOnlyUntypedMultimapTable::new(
-                table_root,
-                table_length,
-                fixed_key_size,
-                fixed_value_size,
-                self.mem.clone(),
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// List all the tables
     pub fn list_tables(&self) -> Result<impl Iterator<Item = UntypedTableHandle>> {
@@ -2165,13 +2165,13 @@ impl ReadTransaction {
     /// This method can be used to ensure that there are no outstanding objects remaining.
     ///
     /// Returns `ReadTransactionStillInUse` error if a table or other object retrieved from the transaction still references this transaction
-    pub fn close(self) -> Result<(), TransactionError> {
-        if Arc::strong_count(self.tree.transaction_guard()) > 1 {
-            return Err(TransactionError::ReadTransactionStillInUse(Box::new(self)));
-        }
-        // No-op, just drop ourself
-        Ok(())
-    }
+    pub fn close(self) -> Result<(), TransactionError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Debug for ReadTransaction {

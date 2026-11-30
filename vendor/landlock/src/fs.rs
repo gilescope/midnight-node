@@ -158,9 +158,9 @@ impl AccessFs {
     }
 
     /// Gets the access rights legitimate for non-directory files.
-    pub fn from_file(abi: ABI) -> BitFlags<Self> {
-        Self::from_all(abi) & ACCESS_FILE
-    }
+    pub fn from_file(abi: ABI) -> BitFlags<Self> { unreachable!() 
+
+}
 }
 
 #[test]
@@ -414,9 +414,9 @@ impl<F> OptionCompatLevelMut for PathBeneath<F> {
 }
 
 impl<F> OptionCompatLevelMut for &mut PathBeneath<F> {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat_level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl<F> Compatible for PathBeneath<F> {}

@@ -131,9 +131,9 @@ pub struct Relaxed<N: ?Sized>(N);
 
 impl<N> Relaxed<N> {
     /// Create a new `Relaxed` with the given notification.
-    fn new(inner: N) -> Self {
-        Self(inner)
-    }
+    fn new(inner: N) -> Self { unreachable!() 
+
+}
 }
 
 impl<N> NotificationPrivate for Relaxed<N>
@@ -142,21 +142,21 @@ where
 {
     type Tag = N::Tag;
 
-    fn is_additional(&self, i: Internal) -> bool {
-        self.0.is_additional(i)
-    }
+    fn is_additional(&self, i: Internal) -> bool { unreachable!() 
 
-    fn fence(&self, _: Internal) {
-        // Don't emit a fence.
-    }
+}
 
-    fn count(&self, i: Internal) -> usize {
-        self.0.count(i)
-    }
+    fn fence(&self, _: Internal) { unreachable!() 
 
-    fn next_tag(&mut self, i: Internal) -> Self::Tag {
-        self.0.next_tag(i)
-    }
+}
+
+    fn count(&self, i: Internal) -> usize { unreachable!() 
+
+}
+
+    fn next_tag(&mut self, i: Internal) -> Self::Tag { unreachable!() 
+
+}
 }
 
 /// Use a tag to notify listeners.
@@ -174,9 +174,9 @@ impl<N: ?Sized, T> Tag<N, T> {
     fn new(tag: T, inner: N) -> Self
     where
         N: Sized,
-    {
-        Self { tag, inner }
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -187,21 +187,21 @@ where
 {
     type Tag = T;
 
-    fn is_additional(&self, i: Internal) -> bool {
-        self.inner.is_additional(i)
-    }
+    fn is_additional(&self, i: Internal) -> bool { unreachable!() 
 
-    fn fence(&self, i: Internal) {
-        self.inner.fence(i);
-    }
+}
 
-    fn count(&self, i: Internal) -> usize {
-        self.inner.count(i)
-    }
+    fn fence(&self, i: Internal) { unreachable!() 
 
-    fn next_tag(&mut self, _: Internal) -> Self::Tag {
-        self.tag.clone()
-    }
+}
+
+    fn count(&self, i: Internal) -> usize { unreachable!() 
+
+}
+
+    fn next_tag(&mut self, _: Internal) -> Self::Tag { unreachable!() 
+
+}
 }
 
 /// Use a function to generate a tag to notify listeners.
@@ -214,28 +214,28 @@ pub struct TagWith<N: ?Sized, F> {
 
 #[cfg(feature = "std")]
 impl<N: fmt::Debug, F> fmt::Debug for TagWith<N, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        struct Ellipses;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        impl fmt::Debug for Ellipses {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.write_str("..")
-            }
-        }
 
-        f.debug_struct("TagWith")
-            .field("tag", &Ellipses)
-            .field("inner", &self.inner)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<N, F> TagWith<N, F> {
     /// Create a new `TagFn` with the given tag function and notification.
-    fn new(tag: F, inner: N) -> Self {
-        Self { tag, inner }
-    }
+    fn new(tag: F, inner: N) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -246,21 +246,21 @@ where
 {
     type Tag = T;
 
-    fn is_additional(&self, i: Internal) -> bool {
-        self.inner.is_additional(i)
-    }
+    fn is_additional(&self, i: Internal) -> bool { unreachable!() 
 
-    fn fence(&self, i: Internal) {
-        self.inner.fence(i);
-    }
+}
 
-    fn count(&self, i: Internal) -> usize {
-        self.inner.count(i)
-    }
+    fn fence(&self, i: Internal) { unreachable!() 
 
-    fn next_tag(&mut self, _: Internal) -> Self::Tag {
-        (self.tag)()
-    }
+}
+
+    fn count(&self, i: Internal) -> usize { unreachable!() 
+
+}
+
+    fn next_tag(&mut self, _: Internal) -> Self::Tag { unreachable!() 
+
+}
 }
 
 /// A generic notification.
@@ -293,9 +293,9 @@ impl<T, F: TagProducer<Tag = T>> NotificationPrivate for GenericNotify<F> {
         self.additional
     }
 
-    fn fence(&self, _: Internal) {
-        // Don't emit a fence.
-    }
+    fn fence(&self, _: Internal) { unreachable!() 
+
+}
 
     fn count(&self, _: Internal) -> usize {
         self.count
@@ -464,9 +464,9 @@ pub trait IntoNotification: __private::Sealed {
     fn relaxed(self) -> Relaxed<Self::Notify>
     where
         Self: Sized,
-    {
-        Relaxed::new(self.into_notification())
-    }
+    { unreachable!() 
+
+}
 
     /// Use a tag with this notification.
     ///
@@ -503,9 +503,9 @@ pub trait IntoNotification: __private::Sealed {
     fn tag<T: Clone>(self, tag: T) -> Tag<Self::Notify, T>
     where
         Self: Sized + IntoNotification<Tag = ()>,
-    {
-        Tag::new(tag, self.into_notification())
-    }
+    { unreachable!() 
+
+}
 
     /// Use a function to generate a tag with this notification.
     ///
@@ -540,9 +540,9 @@ pub trait IntoNotification: __private::Sealed {
     where
         Self: Sized + IntoNotification<Tag = ()>,
         F: FnMut() -> T,
-    {
-        TagWith::new(tag, self.into_notification())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<N: Notification> IntoNotification for N {

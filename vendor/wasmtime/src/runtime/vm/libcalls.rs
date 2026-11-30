@@ -283,19 +283,19 @@ unsafe fn table_grow_cont_obj(
     // A None value is indicated by the pointer being null.
     init_value_contref: *mut u8,
     init_value_revision: u64,
-) -> Result<Option<AllocationSize>> {
-    let defined_table_index = DefinedTableIndex::from_u32(defined_table_index);
-    let table_index = instance.env_module().table_index(defined_table_index);
-    debug_assert!(matches!(
-        instance.as_mut().table_element_type(table_index),
-        TableElementType::Cont,
-    ));
-    let element =
-        unsafe { VMContObj::from_raw_parts(init_value_contref, init_value_revision).into() };
-    let result = instance
-        .defined_table_grow(store, defined_table_index, delta, element)?
-        .map(AllocationSize);
-    Ok(result)
+) -> Result<Option<AllocationSize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Implementation of `table.fill` for `funcref`s.
@@ -354,17 +354,17 @@ unsafe fn table_fill_cont_obj(
     value_contref: *mut u8,
     value_revision: u64,
     len: u64,
-) -> Result<()> {
-    let table_index = DefinedTableIndex::from_u32(table_index);
-    let table = instance.get_defined_table(table_index);
-    match table.element_type() {
-        TableElementType::Cont => {
-            let contobj = unsafe { VMContObj::from_raw_parts(value_contref, value_revision) };
-            table.fill(store.optional_gc_store_mut(), dst, contobj.into(), len)?;
-            Ok(())
-        }
-        _ => panic!("Wrong table filling function"),
-    }
+) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 // Implementation of `table.copy`.
@@ -517,13 +517,13 @@ unsafe fn table_get_lazy_init_func_ref(
 
 /// Drop a GC reference.
 #[cfg(feature = "gc-drc")]
-unsafe fn drop_gc_ref(store: &mut dyn VMStore, _instance: Pin<&mut Instance>, gc_ref: u32) {
-    log::trace!("libcalls::drop_gc_ref({gc_ref:#x})");
-    let gc_ref = VMGcRef::from_raw_u32(gc_ref).expect("non-null VMGcRef");
-    store
-        .store_opaque_mut()
-        .unwrap_gc_store_mut()
-        .drop_gc_ref(gc_ref);
+unsafe fn drop_gc_ref(store: &mut dyn VMStore, _instance: Pin<&mut Instance>, gc_ref: u32) { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Grow the GC heap.
@@ -566,47 +566,47 @@ unsafe fn gc_alloc_raw(
     module_interned_type_index: u32,
     size: u32,
     align: u32,
-) -> Result<core::num::NonZeroU32> {
-    use crate::vm::VMGcHeader;
-    use core::alloc::Layout;
-    use wasmtime_environ::{ModuleInternedTypeIndex, VMGcKind};
+) -> Result<core::num::NonZeroU32> { unreachable!() 
 
-    let kind = VMGcKind::from_high_bits_of_u32(kind_and_reserved);
-    log::trace!("gc_alloc_raw(kind={kind:?}, size={size}, align={align})");
 
-    let module = instance
-        .runtime_module()
-        .expect("should never allocate GC types defined in a dummy module");
 
-    let module_interned_type_index = ModuleInternedTypeIndex::from_u32(module_interned_type_index);
-    let shared_type_index = module
-        .signatures()
-        .shared_type(module_interned_type_index)
-        .expect("should have engine type index for module type index");
 
-    let mut header = VMGcHeader::from_kind_and_index(kind, shared_type_index);
-    header.set_reserved_u26(kind_and_reserved & VMGcKind::UNUSED_MASK);
 
-    let size = usize::try_from(size).unwrap();
-    let align = usize::try_from(align).unwrap();
-    assert!(align.is_power_of_two());
-    let layout = Layout::from_size_align(size, align).map_err(|e| {
-        let err = Error::from(crate::Trap::AllocationTooLarge);
-        err.context(e)
-    })?;
 
-    let store = store.store_opaque_mut();
-    let gc_ref = unsafe {
-        store.retry_after_gc_maybe_async((), |store, ()| {
-            store
-                .unwrap_gc_store_mut()
-                .alloc_raw(header, layout)?
-                .map_err(|bytes_needed| crate::GcHeapOutOfMemory::new((), bytes_needed).into())
-        })?
-    };
 
-    let raw = store.unwrap_gc_store_mut().expose_gc_ref_to_wasm(gc_ref);
-    Ok(raw)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Intern a `funcref` into the GC heap, returning its `FuncRefTableId`.
@@ -1151,24 +1151,24 @@ unsafe fn check_malloc(
     instance: Pin<&mut Instance>,
     addr: u32,
     len: u32,
-) -> Result<()> {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        let result = wmemcheck_state.malloc(addr as usize, len as usize);
-        wmemcheck_state.memcheck_on();
-        match result {
-            Ok(()) => {}
-            Err(DoubleMalloc { addr, len }) => {
-                bail!("Double malloc at addr {:#x} of size {}", addr, len)
-            }
-            Err(OutOfBounds { addr, len }) => {
-                bail!("Malloc out of bounds at addr {:#x} of size {}", addr, len);
-            }
-            _ => {
-                panic!("unreachable")
-            }
-        }
-    }
-    Ok(())
+) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Hook for validating free using wmemcheck_state.
@@ -1177,21 +1177,21 @@ unsafe fn check_free(
     _store: &mut dyn VMStore,
     instance: Pin<&mut Instance>,
     addr: u32,
-) -> Result<()> {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        let result = wmemcheck_state.free(addr as usize);
-        wmemcheck_state.memcheck_on();
-        match result {
-            Ok(()) => {}
-            Err(InvalidFree { addr }) => {
-                bail!("Invalid free at addr {:#x}", addr)
-            }
-            _ => {
-                panic!("unreachable")
-            }
-        }
-    }
-    Ok(())
+) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Hook for validating load using wmemcheck_state.
@@ -1202,23 +1202,23 @@ fn check_load(
     num_bytes: u32,
     addr: u32,
     offset: u32,
-) -> Result<()> {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        let result = wmemcheck_state.read(addr as usize + offset as usize, num_bytes as usize);
-        match result {
-            Ok(()) => {}
-            Err(InvalidRead { addr, len }) => {
-                bail!("Invalid load at addr {:#x} of size {}", addr, len);
-            }
-            Err(OutOfBounds { addr, len }) => {
-                bail!("Load out of bounds at addr {:#x} of size {}", addr, len);
-            }
-            _ => {
-                panic!("unreachable")
-            }
-        }
-    }
-    Ok(())
+) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Hook for validating store using wmemcheck_state.
@@ -1229,60 +1229,60 @@ fn check_store(
     num_bytes: u32,
     addr: u32,
     offset: u32,
-) -> Result<()> {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        let result = wmemcheck_state.write(addr as usize + offset as usize, num_bytes as usize);
-        match result {
-            Ok(()) => {}
-            Err(InvalidWrite { addr, len }) => {
-                bail!("Invalid store at addr {:#x} of size {}", addr, len)
-            }
-            Err(OutOfBounds { addr, len }) => {
-                bail!("Store out of bounds at addr {:#x} of size {}", addr, len)
-            }
-            _ => {
-                panic!("unreachable")
-            }
-        }
-    }
-    Ok(())
+) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Hook for turning wmemcheck load/store validation off when entering a malloc function.
 #[cfg(feature = "wmemcheck")]
-fn malloc_start(_store: &mut dyn VMStore, instance: Pin<&mut Instance>) {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        wmemcheck_state.memcheck_off();
-    }
+fn malloc_start(_store: &mut dyn VMStore, instance: Pin<&mut Instance>) { unreachable!() 
+
+
+
 }
 
 // Hook for turning wmemcheck load/store validation off when entering a free function.
 #[cfg(feature = "wmemcheck")]
-fn free_start(_store: &mut dyn VMStore, instance: Pin<&mut Instance>) {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        wmemcheck_state.memcheck_off();
-    }
+fn free_start(_store: &mut dyn VMStore, instance: Pin<&mut Instance>) { unreachable!() 
+
+
+
 }
 
 // Hook for tracking wasm stack updates using wmemcheck_state.
 #[cfg(feature = "wmemcheck")]
-fn update_stack_pointer(_store: &mut dyn VMStore, _instance: Pin<&mut Instance>, _value: u32) {
-    // TODO: stack-tracing has yet to be finalized. All memory below
-    // the address of the top of the stack is marked as valid for
-    // loads and stores.
-    // if let Some(wmemcheck_state) = &mut instance.wmemcheck_state {
-    //     instance.wmemcheck_state.update_stack_pointer(value as usize);
-    // }
+fn update_stack_pointer(_store: &mut dyn VMStore, _instance: Pin<&mut Instance>, _value: u32) { unreachable!() 
+
+
+
+
+
+
 }
 
 // Hook updating wmemcheck_state memory state vector every time memory.grow is called.
 #[cfg(feature = "wmemcheck")]
-fn update_mem_size(_store: &mut dyn VMStore, instance: Pin<&mut Instance>, num_pages: u32) {
-    if let Some(wmemcheck_state) = instance.wmemcheck_state_mut() {
-        const KIB: usize = 1024;
-        let num_bytes = num_pages as usize * 64 * KIB;
-        wmemcheck_state.update_mem_size(num_bytes);
-    }
+fn update_mem_size(_store: &mut dyn VMStore, instance: Pin<&mut Instance>, num_pages: u32) { unreachable!() 
+
+
+
+
+
 }
 
 fn floor_f32(_store: &mut dyn VMStore, _instance: Pin<&mut Instance>, val: f32) -> f32 {
@@ -1538,8 +1538,8 @@ fn cont_new(
     func: *mut u8,
     param_count: u32,
     result_count: u32,
-) -> Result<Option<AllocationSize>, TrapReason> {
-    let ans =
-        crate::vm::stack_switching::cont_new(store, instance, func, param_count, result_count)?;
-    Ok(Some(AllocationSize(ans.cast::<u8>() as usize)))
+) -> Result<Option<AllocationSize>, TrapReason> { unreachable!() 
+
+
+
 }

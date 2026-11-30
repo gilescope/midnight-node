@@ -59,47 +59,47 @@ const PIO4: f64 = 7.85398163397448278999e-01; /* 3FE921FB, 54442D18 */
 const PIO4_LO: f64 = 3.06161699786838301793e-17; /* 3C81A626, 33145C07 */
 
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub(crate) fn k_tan(mut x: f64, mut y: f64, odd: i32) -> f64 {
-    let hx = (f64::to_bits(x) >> 32) as u32;
-    let big = (hx & 0x7fffffff) >= 0x3FE59428; /* |x| >= 0.6744 */
-    if big {
-        let sign = hx >> 31;
-        if sign != 0 {
-            x = -x;
-            y = -y;
-        }
-        x = (PIO4 - x) + (PIO4_LO - y);
-        y = 0.0;
-    }
-    let z = x * x;
-    let w = z * z;
-    /*
-     * Break x^5*(T[1]+x^2*T[2]+...) into
-     * x^5(T[1]+x^4*T[3]+...+x^20*T[11]) +
-     * x^5(x^2*(T[2]+x^4*T[4]+...+x^22*[T12]))
-     */
-    let r = T[1] + w * (T[3] + w * (T[5] + w * (T[7] + w * (T[9] + w * T[11]))));
-    let v = z * (T[2] + w * (T[4] + w * (T[6] + w * (T[8] + w * (T[10] + w * T[12])))));
-    let s = z * x;
-    let r = y + z * (s * (r + v) + y) + s * T[0];
-    let w = x + r;
-    if big {
-        let sign = hx >> 31;
-        let s = 1.0 - 2.0 * odd as f64;
-        let v = s - 2.0 * (x + (r - w * w / (w + s)));
-        return if sign != 0 { -v } else { v };
-    }
-    if odd == 0 {
-        return w;
-    }
-    /* -1.0/(x+r) has up to 2ulp error, so compute it accurately */
-    let w0 = zero_low_word(w);
-    let v = r - (w0 - x); /* w0+v = r+x */
-    let a = -1.0 / w;
-    let a0 = zero_low_word(a);
-    a0 + a * (1.0 + a0 * w0 + a0 * v)
+pub(crate) fn k_tan(mut x: f64, mut y: f64, odd: i32) -> f64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn zero_low_word(x: f64) -> f64 {
-    f64::from_bits(f64::to_bits(x) & 0xFFFF_FFFF_0000_0000)
+fn zero_low_word(x: f64) -> f64 { unreachable!() 
+
 }

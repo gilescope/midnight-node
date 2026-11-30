@@ -112,9 +112,9 @@ bitflags! {
 pub fn move_into_link_name_space(
     fd: BorrowedFd<'_>,
     allowed_type: Option<LinkNameSpaceType>,
-) -> io::Result<()> {
-    let allowed_type = allowed_type.map_or(0, |t| t as c_int);
-    syscalls::setns(fd, allowed_type).map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
 /// Atomically move the calling thread into one or more of the same namespaces
@@ -130,18 +130,18 @@ pub fn move_into_link_name_space(
 pub fn move_into_thread_name_spaces(
     fd: BorrowedFd<'_>,
     allowed_types: ThreadNameSpaceType,
-) -> io::Result<()> {
-    syscalls::setns(fd, allowed_types.bits() as c_int).map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `unshare(flags)`—Deprecated in favor of [`unshare_unsafe`].
 ///
 /// This function should be unsafe; see the safety comment on `unshare_unsafe`.
 #[deprecated(since = "1.1.0", note = "Use `unshare_unsafe`")]
-pub fn unshare(flags: UnshareFlags) -> io::Result<()> {
-    // SAFETY: This is not actually safe. This function is deprecated and users
-    // should use `unshare_unsafe` instead.
-    unsafe { syscalls::unshare(flags) }
+pub fn unshare(flags: UnshareFlags) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 /// `unshare(flags)`—Disassociate parts of the current thread's execution
@@ -157,6 +157,6 @@ pub fn unshare(flags: UnshareFlags) -> io::Result<()> {
 ///  - [Linux]
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/unshare.2.html
-pub unsafe fn unshare_unsafe(flags: UnshareFlags) -> io::Result<()> {
-    syscalls::unshare(flags)
+pub unsafe fn unshare_unsafe(flags: UnshareFlags) -> io::Result<()> { unreachable!() 
+
 }

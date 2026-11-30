@@ -18,45 +18,45 @@ pub struct IntoInnerError<W> {
 }
 
 impl<W> IntoInnerError<W> {
-    pub(crate) fn new(wtr: W, err: io::Error) -> IntoInnerError<W> {
-        IntoInnerError { wtr, err }
-    }
+    pub(crate) fn new(wtr: W, err: io::Error) -> IntoInnerError<W> { unreachable!() 
+
+}
 
     /// Returns the error which caused the call to `into_inner` to fail.
     ///
     /// This error was returned when attempting to flush the internal buffer.
-    pub fn error(&self) -> &io::Error {
-        &self.err
-    }
+    pub fn error(&self) -> &io::Error { unreachable!() 
+
+}
 
     /// Returns the error which caused the call to `into_inner` to fail.
     ///
     /// This error was returned when attempting to flush the internal buffer.
-    pub fn into_error(self) -> io::Error {
-        self.err
-    }
+    pub fn into_error(self) -> io::Error { unreachable!() 
+
+}
 
     /// Returns the underlying writer which generated the error.
     ///
     /// The returned value can be used for error recovery, such as
     /// re-inspecting the buffer.
-    pub fn into_inner(self) -> W {
-        self.wtr
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 impl<W: std::any::Any> std::error::Error for IntoInnerError<W> {}
 
 impl<W> fmt::Display for IntoInnerError<W> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.err.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<W> fmt::Debug for IntoInnerError<W> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.err.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Error describes all the possible errors that may occur during Snappy
@@ -188,60 +188,60 @@ impl From<Error> for io::Error {
 impl Eq for Error {}
 
 impl PartialEq for Error {
-    fn eq(&self, other: &Error) -> bool {
-        use self::Error::*;
-        match (self, other) {
-            (
-                &TooBig { given: given1, max: max1 },
-                &TooBig { given: given2, max: max2 },
-            ) => (given1, max1) == (given2, max2),
-            (
-                &BufferTooSmall { given: given1, min: min1 },
-                &BufferTooSmall { given: given2, min: min2 },
-            ) => (given1, min1) == (given2, min2),
-            (&Empty, &Empty) | (&Header, &Header) => true,
-            (
-                &HeaderMismatch { expected_len: elen1, got_len: glen1 },
-                &HeaderMismatch { expected_len: elen2, got_len: glen2 },
-            ) => (elen1, glen1) == (elen2, glen2),
-            (
-                &Literal { len: len1, src_len: src_len1, dst_len: dst_len1 },
-                &Literal { len: len2, src_len: src_len2, dst_len: dst_len2 },
-            ) => (len1, src_len1, dst_len1) == (len2, src_len2, dst_len2),
-            (
-                &CopyRead { len: len1, src_len: src_len1 },
-                &CopyRead { len: len2, src_len: src_len2 },
-            ) => (len1, src_len1) == (len2, src_len2),
-            (
-                &CopyWrite { len: len1, dst_len: dst_len1 },
-                &CopyWrite { len: len2, dst_len: dst_len2 },
-            ) => (len1, dst_len1) == (len2, dst_len2),
-            (
-                &Offset { offset: offset1, dst_pos: dst_pos1 },
-                &Offset { offset: offset2, dst_pos: dst_pos2 },
-            ) => (offset1, dst_pos1) == (offset2, dst_pos2),
-            (&StreamHeader { byte: byte1 }, &StreamHeader { byte: byte2 }) => {
-                byte1 == byte2
-            }
-            (
-                &StreamHeaderMismatch { bytes: ref bytes1 },
-                &StreamHeaderMismatch { bytes: ref bytes2 },
-            ) => bytes1 == bytes2,
-            (
-                &UnsupportedChunkType { byte: byte1 },
-                &UnsupportedChunkType { byte: byte2 },
-            ) => byte1 == byte2,
-            (
-                &UnsupportedChunkLength { len: len1, header: header1 },
-                &UnsupportedChunkLength { len: len2, header: header2 },
-            ) => (len1, header1) == (len2, header2),
-            (
-                &Checksum { expected: e1, got: g1 },
-                &Checksum { expected: e2, got: g2 },
-            ) => (e1, g1) == (e2, g2),
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Error) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}

@@ -96,20 +96,20 @@ pub struct Events<T> {
 
 impl<T: Config> Events<T> {
     /// The number of events.
-    pub fn len(&self) -> u32 {
-        self.num_events
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Are there no events in this block?
     // Note: mainly here to satisfy clippy.
-    pub fn is_empty(&self) -> bool {
-        self.num_events == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the bytes representing all of the events.
-    pub fn bytes(&self) -> &[u8] {
-        &self.event_bytes
-    }
+    pub fn bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Iterate over all of the events, using metadata to dynamically
     /// decode them as we go, and returning the raw bytes and other associated
@@ -161,15 +161,15 @@ impl<T: Config> Events<T> {
 
     /// Find the first event matching the given type, returning `None` if it doesn't exist,
     /// and the result of decoding it if it does.
-    pub fn find_first<E: DecodeAsEvent>(&self) -> Option<Result<E, EventsError>> {
-        self.find::<E>().next()
-    }
+    pub fn find_first<E: DecodeAsEvent>(&self) -> Option<Result<E, EventsError>> { unreachable!() 
+
+}
 
     /// Find an event matching the given type, returning true if it exists. This function does _not_
     /// try to actually decode the event bytes into the given type.
-    pub fn has<E: DecodeAsEvent>(&self) -> bool {
-        self.iter().filter_map(|e| e.ok()).any(|e| e.is::<E>())
-    }
+    pub fn has<E: DecodeAsEvent>(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A phase of a block's execution.
@@ -297,9 +297,9 @@ impl<'events, T: Config> Event<'events, T> {
     }
 
     /// What index is this event in the stored events for this block.
-    pub fn index(&self) -> u32 {
-        self.index
-    }
+    pub fn index(&self) -> u32 { unreachable!() 
+
+}
 
     /// The index of the pallet that the event originated from.
     pub fn pallet_index(&self) -> u8 {
@@ -340,9 +340,9 @@ impl<'events, T: Config> Event<'events, T> {
     }
 
     /// Return the topics associated with this event.
-    pub fn topics(&self) -> &[HashFor<T>] {
-        &self.topics
-    }
+    pub fn topics(&self) -> &[HashFor<T>] { unreachable!() 
+
+}
 
     /// Return true if this [`Event`] matches the provided type.
     pub fn is<E: DecodeAsEvent>(&self) -> bool {
@@ -352,25 +352,25 @@ impl<'events, T: Config> Event<'events, T> {
     /// Attempt to decode this [`Event`] into an outer event enum type (which includes
     /// the pallet and event enum variants as well as the event fields). One compatible
     /// type for this is exposed via static codegen as a root level `Event` type.
-    pub fn decode_as<E: DecodeAsType>(&self) -> Result<E, EventsError> {
-        let bytes = &self.all_bytes[self.event_start_idx..self.event_fields_end_idx];
+    pub fn decode_as<E: DecodeAsType>(&self) -> Result<E, EventsError> { unreachable!() 
 
-        let decoded = E::decode_as_type(
-            &mut &bytes[..],
-            self.metadata.outer_enums().event_enum_ty(),
-            self.metadata.types(),
-        )
-        .map_err(|e| {
-            let md = self.event_metadata();
-            EventsError::CannotDecodeEventEnum {
-                pallet_name: md.pallet.name().to_string(),
-                event_name: md.variant.name.clone(),
-                reason: e,
-            }
-        })?;
 
-        Ok(decoded)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode the event fields into some type which implements [`DecodeAsEvent`].
     ///

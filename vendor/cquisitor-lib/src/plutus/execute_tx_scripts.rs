@@ -61,102 +61,102 @@ pub fn execute_tx_scripts(
 
 /// Collects all input identifiers (including reference inputs and collateral)
 /// from the given transaction.
-fn collect_inputs(tx: &MintedTx) -> Vec<String> {
-    let mut inputs = tx
-        .transaction_body
-        .inputs
-        .iter()
-        .map(input_to_request_format)
-        .collect::<Vec<_>>();
+fn collect_inputs(tx: &MintedTx) -> Vec<String> { unreachable!() 
 
-    if let Some(ref_inputs) = &tx.transaction_body.reference_inputs {
-        inputs.extend(ref_inputs.iter().map(input_to_request_format));
-    }
-    if let Some(collaterals) = &tx.transaction_body.collateral {
-        inputs.extend(collaterals.iter().map(input_to_request_format));
-    }
-    inputs
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks whether the UTXOs requested in the transaction are present in the API response.
-fn check_missed_utxos(request_utxos: &[String], utxos: &[UTxO]) -> Result<(), JsError> {
-    let utxo_keys: HashSet<String> = utxos
-        .iter()
-        .map(|u| format!("{}#{}", u.input.tx_hash, u.input.output_index))
-        .collect();
-    let missed_utxos: Vec<String> = request_utxos
-        .iter()
-        .filter(|u| !utxo_keys.contains(*u))
-        .cloned()
-        .collect();
+fn check_missed_utxos(request_utxos: &[String], utxos: &[UTxO]) -> Result<(), JsError> { unreachable!() 
 
-    if !missed_utxos.is_empty() {
-        return Err(JsError::new(&format!(
-            "Can't get these UTXOs from API, check the network type: {}",
-            missed_utxos.join(", ")
-        )));
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Builds a JSON response object from the evaluation results.
 fn build_response_object(
     exec_result: Vec<Result<(Redeemer, Redeemer), (Redeemer, Error)>>,
-) -> Value {
-    let response: Vec<Value> = exec_result
-        .into_iter()
-        .map(|result| match result {
-            Ok((original, calculated)) => {
-                let mut obj = Map::new();
-                obj.insert("original_ex_units".to_string(), exec_units_to_json(original.ex_units));
-                obj.insert("calculated_ex_units".to_string(), exec_units_to_json(calculated.ex_units));
-                obj.insert("redeemer_index".to_string(), Value::String(original.index.to_string()));
-                obj.insert(
-                    "redeemer_tag".to_string(),
-                    Value::String(redeemer_tag_to_string(&original.tag)),
-                );
-                Value::Object(obj)
-            }
-            Err((original, err)) => {
-                let mut obj = Map::new();
-                obj.insert("original_ex_units".to_string(), exec_units_to_json(original.ex_units));
-                obj.insert("error".to_string(), Value::String(err.to_string()));
-                obj.insert("redeemer_index".to_string(),  Value::String(original.index.to_string()));
-                obj.insert(
-                    "redeemer_tag".to_string(),
-                    Value::String(redeemer_tag_to_string(&original.tag)),
-                );
-                Value::Object(obj)
-            }
-        })
-        .collect();
+) -> Value { unreachable!() 
 
-    Value::Array(response)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts execution units to a JSON value.
-fn exec_units_to_json(exec_unit: ExUnits) -> Value {
-    let mut obj = Map::new();
-    obj.insert("steps".to_string(), Value::String(exec_unit.steps.to_string()));
-    obj.insert("mem".to_string(), Value::String(exec_unit.mem.to_string()));
-    Value::Object(obj)
+fn exec_units_to_json(exec_unit: ExUnits) -> Value { unreachable!() 
+
+
+
+
 }
 
 /// Converts a redeemer tag to its string representation.
-fn redeemer_tag_to_string(tag: &RedeemerTag) -> String {
-    match tag {
-        RedeemerTag::Spend => "Spend".to_string(),
-        RedeemerTag::Mint => "Mint".to_string(),
-        RedeemerTag::Cert => "Cert".to_string(),
-        RedeemerTag::Reward => "Reward".to_string(),
-        RedeemerTag::Propose => "Propose".to_string(),
-        RedeemerTag::Vote => "Vote".to_string(),
-    }
+fn redeemer_tag_to_string(tag: &RedeemerTag) -> String { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Formats a transaction input into the expected "txhash#index" string format.
-fn input_to_request_format(input: &pallas_primitives::TransactionInput) -> String {
-    format!("{}#{}", hex::encode(input.transaction_id), input.index)
+fn input_to_request_format(input: &pallas_primitives::TransactionInput) -> String { unreachable!() 
+
 }
 
 /// Evaluates all redeemers in the transaction.
@@ -166,40 +166,40 @@ fn eval_all_redeemers(
     cost_mdls: Option<&pallas_primitives::conway::CostModels>,
     slot_config: &SlotConfig,
     run_phase_one: bool,
-) -> Result<Vec<Result<(Redeemer, Redeemer), (Redeemer, Error)>>, JsError> {
-    let lookup_table = DataLookupTable::from_transaction(tx, utxos);
+) -> Result<Vec<Result<(Redeemer, Redeemer), (Redeemer, Error)>>, JsError> { unreachable!() 
 
-    if run_phase_one {
-        eval_phase_one(tx, utxos, &lookup_table)
-            .map_err(|e| JsError::new(&e.to_string()))?;
-    }
 
-    if let Some(redeemers) = tx.transaction_witness_set.redeemer.as_ref() {
-        let remaining_budget = ExBudget::default();
-        let results = iter_redeemers(redeemers)
-            .map(|(r_key, r_value, r_ex_units)| {
-                let redeemer = Redeemer {
-                    tag: r_key.tag,
-                    index: r_key.index,
-                    data: r_value.clone(),
-                    ex_units: r_ex_units,
-                };
-                match eval::eval_redeemer(
-                    tx,
-                    utxos,
-                    slot_config,
-                    &redeemer,
-                    &lookup_table,
-                    cost_mdls,
-                    &remaining_budget,
-                ) {
-                    Ok((new_redeemer, _eval_result)) => Ok((redeemer.clone(), new_redeemer)),
-                    Err(err) => Err((redeemer.clone(), err)),
-                }
-            })
-            .collect();
-        Ok(results)
-    } else {
-        Ok(vec![])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

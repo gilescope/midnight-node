@@ -227,77 +227,77 @@ impl ToTokens for BindStyle {
 }
 
 // Internal method for merging seen_generics arrays together.
-fn generics_fuse(res: &mut Vec<bool>, new: &[bool]) {
-    for (i, &flag) in new.iter().enumerate() {
-        if i == res.len() {
-            res.push(false);
-        }
-        if flag {
-            res[i] = true;
-        }
-    }
+fn generics_fuse(res: &mut Vec<bool>, new: &[bool]) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 // Internal method for extracting the set of generics which have been matched.
-fn fetch_generics<'a>(set: &[bool], generics: &'a Generics) -> Vec<&'a Ident> {
-    let mut tys = vec![];
-    for (&seen, param) in set.iter().zip(generics.params.iter()) {
-        if seen {
-            if let GenericParam::Type(tparam) = param {
-                tys.push(&tparam.ident);
-            }
-        }
-    }
-    tys
+fn fetch_generics<'a>(set: &[bool], generics: &'a Generics) -> Vec<&'a Ident> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 // Internal method to merge two Generics objects together intelligently.
-fn merge_generics(into: &mut Generics, from: &Generics) -> Result<()> {
-    // Try to add the param into `into`, and merge parmas with identical names.
-    for p in &from.params {
-        for op in &into.params {
-            match (op, p) {
-                (GenericParam::Type(otp), GenericParam::Type(tp)) => {
-                    // NOTE: This is only OK because syn ignores the span for equality purposes.
-                    if otp.ident == tp.ident {
-                        return Err(Error::new_spanned(
-                            p,
-                            format!(
-                                "Attempted to merge conflicting generic parameters: {} and {}",
-                                quote!(#op),
-                                quote!(#p)
-                            ),
-                        ));
-                    }
-                }
-                (GenericParam::Lifetime(olp), GenericParam::Lifetime(lp)) => {
-                    // NOTE: This is only OK because syn ignores the span for equality purposes.
-                    if olp.lifetime == lp.lifetime {
-                        return Err(Error::new_spanned(
-                            p,
-                            format!(
-                                "Attempted to merge conflicting generic parameters: {} and {}",
-                                quote!(#op),
-                                quote!(#p)
-                            ),
-                        ));
-                    }
-                }
-                // We don't support merging Const parameters, because that wouldn't make much sense.
-                _ => (),
-            }
-        }
-        into.params.push(p.clone());
-    }
+fn merge_generics(into: &mut Generics, from: &Generics) -> Result<()> { unreachable!() 
 
-    // Add any where clauses from the input generics object.
-    if let Some(from_clause) = &from.where_clause {
-        into.make_where_clause()
-            .predicates
-            .extend(from_clause.predicates.iter().cloned());
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Helper method which does the same thing as rustc 1.20's
@@ -306,15 +306,15 @@ fn merge_generics(into: &mut Generics, from: &Generics) -> Result<()> {
 fn get_or_insert_with<T, F>(opt: &mut Option<T>, f: F) -> &mut T
 where
     F: FnOnce() -> T,
-{
-    if opt.is_none() {
-        *opt = Some(f());
-    }
+{ unreachable!() 
 
-    match opt {
-        Some(v) => v,
-        None => unreachable!(),
-    }
+
+
+
+
+
+
+
 }
 
 /// Information about a specific binding. This contains both an `Ident`
@@ -342,9 +342,9 @@ pub struct BindingInfo<'a> {
 }
 
 impl ToTokens for BindingInfo<'_> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        self.binding.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl<'a> BindingInfo<'a> {
@@ -404,9 +404,9 @@ impl<'a> BindingInfo<'a> {
     ///     &[&quote::format_ident!("T")]
     /// );
     /// ```
-    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> {
-        fetch_generics(&self.seen_generics, self.generics)
-    }
+    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> { unreachable!() 
+
+}
 }
 
 /// This type is similar to `syn`'s `Variant` type, however each of the fields
@@ -522,9 +522,9 @@ impl<'a> VariantInfo<'a> {
     }
 
     /// Returns a mut slice of the bindings in this Variant.
-    pub fn bindings_mut(&mut self) -> &mut [BindingInfo<'a>] {
-        &mut self.bindings
-    }
+    pub fn bindings_mut(&mut self) -> &mut [BindingInfo<'a>] { unreachable!() 
+
+}
 
     /// Returns a `VariantAst` object which contains references to the
     /// underlying `syn` AST node which this `Variant` was created from.
@@ -697,16 +697,16 @@ impl<'a> VariantInfo<'a> {
     where
         F: FnMut(&BindingInfo<'_>) -> R,
         R: ToTokens,
-    {
-        let pat = self.pat();
-        let mut body = TokenStream::new();
-        for binding in &self.bindings {
-            token::Brace::default().surround(&mut body, |body| {
-                f(binding).to_tokens(body);
-            });
-        }
-        quote!(#pat => { #body })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Runs the passed-in function once for each bound field, passing in the
     /// result of the previous call, and a `BindingInfo`. generating a `match`
@@ -741,14 +741,14 @@ impl<'a> VariantInfo<'a> {
         F: FnMut(TokenStream, &BindingInfo<'_>) -> R,
         I: ToTokens,
         R: ToTokens,
-    {
-        let pat = self.pat();
-        let body = self.bindings.iter().fold(quote!(#init), |i, bi| {
-            let r = f(i, bi);
-            quote!(#r)
-        });
-        quote!(#pat => { #body })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Filter the bindings created by this `Variant` object. This has 2 effects:
     ///
@@ -790,10 +790,10 @@ impl<'a> VariantInfo<'a> {
     pub fn filter<F>(&mut self, f: F) -> &mut Self
     where
         F: FnMut(&BindingInfo<'_>) -> bool,
-    {
-        self.bindings.retain(f);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Iterates all the bindings of this `Variant` object and uses a closure to determine if a
     /// binding should be removed. If the closure returns `true` the binding is removed from the
@@ -844,31 +844,31 @@ impl<'a> VariantInfo<'a> {
     pub fn drain_filter<F>(&mut self, mut f: F) -> Self
     where
         F: FnMut(&BindingInfo<'_>) -> bool,
-    {
-        let mut other = VariantInfo {
-            prefix: self.prefix,
-            bindings: vec![],
-            ast: self.ast,
-            generics: self.generics,
-            original_length: self.original_length,
-        };
+    { unreachable!() 
 
-        let (other_bindings, self_bindings) = self.bindings.drain(..).partition(&mut f);
-        other.bindings = other_bindings;
-        self.bindings = self_bindings;
 
-        other
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the binding at the given index.
     ///
     /// # Panics
     ///
     /// Panics if the index is out of range.
-    pub fn remove_binding(&mut self, idx: usize) -> &mut Self {
-        self.bindings.remove(idx);
-        self
-    }
+    pub fn remove_binding(&mut self, idx: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Updates the `BindStyle` for each of the passed-in fields by calling the
     /// passed-in function for each `BindingInfo`.
@@ -949,12 +949,12 @@ impl<'a> VariantInfo<'a> {
     pub fn binding_name<F>(&mut self, mut f: F) -> &mut Self
     where
         F: FnMut(&Field, usize) -> Ident,
-    {
-        for (it, binding) in self.bindings.iter_mut().enumerate() {
-            binding.binding = f(binding.field, it);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a list of the type parameters which are referenced in this
     /// field's type.
@@ -981,13 +981,13 @@ impl<'a> VariantInfo<'a> {
     ///     &[&quote::format_ident!("T")]
     /// );
     /// ```
-    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> {
-        let mut flags = Vec::new();
-        for binding in &self.bindings {
-            generics_fuse(&mut flags, &binding.seen_generics);
-        }
-        fetch_generics(&flags, self.generics)
-    }
+    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A wrapper around a `syn::DeriveInput` which provides utilities for creating
@@ -1072,9 +1072,9 @@ impl<'a> Structure<'a> {
     }
 
     /// Returns a mut slice of the variants in this Structure.
-    pub fn variants_mut(&mut self) -> &mut [VariantInfo<'a>] {
-        &mut self.variants
-    }
+    pub fn variants_mut(&mut self) -> &mut [VariantInfo<'a>] { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying `syn` AST node which this
     /// `Structure` was created from.
@@ -1083,9 +1083,9 @@ impl<'a> Structure<'a> {
     }
 
     /// True if any variants were omitted due to a `filter_variants` call.
-    pub fn omitted_variants(&self) -> bool {
-        self.omitted_variants
-    }
+    pub fn omitted_variants(&self) -> bool { unreachable!() 
+
+}
 
     /// Runs the passed-in function once for each bound field, passing in a `BindingInfo`.
     /// and generating `match` arms which evaluate the returned tokens.
@@ -1122,16 +1122,16 @@ impl<'a> Structure<'a> {
     where
         F: FnMut(&BindingInfo<'_>) -> R,
         R: ToTokens,
-    {
-        let mut t = TokenStream::new();
-        for variant in &self.variants {
-            variant.each(&mut f).to_tokens(&mut t);
-        }
-        if self.omitted_variants {
-            quote!(_ => {}).to_tokens(&mut t);
-        }
-        t
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Runs the passed-in function once for each bound field, passing in the
     /// result of the previous call, and a `BindingInfo`. generating `match`
@@ -1171,16 +1171,16 @@ impl<'a> Structure<'a> {
         F: FnMut(TokenStream, &BindingInfo<'_>) -> R,
         I: ToTokens,
         R: ToTokens,
-    {
-        let mut t = TokenStream::new();
-        for variant in &self.variants {
-            variant.fold(&init, &mut f).to_tokens(&mut t);
-        }
-        if self.omitted_variants {
-            quote!(_ => { #init }).to_tokens(&mut t);
-        }
-        t
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Runs the passed-in function once for each variant, passing in a
     /// `VariantInfo`. and generating `match` arms which evaluate the returned
@@ -1273,12 +1273,12 @@ impl<'a> Structure<'a> {
     pub fn filter<F>(&mut self, mut f: F) -> &mut Self
     where
         F: FnMut(&BindingInfo<'_>) -> bool,
-    {
-        for variant in &mut self.variants {
-            variant.filter(&mut f);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Iterates all the bindings of this `Structure` object and uses a closure to determine if a
     /// binding should be removed. If the closure returns `true` the binding is removed from the
@@ -1333,20 +1333,20 @@ impl<'a> Structure<'a> {
     pub fn drain_filter<F>(&mut self, mut f: F) -> Self
     where
         F: FnMut(&BindingInfo<'_>) -> bool,
-    {
-        Self {
-            variants: self
-                .variants
-                .iter_mut()
-                .map(|variant| variant.drain_filter(&mut f))
-                .collect(),
-            omitted_variants: self.omitted_variants,
-            ast: self.ast,
-            extra_impl: self.extra_impl.clone(),
-            extra_predicates: self.extra_predicates.clone(),
-            add_bounds: self.add_bounds,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Specify additional where predicate bounds which should be generated by
     /// impl-generating functions such as `gen_impl`, `bound_impl`, and
@@ -1385,10 +1385,10 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn add_where_predicate(&mut self, pred: WherePredicate) -> &mut Self {
-        self.extra_predicates.push(pred);
-        self
-    }
+    pub fn add_where_predicate(&mut self, pred: WherePredicate) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specify which bounds should be generated by impl-generating functions
     /// such as `gen_impl`, `bound_impl`, and `unsafe_bound_impl`.
@@ -1427,10 +1427,10 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn add_bounds(&mut self, mode: AddBounds) -> &mut Self {
-        self.add_bounds = mode;
-        self
-    }
+    pub fn add_bounds(&mut self, mode: AddBounds) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Filter the variants matched by this `Structure` object. This has 2 effects:
     ///
@@ -1469,14 +1469,14 @@ impl<'a> Structure<'a> {
     pub fn filter_variants<F>(&mut self, f: F) -> &mut Self
     where
         F: FnMut(&VariantInfo<'_>) -> bool,
-    {
-        let before_len = self.variants.len();
-        self.variants.retain(f);
-        if self.variants.len() != before_len {
-            self.omitted_variants = true;
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
     /// Iterates all the variants of this `Structure` object and uses a closure to determine if a
     /// variant should be removed. If the closure returns `true` the variant is removed from the
     /// structure. If the closure returns `false`, the variant remains in the structure.
@@ -1523,33 +1523,33 @@ impl<'a> Structure<'a> {
     pub fn drain_filter_variants<F>(&mut self, mut f: F) -> Self
     where
         F: FnMut(&VariantInfo<'_>) -> bool,
-    {
-        let mut other = Self {
-            variants: vec![],
-            omitted_variants: self.omitted_variants,
-            ast: self.ast,
-            extra_impl: self.extra_impl.clone(),
-            extra_predicates: self.extra_predicates.clone(),
-            add_bounds: self.add_bounds,
-        };
+    { unreachable!() 
 
-        let (other_variants, self_variants) = self.variants.drain(..).partition(&mut f);
-        other.variants = other_variants;
-        self.variants = self_variants;
 
-        other
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the variant at the given index.
     ///
     /// # Panics
     ///
     /// Panics if the index is out of range.
-    pub fn remove_variant(&mut self, idx: usize) -> &mut Self {
-        self.variants.remove(idx);
-        self.omitted_variants = true;
-        self
-    }
+    pub fn remove_variant(&mut self, idx: usize) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Updates the `BindStyle` for each of the passed-in fields by calling the
     /// passed-in function for each `BindingInfo`.
@@ -1630,12 +1630,12 @@ impl<'a> Structure<'a> {
     pub fn binding_name<F>(&mut self, mut f: F) -> &mut Self
     where
         F: FnMut(&Field, usize) -> Ident,
-    {
-        for variant in &mut self.variants {
-            variant.binding_name(&mut f);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a list of the type parameters which are refrenced in the types
     /// of non-filtered fields / variants.
@@ -1664,15 +1664,15 @@ impl<'a> Structure<'a> {
     ///     &[&quote::format_ident!("T")]
     /// );
     /// ```
-    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> {
-        let mut flags = Vec::new();
-        for variant in &self.variants {
-            for binding in &variant.bindings {
-                generics_fuse(&mut flags, &binding.seen_generics);
-            }
-        }
-        fetch_generics(&flags, &self.ast.generics)
-    }
+    pub fn referenced_ty_params(&self) -> Vec<&'a Ident> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Adds an `impl<>` generic parameter.
     /// This can be used when the trait to be derived needs some extra generic parameters.
@@ -1710,10 +1710,10 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn add_impl_generic(&mut self, param: GenericParam) -> &mut Self {
-        self.extra_impl.push(param);
-        self
-    }
+    pub fn add_impl_generic(&mut self, param: GenericParam) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Add trait bounds for a trait with the given path for each type parmaeter
     /// referenced in the types of non-filtered fields.
@@ -1728,72 +1728,72 @@ impl<'a> Structure<'a> {
         bound: &TraitBound,
         where_clause: &mut Option<WhereClause>,
         mode: AddBounds,
-    ) {
-        // If we have any explicit where predicates, make sure to add them first.
-        if !self.extra_predicates.is_empty() {
-            let clause = get_or_insert_with(&mut *where_clause, || WhereClause {
-                where_token: Default::default(),
-                predicates: punctuated::Punctuated::new(),
-            });
-            clause
-                .predicates
-                .extend(self.extra_predicates.iter().cloned());
-        }
+    ) { unreachable!() 
 
-        let mut seen = HashSet::new();
-        let mut pred = |ty: Type| {
-            if !seen.contains(&ty) {
-                seen.insert(ty.clone());
 
-                // Add a predicate.
-                let clause = get_or_insert_with(&mut *where_clause, || WhereClause {
-                    where_token: Default::default(),
-                    predicates: punctuated::Punctuated::new(),
-                });
-                clause.predicates.push(WherePredicate::Type(PredicateType {
-                    lifetimes: None,
-                    bounded_ty: ty,
-                    colon_token: Default::default(),
-                    bounds: Some(punctuated::Pair::End(TypeParamBound::Trait(bound.clone())))
-                        .into_iter()
-                        .collect(),
-                }));
-            }
-        };
 
-        for variant in &self.variants {
-            for binding in &variant.bindings {
-                match mode {
-                    AddBounds::Both | AddBounds::Fields => {
-                        for &seen in &binding.seen_generics {
-                            if seen {
-                                pred(binding.ast().ty.clone());
-                                break;
-                            }
-                        }
-                    }
-                    _ => {}
-                }
 
-                match mode {
-                    AddBounds::Both | AddBounds::Generics => {
-                        for param in binding.referenced_ty_params() {
-                            pred(Type::Path(TypePath {
-                                qself: None,
-                                path: (*param).clone().into(),
-                            }));
-                        }
-                    }
-                    _ => {}
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This method is a no-op, underscore consts are used by default now.
-    pub fn underscore_const(&mut self, _enabled: bool) -> &mut Self {
-        self
-    }
+    pub fn underscore_const(&mut self, _enabled: bool) -> &mut Self { unreachable!() 
+
+}
 
     /// > NOTE: This methods' features are superceded by `Structure::gen_impl`.
     ///
@@ -1854,14 +1854,14 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn bound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream {
-        self.impl_internal(
-            path.into_token_stream(),
-            body.into_token_stream(),
-            quote!(),
-            None,
-        )
-    }
+    pub fn bound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+}
 
     /// > NOTE: This methods' features are superceded by `Structure::gen_impl`.
     ///
@@ -1922,14 +1922,14 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn unsafe_bound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream {
-        self.impl_internal(
-            path.into_token_stream(),
-            body.into_token_stream(),
-            quote!(unsafe),
-            None,
-        )
-    }
+    pub fn unsafe_bound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+}
 
     /// > NOTE: This methods' features are superceded by `Structure::gen_impl`.
     ///
@@ -1980,14 +1980,14 @@ impl<'a> Structure<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn unbound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream {
-        self.impl_internal(
-            path.into_token_stream(),
-            body.into_token_stream(),
-            quote!(),
-            Some(AddBounds::None),
-        )
-    }
+    pub fn unbound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+}
 
     /// > NOTE: This methods' features are superceded by `Structure::gen_impl`.
     ///
@@ -2039,14 +2039,14 @@ impl<'a> Structure<'a> {
     /// );
     /// ```
     #[deprecated]
-    pub fn unsafe_unbound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream {
-        self.impl_internal(
-            path.into_token_stream(),
-            body.into_token_stream(),
-            quote!(unsafe),
-            Some(AddBounds::None),
-        )
-    }
+    pub fn unsafe_unbound_impl<P: ToTokens, B: ToTokens>(&self, path: P, body: B) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+}
 
     fn impl_internal(
         &self,
@@ -2054,43 +2054,43 @@ impl<'a> Structure<'a> {
         body: TokenStream,
         safety: TokenStream,
         mode: Option<AddBounds>,
-    ) -> TokenStream {
-        let mode = mode.unwrap_or(self.add_bounds);
-        let name = &self.ast.ident;
-        let mut gen_clone = self.ast.generics.clone();
-        gen_clone.params.extend(self.extra_impl.iter().cloned());
-        let (impl_generics, _, _) = gen_clone.split_for_impl();
-        let (_, ty_generics, where_clause) = self.ast.generics.split_for_impl();
+    ) -> TokenStream { unreachable!() 
 
-        let bound = syn::parse2::<TraitBound>(path)
-            .expect("`path` argument must be a valid rust trait bound");
 
-        let mut where_clause = where_clause.cloned();
-        self.add_trait_bounds(&bound, &mut where_clause, mode);
 
-        // This function is smart. If a global path is passed, no extern crate
-        // statement will be generated, however, a relative path will cause the
-        // crate which it is relative to to be imported within the current
-        // scope.
-        let mut extern_crate = quote!();
-        if bound.path.leading_colon.is_none() {
-            if let Some(seg) = bound.path.segments.first() {
-                let seg = &seg.ident;
-                extern_crate = quote! { extern crate #seg; };
-            }
-        }
 
-        let generated = quote! {
-            #extern_crate
-            #safety impl #impl_generics #bound for #name #ty_generics #where_clause {
-                #body
-            }
-        };
 
-        quote! {
-            const _: () = { #generated };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate an impl block for the given struct. This impl block will
     /// automatically use hygiene tricks to avoid polluting the caller's
@@ -2292,97 +2292,97 @@ impl<'a> Structure<'a> {
     /// ```
     ///
     /// Use `add_bounds` to change which bounds are generated.
-    pub fn gen_impl(&self, cfg: TokenStream) -> TokenStream {
-        Parser::parse2(
-            |input: ParseStream<'_>| -> Result<TokenStream> { self.gen_impl_parse(input, true) },
-            cfg,
-        )
-        .expect("Failed to parse gen_impl")
-    }
+    pub fn gen_impl(&self, cfg: TokenStream) -> TokenStream { unreachable!() 
 
-    fn gen_impl_parse(&self, input: ParseStream<'_>, wrap: bool) -> Result<TokenStream> {
-        fn parse_prefix(input: ParseStream<'_>) -> Result<Option<Token![unsafe]>> {
-            if input.parse::<Ident>()? != "gen" {
-                return Err(input.error("Expected keyword `gen`"));
-            }
-            let safety = input.parse::<Option<Token![unsafe]>>()?;
-            let _ = input.parse::<Token![impl]>()?;
-            Ok(safety)
-        }
 
-        let mut before = vec![];
-        loop {
-            if parse_prefix(&input.fork()).is_ok() {
-                break;
-            }
-            before.push(input.parse::<TokenTree>()?);
-        }
 
-        // Parse the prefix "for real"
-        let safety = parse_prefix(input)?;
 
-        // optional `<>`
-        let mut generics = input.parse::<Generics>()?;
 
-        // @bound
-        let bound = input.parse::<TraitBound>()?;
+}
 
-        // `for @Self`
-        let _ = input.parse::<Token![for]>()?;
-        let _ = input.parse::<Token![@]>()?;
-        let _ = input.parse::<Token![Self]>()?;
+    fn gen_impl_parse(&self, input: ParseStream<'_>, wrap: bool) -> Result<TokenStream> { unreachable!() 
 
-        // optional `where ...`
-        generics.where_clause = input.parse()?;
 
-        // Body of the impl
-        let body;
-        braced!(body in input);
-        let body = body.parse::<TokenStream>()?;
 
-        // Try to parse the next entry in sequence. If this fails, we'll fall
-        // back to just parsing the entire rest of the TokenStream.
-        let maybe_next_impl = self.gen_impl_parse(&input.fork(), false);
 
-        // Eat tokens to the end. Whether or not our speculative nested parse
-        // succeeded, we're going to want to consume the rest of our input.
-        let mut after = input.parse::<TokenStream>()?;
-        if let Ok(stream) = maybe_next_impl {
-            after = stream;
-        }
-        assert!(input.is_empty(), "Should've consumed the rest of our input");
 
-        /* Codegen Logic */
-        let name = &self.ast.ident;
 
-        // Add the generics from the original struct in, and then add any
-        // additional trait bounds which we need on the type.
-        if let Err(err) = merge_generics(&mut generics, &self.ast.generics) {
-            // Report the merge error as a `compile_error!`, as it may be
-            // triggerable by an end-user.
-            return Ok(err.to_compile_error());
-        }
 
-        self.add_trait_bounds(&bound, &mut generics.where_clause, self.add_bounds);
-        let (impl_generics, _, where_clause) = generics.split_for_impl();
-        let (_, ty_generics, _) = self.ast.generics.split_for_impl();
 
-        let generated = quote! {
-            #(#before)*
-            #safety impl #impl_generics #bound for #name #ty_generics #where_clause {
-                #body
-            }
-            #after
-        };
 
-        if wrap {
-            Ok(quote! {
-                const _: () = { #generated };
-            })
-        } else {
-            Ok(generated)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Dumps an unpretty version of a tokenstream. Takes any type which implements
@@ -2430,35 +2430,35 @@ impl<'a> Structure<'a> {
 /// "
 /// )
 /// ```
-pub fn unpretty_print<T: std::fmt::Display>(ts: T) -> String {
-    let mut res = String::new();
+pub fn unpretty_print<T: std::fmt::Display>(ts: T) -> String { unreachable!() 
 
-    let raw_s = ts.to_string();
-    let mut s = &raw_s[..];
-    let mut indent = 0;
-    while let Some(i) = s.find(&['(', '{', '[', ')', '}', ']', ';'][..]) {
-        match &s[i..=i] {
-            "(" | "{" | "[" => indent += 1,
-            ")" | "}" | "]" => indent -= 1,
-            _ => {}
-        }
-        res.push_str(&s[..=i]);
-        res.push('\n');
-        for _ in 0..indent {
-            res.push_str("    ");
-        }
-        s = trim_start_matches(&s[i + 1..], ' ');
-    }
-    res.push_str(s);
-    res
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `trim_left_matches` has been deprecated in favor of `trim_start_matches`.
 /// This helper silences the warning, as we need to continue using
 /// `trim_left_matches` for rust 1.15 support.
 #[allow(deprecated)]
-fn trim_start_matches(s: &str, c: char) -> &str {
-    s.trim_left_matches(c)
+fn trim_start_matches(s: &str, c: char) -> &str { unreachable!() 
+
 }
 
 /// Helper trait describing values which may be returned by macro implementation
@@ -2511,12 +2511,12 @@ impl MacroResult for TokenStream {
 }
 
 impl<T: MacroResult> MacroResult for Result<T> {
-    fn into_result(self) -> Result<TokenStream> {
-        match self {
-            Ok(v) => v.into_result(),
-            Err(err) => Err(err),
-        }
-    }
+    fn into_result(self) -> Result<TokenStream> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

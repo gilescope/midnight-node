@@ -343,10 +343,10 @@ fn extract_zip_path_android(path: &mystd::ffi::OsStr) -> Option<&mystd::ffi::OsS
 }
 
 // unsafe because this is required to be externally synchronized
-pub unsafe fn clear_symbol_cache() {
-    unsafe {
-        Cache::with_global(|cache| cache.mappings.clear());
-    }
+pub unsafe fn clear_symbol_cache() { unreachable!() 
+
+
+
 }
 
 impl Cache {
@@ -531,15 +531,15 @@ impl Symbol<'_> {
         }
     }
 
-    pub fn filename_raw(&self) -> Option<BytesOrWideString<'_>> {
-        match self {
-            Symbol::Frame { location, .. } => {
-                let file = location.as_ref()?.file?;
-                Some(BytesOrWideString::Bytes(file.as_bytes()))
-            }
-            Symbol::Symtab { .. } => None,
-        }
-    }
+    pub fn filename_raw(&self) -> Option<BytesOrWideString<'_>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn filename(&self) -> Option<&Path> {
         match self {

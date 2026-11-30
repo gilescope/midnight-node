@@ -99,9 +99,9 @@ pub(crate) struct RequestManager {
 impl RequestManager {
 	/// Create a new `RequestManager`.
 	#[allow(unused)]
-	pub(crate) fn new() -> Self {
-		Self::default()
-	}
+	pub(crate) fn new() -> Self { unreachable!() 
+
+}
 
 	/// Tries to insert a new pending request.
 	///

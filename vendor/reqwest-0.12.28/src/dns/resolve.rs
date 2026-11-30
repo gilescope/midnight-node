@@ -55,11 +55,11 @@ impl Name {
 impl FromStr for Name {
     type Err = sealed::InvalidNameError;
 
-    fn from_str(host: &str) -> Result<Self, Self::Err> {
-        HyperName::from_str(host)
-            .map(Name)
-            .map_err(|_| sealed::InvalidNameError { _ext: () })
-    }
+    fn from_str(host: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -73,9 +73,9 @@ impl DynResolver {
     }
 
     #[cfg(feature = "socks")]
-    pub(crate) fn gai() -> Self {
-        Self::new(Arc::new(super::gai::GaiResolver::new()))
-    }
+    pub(crate) fn gai() -> Self { unreachable!() 
+
+}
 
     /// Resolve an HTTP host and port, not just a domain name.
     ///
@@ -152,27 +152,27 @@ impl Resolve for DnsResolverWithOverrides {
 }
 
 impl IntoResolve for Arc<dyn Resolve> {
-    fn into_resolve(self) -> Arc<dyn Resolve> {
-        self
-    }
+    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
+
+}
 }
 
 impl<R> IntoResolve for Arc<R>
 where
     R: Resolve + 'static,
 {
-    fn into_resolve(self) -> Arc<dyn Resolve> {
-        self
-    }
+    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
+
+}
 }
 
 impl<R> IntoResolve for R
 where
     R: Resolve + 'static,
 {
-    fn into_resolve(self) -> Arc<dyn Resolve> {
-        Arc::new(self)
-    }
+    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
+
+}
 }
 
 mod sealed {
@@ -184,9 +184,9 @@ mod sealed {
     }
 
     impl fmt::Display for InvalidNameError {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.write_str("invalid DNS name")
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl std::error::Error for InvalidNameError {}

@@ -149,12 +149,12 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// If `bits_precision > Self::BITS`.
     #[must_use]
     #[track_caller]
-    pub fn from_slice_truncated(bytes: &[u8], bits_precision: u32, byte_order: ByteOrder) -> Self {
-        match byte_order {
-            ByteOrder::BigEndian => Self::from_be_slice_truncated(bytes, bits_precision),
-            ByteOrder::LittleEndian => Self::from_le_slice_truncated(bytes, bits_precision),
-        }
-    }
+    pub fn from_slice_truncated(bytes: &[u8], bits_precision: u32, byte_order: ByteOrder) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new [`Uint`] from the provided big endian hex string.
     ///
@@ -266,18 +266,18 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// byte slice.
     #[cfg(feature = "hybrid-array")]
     #[inline]
-    pub(crate) fn write_le_bytes(&self, out: &mut [u8]) {
-        debug_assert_eq!(out.len(), Limb::BYTES * LIMBS);
+    pub(crate) fn write_le_bytes(&self, out: &mut [u8]) { unreachable!() 
 
-        for (src, dst) in self
-            .limbs
-            .iter()
-            .cloned()
-            .zip(out.chunks_exact_mut(Limb::BYTES))
-        {
-            dst.copy_from_slice(&src.to_le_bytes());
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new [`Uint`] from a string slice in a given base.
     ///
@@ -292,11 +292,11 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     ///
     /// # Panics
     /// - if `radix` is not in the range from 2 to 36.
-    pub fn from_str_radix_vartime(src: &str, radix: u32) -> Result<Self, DecodeError> {
-        let mut slf = Self::ZERO;
-        radix_decode_str(src, radix, &mut SliceDecodeByLimb::new(&mut slf.limbs))?;
-        Ok(slf)
-    }
+    pub fn from_str_radix_vartime(src: &str, radix: u32) -> Result<Self, DecodeError> { unreachable!() 
+
+
+
+}
 
     /// Format a [`Uint`] as a string in a given base.
     ///
@@ -304,10 +304,10 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// - if `radix` is not in the range from 2 to 36.
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub fn to_string_radix_vartime(&self, radix: u32) -> String {
-        let mut buf = *self;
-        radix_encode_limbs_mut_to_string(radix, buf.as_mut_uint_ref())
-    }
+    pub fn to_string_radix_vartime(&self, radix: u32) -> String { unreachable!() 
+
+
+}
 
     /// Serialize as big endian bytes.
     #[must_use]
@@ -386,9 +386,9 @@ pub struct EncodedUint<const LIMBS: usize>([Word; LIMBS]);
 
 #[cfg(feature = "zeroize")]
 impl<const LIMBS: usize> zeroize::Zeroize for EncodedUint<LIMBS> {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[allow(unsafe_code)]
@@ -473,15 +473,15 @@ impl<const LIMBS: usize> EncodedUint<LIMBS> {
 }
 
 impl<const LIMBS: usize> Default for EncodedUint<LIMBS> {
-    fn default() -> Self {
-        Self([0; LIMBS])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AsRef<[u8]> for EncodedUint<LIMBS> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AsMut<[u8]> for EncodedUint<LIMBS> {
@@ -492,9 +492,9 @@ impl<const LIMBS: usize> AsMut<[u8]> for EncodedUint<LIMBS> {
 
 impl<const LIMBS: usize> Deref for EncodedUint<LIMBS> {
     type Target = [u8];
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<const BYTES: usize, const LIMBS: usize> From<EncodedUint<LIMBS>> for [u8; BYTES]
@@ -502,9 +502,9 @@ where
     EncodedUint<LIMBS>: EncodedSize<Target = [u8; BYTES]>,
 {
     #[inline]
-    fn from(input: EncodedUint<LIMBS>) -> Self {
-        Self::from(&input)
-    }
+    fn from(input: EncodedUint<LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const BYTES: usize, const LIMBS: usize> From<&EncodedUint<LIMBS>> for [u8; BYTES]
@@ -512,11 +512,11 @@ where
     EncodedUint<LIMBS>: EncodedSize<Target = [u8; BYTES]>,
 {
     #[inline]
-    fn from(input: &EncodedUint<LIMBS>) -> Self {
-        let mut output = [0u8; BYTES];
-        output.as_mut_slice().copy_from_slice(input.as_ref());
-        output
-    }
+    fn from(input: &EncodedUint<LIMBS>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const BYTES: usize, const LIMBS: usize> From<[u8; BYTES]> for EncodedUint<LIMBS>
@@ -524,9 +524,9 @@ where
     [u8; BYTES]: EncodedSize<Target = EncodedUint<LIMBS>>,
 {
     #[inline]
-    fn from(input: [u8; BYTES]) -> Self {
-        Self::from(&input)
-    }
+    fn from(input: [u8; BYTES]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const BYTES: usize, const LIMBS: usize> From<&[u8; BYTES]> for EncodedUint<LIMBS>
@@ -534,11 +534,11 @@ where
     [u8; BYTES]: EncodedSize<Target = EncodedUint<LIMBS>>,
 {
     #[inline]
-    fn from(input: &[u8; BYTES]) -> Self {
-        let mut output = Self::default();
-        output.as_mut().copy_from_slice(input.as_ref());
-        output
-    }
+    fn from(input: &[u8; BYTES]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Returned if an object cannot be instantiated from the given byte slice.
@@ -546,9 +546,9 @@ where
 pub struct TryFromSliceError;
 
 impl fmt::Display for TryFromSliceError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(f, "TryFromSliceError")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for TryFromSliceError {}
@@ -556,28 +556,28 @@ impl core::error::Error for TryFromSliceError {}
 impl<'a, const LIMBS: usize> TryFrom<&'a [u8]> for EncodedUint<LIMBS> {
     type Error = TryFromSliceError;
 
-    fn try_from(bytes: &'a [u8]) -> Result<Self, Self::Error> {
-        if bytes.len() != Uint::<LIMBS>::BYTES {
-            return Err(TryFromSliceError);
-        }
-        let mut result = Self::default();
-        result.as_mut().copy_from_slice(bytes);
-        Ok(result)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> Encoding for Uint<LIMBS> {
     type Repr = EncodedUint<LIMBS>;
 
     #[inline]
-    fn from_be_bytes(bytes: Self::Repr) -> Self {
-        Self::from_be_slice(bytes.as_ref())
-    }
+    fn from_be_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_le_bytes(bytes: Self::Repr) -> Self {
-        Self::from_le_slice(bytes.as_ref())
-    }
+    fn from_le_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn from_be_slice_truncated(bytes: &[u8], bits_precision: u32) -> Self {
@@ -595,9 +595,9 @@ impl<const LIMBS: usize> Encoding for Uint<LIMBS> {
     }
 
     #[inline]
-    fn to_le_bytes(&self) -> Self::Repr {
-        self.to_le_bytes()
-    }
+    fn to_le_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 /// Decode a single nibble of upper or lower hex
@@ -651,27 +651,27 @@ pub(crate) struct SliceDecodeByLimb<'de> {
 
 impl<'de> SliceDecodeByLimb<'de> {
     #[inline]
-    pub fn new(limbs: &'de mut [Limb]) -> Self {
-        Self { limbs, len: 0 }
-    }
+    pub fn new(limbs: &'de mut [Limb]) -> Self { unreachable!() 
+
+}
 }
 
 impl DecodeByLimb for SliceDecodeByLimb<'_> {
     #[inline]
-    fn push_limb(&mut self, limb: Limb) -> bool {
-        if self.len < self.limbs.len() {
-            self.limbs[self.len] = limb;
-            self.len += 1;
-            true
-        } else {
-            false
-        }
-    }
+    fn push_limb(&mut self, limb: Limb) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn limbs_mut(&mut self) -> &mut [Limb] {
-        &mut self.limbs[..self.len]
-    }
+    fn limbs_mut(&mut self) -> &mut [Limb] { unreachable!() 
+
+}
 }
 
 /// Decode an ascii string in base `radix`, writing the result to the `DecodeByLimb` instance `out`.
@@ -686,16 +686,16 @@ pub(crate) fn radix_decode_str<D: DecodeByLimb>(
     src: &str,
     radix: u32,
     out: &mut D,
-) -> Result<(), DecodeError> {
-    assert!(
-        (RADIX_ENCODING_MIN..=RADIX_ENCODING_MAX).contains(&radix),
-        "unsupported radix"
-    );
-    if radix == 2 || radix == 4 || radix == 16 {
-        radix_decode_str_aligned_digits(src, radix as u8, out)
-    } else {
-        radix_decode_str_digits(src, radix as u8, out)
-    }
+) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[inline(always)]
@@ -729,65 +729,65 @@ fn radix_decode_str_digits<D: DecodeByLimb>(
     src: &str,
     radix: u8,
     out: &mut D,
-) -> Result<(), DecodeError> {
-    let digits = radix_preprocess_str(src)?;
-    let mut buf = [0u8; Limb::BITS as _];
-    let mut limb_digits = Word::MAX.ilog(radix.into()) as usize;
-    let mut limb_max = Limb(Word::pow(radix.into(), limb_digits as _));
-    let mut digits_pos = 0;
-    let mut buf_pos = 0;
+) -> Result<(), DecodeError> { unreachable!() 
 
-    while digits_pos < digits.len() {
-        // Parse digits from most significant, to fill buffer limb
-        loop {
-            let digit = match digits[digits_pos] {
-                b @ b'0'..=b'9' => b - b'0',
-                b @ b'a'..=b'z' => b + 10 - b'a',
-                b @ b'A'..=b'Z' => b + 10 - b'A',
-                b'_' => {
-                    digits_pos += 1;
-                    continue;
-                }
-                _ => radix,
-            };
-            if digit >= radix {
-                return Err(DecodeError::InvalidDigit);
-            }
-            buf[buf_pos] = digit;
-            buf_pos += 1;
-            digits_pos += 1;
 
-            if digits_pos == digits.len() || buf_pos == limb_digits {
-                break;
-            }
-        }
 
-        // On the final loop, there may be fewer digits to process
-        if buf_pos < limb_digits {
-            limb_digits = buf_pos;
-            limb_max = Limb(Word::pow(radix.into(), limb_digits as _));
-        }
 
-        // Combine the digit bytes into a limb
-        let mut carry = Limb::ZERO;
-        for c in buf[..limb_digits].iter().copied() {
-            carry = Limb(carry.0 * Word::from(radix) + Word::from(c));
-        }
-        // Multiply the existing limbs by `radix` ^ `limb_digits`,
-        // and add the new least-significant limb
-        for limb in out.limbs_mut().iter_mut() {
-            (*limb, carry) = limb.carrying_mul_add(limb_max, carry, Limb::ZERO);
-        }
-        // Append the new carried limb, if any
-        if carry.0 != 0 && !out.push_limb(carry) {
-            return Err(DecodeError::InputSize);
-        }
 
-        buf_pos = 0;
-        buf[..limb_digits].fill(0);
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decode digits for bases where an integer number of characters
@@ -797,59 +797,59 @@ fn radix_decode_str_aligned_digits<D: DecodeByLimb>(
     src: &str,
     radix: u8,
     out: &mut D,
-) -> Result<(), DecodeError> {
-    debug_assert!(radix == 2 || radix == 4 || radix == 16);
+) -> Result<(), DecodeError> { unreachable!() 
 
-    let digits = radix_preprocess_str(src)?;
-    let shift = radix.trailing_zeros();
-    let limb_digits = (Limb::BITS / shift) as usize;
-    let mut buf = [0u8; Limb::BITS as _];
-    let mut buf_pos = 0;
-    let mut digits_pos = digits.len();
 
-    while digits_pos > 0 {
-        // Parse digits from the least significant, to fill the buffer limb
-        loop {
-            digits_pos -= 1;
 
-            let digit = match digits[digits_pos] {
-                b @ b'0'..=b'9' => b - b'0',
-                b @ b'a'..=b'z' => b + 10 - b'a',
-                b @ b'A'..=b'Z' => b + 10 - b'A',
-                b'_' => {
-                    // cannot occur when c == 0
-                    continue;
-                }
-                _ => radix,
-            };
-            if digit >= radix {
-                return Err(DecodeError::InvalidDigit);
-            }
-            buf[buf_pos] = digit;
-            buf_pos += 1;
 
-            if digits_pos == 0 || buf_pos == limb_digits {
-                break;
-            }
-        }
 
-        if buf_pos > 0 {
-            // Combine the digit bytes into a limb
-            let mut w: Word = 0;
-            for c in buf[..buf_pos].iter().rev().copied() {
-                w = (w << shift) | Word::from(c);
-            }
-            // Append the new most-significant limb
-            if !out.push_limb(Limb(w)) {
-                return Err(DecodeError::InputSize);
-            }
 
-            buf_pos = 0;
-            buf[..limb_digits].fill(0);
-        }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a slice of limbs to a string in base `radix`. The result will have no leading
@@ -858,18 +858,18 @@ fn radix_decode_str_aligned_digits<D: DecodeByLimb>(
 /// # Panics
 /// - if `radix` is not in the range from 2 to 36.
 #[cfg(feature = "alloc")]
-pub(crate) fn radix_encode_limbs_to_string(radix: u32, limbs: &[Limb]) -> String {
-    let mut array_buf = [Limb::ZERO; 128];
-    let mut vec_buf = Vec::new();
-    let limb_count = limbs.len();
-    let buf = if limb_count <= array_buf.len() {
-        array_buf[..limb_count].copy_from_slice(limbs);
-        &mut array_buf[..limb_count]
-    } else {
-        vec_buf.extend_from_slice(limbs);
-        &mut vec_buf[..limb_count]
-    };
-    radix_encode_limbs_mut_to_string(radix, UintRef::new_mut(buf))
+pub(crate) fn radix_encode_limbs_to_string(radix: u32, limbs: &[Limb]) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a slice of limbs to a string in base `radix`. The contents of the slice
@@ -879,33 +879,33 @@ pub(crate) fn radix_encode_limbs_to_string(radix: u32, limbs: &[Limb]) -> String
 /// # Panics
 /// - if `radix` is not in the range from 2 to 36.
 #[cfg(feature = "alloc")]
-pub(crate) fn radix_encode_limbs_mut_to_string(radix: u32, limbs: &mut UintRef) -> String {
-    assert!(
-        (RADIX_ENCODING_MIN..=RADIX_ENCODING_MAX).contains(&radix),
-        "unsupported radix"
-    );
+pub(crate) fn radix_encode_limbs_mut_to_string(radix: u32, limbs: &mut UintRef) -> String { unreachable!() 
 
-    let mut out;
-    if radix.is_power_of_two() {
-        let size = bitlen::from_limbs(limbs.nlimbs()).div_ceil(radix.trailing_zeros()) as usize;
-        out = vec![0u8; size];
-        radix_encode_limbs_by_shifting(radix, limbs, &mut out[..]);
-    } else {
-        let params = RadixDivisionParams::for_radix(radix);
-        let size = params.encoded_size(limbs.nlimbs());
-        out = vec![0u8; size];
-        params.encode_limbs(limbs, &mut out[..]);
-    }
-    let size = out.len();
-    let mut skip = 0;
-    while skip + 1 < size && out[skip] == b'0' {
-        skip += 1;
-    }
-    if skip > 0 {
-        out.copy_within(skip..size, 0);
-        out.truncate(size - skip);
-    }
-    String::from_utf8(out).expect("utf-8 decoding error")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// For `radix` values which are a power of two, encode the mutable limb slice to
@@ -915,33 +915,33 @@ pub(crate) fn radix_encode_limbs_mut_to_string(radix: u32, limbs: &mut UintRef) 
 #[cfg(feature = "alloc")]
 #[allow(clippy::cast_possible_truncation, reason = "needs triage")]
 #[allow(clippy::integer_division_remainder_used, reason = "needs triage")]
-fn radix_encode_limbs_by_shifting(radix: u32, limbs: &UintRef, out: &mut [u8]) {
-    debug_assert!(radix.is_power_of_two());
-    debug_assert!(!out.is_empty());
+fn radix_encode_limbs_by_shifting(radix: u32, limbs: &UintRef, out: &mut [u8]) { unreachable!() 
 
-    let radix_bits = radix.trailing_zeros();
-    let mask = (radix - 1) as u8;
-    let mut out_idx = out.len();
-    let mut digits: WideWord = 0;
-    let mut digits_bits = 0;
-    let mut digit;
 
-    for limb in limbs.iter().chain([&Limb::ZERO]) {
-        digits_bits += Limb::BITS;
-        digits |= WideWord::from(limb.0) << (digits_bits % Limb::BITS);
-        for _ in 0..((digits_bits / radix_bits) as usize).min(out_idx) {
-            out_idx -= 1;
-            (digit, digits) = ((digits as u8) & mask, digits >> radix_bits);
-            out[out_idx] = if digit < 10 {
-                b'0' + digit
-            } else {
-                b'a' + (digit - 10)
-            };
-            digits_bits -= radix_bits;
-        }
-    }
 
-    out[0..out_idx].fill(b'0');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parameter set used to perform radix encoding by division.
@@ -1027,84 +1027,84 @@ impl RadixDivisionParams {
     /// `radix`. Leading zeros are added to fill `out`. The slice `limbs` is used as a
     /// working buffer. Output will be truncated if the provided buffer is too small.
     #[allow(clippy::cast_possible_truncation)]
-    pub fn encode_limbs(&self, mut limbs: &mut UintRef, out: &mut [u8]) {
-        let mut out_idx = out.len();
-        let mut remain = Uint::<RADIX_ENCODING_LIMBS_LARGE>::ZERO;
+    pub fn encode_limbs(&self, mut limbs: &mut UintRef, out: &mut [u8]) { unreachable!() 
 
-        while out_idx > 0 {
-            let (digits, next_idx) = if limbs.nlimbs() >= RADIX_ENCODING_THRESHOLD_LARGE {
-                let div_large = UintRef::new(&self.div_large);
-                let remain_mut = remain.as_mut_uint_ref();
 
-                // Divide by the large divisor
-                let limbs_hi = limbs.shl_assign_limb_vartime(self.shift_large);
-                let rem_high = limbs.div_rem_large_shifted::<true>(
-                    limbs_hi,
-                    div_large,
-                    RADIX_ENCODING_LIMBS_LARGE as u32,
-                    self.recip_large,
-                );
-                let limbs_rem;
-                // At this point, the limbs at and above RADIX_ENCODING_LIMBS_LARGE represent
-                // the quotient, and the limbs below (plus rem_high) represent the remainder
-                (limbs_rem, limbs) = limbs.split_at_mut(RADIX_ENCODING_LIMBS_LARGE - 1);
 
-                // Copy out the remainder
-                remain_mut
-                    .leading_mut(RADIX_ENCODING_LIMBS_LARGE - 1)
-                    .copy_from(limbs_rem);
-                remain_mut.limbs[RADIX_ENCODING_LIMBS_LARGE - 1] = rem_high;
-                remain_mut.shr_assign_limb_vartime(self.shift_large);
 
-                (remain_mut, out_idx.saturating_sub(self.digits_large))
-            } else {
-                (core::mem::replace(&mut limbs, UintRef::new_mut(&mut [])), 0)
-            };
 
-            // Encode the next batch of digits
-            self.encode_limbs_small(digits, &mut out[next_idx..out_idx]);
-            out_idx = next_idx;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(trivial_numeric_casts, reason = "needs triage")]
     #[allow(clippy::cast_possible_truncation, reason = "needs triage")]
     #[allow(clippy::integer_division_remainder_used, reason = "needs triage")]
-    fn encode_limbs_small(&self, mut limbs: &mut UintRef, out: &mut [u8]) {
-        const DIGITS: &[u8; 36] = b"0123456789abcdefghijklmnopqrstuvwxyz";
+    fn encode_limbs_small(&self, mut limbs: &mut UintRef, out: &mut [u8]) { unreachable!() 
 
-        let radix = Word::from(self.radix);
-        let mut out_idx = out.len();
-        let mut bits_acc = 0;
-        let (mut digit, mut digits_word);
 
-        while out_idx > 0 {
-            if limbs.is_empty() {
-                out[0..out_idx].fill(b'0');
-                break;
-            }
 
-            // The remainder represents a digit in base `radix ** digits_per_limb`
-            let limbs_hi = limbs.shl_assign_limb_vartime(self.recip_limb.shift());
-            digits_word = limbs
-                .div_rem_limb_with_reciprocal_shifted(limbs_hi, &self.recip_limb)
-                .0;
 
-            // Reduce the length of the input as we consume a limb's worth of bits (conservatively)
-            bits_acc += self.bits_per_limb;
-            if bits_acc >= Limb::BITS {
-                bits_acc -= Limb::BITS;
-                limbs = limbs.leading_mut(limbs.nlimbs().saturating_sub(1));
-            }
 
-            // Output the individual digits
-            for _ in 0..self.digits_per_limb.min(out_idx) {
-                out_idx -= 1;
-                (digits_word, digit) = (digits_word / radix, (digits_word % radix) as usize);
-                out[out_idx] = DIGITS[digit];
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Compute the maximum radix divisor for a number of limbs.

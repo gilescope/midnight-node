@@ -56,29 +56,29 @@ pub(crate) fn write_hex_tuple(
     fmt: &mut core::fmt::Formatter,
     type_name: &str,
     value: &dyn AsRef<[u8]>,
-) -> Result<(), ::core::fmt::Error> {
-    fmt.debug_tuple(type_name)
-        .field(&HexStr(value.as_ref()))
-        .finish()
+) -> Result<(), ::core::fmt::Error> { unreachable!() 
+
+
+
 }
 
 pub struct HexStr<'a>(pub &'a [u8]);
 
 impl core::fmt::Debug for HexStr<'_> {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        fmt.write_str("\"")?;
-        write_hex_bytes(fmt, self.0)?;
-        fmt.write_str("\"")?;
-        Ok(())
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) fn write_hex_bytes(
     fmt: &mut core::fmt::Formatter,
     bytes: &[u8],
-) -> Result<(), ::core::fmt::Error> {
-    for byte in bytes {
-        write!(fmt, "{:02x}", byte)?;
-    }
-    Ok(())
+) -> Result<(), ::core::fmt::Error> { unreachable!() 
+
+
+
+
 }

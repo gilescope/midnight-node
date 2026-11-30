@@ -67,35 +67,35 @@ where
     }
 
     /// Returns the raw data.
-    pub fn data(&self) -> R {
-        self.data
-    }
+    pub fn data(&self) -> R { unreachable!() 
+
+}
 
     /// Returns the raw XCOFF file header.
     #[deprecated(note = "Use `xcoff_header` instead")]
-    pub fn raw_header(&self) -> &'data Xcoff {
-        self.header
-    }
+    pub fn raw_header(&self) -> &'data Xcoff { unreachable!() 
+
+}
 
     /// Get the raw XCOFF file header.
-    pub fn xcoff_header(&self) -> &'data Xcoff {
-        self.header
-    }
+    pub fn xcoff_header(&self) -> &'data Xcoff { unreachable!() 
+
+}
 
     /// Get the raw XCOFF auxiliary header.
-    pub fn xcoff_aux_header(&self) -> Option<&'data Xcoff::AuxHeader> {
-        self.aux_header
-    }
+    pub fn xcoff_aux_header(&self) -> Option<&'data Xcoff::AuxHeader> { unreachable!() 
+
+}
 
     /// Get the XCOFF section table.
-    pub fn xcoff_section_table(&self) -> &SectionTable<'data, Xcoff> {
-        &self.sections
-    }
+    pub fn xcoff_section_table(&self) -> &SectionTable<'data, Xcoff> { unreachable!() 
+
+}
 
     /// Get the XCOFF symbol table.
-    pub fn xcoff_symbol_table(&self) -> &SymbolTable<'data, Xcoff, R> {
-        &self.symbols
-    }
+    pub fn xcoff_symbol_table(&self) -> &SymbolTable<'data, Xcoff, R> { unreachable!() 
+
+}
 }
 
 impl<'data, Xcoff, R> read::private::Sealed for XcoffFile<'data, Xcoff, R>
@@ -161,55 +161,55 @@ where
         Self: 'file,
         'data: 'file;
 
-    fn architecture(&self) -> Architecture {
-        if self.is_64() {
-            Architecture::PowerPc64
-        } else {
-            Architecture::PowerPc
-        }
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
 
-    fn is_little_endian(&self) -> bool {
-        false
-    }
 
-    fn is_64(&self) -> bool {
-        self.header.is_type_64()
-    }
 
-    fn kind(&self) -> ObjectKind {
-        let flags = self.header.f_flags();
-        if flags & xcoff::F_EXEC != 0 {
-            ObjectKind::Executable
-        } else if flags & xcoff::F_SHROBJ != 0 {
-            ObjectKind::Dynamic
-        } else if flags & xcoff::F_RELFLG == 0 {
-            ObjectKind::Relocatable
-        } else {
-            ObjectKind::Unknown
-        }
-    }
 
-    fn segments(&self) -> XcoffSegmentIterator<'data, '_, Xcoff, R> {
-        XcoffSegmentIterator { file: self }
-    }
+
+}
+
+    fn is_little_endian(&self) -> bool { unreachable!() 
+
+}
+
+    fn is_64(&self) -> bool { unreachable!() 
+
+}
+
+    fn kind(&self) -> ObjectKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn segments(&self) -> XcoffSegmentIterator<'data, '_, Xcoff, R> { unreachable!() 
+
+}
 
     fn section_by_name_bytes<'file>(
         &'file self,
         section_name: &[u8],
-    ) -> Option<XcoffSection<'data, 'file, Xcoff, R>> {
-        self.sections()
-            .find(|section| section.name_bytes() == Ok(section_name))
-    }
+    ) -> Option<XcoffSection<'data, 'file, Xcoff, R>> { unreachable!() 
 
-    fn section_by_index(&self, index: SectionIndex) -> Result<XcoffSection<'data, '_, Xcoff, R>> {
-        let section = self.sections.section(index)?;
-        Ok(XcoffSection {
-            file: self,
-            section,
-            index,
-        })
-    }
+
+}
+
+    fn section_by_index(&self, index: SectionIndex) -> Result<XcoffSection<'data, '_, Xcoff, R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn sections(&self) -> XcoffSectionIterator<'data, '_, Xcoff, R> {
         XcoffSectionIterator {
@@ -218,29 +218,29 @@ where
         }
     }
 
-    fn comdats(&self) -> XcoffComdatIterator<'data, '_, Xcoff, R> {
-        XcoffComdatIterator { file: self }
-    }
+    fn comdats(&self) -> XcoffComdatIterator<'data, '_, Xcoff, R> { unreachable!() 
 
-    fn symbol_table(&self) -> Option<XcoffSymbolTable<'data, '_, Xcoff, R>> {
-        if self.symbols.is_empty() {
-            return None;
-        }
-        Some(XcoffSymbolTable {
-            symbols: &self.symbols,
-            file: self,
-        })
-    }
+}
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<XcoffSymbol<'data, '_, Xcoff, R>> {
-        let symbol = self.symbols.symbol(index)?;
-        Ok(XcoffSymbol {
-            symbols: &self.symbols,
-            index,
-            symbol,
-            file: self,
-        })
-    }
+    fn symbol_table(&self) -> Option<XcoffSymbolTable<'data, '_, Xcoff, R>> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<XcoffSymbol<'data, '_, Xcoff, R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn symbols(&self) -> XcoffSymbolIterator<'data, '_, Xcoff, R> {
         XcoffSymbolIterator {
@@ -251,54 +251,54 @@ where
 
     fn dynamic_symbol_table<'file>(
         &'file self,
-    ) -> Option<XcoffSymbolTable<'data, 'file, Xcoff, R>> {
-        None
-    }
+    ) -> Option<XcoffSymbolTable<'data, 'file, Xcoff, R>> { unreachable!() 
 
-    fn dynamic_symbols(&self) -> XcoffSymbolIterator<'data, '_, Xcoff, R> {
-        // TODO: return the symbols in the STYP_LOADER section.
-        XcoffSymbolIterator {
-            file: self,
-            symbols: self.symbols.iter_none(),
-        }
-    }
+}
 
-    fn dynamic_relocations(&self) -> Option<Self::DynamicRelocationIterator<'_>> {
-        // TODO: return the relocations in the STYP_LOADER section.
-        None
-    }
+    fn dynamic_symbols(&self) -> XcoffSymbolIterator<'data, '_, Xcoff, R> { unreachable!() 
 
-    fn imports(&self) -> Result<alloc::vec::Vec<Import<'data>>> {
-        // TODO: return the imports in the STYP_LOADER section.
-        Ok(Vec::new())
-    }
 
-    fn exports(&self) -> Result<alloc::vec::Vec<Export<'data>>> {
-        // TODO: return the exports in the STYP_LOADER section.
-        Ok(Vec::new())
-    }
 
-    fn has_debug_symbols(&self) -> bool {
-        self.section_by_name(".debug").is_some() || self.section_by_name(".dwinfo").is_some()
-    }
 
-    fn relative_address_base(&self) -> u64 {
-        0
-    }
 
-    fn entry(&self) -> u64 {
-        if let Some(aux_header) = self.aux_header {
-            aux_header.o_entry().into()
-        } else {
-            0
-        }
-    }
+}
 
-    fn flags(&self) -> FileFlags {
-        FileFlags::Xcoff {
-            f_flags: self.header.f_flags(),
-        }
-    }
+    fn dynamic_relocations(&self) -> Option<Self::DynamicRelocationIterator<'_>> { unreachable!() 
+
+
+}
+
+    fn imports(&self) -> Result<alloc::vec::Vec<Import<'data>>> { unreachable!() 
+
+
+}
+
+    fn exports(&self) -> Result<alloc::vec::Vec<Export<'data>>> { unreachable!() 
+
+
+}
+
+    fn has_debug_symbols(&self) -> bool { unreachable!() 
+
+}
+
+    fn relative_address_base(&self) -> u64 { unreachable!() 
+
+}
+
+    fn entry(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
+
+    fn flags(&self) -> FileFlags { unreachable!() 
+
+
+
+}
 }
 
 /// A trait for generic access to [`xcoff::FileHeader32`] and [`xcoff::FileHeader64`].
@@ -407,9 +407,9 @@ impl FileHeader for xcoff::FileHeader32 {
         self.f_nscns.get(BE)
     }
 
-    fn f_timdat(&self) -> u32 {
-        self.f_timdat.get(BE)
-    }
+    fn f_timdat(&self) -> u32 { unreachable!() 
+
+}
 
     fn f_symptr(&self) -> Self::Word {
         self.f_symptr.get(BE)
@@ -449,9 +449,9 @@ impl FileHeader for xcoff::FileHeader64 {
         self.f_nscns.get(BE)
     }
 
-    fn f_timdat(&self) -> u32 {
-        self.f_timdat.get(BE)
-    }
+    fn f_timdat(&self) -> u32 { unreachable!() 
+
+}
 
     fn f_symptr(&self) -> Self::Word {
         self.f_symptr.get(BE)
@@ -510,65 +510,65 @@ pub trait AuxHeader: Debug + Pod {
 impl AuxHeader for xcoff::AuxHeader32 {
     type Word = u32;
 
-    fn o_mflag(&self) -> u16 {
-        self.o_mflag.get(BE)
-    }
+    fn o_mflag(&self) -> u16 { unreachable!() 
 
-    fn o_vstamp(&self) -> u16 {
-        self.o_vstamp.get(BE)
-    }
+}
 
-    fn o_tsize(&self) -> Self::Word {
-        self.o_tsize.get(BE)
-    }
+    fn o_vstamp(&self) -> u16 { unreachable!() 
 
-    fn o_dsize(&self) -> Self::Word {
-        self.o_dsize.get(BE)
-    }
+}
 
-    fn o_bsize(&self) -> Self::Word {
-        self.o_bsize.get(BE)
-    }
+    fn o_tsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_entry(&self) -> Self::Word {
-        self.o_entry.get(BE)
-    }
+}
 
-    fn o_text_start(&self) -> Self::Word {
-        self.o_text_start.get(BE)
-    }
+    fn o_dsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_data_start(&self) -> Self::Word {
-        self.o_data_start.get(BE)
-    }
+}
 
-    fn o_toc(&self) -> Self::Word {
-        self.o_toc.get(BE)
-    }
+    fn o_bsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_snentry(&self) -> u16 {
-        self.o_snentry.get(BE)
-    }
+}
 
-    fn o_sntext(&self) -> u16 {
-        self.o_sntext.get(BE)
-    }
+    fn o_entry(&self) -> Self::Word { unreachable!() 
 
-    fn o_sndata(&self) -> u16 {
-        self.o_sndata.get(BE)
-    }
+}
 
-    fn o_sntoc(&self) -> u16 {
-        self.o_sntoc.get(BE)
-    }
+    fn o_text_start(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_data_start(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_toc(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_snentry(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntext(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sndata(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntoc(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_snloader(&self) -> u16 {
         self.o_snloader.get(BE)
     }
 
-    fn o_snbss(&self) -> u16 {
-        self.o_snbss.get(BE)
-    }
+    fn o_snbss(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_algntext(&self) -> u16 {
         self.o_algntext.get(BE)
@@ -578,121 +578,121 @@ impl AuxHeader for xcoff::AuxHeader32 {
         self.o_algndata.get(BE)
     }
 
-    fn o_modtype(&self) -> u16 {
-        self.o_modtype.get(BE)
-    }
+    fn o_modtype(&self) -> u16 { unreachable!() 
 
-    fn o_cpuflag(&self) -> u8 {
-        self.o_cpuflag
-    }
+}
 
-    fn o_cputype(&self) -> u8 {
-        self.o_cputype
-    }
+    fn o_cpuflag(&self) -> u8 { unreachable!() 
 
-    fn o_maxstack(&self) -> Self::Word {
-        self.o_maxstack.get(BE)
-    }
+}
 
-    fn o_maxdata(&self) -> Self::Word {
-        self.o_maxdata.get(BE)
-    }
+    fn o_cputype(&self) -> u8 { unreachable!() 
 
-    fn o_debugger(&self) -> u32 {
-        self.o_debugger.get(BE)
-    }
+}
 
-    fn o_textpsize(&self) -> u8 {
-        self.o_textpsize
-    }
+    fn o_maxstack(&self) -> Self::Word { unreachable!() 
 
-    fn o_datapsize(&self) -> u8 {
-        self.o_datapsize
-    }
+}
 
-    fn o_stackpsize(&self) -> u8 {
-        self.o_stackpsize
-    }
+    fn o_maxdata(&self) -> Self::Word { unreachable!() 
 
-    fn o_flags(&self) -> u8 {
-        self.o_flags
-    }
+}
 
-    fn o_sntdata(&self) -> u16 {
-        self.o_sntdata.get(BE)
-    }
+    fn o_debugger(&self) -> u32 { unreachable!() 
 
-    fn o_sntbss(&self) -> u16 {
-        self.o_sntbss.get(BE)
-    }
+}
 
-    fn o_x64flags(&self) -> Option<u16> {
-        None
-    }
+    fn o_textpsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_datapsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_stackpsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_flags(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_sntdata(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntbss(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_x64flags(&self) -> Option<u16> { unreachable!() 
+
+}
 }
 
 impl AuxHeader for xcoff::AuxHeader64 {
     type Word = u64;
 
-    fn o_mflag(&self) -> u16 {
-        self.o_mflag.get(BE)
-    }
+    fn o_mflag(&self) -> u16 { unreachable!() 
 
-    fn o_vstamp(&self) -> u16 {
-        self.o_vstamp.get(BE)
-    }
+}
 
-    fn o_tsize(&self) -> Self::Word {
-        self.o_tsize.get(BE)
-    }
+    fn o_vstamp(&self) -> u16 { unreachable!() 
 
-    fn o_dsize(&self) -> Self::Word {
-        self.o_dsize.get(BE)
-    }
+}
 
-    fn o_bsize(&self) -> Self::Word {
-        self.o_bsize.get(BE)
-    }
+    fn o_tsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_entry(&self) -> Self::Word {
-        self.o_entry.get(BE)
-    }
+}
 
-    fn o_text_start(&self) -> Self::Word {
-        self.o_text_start.get(BE)
-    }
+    fn o_dsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_data_start(&self) -> Self::Word {
-        self.o_data_start.get(BE)
-    }
+}
 
-    fn o_toc(&self) -> Self::Word {
-        self.o_toc.get(BE)
-    }
+    fn o_bsize(&self) -> Self::Word { unreachable!() 
 
-    fn o_snentry(&self) -> u16 {
-        self.o_snentry.get(BE)
-    }
+}
 
-    fn o_sntext(&self) -> u16 {
-        self.o_sntext.get(BE)
-    }
+    fn o_entry(&self) -> Self::Word { unreachable!() 
 
-    fn o_sndata(&self) -> u16 {
-        self.o_sndata.get(BE)
-    }
+}
 
-    fn o_sntoc(&self) -> u16 {
-        self.o_sntoc.get(BE)
-    }
+    fn o_text_start(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_data_start(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_toc(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn o_snentry(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntext(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sndata(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntoc(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_snloader(&self) -> u16 {
         self.o_snloader.get(BE)
     }
 
-    fn o_snbss(&self) -> u16 {
-        self.o_snbss.get(BE)
-    }
+    fn o_snbss(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_algntext(&self) -> u16 {
         self.o_algntext.get(BE)
@@ -702,55 +702,55 @@ impl AuxHeader for xcoff::AuxHeader64 {
         self.o_algndata.get(BE)
     }
 
-    fn o_modtype(&self) -> u16 {
-        self.o_modtype.get(BE)
-    }
+    fn o_modtype(&self) -> u16 { unreachable!() 
 
-    fn o_cpuflag(&self) -> u8 {
-        self.o_cpuflag
-    }
+}
 
-    fn o_cputype(&self) -> u8 {
-        self.o_cputype
-    }
+    fn o_cpuflag(&self) -> u8 { unreachable!() 
 
-    fn o_maxstack(&self) -> Self::Word {
-        self.o_maxstack.get(BE)
-    }
+}
 
-    fn o_maxdata(&self) -> Self::Word {
-        self.o_maxdata.get(BE)
-    }
+    fn o_cputype(&self) -> u8 { unreachable!() 
 
-    fn o_debugger(&self) -> u32 {
-        self.o_debugger.get(BE)
-    }
+}
 
-    fn o_textpsize(&self) -> u8 {
-        self.o_textpsize
-    }
+    fn o_maxstack(&self) -> Self::Word { unreachable!() 
 
-    fn o_datapsize(&self) -> u8 {
-        self.o_datapsize
-    }
+}
 
-    fn o_stackpsize(&self) -> u8 {
-        self.o_stackpsize
-    }
+    fn o_maxdata(&self) -> Self::Word { unreachable!() 
 
-    fn o_flags(&self) -> u8 {
-        self.o_flags
-    }
+}
 
-    fn o_sntdata(&self) -> u16 {
-        self.o_sntdata.get(BE)
-    }
+    fn o_debugger(&self) -> u32 { unreachable!() 
 
-    fn o_sntbss(&self) -> u16 {
-        self.o_sntbss.get(BE)
-    }
+}
 
-    fn o_x64flags(&self) -> Option<u16> {
-        Some(self.o_x64flags.get(BE))
-    }
+    fn o_textpsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_datapsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_stackpsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_flags(&self) -> u8 { unreachable!() 
+
+}
+
+    fn o_sntdata(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_sntbss(&self) -> u16 { unreachable!() 
+
+}
+
+    fn o_x64flags(&self) -> Option<u16> { unreachable!() 
+
+}
 }

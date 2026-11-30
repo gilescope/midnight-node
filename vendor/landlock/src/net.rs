@@ -54,14 +54,14 @@ pub enum AccessNet {
 /// If `ABI <= ABI::V3`, `AccessNet::from_all()` returns an empty `BitFlags<AccessNet>`, which
 /// makes `Ruleset::handle_access(AccessNet::from_all(ABI::V3))` return an error.
 impl Access for AccessNet {
-    fn from_all(abi: ABI) -> BitFlags<Self> {
-        match abi {
-            ABI::Unsupported | ABI::V1 | ABI::V2 | ABI::V3 => BitFlags::EMPTY,
-            ABI::V4 | ABI::V5 | ABI::V6 | ABI::V7 | ABI::V8 | ABI::V9 => {
-                AccessNet::BindTcp | AccessNet::ConnectTcp
-            }
-        }
-    }
+    fn from_all(abi: ABI) -> BitFlags<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl HandledAccess for AccessNet {}
@@ -70,30 +70,30 @@ impl PrivateHandledAccess for AccessNet {
     fn ruleset_handle_access(
         ruleset: &mut Ruleset,
         access: BitFlags<Self>,
-    ) -> Result<(), HandleAccessesError> {
-        // We need to record the requested accesses for PrivateRule::check_consistency().
-        ruleset.requested_handled_net |= access;
-        ruleset.actual_handled_net |= match access
-            .try_compat(
-                ruleset.compat.abi(),
-                ruleset.compat.level,
-                &mut ruleset.compat.state,
-            )
-            .map_err(HandleAccessError::Compat)?
-        {
-            Some(a) => a,
-            None => return Ok(()),
-        };
-        Ok(())
-    }
+    ) -> Result<(), HandleAccessesError> { unreachable!() 
 
-    fn into_add_rules_error(error: AddRuleError<Self>) -> AddRulesError {
-        AddRulesError::Net(error)
-    }
 
-    fn into_handle_accesses_error(error: HandleAccessError<Self>) -> HandleAccessesError {
-        HandleAccessesError::Net(error)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn into_add_rules_error(error: AddRuleError<Self>) -> AddRulesError { unreachable!() 
+
+}
+
+    fn into_handle_accesses_error(error: HandleAccessError<Self>) -> HandleAccessesError { unreachable!() 
+
+}
 }
 
 /// Landlock rule for a network port.
@@ -126,15 +126,15 @@ impl NetPort {
     pub fn new<A>(port: u16, access: A) -> Self
     where
         A: Into<BitFlags<AccessNet>>,
-    {
-        NetPort {
-            // Invalid access-rights until as_ptr() is called.
-            attr: unsafe { zeroed() },
-            port,
-            allowed_access: access.into(),
-            compat_level: None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Rule<AccessNet> for NetPort {}
@@ -142,27 +142,27 @@ impl Rule<AccessNet> for NetPort {}
 impl PrivateRule<AccessNet> for NetPort {
     const TYPE_ID: uapi::landlock_rule_type = uapi::landlock_rule_type_LANDLOCK_RULE_NET_PORT;
 
-    fn as_ptr(&mut self) -> *const libc::c_void {
-        self.attr.port = self.port as u64;
-        self.attr.allowed_access = self.allowed_access.bits();
-        &self.attr as *const _ as _
-    }
+    fn as_ptr(&mut self) -> *const libc::c_void { unreachable!() 
 
-    fn check_consistency(&self, ruleset: &RulesetCreated) -> Result<(), AddRulesError> {
-        // Checks that this rule doesn't contain a superset of the access-rights handled by the
-        // ruleset.  This check is about requested access-rights but not actual access-rights.
-        // Indeed, we want to get a deterministic behavior, i.e. not based on the running kernel
-        // (which is handled by Ruleset and RulesetCreated).
-        if ruleset.requested_handled_net.contains(self.allowed_access) {
-            Ok(())
-        } else {
-            Err(AddRuleError::UnhandledAccess {
-                access: self.allowed_access,
-                incompatible: self.allowed_access & !ruleset.requested_handled_net,
-            }
-            .into())
-        }
-    }
+
+
+}
+
+    fn check_consistency(&self, ruleset: &RulesetCreated) -> Result<(), AddRulesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]
@@ -194,37 +194,37 @@ impl TryCompat<AccessNet> for NetPort {
     ) -> Result<Option<Self>, CompatError<AccessNet>>
     where
         L: Into<CompatLevel>,
-    {
-        // Checks with our own compatibility level, if any.
-        self.allowed_access = match self.allowed_access.try_compat(
-            abi,
-            self.tailored_compat_level(parent_level),
-            compat_state,
-        )? {
-            Some(a) => a,
-            None => return Ok(None),
-        };
-        Ok(Some(self))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn try_compat_inner(
         &mut self,
         _abi: ABI,
-    ) -> Result<CompatResult<AccessNet>, CompatError<AccessNet>> {
-        Ok(CompatResult::Full)
-    }
+    ) -> Result<CompatResult<AccessNet>, CompatError<AccessNet>> { unreachable!() 
+
+}
 }
 
 impl OptionCompatLevelMut for NetPort {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat_level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl OptionCompatLevelMut for &mut NetPort {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat_level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl Compatible for NetPort {}

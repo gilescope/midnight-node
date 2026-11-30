@@ -107,9 +107,9 @@ impl Backoff {
     /// backoff.reset();
     /// ```
     #[inline]
-    pub fn reset(&self) {
-        self.step.set(0);
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     /// Backs off in a lock-free loop.
     ///
@@ -266,22 +266,22 @@ impl Backoff {
     ///
     /// [`AtomicBool`]: std::sync::atomic::AtomicBool
     #[inline]
-    pub fn is_completed(&self) -> bool {
-        self.step.get() > YIELD_LIMIT
-    }
+    pub fn is_completed(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Backoff {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Backoff")
-            .field("step", &self.step)
-            .field("is_completed", &self.is_completed())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for Backoff {
-    fn default() -> Backoff {
-        Backoff::new()
-    }
+    fn default() -> Backoff { unreachable!() 
+
+}
 }

@@ -96,15 +96,15 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
 
     /// Return the section index of the shndx table.
     #[inline]
-    pub fn shndx_section(&self) -> SectionIndex {
-        self.shndx_section
-    }
+    pub fn shndx_section(&self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Return the section index of the linked string table.
     #[inline]
-    pub fn string_section(&self) -> SectionIndex {
-        self.string_section
-    }
+    pub fn string_section(&self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Return the string table used for the symbol names.
     #[inline]
@@ -114,9 +114,9 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
 
     /// Return the symbol table.
     #[inline]
-    pub fn symbols(&self) -> &'data [Elf::Sym] {
-        self.symbols
-    }
+    pub fn symbols(&self) -> &'data [Elf::Sym] { unreachable!() 
+
+}
 
     /// Iterate over the symbols.
     ///
@@ -145,27 +145,27 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
 
     /// The number of symbols.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.symbols.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the symbol at the given index.
     ///
     /// Returns an error for null entry at index 0.
-    pub fn symbol(&self, index: SymbolIndex) -> read::Result<&'data Elf::Sym> {
-        if index == SymbolIndex(0) {
-            return Err(read::Error("Invalid ELF symbol index"));
-        }
-        self.symbols
-            .get(index.0)
-            .read_error("Invalid ELF symbol index")
-    }
+    pub fn symbol(&self, index: SymbolIndex) -> read::Result<&'data Elf::Sym> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the extended section index for the given symbol if present.
     #[inline]
-    pub fn shndx(&self, endian: Elf::Endian, index: SymbolIndex) -> Option<u32> {
-        self.shndx.get(index.0).map(|x| x.get(endian))
-    }
+    pub fn shndx(&self, endian: Elf::Endian, index: SymbolIndex) -> Option<u32> { unreachable!() 
+
+}
 
     /// Return the section index for the given symbol.
     ///
@@ -175,46 +175,46 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
         endian: Elf::Endian,
         symbol: &Elf::Sym,
         index: SymbolIndex,
-    ) -> read::Result<Option<SectionIndex>> {
-        match symbol.st_shndx(endian) {
-            elf::SHN_UNDEF => Ok(None),
-            elf::SHN_XINDEX => {
-                let shndx = self
-                    .shndx(endian, index)
-                    .read_error("Missing ELF symbol extended index")?;
-                if shndx == 0 {
-                    Ok(None)
-                } else {
-                    Ok(Some(SectionIndex(shndx as usize)))
-                }
-            }
-            shndx if shndx < elf::SHN_LORESERVE => Ok(Some(SectionIndex(shndx.into()))),
-            _ => Ok(None),
-        }
-    }
+    ) -> read::Result<Option<SectionIndex>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the symbol name for the given symbol.
-    pub fn symbol_name(&self, endian: Elf::Endian, symbol: &Elf::Sym) -> read::Result<&'data [u8]> {
-        symbol.name(endian, self.strings)
-    }
+    pub fn symbol_name(&self, endian: Elf::Endian, symbol: &Elf::Sym) -> read::Result<&'data [u8]> { unreachable!() 
+
+}
 
     /// Construct a map from addresses to a user-defined map entry.
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Elf::Sym) -> Option<Entry>>(
         &self,
         endian: Elf::Endian,
         f: F,
-    ) -> SymbolMap<Entry> {
-        let mut symbols = Vec::with_capacity(self.symbols.len());
-        for symbol in self.symbols {
-            if !symbol.is_definition(endian) {
-                continue;
-            }
-            if let Some(entry) = f(symbol) {
-                symbols.push(entry);
-            }
-        }
-        SymbolMap::new(symbols)
-    }
+    ) -> SymbolMap<Entry> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol table in an [`ElfFile32`](super::ElfFile32).
@@ -246,19 +246,19 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbolTable<'data>
     type Symbol = ElfSymbol<'data, 'file, Elf, R>;
     type SymbolIterator = ElfSymbolIterator<'data, 'file, Elf, R>;
 
-    fn symbols(&self) -> Self::SymbolIterator {
-        ElfSymbolIterator::new(self.endian, self.symbols)
-    }
+    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<Self::Symbol> {
-        let symbol = self.symbols.symbol(index)?;
-        Ok(ElfSymbol {
-            endian: self.endian,
-            symbols: self.symbols,
-            index,
-            symbol,
-        })
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<Self::Symbol> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the symbols in an [`ElfFile32`](super::ElfFile32).
@@ -296,9 +296,9 @@ where
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> fmt::Debug
     for ElfSymbolIterator<'data, 'file, Elf, R>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ElfSymbolIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> Iterator
@@ -343,21 +343,21 @@ where
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSymbol<'data, 'file, Elf, R> {
     /// Get the endianness of the ELF file.
-    pub fn endian(&self) -> Elf::Endian {
-        self.endian
-    }
+    pub fn endian(&self) -> Elf::Endian { unreachable!() 
+
+}
 
     /// Return a reference to the raw symbol structure.
     #[inline]
     #[deprecated(note = "Use `elf_symbol` instead")]
-    pub fn raw_symbol(&self) -> &'data Elf::Sym {
-        self.symbol
-    }
+    pub fn raw_symbol(&self) -> &'data Elf::Sym { unreachable!() 
+
+}
 
     /// Get the raw ELF symbol structure.
-    pub fn elf_symbol(&self) -> &'data Elf::Sym {
-        self.symbol
-    }
+    pub fn elf_symbol(&self) -> &'data Elf::Sym { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> read::private::Sealed
@@ -369,9 +369,9 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     for ElfSymbol<'data, 'file, Elf, R>
 {
     #[inline]
-    fn index(&self) -> SymbolIndex {
-        self.index
-    }
+    fn index(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> read::Result<&'data [u8]> {
         self.symbol.name(self.endian, self.symbols.strings())
@@ -406,28 +406,28 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
         }
     }
 
-    fn section(&self) -> SymbolSection {
-        match self.symbol.st_shndx(self.endian) {
-            elf::SHN_UNDEF => SymbolSection::Undefined,
-            elf::SHN_ABS => {
-                if self.symbol.st_type() == elf::STT_FILE {
-                    SymbolSection::None
-                } else {
-                    SymbolSection::Absolute
-                }
-            }
-            elf::SHN_COMMON => SymbolSection::Common,
-            elf::SHN_XINDEX => match self.symbols.shndx(self.endian, self.index) {
-                Some(0) => SymbolSection::None,
-                Some(index) => SymbolSection::Section(SectionIndex(index as usize)),
-                None => SymbolSection::Unknown,
-            },
-            index if index < elf::SHN_LORESERVE => {
-                SymbolSection::Section(SectionIndex(index as usize))
-            }
-            _ => SymbolSection::Unknown,
-        }
-    }
+    fn section(&self) -> SymbolSection { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_undefined(&self) -> bool {
@@ -440,32 +440,32 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_common(&self) -> bool {
-        self.symbol.is_common(self.endian)
-    }
+    fn is_common(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_weak(&self) -> bool {
-        self.symbol.is_weak()
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
 
-    fn scope(&self) -> SymbolScope {
-        if self.symbol.st_shndx(self.endian) == elf::SHN_UNDEF {
-            SymbolScope::Unknown
-        } else {
-            match self.symbol.st_bind() {
-                elf::STB_LOCAL => SymbolScope::Compilation,
-                elf::STB_GLOBAL | elf::STB_WEAK => {
-                    if self.symbol.st_visibility() == elf::STV_HIDDEN {
-                        SymbolScope::Linkage
-                    } else {
-                        SymbolScope::Dynamic
-                    }
-                }
-                _ => SymbolScope::Unknown,
-            }
-        }
-    }
+}
+
+    fn scope(&self) -> SymbolScope { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_global(&self) -> bool {
@@ -473,17 +473,17 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
     }
 
     #[inline]
-    fn is_local(&self) -> bool {
-        self.symbol.is_local()
-    }
+    fn is_local(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> {
-        SymbolFlags::Elf {
-            st_info: self.symbol.st_info(),
-            st_other: self.symbol.st_other(),
-        }
-    }
+    fn flags(&self) -> SymbolFlags<SectionIndex, SymbolIndex> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`elf::Sym32`] and [`elf::Sym64`].
@@ -533,14 +533,14 @@ pub trait Sym: Debug + Pod {
     }
 
     /// Return true if the symbol section is `SHN_COMMON`.
-    fn is_common(&self, endian: Self::Endian) -> bool {
-        self.st_shndx(endian) == elf::SHN_COMMON
-    }
+    fn is_common(&self, endian: Self::Endian) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol section is `SHN_ABS`.
-    fn is_absolute(&self, endian: Self::Endian) -> bool {
-        self.st_shndx(endian) == elf::SHN_ABS
-    }
+    fn is_absolute(&self, endian: Self::Endian) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol binding is `STB_LOCAL`.
     fn is_local(&self) -> bool {
@@ -548,9 +548,9 @@ pub trait Sym: Debug + Pod {
     }
 
     /// Return true if the symbol binding is `STB_WEAK`.
-    fn is_weak(&self) -> bool {
-        self.st_bind() == elf::STB_WEAK
-    }
+    fn is_weak(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> Sym for elf::Sym32<Endian> {
@@ -563,9 +563,9 @@ impl<Endian: endian::Endian> Sym for elf::Sym32<Endian> {
     }
 
     #[inline]
-    fn st_info(&self) -> u8 {
-        self.st_info
-    }
+    fn st_info(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_bind(&self) -> u8 {
@@ -578,14 +578,14 @@ impl<Endian: endian::Endian> Sym for elf::Sym32<Endian> {
     }
 
     #[inline]
-    fn st_other(&self) -> u8 {
-        self.st_other
-    }
+    fn st_other(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn st_visibility(&self) -> u8 {
-        self.st_visibility()
-    }
+    fn st_visibility(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_shndx(&self, endian: Self::Endian) -> u16 {
@@ -613,9 +613,9 @@ impl<Endian: endian::Endian> Sym for elf::Sym64<Endian> {
     }
 
     #[inline]
-    fn st_info(&self) -> u8 {
-        self.st_info
-    }
+    fn st_info(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_bind(&self) -> u8 {
@@ -628,14 +628,14 @@ impl<Endian: endian::Endian> Sym for elf::Sym64<Endian> {
     }
 
     #[inline]
-    fn st_other(&self) -> u8 {
-        self.st_other
-    }
+    fn st_other(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn st_visibility(&self) -> u8 {
-        self.st_visibility()
-    }
+    fn st_visibility(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_shndx(&self, endian: Self::Endian) -> u16 {

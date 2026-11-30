@@ -66,38 +66,38 @@ impl<'a, T> Choose<'a, T> {
     /// Create a new `Choose` instance which samples uniformly from the slice.
     ///
     /// Returns error [`Empty`] if the slice is empty.
-    pub fn new(slice: &'a [T]) -> Result<Self, Empty> {
-        let num_choices = NonZeroUsize::new(slice.len()).ok_or(Empty)?;
+    pub fn new(slice: &'a [T]) -> Result<Self, Empty> { unreachable!() 
 
-        Ok(Self {
-            slice,
-            range: UniformUsize::new(0, num_choices.get()).unwrap(),
-            num_choices,
-        })
-    }
+
+
+
+
+
+
+}
 
     /// Returns the count of choices in this distribution
-    pub fn num_choices(&self) -> NonZeroUsize {
-        self.num_choices
-    }
+    pub fn num_choices(&self) -> NonZeroUsize { unreachable!() 
+
+}
 }
 
 impl<'a, T> Distribution<&'a T> for Choose<'a, T> {
-    fn sample<R: crate::Rng + ?Sized>(&self, rng: &mut R) -> &'a T {
-        let idx = self.range.sample(rng);
+    fn sample<R: crate::Rng + ?Sized>(&self, rng: &mut R) -> &'a T { unreachable!() 
 
-        debug_assert!(
-            idx < self.slice.len(),
-            "Uniform::new(0, {}) somehow returned {}",
-            self.slice.len(),
-            idx
-        );
 
-        // Safety: at construction time, it was ensured that the slice was
-        // non-empty, and that the `Uniform` range produces values in range
-        // for the slice
-        unsafe { self.slice.get_unchecked(idx) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error: empty slice
@@ -107,12 +107,12 @@ impl<'a, T> Distribution<&'a T> for Choose<'a, T> {
 pub struct Empty;
 
 impl core::fmt::Display for Empty {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(
-            f,
-            "Tried to create a `rand::distr::slice::Choose` with an empty slice"
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -120,36 +120,36 @@ impl std::error::Error for Empty {}
 
 #[cfg(feature = "alloc")]
 impl super::SampleString for Choose<'_, char> {
-    fn append_string<R: crate::Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) {
-        // Get the max char length to minimize extra space.
-        // Limit this check to avoid searching for long slice.
-        let max_char_len = if self.slice.len() < 200 {
-            self.slice
-                .iter()
-                .try_fold(1, |max_len, char| {
-                    // When the current max_len is 4, the result max_char_len will be 4.
-                    Some(max_len.max(char.len_utf8())).filter(|len| *len < 4)
-                })
-                .unwrap_or(4)
-        } else {
-            4
-        };
+    fn append_string<R: crate::Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) { unreachable!() 
 
-        // Split the extension of string to reuse the unused capacities.
-        // Skip the split for small length or only ascii slice.
-        let mut extend_len = if max_char_len == 1 || len < 100 {
-            len
-        } else {
-            len / 4
-        };
-        let mut remain_len = len;
-        while extend_len > 0 {
-            string.reserve(max_char_len * extend_len);
-            string.extend(self.sample_iter(&mut *rng).take(extend_len));
-            remain_len -= extend_len;
-            extend_len = extend_len.min(remain_len);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

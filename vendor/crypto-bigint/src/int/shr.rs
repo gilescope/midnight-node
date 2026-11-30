@@ -166,23 +166,23 @@ macro_rules! impl_shr {
 impl_shr!(i32, u32, usize);
 
 impl<const LIMBS: usize> WrappingShr for Int<LIMBS> {
-    fn wrapping_shr(&self, shift: u32) -> Int<LIMBS> {
-        self.wrapping_shr(shift)
-    }
+    fn wrapping_shr(&self, shift: u32) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> ShrVartime for Int<LIMBS> {
-    fn overflowing_shr_vartime(&self, shift: u32) -> Option<Self> {
-        self.overflowing_shr_vartime(shift)
-    }
+    fn overflowing_shr_vartime(&self, shift: u32) -> Option<Self> { unreachable!() 
 
-    fn unbounded_shr_vartime(&self, shift: u32) -> Self {
-        self.unbounded_shr_vartime(shift)
-    }
+}
 
-    fn wrapping_shr_vartime(&self, shift: u32) -> Self {
-        self.wrapping_shr_vartime(shift)
-    }
+    fn unbounded_shr_vartime(&self, shift: u32) -> Self { unreachable!() 
+
+}
+
+    fn wrapping_shr_vartime(&self, shift: u32) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

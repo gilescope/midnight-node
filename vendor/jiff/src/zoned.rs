@@ -435,10 +435,10 @@ impl Zoned {
     /// ```
     #[cfg(feature = "std")]
     #[inline]
-    pub fn now() -> Zoned {
-        Zoned::try_from(crate::now::system_time())
-            .expect("system time is valid")
-    }
+    pub fn now() -> Zoned { unreachable!() 
+
+
+}
 
     /// Creates a new `Zoned` value from a specific instant in a particular
     /// time zone. The time zone determines how to render the instant in time
@@ -504,12 +504,12 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn new(timestamp: Timestamp, time_zone: TimeZone) -> Zoned {
-        let offset = time_zone.to_offset(timestamp);
-        let datetime = offset.to_datetime(timestamp);
-        let inner = ZonedInner { timestamp, datetime, offset, time_zone };
-        Zoned { inner }
-    }
+    pub fn new(timestamp: Timestamp, time_zone: TimeZone) -> Zoned { unreachable!() 
+
+
+
+
+}
 
     /// A crate internal constructor for building a `Zoned` from its
     /// constituent parts.
@@ -525,10 +525,10 @@ impl Zoned {
         time_zone: TimeZone,
         offset: Offset,
         datetime: DateTime,
-    ) -> Zoned {
-        let inner = ZonedInner { timestamp, datetime, offset, time_zone };
-        Zoned { inner }
-    }
+    ) -> Zoned { unreachable!() 
+
+
+}
 
     /// Create a builder for constructing a new `Zoned` from the fields of
     /// this zoned datetime.
@@ -575,9 +575,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with(&self) -> ZonedWith {
-        ZonedWith::new(self.clone())
-    }
+    pub fn with(&self) -> ZonedWith { unreachable!() 
+
+}
 
     /// Return a new zoned datetime with precisely the same instant in a
     /// different time zone.
@@ -604,9 +604,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with_time_zone(&self, time_zone: TimeZone) -> Zoned {
-        Zoned::new(self.timestamp(), time_zone)
-    }
+    pub fn with_time_zone(&self, time_zone: TimeZone) -> Zoned { unreachable!() 
+
+}
 
     /// Return a new zoned datetime with precisely the same instant in a
     /// different time zone.
@@ -642,10 +642,10 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn in_tz(&self, name: &str) -> Result<Zoned, Error> {
-        let tz = crate::tz::db().get(name)?;
-        Ok(self.with_time_zone(tz))
-    }
+    pub fn in_tz(&self, name: &str) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// Returns the time zone attached to this [`Zoned`] value.
     ///
@@ -665,9 +665,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time_zone(&self) -> &TimeZone {
-        &self.inner.time_zone
-    }
+    pub fn time_zone(&self) -> &TimeZone { unreachable!() 
+
+}
 
     /// Returns the year for this zoned datetime.
     ///
@@ -690,9 +690,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn year(&self) -> i16 {
-        self.date().year()
-    }
+    pub fn year(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the year and its era.
     ///
@@ -733,9 +733,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn era_year(&self) -> (i16, Era) {
-        self.date().era_year()
-    }
+    pub fn era_year(&self) -> (i16, Era) { unreachable!() 
+
+}
 
     /// Returns the month for this zoned datetime.
     ///
@@ -752,9 +752,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn month(&self) -> i8 {
-        self.date().month()
-    }
+    pub fn month(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the day for this zoned datetime.
     ///
@@ -771,9 +771,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day(&self) -> i8 {
-        self.date().day()
-    }
+    pub fn day(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "hour" component of this zoned datetime.
     ///
@@ -792,9 +792,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn hour(&self) -> i8 {
-        self.time().hour()
-    }
+    pub fn hour(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "minute" component of this zoned datetime.
     ///
@@ -813,9 +813,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn minute(&self) -> i8 {
-        self.time().minute()
-    }
+    pub fn minute(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "second" component of this zoned datetime.
     ///
@@ -834,9 +834,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn second(&self) -> i8 {
-        self.time().second()
-    }
+    pub fn second(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "millisecond" component of this zoned datetime.
     ///
@@ -855,9 +855,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn millisecond(&self) -> i16 {
-        self.time().millisecond()
-    }
+    pub fn millisecond(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the "microsecond" component of this zoned datetime.
     ///
@@ -876,9 +876,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn microsecond(&self) -> i16 {
-        self.time().microsecond()
-    }
+    pub fn microsecond(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the "nanosecond" component of this zoned datetime.
     ///
@@ -897,9 +897,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn nanosecond(&self) -> i16 {
-        self.time().nanosecond()
-    }
+    pub fn nanosecond(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the fractional nanosecond for this `Zoned` value.
     ///
@@ -980,9 +980,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(&self) -> i32 {
-        self.time().subsec_nanosecond()
-    }
+    pub fn subsec_nanosecond(&self) -> i32 { unreachable!() 
+
+}
 
     /// Returns the weekday corresponding to this zoned datetime.
     ///
@@ -1003,9 +1003,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn weekday(&self) -> Weekday {
-        self.date().weekday()
-    }
+    pub fn weekday(&self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the ordinal day of the year that this zoned datetime resides
     /// in.
@@ -1030,9 +1030,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day_of_year(&self) -> i16 {
-        self.date().day_of_year()
-    }
+    pub fn day_of_year(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the ordinal day of the year that this zoned datetime resides
     /// in, but ignores leap years.
@@ -1064,9 +1064,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(&self) -> Option<i16> {
-        self.date().day_of_year_no_leap()
-    }
+    pub fn day_of_year_no_leap(&self) -> Option<i16> { unreachable!() 
+
+}
 
     /// Returns the beginning of the day, corresponding to `00:00:00` civil
     /// time, that this datetime resides in.
@@ -1134,9 +1134,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn start_of_day(&self) -> Result<Zoned, Error> {
-        self.datetime().start_of_day().to_zoned(self.time_zone().clone())
-    }
+    pub fn start_of_day(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the end of the day, corresponding to `23:59:59.999999999` civil
     /// time, that this datetime resides in.
@@ -1191,28 +1191,28 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn end_of_day(&self) -> Result<Zoned, Error> {
-        let end_of_civil_day = self.datetime().end_of_day();
-        let ambts = self.time_zone().to_ambiguous_timestamp(end_of_civil_day);
-        // I'm not sure if there are any real world cases where this matters,
-        // but this is basically the reverse of `compatible`, so we write
-        // it out ourselves. Basically, if the last civil datetime is in a
-        // gap, then we want the earlier instant since the later instant must
-        // necessarily be in the next day. And if the last civil datetime is
-        // in a fold, then we want the later instant since both the earlier
-        // and later instants are in the same calendar day and the later one
-        // must be, well, later. In contrast, compatible mode takes the later
-        // instant in a gap and the earlier instant in a fold. So we flip that
-        // here.
-        let offset = match ambts.offset() {
-            AmbiguousOffset::Unambiguous { offset } => offset,
-            AmbiguousOffset::Gap { after, .. } => after,
-            AmbiguousOffset::Fold { after, .. } => after,
-        };
-        offset
-            .to_timestamp(end_of_civil_day)
-            .map(|ts| ts.to_zoned(self.time_zone().clone()))
-    }
+    pub fn end_of_day(&self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the first date of the month that this zoned datetime resides
     /// in.
@@ -1243,9 +1243,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn first_of_month(&self) -> Result<Zoned, Error> {
-        self.datetime().first_of_month().to_zoned(self.time_zone().clone())
-    }
+    pub fn first_of_month(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the last date of the month that this zoned datetime resides in.
     ///
@@ -1275,9 +1275,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn last_of_month(&self) -> Result<Zoned, Error> {
-        self.datetime().last_of_month().to_zoned(self.time_zone().clone())
-    }
+    pub fn last_of_month(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the ordinal number of the last day in the month in which this
     /// zoned datetime resides.
@@ -1336,9 +1336,9 @@ impl Zoned {
     ///
     /// [samoa]: https://en.wikipedia.org/wiki/Time_in_Samoa#2011_time_zone_change
     #[inline]
-    pub fn days_in_month(&self) -> i8 {
-        self.date().days_in_month()
-    }
+    pub fn days_in_month(&self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the first date of the year that this zoned datetime resides in.
     ///
@@ -1368,9 +1368,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn first_of_year(&self) -> Result<Zoned, Error> {
-        self.datetime().first_of_year().to_zoned(self.time_zone().clone())
-    }
+    pub fn first_of_year(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the last date of the year that this zoned datetime resides in.
     ///
@@ -1400,9 +1400,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn last_of_year(&self) -> Result<Zoned, Error> {
-        self.datetime().last_of_year().to_zoned(self.time_zone().clone())
-    }
+    pub fn last_of_year(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the ordinal number of the last day in the year in which this
     /// zoned datetime resides.
@@ -1427,9 +1427,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn days_in_year(&self) -> i16 {
-        self.date().days_in_year()
-    }
+    pub fn days_in_year(&self) -> i16 { unreachable!() 
+
+}
 
     /// Returns true if and only if the year in which this zoned datetime
     /// resides is a leap year.
@@ -1448,9 +1448,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn in_leap_year(&self) -> bool {
-        self.date().in_leap_year()
-    }
+    pub fn in_leap_year(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the zoned datetime with a date immediately following this one.
     ///
@@ -1502,9 +1502,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn tomorrow(&self) -> Result<Zoned, Error> {
-        self.datetime().tomorrow()?.to_zoned(self.time_zone().clone())
-    }
+    pub fn tomorrow(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the zoned datetime with a date immediately preceding this one.
     ///
@@ -1560,9 +1560,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn yesterday(&self) -> Result<Zoned, Error> {
-        self.datetime().yesterday()?.to_zoned(self.time_zone().clone())
-    }
+    pub fn yesterday(&self) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Returns the "nth" weekday from the beginning or end of the month in
     /// which this zoned datetime resides.
@@ -1659,11 +1659,11 @@ impl Zoned {
         &self,
         nth: i8,
         weekday: Weekday,
-    ) -> Result<Zoned, Error> {
-        self.datetime()
-            .nth_weekday_of_month(nth, weekday)?
-            .to_zoned(self.time_zone().clone())
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the "nth" weekday from this zoned datetime, not including
     /// itself.
@@ -1845,11 +1845,11 @@ impl Zoned {
         &self,
         nth: i32,
         weekday: Weekday,
-    ) -> Result<Zoned, Error> {
-        self.datetime()
-            .nth_weekday(nth, weekday)?
-            .to_zoned(self.time_zone().clone())
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the precise instant in time referred to by this zoned datetime.
     ///
@@ -1864,9 +1864,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn timestamp(&self) -> Timestamp {
-        self.inner.timestamp
-    }
+    pub fn timestamp(&self) -> Timestamp { unreachable!() 
+
+}
 
     /// Returns the civil datetime component of this zoned datetime.
     ///
@@ -1881,9 +1881,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn datetime(&self) -> DateTime {
-        self.inner.datetime
-    }
+    pub fn datetime(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the civil date component of this zoned datetime.
     ///
@@ -1898,9 +1898,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn date(&self) -> Date {
-        self.datetime().date()
-    }
+    pub fn date(&self) -> Date { unreachable!() 
+
+}
 
     /// Returns the civil time component of this zoned datetime.
     ///
@@ -1915,9 +1915,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time(&self) -> Time {
-        self.datetime().time()
-    }
+    pub fn time(&self) -> Time { unreachable!() 
+
+}
 
     /// Construct a civil [ISO 8601 week date] from this zoned datetime.
     ///
@@ -1965,9 +1965,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn iso_week_date(self) -> ISOWeekDate {
-        self.date().iso_week_date()
-    }
+    pub fn iso_week_date(self) -> ISOWeekDate { unreachable!() 
+
+}
 
     /// Returns the time zone offset of this zoned datetime.
     ///
@@ -1987,9 +1987,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Offset {
-        self.inner.offset
-    }
+    pub fn offset(&self) -> Offset { unreachable!() 
+
+}
 
     /// Add the given span of time to this zoned datetime. If the sum would
     /// overflow the minimum or maximum zoned datetime values, then an error is
@@ -2213,9 +2213,9 @@ impl Zoned {
     pub fn checked_add<A: Into<ZonedArithmetic>>(
         &self,
         duration: A,
-    ) -> Result<Zoned, Error> {
-        self.clone().checked_add_consuming(duration)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Like `checked_add`, but consumes `self` and thus avoids cloning
     /// the `TimeZone`.
@@ -2226,48 +2226,48 @@ impl Zoned {
     fn checked_add_consuming<A: Into<ZonedArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Zoned, Error> {
-        let duration: ZonedArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<Zoned, Error> {
-        let span_calendar = span.only_calendar();
-        // If our duration only consists of "time" (hours, minutes, etc), then
-        // we can short-circuit and do timestamp math. This also avoids dealing
-        // with ambiguity and time zone bullshit.
-        if span_calendar.is_zero() {
-            return self
-                .timestamp()
-                .checked_add(span)
-                .map(|ts| ts.to_zoned(self.time_zone().clone()))
-                .context(E::AddTimestamp);
-        }
-        let span_time = span.only_time();
-        let dt = self
-            .datetime()
-            .checked_add(span_calendar)
-            .context(E::AddDateTime)?;
+    fn checked_add_span(self, span: &Span) -> Result<Zoned, Error> { unreachable!() 
 
-        let tz = self.inner.time_zone;
-        let mut ts = tz
-            .to_ambiguous_timestamp(dt)
-            .compatible()
-            .context(E::ConvertDateTimeToTimestamp)?;
-        ts = ts.checked_add(span_time).context(E::AddTimestamp)?;
-        Ok(ts.to_zoned(tz))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<Zoned, Error> {
-        self.timestamp()
-            .checked_add(duration)
-            .map(|ts| ts.to_zoned(self.inner.time_zone))
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+}
 
     /// This routine is identical to [`Zoned::checked_add`] with the
     /// duration negated.
@@ -2315,9 +2315,9 @@ impl Zoned {
     pub fn checked_sub<A: Into<ZonedArithmetic>>(
         &self,
         duration: A,
-    ) -> Result<Zoned, Error> {
-        self.clone().checked_sub_consuming(duration)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Like `checked_sub`, but consumes `self` and thus avoids cloning
     /// the `TimeZone`.
@@ -2328,10 +2328,10 @@ impl Zoned {
     fn checked_sub_consuming<A: Into<ZonedArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Zoned, Error> {
-        let duration: ZonedArithmetic = duration.into();
-        duration.checked_neg().and_then(|za| za.checked_add(self))
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Zoned::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -2361,17 +2361,17 @@ impl Zoned {
     pub fn saturating_add<A: Into<ZonedArithmetic>>(
         &self,
         duration: A,
-    ) -> Zoned {
-        let duration: ZonedArithmetic = duration.into();
-        self.checked_add(duration).unwrap_or_else(|_| {
-            let ts = if duration.is_negative() {
-                Timestamp::MIN
-            } else {
-                Timestamp::MAX
-            };
-            ts.to_zoned(self.time_zone().clone())
-        })
-    }
+    ) -> Zoned { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Zoned::saturating_add`] with the span
     /// parameter negated.
@@ -2394,13 +2394,13 @@ impl Zoned {
     pub fn saturating_sub<A: Into<ZonedArithmetic>>(
         &self,
         duration: A,
-    ) -> Zoned {
-        let duration: ZonedArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else {
-            return Timestamp::MIN.to_zoned(self.time_zone().clone());
-        };
-        self.saturating_add(duration)
-    }
+    ) -> Zoned { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a span representing the elapsed time from this zoned datetime
     /// until the given `other` zoned datetime.
@@ -2572,15 +2572,15 @@ impl Zoned {
     pub fn until<'a, A: Into<ZonedDifference<'a>>>(
         &self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: ZonedDifference = other.into();
-        let span = args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Zoned::until`], but the order of the
     /// parameters is flipped.
@@ -2611,15 +2611,15 @@ impl Zoned {
     pub fn since<'a, A: Into<ZonedDifference<'a>>>(
         &self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: ZonedDifference = other.into();
-        let span = -args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an absolute duration representing the elapsed time from this
     /// zoned datetime until the given `other` zoned datetime.
@@ -2725,9 +2725,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_until(&self, other: &Zoned) -> SignedDuration {
-        SignedDuration::zoned_until(self, other)
-    }
+    pub fn duration_until(&self, other: &Zoned) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`Zoned::duration_until`], but the
     /// order of the parameters is flipped.
@@ -2747,9 +2747,9 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_since(&self, other: &Zoned) -> SignedDuration {
-        SignedDuration::zoned_until(other, self)
-    }
+    pub fn duration_since(&self, other: &Zoned) -> SignedDuration { unreachable!() 
+
+}
 
     /// Rounds this zoned datetime according to the [`ZonedRound`]
     /// configuration given.
@@ -2997,10 +2997,10 @@ impl Zoned {
     pub fn round<R: Into<ZonedRound>>(
         &self,
         options: R,
-    ) -> Result<Zoned, Error> {
-        let options: ZonedRound = options.into();
-        options.round(self)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// Return an iterator of periodic zoned datetimes determined by the given
     /// span.
@@ -3227,16 +3227,16 @@ impl Zoned {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn series(&self, period: Span) -> ZonedSeries {
-        ZonedSeries { start: self.clone(), prev: None, period, step: 0 }
-    }
+    pub fn series(&self, period: Span) -> ZonedSeries { unreachable!() 
+
+}
 
     #[inline]
-    fn into_parts(self) -> (Timestamp, DateTime, Offset, TimeZone) {
-        let inner = self.inner;
-        let ZonedInner { timestamp, datetime, offset, time_zone } = inner;
-        (timestamp, datetime, offset, time_zone)
-    }
+    fn into_parts(self) -> (Timestamp, DateTime, Offset, TimeZone) { unreachable!() 
+
+
+
+}
 }
 
 /// Parsing and formatting using a "printf"-style API.
@@ -3286,9 +3286,9 @@ impl Zoned {
     pub fn strptime(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<Zoned, Error> {
-        fmt::strtime::parse(format, input).and_then(|tm| tm.to_zoned())
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+}
 
     /// Formats this zoned datetime according to the given `format`.
     ///
@@ -3338,16 +3338,16 @@ impl Zoned {
     pub fn strftime<'f, F: 'f + ?Sized + AsRef<[u8]>>(
         &self,
         format: &'f F,
-    ) -> fmt::strtime::Display<'f> {
-        fmt::strtime::Display { fmt: format.as_ref(), tm: self.into() }
-    }
+    ) -> fmt::strtime::Display<'f> { unreachable!() 
+
+}
 }
 
 impl Default for Zoned {
     #[inline]
-    fn default() -> Zoned {
-        Zoned::DEFAULT
-    }
+    fn default() -> Zoned { unreachable!() 
+
+}
 }
 
 /// Converts a `Zoned` datetime into a human readable datetime string.
@@ -3385,9 +3385,9 @@ impl Default for Zoned {
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 impl core::fmt::Debug for Zoned {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Converts a `Zoned` datetime into a RFC 9557 compliant string.
@@ -3441,16 +3441,16 @@ impl core::fmt::Debug for Zoned {
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 impl core::fmt::Display for Zoned {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let precision =
-            f.precision().map(|p| u8::try_from(p).unwrap_or(u8::MAX));
-        temporal::DateTimePrinter::new()
-            .precision(precision)
-            .print_zoned(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Parses a zoned timestamp from the Temporal datetime format.
@@ -3464,53 +3464,53 @@ impl core::fmt::Display for Zoned {
 impl core::str::FromStr for Zoned {
     type Err = Error;
 
-    fn from_str(string: &str) -> Result<Zoned, Error> {
-        DEFAULT_DATETIME_PARSER.parse_zoned(string)
-    }
+    fn from_str(string: &str) -> Result<Zoned, Error> { unreachable!() 
+
+}
 }
 
 impl Eq for Zoned {}
 
 impl PartialEq for Zoned {
     #[inline]
-    fn eq(&self, rhs: &Zoned) -> bool {
-        self.timestamp().eq(&rhs.timestamp())
-    }
+    fn eq(&self, rhs: &Zoned) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<Zoned> for &'a Zoned {
     #[inline]
-    fn eq(&self, rhs: &Zoned) -> bool {
-        (**self).eq(rhs)
-    }
+    fn eq(&self, rhs: &Zoned) -> bool { unreachable!() 
+
+}
 }
 
 impl Ord for Zoned {
     #[inline]
-    fn cmp(&self, rhs: &Zoned) -> core::cmp::Ordering {
-        self.timestamp().cmp(&rhs.timestamp())
-    }
+    fn cmp(&self, rhs: &Zoned) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Zoned {
     #[inline]
-    fn partial_cmp(&self, rhs: &Zoned) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &Zoned) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> PartialOrd<Zoned> for &'a Zoned {
     #[inline]
-    fn partial_cmp(&self, rhs: &Zoned) -> Option<core::cmp::Ordering> {
-        (**self).partial_cmp(rhs)
-    }
+    fn partial_cmp(&self, rhs: &Zoned) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Zoned {
     #[inline]
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.timestamp().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -3518,26 +3518,26 @@ impl TryFrom<std::time::SystemTime> for Zoned {
     type Error = Error;
 
     #[inline]
-    fn try_from(system_time: std::time::SystemTime) -> Result<Zoned, Error> {
-        let timestamp = Timestamp::try_from(system_time)?;
-        Ok(Zoned::new(timestamp, TimeZone::system()))
-    }
+    fn try_from(system_time: std::time::SystemTime) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Zoned> for std::time::SystemTime {
     #[inline]
-    fn from(time: Zoned) -> std::time::SystemTime {
-        time.timestamp().into()
-    }
+    fn from(time: Zoned) -> std::time::SystemTime { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> From<&'a Zoned> for std::time::SystemTime {
     #[inline]
-    fn from(time: &'a Zoned) -> std::time::SystemTime {
-        time.timestamp().into()
-    }
+    fn from(time: &'a Zoned) -> std::time::SystemTime { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a zoned datetime.
@@ -3553,10 +3553,10 @@ impl<'a> core::ops::Add<Span> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: Span) -> Zoned {
-        self.checked_add_consuming(rhs)
-            .expect("adding span to zoned datetime overflowed")
-    }
+    fn add(self, rhs: Span) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds a span of time to a borrowed zoned datetime.
@@ -3567,10 +3567,10 @@ impl<'a> core::ops::Add<Span> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: Span) -> Zoned {
-        self.checked_add(rhs)
-            .expect("adding span to zoned datetime overflowed")
-    }
+    fn add(self, rhs: Span) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds a span of time to a zoned datetime in place.
@@ -3579,9 +3579,9 @@ impl<'a> core::ops::Add<Span> for &'a Zoned {
 /// without panics, use [`Zoned::checked_add`].
 impl core::ops::AddAssign<Span> for Zoned {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = core::mem::take(self) + rhs;
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from a zoned datetime.
@@ -3597,10 +3597,10 @@ impl<'a> core::ops::Sub<Span> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Zoned {
-        self.checked_sub_consuming(rhs)
-            .expect("subtracting span from zoned datetime overflowed")
-    }
+    fn sub(self, rhs: Span) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a span of time from a borrowed zoned datetime.
@@ -3611,10 +3611,10 @@ impl<'a> core::ops::Sub<Span> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Zoned {
-        self.checked_sub(rhs)
-            .expect("subtracting span from zoned datetime overflowed")
-    }
+    fn sub(self, rhs: Span) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a span of time from a zoned datetime in place.
@@ -3623,9 +3623,9 @@ impl<'a> core::ops::Sub<Span> for &'a Zoned {
 /// without panics, use [`Zoned::checked_sub`].
 impl core::ops::SubAssign<Span> for Zoned {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = core::mem::take(self) - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two zoned datetimes.
@@ -3648,9 +3648,9 @@ impl core::ops::Sub for Zoned {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: Zoned) -> Span {
-        (&self).sub(&rhs)
-    }
+    fn sub(self, rhs: Zoned) -> Span { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two borrowed zoned datetimes.
@@ -3668,9 +3668,9 @@ impl<'a> core::ops::Sub for &'a Zoned {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: &'a Zoned) -> Span {
-        self.since(rhs).expect("since never fails when given Zoned")
-    }
+    fn sub(self, rhs: &'a Zoned) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time to a zoned datetime.
@@ -3686,10 +3686,10 @@ impl core::ops::Add<SignedDuration> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Zoned {
-        self.checked_add_consuming(rhs)
-            .expect("adding signed duration to zoned datetime overflowed")
-    }
+    fn add(self, rhs: SignedDuration) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to a borrowed zoned datetime.
@@ -3700,10 +3700,10 @@ impl<'a> core::ops::Add<SignedDuration> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Zoned {
-        self.checked_add(rhs)
-            .expect("adding signed duration to zoned datetime overflowed")
-    }
+    fn add(self, rhs: SignedDuration) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to a zoned datetime in place.
@@ -3712,9 +3712,9 @@ impl<'a> core::ops::Add<SignedDuration> for &'a Zoned {
 /// without panics, use [`Zoned::checked_add`].
 impl core::ops::AddAssign<SignedDuration> for Zoned {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = core::mem::take(self) + rhs;
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time from a zoned datetime.
@@ -3730,11 +3730,11 @@ impl core::ops::Sub<SignedDuration> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Zoned {
-        self.checked_sub_consuming(rhs).expect(
-            "subtracting signed duration from zoned datetime overflowed",
-        )
-    }
+    fn sub(self, rhs: SignedDuration) -> Zoned { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts a signed duration of time from a borrowed zoned datetime.
@@ -3745,11 +3745,11 @@ impl<'a> core::ops::Sub<SignedDuration> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Zoned {
-        self.checked_sub(rhs).expect(
-            "subtracting signed duration from zoned datetime overflowed",
-        )
-    }
+    fn sub(self, rhs: SignedDuration) -> Zoned { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts a signed duration of time from a zoned datetime in place.
@@ -3758,9 +3758,9 @@ impl<'a> core::ops::Sub<SignedDuration> for &'a Zoned {
 /// without panics, use [`Zoned::checked_sub`].
 impl core::ops::SubAssign<SignedDuration> for Zoned {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = core::mem::take(self) - rhs;
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time to a zoned datetime.
@@ -3776,10 +3776,10 @@ impl core::ops::Add<UnsignedDuration> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Zoned {
-        self.checked_add_consuming(rhs)
-            .expect("adding unsigned duration to zoned datetime overflowed")
-    }
+    fn add(self, rhs: UnsignedDuration) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to a borrowed zoned datetime.
@@ -3790,10 +3790,10 @@ impl<'a> core::ops::Add<UnsignedDuration> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Zoned {
-        self.checked_add(rhs)
-            .expect("adding unsigned duration to zoned datetime overflowed")
-    }
+    fn add(self, rhs: UnsignedDuration) -> Zoned { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to a zoned datetime in place.
@@ -3802,9 +3802,9 @@ impl<'a> core::ops::Add<UnsignedDuration> for &'a Zoned {
 /// without panics, use [`Zoned::checked_add`].
 impl core::ops::AddAssign<UnsignedDuration> for Zoned {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = core::mem::take(self) + rhs;
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a zoned datetime.
@@ -3820,11 +3820,11 @@ impl core::ops::Sub<UnsignedDuration> for Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Zoned {
-        self.checked_sub_consuming(rhs).expect(
-            "subtracting unsigned duration from zoned datetime overflowed",
-        )
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Zoned { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a borrowed zoned datetime.
@@ -3835,11 +3835,11 @@ impl<'a> core::ops::Sub<UnsignedDuration> for &'a Zoned {
     type Output = Zoned;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Zoned {
-        self.checked_sub(rhs).expect(
-            "subtracting unsigned duration from zoned datetime overflowed",
-        )
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Zoned { unreachable!() 
+
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a zoned datetime in place.
@@ -3848,9 +3848,9 @@ impl<'a> core::ops::Sub<UnsignedDuration> for &'a Zoned {
 /// without panics, use [`Zoned::checked_sub`].
 impl core::ops::SubAssign<UnsignedDuration> for Zoned {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = core::mem::take(self) - rhs;
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -3859,9 +3859,9 @@ impl serde_core::Serialize for Zoned {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -3869,39 +3869,39 @@ impl<'de> serde_core::Deserialize<'de> for Zoned {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<Zoned, D::Error> {
-        use serde_core::de;
+    ) -> Result<Zoned, D::Error> { unreachable!() 
 
-        struct ZonedVisitor;
 
-        impl<'de> de::Visitor<'de> for ZonedVisitor {
-            type Value = Zoned;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a zoned datetime string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<Zoned, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_zoned(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(self, value: &str) -> Result<Zoned, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(ZonedVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -3940,50 +3940,50 @@ impl Iterator for ZonedSeries {
     type Item = Zoned;
 
     #[inline]
-    fn next(&mut self) -> Option<Zoned> {
-        // This loop is necessary because adding, e.g., `N * 1 day` may not
-        // always result in a timestamp that is strictly greater than
-        // `(N-1) * 1 day`. For example, `Pacific/Apia` never had `2011-12-30`
-        // on their clocks. So adding `1 day` to `2011-12-29` yields the same
-        // value as adding `2 days` (that is, `2011-12-31`).
-        //
-        // This may seem odd, but Temporal has the same behavior (as of
-        // 2025-10-15):
-        //
-        //   >>> zdt = Temporal.ZonedDateTime.from("2011-12-29[Pacific/Apia]")
-        //   Object { … }
-        //   >>> zdt.toString()
-        //   "2011-12-29T00:00:00-10:00[Pacific/Apia]"
-        //   >>> zdt.add({days: 1}).toString()
-        //   "2011-12-31T00:00:00+14:00[Pacific/Apia]"
-        //   >>> zdt.add({days: 2}).toString()
-        //   "2011-12-31T00:00:00+14:00[Pacific/Apia]"
-        //
-        // Since we are generating a time series specifically here, it seems
-        // weird to yield two results that are equivalent instants in time.
-        // So we use a loop here to guarantee that every instant yielded is
-        // always strictly *after* the previous instant yielded.
-        loop {
-            let span = self.period.checked_mul(self.step).ok()?;
-            self.step = self.step.checked_add(1)?;
-            let zdt = self.start.checked_add(span).ok()?;
-            if self.prev.map_or(true, |prev| {
-                if self.period.is_positive() {
-                    prev < zdt.timestamp()
-                } else if self.period.is_negative() {
-                    prev > zdt.timestamp()
-                } else {
-                    assert!(self.period.is_zero());
-                    // In the case of a zero span, the caller has clearly
-                    // opted into an infinite repeating sequence.
-                    true
-                }
-            }) {
-                self.prev = Some(zdt.timestamp());
-                return Some(zdt);
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Zoned> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::iter::FusedIterator for ZonedSeries {}
@@ -4033,62 +4033,62 @@ pub struct ZonedArithmetic {
 
 impl ZonedArithmetic {
     #[inline]
-    fn checked_add(self, zdt: Zoned) -> Result<Zoned, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => zdt.checked_add_span(span),
-            SDuration::Absolute(sdur) => zdt.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, zdt: Zoned) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<ZonedArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(ZonedArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<ZonedArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for ZonedArithmetic {
-    fn from(span: Span) -> ZonedArithmetic {
-        let duration = Duration::from(span);
-        ZonedArithmetic { duration }
-    }
+    fn from(span: Span) -> ZonedArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for ZonedArithmetic {
-    fn from(sdur: SignedDuration) -> ZonedArithmetic {
-        let duration = Duration::from(sdur);
-        ZonedArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> ZonedArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for ZonedArithmetic {
-    fn from(udur: UnsignedDuration) -> ZonedArithmetic {
-        let duration = Duration::from(udur);
-        ZonedArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> ZonedArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for ZonedArithmetic {
-    fn from(span: &'a Span) -> ZonedArithmetic {
-        ZonedArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> ZonedArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for ZonedArithmetic {
-    fn from(sdur: &'a SignedDuration) -> ZonedArithmetic {
-        ZonedArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> ZonedArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for ZonedArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> ZonedArithmetic {
-        ZonedArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> ZonedArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`Zoned::since`] and [`Zoned::until`].
@@ -4151,15 +4151,15 @@ impl<'a> ZonedDifference<'a> {
     /// given zoned datetime and some other zoned datetime (specified as the
     /// receiver in [`Zoned::since`] or [`Zoned::until`]).
     #[inline]
-    pub fn new(zoned: &'a Zoned) -> ZonedDifference<'a> {
-        // We use truncation rounding by default since it seems that's
-        // what is generally expected when computing the difference between
-        // datetimes.
-        //
-        // See: https://github.com/tc39/proposal-temporal/issues/1122
-        let round = SpanRound::new().mode(RoundMode::Trunc);
-        ZonedDifference { zoned, round }
-    }
+    pub fn new(zoned: &'a Zoned) -> ZonedDifference<'a> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the span returned.
     ///
@@ -4194,9 +4194,9 @@ impl<'a> ZonedDifference<'a> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> ZonedDifference<'a> {
-        ZonedDifference { round: self.round.smallest(unit), ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> ZonedDifference<'a> { unreachable!() 
+
+}
 
     /// Set the largest units allowed in the span returned.
     ///
@@ -4233,9 +4233,9 @@ impl<'a> ZonedDifference<'a> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn largest(self, unit: Unit) -> ZonedDifference<'a> {
-        ZonedDifference { round: self.round.largest(unit), ..self }
-    }
+    pub fn largest(self, unit: Unit) -> ZonedDifference<'a> { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -4275,9 +4275,9 @@ impl<'a> ZonedDifference<'a> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> ZonedDifference<'a> {
-        ZonedDifference { round: self.round.mode(mode), ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> ZonedDifference<'a> { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -4324,101 +4324,101 @@ impl<'a> ZonedDifference<'a> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> ZonedDifference<'a> {
-        ZonedDifference { round: self.round.increment(increment), ..self }
-    }
+    pub fn increment(self, increment: i64) -> ZonedDifference<'a> { unreachable!() 
+
+}
 
     /// Returns true if and only if this configuration could change the span
     /// via rounding.
     #[inline]
-    fn rounding_may_change_span(&self) -> bool {
-        self.round.rounding_may_change_span()
-    }
+    fn rounding_may_change_span(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the span of time from `dt1` to the datetime in this
     /// configuration. The biggest units allowed are determined by the
     /// `smallest` and `largest` settings, but defaults to `Unit::Day`.
     #[inline]
-    fn until_with_largest_unit(&self, zdt1: &Zoned) -> Result<Span, Error> {
-        let zdt2 = self.zoned;
+    fn until_with_largest_unit(&self, zdt1: &Zoned) -> Result<Span, Error> { unreachable!() 
 
-        let sign = b::Sign::from_ordinals(zdt2, zdt1);
-        if sign.is_zero() {
-            return Ok(Span::new());
-        }
 
-        let largest = self
-            .round
-            .get_largest()
-            .unwrap_or_else(|| self.round.get_smallest().max(Unit::Hour));
-        if largest < Unit::Day {
-            return zdt1.timestamp().until((largest, zdt2.timestamp()));
-        }
-        if zdt1.time_zone() != zdt2.time_zone() {
-            return Err(Error::from(E::MismatchTimeZoneUntil { largest }));
-        }
-        let tz = zdt1.time_zone();
 
-        let (dt1, mut dt2) = (zdt1.datetime(), zdt2.datetime());
 
-        let mut day_correct: i32 = 0;
-        if b::Sign::from_ordinals(dt1.time(), dt2.time()) == sign {
-            day_correct += 1;
-        }
 
-        let mut mid = dt2
-            .date()
-            .checked_add(Span::new().days(day_correct * -sign))
-            .context(E::AddDays)?
-            .to_datetime(dt1.time());
-        let mut zmid: Zoned = mid
-            .to_zoned(tz.clone())
-            .context(E::ConvertIntermediateDatetime)?;
-        if b::Sign::from_ordinals(zdt2, &zmid) == -sign {
-            if sign.is_negative() {
-                // FIXME
-                panic!("this should be an error");
-            }
-            day_correct += 1;
-            mid = dt2
-                .date()
-                .checked_add(Span::new().days(day_correct * -sign))
-                .context(E::AddDays)?
-                .to_datetime(dt1.time());
-            zmid = mid
-                .to_zoned(tz.clone())
-                .context(E::ConvertIntermediateDatetime)?;
-            if b::Sign::from_ordinals(zdt2, &zmid) == -sign {
-                // FIXME
-                panic!("this should be an error too");
-            }
-        }
-        let remainder =
-            zdt2.timestamp().as_duration() - zmid.timestamp().as_duration();
-        dt2 = mid;
 
-        let date_span = dt1.date().until((largest, dt2.date()))?;
-        Ok(Span::from_invariant_duration(Unit::Hour, remainder)
-            .expect("difference between time always fits in span")
-            .years(date_span.get_years())
-            .months(date_span.get_months())
-            .weeks(date_span.get_weeks())
-            .days(date_span.get_days()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Zoned> for ZonedDifference<'a> {
     #[inline]
-    fn from(zdt: &'a Zoned) -> ZonedDifference<'a> {
-        ZonedDifference::new(zdt)
-    }
+    fn from(zdt: &'a Zoned) -> ZonedDifference<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<(Unit, &'a Zoned)> for ZonedDifference<'a> {
     #[inline]
-    fn from((largest, zdt): (Unit, &'a Zoned)) -> ZonedDifference<'a> {
-        ZonedDifference::new(zdt).largest(largest)
-    }
+    fn from((largest, zdt): (Unit, &'a Zoned)) -> ZonedDifference<'a> { unreachable!() 
+
+}
 }
 
 /// Options for [`Zoned::round`].
@@ -4482,9 +4482,9 @@ pub struct ZonedRound {
 impl ZonedRound {
     /// Create a new default configuration for rounding a [`Zoned`].
     #[inline]
-    pub fn new() -> ZonedRound {
-        ZonedRound { round: DateTimeRound::new() }
-    }
+    pub fn new() -> ZonedRound { unreachable!() 
+
+}
 
     /// Set the smallest units allowed in the zoned datetime returned after
     /// rounding.
@@ -4523,9 +4523,9 @@ impl ZonedRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> ZonedRound {
-        ZonedRound { round: self.round.smallest(unit) }
-    }
+    pub fn smallest(self, unit: Unit) -> ZonedRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -4554,9 +4554,9 @@ impl ZonedRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> ZonedRound {
-        ZonedRound { round: self.round.mode(mode) }
-    }
+    pub fn mode(self, mode: RoundMode) -> ZonedRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -4599,95 +4599,95 @@ impl ZonedRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> ZonedRound {
-        ZonedRound { round: self.round.increment(increment) }
-    }
+    pub fn increment(self, increment: i64) -> ZonedRound { unreachable!() 
+
+}
 
     /// Does the actual rounding.
     ///
     /// Most of the work is farmed out to civil datetime rounding.
-    pub(crate) fn round(&self, zdt: &Zoned) -> Result<Zoned, Error> {
-        let start = zdt.datetime();
-        if self.round.get_smallest() == Unit::Day {
-            return self.round_days(zdt);
-        }
-        let end = self.round.round(start)?;
-        // Like in the ZonedWith API, in order to avoid small changes to clock
-        // time hitting a 1 hour disambiguation shift, we use offset conflict
-        // resolution to do our best to "prefer" the offset we already have.
-        let amb = OffsetConflict::PreferOffset.resolve(
-            end,
-            zdt.offset(),
-            zdt.time_zone().clone(),
-        )?;
-        amb.compatible()
-    }
+    pub(crate) fn round(&self, zdt: &Zoned) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Does rounding when the smallest unit is equal to days. We don't reuse
     /// civil datetime rounding for this since the length of a day for a zoned
     /// datetime might not be 24 hours.
     ///
     /// Ref: https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.round
-    fn round_days(&self, zdt: &Zoned) -> Result<Zoned, Error> {
-        debug_assert_eq!(self.round.get_smallest(), Unit::Day);
+    fn round_days(&self, zdt: &Zoned) -> Result<Zoned, Error> { unreachable!() 
 
-        // Rounding by days requires an increment of 1. We just re-use the
-        // civil datetime rounding checks, which has the same constraint.
-        Increment::for_datetime(Unit::Day, self.round.get_increment())?;
 
-        // FIXME: We should be doing this with a &TimeZone, but will need a
-        // refactor so that we do zone-aware arithmetic using just a Timestamp
-        // and a &TimeZone. Fixing just this should just be some minor annoying
-        // work. The grander refactor is something like an `Unzoned` type, but
-        // I'm not sure that's really worth it. ---AG
-        let start = zdt.start_of_day().context(E::FailedStartOfDay)?;
-        let end = start.tomorrow().context(E::FailedLengthOfDay)?;
-        // I don't believe this is actually possible, since adding 1 day should
-        // always advance the underlying timestamp by some amount. On the
-        // other hand, it's somewhat tricky to reason about this because of the
-        // impact of time zone transition data on the length of a day. So we
-        // conservatively report an error here.
-        //
-        // (The specific problem is that if `day_length` is zero, then our
-        // rounding API will panic because it doesn't know what to do with a
-        // zero increment.)
-        if start.timestamp() == end.timestamp() {
-            return Err(Error::from(E::FailedLengthOfDay));
-        }
-        let day_length =
-            end.timestamp().as_duration() - start.timestamp().as_duration();
-        let progress =
-            zdt.timestamp().as_duration() - start.timestamp().as_duration();
-        let rounded =
-            self.round.get_mode().round_by_duration(progress, day_length)?;
-        let nanos = start
-            .timestamp()
-            .as_duration()
-            .checked_add(rounded)
-            .ok_or(E::FailedSpanNanoseconds)?;
-        Ok(Timestamp::from_duration(nanos)?.to_zoned(zdt.time_zone().clone()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for ZonedRound {
     #[inline]
-    fn default() -> ZonedRound {
-        ZonedRound::new()
-    }
+    fn default() -> ZonedRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for ZonedRound {
     #[inline]
-    fn from(unit: Unit) -> ZonedRound {
-        ZonedRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> ZonedRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for ZonedRound {
     #[inline]
-    fn from((unit, increment): (Unit, i64)) -> ZonedRound {
-        ZonedRound::from(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> ZonedRound { unreachable!() 
+
+}
 }
 
 /// A builder for setting the fields on a [`Zoned`].
@@ -4736,16 +4736,16 @@ pub struct ZonedWith {
 
 impl ZonedWith {
     #[inline]
-    fn new(original: Zoned) -> ZonedWith {
-        let datetime_with = original.datetime().with();
-        ZonedWith {
-            original,
-            datetime_with,
-            offset: None,
-            disambiguation: Disambiguation::default(),
-            offset_conflict: OffsetConflict::PreferOffset,
-        }
-    }
+    fn new(original: Zoned) -> ZonedWith { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `Zoned` from the fields set on this configuration.
     ///
@@ -4797,13 +4797,13 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn build(self) -> Result<Zoned, Error> {
-        let dt = self.datetime_with.build()?;
-        let (_, _, offset, time_zone) = self.original.into_parts();
-        let offset = self.offset.unwrap_or(offset);
-        let ambiguous = self.offset_conflict.resolve(dt, offset, time_zone)?;
-        ambiguous.disambiguate(self.disambiguation)
-    }
+    pub fn build(self) -> Result<Zoned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the year, month and day fields via the `Date` given.
     ///
@@ -4827,9 +4827,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn date(self, date: Date) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.date(date), ..self }
-    }
+    pub fn date(self, date: Date) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the hour, minute, second, millisecond, microsecond and nanosecond
     /// fields via the `Time` given.
@@ -4857,9 +4857,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time(self, time: Time) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.time(time), ..self }
-    }
+    pub fn time(self, time: Time) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the year field on a [`Zoned`].
     ///
@@ -4902,9 +4902,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn year(self, year: i16) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.year(year), ..self }
-    }
+    pub fn year(self, year: i16) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the year of a zoned datetime via its era and its non-negative
     /// numeric component.
@@ -4996,12 +4996,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn era_year(self, year: i16, era: Era) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.era_year(year, era),
-            ..self
-        }
-    }
+    pub fn era_year(self, year: i16, era: Era) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the month field on a [`Zoned`].
     ///
@@ -5047,9 +5047,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn month(self, month: i8) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.month(month), ..self }
-    }
+    pub fn month(self, month: i8) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`Zoned`].
     ///
@@ -5100,9 +5100,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day(self, day: i8) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.day(day), ..self }
-    }
+    pub fn day(self, day: i8) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`Zoned`] via the ordinal number of a day
     /// within a year.
@@ -5175,12 +5175,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day_of_year(self, day: i16) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.day_of_year(day),
-            ..self
-        }
-    }
+    pub fn day_of_year(self, day: i16) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the day field on a [`Zoned`] via the ordinal number of a day
     /// within a year, but ignoring leap years.
@@ -5283,12 +5283,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(self, day: i16) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.day_of_year_no_leap(day),
-            ..self
-        }
-    }
+    pub fn day_of_year_no_leap(self, day: i16) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the hour field on a [`Zoned`].
     ///
@@ -5314,9 +5314,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn hour(self, hour: i8) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.hour(hour), ..self }
-    }
+    pub fn hour(self, hour: i8) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the minute field on a [`Zoned`].
     ///
@@ -5342,9 +5342,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn minute(self, minute: i8) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.minute(minute), ..self }
-    }
+    pub fn minute(self, minute: i8) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the second field on a [`Zoned`].
     ///
@@ -5370,9 +5370,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn second(self, second: i8) -> ZonedWith {
-        ZonedWith { datetime_with: self.datetime_with.second(second), ..self }
-    }
+    pub fn second(self, second: i8) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the millisecond field on a [`Zoned`].
     ///
@@ -5406,12 +5406,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn millisecond(self, millisecond: i16) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.millisecond(millisecond),
-            ..self
-        }
-    }
+    pub fn millisecond(self, millisecond: i16) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the microsecond field on a [`Zoned`].
     ///
@@ -5445,12 +5445,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn microsecond(self, microsecond: i16) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.microsecond(microsecond),
-            ..self
-        }
-    }
+    pub fn microsecond(self, microsecond: i16) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the nanosecond field on a [`Zoned`].
     ///
@@ -5484,12 +5484,12 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn nanosecond(self, nanosecond: i16) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self.datetime_with.nanosecond(nanosecond),
-            ..self
-        }
-    }
+    pub fn nanosecond(self, nanosecond: i16) -> ZonedWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the subsecond nanosecond field on a [`Zoned`].
     ///
@@ -5528,14 +5528,14 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> ZonedWith {
-        ZonedWith {
-            datetime_with: self
-                .datetime_with
-                .subsec_nanosecond(subsec_nanosecond),
-            ..self
-        }
-    }
+    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> ZonedWith { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set the offset to use in the new zoned datetime.
     ///
@@ -5589,9 +5589,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(self, offset: Offset) -> ZonedWith {
-        ZonedWith { offset: Some(offset), ..self }
-    }
+    pub fn offset(self, offset: Offset) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the conflict resolution strategy for when an offset is inconsistent
     /// with the time zone.
@@ -5636,9 +5636,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset_conflict(self, strategy: OffsetConflict) -> ZonedWith {
-        ZonedWith { offset_conflict: strategy, ..self }
-    }
+    pub fn offset_conflict(self, strategy: OffsetConflict) -> ZonedWith { unreachable!() 
+
+}
 
     /// Set the disambiguation strategy for when a zoned datetime falls into a
     /// time zone transition "fold" or "gap."
@@ -5773,9 +5773,9 @@ impl ZonedWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn disambiguation(self, strategy: Disambiguation) -> ZonedWith {
-        ZonedWith { disambiguation: strategy, ..self }
-    }
+    pub fn disambiguation(self, strategy: Disambiguation) -> ZonedWith { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

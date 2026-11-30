@@ -41,10 +41,10 @@ impl cbor_event::se::Serialize for PoolParams {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(9))?;
-        self.serialize_as_embedded_group(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+}
 }
 
 impl SerializeEmbeddedGroup for PoolParams {

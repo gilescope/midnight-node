@@ -172,39 +172,39 @@ where
 {
     type Real = T;
 
-    fn re(self) -> Self::Real {
-        self
-    }
+    fn re(self) -> Self::Real { unreachable!() 
 
-    fn im(self) -> Self::Real {
-        T::zero()
-    }
+}
 
-    fn l1_norm(&self) -> Self::Real {
-        self.abs()
-    }
+    fn im(self) -> Self::Real { unreachable!() 
 
-    fn arg(self) -> Self::Real {
-        if self.is_nan() {
-            self
-        } else if self.is_sign_negative() {
-            T::PI()
-        } else {
-            T::zero()
-        }
-    }
+}
 
-    fn powc(self, exp: Complex<Self::Real>) -> Complex<Self::Real> {
-        Complex::new(self, T::zero()).powc(exp)
-    }
+    fn l1_norm(&self) -> Self::Real { unreachable!() 
 
-    fn conj(self) -> Self {
-        self
-    }
+}
 
-    fn expf(self, base: Self::Real) -> Self {
-        base.powf(self)
-    }
+    fn arg(self) -> Self::Real { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn powc(self, exp: Complex<Self::Real>) -> Complex<Self::Real> { unreachable!() 
+
+}
+
+    fn conj(self) -> Self { unreachable!() 
+
+}
+
+    fn expf(self, base: Self::Real) -> Self { unreachable!() 
+
+}
 
     forward! {
         Float::is_normal(self) -> bool;
@@ -241,45 +241,45 @@ where
 impl<T: Float + FloatConst> ComplexFloat for Complex<T> {
     type Real = T;
 
-    fn re(self) -> Self::Real {
-        self.re
-    }
+    fn re(self) -> Self::Real { unreachable!() 
 
-    fn im(self) -> Self::Real {
-        self.im
-    }
+}
 
-    fn abs(self) -> Self::Real {
-        self.norm()
-    }
+    fn im(self) -> Self::Real { unreachable!() 
 
-    fn recip(self) -> Self {
-        self.finv()
-    }
+}
+
+    fn abs(self) -> Self::Real { unreachable!() 
+
+}
+
+    fn recip(self) -> Self { unreachable!() 
+
+}
 
     // `Complex::l1_norm` uses `Signed::abs` to let it work
     // for integers too, but we can just use `Float::abs`.
-    fn l1_norm(&self) -> Self::Real {
-        self.re.abs() + self.im.abs()
-    }
+    fn l1_norm(&self) -> Self::Real { unreachable!() 
+
+}
 
     // `Complex::is_*` methods use `T: FloatCore`, but we
     // have `T: Float` that can do them as well.
-    fn is_nan(self) -> bool {
-        self.re.is_nan() || self.im.is_nan()
-    }
+    fn is_nan(self) -> bool { unreachable!() 
 
-    fn is_infinite(self) -> bool {
-        !self.is_nan() && (self.re.is_infinite() || self.im.is_infinite())
-    }
+}
 
-    fn is_finite(self) -> bool {
-        self.re.is_finite() && self.im.is_finite()
-    }
+    fn is_infinite(self) -> bool { unreachable!() 
 
-    fn is_normal(self) -> bool {
-        self.re.is_normal() && self.im.is_normal()
-    }
+}
+
+    fn is_finite(self) -> bool { unreachable!() 
+
+}
+
+    fn is_normal(self) -> bool { unreachable!() 
+
+}
 
     forward! {
         Complex::arg(self) -> Self::Real;

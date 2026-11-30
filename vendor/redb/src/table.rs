@@ -27,35 +27,35 @@ pub struct TableStats {
 
 impl TableStats {
     /// Maximum traversal distance to reach the deepest (key, value) pair in the table
-    pub fn tree_height(&self) -> u32 {
-        self.tree_height
-    }
+    pub fn tree_height(&self) -> u32 { unreachable!() 
+
+}
 
     /// Number of leaf pages that store user data
-    pub fn leaf_pages(&self) -> u64 {
-        self.leaf_pages
-    }
+    pub fn leaf_pages(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of branch pages in the btree that store user data
-    pub fn branch_pages(&self) -> u64 {
-        self.branch_pages
-    }
+    pub fn branch_pages(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by keys and values that have been inserted.
     /// Does not include indexing overhead
-    pub fn stored_bytes(&self) -> u64 {
-        self.stored_leaf_bytes
-    }
+    pub fn stored_bytes(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by keys in internal branch pages, plus other metadata
-    pub fn metadata_bytes(&self) -> u64 {
-        self.metadata_bytes
-    }
+    pub fn metadata_bytes(&self) -> u64 { unreachable!() 
+
+}
 
     /// Number of bytes consumed by fragmentation, both in data pages and internal metadata tables
-    pub fn fragmented_bytes(&self) -> u64 {
-        self.fragmented_bytes
-    }
+    pub fn fragmented_bytes(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// A table containing key-value mappings
@@ -66,9 +66,9 @@ pub struct Table<'txn, K: Key + 'static, V: Value + 'static> {
 }
 
 impl<K: Key + 'static, V: Value + 'static> TableHandle for Table<'_, K, V> {
-    fn name(&self) -> &str {
-        &self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
@@ -94,53 +94,53 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     }
 
     #[allow(dead_code)]
-    pub(crate) fn print_debug(&self, include_values: bool) -> Result {
-        self.tree.print_debug(include_values)
-    }
+    pub(crate) fn print_debug(&self, include_values: bool) -> Result { unreachable!() 
+
+}
 
     /// Returns an accessor, which allows mutation, to the value corresponding to the given key
     pub fn get_mut<'k>(
         &mut self,
         key: impl Borrow<K::SelfType<'k>>,
-    ) -> Result<Option<AccessGuardMut<'_, V>>> {
-        self.tree.get_mut(key.borrow())
-    }
+    ) -> Result<Option<AccessGuardMut<'_, V>>> { unreachable!() 
+
+}
 
     /// Removes and returns the first key-value pair in the table
-    pub fn pop_first(&mut self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        // TODO: optimize this
-        let first = self
-            .iter()?
-            .next()
-            .map(|x| x.map(|(key, _)| K::as_bytes(&key.value()).as_ref().to_vec()));
-        if let Some(owned_key) = first {
-            let owned_key = owned_key?;
-            let key = K::from_bytes(&owned_key);
-            let value = self.remove(&key)?.unwrap();
-            drop(key);
-            Ok(Some((AccessGuard::with_owned_value(owned_key), value)))
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn pop_first(&mut self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes and returns the last key-value pair in the table
-    pub fn pop_last(&mut self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        // TODO: optimize this
-        let last = self
-            .iter()?
-            .next_back()
-            .map(|x| x.map(|(key, _)| K::as_bytes(&key.value()).as_ref().to_vec()));
-        if let Some(owned_key) = last {
-            let owned_key = owned_key?;
-            let key = K::from_bytes(&owned_key);
-            let value = self.remove(&key)?.unwrap();
-            drop(key);
-            Ok(Some((AccessGuard::with_owned_value(owned_key), value)))
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn pop_last(&mut self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies `predicate` to all key-value pairs. All entries for which
     /// `predicate` evaluates to `true` are returned in an iterator, and those which are read from the iterator are removed
@@ -149,9 +149,9 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     pub fn extract_if<F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> bool>(
         &mut self,
         predicate: F,
-    ) -> Result<ExtractIf<'_, K, V, F>> {
-        self.extract_from_if::<K::SelfType<'_>, F>(.., predicate)
-    }
+    ) -> Result<ExtractIf<'_, K, V, F>> { unreachable!() 
+
+}
 
     /// Applies `predicate` to all key-value pairs in the specified range. All entries for which
     /// `predicate` evaluates to `true` are returned in an iterator, and those which are read from the iterator are removed
@@ -164,11 +164,11 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     ) -> Result<ExtractIf<'_, K, V, F>>
     where
         KR: Borrow<K::SelfType<'a>> + 'a,
-    {
-        self.tree
-            .extract_from_if(&range, predicate)
-            .map(ExtractIf::new)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Applies `predicate` to all key-value pairs. All entries for which
     /// `predicate` evaluates to `false` are removed.
@@ -176,9 +176,9 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     pub fn retain<F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> bool>(
         &mut self,
         predicate: F,
-    ) -> Result {
-        self.tree.retain_in::<K::SelfType<'_>, F>(predicate, ..)
-    }
+    ) -> Result { unreachable!() 
+
+}
 
     /// Applies `predicate` to all key-value pairs in the range `start..end`. All entries for which
     /// `predicate` evaluates to `false` are removed.
@@ -190,9 +190,9 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     ) -> Result
     where
         KR: Borrow<K::SelfType<'a>> + 'a,
-    {
-        self.tree.retain_in(predicate, range)
-    }
+    { unreachable!() 
+
+}
 
     /// Insert mapping of the given key to the given value
     ///
@@ -224,9 +224,9 @@ impl<'txn, K: Key + 'static, V: Value + 'static> Table<'txn, K, V> {
     pub fn remove<'a>(
         &mut self,
         key: impl Borrow<K::SelfType<'a>>,
-    ) -> Result<Option<AccessGuard<'_, V>>> {
-        self.tree.remove(key.borrow())
-    }
+    ) -> Result<Option<AccessGuard<'_, V>>> { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: MutInPlaceValue + 'static> Table<'_, K, V> {
@@ -243,61 +243,61 @@ impl<K: Key + 'static, V: MutInPlaceValue + 'static> Table<'_, K, V> {
         &mut self,
         key: impl Borrow<K::SelfType<'a>>,
         value_length: usize,
-    ) -> Result<AccessGuardMutInPlace<'_, V>> {
-        if value_length > MAX_VALUE_LENGTH {
-            return Err(StorageError::ValueTooLarge(value_length));
-        }
-        let key_len = K::as_bytes(key.borrow()).as_ref().len();
-        if key_len > MAX_VALUE_LENGTH {
-            return Err(StorageError::ValueTooLarge(key_len));
-        }
-        if value_length + key_len > MAX_PAIR_LENGTH {
-            return Err(StorageError::ValueTooLarge(value_length + key_len));
-        }
-        self.tree.insert_reserve(key.borrow(), value_length)
-    }
+    ) -> Result<AccessGuardMutInPlace<'_, V>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Key + 'static, V: Value + 'static> ReadableTableMetadata for Table<'_, K, V> {
-    fn stats(&self) -> Result<TableStats> {
-        let tree_stats = self.tree.stats()?;
+    fn stats(&self) -> Result<TableStats> { unreachable!() 
 
-        Ok(TableStats {
-            tree_height: tree_stats.tree_height,
-            leaf_pages: tree_stats.leaf_pages,
-            branch_pages: tree_stats.branch_pages,
-            stored_leaf_bytes: tree_stats.stored_leaf_bytes,
-            metadata_bytes: tree_stats.metadata_bytes,
-            fragmented_bytes: tree_stats.fragmented_bytes,
-        })
-    }
 
-    fn len(&self) -> Result<u64> {
-        self.tree.len()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn len(&self) -> Result<u64> { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: Value + 'static> ReadableTable<K, V> for Table<'_, K, V> {
-    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> Result<Option<AccessGuard<'_, V>>> {
-        self.tree.get(key.borrow())
-    }
+    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> Result<Option<AccessGuard<'_, V>>> { unreachable!() 
+
+}
 
     fn range<'a, KR>(&self, range: impl RangeBounds<KR> + 'a) -> Result<Range<'_, K, V>>
     where
         KR: Borrow<K::SelfType<'a>> + 'a,
-    {
-        self.tree
-            .range(&range)
-            .map(|x| Range::new(x, self.transaction.transaction_guard()))
-    }
+    { unreachable!() 
 
-    fn first(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        self.tree.first()
-    }
 
-    fn last(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        self.tree.last()
-    }
+
+}
+
+    fn first(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+}
+
+    fn last(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+}
 }
 
 impl<K: Key, V: Value> Sealed for Table<'_, K, V> {}
@@ -318,47 +318,47 @@ fn debug_helper<K: Key + 'static, V: Value + 'static>(
     len: Result<u64>,
     first: Result<Option<(AccessGuard<K>, AccessGuard<V>)>>,
     last: Result<Option<(AccessGuard<K>, AccessGuard<V>)>>,
-) -> std::fmt::Result {
-    write!(f, "Table [ name: \"{name}\", ")?;
-    if let Ok(len) = len {
-        if len == 0 {
-            write!(f, "No entries")?;
-        } else if len == 1 {
-            if let Ok(first) = first {
-                let (key, value) = first.as_ref().unwrap();
-                write!(f, "One key-value: {:?} = {:?}", key.value(), value.value())?;
-            } else {
-                write!(f, "I/O Error accessing table!")?;
-            }
-        } else {
-            if let Ok(first) = first {
-                let (key, value) = first.as_ref().unwrap();
-                write!(f, "first: {:?} = {:?}, ", key.value(), value.value())?;
-            } else {
-                write!(f, "I/O Error accessing table!")?;
-            }
-            if len > 2 {
-                write!(f, "...{} more entries..., ", len - 2)?;
-            }
-            if let Ok(last) = last {
-                let (key, value) = last.as_ref().unwrap();
-                write!(f, "last: {:?} = {:?}", key.value(), value.value())?;
-            } else {
-                write!(f, "I/O Error accessing table!")?;
-            }
-        }
-    } else {
-        write!(f, "I/O Error accessing table!")?;
-    }
-    write!(f, " ]")?;
+) -> std::fmt::Result { unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<K: Key + 'static, V: Value + 'static> Debug for Table<'_, K, V> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        debug_helper(f, &self.name, self.len(), self.first(), self.last())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 pub trait ReadableTableMetadata {
@@ -369,9 +369,9 @@ pub trait ReadableTableMetadata {
     fn len(&self) -> Result<u64>;
 
     /// Returns `true` if the table is empty
-    fn is_empty(&self) -> Result<bool> {
-        Ok(self.len()? == 0)
-    }
+    fn is_empty(&self) -> Result<bool> { unreachable!() 
+
+}
 }
 
 pub trait ReadableTable<K: Key + 'static, V: Value + 'static>: ReadableTableMetadata {
@@ -424,9 +424,9 @@ pub trait ReadableTable<K: Key + 'static, V: Value + 'static>: ReadableTableMeta
     fn last(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>>;
 
     /// Returns a double-ended iterator over all elements in the table
-    fn iter(&self) -> Result<Range<'_, K, V>> {
-        self.range::<K::SelfType<'_>>(..)
-    }
+    fn iter(&self) -> Result<Range<'_, K, V>> { unreachable!() 
+
+}
 }
 
 /// A read-only untyped table
@@ -438,22 +438,22 @@ impl Sealed for ReadOnlyUntypedTable {}
 
 impl ReadableTableMetadata for ReadOnlyUntypedTable {
     /// Retrieves information about storage usage for the table
-    fn stats(&self) -> Result<TableStats> {
-        let tree_stats = self.tree.stats()?;
+    fn stats(&self) -> Result<TableStats> { unreachable!() 
 
-        Ok(TableStats {
-            tree_height: tree_stats.tree_height,
-            leaf_pages: tree_stats.leaf_pages,
-            branch_pages: tree_stats.branch_pages,
-            stored_leaf_bytes: tree_stats.stored_leaf_bytes,
-            metadata_bytes: tree_stats.metadata_bytes,
-            fragmented_bytes: tree_stats.fragmented_bytes,
-        })
-    }
 
-    fn len(&self) -> Result<u64> {
-        self.tree.len()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn len(&self) -> Result<u64> { unreachable!() 
+
+}
 }
 
 impl ReadOnlyUntypedTable {
@@ -462,11 +462,11 @@ impl ReadOnlyUntypedTable {
         fixed_key_size: Option<usize>,
         fixed_value_size: Option<usize>,
         mem: Arc<TransactionalMemory>,
-    ) -> Self {
-        Self {
-            tree: RawBtree::new(root_page, fixed_key_size, fixed_value_size, mem),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A read-only table
@@ -477,9 +477,9 @@ pub struct ReadOnlyTable<K: Key + 'static, V: Value + 'static> {
 }
 
 impl<K: Key + 'static, V: Value + 'static> TableHandle for ReadOnlyTable<K, V> {
-    fn name(&self) -> &str {
-        &self.name
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: Value + 'static> ReadOnlyTable<K, V> {
@@ -519,53 +519,53 @@ impl<K: Key + 'static, V: Value + 'static> ReadOnlyTable<K, V> {
 }
 
 impl<K: Key + 'static, V: Value + 'static> ReadableTableMetadata for ReadOnlyTable<K, V> {
-    fn stats(&self) -> Result<TableStats> {
-        let tree_stats = self.tree.stats()?;
+    fn stats(&self) -> Result<TableStats> { unreachable!() 
 
-        Ok(TableStats {
-            tree_height: tree_stats.tree_height,
-            leaf_pages: tree_stats.leaf_pages,
-            branch_pages: tree_stats.branch_pages,
-            stored_leaf_bytes: tree_stats.stored_leaf_bytes,
-            metadata_bytes: tree_stats.metadata_bytes,
-            fragmented_bytes: tree_stats.fragmented_bytes,
-        })
-    }
 
-    fn len(&self) -> Result<u64> {
-        self.tree.len()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn len(&self) -> Result<u64> { unreachable!() 
+
+}
 }
 
 impl<K: Key + 'static, V: Value + 'static> ReadableTable<K, V> for ReadOnlyTable<K, V> {
-    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> Result<Option<AccessGuard<'_, V>>> {
-        self.tree.get(key.borrow())
-    }
+    fn get<'a>(&self, key: impl Borrow<K::SelfType<'a>>) -> Result<Option<AccessGuard<'_, V>>> { unreachable!() 
+
+}
 
     fn range<'a, KR>(&self, range: impl RangeBounds<KR> + 'a) -> Result<Range<'_, K, V>>
     where
         KR: Borrow<K::SelfType<'a>> + 'a,
-    {
-        self.tree
-            .range(&range)
-            .map(|x| Range::new(x, self.transaction_guard.clone()))
-    }
+    { unreachable!() 
 
-    fn first(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        self.tree.first()
-    }
 
-    fn last(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> {
-        self.tree.last()
-    }
+
+}
+
+    fn first(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+}
+
+    fn last(&self) -> Result<Option<(AccessGuard<'_, K>, AccessGuard<'_, V>)>> { unreachable!() 
+
+}
 }
 
 impl<K: Key, V: Value> Sealed for ReadOnlyTable<K, V> {}
 
 impl<K: Key + 'static, V: Value + 'static> Debug for ReadOnlyTable<K, V> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        debug_helper(f, &self.name, self.len(), self.first(), self.last())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 pub struct ExtractIf<
@@ -615,15 +615,15 @@ impl<
     F: for<'f> FnMut(K::SelfType<'f>, V::SelfType<'f>) -> bool,
 > DoubleEndedIterator for ExtractIf<'_, K, V, F>
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let entry = self.inner.next_back()?;
-        Some(entry.map(|entry| {
-            let (page, key_range, value_range) = entry.into_raw();
-            let key = AccessGuard::with_page(page.clone(), key_range);
-            let value = AccessGuard::with_page(page, value_range);
-            (key, value)
-        }))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -660,14 +660,14 @@ impl<'a, K: Key + 'static, V: Value + 'static> Iterator for Range<'a, K, V> {
 }
 
 impl<K: Key + 'static, V: Value + 'static> DoubleEndedIterator for Range<'_, K, V> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.inner.next_back().map(|x| {
-            x.map(|entry| {
-                let (page, key_range, value_range) = entry.into_raw();
-                let key = AccessGuard::with_page(page.clone(), key_range);
-                let value = AccessGuard::with_page(page, value_range);
-                (key, value)
-            })
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

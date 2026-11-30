@@ -423,9 +423,9 @@ pub use wasmparser;
 
 fn _assert_send_and_sync<T: Send + Sync>() {}
 
-fn _assertions_lib() {
-    _assert_send_and_sync::<Engine>();
-    _assert_send_and_sync::<Config>();
+fn _assertions_lib() { unreachable!() 
+
+
 }
 
 #[cfg(feature = "runtime")]

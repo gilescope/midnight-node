@@ -18,10 +18,10 @@ impl Deserialize for TransactionWitnessSet {
     fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError>
     where
         Self: Sized
-    {
-        let (witness_set, _) = deserialize(raw, false)?;
-        Ok(witness_set)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 pub(super) fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>, with_raw_parts: bool) -> Result<(TransactionWitnessSet, TransactionWitnessSetRaw), DeserializeError> {

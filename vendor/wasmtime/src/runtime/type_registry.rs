@@ -92,19 +92,19 @@ pub struct TypeCollection {
 }
 
 impl Debug for TypeCollection {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let TypeCollection {
-            engine: _,
-            rec_groups,
-            types,
-            trampolines,
-        } = self;
-        f.debug_struct("TypeCollection")
-            .field("rec_groups", rec_groups)
-            .field("types", types)
-            .field("trampolines", trampolines)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Engine {

@@ -31,21 +31,21 @@ use crate::test_runner::*;
 pub struct StringParam(&'static str);
 
 impl From<StringParam> for &'static str {
-    fn from(x: StringParam) -> Self {
-        x.0
-    }
+    fn from(x: StringParam) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for StringParam {
-    fn from(x: &'static str) -> Self {
-        StringParam(x)
-    }
+    fn from(x: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for StringParam {
-    fn default() -> Self {
-        StringParam("\\PC*")
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Errors which may occur when preparing a regular expression for use with
@@ -60,27 +60,27 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::RegexSyntax(err) => write!(f, "{}", err),
-            Error::UnsupportedRegex(message) => write!(f, "{}", message),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            Error::RegexSyntax(err) => Some(err),
-            Error::UnsupportedRegex(_) => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<ParseError> for Error {
-    fn from(err: ParseError) -> Error {
-        Error::RegexSyntax(err)
-    }
+    fn from(err: ParseError) -> Error { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -100,9 +100,9 @@ impl Strategy for str {
     type Tree = RegexGeneratorValueTree<String>;
     type Value = String;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        string_regex(self).unwrap().new_tree(runner)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 type ParseResult<T> = Result<RegexGeneratorStrategy<T>, Error>;
@@ -125,17 +125,17 @@ pub trait StrategyFromRegex: Sized + fmt::Debug {
 impl StrategyFromRegex for String {
     type Strategy = RegexGeneratorStrategy<Self>;
 
-    fn from_regex(regex: &str) -> Self::Strategy {
-        string_regex(regex).unwrap()
-    }
+    fn from_regex(regex: &str) -> Self::Strategy { unreachable!() 
+
+}
 }
 
 impl StrategyFromRegex for Vec<u8> {
     type Strategy = RegexGeneratorStrategy<Self>;
 
-    fn from_regex(regex: &str) -> Self::Strategy {
-        bytes_regex(regex).unwrap()
-    }
+    fn from_regex(regex: &str) -> Self::Strategy { unreachable!() 
+
+}
 }
 
 /// Creates a strategy which generates strings matching the given regular
@@ -143,21 +143,21 @@ impl StrategyFromRegex for Vec<u8> {
 ///
 /// If you don't need error handling and aren't limited by setup time, it is
 /// also possible to directly use a `&str` as a strategy with the same effect.
-pub fn string_regex(regex: &str) -> ParseResult<String> {
-    let hir = ParserBuilder::new().build().parse(regex)?;
-    string_regex_parsed(&hir)
+pub fn string_regex(regex: &str) -> ParseResult<String> { unreachable!() 
+
+
 }
 
 /// Like `string_regex()`, but allows providing a pre-parsed expression.
-pub fn string_regex_parsed(expr: &Hir) -> ParseResult<String> {
-    bytes_regex_parsed(expr)
-        .map(|v| {
-            v.prop_map(|bytes| {
-                String::from_utf8(bytes).expect("non-utf8 string")
-            })
-            .sboxed()
-        })
-        .map(RegexGeneratorStrategy)
+pub fn string_regex_parsed(expr: &Hir) -> ParseResult<String> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Creates a strategy which generates byte strings matching the given regular
@@ -170,98 +170,98 @@ pub fn string_regex_parsed(expr: &Hir) -> ParseResult<String> {
 /// will generate newline characters (byte value `0x0A`).  See the
 /// [`regex` crate's documentation](https://docs.rs/regex/*/regex/#opt-out-of-unicode-support)
 /// for more information.
-pub fn bytes_regex(regex: &str) -> ParseResult<Vec<u8>> {
-    let hir = ParserBuilder::new()
-        .utf8(false)
-        .build()
-        .parse(regex)?;
-    bytes_regex_parsed(&hir)
+pub fn bytes_regex(regex: &str) -> ParseResult<Vec<u8>> { unreachable!() 
+
+
+
+
+
 }
 
 /// Like `bytes_regex()`, but allows providing a pre-parsed expression.
-pub fn bytes_regex_parsed(expr: &Hir) -> ParseResult<Vec<u8>> {
-    match expr.kind() {
-        Empty => Ok(Just(vec![]).sboxed()),
+pub fn bytes_regex_parsed(expr: &Hir) -> ParseResult<Vec<u8>> { unreachable!() 
 
-        Literal(lit) => Ok(Just(lit.0.to_vec()).sboxed()),
 
-        Class(class) => Ok(match class {
-            hir::Class::Unicode(class) => {
-                unicode_class_strategy(class).prop_map(to_bytes).sboxed()
-            }
-            hir::Class::Bytes(class) => {
-                let subs = class.iter().map(|r| r.start()..=r.end());
-                Union::new(subs).prop_map(|b| vec![b]).sboxed()
-            }
-        }),
 
-        Repetition(rep) => {
-            Ok(vec(bytes_regex_parsed(&rep.sub)?, to_range(rep)?)
-                .prop_map(|parts| parts.concat())
-                .sboxed())
-        }
 
-        Capture(capture) => bytes_regex_parsed(&capture.sub).map(|v| v.0),
 
-        Concat(subs) => {
-            let subs = ConcatIter {
-                iter: subs.iter(),
-                buf: vec![],
-                next: None,
-            };
-            let ext = |(mut lhs, rhs): (Vec<_>, _)| {
-                lhs.extend(rhs);
-                lhs
-            };
-            Ok(subs
-                .fold(Ok(None), |accum: Result<_, Error>, rhs| {
-                    Ok(match accum? {
-                        None => Some(rhs?.sboxed()),
-                        Some(accum) => {
-                            Some((accum, rhs?).prop_map(ext).sboxed())
-                        }
-                    })
-                })?
-                .unwrap_or_else(|| Just(vec![]).sboxed()))
-        }
 
-        Alternation(subs) => {
-            Ok(Union::try_new(subs.iter().map(bytes_regex_parsed))?.sboxed())
-        }
 
-        Look(_) => unsupported(
-            "anchors/boundaries not supported for string generation",
-        ),
-    }
-    .map(RegexGeneratorStrategy)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn unicode_class_strategy(
     class: &hir::ClassUnicode,
-) -> char::CharStrategy<'static> {
-    static NONL_RANGES: &[RangeInclusive<char>] = &[
-        '\x00'..='\x09',
-        // Multiple instances of the latter range to partially make up
-        // for the bias of having such a tiny range in the control
-        // characters.
-        '\x0B'..=char::MAX,
-        '\x0B'..=char::MAX,
-        '\x0B'..=char::MAX,
-        '\x0B'..=char::MAX,
-        '\x0B'..=char::MAX,
-    ];
+) -> char::CharStrategy<'static> { unreachable!() 
 
-    let dotnnl = |x: &hir::ClassUnicodeRange, y: &hir::ClassUnicodeRange| {
-        x.start() == '\0'
-            && x.end() == '\x09'
-            && y.start() == '\x0B'
-            && y.end() == '\u{10FFFF}'
-    };
 
-    char::ranges(match class.ranges() {
-        [x, y] if dotnnl(x, y) || dotnnl(y, x) => Cow::Borrowed(NONL_RANGES),
-        _ => Cow::Owned(class.iter().map(|r| r.start()..=r.end()).collect()),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct ConcatIter<'a, I> {
@@ -272,89 +272,89 @@ struct ConcatIter<'a, I> {
 
 fn flush_lit_buf<I>(
     it: &mut ConcatIter<'_, I>,
-) -> Option<ParseResult<Vec<u8>>> {
-    Some(Ok(RegexGeneratorStrategy(
-        Just(mem::replace(&mut it.buf, vec![])).sboxed(),
-    )))
+) -> Option<ParseResult<Vec<u8>>> { unreachable!() 
+
+
+
 }
 
 impl<'a, I: Iterator<Item = &'a Hir>> Iterator for ConcatIter<'a, I> {
     type Item = ParseResult<Vec<u8>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // A left-over node, process it first:
-        if let Some(next) = self.next.take() {
-            return Some(bytes_regex_parsed(next));
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // Accumulate a literal sequence as long as we can:
-        while let Some(next) = self.iter.next() {
-            match next.kind() {
-                // A literal. Accumulate:
-                Literal(literal) => self.buf.extend_from_slice(&literal.0),
-                // Encountered a non-literal.
-                _ => {
-                    return if !self.buf.is_empty() {
-                        // We've accumulated a literal from before, flush it out.
-                        // Store this node so we deal with it the next call.
-                        self.next = Some(next);
-                        flush_lit_buf(self)
-                    } else {
-                        // We didn't; just yield this node.
-                        Some(bytes_regex_parsed(next))
-                    };
-                }
-            }
-        }
 
-        // Flush out any accumulated literal from before.
-        if !self.buf.is_empty() {
-            flush_lit_buf(self)
-        } else {
-            self.next.take().map(bytes_regex_parsed)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn to_range(rep: &Repetition) -> Result<SizeRange, Error> {
-    Ok(match (rep.min, rep.max) {
-        // Zero or one
-        (0, Some(1)) => size_range(0..=1),
-        // Zero or more
-        (0, None) => size_range(0..=32),
-        // One or more
-        (1, None) => size_range(1..=32),
-        // Exact count of u32::MAX
-        (u32::MAX, Some(u32::MAX)) => {
-            return unsupported("Cannot have repetition of exactly u32::MAX");
-        }
-        // Exact count
-        (min, Some(max)) if min == max => size_range(min as usize),
-        // At least min
-        (min, None) => {
-            let max = if min < u32::MAX as u32 / 2 {
-                min as usize * 2
-            } else {
-                u32::MAX as usize
-            };
-            size_range((min as usize)..max)
-        }
-        // Bounded range with max of u32::MAX
-        (_, Some(u32::MAX)) => {
-            return unsupported("Cannot have repetition max of u32::MAX")
-        }
-        // Bounded range
-        (min, Some(max)) => size_range((min as usize)..(max as usize + 1)),
-    })
+fn to_range(rep: &Repetition) -> Result<SizeRange, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn to_bytes(khar: char) -> Vec<u8> {
-    let mut buf = [0u8; 4];
-    khar.encode_utf8(&mut buf).as_bytes().to_owned()
+fn to_bytes(khar: char) -> Vec<u8> { unreachable!() 
+
+
 }
 
-fn unsupported<T>(error: &'static str) -> Result<T, Error> {
-    Err(Error::UnsupportedRegex(error))
+fn unsupported<T>(error: &'static str) -> Result<T, Error> { unreachable!() 
+
 }
 
 #[cfg(test)]

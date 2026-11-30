@@ -122,9 +122,9 @@ pub trait Config: Clone + Debug + Sized + Send + Sync + 'static {
     /// The [`crate::client::OnlineClient`] will look this up on chain if it's not available here, and then
     /// call [`Config::set_metadata_for_spec_version`] to give the configuration the opportunity to cache it.
     /// The [`crate::client::OfflineClient`] will error if this is not available for the required spec version.
-    fn metadata_for_spec_version(&self, _spec_version: u32) -> Option<ArcMetadata> {
-        None
-    }
+    fn metadata_for_spec_version(&self, _spec_version: u32) -> Option<ArcMetadata> { unreachable!() 
+
+}
 
     /// Set some metadata for a given spec version. the [`crate::client::OnlineClient`] will call this if it has
     /// to retrieve metadata from the chain, to give this the opportunity to cache it. The configuration can

@@ -20,17 +20,17 @@ pub fn bind(addr: SocketAddr) -> io::Result<net::UdpSocket> {
     Ok(socket)
 }
 
-pub(crate) fn only_v6(socket: &net::UdpSocket) -> io::Result<bool> {
-    let mut optval: libc::c_int = 0;
-    let mut optlen = mem::size_of::<libc::c_int>() as libc::socklen_t;
+pub(crate) fn only_v6(socket: &net::UdpSocket) -> io::Result<bool> { unreachable!() 
 
-    syscall!(getsockopt(
-        socket.as_raw_fd(),
-        libc::IPPROTO_IPV6,
-        libc::IPV6_V6ONLY,
-        &mut optval as *mut _ as *mut _,
-        &mut optlen,
-    ))?;
 
-    Ok(optval != 0)
+
+
+
+
+
+
+
+
+
+
 }

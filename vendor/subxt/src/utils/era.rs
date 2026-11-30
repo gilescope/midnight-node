@@ -91,22 +91,22 @@ impl codec::Encode for Era {
     }
 }
 impl codec::Decode for Era {
-    fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-        let first = input.read_byte()?;
-        if first == 0 {
-            Ok(Self::Immortal)
-        } else {
-            let encoded = first as u64 + ((input.read_byte()? as u64) << 8);
-            let period = 2 << (encoded % (1 << 4));
-            let quantize_factor = (period >> 12).max(1);
-            let phase = (encoded >> 4) * quantize_factor;
-            if period >= 4 && phase < period {
-                Ok(Self::Mortal { period, phase })
-            } else {
-                Err("Invalid period and phase".into())
-            }
-        }
-    }
+    fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Define manually how to encode an Era given some type information. Here we
@@ -117,24 +117,24 @@ impl EncodeAsType for Era {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), scale_encode::Error> {
-        // Visit the type to check that it is an Era. This is only a rough check.
-        let visitor = scale_type_resolver::visitor::new((), |_, _| false)
-            .visit_variant(|_, path, _variants| path.last() == Some("Era"));
+    ) -> Result<(), scale_encode::Error> { unreachable!() 
 
-        let is_era = types
-            .resolve_type(type_id.clone(), visitor)
-            .unwrap_or_default();
-        if !is_era {
-            return Err(scale_encode::Error::custom_string(format!(
-                "Type {type_id:?} is not a valid Era type; expecting either Immortal or MortalX variant"
-            )));
-        }
 
-        // if the type looks valid then just scale encode our Era.
-        self.encode_to(out);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Define manually how to decode an Era given some type information. Here we check that the
@@ -144,9 +144,9 @@ pub struct EraVisitor<R>(core::marker::PhantomData<R>);
 
 impl IntoVisitor for Era {
     type AnyVisitor<R: TypeResolver> = EraVisitor<R>;
-    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> {
-        EraVisitor(core::marker::PhantomData)
-    }
+    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> { unreachable!() 
+
+}
 }
 
 impl<R: TypeResolver> Visitor for EraVisitor<R> {
@@ -161,73 +161,73 @@ impl<R: TypeResolver> Visitor for EraVisitor<R> {
         self,
         value: &mut Composite<'scale, 'resolver, Self::TypeResolver>,
         _type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        if value.remaining() != 1 {
-            return Err(scale_decode::Error::custom_string(format!(
-                "Expected any wrapper around Era to have exactly one field, but got {} fields",
-                value.remaining()
-            )));
-        }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
 
-        value
-            .decode_item(self)
-            .expect("1 field expected; checked above.")
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn visit_variant<'scale, 'resolver>(
         self,
         value: &mut Variant<'scale, 'resolver, Self::TypeResolver>,
         _type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        let variant = value.name();
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
 
-        // If the variant is immortal, we know the outcome.
-        if variant == "Immortal" {
-            return Ok(Era::Immortal);
-        }
 
-        // Otherwise, we expect a variant Mortal1..Mortal255 where the number
-        // here is the first byte, and the second byte is conceptually a field of this variant.
-        // This weird encoding is because the Era is compressed to just 1 byte if immortal and
-        // just 2 bytes if mortal.
-        //
-        // Note: We _could_ just assume we'll have 2 bytes to work with and decode the era directly,
-        // but checking the variant names ensures that the thing we think is an Era actually _is_
-        // one, based on the type info for it.
-        let first_byte = variant
-            .strip_prefix("Mortal")
-            .and_then(|s| s.parse::<u8>().ok())
-            .ok_or_else(|| {
-                scale_decode::Error::custom_string(format!(
-                    "Expected MortalX variant, but got {variant}"
-                ))
-            })?;
 
-        // We need 1 field in the MortalN variant containing the second byte.
-        let mortal_fields = value.fields();
-        if mortal_fields.remaining() != 1 {
-            return Err(scale_decode::Error::custom_string(format!(
-                "Expected Mortal{} to have one u8 field, but got {} fields",
-                first_byte,
-                mortal_fields.remaining()
-            )));
-        }
 
-        let second_byte = mortal_fields
-            .decode_item(u8::into_visitor())
-            .expect("At least one field should exist; checked above.")
-            .map_err(|e| {
-                scale_decode::Error::custom_string(format!(
-                    "Expected mortal variant field to be u8, but: {e}"
-                ))
-            })?;
 
-        // Now that we have both bytes we can decode them into the era using
-        // the same logic as the codec::Decode impl does.
-        Era::decode(&mut &[first_byte, second_byte][..]).map_err(|e| {
-            scale_decode::Error::custom_string(format!(
-                "Failed to codec::Decode Era from Mortal bytes: {e}"
-            ))
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

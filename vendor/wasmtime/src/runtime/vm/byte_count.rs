@@ -66,10 +66,10 @@ impl HostAlignedByteCount {
     }
 
     /// Returns the host page size.
-    pub fn host_page_size() -> HostAlignedByteCount {
-        // The host page size is always a multiple of itself.
-        HostAlignedByteCount(host_page_size())
-    }
+    pub fn host_page_size() -> HostAlignedByteCount { unreachable!() 
+
+
+}
 
     /// Returns true if the page count is zero.
     #[inline]
@@ -165,9 +165,9 @@ impl HostAlignedByteCount {
     ///
     /// The result must not overflow.
     #[inline]
-    pub unsafe fn unchecked_mul(self, n: usize) -> Self {
-        Self(self.0 * n)
-    }
+    pub unsafe fn unchecked_mul(self, n: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<usize> for HostAlignedByteCount {
@@ -179,9 +179,9 @@ impl PartialEq<usize> for HostAlignedByteCount {
 
 impl PartialEq<HostAlignedByteCount> for usize {
     #[inline]
-    fn eq(&self, other: &HostAlignedByteCount) -> bool {
-        *self == other.0
-    }
+    fn eq(&self, other: &HostAlignedByteCount) -> bool { unreachable!() 
+
+}
 }
 
 struct LowerHexDisplay<T>(T);
@@ -224,13 +224,13 @@ impl fmt::LowerHex for HostAlignedByteCount {
 pub struct ByteCountNotAligned(usize);
 
 impl fmt::Display for ByteCountNotAligned {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "byte count not page-aligned: {}",
-            LowerHexDisplay(self.0)
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl core::error::Error for ByteCountNotAligned {}

@@ -202,21 +202,21 @@ pub enum TransactionStatus<T: Config, C> {
 impl<T: Config, C> TransactionStatus<T, C> {
     /// A convenience method to return the finalized details. Returns
     /// [`None`] if the enum variant is not [`TransactionStatus::InFinalizedBlock`].
-    pub fn as_finalized(&self) -> Option<&TransactionInBlock<T, C>> {
-        match self {
-            Self::InFinalizedBlock(val) => Some(val),
-            _ => None,
-        }
-    }
+    pub fn as_finalized(&self) -> Option<&TransactionInBlock<T, C>> { unreachable!() 
+
+
+
+
+}
 
     /// A convenience method to return the best block details. Returns
     /// [`None`] if the enum variant is not [`TransactionStatus::InBestBlock`].
-    pub fn as_in_block(&self) -> Option<&TransactionInBlock<T, C>> {
-        match self {
-            Self::InBestBlock(val) => Some(val),
-            _ => None,
-        }
-    }
+    pub fn as_in_block(&self) -> Option<&TransactionInBlock<T, C>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// This struct represents a transaction that has made it into a block.

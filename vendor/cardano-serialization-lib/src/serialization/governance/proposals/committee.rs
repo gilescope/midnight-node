@@ -6,11 +6,11 @@ impl Serialize for Committee {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        serializer.write_array(cbor_event::Len::Len(2))?;
-        self.serialize_as_embedded_group(serializer)?;
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+
+}
 }
 
 impl SerializeEmbeddedGroup for Committee {

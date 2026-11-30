@@ -15,6 +15,6 @@ pub fn sendfile<OutFd: AsFd, InFd: AsFd>(
     in_fd: InFd,
     offset: Option<&mut u64>,
     count: usize,
-) -> io::Result<usize> {
-    backend::fs::syscalls::sendfile(out_fd.as_fd(), in_fd.as_fd(), offset, count)
+) -> io::Result<usize> { unreachable!() 
+
 }

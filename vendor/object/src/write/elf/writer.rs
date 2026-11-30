@@ -261,16 +261,16 @@ impl<'a> Writer<'a> {
     }
 
     /// Reserve the file range up to the given file offset.
-    pub fn reserve_until(&mut self, offset: usize) {
-        debug_assert!(self.len <= offset);
-        self.len = offset;
-    }
+    pub fn reserve_until(&mut self, offset: usize) { unreachable!() 
+
+
+}
 
     /// Write padding up to the given file offset.
-    pub fn pad_until(&mut self, offset: usize) {
-        debug_assert!(self.buffer.len() <= offset);
-        self.buffer.resize(offset);
-    }
+    pub fn pad_until(&mut self, offset: usize) { unreachable!() 
+
+
+}
 
     /// Reserve the range for the file header.
     ///
@@ -386,56 +386,56 @@ impl<'a> Writer<'a> {
     }
 
     /// Reserve the range for the program headers.
-    pub fn reserve_program_headers(&mut self, num: u32) {
-        debug_assert_eq!(self.segment_offset, 0);
-        if num == 0 {
-            return;
-        }
-        self.segment_num = num;
-        self.segment_offset = self.reserve(
-            num as usize * self.class().program_header_size(),
-            self.elf_align,
-        );
-    }
+    pub fn reserve_program_headers(&mut self, num: u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Write alignment padding bytes prior to the program headers.
-    pub fn write_align_program_headers(&mut self) {
-        if self.segment_offset == 0 {
-            return;
-        }
-        util::write_align(self.buffer, self.elf_align);
-        debug_assert_eq!(self.segment_offset, self.buffer.len());
-    }
+    pub fn write_align_program_headers(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Write a program header.
-    pub fn write_program_header(&mut self, header: &ProgramHeader) {
-        let endian = self.endian;
-        if self.is_64 {
-            let header = elf::ProgramHeader64 {
-                p_type: U32::new(endian, header.p_type),
-                p_flags: U32::new(endian, header.p_flags),
-                p_offset: U64::new(endian, header.p_offset),
-                p_vaddr: U64::new(endian, header.p_vaddr),
-                p_paddr: U64::new(endian, header.p_paddr),
-                p_filesz: U64::new(endian, header.p_filesz),
-                p_memsz: U64::new(endian, header.p_memsz),
-                p_align: U64::new(endian, header.p_align),
-            };
-            self.buffer.write(&header);
-        } else {
-            let header = elf::ProgramHeader32 {
-                p_type: U32::new(endian, header.p_type),
-                p_offset: U32::new(endian, header.p_offset as u32),
-                p_vaddr: U32::new(endian, header.p_vaddr as u32),
-                p_paddr: U32::new(endian, header.p_paddr as u32),
-                p_filesz: U32::new(endian, header.p_filesz as u32),
-                p_memsz: U32::new(endian, header.p_memsz as u32),
-                p_flags: U32::new(endian, header.p_flags),
-                p_align: U32::new(endian, header.p_align as u32),
-            };
-            self.buffer.write(&header);
-        }
-    }
+    pub fn write_program_header(&mut self, header: &ProgramHeader) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the null section header.
     ///
@@ -443,13 +443,13 @@ impl<'a> Writer<'a> {
     /// but this can be used to force an empty section table.
     ///
     /// This must be called before [`Self::reserve_section_headers`].
-    pub fn reserve_null_section_index(&mut self) -> SectionIndex {
-        debug_assert_eq!(self.section_num, 0);
-        if self.section_num == 0 {
-            self.section_num = 1;
-        }
-        SectionIndex(0)
-    }
+    pub fn reserve_null_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+
+
+
+
+}
 
     /// Reserve a section table index.
     ///
@@ -645,14 +645,14 @@ impl<'a> Writer<'a> {
     }
 
     /// Return true if `.strtab` is needed.
-    pub fn strtab_needed(&self) -> bool {
-        self.need_strtab
-    }
+    pub fn strtab_needed(&self) -> bool { unreachable!() 
+
+}
 
     /// Require the string table even if no strings were added.
-    pub fn require_strtab(&mut self) {
-        self.need_strtab = true;
-    }
+    pub fn require_strtab(&mut self) { unreachable!() 
+
+}
 
     /// Reserve the range for the string table.
     ///
@@ -914,9 +914,9 @@ impl<'a> Writer<'a> {
 
     /// Require the extended section indices for the symbol table even
     /// if no section indices are too large.
-    pub fn require_symtab_shndx(&mut self) {
-        self.need_symtab_shndx = true;
-    }
+    pub fn require_symtab_shndx(&mut self) { unreachable!() 
+
+}
 
     /// Reserve the range for the extended section indices for the symbol table.
     ///
@@ -1000,28 +1000,28 @@ impl<'a> Writer<'a> {
     /// This will be stored in the `.dynstr` section.
     ///
     /// This must be called before [`Self::reserve_dynstr`].
-    pub fn add_dynamic_string(&mut self, name: &'a [u8]) -> StringId {
-        debug_assert_eq!(self.dynstr_offset, 0);
-        self.need_dynstr = true;
-        self.dynstr.add(name)
-    }
+    pub fn add_dynamic_string(&mut self, name: &'a [u8]) -> StringId { unreachable!() 
+
+
+
+}
 
     /// Get a string that was previously added to the dynamic string table.
     ///
     /// Panics if the string was not added.
-    pub fn get_dynamic_string(&self, name: &'a [u8]) -> StringId {
-        self.dynstr.get_id(name)
-    }
+    pub fn get_dynamic_string(&self, name: &'a [u8]) -> StringId { unreachable!() 
+
+}
 
     /// Return true if `.dynstr` is needed.
-    pub fn dynstr_needed(&self) -> bool {
-        self.need_dynstr
-    }
+    pub fn dynstr_needed(&self) -> bool { unreachable!() 
+
+}
 
     /// Require the dynamic string table even if no strings were added.
-    pub fn require_dynstr(&mut self) {
-        self.need_dynstr = true;
-    }
+    pub fn require_dynstr(&mut self) { unreachable!() 
+
+}
 
     /// Reserve the range for the dynamic string table.
     ///
@@ -1029,36 +1029,36 @@ impl<'a> Writer<'a> {
     ///
     /// This function does nothing if no dynamic strings were defined.
     /// This must be called after [`Self::add_dynamic_string`].
-    pub fn reserve_dynstr(&mut self) -> usize {
-        debug_assert_eq!(self.dynstr_offset, 0);
-        if !self.need_dynstr {
-            return 0;
-        }
-        // Start with null string.
-        self.dynstr_data = vec![0];
-        self.dynstr.write(1, &mut self.dynstr_data);
-        self.dynstr_offset = self.reserve(self.dynstr_data.len(), 1);
-        self.dynstr_offset
-    }
+    pub fn reserve_dynstr(&mut self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the size of the dynamic string table.
     ///
     /// This must be called after [`Self::reserve_dynstr`].
-    pub fn dynstr_len(&mut self) -> usize {
-        debug_assert_ne!(self.dynstr_offset, 0);
-        self.dynstr_data.len()
-    }
+    pub fn dynstr_len(&mut self) -> usize { unreachable!() 
+
+
+}
 
     /// Write the dynamic string table.
     ///
     /// This function does nothing if the section was not reserved.
-    pub fn write_dynstr(&mut self) {
-        if self.dynstr_offset == 0 {
-            return;
-        }
-        debug_assert_eq!(self.dynstr_offset, self.buffer.len());
-        self.buffer.write_bytes(&self.dynstr_data);
-    }
+    pub fn write_dynstr(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Reserve the section index for the dynamic string table.
     ///
@@ -1066,9 +1066,9 @@ impl<'a> Writer<'a> {
     /// unless you have other means of knowing if this section is needed.
     ///
     /// This must be called before [`Self::reserve_section_headers`].
-    pub fn reserve_dynstr_section_index(&mut self) -> SectionIndex {
-        self.reserve_dynstr_section_index_with_name(&b".dynstr"[..])
-    }
+    pub fn reserve_dynstr_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Reserve the section index for the dynamic string table.
     ///
@@ -1076,38 +1076,38 @@ impl<'a> Writer<'a> {
     /// unless you have other means of knowing if this section is needed.
     ///
     /// This must be called before [`Self::reserve_section_headers`].
-    pub fn reserve_dynstr_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert_eq!(self.dynstr_index, SectionIndex(0));
-        self.dynstr_str_id = Some(self.add_section_name(name));
-        self.dynstr_index = self.reserve_section_index();
-        self.dynstr_index
-    }
+    pub fn reserve_dynstr_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+
+}
 
     /// Return the section index of the dynamic string table.
-    pub fn dynstr_index(&mut self) -> SectionIndex {
-        self.dynstr_index
-    }
+    pub fn dynstr_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Write the section header for the dynamic string table.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_dynstr_section_header(&mut self, sh_addr: u64) {
-        if self.dynstr_index == SectionIndex(0) {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.dynstr_str_id,
-            sh_type: elf::SHT_STRTAB,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.dynstr_offset as u64,
-            sh_size: self.dynstr_data.len() as u64,
-            sh_link: 0,
-            sh_info: 0,
-            sh_addralign: 1,
-            sh_entsize: 0,
-        });
-    }
+    pub fn write_dynstr_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the null dynamic symbol table entry.
     ///
@@ -1117,12 +1117,12 @@ impl<'a> Writer<'a> {
     /// but this can be used to force an empty dynamic symbol table.
     ///
     /// This must be called before [`Self::reserve_dynsym`].
-    pub fn reserve_null_dynamic_symbol_index(&mut self) -> SymbolIndex {
-        debug_assert_eq!(self.dynsym_offset, 0);
-        debug_assert_eq!(self.dynsym_num, 0);
-        self.dynsym_num = 1;
-        SymbolIndex(0)
-    }
+    pub fn reserve_null_dynamic_symbol_index(&mut self) -> SymbolIndex { unreachable!() 
+
+
+
+
+}
 
     /// Reserve a dynamic symbol table entry.
     ///
@@ -1133,22 +1133,22 @@ impl<'a> Writer<'a> {
     /// starting at 1.
     ///
     /// This must be called before [`Self::reserve_dynsym`].
-    pub fn reserve_dynamic_symbol_index(&mut self) -> SymbolIndex {
-        debug_assert_eq!(self.dynsym_offset, 0);
-        if self.dynsym_num == 0 {
-            self.dynsym_num = 1;
-        }
-        let index = self.dynsym_num;
-        self.dynsym_num += 1;
-        SymbolIndex(index)
-    }
+    pub fn reserve_dynamic_symbol_index(&mut self) -> SymbolIndex { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the number of reserved dynamic symbols.
     ///
     /// Includes the null symbol.
-    pub fn dynamic_symbol_count(&mut self) -> u32 {
-        self.dynsym_num
-    }
+    pub fn dynamic_symbol_count(&mut self) -> u32 { unreachable!() 
+
+}
 
     /// Reserve the range for the dynamic symbol table.
     ///
@@ -1156,213 +1156,213 @@ impl<'a> Writer<'a> {
     ///
     /// This function does nothing if no dynamic symbols were reserved.
     /// This must be called after [`Self::reserve_dynamic_symbol_index`].
-    pub fn reserve_dynsym(&mut self) -> usize {
-        debug_assert_eq!(self.dynsym_offset, 0);
-        if self.dynsym_num == 0 {
-            return 0;
-        }
-        self.dynsym_offset = self.reserve(
-            self.dynsym_num as usize * self.class().sym_size(),
-            self.elf_align,
-        );
-        self.dynsym_offset
-    }
+    pub fn reserve_dynsym(&mut self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Write the null dynamic symbol.
     ///
     /// This must be the first dynamic symbol that is written.
     /// This function does nothing if no dynamic symbols were reserved.
-    pub fn write_null_dynamic_symbol(&mut self) {
-        if self.dynsym_num == 0 {
-            return;
-        }
-        util::write_align(self.buffer, self.elf_align);
-        debug_assert_eq!(self.dynsym_offset, self.buffer.len());
-        if self.is_64 {
-            self.buffer.write(&elf::Sym64::<Endianness>::default());
-        } else {
-            self.buffer.write(&elf::Sym32::<Endianness>::default());
-        }
-    }
+    pub fn write_null_dynamic_symbol(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write a dynamic symbol.
-    pub fn write_dynamic_symbol(&mut self, sym: &Sym) {
-        let st_name = if let Some(name) = sym.name {
-            self.dynstr.get_offset(name) as u32
-        } else {
-            0
-        };
+    pub fn write_dynamic_symbol(&mut self, sym: &Sym) { unreachable!() 
 
-        let st_shndx = if let Some(section) = sym.section {
-            if section.0 >= elf::SHN_LORESERVE as u32 {
-                // TODO: we don't actually write out .dynsym_shndx yet.
-                // This is unlikely to be needed though.
-                elf::SHN_XINDEX
-            } else {
-                section.0 as u16
-            }
-        } else {
-            sym.st_shndx
-        };
 
-        let endian = self.endian;
-        if self.is_64 {
-            let sym = elf::Sym64 {
-                st_name: U32::new(endian, st_name),
-                st_info: sym.st_info,
-                st_other: sym.st_other,
-                st_shndx: U16::new(endian, st_shndx),
-                st_value: U64::new(endian, sym.st_value),
-                st_size: U64::new(endian, sym.st_size),
-            };
-            self.buffer.write(&sym);
-        } else {
-            let sym = elf::Sym32 {
-                st_name: U32::new(endian, st_name),
-                st_info: sym.st_info,
-                st_other: sym.st_other,
-                st_shndx: U16::new(endian, st_shndx),
-                st_value: U32::new(endian, sym.st_value as u32),
-                st_size: U32::new(endian, sym.st_size as u32),
-            };
-            self.buffer.write(&sym);
-        }
-    }
 
-    /// Reserve the section index for the dynamic symbol table.
-    ///
-    /// This must be called before [`Self::reserve_section_headers`].
-    pub fn reserve_dynsym_section_index(&mut self) -> SectionIndex {
-        self.reserve_dynsym_section_index_with_name(&b".dynsym"[..])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the dynamic symbol table.
     ///
     /// This must be called before [`Self::reserve_section_headers`].
-    pub fn reserve_dynsym_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert_eq!(self.dynsym_index, SectionIndex(0));
-        self.dynsym_str_id = Some(self.add_section_name(name));
-        self.dynsym_index = self.reserve_section_index();
-        self.dynsym_index
-    }
+    pub fn reserve_dynsym_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
+
+    /// Reserve the section index for the dynamic symbol table.
+    ///
+    /// This must be called before [`Self::reserve_section_headers`].
+    pub fn reserve_dynsym_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+
+}
 
     /// Return the section index of the dynamic symbol table.
-    pub fn dynsym_index(&mut self) -> SectionIndex {
-        self.dynsym_index
-    }
+    pub fn dynsym_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Write the section header for the dynamic symbol table.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_dynsym_section_header(&mut self, sh_addr: u64, num_local: u32) {
-        if self.dynsym_index == SectionIndex(0) {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.dynsym_str_id,
-            sh_type: elf::SHT_DYNSYM,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.dynsym_offset as u64,
-            sh_size: self.dynsym_num as u64 * self.class().sym_size() as u64,
-            sh_link: self.dynstr_index.0,
-            sh_info: num_local,
-            sh_addralign: self.elf_align as u64,
-            sh_entsize: self.class().sym_size() as u64,
-        });
-    }
+    pub fn write_dynsym_section_header(&mut self, sh_addr: u64, num_local: u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the range for the `.dynamic` section.
     ///
     /// This function does nothing if `dynamic_num` is zero.
-    pub fn reserve_dynamic(&mut self, dynamic_num: usize) -> usize {
-        debug_assert_eq!(self.dynamic_offset, 0);
-        if dynamic_num == 0 {
-            return 0;
-        }
-        self.dynamic_num = dynamic_num;
-        self.dynamic_offset = self.reserve_dynamics(dynamic_num);
-        self.dynamic_offset
-    }
+    pub fn reserve_dynamic(&mut self, dynamic_num: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Write alignment padding bytes prior to the `.dynamic` section.
     ///
     /// This function does nothing if the section was not reserved.
-    pub fn write_align_dynamic(&mut self) {
-        if self.dynamic_offset == 0 {
-            return;
-        }
-        util::write_align(self.buffer, self.elf_align);
-        debug_assert_eq!(self.dynamic_offset, self.buffer.len());
-    }
+    pub fn write_align_dynamic(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Reserve a file range for the given number of dynamic entries.
     ///
     /// Returns the offset of the range.
-    pub fn reserve_dynamics(&mut self, dynamic_num: usize) -> usize {
-        self.reserve(dynamic_num * self.class().dyn_size(), self.elf_align)
-    }
+    pub fn reserve_dynamics(&mut self, dynamic_num: usize) -> usize { unreachable!() 
+
+}
 
     /// Write a dynamic string entry.
-    pub fn write_dynamic_string(&mut self, tag: u32, id: StringId) {
-        self.write_dynamic(tag, self.dynstr.get_offset(id) as u64);
-    }
+    pub fn write_dynamic_string(&mut self, tag: u32, id: StringId) { unreachable!() 
+
+}
 
     /// Write a dynamic value entry.
-    pub fn write_dynamic(&mut self, d_tag: u32, d_val: u64) {
-        let endian = self.endian;
-        if self.is_64 {
-            let d = elf::Dyn64 {
-                d_tag: U64::new(endian, d_tag.into()),
-                d_val: U64::new(endian, d_val),
-            };
-            self.buffer.write(&d);
-        } else {
-            let d = elf::Dyn32 {
-                d_tag: U32::new(endian, d_tag),
-                d_val: U32::new(endian, d_val as u32),
-            };
-            self.buffer.write(&d);
-        }
-    }
+    pub fn write_dynamic(&mut self, d_tag: u32, d_val: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the dynamic table.
-    pub fn reserve_dynamic_section_index(&mut self) -> SectionIndex {
-        debug_assert!(self.dynamic_str_id.is_none());
-        self.dynamic_str_id = Some(self.add_section_name(&b".dynamic"[..]));
-        self.reserve_section_index()
-    }
+    pub fn reserve_dynamic_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the dynamic table.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_dynamic_section_header(&mut self, sh_addr: u64) {
-        if self.dynamic_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.dynamic_str_id,
-            sh_type: elf::SHT_DYNAMIC,
-            sh_flags: (elf::SHF_WRITE | elf::SHF_ALLOC).into(),
-            sh_addr,
-            sh_offset: self.dynamic_offset as u64,
-            sh_size: (self.dynamic_num * self.class().dyn_size()) as u64,
-            sh_link: self.dynstr_index.0,
-            sh_info: 0,
-            sh_addralign: self.elf_align as u64,
-            sh_entsize: self.class().dyn_size() as u64,
-        });
-    }
+    pub fn write_dynamic_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve a file range for a SysV hash section.
     ///
     /// `symbol_count` is the number of symbols in the hash,
     /// not the total number of symbols.
-    pub fn reserve_hash(&mut self, bucket_count: u32, chain_count: u32) -> usize {
-        self.hash_size = self.class().hash_size(bucket_count, chain_count);
-        self.hash_offset = self.reserve(self.hash_size, ALIGN_HASH);
-        self.hash_offset
-    }
+    pub fn reserve_hash(&mut self, bucket_count: u32, chain_count: u32) -> usize { unreachable!() 
+
+
+
+}
 
     /// Write a SysV hash section.
     ///
@@ -1371,59 +1371,59 @@ impl<'a> Writer<'a> {
     pub fn write_hash<F>(&mut self, bucket_count: u32, chain_count: u32, hash: F)
     where
         F: Fn(u32) -> Option<u32>,
-    {
-        let mut buckets = vec![U32::new(self.endian, 0); bucket_count as usize];
-        let mut chains = vec![U32::new(self.endian, 0); chain_count as usize];
-        for i in 0..chain_count {
-            if let Some(hash) = hash(i) {
-                let bucket = hash % bucket_count;
-                chains[i as usize] = buckets[bucket as usize];
-                buckets[bucket as usize] = U32::new(self.endian, i);
-            }
-        }
+    { unreachable!() 
 
-        util::write_align(self.buffer, ALIGN_HASH);
-        debug_assert_eq!(self.hash_offset, self.buffer.len());
-        self.buffer.write(&elf::HashHeader {
-            bucket_count: U32::new(self.endian, bucket_count),
-            chain_count: U32::new(self.endian, chain_count),
-        });
-        self.buffer.write_slice(&buckets);
-        self.buffer.write_slice(&chains);
-    }
 
-    /// Reserve the section index for the SysV hash table.
-    pub fn reserve_hash_section_index(&mut self) -> SectionIndex {
-        self.reserve_hash_section_index_with_name(&b".hash"[..])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the SysV hash table.
-    pub fn reserve_hash_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert!(self.hash_str_id.is_none());
-        self.hash_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    pub fn reserve_hash_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
+
+    /// Reserve the section index for the SysV hash table.
+    pub fn reserve_hash_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the SysV hash table.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_hash_section_header(&mut self, sh_addr: u64) {
-        if self.hash_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.hash_str_id,
-            sh_type: elf::SHT_HASH,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.hash_offset as u64,
-            sh_size: self.hash_size as u64,
-            sh_link: self.dynsym_index.0,
-            sh_info: 0,
-            sh_addralign: ALIGN_HASH as u64,
-            sh_entsize: 4,
-        });
-    }
+    pub fn write_hash_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve a file range for a GNU hash section.
     ///
@@ -1434,13 +1434,13 @@ impl<'a> Writer<'a> {
         bloom_count: u32,
         bucket_count: u32,
         symbol_count: u32,
-    ) -> usize {
-        self.gnu_hash_size = self
-            .class()
-            .gnu_hash_size(bloom_count, bucket_count, symbol_count);
-        self.gnu_hash_offset = self.reserve(self.gnu_hash_size, self.elf_align);
-        self.gnu_hash_offset
-    }
+    ) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Write a GNU hash section.
     ///
@@ -1458,445 +1458,445 @@ impl<'a> Writer<'a> {
         hash: F,
     ) where
         F: Fn(u32) -> u32,
-    {
-        util::write_align(self.buffer, self.elf_align);
-        debug_assert_eq!(self.gnu_hash_offset, self.buffer.len());
-        self.buffer.write(&elf::GnuHashHeader {
-            bucket_count: U32::new(self.endian, bucket_count),
-            symbol_base: U32::new(self.endian, symbol_base),
-            bloom_count: U32::new(self.endian, bloom_count),
-            bloom_shift: U32::new(self.endian, bloom_shift),
-        });
+    { unreachable!() 
 
-        // Calculate and write bloom filter.
-        if self.is_64 {
-            let mut bloom_filters = vec![0; bloom_count as usize];
-            for i in 0..symbol_count {
-                let h = hash(i);
-                bloom_filters[((h / 64) & (bloom_count - 1)) as usize] |=
-                    1 << (h % 64) | 1 << ((h >> bloom_shift) % 64);
-            }
-            for bloom_filter in bloom_filters {
-                self.buffer.write(&U64::new(self.endian, bloom_filter));
-            }
-        } else {
-            let mut bloom_filters = vec![0; bloom_count as usize];
-            for i in 0..symbol_count {
-                let h = hash(i);
-                bloom_filters[((h / 32) & (bloom_count - 1)) as usize] |=
-                    1 << (h % 32) | 1 << ((h >> bloom_shift) % 32);
-            }
-            for bloom_filter in bloom_filters {
-                self.buffer.write(&U32::new(self.endian, bloom_filter));
-            }
-        }
 
-        // Write buckets.
-        //
-        // This requires that symbols are already sorted by bucket.
-        let mut bucket = 0;
-        for i in 0..symbol_count {
-            let symbol_bucket = hash(i) % bucket_count;
-            while bucket < symbol_bucket {
-                self.buffer.write(&U32::new(self.endian, 0));
-                bucket += 1;
-            }
-            if bucket == symbol_bucket {
-                self.buffer.write(&U32::new(self.endian, symbol_base + i));
-                bucket += 1;
-            }
-        }
-        while bucket < bucket_count {
-            self.buffer.write(&U32::new(self.endian, 0));
-            bucket += 1;
-        }
 
-        // Write hash values.
-        for i in 0..symbol_count {
-            let mut h = hash(i);
-            if i == symbol_count - 1 || h % bucket_count != hash(i + 1) % bucket_count {
-                h |= 1;
-            } else {
-                h &= !1;
-            }
-            self.buffer.write(&U32::new(self.endian, h));
-        }
-    }
 
-    /// Reserve the section index for the GNU hash table.
-    pub fn reserve_gnu_hash_section_index(&mut self) -> SectionIndex {
-        self.reserve_gnu_hash_section_index_with_name(&b".gnu.hash"[..])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the GNU hash table.
-    pub fn reserve_gnu_hash_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert!(self.gnu_hash_str_id.is_none());
-        self.gnu_hash_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    pub fn reserve_gnu_hash_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
+
+    /// Reserve the section index for the GNU hash table.
+    pub fn reserve_gnu_hash_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the GNU hash table.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_gnu_hash_section_header(&mut self, sh_addr: u64) {
-        if self.gnu_hash_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.gnu_hash_str_id,
-            sh_type: elf::SHT_GNU_HASH,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.gnu_hash_offset as u64,
-            sh_size: self.gnu_hash_size as u64,
-            sh_link: self.dynsym_index.0,
-            sh_info: 0,
-            sh_addralign: self.elf_align as u64,
-            sh_entsize: if self.is_64 { 0 } else { 4 },
-        });
-    }
+    pub fn write_gnu_hash_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the range for the `.gnu.version` section.
     ///
     /// This function does nothing if no dynamic symbols were reserved.
-    pub fn reserve_gnu_versym(&mut self) -> usize {
-        debug_assert_eq!(self.gnu_versym_offset, 0);
-        if self.dynsym_num == 0 {
-            return 0;
-        }
-        self.gnu_versym_offset = self.reserve(self.dynsym_num as usize * 2, ALIGN_GNU_VERSYM);
-        self.gnu_versym_offset
-    }
+    pub fn reserve_gnu_versym(&mut self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Write the null symbol version entry.
     ///
     /// This must be the first symbol version that is written.
     /// This function does nothing if no dynamic symbols were reserved.
-    pub fn write_null_gnu_versym(&mut self) {
-        if self.dynsym_num == 0 {
-            return;
-        }
-        util::write_align(self.buffer, ALIGN_GNU_VERSYM);
-        debug_assert_eq!(self.gnu_versym_offset, self.buffer.len());
-        self.write_gnu_versym(0);
-    }
+    pub fn write_null_gnu_versym(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Write a symbol version entry.
-    pub fn write_gnu_versym(&mut self, versym: u16) {
-        self.buffer.write(&U16::new(self.endian, versym));
-    }
+    pub fn write_gnu_versym(&mut self, versym: u16) { unreachable!() 
+
+}
 
     /// Reserve the section index for the `.gnu.version` section.
-    pub fn reserve_gnu_versym_section_index(&mut self) -> SectionIndex {
-        self.reserve_gnu_versym_section_index_with_name(&b".gnu.version"[..])
-    }
+    pub fn reserve_gnu_versym_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Reserve the section index for the `.gnu.version` section.
-    pub fn reserve_gnu_versym_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert!(self.gnu_versym_str_id.is_none());
-        self.gnu_versym_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    pub fn reserve_gnu_versym_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the `.gnu.version` section.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_gnu_versym_section_header(&mut self, sh_addr: u64) {
-        if self.gnu_versym_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.gnu_versym_str_id,
-            sh_type: elf::SHT_GNU_VERSYM,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.gnu_versym_offset as u64,
-            sh_size: self.class().gnu_versym_size(self.dynsym_num as usize) as u64,
-            sh_link: self.dynsym_index.0,
-            sh_info: 0,
-            sh_addralign: ALIGN_GNU_VERSYM as u64,
-            sh_entsize: 2,
-        });
-    }
+    pub fn write_gnu_versym_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the range for the `.gnu.version_d` section.
-    pub fn reserve_gnu_verdef(&mut self, verdef_count: usize, verdaux_count: usize) -> usize {
-        debug_assert_eq!(self.gnu_verdef_offset, 0);
-        if verdef_count == 0 {
-            return 0;
-        }
-        self.gnu_verdef_size = self.class().gnu_verdef_size(verdef_count, verdaux_count);
-        self.gnu_verdef_offset = self.reserve(self.gnu_verdef_size, ALIGN_GNU_VERDEF);
-        self.gnu_verdef_count = verdef_count as u16;
-        self.gnu_verdef_remaining = self.gnu_verdef_count;
-        self.gnu_verdef_offset
-    }
+    pub fn reserve_gnu_verdef(&mut self, verdef_count: usize, verdaux_count: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Write alignment padding bytes prior to a `.gnu.version_d` section.
-    pub fn write_align_gnu_verdef(&mut self) {
-        if self.gnu_verdef_offset == 0 {
-            return;
-        }
-        util::write_align(self.buffer, ALIGN_GNU_VERDEF);
-        debug_assert_eq!(self.gnu_verdef_offset, self.buffer.len());
-    }
+    pub fn write_align_gnu_verdef(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Write a version definition entry.
-    pub fn write_gnu_verdef(&mut self, verdef: &Verdef) {
-        debug_assert_ne!(self.gnu_verdef_remaining, 0);
-        self.gnu_verdef_remaining -= 1;
-        let vd_next = if self.gnu_verdef_remaining == 0 {
-            0
-        } else {
-            mem::size_of::<elf::Verdef<Endianness>>() as u32
-                + verdef.aux_count as u32 * mem::size_of::<elf::Verdaux<Endianness>>() as u32
-        };
+    pub fn write_gnu_verdef(&mut self, verdef: &Verdef) { unreachable!() 
 
-        debug_assert_ne!(verdef.aux_count, 0);
-        self.gnu_verdaux_remaining = verdef.aux_count;
-        let vd_aux = mem::size_of::<elf::Verdef<Endianness>>() as u32;
 
-        self.buffer.write(&elf::Verdef {
-            vd_version: U16::new(self.endian, verdef.version),
-            vd_flags: U16::new(self.endian, verdef.flags),
-            vd_ndx: U16::new(self.endian, verdef.index),
-            vd_cnt: U16::new(self.endian, verdef.aux_count),
-            vd_hash: U32::new(self.endian, elf::hash(self.dynstr.get_string(verdef.name))),
-            vd_aux: U32::new(self.endian, vd_aux),
-            vd_next: U32::new(self.endian, vd_next),
-        });
-        self.write_gnu_verdaux(verdef.name);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write a version definition entry that shares the names of the next definition.
     ///
     /// This is typically useful when there are only two versions (including the base)
     /// and they have the same name.
-    pub fn write_gnu_verdef_shared(&mut self, verdef: &Verdef) {
-        debug_assert_ne!(self.gnu_verdef_remaining, 0);
-        self.gnu_verdef_remaining -= 1;
-        debug_assert_ne!(self.gnu_verdef_remaining, 0);
-        let vd_next = mem::size_of::<elf::Verdef<Endianness>>() as u32;
+    pub fn write_gnu_verdef_shared(&mut self, verdef: &Verdef) { unreachable!() 
 
-        debug_assert_ne!(verdef.aux_count, 0);
-        self.gnu_verdaux_remaining = 0;
-        let vd_aux = 2 * mem::size_of::<elf::Verdef<Endianness>>() as u32;
 
-        self.buffer.write(&elf::Verdef {
-            vd_version: U16::new(self.endian, verdef.version),
-            vd_flags: U16::new(self.endian, verdef.flags),
-            vd_ndx: U16::new(self.endian, verdef.index),
-            vd_cnt: U16::new(self.endian, verdef.aux_count),
-            vd_hash: U32::new(self.endian, elf::hash(self.dynstr.get_string(verdef.name))),
-            vd_aux: U32::new(self.endian, vd_aux),
-            vd_next: U32::new(self.endian, vd_next),
-        });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write a version definition auxiliary entry.
-    pub fn write_gnu_verdaux(&mut self, name: StringId) {
-        debug_assert_ne!(self.gnu_verdaux_remaining, 0);
-        self.gnu_verdaux_remaining -= 1;
-        let vda_next = if self.gnu_verdaux_remaining == 0 {
-            0
-        } else {
-            mem::size_of::<elf::Verdaux<Endianness>>() as u32
-        };
-        self.buffer.write(&elf::Verdaux {
-            vda_name: U32::new(self.endian, self.dynstr.get_offset(name) as u32),
-            vda_next: U32::new(self.endian, vda_next),
-        });
-    }
+    pub fn write_gnu_verdaux(&mut self, name: StringId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the `.gnu.version_d` section.
-    pub fn reserve_gnu_verdef_section_index(&mut self) -> SectionIndex {
-        self.reserve_gnu_verdef_section_index_with_name(&b".gnu.version_d"[..])
-    }
+    pub fn reserve_gnu_verdef_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Reserve the section index for the `.gnu.version_d` section.
-    pub fn reserve_gnu_verdef_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert!(self.gnu_verdef_str_id.is_none());
-        self.gnu_verdef_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    pub fn reserve_gnu_verdef_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the `.gnu.version_d` section.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_gnu_verdef_section_header(&mut self, sh_addr: u64) {
-        if self.gnu_verdef_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.gnu_verdef_str_id,
-            sh_type: elf::SHT_GNU_VERDEF,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.gnu_verdef_offset as u64,
-            sh_size: self.gnu_verdef_size as u64,
-            sh_link: self.dynstr_index.0,
-            sh_info: self.gnu_verdef_count.into(),
-            sh_addralign: ALIGN_GNU_VERDEF as u64,
-            sh_entsize: 0,
-        });
-    }
+    pub fn write_gnu_verdef_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the range for the `.gnu.version_r` section.
-    pub fn reserve_gnu_verneed(&mut self, verneed_count: usize, vernaux_count: usize) -> usize {
-        debug_assert_eq!(self.gnu_verneed_offset, 0);
-        if verneed_count == 0 {
-            return 0;
-        }
-        self.gnu_verneed_size = self.class().gnu_verneed_size(verneed_count, vernaux_count);
-        self.gnu_verneed_offset = self.reserve(self.gnu_verneed_size, ALIGN_GNU_VERNEED);
-        self.gnu_verneed_count = verneed_count as u16;
-        self.gnu_verneed_remaining = self.gnu_verneed_count;
-        self.gnu_verneed_offset
-    }
+    pub fn reserve_gnu_verneed(&mut self, verneed_count: usize, vernaux_count: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Write alignment padding bytes prior to a `.gnu.version_r` section.
-    pub fn write_align_gnu_verneed(&mut self) {
-        if self.gnu_verneed_offset == 0 {
-            return;
-        }
-        util::write_align(self.buffer, ALIGN_GNU_VERNEED);
-        debug_assert_eq!(self.gnu_verneed_offset, self.buffer.len());
-    }
+    pub fn write_align_gnu_verneed(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Write a version need entry.
-    pub fn write_gnu_verneed(&mut self, verneed: &Verneed) {
-        debug_assert_ne!(self.gnu_verneed_remaining, 0);
-        self.gnu_verneed_remaining -= 1;
-        let vn_next = if self.gnu_verneed_remaining == 0 {
-            0
-        } else {
-            mem::size_of::<elf::Verneed<Endianness>>() as u32
-                + verneed.aux_count as u32 * mem::size_of::<elf::Vernaux<Endianness>>() as u32
-        };
+    pub fn write_gnu_verneed(&mut self, verneed: &Verneed) { unreachable!() 
 
-        self.gnu_vernaux_remaining = verneed.aux_count;
-        let vn_aux = if verneed.aux_count == 0 {
-            0
-        } else {
-            mem::size_of::<elf::Verneed<Endianness>>() as u32
-        };
 
-        self.buffer.write(&elf::Verneed {
-            vn_version: U16::new(self.endian, verneed.version),
-            vn_cnt: U16::new(self.endian, verneed.aux_count),
-            vn_file: U32::new(self.endian, self.dynstr.get_offset(verneed.file) as u32),
-            vn_aux: U32::new(self.endian, vn_aux),
-            vn_next: U32::new(self.endian, vn_next),
-        });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write a version need auxiliary entry.
-    pub fn write_gnu_vernaux(&mut self, vernaux: &Vernaux) {
-        debug_assert_ne!(self.gnu_vernaux_remaining, 0);
-        self.gnu_vernaux_remaining -= 1;
-        let vna_next = if self.gnu_vernaux_remaining == 0 {
-            0
-        } else {
-            mem::size_of::<elf::Vernaux<Endianness>>() as u32
-        };
-        self.buffer.write(&elf::Vernaux {
-            vna_hash: U32::new(self.endian, elf::hash(self.dynstr.get_string(vernaux.name))),
-            vna_flags: U16::new(self.endian, vernaux.flags),
-            vna_other: U16::new(self.endian, vernaux.index),
-            vna_name: U32::new(self.endian, self.dynstr.get_offset(vernaux.name) as u32),
-            vna_next: U32::new(self.endian, vna_next),
-        });
-    }
+    pub fn write_gnu_vernaux(&mut self, vernaux: &Vernaux) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the `.gnu.version_r` section.
-    pub fn reserve_gnu_verneed_section_index(&mut self) -> SectionIndex {
-        self.reserve_gnu_verneed_section_index_with_name(&b".gnu.version_r"[..])
-    }
+    pub fn reserve_gnu_verneed_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Reserve the section index for the `.gnu.version_r` section.
-    pub fn reserve_gnu_verneed_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex {
-        debug_assert!(self.gnu_verneed_str_id.is_none());
-        self.gnu_verneed_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    pub fn reserve_gnu_verneed_section_index_with_name(&mut self, name: &'a [u8]) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Write the section header for the `.gnu.version_r` section.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_gnu_verneed_section_header(&mut self, sh_addr: u64) {
-        if self.gnu_verneed_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.gnu_verneed_str_id,
-            sh_type: elf::SHT_GNU_VERNEED,
-            sh_flags: elf::SHF_ALLOC.into(),
-            sh_addr,
-            sh_offset: self.gnu_verneed_offset as u64,
-            sh_size: self.gnu_verneed_size as u64,
-            sh_link: self.dynstr_index.0,
-            sh_info: self.gnu_verneed_count.into(),
-            sh_addralign: ALIGN_GNU_VERNEED as u64,
-            sh_entsize: 0,
-        });
-    }
+    pub fn write_gnu_verneed_section_header(&mut self, sh_addr: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve the section index for the `.gnu.attributes` section.
-    pub fn reserve_gnu_attributes_section_index(&mut self) -> SectionIndex {
-        self.reserve_gnu_attributes_section_index_with_name(&b".gnu.attributes"[..])
-    }
+    pub fn reserve_gnu_attributes_section_index(&mut self) -> SectionIndex { unreachable!() 
+
+}
 
     /// Reserve the section index for the `.gnu.attributes` section.
     pub fn reserve_gnu_attributes_section_index_with_name(
         &mut self,
         name: &'a [u8],
-    ) -> SectionIndex {
-        debug_assert!(self.gnu_attributes_str_id.is_none());
-        self.gnu_attributes_str_id = Some(self.add_section_name(name));
-        self.reserve_section_index()
-    }
+    ) -> SectionIndex { unreachable!() 
+
+
+
+}
 
     /// Reserve the range for the `.gnu.attributes` section.
-    pub fn reserve_gnu_attributes(&mut self, gnu_attributes_size: usize) -> usize {
-        debug_assert_eq!(self.gnu_attributes_offset, 0);
-        if gnu_attributes_size == 0 {
-            return 0;
-        }
-        self.gnu_attributes_size = gnu_attributes_size;
-        self.gnu_attributes_offset = self.reserve(self.gnu_attributes_size, self.elf_align);
-        self.gnu_attributes_offset
-    }
+    pub fn reserve_gnu_attributes(&mut self, gnu_attributes_size: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Write the section header for the `.gnu.attributes` section.
     ///
     /// This function does nothing if the section index was not reserved.
-    pub fn write_gnu_attributes_section_header(&mut self) {
-        if self.gnu_attributes_str_id.is_none() {
-            return;
-        }
-        self.write_section_header(&SectionHeader {
-            name: self.gnu_attributes_str_id,
-            sh_type: elf::SHT_GNU_ATTRIBUTES,
-            sh_flags: 0,
-            sh_addr: 0,
-            sh_offset: self.gnu_attributes_offset as u64,
-            sh_size: self.gnu_attributes_size as u64,
-            sh_link: self.dynstr_index.0,
-            sh_info: 0, // TODO
-            sh_addralign: self.elf_align as u64,
-            sh_entsize: 0,
-        });
-    }
+    pub fn write_gnu_attributes_section_header(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write the data for the `.gnu.attributes` section.
-    pub fn write_gnu_attributes(&mut self, data: &[u8]) {
-        if self.gnu_attributes_offset == 0 {
-            return;
-        }
-        util::write_align(self.buffer, self.elf_align);
-        debug_assert_eq!(self.gnu_attributes_offset, self.buffer.len());
-        self.buffer.write_bytes(data);
-    }
+    pub fn write_gnu_attributes(&mut self, data: &[u8]) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reserve a file range for the given number of relocations.
     ///
@@ -1987,20 +1987,20 @@ impl<'a> Writer<'a> {
         name: StringId,
         offset: usize,
         size: usize,
-    ) {
-        self.write_section_header(&SectionHeader {
-            name: Some(name),
-            sh_type: elf::SHT_RELA,
-            sh_flags: 0,
-            sh_addr: 0,
-            sh_offset: offset as u64,
-            sh_size: size as u64,
-            sh_link: 0,
-            sh_info: 0,
-            sh_addralign: self.elf_align as u64,
-            sh_entsize: self.class().relr_size() as u64,
-        });
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reserve a file range for a COMDAT section.
     ///
@@ -2046,9 +2046,9 @@ impl<'a> Writer<'a> {
     }
 
     /// Return a helper for writing an attributes section.
-    pub fn attributes_writer(&self) -> AttributesWriter {
-        AttributesWriter::new(self.endian)
-    }
+    pub fn attributes_writer(&self) -> AttributesWriter { unreachable!() 
+
+}
 }
 
 /// A helper for writing an attributes section.
@@ -2066,114 +2066,114 @@ pub struct AttributesWriter {
 
 impl AttributesWriter {
     /// Create a new `AttributesWriter` for the given endianness.
-    pub fn new(endian: Endianness) -> Self {
-        AttributesWriter {
-            endian,
-            data: vec![0x41],
-            subsection_offset: 0,
-            subsubsection_offset: 0,
-        }
-    }
+    pub fn new(endian: Endianness) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Start a new subsection with the given vendor name.
-    pub fn start_subsection(&mut self, vendor: &[u8]) {
-        debug_assert_eq!(self.subsection_offset, 0);
-        debug_assert_eq!(self.subsubsection_offset, 0);
-        self.subsection_offset = self.data.len();
-        self.data.extend_from_slice(&[0; 4]);
-        self.data.extend_from_slice(vendor);
-        self.data.push(0);
-    }
+    pub fn start_subsection(&mut self, vendor: &[u8]) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// End the subsection.
     ///
     /// The subsection length is automatically calculated and written.
-    pub fn end_subsection(&mut self) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_eq!(self.subsubsection_offset, 0);
-        let length = self.data.len() - self.subsection_offset;
-        self.data[self.subsection_offset..][..4]
-            .copy_from_slice(pod::bytes_of(&U32::new(self.endian, length as u32)));
-        self.subsection_offset = 0;
-    }
+    pub fn end_subsection(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Start a new sub-subsection with the given tag.
-    pub fn start_subsubsection(&mut self, tag: u8) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_eq!(self.subsubsection_offset, 0);
-        self.subsubsection_offset = self.data.len();
-        self.data.push(tag);
-        self.data.extend_from_slice(&[0; 4]);
-    }
+    pub fn start_subsubsection(&mut self, tag: u8) { unreachable!() 
+
+
+
+
+
+}
 
     /// Write a section or symbol index to the sub-subsection.
     ///
     /// The user must also call this function to write the terminating 0 index.
-    pub fn write_subsubsection_index(&mut self, index: u32) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        util::write_uleb128(&mut self.data, u64::from(index));
-    }
+    pub fn write_subsubsection_index(&mut self, index: u32) { unreachable!() 
+
+
+
+}
 
     /// Write raw index data to the sub-subsection.
     ///
     /// The terminating 0 index is automatically written.
-    pub fn write_subsubsection_indices(&mut self, indices: &[u8]) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        self.data.extend_from_slice(indices);
-        self.data.push(0);
-    }
+    pub fn write_subsubsection_indices(&mut self, indices: &[u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Write an attribute tag to the sub-subsection.
-    pub fn write_attribute_tag(&mut self, tag: u64) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        util::write_uleb128(&mut self.data, tag);
-    }
+    pub fn write_attribute_tag(&mut self, tag: u64) { unreachable!() 
+
+
+
+}
 
     /// Write an attribute integer value to the sub-subsection.
-    pub fn write_attribute_integer(&mut self, value: u64) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        util::write_uleb128(&mut self.data, value);
-    }
+    pub fn write_attribute_integer(&mut self, value: u64) { unreachable!() 
+
+
+
+}
 
     /// Write an attribute string value to the sub-subsection.
     ///
     /// The value must not include the null terminator.
-    pub fn write_attribute_string(&mut self, value: &[u8]) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        self.data.extend_from_slice(value);
-        self.data.push(0);
-    }
+    pub fn write_attribute_string(&mut self, value: &[u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Write raw attribute data to the sub-subsection.
-    pub fn write_subsubsection_attributes(&mut self, attributes: &[u8]) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        self.data.extend_from_slice(attributes);
-    }
+    pub fn write_subsubsection_attributes(&mut self, attributes: &[u8]) { unreachable!() 
+
+
+
+}
 
     /// End the sub-subsection.
     ///
     /// The sub-subsection length is automatically calculated and written.
-    pub fn end_subsubsection(&mut self) {
-        debug_assert_ne!(self.subsection_offset, 0);
-        debug_assert_ne!(self.subsubsection_offset, 0);
-        let length = self.data.len() - self.subsubsection_offset;
-        self.data[self.subsubsection_offset + 1..][..4]
-            .copy_from_slice(pod::bytes_of(&U32::new(self.endian, length as u32)));
-        self.subsubsection_offset = 0;
-    }
+    pub fn end_subsubsection(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the completed section data.
-    pub fn data(self) -> Vec<u8> {
-        debug_assert_eq!(self.subsection_offset, 0);
-        debug_assert_eq!(self.subsubsection_offset, 0);
-        self.data
-    }
+    pub fn data(self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 /// An ELF file class.
@@ -2185,13 +2185,13 @@ pub struct Class {
 
 impl Class {
     /// Return the alignment size.
-    pub fn align(self) -> usize {
-        if self.is_64 {
-            8
-        } else {
-            4
-        }
-    }
+    pub fn align(self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the size of the file header.
     pub fn file_header_size(self) -> usize {
@@ -2247,55 +2247,55 @@ impl Class {
     }
 
     /// Return the size of a relative relocation entry.
-    pub fn relr_size(self) -> usize {
-        if self.is_64 {
-            mem::size_of::<elf::Relr64<Endianness>>()
-        } else {
-            mem::size_of::<elf::Relr32<Endianness>>()
-        }
-    }
+    pub fn relr_size(self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the size of a dynamic entry.
-    pub fn dyn_size(self) -> usize {
-        if self.is_64 {
-            mem::size_of::<elf::Dyn64<Endianness>>()
-        } else {
-            mem::size_of::<elf::Dyn32<Endianness>>()
-        }
-    }
+    pub fn dyn_size(self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the size of a hash table.
-    pub fn hash_size(self, bucket_count: u32, chain_count: u32) -> usize {
-        mem::size_of::<elf::HashHeader<Endianness>>()
-            + bucket_count as usize * 4
-            + chain_count as usize * 4
-    }
+    pub fn hash_size(self, bucket_count: u32, chain_count: u32) -> usize { unreachable!() 
+
+
+
+}
 
     /// Return the size of a GNU hash table.
-    pub fn gnu_hash_size(self, bloom_count: u32, bucket_count: u32, symbol_count: u32) -> usize {
-        let bloom_size = if self.is_64 { 8 } else { 4 };
-        mem::size_of::<elf::GnuHashHeader<Endianness>>()
-            + bloom_count as usize * bloom_size
-            + bucket_count as usize * 4
-            + symbol_count as usize * 4
-    }
+    pub fn gnu_hash_size(self, bloom_count: u32, bucket_count: u32, symbol_count: u32) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the size of a GNU symbol version section.
-    pub fn gnu_versym_size(self, symbol_count: usize) -> usize {
-        symbol_count * 2
-    }
+    pub fn gnu_versym_size(self, symbol_count: usize) -> usize { unreachable!() 
+
+}
 
     /// Return the size of a GNU version definition section.
-    pub fn gnu_verdef_size(self, verdef_count: usize, verdaux_count: usize) -> usize {
-        verdef_count * mem::size_of::<elf::Verdef<Endianness>>()
-            + verdaux_count * mem::size_of::<elf::Verdaux<Endianness>>()
-    }
+    pub fn gnu_verdef_size(self, verdef_count: usize, verdaux_count: usize) -> usize { unreachable!() 
+
+
+}
 
     /// Return the size of a GNU version dependency section.
-    pub fn gnu_verneed_size(self, verneed_count: usize, vernaux_count: usize) -> usize {
-        verneed_count * mem::size_of::<elf::Verneed<Endianness>>()
-            + vernaux_count * mem::size_of::<elf::Vernaux<Endianness>>()
-    }
+    pub fn gnu_verneed_size(self, verneed_count: usize, vernaux_count: usize) -> usize { unreachable!() 
+
+
+}
 }
 
 /// Native endian version of [`elf::FileHeader64`].

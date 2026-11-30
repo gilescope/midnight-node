@@ -103,16 +103,16 @@ pub struct NoRelayBehaviour;
 impl<Provider, T> SwarmBuilder<Provider, RelayPhase<T>> {
     pub(crate) fn without_relay(
         self,
-    ) -> SwarmBuilder<Provider, BandwidthLoggingPhase<T, NoRelayBehaviour>> {
-        SwarmBuilder {
-            keypair: self.keypair,
-            phantom: PhantomData,
-            phase: BandwidthLoggingPhase {
-                transport: self.phase.transport,
-                relay_behaviour: NoRelayBehaviour,
-            },
-        }
-    }
+    ) -> SwarmBuilder<Provider, BandwidthLoggingPhase<T, NoRelayBehaviour>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Shortcuts
@@ -134,10 +134,10 @@ impl<Provider, T: AuthenticatedMultiplexedTransport> SwarmBuilder<Provider, Rela
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_relay()
-            .without_bandwidth_logging()
-            .without_bandwidth_metrics()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+
+}
 }

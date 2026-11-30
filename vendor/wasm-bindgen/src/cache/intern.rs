@@ -83,11 +83,11 @@ cfg_if! {
 /// *guaranteed* that the string will be cached, and the caching strategy
 /// might change at any time, so don't rely upon it.
 #[inline]
-pub fn intern(s: &str) -> &str {
-    #[cfg(feature = "enable-interning")]
-    intern_str(s);
+pub fn intern(s: &str) -> &str { unreachable!() 
 
-    s
+
+
+
 }
 
 /// Removes a Rust string from the intern cache.
@@ -97,7 +97,7 @@ pub fn intern(s: &str) -> &str {
 /// If the [`intern`](fn.intern.html) function is called again then it will re-intern the string.
 #[allow(unused_variables)]
 #[inline]
-pub fn unintern(s: &str) {
-    #[cfg(feature = "enable-interning")]
-    unintern_str(s);
+pub fn unintern(s: &str) { unreachable!() 
+
+
 }

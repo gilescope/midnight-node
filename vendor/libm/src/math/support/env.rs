@@ -19,17 +19,17 @@ pub struct FpResult<T> {
 }
 
 impl<T> FpResult<T> {
-    pub fn new(val: T, status: Status) -> Self {
-        Self { val, status }
-    }
+    pub fn new(val: T, status: Status) -> Self { unreachable!() 
+
+}
 
     /// Return `val` with `Status::OK`.
-    pub fn ok(val: T) -> Self {
-        Self {
-            val,
-            status: Status::OK,
-        }
-    }
+    pub fn ok(val: T) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// IEEE 754 rounding mode, excluding the optional `roundTiesToAway` version of nearest.
@@ -103,26 +103,26 @@ impl Status {
         self.0 & Self::OVERFLOW.0 != 0
     }
 
-    pub fn set_underflow(&mut self, val: bool) {
-        self.set_flag(val, Self::UNDERFLOW);
-    }
+    pub fn set_underflow(&mut self, val: bool) { unreachable!() 
+
+}
 
     /// True if `INEXACT` is set.
     pub const fn inexact(self) -> bool {
         self.0 & Self::INEXACT.0 != 0
     }
 
-    pub fn set_inexact(&mut self, val: bool) {
-        self.set_flag(val, Self::INEXACT);
-    }
+    pub fn set_inexact(&mut self, val: bool) { unreachable!() 
 
-    fn set_flag(&mut self, val: bool, mask: Self) {
-        if val {
-            self.0 |= mask.0;
-        } else {
-            self.0 &= !mask.0;
-        }
-    }
+}
+
+    fn set_flag(&mut self, val: bool, mask: Self) { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) const fn with(self, rhs: Self) -> Self {
         Self(self.0 | rhs.0)

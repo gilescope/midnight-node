@@ -86,14 +86,14 @@ pub(super) fn hi<'a, Num: ArgNumber>(x: u64) -> ArgReg<'a, Num> {
 
 /// Pass a zero, or null, argument.
 #[inline]
-pub(super) fn zero<'a, Num: ArgNumber>() -> ArgReg<'a, Num> {
-    raw_arg(null_mut())
+pub(super) fn zero<'a, Num: ArgNumber>() -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 /// Pass the `mem::size_of` of a type.
 #[inline]
-pub(super) fn size_of<'a, T: Sized, Num: ArgNumber>() -> ArgReg<'a, Num> {
-    pass_usize(core::mem::size_of::<T>())
+pub(super) fn size_of<'a, T: Sized, Num: ArgNumber>() -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 /// Pass an arbitrary `usize` value.
@@ -107,17 +107,17 @@ pub(super) fn pass_usize<'a, Num: ArgNumber>(t: usize) -> ArgReg<'a, Num> {
 
 impl<'a, Num: ArgNumber, T> From<*mut T> for ArgReg<'a, Num> {
     #[inline]
-    fn from(c: *mut T) -> Self {
-        raw_arg(c.cast())
-    }
+    fn from(c: *mut T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Num: ArgNumber, T> From<*const T> for ArgReg<'a, Num> {
     #[inline]
-    fn from(c: *const T) -> Self {
-        let mut_ptr = c as *mut T;
-        raw_arg(mut_ptr.cast())
-    }
+    fn from(c: *const T) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, Num: ArgNumber> From<&'a CStr> for ArgReg<'a, Num> {
@@ -130,15 +130,15 @@ impl<'a, Num: ArgNumber> From<&'a CStr> for ArgReg<'a, Num> {
 
 impl<'a, Num: ArgNumber> From<Option<&'a CStr>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: Option<&'a CStr>) -> Self {
-        raw_arg(match t {
-            Some(s) => {
-                let mut_ptr = s.as_ptr() as *mut u8;
-                mut_ptr.cast()
-            }
-            None => null_mut(),
-        })
-    }
+    fn from(t: Option<&'a CStr>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Pass a borrowed file-descriptor argument.
@@ -178,76 +178,76 @@ pub(super) unsafe fn raw_fd<'a, Num: ArgNumber>(fd: RawFd) -> ArgReg<'a, Num> {
 /// Deliberately pass `-1` to a file-descriptor argument, for system calls
 /// like `mmap` where this indicates the argument is omitted.
 #[inline]
-pub(super) fn no_fd<'a, Num: ArgNumber>() -> ArgReg<'a, Num> {
-    pass_usize(!0_usize)
+pub(super) fn no_fd<'a, Num: ArgNumber>() -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 #[inline]
-pub(super) fn slice_just_addr<T: Sized, Num: ArgNumber>(v: &[T]) -> ArgReg<'_, Num> {
-    let mut_ptr = v.as_ptr() as *mut T;
-    raw_arg(mut_ptr.cast())
+pub(super) fn slice_just_addr<T: Sized, Num: ArgNumber>(v: &[T]) -> ArgReg<'_, Num> { unreachable!() 
+
+
 }
 
 #[inline]
-pub(super) fn slice_just_addr_mut<T: Sized, Num: ArgNumber>(v: &mut [T]) -> ArgReg<'_, Num> {
-    raw_arg(v.as_mut_ptr().cast())
+pub(super) fn slice_just_addr_mut<T: Sized, Num: ArgNumber>(v: &mut [T]) -> ArgReg<'_, Num> { unreachable!() 
+
 }
 
 #[inline]
 pub(super) fn slice<T: Sized, Num0: ArgNumber, Num1: ArgNumber>(
     v: &[T],
-) -> (ArgReg<'_, Num0>, ArgReg<'_, Num1>) {
-    (slice_just_addr(v), pass_usize(v.len()))
+) -> (ArgReg<'_, Num0>, ArgReg<'_, Num1>) { unreachable!() 
+
 }
 
 #[inline]
 pub(super) fn slice_mut<T: Sized, Num0: ArgNumber, Num1: ArgNumber>(
     v: &mut [T],
-) -> (ArgReg<'_, Num0>, ArgReg<'_, Num1>) {
-    (raw_arg(v.as_mut_ptr().cast()), pass_usize(v.len()))
+) -> (ArgReg<'_, Num0>, ArgReg<'_, Num1>) { unreachable!() 
+
 }
 
 #[inline]
-pub(super) fn by_ref<T: Sized, Num: ArgNumber>(t: &T) -> ArgReg<'_, Num> {
-    let mut_ptr = as_ptr(t) as *mut T;
-    raw_arg(mut_ptr.cast())
+pub(super) fn by_ref<T: Sized, Num: ArgNumber>(t: &T) -> ArgReg<'_, Num> { unreachable!() 
+
+
 }
 
 #[inline]
-pub(super) fn by_mut<T: Sized, Num: ArgNumber>(t: &mut T) -> ArgReg<'_, Num> {
-    raw_arg(as_mut_ptr(t).cast())
+pub(super) fn by_mut<T: Sized, Num: ArgNumber>(t: &mut T) -> ArgReg<'_, Num> { unreachable!() 
+
 }
 
 /// Convert an optional mutable reference into a `usize` for passing to a
 /// syscall.
 #[inline]
-pub(super) fn opt_mut<T: Sized, Num: ArgNumber>(t: Option<&mut T>) -> ArgReg<'_, Num> {
-    // This optimizes into the equivalent of `transmute(t)`, and has the
-    // advantage of not requiring `unsafe`.
-    match t {
-        Some(t) => by_mut(t),
-        None => raw_arg(null_mut()),
-    }
+pub(super) fn opt_mut<T: Sized, Num: ArgNumber>(t: Option<&mut T>) -> ArgReg<'_, Num> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Convert an optional immutable reference into a `usize` for passing to a
 /// syscall.
 #[inline]
-pub(super) fn opt_ref<T: Sized, Num: ArgNumber>(t: Option<&T>) -> ArgReg<'_, Num> {
-    // This optimizes into the equivalent of `transmute(t)`, and has the
-    // advantage of not requiring `unsafe`.
-    match t {
-        Some(t) => by_ref(t),
-        None => raw_arg(null_mut()),
-    }
+pub(super) fn opt_ref<T: Sized, Num: ArgNumber>(t: Option<&T>) -> ArgReg<'_, Num> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Convert a `c_int` into an `ArgReg`.
 ///
 /// Be sure to use `raw_fd` to pass `RawFd` values.
 #[inline]
-pub(super) fn c_int<'a, Num: ArgNumber>(i: c::c_int) -> ArgReg<'a, Num> {
-    pass_usize(i as usize)
+pub(super) fn c_int<'a, Num: ArgNumber>(i: c::c_int) -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 /// Convert a `c_uint` into an `ArgReg`.
@@ -273,23 +273,23 @@ pub(super) fn loff_t_from_u64<'a, Num: ArgNumber>(i: u64) -> ArgReg<'a, Num> {
 #[cfg(any(feature = "thread", feature = "time"))]
 impl<'a, Num: ArgNumber> From<ClockId> for ArgReg<'a, Num> {
     #[inline]
-    fn from(i: ClockId) -> Self {
-        pass_usize(i as __kernel_clockid_t as usize)
-    }
+    fn from(i: ClockId) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl<'a, Num: ArgNumber> From<TimerfdClockId> for ArgReg<'a, Num> {
     #[inline]
-    fn from(i: TimerfdClockId) -> Self {
-        pass_usize(i as __kernel_clockid_t as usize)
-    }
+    fn from(i: TimerfdClockId) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 #[inline]
-pub(super) fn socklen_t<'a, Num: ArgNumber>(i: socklen_t) -> ArgReg<'a, Num> {
-    pass_usize(i as usize)
+pub(super) fn socklen_t<'a, Num: ArgNumber>(i: socklen_t) -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 #[cfg(any(
@@ -438,214 +438,214 @@ pub(crate) mod fs {
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::MountFlagsArg> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::MountFlagsArg) -> Self {
-        c_uint(flags.0)
-    }
+    fn from(flags: crate::backend::mount::types::MountFlagsArg) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::UnmountFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::UnmountFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::UnmountFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::mount::FsConfigCmd> for ArgReg<'a, Num> {
     #[inline]
-    fn from(cmd: crate::mount::FsConfigCmd) -> Self {
-        c_uint(cmd as c::c_uint)
-    }
+    fn from(cmd: crate::mount::FsConfigCmd) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::FsOpenFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::FsOpenFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::FsOpenFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::FsMountFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::FsMountFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::FsMountFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::MountAttrFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::MountAttrFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::MountAttrFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::OpenTreeFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::OpenTreeFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::OpenTreeFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::FsPickFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::FsPickFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::FsPickFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mount")]
 impl<'a, Num: ArgNumber> From<crate::backend::mount::types::MoveMountFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mount::types::MoveMountFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mount::types::MoveMountFlags) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Num: ArgNumber> From<crate::io::FdFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::io::FdFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::io::FdFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pipe")]
 impl<'a, Num: ArgNumber> From<crate::pipe::PipeFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::pipe::PipeFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::pipe::PipeFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pipe")]
 impl<'a, Num: ArgNumber> From<crate::pipe::SpliceFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::pipe::SpliceFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::pipe::SpliceFlags) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Num: ArgNumber> From<crate::io::DupFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::io::DupFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::io::DupFlags) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Num: ArgNumber> From<crate::io::ReadWriteFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::io::ReadWriteFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::io::ReadWriteFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "process")]
 impl<'a, Num: ArgNumber> From<crate::process::PidfdFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::process::PidfdFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::process::PidfdFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pty")]
 impl<'a, Num: ArgNumber> From<crate::pty::OpenptFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::pty::OpenptFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::pty::OpenptFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
 impl<'a, Num: ArgNumber> From<crate::thread::UnshareFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::thread::UnshareFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::thread::UnshareFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "event")]
 impl<'a, Num: ArgNumber> From<crate::event::EventfdFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::event::EventfdFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::event::EventfdFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "event")]
 impl<'a, Num: ArgNumber> From<crate::event::epoll::CreateFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::event::epoll::CreateFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::event::epoll::CreateFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::ProtFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::ProtFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::ProtFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MsyncFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MsyncFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MsyncFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MremapFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MremapFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MremapFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MlockFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MlockFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MlockFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MlockAllFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MlockAllFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MlockAllFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MapFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MapFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MapFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::MprotectFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::MprotectFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::MprotectFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "mm")]
 impl<'a, Num: ArgNumber> From<crate::backend::mm::types::UserfaultfdFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::backend::mm::types::UserfaultfdFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::backend::mm::types::UserfaultfdFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
@@ -653,17 +653,17 @@ impl<'a, Num: ArgNumber> From<crate::backend::thread::types::MembarrierCommand>
     for ArgReg<'a, Num>
 {
     #[inline]
-    fn from(cmd: crate::backend::thread::types::MembarrierCommand) -> Self {
-        c_uint(cmd as u32)
-    }
+    fn from(cmd: crate::backend::thread::types::MembarrierCommand) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
 impl<'a, Num: ArgNumber> From<crate::thread::Cpuid> for ArgReg<'a, Num> {
     #[inline]
-    fn from(cpuid: crate::thread::Cpuid) -> Self {
-        c_uint(cpuid.as_raw())
-    }
+    fn from(cpuid: crate::thread::Cpuid) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -682,95 +682,95 @@ pub(super) fn dev_t<'a, Num: ArgNumber>(dev: u64) -> io::Result<ArgReg<'a, Num>>
 #[cfg(feature = "process")]
 impl<'a, Num: ArgNumber> From<Resource> for ArgReg<'a, Num> {
     #[inline]
-    fn from(resource: Resource) -> Self {
-        c_uint(resource as c::c_uint)
-    }
+    fn from(resource: Resource) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "process", feature = "runtime", feature = "termios"))]
 impl<'a, Num: ArgNumber> From<Pid> for ArgReg<'a, Num> {
     #[inline]
-    fn from(pid: Pid) -> Self {
-        pass_usize(pid.as_raw_nonzero().get() as usize)
-    }
+    fn from(pid: Pid) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "process")]
 #[inline]
-pub(super) fn negative_pid<'a, Num: ArgNumber>(pid: Pid) -> ArgReg<'a, Num> {
-    pass_usize(pid.as_raw_nonzero().get().wrapping_neg() as usize)
+pub(super) fn negative_pid<'a, Num: ArgNumber>(pid: Pid) -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 #[cfg(any(feature = "process", feature = "runtime"))]
 impl<'a, Num: ArgNumber> From<Signal> for ArgReg<'a, Num> {
     #[inline]
-    fn from(sig: Signal) -> Self {
-        pass_usize(sig.as_raw() as usize)
-    }
+    fn from(sig: Signal) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "io_uring")]
 impl<'a, Num: ArgNumber> From<crate::io_uring::IoringEnterFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::io_uring::IoringEnterFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::io_uring::IoringEnterFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl<'a, Num: ArgNumber> From<crate::time::TimerfdFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::time::TimerfdFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::time::TimerfdFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl<'a, Num: ArgNumber> From<crate::time::TimerfdTimerFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::time::TimerfdTimerFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::time::TimerfdTimerFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand")]
 impl<'a, Num: ArgNumber> From<crate::rand::GetRandomFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::rand::GetRandomFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::rand::GetRandomFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<crate::net::RecvFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::net::RecvFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::net::RecvFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<crate::net::SendFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::net::SendFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::net::SendFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<crate::net::SocketFlags> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::net::SocketFlags) -> Self {
-        c_uint(flags.bits())
-    }
+    fn from(flags: crate::net::SocketFlags) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<crate::net::AddressFamily> for ArgReg<'a, Num> {
     #[inline]
-    fn from(family: crate::net::AddressFamily) -> Self {
-        c_uint(family.0.into())
-    }
+    fn from(family: crate::net::AddressFamily) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
@@ -778,9 +778,9 @@ impl<'a, Num: ArgNumber> From<(crate::net::SocketType, crate::net::SocketFlags)>
     for ArgReg<'a, Num>
 {
     #[inline]
-    fn from(pair: (crate::net::SocketType, crate::net::SocketFlags)) -> Self {
-        c_uint(pair.0 .0 | pair.1.bits())
-    }
+    fn from(pair: (crate::net::SocketType, crate::net::SocketFlags)) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
@@ -796,82 +796,82 @@ impl<'a, Num: ArgNumber>
             crate::backend::thread::futex::Operation,
             crate::thread::futex::Flags,
         ),
-    ) -> Self {
-        c_uint(pair.0 as u32 | pair.1.bits())
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<crate::net::SocketType> for ArgReg<'a, Num> {
     #[inline]
-    fn from(type_: crate::net::SocketType) -> Self {
-        c_uint(type_.0)
-    }
+    fn from(type_: crate::net::SocketType) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "net")]
 impl<'a, Num: ArgNumber> From<Option<crate::net::Protocol>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(protocol: Option<crate::net::Protocol>) -> Self {
-        c_uint(match protocol {
-            Some(p) => p.0.get(),
-            None => 0,
-        })
-    }
+    fn from(protocol: Option<crate::net::Protocol>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, Num: ArgNumber, T> From<&'a mut MaybeUninit<T>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: &'a mut MaybeUninit<T>) -> Self {
-        raw_arg(t.as_mut_ptr().cast())
-    }
+    fn from(t: &'a mut MaybeUninit<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Num: ArgNumber, T> From<&'a mut [MaybeUninit<T>]> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: &'a mut [MaybeUninit<T>]) -> Self {
-        raw_arg(t.as_mut_ptr().cast())
-    }
+    fn from(t: &'a mut [MaybeUninit<T>]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "process", feature = "thread"))]
 impl<'a, Num: ArgNumber> From<crate::ugid::Uid> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: crate::ugid::Uid) -> Self {
-        c_uint(t.as_raw())
-    }
+    fn from(t: crate::ugid::Uid) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
 impl<'a, Num: ArgNumber> From<Option<crate::ugid::Uid>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: Option<crate::ugid::Uid>) -> Self {
-        c_uint(t.map_or(-1_i32 as u32, |x| x.as_raw()))
-    }
+    fn from(t: Option<crate::ugid::Uid>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "process", feature = "thread"))]
 impl<'a, Num: ArgNumber> From<crate::ugid::Gid> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: crate::ugid::Gid) -> Self {
-        c_uint(t.as_raw())
-    }
+    fn from(t: crate::ugid::Gid) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "thread")]
 impl<'a, Num: ArgNumber> From<Option<crate::ugid::Gid>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(t: Option<crate::ugid::Gid>) -> Self {
-        c_uint(t.map_or(-1_i32 as u32, |x| x.as_raw()))
-    }
+    fn from(t: Option<crate::ugid::Gid>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "runtime")]
 impl<'a, Num: ArgNumber> From<crate::runtime::How> for ArgReg<'a, Num> {
     #[inline]
-    fn from(flags: crate::runtime::How) -> Self {
-        c_uint(flags as u32)
-    }
+    fn from(flags: crate::runtime::How) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns `()` on
@@ -894,8 +894,8 @@ pub(super) unsafe fn ret(raw: RetReg<R0>) -> io::Result<()> {
 /// doesn't return on success.
 #[cfg(any(feature = "event", feature = "runtime", feature = "system"))]
 #[inline]
-pub(super) unsafe fn ret_error(raw: RetReg<R0>) -> io::Errno {
-    try_decode_error(raw)
+pub(super) unsafe fn ret_error(raw: RetReg<R0>) -> io::Errno { unreachable!() 
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively always returns
@@ -906,27 +906,27 @@ pub(super) unsafe fn ret_error(raw: RetReg<R0>) -> io::Errno {
 /// The caller must ensure that this is the return value of a syscall which
 /// always returns `()`.
 #[inline]
-pub(super) unsafe fn ret_infallible(raw: RetReg<R0>) {
-    #[cfg(debug_assertions)]
-    {
-        try_decode_void(raw).unwrap()
-    }
-    #[cfg(not(debug_assertions))]
-    drop(raw);
+pub(super) unsafe fn ret_infallible(raw: RetReg<R0>) { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns a
 /// `c_int` on success.
 #[inline]
-pub(super) fn ret_c_int(raw: RetReg<R0>) -> io::Result<c::c_int> {
-    try_decode_c_int(raw)
+pub(super) fn ret_c_int(raw: RetReg<R0>) -> io::Result<c::c_int> { unreachable!() 
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns a
 /// `c_uint` on success.
 #[inline]
-pub(super) fn ret_c_uint(raw: RetReg<R0>) -> io::Result<c::c_uint> {
-    try_decode_c_uint(raw)
+pub(super) fn ret_c_uint(raw: RetReg<R0>) -> io::Result<c::c_uint> { unreachable!() 
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns a `u64`
@@ -940,8 +940,8 @@ pub(super) fn ret_u64(raw: RetReg<R0>) -> io::Result<u64> {
 /// Convert a `usize` returned from a syscall that effectively returns a
 /// `usize` on success.
 #[inline]
-pub(super) fn ret_usize(raw: RetReg<R0>) -> io::Result<usize> {
-    try_decode_usize(raw)
+pub(super) fn ret_usize(raw: RetReg<R0>) -> io::Result<usize> { unreachable!() 
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively always
@@ -952,15 +952,15 @@ pub(super) fn ret_usize(raw: RetReg<R0>) -> io::Result<usize> {
 /// This function must only be used with return values from infallible
 /// syscalls.
 #[inline]
-pub(super) unsafe fn ret_usize_infallible(raw: RetReg<R0>) -> usize {
-    #[cfg(debug_assertions)]
-    {
-        try_decode_usize(raw).unwrap()
-    }
-    #[cfg(not(debug_assertions))]
-    {
-        decode_usize_infallible(raw)
-    }
+pub(super) unsafe fn ret_usize_infallible(raw: RetReg<R0>) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Convert a `c_int` returned from a syscall that effectively always
@@ -971,15 +971,15 @@ pub(super) unsafe fn ret_usize_infallible(raw: RetReg<R0>) -> usize {
 /// This function must only be used with return values from infallible
 /// syscalls.
 #[inline]
-pub(super) unsafe fn ret_c_int_infallible(raw: RetReg<R0>) -> c::c_int {
-    #[cfg(debug_assertions)]
-    {
-        try_decode_c_int(raw).unwrap()
-    }
-    #[cfg(not(debug_assertions))]
-    {
-        decode_c_int_infallible(raw)
-    }
+pub(super) unsafe fn ret_c_int_infallible(raw: RetReg<R0>) -> c::c_int { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Convert a `c_uint` returned from a syscall that effectively always
@@ -990,15 +990,15 @@ pub(super) unsafe fn ret_c_int_infallible(raw: RetReg<R0>) -> c::c_int {
 /// This function must only be used with return values from infallible
 /// syscalls.
 #[inline]
-pub(super) unsafe fn ret_c_uint_infallible(raw: RetReg<R0>) -> c::c_uint {
-    #[cfg(debug_assertions)]
-    {
-        try_decode_c_uint(raw).unwrap()
-    }
-    #[cfg(not(debug_assertions))]
-    {
-        decode_c_uint_infallible(raw)
-    }
+pub(super) unsafe fn ret_c_uint_infallible(raw: RetReg<R0>) -> c::c_uint { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns an
@@ -1009,9 +1009,9 @@ pub(super) unsafe fn ret_c_uint_infallible(raw: RetReg<R0>) -> c::c_uint {
 /// The caller must ensure that this is the return value of a syscall which
 /// returns an owned file descriptor.
 #[inline]
-pub(super) unsafe fn ret_owned_fd(raw: RetReg<R0>) -> io::Result<OwnedFd> {
-    let raw_fd = try_decode_raw_fd(raw)?;
-    Ok(crate::backend::fd::OwnedFd::from_raw_fd(raw_fd))
+pub(super) unsafe fn ret_owned_fd(raw: RetReg<R0>) -> io::Result<OwnedFd> { unreachable!() 
+
+
 }
 
 /// Convert the return value of `dup2` and `dup3`.
@@ -1024,14 +1024,14 @@ pub(super) unsafe fn ret_owned_fd(raw: RetReg<R0>) -> io::Result<OwnedFd> {
 /// The caller must ensure that this is the return value of a syscall which
 /// returns a file descriptor.
 #[inline]
-pub(super) unsafe fn ret_discarded_fd(raw: RetReg<R0>) -> io::Result<()> {
-    let _raw_fd = try_decode_raw_fd(raw)?;
-    Ok(())
+pub(super) unsafe fn ret_discarded_fd(raw: RetReg<R0>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 /// Convert a `usize` returned from a syscall that effectively returns a
 /// `*mut c_void` on success.
 #[inline]
-pub(super) fn ret_void_star(raw: RetReg<R0>) -> io::Result<*mut c::c_void> {
-    try_decode_void_star(raw)
+pub(super) fn ret_void_star(raw: RetReg<R0>) -> io::Result<*mut c::c_void> { unreachable!() 
+
 }

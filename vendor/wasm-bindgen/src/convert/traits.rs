@@ -249,9 +249,9 @@ impl<T: IntoWasmAbi> ReturnWasmAbi for T {
     type Abi = T::Abi;
 
     #[inline]
-    fn return_abi(self) -> Self::Abi {
-        self.into_abi()
-    }
+    fn return_abi(self) -> Self::Abi { unreachable!() 
+
+}
 }
 
 use alloc::boxed::Box;
@@ -309,24 +309,24 @@ pub struct WasmRet<T: WasmAbi> {
 }
 
 impl<T: WasmAbi> From<T> for WasmRet<T> {
-    fn from(value: T) -> Self {
-        let (prim1, prim2, prim3, prim4) = value.split();
-        Self {
-            prim1,
-            prim2,
-            prim3,
-            prim4,
-        }
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Ideally this'd just be an `Into<T>` implementation, but unfortunately that
 // doesn't work because of the orphan rule.
 impl<T: WasmAbi> WasmRet<T> {
     /// Joins the components of this `WasmRet` back into the type they represent.
-    pub fn join(self) -> T {
-        T::join(self.prim1, self.prim2, self.prim3, self.prim4)
-    }
+    pub fn join(self) -> T { unreachable!() 
+
+}
 }
 
 /// [`TryFromJsValue`] is a trait for converting a JavaScript value ([`JsValue`])
@@ -353,9 +353,9 @@ impl<T: WasmAbi> WasmRet<T> {
 /// documentation for more details.
 pub trait TryFromJsValue: Sized {
     /// Performs the conversion.
-    fn try_from_js_value(value: JsValue) -> Result<Self, JsValue> {
-        Self::try_from_js_value_ref(&value).ok_or(value)
-    }
+    fn try_from_js_value(value: JsValue) -> Result<Self, JsValue> { unreachable!() 
+
+}
 
     /// Performs the conversion.
     fn try_from_js_value_ref(value: &JsValue) -> Option<Self>;
@@ -364,9 +364,9 @@ pub trait TryFromJsValue: Sized {
 impl<T: FromWasmAbi> FromWasmAbi for AssertUnwindSafe<T> {
     type Abi = T::Abi;
 
-    unsafe fn from_abi(js: Self::Abi) -> Self {
-        AssertUnwindSafe(T::from_abi(js))
-    }
+    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
+
+}
 }
 
 /// A trait for defining upcast relationships from a source type.
@@ -432,9 +432,9 @@ pub trait Upcast<T: ?Sized> {
     where
         Self: ErasableGeneric,
         T: Sized + ErasableGeneric<Repr = <Self as ErasableGeneric>::Repr>,
-    {
-        unsafe { &*(self as *const Self as *const T) }
-    }
+    { unreachable!() 
+
+}
 
     /// Perform a zero-cost type-safe upcast to a wider type within the Wasm
     /// bindgen generics type system.
@@ -457,9 +457,9 @@ pub trait Upcast<T: ?Sized> {
     where
         Self: Sized + ErasableGeneric,
         T: Sized + ErasableGeneric<Repr = <Self as ErasableGeneric>::Repr>,
-    {
-        unsafe { core::mem::transmute_copy(&core::mem::ManuallyDrop::new(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 // Blanket impl: UpcastFrom<S> for T implies Upcast<T> for S

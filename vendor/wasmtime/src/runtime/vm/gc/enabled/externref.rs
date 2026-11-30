@@ -16,32 +16,32 @@ use wasmtime_environ::VMGcKind;
 pub struct VMExternRef(VMGcRef);
 
 impl fmt::Pointer for VMExternRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Pointer::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<VMExternRef> for VMGcRef {
     #[inline]
-    fn from(x: VMExternRef) -> Self {
-        x.0
-    }
+    fn from(x: VMExternRef) -> Self { unreachable!() 
+
+}
 }
 
 impl VMGcRef {
     /// Create a new `VMExternRef` from the given `gc_ref`.
     ///
     /// If this is not GC reference to an `externref`, `Err(self)` is returned.
-    pub fn into_externref(self, gc_heap: &impl GcHeap) -> Result<VMExternRef, VMGcRef> {
-        if self.is_i31() {
-            return Err(self);
-        }
-        if gc_heap.header(&self).kind() == VMGcKind::ExternRef {
-            Ok(VMExternRef(self))
-        } else {
-            Err(self)
-        }
-    }
+    pub fn into_externref(self, gc_heap: &impl GcHeap) -> Result<VMExternRef, VMGcRef> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `VMExternRef` from `self` without actually checking that
     /// `self` is an `externref`.
@@ -58,19 +58,19 @@ impl VMGcRef {
 
     /// Get this GC reference as an `externref` reference, if it actually is an
     /// `externref` reference.
-    pub fn as_externref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMExternRef> {
-        if self.is_i31() {
-            return None;
-        }
-        if gc_heap.header(&self).kind() == VMGcKind::ExternRef {
-            let ptr = self as *const VMGcRef;
-            let ret = unsafe { &*ptr.cast() };
-            assert!(matches!(ret, VMExternRef(VMGcRef { .. })));
-            Some(ret)
-        } else {
-            None
-        }
-    }
+    pub fn as_externref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> Option<&VMExternRef> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl VMExternRef {
@@ -80,14 +80,14 @@ impl VMExternRef {
     }
 
     /// Clone this `VMExternRef`, running any GC barriers as necessary.
-    pub fn clone(&self, gc_store: &mut GcStore) -> Self {
-        Self(gc_store.clone_gc_ref(&self.0))
-    }
+    pub fn clone(&self, gc_store: &mut GcStore) -> Self { unreachable!() 
+
+}
 
     /// Explicitly drop this `externref`, running GC drop barriers as necessary.
-    pub fn drop(self, gc_store: &mut GcStore) {
-        gc_store.drop_gc_ref(self.0);
-    }
+    pub fn drop(self, gc_store: &mut GcStore) { unreachable!() 
+
+}
 
     /// Copy this `VMExternRef` without running the GC's clone barriers.
     ///
@@ -97,7 +97,7 @@ impl VMExternRef {
     /// Failure to run GC barriers when they would otherwise be necessary can
     /// lead to leaks, panics, and wrong results. It cannot lead to memory
     /// unsafety, however.
-    pub fn unchecked_copy(&self) -> Self {
-        Self(self.0.unchecked_copy())
-    }
+    pub fn unchecked_copy(&self) -> Self { unreachable!() 
+
+}
 }

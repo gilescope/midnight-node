@@ -13,13 +13,13 @@ pub enum Verification {
 }
 
 impl From<bool> for Verification {
-    fn from(b: bool) -> Self {
-        if b {
-            Verification::Success
-        } else {
-            Verification::Failed
-        }
-    }
+    fn from(b: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -60,22 +60,22 @@ pub struct Signature<T: ?Sized, A: VerificationAlgorithm> {
 }
 
 impl<A: VerificationAlgorithm, T> fmt::Debug for Signature<T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", hex::encode(self.signdata.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<A: VerificationAlgorithm, T> fmt::Display for Signature<T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", hex::encode(self.signdata.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T, A: VerificationAlgorithm> FromStr for Signature<T, A> {
     type Err = SignatureFromStrError;
 
-    fn from_str(hex: &str) -> Result<Self, Self::Err> {
-        let bytes = hex::decode(hex).map_err(SignatureFromStrError::HexMalformed)?;
-        Self::from_binary(&bytes).map_err(SignatureFromStrError::Invalid)
-    }
+    fn from_str(hex: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for SignatureError {
@@ -91,23 +91,23 @@ impl fmt::Display for SignatureError {
     }
 }
 impl fmt::Display for SignatureFromStrError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            SignatureFromStrError::HexMalformed(_) => "hex encoding malformed",
-            SignatureFromStrError::Invalid(_) => "invalid signature data",
-        }
-        .fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::error::Error for SignatureError {}
 impl std::error::Error for SignatureFromStrError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            SignatureFromStrError::HexMalformed(e) => Some(e),
-            SignatureFromStrError::Invalid(e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A: VerificationAlgorithm, T> Signature<T, A> {
@@ -117,19 +117,19 @@ impl<A: VerificationAlgorithm, T> Signature<T, A> {
             phantom: PhantomData,
         })
     }
-    pub fn coerce<U>(self) -> Signature<U, A> {
-        Signature {
-            signdata: self.signdata,
-            phantom: PhantomData,
-        }
-    }
+    pub fn coerce<U>(self) -> Signature<U, A> { unreachable!() 
 
-    pub fn safe_coerce<U: SafeSignatureCoerce<T>>(self) -> Signature<U, A> {
-        Signature {
-            signdata: self.signdata,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+}
+
+    pub fn safe_coerce<U: SafeSignatureCoerce<T>>(self) -> Signature<U, A> { unreachable!() 
+
+
+
+
+}
 }
 
 pub trait SafeSignatureCoerce<T> {}
@@ -138,16 +138,16 @@ impl<'a, T> SafeSignatureCoerce<ByteArray<T>> for ByteSlice<'a, T> {}
 
 impl<A: VerificationAlgorithm, T: AsRef<[u8]>> Signature<T, A> {
     #[must_use]
-    pub fn verify(&self, publickey: &key::PublicKey<A>, object: &T) -> Verification {
-        <A as VerificationAlgorithm>::verify_bytes(&publickey.0, &self.signdata, object.as_ref())
-    }
+    pub fn verify(&self, publickey: &key::PublicKey<A>, object: &T) -> Verification { unreachable!() 
+
+}
 }
 
 impl<A: VerificationAlgorithm, T: ?Sized> Signature<T, A> {
     #[must_use]
-    pub fn verify_slice(&self, publickey: &key::PublicKey<A>, slice: &[u8]) -> Verification {
-        <A as VerificationAlgorithm>::verify_bytes(&publickey.0, &self.signdata, slice)
-    }
+    pub fn verify_slice(&self, publickey: &key::PublicKey<A>, slice: &[u8]) -> Verification { unreachable!() 
+
+}
 }
 
 /*
@@ -173,12 +173,12 @@ where
         }
     }
 
-    pub fn sign_slice<T: ?Sized>(&self, slice: &[u8]) -> Signature<T, A::PubAlg> {
-        Signature {
-            signdata: <A as SigningAlgorithm>::sign(&self.0, slice),
-            phantom: PhantomData,
-        }
-    }
+    pub fn sign_slice<T: ?Sized>(&self, slice: &[u8]) -> Signature<T, A::PubAlg> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, A: VerificationAlgorithm> Clone for Signature<T, A> {
@@ -207,14 +207,14 @@ impl<T: ?Sized, A: VerificationAlgorithm> AsRef<[u8]> for Signature<T, A> {
 impl<T, A: VerificationAlgorithm> Bech32 for Signature<T, A> {
     const BECH32_HRP: &'static str = A::SIGNATURE_BECH32_HRP;
 
-    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> {
-        let bytes = bech32::try_from_bech32_to_bytes::<Self>(bech32_str)?;
-        Self::from_binary(&bytes).map_err(bech32::Error::data_invalid)
-    }
+    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> { unreachable!() 
 
-    fn to_bech32_str(&self) -> String {
-        bech32::to_bech32_from_bytes::<Self>(self.as_ref())
-    }
+
+}
+
+    fn to_bech32_str(&self) -> String { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -15,27 +15,27 @@ impl Limb {
 impl BitOr for Limb {
     type Output = Limb;
 
-    fn bitor(self, rhs: Self) -> Self::Output {
-        self.bitor(rhs)
-    }
+    fn bitor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitOr<&Self> for Limb {
     type Output = Limb;
 
-    fn bitor(self, rhs: &Self) -> Self::Output {
-        self.bitor(*rhs)
-    }
+    fn bitor(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitOrAssign for Limb {
-    fn bitor_assign(&mut self, other: Self) {
-        *self = self.bitor(other);
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl BitOrAssign<&Limb> for Limb {
-    fn bitor_assign(&mut self, other: &Self) {
-        *self = self.bitor(*other);
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }

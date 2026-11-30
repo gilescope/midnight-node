@@ -37,37 +37,37 @@ impl serde::Serialize for KESSignature {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(&hex::encode(self.to_bytes()))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for KESSignature {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        if let Ok(hex_bytes) = hex::decode(s.clone()) {
-            if let Ok(sig) = KESSignature::from_bytes(hex_bytes) {
-                return Ok(sig);
-            }
-        }
-        Err(serde::de::Error::invalid_value(
-            serde::de::Unexpected::Str(&s),
-            &"hex bytes for KESSignature",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for KESSignature {
-    fn schema_name() -> String {
-        String::from("KESSignature")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

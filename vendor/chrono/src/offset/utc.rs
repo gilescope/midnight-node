@@ -60,9 +60,9 @@ impl Utc {
     )]
     #[allow(deprecated)]
     #[must_use]
-    pub fn today() -> Date<Utc> {
-        Utc::now().date()
-    }
+    pub fn today() -> Date<Utc> { unreachable!() 
+
+}
 
     /// Returns a `DateTime<Utc>` which corresponds to the current date and time in UTC.
     ///
@@ -114,23 +114,23 @@ impl Utc {
 impl TimeZone for Utc {
     type Offset = Utc;
 
-    fn from_offset(_state: &Utc) -> Utc {
-        Utc
-    }
+    fn from_offset(_state: &Utc) -> Utc { unreachable!() 
 
-    fn offset_from_local_date(&self, _local: &NaiveDate) -> MappedLocalTime<Utc> {
-        MappedLocalTime::Single(Utc)
-    }
-    fn offset_from_local_datetime(&self, _local: &NaiveDateTime) -> MappedLocalTime<Utc> {
-        MappedLocalTime::Single(Utc)
-    }
+}
 
-    fn offset_from_utc_date(&self, _utc: &NaiveDate) -> Utc {
-        Utc
-    }
-    fn offset_from_utc_datetime(&self, _utc: &NaiveDateTime) -> Utc {
-        Utc
-    }
+    fn offset_from_local_date(&self, _local: &NaiveDate) -> MappedLocalTime<Utc> { unreachable!() 
+
+}
+    fn offset_from_local_datetime(&self, _local: &NaiveDateTime) -> MappedLocalTime<Utc> { unreachable!() 
+
+}
+
+    fn offset_from_utc_date(&self, _utc: &NaiveDate) -> Utc { unreachable!() 
+
+}
+    fn offset_from_utc_datetime(&self, _utc: &NaiveDateTime) -> Utc { unreachable!() 
+
+}
 }
 
 impl Offset for Utc {
@@ -140,9 +140,9 @@ impl Offset for Utc {
 }
 
 impl fmt::Debug for Utc {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Z")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Utc {
@@ -153,7 +153,7 @@ impl fmt::Display for Utc {
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for Utc {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "Z");
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }

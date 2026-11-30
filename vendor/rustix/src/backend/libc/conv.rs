@@ -53,12 +53,12 @@ pub(super) fn ret(raw: c::c_int) -> io::Result<()> {
 
 #[cfg(apple)]
 #[inline]
-pub(super) fn nonnegative_ret(raw: c::c_int) -> io::Result<()> {
-    if raw >= 0 {
-        Ok(())
-    } else {
-        Err(io::Errno::last_os_error())
-    }
+pub(super) fn nonnegative_ret(raw: c::c_int) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(not(any(windows, target_os = "wasi")))]
@@ -91,13 +91,13 @@ pub(super) fn ret_u32(raw: c::c_int) -> io::Result<u32> {
 }
 
 #[inline]
-pub(super) fn ret_usize(raw: c::ssize_t) -> io::Result<usize> {
-    if raw == -1 {
-        Err(io::Errno::last_os_error())
-    } else {
-        debug_assert!(raw >= 0);
-        Ok(raw as usize)
-    }
+pub(super) fn ret_usize(raw: c::ssize_t) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(not(windows))]

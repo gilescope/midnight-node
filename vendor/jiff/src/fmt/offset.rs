@@ -138,58 +138,58 @@ impl ParsedOffset {
     /// offset, this does rounding based on the fractional nanosecond part. As
     /// a result, if the parsed value would be rounded to a value not in bounds
     /// for a Jiff offset, this returns an error.
-    pub(crate) fn to_offset(&self) -> Result<Offset, Error> {
-        match self.kind {
-            ParsedOffsetKind::Zulu => Ok(Offset::UTC),
-            ParsedOffsetKind::Numeric(ref numeric) => numeric.to_offset(),
-        }
-    }
+    pub(crate) fn to_offset(&self) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Convert a parsed offset to a more structured representation.
     ///
     /// This is like `to_offset`, but preserves `Z` and `-00:00` versus
     /// `+00:00`. This does still attempt to create an `Offset`, and that
     /// construction can fail.
-    pub(crate) fn to_pieces_offset(&self) -> Result<PiecesOffset, Error> {
-        match self.kind {
-            ParsedOffsetKind::Zulu => Ok(PiecesOffset::Zulu),
-            ParsedOffsetKind::Numeric(ref numeric) => {
-                let mut off = PiecesNumericOffset::from(numeric.to_offset()?);
-                if numeric.sign.is_negative() {
-                    off = off.with_negative_zero();
-                }
-                Ok(PiecesOffset::from(off))
-            }
-        }
-    }
+    pub(crate) fn to_pieces_offset(&self) -> Result<PiecesOffset, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Whether this parsed offset corresponds to Zulu time or not.
     ///
     /// This is useful in error reporting for parsing civil times. Namely, we
     /// report an error when parsing a civil time with a Zulu offset since it
     /// is almost always the wrong thing to do.
-    pub(crate) fn is_zulu(&self) -> bool {
-        matches!(self.kind, ParsedOffsetKind::Zulu)
-    }
+    pub(crate) fn is_zulu(&self) -> bool { unreachable!() 
+
+}
 
     /// Whether the parsed offset had an explicit sub-minute component or not.
-    pub(crate) fn has_subminute(&self) -> bool {
-        let ParsedOffsetKind::Numeric(ref numeric) = self.kind else {
-            return false;
-        };
-        numeric.seconds.is_some()
-    }
+    pub(crate) fn has_subminute(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::fmt::Display for ParsedOffset {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match self.kind {
-            ParsedOffsetKind::Zulu => f.write_str("Z"),
-            ParsedOffsetKind::Numeric(ref numeric) => {
-                core::fmt::Display::fmt(numeric, f)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The kind of a parsed offset.
@@ -226,73 +226,73 @@ impl Numeric {
     /// This does rounding based on the fractional nanosecond part. As a
     /// result, if the parsed value would be rounded to a value not in bounds
     /// for a Jiff offset, this returns an error.
-    fn to_offset(&self) -> Result<Offset, Error> {
-        let mut seconds = i32::from(self.hours) * b::SECS_PER_HOUR_32;
-        if let Some(part_minutes) = self.minutes {
-            seconds += i32::from(part_minutes) * b::SECS_PER_MIN_32;
-        }
-        if let Some(part_seconds) = self.seconds {
-            seconds += i32::from(part_seconds);
-        }
-        if let Some(part_nanoseconds) = self.nanoseconds {
-            if part_nanoseconds >= 500_000_000 {
-                seconds += 1;
-            }
-        }
-        // This can only fail if rounding because of a fractional second
-        // would lead to a number of seconds that is out of bounds. In which
-        // case, we report it as a precision loss.
-        Ok(Offset::from_seconds(self.sign * seconds)
-            .map_err(|_| E::PrecisionLoss)?)
-    }
+    fn to_offset(&self) -> Result<Offset, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // This impl is just used for error messages when converting a `Numeric` to an
 // `Offset` fails.
 impl core::fmt::Display for Numeric {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let mut buf = ArrayBuffer::<19>::default();
-        let mut bbuf = buf.as_borrowed();
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        bbuf.write_ascii_char(if self.sign.is_negative() {
-            b'-'
-        } else {
-            b'+'
-        });
-        bbuf.write_int_pad2(self.hours.unsigned_abs());
-        if let Some(minutes) = self.minutes {
-            bbuf.write_ascii_char(b':');
-            bbuf.write_int_pad2(minutes.unsigned_abs());
-        }
-        if let Some(seconds) = self.seconds {
-            if self.minutes.is_none() {
-                bbuf.write_str(":00");
-            }
-            bbuf.write_ascii_char(b':');
-            bbuf.write_int_pad2(seconds.unsigned_abs());
-        }
-        if let Some(nanos) = self.nanoseconds {
-            if nanos != 0 {
-                if self.minutes.is_none() {
-                    bbuf.write_str(":00");
-                }
-                if self.seconds.is_none() {
-                    bbuf.write_str(":00");
-                }
-                bbuf.write_ascii_char(b'.');
-                bbuf.write_fraction(None, nanos.unsigned_abs());
-            }
-        }
-        f.write_str(bbuf.filled())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // We give a succinct Debug impl (identical to Display) to make snapshot
 // testing a bit nicer.
 impl core::fmt::Debug for Numeric {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A parser for UTC offsets.
@@ -420,25 +420,25 @@ impl Parser {
     pub(crate) fn parse<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedOffset>, Error> {
-        if input.is_empty() {
-            return Err(Error::from(E::EndOfInput));
-        }
+    ) -> Result<Parsed<'i, ParsedOffset>, Error> { unreachable!() 
 
-        if input[0] == b'Z' || input[0] == b'z' {
-            if !self.zulu {
-                return Err(Error::from(E::UnexpectedLetterOffsetNoZulu(
-                    input[0],
-                )));
-            }
-            input = &input[1..];
-            let value = ParsedOffset { kind: ParsedOffsetKind::Zulu };
-            return Ok(Parsed { value, input });
-        }
-        let Parsed { value: numeric, input } = self.parse_numeric(input)?;
-        let value = ParsedOffset { kind: ParsedOffsetKind::Numeric(numeric) };
-        Ok(Parsed { value, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `parse`, but will return `None` if `input` cannot possibly start
     /// with an offset.
@@ -449,16 +449,16 @@ impl Parser {
     pub(crate) fn parse_optional<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<ParsedOffset>>, Error> {
-        let Some(first) = input.first().copied() else {
-            return Ok(Parsed { value: None, input });
-        };
-        if !matches!(first, b'z' | b'Z' | b'+' | b'-') {
-            return Ok(Parsed { value: None, input });
-        }
-        let Parsed { value, input } = self.parse(input)?;
-        Ok(Parsed { value: Some(value), input })
-    }
+    ) -> Result<Parsed<'i, Option<ParsedOffset>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses a numeric offset from the beginning of `input`.
     ///
@@ -468,157 +468,157 @@ impl Parser {
     fn parse_numeric<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Numeric>, Error> {
-        // Parse sign component.
-        let Parsed { value: sign, input } =
-            self.parse_sign(input).context(E::InvalidSign)?;
+    ) -> Result<Parsed<'i, Numeric>, Error> { unreachable!() 
 
-        // Parse hours component.
-        let Parsed { value: hours, input } =
-            self.parse_hours(input).context(E::InvalidHours)?;
-        let extended = match self.colon {
-            Colon::Optional => input.starts_with(b":"),
-            Colon::Required => {
-                if !input.is_empty() && !input.starts_with(b":") {
-                    return Err(Error::from(E::NoColonAfterHours));
-                }
-                true
-            }
-            Colon::Absent => {
-                if !input.is_empty() && input.starts_with(b":") {
-                    return Err(Error::from(E::ColonAfterHours));
-                }
-                false
-            }
-        };
 
-        // Start building up our numeric offset value.
-        let mut numeric = Numeric {
-            sign,
-            hours,
-            minutes: None,
-            seconds: None,
-            nanoseconds: None,
-        };
 
-        // Parse optional separator after hours.
-        let Parsed { value: has_minutes, input } = self
-            .parse_separator(input, extended)
-            .context(E::SeparatorAfterHours)?;
-        if !has_minutes {
-            return if self.require_minute
-                || (self.subminute && self.require_second)
-            {
-                Err(Error::from(E::MissingMinuteAfterHour))
-            } else {
-                Ok(Parsed { value: numeric, input })
-            };
-        }
 
-        // Parse minutes component.
-        let Parsed { value: minutes, input } =
-            self.parse_minutes(input).context(E::InvalidMinutes)?;
-        numeric.minutes = Some(minutes);
 
-        // If subminute resolution is not supported, then we're done here.
-        if !self.subminute {
-            // While we generally try to "stop" parsing once we're done
-            // seeing things we expect, in this case, if we see a colon, it
-            // almost certainly indicates that someone has tried to provide
-            // more precision than is supported. So we return an error here.
-            // If this winds up being problematic, we can make this error
-            // configurable or remove it altogether (unfortunate).
-            return if input.get(0).map_or(false, |&b| b == b':') {
-                Err(Error::from(E::SubminutePrecisionNotEnabled))
-            } else {
-                Ok(Parsed { value: numeric, input })
-            };
-        }
 
-        // Parse optional separator after minutes.
-        let Parsed { value: has_seconds, input } = self
-            .parse_separator(input, extended)
-            .context(E::SeparatorAfterMinutes)?;
-        if !has_seconds {
-            return if self.require_second {
-                Err(Error::from(E::MissingSecondAfterMinute))
-            } else {
-                Ok(Parsed { value: numeric, input })
-            };
-        }
 
-        // Parse seconds component.
-        let Parsed { value: seconds, input } =
-            self.parse_seconds(input).context(E::InvalidSeconds)?;
-        numeric.seconds = Some(seconds);
 
-        // If subsecond resolution is not supported, then we're done here.
-        if !self.subsecond {
-            if input.get(0).map_or(false, |&b| b == b'.' || b == b',') {
-                return Err(Error::from(E::SubsecondPrecisionNotEnabled));
-            }
-            return Ok(Parsed { value: numeric, input });
-        }
 
-        // Parse an optional fractional component.
-        let Parsed { value: nanoseconds, input } =
-            parse_temporal_fraction(input)
-                .context(E::InvalidSecondsFractional)?;
-        // OK because `parse_temporal_fraction` guarantees `0..=999_999_999`.
-        numeric.nanoseconds = nanoseconds.map(|n| i32::try_from(n).unwrap());
-        Ok(Parsed { value: numeric, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_sign<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, b::Sign>, Error> {
-        let sign = input.get(0).copied().ok_or(E::EndOfInputNumeric)?;
-        let sign = if sign == b'+' {
-            b::Sign::Positive
-        } else if sign == b'-' {
-            b::Sign::Negative
-        } else {
-            return Err(Error::from(E::InvalidSignPlusOrMinus));
-        };
-        Ok(Parsed { value: sign, input: &input[1..] })
-    }
+    ) -> Result<Parsed<'i, b::Sign>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_hours<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (hours, input) =
-            parse::split(input, 2).ok_or(E::EndOfInputHour)?;
-        let hours = b::OffsetHours::parse(hours).context(E::ParseHours)?;
-        Ok(Parsed { value: hours, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_minutes<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (minutes, input) =
-            parse::split(input, 2).ok_or(E::EndOfInputMinute)?;
-        let minutes =
-            b::OffsetMinutes::parse(minutes).context(E::ParseMinutes)?;
-        Ok(Parsed { value: minutes, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_seconds<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (seconds, input) =
-            parse::split(input, 2).ok_or(E::EndOfInputSecond)?;
-        let seconds =
-            b::OffsetSeconds::parse(seconds).context(E::ParseSeconds)?;
-        Ok(Parsed { value: seconds, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses a separator between hours/minutes or minutes/seconds. When
     /// `true` is returned, we expect to parse the next component. When `false`
@@ -635,18 +635,18 @@ impl Parser {
         &self,
         mut input: &'i [u8],
         extended: bool,
-    ) -> Result<Parsed<'i, bool>, Error> {
-        if !extended {
-            let expected =
-                input.len() >= 2 && input[..2].iter().all(u8::is_ascii_digit);
-            return Ok(Parsed { value: expected, input });
-        }
-        let is_separator = input.get(0).map_or(false, |&b| b == b':');
-        if is_separator {
-            input = &input[1..];
-        }
-        Ok(Parsed { value: is_separator, input })
-    }
+    ) -> Result<Parsed<'i, bool>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// How to handle parsing of colons in a time zone offset.

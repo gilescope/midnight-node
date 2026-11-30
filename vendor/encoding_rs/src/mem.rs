@@ -651,8 +651,8 @@ cfg_if! {
 ///
 /// May read the entire buffer even if it isn't all-ASCII. (I.e. the function
 /// is not guaranteed to fail fast.)
-pub fn is_ascii(buffer: &[u8]) -> bool {
-    is_ascii_impl(buffer)
+pub fn is_ascii(buffer: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Checks whether the buffer is all-Basic Latin (i.e. UTF-16 representing
@@ -660,8 +660,8 @@ pub fn is_ascii(buffer: &[u8]) -> bool {
 ///
 /// May read the entire buffer even if it isn't all-ASCII. (I.e. the function
 /// is not guaranteed to fail fast.)
-pub fn is_basic_latin(buffer: &[u16]) -> bool {
-    is_basic_latin_impl(buffer)
+pub fn is_basic_latin(buffer: &[u16]) -> bool { unreachable!() 
+
 }
 
 /// Checks whether the buffer is valid UTF-8 representing only code points
@@ -669,8 +669,8 @@ pub fn is_basic_latin(buffer: &[u16]) -> bool {
 ///
 /// Fails fast. (I.e. returns before having read the whole buffer if UTF-8
 /// invalidity or code points above U+00FF are discovered.
-pub fn is_utf8_latin1(buffer: &[u8]) -> bool {
-    is_utf8_latin1_impl(buffer).is_none()
+pub fn is_utf8_latin1(buffer: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Checks whether the buffer represents only code points less than or equal
@@ -678,8 +678,8 @@ pub fn is_utf8_latin1(buffer: &[u8]) -> bool {
 ///
 /// Fails fast. (I.e. returns before having read the whole buffer if code
 /// points above U+00FF are discovered.
-pub fn is_str_latin1(buffer: &str) -> bool {
-    is_str_latin1_impl(buffer).is_none()
+pub fn is_str_latin1(buffer: &str) -> bool { unreachable!() 
+
 }
 
 /// Checks whether the buffer represents only code point less than or equal
@@ -687,8 +687,8 @@ pub fn is_str_latin1(buffer: &str) -> bool {
 ///
 /// May read the entire buffer even if it isn't all-Latin1. (I.e. the function
 /// is not guaranteed to fail fast.)
-pub fn is_utf16_latin1(buffer: &[u16]) -> bool {
-    is_utf16_latin1_impl(buffer)
+pub fn is_utf16_latin1(buffer: &[u16]) -> bool { unreachable!() 
+
 }
 
 /// Checks whether a potentially-invalid UTF-8 buffer contains code points
@@ -709,420 +709,420 @@ pub fn is_utf16_latin1(buffer: &[u16]) -> bool {
 /// no RTL characters.
 #[cfg_attr(feature = "cargo-clippy", allow(collapsible_if, cyclomatic_complexity))]
 #[inline]
-pub fn is_utf8_bidi(buffer: &[u8]) -> bool {
-    // As of rustc 1.25.0-nightly (73ac5d6a8 2018-01-11), this is faster
-    // than UTF-8 validation followed by `is_str_bidi()` for German,
-    // Russian and Japanese. However, this is considerably slower for Thai.
-    // Chances are that the compiler makes some branch predictions that are
-    // unfortunate for Thai. Not spending the time to manually optimize
-    // further at this time, since it's unclear if this variant even has
-    // use cases. However, this is worth revisiting once Rust gets the
-    // ability to annotate relative priorities of match arms.
+pub fn is_utf8_bidi(buffer: &[u8]) -> bool { unreachable!() 
 
-    // U+058F: D6 8F
-    // U+0590: D6 90
-    // U+08FF: E0 A3 BF
-    // U+0900: E0 A4 80
-    //
-    // U+200F: E2 80 8F
-    // U+202B: E2 80 AB
-    // U+202E: E2 80 AE
-    // U+2067: E2 81 A7
-    //
-    // U+FB1C: EF AC 9C
-    // U+FB1D: EF AC 9D
-    // U+FDFF: EF B7 BF
-    // U+FE00: EF B8 80
-    //
-    // U+FE6F: EF B9 AF
-    // U+FE70: EF B9 B0
-    // U+FEFE: EF BB BE
-    // U+FEFF: EF BB BF
-    //
-    // U+107FF: F0 90 9F BF
-    // U+10800: F0 90 A0 80
-    // U+10FFF: F0 90 BF BF
-    // U+11000: F0 91 80 80
-    //
-    // U+1E7FF: F0 9E 9F BF
-    // U+1E800: F0 9E A0 80
-    // U+1EFFF: F0 9E BF BF
-    // U+1F000: F0 9F 80 80
-    let mut src = buffer;
-    'outer: loop {
-        if let Some((mut byte, mut read)) = validate_ascii(src) {
-            // Check for the longest sequence to avoid checking twice for the
-            // multi-byte sequences.
-            if read + 4 <= src.len() {
-                'inner: loop {
-                    // At this point, `byte` is not included in `read`.
-                    match byte {
-                        0..=0x7F => {
-                            // ASCII: go back to SIMD.
-                            read += 1;
-                            src = &src[read..];
-                            continue 'outer;
-                        }
-                        0xC2..=0xD5 => {
-                            // Two-byte
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            if !in_inclusive_range8(second, 0x80, 0xBF) {
-                                return true;
-                            }
-                            read += 2;
-                        }
-                        0xD6 => {
-                            // Two-byte
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            if !in_inclusive_range8(second, 0x80, 0xBF) {
-                                return true;
-                            }
-                            // XXX consider folding the above and below checks
-                            if second > 0x8F {
-                                return true;
-                            }
-                            read += 2;
-                        }
-                        // two-byte starting with 0xD7 and above is bidi
-                        0xE1 | 0xE3..=0xEC | 0xEE => {
-                            // Three-byte normal
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            if ((UTF8_DATA.table[usize::from(second)]
-                                & unsafe {
-                                    *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                })
-                                | (third >> 6))
-                                != 2
-                            {
-                                return true;
-                            }
-                            read += 3;
-                        }
-                        0xE2 => {
-                            // Three-byte normal, potentially bidi
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            if ((UTF8_DATA.table[usize::from(second)]
-                                & unsafe {
-                                    *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                })
-                                | (third >> 6))
-                                != 2
-                            {
-                                return true;
-                            }
-                            if second == 0x80 {
-                                if third == 0x8F || third == 0xAB || third == 0xAE {
-                                    return true;
-                                }
-                            } else if second == 0x81 {
-                                if third == 0xA7 {
-                                    return true;
-                                }
-                            }
-                            read += 3;
-                        }
-                        0xEF => {
-                            // Three-byte normal, potentially bidi
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            if ((UTF8_DATA.table[usize::from(second)]
-                                & unsafe {
-                                    *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                })
-                                | (third >> 6))
-                                != 2
-                            {
-                                return true;
-                            }
-                            if in_inclusive_range8(second, 0xAC, 0xB7) {
-                                if second == 0xAC {
-                                    if third > 0x9C {
-                                        return true;
-                                    }
-                                } else {
-                                    return true;
-                                }
-                            } else if in_inclusive_range8(second, 0xB9, 0xBB) {
-                                if second == 0xB9 {
-                                    if third > 0xAF {
-                                        return true;
-                                    }
-                                } else if second == 0xBB {
-                                    if third != 0xBF {
-                                        return true;
-                                    }
-                                } else {
-                                    return true;
-                                }
-                            }
-                            read += 3;
-                        }
-                        0xE0 => {
-                            // Three-byte special lower bound, potentially bidi
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            if ((UTF8_DATA.table[usize::from(second)]
-                                & unsafe {
-                                    *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                })
-                                | (third >> 6))
-                                != 2
-                            {
-                                return true;
-                            }
-                            // XXX can this be folded into the above validity check
-                            if second < 0xA4 {
-                                return true;
-                            }
-                            read += 3;
-                        }
-                        0xED => {
-                            // Three-byte special upper bound
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            if ((UTF8_DATA.table[usize::from(second)]
-                                & unsafe {
-                                    *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                })
-                                | (third >> 6))
-                                != 2
-                            {
-                                return true;
-                            }
-                            read += 3;
-                        }
-                        0xF1..=0xF4 => {
-                            // Four-byte normal
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            let fourth = unsafe { *(src.get_unchecked(read + 3)) };
-                            if (u16::from(
-                                UTF8_DATA.table[usize::from(second)]
-                                    & unsafe {
-                                        *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                    },
-                            ) | u16::from(third >> 6)
-                                | (u16::from(fourth & 0xC0) << 2))
-                                != 0x202
-                            {
-                                return true;
-                            }
-                            read += 4;
-                        }
-                        0xF0 => {
-                            // Four-byte special lower bound, potentially bidi
-                            let second = unsafe { *(src.get_unchecked(read + 1)) };
-                            let third = unsafe { *(src.get_unchecked(read + 2)) };
-                            let fourth = unsafe { *(src.get_unchecked(read + 3)) };
-                            if (u16::from(
-                                UTF8_DATA.table[usize::from(second)]
-                                    & unsafe {
-                                        *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80))
-                                    },
-                            ) | u16::from(third >> 6)
-                                | (u16::from(fourth & 0xC0) << 2))
-                                != 0x202
-                            {
-                                return true;
-                            }
-                            if unlikely(second == 0x90 || second == 0x9E) {
-                                let third = src[read + 2];
-                                if third >= 0xA0 {
-                                    return true;
-                                }
-                            }
-                            read += 4;
-                        }
-                        _ => {
-                            // Invalid lead or bidi-only lead
-                            return true;
-                        }
-                    }
-                    if read + 4 > src.len() {
-                        if read == src.len() {
-                            return false;
-                        }
-                        byte = src[read];
-                        break 'inner;
-                    }
-                    byte = src[read];
-                    continue 'inner;
-                }
-            }
-            // We can't have a complete 4-byte sequence, but we could still have
-            // a complete shorter sequence.
 
-            // At this point, `byte` is not included in `read`.
-            match byte {
-                0..=0x7F => {
-                    // ASCII: go back to SIMD.
-                    read += 1;
-                    src = &src[read..];
-                    continue 'outer;
-                }
-                0xC2..=0xD5 => {
-                    // Two-byte
-                    let new_read = read + 2;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    if !in_inclusive_range8(second, 0x80, 0xBF) {
-                        return true;
-                    }
-                    read = new_read;
-                    // We need to deal with the case where we came here with 3 bytes
-                    // left, so we need to take a look at the last one.
-                    src = &src[read..];
-                    continue 'outer;
-                }
-                0xD6 => {
-                    // Two-byte, potentially bidi
-                    let new_read = read + 2;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    if !in_inclusive_range8(second, 0x80, 0xBF) {
-                        return true;
-                    }
-                    // XXX consider folding the above and below checks
-                    if second > 0x8F {
-                        return true;
-                    }
-                    read = new_read;
-                    // We need to deal with the case where we came here with 3 bytes
-                    // left, so we need to take a look at the last one.
-                    src = &src[read..];
-                    continue 'outer;
-                }
-                // two-byte starting with 0xD7 and above is bidi
-                0xE1 | 0xE3..=0xEC | 0xEE => {
-                    // Three-byte normal
-                    let new_read = read + 3;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    let third = unsafe { *(src.get_unchecked(read + 2)) };
-                    if ((UTF8_DATA.table[usize::from(second)]
-                        & unsafe { *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80)) })
-                        | (third >> 6))
-                        != 2
-                    {
-                        return true;
-                    }
-                }
-                0xE2 => {
-                    // Three-byte normal, potentially bidi
-                    let new_read = read + 3;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    let third = unsafe { *(src.get_unchecked(read + 2)) };
-                    if ((UTF8_DATA.table[usize::from(second)]
-                        & unsafe { *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80)) })
-                        | (third >> 6))
-                        != 2
-                    {
-                        return true;
-                    }
-                    if second == 0x80 {
-                        if third == 0x8F || third == 0xAB || third == 0xAE {
-                            return true;
-                        }
-                    } else if second == 0x81 {
-                        if third == 0xA7 {
-                            return true;
-                        }
-                    }
-                }
-                0xEF => {
-                    // Three-byte normal, potentially bidi
-                    let new_read = read + 3;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    let third = unsafe { *(src.get_unchecked(read + 2)) };
-                    if ((UTF8_DATA.table[usize::from(second)]
-                        & unsafe { *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80)) })
-                        | (third >> 6))
-                        != 2
-                    {
-                        return true;
-                    }
-                    if in_inclusive_range8(second, 0xAC, 0xB7) {
-                        if second == 0xAC {
-                            if third > 0x9C {
-                                return true;
-                            }
-                        } else {
-                            return true;
-                        }
-                    } else if in_inclusive_range8(second, 0xB9, 0xBB) {
-                        if second == 0xB9 {
-                            if third > 0xAF {
-                                return true;
-                            }
-                        } else if second == 0xBB {
-                            if third != 0xBF {
-                                return true;
-                            }
-                        } else {
-                            return true;
-                        }
-                    }
-                }
-                0xE0 => {
-                    // Three-byte special lower bound, potentially bidi
-                    let new_read = read + 3;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    let third = unsafe { *(src.get_unchecked(read + 2)) };
-                    if ((UTF8_DATA.table[usize::from(second)]
-                        & unsafe { *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80)) })
-                        | (third >> 6))
-                        != 2
-                    {
-                        return true;
-                    }
-                    // XXX can this be folded into the above validity check
-                    if second < 0xA4 {
-                        return true;
-                    }
-                }
-                0xED => {
-                    // Three-byte special upper bound
-                    let new_read = read + 3;
-                    if new_read > src.len() {
-                        return true;
-                    }
-                    let second = unsafe { *(src.get_unchecked(read + 1)) };
-                    let third = unsafe { *(src.get_unchecked(read + 2)) };
-                    if ((UTF8_DATA.table[usize::from(second)]
-                        & unsafe { *(UTF8_DATA.table.get_unchecked(byte as usize + 0x80)) })
-                        | (third >> 6))
-                        != 2
-                    {
-                        return true;
-                    }
-                }
-                _ => {
-                    // Invalid lead, 4-byte lead or 2-byte bidi-only lead
-                    return true;
-                }
-            }
-            return false;
-        } else {
-            return false;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks whether a valid UTF-8 buffer contains code points that trigger
@@ -1139,146 +1139,146 @@ pub fn is_utf8_bidi(buffer: &[u8]) -> bool {
 /// case, U+FEFF is excluded from Arabic Presentation Forms-B.
 #[cfg_attr(feature = "cargo-clippy", allow(collapsible_if))]
 #[inline]
-pub fn is_str_bidi(buffer: &str) -> bool {
-    // U+058F: D6 8F
-    // U+0590: D6 90
-    // U+08FF: E0 A3 BF
-    // U+0900: E0 A4 80
-    //
-    // U+200F: E2 80 8F
-    // U+202B: E2 80 AB
-    // U+202E: E2 80 AE
-    // U+2067: E2 81 A7
-    //
-    // U+FB1C: EF AC 9C
-    // U+FB1D: EF AC 9D
-    // U+FDFF: EF B7 BF
-    // U+FE00: EF B8 80
-    //
-    // U+FE6F: EF B9 AF
-    // U+FE70: EF B9 B0
-    // U+FEFE: EF BB BE
-    // U+FEFF: EF BB BF
-    //
-    // U+107FF: F0 90 9F BF
-    // U+10800: F0 90 A0 80
-    // U+10FFF: F0 90 BF BF
-    // U+11000: F0 91 80 80
-    //
-    // U+1E7FF: F0 9E 9F BF
-    // U+1E800: F0 9E A0 80
-    // U+1EFFF: F0 9E BF BF
-    // U+1F000: F0 9F 80 80
-    let mut bytes = buffer.as_bytes();
-    'outer: loop {
-        // TODO: Instead of just validating ASCII using SIMD, use SIMD
-        // to check for non-ASCII lead bytes, too, to quickly conclude
-        // that the vector consist entirely of CJK and below-Hebrew
-        // code points.
-        // Unfortunately, scripts above Arabic but below CJK share
-        // lead bytes with RTL.
-        if let Some((mut byte, mut read)) = validate_ascii(bytes) {
-            'inner: loop {
-                // At this point, `byte` is not included in `read`.
-                if byte < 0xE0 {
-                    if byte >= 0x80 {
-                        // Two-byte
-                        // Adding `unlikely` here improved throughput on
-                        // Russian plain text by 33%!
-                        if unlikely(byte >= 0xD6) {
-                            if byte == 0xD6 {
-                                let second = bytes[read + 1];
-                                if second > 0x8F {
-                                    return true;
-                                }
-                            } else {
-                                return true;
-                            }
-                        }
-                        read += 2;
-                    } else {
-                        // ASCII: write and go back to SIMD.
-                        read += 1;
-                        // Intuitively, we should go back to the outer loop only
-                        // if byte is 0x30 or above, so as to avoid trashing on
-                        // ASCII space, comma and period in non-Latin context.
-                        // However, the extra branch seems to cost more than it's
-                        // worth.
-                        bytes = &bytes[read..];
-                        continue 'outer;
-                    }
-                } else if byte < 0xF0 {
-                    // Three-byte
-                    if unlikely(!in_inclusive_range8(byte, 0xE3, 0xEE) && byte != 0xE1) {
-                        let second = bytes[read + 1];
-                        if byte == 0xE0 {
-                            if second < 0xA4 {
-                                return true;
-                            }
-                        } else if byte == 0xE2 {
-                            let third = bytes[read + 2];
-                            if second == 0x80 {
-                                if third == 0x8F || third == 0xAB || third == 0xAE {
-                                    return true;
-                                }
-                            } else if second == 0x81 {
-                                if third == 0xA7 {
-                                    return true;
-                                }
-                            }
-                        } else {
-                            debug_assert_eq!(byte, 0xEF);
-                            if in_inclusive_range8(second, 0xAC, 0xB7) {
-                                if second == 0xAC {
-                                    let third = bytes[read + 2];
-                                    if third > 0x9C {
-                                        return true;
-                                    }
-                                } else {
-                                    return true;
-                                }
-                            } else if in_inclusive_range8(second, 0xB9, 0xBB) {
-                                if second == 0xB9 {
-                                    let third = bytes[read + 2];
-                                    if third > 0xAF {
-                                        return true;
-                                    }
-                                } else if second == 0xBB {
-                                    let third = bytes[read + 2];
-                                    if third != 0xBF {
-                                        return true;
-                                    }
-                                } else {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                    read += 3;
-                } else {
-                    // Four-byte
-                    let second = bytes[read + 1];
-                    if unlikely(byte == 0xF0 && (second == 0x90 || second == 0x9E)) {
-                        let third = bytes[read + 2];
-                        if third >= 0xA0 {
-                            return true;
-                        }
-                    }
-                    read += 4;
-                }
-                // The comparison is always < or == and never >, but including
-                // > here to let the compiler assume that < is true if this
-                // comparison is false.
-                if read >= bytes.len() {
-                    return false;
-                }
-                byte = bytes[read];
-                continue 'inner;
-            }
-        } else {
-            return false;
-        }
-    }
+pub fn is_str_bidi(buffer: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks whether a UTF-16 buffer contains code points that trigger
@@ -1298,8 +1298,8 @@ pub fn is_str_bidi(buffer: &str) -> bool {
 /// high surrogate that could be the high half of an RTL character.
 /// Returns `false` if the input contains neither RTL characters nor
 /// unpaired high surrogates that could be higher halves of RTL characters.
-pub fn is_utf16_bidi(buffer: &[u16]) -> bool {
-    is_utf16_bidi_impl(buffer)
+pub fn is_utf16_bidi(buffer: &[u16]) -> bool { unreachable!() 
+
 }
 
 /// Checks whether a scalar value triggers right-to-left processing.
@@ -1430,16 +1430,16 @@ pub fn is_utf16_code_unit_bidi(u: u16) -> bool {
 /// Returns `Latin1Bidi::Latin1` if `is_utf8_latin1()` would return `true`.
 /// Otherwise, returns `Latin1Bidi::Bidi` if `is_utf8_bidi()` would return
 /// `true`. Otherwise, returns `Latin1Bidi::LeftToRight`.
-pub fn check_utf8_for_latin1_and_bidi(buffer: &[u8]) -> Latin1Bidi {
-    if let Some(offset) = is_utf8_latin1_impl(buffer) {
-        if is_utf8_bidi(&buffer[offset..]) {
-            Latin1Bidi::Bidi
-        } else {
-            Latin1Bidi::LeftToRight
-        }
-    } else {
-        Latin1Bidi::Latin1
-    }
+pub fn check_utf8_for_latin1_and_bidi(buffer: &[u8]) -> Latin1Bidi { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks whether a valid UTF-8 buffer contains code points
@@ -1450,18 +1450,18 @@ pub fn check_utf8_for_latin1_and_bidi(buffer: &[u8]) -> Latin1Bidi {
 /// Returns `Latin1Bidi::Latin1` if `is_str_latin1()` would return `true`.
 /// Otherwise, returns `Latin1Bidi::Bidi` if `is_str_bidi()` would return
 /// `true`. Otherwise, returns `Latin1Bidi::LeftToRight`.
-pub fn check_str_for_latin1_and_bidi(buffer: &str) -> Latin1Bidi {
-    // The transition from the latin1 check to the bidi check isn't
-    // optimal but not tweaking it to perfection today.
-    if let Some(offset) = is_str_latin1_impl(buffer) {
-        if is_str_bidi(&buffer[offset..]) {
-            Latin1Bidi::Bidi
-        } else {
-            Latin1Bidi::LeftToRight
-        }
-    } else {
-        Latin1Bidi::Latin1
-    }
+pub fn check_str_for_latin1_and_bidi(buffer: &str) -> Latin1Bidi { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks whether a potentially invalid UTF-16 buffer contains code points
@@ -1472,8 +1472,8 @@ pub fn check_str_for_latin1_and_bidi(buffer: &str) -> Latin1Bidi {
 /// Returns `Latin1Bidi::Latin1` if `is_utf16_latin1()` would return `true`.
 /// Otherwise, returns `Latin1Bidi::Bidi` if `is_utf16_bidi()` would return
 /// `true`. Otherwise, returns `Latin1Bidi::LeftToRight`.
-pub fn check_utf16_for_latin1_and_bidi(buffer: &[u16]) -> Latin1Bidi {
-    check_utf16_for_latin1_and_bidi_impl(buffer)
+pub fn check_utf16_for_latin1_and_bidi(buffer: &[u16]) -> Latin1Bidi { unreachable!() 
+
 }
 
 /// Converts potentially-invalid UTF-8 to valid UTF-16 with errors replaced
@@ -1487,33 +1487,33 @@ pub fn check_utf16_for_latin1_and_bidi(buffer: &[u16]) -> Latin1Bidi {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn convert_utf8_to_utf16(src: &[u8], dst: &mut [u16]) -> usize {
-    // TODO: Can the requirement for dst to be at least one unit longer
-    // be eliminated?
-    assert!(dst.len() > src.len());
-    let mut decoder = Utf8Decoder::new_inner();
-    let mut total_read = 0usize;
-    let mut total_written = 0usize;
-    loop {
-        let (result, read, written) =
-            decoder.decode_to_utf16_raw(&src[total_read..], &mut dst[total_written..], true);
-        total_read += read;
-        total_written += written;
-        match result {
-            DecoderResult::InputEmpty => {
-                return total_written;
-            }
-            DecoderResult::OutputFull => {
-                unreachable!("The assert at the top of the function should have caught this.");
-            }
-            DecoderResult::Malformed(_, _) => {
-                // There should always be space for the U+FFFD, because
-                // otherwise we'd have gotten OutputFull already.
-                dst[total_written] = 0xFFFD;
-                total_written += 1;
-            }
-        }
-    }
+pub fn convert_utf8_to_utf16(src: &[u8], dst: &mut [u16]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts valid UTF-8 to valid UTF-16.
@@ -1526,91 +1526,91 @@ pub fn convert_utf8_to_utf16(src: &[u8], dst: &mut [u16]) -> usize {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn convert_str_to_utf16(src: &str, dst: &mut [u16]) -> usize {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    let bytes = src.as_bytes();
-    let mut read = 0;
-    let mut written = 0;
-    'outer: loop {
-        let mut byte = {
-            let src_remaining = &bytes[read..];
-            let dst_remaining = &mut dst[written..];
-            let length = src_remaining.len();
-            match unsafe {
-                ascii_to_basic_latin(src_remaining.as_ptr(), dst_remaining.as_mut_ptr(), length)
-            } {
-                None => {
-                    written += length;
-                    return written;
-                }
-                Some((non_ascii, consumed)) => {
-                    read += consumed;
-                    written += consumed;
-                    non_ascii
-                }
-            }
-        };
-        'inner: loop {
-            // At this point, `byte` is not included in `read`.
-            if byte < 0xE0 {
-                if byte >= 0x80 {
-                    // Two-byte
-                    let second = unsafe { *(bytes.get_unchecked(read + 1)) };
-                    let point = ((u16::from(byte) & 0x1F) << 6) | (u16::from(second) & 0x3F);
-                    unsafe { *(dst.get_unchecked_mut(written)) = point };
-                    read += 2;
-                    written += 1;
-                } else {
-                    // ASCII: write and go back to SIMD.
-                    unsafe { *(dst.get_unchecked_mut(written)) = u16::from(byte) };
-                    read += 1;
-                    written += 1;
-                    // Intuitively, we should go back to the outer loop only
-                    // if byte is 0x30 or above, so as to avoid trashing on
-                    // ASCII space, comma and period in non-Latin context.
-                    // However, the extra branch seems to cost more than it's
-                    // worth.
-                    continue 'outer;
-                }
-            } else if byte < 0xF0 {
-                // Three-byte
-                let second = unsafe { *(bytes.get_unchecked(read + 1)) };
-                let third = unsafe { *(bytes.get_unchecked(read + 2)) };
-                let point = ((u16::from(byte) & 0xF) << 12)
-                    | ((u16::from(second) & 0x3F) << 6)
-                    | (u16::from(third) & 0x3F);
-                unsafe { *(dst.get_unchecked_mut(written)) = point };
-                read += 3;
-                written += 1;
-            } else {
-                // Four-byte
-                let second = unsafe { *(bytes.get_unchecked(read + 1)) };
-                let third = unsafe { *(bytes.get_unchecked(read + 2)) };
-                let fourth = unsafe { *(bytes.get_unchecked(read + 3)) };
-                let point = ((u32::from(byte) & 0x7) << 18)
-                    | ((u32::from(second) & 0x3F) << 12)
-                    | ((u32::from(third) & 0x3F) << 6)
-                    | (u32::from(fourth) & 0x3F);
-                unsafe { *(dst.get_unchecked_mut(written)) = (0xD7C0 + (point >> 10)) as u16 };
-                unsafe {
-                    *(dst.get_unchecked_mut(written + 1)) = (0xDC00 + (point & 0x3FF)) as u16
-                };
-                read += 4;
-                written += 2;
-            }
-            // The comparison is always < or == and never >, but including
-            // > here to let the compiler assume that < is true if this
-            // comparison is false.
-            if read >= src.len() {
-                return written;
-            }
-            byte = bytes[read];
-            continue 'inner;
-        }
-    }
+pub fn convert_str_to_utf16(src: &str, dst: &mut [u16]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts potentially-invalid UTF-8 to valid UTF-16 signaling on error.
@@ -1625,16 +1625,16 @@ pub fn convert_str_to_utf16(src: &str, dst: &mut [u16]) -> usize {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn convert_utf8_to_utf16_without_replacement(src: &[u8], dst: &mut [u16]) -> Option<usize> {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    let (read, written) = convert_utf8_to_utf16_up_to_invalid(src, dst);
-    if read == src.len() {
-        return Some(written);
-    }
-    None
+pub fn convert_utf8_to_utf16_without_replacement(src: &[u8], dst: &mut [u16]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts potentially-invalid UTF-16 to valid UTF-8 with errors replaced
@@ -1718,16 +1718,16 @@ pub fn convert_utf16_to_utf8(src: &[u16], dst: &mut [u8]) -> usize {
 /// not allocating memory for the worst case up front. Specifically,
 /// if the input starts with or ends with an unpaired surrogate, those are
 /// replaced with the REPLACEMENT CHARACTER.
-pub fn convert_utf16_to_str_partial(src: &[u16], dst: &mut str) -> (usize, usize) {
-    let bytes: &mut [u8] = unsafe { dst.as_bytes_mut() };
-    let (read, written) = convert_utf16_to_utf8_partial(src, bytes);
-    let len = bytes.len();
-    let mut trail = written;
-    while trail < len && ((bytes[trail] & 0xC0) == 0x80) {
-        bytes[trail] = 0;
-        trail += 1;
-    }
-    (read, written)
+pub fn convert_utf16_to_str_partial(src: &[u16], dst: &mut str) -> (usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts potentially-invalid UTF-16 to valid UTF-8 with errors replaced
@@ -1761,17 +1761,17 @@ pub fn convert_utf16_to_str(src: &[u16], dst: &mut str) -> usize {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn convert_latin1_to_utf16(src: &[u8], dst: &mut [u16]) {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    // TODO: On aarch64, the safe version autovectorizes to the same unpacking
-    // instructions and this code, but, yet, the autovectorized version is
-    // faster.
-    unsafe {
-        unpack_latin1(src.as_ptr(), dst.as_mut_ptr(), src.len());
-    }
+pub fn convert_latin1_to_utf16(src: &[u8], dst: &mut [u16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts bytes whose unsigned value is interpreted as Unicode code point
@@ -1787,41 +1787,41 @@ pub fn convert_latin1_to_utf16(src: &[u8], dst: &mut [u16]) {
 /// If you want to convert into a `&mut str`, use
 /// `convert_utf16_to_str_partial()` instead of using this function
 /// together with the `unsafe` method `as_bytes_mut()` on `&mut str`.
-pub fn convert_latin1_to_utf8_partial(src: &[u8], dst: &mut [u8]) -> (usize, usize) {
-    let src_len = src.len();
-    let src_ptr = src.as_ptr();
-    let dst_ptr = dst.as_mut_ptr();
-    let dst_len = dst.len();
-    let mut total_read = 0usize;
-    let mut total_written = 0usize;
-    loop {
-        // src can't advance more than dst
-        let src_left = src_len - total_read;
-        let dst_left = dst_len - total_written;
-        let min_left = ::core::cmp::min(src_left, dst_left);
-        if let Some((non_ascii, consumed)) = unsafe {
-            ascii_to_ascii(
-                src_ptr.add(total_read),
-                dst_ptr.add(total_written),
-                min_left,
-            )
-        } {
-            total_read += consumed;
-            total_written += consumed;
-            if total_written.checked_add(2).unwrap() > dst_len {
-                return (total_read, total_written);
-            }
+pub fn convert_latin1_to_utf8_partial(src: &[u8], dst: &mut [u8]) -> (usize, usize) { unreachable!() 
 
-            total_read += 1; // consume `non_ascii`
 
-            dst[total_written] = (non_ascii >> 6) | 0xC0;
-            total_written += 1;
-            dst[total_written] = (non_ascii & 0x3F) | 0x80;
-            total_written += 1;
-            continue;
-        }
-        return (total_read + min_left, total_written + min_left);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts bytes whose unsigned value is interpreted as Unicode code point
@@ -1843,14 +1843,14 @@ pub fn convert_latin1_to_utf8_partial(src: &[u8], dst: &mut [u8]) -> (usize, usi
 /// `&mut [u8]` as the destination is not safe. If you want to convert into
 /// a `&mut str`, use `convert_utf16_to_str()` instead of this function.
 #[inline]
-pub fn convert_latin1_to_utf8(src: &[u8], dst: &mut [u8]) -> usize {
-    assert!(
-        dst.len() >= src.len() * 2,
-        "Destination must not be shorter than the source times two."
-    );
-    let (read, written) = convert_latin1_to_utf8_partial(src, dst);
-    debug_assert_eq!(read, src.len());
-    written
+pub fn convert_latin1_to_utf8(src: &[u8], dst: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Converts bytes whose unsigned value is interpreted as Unicode code point
@@ -1862,21 +1862,21 @@ pub fn convert_latin1_to_utf8(src: &[u8], dst: &mut [u8]) -> usize {
 ///
 /// If the output isn't large enough, not all input is consumed.
 #[inline]
-pub fn convert_latin1_to_str_partial(src: &[u8], dst: &mut str) -> (usize, usize) {
-    let bytes: &mut [u8] = unsafe { dst.as_bytes_mut() };
-    let (read, written) = convert_latin1_to_utf8_partial(src, bytes);
-    let len = bytes.len();
-    let mut trail = written;
-    let max = ::core::cmp::min(len, trail + MAX_STRIDE_SIZE);
-    while trail < max {
-        bytes[trail] = 0;
-        trail += 1;
-    }
-    while trail < len && ((bytes[trail] & 0xC0) == 0x80) {
-        bytes[trail] = 0;
-        trail += 1;
-    }
-    (read, written)
+pub fn convert_latin1_to_str_partial(src: &[u8], dst: &mut str) -> (usize, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts bytes whose unsigned value is interpreted as Unicode code point
@@ -1892,14 +1892,14 @@ pub fn convert_latin1_to_str_partial(src: &[u8], dst: &mut str) -> (usize, usize
 ///
 /// Panics if the destination buffer is shorter than stated above.
 #[inline]
-pub fn convert_latin1_to_str(src: &[u8], dst: &mut str) -> usize {
-    assert!(
-        dst.len() >= src.len() * 2,
-        "Destination must not be shorter than the source times two."
-    );
-    let (read, written) = convert_latin1_to_str_partial(src, dst);
-    debug_assert_eq!(read, src.len());
-    written
+pub fn convert_latin1_to_str(src: &[u8], dst: &mut str) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// If the input is valid UTF-8 representing only Unicode code points from
@@ -1925,43 +1925,43 @@ pub fn convert_latin1_to_str(src: &[u8], dst: &mut str) -> usize {
 ///
 /// If debug assertions are enabled (and not fuzzing) and the input is
 /// not in the range U+0000 to U+00FF, inclusive.
-pub fn convert_utf8_to_latin1_lossy(src: &[u8], dst: &mut [u8]) -> usize {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    non_fuzz_debug_assert!(is_utf8_latin1(src));
-    let src_len = src.len();
-    let src_ptr = src.as_ptr();
-    let dst_ptr = dst.as_mut_ptr();
-    let mut total_read = 0usize;
-    let mut total_written = 0usize;
-    loop {
-        // dst can't advance more than src
-        let src_left = src_len - total_read;
-        if let Some((non_ascii, consumed)) = unsafe {
-            ascii_to_ascii(
-                src_ptr.add(total_read),
-                dst_ptr.add(total_written),
-                src_left,
-            )
-        } {
-            total_read += consumed + 1;
-            total_written += consumed;
+pub fn convert_utf8_to_latin1_lossy(src: &[u8], dst: &mut [u8]) -> usize { unreachable!() 
 
-            if total_read == src_len {
-                return total_written;
-            }
 
-            let trail = src[total_read];
-            total_read += 1;
 
-            dst[total_written] = ((non_ascii & 0x1F) << 6) | (trail & 0x3F);
-            total_written += 1;
-            continue;
-        }
-        return total_written + src_left;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// If the input is valid UTF-16 representing only Unicode code points from
@@ -1987,15 +1987,15 @@ pub fn convert_utf8_to_latin1_lossy(src: &[u8], dst: &mut [u8]) -> usize {
 ///
 /// (Probably in future versions if debug assertions are enabled (and not
 /// fuzzing) and the input is not in the range U+0000 to U+00FF, inclusive.)
-pub fn convert_utf16_to_latin1_lossy(src: &[u16], dst: &mut [u8]) {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    // non_fuzz_debug_assert!(is_utf16_latin1(src));
-    unsafe {
-        pack_latin1(src.as_ptr(), dst.as_mut_ptr(), src.len());
-    }
+pub fn convert_utf16_to_latin1_lossy(src: &[u16], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Converts bytes whose unsigned value is interpreted as Unicode code point
@@ -2006,24 +2006,24 @@ pub fn convert_utf16_to_latin1_lossy(src: &[u16], dst: &mut [u8]) {
 ///
 /// Only available if the `alloc` feature is enabled (enabled by default).
 #[cfg(feature = "alloc")]
-pub fn decode_latin1<'a>(bytes: &'a [u8]) -> Cow<'a, str> {
-    let up_to = ascii_valid_up_to(bytes);
-    // >= makes later things optimize better than ==
-    if up_to >= bytes.len() {
-        debug_assert_eq!(up_to, bytes.len());
-        let s: &str = unsafe { ::core::str::from_utf8_unchecked(bytes) };
-        return Cow::Borrowed(s);
-    }
-    let (head, tail) = bytes.split_at(up_to);
-    let capacity = head.len() + tail.len() * 2;
-    let mut vec = Vec::with_capacity(capacity);
-    unsafe {
-        vec.set_len(capacity);
-    }
-    (&mut vec[..up_to]).copy_from_slice(head);
-    let written = convert_latin1_to_utf8(tail, &mut vec[up_to..]);
-    vec.truncate(up_to + written);
-    Cow::Owned(unsafe { String::from_utf8_unchecked(vec) })
+pub fn decode_latin1<'a>(bytes: &'a [u8]) -> Cow<'a, str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// If the input is valid UTF-8 representing only Unicode code points from
@@ -2043,57 +2043,57 @@ pub fn decode_latin1<'a>(bytes: &'a [u8]) -> Cow<'a, str> {
 ///
 /// Only available if the `alloc` feature is enabled (enabled by default).
 #[cfg(feature = "alloc")]
-pub fn encode_latin1_lossy<'a>(string: &'a str) -> Cow<'a, [u8]> {
-    let bytes = string.as_bytes();
-    let up_to = ascii_valid_up_to(bytes);
-    // >= makes later things optimize better than ==
-    if up_to >= bytes.len() {
-        debug_assert_eq!(up_to, bytes.len());
-        return Cow::Borrowed(bytes);
-    }
-    let (head, tail) = bytes.split_at(up_to);
-    let capacity = bytes.len();
-    let mut vec = Vec::with_capacity(capacity);
-    unsafe {
-        vec.set_len(capacity);
-    }
-    (&mut vec[..up_to]).copy_from_slice(head);
-    let written = convert_utf8_to_latin1_lossy(tail, &mut vec[up_to..]);
-    vec.truncate(up_to + written);
-    Cow::Owned(vec)
+pub fn encode_latin1_lossy<'a>(string: &'a str) -> Cow<'a, [u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the index of the first unpaired surrogate or, if the input is
 /// valid UTF-16 in its entirety, the length of the input.
-pub fn utf16_valid_up_to(buffer: &[u16]) -> usize {
-    utf16_valid_up_to_impl(buffer)
+pub fn utf16_valid_up_to(buffer: &[u16]) -> usize { unreachable!() 
+
 }
 
 /// Returns the index of first byte that starts an invalid byte
 /// sequence or a non-Latin1 byte sequence, or the length of the
 /// string if there are neither.
-pub fn utf8_latin1_up_to(buffer: &[u8]) -> usize {
-    is_utf8_latin1_impl(buffer).unwrap_or(buffer.len())
+pub fn utf8_latin1_up_to(buffer: &[u8]) -> usize { unreachable!() 
+
 }
 
 /// Returns the index of first byte that starts a non-Latin1 byte
 /// sequence, or the length of the string if there are none.
-pub fn str_latin1_up_to(buffer: &str) -> usize {
-    is_str_latin1_impl(buffer).unwrap_or_else(|| buffer.len())
+pub fn str_latin1_up_to(buffer: &str) -> usize { unreachable!() 
+
 }
 
 /// Replaces unpaired surrogates in the input with the REPLACEMENT CHARACTER.
 #[inline]
-pub fn ensure_utf16_validity(buffer: &mut [u16]) {
-    let mut offset = 0;
-    loop {
-        offset += utf16_valid_up_to(&buffer[offset..]);
-        if offset == buffer.len() {
-            return;
-        }
-        buffer[offset] = 0xFFFD;
-        offset += 1;
-    }
+pub fn ensure_utf16_validity(buffer: &mut [u16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Copies ASCII from source to destination up to the first non-ASCII byte
@@ -2107,18 +2107,18 @@ pub fn ensure_utf16_validity(buffer: &mut [u16]) {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn copy_ascii_to_ascii(src: &[u8], dst: &mut [u8]) -> usize {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    if let Some((_, consumed)) =
-        unsafe { ascii_to_ascii(src.as_ptr(), dst.as_mut_ptr(), src.len()) }
-    {
-        consumed
-    } else {
-        src.len()
-    }
+pub fn copy_ascii_to_ascii(src: &[u8], dst: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Copies ASCII from source to destination zero-extending it to UTF-16 up to
@@ -2133,18 +2133,18 @@ pub fn copy_ascii_to_ascii(src: &[u8], dst: &mut [u8]) -> usize {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn copy_ascii_to_basic_latin(src: &[u8], dst: &mut [u16]) -> usize {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    if let Some((_, consumed)) =
-        unsafe { ascii_to_basic_latin(src.as_ptr(), dst.as_mut_ptr(), src.len()) }
-    {
-        consumed
-    } else {
-        src.len()
-    }
+pub fn copy_ascii_to_basic_latin(src: &[u8], dst: &mut [u16]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Copies Basic Latin from source to destination narrowing it to ASCII up to
@@ -2159,18 +2159,18 @@ pub fn copy_ascii_to_basic_latin(src: &[u8], dst: &mut [u16]) -> usize {
 /// # Panics
 ///
 /// Panics if the destination buffer is shorter than stated above.
-pub fn copy_basic_latin_to_ascii(src: &[u16], dst: &mut [u8]) -> usize {
-    assert!(
-        dst.len() >= src.len(),
-        "Destination must not be shorter than the source."
-    );
-    if let Some((_, consumed)) =
-        unsafe { basic_latin_to_ascii(src.as_ptr(), dst.as_mut_ptr(), src.len()) }
-    {
-        consumed
-    } else {
-        src.len()
-    }
+pub fn copy_basic_latin_to_ascii(src: &[u16], dst: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Any copyright to the test code below this comment is dedicated to the

@@ -150,9 +150,9 @@ impl<'a, T: Float> Pow<Complex<T>> for &'a Complex<T> {
     type Output = Complex<T>;
 
     #[inline]
-    fn pow(self, exp: Complex<T>) -> Self::Output {
-        self.powc(exp)
-    }
+    fn pow(self, exp: Complex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "libm"))]
@@ -160,9 +160,9 @@ impl<'a, 'b, T: Float> Pow<&'b Complex<T>> for &'a Complex<T> {
     type Output = Complex<T>;
 
     #[inline]
-    fn pow(self, &exp: &'b Complex<T>) -> Self::Output {
-        self.powc(exp)
-    }
+    fn pow(self, &exp: &'b Complex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "libm"))]
@@ -170,9 +170,9 @@ impl<T: Float> Pow<Complex<T>> for Complex<T> {
     type Output = Complex<T>;
 
     #[inline]
-    fn pow(self, exp: Complex<T>) -> Self::Output {
-        self.powc(exp)
-    }
+    fn pow(self, exp: Complex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "libm"))]
@@ -180,7 +180,7 @@ impl<'b, T: Float> Pow<&'b Complex<T>> for Complex<T> {
     type Output = Complex<T>;
 
     #[inline]
-    fn pow(self, &exp: &'b Complex<T>) -> Self::Output {
-        self.powc(exp)
-    }
+    fn pow(self, &exp: &'b Complex<T>) -> Self::Output { unreachable!() 
+
+}
 }

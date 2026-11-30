@@ -8,13 +8,13 @@ use crate::Block;
 /// This is useful for implementing GHASH in terms of POLYVAL.
 ///
 /// [1]: https://tools.ietf.org/html/rfc8452#appendix-A
-pub fn mulx(block: &Block) -> Block {
-    let mut v = u128::from_le_bytes((*block).into());
-    let v_hi = v >> 127;
+pub fn mulx(block: &Block) -> Block { unreachable!() 
 
-    v <<= 1;
-    v ^= v_hi ^ (v_hi << 127) ^ (v_hi << 126) ^ (v_hi << 121);
-    v.to_le_bytes().into()
+
+
+
+
+
 }
 
 #[cfg(test)]

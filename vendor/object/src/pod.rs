@@ -47,21 +47,21 @@ pub fn from_bytes<T: Pod>(data: &[u8]) -> Result<(&T, &[u8])> {
 ///
 /// Returns an error if the byte slice is too short or the alignment is invalid.
 #[inline]
-pub fn from_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<(&mut T, &mut [u8])> {
-    let size = mem::size_of::<T>();
-    if size > data.len() {
-        return Err(());
-    }
-    let (data, tail) = data.split_at_mut(size);
-    let ptr = data.as_mut_ptr();
-    if (ptr as usize) % mem::align_of::<T>() != 0 {
-        return Err(());
-    }
-    // Safety:
-    // The alignment and size are checked by this function.
-    // The Pod trait ensures the type is valid to cast from bytes.
-    let val = unsafe { &mut *ptr.cast() };
-    Ok((val, tail))
+pub fn from_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<(&mut T, &mut [u8])> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Cast the head of a byte slice to a slice of a `Pod` type.
@@ -93,21 +93,21 @@ pub fn slice_from_bytes<T: Pod>(data: &[u8], count: usize) -> Result<(&[T], &[u8
 pub fn slice_from_bytes_mut<T: Pod>(
     data: &mut [u8],
     count: usize,
-) -> Result<(&mut [T], &mut [u8])> {
-    let size = count.checked_mul(mem::size_of::<T>()).ok_or(())?;
-    if size > data.len() {
-        return Err(());
-    }
-    let (data, tail) = data.split_at_mut(size);
-    let ptr = data.as_mut_ptr();
-    if (ptr as usize) % mem::align_of::<T>() != 0 {
-        return Err(());
-    }
-    // Safety:
-    // The alignment and size are checked by this function.
-    // The Pod trait ensures the type is valid to cast from bytes.
-    let slice = unsafe { slice::from_raw_parts_mut(ptr.cast(), count) };
-    Ok((slice, tail))
+) -> Result<(&mut [T], &mut [u8])> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Cast all of a byte slice to a slice of a `Pod` type.
@@ -133,13 +133,13 @@ pub fn slice_from_all_bytes<T: Pod>(data: &[u8]) -> Result<&[T]> {
 /// Returns an error if the size of the byte slice is not an exact multiple
 /// of the type size, or the alignment is invalid.
 #[inline]
-pub fn slice_from_all_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<&mut [T]> {
-    let count = data.len() / mem::size_of::<T>();
-    let (slice, tail) = slice_from_bytes_mut(data, count)?;
-    if !tail.is_empty() {
-        return Err(());
-    }
-    Ok(slice)
+pub fn slice_from_all_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<&mut [T]> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Cast a `Pod` type to a byte slice.
@@ -155,13 +155,13 @@ pub fn bytes_of<T: Pod>(val: &T) -> &[u8] {
 
 /// Cast a `Pod` type to a mutable byte slice.
 #[inline]
-pub fn bytes_of_mut<T: Pod>(val: &mut T) -> &mut [u8] {
-    let size = mem::size_of::<T>();
-    // Safety:
-    // Any alignment is allowed.
-    // The size is determined in this function.
-    // The Pod trait ensures the type is valid to cast to bytes.
-    unsafe { slice::from_raw_parts_mut(slice::from_mut(val).as_mut_ptr().cast(), size) }
+pub fn bytes_of_mut<T: Pod>(val: &mut T) -> &mut [u8] { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Cast a slice of a `Pod` type to a byte slice.
@@ -177,13 +177,13 @@ pub fn bytes_of_slice<T: Pod>(val: &[T]) -> &[u8] {
 
 /// Cast a slice of a `Pod` type to a mutable byte slice.
 #[inline]
-pub fn bytes_of_slice_mut<T: Pod>(val: &mut [T]) -> &mut [u8] {
-    let size = val.len().wrapping_mul(mem::size_of::<T>());
-    // Safety:
-    // Any alignment is allowed.
-    // The size is determined in this function.
-    // The Pod trait ensures the type is valid to cast to bytes.
-    unsafe { slice::from_raw_parts_mut(val.as_mut_ptr().cast(), size) }
+pub fn bytes_of_slice_mut<T: Pod>(val: &mut [T]) -> &mut [u8] { unreachable!() 
+
+
+
+
+
+
 }
 
 macro_rules! unsafe_impl_pod {

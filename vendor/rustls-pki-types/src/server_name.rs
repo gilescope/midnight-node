@@ -135,41 +135,41 @@ impl From<IpAddr> for ServerName<'_> {
 
 #[cfg(feature = "std")]
 impl From<std::net::IpAddr> for ServerName<'_> {
-    fn from(addr: std::net::IpAddr) -> Self {
-        Self::IpAddress(addr.into())
-    }
+    fn from(addr: std::net::IpAddr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv4Addr> for ServerName<'_> {
-    fn from(v4: Ipv4Addr) -> Self {
-        Self::IpAddress(IpAddr::V4(v4))
-    }
+    fn from(v4: Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for ServerName<'_> {
-    fn from(v6: Ipv6Addr) -> Self {
-        Self::IpAddress(IpAddr::V6(v6))
-    }
+    fn from(v6: Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::net::Ipv4Addr> for ServerName<'_> {
-    fn from(v4: std::net::Ipv4Addr) -> Self {
-        Self::IpAddress(IpAddr::V4(v4.into()))
-    }
+    fn from(v4: std::net::Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::net::Ipv6Addr> for ServerName<'_> {
-    fn from(v6: std::net::Ipv6Addr) -> Self {
-        Self::IpAddress(IpAddr::V6(v6.into()))
-    }
+    fn from(v6: std::net::Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<DnsName<'a>> for ServerName<'a> {
-    fn from(dns_name: DnsName<'a>) -> Self {
-        Self::DnsName(dns_name)
-    }
+    fn from(dns_name: DnsName<'a>) -> Self { unreachable!() 
+
+}
 }
 
 /// A type which encapsulates a string (borrowed or owned) that is a syntactically valid DNS name.
@@ -224,9 +224,9 @@ impl<'a> DnsName<'a> {
 impl TryFrom<String> for DnsName<'static> {
     type Error = InvalidDnsNameError;
 
-    fn try_from(value: String) -> Result<Self, Self::Error> {
-        Self::try_from_string(value).map_err(|_| InvalidDnsNameError)
-    }
+    fn try_from(value: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for DnsName<'a> {
@@ -428,16 +428,16 @@ impl From<IpAddr> for std::net::IpAddr {
 
 #[cfg(feature = "std")]
 impl From<std::net::Ipv4Addr> for IpAddr {
-    fn from(v4: std::net::Ipv4Addr) -> Self {
-        Self::V4(v4.into())
-    }
+    fn from(v4: std::net::Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::net::Ipv6Addr> for IpAddr {
-    fn from(v6: std::net::Ipv6Addr) -> Self {
-        Self::V6(v6.into())
-    }
+    fn from(v6: std::net::Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 /// `no_std` implementation of `std::net::Ipv4Addr`.
@@ -449,9 +449,9 @@ impl From<std::net::Ipv6Addr> for IpAddr {
 pub struct Ipv4Addr([u8; 4]);
 
 impl From<[u8; 4]> for Ipv4Addr {
-    fn from(value: [u8; 4]) -> Self {
-        Self(value)
-    }
+    fn from(value: [u8; 4]) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<&str> for Ipv4Addr {
@@ -779,12 +779,12 @@ use parser::{AddrKind, Parser};
 pub struct AddrParseError(AddrKind);
 
 impl fmt::Display for AddrParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self.0 {
-            AddrKind::Ipv4 => "invalid IPv4 address syntax",
-            AddrKind::Ipv6 => "invalid IPv6 address syntax",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -20,27 +20,27 @@ pub struct PollSemaphore {
 
 impl PollSemaphore {
     /// Create a new `PollSemaphore`.
-    pub fn new(semaphore: Arc<Semaphore>) -> Self {
-        Self {
-            semaphore,
-            permit_fut: None,
-        }
-    }
+    pub fn new(semaphore: Arc<Semaphore>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Closes the semaphore.
-    pub fn close(&self) {
-        self.semaphore.close();
-    }
+    pub fn close(&self) { unreachable!() 
+
+}
 
     /// Obtain a clone of the inner semaphore.
-    pub fn clone_inner(&self) -> Arc<Semaphore> {
-        self.semaphore.clone()
-    }
+    pub fn clone_inner(&self) -> Arc<Semaphore> { unreachable!() 
+
+}
 
     /// Get back the inner semaphore.
-    pub fn into_inner(self) -> Arc<Semaphore> {
-        self.semaphore
-    }
+    pub fn into_inner(self) -> Arc<Semaphore> { unreachable!() 
+
+}
 
     /// Poll to acquire a permit from the semaphore.
     ///
@@ -55,9 +55,9 @@ impl PollSemaphore {
     /// semaphore is closed. Note that on multiple calls to `poll_acquire`, only
     /// the `Waker` from the `Context` passed to the most recent call is
     /// scheduled to receive a wakeup.
-    pub fn poll_acquire(&mut self, cx: &mut Context<'_>) -> Poll<Option<OwnedSemaphorePermit>> {
-        self.poll_acquire_many(cx, 1)
-    }
+    pub fn poll_acquire(&mut self, cx: &mut Context<'_>) -> Poll<Option<OwnedSemaphorePermit>> { unreachable!() 
+
+}
 
     /// Poll to acquire many permits from the semaphore.
     ///
@@ -76,47 +76,47 @@ impl PollSemaphore {
         &mut self,
         cx: &mut Context<'_>,
         permits: u32,
-    ) -> Poll<Option<OwnedSemaphorePermit>> {
-        let permit_future = match self.permit_fut.as_mut() {
-            Some((prev_permits, fut)) if *prev_permits == permits => fut,
-            Some((old_permits, fut_box)) => {
-                // We're requesting a different number of permits, so replace the future
-                // and record the new amount.
-                let fut = Arc::clone(&self.semaphore).acquire_many_owned(permits);
-                fut_box.set(fut);
-                *old_permits = permits;
-                fut_box
-            }
-            None => {
-                // avoid allocations completely if we can grab a permit immediately
-                match Arc::clone(&self.semaphore).try_acquire_many_owned(permits) {
-                    Ok(permit) => return Poll::Ready(Some(permit)),
-                    Err(TryAcquireError::Closed) => return Poll::Ready(None),
-                    Err(TryAcquireError::NoPermits) => {}
-                }
+    ) -> Poll<Option<OwnedSemaphorePermit>> { unreachable!() 
 
-                let next_fut = Arc::clone(&self.semaphore).acquire_many_owned(permits);
-                &mut self
-                    .permit_fut
-                    .get_or_insert((permits, ReusableBoxFuture::new(next_fut)))
-                    .1
-            }
-        };
 
-        let result = ready!(permit_future.poll(cx));
 
-        // Assume we'll request the same amount of permits in a subsequent call.
-        let next_fut = Arc::clone(&self.semaphore).acquire_many_owned(permits);
-        permit_future.set(next_fut);
 
-        match result {
-            Ok(permit) => Poll::Ready(Some(permit)),
-            Err(_closed) => {
-                self.permit_fut = None;
-                Poll::Ready(None)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the current number of available permits.
     ///
@@ -124,9 +124,9 @@ impl PollSemaphore {
     /// `tokio::sync::Semaphore` type.
     ///
     /// [`Semaphore::available_permits`]: tokio::sync::Semaphore::available_permits
-    pub fn available_permits(&self) -> usize {
-        self.semaphore.available_permits()
-    }
+    pub fn available_permits(&self) -> usize { unreachable!() 
+
+}
 
     /// Adds `n` new permits to the semaphore.
     ///
@@ -137,35 +137,35 @@ impl PollSemaphore {
     /// `tokio::sync::Semaphore` type.
     ///
     /// [`Semaphore::add_permits`]: tokio::sync::Semaphore::add_permits
-    pub fn add_permits(&self, n: usize) {
-        self.semaphore.add_permits(n);
-    }
+    pub fn add_permits(&self, n: usize) { unreachable!() 
+
+}
 }
 
 impl Stream for PollSemaphore {
     type Item = OwnedSemaphorePermit;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<OwnedSemaphorePermit>> {
-        Pin::into_inner(self).poll_acquire(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<OwnedSemaphorePermit>> { unreachable!() 
+
+}
 }
 
 impl Clone for PollSemaphore {
-    fn clone(&self) -> PollSemaphore {
-        PollSemaphore::new(self.clone_inner())
-    }
+    fn clone(&self) -> PollSemaphore { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for PollSemaphore {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PollSemaphore")
-            .field("semaphore", &self.semaphore)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<Semaphore> for PollSemaphore {
-    fn as_ref(&self) -> &Semaphore {
-        &self.semaphore
-    }
+    fn as_ref(&self) -> &Semaphore { unreachable!() 
+
+}
 }

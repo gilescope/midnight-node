@@ -40,31 +40,31 @@ fn mul64(a: u32, b: u32) -> u64 {
 
 impl Poly1305 {
     /// Create a new `Poly1305` context using the key (32 bytes)
-    pub fn new(key: &[u8]) -> Self {
-        assert!(key.len() == 32);
-        let mut poly = Poly1305 {
-            r: [0u32; 5],
-            h: [0u32; 5],
-            pad: [0u32; 4],
-            leftover: 0,
-            buffer: [0u8; 16],
-            finalized: false,
-        };
+    pub fn new(key: &[u8]) -> Self { unreachable!() 
 
-        // r &= 0xffffffc0ffffffc0ffffffc0fffffff
-        poly.r[0] = (read_u32_le(&key[0..4])) & 0x3ffffff;
-        poly.r[1] = (read_u32_le(&key[3..7]) >> 2) & 0x3ffff03;
-        poly.r[2] = (read_u32_le(&key[6..10]) >> 4) & 0x3ffc0ff;
-        poly.r[3] = (read_u32_le(&key[9..13]) >> 6) & 0x3f03fff;
-        poly.r[4] = (read_u32_le(&key[12..16]) >> 8) & 0x00fffff;
 
-        poly.pad[0] = read_u32_le(&key[16..20]);
-        poly.pad[1] = read_u32_le(&key[20..24]);
-        poly.pad[2] = read_u32_le(&key[24..28]);
-        poly.pad[3] = read_u32_le(&key[28..32]);
 
-        poly
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[rustfmt::skip]
     fn block(&mut self, m: &[u8]) {
@@ -187,67 +187,67 @@ impl Poly1305 {
 }
 
 impl Mac for Poly1305 {
-    fn input(&mut self, data: &[u8]) {
-        assert!(!self.finalized);
-        let mut m = data;
+    fn input(&mut self, data: &[u8]) { unreachable!() 
 
-        if self.leftover > 0 {
-            let want = min(16 - self.leftover, m.len());
 
-            #[allow(clippy::needless_range_loop)]
-            for i in 0..want {
-                self.buffer[self.leftover + i] = m[i];
-            }
-            m = &m[want..];
-            self.leftover += want;
 
-            if self.leftover < 16 {
-                return;
-            }
 
-            // self.block(self.buffer[..]);
-            let tmp = self.buffer;
-            self.block(&tmp);
 
-            self.leftover = 0;
-        }
 
-        while m.len() >= 16 {
-            self.block(&m[0..16]);
-            m = &m[16..];
-        }
 
-        self.buffer[..m.len()].copy_from_slice(&m[..]);
 
-        self.leftover = m.len();
-    }
 
-    fn reset(&mut self) {
-        self.h = [0u32; 5];
-        self.leftover = 0;
-        self.finalized = false;
-    }
 
-    fn result(&mut self) -> MacResult {
-        let mut mac = [0u8; 16];
-        self.raw_result(&mut mac);
-        MacResult::new(&mac[..])
-    }
 
-    fn raw_result(&mut self, output: &mut [u8]) {
-        assert!(output.len() >= 16);
-        if !self.finalized {
-            self.finish();
-        }
-        write_u32_le(&mut output[0..4], self.h[0]);
-        write_u32_le(&mut output[4..8], self.h[1]);
-        write_u32_le(&mut output[8..12], self.h[2]);
-        write_u32_le(&mut output[12..16], self.h[3]);
-    }
 
-    fn output_bytes(&self) -> usize {
-        16
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+
+
+}
+
+    fn result(&mut self) -> MacResult { unreachable!() 
+
+
+
+}
+
+    fn raw_result(&mut self, output: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn output_bytes(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

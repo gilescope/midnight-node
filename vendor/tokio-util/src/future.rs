@@ -92,9 +92,9 @@ pub trait FutureExt: Future {
     ) -> WithCancellationTokenFuture<'_, Self>
     where
         Self: Sized,
-    {
-        WithCancellationTokenFuture::new(cancellation_token, self)
-    }
+    { unreachable!() 
+
+}
 
     /// Similar to [`CancellationToken::run_until_cancelled_owned`],
     /// but with the advantage that it is easier to write fluent call chains.
@@ -129,9 +129,9 @@ pub trait FutureExt: Future {
     ) -> WithCancellationTokenFutureOwned<Self>
     where
         Self: Sized,
-    {
-        WithCancellationTokenFutureOwned::new(cancellation_token, self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Future + ?Sized> FutureExt for T {}

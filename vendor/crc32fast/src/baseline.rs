@@ -22,9 +22,9 @@ impl State {
         self.state = 0;
     }
 
-    pub fn combine(&mut self, other: u32, amount: u64) {
-        self.state = crate::combine::combine(self.state, other, amount);
-    }
+    pub fn combine(&mut self, other: u32, amount: u64) { unreachable!() 
+
+}
 }
 
 pub(crate) fn update_fast_16(prev: u32, mut buf: &[u8]) -> u32 {

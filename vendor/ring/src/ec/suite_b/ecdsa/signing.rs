@@ -48,9 +48,9 @@ enum AlgorithmID {
 derive_debug_via_id!(EcdsaSigningAlgorithm);
 
 impl PartialEq for EcdsaSigningAlgorithm {
-    fn eq(&self, other: &Self) -> bool {
-        self.id == other.id
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for EcdsaSigningAlgorithm {}
@@ -82,16 +82,16 @@ impl EcdsaKeyPair {
     pub fn generate_pkcs8(
         alg: &'static EcdsaSigningAlgorithm,
         rng: &dyn rand::SecureRandom,
-    ) -> Result<pkcs8::Document, error::Unspecified> {
-        let cpu = cpu::features();
-        let private_key = ec::Seed::generate(alg.curve, rng, cpu)?;
-        let public_key = private_key.compute_public_key(cpu)?;
-        Ok(pkcs8::wrap_key(
-            alg.pkcs8_template,
-            private_key.bytes_less_safe(),
-            public_key.as_ref(),
-        ))
-    }
+    ) -> Result<pkcs8::Document, error::Unspecified> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Constructs an ECDSA key pair by parsing an unencrypted PKCS#8 v1
     /// id-ecPublicKey `ECPrivateKey` key.
@@ -138,15 +138,15 @@ impl EcdsaKeyPair {
         private_key: &[u8],
         public_key: &[u8],
         rng: &dyn rand::SecureRandom,
-    ) -> Result<Self, error::KeyRejected> {
-        let key_pair = ec::suite_b::key_pair_from_bytes(
-            alg.curve,
-            untrusted::Input::from(private_key),
-            untrusted::Input::from(public_key),
-            cpu::features(),
-        )?;
-        Self::new(alg, key_pair, rng)
-    }
+    ) -> Result<Self, error::KeyRejected> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn new(
         alg: &'static EcdsaSigningAlgorithm,
@@ -386,16 +386,16 @@ impl AsRef<[u8]> for PublicKey {
     }
 }
 
-fn format_rs_fixed(ops: &'static ScalarOps, r: &Scalar, s: &Scalar, out: &mut [u8]) -> usize {
-    let scalar_len = ops.scalar_bytes_len();
+fn format_rs_fixed(ops: &'static ScalarOps, r: &Scalar, s: &Scalar, out: &mut [u8]) -> usize { unreachable!() 
 
-    let (r_out, rest) = out.split_at_mut(scalar_len);
-    limb::big_endian_from_limbs(ops.leak_limbs(r), r_out);
 
-    let (s_out, _) = rest.split_at_mut(scalar_len);
-    limb::big_endian_from_limbs(ops.leak_limbs(s), s_out);
 
-    2 * scalar_len
+
+
+
+
+
+
 }
 
 fn format_rs_asn1(ops: &'static ScalarOps, r: &Scalar, s: &Scalar, out: &mut [u8]) -> usize {

@@ -130,27 +130,27 @@ impl TcpListener {
     ///
     /// This value sets the time-to-live field that is used in every packet sent
     /// from this socket.
-    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> {
-        self.inner.set_ttl(ttl)
-    }
+    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IP_TTL` option for this socket.
     ///
     /// For more information about this option, see [`set_ttl`][link].
     ///
     /// [link]: #method.set_ttl
-    pub fn ttl(&self) -> io::Result<u32> {
-        self.inner.ttl()
-    }
+    pub fn ttl(&self) -> io::Result<u32> { unreachable!() 
+
+}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///
     /// This will retrieve the stored error in the underlying socket, clearing
     /// the field in the process. This can be useful for checking errors between
     /// calls.
-    pub fn take_error(&self) -> io::Result<Option<io::Error>> {
-        self.inner.take_error()
-    }
+    pub fn take_error(&self) -> io::Result<Option<io::Error>> { unreachable!() 
+
+}
 }
 
 impl event::Source for TcpListener {
@@ -168,9 +168,9 @@ impl event::Source for TcpListener {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
         self.inner.deregister(registry)
@@ -178,9 +178,9 @@ impl event::Source for TcpListener {
 }
 
 impl fmt::Debug for TcpListener {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
@@ -292,19 +292,19 @@ impl From<OwnedSocket> for TcpListener {
 }
 
 impl From<TcpListener> for net::TcpListener {
-    fn from(listener: TcpListener) -> Self {
-        // Safety: This is safe since we are extracting the raw fd from a well-constructed
-        // mio::net::TcpListener which ensures that we actually pass in a valid file
-        // descriptor/socket
-        unsafe {
-            #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
-            {
-                net::TcpListener::from_raw_fd(listener.into_raw_fd())
-            }
-            #[cfg(windows)]
-            {
-                net::TcpListener::from_raw_socket(listener.into_raw_socket())
-            }
-        }
-    }
+    fn from(listener: TcpListener) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

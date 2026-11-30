@@ -24,9 +24,9 @@ impl EucKrDecoder {
         VariantDecoder::EucKr(EucKrDecoder { lead: None })
     }
 
-    pub fn in_neutral_state(&self) -> bool {
-        self.lead.is_none()
-    }
+    pub fn in_neutral_state(&self) -> bool { unreachable!() 
+
+}
 
     fn plus_one_if_lead(&self, byte_length: usize) -> Option<usize> {
         byte_length.checked_add(match self.lead {
@@ -35,9 +35,9 @@ impl EucKrDecoder {
         })
     }
 
-    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> {
-        self.plus_one_if_lead(byte_length)
-    }
+    pub fn max_utf16_buffer_length(&self, byte_length: usize) -> Option<usize> { unreachable!() 
+
+}
 
     pub fn max_utf8_buffer_length_without_replacement(&self, byte_length: usize) -> Option<usize> {
         // worst case: 2 to 3
@@ -185,44 +185,44 @@ impl EucKrDecoder {
         true);
 }
 
-fn ksx1001_encode_misc(bmp: u16) -> Option<(usize, usize)> {
-    if in_inclusive_range16(bmp, 0x3000, 0x3015) {
-        if let Some(pos) = position(&KSX1001_SYMBOLS[..(0xAB - 0x60)], bmp) {
-            return Some((0xA1, pos + 0xA1));
-        }
-    }
-    if let Some(other_pointer) = ksx1001_other_encode(bmp) {
-        let other_lead = ((other_pointer as usize) / 94) + (0x81 + 0x22);
-        let other_trail = ((other_pointer as usize) % 94) + 0xA1;
-        return Some((other_lead, other_trail));
-    }
-    if in_range16(bmp, 0x00AA, 0x0168) {
-        // Latin
-        if let Some(pos) = position(&KSX1001_LOWERCASE[..], bmp) {
-            return Some((0x81 + 0x28, 0xA1 + pos));
-        }
-        if let Some(pos) = position(&KSX1001_UPPERCASE[..], bmp) {
-            return Some((0x81 + 0x27, 0xA1 + pos));
-        }
-    } else if in_range16(bmp, 0x2500, 0x254C) {
-        if let Some(pos) = position(&KSX1001_BOX[..], bmp) {
-            return Some((0x81 + 0x25, 0xA1 + pos));
-        }
-    }
-    if in_inclusive_range16(bmp, 0x2015, 0x266D)
-        || in_inclusive_range16(bmp, 0x321C, 0x33D8)
-        || in_inclusive_range16(bmp, 0xFF3C, 0xFFE5)
-        || in_inclusive_range16(bmp, 0x00A1, 0x00F7)
-        || in_inclusive_range16(bmp, 0x02C7, 0x02DD)
-    {
-        if let Some(pos) = position(&KSX1001_SYMBOLS[3..], bmp) {
-            if pos < (94 - 3) {
-                return Some((0xA1, pos + 0xA1 + 3));
-            }
-            return Some((0xA2, pos - (94 - 3) + 0xA1));
-        }
-    }
-    None
+fn ksx1001_encode_misc(bmp: u16) -> Option<(usize, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "fast-hangul-encode"))]
@@ -291,23 +291,23 @@ fn ksx1001_encode_hanja(bmp: u16) -> Option<(u8, u8)> {
 pub struct EucKrEncoder;
 
 impl EucKrEncoder {
-    pub fn new(encoding: &'static Encoding) -> Encoder {
-        Encoder::new(encoding, VariantEncoder::EucKr(EucKrEncoder))
-    }
+    pub fn new(encoding: &'static Encoding) -> Encoder { unreachable!() 
+
+}
 
     pub fn max_buffer_length_from_utf16_without_replacement(
         &self,
         u16_length: usize,
-    ) -> Option<usize> {
-        u16_length.checked_mul(2)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+}
 
     pub fn max_buffer_length_from_utf8_without_replacement(
         &self,
         byte_length: usize,
-    ) -> Option<usize> {
-        byte_length.checked_add(1)
-    }
+    ) -> Option<usize> { unreachable!() 
+
+}
 
     ascii_compatible_bmp_encoder_functions!(
         {

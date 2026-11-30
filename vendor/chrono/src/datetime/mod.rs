@@ -105,9 +105,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
         since = "0.4.27",
         note = "Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead"
     )]
-    pub fn from_utc(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> {
-        DateTime { datetime, offset }
-    }
+    pub fn from_utc(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` from a `NaiveDateTime` in *local* time and an `Offset`.
     ///
@@ -123,11 +123,11 @@ impl<Tz: TimeZone> DateTime<Tz> {
         since = "0.4.27",
         note = "Use TimeZone::from_local_datetime() or NaiveDateTime::and_local_timezone instead"
     )]
-    pub fn from_local(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> {
-        let datetime_utc = datetime - offset.fix();
+    pub fn from_local(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> { unreachable!() 
 
-        DateTime { datetime: datetime_utc, offset }
-    }
+
+
+}
 
     /// Retrieves the date component with an associated timezone.
     ///
@@ -146,9 +146,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
     #[deprecated(since = "0.4.23", note = "Use `date_naive()` instead")]
     #[allow(deprecated)]
     #[must_use]
-    pub fn date(&self) -> Date<Tz> {
-        Date::from_utc(self.naive_local().date(), self.offset.clone())
-    }
+    pub fn date(&self) -> Date<Tz> { unreachable!() 
+
+}
 
     /// Retrieves the date component.
     ///
@@ -400,9 +400,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// Retrieves an associated time zone.
     #[inline]
     #[must_use]
-    pub fn timezone(&self) -> Tz {
-        TimeZone::from_offset(&self.offset)
-    }
+    pub fn timezone(&self) -> Tz { unreachable!() 
+
+}
 
     /// Changes the associated time zone.
     /// The returned `DateTime` references the same instant of time from the perspective of the
@@ -417,9 +417,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// This is useful for converting a generic `DateTime<Tz: Timezone>` to `DateTime<FixedOffset>`.
     #[inline]
     #[must_use]
-    pub fn fixed_offset(&self) -> DateTime<FixedOffset> {
-        self.with_timezone(&self.offset().fix())
-    }
+    pub fn fixed_offset(&self) -> DateTime<FixedOffset> { unreachable!() 
+
+}
 
     /// Turn this `DateTime` into a `DateTime<Utc>`, dropping the offset and associated timezone
     /// information.
@@ -436,11 +436,11 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// Returns `None` if the resulting date would be out of range.
     #[inline]
     #[must_use]
-    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> {
-        let datetime = self.datetime.checked_add_signed(rhs)?;
-        let tz = self.timezone();
-        Some(tz.from_utc_datetime(&datetime))
-    }
+    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+
+}
 
     /// Adds given `Months` to the current date and time.
     ///
@@ -456,15 +456,15 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless `months` is zero).
     #[must_use]
-    pub fn checked_add_months(self, months: Months) -> Option<DateTime<Tz>> {
-        // `NaiveDate::checked_add_months` has a fast path for `Months(0)` that does not validate
-        // the resulting date, with which we can return `Some` even for an out of range local
-        // datetime.
-        self.overflowing_naive_local()
-            .checked_add_months(months)?
-            .and_local_timezone(Tz::from_offset(&self.offset))
-            .single()
-    }
+    pub fn checked_add_months(self, months: Months) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Subtracts given `TimeDelta` from the current date and time.
     ///
@@ -473,11 +473,11 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// Returns `None` if the resulting date would be out of range.
     #[inline]
     #[must_use]
-    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> {
-        let datetime = self.datetime.checked_sub_signed(rhs)?;
-        let tz = self.timezone();
-        Some(tz.from_utc_datetime(&datetime))
-    }
+    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+
+}
 
     /// Subtracts given `Months` from the current date and time.
     ///
@@ -493,15 +493,15 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless `months` is zero).
     #[must_use]
-    pub fn checked_sub_months(self, months: Months) -> Option<DateTime<Tz>> {
-        // `NaiveDate::checked_sub_months` has a fast path for `Months(0)` that does not validate
-        // the resulting date, with which we can return `Some` even for an out of range local
-        // datetime.
-        self.overflowing_naive_local()
-            .checked_sub_months(months)?
-            .and_local_timezone(Tz::from_offset(&self.offset))
-            .single()
-    }
+    pub fn checked_sub_months(self, months: Months) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add a duration in [`Days`] to the date part of the `DateTime`.
     ///
@@ -513,18 +513,18 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless `days` is zero).
     #[must_use]
-    pub fn checked_add_days(self, days: Days) -> Option<Self> {
-        if days == Days::new(0) {
-            return Some(self);
-        }
-        // `NaiveDate::add_days` has a fast path if the result remains within the same year, that
-        // does not validate the resulting date. This allows us to return `Some` even for an out of
-        // range local datetime when adding `Days(0)`.
-        self.overflowing_naive_local()
-            .checked_add_days(days)
-            .and_then(|dt| self.timezone().from_local_datetime(&dt).single())
-            .filter(|dt| dt <= &DateTime::<Utc>::MAX_UTC)
-    }
+    pub fn checked_add_days(self, days: Days) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Subtract a duration in [`Days`] from the date part of the `DateTime`.
     ///
@@ -536,15 +536,15 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless `days` is zero).
     #[must_use]
-    pub fn checked_sub_days(self, days: Days) -> Option<Self> {
-        // `NaiveDate::add_days` has a fast path if the result remains within the same year, that
-        // does not validate the resulting date. This allows us to return `Some` even for an out of
-        // range local datetime when adding `Days(0)`.
-        self.overflowing_naive_local()
-            .checked_sub_days(days)
-            .and_then(|dt| self.timezone().from_local_datetime(&dt).single())
-            .filter(|dt| dt >= &DateTime::<Utc>::MIN_UTC)
-    }
+    pub fn checked_sub_days(self, days: Days) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Subtracts another `DateTime` from the current date and time.
     /// This does not overflow or underflow at all.
@@ -553,9 +553,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
     pub fn signed_duration_since<Tz2: TimeZone>(
         self,
         rhs: impl Borrow<DateTime<Tz2>>,
-    ) -> TimeDelta {
-        self.datetime.signed_duration_since(rhs.borrow().datetime)
-    }
+    ) -> TimeDelta { unreachable!() 
+
+}
 
     /// Returns a view to the naive UTC datetime.
     #[inline]
@@ -596,21 +596,21 @@ impl<Tz: TimeZone> DateTime<Tz> {
     ///
     /// Returns `None` if `base > self`.
     #[must_use]
-    pub fn years_since(&self, base: Self) -> Option<u32> {
-        let mut years = self.year() - base.year();
-        let earlier_time =
-            (self.month(), self.day(), self.time()) < (base.month(), base.day(), base.time());
+    pub fn years_since(&self, base: Self) -> Option<u32> { unreachable!() 
 
-        years -= match earlier_time {
-            true => 1,
-            false => 0,
-        };
 
-        match years >= 0 {
-            true => Some(years as u32),
-            false => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an RFC 2822 date and time string such as `Tue, 1 Jul 2003 10:52:37 +0200`.
     ///
@@ -621,12 +621,12 @@ impl<Tz: TimeZone> DateTime<Tz> {
     #[cfg(feature = "alloc")]
     #[must_use]
     #[track_caller]
-    pub fn to_rfc2822(&self) -> String {
-        let mut result = String::with_capacity(32);
-        write_rfc2822(&mut result, self.overflowing_naive_local(), self.offset.fix())
-            .expect("date cannot be represented by RFC 2822");
-        result
-    }
+    pub fn to_rfc2822(&self) -> String { unreachable!() 
+
+
+
+
+}
 
     /// Returns an RFC 3339 and ISO 8601 date and time string such as `1996-12-19T16:39:57-08:00`.
     #[cfg(feature = "alloc")]
@@ -674,12 +674,12 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// ```
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub fn to_rfc3339_opts(&self, secform: SecondsFormat, use_z: bool) -> String {
-        let mut result = String::with_capacity(38);
-        write_rfc3339(&mut result, self.naive_local(), self.offset.fix(), secform, use_z)
-            .expect("writing rfc3339 datetime to string should never fail");
-        result
-    }
+    pub fn to_rfc3339_opts(&self, secform: SecondsFormat, use_z: bool) -> String { unreachable!() 
+
+
+
+
+}
 
     /// Set the time to a new fixed time on the existing date.
     ///
@@ -703,9 +703,9 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// # }
     /// ```
     #[must_use]
-    pub fn with_time(&self, time: NaiveTime) -> LocalResult<Self> {
-        self.timezone().from_local_datetime(&self.overflowing_naive_local().date().and_time(time))
-    }
+    pub fn with_time(&self, time: NaiveTime) -> LocalResult<Self> { unreachable!() 
+
+}
 
     /// The minimum possible `DateTime<Utc>`.
     pub const MIN_UTC: DateTime<Utc> = DateTime { datetime: NaiveDateTime::MIN, offset: Utc };
@@ -919,22 +919,22 @@ impl DateTime<Utc> {
 }
 
 impl Default for DateTime<Utc> {
-    fn default() -> Self {
-        Utc.from_utc_datetime(&NaiveDateTime::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "clock")]
 impl Default for DateTime<Local> {
-    fn default() -> Self {
-        Local.from_utc_datetime(&NaiveDateTime::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for DateTime<FixedOffset> {
-    fn default() -> Self {
-        FixedOffset::west_opt(0).unwrap().from_utc_datetime(&NaiveDateTime::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<Utc>` instance into a `DateTime<FixedOffset>` instance.
@@ -943,9 +943,9 @@ impl From<DateTime<Utc>> for DateTime<FixedOffset> {
     ///
     /// Conversion is done via [`DateTime::with_timezone`]. Note that the converted value returned by
     /// this will be created with a fixed timezone offset of 0.
-    fn from(src: DateTime<Utc>) -> Self {
-        src.with_timezone(&FixedOffset::east_opt(0).unwrap())
-    }
+    fn from(src: DateTime<Utc>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<Utc>` instance into a `DateTime<Local>` instance.
@@ -954,9 +954,9 @@ impl From<DateTime<Utc>> for DateTime<Local> {
     /// Convert this `DateTime<Utc>` instance into a `DateTime<Local>` instance.
     ///
     /// Conversion is performed via [`DateTime::with_timezone`], accounting for the difference in timezones.
-    fn from(src: DateTime<Utc>) -> Self {
-        src.with_timezone(&Local)
-    }
+    fn from(src: DateTime<Utc>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<FixedOffset>` instance into a `DateTime<Utc>` instance.
@@ -965,9 +965,9 @@ impl From<DateTime<FixedOffset>> for DateTime<Utc> {
     ///
     /// Conversion is performed via [`DateTime::with_timezone`], accounting for the timezone
     /// difference.
-    fn from(src: DateTime<FixedOffset>) -> Self {
-        src.with_timezone(&Utc)
-    }
+    fn from(src: DateTime<FixedOffset>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<FixedOffset>` instance into a `DateTime<Local>` instance.
@@ -977,9 +977,9 @@ impl From<DateTime<FixedOffset>> for DateTime<Local> {
     ///
     /// Conversion is performed via [`DateTime::with_timezone`]. Returns the equivalent value in local
     /// time.
-    fn from(src: DateTime<FixedOffset>) -> Self {
-        src.with_timezone(&Local)
-    }
+    fn from(src: DateTime<FixedOffset>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<Local>` instance into a `DateTime<Utc>` instance.
@@ -989,9 +989,9 @@ impl From<DateTime<Local>> for DateTime<Utc> {
     ///
     /// Conversion is performed via [`DateTime::with_timezone`], accounting for the difference in
     /// timezones.
-    fn from(src: DateTime<Local>) -> Self {
-        src.with_timezone(&Utc)
-    }
+    fn from(src: DateTime<Local>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `DateTime<Local>` instance into a `DateTime<FixedOffset>` instance.
@@ -1000,19 +1000,19 @@ impl From<DateTime<Local>> for DateTime<FixedOffset> {
     /// Convert this `DateTime<Local>` instance into a `DateTime<FixedOffset>` instance.
     ///
     /// Conversion is performed via [`DateTime::with_timezone`].
-    fn from(src: DateTime<Local>) -> Self {
-        src.with_timezone(&src.offset().fix())
-    }
+    fn from(src: DateTime<Local>) -> Self { unreachable!() 
+
+}
 }
 
 /// Maps the local datetime to other datetime with given conversion function.
 fn map_local<Tz: TimeZone, F>(dt: &DateTime<Tz>, mut f: F) -> Option<DateTime<Tz>>
 where
     F: FnMut(NaiveDateTime) -> Option<NaiveDateTime>,
-{
-    f(dt.overflowing_naive_local())
-        .and_then(|datetime| dt.timezone().from_local_datetime(&datetime).single())
-        .filter(|dt| dt >= &DateTime::<Utc>::MIN_UTC && dt <= &DateTime::<Utc>::MAX_UTC)
+{ unreachable!() 
+
+
+
 }
 
 impl DateTime<FixedOffset> {
@@ -1048,12 +1048,12 @@ impl DateTime<FixedOffset> {
     ///     FixedOffset::east_opt(0).unwrap().with_ymd_and_hms(2015, 2, 18, 23, 16, 9).unwrap()
     /// );
     /// ```
-    pub fn parse_from_rfc2822(s: &str) -> ParseResult<DateTime<FixedOffset>> {
-        const ITEMS: &[Item<'static>] = &[Item::Fixed(Fixed::RFC2822)];
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, ITEMS.iter())?;
-        parsed.to_datetime()
-    }
+    pub fn parse_from_rfc2822(s: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
+
+
+
+
+}
 
     /// Parses an RFC 3339 date-and-time string into a `DateTime<FixedOffset>` value.
     ///
@@ -1068,9 +1068,9 @@ impl DateTime<FixedOffset> {
     /// instances (rather than periods, ranges, dates, or times). Some valid ISO 8601 values are
     /// also simultaneously valid RFC 3339 values, but not all RFC 3339 values are valid ISO 8601
     /// values (or the other way around).
-    pub fn parse_from_rfc3339(s: &str) -> ParseResult<DateTime<FixedOffset>> {
-        parse_rfc3339(s)
-    }
+    pub fn parse_from_rfc3339(s: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
+
+}
 
     /// Parses a string from a user-specified format into a `DateTime<FixedOffset>` value.
     ///
@@ -1138,11 +1138,11 @@ impl DateTime<FixedOffset> {
     pub fn parse_and_remainder<'a>(
         s: &'a str,
         fmt: &str,
-    ) -> ParseResult<(DateTime<FixedOffset>, &'a str)> {
-        let mut parsed = Parsed::new();
-        let remainder = parse_and_remainder(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_datetime().map(|d| (d, remainder))
-    }
+    ) -> ParseResult<(DateTime<FixedOffset>, &'a str)> { unreachable!() 
+
+
+
+}
 }
 
 impl<Tz: TimeZone> DateTime<Tz>
@@ -1193,16 +1193,16 @@ where
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        let local = self.overflowing_naive_local();
-        DelayedFormat::new_with_offset_and_locale(
-            Some(local.date()),
-            Some(local.time()),
-            &self.offset,
-            items,
-            locale,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Formats the combined date and time per the specified format string and
     /// locale.
@@ -1216,9 +1216,9 @@ where
         &self,
         fmt: &'a str,
         locale: Locale,
-    ) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_localized_with_items(StrftimeItems::new_with_locale(fmt, locale), locale)
-    }
+    ) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Datelike for DateTime<Tz> {
@@ -1231,33 +1231,33 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
         self.overflowing_naive_local().month()
     }
     #[inline]
-    fn month0(&self) -> u32 {
-        self.overflowing_naive_local().month0()
-    }
+    fn month0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
     fn day(&self) -> u32 {
         self.overflowing_naive_local().day()
     }
     #[inline]
-    fn day0(&self) -> u32 {
-        self.overflowing_naive_local().day0()
-    }
+    fn day0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn ordinal(&self) -> u32 {
-        self.overflowing_naive_local().ordinal()
-    }
+    fn ordinal(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn ordinal0(&self) -> u32 {
-        self.overflowing_naive_local().ordinal0()
-    }
+    fn ordinal0(&self) -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn weekday(&self) -> Weekday {
-        self.overflowing_naive_local().weekday()
-    }
+    fn weekday(&self) -> Weekday { unreachable!() 
+
+}
     #[inline]
-    fn iso_week(&self) -> IsoWeek {
-        self.overflowing_naive_local().iso_week()
-    }
+    fn iso_week(&self) -> IsoWeek { unreachable!() 
+
+}
 
     #[inline]
     /// Makes a new `DateTime` with the year number changed, while keeping the same month and day.
@@ -1272,12 +1272,12 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     ///   daylight saving time transition.
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless the year remains the same).
-    fn with_year(&self, year: i32) -> Option<DateTime<Tz>> {
-        map_local(self, |dt| match dt.year() == year {
-            true => Some(dt),
-            false => dt.with_year(year),
-        })
-    }
+    fn with_year(&self, year: i32) -> Option<DateTime<Tz>> { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new `DateTime` with the month number (starting from 1) changed.
     ///
@@ -1293,9 +1293,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_month(&self, month: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_month(month))
-    }
+    fn with_month(&self, month: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the month number (starting from 0) changed.
     ///
@@ -1309,9 +1309,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_month0(&self, month0: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_month0(month0))
-    }
+    fn with_month0(&self, month0: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the day of month (starting from 1) changed.
     ///
@@ -1325,9 +1325,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_day(&self, day: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_day(day))
-    }
+    fn with_day(&self, day: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the day of month (starting from 0) changed.
     ///
@@ -1341,9 +1341,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_day0(&self, day0: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_day0(day0))
-    }
+    fn with_day0(&self, day0: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the day of year (starting from 1) changed.
     ///
@@ -1357,9 +1357,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_ordinal(&self, ordinal: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_ordinal(ordinal))
-    }
+    fn with_ordinal(&self, ordinal: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the day of year (starting from 0) changed.
     ///
@@ -1373,9 +1373,9 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_ordinal0(&self, ordinal0: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_ordinal0(ordinal0))
-    }
+    fn with_ordinal0(&self, ordinal0: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Timelike for DateTime<Tz> {
@@ -1407,9 +1407,9 @@ impl<Tz: TimeZone> Timelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_hour(&self, hour: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_hour(hour))
-    }
+    fn with_hour(&self, hour: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the minute number changed.
     ///
@@ -1421,9 +1421,9 @@ impl<Tz: TimeZone> Timelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_minute(&self, min: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_minute(min))
-    }
+    fn with_minute(&self, min: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with the second number changed.
     ///
@@ -1439,9 +1439,9 @@ impl<Tz: TimeZone> Timelike for DateTime<Tz> {
     /// - The local time at the resulting date does not exist or is ambiguous, for example during a
     ///   daylight saving time transition.
     #[inline]
-    fn with_second(&self, sec: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_second(sec))
-    }
+    fn with_second(&self, sec: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Makes a new `DateTime` with nanoseconds since the whole non-leap second changed.
     ///
@@ -1455,9 +1455,9 @@ impl<Tz: TimeZone> Timelike for DateTime<Tz> {
     ///
     /// Returns `None` if `nanosecond >= 2,000,000,000`.
     #[inline]
-    fn with_nanosecond(&self, nano: u32) -> Option<DateTime<Tz>> {
-        map_local(self, |datetime| datetime.with_nanosecond(nano))
-    }
+    fn with_nanosecond(&self, nano: u32) -> Option<DateTime<Tz>> { unreachable!() 
+
+}
 }
 
 // We don't store a field with the `Tz` type, so it doesn't need to influence whether `DateTime` can
@@ -1470,9 +1470,9 @@ where
 }
 
 impl<Tz: TimeZone, Tz2: TimeZone> PartialEq<DateTime<Tz2>> for DateTime<Tz> {
-    fn eq(&self, other: &DateTime<Tz2>) -> bool {
-        self.datetime == other.datetime
-    }
+    fn eq(&self, other: &DateTime<Tz2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Eq for DateTime<Tz> {}
@@ -1499,21 +1499,21 @@ impl<Tz: TimeZone, Tz2: TimeZone> PartialOrd<DateTime<Tz2>> for DateTime<Tz> {
     ///
     /// assert!(later > earlier);
     /// ```
-    fn partial_cmp(&self, other: &DateTime<Tz2>) -> Option<Ordering> {
-        self.datetime.partial_cmp(&other.datetime)
-    }
+    fn partial_cmp(&self, other: &DateTime<Tz2>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Ord for DateTime<Tz> {
-    fn cmp(&self, other: &DateTime<Tz>) -> Ordering {
-        self.datetime.cmp(&other.datetime)
-    }
+    fn cmp(&self, other: &DateTime<Tz>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> hash::Hash for DateTime<Tz> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.datetime.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 /// Add `TimeDelta` to `DateTime`.
@@ -1531,9 +1531,9 @@ impl<Tz: TimeZone> Add<TimeDelta> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: TimeDelta) -> DateTime<Tz> {
-        self.checked_add_signed(rhs).expect("`DateTime + TimeDelta` overflowed")
-    }
+    fn add(self, rhs: TimeDelta) -> DateTime<Tz> { unreachable!() 
+
+}
 }
 
 /// Add `std::time::Duration` to `DateTime`.
@@ -1551,11 +1551,11 @@ impl<Tz: TimeZone> Add<Duration> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: Duration) -> DateTime<Tz> {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        self.checked_add_signed(rhs).expect("`DateTime + TimeDelta` overflowed")
-    }
+    fn add(self, rhs: Duration) -> DateTime<Tz> { unreachable!() 
+
+
+
+}
 }
 
 /// Add-assign `chrono::Duration` to `DateTime`.
@@ -1571,12 +1571,12 @@ impl<Tz: TimeZone> Add<Duration> for DateTime<Tz> {
 impl<Tz: TimeZone> AddAssign<TimeDelta> for DateTime<Tz> {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: TimeDelta) {
-        let datetime =
-            self.datetime.checked_add_signed(rhs).expect("`DateTime + TimeDelta` overflowed");
-        let tz = self.timezone();
-        *self = tz.from_utc_datetime(&datetime);
-    }
+    fn add_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Add-assign `std::time::Duration` to `DateTime`.
@@ -1592,11 +1592,11 @@ impl<Tz: TimeZone> AddAssign<TimeDelta> for DateTime<Tz> {
 impl<Tz: TimeZone> AddAssign<Duration> for DateTime<Tz> {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        *self += rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+
+
+}
 }
 
 /// Add `FixedOffset` to the datetime value of `DateTime` (offset remains unchanged).
@@ -1609,11 +1609,11 @@ impl<Tz: TimeZone> Add<FixedOffset> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn add(mut self, rhs: FixedOffset) -> DateTime<Tz> {
-        self.datetime =
-            self.naive_utc().checked_add_offset(rhs).expect("`DateTime + FixedOffset` overflowed");
-        self
-    }
+    fn add(mut self, rhs: FixedOffset) -> DateTime<Tz> { unreachable!() 
+
+
+
+}
 }
 
 /// Add `Months` to `DateTime`.
@@ -1633,9 +1633,9 @@ impl<Tz: TimeZone> Add<Months> for DateTime<Tz> {
     type Output = DateTime<Tz>;
 
     #[track_caller]
-    fn add(self, rhs: Months) -> Self::Output {
-        self.checked_add_months(rhs).expect("`DateTime + Months` out of range")
-    }
+    fn add(self, rhs: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `TimeDelta` from `DateTime`.
@@ -1655,9 +1655,9 @@ impl<Tz: TimeZone> Sub<TimeDelta> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> DateTime<Tz> {
-        self.checked_sub_signed(rhs).expect("`DateTime - TimeDelta` overflowed")
-    }
+    fn sub(self, rhs: TimeDelta) -> DateTime<Tz> { unreachable!() 
+
+}
 }
 
 /// Subtract `std::time::Duration` from `DateTime`.
@@ -1675,11 +1675,11 @@ impl<Tz: TimeZone> Sub<Duration> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Duration) -> DateTime<Tz> {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        self.checked_sub_signed(rhs).expect("`DateTime - TimeDelta` overflowed")
-    }
+    fn sub(self, rhs: Duration) -> DateTime<Tz> { unreachable!() 
+
+
+
+}
 }
 
 /// Subtract-assign `TimeDelta` from `DateTime`.
@@ -1697,12 +1697,12 @@ impl<Tz: TimeZone> Sub<Duration> for DateTime<Tz> {
 impl<Tz: TimeZone> SubAssign<TimeDelta> for DateTime<Tz> {
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: TimeDelta) {
-        let datetime =
-            self.datetime.checked_sub_signed(rhs).expect("`DateTime - TimeDelta` overflowed");
-        let tz = self.timezone();
-        *self = tz.from_utc_datetime(&datetime)
-    }
+    fn sub_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Subtract-assign `std::time::Duration` from `DateTime`.
@@ -1718,11 +1718,11 @@ impl<Tz: TimeZone> SubAssign<TimeDelta> for DateTime<Tz> {
 impl<Tz: TimeZone> SubAssign<Duration> for DateTime<Tz> {
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        *self -= rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+
+
+}
 }
 
 /// Subtract `FixedOffset` from the datetime value of `DateTime` (offset remains unchanged).
@@ -1735,11 +1735,11 @@ impl<Tz: TimeZone> Sub<FixedOffset> for DateTime<Tz> {
 
     #[inline]
     #[track_caller]
-    fn sub(mut self, rhs: FixedOffset) -> DateTime<Tz> {
-        self.datetime =
-            self.naive_utc().checked_sub_offset(rhs).expect("`DateTime - FixedOffset` overflowed");
-        self
-    }
+    fn sub(mut self, rhs: FixedOffset) -> DateTime<Tz> { unreachable!() 
+
+
+
+}
 }
 
 /// Subtract `Months` from `DateTime`.
@@ -1759,27 +1759,27 @@ impl<Tz: TimeZone> Sub<Months> for DateTime<Tz> {
     type Output = DateTime<Tz>;
 
     #[track_caller]
-    fn sub(self, rhs: Months) -> Self::Output {
-        self.checked_sub_months(rhs).expect("`DateTime - Months` out of range")
-    }
+    fn sub(self, rhs: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Sub<DateTime<Tz>> for DateTime<Tz> {
     type Output = TimeDelta;
 
     #[inline]
-    fn sub(self, rhs: DateTime<Tz>) -> TimeDelta {
-        self.signed_duration_since(rhs)
-    }
+    fn sub(self, rhs: DateTime<Tz>) -> TimeDelta { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> Sub<&DateTime<Tz>> for DateTime<Tz> {
     type Output = TimeDelta;
 
     #[inline]
-    fn sub(self, rhs: &DateTime<Tz>) -> TimeDelta {
-        self.signed_duration_since(rhs)
-    }
+    fn sub(self, rhs: &DateTime<Tz>) -> TimeDelta { unreachable!() 
+
+}
 }
 
 /// Add `Days` to `NaiveDateTime`.
@@ -1796,9 +1796,9 @@ impl<Tz: TimeZone> Add<Days> for DateTime<Tz> {
     type Output = DateTime<Tz>;
 
     #[track_caller]
-    fn add(self, days: Days) -> Self::Output {
-        self.checked_add_days(days).expect("`DateTime + Days` out of range")
-    }
+    fn add(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `Days` from `DateTime`.
@@ -1815,16 +1815,16 @@ impl<Tz: TimeZone> Sub<Days> for DateTime<Tz> {
     type Output = DateTime<Tz>;
 
     #[track_caller]
-    fn sub(self, days: Days) -> Self::Output {
-        self.checked_sub_days(days).expect("`DateTime - Days` out of range")
-    }
+    fn sub(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Tz: TimeZone> fmt::Debug for DateTime<Tz> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.overflowing_naive_local().fmt(f)?;
-        self.offset.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -1832,9 +1832,9 @@ impl<Tz: TimeZone> defmt::Format for DateTime<Tz>
 where
     Tz::Offset: defmt::Format,
 {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "{}{}", self.overflowing_naive_local(), self.offset);
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 // `fmt::Debug` is hand implemented for the `rkyv::Archive` variant of `DateTime` because
@@ -1854,23 +1854,23 @@ where
     <<Tz as TimeZone>::Offset as Archive>::Archived: fmt::Debug,
     <Tz as TimeZone>::Offset: fmt::Debug + Archive,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("ArchivedDateTime")
-            .field("datetime", &self.datetime)
-            .field("offset", &self.offset)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Tz: TimeZone> fmt::Display for DateTime<Tz>
 where
     Tz::Offset: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.overflowing_naive_local().fmt(f)?;
-        f.write_char(' ')?;
-        self.offset.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Accepts a relaxed form of RFC3339.
@@ -1889,9 +1889,9 @@ where
 impl str::FromStr for DateTime<Utc> {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> ParseResult<DateTime<Utc>> {
-        s.parse::<DateTime<FixedOffset>>().map(|dt| dt.with_timezone(&Utc))
-    }
+    fn from_str(s: &str) -> ParseResult<DateTime<Utc>> { unreachable!() 
+
+}
 }
 
 /// Accepts a relaxed form of RFC3339.
@@ -1911,46 +1911,46 @@ impl str::FromStr for DateTime<Utc> {
 impl str::FromStr for DateTime<Local> {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> ParseResult<DateTime<Local>> {
-        s.parse::<DateTime<FixedOffset>>().map(|dt| dt.with_timezone(&Local))
-    }
+    fn from_str(s: &str) -> ParseResult<DateTime<Local>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<SystemTime> for DateTime<Utc> {
-    fn from(t: SystemTime) -> DateTime<Utc> {
-        let (sec, nsec) = match t.duration_since(UNIX_EPOCH) {
-            Ok(dur) => (dur.as_secs() as i64, dur.subsec_nanos()),
-            Err(e) => {
-                // unlikely but should be handled
-                let dur = e.duration();
-                let (sec, nsec) = (dur.as_secs() as i64, dur.subsec_nanos());
-                if nsec == 0 { (-sec, 0) } else { (-sec - 1, 1_000_000_000 - nsec) }
-            }
-        };
-        Utc.timestamp_opt(sec, nsec).unwrap()
-    }
+    fn from(t: SystemTime) -> DateTime<Utc> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "clock")]
 impl From<SystemTime> for DateTime<Local> {
-    fn from(t: SystemTime) -> DateTime<Local> {
-        DateTime::<Utc>::from(t).with_timezone(&Local)
-    }
+    fn from(t: SystemTime) -> DateTime<Local> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<Tz: TimeZone> From<DateTime<Tz>> for SystemTime {
-    fn from(dt: DateTime<Tz>) -> SystemTime {
-        let sec = dt.timestamp();
-        let nsec = dt.timestamp_subsec_nanos();
-        if sec < 0 {
-            // unlikely but should be handled
-            UNIX_EPOCH - Duration::new(-sec as u64, 0) + Duration::new(0, nsec)
-        } else {
-            UNIX_EPOCH + Duration::new(sec as u64, nsec)
-        }
-    }
+    fn from(dt: DateTime<Tz>) -> SystemTime { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(
@@ -1998,11 +1998,11 @@ where
     Tz: TimeZone,
     <Tz as TimeZone>::Offset: arbitrary::Arbitrary<'a>,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<DateTime<Tz>> {
-        let datetime = NaiveDateTime::arbitrary(u)?;
-        let offset = <Tz as TimeZone>::Offset::arbitrary(u)?;
-        Ok(DateTime::from_naive_utc_and_offset(datetime, offset))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<DateTime<Tz>> { unreachable!() 
+
+
+
+}
 }
 
 /// Number of days between January 1, 1970 and December 31, 1 BCE which we define to be day 0.

@@ -9,21 +9,21 @@ pub enum Error {
     UnknownSymbol(usize),
 }
 impl ::std::fmt::Display for Error {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match self {
-            &Error::UnknownSymbol(idx) => write!(f, "Unknown symbol at byte index {}", idx),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 impl ::std::error::Error for Error {}
 
 pub type Result<T> = ::std::result::Result<T, Error>;
 
 /// encode in base58 the given input
-pub fn encode(input: &[u8]) -> String {
-    // unsafe to unwrap the result of `String::from_utf8` as the given
-    // returned bytes are valid within the base58 alphabet (they are all ASCII7)
-    String::from_utf8(base_encode(ALPHABET, input)).unwrap()
+pub fn encode(input: &[u8]) -> String { unreachable!() 
+
+
+
 }
 
 /// decode from base58 the given input
@@ -102,37 +102,37 @@ mod tests {
     }
 }
 
-fn base_encode(alphabet_s: &str, input: &[u8]) -> Vec<u8> {
-    let alphabet = alphabet_s.as_bytes();
-    let base = alphabet.len() as u32;
+fn base_encode(alphabet_s: &str, input: &[u8]) -> Vec<u8> { unreachable!() 
 
-    let mut digits = vec![0 as u8];
-    for input in input.iter() {
-        let mut carry = input.clone() as u32;
-        for j in 0..digits.len() {
-            carry = carry + ((digits[j] as u32) << 8);
-            digits[j] = (carry % base) as u8;
-            carry = carry / base;
-        }
 
-        while carry > 0 {
-            digits.push((carry % base) as u8);
-            carry = carry / base;
-        }
-    }
 
-    let mut string = vec![];
 
-    let mut k = 0;
-    while (k < input.len()) && (input[k] == 0) {
-        string.push(alphabet[0]);
-        k += 1;
-    }
-    for digit in digits.iter().rev() {
-        string.push(alphabet[digit.clone() as usize]);
-    }
 
-    string
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn base_decode(alphabet_s: &str, input: &[u8]) -> Result<Vec<u8>> {

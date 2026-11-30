@@ -72,15 +72,15 @@ impl AnyDelimiterCodec {
     /// for information on why this could be a potential security risk.
     ///
     /// [`new_with_max_length`]: crate::codec::AnyDelimiterCodec::new_with_max_length()
-    pub fn new(seek_delimiters: Vec<u8>, sequence_writer: Vec<u8>) -> AnyDelimiterCodec {
-        AnyDelimiterCodec {
-            next_index: 0,
-            max_length: usize::MAX,
-            is_discarding: false,
-            seek_delimiters,
-            sequence_writer,
-        }
-    }
+    pub fn new(seek_delimiters: Vec<u8>, sequence_writer: Vec<u8>) -> AnyDelimiterCodec { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a `AnyDelimiterCodec` with a maximum chunk length limit.
     ///
@@ -104,12 +104,12 @@ impl AnyDelimiterCodec {
         seek_delimiters: Vec<u8>,
         sequence_writer: Vec<u8>,
         max_length: usize,
-    ) -> Self {
-        AnyDelimiterCodec {
-            max_length,
-            ..AnyDelimiterCodec::new(seek_delimiters, sequence_writer)
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the maximum chunk length when decoding.
     ///
@@ -126,85 +126,85 @@ impl AnyDelimiterCodec {
     /// let codec = AnyDelimiterCodec::new_with_max_length(b",;\n".to_vec(), b";".to_vec(), 256);
     /// assert_eq!(codec.max_length(), 256);
     /// ```
-    pub fn max_length(&self) -> usize {
-        self.max_length
-    }
+    pub fn max_length(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Decoder for AnyDelimiterCodec {
     type Item = Bytes;
     type Error = AnyDelimiterCodecError;
 
-    fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<Bytes>, AnyDelimiterCodecError> {
-        loop {
-            // Determine how far into the buffer we'll search for a delimiter. If
-            // there's no max_length set, we'll read to the end of the buffer.
-            let read_to = cmp::min(self.max_length.saturating_add(1), buf.len());
+    fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<Bytes>, AnyDelimiterCodecError> { unreachable!() 
 
-            let new_chunk_offset = buf[self.next_index..read_to]
-                .iter()
-                .position(|b| self.seek_delimiters.contains(b));
 
-            match (self.is_discarding, new_chunk_offset) {
-                (true, Some(offset)) => {
-                    // If we found a new chunk, discard up to that offset and
-                    // then stop discarding. On the next iteration, we'll try
-                    // to read a chunk normally.
-                    buf.advance(offset + self.next_index + 1);
-                    self.is_discarding = false;
-                    self.next_index = 0;
-                }
-                (true, None) => {
-                    // Otherwise, we didn't find a new chunk, so we'll discard
-                    // everything we read. On the next iteration, we'll continue
-                    // discarding up to max_len bytes unless we find a new chunk.
-                    buf.advance(read_to);
-                    self.next_index = 0;
-                    if buf.is_empty() {
-                        return Ok(None);
-                    }
-                }
-                (false, Some(offset)) => {
-                    // Found a chunk!
-                    let new_chunk_index = offset + self.next_index;
-                    self.next_index = 0;
-                    let mut chunk = buf.split_to(new_chunk_index + 1);
-                    chunk.truncate(chunk.len() - 1);
-                    let chunk = chunk.freeze();
-                    return Ok(Some(chunk));
-                }
-                (false, None) if buf.len() > self.max_length => {
-                    // Reached the maximum length without finding a
-                    // new chunk, return an error and start discarding on the
-                    // next call.
-                    self.is_discarding = true;
-                    return Err(AnyDelimiterCodecError::MaxChunkLengthExceeded);
-                }
-                (false, None) => {
-                    // We didn't find a chunk or reach the length limit, so the next
-                    // call will resume searching at the current offset.
-                    self.next_index = read_to;
-                    return Ok(None);
-                }
-            }
-        }
-    }
 
-    fn decode_eof(&mut self, buf: &mut BytesMut) -> Result<Option<Bytes>, AnyDelimiterCodecError> {
-        Ok(match self.decode(buf)? {
-            Some(frame) => Some(frame),
-            None => {
-                // return remaining data, if any
-                if buf.is_empty() {
-                    None
-                } else {
-                    let chunk = buf.split_to(buf.len());
-                    self.next_index = 0;
-                    Some(chunk.freeze())
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn decode_eof(&mut self, buf: &mut BytesMut) -> Result<Option<Bytes>, AnyDelimiterCodecError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Encoder<T> for AnyDelimiterCodec
@@ -213,23 +213,23 @@ where
 {
     type Error = AnyDelimiterCodecError;
 
-    fn encode(&mut self, chunk: T, buf: &mut BytesMut) -> Result<(), AnyDelimiterCodecError> {
-        let chunk = chunk.as_ref();
-        buf.reserve(chunk.len() + self.sequence_writer.len());
-        buf.put(chunk.as_bytes());
-        buf.put(self.sequence_writer.as_ref());
+    fn encode(&mut self, chunk: T, buf: &mut BytesMut) -> Result<(), AnyDelimiterCodecError> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 impl Default for AnyDelimiterCodec {
-    fn default() -> Self {
-        Self::new(
-            DEFAULT_SEEK_DELIMITERS.to_vec(),
-            DEFAULT_SEQUENCE_WRITER.to_vec(),
-        )
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// An error occurred while encoding or decoding a chunk.
@@ -242,20 +242,20 @@ pub enum AnyDelimiterCodecError {
 }
 
 impl fmt::Display for AnyDelimiterCodecError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            AnyDelimiterCodecError::MaxChunkLengthExceeded => {
-                write!(f, "max chunk length exceeded")
-            }
-            AnyDelimiterCodecError::Io(e) => write!(f, "{e}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<io::Error> for AnyDelimiterCodecError {
-    fn from(e: io::Error) -> AnyDelimiterCodecError {
-        AnyDelimiterCodecError::Io(e)
-    }
+    fn from(e: io::Error) -> AnyDelimiterCodecError { unreachable!() 
+
+}
 }
 
 impl std::error::Error for AnyDelimiterCodecError {}

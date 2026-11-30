@@ -79,33 +79,33 @@ use core::mem::MaybeUninit;
 pub struct I31(crate::runtime::vm::I31);
 
 impl fmt::Debug for I31 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("I31")
-            .field("as_u32", &self.get_u32())
-            .field("as_i32", &self.get_i32())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<crate::runtime::vm::I31> for I31 {
     #[inline]
-    fn from(value: crate::runtime::vm::I31) -> Self {
-        Self(value)
-    }
+    fn from(value: crate::runtime::vm::I31) -> Self { unreachable!() 
+
+}
 }
 
 impl From<I31> for crate::runtime::vm::I31 {
     #[inline]
-    fn from(value: I31) -> Self {
-        value.0
-    }
+    fn from(value: I31) -> Self { unreachable!() 
+
+}
 }
 
 impl I31 {
     /// Get this `wasmtime::I31`'s internal `crate::runtime::vm::I31`.
-    pub(crate) fn runtime_i31(self) -> crate::runtime::vm::I31 {
-        self.0
-    }
+    pub(crate) fn runtime_i31(self) -> crate::runtime::vm::I31 { unreachable!() 
+
+}
 
     /// Construct a new `I31` from the given unsigned value.
     ///
@@ -123,9 +123,9 @@ impl I31 {
     /// assert_eq!(x.get_u32(), 5);
     /// ```
     #[inline]
-    pub fn new_u32(value: u32) -> Option<Self> {
-        crate::runtime::vm::I31::new_u32(value).map(Self)
-    }
+    pub fn new_u32(value: u32) -> Option<Self> { unreachable!() 
+
+}
 
     /// Construct a new `I31` from the given signed value.
     ///
@@ -143,9 +143,9 @@ impl I31 {
     /// assert_eq!(x.get_i32(), -5);
     /// ```
     #[inline]
-    pub fn new_i32(value: i32) -> Option<Self> {
-        crate::runtime::vm::I31::new_i32(value).map(Self)
-    }
+    pub fn new_i32(value: i32) -> Option<Self> { unreachable!() 
+
+}
 
     /// Construct a new `I31` from the given unsigned value.
     ///
@@ -165,9 +165,9 @@ impl I31 {
     /// assert_eq!(y.get_u32(), 0x7fff_ffff);
     /// ```
     #[inline]
-    pub fn wrapping_u32(value: u32) -> Self {
-        Self(crate::runtime::vm::I31::wrapping_u32(value))
-    }
+    pub fn wrapping_u32(value: u32) -> Self { unreachable!() 
+
+}
 
     /// Construct a new `I31` from the given signed value.
     ///
@@ -187,9 +187,9 @@ impl I31 {
     /// assert_eq!(y.get_i32(), 1073741823);    // 0x3fffffff
     /// ```
     #[inline]
-    pub fn wrapping_i32(value: i32) -> Self {
-        Self(crate::runtime::vm::I31::wrapping_i32(value))
-    }
+    pub fn wrapping_i32(value: i32) -> Self { unreachable!() 
+
+}
 
     /// Get this `I31`'s value as an unsigned integer.
     ///
@@ -201,9 +201,9 @@ impl I31 {
     /// assert_eq!(x.get_u32(), 0x7fff_ffff);
     /// ```
     #[inline]
-    pub fn get_u32(&self) -> u32 {
-        self.0.get_u32()
-    }
+    pub fn get_u32(&self) -> u32 { unreachable!() 
+
+}
 
     /// Get this `I31`'s value as a signed integer.
     ///
@@ -215,77 +215,77 @@ impl I31 {
     /// assert_eq!(x.get_i32(), -1);
     /// ```
     #[inline]
-    pub fn get_i32(&self) -> i32 {
-        self.0.get_i32()
-    }
+    pub fn get_i32(&self) -> i32 { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for I31 {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::I31))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        true
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     fn dynamic_concrete_type_check(
         &self,
         _store: &StoreOpaque,
         _nullable: bool,
         _actual: &HeapType,
-    ) -> Result<()> {
-        unreachable!()
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        let gc_ref = VMGcRef::from_i31(self.into()).as_raw_u32();
-        ptr.write(ValRaw::anyref(gc_ref));
-        Ok(())
-    }
+}
 
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        let raw = ptr.get_anyref();
-        let gc_ref = VMGcRef::from_raw_u32(raw).expect("non-null");
-        gc_ref.unwrap_i31().into()
-    }
+    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+
+}
+
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl WasmTy for Option<I31> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(true, HeapType::I31))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        true
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     fn dynamic_concrete_type_check(
         &self,
         _store: &StoreOpaque,
         _nullable: bool,
         _actual: &HeapType,
-    ) -> Result<()> {
-        unreachable!()
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        match self {
-            Some(i) => i.store(store, ptr),
-            None => {
-                ptr.write(ValRaw::anyref(0));
-                Ok(())
-            }
-        }
-    }
+}
 
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        let raw = ptr.get_anyref();
-        let gc_ref = VMGcRef::from_raw_u32(raw)?;
-        Some(I31(gc_ref.unwrap_i31()))
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+}
 }

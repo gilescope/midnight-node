@@ -374,14 +374,14 @@ impl<'a> StrftimeItems<'a> {
     /// # Ok::<(), chrono::ParseError>(())
     /// ```
     #[cfg(any(feature = "alloc", feature = "std"))]
-    pub fn parse(self) -> Result<Vec<Item<'a>>, ParseError> {
-        self.into_iter()
-            .map(|item| match item == Item::Error {
-                false => Ok(item),
-                true => Err(BAD_FORMAT),
-            })
-            .collect()
-    }
+    pub fn parse(self) -> Result<Vec<Item<'a>>, ParseError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parse format string into a `Vec` of [`Item`]'s that contain no references to slices of the
     /// format string.
@@ -417,14 +417,14 @@ impl<'a> StrftimeItems<'a> {
     /// # Ok::<(), ParseError>(())
     /// ```
     #[cfg(any(feature = "alloc", feature = "std"))]
-    pub fn parse_to_owned(self) -> Result<Vec<Item<'static>>, ParseError> {
-        self.into_iter()
-            .map(|item| match item == Item::Error {
-                false => Ok(item.to_owned()),
-                true => Err(BAD_FORMAT),
-            })
-            .collect()
-    }
+    pub fn parse_to_owned(self) -> Result<Vec<Item<'static>>, ParseError> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn parse_next_item(&mut self, mut remainder: &'a str) -> Option<(&'a str, Item<'a>)> {
         use InternalInternal::*;
@@ -654,17 +654,17 @@ impl<'a> StrftimeItems<'a> {
         &mut self,
         localized_fmt_str: impl Fn(Locale) -> &'static str,
         fallback: &'static [Item<'static>],
-    ) -> Item<'a> {
-        if let Some(locale) = self.locale {
-            assert!(self.locale_str.is_empty());
-            let (fmt_str, item) = self.parse_next_item(localized_fmt_str(locale)).unwrap();
-            self.locale_str = fmt_str;
-            item
-        } else {
-            self.queue = &fallback[1..];
-            fallback[0].clone()
-        }
-    }
+    ) -> Item<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for StrftimeItems<'a> {

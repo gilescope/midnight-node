@@ -497,35 +497,35 @@ impl Node {
 		log: &impl LogQuery,
 		mut depth: u32,
 		stack: &mut Vec<(LastIndex, Self)>,
-	) -> Result<()> {
-		let mut from = self;
-		loop {
-			let (at, i) = if let Some(key) = seek_to.key() {
-				from.position(key)?
-			} else {
-				(false, from.last_separator_index().map(|i| i + 1).unwrap_or(0))
-			};
-			if at {
-				stack.push(match seek_to {
-					SeekTo::Exclude(_) => (LastIndex::At(i), from),
-					SeekTo::Include(_) => (LastIndex::Seeked(i), from),
-					SeekTo::Last => unreachable!(),
-				});
-				return Ok(())
-			}
-			if depth == 0 {
-				stack.push((LastIndex::Before(i), from));
-				return Ok(())
-			}
-			if let Some(child) = from.fetch_child(i, values, log)? {
-				stack.push((LastIndex::Descend(i), from));
-				from = child;
-				depth -= 1
-			} else {
-				return Err(Error::Corruption(format!("A btree node is missing a child at {i:?}")))
-			}
-		}
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	pub fn is_balanced(
@@ -636,9 +636,9 @@ impl Node {
 		self.separators[at].separator.is_some()
 	}
 
-	pub fn separator_key(&self, at: usize) -> Option<Vec<u8>> {
-		self.separators[at].separator.as_ref().map(|s| s.key.clone())
-	}
+	pub fn separator_key(&self, at: usize) -> Option<Vec<u8>> { unreachable!() 
+
+}
 
 	pub fn separator_address(&self, at: usize) -> Option<Address> {
 		self.separators[at].separator.as_ref().map(|s| s.value)

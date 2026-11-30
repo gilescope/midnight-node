@@ -150,9 +150,9 @@ impl Mmap<AlignedLength> {
     }
 
     /// Return an `MmapOffset` corresponding to zero bytes into the mmap.
-    pub fn zero_offset(self: &Arc<Self>) -> MmapOffset {
-        MmapOffset::new(self.clone(), HostAlignedByteCount::ZERO)
-    }
+    pub fn zero_offset(self: &Arc<Self>) -> MmapOffset { unreachable!() 
+
+}
 
     /// Make the memory starting at `start` and extending for `len` bytes
     /// accessible. `start` and `len` must be native page-size multiples and
@@ -351,10 +351,10 @@ impl<T> Mmap<T> {
     }
 }
 
-fn _assert() {
-    fn _assert_send_sync<T: Send + Sync>() {}
-    _assert_send_sync::<Mmap<AlignedLength>>();
-    _assert_send_sync::<Mmap<UnalignedLength>>();
+fn _assert() { unreachable!() 
+
+
+
 }
 
 impl From<Mmap<AlignedLength>> for Mmap<UnalignedLength> {
@@ -394,9 +394,9 @@ impl MmapOffset {
 
     /// Returns the host-page-aligned offset within the mmap.
     #[inline]
-    pub fn offset(&self) -> HostAlignedByteCount {
-        self.offset
-    }
+    pub fn offset(&self) -> HostAlignedByteCount { unreachable!() 
+
+}
 
     /// Returns the raw pointer in memory represented by this offset.
     #[inline]

@@ -13,8 +13,8 @@ pub use crate::signal::Signal;
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn kill_process(pid: Pid, sig: Signal) -> io::Result<()> {
-    backend::process::syscalls::kill_process(pid, sig)
+pub fn kill_process(pid: Pid, sig: Signal) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `kill(-pid, sig)`—Sends a signal to all processes in a process group.
@@ -32,8 +32,8 @@ pub fn kill_process(pid: Pid, sig: Signal) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn kill_process_group(pid: Pid, sig: Signal) -> io::Result<()> {
-    backend::process::syscalls::kill_process_group(pid, sig)
+pub fn kill_process_group(pid: Pid, sig: Signal) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `kill(0, sig)`—Sends a signal to all processes in the current process
@@ -47,8 +47,8 @@ pub fn kill_process_group(pid: Pid, sig: Signal) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn kill_current_process_group(sig: Signal) -> io::Result<()> {
-    backend::process::syscalls::kill_current_process_group(sig)
+pub fn kill_current_process_group(sig: Signal) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `kill(pid, 0)`—Check validity of pid and permissions to send signals to
@@ -62,8 +62,8 @@ pub fn kill_current_process_group(sig: Signal) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn test_kill_process(pid: Pid) -> io::Result<()> {
-    backend::process::syscalls::test_kill_process(pid)
+pub fn test_kill_process(pid: Pid) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `kill(-pid, 0)`—Check validity of pid and permissions to send signals to
@@ -77,8 +77,8 @@ pub fn test_kill_process(pid: Pid) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn test_kill_process_group(pid: Pid) -> io::Result<()> {
-    backend::process::syscalls::test_kill_process_group(pid)
+pub fn test_kill_process_group(pid: Pid) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `kill(0, 0)`—Check validity of pid and permissions to send signals to the
@@ -93,6 +93,6 @@ pub fn test_kill_process_group(pid: Pid) -> io::Result<()> {
 /// [Linux]: https://man7.org/linux/man-pages/man2/kill.2.html
 #[inline]
 #[doc(alias = "kill")]
-pub fn test_kill_current_process_group() -> io::Result<()> {
-    backend::process::syscalls::test_kill_current_process_group()
+pub fn test_kill_current_process_group() -> io::Result<()> { unreachable!() 
+
 }

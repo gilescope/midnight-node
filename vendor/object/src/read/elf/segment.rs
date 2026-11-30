@@ -33,17 +33,17 @@ where
 {
     type Item = ElfSegment<'data, 'file, Elf, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        for segment in self.iter.by_ref() {
-            if segment.p_type(self.file.endian) == elf::PT_LOAD {
-                return Some(ElfSegment {
-                    file: self.file,
-                    segment,
-                });
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A segment in an [`ElfFile32`](super::ElfFile32).
@@ -68,20 +68,20 @@ where
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSegment<'data, 'file, Elf, R> {
     /// Get the ELF file containing this segment.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> {
-        self.file
-    }
+    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get the raw ELF program header for the segment.
-    pub fn elf_program_header(&self) -> &'data Elf::ProgramHeader {
-        self.segment
-    }
+    pub fn elf_program_header(&self) -> &'data Elf::ProgramHeader { unreachable!() 
 
-    fn bytes(&self) -> read::Result<&'data [u8]> {
-        self.segment
-            .data(self.file.endian, self.file.data)
-            .read_error("Invalid ELF segment size or offset")
-    }
+}
+
+    fn bytes(&self) -> read::Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfSegment<'data, 'file, Elf, R>
@@ -97,54 +97,54 @@ where
     R: ReadRef<'data>,
 {
     #[inline]
-    fn address(&self) -> u64 {
-        self.segment.p_vaddr(self.file.endian).into()
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        self.segment.p_memsz(self.file.endian).into()
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn align(&self) -> u64 {
-        self.segment.p_align(self.file.endian).into()
-    }
+    fn align(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_range(&self) -> (u64, u64) {
-        self.segment.file_range(self.file.endian)
-    }
+    fn file_range(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     #[inline]
-    fn data(&self) -> read::Result<&'data [u8]> {
-        self.bytes()
-    }
+    fn data(&self) -> read::Result<&'data [u8]> { unreachable!() 
 
-    fn data_range(&self, address: u64, size: u64) -> read::Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+}
 
-    #[inline]
-    fn name_bytes(&self) -> read::Result<Option<&[u8]>> {
-        Ok(None)
-    }
+    fn data_range(&self, address: u64, size: u64) -> read::Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn name(&self) -> read::Result<Option<&str>> {
-        Ok(None)
-    }
+    fn name_bytes(&self) -> read::Result<Option<&[u8]>> { unreachable!() 
+
+}
 
     #[inline]
-    fn flags(&self) -> SegmentFlags {
-        let p_flags = self.segment.p_flags(self.file.endian);
-        SegmentFlags::Elf { p_flags }
-    }
+    fn name(&self) -> read::Result<Option<&str>> { unreachable!() 
+
+}
+
+    #[inline]
+    fn flags(&self) -> SegmentFlags { unreachable!() 
+
+
+}
 }
 
 /// A trait for generic access to [`elf::ProgramHeader32`] and [`elf::ProgramHeader64`].
@@ -164,9 +164,9 @@ pub trait ProgramHeader: Debug + Pod {
     fn p_align(&self, endian: Self::Endian) -> Self::Word;
 
     /// Return the offset and size of the segment in the file.
-    fn file_range(&self, endian: Self::Endian) -> (u64, u64) {
-        (self.p_offset(endian).into(), self.p_filesz(endian).into())
-    }
+    fn file_range(&self, endian: Self::Endian) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Return the segment data.
     ///
@@ -175,10 +175,10 @@ pub trait ProgramHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> Result<&'data [u8], ()> {
-        let (offset, size) = self.file_range(endian);
-        data.read_bytes_at(offset, size)
-    }
+    ) -> Result<&'data [u8], ()> { unreachable!() 
+
+
+}
 
     /// Return the segment data as a slice of the given type.
     ///
@@ -189,9 +189,9 @@ pub trait ProgramHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> Result<&'data [T], ()> {
-        pod::slice_from_all_bytes(self.data(endian, data)?)
-    }
+    ) -> Result<&'data [T], ()> { unreachable!() 
+
+}
 
     /// Return the segment data in the given virtual address range
     ///
@@ -203,14 +203,14 @@ pub trait ProgramHeader: Debug + Pod {
         data: R,
         address: u64,
         size: u64,
-    ) -> Result<Option<&'data [u8]>, ()> {
-        Ok(read::util::data_range(
-            self.data(endian, data)?,
-            self.p_vaddr(endian).into(),
-            address,
-            size,
-        ))
-    }
+    ) -> Result<Option<&'data [u8]>, ()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return entries in a dynamic segment.
     ///
@@ -220,15 +220,15 @@ pub trait ProgramHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<&'data [<Self::Elf as FileHeader>::Dyn]>> {
-        if self.p_type(endian) != elf::PT_DYNAMIC {
-            return Ok(None);
-        }
-        let dynamic = self
-            .data_as_array(endian, data)
-            .read_error("Invalid ELF dynamic segment offset or size")?;
-        Ok(Some(dynamic))
-    }
+    ) -> read::Result<Option<&'data [<Self::Elf as FileHeader>::Dyn]>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the data in an interpreter segment.
     ///
@@ -238,19 +238,19 @@ pub trait ProgramHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<&'data [u8]>> {
-        if self.p_type(endian) != elf::PT_INTERP {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF interpreter segment offset or size")?;
-        let len = data
-            .iter()
-            .position(|&b| b == 0)
-            .read_error("Invalid ELF interpreter segment data")?;
-        Ok(Some(&data[..len]))
-    }
+    ) -> read::Result<Option<&'data [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a note iterator for the segment data.
     ///
@@ -260,16 +260,16 @@ pub trait ProgramHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<NoteIterator<'data, Self::Elf>>> {
-        if self.p_type(endian) != elf::PT_NOTE {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF note segment offset or size")?;
-        let notes = NoteIterator::new(endian, self.p_align(endian), data)?;
-        Ok(Some(notes))
-    }
+    ) -> read::Result<Option<NoteIterator<'data, Self::Elf>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Endian: endian::Endian> ProgramHeader for elf::ProgramHeader32<Endian> {
@@ -278,44 +278,44 @@ impl<Endian: endian::Endian> ProgramHeader for elf::ProgramHeader32<Endian> {
     type Elf = elf::FileHeader32<Endian>;
 
     #[inline]
-    fn p_type(&self, endian: Self::Endian) -> u32 {
-        self.p_type.get(endian)
-    }
+    fn p_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn p_flags(&self, endian: Self::Endian) -> u32 {
-        self.p_flags.get(endian)
-    }
+    fn p_flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn p_offset(&self, endian: Self::Endian) -> Self::Word {
-        self.p_offset.get(endian)
-    }
+    fn p_offset(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_vaddr(&self, endian: Self::Endian) -> Self::Word {
-        self.p_vaddr.get(endian)
-    }
+    fn p_vaddr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_paddr(&self, endian: Self::Endian) -> Self::Word {
-        self.p_paddr.get(endian)
-    }
+    fn p_paddr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_filesz(&self, endian: Self::Endian) -> Self::Word {
-        self.p_filesz.get(endian)
-    }
+    fn p_filesz(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_memsz(&self, endian: Self::Endian) -> Self::Word {
-        self.p_memsz.get(endian)
-    }
+    fn p_memsz(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_align(&self, endian: Self::Endian) -> Self::Word {
-        self.p_align.get(endian)
-    }
+    fn p_align(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> ProgramHeader for elf::ProgramHeader64<Endian> {
@@ -324,42 +324,42 @@ impl<Endian: endian::Endian> ProgramHeader for elf::ProgramHeader64<Endian> {
     type Elf = elf::FileHeader64<Endian>;
 
     #[inline]
-    fn p_type(&self, endian: Self::Endian) -> u32 {
-        self.p_type.get(endian)
-    }
+    fn p_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn p_flags(&self, endian: Self::Endian) -> u32 {
-        self.p_flags.get(endian)
-    }
+    fn p_flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn p_offset(&self, endian: Self::Endian) -> Self::Word {
-        self.p_offset.get(endian)
-    }
+    fn p_offset(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_vaddr(&self, endian: Self::Endian) -> Self::Word {
-        self.p_vaddr.get(endian)
-    }
+    fn p_vaddr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_paddr(&self, endian: Self::Endian) -> Self::Word {
-        self.p_paddr.get(endian)
-    }
+    fn p_paddr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_filesz(&self, endian: Self::Endian) -> Self::Word {
-        self.p_filesz.get(endian)
-    }
+    fn p_filesz(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_memsz(&self, endian: Self::Endian) -> Self::Word {
-        self.p_memsz.get(endian)
-    }
+    fn p_memsz(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
-    fn p_align(&self, endian: Self::Endian) -> Self::Word {
-        self.p_align.get(endian)
-    }
+    fn p_align(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }

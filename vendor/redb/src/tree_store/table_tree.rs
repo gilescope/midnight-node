@@ -241,37 +241,37 @@ impl TableTreeMut<'_> {
         }
     }
 
-    pub(crate) fn set_root(&mut self, root: Option<BtreeHeader>) {
-        self.tree.set_root(root);
-    }
+    pub(crate) fn set_root(&mut self, root: Option<BtreeHeader>) { unreachable!() 
+
+}
 
     #[cfg_attr(not(debug_assertions), expect(dead_code))]
     pub(crate) fn visit_all_pages<F>(&self, mut visitor: F) -> Result
     where
         F: FnMut(&PagePath) -> Result,
-    {
-        // All the pages in the table tree itself
-        self.tree.visit_all_pages(&mut visitor)?;
+    { unreachable!() 
 
-        // All the normal tables
-        for entry in self.list_tables(TableType::Normal)? {
-            let definition = self
-                .get_table_untyped(&entry, TableType::Normal)
-                .map_err(|e| e.into_storage_error_or_corrupted("Internal corruption"))?
-                .unwrap();
-            definition.visit_all_pages(self.mem.clone(), |path| visitor(path))?;
-        }
 
-        for entry in self.list_tables(TableType::Multimap)? {
-            let definition = self
-                .get_table_untyped(&entry, TableType::Multimap)
-                .map_err(|e| e.into_storage_error_or_corrupted("Internal corruption"))?
-                .unwrap();
-            definition.visit_all_pages(self.mem.clone(), |path| visitor(path))?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Queues an update to the table root
     pub(crate) fn stage_update_table_root(
@@ -464,15 +464,15 @@ impl TableTreeMut<'_> {
     }
 
     // root_page: the root of the master table
-    pub(crate) fn list_tables(&self, table_type: TableType) -> Result<Vec<String>> {
-        let tree = TableTree::new(
-            self.tree.get_root(),
-            PageHint::None,
-            self.guard.clone(),
-            self.mem.clone(),
-        )?;
-        tree.list_tables(table_type)
-    }
+    pub(crate) fn list_tables(&self, table_type: TableType) -> Result<Vec<String>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get_table_untyped(
         &self,
@@ -524,23 +524,23 @@ impl TableTreeMut<'_> {
         name: &str,
         new_name: &str,
         table_type: TableType,
-    ) -> Result<(), TableError> {
-        if let Some(definition) = self.get_table_untyped(name, table_type)? {
-            if self.get_table_untyped(new_name, table_type)?.is_some() {
-                return Err(TableError::TableExists(new_name.to_string()));
-            }
-            if let Some(update) = self.pending_table_updates.remove(name) {
-                self.pending_table_updates
-                    .insert(new_name.to_string(), update);
-            }
-            assert!(self.tree.remove(&name)?.is_some());
-            assert!(self.tree.insert(&new_name, &definition)?.is_none());
-        } else {
-            return Err(TableError::TableDoesNotExist(name.to_string()));
-        }
+    ) -> Result<(), TableError> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn delete_table(
         &mut self,
@@ -597,136 +597,136 @@ impl TableTreeMut<'_> {
         &self,
         n: usize,
         output: &mut BTreeMap<PageNumber, PagePath>,
-    ) -> Result {
-        for entry in self.tree.range::<RangeFull, &str>(&(..))? {
-            let entry = entry?;
-            let mut definition = entry.value();
-            if let Some((updated_root, updated_length)) =
-                self.pending_table_updates.get(entry.key())
-            {
-                definition.set_header(*updated_root, *updated_length);
-            }
+    ) -> Result { unreachable!() 
 
-            definition.visit_all_pages(self.mem.clone(), |path| {
-                output.insert(path.page_number(), path.clone());
-                while output.len() > n {
-                    output.pop_first();
-                }
-                Ok(())
-            })?;
-        }
 
-        self.tree.visit_all_pages(|path| {
-            output.insert(path.page_number(), path.clone());
-            while output.len() > n {
-                output.pop_first();
-            }
-            Ok(())
-        })?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn relocate_tables(
         &mut self,
         relocation_map: &HashMap<PageNumber, PageNumber>,
-    ) -> Result {
-        for entry in self.tree.range::<RangeFull, &str>(&(..))? {
-            let entry = entry?;
-            let mut definition = entry.value();
-            if let Some((updated_root, updated_length)) =
-                self.pending_table_updates.get(entry.key())
-            {
-                definition.set_header(*updated_root, *updated_length);
-            }
+    ) -> Result { unreachable!() 
 
-            if let Some(new_root) = definition.relocate_tree(
-                self.mem.clone(),
-                self.freed_pages.clone(),
-                relocation_map,
-            )? {
-                self.pending_table_updates.insert(
-                    entry.key().to_string(),
-                    (Some(new_root), definition.get_length()),
-                );
-            }
-        }
 
-        self.tree.relocate(relocation_map)?;
 
-        Ok(())
-    }
 
-    pub fn stats(&self) -> Result<DatabaseStats> {
-        let master_tree_stats = self.tree.stats()?;
-        let mut max_subtree_height = 0;
-        let mut total_stored_bytes = 0;
-        // Count the master tree leaf pages as branches, since they point to the data trees
-        let mut branch_pages = master_tree_stats.branch_pages + master_tree_stats.leaf_pages;
-        let mut leaf_pages = 0;
-        // Include the master table in the overhead
-        let mut total_metadata_bytes =
-            master_tree_stats.metadata_bytes + master_tree_stats.stored_leaf_bytes;
-        let mut total_fragmented = master_tree_stats.fragmented_bytes;
 
-        for entry in self.tree.range::<RangeFull, &str>(&(..))? {
-            let entry = entry?;
-            let mut definition = entry.value();
-            if let Some((updated_root, length)) = self.pending_table_updates.get(entry.key()) {
-                definition.set_header(*updated_root, *length);
-            }
-            match definition {
-                InternalTableDefinition::Normal {
-                    table_root,
-                    fixed_key_size,
-                    fixed_value_size,
-                    ..
-                } => {
-                    let subtree_stats = btree_stats(
-                        table_root.map(|x| x.root),
-                        &self.mem,
-                        fixed_key_size,
-                        fixed_value_size,
-                    )?;
-                    max_subtree_height = max(max_subtree_height, subtree_stats.tree_height);
-                    total_stored_bytes += subtree_stats.stored_leaf_bytes;
-                    total_metadata_bytes += subtree_stats.metadata_bytes;
-                    total_fragmented += subtree_stats.fragmented_bytes;
-                    branch_pages += subtree_stats.branch_pages;
-                    leaf_pages += subtree_stats.leaf_pages;
-                }
-                InternalTableDefinition::Multimap {
-                    table_root,
-                    fixed_key_size,
-                    fixed_value_size,
-                    ..
-                } => {
-                    let subtree_stats = multimap_btree_stats(
-                        table_root.map(|x| x.root),
-                        &self.mem,
-                        fixed_key_size,
-                        fixed_value_size,
-                    )?;
-                    max_subtree_height = max(max_subtree_height, subtree_stats.tree_height);
-                    total_stored_bytes += subtree_stats.stored_leaf_bytes;
-                    total_metadata_bytes += subtree_stats.metadata_bytes;
-                    total_fragmented += subtree_stats.fragmented_bytes;
-                    branch_pages += subtree_stats.branch_pages;
-                    leaf_pages += subtree_stats.leaf_pages;
-                }
-            }
-        }
-        Ok(DatabaseStats {
-            tree_height: master_tree_stats.tree_height + max_subtree_height,
-            allocated_pages: self.mem.count_allocated_pages()?,
-            leaf_pages,
-            branch_pages,
-            stored_leaf_bytes: total_stored_bytes,
-            metadata_bytes: total_metadata_bytes,
-            fragmented_bytes: total_fragmented,
-            page_size: self.mem.get_page_size(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn stats(&self) -> Result<DatabaseStats> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for TableTreeMut<'_> {

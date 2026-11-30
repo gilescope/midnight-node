@@ -66,28 +66,28 @@ impl<T> List<T> {
 
     /// Get the total number of listeners without blocking.
     #[cfg(all(feature = "std", not(feature = "critical-section")))]
-    pub(crate) fn try_total_listeners(&self) -> Option<usize> {
-        self.0.try_lock().ok().map(|list| list.len)
-    }
+    pub(crate) fn try_total_listeners(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Get the total number of listeners without blocking.
     #[cfg(feature = "critical-section")]
-    pub(crate) fn try_total_listeners(&self) -> Option<usize> {
-        Some(self.total_listeners())
-    }
+    pub(crate) fn try_total_listeners(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Get the total number of listeners with blocking.
     #[cfg(all(feature = "std", not(feature = "critical-section")))]
-    pub(crate) fn total_listeners(&self) -> usize {
-        self.0.lock().unwrap_or_else(|e| e.into_inner()).len
-    }
+    pub(crate) fn total_listeners(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the total number of listeners with blocking.
     #[cfg(feature = "critical-section")]
     #[allow(unused)]
-    pub(crate) fn total_listeners(&self) -> usize {
-        critical_section::with(|cs| self.0.borrow(cs).borrow().len)
-    }
+    pub(crate) fn total_listeners(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> crate::Inner<T> {
@@ -126,28 +126,28 @@ impl<T> crate::Inner<T> {
     }
 
     #[cfg(feature = "critical-section")]
-    fn with_inner<R>(&self, f: impl FnOnce(&mut Inner<T>) -> R) -> R {
-        struct ListWrapper<'a, T> {
-            inner: &'a crate::Inner<T>,
-            list: &'a mut Inner<T>,
-        }
+    fn with_inner<R>(&self, f: impl FnOnce(&mut Inner<T>) -> R) -> R { unreachable!() 
 
-        impl<T> Drop for ListWrapper<'_, T> {
-            fn drop(&mut self) {
-                update_notified(&self.inner.notified, self.list);
-            }
-        }
 
-        critical_section::with(move |cs| {
-            let mut list = self.list.0.borrow_ref_mut(cs);
-            let wrapper = ListWrapper {
-                inner: self,
-                list: &mut *list,
-            };
 
-            f(wrapper.list)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a new listener to the list.
     pub(crate) fn insert(&self, mut listener: Pin<&mut Option<Listener<T>>>) {

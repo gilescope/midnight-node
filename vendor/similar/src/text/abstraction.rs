@@ -31,17 +31,17 @@ impl<T: DiffableStr + ?Sized> DiffableStrRef for T {
 impl DiffableStrRef for String {
     type Output = str;
 
-    fn as_diffable_str(&self) -> &str {
-        self.as_str()
-    }
+    fn as_diffable_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: DiffableStr + ?Sized> DiffableStrRef for Cow<'_, T> {
     type Output = T;
 
-    fn as_diffable_str(&self) -> &T {
-        self
-    }
+    fn as_diffable_str(&self) -> &T { unreachable!() 
+
+}
 }
 
 /// All supported diffable strings.
@@ -92,9 +92,9 @@ pub trait DiffableStr: Hash + PartialEq + PartialOrd + Ord + Eq + ToOwned {
     fn as_bytes(&self) -> &[u8];
 
     /// Checks if the string is empty.
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl DiffableStr for str {
@@ -147,32 +147,32 @@ impl DiffableStr for str {
         rv
     }
 
-    fn tokenize_words(&self) -> Vec<&Self> {
-        let mut iter = self.char_indices().peekable();
-        let mut rv = vec![];
+    fn tokenize_words(&self) -> Vec<&Self> { unreachable!() 
 
-        while let Some((idx, c)) = iter.next() {
-            let is_whitespace = c.is_whitespace();
-            let start = idx;
-            let mut end = idx + c.len_utf8();
-            while let Some(&(_, next_char)) = iter.peek() {
-                if next_char.is_whitespace() != is_whitespace {
-                    break;
-                }
-                iter.next();
-                end += next_char.len_utf8();
-            }
-            rv.push(&self[start..end]);
-        }
 
-        rv
-    }
 
-    fn tokenize_chars(&self) -> Vec<&Self> {
-        self.char_indices()
-            .map(move |(i, c)| &self[i..i + c.len_utf8()])
-            .collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn tokenize_chars(&self) -> Vec<&Self> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "unicode")]
     fn tokenize_unicode_words(&self) -> Vec<&Self> {
@@ -180,17 +180,17 @@ impl DiffableStr for str {
     }
 
     #[cfg(feature = "unicode")]
-    fn tokenize_graphemes(&self) -> Vec<&Self> {
-        unicode_segmentation::UnicodeSegmentation::graphemes(self, true).collect()
-    }
+    fn tokenize_graphemes(&self) -> Vec<&Self> { unreachable!() 
 
-    fn as_str(&self) -> Option<&str> {
-        Some(self)
-    }
+}
 
-    fn to_string_lossy(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+    fn as_str(&self) -> Option<&str> { unreachable!() 
+
+}
+
+    fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     fn ends_with_newline(&self) -> bool {
         self.ends_with(&['\r', '\n'][..])
@@ -204,9 +204,9 @@ impl DiffableStr for str {
         &self[rng]
     }
 
-    fn as_bytes(&self) -> &[u8] {
-        str::as_bytes(self)
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytes")]
@@ -218,120 +218,120 @@ mod bytes_support {
     impl DiffableStrRef for Vec<u8> {
         type Output = [u8];
 
-        fn as_diffable_str(&self) -> &[u8] {
-            self.as_slice()
-        }
+        fn as_diffable_str(&self) -> &[u8] { unreachable!() 
+
+}
     }
 
     /// Allows viewing ASCII compatible byte slices as strings.
     ///
     /// Requires the `bytes` feature.
     impl DiffableStr for [u8] {
-        fn tokenize_lines(&self) -> Vec<&Self> {
-            let mut iter = self.char_indices().peekable();
-            let mut last_pos = 0;
-            let mut lines = vec![];
+        fn tokenize_lines(&self) -> Vec<&Self> { unreachable!() 
 
-            while let Some((_, end, c)) = iter.next() {
-                if c == '\r' {
-                    if iter.peek().map_or(false, |x| x.2 == '\n') {
-                        lines.push(&self[last_pos..end + 1]);
-                        iter.next();
-                        last_pos = end + 1;
-                    } else {
-                        lines.push(&self[last_pos..end]);
-                        last_pos = end;
-                    }
-                } else if c == '\n' {
-                    lines.push(&self[last_pos..end]);
-                    last_pos = end;
-                }
-            }
 
-            if last_pos < self.len() {
-                lines.push(&self[last_pos..]);
-            }
 
-            lines
-        }
 
-        fn tokenize_lines_and_newlines(&self) -> Vec<&Self> {
-            let mut rv = vec![];
-            let mut iter = self.char_indices().peekable();
 
-            while let Some((start, mut end, c)) = iter.next() {
-                let is_newline = c == '\r' || c == '\n';
-                while let Some(&(_, new_end, next_char)) = iter.peek() {
-                    if (next_char == '\r' || next_char == '\n') != is_newline {
-                        break;
-                    }
-                    iter.next();
-                    end = new_end;
-                }
-                rv.push(&self[start..end]);
-            }
 
-            rv
-        }
 
-        fn tokenize_words(&self) -> Vec<&Self> {
-            let mut iter = self.char_indices().peekable();
-            let mut rv = vec![];
 
-            while let Some((start, mut end, c)) = iter.next() {
-                let is_whitespace = c.is_whitespace();
-                while let Some(&(_, new_end, next_char)) = iter.peek() {
-                    if next_char.is_whitespace() != is_whitespace {
-                        break;
-                    }
-                    iter.next();
-                    end = new_end;
-                }
-                rv.push(&self[start..end]);
-            }
 
-            rv
-        }
 
-        #[cfg(feature = "unicode")]
-        fn tokenize_unicode_words(&self) -> Vec<&Self> {
-            self.words_with_breaks().map(|x| x.as_bytes()).collect()
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn tokenize_lines_and_newlines(&self) -> Vec<&Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn tokenize_words(&self) -> Vec<&Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         #[cfg(feature = "unicode")]
-        fn tokenize_graphemes(&self) -> Vec<&Self> {
-            self.graphemes().map(|x| x.as_bytes()).collect()
-        }
+        fn tokenize_unicode_words(&self) -> Vec<&Self> { unreachable!() 
 
-        fn tokenize_chars(&self) -> Vec<&Self> {
-            self.char_indices()
-                .map(move |(start, end, _)| &self[start..end])
-                .collect()
-        }
+}
 
-        fn as_str(&self) -> Option<&str> {
-            std::str::from_utf8(self).ok()
-        }
+        #[cfg(feature = "unicode")]
+        fn tokenize_graphemes(&self) -> Vec<&Self> { unreachable!() 
 
-        fn to_string_lossy(&self) -> Cow<'_, str> {
-            String::from_utf8_lossy(self)
-        }
+}
 
-        fn ends_with_newline(&self) -> bool {
-            matches!(self.last_byte(), Some(b'\r') | Some(b'\n'))
-        }
+        fn tokenize_chars(&self) -> Vec<&Self> { unreachable!() 
 
-        fn len(&self) -> usize {
-            <[u8]>::len(self)
-        }
 
-        fn slice(&self, rng: Range<usize>) -> &Self {
-            &self[rng]
-        }
 
-        fn as_bytes(&self) -> &[u8] {
-            self
-        }
+}
+
+        fn as_str(&self) -> Option<&str> { unreachable!() 
+
+}
+
+        fn to_string_lossy(&self) -> Cow<'_, str> { unreachable!() 
+
+}
+
+        fn ends_with_newline(&self) -> bool { unreachable!() 
+
+}
+
+        fn len(&self) -> usize { unreachable!() 
+
+}
+
+        fn slice(&self, rng: Range<usize>) -> &Self { unreachable!() 
+
+}
+
+        fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
     }
 }
 

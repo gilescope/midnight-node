@@ -20,24 +20,24 @@ impl si512 {
     }
 
     #[inline]
-    pub fn as_i8x64(self) -> i8x64 {
-        i8x64(self.0)
-    }
+    pub fn as_i8x64(self) -> i8x64 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i16x32(self) -> i16x32 {
-        i16x32(self.0)
-    }
+    pub fn as_i16x32(self) -> i16x32 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i32x16(self) -> i32x16 {
-        i32x16(self.0)
-    }
+    pub fn as_i32x16(self) -> i32x16 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_i64x8(self) -> i64x8 {
-        i64x8(self.0)
-    }
+    pub fn as_i64x8(self) -> i64x8 { unreachable!() 
+
+}
 
     #[target_feature(enable = "avx512f")]
     #[inline]

@@ -45,15 +45,15 @@ where
 }
 
 impl<Old: ?Sized, New: ?Sized, D: DiffHook> AsRef<D> for Compact<'_, '_, Old, New, D> {
-    fn as_ref(&self) -> &D {
-        &self.d
-    }
+    fn as_ref(&self) -> &D { unreachable!() 
+
+}
 }
 
 impl<Old: ?Sized, New: ?Sized, D: DiffHook> AsMut<D> for Compact<'_, '_, Old, New, D> {
-    fn as_mut(&mut self) -> &mut D {
-        &mut self.d
-    }
+    fn as_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 }
 
 impl<'old, 'new, Old, New, D> DiffHook for Compact<'old, 'new, Old, New, D>

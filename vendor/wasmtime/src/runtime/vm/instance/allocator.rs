@@ -373,9 +373,9 @@ pub trait InstanceAllocator: InstanceAllocatorImpl {
         component: &Component,
         offsets: &VMComponentOffsets<HostPtr>,
         get_module: &'a dyn Fn(StaticModuleIndex) -> &'a Module,
-    ) -> Result<()> {
-        InstanceAllocatorImpl::validate_component_impl(self, component, offsets, get_module)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     /// Validate whether a core module is allocatable with this instance
     /// allocator.

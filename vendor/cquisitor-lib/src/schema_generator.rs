@@ -6,65 +6,65 @@ use crate::validators::input_contexts::{NecessaryInputData, ValidationInputConte
 use crate::validators::validation_result::ValidationResult;
 
 /// Generate JSON schemas for the three main types
-pub fn generate_schemas() -> Result<HashMap<String, serde_json::Value>, String> {
-    let mut schemas = HashMap::new();
-    
-    // Generate schema for NecessaryInputData
-    let necessary_input_data_schema = schema_for!(NecessaryInputData);
-    schemas.insert(
-        "NecessaryInputData".to_string(),
-        serde_json::to_value(necessary_input_data_schema)
-            .map_err(|e| format!("Failed to serialize NecessaryInputData schema: {}", e))?
-    );
-    
-    // Generate schema for ValidationResult
-    let validation_result_schema = schema_for!(ValidationResult);
-    schemas.insert(
-        "ValidationResult".to_string(),
-        serde_json::to_value(validation_result_schema)
-            .map_err(|e| format!("Failed to serialize ValidationResult schema: {}", e))?
-    );
-    
-    // Generate schema for ValidationInputContext
-    let validation_input_context_schema = schema_for!(ValidationInputContext);
-    schemas.insert(
-        "ValidationInputContext".to_string(),
-        serde_json::to_value(validation_input_context_schema)
-            .map_err(|e| format!("Failed to serialize ValidationInputContext schema: {}", e))?
-    );
-    
-    Ok(schemas)
+pub fn generate_schemas() -> Result<HashMap<String, serde_json::Value>, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate JSON schemas as JSON strings
-pub fn generate_schemas_as_json() -> Result<HashMap<String, String>, String> {
-    let schemas = generate_schemas()?;
-    let mut json_schemas = HashMap::new();
-    
-    for (name, schema) in schemas {
-        let json_string = serde_json::to_string_pretty(&schema)
-            .map_err(|e| format!("Failed to convert {} schema to JSON string: {}", name, e))?;
-        json_schemas.insert(name, json_string);
-    }
-    
-    Ok(json_schemas)
+pub fn generate_schemas_as_json() -> Result<HashMap<String, String>, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate all schemas and save them to files
-pub fn save_schemas_to_files(output_dir: &str) -> Result<(), String> {
-    let schemas = generate_schemas_as_json()?;
-    
-    std::fs::create_dir_all(output_dir)
-        .map_err(|e| format!("Failed to create output directory: {}", e))?;
-    
-    for (name, schema_json) in schemas {
-        let filename = format!("{}/{}.schema.json", output_dir, name);
-        std::fs::write(&filename, schema_json)
-            .map_err(|e| format!("Failed to write schema file {}: {}", filename, e))?;
-        println!("Generated schema: {}", filename);
-    }
-    
-    Ok(())
+pub fn save_schemas_to_files(output_dir: &str) -> Result<(), String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -28,21 +28,21 @@ pub struct Map<S, F> {
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for Map<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Map")
-            .field("source", &self.source)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for Map<S, F> {
-    fn clone(&self) -> Self {
-        Map {
-            source: self.source.clone(),
-            fun: Arc::clone(&self.fun),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Strategy, O: fmt::Debug, F: Fn(S::Value) -> O> Strategy for Map<S, F> {
@@ -94,26 +94,26 @@ pub struct MapInto<S, O> {
 impl<S, O> MapInto<S, O> {
     /// Construct a `MapInto` mapper from an `S` strategy into a strategy
     /// producing `O`s.
-    pub(super) fn new(source: S) -> Self {
-        Self {
-            source,
-            output: PhantomData,
-        }
-    }
+    pub(super) fn new(source: S) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: fmt::Debug, O> fmt::Debug for MapInto<S, O> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("MapInto")
-            .field("source", &self.source)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Clone, O> Clone for MapInto<S, O> {
-    fn clone(&self) -> Self {
-        Self::new(self.source.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<S: Strategy, O: fmt::Debug> Strategy for MapInto<S, O>
@@ -123,9 +123,9 @@ where
     type Tree = MapInto<S::Tree, O>;
     type Value = O;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.source.new_tree(runner).map(MapInto::new)
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 impl<S: ValueTree, O: fmt::Debug> ValueTree for MapInto<S, O>
@@ -134,17 +134,17 @@ where
 {
     type Value = O;
 
-    fn current(&self) -> O {
-        self.source.current().into()
-    }
+    fn current(&self) -> O { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.source.simplify()
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        self.source.complicate()
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 //==============================================================================
@@ -161,21 +161,21 @@ pub struct Perturb<S, F> {
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for Perturb<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Perturb")
-            .field("source", &self.source)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for Perturb<S, F> {
-    fn clone(&self) -> Self {
-        Perturb {
-            source: self.source.clone(),
-            fun: Arc::clone(&self.fun),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Strategy, O: fmt::Debug, F: Fn(S::Value, TestRng) -> O> Strategy
@@ -184,15 +184,15 @@ impl<S: Strategy, O: fmt::Debug, F: Fn(S::Value, TestRng) -> O> Strategy
     type Tree = PerturbValueTree<S::Tree, F>;
     type Value = O;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let rng = runner.new_rng();
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        self.source.new_tree(runner).map(|source| PerturbValueTree {
-            source,
-            rng,
-            fun: Arc::clone(&self.fun),
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 /// `ValueTree` perturbation adaptor.
@@ -205,23 +205,23 @@ pub struct PerturbValueTree<S, F> {
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for PerturbValueTree<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("PerturbValueTree")
-            .field("source", &self.source)
-            .field("fun", &"<function>")
-            .field("rng", &self.rng)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Clone, F> Clone for PerturbValueTree<S, F> {
-    fn clone(&self) -> Self {
-        PerturbValueTree {
-            source: self.source.clone(),
-            fun: Arc::clone(&self.fun),
-            rng: self.rng.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree, O: fmt::Debug, F: Fn(S::Value, TestRng) -> O> ValueTree
@@ -229,17 +229,17 @@ impl<S: ValueTree, O: fmt::Debug, F: Fn(S::Value, TestRng) -> O> ValueTree
 {
     type Value = O;
 
-    fn current(&self) -> O {
-        (self.fun)(self.source.current(), self.rng.clone())
-    }
+    fn current(&self) -> O { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.source.simplify()
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        self.source.complicate()
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 //==============================================================================

@@ -53,22 +53,22 @@ impl CtLt for u64 {
 impl CtLt for usize {
     #[inline]
     #[allow(clippy::cast_possible_truncation, reason = "matches pointer width")]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        #[cfg(target_pointer_width = "16")]
-        let (a, b) = (*self as u16, *other as u16);
-        #[cfg(target_pointer_width = "32")]
-        let (a, b) = (*self as u32, *other as u32);
-        #[cfg(target_pointer_width = "64")]
-        let (a, b) = (*self as u64, *other as u64);
-        a.ct_lt(&b)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl CtLt for u128 {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        Choice::from_u128_lt(*self, *other)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Impl `CtLt` for `NonZero<T>` by calling `NonZero::get`.
@@ -97,13 +97,13 @@ impl_ct_lt_for_nonzero_integer!(
 impl CtLt for cmp::Ordering {
     #[inline]
     #[allow(clippy::arithmetic_side_effects, clippy::cast_sign_loss)]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        let a = (*self as i8) + 1;
-        let b = (*other as i8) + 1;
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
 
-        // No impl of `CtLt` for `i8`, so use `u8`
-        a.cast_unsigned().ct_lt(&b.cast_unsigned())
-    }
+
+
+
+
+}
 }
 
 #[cfg(test)]

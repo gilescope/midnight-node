@@ -16,13 +16,13 @@ pub trait NarrowingDiv: DInt + MinInt<Unsigned = Self> {
     unsafe fn unchecked_narrowing_div_rem(self, n: Self::H) -> (Self::H, Self::H);
 
     /// Returns `Some((self / n, self % n))` when `self.hi() < n`.
-    fn checked_narrowing_div_rem(self, n: Self::H) -> Option<(Self::H, Self::H)> {
-        if self.hi() < n {
-            Some(unsafe { self.unchecked_narrowing_div_rem(n) })
-        } else {
-            None
-        }
-    }
+    fn checked_narrowing_div_rem(self, n: Self::H) -> Option<(Self::H, Self::H)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 // For primitive types we can just use the standard
@@ -89,63 +89,63 @@ unsafe fn div_three_digits_by_two<U>(a0: U, a: U::D, n: U::D) -> (U, U::D)
 where
     U: HInt,
     U::D: Int + NarrowingDiv,
-{
-    if n.leading_zeros() > 0 || a >= n {
-        unsafe { core::hint::unreachable_unchecked() }
-    }
+{ unreachable!() 
 
-    // n = n1R + n0
-    let (n0, n1) = n.lo_hi();
-    // a = a2R + a1
-    let (a1, a2) = a.lo_hi();
 
-    let mut q;
-    let mut r;
-    let mut wrap;
-    // `a < n` is guaranteed by the caller, but `a2 == n1 && a1 < n0` is possible
-    if let Some((q0, r1)) = a.checked_narrowing_div_rem(n1) {
-        q = q0;
-        // a = qn1 + r1, where 0 <= r1 < n1
 
-        // Include the remainder with the low bits:
-        // r = a0 + r1R
-        r = U::D::from_lo_hi(a0, r1);
 
-        // Subtract the contribution of the divisor low bits with the estimated quotient
-        let d = q.widen_mul(n0);
-        (r, wrap) = r.overflowing_sub(d);
 
-        // Since `q` is the quotient of dividing with a slightly smaller divisor,
-        // it may be an overapproximation, but is never too small, and similarly,
-        // `r` is now either the correct remainder ...
-        if !wrap {
-            return (q, r);
-        }
-        // ... or the remainder went "negative" (by as much as `d = qn0 < RR`)
-        // and we have to adjust.
-        q -= U::ONE;
-    } else {
-        debug_assert!(a2 == n1 && a1 < n0);
-        // Otherwise, `a2 == n1`, and the estimated quotient would be
-        // `R + (a1 % n1)`, but the correct quotient can't overflow.
-        // We'll start from `q = R = (1 << U::BITS)`,
-        // so `r = aR + a0 - qn = (a - n)R + a0`
-        r = U::D::from_lo_hi(a0, a1.wrapping_sub(n0));
-        // Since `a < n`, the first decrement is always needed:
-        q = U::MAX; /* R - 1 */
-    }
 
-    (r, wrap) = r.overflowing_add(n);
-    if wrap {
-        return (q, r);
-    }
 
-    // If the remainder still didn't wrap, we need another step.
-    q -= U::ONE;
-    (r, wrap) = r.overflowing_add(n);
-    // Since `n >= RR/2`, at least one of the two `r += n` must have wrapped.
-    debug_assert!(wrap, "estimated quotient should be off by at most two");
-    (q, r)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

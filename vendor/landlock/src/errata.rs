@@ -58,18 +58,18 @@ impl Erratum {
     /// Returns a bitmask of errata that have been fixed in the running
     /// kernel.  Unknown errata bits from newer kernels are preserved.
     /// Returns empty if the kernel doesn't support the errata interface.
-    pub fn current() -> BitFlags<Self> {
-        let ret = unsafe {
-            uapi::landlock_create_ruleset(std::ptr::null(), 0, uapi::LANDLOCK_CREATE_RULESET_ERRATA)
-        };
-        if ret >= 0 {
-            // SAFETY: The kernel may return bits unknown to this crate version.
-            // Using from_bits_unchecked to preserve them.
-            unsafe { BitFlags::from_bits_unchecked(ret as u32) }
-        } else {
-            BitFlags::empty()
-        }
-    }
+    pub fn current() -> BitFlags<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Converts an [`ABI`] version into the set of errata applicable to that ABI.
@@ -87,20 +87,20 @@ impl Erratum {
 /// of this crate as new kernel bug fixes are identified and backported.
 /// Do not rely on the exact set being stable across crate versions.
 impl From<ABI> for BitFlags<Erratum> {
-    fn from(abi: ABI) -> Self {
-        match abi {
-            ABI::Unsupported => BitFlags::empty(),
-            // Erratum 3: disconnected directory handling (FS, ABI 1+).
-            ABI::V1 | ABI::V2 | ABI::V3 => Erratum::DisconnectedDirectoryHandling.into(),
-            // Erratum 1: TCP socket identification (net, ABI 4+).
-            ABI::V4 | ABI::V5 => Self::from(ABI::V3) | Erratum::TcpSocketIdentification,
-            // Erratum 2: scoped signal handling (scopes, ABI 6+).
-            // When adding a new ABI version without new errata, append it here.
-            ABI::V6 | ABI::V7 | ABI::V8 | ABI::V9 => {
-                Self::from(ABI::V5) | Erratum::ScopedSignalHandling
-            }
-        }
-    }
+    fn from(abi: ABI) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extracts the (major, minor, patch, suffix) from /proc/version's

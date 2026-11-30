@@ -294,14 +294,14 @@ impl Crc32 {
 }
 impl ::std::io::Write for Crc32 {
     #[inline]
-    fn write(&mut self, bytes: &[u8]) -> Result<usize, std::io::Error> {
-        self.update(bytes.iter());
-        Ok(bytes.len())
-    }
+    fn write(&mut self, bytes: &[u8]) -> Result<usize, std::io::Error> { unreachable!() 
+
+
+}
     #[inline]
-    fn flush(&mut self) -> Result<(), std::io::Error> {
-        Ok(())
-    }
+    fn flush(&mut self) -> Result<(), std::io::Error> { unreachable!() 
+
+}
 }
 
 /// function is kept for compatibility. however prefer the

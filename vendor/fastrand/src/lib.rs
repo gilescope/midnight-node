@@ -132,17 +132,17 @@ pub struct Rng(u64);
 
 impl Clone for Rng {
     /// Clones the generator by creating a new generator with the same seed.
-    fn clone(&self) -> Rng {
-        Rng::with_seed(self.0)
-    }
+    fn clone(&self) -> Rng { unreachable!() 
+
+}
 }
 
 impl Rng {
     /// Generates a random `u32`.
     #[inline]
-    fn gen_u32(&mut self) -> u32 {
-        self.gen_u64() as u32
-    }
+    fn gen_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     /// Generates a random `u64`.
     #[inline]
@@ -160,27 +160,27 @@ impl Rng {
 
     /// Generates a random `u128`.
     #[inline]
-    fn gen_u128(&mut self) -> u128 {
-        (u128::from(self.gen_u64()) << 64) | u128::from(self.gen_u64())
-    }
+    fn gen_u128(&mut self) -> u128 { unreachable!() 
+
+}
 
     /// Generates a random `u32` in `0..n`.
     #[inline]
-    fn gen_mod_u32(&mut self, n: u32) -> u32 {
-        // Adapted from: https://lemire.me/blog/2016/06/30/fast-random-shuffling/
-        let mut r = self.gen_u32();
-        let mut hi = mul_high_u32(r, n);
-        let mut lo = r.wrapping_mul(n);
-        if lo < n {
-            let t = n.wrapping_neg() % n;
-            while lo < t {
-                r = self.gen_u32();
-                hi = mul_high_u32(r, n);
-                lo = r.wrapping_mul(n);
-            }
-        }
-        hi
-    }
+    fn gen_mod_u32(&mut self, n: u32) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generates a random `u64` in `0..n`.
     #[inline]
@@ -202,27 +202,27 @@ impl Rng {
 
     /// Generates a random `u128` in `0..n`.
     #[inline]
-    fn gen_mod_u128(&mut self, n: u128) -> u128 {
-        // Adapted from: https://lemire.me/blog/2016/06/30/fast-random-shuffling/
-        let mut r = self.gen_u128();
-        let mut hi = mul_high_u128(r, n);
-        let mut lo = r.wrapping_mul(n);
-        if lo < n {
-            let t = n.wrapping_neg() % n;
-            while lo < t {
-                r = self.gen_u128();
-                hi = mul_high_u128(r, n);
-                lo = r.wrapping_mul(n);
-            }
-        }
-        hi
-    }
+    fn gen_mod_u128(&mut self, n: u128) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Computes `(a * b) >> 32`.
 #[inline]
-fn mul_high_u32(a: u32, b: u32) -> u32 {
-    (((a as u64) * (b as u64)) >> 32) as u32
+fn mul_high_u32(a: u32, b: u32) -> u32 { unreachable!() 
+
 }
 
 /// Computes `(a * b) >> 64`.
@@ -233,15 +233,15 @@ fn mul_high_u64(a: u64, b: u64) -> u64 {
 
 /// Computes `(a * b) >> 128`.
 #[inline]
-fn mul_high_u128(a: u128, b: u128) -> u128 {
-    // Adapted from: https://stackoverflow.com/a/28904636
-    let a_lo = a as u64 as u128;
-    let a_hi = (a >> 64) as u64 as u128;
-    let b_lo = b as u64 as u128;
-    let b_hi = (b >> 64) as u64 as u128;
-    let carry = (a_lo * b_lo) >> 64;
-    let carry = ((a_hi * b_lo) as u64 as u128 + (a_lo * b_hi) as u64 as u128 + carry) >> 64;
-    a_hi * b_hi + ((a_hi * b_lo) >> 64) + ((a_lo * b_hi) >> 64) + carry
+fn mul_high_u128(a: u128, b: u128) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 macro_rules! rng_integer {
@@ -324,10 +324,10 @@ impl Rng {
 
     /// Generates a random `char` in ranges a-z and A-Z.
     #[inline]
-    pub fn alphabetic(&mut self) -> char {
-        const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-        *self.choice(CHARS).unwrap() as char
-    }
+    pub fn alphabetic(&mut self) -> char { unreachable!() 
+
+
+}
 
     /// Generates a random `char` in ranges a-z, A-Z and 0-9.
     #[inline]
@@ -338,9 +338,9 @@ impl Rng {
 
     /// Generates a random `bool`.
     #[inline]
-    pub fn bool(&mut self) -> bool {
-        self.u8(..) % 2 == 0
-    }
+    pub fn bool(&mut self) -> bool { unreachable!() 
+
+}
 
     /// Generates a random digit in the given `base`.
     ///
@@ -348,83 +348,83 @@ impl Rng {
     ///
     /// Panics if the base is zero or greater than 36.
     #[inline]
-    pub fn digit(&mut self, base: u32) -> char {
-        if base == 0 {
-            panic!("base cannot be zero");
-        }
-        if base > 36 {
-            panic!("base cannot be larger than 36");
-        }
-        let num = self.u8(..base as u8);
-        if num < 10 {
-            (b'0' + num) as char
-        } else {
-            (b'a' + num - 10) as char
-        }
-    }
+    pub fn digit(&mut self, base: u32) -> char { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generates a random `f32` in range `0..=1`.
     #[inline]
-    pub fn f32_inclusive(&mut self) -> f32 {
-        // Generate a number in 0..2^63 then convert to f32 and multiply by 2^(-63).
-        //
-        // Even though we're returning f32, we still generate u64 internally to make
-        // it possible to return nonzero numbers as small as 2^(-63). If we only
-        // generated u32 internally, the smallest nonzero number we could return
-        // would be 2^(-32).
-        //
-        // The integer we generate is in 0..2^63 rather than 0..2^64 to improve speed
-        // on x86-64, which has efficient i64->float conversion (cvtsi2ss) but for
-        // which u64->float conversion must be implemented in software.
-        //
-        // There is still some remaining bias in the int-to-float conversion, because
-        // nonzero numbers <=2^(-64) are never generated, even though they are
-        // expressible in f32. However, at this point the bias in int-to-float conversion
-        // is no larger than the bias in the underlying WyRand generator: since it only
-        // has a 64-bit state, it necessarily already have biases of at least 2^(-64)
-        // probability.
-        //
-        // See e.g. Section 3.1 of Thomas, David B., et al. "Gaussian random number generators,
-        // https://www.doc.ic.ac.uk/~wl/papers/07/csur07dt.pdf, for background.
-        const MUL: f32 = 1.0 / (1u64 << 63) as f32;
-        (self.gen_u64() >> 1) as f32 * MUL
-    }
+    pub fn f32_inclusive(&mut self) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generates a random `f32` in range `0..1`.
     ///
     /// Function `f32_inclusive()` is a little simpler and faster, so default
     /// to that if inclusive range is acceptable.
     #[inline]
-    pub fn f32(&mut self) -> f32 {
-        loop {
-            let x = self.f32_inclusive();
-            if x < 1.0 {
-                return x;
-            }
-        }
-    }
+    pub fn f32(&mut self) -> f32 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Generates a random `f64` in range `0..=1`.
     #[inline]
-    pub fn f64_inclusive(&mut self) -> f64 {
-        // See the comment in f32_inclusive() for more details.
-        const MUL: f64 = 1.0 / (1u64 << 63) as f64;
-        (self.gen_u64() >> 1) as f64 * MUL
-    }
+    pub fn f64_inclusive(&mut self) -> f64 { unreachable!() 
+
+
+
+}
 
     /// Generates a random `f64` in range `0..1`.
     ///
     /// Function `f64_inclusive()` is a little simpler and faster, so default
     /// to that if inclusive range is acceptable.
     #[inline]
-    pub fn f64(&mut self) -> f64 {
-        loop {
-            let x = self.f64_inclusive();
-            if x < 1.0 {
-                return x;
-            }
-        }
-    }
+    pub fn f64(&mut self) -> f64 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Collects `amount` values at random from the iterable into a vector.
     ///
@@ -434,35 +434,35 @@ impl Rng {
     ///
     /// Complexity is `O(n)` where `n` is the length of the iterable.
     #[cfg(feature = "alloc")]
-    pub fn choose_multiple<I: IntoIterator>(&mut self, source: I, amount: usize) -> Vec<I::Item> {
-        // Adapted from: https://docs.rs/rand/latest/rand/seq/trait.IteratorRandom.html#method.choose_multiple
-        let mut reservoir = Vec::with_capacity(amount);
-        let mut iter = source.into_iter();
+    pub fn choose_multiple<I: IntoIterator>(&mut self, source: I, amount: usize) -> Vec<I::Item> { unreachable!() 
 
-        reservoir.extend(iter.by_ref().take(amount));
 
-        // Continue unless the iterator was exhausted
-        //
-        // note: this prevents iterators that "restart" from causing problems.
-        // If the iterator stops once, then so do we.
-        if reservoir.len() == amount {
-            for (i, elem) in iter.enumerate() {
-                let end = i + 1 + amount;
-                let k = self.usize(0..end);
-                if let Some(slot) = reservoir.get_mut(k) {
-                    *slot = elem;
-                }
-            }
-        } else {
-            // If less than one third of the `Vec` was used, reallocate
-            // so that the unused space is not wasted. There is a corner
-            // case where `amount` was much less than `self.len()`.
-            if reservoir.capacity() > 3 * reservoir.len() {
-                reservoir.shrink_to_fit();
-            }
-        }
-        reservoir
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     rng_integer!(
         i8,
@@ -531,10 +531,10 @@ impl Rng {
 
     /// Generates a random `char` in range a-z.
     #[inline]
-    pub fn lowercase(&mut self) -> char {
-        const CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz";
-        *self.choice(CHARS).unwrap() as char
-    }
+    pub fn lowercase(&mut self) -> char { unreachable!() 
+
+
+}
 
     /// Initializes this generator with the given seed.
     #[inline]
@@ -544,9 +544,9 @@ impl Rng {
 
     /// Gives back **current** seed that is being held by this generator.
     #[inline]
-    pub fn get_seed(&self) -> u64 {
-        self.0
-    }
+    pub fn get_seed(&self) -> u64 { unreachable!() 
+
+}
 
     /// Choose an item from an iterator at random.
     ///
@@ -573,35 +573,35 @@ impl Rng {
 
     /// Shuffles a slice randomly.
     #[inline]
-    pub fn shuffle<T>(&mut self, slice: &mut [T]) {
-        for i in 1..slice.len() {
-            slice.swap(i, self.usize(..=i));
-        }
-    }
+    pub fn shuffle<T>(&mut self, slice: &mut [T]) { unreachable!() 
+
+
+
+}
 
     /// Fill a byte slice with random data.
     #[inline]
-    pub fn fill(&mut self, slice: &mut [u8]) {
-        // We fill the slice by chunks of 8 bytes, or one block of
-        // WyRand output per new state.
-        let mut chunks = slice.chunks_exact_mut(core::mem::size_of::<u64>());
-        for chunk in chunks.by_ref() {
-            let n = self.gen_u64().to_ne_bytes();
-            // Safe because the chunks are always 8 bytes exactly.
-            chunk.copy_from_slice(&n);
-        }
+    pub fn fill(&mut self, slice: &mut [u8]) { unreachable!() 
 
-        let remainder = chunks.into_remainder();
 
-        // Any remainder will always be less than 8 bytes.
-        if !remainder.is_empty() {
-            // Generate one last block of 8 bytes of entropy
-            let n = self.gen_u64().to_ne_bytes();
 
-            // Use the remaining length to copy from block
-            remainder.copy_from_slice(&n[..remainder.len()]);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     rng_integer!(
         u8,
@@ -670,67 +670,67 @@ impl Rng {
 
     /// Generates a random `char` in range A-Z.
     #[inline]
-    pub fn uppercase(&mut self) -> char {
-        const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        *self.choice(CHARS).unwrap() as char
-    }
+    pub fn uppercase(&mut self) -> char { unreachable!() 
+
+
+}
 
     /// Generates a random `char` in the given range.
     ///
     /// Panics if the range is empty.
     #[inline]
-    pub fn char(&mut self, range: impl RangeBounds<char>) -> char {
-        let panic_empty_range = || {
-            panic!(
-                "empty range: {:?}..{:?}",
-                range.start_bound(),
-                range.end_bound()
-            )
-        };
+    pub fn char(&mut self, range: impl RangeBounds<char>) -> char { unreachable!() 
 
-        let surrogate_start = 0xd800u32;
-        let surrogate_len = 0x800u32;
 
-        let low = match range.start_bound() {
-            Bound::Unbounded => 0u8 as char,
-            Bound::Included(&x) => x,
-            Bound::Excluded(&x) => {
-                let scalar = if x as u32 == surrogate_start - 1 {
-                    surrogate_start + surrogate_len
-                } else {
-                    x as u32 + 1
-                };
-                char::try_from(scalar).unwrap_or_else(|_| panic_empty_range())
-            }
-        };
 
-        let high = match range.end_bound() {
-            Bound::Unbounded => core::char::MAX,
-            Bound::Included(&x) => x,
-            Bound::Excluded(&x) => {
-                let scalar = if x as u32 == surrogate_start + surrogate_len {
-                    surrogate_start - 1
-                } else {
-                    (x as u32).wrapping_sub(1)
-                };
-                char::try_from(scalar).unwrap_or_else(|_| panic_empty_range())
-            }
-        };
 
-        if low > high {
-            panic_empty_range();
-        }
 
-        let gap = if (low as u32) < surrogate_start && (high as u32) >= surrogate_start {
-            surrogate_len
-        } else {
-            0
-        };
-        let range = high as u32 - low as u32 - gap;
-        let mut val = self.u32(0..=range) + low as u32;
-        if val >= surrogate_start {
-            val += gap;
-        }
-        val.try_into().unwrap()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -95,13 +95,13 @@ impl WasmFloat for f32 {
         libm::truncf(self)
     }
     #[inline]
-    fn wasm_copysign(self, sign: f32) -> f32 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.copysign(sign);
-        }
-        libm::copysignf(self, sign)
-    }
+    fn wasm_copysign(self, sign: f32) -> f32 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
     fn wasm_floor(self) -> f32 {
         if self.is_nan() {
@@ -125,21 +125,21 @@ impl WasmFloat for f32 {
         libm::ceilf(self)
     }
     #[inline]
-    fn wasm_sqrt(self) -> f32 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.sqrt();
-        }
-        libm::sqrtf(self)
-    }
+    fn wasm_sqrt(self) -> f32 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
-    fn wasm_abs(self) -> f32 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.abs();
-        }
-        libm::fabsf(self)
-    }
+    fn wasm_abs(self) -> f32 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
     fn wasm_nearest(self) -> f32 {
         if self.is_nan() {
@@ -160,41 +160,41 @@ impl WasmFloat for f32 {
         }
     }
     #[inline]
-    fn wasm_maximum(self, other: f32) -> f32 {
-        // FIXME: replace this with `a.maximum(b)` when rust-lang/rust#91079 is
-        // stabilized
-        if self > other {
-            self
-        } else if other > self {
-            other
-        } else if self == other {
-            if self.is_sign_positive() && other.is_sign_negative() {
-                self
-            } else {
-                other
-            }
-        } else {
-            self + other
-        }
-    }
+    fn wasm_maximum(self, other: f32) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline]
-    fn wasm_minimum(self, other: f32) -> f32 {
-        // FIXME: replace this with `self.minimum(other)` when
-        // rust-lang/rust#91079 is stabilized
-        if self < other {
-            self
-        } else if other < self {
-            other
-        } else if self == other {
-            if self.is_sign_negative() && other.is_sign_positive() {
-                self
-            } else {
-                other
-            }
-        } else {
-            self + other
-        }
-    }
+    fn wasm_minimum(self, other: f32) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline]
     fn wasm_mul_add(self, b: f32, c: f32) -> f32 {
         // The MinGW implementation of `fma` differs from other platforms, so
@@ -220,13 +220,13 @@ impl WasmFloat for f64 {
         libm::trunc(self)
     }
     #[inline]
-    fn wasm_copysign(self, sign: f64) -> f64 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.copysign(sign);
-        }
-        libm::copysign(self, sign)
-    }
+    fn wasm_copysign(self, sign: f64) -> f64 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
     fn wasm_floor(self) -> f64 {
         if self.is_nan() {
@@ -250,21 +250,21 @@ impl WasmFloat for f64 {
         libm::ceil(self)
     }
     #[inline]
-    fn wasm_sqrt(self) -> f64 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.sqrt();
-        }
-        libm::sqrt(self)
-    }
+    fn wasm_sqrt(self) -> f64 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
-    fn wasm_abs(self) -> f64 {
-        #[cfg(feature = "std")]
-        if true {
-            return self.abs();
-        }
-        libm::fabs(self)
-    }
+    fn wasm_abs(self) -> f64 { unreachable!() 
+
+
+
+
+
+}
     #[inline]
     fn wasm_nearest(self) -> f64 {
         if self.is_nan() {
@@ -285,41 +285,41 @@ impl WasmFloat for f64 {
         }
     }
     #[inline]
-    fn wasm_maximum(self, other: f64) -> f64 {
-        // FIXME: replace this with `a.maximum(b)` when rust-lang/rust#91079 is
-        // stabilized
-        if self > other {
-            self
-        } else if other > self {
-            other
-        } else if self == other {
-            if self.is_sign_positive() && other.is_sign_negative() {
-                self
-            } else {
-                other
-            }
-        } else {
-            self + other
-        }
-    }
+    fn wasm_maximum(self, other: f64) -> f64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline]
-    fn wasm_minimum(self, other: f64) -> f64 {
-        // FIXME: replace this with `self.minimum(other)` when
-        // rust-lang/rust#91079 is stabilized
-        if self < other {
-            self
-        } else if other < self {
-            other
-        } else if self == other {
-            if self.is_sign_negative() && other.is_sign_positive() {
-                self
-            } else {
-                other
-            }
-        } else {
-            self + other
-        }
-    }
+    fn wasm_minimum(self, other: f64) -> f64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline]
     fn wasm_mul_add(self, b: f64, c: f64) -> f64 {
         // The MinGW implementation of `fma` differs from other platforms, so

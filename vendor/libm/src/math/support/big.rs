@@ -25,12 +25,12 @@ impl u256 {
     };
 
     /// Reinterpret as a signed integer
-    pub fn signed(self) -> i256 {
-        i256 {
-            lo: self.lo,
-            hi: self.hi as i128,
-        }
-    }
+    pub fn signed(self) -> i256 { unreachable!() 
+
+
+
+
+}
 }
 
 /// A 256-bit signed integer represented as two 128-bit native-endian limbs.
@@ -192,91 +192,91 @@ impl_common!(u256);
 impl HInt for u128 {
     type D = u256;
 
-    fn widen(self) -> Self::D {
-        u256 { lo: self, hi: 0 }
-    }
+    fn widen(self) -> Self::D { unreachable!() 
 
-    fn zero_widen(self) -> Self::D {
-        self.widen()
-    }
+}
 
-    fn zero_widen_mul(self, rhs: Self) -> Self::D {
-        let l0 = self & U128_LO_MASK;
-        let l1 = rhs & U128_LO_MASK;
-        let h0 = self >> 64;
-        let h1 = rhs >> 64;
+    fn zero_widen(self) -> Self::D { unreachable!() 
 
-        let p_ll: u128 = l0.overflowing_mul(l1).0;
-        let p_lh: u128 = l0.overflowing_mul(h1).0;
-        let p_hl: u128 = h0.overflowing_mul(l1).0;
-        let p_hh: u128 = h0.overflowing_mul(h1).0;
+}
 
-        let s0 = p_hl + (p_ll >> 64);
-        let s1 = (p_ll & U128_LO_MASK) + (s0 << 64);
-        let s2 = p_lh + (s1 >> 64);
+    fn zero_widen_mul(self, rhs: Self) -> Self::D { unreachable!() 
 
-        let lo = (p_ll & U128_LO_MASK) + (s2 << 64);
-        let hi = p_hh + (s0 >> 64) + (s2 >> 64);
 
-        u256 { lo, hi }
-    }
 
-    fn widen_mul(self, rhs: Self) -> Self::D {
-        self.zero_widen_mul(rhs)
-    }
 
-    fn widen_hi(self) -> Self::D {
-        u256 { lo: 0, hi: self }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn widen_mul(self, rhs: Self) -> Self::D { unreachable!() 
+
+}
+
+    fn widen_hi(self) -> Self::D { unreachable!() 
+
+}
 }
 
 impl HInt for i128 {
     type D = i256;
 
-    fn widen(self) -> Self::D {
-        i256 {
-            lo: self as u128,
-            hi: if self < 0 { -1 } else { 0 },
-        }
-    }
+    fn widen(self) -> Self::D { unreachable!() 
 
-    fn zero_widen(self) -> Self::D {
-        self.unsigned().zero_widen().signed()
-    }
 
-    fn zero_widen_mul(self, rhs: Self) -> Self::D {
-        self.unsigned().zero_widen_mul(rhs.unsigned()).signed()
-    }
 
-    fn widen_mul(self, _rhs: Self) -> Self::D {
-        unimplemented!("signed i128 widening multiply is not used")
-    }
 
-    fn widen_hi(self) -> Self::D {
-        i256 { lo: 0, hi: self }
-    }
+}
+
+    fn zero_widen(self) -> Self::D { unreachable!() 
+
+}
+
+    fn zero_widen_mul(self, rhs: Self) -> Self::D { unreachable!() 
+
+}
+
+    fn widen_mul(self, _rhs: Self) -> Self::D { unreachable!() 
+
+}
+
+    fn widen_hi(self) -> Self::D { unreachable!() 
+
+}
 }
 
 impl DInt for u256 {
     type H = u128;
 
-    fn lo(self) -> Self::H {
-        self.lo
-    }
+    fn lo(self) -> Self::H { unreachable!() 
 
-    fn hi(self) -> Self::H {
-        self.hi
-    }
+}
+
+    fn hi(self) -> Self::H { unreachable!() 
+
+}
 }
 
 impl DInt for i256 {
     type H = i128;
 
-    fn lo(self) -> Self::H {
-        self.lo as i128
-    }
+    fn lo(self) -> Self::H { unreachable!() 
 
-    fn hi(self) -> Self::H {
-        self.hi
-    }
+}
+
+    fn hi(self) -> Self::H { unreachable!() 
+
+}
 }

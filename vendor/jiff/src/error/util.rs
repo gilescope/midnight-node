@@ -13,32 +13,32 @@ pub(crate) enum RoundingIncrementError {
 impl From<RoundingIncrementError> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: RoundingIncrementError) -> error::Error {
-        error::ErrorKind::RoundingIncrement(err).into()
-    }
+    fn from(err: RoundingIncrementError) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for RoundingIncrementError {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for RoundingIncrementError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::RoundingIncrementError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            ForDateTime => f.write_str("failed rounding datetime"),
-            ForOffset => f.write_str("failed rounding time zone offset"),
-            ForSignedDuration => {
-                f.write_str("failed rounding signed duration")
-            }
-            ForSpan => f.write_str("failed rounding span"),
-            ForTime => f.write_str("failed rounding time"),
-            ForTimestamp => f.write_str("failed rounding timestamp"),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -51,31 +51,31 @@ pub(crate) enum ParseIntError {
 impl From<ParseIntError> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: ParseIntError) -> error::Error {
-        error::ErrorKind::ParseInt(err).into()
-    }
+    fn from(err: ParseIntError) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for ParseIntError {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ParseIntError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::ParseIntError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            NoDigitsFound => write!(f, "invalid number, no digits found"),
-            InvalidDigit(got) => {
-                write!(f, "invalid digit, expected 0-9 but got {}", Byte(got))
-            }
-            TooBig => {
-                write!(f, "number too big to parse into 64-bit integer")
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -93,44 +93,44 @@ impl ParseFractionError {
 impl From<ParseFractionError> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: ParseFractionError) -> error::Error {
-        error::ErrorKind::ParseFraction(err).into()
-    }
+    fn from(err: ParseFractionError) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for ParseFractionError {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ParseFractionError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::ParseFractionError::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            NoDigitsFound => write!(f, "invalid fraction, no digits found"),
-            TooManyDigits => write!(
-                f,
-                "invalid fraction, too many digits \
-                 (at most {max} are allowed)",
-                max = ParseFractionError::MAX_PRECISION,
-            ),
-            InvalidDigit(got) => {
-                write!(
-                    f,
-                    "invalid fractional digit, expected 0-9 but got {}",
-                    Byte(got)
-                )
-            }
-            TooBig => {
-                write!(
-                    f,
-                    "fractional number too big to parse into 64-bit integer"
-                )
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -143,38 +143,38 @@ pub(crate) struct OsStrUtf8Error {
 impl From<&std::ffi::OsStr> for OsStrUtf8Error {
     #[cold]
     #[inline(never)]
-    fn from(value: &std::ffi::OsStr) -> OsStrUtf8Error {
-        OsStrUtf8Error { value: value.into() }
-    }
+    fn from(value: &std::ffi::OsStr) -> OsStrUtf8Error { unreachable!() 
+
+}
 }
 
 impl From<OsStrUtf8Error> for error::Error {
     #[cold]
     #[inline(never)]
-    fn from(err: OsStrUtf8Error) -> error::Error {
-        error::ErrorKind::OsStrUtf8(err).into()
-    }
+    fn from(err: OsStrUtf8Error) -> error::Error { unreachable!() 
+
+}
 }
 
 impl error::IntoError for OsStrUtf8Error {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for OsStrUtf8Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            write!(
-                f,
-                "environment value `{value:?}` is not valid UTF-8",
-                value = self.value
-            )
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            write!(f, "<BUG: SHOULD NOT EXIST>")
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

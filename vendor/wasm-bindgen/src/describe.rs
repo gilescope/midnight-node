@@ -74,47 +74,47 @@ cfg_if! {
 
 impl<T> WasmDescribe for *const T {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(U32)
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T> WasmDescribe for *mut T {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(U32)
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T> WasmDescribe for NonNull<T> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(NONNULL)
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T: WasmDescribe> WasmDescribe for [T] {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(SLICE);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 impl<T: WasmDescribe + ?Sized> WasmDescribe for &T {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(REF);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 impl<T: WasmDescribe + ?Sized> WasmDescribe for &mut T {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(REFMUT);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 cfg_if! {
@@ -132,17 +132,17 @@ cfg_if! {
 
 impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> WasmDescribeVector for T {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe_vector() {
-        inform(VECTOR);
-        T::describe();
-    }
+    fn describe_vector() { unreachable!() 
+
+
+}
 }
 
 impl<T: WasmDescribeVector> WasmDescribe for Box<[T]> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        T::describe_vector();
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T> WasmDescribe for Vec<T>
@@ -150,61 +150,61 @@ where
     Box<[T]>: WasmDescribe,
 {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        <Box<[T]>>::describe();
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T: WasmDescribe> WasmDescribe for Option<T> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(OPTIONAL);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 impl WasmDescribe for () {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(UNIT)
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T: WasmDescribe, E: Into<JsValue>> WasmDescribe for Result<T, E> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(RESULT);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 impl<T: WasmDescribe> WasmDescribe for MaybeUninit<T> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T: WasmDescribe> WasmDescribe for Clamped<T> {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(CLAMPED);
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+
+}
 }
 
 impl WasmDescribe for JsError {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        JsValue::describe();
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 impl<T> WasmDescribe for AssertUnwindSafe<T>
 where
     T: WasmDescribe,
 {
-    fn describe() {
-        T::describe();
-    }
+    fn describe() { unreachable!() 
+
+}
 }

@@ -59,9 +59,9 @@ impl Response {
 
     /// Get the HTTP `Version` of this `Response`.
     #[inline]
-    pub fn version(&self) -> Version {
-        self.res.version()
-    }
+    pub fn version(&self) -> Version { unreachable!() 
+
+}
 
     /// Get the `Headers` of this `Response`.
     #[inline]
@@ -71,9 +71,9 @@ impl Response {
 
     /// Get a mutable reference to the `Headers` of this `Response`.
     #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap {
-        self.res.headers_mut()
-    }
+    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
+
+}
 
     /// Get the content length of the response, if it is known.
     ///
@@ -108,17 +108,17 @@ impl Response {
 
     /// Get the final `Url` of this `Response`.
     #[inline]
-    pub fn url(&self) -> &Url {
-        &self.url
-    }
+    pub fn url(&self) -> &Url { unreachable!() 
+
+}
 
     /// Get the remote address used to get this `Response`.
-    pub fn remote_addr(&self) -> Option<SocketAddr> {
-        self.res
-            .extensions()
-            .get::<HttpInfo>()
-            .map(|info| info.remote_addr())
-    }
+    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a reference to the associated extensions.
     pub fn extensions(&self) -> &http::Extensions {
@@ -126,9 +126,9 @@ impl Response {
     }
 
     /// Returns a mutable reference to the associated extensions.
-    pub fn extensions_mut(&mut self) -> &mut http::Extensions {
-        self.res.extensions_mut()
-    }
+    pub fn extensions_mut(&mut self) -> &mut http::Extensions { unreachable!() 
+
+}
 
     // body methods
 
@@ -312,22 +312,22 @@ impl Response {
     /// # Ok(())
     /// # }
     /// ```
-    pub async fn chunk(&mut self) -> crate::Result<Option<Bytes>> {
-        use http_body_util::BodyExt;
+    pub async fn chunk(&mut self) -> crate::Result<Option<Bytes>> { unreachable!() 
 
-        // loop to ignore unrecognized frames
-        loop {
-            if let Some(res) = self.res.body_mut().frame().await {
-                let frame = res.map_err(crate::error::decode)?;
-                if let Ok(buf) = frame.into_data() {
-                    return Ok(Some(buf));
-                }
-                // else continue
-            } else {
-                return Ok(None);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert the response into a `Stream` of `Bytes` from the body.
     ///
@@ -411,15 +411,15 @@ impl Response {
     /// }
     /// # fn main() {}
     /// ```
-    pub fn error_for_status_ref(&self) -> crate::Result<&Self> {
-        let status = self.status();
-        let reason = self.extensions().get::<hyper::ext::ReasonPhrase>().cloned();
-        if status.is_client_error() || status.is_server_error() {
-            Err(crate::error::status_code(*self.url.clone(), status, reason))
-        } else {
-            Ok(self)
-        }
-    }
+    pub fn error_for_status_ref(&self) -> crate::Result<&Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // private
 
@@ -429,57 +429,57 @@ impl Response {
     //
     // This method is just used by the blocking API.
     #[cfg(feature = "blocking")]
-    pub(crate) fn body_mut(&mut self) -> &mut ResponseBody {
-        self.res.body_mut()
-    }
+    pub(crate) fn body_mut(&mut self) -> &mut ResponseBody { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Response {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Response")
-            .field("url", &self.url().as_str())
-            .field("status", &self.status())
-            .field("headers", self.headers())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A `Response` can be piped as the `Body` of another request.
 impl From<Response> for Body {
-    fn from(r: Response) -> Body {
-        Body::wrap(r.res.into_body())
-    }
+    fn from(r: Response) -> Body { unreachable!() 
+
+}
 }
 
 // I'm not sure this conversion is that useful... People should be encouraged
 // to use `http::Response`, not `reqwest::Response`.
 impl<T: Into<Body>> From<http::Response<T>> for Response {
-    fn from(r: http::Response<T>) -> Response {
-        use crate::response::ResponseUrl;
+    fn from(r: http::Response<T>) -> Response { unreachable!() 
 
-        let (mut parts, body) = r.into_parts();
-        let body: crate::async_impl::body::Body = body.into();
-        let url = parts
-            .extensions
-            .remove::<ResponseUrl>()
-            .unwrap_or_else(|| ResponseUrl(Url::parse("http://no.url.provided.local").unwrap()));
-        let url = url.0;
-        let res = hyper::Response::from_parts(parts, ResponseBody::new(body.map_err(Into::into)));
-        Response {
-            res,
-            url: Box::new(url),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A `Response` can be converted into a `http::Response`.
 // It's supposed to be the inverse of the conversion above.
 impl From<Response> for http::Response<Body> {
-    fn from(r: Response) -> http::Response<Body> {
-        let (parts, body) = r.res.into_parts();
-        let body = Body::wrap(body);
-        http::Response::from_parts(parts, body)
-    }
+    fn from(r: Response) -> http::Response<Body> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

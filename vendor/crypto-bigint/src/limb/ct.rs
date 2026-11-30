@@ -21,9 +21,9 @@ impl Limb {
 }
 
 impl CtAssign for Limb {
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.0.ct_assign(&other.0, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 
 impl CtAssignSlice for Limb {
@@ -34,14 +34,14 @@ impl CtAssignSlice for Limb {
 
 impl CtEq for Limb {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        CtEq::ct_eq(&self.0, &other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 
     #[inline]
-    fn ct_ne(&self, other: &Self) -> Choice {
-        CtEq::ct_ne(&self.0, &other.0)
-    }
+    fn ct_ne(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtEqSlice for Limb {
@@ -52,60 +52,60 @@ impl CtEqSlice for Limb {
 
 impl CtGt for Limb {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> Choice {
-        word::choice_from_gt(self.0, other.0)
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtLt for Limb {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        word::choice_from_lt(self.0, other.0)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CtSelect for Limb {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConditionallySelectable for Limb {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        a.ct_select(b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConstantTimeEq for Limb {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 
     #[inline]
-    fn ct_ne(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_ne(self, other).into()
-    }
+    fn ct_ne(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConstantTimeGreater for Limb {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> subtle::Choice {
-        CtGt::ct_gt(self, other).into()
-    }
+    fn ct_gt(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConstantTimeLess for Limb {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> subtle::Choice {
-        CtLt::ct_lt(self, other).into()
-    }
+    fn ct_lt(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

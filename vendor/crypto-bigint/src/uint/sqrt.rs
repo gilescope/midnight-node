@@ -69,25 +69,25 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
     /// only if the square root is exact.
     #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> {
-        let mut root = *self;
-        let exact = root.floor_sqrt_assign();
-        CtOption::new(root, exact)
-    }
+    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+}
 
     /// Perform checked sqrt, returning an [`Option`] which `is_some`
     /// only if the square root is exact.
     ///
     /// Variable time with respect to `self`.
     #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> {
-        let mut root = *self;
-        if root.floor_sqrt_assign_vartime() {
-            Some(root)
-        } else {
-            None
-        }
-    }
+    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Assigns `floor(√(self))` to `self` and returns a [`Choice`] indicating
     /// whether the square root is exact.
@@ -132,62 +132,62 @@ impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
     /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
     /// only if the square root is exact.
     #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> {
-        self.as_ref().checked_sqrt().map(NonZero::new_unchecked)
-    }
+    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Perform checked sqrt, returning an [`Option`] which `is_some`
     /// only if the square root is exact.
     #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> {
-        self.as_ref()
-            .checked_sqrt_vartime()
-            .map(NonZero::new_unchecked)
-    }
+    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<const LIMBS: usize> CheckedSquareRoot for Uint<LIMBS> {
     type Output = Self;
 
-    fn checked_sqrt(&self) -> CtOption<Self> {
-        self.checked_sqrt()
-    }
+    fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-    fn checked_sqrt_vartime(&self) -> Option<Self> {
-        self.checked_sqrt_vartime()
-    }
+}
+
+    fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> FloorSquareRoot for Uint<LIMBS> {
-    fn floor_sqrt(&self) -> Self {
-        self.floor_sqrt()
-    }
+    fn floor_sqrt(&self) -> Self { unreachable!() 
 
-    fn floor_sqrt_vartime(&self) -> Self {
-        self.floor_sqrt_vartime()
-    }
+}
+
+    fn floor_sqrt_vartime(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> CheckedSquareRoot for NonZero<Uint<LIMBS>> {
     type Output = Self;
 
-    fn checked_sqrt(&self) -> CtOption<Self> {
-        self.checked_sqrt()
-    }
+    fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-    fn checked_sqrt_vartime(&self) -> Option<Self> {
-        self.checked_sqrt_vartime()
-    }
+}
+
+    fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> FloorSquareRoot for NonZero<Uint<LIMBS>> {
-    fn floor_sqrt(&self) -> Self {
-        self.floor_sqrt()
-    }
+    fn floor_sqrt(&self) -> Self { unreachable!() 
 
-    fn floor_sqrt_vartime(&self) -> Self {
-        self.floor_sqrt_vartime()
-    }
+}
+
+    fn floor_sqrt_vartime(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

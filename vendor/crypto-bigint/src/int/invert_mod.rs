@@ -5,17 +5,17 @@ use crate::{CtOption, Int, InvertMod, NonZero, Odd, Uint};
 impl<const LIMBS: usize> Int<LIMBS> {
     /// Computes the multiplicative inverse of `self` mod `modulus`, where `modulus` is odd.
     #[must_use]
-    pub fn invert_odd_mod(&self, modulus: &Odd<Uint<LIMBS>>) -> CtOption<Uint<LIMBS>> {
-        let (abs, sgn) = self.abs_sign();
-        let maybe_inv = abs.invert_odd_mod(modulus);
-        let abs_inv = maybe_inv.as_inner_unchecked();
-        let neg_inv = modulus.wrapping_sub(abs_inv);
-        let neg_inv = Uint::select(&neg_inv, abs_inv, abs_inv.is_nonzero().not());
+    pub fn invert_odd_mod(&self, modulus: &Odd<Uint<LIMBS>>) -> CtOption<Uint<LIMBS>> { unreachable!() 
 
-        // Note: when `self` is negative and modulus is non-zero, then
-        // self^{-1} % modulus = modulus - |self|^{-1} % modulus
-        CtOption::new(Uint::select(abs_inv, &neg_inv, sgn), maybe_inv.is_some())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Computes the multiplicative inverse of `self` mod `modulus`.
     ///
@@ -40,9 +40,9 @@ where
 {
     type Output = Uint<LIMBS>;
 
-    fn invert_mod(&self, modulus: &NonZero<Uint<LIMBS>>) -> CtOption<Self::Output> {
-        Self::invert_mod(self, modulus)
-    }
+    fn invert_mod(&self, modulus: &NonZero<Uint<LIMBS>>) -> CtOption<Self::Output> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

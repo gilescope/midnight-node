@@ -121,9 +121,9 @@ impl CompiledModule {
     }
 
     /// Return a reference to a mutable module (if possible).
-    pub fn module_mut(&mut self) -> Option<&mut Module> {
-        Arc::get_mut(&mut self.module)
-    }
+    pub fn module_mut(&mut self) -> Option<&mut Module> { unreachable!() 
+
+}
 
     /// Returns an iterator over all functions defined within this module with
     /// their index and their body in memory.
@@ -209,13 +209,13 @@ impl CompiledModule {
     }
 
     /// Gets the function location information for a given function index.
-    pub fn func_loc(&self, index: DefinedFuncIndex) -> &FunctionLoc {
-        &self
-            .funcs
-            .get(index)
-            .expect("defined function should be present")
-            .wasm_func_loc
-    }
+    pub fn func_loc(&self, index: DefinedFuncIndex) -> &FunctionLoc { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the original binary offset in the file that `index` was defined
     /// at.

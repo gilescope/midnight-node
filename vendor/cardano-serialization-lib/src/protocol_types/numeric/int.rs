@@ -104,34 +104,34 @@ impl serde::Serialize for Int {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        serializer.serialize_str(&self.to_str())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Int {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        Self::from_str(&s).map_err(|_e| {
-            serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&s),
-                &"string rep of a number",
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for Int {
-    fn schema_name() -> String {
-        String::from("Int")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

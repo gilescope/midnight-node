@@ -18,30 +18,30 @@ pub enum Error {
     InvalidHexEncoding(FromHexError),
 }
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Error::InvalidHashSize(sz, expected) => write!(
-                f,
-                "invalid hash size, expected {} but received {} bytes.",
-                expected, sz
-            ),
-            Error::InvalidHexEncoding(_) => write!(f, "invalid hex encoding for hash value"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 impl error::Error for Error {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            Error::InvalidHashSize(..) => None,
-            Error::InvalidHexEncoding(err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<FromHexError> for Error {
-    fn from(err: FromHexError) -> Self {
-        Error::InvalidHexEncoding(err)
-    }
+    fn from(err: FromHexError) -> Self { unreachable!() 
+
+}
 }
 
 pub type Result<T> = result::Result<T, Error>;
@@ -150,11 +150,11 @@ define_blake2b_new!(Blake2b256);
 pub struct Sha3_256([u8; HASH_SIZE_256]);
 define_hash_object!(Sha3_256, Sha3_256, HASH_SIZE_256, "sha3256");
 impl Sha3_256 {
-    pub fn new(buf: &[u8]) -> Self {
-        let mut sh3 = sha3::Sha3_256::new();
-        let mut out = [0; Self::HASH_SIZE];
-        sh3.input(buf.as_ref());
-        sh3.result(&mut out);
-        Self::from(out)
-    }
+    pub fn new(buf: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

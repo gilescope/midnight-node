@@ -52,18 +52,18 @@ use {
 };
 
 #[inline]
-pub(crate) fn open(path: &CStr, flags: OFlags, mode: Mode) -> io::Result<OwnedFd> {
-    // Always enable support for large files.
-    let flags = flags | OFlags::LARGEFILE;
+pub(crate) fn open(path: &CStr, flags: OFlags, mode: Mode) -> io::Result<OwnedFd> { unreachable!() 
 
-    #[cfg(any(target_arch = "aarch64", target_arch = "riscv64"))]
-    {
-        openat(CWD, path, flags, mode)
-    }
-    #[cfg(not(any(target_arch = "aarch64", target_arch = "riscv64")))]
-    unsafe {
-        ret_owned_fd(syscall_readonly!(__NR_open, path, flags, mode))
-    }
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -72,11 +72,11 @@ pub(crate) fn openat(
     path: &CStr,
     flags: OFlags,
     mode: Mode,
-) -> io::Result<OwnedFd> {
-    // Always enable support for large files.
-    let flags = flags | OFlags::LARGEFILE;
+) -> io::Result<OwnedFd> { unreachable!() 
 
-    unsafe { ret_owned_fd(syscall_readonly!(__NR_openat, dirfd, path, flags, mode)) }
+
+
+
 }
 
 #[inline]
@@ -86,38 +86,38 @@ pub(crate) fn openat2(
     mut flags: OFlags,
     mode: Mode,
     resolve: ResolveFlags,
-) -> io::Result<OwnedFd> {
-    // Enable support for large files, but not with `O_PATH` because
-    // `openat2` doesn't like those flags together.
-    if !flags.contains(OFlags::PATH) {
-        flags |= OFlags::from_bits_retain(c::O_LARGEFILE);
-    }
+) -> io::Result<OwnedFd> { unreachable!() 
 
-    unsafe {
-        ret_owned_fd(syscall_readonly!(
-            __NR_openat2,
-            dirfd,
-            path,
-            by_ref(&open_how {
-                flags: oflags_for_open_how(flags),
-                mode: u64::from(mode.bits()),
-                resolve: resolve.bits(),
-            }),
-            size_of::<open_how, _>()
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn chmod(path: &CStr, mode: Mode) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fchmodat,
-            raw_fd(AT_FDCWD),
-            path,
-            mode
-        ))
-    }
+pub(crate) fn chmod(path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -126,19 +126,19 @@ pub(crate) fn chmodat(
     path: &CStr,
     mode: Mode,
     flags: AtFlags,
-) -> io::Result<()> {
-    if flags == AtFlags::SYMLINK_NOFOLLOW {
-        return Err(io::Errno::OPNOTSUPP);
-    }
-    if !flags.is_empty() {
-        return Err(io::Errno::INVAL);
-    }
-    unsafe { ret(syscall_readonly!(__NR_fchmodat, dirfd, path, mode)) }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_fchmod, fd, mode)) }
+pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
@@ -148,50 +148,50 @@ pub(crate) fn chownat(
     owner: Option<Uid>,
     group: Option<Gid>,
     flags: AtFlags,
-) -> io::Result<()> {
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(syscall_readonly!(
-            __NR_fchownat,
-            dirfd,
-            path,
-            c_uint(ow),
-            c_uint(gr),
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn chown(path: &CStr, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> {
-    // Most architectures have a `chown` syscall.
-    #[cfg(not(any(target_arch = "aarch64", target_arch = "riscv64")))]
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(syscall_readonly!(__NR_chown, path, c_uint(ow), c_uint(gr)))
-    }
+pub(crate) fn chown(path: &CStr, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> { unreachable!() 
 
-    // Aarch64 and RISC-V don't, so use `fchownat`.
-    #[cfg(any(target_arch = "aarch64", target_arch = "riscv64"))]
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(syscall_readonly!(
-            __NR_fchownat,
-            raw_fd(AT_FDCWD),
-            path,
-            c_uint(ow),
-            c_uint(gr),
-            zero()
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fchown(fd: BorrowedFd<'_>, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> {
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(syscall_readonly!(__NR_fchown, fd, c_uint(ow), c_uint(gr)))
-    }
+pub(crate) fn fchown(fd: BorrowedFd<'_>, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> { unreachable!() 
+
+
+
+
 }
 
 #[inline]
@@ -201,132 +201,132 @@ pub(crate) fn mknodat(
     file_type: FileType,
     mode: Mode,
     dev: u64,
-) -> io::Result<()> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_mknodat,
-            dirfd,
-            path,
-            (mode, file_type),
-            dev_t(dev)?
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_mknodat,
-            dirfd,
-            path,
-            (mode, file_type),
-            dev_t(dev)
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> {
-    let (whence, offset) = match pos {
-        SeekFrom::Start(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (SEEK_SET, pos as i64)
-        }
-        SeekFrom::End(offset) => (SEEK_END, offset),
-        SeekFrom::Current(offset) => (SEEK_CUR, offset),
-        SeekFrom::Data(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (SEEK_DATA, pos as i64)
-        }
-        SeekFrom::Hole(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (SEEK_HOLE, pos as i64)
-        }
-    };
-    _seek(fd, offset, whence)
+pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn _seek(fd: BorrowedFd<'_>, offset: i64, whence: c::c_uint) -> io::Result<u64> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        let mut result = MaybeUninit::<u64>::uninit();
-        ret(syscall!(
-            __NR__llseek,
-            fd,
-            // Don't use the hi/lo functions here because Linux's llseek
-            // takes its 64-bit argument differently from everything else.
-            pass_usize((offset >> 32) as usize),
-            pass_usize(offset as usize),
-            &mut result,
-            c_uint(whence)
-        ))?;
-        Ok(result.assume_init())
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret_u64(syscall_readonly!(
-            __NR_lseek,
-            fd,
-            loff_t(offset),
-            c_uint(whence)
-        ))
-    }
+pub(crate) fn _seek(fd: BorrowedFd<'_>, offset: i64, whence: c::c_uint) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> {
-    _seek(fd, 0, SEEK_CUR).map(|x| x as u64)
+pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> {
-    // <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/kernel/sys32.c?h=v6.13#n89>
-    #[cfg(all(
-        target_pointer_width = "32",
-        any(
-            target_arch = "arm",
-            target_arch = "mips",
-            target_arch = "mips32r6",
-            target_arch = "powerpc"
-        ),
-    ))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_ftruncate64,
-            fd,
-            zero(),
-            hi(length),
-            lo(length)
-        ))
-    }
-    #[cfg(all(
-        target_pointer_width = "32",
-        not(any(
-            target_arch = "arm",
-            target_arch = "mips",
-            target_arch = "mips32r6",
-            target_arch = "powerpc"
-        )),
-    ))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_ftruncate64,
-            fd,
-            hi(length),
-            lo(length)
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_ftruncate,
-            fd,
-            loff_t_from_u64(length)
-        ))
-    }
+pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -335,29 +335,29 @@ pub(crate) fn fallocate(
     mode: FallocateFlags,
     offset: u64,
     len: u64,
-) -> io::Result<()> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fallocate,
-            fd,
-            mode,
-            hi(offset),
-            lo(offset),
-            hi(len),
-            lo(len)
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fallocate,
-            fd,
-            mode,
-            loff_t_from_u64(offset),
-            loff_t_from_u64(len)
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -366,159 +366,159 @@ pub(crate) fn fadvise(
     pos: u64,
     len: Option<NonZeroU64>,
     advice: Advice,
-) -> io::Result<()> {
-    let len = match len {
-        None => 0,
-        Some(len) => len.get(),
-    };
+) -> io::Result<()> { unreachable!() 
 
-    // On ARM, the arguments are reordered so that the `len` and `pos` argument
-    // pairs are aligned. And ARM has a custom syscall code for this.
-    #[cfg(target_arch = "arm")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_arm_fadvise64_64,
-            fd,
-            advice,
-            hi(pos),
-            lo(pos),
-            hi(len),
-            lo(len)
-        ))
-    }
 
-    // On powerpc, the arguments are reordered as on ARM.
-    #[cfg(target_arch = "powerpc")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fadvise64_64,
-            fd,
-            advice,
-            hi(pos),
-            lo(pos),
-            hi(len),
-            lo(len)
-        ))
-    }
 
-    // On mips, the arguments are not reordered, and padding is inserted
-    // instead to ensure alignment.
-    #[cfg(any(target_arch = "mips", target_arch = "mips32r6"))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fadvise64,
-            fd,
-            zero(),
-            hi(pos),
-            lo(pos),
-            hi(len),
-            lo(len),
-            advice
-        ))
-    }
 
-    // For all other 32-bit architectures, use `fadvise64_64` so that we get a
-    // 64-bit length.
-    #[cfg(all(
-        target_pointer_width = "32",
-        not(any(
-            target_arch = "arm",
-            target_arch = "mips",
-            target_arch = "mips32r6",
-            target_arch = "powerpc"
-        )),
-    ))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fadvise64_64,
-            fd,
-            hi(pos),
-            lo(pos),
-            hi(len),
-            lo(len),
-            advice
-        ))
-    }
 
-    // On 64-bit architectures, use `fadvise64` which is sufficient.
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fadvise64,
-            fd,
-            loff_t_from_u64(pos),
-            loff_t_from_u64(len),
-            advice
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_fsync, fd)) }
+pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn fdatasync(fd: BorrowedFd<'_>) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_fdatasync, fd)) }
+pub(crate) fn fdatasync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn flock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_flock,
-            fd,
-            c_uint(operation as c::c_uint)
-        ))
-    }
+pub(crate) fn flock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn syncfs(fd: BorrowedFd<'_>) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_syncfs, fd)) }
+pub(crate) fn syncfs(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn sync() {
-    unsafe { ret_infallible(syscall_readonly!(__NR_sync)) }
+pub(crate) fn sync() { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> {
-    // 32-bit and mips64 Linux: `struct stat64` is not y2038 compatible; use
-    // `statx`.
-    //
-    // And, some old platforms don't support `statx`, and some fail with a
-    // confusing error code, so we call `crate::fs::statx` to handle that. If
-    // `statx` isn't available, fall back to the buggy system call.
-    #[cfg(any(
-        target_pointer_width = "32",
-        target_arch = "mips64",
-        target_arch = "mips64r6"
-    ))]
-    {
-        match crate::fs::statx(fd, cstr!(""), AtFlags::EMPTY_PATH, StatxFlags::BASIC_STATS) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => fstat_old(fd),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> { unreachable!() 
 
-    #[cfg(all(
-        target_pointer_width = "64",
-        not(target_arch = "mips64"),
-        not(target_arch = "mips64r6")
-    ))]
-    unsafe {
-        let mut result = MaybeUninit::<Stat>::uninit();
-        ret(syscall!(__NR_fstat, fd, &mut result))?;
 
-        #[cfg(sanitize_memory)]
-        crate::msan::unpoison_maybe_uninit(&result);
 
-        Ok(result.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(
@@ -543,42 +543,42 @@ fn fstat_old(fd: BorrowedFd<'_>) -> io::Result<Stat> {
 }
 
 #[inline]
-pub(crate) fn stat(path: &CStr) -> io::Result<Stat> {
-    // See the comments in `fstat` about using `crate::fs::statx` here.
-    #[cfg(any(
-        target_pointer_width = "32",
-        target_arch = "mips64",
-        target_arch = "mips64r6"
-    ))]
-    {
-        match crate::fs::statx(
-            crate::fs::CWD,
-            path,
-            AtFlags::empty(),
-            StatxFlags::BASIC_STATS,
-        ) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => stat_old(path),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn stat(path: &CStr) -> io::Result<Stat> { unreachable!() 
 
-    #[cfg(all(
-        target_pointer_width = "64",
-        not(target_arch = "mips64"),
-        not(target_arch = "mips64r6"),
-    ))]
-    unsafe {
-        let mut result = MaybeUninit::<Stat>::uninit();
-        ret(syscall!(
-            __NR_newfstatat,
-            raw_fd(AT_FDCWD),
-            path,
-            &mut result,
-            c_uint(0)
-        ))?;
-        Ok(result.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(
@@ -615,31 +615,31 @@ fn stat_old(path: &CStr) -> io::Result<Stat> {
 }
 
 #[inline]
-pub(crate) fn statat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<Stat> {
-    // See the comments in `fstat` about using `crate::fs::statx` here.
-    #[cfg(any(
-        target_pointer_width = "32",
-        target_arch = "mips64",
-        target_arch = "mips64r6"
-    ))]
-    {
-        match crate::fs::statx(dirfd, path, flags, StatxFlags::BASIC_STATS) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => statat_old(dirfd, path, flags),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn statat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<Stat> { unreachable!() 
 
-    #[cfg(all(
-        target_pointer_width = "64",
-        not(target_arch = "mips64"),
-        not(target_arch = "mips64r6"),
-    ))]
-    unsafe {
-        let mut result = MaybeUninit::<Stat>::uninit();
-        ret(syscall!(__NR_newfstatat, dirfd, path, &mut result, flags))?;
-        Ok(result.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(
@@ -664,34 +664,34 @@ fn statat_old(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<
 }
 
 #[inline]
-pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> {
-    // See the comments in `fstat` about using `crate::fs::statx` here.
-    #[cfg(any(target_pointer_width = "32", target_arch = "mips64"))]
-    {
-        match crate::fs::statx(
-            crate::fs::CWD,
-            path,
-            AtFlags::SYMLINK_NOFOLLOW,
-            StatxFlags::BASIC_STATS,
-        ) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => lstat_old(path),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> { unreachable!() 
 
-    #[cfg(all(target_pointer_width = "64", not(target_arch = "mips64")))]
-    unsafe {
-        let mut result = MaybeUninit::<Stat>::uninit();
-        ret(syscall!(
-            __NR_newfstatat,
-            raw_fd(AT_FDCWD),
-            path,
-            &mut result,
-            c_uint(AT_SYMLINK_NOFOLLOW)
-        ))?;
-        Ok(result.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(target_pointer_width = "32", target_arch = "mips64"))]
@@ -820,159 +820,159 @@ pub(crate) fn statx(
     path: &CStr,
     flags: AtFlags,
     mask: StatxFlags,
-) -> io::Result<Statx> {
-    // If a future Linux kernel adds more fields to `struct statx` and users
-    // passing flags unknown to rustix in `StatxFlags`, we could end up
-    // writing outside of the buffer. To prevent this possibility, we mask off
-    // any flags that we don't know about.
-    //
-    // This includes `STATX__RESERVED`, which has a value that we know, but
-    // which could take on arbitrary new meaning in the future. Linux currently
-    // rejects this flag with `EINVAL`, so we do the same.
-    //
-    // This doesn't rely on `STATX_ALL` because [it's deprecated] and already
-    // doesn't represent all the known flags.
-    //
-    // [it's deprecated]: https://patchwork.kernel.org/project/linux-fsdevel/patch/20200505095915.11275-7-mszeredi@redhat.com/
-    if (mask.bits() & STATX__RESERVED) == STATX__RESERVED {
-        return Err(io::Errno::INVAL);
-    }
-    let mask = mask & StatxFlags::all();
+) -> io::Result<Statx> { unreachable!() 
 
-    unsafe {
-        let mut statx_buf = MaybeUninit::<Statx>::uninit();
-        ret(syscall!(
-            __NR_statx,
-            dirfd,
-            path,
-            flags,
-            mask,
-            &mut statx_buf
-        ))?;
-        Ok(statx_buf.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "linux_4_11"))]
 #[inline]
-pub(crate) fn is_statx_available() -> bool {
-    unsafe {
-        // Call `statx` with null pointers so that if it fails for any reason
-        // other than `EFAULT`, we know it's not supported. This can use
-        // "readonly" because we don't pass it a buffer to mutate.
-        matches!(
-            ret(syscall_readonly!(
-                __NR_statx,
-                raw_fd(AT_FDCWD),
-                zero(),
-                zero(),
-                zero(),
-                zero()
-            )),
-            Err(io::Errno::FAULT)
-        )
-    }
+pub(crate) fn is_statx_available() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fstatfs(fd: BorrowedFd<'_>) -> io::Result<StatFs> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        let mut result = MaybeUninit::<StatFs>::uninit();
-        ret(syscall!(
-            __NR_fstatfs64,
-            fd,
-            size_of::<StatFs, _>(),
-            &mut result
-        ))?;
-        Ok(result.assume_init())
-    }
+pub(crate) fn fstatfs(fd: BorrowedFd<'_>) -> io::Result<StatFs> { unreachable!() 
 
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        let mut result = MaybeUninit::<StatFs>::uninit();
-        ret(syscall!(__NR_fstatfs, fd, &mut result))?;
-        Ok(result.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fstatvfs(fd: BorrowedFd<'_>) -> io::Result<StatVfs> {
-    // Linux doesn't have an `fstatvfs` syscall; we have to do `fstatfs` and
-    // translate the fields as best we can.
-    let statfs = fstatfs(fd)?;
+pub(crate) fn fstatvfs(fd: BorrowedFd<'_>) -> io::Result<StatVfs> { unreachable!() 
 
-    Ok(statfs_to_statvfs(statfs))
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn statfs(path: &CStr) -> io::Result<StatFs> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        let mut result = MaybeUninit::<StatFs>::uninit();
-        ret(syscall!(
-            __NR_statfs64,
-            path,
-            size_of::<StatFs, _>(),
-            &mut result
-        ))?;
-        Ok(result.assume_init())
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        let mut result = MaybeUninit::<StatFs>::uninit();
-        ret(syscall!(__NR_statfs, path, &mut result))?;
-        Ok(result.assume_init())
-    }
+pub(crate) fn statfs(path: &CStr) -> io::Result<StatFs> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn statvfs(path: &CStr) -> io::Result<StatVfs> {
-    // Linux doesn't have a `statvfs` syscall; we have to do `statfs` and
-    // translate the fields as best we can.
-    let statfs = statfs(path)?;
+pub(crate) fn statvfs(path: &CStr) -> io::Result<StatVfs> { unreachable!() 
 
-    Ok(statfs_to_statvfs(statfs))
+
+
+
+
 }
 
-fn statfs_to_statvfs(statfs: StatFs) -> StatVfs {
-    let Fsid { val } = Fsid {
-        val: statfs.f_fsid.val,
-    };
-    let [f_fsid_val0, f_fsid_val1]: [i32; 2] = val;
+fn statfs_to_statvfs(statfs: StatFs) -> StatVfs { unreachable!() 
 
-    StatVfs {
-        f_bsize: statfs.f_bsize as u64,
-        f_frsize: if statfs.f_frsize != 0 {
-            statfs.f_frsize
-        } else {
-            statfs.f_bsize
-        } as u64,
-        f_blocks: statfs.f_blocks as u64,
-        f_bfree: statfs.f_bfree as u64,
-        f_bavail: statfs.f_bavail as u64,
-        f_files: statfs.f_files as u64,
-        f_ffree: statfs.f_ffree as u64,
-        f_favail: statfs.f_ffree as u64,
-        f_fsid: u64::from(f_fsid_val0 as u32) | (u64::from(f_fsid_val1 as u32) << 32),
-        f_flag: StatVfsMountFlags::from_bits_retain(statfs.f_flags as u64),
-        f_namemax: statfs.f_namelen as u64,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
 #[inline]
-pub(crate) fn readlink(path: &CStr, buf: &mut [u8]) -> io::Result<usize> {
-    let (buf_addr_mut, buf_len) = slice_mut(buf);
-    unsafe {
-        ret_usize(syscall!(
-            __NR_readlinkat,
-            raw_fd(AT_FDCWD),
-            path,
-            buf_addr_mut,
-            buf_len
-        ))
-    }
+pub(crate) fn readlink(path: &CStr, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -980,129 +980,129 @@ pub(crate) unsafe fn readlinkat(
     dirfd: BorrowedFd<'_>,
     path: &CStr,
     buf: (*mut u8, usize),
-) -> io::Result<usize> {
-    ret_usize(syscall!(
-        __NR_readlinkat,
-        dirfd,
-        path,
-        buf.0,
-        pass_usize(buf.1)
-    ))
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret_c_uint(syscall_readonly!(__NR_fcntl64, fd, c_uint(F_GETFL)))
-            .map(OFlags::from_bits_retain)
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret_c_uint(syscall_readonly!(__NR_fcntl, fd, c_uint(F_GETFL))).map(OFlags::from_bits_retain)
-    }
+pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> {
-    // Always enable support for large files.
-    let flags = flags | OFlags::from_bits_retain(c::O_LARGEFILE);
+pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> { unreachable!() 
 
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall_readonly!(__NR_fcntl64, fd, c_uint(F_SETFL), flags))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(__NR_fcntl, fd, c_uint(F_SETFL), flags))
-    }
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fcntl_get_seals(fd: BorrowedFd<'_>) -> io::Result<SealFlags> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret_c_int(syscall_readonly!(__NR_fcntl64, fd, c_uint(F_GET_SEALS)))
-            .map(|seals| SealFlags::from_bits_retain(seals as u32))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret_c_int(syscall_readonly!(__NR_fcntl, fd, c_uint(F_GET_SEALS)))
-            .map(|seals| SealFlags::from_bits_retain(seals as u32))
-    }
+pub(crate) fn fcntl_get_seals(fd: BorrowedFd<'_>) -> io::Result<SealFlags> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fcntl_add_seals(fd: BorrowedFd<'_>, seals: SealFlags) -> io::Result<()> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fcntl64,
-            fd,
-            c_uint(F_ADD_SEALS),
-            seals
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fcntl,
-            fd,
-            c_uint(F_ADD_SEALS),
-            seals
-        ))
-    }
+pub(crate) fn fcntl_add_seals(fd: BorrowedFd<'_>, seals: SealFlags) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn fcntl_lock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result<()> {
-    #[cfg(target_pointer_width = "64")]
-    use linux_raw_sys::general::{flock, F_SETLK, F_SETLKW};
-    #[cfg(target_pointer_width = "32")]
-    use linux_raw_sys::general::{flock64 as flock, F_SETLK64 as F_SETLK, F_SETLKW64 as F_SETLKW};
-    use linux_raw_sys::general::{F_RDLCK, F_UNLCK, F_WRLCK};
+pub(crate) fn fcntl_lock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result<()> { unreachable!() 
 
-    let (cmd, l_type) = match operation {
-        FlockOperation::LockShared => (F_SETLKW, F_RDLCK),
-        FlockOperation::LockExclusive => (F_SETLKW, F_WRLCK),
-        FlockOperation::Unlock => (F_SETLKW, F_UNLCK),
-        FlockOperation::NonBlockingLockShared => (F_SETLK, F_RDLCK),
-        FlockOperation::NonBlockingLockExclusive => (F_SETLK, F_WRLCK),
-        FlockOperation::NonBlockingUnlock => (F_SETLK, F_UNLCK),
-    };
 
-    let lock = flock {
-        l_type: l_type as _,
 
-        // When `l_len` is zero, this locks all the bytes from
-        // `l_whence`/`l_start` to the end of the file, even as the
-        // file grows dynamically.
-        l_whence: SEEK_SET as _,
-        l_start: 0,
-        l_len: 0,
 
-        // Unused.
-        l_pid: 0,
-    };
 
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fcntl64,
-            fd,
-            c_uint(cmd),
-            by_ref(&lock)
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fcntl,
-            fd,
-            c_uint(cmd),
-            by_ref(&lock)
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1136,28 +1136,28 @@ pub(crate) fn renameat(
     old_path: &CStr,
     new_dirfd: BorrowedFd<'_>,
     new_path: &CStr,
-) -> io::Result<()> {
-    #[cfg(target_arch = "riscv64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_renameat2,
-            old_dirfd,
-            old_path,
-            new_dirfd,
-            new_path,
-            c_uint(0)
-        ))
-    }
-    #[cfg(not(target_arch = "riscv64"))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_renameat,
-            old_dirfd,
-            old_path,
-            new_dirfd,
-            new_path
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1193,34 +1193,34 @@ pub(crate) fn unlink(path: &CStr) -> io::Result<()> {
 }
 
 #[inline]
-pub(crate) fn unlinkat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_unlinkat, dirfd, path, flags)) }
+pub(crate) fn unlinkat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn rmdir(path: &CStr) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_unlinkat,
-            raw_fd(AT_FDCWD),
-            path,
-            c_uint(AT_REMOVEDIR)
-        ))
-    }
+pub(crate) fn rmdir(path: &CStr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_linkat,
-            raw_fd(AT_FDCWD),
-            old_path,
-            raw_fd(AT_FDCWD),
-            new_path,
-            c_uint(0)
-        ))
-    }
+pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1230,69 +1230,69 @@ pub(crate) fn linkat(
     new_dirfd: BorrowedFd<'_>,
     new_path: &CStr,
     flags: AtFlags,
-) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_linkat,
-            old_dirfd,
-            old_path,
-            new_dirfd,
-            new_path,
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_symlinkat,
-            old_path,
-            raw_fd(AT_FDCWD),
-            new_path
-        ))
-    }
+pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn symlinkat(old_path: &CStr, dirfd: BorrowedFd<'_>, new_path: &CStr) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_symlinkat, old_path, dirfd, new_path)) }
+pub(crate) fn symlinkat(old_path: &CStr, dirfd: BorrowedFd<'_>, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_mkdirat,
-            raw_fd(AT_FDCWD),
-            path,
-            mode
-        ))
-    }
+pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn mkdirat(dirfd: BorrowedFd<'_>, path: &CStr, mode: Mode) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_mkdirat, dirfd, path, mode)) }
+pub(crate) fn mkdirat(dirfd: BorrowedFd<'_>, path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]
 #[inline]
-pub(crate) fn getdents(fd: BorrowedFd<'_>, dirent: &mut [u8]) -> io::Result<usize> {
-    let (dirent_addr_mut, dirent_len) = slice_mut(dirent);
+pub(crate) fn getdents(fd: BorrowedFd<'_>, dirent: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-    unsafe { ret_usize(syscall!(__NR_getdents64, fd, dirent_addr_mut, dirent_len)) }
+
+
 }
 
 #[inline]
 pub(crate) fn getdents_uninit(
     fd: BorrowedFd<'_>,
     dirent: &mut [MaybeUninit<u8>],
-) -> io::Result<usize> {
-    let (dirent_addr_mut, dirent_len) = slice_mut(dirent);
+) -> io::Result<usize> { unreachable!() 
 
-    unsafe { ret_usize(syscall!(__NR_getdents64, fd, dirent_addr_mut, dirent_len)) }
+
+
 }
 
 #[inline]
@@ -1301,8 +1301,8 @@ pub(crate) fn utimensat(
     path: &CStr,
     times: &Timestamps,
     flags: AtFlags,
-) -> io::Result<()> {
-    _utimensat(dirfd, Some(path), times, flags)
+) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
@@ -1311,32 +1311,32 @@ fn _utimensat(
     path: Option<&CStr>,
     times: &Timestamps,
     flags: AtFlags,
-) -> io::Result<()> {
-    // `utimensat_time64` was introduced in Linux 5.1. The old `utimensat`
-    // syscall is not y2038-compatible on 32-bit architectures.
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        match ret(syscall_readonly!(
-            __NR_utimensat_time64,
-            dirfd,
-            path,
-            by_ref(times),
-            flags
-        )) {
-            Err(io::Errno::NOSYS) => _utimensat_old(dirfd, path, times, flags),
-            otherwise => otherwise,
-        }
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_utimensat,
-            dirfd,
-            path,
-            by_ref(times),
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(target_pointer_width = "32")]
@@ -1385,21 +1385,21 @@ unsafe fn _utimensat_old(
 }
 
 #[inline]
-pub(crate) fn futimens(fd: BorrowedFd<'_>, times: &Timestamps) -> io::Result<()> {
-    _utimensat(fd, None, times, AtFlags::empty())
+pub(crate) fn futimens(fd: BorrowedFd<'_>, times: &Timestamps) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn access(path: &CStr, access: Access) -> io::Result<()> {
-    #[cfg(any(target_arch = "aarch64", target_arch = "riscv64"))]
-    {
-        accessat_noflags(CWD, path, access)
-    }
+pub(crate) fn access(path: &CStr, access: Access) -> io::Result<()> { unreachable!() 
 
-    #[cfg(not(any(target_arch = "aarch64", target_arch = "riscv64")))]
-    unsafe {
-        ret(syscall_readonly!(__NR_access, path, access))
-    }
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn accessat(
@@ -1407,53 +1407,53 @@ pub(crate) fn accessat(
     path: &CStr,
     access: Access,
     flags: AtFlags,
-) -> io::Result<()> {
-    if !flags
-        .difference(AtFlags::EACCESS | AtFlags::SYMLINK_NOFOLLOW)
-        .is_empty()
-    {
-        return Err(io::Errno::INVAL);
-    }
+) -> io::Result<()> { unreachable!() 
 
-    // Linux's `faccessat` syscall doesn't have a flags argument, so if we have
-    // any flags, use the newer `faccessat2` introduced in Linux 5.8 which
-    // does. Unless we're on Android where using newer system calls can cause
-    // seccomp to abort the process.
-    #[cfg(not(target_os = "android"))]
-    if !flags.is_empty() {
-        unsafe {
-            match ret(syscall_readonly!(
-                __NR_faccessat2,
-                dirfd,
-                path,
-                access,
-                flags
-            )) {
-                Ok(()) => return Ok(()),
-                Err(io::Errno::NOSYS) => {}
-                Err(other) => return Err(other),
-            }
-        }
-    }
 
-    // Linux's `faccessat` doesn't have a flags parameter. If we have
-    // `AT_EACCESS` and we're not setuid or setgid, we can emulate it.
-    if flags.is_empty()
-        || (flags.bits() == AT_EACCESS
-            && crate::backend::ugid::syscalls::getuid()
-                == crate::backend::ugid::syscalls::geteuid()
-            && crate::backend::ugid::syscalls::getgid()
-                == crate::backend::ugid::syscalls::getegid())
-    {
-        return accessat_noflags(dirfd, path, access);
-    }
 
-    Err(io::Errno::NOSYS)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn accessat_noflags(dirfd: BorrowedFd<'_>, path: &CStr, access: Access) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_faccessat, dirfd, path, access)) }
+fn accessat_noflags(dirfd: BorrowedFd<'_>, path: &CStr, access: Access) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
@@ -1463,23 +1463,23 @@ pub(crate) fn copy_file_range(
     fd_out: BorrowedFd<'_>,
     off_out: Option<&mut u64>,
     len: usize,
-) -> io::Result<usize> {
-    unsafe {
-        ret_usize(syscall!(
-            __NR_copy_file_range,
-            fd_in,
-            opt_mut(off_in),
-            fd_out,
-            opt_mut(off_out),
-            pass_usize(len),
-            c_uint(0)
-        ))
-    }
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn memfd_create(name: &CStr, flags: MemfdFlags) -> io::Result<OwnedFd> {
-    unsafe { ret_owned_fd(syscall_readonly!(__NR_memfd_create, name, flags)) }
+pub(crate) fn memfd_create(name: &CStr, flags: MemfdFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 #[inline]
@@ -1488,32 +1488,32 @@ pub(crate) fn sendfile(
     in_fd: BorrowedFd<'_>,
     offset: Option<&mut u64>,
     count: usize,
-) -> io::Result<usize> {
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret_usize(syscall!(
-            __NR_sendfile64,
-            out_fd,
-            in_fd,
-            opt_mut(offset),
-            pass_usize(count)
-        ))
-    }
-    #[cfg(target_pointer_width = "64")]
-    unsafe {
-        ret_usize(syscall!(
-            __NR_sendfile,
-            out_fd,
-            in_fd,
-            opt_mut(offset),
-            pass_usize(count)
-        ))
-    }
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn inotify_init1(flags: inotify::CreateFlags) -> io::Result<OwnedFd> {
-    unsafe { ret_owned_fd(syscall_readonly!(__NR_inotify_init1, flags)) }
+pub(crate) fn inotify_init1(flags: inotify::CreateFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 #[inline]
@@ -1521,13 +1521,13 @@ pub(crate) fn inotify_add_watch(
     infd: BorrowedFd<'_>,
     path: &CStr,
     flags: inotify::WatchFlags,
-) -> io::Result<i32> {
-    unsafe { ret_c_int(syscall_readonly!(__NR_inotify_add_watch, infd, path, flags)) }
+) -> io::Result<i32> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn inotify_rm_watch(infd: BorrowedFd<'_>, wfd: i32) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_inotify_rm_watch, infd, c_int(wfd))) }
+pub(crate) fn inotify_rm_watch(infd: BorrowedFd<'_>, wfd: i32) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
@@ -1535,14 +1535,14 @@ pub(crate) unsafe fn getxattr(
     path: &CStr,
     name: &CStr,
     value: (*mut u8, usize),
-) -> io::Result<usize> {
-    ret_usize(syscall!(
-        __NR_getxattr,
-        path,
-        name,
-        value.0,
-        pass_usize(value.1)
-    ))
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1550,14 +1550,14 @@ pub(crate) unsafe fn lgetxattr(
     path: &CStr,
     name: &CStr,
     value: (*mut u8, usize),
-) -> io::Result<usize> {
-    ret_usize(syscall!(
-        __NR_lgetxattr,
-        path,
-        name,
-        value.0,
-        pass_usize(value.1)
-    ))
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1565,14 +1565,14 @@ pub(crate) unsafe fn fgetxattr(
     fd: BorrowedFd<'_>,
     name: &CStr,
     value: (*mut u8, usize),
-) -> io::Result<usize> {
-    ret_usize(syscall!(
-        __NR_fgetxattr,
-        fd,
-        name,
-        value.0,
-        pass_usize(value.1)
-    ))
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1581,18 +1581,18 @@ pub(crate) fn setxattr(
     name: &CStr,
     value: &[u8],
     flags: XattrFlags,
-) -> io::Result<()> {
-    let (value_addr, value_len) = slice(value);
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_setxattr,
-            path,
-            name,
-            value_addr,
-            value_len,
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1601,18 +1601,18 @@ pub(crate) fn lsetxattr(
     name: &CStr,
     value: &[u8],
     flags: XattrFlags,
-) -> io::Result<()> {
-    let (value_addr, value_len) = slice(value);
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_lsetxattr,
-            path,
-            name,
-            value_addr,
-            value_len,
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1621,48 +1621,48 @@ pub(crate) fn fsetxattr(
     name: &CStr,
     value: &[u8],
     flags: XattrFlags,
-) -> io::Result<()> {
-    let (value_addr, value_len) = slice(value);
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_fsetxattr,
-            fd,
-            name,
-            value_addr,
-            value_len,
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) unsafe fn listxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> {
-    ret_usize(syscall!(__NR_listxattr, path, list.0, pass_usize(list.1)))
+pub(crate) unsafe fn listxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) unsafe fn llistxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> {
-    ret_usize(syscall!(__NR_llistxattr, path, list.0, pass_usize(list.1)))
+pub(crate) unsafe fn llistxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) unsafe fn flistxattr(fd: BorrowedFd<'_>, list: (*mut u8, usize)) -> io::Result<usize> {
-    ret_usize(syscall!(__NR_flistxattr, fd, list.0, pass_usize(list.1)))
+pub(crate) unsafe fn flistxattr(fd: BorrowedFd<'_>, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn removexattr(path: &CStr, name: &CStr) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_removexattr, path, name)) }
+pub(crate) fn removexattr(path: &CStr, name: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn lremovexattr(path: &CStr, name: &CStr) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_lremovexattr, path, name)) }
+pub(crate) fn lremovexattr(path: &CStr, name: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn fremovexattr(fd: BorrowedFd<'_>, name: &CStr) -> io::Result<()> {
-    unsafe { ret(syscall_readonly!(__NR_fremovexattr, fd, name)) }
+pub(crate) fn fremovexattr(fd: BorrowedFd<'_>, name: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 // Some linux_raw_sys structs have unsigned types for values which are

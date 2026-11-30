@@ -22,15 +22,15 @@ type tv_nsec_t = i64;
 #[allow(non_camel_case_types)]
 type tv_nsec_t = libc::c_long;
 
-fn errno() -> libc::c_int {
-    #[cfg(target_os = "linux")]
-    unsafe {
-        *libc::__errno_location()
-    }
-    #[cfg(target_os = "android")]
-    unsafe {
-        *libc::__errno()
-    }
+fn errno() -> libc::c_int { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 // Helper type for putting a thread to sleep until some other thread wakes it up
@@ -44,88 +44,88 @@ impl super::ThreadParkerT for ThreadParker {
     const IS_CHEAP_TO_CONSTRUCT: bool = true;
 
     #[inline]
-    fn new() -> ThreadParker {
-        ThreadParker {
-            futex: AtomicI32::new(0),
-        }
-    }
+    fn new() -> ThreadParker { unreachable!() 
+
+
+
+}
 
     #[inline]
-    unsafe fn prepare_park(&self) {
-        self.futex.store(1, Ordering::Relaxed);
-    }
+    unsafe fn prepare_park(&self) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn timed_out(&self) -> bool {
-        self.futex.load(Ordering::Relaxed) != 0
-    }
+    unsafe fn timed_out(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn park(&self) {
-        while self.futex.load(Ordering::Acquire) != 0 {
-            self.futex_wait(None);
-        }
-    }
+    unsafe fn park(&self) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    unsafe fn park_until(&self, timeout: Instant) -> bool {
-        while self.futex.load(Ordering::Acquire) != 0 {
-            let now = Instant::now();
-            if timeout <= now {
-                return false;
-            }
-            let diff = timeout - now;
-            if diff.as_secs() as libc::time_t as u64 != diff.as_secs() {
-                // Timeout overflowed, just sleep indefinitely
-                self.park();
-                return true;
-            }
-            // SAFETY: libc::timespec is zero initializable.
-            let mut ts: libc::timespec = std::mem::zeroed();
-            ts.tv_sec = diff.as_secs() as libc::time_t;
-            ts.tv_nsec = diff.subsec_nanos() as tv_nsec_t;
-            self.futex_wait(Some(ts));
-        }
-        true
-    }
+    unsafe fn park_until(&self, timeout: Instant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Locks the parker to prevent the target thread from exiting. This is
     // necessary to ensure that thread-local ThreadData objects remain valid.
     // This should be called while holding the queue lock.
     #[inline]
-    unsafe fn unpark_lock(&self) -> UnparkHandle {
-        // We don't need to lock anything, just clear the state
-        self.futex.store(0, Ordering::Release);
+    unsafe fn unpark_lock(&self) -> UnparkHandle { unreachable!() 
 
-        UnparkHandle { futex: &self.futex }
-    }
+
+
+
+}
 }
 
 impl ThreadParker {
     #[inline]
-    fn futex_wait(&self, ts: Option<libc::timespec>) {
-        let ts_ptr = ts
-            .as_ref()
-            .map(|ts_ref| ts_ref as *const _)
-            .unwrap_or(ptr::null());
-        let r = unsafe {
-            libc::syscall(
-                libc::SYS_futex,
-                &self.futex,
-                libc::FUTEX_WAIT | libc::FUTEX_PRIVATE_FLAG,
-                1,
-                ts_ptr,
-            )
-        };
-        debug_assert!(r == 0 || r == -1);
-        if r == -1 {
-            debug_assert!(
-                errno() == libc::EINTR
-                    || errno() == libc::EAGAIN
-                    || (ts.is_some() && errno() == libc::ETIMEDOUT)
-            );
-        }
-    }
+    fn futex_wait(&self, ts: Option<libc::timespec>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct UnparkHandle {
@@ -134,23 +134,23 @@ pub struct UnparkHandle {
 
 impl super::UnparkHandleT for UnparkHandle {
     #[inline]
-    unsafe fn unpark(self) {
-        // The thread data may have been freed at this point, but it doesn't
-        // matter since the syscall will just return EFAULT in that case.
-        let r = libc::syscall(
-            libc::SYS_futex,
-            self.futex,
-            libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG,
-            1,
-        );
-        debug_assert!(r == 0 || r == 1 || r == -1);
-        if r == -1 {
-            debug_assert_eq!(errno(), libc::EFAULT);
-        }
-    }
+    unsafe fn unpark(self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-pub fn thread_yield() {
-    thread::yield_now();
+pub fn thread_yield() { unreachable!() 
+
 }

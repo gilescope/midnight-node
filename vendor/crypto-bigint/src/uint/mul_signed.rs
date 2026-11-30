@@ -38,11 +38,11 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     pub fn checked_mul_signed<const RHS_LIMBS: usize>(
         &self,
         rhs: &Int<RHS_LIMBS>,
-    ) -> CtOption<Int<LIMBS>> {
-        let (abs_rhs, rhs_sgn) = rhs.abs_sign();
-        let maybe_res = self.checked_mul(&abs_rhs);
-        Int::new_from_abs_opt_sign(maybe_res, rhs_sgn)
-    }
+    ) -> CtOption<Int<LIMBS>> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

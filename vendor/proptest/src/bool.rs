@@ -27,17 +27,17 @@ impl Strategy for Any {
     type Tree = BoolValueTree;
     type Value = bool;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(BoolValueTree::new(runner.rng().random()))
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 /// Generates boolean values by picking `true` with the given `probability`
 /// (1.0 = always true, 0.0 = always false).
 ///
 /// Shrinks `true` to `false`.
-pub fn weighted(probability: f64) -> Weighted {
-    Weighted(probability)
+pub fn weighted(probability: f64) -> Weighted { unreachable!() 
+
 }
 
 /// The return type from `weighted()`.
@@ -49,9 +49,9 @@ impl Strategy for Weighted {
     type Tree = BoolValueTree;
     type Value = bool;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(BoolValueTree::new(runner.rng().random_bool(self.0)))
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+}
 }
 
 /// The `ValueTree` to shrink booleans to false.
@@ -69,50 +69,50 @@ enum ShrinkState {
 }
 
 impl BoolValueTree {
-    fn new(current: bool) -> Self {
-        BoolValueTree {
-            current,
-            state: ShrinkState::Untouched,
-        }
-    }
+    fn new(current: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl ValueTree for BoolValueTree {
     type Value = bool;
 
-    fn current(&self) -> bool {
-        self.current
-    }
-    fn simplify(&mut self) -> bool {
-        match self.state {
-            ShrinkState::Untouched if self.current => {
-                self.current = false;
-                self.state = ShrinkState::Simplified;
-                true
-            }
+    fn current(&self) -> bool { unreachable!() 
 
-            ShrinkState::Untouched
-            | ShrinkState::Simplified
-            | ShrinkState::Final => {
-                self.state = ShrinkState::Final;
-                false
-            }
-        }
-    }
-    fn complicate(&mut self) -> bool {
-        match self.state {
-            ShrinkState::Untouched | ShrinkState::Final => {
-                self.state = ShrinkState::Final;
-                false
-            }
+}
+    fn simplify(&mut self) -> bool { unreachable!() 
 
-            ShrinkState::Simplified => {
-                self.current = true;
-                self.state = ShrinkState::Final;
-                true
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

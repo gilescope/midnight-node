@@ -111,62 +111,62 @@ impl<'a> IntoIterator for &'a TransactionInputs {
 }
 
 impl PartialEq for TransactionInputs {
-    fn eq(&self, other: &Self) -> bool {
-        self.inputs == other.inputs
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for TransactionInputs {}
 
 impl PartialOrd for TransactionInputs {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.inputs.partial_cmp(&other.inputs)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for TransactionInputs {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.inputs.cmp(&other.inputs)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for TransactionInputs {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.inputs.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for TransactionInputs {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.inputs
-            .iter()
-            .map(|x| x.deref())
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for TransactionInputs {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let vec = <Vec<TransactionInput> as serde::de::Deserialize>::deserialize(deserializer)?;
-        Ok(Self::from_vec(vec))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl JsonSchema for TransactionInputs {
-    fn schema_name() -> String {
-        String::from("TransactionInputs")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<TransactionInput>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<TransactionInput>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

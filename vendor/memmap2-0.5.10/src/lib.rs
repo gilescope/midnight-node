@@ -192,10 +192,10 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn offset(&mut self, offset: u64) -> &mut Self {
-        self.offset = offset;
-        self
-    }
+    pub fn offset(&mut self, offset: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the created memory mapped buffer to be `len` bytes long.
     ///
@@ -274,10 +274,10 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn stack(&mut self) -> &mut Self {
-        self.stack = true;
-        self
-    }
+    pub fn stack(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Populate (prefault) page tables for a mapping.
     ///
@@ -302,10 +302,10 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn populate(&mut self) -> &mut Self {
-        self.populate = true;
-        self
-    }
+    pub fn populate(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Creates a read-only memory map backed by a file.
     ///
@@ -335,12 +335,12 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub unsafe fn map<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> {
-        let desc = file.as_raw_desc();
+    pub unsafe fn map<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> { unreachable!() 
 
-        MmapInner::map(self.get_len(&file)?, desc.0, self.offset, self.populate)
-            .map(|inner| Mmap { inner })
-    }
+
+
+
+}
 
     /// Creates a readable and executable memory map backed by a file.
     ///
@@ -348,12 +348,12 @@ impl MmapOptions {
     ///
     /// This method returns an error when the underlying system call fails, which can happen for a
     /// variety of reasons, such as when the file is not open with read permissions.
-    pub unsafe fn map_exec<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> {
-        let desc = file.as_raw_desc();
+    pub unsafe fn map_exec<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> { unreachable!() 
 
-        MmapInner::map_exec(self.get_len(&file)?, desc.0, self.offset, self.populate)
-            .map(|inner| Mmap { inner })
-    }
+
+
+
+}
 
     /// Creates a writeable memory map backed by a file.
     ///
@@ -419,12 +419,12 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub unsafe fn map_copy<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapMut> {
-        let desc = file.as_raw_desc();
+    pub unsafe fn map_copy<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapMut> { unreachable!() 
 
-        MmapInner::map_copy(self.get_len(&file)?, desc.0, self.offset, self.populate)
-            .map(|inner| MmapMut { inner })
-    }
+
+
+
+}
 
     /// Creates a copy-on-write read-only memory map backed by a file.
     ///
@@ -454,12 +454,12 @@ impl MmapOptions {
     /// # Ok(())
     /// # }
     /// ```
-    pub unsafe fn map_copy_read_only<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> {
-        let desc = file.as_raw_desc();
+    pub unsafe fn map_copy_read_only<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> { unreachable!() 
 
-        MmapInner::map_copy_read_only(self.get_len(&file)?, desc.0, self.offset, self.populate)
-            .map(|inner| Mmap { inner })
-    }
+
+
+
+}
 
     /// Creates an anonymous memory map.
     ///
@@ -471,19 +471,19 @@ impl MmapOptions {
     ///
     /// This method returns an error when the underlying system call fails or
     /// when `len > isize::MAX`.
-    pub fn map_anon(&self) -> Result<MmapMut> {
-        let len = self.len.unwrap_or(0);
+    pub fn map_anon(&self) -> Result<MmapMut> { unreachable!() 
 
-        // See get_len() for details.
-        if mem::size_of::<usize>() < 8 && len > isize::MAX as usize {
-            return Err(Error::new(
-                ErrorKind::InvalidData,
-                "memory map length overflows isize",
-            ));
-        }
 
-        MmapInner::map_anon(len, self.stack, self.populate).map(|inner| MmapMut { inner })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a raw memory map.
     ///
@@ -491,12 +491,12 @@ impl MmapOptions {
     ///
     /// This method returns an error when the underlying system call fails, which can happen for a
     /// variety of reasons, such as when the file is not open with read and write permissions.
-    pub fn map_raw<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapRaw> {
-        let desc = file.as_raw_desc();
+    pub fn map_raw<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapRaw> { unreachable!() 
 
-        MmapInner::map_mut(self.get_len(&file)?, desc.0, self.offset, self.populate)
-            .map(|inner| MmapRaw { inner })
-    }
+
+
+
+}
 }
 
 /// A handle to an immutable memory mapped buffer.
@@ -576,9 +576,9 @@ impl Mmap {
     /// # Ok(())
     /// # }
     /// ```
-    pub unsafe fn map<T: MmapAsRawDesc>(file: T) -> Result<Mmap> {
-        MmapOptions::new().map(file)
-    }
+    pub unsafe fn map<T: MmapAsRawDesc>(file: T) -> Result<Mmap> { unreachable!() 
+
+}
 
     /// Transition the memory map to be writable.
     ///
@@ -617,10 +617,10 @@ impl Mmap {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn make_mut(mut self) -> Result<MmapMut> {
-        self.inner.make_mut()?;
-        Ok(MmapMut { inner: self.inner })
-    }
+    pub fn make_mut(mut self) -> Result<MmapMut> { unreachable!() 
+
+
+}
 
     /// Advise OS how this memory map will be accessed. Only supported on Unix.
     ///
@@ -666,25 +666,25 @@ impl Deref for Mmap {
     type Target = [u8];
 
     #[inline]
-    fn deref(&self) -> &[u8] {
-        unsafe { slice::from_raw_parts(self.inner.ptr(), self.inner.len()) }
-    }
+    fn deref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Mmap {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.deref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Mmap {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("Mmap")
-            .field("ptr", &self.as_ptr())
-            .field("len", &self.len())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A handle to a raw memory mapped buffer.
@@ -704,9 +704,9 @@ impl MmapRaw {
     ///
     /// This method returns an error when the underlying system call fails, which can happen for a
     /// variety of reasons, such as when the file is not open with read and write permissions.
-    pub fn map_raw<T: MmapAsRawDesc>(file: T) -> Result<MmapRaw> {
-        MmapOptions::new().map_raw(file)
-    }
+    pub fn map_raw<T: MmapAsRawDesc>(file: T) -> Result<MmapRaw> { unreachable!() 
+
+}
 
     /// Returns a raw pointer to the memory mapped file.
     ///
@@ -715,9 +715,9 @@ impl MmapRaw {
     /// Avoiding this will not introduce memory safety issues in Rust terms,
     /// but will cause SIGBUS (or equivalent) signal.
     #[inline]
-    pub fn as_ptr(&self) -> *const u8 {
-        self.inner.ptr()
-    }
+    pub fn as_ptr(&self) -> *const u8 { unreachable!() 
+
+}
 
     /// Returns an unsafe mutable pointer to the memory mapped file.
     ///
@@ -726,17 +726,17 @@ impl MmapRaw {
     /// Avoiding this will not introduce memory safety issues in Rust terms,
     /// but will cause SIGBUS (or equivalent) signal.
     #[inline]
-    pub fn as_mut_ptr(&self) -> *mut u8 {
-        self.inner.ptr() as _
-    }
+    pub fn as_mut_ptr(&self) -> *mut u8 { unreachable!() 
+
+}
 
     /// Returns the length in bytes of the memory map.
     ///
     /// Note that truncating the file can cause the length to change (and render this value unusable).
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Flushes outstanding memory map modifications to disk.
     ///
@@ -782,10 +782,10 @@ impl MmapRaw {
     /// This method initiates flushing modified pages to durable storage, but it will not wait for
     /// the operation to complete before returning. The file's metadata (including last
     /// modification timestamp) may not be updated.
-    pub fn flush_async(&self) -> Result<()> {
-        let len = self.len();
-        self.inner.flush_async(0, len)
-    }
+    pub fn flush_async(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Flushes outstanding memory map modifications in the range to disk.
     ///
@@ -809,9 +809,9 @@ impl MmapRaw {
     /// modification timestamp) may not be updated. It is not guaranteed that the only changes
     /// flushed are those in the specified range; other outstanding changes to the memory map may
     /// be flushed as well.
-    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> {
-        self.inner.flush_async(offset, len)
-    }
+    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> { unreachable!() 
+
+}
 
     /// Advise OS how this memory map will be accessed. Only supported on Unix.
     ///
@@ -851,24 +851,24 @@ impl MmapRaw {
 }
 
 impl fmt::Debug for MmapRaw {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("MmapRaw")
-            .field("ptr", &self.as_ptr())
-            .field("len", &self.len())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Mmap> for MmapRaw {
-    fn from(value: Mmap) -> Self {
-        Self { inner: value.inner }
-    }
+    fn from(value: Mmap) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MmapMut> for MmapRaw {
-    fn from(value: MmapMut) -> Self {
-        Self { inner: value.inner }
-    }
+    fn from(value: MmapMut) -> Self { unreachable!() 
+
+}
 }
 
 /// A handle to a mutable memory mapped buffer.
@@ -952,9 +952,9 @@ impl MmapMut {
     ///
     /// This method returns an error when the underlying system call fails or
     /// when `len > isize::MAX`.
-    pub fn map_anon(length: usize) -> Result<MmapMut> {
-        MmapOptions::new().len(length).map_anon()
-    }
+    pub fn map_anon(length: usize) -> Result<MmapMut> { unreachable!() 
+
+}
 
     /// Flushes outstanding memory map modifications to disk.
     ///
@@ -998,10 +998,10 @@ impl MmapMut {
     /// This method initiates flushing modified pages to durable storage, but it will not wait for
     /// the operation to complete before returning. The file's metadata (including last
     /// modification timestamp) may not be updated.
-    pub fn flush_async(&self) -> Result<()> {
-        let len = self.len();
-        self.inner.flush_async(0, len)
-    }
+    pub fn flush_async(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Flushes outstanding memory map modifications in the range to disk.
     ///
@@ -1025,9 +1025,9 @@ impl MmapMut {
     /// modification timestamp) may not be updated. It is not guaranteed that the only changes
     /// flushed are those in the specified range; other outstanding changes to the memory map may
     /// be flushed as well.
-    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> {
-        self.inner.flush_async(offset, len)
-    }
+    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> { unreachable!() 
+
+}
 
     /// Returns an immutable version of this memory mapped buffer.
     ///
@@ -1057,10 +1057,10 @@ impl MmapMut {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn make_read_only(mut self) -> Result<Mmap> {
-        self.inner.make_read_only()?;
-        Ok(Mmap { inner: self.inner })
-    }
+    pub fn make_read_only(mut self) -> Result<Mmap> { unreachable!() 
+
+
+}
 
     /// Transition the memory map to be readable and executable.
     ///
@@ -1076,10 +1076,10 @@ impl MmapMut {
     ///
     /// This method returns an error when the underlying system call fails, which can happen for a
     /// variety of reasons, such as when the file has not been opened with execute permissions.
-    pub fn make_exec(mut self) -> Result<Mmap> {
-        self.inner.make_exec()?;
-        Ok(Mmap { inner: self.inner })
-    }
+    pub fn make_exec(mut self) -> Result<Mmap> { unreachable!() 
+
+
+}
 
     /// Advise OS how this memory map will be accessed. Only supported on Unix.
     ///
@@ -1139,25 +1139,25 @@ impl DerefMut for MmapMut {
 
 impl AsRef<[u8]> for MmapMut {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.deref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for MmapMut {
     #[inline]
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.deref_mut()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for MmapMut {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("MmapMut")
-            .field("ptr", &self.as_ptr())
-            .field("len", &self.len())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

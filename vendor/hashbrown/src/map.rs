@@ -185,19 +185,19 @@ pub struct HashMap<K, V, S = DefaultHashBuilder, A: Allocator = Global> {
 }
 
 impl<K: Clone, V: Clone, S: Clone, A: Allocator + Clone> Clone for HashMap<K, V, S, A> {
-    fn clone(&self) -> Self {
-        HashMap {
-            hash_builder: self.hash_builder.clone(),
-            table: self.table.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, source: &Self) {
-        self.table.clone_from(&source.table);
 
-        // Update hash_builder only if we successfully cloned all elements.
-        self.hash_builder.clone_from(&source.hash_builder);
-    }
+
+
+}
+
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Ensures that a single closure type across uses of this which, in turn prevents multiple
@@ -346,9 +346,9 @@ impl<K, V, A: Allocator> HashMap<K, V, DefaultHashBuilder, A> {
     /// ```
     #[must_use]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn new_in(alloc: A) -> Self {
-        Self::with_hasher_in(DefaultHashBuilder::default(), alloc)
-    }
+    pub fn new_in(alloc: A) -> Self { unreachable!() 
+
+}
 
     /// Creates an empty `HashMap` with the specified capacity using the given allocator.
     ///
@@ -395,9 +395,9 @@ impl<K, V, A: Allocator> HashMap<K, V, DefaultHashBuilder, A> {
     /// ```
     #[must_use]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self {
-        Self::with_capacity_and_hasher_in(capacity, DefaultHashBuilder::default(), alloc)
-    }
+    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V, S> HashMap<K, V, S> {
@@ -488,9 +488,9 @@ impl<K, V, S> HashMap<K, V, S> {
 impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// Returns a reference to the underlying allocator.
     #[inline]
-    pub fn allocator(&self) -> &A {
-        self.table.allocator()
-    }
+    pub fn allocator(&self) -> &A { unreachable!() 
+
+}
 
     /// Creates an empty `HashMap` which will use the given hash builder to hash
     /// keys. It will be allocated with the given allocator.
@@ -556,12 +556,12 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// ```
     #[must_use]
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn with_capacity_and_hasher_in(capacity: usize, hash_builder: S, alloc: A) -> Self {
-        Self {
-            hash_builder,
-            table: RawTable::with_capacity_in(capacity, alloc),
-        }
-    }
+    pub fn with_capacity_and_hasher_in(capacity: usize, hash_builder: S, alloc: A) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns a reference to the map's [`BuildHasher`].
     ///
@@ -576,9 +576,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// let hasher: &DefaultHashBuilder = map.hasher();
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn hasher(&self) -> &S {
-        &self.hash_builder
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 
     /// Returns the number of elements the map can hold without reallocating.
     ///
@@ -594,9 +594,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert!(map.capacity() >= 100);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn capacity(&self) -> usize {
-        self.table.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// An iterator visiting all keys in arbitrary order.
     /// The iterator element type is `&'a K`.
@@ -626,9 +626,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn keys(&self) -> Keys<'_, K, V> {
-        Keys { inner: self.iter() }
-    }
+    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
+
+}
 
     /// An iterator visiting all values in arbitrary order.
     /// The iterator element type is `&'a V`.
@@ -658,9 +658,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values { inner: self.iter() }
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+}
 
     /// An iterator visiting all values mutably in arbitrary order.
     /// The iterator element type is `&'a mut V`.
@@ -696,11 +696,11 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> {
-        ValuesMut {
-            inner: self.iter_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all key-value pairs in arbitrary order.
     /// The iterator element type is `(&'a K, &'a V)`.
@@ -730,15 +730,15 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        // Here we tie the lifetime of self to the iter.
-        unsafe {
-            Iter {
-                inner: self.table.iter(),
-                marker: PhantomData,
-            }
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// An iterator visiting all key-value pairs in arbitrary order,
     /// with mutable references to the values.
@@ -775,15 +775,15 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        // Here we tie the lifetime of self to the iter.
-        unsafe {
-            IterMut {
-                inner: self.table.iter(),
-                marker: PhantomData,
-            }
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     #[cfg_attr(feature = "inline-more", inline)]
@@ -821,9 +821,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert!(!a.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the map, returning all key-value pairs as an iterator. Keeps the
     /// allocated memory for reuse.
@@ -896,17 +896,17 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        // Here we only use `iter` as a temporary, preventing use-after-free
-        unsafe {
-            for item in self.table.iter() {
-                let &mut (ref key, ref mut value) = item.as_mut();
-                if !f(key, value) {
-                    self.table.erase(item);
-                }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Drains elements which are true under the given predicate,
     /// and returns an iterator over the removed items.
@@ -955,15 +955,15 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     pub fn extract_if<F>(&mut self, f: F) -> ExtractIf<'_, K, V, F, A>
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        ExtractIf {
-            f,
-            inner: RawExtractIf {
-                iter: unsafe { self.table.iter() },
-                table: &mut self.table,
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Clears the map, removing all key-value pairs. Keeps the allocated memory
     /// for reuse.
@@ -985,9 +985,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(a.capacity(), capacity_before_clear);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn clear(&mut self) {
-        self.table.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Creates a consuming iterator visiting all the keys in arbitrary order.
     /// The map cannot be used after calling this.
@@ -1011,11 +1011,11 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(vec, ["a", "b", "c"]);
     /// ```
     #[inline]
-    pub fn into_keys(self) -> IntoKeys<K, V, A> {
-        IntoKeys {
-            inner: self.into_iter(),
-        }
-    }
+    pub fn into_keys(self) -> IntoKeys<K, V, A> { unreachable!() 
+
+
+
+}
 
     /// Creates a consuming iterator visiting all the values in arbitrary order.
     /// The map cannot be used after calling this.
@@ -1039,11 +1039,11 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(vec, [1, 2, 3]);
     /// ```
     #[inline]
-    pub fn into_values(self) -> IntoValues<K, V, A> {
-        IntoValues {
-            inner: self.into_iter(),
-        }
-    }
+    pub fn into_values(self) -> IntoValues<K, V, A> { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S, A> HashMap<K, V, S, A>
@@ -1078,10 +1078,10 @@ where
     /// assert!(map.capacity() >= 10);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn reserve(&mut self, additional: usize) {
-        self.table
-            .reserve(additional, make_hasher::<_, V, S>(&self.hash_builder));
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+}
 
     /// Tries to reserve capacity for at least `additional` more elements to be inserted
     /// in the given `HashMap<K,V>`. The collection may reserve more space to avoid
@@ -1128,10 +1128,10 @@ where
     /// # }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.table
-            .try_reserve(additional, make_hasher::<_, V, S>(&self.hash_builder))
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+}
 
     /// Shrinks the capacity of the map as much as possible. It will drop
     /// down as much as possible while maintaining the internal rules
@@ -1179,10 +1179,10 @@ where
     /// assert!(map.capacity() >= 2);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn shrink_to(&mut self, min_capacity: usize) {
-        self.table
-            .shrink_to(min_capacity, make_hasher::<_, V, S>(&self.hash_builder));
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+
+}
 
     /// Gets the given key's corresponding entry in the map for in-place manipulation.
     ///
@@ -1204,22 +1204,22 @@ where
     /// assert_eq!(letters.get(&'y'), None);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S, A> {
-        let hash = make_hash::<K, S>(&self.hash_builder, &key);
-        if let Some(elem) = self.table.find(hash, equivalent_key(&key)) {
-            Entry::Occupied(OccupiedEntry {
-                hash,
-                elem,
-                table: self,
-            })
-        } else {
-            Entry::Vacant(VacantEntry {
-                hash,
-                key,
-                table: self,
-            })
-        }
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S, A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the given key's corresponding entry by reference in the map for in-place manipulation.
     ///
@@ -1242,22 +1242,22 @@ where
     pub fn entry_ref<'a, 'b, Q>(&'a mut self, key: &'b Q) -> EntryRef<'a, 'b, K, Q, V, S, A>
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        let hash = make_hash::<Q, S>(&self.hash_builder, key);
-        if let Some(elem) = self.table.find(hash, equivalent_key(key)) {
-            EntryRef::Occupied(OccupiedEntry {
-                hash,
-                elem,
-                table: self,
-            })
-        } else {
-            EntryRef::Vacant(VacantEntryRef {
-                hash,
-                key,
-                table: self,
-            })
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     ///
@@ -1312,18 +1312,18 @@ where
     pub fn get_key_value<Q>(&self, k: &Q) -> Option<(&K, &V)>
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        if self.table.is_empty() {
-            None
-        } else {
-            let hash = make_hash::<Q, S>(&self.hash_builder, k);
-            match self.table.get(hash, equivalent_key(k)) {
-                Some((key, value)) => Some((key, value)),
-                None => None,
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the key-value pair corresponding to the supplied key, with a mutable reference to value.
     ///
@@ -1349,18 +1349,18 @@ where
     pub fn get_key_value_mut<Q>(&mut self, k: &Q) -> Option<(&K, &mut V)>
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        if self.table.is_empty() {
-            None
-        } else {
-            let hash = make_hash::<Q, S>(&self.hash_builder, k);
-            match self.table.get_mut(hash, equivalent_key(k)) {
-                Some(&mut (ref key, ref mut value)) => Some((key, value)),
-                None => None,
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the map contains a value for the specified key.
     ///
@@ -1496,19 +1496,19 @@ where
     pub fn get_disjoint_mut<Q, const N: usize>(&mut self, ks: [&Q; N]) -> [Option<&'_ mut V>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        self.get_disjoint_mut_inner(ks)
-            .map(|res| res.map(|(_, v)| v))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once.
     #[deprecated(note = "use `get_disjoint_mut` instead")]
     pub fn get_many_mut<Q, const N: usize>(&mut self, ks: [&Q; N]) -> [Option<&'_ mut V>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        self.get_disjoint_mut(ks)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, without validating that
     /// the values are unique.
@@ -1569,12 +1569,12 @@ where
     ) -> [Option<&'_ mut V>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        unsafe {
-            self.get_disjoint_unchecked_mut_inner(ks)
-                .map(|res| res.map(|(_, v)| v))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, without validating that
     /// the values are unique.
@@ -1585,9 +1585,9 @@ where
     ) -> [Option<&'_ mut V>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        unsafe { self.get_disjoint_unchecked_mut(ks) }
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, with immutable
     /// references to the corresponding keys.
@@ -1649,10 +1649,10 @@ where
     ) -> [Option<(&'_ K, &'_ mut V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        self.get_disjoint_mut_inner(ks)
-            .map(|res| res.map(|(k, v)| (&*k, v)))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, with immutable
     /// references to the corresponding keys.
@@ -1663,9 +1663,9 @@ where
     ) -> [Option<(&'_ K, &'_ mut V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        self.get_disjoint_key_value_mut(ks)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, with immutable
     /// references to the corresponding keys, without validating that the values are unique.
@@ -1723,12 +1723,12 @@ where
     ) -> [Option<(&'_ K, &'_ mut V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        unsafe {
-            self.get_disjoint_unchecked_mut_inner(ks)
-                .map(|res| res.map(|(k, v)| (&*k, v)))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, with immutable
     /// references to the corresponding keys, without validating that the values are unique.
@@ -1739,9 +1739,9 @@ where
     ) -> [Option<(&'_ K, &'_ mut V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        unsafe { self.get_disjoint_key_value_unchecked_mut(ks) }
-    }
+    { unreachable!() 
+
+}
 
     fn get_disjoint_mut_inner<Q, const N: usize>(
         &mut self,
@@ -1749,11 +1749,11 @@ where
     ) -> [Option<&'_ mut (K, V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        let hashes = self.build_hashes_inner(ks);
-        self.table
-            .get_disjoint_mut(hashes, |i, (k, _)| ks[i].equivalent(k))
-    }
+    { unreachable!() 
+
+
+
+}
 
     unsafe fn get_disjoint_unchecked_mut_inner<Q, const N: usize>(
         &mut self,
@@ -1761,24 +1761,24 @@ where
     ) -> [Option<&'_ mut (K, V)>; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        unsafe {
-            let hashes = self.build_hashes_inner(ks);
-            self.table
-                .get_disjoint_unchecked_mut(hashes, |i, (k, _)| ks[i].equivalent(k))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn build_hashes_inner<Q, const N: usize>(&self, ks: [&Q; N]) -> [u64; N]
     where
         Q: Hash + Equivalent<K> + ?Sized,
-    {
-        let mut hashes = [0_u64; N];
-        for i in 0..N {
-            hashes[i] = make_hash::<Q, S>(&self.hash_builder, ks[i]);
-        }
-        hashes
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -1879,14 +1879,14 @@ where
     /// assert_eq!(map2.len(), 4);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub unsafe fn insert_unique_unchecked(&mut self, k: K, v: V) -> (&K, &mut V) {
-        let hash = make_hash::<K, S>(&self.hash_builder, &k);
-        let bucket = self
-            .table
-            .insert(hash, (k, v), make_hasher::<_, V, S>(&self.hash_builder));
-        let (k_ref, v_ref) = unsafe { bucket.as_mut() };
-        (k_ref, v_ref)
-    }
+    pub unsafe fn insert_unique_unchecked(&mut self, k: K, v: V) -> (&K, &mut V) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Tries to insert a key-value pair into the map, and returns
     /// a mutable reference to the value in the entry.
@@ -1921,12 +1921,12 @@ where
         &mut self,
         key: K,
         value: V,
-    ) -> Result<&mut V, OccupiedError<'_, K, V, S, A>> {
-        match self.entry(key) {
-            Entry::Occupied(entry) => Err(OccupiedError { entry, value }),
-            Entry::Vacant(entry) => Ok(entry.insert(value)),
-        }
-    }
+    ) -> Result<&mut V, OccupiedError<'_, K, V, S, A>> { unreachable!() 
+
+
+
+
+}
 
     /// Removes a key from the map, returning the value at the key if the key
     /// was previously in the map. Keeps the allocated memory for reuse.
@@ -2003,9 +2003,9 @@ where
     /// The returned number is informational only. It is intended to be
     /// primarily used for memory profiling.
     #[inline]
-    pub fn allocation_size(&self) -> usize {
-        self.table.allocation_size()
-    }
+    pub fn allocation_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V, S, A> PartialEq for HashMap<K, V, S, A>
@@ -2015,14 +2015,14 @@ where
     S: BuildHasher,
     A: Allocator,
 {
-    fn eq(&self, other: &Self) -> bool {
-        if self.len() != other.len() {
-            return false;
-        }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-        self.iter()
-            .all(|(key, value)| other.get(key).is_some_and(|v| *value == *v))
-    }
+
+
+
+
+
+}
 }
 
 impl<K, V, S, A> Eq for HashMap<K, V, S, A>
@@ -2040,9 +2040,9 @@ where
     V: Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_map().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V, S, A> Default for HashMap<K, V, S, A>
@@ -2097,9 +2097,9 @@ where
     /// assert_eq!(map[&"b"], "Two");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn index(&self, key: &Q) -> &V {
-        self.get(key).expect("no entry found for key")
-    }
+    fn index(&self, key: &Q) -> &V { unreachable!() 
+
+}
 }
 
 // The default hasher is used to match the std implementation signature
@@ -2118,9 +2118,9 @@ where
     /// let map2: HashMap<_, _> = [(1, 2), (3, 4)].into();
     /// assert_eq!(map1, map2);
     /// ```
-    fn from(arr: [(K, V); N]) -> Self {
-        arr.into_iter().collect()
-    }
+    fn from(arr: [(K, V); N]) -> Self { unreachable!() 
+
+}
 }
 
 /// An iterator over the entries of a `HashMap` in arbitrary order.
@@ -2158,18 +2158,18 @@ pub struct Iter<'a, K, V> {
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Iter<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-            marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K: Debug, V: Debug> fmt::Debug for Iter<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A mutable iterator over the entries of a `HashMap` in arbitrary order.
@@ -2212,12 +2212,12 @@ unsafe impl<K: Send, V: Send> Send for IterMut<'_, K, V> {}
 impl<K, V> IterMut<'_, K, V> {
     /// Returns a iterator of references over the remaining items.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(super) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            inner: self.inner.clone(),
-            marker: PhantomData,
-        }
-    }
+    pub(super) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An owning iterator over the entries of a `HashMap` in arbitrary order.
@@ -2255,12 +2255,12 @@ pub struct IntoIter<K, V, A: Allocator = Global> {
 impl<K, V, A: Allocator> IntoIter<K, V, A> {
     /// Returns a iterator of references over the remaining items.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(super) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            inner: self.inner.iter(),
-            marker: PhantomData,
-        }
-    }
+    pub(super) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An owning iterator over the keys of a `HashMap` in arbitrary order.
@@ -2297,48 +2297,48 @@ pub struct IntoKeys<K, V, A: Allocator = Global> {
 
 impl<K, V, A: Allocator> Default for IntoKeys<K, V, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<K, V, A: Allocator> Iterator for IntoKeys<K, V, A> {
     type Item = K;
 
     #[inline]
-    fn next(&mut self) -> Option<K> {
-        self.inner.next().map(|(k, _)| k)
-    }
+    fn next(&mut self) -> Option<K> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, (k, _)| f(acc, k))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K, V, A: Allocator> ExactSizeIterator for IntoKeys<K, V, A> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V, A: Allocator> FusedIterator for IntoKeys<K, V, A> {}
 
 impl<K: Debug, V: Debug, A: Allocator> fmt::Debug for IntoKeys<K, V, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list()
-            .entries(self.inner.iter().map(|(k, _)| k))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// An owning iterator over the values of a `HashMap` in arbitrary order.
@@ -2374,48 +2374,48 @@ pub struct IntoValues<K, V, A: Allocator = Global> {
 
 impl<K, V, A: Allocator> Default for IntoValues<K, V, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<K, V, A: Allocator> Iterator for IntoValues<K, V, A> {
     type Item = V;
 
     #[inline]
-    fn next(&mut self) -> Option<V> {
-        self.inner.next().map(|(_, v)| v)
-    }
+    fn next(&mut self) -> Option<V> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, (_, v)| f(acc, v))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K, V, A: Allocator> ExactSizeIterator for IntoValues<K, V, A> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V, A: Allocator> FusedIterator for IntoValues<K, V, A> {}
 
 impl<K, V: Debug, A: Allocator> fmt::Debug for IntoValues<K, V, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list()
-            .entries(self.inner.iter().map(|(_, v)| v))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the keys of a `HashMap` in arbitrary order.
@@ -2452,17 +2452,17 @@ pub struct Keys<'a, K, V> {
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Keys<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Keys {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K: Debug, V> fmt::Debug for Keys<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An iterator over the values of a `HashMap` in arbitrary order.
@@ -2499,17 +2499,17 @@ pub struct Values<'a, K, V> {
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Values<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn clone(&self) -> Self {
-        Values {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V: Debug> fmt::Debug for Values<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A draining iterator over the entries of a `HashMap` in arbitrary
@@ -2546,12 +2546,12 @@ pub struct Drain<'a, K, V, A: Allocator = Global> {
 impl<K, V, A: Allocator> Drain<'_, K, V, A> {
     /// Returns a iterator of references over the remaining items.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(super) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            inner: self.inner.iter(),
-            marker: PhantomData,
-        }
-    }
+    pub(super) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A draining iterator over entries of a `HashMap` which don't satisfy the predicate
@@ -2598,14 +2598,14 @@ where
     type Item = (K, V);
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next(|&mut (ref k, ref mut v)| (self.f)(k, v))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.inner.iter.size_hint().1)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V, F> FusedIterator for ExtractIf<'_, K, V, F> where F: FnMut(&K, &mut V) -> bool {}
@@ -2718,12 +2718,12 @@ where
 }
 
 impl<K: Debug, V: Debug, S, A: Allocator> Debug for Entry<'_, K, V, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Entry::Vacant(ref v) => f.debug_tuple("Entry").field(v).finish(),
-            Entry::Occupied(ref o) => f.debug_tuple("Entry").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a [`HashMap`].
@@ -2788,12 +2788,12 @@ where
 }
 
 impl<K: Debug, V: Debug, S, A: Allocator> Debug for OccupiedEntry<'_, K, V, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OccupiedEntry")
-            .field("key", self.key())
-            .field("value", self.get())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into a vacant entry in a `HashMap`.
@@ -2831,9 +2831,9 @@ pub struct VacantEntry<'a, K, V, S = DefaultHashBuilder, A: Allocator = Global> 
 }
 
 impl<K: Debug, V, S, A: Allocator> Debug for VacantEntry<'_, K, V, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("VacantEntry").field(self.key()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A view into a single entry in a map, which may either be vacant or occupied,
@@ -2926,12 +2926,12 @@ where
     V: Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            EntryRef::Vacant(ref v) => f.debug_tuple("EntryRef").field(v).finish(),
-            EntryRef::Occupied(ref o) => f.debug_tuple("EntryRef").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into a vacant entry in a `HashMap`.
@@ -2974,9 +2974,9 @@ where
     Q: Debug + ?Sized,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("VacantEntryRef").field(&self.key()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The error returned by [`try_insert`](HashMap::try_insert) when the key already exists.
@@ -3011,25 +3011,25 @@ pub struct OccupiedError<'a, K, V, S, A: Allocator = Global> {
 }
 
 impl<K: Debug, V: Debug, S, A: Allocator> Debug for OccupiedError<'_, K, V, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OccupiedError")
-            .field("key", self.entry.key())
-            .field("old_value", self.entry.get())
-            .field("new_value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K: Debug, V: Debug, S, A: Allocator> fmt::Display for OccupiedError<'_, K, V, S, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "failed to insert {:?}, key {:?} already exists with value {:?}",
-            self.value,
-            self.entry.key(),
-            self.entry.get(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, S, A: Allocator> IntoIterator for &'a HashMap<K, V, S, A> {
@@ -3058,9 +3058,9 @@ impl<'a, K, V, S, A: Allocator> IntoIterator for &'a HashMap<K, V, S, A> {
     /// assert_eq!(map_one, map_two);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn into_iter(self) -> Iter<'a, K, V> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S, A: Allocator> IntoIterator for &'a mut HashMap<K, V, S, A> {
@@ -3094,9 +3094,9 @@ impl<'a, K, V, S, A: Allocator> IntoIterator for &'a mut HashMap<K, V, S, A> {
     /// assert_eq!(vec, [(&"a", &2), (&"b", &4), (&"c", &6)]);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn into_iter(self) -> IterMut<'a, K, V> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V, S, A: Allocator> IntoIterator for HashMap<K, V, S, A> {
@@ -3131,96 +3131,96 @@ impl<K, V, S, A: Allocator> IntoIterator for HashMap<K, V, S, A> {
 
 impl<K, V> Default for Iter<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-            marker: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<(&'a K, &'a V)> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some(x) => unsafe {
-                let r = x.as_ref();
-                Some((&r.0, &r.1))
-            },
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, x| unsafe {
-            let (k, v) = x.as_ref();
-            f(acc, (k, v))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 impl<K, V> ExactSizeIterator for Iter<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for Iter<'_, K, V> {}
 
 impl<K, V> Default for IterMut<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-            marker: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<(&'a K, &'a mut V)> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some(x) => unsafe {
-                let r = x.as_mut();
-                Some((&r.0, &mut r.1))
-            },
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, x| unsafe {
-            let (k, v) = x.as_mut();
-            f(acc, (k, v))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 impl<K, V> ExactSizeIterator for IterMut<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V> FusedIterator for IterMut<'_, K, V> {}
 
@@ -3229,30 +3229,30 @@ where
     K: fmt::Debug,
     V: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V, A: Allocator> Default for IntoIter<K, V, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<K, V, A: Allocator> Iterator for IntoIter<K, V, A> {
     type Item = (K, V);
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<(K, V)> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
@@ -3264,157 +3264,157 @@ impl<K, V, A: Allocator> Iterator for IntoIter<K, V, A> {
 }
 impl<K, V, A: Allocator> ExactSizeIterator for IntoIter<K, V, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V, A: Allocator> FusedIterator for IntoIter<K, V, A> {}
 
 impl<K: Debug, V: Debug, A: Allocator> fmt::Debug for IntoIter<K, V, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> Default for Keys<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<'a, K, V> Iterator for Keys<'a, K, V> {
     type Item = &'a K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a K> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some((k, _)) => Some(k),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<&'a K> { unreachable!() 
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, (k, _)| f(acc, k))
-    }
+    { unreachable!() 
+
+}
 }
 impl<K, V> ExactSizeIterator for Keys<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V> FusedIterator for Keys<'_, K, V> {}
 
 impl<K, V> Default for Values<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<'a, K, V> Iterator for Values<'a, K, V> {
     type Item = &'a V;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a V> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some((_, v)) => Some(v),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<&'a V> { unreachable!() 
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, (_, v)| f(acc, v))
-    }
+    { unreachable!() 
+
+}
 }
 impl<K, V> ExactSizeIterator for Values<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V> FusedIterator for Values<'_, K, V> {}
 
 impl<K, V> Default for ValuesMut<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 impl<'a, K, V> Iterator for ValuesMut<'a, K, V> {
     type Item = &'a mut V;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a mut V> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some((_, v)) => Some(v),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<&'a mut V> { unreachable!() 
+
+
+
+
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, |acc, (_, v)| f(acc, v))
-    }
+    { unreachable!() 
+
+}
 }
 impl<K, V> ExactSizeIterator for ValuesMut<'_, K, V> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V> FusedIterator for ValuesMut<'_, K, V> {}
 
 impl<K, V: Debug> fmt::Debug for ValuesMut<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list()
-            .entries(self.inner.iter().map(|(_, val)| val))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, A: Allocator> Iterator for Drain<'_, K, V, A> {
     type Item = (K, V);
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<(K, V)> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[cfg_attr(feature = "inline-more", inline)]
     fn fold<B, F>(self, init: B, f: F) -> B
     where
@@ -3426,9 +3426,9 @@ impl<K, V, A: Allocator> Iterator for Drain<'_, K, V, A> {
 }
 impl<K, V, A: Allocator> ExactSizeIterator for Drain<'_, K, V, A> {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K, V, A: Allocator> FusedIterator for Drain<'_, K, V, A> {}
 
@@ -3438,9 +3438,9 @@ where
     V: fmt::Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
@@ -3461,15 +3461,15 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                entry.insert(value);
-                entry
-            }
-            Entry::Vacant(entry) => entry.insert_entry(value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry.
@@ -3494,12 +3494,12 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty,
     /// and returns an [`OccupiedEntry`].
@@ -3526,12 +3526,12 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry,
-            Entry::Vacant(entry) => entry.insert_entry(default),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
@@ -3556,12 +3556,12 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting, if empty, the result of the default function.
     /// This method allows for generating key-derived values for insertion by providing the default
@@ -3590,15 +3590,15 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => {
-                let value = default(entry.key());
-                entry.insert(value)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to this entry's key.
     ///
@@ -3615,12 +3615,12 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     /// assert_eq!(map.entry("horseland").key(), &"horseland");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn key(&self) -> &K {
-        match *self {
-            Entry::Occupied(ref entry) => entry.key(),
-            Entry::Vacant(ref entry) => entry.key(),
-        }
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
@@ -3646,15 +3646,15 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Provides shared access to the key and owned access to the value of
     /// an occupied entry and allows to replace or remove it based on the
@@ -3714,20 +3714,20 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     pub fn and_replace_entry_with<F>(self, f: F) -> Self
     where
         F: FnOnce(&K, V) -> Option<V>,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.replace_entry_with(f),
-            Entry::Vacant(_) => self,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Converts the `Entry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> {
-        match self {
-            Entry::Occupied(entry) => entry.table,
-            Entry::Vacant(entry) => entry.table,
-        }
-    }
+    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, K, V: Default, S, A: Allocator> Entry<'a, K, V, S, A> {
@@ -3755,12 +3755,12 @@ impl<'a, K, V: Default, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(Default::default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
@@ -3780,9 +3780,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn key(&self) -> &K {
-        unsafe { &self.elem.as_ref().0 }
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Replaces the key in the entry with a new one.
     ///
@@ -3819,15 +3819,15 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     pub fn replace_key(&mut self, key: K) -> K
     where
         K: Equivalent<K>,
-    {
-        assert!(
-            self.key().equivalent(&key),
-            "replaced key is not equivalent to the one in the entry"
-        );
+    { unreachable!() 
 
-        // SAFETY: We verified that the keys were equivalent.
-        unsafe { self.replace_key_unchecked(key) }
-    }
+
+
+
+
+
+
+}
 
     /// Replaces the key in the entry with a new one, without checking the
     /// equivalence of the key.
@@ -3871,9 +3871,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// # }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub unsafe fn replace_key_unchecked(&mut self, key: K) -> K {
-        mem::replace(unsafe { &mut self.elem.as_mut().0 }, key)
-    }
+    pub unsafe fn replace_key_unchecked(&mut self, key: K) -> K { unreachable!() 
+
+}
 
     /// Take the ownership of the key and value from the map.
     /// Keeps the allocated memory for reuse.
@@ -3900,9 +3900,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert!(map.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn remove_entry(self) -> (K, V) {
-        unsafe { self.table.table.remove(self.elem).0 }
-    }
+    pub fn remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     ///
@@ -3921,9 +3921,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get(&self) -> &V {
-        unsafe { &self.elem.as_ref().1 }
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     ///
@@ -3953,9 +3953,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert_eq!(map["poneyland"], 24);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn get_mut(&mut self) -> &mut V {
-        unsafe { &mut self.elem.as_mut().1 }
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the value in the entry
     /// with a lifetime bound to the map itself.
@@ -3984,9 +3984,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert_eq!(map["poneyland"], 22);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn into_mut(self) -> &'a mut V {
-        unsafe { &mut self.elem.as_mut().1 }
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a reference to the key and a
     /// mutable reference to the value in the entry with a lifetime bound to the
@@ -4019,10 +4019,10 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert_eq!(map["poneyland"], 22);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn into_entry(self) -> (&'a K, &'a mut V) {
-        let (key, val) = unsafe { self.elem.as_mut() };
-        (key, val)
-    }
+    pub fn into_entry(self) -> (&'a K, &'a mut V) { unreachable!() 
+
+
+}
 
     /// Sets the value of the entry, and returns the entry's old value.
     ///
@@ -4042,9 +4042,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert_eq!(map["poneyland"], 15);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn insert(&mut self, value: V) -> V {
-        mem::replace(self.get_mut(), value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+}
 
     /// Takes the value out of the entry, and returns it.
     /// Keeps the allocated memory for reuse.
@@ -4070,9 +4070,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert!(map.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn remove(self) -> V {
-        self.remove_entry().1
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+}
 
     /// Provides shared access to the key and owned access to the value of
     /// the entry and allows to replace or remove it based on the
@@ -4126,37 +4126,37 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     pub fn replace_entry_with<F>(self, f: F) -> Entry<'a, K, V, S, A>
     where
         F: FnOnce(&K, V) -> Option<V>,
-    {
-        unsafe {
-            let mut spare_key = None;
+    { unreachable!() 
 
-            self.table
-                .table
-                .replace_bucket_with(self.elem.clone(), |(key, value)| {
-                    if let Some(new_value) = f(&key, value) {
-                        Some((key, new_value))
-                    } else {
-                        spare_key = Some(key);
-                        None
-                    }
-                });
 
-            if let Some(key) = spare_key {
-                Entry::Vacant(VacantEntry {
-                    hash: self.hash,
-                    key,
-                    table: self.table,
-                })
-            } else {
-                Entry::Occupied(self)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> {
-        self.table
-    }
+    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
@@ -4172,9 +4172,9 @@ impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
     /// assert_eq!(map.entry("poneyland").key(), &"poneyland");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn key(&self) -> &K {
-        &self.key
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Take ownership of the key.
     ///
@@ -4191,9 +4191,9 @@ impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn into_key(self) -> K {
-        self.key
-    }
+    pub fn into_key(self) -> K { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the [`VacantEntry`]'s key,
     /// and returns a mutable reference to it.
@@ -4216,15 +4216,15 @@ impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        let table = &mut self.table.table;
-        let entry = table.insert_entry(
-            self.hash,
-            (self.key, value),
-            make_hasher::<_, V, S>(&self.table.hash_builder),
-        );
-        &mut entry.1
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sets the value of the entry with the [`VacantEntry`]'s key,
     /// and returns an [`OccupiedEntry`].
@@ -4247,23 +4247,23 @@ impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        let elem = self.table.table.insert(
-            self.hash,
-            (self.key, value),
-            make_hasher::<_, V, S>(&self.table.hash_builder),
-        );
-        OccupiedEntry {
-            hash: self.hash,
-            elem,
-            table: self.table,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the `VacantEntry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> {
-        self.table
-    }
+    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
@@ -4285,15 +4285,15 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(mut entry) => {
-                entry.insert(value);
-                entry
-            }
-            EntryRef::Vacant(entry) => entry.insert_entry(value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry.
@@ -4319,12 +4319,12 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(entry) => entry.into_mut(),
-            EntryRef::Vacant(entry) => entry.insert(default),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
@@ -4350,12 +4350,12 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(entry) => entry.into_mut(),
-            EntryRef::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting, if empty, the result of the default function.
     /// This method allows for generating key-derived values for insertion by providing the default
@@ -4382,15 +4382,15 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
         K: Hash + Borrow<Q>,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(entry) => entry.into_mut(),
-            EntryRef::Vacant(entry) => {
-                let value = default(entry.key);
-                entry.insert(value)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to this entry's key.
     ///
@@ -4410,12 +4410,12 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
     pub fn key(&self) -> &Q
     where
         K: Borrow<Q>,
-    {
-        match *self {
-            EntryRef::Occupied(ref entry) => entry.key().borrow(),
-            EntryRef::Vacant(ref entry) => entry.key(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
@@ -4441,23 +4441,23 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
-    {
-        match self {
-            EntryRef::Occupied(mut entry) => {
-                f(entry.get_mut());
-                EntryRef::Occupied(entry)
-            }
-            EntryRef::Vacant(entry) => EntryRef::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Converts the `EntryRef` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> {
-        match self {
-            EntryRef::Occupied(entry) => entry.table,
-            EntryRef::Vacant(entry) => entry.table,
-        }
-    }
+    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'b, K, Q: ?Sized, V: Default, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
@@ -4486,12 +4486,12 @@ impl<'a, 'b, K, Q: ?Sized, V: Default, S, A: Allocator> EntryRef<'a, 'b, K, Q, V
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(entry) => entry.into_mut(),
-            EntryRef::Vacant(entry) => entry.insert(Default::default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default value if empty,
     /// and returns an [`OccupiedEntry`].
@@ -4520,12 +4520,12 @@ impl<'a, 'b, K, Q: ?Sized, V: Default, S, A: Allocator> EntryRef<'a, 'b, K, Q, V
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        match self {
-            EntryRef::Occupied(entry) => entry,
-            EntryRef::Vacant(entry) => entry.insert_entry(Default::default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K, Q, V, S, A> {
@@ -4542,9 +4542,9 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
     /// assert_eq!(map.entry_ref(key).key(), "poneyland");
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn key(&self) -> &'key Q {
-        self.key
-    }
+    pub fn key(&self) -> &'key Q { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `VacantEntryRef`'s key,
     /// and returns a mutable reference to it.
@@ -4569,15 +4569,15 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        let table = &mut self.table.table;
-        let entry = table.insert_entry(
-            self.hash,
-            (self.key.to_owned(), value),
-            make_hasher::<_, V, S>(&self.table.hash_builder),
-        );
-        &mut entry.1
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sets the key and value of the entry and returns a mutable reference to
     /// the inserted value.
@@ -4614,9 +4614,9 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
         K: Hash,
         Q: Equivalent<K>,
         S: BuildHasher,
-    {
-        self.insert_entry_with_key(key, value).into_mut()
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the key and value of the entry and returns a mutable reference to
     /// the inserted value, without checking the equivalence of the key.
@@ -4657,10 +4657,10 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
     where
         K: Hash,
         S: BuildHasher,
-    {
-        // SAFETY: Guaranteed by caller.
-        unsafe { self.insert_entry_with_key_unchecked(key, value) }.into_mut()
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sets the value of the entry with the [`VacantEntryRef`]'s key,
     /// and returns an [`OccupiedEntry`].
@@ -4684,18 +4684,18 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
         K: Hash,
         Q: ToOwned<Owned = K>,
         S: BuildHasher,
-    {
-        let elem = self.table.table.insert(
-            self.hash,
-            (self.key.to_owned(), value),
-            make_hasher::<_, V, S>(&self.table.hash_builder),
-        );
-        OccupiedEntry {
-            hash: self.hash,
-            elem,
-            table: self.table,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the key and value of the entry and returns an [`OccupiedEntry`].
     ///
@@ -4731,14 +4731,14 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
         K: Hash,
         Q: Equivalent<K>,
         S: BuildHasher,
-    {
-        assert!(
-            (self.key).equivalent(&key),
-            "key used for Entry creation is not equivalent to the one used for insertion"
-        );
-        // SAFETY: We checked equivalence first.
-        unsafe { self.insert_entry_with_key_unchecked(key, value) }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the key and value of the entry and returns an [`OccupiedEntry`],
     /// without checking the equivalence of the key.
@@ -4783,23 +4783,23 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
     where
         K: Hash,
         S: BuildHasher,
-    {
-        let elem = self.table.table.insert(
-            self.hash,
-            (key, value),
-            make_hasher::<_, V, S>(&self.table.hash_builder),
-        );
-        OccupiedEntry {
-            hash: self.hash,
-            elem,
-            table: self.table,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the `VacantEntryRef` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'map mut HashMap<K, V, S, A> {
-        self.table
-    }
+    pub fn into_map(self) -> &'map mut HashMap<K, V, S, A> { unreachable!() 
+
+}
 }
 
 impl<K, V, S, A> FromIterator<(K, V)> for HashMap<K, V, S, A>
@@ -4809,15 +4809,15 @@ where
     A: Default + Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self {
-        let iter = iter.into_iter();
-        let mut map =
-            Self::with_capacity_and_hasher_in(iter.size_hint().0, S::default(), A::default());
-        iter.for_each(|(k, v)| {
-            map.insert(k, v);
-        });
-        map
-    }
+    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Inserts all new key-values from the iterator and replaces values with existing
@@ -4864,43 +4864,43 @@ where
     /// assert_eq!(vec, [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)]);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) {
-        // Keys may be already present or show multiple times in the iterator.
-        // Reserve the entire hint lower bound if the map is empty.
-        // Otherwise reserve half the hint (rounded up), so the map
-        // will only resize twice in the worst case.
-        let iter = iter.into_iter();
-        let reserve = if self.is_empty() {
-            iter.size_hint().0
-        } else {
-            iter.size_hint().0.div_ceil(2)
-        };
-        self.reserve(reserve);
-        iter.for_each(move |(k, v)| {
-            self.insert(k, v);
-        });
-    }
+    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_one(&mut self, (k, v): (K, V)) {
-        self.insert(k, v);
-    }
+    fn extend_one(&mut self, (k, v): (K, V)) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_reserve(&mut self, additional: usize) {
-        // Keys may be already present or show multiple times in the iterator.
-        // Reserve the entire hint lower bound if the map is empty.
-        // Otherwise reserve half the hint (rounded up), so the map
-        // will only resize twice in the worst case.
-        let reserve = if self.is_empty() {
-            additional
-        } else {
-            additional.div_ceil(2)
-        };
-        self.reserve(reserve);
-    }
+    fn extend_reserve(&mut self, additional: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Inserts all new key-values from the iterator and replaces values with existing
@@ -4949,21 +4949,21 @@ where
     /// assert_eq!(vec, [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)]);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<T: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: T) {
-        self.extend(iter.into_iter().map(|(&key, &value)| (key, value)));
-    }
+    fn extend<T: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: T) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_one(&mut self, (k, v): (&'a K, &'a V)) {
-        self.insert(*k, *v);
-    }
+    fn extend_one(&mut self, (k, v): (&'a K, &'a V)) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_reserve(&mut self, additional: usize) {
-        Extend::<(K, V)>::extend_reserve(self, additional);
-    }
+    fn extend_reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 /// Inserts all new key-values from the iterator and replaces values with existing
@@ -5007,64 +5007,64 @@ where
     /// assert_eq!(vec, [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)]);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<T: IntoIterator<Item = &'a (K, V)>>(&mut self, iter: T) {
-        self.extend(iter.into_iter().map(|&(key, value)| (key, value)));
-    }
+    fn extend<T: IntoIterator<Item = &'a (K, V)>>(&mut self, iter: T) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_one(&mut self, &(k, v): &'a (K, V)) {
-        self.insert(k, v);
-    }
+    fn extend_one(&mut self, &(k, v): &'a (K, V)) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "nightly")]
-    fn extend_reserve(&mut self, additional: usize) {
-        Extend::<(K, V)>::extend_reserve(self, additional);
-    }
+    fn extend_reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 #[expect(dead_code)]
-fn assert_covariance() {
-    fn map_key<'new>(v: HashMap<&'static str, u8>) -> HashMap<&'new str, u8> {
-        v
-    }
-    fn map_val<'new>(v: HashMap<u8, &'static str>) -> HashMap<u8, &'new str> {
-        v
-    }
-    fn iter_key<'a, 'new>(v: Iter<'a, &'static str, u8>) -> Iter<'a, &'new str, u8> {
-        v
-    }
-    fn iter_val<'a, 'new>(v: Iter<'a, u8, &'static str>) -> Iter<'a, u8, &'new str> {
-        v
-    }
-    fn into_iter_key<'new, A: Allocator>(
-        v: IntoIter<&'static str, u8, A>,
-    ) -> IntoIter<&'new str, u8, A> {
-        v
-    }
-    fn into_iter_val<'new, A: Allocator>(
-        v: IntoIter<u8, &'static str, A>,
-    ) -> IntoIter<u8, &'new str, A> {
-        v
-    }
-    fn keys_key<'a, 'new>(v: Keys<'a, &'static str, u8>) -> Keys<'a, &'new str, u8> {
-        v
-    }
-    fn keys_val<'a, 'new>(v: Keys<'a, u8, &'static str>) -> Keys<'a, u8, &'new str> {
-        v
-    }
-    fn values_key<'a, 'new>(v: Values<'a, &'static str, u8>) -> Values<'a, &'new str, u8> {
-        v
-    }
-    fn values_val<'a, 'new>(v: Values<'a, u8, &'static str>) -> Values<'a, u8, &'new str> {
-        v
-    }
-    fn drain<'new>(
-        d: Drain<'static, &'static str, &'static str>,
-    ) -> Drain<'new, &'new str, &'new str> {
-        d
-    }
+fn assert_covariance() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

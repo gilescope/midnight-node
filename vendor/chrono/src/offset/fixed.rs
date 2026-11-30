@@ -38,9 +38,9 @@ impl FixedOffset {
     /// Panics on the out-of-bound `secs`.
     #[deprecated(since = "0.4.23", note = "use `east_opt()` instead")]
     #[must_use]
-    pub fn east(secs: i32) -> FixedOffset {
-        FixedOffset::east_opt(secs).expect("FixedOffset::east out of bounds")
-    }
+    pub fn east(secs: i32) -> FixedOffset { unreachable!() 
+
+}
 
     /// Makes a new `FixedOffset` for the Eastern Hemisphere with given timezone difference.
     /// The negative `secs` means the Western Hemisphere.
@@ -73,9 +73,9 @@ impl FixedOffset {
     /// Panics on the out-of-bound `secs`.
     #[deprecated(since = "0.4.23", note = "use `west_opt()` instead")]
     #[must_use]
-    pub fn west(secs: i32) -> FixedOffset {
-        FixedOffset::west_opt(secs).expect("FixedOffset::west out of bounds")
-    }
+    pub fn west(secs: i32) -> FixedOffset { unreachable!() 
+
+}
 
     /// Makes a new `FixedOffset` for the Western Hemisphere with given timezone difference.
     /// The negative `secs` means the Eastern Hemisphere.
@@ -118,32 +118,32 @@ impl FixedOffset {
 /// Parsing a `str` into a `FixedOffset` uses the format [`%z`](crate::format::strftime).
 impl FromStr for FixedOffset {
     type Err = ParseError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let (_, offset) = scan::timezone_offset(s, scan::colon_or_space, false, false, true)?;
-        Self::east_opt(offset).ok_or(OUT_OF_RANGE)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+}
 }
 
 impl TimeZone for FixedOffset {
     type Offset = FixedOffset;
 
-    fn from_offset(offset: &FixedOffset) -> FixedOffset {
-        *offset
-    }
+    fn from_offset(offset: &FixedOffset) -> FixedOffset { unreachable!() 
 
-    fn offset_from_local_date(&self, _local: &NaiveDate) -> MappedLocalTime<FixedOffset> {
-        MappedLocalTime::Single(*self)
-    }
+}
+
+    fn offset_from_local_date(&self, _local: &NaiveDate) -> MappedLocalTime<FixedOffset> { unreachable!() 
+
+}
     fn offset_from_local_datetime(&self, _local: &NaiveDateTime) -> MappedLocalTime<FixedOffset> {
         MappedLocalTime::Single(*self)
     }
 
-    fn offset_from_utc_date(&self, _utc: &NaiveDate) -> FixedOffset {
-        *self
-    }
-    fn offset_from_utc_datetime(&self, _utc: &NaiveDateTime) -> FixedOffset {
-        *self
-    }
+    fn offset_from_utc_date(&self, _utc: &NaiveDate) -> FixedOffset { unreachable!() 
+
+}
+    fn offset_from_utc_datetime(&self, _utc: &NaiveDateTime) -> FixedOffset { unreachable!() 
+
+}
 }
 
 impl Offset for FixedOffset {
@@ -169,36 +169,36 @@ impl fmt::Debug for FixedOffset {
 }
 
 impl fmt::Display for FixedOffset {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for FixedOffset {
-    fn format(&self, f: defmt::Formatter) {
-        let offset = self.local_minus_utc;
-        let (sign, offset) = if offset < 0 { ('-', -offset) } else { ('+', offset) };
-        let sec = offset.rem_euclid(60);
-        let mins = offset.div_euclid(60);
-        let min = mins.rem_euclid(60);
-        let hour = mins.div_euclid(60);
-        if sec == 0 {
-            defmt::write!(f, "{}{:02}:{:02}", sign, hour, min)
-        } else {
-            defmt::write!(f, "{}{:02}:{:02}:{:02}", sign, hour, min, sec)
-        }
-    }
+    fn format(&self, f: defmt::Formatter) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "arbitrary", feature = "std"))]
 impl arbitrary::Arbitrary<'_> for FixedOffset {
-    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<FixedOffset> {
-        let secs = u.int_in_range(-86_399..=86_399)?;
-        let fixed_offset = FixedOffset::east_opt(secs)
-            .expect("Could not generate a valid chrono::FixedOffset. It looks like implementation of Arbitrary for FixedOffset is erroneous.");
-        Ok(fixed_offset)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured) -> arbitrary::Result<FixedOffset> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

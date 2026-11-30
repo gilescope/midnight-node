@@ -49,22 +49,22 @@ pub use crate::collection::{size_range, SizeRange};
 pub fn subsequence<T: Clone + 'static>(
     values: impl Into<Cow<'static, [T]>>,
     size: impl Into<SizeRange>,
-) -> Subsequence<T> {
-    let values = values.into();
-    let len = values.len();
-    let size = size.into();
+) -> Subsequence<T> { unreachable!() 
 
-    size.assert_nonempty();
-    assert!(
-        size.end_incl() <= len,
-        "Maximum size of subsequence {} exceeds length of input {}",
-        size.end_incl(),
-        len
-    );
-    Subsequence {
-        values: Arc::new(values),
-        bit_strategy: bits::varsize::sampled(size, 0..len),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Strategy to generate `Vec`s by sampling a subsequence from another
@@ -82,12 +82,12 @@ impl<T: fmt::Debug + Clone + 'static> Strategy for Subsequence<T> {
     type Tree = SubsequenceValueTree<T>;
     type Value = Vec<T>;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(SubsequenceValueTree {
-            values: Arc::clone(&self.values),
-            inner: self.bit_strategy.new_tree(runner)?,
-        })
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// `ValueTree` type for `Subsequence`.
@@ -100,19 +100,19 @@ pub struct SubsequenceValueTree<T: Clone + 'static> {
 impl<T: fmt::Debug + Clone + 'static> ValueTree for SubsequenceValueTree<T> {
     type Value = Vec<T>;
 
-    fn current(&self) -> Self::Value {
-        let inner = self.inner.current();
-        let ret = inner.iter().map(|ix| self.values[ix].clone()).collect();
-        ret
-    }
+    fn current(&self) -> Self::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.inner.simplify()
-    }
 
-    fn complicate(&mut self) -> bool {
-        self.inner.complicate()
-    }
+
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -121,9 +121,9 @@ struct SelectMapFn<T: Clone + 'static>(Arc<Cow<'static, [T]>>);
 impl<T: fmt::Debug + Clone + 'static> statics::MapFn<usize> for SelectMapFn<T> {
     type Output = T;
 
-    fn apply(&self, ix: usize) -> T {
-        self.0[ix].clone()
-    }
+    fn apply(&self, ix: usize) -> T { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -155,12 +155,12 @@ opaque_strategy_wrapper! {
 /// using `prop_flat_map()`.
 pub fn select<T: Clone + fmt::Debug + 'static>(
     values: impl Into<Cow<'static, [T]>>,
-) -> Select<T> {
-    let cow = values.into();
+) -> Select<T> { unreachable!() 
 
-    assert!(!cow.is_empty(), "Cannot select from empty collection");
 
-    Select(statics::Map::new(0..cow.len(), SelectMapFn(Arc::new(cow))))
+
+
+
 }
 
 /// A stand-in for an index into a slice or similar collection or conceptually
@@ -220,39 +220,39 @@ impl Index {
     /// ## Panics
     ///
     /// Panics if `size == 0`.
-    pub fn index(&self, size: usize) -> usize {
-        assert!(size > 0, "Attempt to use `Index` with 0-size collection");
+    pub fn index(&self, size: usize) -> usize { unreachable!() 
 
-        // No platforms currently have `usize` wider than 64 bits, so `u128` is
-        // sufficient to hold the result of a full multiply, letting us do a
-        // simple fixed-point multiply.
-        ((size as u128) * (self.0 as u128) >> (mem::size_of::<usize>() * 8))
-            as usize
-    }
+
+
+
+
+
+
+}
 
     /// Return a reference to the element in `slice` that this `Index` refers to.
     ///
     /// A shortcut for `&slice[index.index(slice.len())]`.
-    pub fn get<'a, T>(&self, slice: &'a [T]) -> &'a T {
-        &slice[self.index(slice.len())]
-    }
+    pub fn get<'a, T>(&self, slice: &'a [T]) -> &'a T { unreachable!() 
+
+}
 
     /// Return a mutable reference to the element in `slice` that this `Index`
     /// refers to.
     ///
     /// A shortcut for `&mut slice[index.index(slice.len())]`.
-    pub fn get_mut<'a, T>(&self, slice: &'a mut [T]) -> &'a mut T {
-        let ix = self.index(slice.len());
-        &mut slice[ix]
-    }
+    pub fn get_mut<'a, T>(&self, slice: &'a mut [T]) -> &'a mut T { unreachable!() 
+
+
+}
 }
 
 // This impl is handy for generic code over any type that exposes an internal `Index` -- with it,
 // a plain `Index` can be passed in as well.
 impl AsRef<Index> for Index {
-    fn as_ref(&self) -> &Index {
-        self
-    }
+    fn as_ref(&self) -> &Index { unreachable!() 
+
+}
 }
 
 mapfn! {
@@ -277,9 +277,9 @@ opaque_strategy_wrapper! {
 }
 
 impl IndexStrategy {
-    pub(crate) fn new() -> Self {
-        IndexStrategy(statics::Map::new(num::usize::ANY, UsizeToIndex))
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 /// A value for picking random values out of iterators.
@@ -339,40 +339,40 @@ pub struct SelectorValueTree {
 }
 
 impl SelectorStrategy {
-    pub(crate) fn new() -> Self {
-        SelectorStrategy { _nonexhaustive: () }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Strategy for SelectorStrategy {
     type Tree = SelectorValueTree;
     type Value = Selector;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(SelectorValueTree {
-            rng: runner.new_rng(),
-            reverse_bias_increment: num::u64::BinarySearch::new(u64::MAX),
-        })
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl ValueTree for SelectorValueTree {
     type Value = Selector;
 
-    fn current(&self) -> Selector {
-        Selector {
-            rng: self.rng.clone(),
-            bias_increment: u64::MAX - self.reverse_bias_increment.current(),
-        }
-    }
+    fn current(&self) -> Selector { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.reverse_bias_increment.simplify()
-    }
 
-    fn complicate(&mut self) -> bool {
-        self.reverse_bias_increment.complicate()
-    }
+
+
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 impl Selector {
@@ -386,9 +386,9 @@ impl Selector {
     /// ## Panics
     ///
     /// Panics if `it` has no elements.
-    pub fn select<T: IntoIterator>(&self, it: T) -> T::Item {
-        self.try_select(it).expect("select from empty iterator")
-    }
+    pub fn select<T: IntoIterator>(&self, it: T) -> T::Item { unreachable!() 
+
+}
 
     /// Pick a random element from iterable `it`.
     ///
@@ -398,24 +398,24 @@ impl Selector {
     /// dependent only on the actual length of `it`.
     ///
     /// `it` is always iterated completely.
-    pub fn try_select<T: IntoIterator>(&self, it: T) -> Option<T::Item> {
-        let mut bias = 0u64;
-        let mut min_score = 0;
-        let mut best = None;
-        let mut rng = self.rng.clone();
+    pub fn try_select<T: IntoIterator>(&self, it: T) -> Option<T::Item> { unreachable!() 
 
-        for item in it {
-            let score = bias.saturating_add(rng.random());
-            if best.is_none() || score < min_score {
-                best = Some(item);
-                min_score = score;
-            }
 
-            bias = bias.saturating_add(self.bias_increment);
-        }
 
-        best
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

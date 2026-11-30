@@ -153,22 +153,22 @@ unsafe impl CheckedBitPattern for char {
   type Bits = u32;
 
   #[inline]
-  fn is_valid_bit_pattern(bits: &Self::Bits) -> bool {
-    core::char::from_u32(*bits).is_some()
-  }
+  fn is_valid_bit_pattern(bits: &Self::Bits) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl CheckedBitPattern for bool {
   type Bits = u8;
 
   #[inline]
-  fn is_valid_bit_pattern(bits: &Self::Bits) -> bool {
-    // DO NOT use the `matches!` macro, it isn't 1.34 compatible.
-    match *bits {
-      0 | 1 => true,
-      _ => false,
-    }
-  }
+  fn is_valid_bit_pattern(bits: &Self::Bits) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 // Rust 1.70.0 documents that NonZero[int] has the same layout as [int].
@@ -233,9 +233,9 @@ impl std::error::Error for CheckedCastError {}
 impl core::error::Error for CheckedCastError {}
 
 impl From<crate::PodCastError> for CheckedCastError {
-  fn from(err: crate::PodCastError) -> CheckedCastError {
-    CheckedCastError::PodCastError(err)
-  }
+  fn from(err: crate::PodCastError) -> CheckedCastError { unreachable!() 
+
+}
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -248,14 +248,14 @@ impl From<crate::PodCastError> for CheckedCastError {
 #[inline]
 pub fn try_from_bytes<T: CheckedBitPattern>(
   s: &[u8],
-) -> Result<&T, CheckedCastError> {
-  let pod = crate::try_from_bytes(s)?;
+) -> Result<&T, CheckedCastError> { unreachable!() 
 
-  if <T as CheckedBitPattern>::is_valid_bit_pattern(pod) {
-    Ok(unsafe { &*(pod as *const <T as CheckedBitPattern>::Bits as *const T) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -268,14 +268,14 @@ pub fn try_from_bytes<T: CheckedBitPattern>(
 #[inline]
 pub fn try_from_bytes_mut<T: CheckedBitPattern + NoUninit>(
   s: &mut [u8],
-) -> Result<&mut T, CheckedCastError> {
-  let pod = unsafe { internal::try_from_bytes_mut(s) }?;
+) -> Result<&mut T, CheckedCastError> { unreachable!() 
 
-  if <T as CheckedBitPattern>::is_valid_bit_pattern(pod) {
-    Ok(unsafe { &mut *(pod as *mut <T as CheckedBitPattern>::Bits as *mut T) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Reads from the bytes as if they were a `T`.
@@ -286,14 +286,14 @@ pub fn try_from_bytes_mut<T: CheckedBitPattern + NoUninit>(
 #[inline]
 pub fn try_pod_read_unaligned<T: CheckedBitPattern>(
   bytes: &[u8],
-) -> Result<T, CheckedCastError> {
-  let pod = crate::try_pod_read_unaligned(bytes)?;
+) -> Result<T, CheckedCastError> { unreachable!() 
 
-  if <T as CheckedBitPattern>::is_valid_bit_pattern(&pod) {
-    Ok(unsafe { transmute!(pod) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Try to cast `A` into `B`.
@@ -310,14 +310,14 @@ pub fn try_pod_read_unaligned<T: CheckedBitPattern>(
 #[inline]
 pub fn try_cast<A: NoUninit, B: CheckedBitPattern>(
   a: A,
-) -> Result<B, CheckedCastError> {
-  let pod = crate::try_cast(a)?;
+) -> Result<B, CheckedCastError> { unreachable!() 
 
-  if <B as CheckedBitPattern>::is_valid_bit_pattern(&pod) {
-    Ok(unsafe { transmute!(pod) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Try to convert a `&A` into `&B`.
@@ -330,14 +330,14 @@ pub fn try_cast<A: NoUninit, B: CheckedBitPattern>(
 #[inline]
 pub fn try_cast_ref<A: NoUninit, B: CheckedBitPattern>(
   a: &A,
-) -> Result<&B, CheckedCastError> {
-  let pod = crate::try_cast_ref(a)?;
+) -> Result<&B, CheckedCastError> { unreachable!() 
 
-  if <B as CheckedBitPattern>::is_valid_bit_pattern(pod) {
-    Ok(unsafe { &*(pod as *const <B as CheckedBitPattern>::Bits as *const B) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Try to convert a `&mut A` into `&mut B`.
@@ -349,14 +349,14 @@ pub fn try_cast_mut<
   B: CheckedBitPattern + NoUninit,
 >(
   a: &mut A,
-) -> Result<&mut B, CheckedCastError> {
-  let pod = unsafe { internal::try_cast_mut(a) }?;
+) -> Result<&mut B, CheckedCastError> { unreachable!() 
 
-  if <B as CheckedBitPattern>::is_valid_bit_pattern(pod) {
-    Ok(unsafe { &mut *(pod as *mut <B as CheckedBitPattern>::Bits as *mut B) })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
 }
 
 /// Try to convert `&[A]` into `&[B]` (possibly with a change in length).
@@ -377,16 +377,16 @@ pub fn try_cast_mut<
 #[inline]
 pub fn try_cast_slice<A: NoUninit, B: CheckedBitPattern>(
   a: &[A],
-) -> Result<&[B], CheckedCastError> {
-  let pod = crate::try_cast_slice(a)?;
+) -> Result<&[B], CheckedCastError> { unreachable!() 
 
-  if pod.iter().all(|pod| <B as CheckedBitPattern>::is_valid_bit_pattern(pod)) {
-    Ok(unsafe {
-      core::slice::from_raw_parts(pod.as_ptr() as *const B, pod.len())
-    })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
+
+
 }
 
 /// Try to convert `&mut [A]` into `&mut [B]` (possibly with a change in
@@ -399,16 +399,16 @@ pub fn try_cast_slice_mut<
   B: CheckedBitPattern + NoUninit,
 >(
   a: &mut [A],
-) -> Result<&mut [B], CheckedCastError> {
-  let pod = unsafe { internal::try_cast_slice_mut(a) }?;
+) -> Result<&mut [B], CheckedCastError> { unreachable!() 
 
-  if pod.iter().all(|pod| <B as CheckedBitPattern>::is_valid_bit_pattern(pod)) {
-    Ok(unsafe {
-      core::slice::from_raw_parts_mut(pod.as_mut_ptr() as *mut B, pod.len())
-    })
-  } else {
-    Err(CheckedCastError::InvalidBitPattern)
-  }
+
+
+
+
+
+
+
+
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -418,11 +418,11 @@ pub fn try_cast_slice_mut<
 /// This is [`try_from_bytes`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn from_bytes<T: CheckedBitPattern>(s: &[u8]) -> &T {
-  match try_from_bytes(s) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("from_bytes", e),
-  }
+pub fn from_bytes<T: CheckedBitPattern>(s: &[u8]) -> &T { unreachable!() 
+
+
+
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -432,11 +432,11 @@ pub fn from_bytes<T: CheckedBitPattern>(s: &[u8]) -> &T {
 /// This is [`try_from_bytes_mut`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn from_bytes_mut<T: NoUninit + CheckedBitPattern>(s: &mut [u8]) -> &mut T {
-  match try_from_bytes_mut(s) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("from_bytes_mut", e),
-  }
+pub fn from_bytes_mut<T: NoUninit + CheckedBitPattern>(s: &mut [u8]) -> &mut T { unreachable!() 
+
+
+
+
 }
 
 /// Reads the slice into a `T` value.
@@ -445,11 +445,11 @@ pub fn from_bytes_mut<T: NoUninit + CheckedBitPattern>(s: &mut [u8]) -> &mut T {
 /// * This is like [`try_pod_read_unaligned`] but will panic on failure.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn pod_read_unaligned<T: CheckedBitPattern>(bytes: &[u8]) -> T {
-  match try_pod_read_unaligned(bytes) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("pod_read_unaligned", e),
-  }
+pub fn pod_read_unaligned<T: CheckedBitPattern>(bytes: &[u8]) -> T { unreachable!() 
+
+
+
+
 }
 
 /// Cast `A` into `B`
@@ -459,11 +459,11 @@ pub fn pod_read_unaligned<T: CheckedBitPattern>(bytes: &[u8]) -> T {
 /// * This is like [`try_cast`], but will panic on a size mismatch.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast<A: NoUninit, B: CheckedBitPattern>(a: A) -> B {
-  match try_cast(a) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("cast", e),
-  }
+pub fn cast<A: NoUninit, B: CheckedBitPattern>(a: A) -> B { unreachable!() 
+
+
+
+
 }
 
 /// Cast `&mut A` into `&mut B`.
@@ -478,11 +478,11 @@ pub fn cast_mut<
   B: NoUninit + CheckedBitPattern,
 >(
   a: &mut A,
-) -> &mut B {
-  match try_cast_mut(a) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("cast_mut", e),
-  }
+) -> &mut B { unreachable!() 
+
+
+
+
 }
 
 /// Cast `&A` into `&B`.
@@ -492,11 +492,11 @@ pub fn cast_mut<
 /// This is [`try_cast_ref`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast_ref<A: NoUninit, B: CheckedBitPattern>(a: &A) -> &B {
-  match try_cast_ref(a) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("cast_ref", e),
-  }
+pub fn cast_ref<A: NoUninit, B: CheckedBitPattern>(a: &A) -> &B { unreachable!() 
+
+
+
+
 }
 
 /// Cast `&[A]` into `&[B]`.
@@ -506,11 +506,11 @@ pub fn cast_ref<A: NoUninit, B: CheckedBitPattern>(a: &A) -> &B {
 /// This is [`try_cast_slice`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast_slice<A: NoUninit, B: CheckedBitPattern>(a: &[A]) -> &[B] {
-  match try_cast_slice(a) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("cast_slice", e),
-  }
+pub fn cast_slice<A: NoUninit, B: CheckedBitPattern>(a: &[A]) -> &[B] { unreachable!() 
+
+
+
+
 }
 
 /// Cast `&mut [A]` into `&mut [B]`.
@@ -525,9 +525,9 @@ pub fn cast_slice_mut<
   B: NoUninit + CheckedBitPattern,
 >(
   a: &mut [A],
-) -> &mut [B] {
-  match try_cast_slice_mut(a) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("cast_slice_mut", e),
-  }
+) -> &mut [B] { unreachable!() 
+
+
+
+
 }

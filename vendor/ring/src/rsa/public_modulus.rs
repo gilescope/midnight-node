@@ -14,18 +14,18 @@ pub struct PublicModulus {
 }
 
 impl Clone for PublicModulus {
-    fn clone(&self) -> Self {
-        let PublicModulus { value, oneRR } = self;
-        let value = value.clone();
+    fn clone(&self) -> Self { unreachable!() 
 
-        // XXX: Shouldn't really be needed just to call `alloc_zero()`,
-        // but not worth optimizing away.
-        let cpu = cpu::features();
-        let n = value.modulus(cpu);
-        let oneRR = oneRR.clone_into(n.alloc_zero());
 
-        Self { value, oneRR }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /*

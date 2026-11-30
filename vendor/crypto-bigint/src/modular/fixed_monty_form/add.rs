@@ -30,45 +30,45 @@ impl<const LIMBS: usize> FixedMontyForm<LIMBS> {
 
 impl<const LIMBS: usize> Add<&FixedMontyForm<LIMBS>> for &FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
-    fn add(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        debug_assert_eq!(self.params, rhs.params);
-        self.add(rhs)
-    }
+    fn add(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Add<FixedMontyForm<LIMBS>> for &FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        self + &rhs
-    }
+    fn add(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Add<&FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        &self + rhs
-    }
+    fn add(self, rhs: &FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Add<FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
     type Output = FixedMontyForm<LIMBS>;
-    fn add(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> {
-        &self + &rhs
-    }
+    fn add(self, rhs: FixedMontyForm<LIMBS>) -> FixedMontyForm<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<&FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
-    fn add_assign(&mut self, rhs: &FixedMontyForm<LIMBS>) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &FixedMontyForm<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<FixedMontyForm<LIMBS>> for FixedMontyForm<LIMBS> {
-    fn add_assign(&mut self, rhs: FixedMontyForm<LIMBS>) {
-        *self += &rhs;
-    }
+    fn add_assign(&mut self, rhs: FixedMontyForm<LIMBS>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

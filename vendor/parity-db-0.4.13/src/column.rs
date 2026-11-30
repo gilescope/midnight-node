@@ -337,28 +337,28 @@ impl Column {
 		ValueTable::open(path, id, entry_size, options, db_version)
 	}
 
-	pub(crate) fn drop_files(column: ColId, path: PathBuf) -> Result<()> {
-		// It is not specified how read_dir behaves when deleting and iterating in the same loop
-		// We collect a list of paths to be deleted first.
-		let mut to_delete = Vec::new();
-		for entry in try_io!(std::fs::read_dir(&path)) {
-			let entry = try_io!(entry);
-			if let Some(file) = entry.path().file_name().and_then(|f| f.to_str()) {
-				if crate::index::TableId::is_file_name(column, file) ||
-					crate::table::TableId::is_file_name(column, file)
-				{
-					to_delete.push(PathBuf::from(file));
-				}
-			}
-		}
+	pub(crate) fn drop_files(column: ColId, path: PathBuf) -> Result<()> { unreachable!() 
 
-		for file in to_delete {
-			let mut path = path.clone();
-			path.push(file);
-			try_io!(std::fs::remove_file(path));
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl HashColumn {
@@ -758,289 +758,289 @@ impl HashColumn {
 		self.stats.write_stats_text(writer, tables.index.id.col()).map_err(Error::Io)
 	}
 
-	fn stat_summary(&self) -> ColumnStatSummary {
-		self.stats.summary()
-	}
+	fn stat_summary(&self) -> ColumnStatSummary { unreachable!() 
 
-	fn clear_stats(&self) -> Result<()> {
-		let tables = self.tables.read();
-		self.stats.clear();
-		tables.index.write_stats(&self.stats)
-	}
+}
 
-	pub fn iter_values(&self, log: &Log, mut f: impl FnMut(ValueIterState) -> bool) -> Result<()> {
-		let tables = self.tables.read();
-		for table in &tables.value {
-			log::debug!( target: "parity-db", "{}: Iterating table {}", tables.index.id, table.id);
-			table.iter_while(log.overlays(), |_, rc, value, compressed| {
-				let value = if compressed {
-					if let Ok(value) = self.compression.decompress(&value) {
-						value
-					} else {
-						return false
-					}
-				} else {
-					value
-				};
-				let state = ValueIterState { rc, value };
-				f(state)
-			})?;
-			log::debug!( target: "parity-db", "{}: Done iterating table {}", tables.index.id, table.id);
-		}
-		Ok(())
-	}
+	fn clear_stats(&self) -> Result<()> { unreachable!() 
 
-	pub fn iter_index(&self, log: &Log, mut f: impl FnMut(IterState) -> bool) -> Result<()> {
-		let action = |state| match state {
-			IterStateOrCorrupted::Item(item) => Ok(f(item)),
-			IterStateOrCorrupted::Corrupted(..) =>
-				Err(Error::Corruption("Missing indexed value".into())),
-		};
-		self.iter_index_internal(log, action, 0)
-	}
+
+
+}
+
+	pub fn iter_values(&self, log: &Log, mut f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub fn iter_index(&self, log: &Log, mut f: impl FnMut(IterState) -> bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn iter_index_internal(
 		&self,
 		log: &Log,
 		mut f: impl FnMut(IterStateOrCorrupted) -> Result<bool>,
 		start_chunk: u64,
-	) -> Result<()> {
-		let tables = self.tables.read();
-		let source = &tables.index;
-		let total_chunks = source.id.total_chunks();
+	) -> Result<()> { unreachable!() 
 
-		for c in start_chunk..total_chunks {
-			let entries = source.entries(c, log.overlays())?;
-			for (sub_index, entry) in entries.iter().enumerate() {
-				if entry.is_empty() {
-					continue
-				}
-				let (size_tier, offset) = {
-					let address = entry.address(source.id.index_bits());
-					(address.size_tier(), address.offset())
-				};
 
-				let value = tables.value[size_tier as usize].get_with_meta(offset, log.overlays());
-				let (value, rc, pk, compressed) = match value {
-					Ok(Some(v)) => v,
-					Ok(None) => {
-						let value_entry = tables.value[size_tier as usize].dump_entry(offset).ok();
-						if !f(IterStateOrCorrupted::Corrupted(CorruptedIndexEntryInfo {
-							chunk_index: c,
-							sub_index: sub_index as u32,
-							value_entry,
-							entry: *entry,
-							error: None,
-						}))? {
-							return Ok(())
-						}
-						continue
-					},
-					Err(e) => {
-						let value_entry = if let Error::Corruption(_) = &e {
-							tables.value[size_tier as usize].dump_entry(offset).ok()
-						} else {
-							None
-						};
-						if !f(IterStateOrCorrupted::Corrupted(CorruptedIndexEntryInfo {
-							chunk_index: c,
-							sub_index: sub_index as u32,
-							value_entry,
-							entry: *entry,
-							error: Some(e),
-						}))? {
-							return Ok(())
-						}
-						continue
-					},
-				};
-				let mut key = source.recover_key_prefix(c, *entry);
-				key[6..].copy_from_slice(&pk);
-				let value = if compressed { self.compression.decompress(&value)? } else { value };
-				log::debug!(
-					target: "parity-db",
-					"{}: Iterating at {}/{}, key={:?}, pk={:?}",
-					source.id,
-					c,
-					source.id.total_chunks(),
-					hex(&key),
-					hex(&pk),
-				);
-				let state = IterStateOrCorrupted::Item(IterState {
-					item_index: c,
-					total_items: total_chunks,
-					key,
-					rc,
-					value,
-				});
-				if !f(state)? {
-					return Ok(())
-				}
-			}
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn iter_index_fast(
 		&self,
 		log: &Log,
 		mut f: impl FnMut(IterStateOrCorrupted) -> Result<bool>,
 		_start_chunk: u64,
-	) -> Result<()> {
-		let tables = self.tables.read();
-		let index = &tables.index;
+	) -> Result<()> { unreachable!() 
 
-		let entries = index.sorted_entries()?;
-		let total = entries.len();
-		for (sub_index, entry) in entries.into_iter().enumerate() {
-			let (size_tier, offset) = {
-				let address = entry.address(index.id.index_bits());
-				(address.size_tier(), address.offset())
-			};
 
-			let value = tables.value[size_tier as usize].get_with_meta(offset, log.overlays());
-			let (value, rc, pk, compressed) = match value {
-				Ok(Some(v)) => v,
-				Ok(None) => {
-					let value_entry = tables.value[size_tier as usize].dump_entry(offset).ok();
-					if !f(IterStateOrCorrupted::Corrupted(CorruptedIndexEntryInfo {
-						chunk_index: sub_index as u64,
-						sub_index: sub_index as u32,
-						value_entry,
-						entry,
-						error: None,
-					}))? {
-						return Ok(())
-					}
-					continue
-				},
-				Err(e) => {
-					let value_entry = if let Error::Corruption(_) = &e {
-						tables.value[size_tier as usize].dump_entry(offset).ok()
-					} else {
-						None
-					};
-					if !f(IterStateOrCorrupted::Corrupted(CorruptedIndexEntryInfo {
-						chunk_index: sub_index as u64,
-						sub_index: sub_index as u32,
-						value_entry,
-						entry,
-						error: Some(e),
-					}))? {
-						return Ok(())
-					}
-					continue
-				},
-			};
-			let value = if compressed { self.compression.decompress(&value)? } else { value };
-			log::debug!(
-				target: "parity-db",
-				"{}: Iterating at {}/{}, pk={:?}",
-				index.id,
-				sub_index,
-				total,
-				hex(&pk),
-			);
-			let state = IterStateOrCorrupted::Item(IterState {
-				item_index: sub_index as u64,
-				total_items: total as u64,
-				key: Default::default(),
-				rc,
-				value,
-			});
-			if !f(state)? {
-				return Ok(())
-			}
-		}
-		Ok(())
-	}
 
-	fn dump(&self, log: &Log, check_params: &crate::CheckOptions, col: ColId) -> Result<()> {
-		let start_chunk = check_params.from.unwrap_or(0);
-		let end_chunk = check_params.bound;
 
-		let step = if check_params.fast { 1_000_000 } else { 10_000 };
-		let (denom, suffix) = if check_params.fast { (1_000_000, "m") } else { (1_000, "k") };
-		let mut next_info_at = step;
-		let start_time = std::time::Instant::now();
-		let index_id = self.tables.read().index.id;
-		log::info!(target: "parity-db", "Column {} (hash): Starting index validation", col);
-		let iter_fn =
-			if check_params.fast { Self::iter_index_fast } else { Self::iter_index_internal };
-		iter_fn(
-			self,
-			log,
-			|state| match state {
-				IterStateOrCorrupted::Item(IterState {
-					item_index,
-					total_items,
-					key,
-					rc,
-					value,
-				}) => {
-					if Some(item_index) == end_chunk {
-						return Ok(false)
-					}
-					if item_index >= next_info_at {
-						next_info_at += step;
-						log::info!(target: "parity-db", "Validated {}{} / {}{} entries", item_index / denom, suffix, total_items / denom, suffix);
-					}
 
-					match check_params.display {
-						CheckDisplay::Full => {
-							log::info!(
-								"Index key: {:x?}\n \
-							\tRc: {}",
-								&key,
-								rc,
-							);
-							log::info!("Value: {}", hex(&value));
-						},
-						CheckDisplay::Short(t) => {
-							log::info!("Index key: {:x?}", &key);
-							log::info!("Rc: {}, Value len: {}", rc, value.len());
-							log::info!(
-								"Value: {}",
-								hex(&value[..std::cmp::min(t as usize, value.len())])
-							);
-						},
-						CheckDisplay::None => (),
-					}
-					Ok(true)
-				},
-				IterStateOrCorrupted::Corrupted(c) => {
-					log::error!(
-						"Corrupted value for index entry: [{}][{}]: {} ({:?}). Error: {:?}",
-						c.chunk_index,
-						c.sub_index,
-						c.entry.address(index_id.index_bits()),
-						hex(&c.entry.as_u64().to_le_bytes()),
-						c.error,
-					);
-					if let Some(v) = c.value_entry {
-						log::error!("Value entry: {:?}", hex(v.as_slice()));
-					}
-					Ok(true)
-				},
-			},
-			start_chunk,
-		)?;
 
-		log::info!(target: "parity-db", "Index validation complete successfully, elapsed {:?}", start_time.elapsed());
-		if check_params.validate_free_refs {
-			log::info!(target: "parity-db", "Validating free refs");
-			let tables = self.tables.read();
-			let mut total = 0;
-			for t in &tables.value {
-				match t.check_free_refs() {
-					Err(e) => log::warn!(target: "parity-db", "{}: Error: {:?}", t.id, e),
-					Ok(n) => total += n,
-				}
-			}
-			log::info!(target: "parity-db", "{} Total free refs", total);
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn dump(&self, log: &Log, check_params: &crate::CheckOptions, col: ColId) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn reindex(&self, log: &Log) -> Result<ReindexBatch> {
 		let tables = self.tables.read();
@@ -1271,26 +1271,26 @@ impl Column {
 		}
 	}
 
-	pub fn clear_stats(&self) -> Result<()> {
-		match self {
-			Column::Hash(column) => column.clear_stats(),
-			Column::Tree(_column) => Ok(()),
-		}
-	}
+	pub fn clear_stats(&self) -> Result<()> { unreachable!() 
 
-	pub fn stats(&self) -> Option<ColumnStatSummary> {
-		match self {
-			Column::Hash(column) => Some(column.stat_summary()),
-			Column::Tree(_column) => None,
-		}
-	}
 
-	pub fn dump(&self, log: &Log, check_params: &crate::CheckOptions, col: ColId) -> Result<()> {
-		match self {
-			Column::Hash(column) => column.dump(log, check_params, col),
-			Column::Tree(_column) => Ok(()),
-		}
-	}
+
+
+}
+
+	pub fn stats(&self) -> Option<ColumnStatSummary> { unreachable!() 
+
+
+
+
+}
+
+	pub fn dump(&self, log: &Log, check_params: &crate::CheckOptions, col: ColId) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
 	#[cfg(test)]
 	#[cfg(feature = "instrumentation")]

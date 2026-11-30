@@ -6,59 +6,59 @@ use std::cmp::Ordering;
 fn serialize_tuple_elements_variable<const N: usize>(
     is_fixed_width: [bool; N],
     slices: [&[u8]; N],
-) -> Vec<u8> {
-    let total_len: usize = slices.iter().map(|x| x.len()).sum();
-    let worst_case_len_overhead: usize =
-        is_fixed_width.iter().map(|x| if *x { 0 } else { 5 }).sum();
-    let mut output = Vec::with_capacity(total_len + worst_case_len_overhead);
-    let zipped = is_fixed_width.iter().zip(slices.iter());
-    for len in zipped
-        .map(|(fixed, x)| if *fixed { None } else { Some(x.len()) })
-        .take(slices.len() - 1)
-        .flatten()
-    {
-        encode_varint_len(len, &mut output);
-    }
+) -> Vec<u8> { unreachable!() 
 
-    for slice in slices {
-        output.extend_from_slice(slice);
-    }
 
-    debug_assert!(output.len() <= total_len + worst_case_len_overhead);
 
-    output
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn serialize_tuple_elements_fixed(slices: &[&[u8]]) -> Vec<u8> {
-    let total_len: usize = slices.iter().map(|x| x.len()).sum();
-    let mut output = Vec::with_capacity(total_len);
-    for slice in slices {
-        output.extend_from_slice(slice);
-    }
-    output
+fn serialize_tuple_elements_fixed(slices: &[&[u8]]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
 }
 
-fn parse_lens<const N: usize>(fixed_width: [Option<usize>; N], data: &[u8]) -> (usize, [usize; N]) {
-    let mut result = [0; N];
-    let mut offset = 0;
-    for (i, &fixed) in fixed_width.iter().enumerate() {
-        if let Some(len) = fixed {
-            result[i] = len;
-        } else {
-            let (len, bytes_read) = decode_varint_len(&data[offset..]);
-            result[i] = len;
-            offset += bytes_read;
-        }
-    }
-    (offset, result)
+fn parse_lens<const N: usize>(fixed_width: [Option<usize>; N], data: &[u8]) -> (usize, [usize; N]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn not_equal<T: Key>(data1: &[u8], data2: &[u8]) -> Option<Ordering> {
-    match T::compare(data1, data2) {
-        Ordering::Less => Some(Ordering::Less),
-        Ordering::Equal => None,
-        Ordering::Greater => Some(Ordering::Greater),
-    }
+fn not_equal<T: Key>(data1: &[u8], data2: &[u8]) -> Option<Ordering> { unreachable!() 
+
+
+
+
+
 }
 
 macro_rules! fixed_width_impl {
@@ -282,34 +282,34 @@ impl<T: Value> Value for (T,) {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        T::fixed_width()
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> Self::SelfType<'a>
     where
         Self: 'a,
-    {
-        (T::from_bytes(data),)
-    }
+    { unreachable!() 
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> Self::AsBytes<'a>
     where
         Self: 'a,
         Self: 'b,
-    {
-        T::as_bytes(&value.0)
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal(&format!("({},)", T::type_name().name()))
-    }
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl<T: Key> Key for (T,) {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        T::compare(data1, data2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+}
 }
 
 tuple_impl! {

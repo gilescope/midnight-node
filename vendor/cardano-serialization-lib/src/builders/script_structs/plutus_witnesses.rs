@@ -58,7 +58,7 @@ impl PlutusWitnesses {
 }
 
 impl From<Vec<PlutusWitness>> for PlutusWitnesses {
-    fn from(scripts: Vec<PlutusWitness>) -> Self {
-        Self(scripts)
-    }
+    fn from(scripts: Vec<PlutusWitness>) -> Self { unreachable!() 
+
+}
 }

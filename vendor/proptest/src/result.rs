@@ -40,39 +40,39 @@ pub use crate::option::{prob, Probability};
 
 struct WrapOk<T, E>(PhantomData<T>, PhantomData<E>);
 impl<T, E> Clone for WrapOk<T, E> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T, E> Copy for WrapOk<T, E> {}
 impl<T, E> fmt::Debug for WrapOk<T, E> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "WrapOk")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T: fmt::Debug, E: fmt::Debug> statics::MapFn<T> for WrapOk<T, E> {
     type Output = Result<T, E>;
-    fn apply(&self, t: T) -> Result<T, E> {
-        Ok(t)
-    }
+    fn apply(&self, t: T) -> Result<T, E> { unreachable!() 
+
+}
 }
 struct WrapErr<T, E>(PhantomData<T>, PhantomData<E>);
 impl<T, E> Clone for WrapErr<T, E> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T, E> Copy for WrapErr<T, E> {}
 impl<T, E> fmt::Debug for WrapErr<T, E> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "WrapErr")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T: fmt::Debug, E: fmt::Debug> statics::MapFn<E> for WrapErr<T, E> {
     type Output = Result<T, E>;
-    fn apply(&self, e: E) -> Result<T, E> {
-        Err(e)
-    }
+    fn apply(&self, e: E) -> Result<T, E> { unreachable!() 
+
+}
 }
 
 type MapErr<T, E> =
@@ -120,16 +120,16 @@ opaque_strategy_wrapper! {
 impl<T: Strategy + fmt::Debug, E: Strategy + fmt::Debug> fmt::Debug
     for MaybeOk<T, E>
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MaybeOk({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T: Strategy + fmt::Debug, E: Strategy + fmt::Debug> fmt::Debug
     for MaybeErr<T, E>
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MaybeErr({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Strategy, E: Strategy> Clone for MaybeOkValueTree<T, E>
@@ -137,9 +137,9 @@ where
     T::Tree: Clone,
     E::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        MaybeOkValueTree(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Strategy, E: Strategy> fmt::Debug for MaybeOkValueTree<T, E>
@@ -147,9 +147,9 @@ where
     T::Tree: fmt::Debug,
     E::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MaybeOkValueTree({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Strategy, E: Strategy> Clone for MaybeErrValueTree<T, E>
@@ -157,9 +157,9 @@ where
     T::Tree: Clone,
     E::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        MaybeErrValueTree(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Strategy, E: Strategy> fmt::Debug for MaybeErrValueTree<T, E>
@@ -167,9 +167,9 @@ where
     T::Tree: fmt::Debug,
     E::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MaybeErrValueTree({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Create a strategy for `Result`s where `Ok` values are taken from `t` and
@@ -178,8 +178,8 @@ where
 /// `Ok` and `Err` are chosen with equal probability.
 ///
 /// Generated values shrink to `Err`.
-pub fn maybe_ok<T: Strategy, E: Strategy>(t: T, e: E) -> MaybeOk<T, E> {
-    maybe_ok_weighted(0.5, t, e)
+pub fn maybe_ok<T: Strategy, E: Strategy>(t: T, e: E) -> MaybeOk<T, E> { unreachable!() 
+
 }
 
 /// Create a strategy for `Result`s where `Ok` values are taken from `t` and
@@ -193,20 +193,20 @@ pub fn maybe_ok_weighted<T: Strategy, E: Strategy>(
     probability_of_ok: impl Into<Probability>,
     t: T,
     e: E,
-) -> MaybeOk<T, E> {
-    let prob = probability_of_ok.into().into();
-    let (ok_weight, err_weight) = float_to_weight(prob);
+) -> MaybeOk<T, E> { unreachable!() 
 
-    MaybeOk(TupleUnion::new((
-        (
-            err_weight,
-            Arc::new(statics::Map::new(e, WrapErr(PhantomData, PhantomData))),
-        ),
-        (
-            ok_weight,
-            Arc::new(statics::Map::new(t, WrapOk(PhantomData, PhantomData))),
-        ),
-    )))
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create a strategy for `Result`s where `Ok` values are taken from `t` and
@@ -215,8 +215,8 @@ pub fn maybe_ok_weighted<T: Strategy, E: Strategy>(
 /// `Ok` and `Err` are chosen with equal probability.
 ///
 /// Generated values shrink to `Ok`.
-pub fn maybe_err<T: Strategy, E: Strategy>(t: T, e: E) -> MaybeErr<T, E> {
-    maybe_err_weighted(0.5, t, e)
+pub fn maybe_err<T: Strategy, E: Strategy>(t: T, e: E) -> MaybeErr<T, E> { unreachable!() 
+
 }
 
 /// Create a strategy for `Result`s where `Ok` values are taken from `t` and
@@ -230,20 +230,20 @@ pub fn maybe_err_weighted<T: Strategy, E: Strategy>(
     probability_of_err: impl Into<Probability>,
     t: T,
     e: E,
-) -> MaybeErr<T, E> {
-    let prob = probability_of_err.into().into();
-    let (err_weight, ok_weight) = float_to_weight(prob);
+) -> MaybeErr<T, E> { unreachable!() 
 
-    MaybeErr(TupleUnion::new((
-        (
-            ok_weight,
-            Arc::new(statics::Map::new(t, WrapOk(PhantomData, PhantomData))),
-        ),
-        (
-            err_weight,
-            Arc::new(statics::Map::new(e, WrapErr(PhantomData, PhantomData))),
-        ),
-    )))
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

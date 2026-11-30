@@ -98,25 +98,25 @@ impl Flags {
     }
 
     /// Get the integer representation.
-    pub fn bits(&self) -> u32 {
-        self.0
-    }
+    pub fn bits(&self) -> u32 { unreachable!() 
+
+}
 
     /// Set any bits in `mask`.
-    pub fn insert(&mut self, mask: u32) {
-        self.0 |= mask;
-    }
+    pub fn insert(&mut self, mask: u32) { unreachable!() 
+
+}
 
     /// Check whether the mask is set.
-    pub fn contains(&self, mask: u32) -> bool {
-        self.0 & mask == mask
-    }
+    pub fn contains(&self, mask: u32) -> bool { unreachable!() 
+
+}
 
     /// Check whether the nth bit is set.
-    pub fn test_nth(&self, bit: u32) -> bool {
-        debug_assert!(bit < u32::BITS, "bit index out-of-bounds");
-        self.0 & (1 << bit) != 0
-    }
+    pub fn test_nth(&self, bit: u32) -> bool { unreachable!() 
+
+
+}
 }
 
 /// Load flags from an atomic value. If the flags have not yet been initialized, call `init`
@@ -124,28 +124,28 @@ impl Flags {
 ///
 /// Note that `init` may run more than once.
 #[allow(dead_code)] // only used on some architectures
-pub fn get_or_init_flags_cache(cache: &AtomicU32, init: impl FnOnce() -> Flags) -> Flags {
-    // The top bit is used to indicate that the values have already been set once.
-    const INITIALIZED: u32 = 1 << 31;
+pub fn get_or_init_flags_cache(cache: &AtomicU32, init: impl FnOnce() -> Flags) -> Flags { unreachable!() 
 
-    // Relaxed ops are sufficient since the result should always be the same.
-    let mut flags = Flags::from_bits(cache.load(Ordering::Relaxed));
 
-    if !flags.contains(INITIALIZED) {
-        // Without this, `init` is inlined and the bit check gets wrapped in `init`'s lengthy
-        // prologue/epilogue. Cold pathing gives a preferable load->test->?jmp->ret.
-        cold_path();
 
-        flags = init();
-        debug_assert!(
-            !flags.contains(INITIALIZED),
-            "initialized bit shouldn't be set"
-        );
-        flags.insert(INITIALIZED);
-        cache.store(flags.bits(), Ordering::Relaxed);
-    }
 
-    flags
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

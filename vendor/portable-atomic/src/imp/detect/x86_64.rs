@@ -51,34 +51,34 @@ fn __cpuid(leaf: u32) -> CpuidResult {
 }
 
 #[cold]
-fn _detect(info: &mut CpuInfo) {
-    let CpuidResult { ecx: proc_info_ecx, .. } = __cpuid(1);
+fn _detect(info: &mut CpuInfo) { unreachable!() 
 
-    // https://github.com/rust-lang/rust/blob/1.92.0/library/std_detect/src/detect/os/x86.rs#L104
-    if test(proc_info_ecx, 13) {
-        info.set(CpuInfoFlag::cmpxchg16b);
-    }
 
-    // We only use VMOVDQA when SSE is enabled. See _atomic_load_vmovdqa() in atomic128/x86_64.rs for more.
-    #[cfg(target_feature = "sse")]
-    {
-        use core::arch::x86_64::_xgetbv;
 
-        // https://github.com/rust-lang/rust/blob/1.92.0/library/std_detect/src/detect/os/x86.rs#L166-L236
-        let cpu_xsave = test(proc_info_ecx, 26);
-        if cpu_xsave {
-            let cpu_osxsave = test(proc_info_ecx, 27);
-            if cpu_osxsave {
-                // SAFETY: Calling `_xgetbv` is safe because the CPU has `xsave` support
-                // and OS has set `osxsave`.
-                let xcr0 = unsafe { _xgetbv(0) };
-                let os_avx_support = xcr0 & 6 == 6;
-                if os_avx_support && test(proc_info_ecx, 28) {
-                    info.set(CpuInfoFlag::avx);
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(

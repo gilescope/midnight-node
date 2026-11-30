@@ -72,9 +72,9 @@ impl<'a> io::Write for &'a mut BoundedWriter {
 		}
 	}
 
-	fn flush(&mut self) -> io::Result<()> {
-		Ok(())
-	}
+	fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// Sink that is used to send back the result to the server for a specific method.
@@ -93,9 +93,9 @@ impl MethodSink {
 	}
 
 	/// Create a new `MethodSink` with a limited response size.
-	pub fn new_with_limit(tx: mpsc::Sender<String>, max_response_size: u32) -> Self {
-		MethodSink { tx, max_response_size }
-	}
+	pub fn new_with_limit(tx: mpsc::Sender<String>, max_response_size: u32) -> Self { unreachable!() 
+
+}
 
 	/// Returns whether this channel is closed without needing a context.
 	pub fn is_closed(&self) -> bool {
@@ -120,9 +120,9 @@ impl MethodSink {
 	/// connection has been closed or if the message buffer is full.
 	///
 	/// Returns the message if the send fails such that either can be thrown away or re-sent later.
-	pub fn try_send(&mut self, msg: String) -> Result<(), TrySendError> {
-		self.tx.try_send(msg).map_err(Into::into)
-	}
+	pub fn try_send(&mut self, msg: String) -> Result<(), TrySendError> { unreachable!() 
+
+}
 
 	/// Async send which will wait until there is space in channel buffer or that the subscription is disconnected.
 	pub async fn send(&self, msg: String) -> Result<(), DisconnectError> {
@@ -138,29 +138,29 @@ impl MethodSink {
 	}
 
 	/// Similar to `MethodSink::send` but only waits for a limited time.
-	pub async fn send_timeout(&self, msg: String, timeout: Duration) -> Result<(), SendTimeoutError> {
-		self.tx.send_timeout(msg, timeout).await.map_err(Into::into)
-	}
+	pub async fn send_timeout(&self, msg: String, timeout: Duration) -> Result<(), SendTimeoutError> { unreachable!() 
+
+}
 
 	/// Get the capacity of the channel.
-	pub fn capacity(&self) -> usize {
-		self.tx.capacity()
-	}
+	pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the max capacity of the channel.
-	pub fn max_capacity(&self) -> usize {
-		self.tx.max_capacity()
-	}
+	pub fn max_capacity(&self) -> usize { unreachable!() 
+
+}
 
 	/// Waits for there to be space on the return channel.
-	pub async fn has_capacity(&self) -> Result<(), DisconnectError> {
-		match self.tx.reserve().await {
-			// The permit is thrown away here because it's just
-			// a way to ensure that the return buffer has space.
-			Ok(_) => Ok(()),
-			Err(_) => Err(DisconnectError(SubscriptionMessage::empty())),
-		}
-	}
+	pub async fn has_capacity(&self) -> Result<(), DisconnectError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Figure out if this is a sufficiently complete request that we can extract an [`Id`] out of, or just plain

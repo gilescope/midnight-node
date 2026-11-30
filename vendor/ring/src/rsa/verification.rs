@@ -181,18 +181,18 @@ where
         params: &RsaParameters,
         message: &[u8],
         signature: &[u8],
-    ) -> Result<(), error::Unspecified> {
-        verify_rsa_(
-            params,
-            (
-                untrusted::Input::from(self.n.as_ref()),
-                untrusted::Input::from(self.e.as_ref()),
-            ),
-            untrusted::Input::from(message),
-            untrusted::Input::from(signature),
-            cpu::features(),
-        )
-    }
+    ) -> Result<(), error::Unspecified> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) fn verify_rsa_(

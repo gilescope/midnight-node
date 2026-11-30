@@ -44,19 +44,19 @@ pub struct Random<T: RandomlyConstructable>(T);
 impl<T: RandomlyConstructable> Random<T> {
     /// Expose the random value.
     #[inline]
-    pub fn expose(self) -> T {
-        self.0
-    }
+    pub fn expose(self) -> T { unreachable!() 
+
+}
 }
 
 /// Generate the new random value using `rng`.
 #[inline]
 pub fn generate<T: RandomlyConstructable>(
     rng: &dyn SecureRandom,
-) -> Result<Random<T>, error::Unspecified> {
-    let mut r = T::zero();
-    rng.fill(r.as_mut_bytes())?;
-    Ok(Random(r))
+) -> Result<Random<T>, error::Unspecified> { unreachable!() 
+
+
+
 }
 
 pub(crate) mod sealed {
@@ -74,14 +74,14 @@ pub(crate) mod sealed {
 
     impl<const N: usize> RandomlyConstructable for [u8; N] {
         #[inline]
-        fn zero() -> Self {
-            [0; N]
-        }
+        fn zero() -> Self { unreachable!() 
+
+}
 
         #[inline]
-        fn as_mut_bytes(&mut self) -> &mut [u8] {
-            &mut self[..]
-        }
+        fn as_mut_bytes(&mut self) -> &mut [u8] { unreachable!() 
+
+}
     }
 }
 

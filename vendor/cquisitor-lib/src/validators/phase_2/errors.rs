@@ -13,27 +13,27 @@ pub struct ValidationPhase2Error {
 }
 
 impl ValidationPhase2Error {
-    pub fn new(error: Phase2Error, location: String) -> Self {
-        let error_message = error.to_string();
-        let hint = get_error_hint(&error);
-        Self {
-            error,
-            error_message,
-            locations: vec![location],
-            hint,
-        }
-    }
+    pub fn new(error: Phase2Error, location: String) -> Self { unreachable!() 
 
-    pub fn new_with_locations(error: Phase2Error, locations: &[String]) -> Self {
-        let error_message = error.to_string();
-        let hint = get_error_hint(&error);
-        Self {
-            error,
-            error_message,
-            locations: locations.to_vec(),
-            hint,
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn new_with_locations(error: Phase2Error, locations: &[String]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, JsonSchema, Clone, Debug)]
@@ -44,23 +44,23 @@ pub struct ValidationPhase2Warning {
 }
 
 impl ValidationPhase2Warning {
-    pub fn new(warning: Phase2Warning, location: String) -> Self {
-        let hint = get_warning_hint(&warning);
-        Self {
-            warning,
-            locations: vec![location],
-            hint,
-        }
-    }
+    pub fn new(warning: Phase2Warning, location: String) -> Self { unreachable!() 
 
-    pub fn new_with_locations(warning: Phase2Warning, locations: &[String]) -> Self {
-        let hint = get_warning_hint(&warning);
-        Self {
-            warning,
-            locations: locations.to_vec(),
-            hint,
-        }
-    }
+
+
+
+
+
+}
+
+    pub fn new_with_locations(warning: Phase2Warning, locations: &[String]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Phase 1 validation errors
@@ -83,37 +83,37 @@ pub enum Phase2Error {
 }
 
 impl Phase2Error {
-    pub fn to_string(&self) -> String {
-        match self {
-            Phase2Error::NoEnoughBudget { expected_budget, actual_budget } => {
-                format!(
-                    "Not enough budget available. Expected: {:?}, Actual: {:?}",
-                    expected_budget, actual_budget
-                )
-            }
-            Phase2Error::InvalidRedeemerIndex { tag, index } => {
-                format!("Invalid redeemer index for tag '{}': {}", tag, index)
-            }
-            Phase2Error::MachineError { error } => {
-                format!("Plutus machine error: {}", error)
-            }
-            Phase2Error::NativeScriptIsReferencedByRedeemer => {
-                "Native script cannot be referenced by redeemer".to_string()
-            }
-            Phase2Error::CostModelNotFound { language } => {
-                format!("Cost model not found for language: {}", language)
-            }
-            Phase2Error::ScriptDecodeError { error } => {
-                format!("Failed to decode script: {}", error)
-            }
-            Phase2Error::BuildTxContextError { error } => {
-                format!("Failed to build transaction context: {}", error)
-            }
-            Phase2Error::MissingScriptForRedeemer { error } => {
-                format!("Missing script for redeemer: {}", error)
-            }
-        }
-    }
+    pub fn to_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, JsonSchema, Clone, Debug)]
@@ -125,14 +125,14 @@ pub enum Phase2Warning {
 }
 
 impl Phase2Warning {
-    pub fn to_string(&self) -> String {
-        match self {
-            Phase2Warning::BudgetIsBiggerThanExpected { expected_budget, actual_budget } => {
-                format!(
-                    "Budget is bigger than expected. Expected: {:?}, Actual: {:?}",
-                    expected_budget, actual_budget
-                )
-            }
-        }
-    }
+    pub fn to_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

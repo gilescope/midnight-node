@@ -207,8 +207,8 @@ pub fn statx<P: path::Arg, Fd: AsFd>(
     path: P,
     flags: AtFlags,
     mask: StatxFlags,
-) -> io::Result<Statx> {
-    path.into_with_c_str(|path| _statx(dirfd.as_fd(), path, flags, mask))
+) -> io::Result<Statx> { unreachable!() 
+
 }
 
 #[cfg(not(feature = "linux_4_11"))]
@@ -234,13 +234,13 @@ mod compat {
         path: &CStr,
         flags: AtFlags,
         mask: StatxFlags,
-    ) -> io::Result<Statx> {
-        match STATX_STATE.load(Ordering::Relaxed) {
-            0 => statx_init(dirfd, path, flags, mask),
-            1 => Err(io::Errno::NOSYS),
-            _ => backend::fs::syscalls::statx(dirfd, path, flags, mask),
-        }
-    }
+    ) -> io::Result<Statx> { unreachable!() 
+
+
+
+
+
+}
 
     /// The first `statx` call. We don't know if `statx` is available yet.
     fn statx_init(
@@ -248,30 +248,30 @@ mod compat {
         path: &CStr,
         flags: AtFlags,
         mask: StatxFlags,
-    ) -> io::Result<Statx> {
-        match backend::fs::syscalls::statx(dirfd, path, flags, mask) {
-            Err(err) => statx_error(err),
-            result => {
-                STATX_STATE.store(2, Ordering::Relaxed);
-                result
-            }
-        }
-    }
+    ) -> io::Result<Statx> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// The first `statx` call failed. We can get a variety of error codes
     /// from seccomp configs or faulty FUSE drivers, so we don't trust
     /// `ENOSYS` or `EPERM` to tell us whether statx is available.
     #[cold]
-    fn statx_error(err: io::Errno) -> io::Result<Statx> {
-        if backend::fs::syscalls::is_statx_available() {
-            // Statx is available. Record this, and fail with the error
-            // code of the initial `statx` call.
-            STATX_STATE.store(2, Ordering::Relaxed);
-            Err(err)
-        } else {
-            // Statx is not available. Record this, and fail with `NOSYS`.
-            STATX_STATE.store(1, Ordering::Relaxed);
-            Err(io::Errno::NOSYS)
-        }
-    }
+    fn statx_error(err: io::Errno) -> io::Result<Statx> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

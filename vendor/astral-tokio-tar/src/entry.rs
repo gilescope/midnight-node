@@ -33,11 +33,11 @@ pub struct Entry<R: Read + Unpin> {
 }
 
 impl<R: Read + Unpin> fmt::Debug for Entry<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Entry")
-            .field("fields", &self.fields)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 // private implementation detail of `Entry`, but concrete (no type parameters)
@@ -60,24 +60,24 @@ pub struct EntryFields<R: Read + Unpin> {
 }
 
 impl<R: Read + Unpin> fmt::Debug for EntryFields<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("EntryFields")
-            .field("long_pathname", &self.long_pathname)
-            .field("long_linkname", &self.long_linkname)
-            .field("pax_extensions", &self.pax_extensions)
-            .field("header", &self.header)
-            .field("size", &self.size)
-            .field("header_pos", &self.header_pos)
-            .field("file_pos", &self.file_pos)
-            .field("data", &self.data)
-            .field("unpack_xattrs", &self.unpack_xattrs)
-            .field("preserve_permissions", &self.preserve_permissions)
-            .field("preserve_mtime", &self.preserve_mtime)
-            .field("overwrite", &self.overwrite)
-            .field("allow_external_symlinks", &self.allow_external_symlinks)
-            .field("read_state", &self.read_state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub enum EntryIo<R: Read + Unpin> {
@@ -86,12 +86,12 @@ pub enum EntryIo<R: Read + Unpin> {
 }
 
 impl<R: Read + Unpin> fmt::Debug for EntryIo<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            EntryIo::Pad(t) => write!(f, "EntryIo::Pad({})", t.limit()),
-            EntryIo::Data(t) => write!(f, "EntryIo::Data({})", t.limit()),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// When unpacking items the unpacked thing is returned to allow custom
@@ -129,9 +129,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// See the "Security Considerations" section in the crate [README] for details on mitigating these risks.
     ///
     /// [README]: https://github.com/astral-sh/tokio-tar#security-considerations
-    pub fn path(&self) -> io::Result<Cow<'_, Path>> {
-        self.fields.path()
-    }
+    pub fn path(&self) -> io::Result<Cow<'_, Path>> { unreachable!() 
+
+}
 
     /// Returns the raw bytes listed for this entry.
     ///
@@ -141,9 +141,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// longer path names described in separate entries.
     ///
     /// This method may return an error if PAX extensions are malformed.
-    pub fn path_bytes(&self) -> io::Result<Cow<'_, [u8]>> {
-        self.fields.path_bytes()
-    }
+    pub fn path_bytes(&self) -> io::Result<Cow<'_, [u8]>> { unreachable!() 
+
+}
 
     /// Returns the link name for this entry, if any is found.
     ///
@@ -158,9 +158,9 @@ impl<R: Read + Unpin> Entry<R> {
     ///
     /// It is recommended to use this method instead of inspecting the `header`
     /// directly to ensure that various archive formats are handled correctly.
-    pub fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> {
-        self.fields.link_name()
-    }
+    pub fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> { unreachable!() 
+
+}
 
     /// Returns the link name for this entry, in bytes, if listed.
     ///
@@ -169,9 +169,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// longer path names described in separate entries.
     ///
     /// This method may return an error if PAX extensions are malformed.
-    pub fn link_name_bytes(&self) -> io::Result<Option<Cow<'_, [u8]>>> {
-        self.fields.link_name_bytes()
-    }
+    pub fn link_name_bytes(&self) -> io::Result<Option<Cow<'_, [u8]>>> { unreachable!() 
+
+}
 
     /// Returns an iterator over the pax extensions contained in this entry.
     ///
@@ -191,16 +191,16 @@ impl<R: Read + Unpin> Entry<R> {
     ///
     /// Also note that this function will read the entire entry if the entry
     /// itself is a list of extensions.
-    pub async fn pax_extensions(&mut self) -> io::Result<Option<PaxExtensions<'_>>> {
-        self.fields.pax_extensions().await
-    }
+    pub async fn pax_extensions(&mut self) -> io::Result<Option<PaxExtensions<'_>>> { unreachable!() 
+
+}
 
     /// Returns access to the header of this entry in the archive.
     ///
     /// This provides access to the metadata for this entry in the archive.
-    pub fn header(&self) -> &Header {
-        &self.fields.header
-    }
+    pub fn header(&self) -> &Header { unreachable!() 
+
+}
 
     /// Returns the starting position, in bytes, of the header of this entry in
     /// the archive.
@@ -208,9 +208,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// The header is always a contiguous section of 512 bytes, so if the
     /// underlying reader implements `Seek`, then the slice from `header_pos` to
     /// `header_pos + 512` contains the raw header bytes.
-    pub fn raw_header_position(&self) -> u64 {
-        self.fields.header_pos
-    }
+    pub fn raw_header_position(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the starting position, in bytes, of the file of this entry in
     /// the archive.
@@ -218,9 +218,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// If the file of this entry is continuous (e.g. not a sparse file), and
     /// if the underlying reader implements `Seek`, then the slice from
     /// `file_pos` to `file_pos + entry_size` contains the raw file bytes.
-    pub fn raw_file_position(&self) -> u64 {
-        self.fields.file_pos
-    }
+    pub fn raw_file_position(&self) -> u64 { unreachable!() 
+
+}
 
     /// Writes this file to the specified location.
     ///
@@ -258,9 +258,9 @@ impl<R: Read + Unpin> Entry<R> {
     /// #
     /// # Ok(()) }) }
     /// ```
-    pub async fn unpack<P: AsRef<Path>>(&mut self, dst: P) -> io::Result<Unpacked> {
-        self.fields.unpack(None, dst.as_ref()).await
-    }
+    pub async fn unpack<P: AsRef<Path>>(&mut self, dst: P) -> io::Result<Unpacked> { unreachable!() 
+
+}
 
     /// Extracts this file under the specified path, avoiding security issues.
     ///
@@ -293,11 +293,11 @@ impl<R: Read + Unpin> Entry<R> {
     /// #
     /// # Ok(()) }) }
     /// ```
-    pub async fn unpack_in<P: AsRef<Path>>(&mut self, dst: P) -> io::Result<Option<PathBuf>> {
-        let dst = dst.as_ref().canonicalize()?;
-        let mut memo = FxHashSet::default();
-        self.fields.unpack_in(&dst, &mut memo).await
-    }
+    pub async fn unpack_in<P: AsRef<Path>>(&mut self, dst: P) -> io::Result<Option<PathBuf>> { unreachable!() 
+
+
+
+}
 
     /// Extracts this file under the specified path, avoiding security issues.
     ///
@@ -308,9 +308,9 @@ impl<R: Read + Unpin> Entry<R> {
         &mut self,
         dst: P,
         memo: &mut FxHashSet<PathBuf>,
-    ) -> io::Result<Option<PathBuf>> {
-        self.fields.unpack_in(dst.as_ref(), memo).await
-    }
+    ) -> io::Result<Option<PathBuf>> { unreachable!() 
+
+}
 
     /// Indicate whether extended file attributes (xattrs on Unix) are preserved
     /// when unpacking this entry.
@@ -319,35 +319,35 @@ impl<R: Read + Unpin> Entry<R> {
     /// Unix using xattr support. This may eventually be implemented for
     /// Windows, however, if other archive implementations are found which do
     /// this as well.
-    pub fn set_unpack_xattrs(&mut self, unpack_xattrs: bool) {
-        self.fields.unpack_xattrs = unpack_xattrs;
-    }
+    pub fn set_unpack_xattrs(&mut self, unpack_xattrs: bool) { unreachable!() 
+
+}
 
     /// Indicate whether extended permissions (like suid on Unix) are preserved
     /// when unpacking this entry.
     ///
     /// This flag is disabled by default and is currently only implemented on
     /// Unix.
-    pub fn set_preserve_permissions(&mut self, preserve: bool) {
-        self.fields.preserve_permissions = preserve;
-    }
+    pub fn set_preserve_permissions(&mut self, preserve: bool) { unreachable!() 
+
+}
 
     /// Indicate whether access time information is preserved when unpacking
     /// this entry.
     ///
     /// This flag is enabled by default.
-    pub fn set_preserve_mtime(&mut self, preserve: bool) {
-        self.fields.preserve_mtime = preserve;
-    }
+    pub fn set_preserve_mtime(&mut self, preserve: bool) { unreachable!() 
+
+}
 
     /// Indicate whether to deny symlinks that point outside the destination
     /// directory when unpacking this entry. (Writing to locations outside the
     /// destination directory is _always_ forbidden.)
     ///
     /// This flag is enabled by default.
-    pub fn set_allow_external_symlinks(&mut self, allow_external_symlinks: bool) {
-        self.fields.allow_external_symlinks = allow_external_symlinks;
-    }
+    pub fn set_allow_external_symlinks(&mut self, allow_external_symlinks: bool) { unreachable!() 
+
+}
 }
 
 impl<R: Read + Unpin> Read for Entry<R> {
@@ -355,121 +355,121 @@ impl<R: Read + Unpin> Read for Entry<R> {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         into: &mut io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.as_mut().fields).poll_read(cx, into)
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+}
 }
 
 impl<R: Read + Unpin> EntryFields<R> {
-    pub fn from(entry: Entry<R>) -> Self {
-        entry.fields
-    }
+    pub fn from(entry: Entry<R>) -> Self { unreachable!() 
 
-    pub fn into_entry(self) -> Entry<R> {
-        Entry {
-            fields: self,
-            _ignored: marker::PhantomData,
-        }
-    }
+}
+
+    pub fn into_entry(self) -> Entry<R> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn poll_read_all(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         out: &mut Vec<u8>,
-    ) -> Poll<io::Result<()>> {
-        // Copied from futures::ReadToEnd
-        match poll_read_all_internal(self, cx, out) {
-            Poll::Ready(t) => Poll::Ready(t.map(|_| ())),
-            Poll::Pending => Poll::Pending,
-        }
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
 
-    pub async fn read_all(&mut self) -> io::Result<Vec<u8>> {
-        // Preallocate some data but don't let ourselves get too crazy now.
-        let cap = cmp::min(self.size, 128 * 1024);
-        let mut v = Vec::with_capacity(cap as usize);
-        self.read_to_end(&mut v).await.map(|_| v)
-    }
 
-    fn path(&self) -> io::Result<Cow<'_, Path>> {
-        bytes2path(self.path_bytes()?)
-    }
 
-    fn path_bytes(&self) -> io::Result<Cow<'_, [u8]>> {
-        match self.long_pathname {
-            Some(ref bytes) => {
-                if let Some(&0) = bytes.last() {
-                    Ok(Cow::Borrowed(&bytes[..bytes.len() - 1]))
-                } else {
-                    Ok(Cow::Borrowed(bytes))
-                }
-            }
-            None => {
-                if let Some(ref pax) = self.pax_extensions {
-                    // Check for malformed PAX extensions and return hard error
-                    for ext in pax_extensions(pax) {
-                        let ext = ext?; // Propagate error instead of silently dropping
-                        if ext.key_bytes() == b"path" {
-                            return Ok(Cow::Borrowed(ext.value_bytes()));
-                        }
-                    }
-                }
-                Ok(self.header.path_bytes())
-            }
-        }
-    }
+
+
+}
+
+    pub async fn read_all(&mut self) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
+
+}
+
+    fn path(&self) -> io::Result<Cow<'_, Path>> { unreachable!() 
+
+}
+
+    fn path_bytes(&self) -> io::Result<Cow<'_, [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the path in a "lossy" way, used for error reporting ONLY.
-    fn path_lossy(&self) -> String {
-        // If path_bytes() fails, fall back to the header path for error reporting
-        match self.path_bytes() {
-            Ok(bytes) => String::from_utf8_lossy(&bytes).to_string(),
-            Err(_) => String::from_utf8_lossy(&self.header.path_bytes()).to_string(),
-        }
-    }
+    fn path_lossy(&self) -> String { unreachable!() 
 
-    fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> {
-        match self.link_name_bytes()? {
-            Some(bytes) => bytes2path(bytes).map(Some),
-            None => Ok(None),
-        }
-    }
 
-    fn link_name_bytes(&self) -> io::Result<Option<Cow<'_, [u8]>>> {
-        match self.long_linkname {
-            Some(ref bytes) => {
-                if let Some(&0) = bytes.last() {
-                    Ok(Some(Cow::Borrowed(&bytes[..bytes.len() - 1])))
-                } else {
-                    Ok(Some(Cow::Borrowed(bytes)))
-                }
-            }
-            None => {
-                if let Some(ref pax) = self.pax_extensions {
-                    // Check for malformed PAX extensions and return hard error
-                    for ext in pax_extensions(pax) {
-                        let ext = ext?; // Propagate error instead of silently dropping
-                        if ext.key_bytes() == b"linkpath" {
-                            return Ok(Some(Cow::Borrowed(ext.value_bytes())));
-                        }
-                    }
-                }
-                Ok(self.header.link_name_bytes())
-            }
-        }
-    }
 
-    async fn pax_extensions(&mut self) -> io::Result<Option<PaxExtensions<'_>>> {
-        if self.pax_extensions.is_none() {
-            if !self.header.entry_type().is_pax_global_extensions()
-                && !self.header.entry_type().is_pax_local_extensions()
-            {
-                return Ok(None);
-            }
-            self.pax_extensions = Some(self.read_all().await?);
-        }
-        Ok(Some(pax_extensions(self.pax_extensions.as_ref().unwrap())))
-    }
+
+
+}
+
+    fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> { unreachable!() 
+
+
+
+
+}
+
+    fn link_name_bytes(&self) -> io::Result<Option<Cow<'_, [u8]>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    async fn pax_extensions(&mut self) -> io::Result<Option<PaxExtensions<'_>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Unpack the [`Entry`] into the specified destination.
     ///
@@ -479,522 +479,522 @@ impl<R: Read + Unpin> EntryFields<R> {
         &mut self,
         dst: &Path,
         memo: &mut FxHashSet<PathBuf>,
-    ) -> io::Result<Option<PathBuf>> {
-        // It's assumed that `dst` is already canonicalized.
-        if cfg!(debug_assertions) {
-            let canon_target = dst.canonicalize()?;
-            assert_eq!(canon_target, dst, "Destination path must be canonicalized");
-        }
+    ) -> io::Result<Option<PathBuf>> { unreachable!() 
 
-        // Notes regarding bsdtar 2.8.3 / libarchive 2.8.3:
-        // * Leading '/'s are trimmed. For example, `///test` is treated as
-        //   `test`.
-        // * If the filename contains '..', then the file is skipped when
-        //   extracting the tarball.
-        // * '//' within a filename is effectively skipped. An error is
-        //   logged, but otherwise the effect is as if any two or more
-        //   adjacent '/'s within the filename were consolidated into one
-        //   '/'.
-        //
-        // Most of this is handled by the `path` module of the standard
-        // library, but we specially handle a few cases here as well.
 
-        let mut file_dst = dst.to_path_buf();
-        {
-            let path = self.path().map_err(|e| {
-                TarError::new(
-                    format!("invalid path in entry header: {}", self.path_lossy()),
-                    e,
-                )
-            })?;
-            for part in path.components() {
-                match part {
-                    // Leading '/' characters, root paths, and '.'
-                    // components are just ignored and treated as "empty
-                    // components"
-                    Component::Prefix(..) | Component::RootDir | Component::CurDir => continue,
 
-                    // If any part of the filename is '..', then skip over
-                    // unpacking the file to prevent directory traversal
-                    // security issues.  See, e.g.: CVE-2001-1267,
-                    // CVE-2002-0399, CVE-2005-1918, CVE-2007-4131
-                    Component::ParentDir => return Ok(None),
 
-                    Component::Normal(part) => file_dst.push(part),
-                }
-            }
-        }
 
-        // Skip cases where only slashes or '.' parts were seen, because
-        // this is effectively an empty filename.
-        if *dst == *file_dst {
-            return Ok(None);
-        }
 
-        // Skip entries without a parent (i.e. outside of FS root)
-        let parent = match file_dst.parent() {
-            Some(p) => p,
-            None => return Ok(None),
-        };
 
-        // If the target is a link, clear the memoized set entirely. If we don't clear the set, then
-        // a malicious tarball could create a symlink to change the effective parent directory
-        // of an unpacked file _after_ it has been validated.
-        if self.header.entry_type().is_symlink() || self.header.entry_type().is_hard_link() {
-            memo.clear();
-        }
 
-        // Validate the parent, if we haven't seen it yet.
-        if !memo.contains(parent) {
-            self.ensure_dir_created(dst, parent).await.map_err(|e| {
-                TarError::new(format!("failed to create `{}`", parent.display()), e)
-            })?;
-            self.validate_inside_dst(dst, parent).await?;
-            memo.insert(parent.to_path_buf());
-        }
 
-        self.unpack(Some(dst), &file_dst)
-            .await
-            .map_err(|e| TarError::new(format!("failed to unpack `{}`", file_dst.display()), e))?;
 
-        Ok(Some(file_dst))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Unpack as destination directory `dst`.
-    async fn unpack_dir(&mut self, dst: &Path) -> io::Result<()> {
-        // If the directory already exists just let it slide
-        match fs::create_dir(dst).await {
-            Ok(()) => Ok(()),
-            Err(err) => {
-                if err.kind() == ErrorKind::AlreadyExists {
-                    let prev = fs::symlink_metadata(dst).await;
-                    if prev.map(|m| m.is_dir()).unwrap_or(false) {
-                        return Ok(());
-                    }
-                }
-                Err(Error::new(
-                    err.kind(),
-                    format!("{} when creating dir {}", err, dst.display()),
-                ))
-            }
-        }
-    }
+    async fn unpack_dir(&mut self, dst: &Path) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns access to the header of this entry in the archive.
-    async fn unpack(&mut self, target_base: Option<&Path>, dst: &Path) -> io::Result<Unpacked> {
-        fn get_mtime(header: &Header) -> Option<FileTime> {
-            header.mtime().ok().map(|mtime| {
-                // For some more information on this see the comments in
-                // `Header::fill_platform_from`, but the general idea is that
-                // we're trying to avoid 0-mtime files coming out of archives
-                // since some tools don't ingest them well. Perhaps one day
-                // when Cargo stops working with 0-mtime archives we can remove
-                // this.
-                let mtime = if mtime == 0 { 1 } else { mtime };
-                FileTime::from_unix_time(mtime as i64, 0)
-            })
-        }
+    async fn unpack(&mut self, target_base: Option<&Path>, dst: &Path) -> io::Result<Unpacked> { unreachable!() 
 
-        let kind = self.header.entry_type();
 
-        if kind.is_dir() {
-            self.unpack_dir(dst).await?;
-            if self.preserve_permissions {
-                if let Ok(mode) = self.header.mode() {
-                    set_perms(dst, None, mode).await?;
-                }
-            }
-            return Ok(Unpacked::Other);
-        } else if kind.is_hard_link() || kind.is_symlink() {
-            let link_name = match self.link_name()? {
-                Some(name) => name,
-                None => {
-                    return Err(other("hard link listed but no link name found"));
-                }
-            };
 
-            // Reject absolute paths entirely.
-            if !self.allow_external_symlinks && link_name.is_absolute() {
-                return Err(other(&format!(
-                    "symlink path `{}` is absolute, but external symlinks are not allowed",
-                    link_name.display()
-                )));
-            }
 
-            if link_name.iter().count() == 0 {
-                return Err(other(&format!(
-                    "symlink destination for {} is empty",
-                    link_name.display()
-                )));
-            }
 
-            if kind.is_hard_link() {
-                let link_src = match target_base {
-                    // If we're unpacking within a directory then ensure that
-                    // the destination of this hard link is both present and
-                    // inside our own directory. This is needed because we want
-                    // to make sure to not overwrite anything outside the root.
-                    //
-                    // Note that this logic is only needed for hard links
-                    // currently. With symlinks the `validate_inside_dst` which
-                    // happens before this method as part of `unpack_in` will
-                    // use canonicalization to ensure this guarantee. For hard
-                    // links though they're canonicalized to their existing path
-                    // so we need to validate at this time.
-                    Some(p) => {
-                        let link_src = p.join(link_name);
-                        self.validate_inside_dst(p, &link_src).await?;
-                        link_src
-                    }
-                    None => link_name.into_owned(),
-                };
-                fs::hard_link(&link_src, dst).await.map_err(|err| {
-                    Error::new(
-                        err.kind(),
-                        format!(
-                            "{} when hard linking {} to {}",
-                            err,
-                            link_src.display(),
-                            dst.display()
-                        ),
-                    )
-                })?;
-            } else {
-                let normalized_src = if self.allow_external_symlinks {
-                    // If external symlinks are allowed, use the source path as is.
-                    link_name
-                } else {
-                    // Ensure that we were able to normalize the path (e.g., `a/b/../c` to `a/c`).
-                    let Some(normalized_src) = normalize(&link_name) else {
-                        return Err(other(&format!(
-                            "symlink destination for {} is not a valid path",
-                            link_name.display()
-                        )));
-                    };
 
-                    // Join the normalized path with the parent of `dst`.
-                    let Some(absolute_normalized_path) = dst
-                        .parent()
-                        .map(|parent| parent.join(&normalized_src))
-                        .and_then(|path| normalize(&path))
-                    else {
-                        return Err(other(&format!(
-                            "symlink destination for {} lacks a parent path",
-                            link_name.display()
-                        )));
-                    };
 
-                    // If the normalized path points outside the target directory, reject it.
-                    if !target_base
-                        .is_some_and(|target| absolute_normalized_path.starts_with(target))
-                    {
-                        return Err(other(&format!(
-                            "symlink destination for {} is outside of the target directory",
-                            link_name.display()
-                        )));
-                    }
 
-                    Cow::Owned(normalized_src)
-                };
 
-                match symlink(&normalized_src, dst).await {
-                    Ok(()) => Ok(()),
-                    Err(err) => {
-                        if err.kind() == io::ErrorKind::AlreadyExists && self.overwrite {
-                            match remove_file(dst).await {
-                                Ok(()) => symlink(&normalized_src, dst).await,
-                                Err(ref e) if e.kind() == io::ErrorKind::NotFound => {
-                                    symlink(&normalized_src, dst).await
-                                }
-                                Err(e) => Err(e),
-                            }
-                        } else {
-                            Err(err)
-                        }
-                    }
-                }?;
-                if self.preserve_mtime {
-                    if let Some(mtime) = get_mtime(&self.header) {
-                        filetime::set_symlink_file_times(dst, mtime, mtime).map_err(|e| {
-                            TarError::new(format!("failed to set mtime for `{}`", dst.display()), e)
-                        })?;
-                    }
-                }
-            };
-            return Ok(Unpacked::Other);
 
-            #[cfg(target_arch = "wasm32")]
-            #[allow(unused_variables)]
-            async fn symlink(src: &Path, dst: &Path) -> io::Result<()> {
-                Err(io::Error::new(io::ErrorKind::Other, "Not implemented"))
-            }
 
-            #[cfg(windows)]
-            async fn symlink(src: &Path, dst: &Path) -> io::Result<()> {
-                let (src, dst) = (src.to_owned(), dst.to_owned());
-                tokio::task::spawn_blocking(|| std::os::windows::fs::symlink_file(src, dst))
-                    .await
-                    .unwrap()
-            }
 
-            #[cfg(unix)]
-            async fn symlink(src: &Path, dst: &Path) -> io::Result<()> {
-                tokio::fs::symlink(src, dst).await
-            }
-        } else if kind.is_pax_global_extensions()
-            || kind.is_pax_local_extensions()
-            || kind.is_gnu_longname()
-            || kind.is_gnu_longlink()
-        {
-            return Ok(Unpacked::Other);
-        };
 
-        // Old BSD-tar compatibility.
-        // Names that have a trailing slash should be treated as a directory.
-        // Only applies to old headers.
-        if self.header.as_ustar().is_none() && self.path_bytes()?.ends_with(b"/") {
-            self.unpack_dir(dst).await?;
-            if self.preserve_permissions {
-                if let Ok(mode) = self.header.mode() {
-                    set_perms(dst, None, mode).await?;
-                }
-            }
-            return Ok(Unpacked::Other);
-        }
 
-        // Note the lack of `else` clause above. According to the FreeBSD
-        // documentation:
-        //
-        // > A POSIX-compliant implementation must treat any unrecognized
-        // > typeflag value as a regular file.
-        //
-        // As a result if we don't recognize the kind we just write out the file
-        // as we would normally.
 
-        // Ensure we write a new file rather than overwriting in-place which
-        // is attackable; if an existing file is found unlink it.
-        async fn open(dst: &Path) -> io::Result<fs::File> {
-            OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(dst)
-                .await
-        }
 
-        let mut f = async {
-            let mut f = match open(dst).await {
-                Ok(f) => Ok(f),
-                Err(err) => {
-                    if err.kind() == ErrorKind::AlreadyExists && self.overwrite {
-                        match fs::remove_file(dst).await {
-                            Ok(()) => open(dst).await,
-                            Err(ref e) if e.kind() == io::ErrorKind::NotFound => open(dst).await,
-                            Err(e) => Err(e),
-                        }
-                    } else {
-                        Err(err)
-                    }
-                }
-            }?;
 
-            let size = usize::try_from(self.size).unwrap_or(usize::MAX);
-            let capacity = cmp::min(size, 128 * 1024);
-            let mut writer = io::BufWriter::with_capacity(capacity, &mut f);
-            for io in self.data.drain(..) {
-                match io {
-                    EntryIo::Data(mut d) => {
-                        let expected = d.limit();
-                        if io::copy(&mut d, &mut writer).await? != expected {
-                            return Err(other("failed to write entire file"));
-                        }
-                    }
-                    EntryIo::Pad(d) => {
-                        // TODO: checked cast to i64
-                        let pad_len = d.limit() as i64;
-                        writer.flush().await?;
-                        let f = writer.get_mut();
-                        let new_size = f.seek(SeekFrom::Current(pad_len)).await?;
-                        f.set_len(new_size).await?;
-                    }
-                }
-            }
-            writer.flush().await?;
-            Ok::<fs::File, io::Error>(f)
-        }
-        .await
-        .map_err(|e| {
-            let header = self.header.path_bytes();
-            TarError::new(
-                format!(
-                    "failed to unpack `{}` into `{}`",
-                    String::from_utf8_lossy(&header),
-                    dst.display()
-                ),
-                e,
-            )
-        })?;
 
-        if self.preserve_mtime {
-            if let Some(mtime) = get_mtime(&self.header) {
-                filetime::set_file_times(dst, mtime, mtime).map_err(|e| {
-                    TarError::new(format!("failed to set mtime for `{}`", dst.display()), e)
-                })?;
-            }
-        }
-        if self.preserve_permissions {
-            if let Ok(mode) = self.header.mode() {
-                set_perms(dst, Some(&mut f), mode).await?;
-            }
-        }
-        if self.unpack_xattrs {
-            set_xattrs(self, dst).await?;
-        }
-        return Ok(Unpacked::File(f));
 
-        async fn set_perms(
-            dst: &Path,
-            f: Option<&mut fs::File>,
-            mode: u32,
-        ) -> Result<(), TarError> {
-            _set_perms(dst, f, mode).await.map_err(|e| {
-                TarError::new(
-                    format!(
-                        "failed to set permissions to {:o} \
-                         for `{}`",
-                        mode,
-                        dst.display()
-                    ),
-                    e,
-                )
-            })
-        }
 
-        #[cfg(unix)]
-        async fn _set_perms(dst: &Path, f: Option<&mut fs::File>, mode: u32) -> io::Result<()> {
-            use std::os::unix::prelude::*;
 
-            let perm = std::fs::Permissions::from_mode(mode as _);
-            match f {
-                Some(f) => f.set_permissions(perm).await,
-                None => fs::set_permissions(dst, perm).await,
-            }
-        }
 
-        #[cfg(windows)]
-        async fn _set_perms(dst: &Path, f: Option<&mut fs::File>, mode: u32) -> io::Result<()> {
-            if mode & 0o200 == 0o200 {
-                return Ok(());
-            }
-            match f {
-                Some(f) => {
-                    let mut perm = f.metadata().await?.permissions();
-                    perm.set_readonly(true);
-                    f.set_permissions(perm).await
-                }
-                None => {
-                    let mut perm = fs::metadata(dst).await?.permissions();
-                    perm.set_readonly(true);
-                    fs::set_permissions(dst, perm).await
-                }
-            }
-        }
 
-        #[cfg(target_arch = "wasm32")]
-        #[allow(unused_variables)]
-        async fn _set_perms(dst: &Path, f: Option<&mut fs::File>, mode: u32) -> io::Result<()> {
-            Err(io::Error::new(io::ErrorKind::Other, "Not implemented"))
-        }
 
-        #[cfg(all(unix, feature = "xattr"))]
-        async fn set_xattrs<R: Read + Unpin>(
-            me: &mut EntryFields<R>,
-            dst: &Path,
-        ) -> io::Result<()> {
-            use std::{ffi::OsStr, os::unix::prelude::*};
 
-            let exts = match me.pax_extensions().await {
-                Ok(Some(e)) => e,
-                _ => return Ok(()),
-            };
-            // Process xattr extensions, propagating errors instead of silently dropping them
-            let mut xattrs = Vec::new();
-            for ext in exts {
-                let ext = ext?; // Propagate error instead of silently dropping
-                let key = ext.key_bytes();
-                let prefix = b"SCHILY.xattr.";
-                if let Some(rest) = key.strip_prefix(prefix) {
-                    xattrs.push((OsStr::from_bytes(rest), ext.value_bytes()));
-                }
-            }
-            let exts = xattrs.into_iter();
 
-            for (key, value) in exts {
-                xattr::set(dst, key, value).map_err(|e| {
-                    TarError::new(
-                        format!(
-                            "failed to set extended \
-                             attributes to {}. \
-                             Xattrs: key={:?}, value={:?}.",
-                            dst.display(),
-                            key,
-                            String::from_utf8_lossy(value)
-                        ),
-                        e,
-                    )
-                })?;
-            }
 
-            Ok(())
-        }
-        // Windows does not completely support posix xattrs
-        // https://en.wikipedia.org/wiki/Extended_file_attributes#Windows_NT
-        #[cfg(any(windows, not(feature = "xattr"), target_arch = "wasm32"))]
-        async fn set_xattrs<R: Read + Unpin>(_: &mut EntryFields<R>, _: &Path) -> io::Result<()> {
-            Ok(())
-        }
-    }
 
-    async fn ensure_dir_created(&self, dst: &Path, dir: &Path) -> io::Result<()> {
-        let mut ancestor = dir;
-        let mut dirs_to_create = Vec::new();
-        while tokio::fs::symlink_metadata(ancestor).await.is_err() {
-            dirs_to_create.push(ancestor);
-            if let Some(parent) = ancestor.parent() {
-                ancestor = parent;
-            } else {
-                break;
-            }
-        }
-        for ancestor in dirs_to_create.into_iter().rev() {
-            if let Some(parent) = ancestor.parent() {
-                self.validate_inside_dst(dst, parent).await?;
-            }
-            fs::create_dir_all(ancestor).await?;
-        }
-        Ok(())
-    }
 
-    async fn validate_inside_dst(&self, dst: &Path, file_dst: &Path) -> io::Result<()> {
-        // Abort if target (canonical) parent is outside of `dst`
-        let canon_parent = file_dst.canonicalize().map_err(|err| {
-            Error::new(
-                err.kind(),
-                format!("{} while canonicalizing {}", err, file_dst.display()),
-            )
-        })?;
-        if !canon_parent.starts_with(dst) {
-            let err = TarError::new(
-                format!(
-                    "trying to unpack outside of destination path: {}",
-                    dst.display()
-                ),
-                // TODO: use ErrorKind::InvalidInput here? (minor breaking change)
-                Error::other("Invalid argument"),
-            );
-            return Err(err.into());
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    async fn ensure_dir_created(&self, dst: &Path, dir: &Path) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    async fn validate_inside_dst(&self, dst: &Path, file_dst: &Path) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Read + Unpin> Read for EntryFields<R> {
@@ -1002,40 +1002,40 @@ impl<R: Read + Unpin> Read for EntryFields<R> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         into: &mut io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        let this = self.get_mut();
-        loop {
-            if this.read_state.is_none() {
-                this.read_state = this.data.pop_front();
-            }
+    ) -> Poll<io::Result<()>> { unreachable!() 
 
-            if let Some(ref mut io) = &mut this.read_state {
-                let start = into.filled().len();
-                let ret = Pin::new(io).poll_read(cx, into);
-                match ret {
-                    Poll::Ready(Ok(())) if into.filled().len() == start => {
-                        this.read_state = None;
-                        if this.data.is_empty() {
-                            return Poll::Ready(Ok(()));
-                        }
-                        continue;
-                    }
-                    Poll::Ready(Ok(())) => {
-                        return Poll::Ready(Ok(()));
-                    }
-                    Poll::Ready(Err(err)) => {
-                        return Poll::Ready(Err(err));
-                    }
-                    Poll::Pending => {
-                        return Poll::Pending;
-                    }
-                }
-            } else {
-                // Unable to pull another value from `data`, so we are done.
-                return Poll::Ready(Ok(()));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Read + Unpin> Read for EntryIo<R> {
@@ -1043,12 +1043,12 @@ impl<R: Read + Unpin> Read for EntryIo<R> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         into: &mut io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            EntryIo::Pad(ref mut io) => Pin::new(io).poll_read(cx, into),
-            EntryIo::Data(ref mut io) => Pin::new(io).poll_read(cx, into),
-        }
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 }
 
 struct Guard<'a> {
@@ -1057,48 +1057,48 @@ struct Guard<'a> {
 }
 
 impl Drop for Guard<'_> {
-    fn drop(&mut self) {
-        unsafe {
-            self.buf.set_len(self.len);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 fn poll_read_all_internal<R: Read + ?Sized>(
     mut rd: Pin<&mut R>,
     cx: &mut Context<'_>,
     buf: &mut Vec<u8>,
-) -> Poll<io::Result<usize>> {
-    let mut g = Guard {
-        len: buf.len(),
-        buf,
-    };
-    let ret;
-    loop {
-        if g.len == g.buf.len() {
-            unsafe {
-                g.buf.reserve(32);
-                let capacity = g.buf.capacity();
-                g.buf.set_len(capacity);
+) -> Poll<io::Result<usize>> { unreachable!() 
 
-                let buf = &mut g.buf[g.len..];
-                std::ptr::write_bytes(buf.as_mut_ptr(), 0, buf.len());
-            }
-        }
 
-        let mut read_buf = io::ReadBuf::new(&mut g.buf[g.len..]);
-        match futures_core::ready!(rd.as_mut().poll_read(cx, &mut read_buf)) {
-            Ok(()) if read_buf.filled().is_empty() => {
-                ret = Poll::Ready(Ok(g.len));
-                break;
-            }
-            Ok(()) => g.len += read_buf.filled().len(),
-            Err(e) => {
-                ret = Poll::Ready(Err(e));
-                break;
-            }
-        }
-    }
 
-    ret
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

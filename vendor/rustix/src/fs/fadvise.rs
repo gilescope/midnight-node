@@ -23,6 +23,6 @@ pub fn fadvise<Fd: AsFd>(
     offset: u64,
     len: Option<NonZeroU64>,
     advice: Advice,
-) -> io::Result<()> {
-    backend::fs::syscalls::fadvise(fd.as_fd(), offset, len, advice)
+) -> io::Result<()> { unreachable!() 
+
 }

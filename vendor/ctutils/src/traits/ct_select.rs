@@ -31,11 +31,11 @@ pub trait CtSelect: Sized {
     fn ct_select(&self, other: &Self, choice: Choice) -> Self;
 
     /// Conditionally swap `self` and `other` if `choice` is [`Choice::TRUE`].
-    fn ct_swap(&mut self, other: &mut Self, choice: Choice) {
-        let tmp = self.ct_select(other, choice);
-        *other = Self::ct_select(other, self, choice);
-        *self = tmp;
-    }
+    fn ct_swap(&mut self, other: &mut Self, choice: Choice) { unreachable!() 
+
+
+
+}
 }
 
 /// Implementing this trait enables use of the [`CtSelect`] trait to construct `[T; N]` where `T`
@@ -46,9 +46,9 @@ pub trait CtSelect: Sized {
 pub trait CtSelectArray<const N: usize>: CtSelect + Sized {
     /// Select between `a` and `b` in constant-time based on `choice`.
     #[must_use]
-    fn ct_select_array(a: &[Self; N], b: &[Self; N], choice: Choice) -> [Self; N] {
-        core::array::from_fn(|i| Self::ct_select(&a[i], &b[i], choice))
-    }
+    fn ct_select_array(a: &[Self; N], b: &[Self; N], choice: Choice) -> [Self; N] { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> CtSelect for [T; N]
@@ -122,11 +122,11 @@ impl_ct_select_with_ct_assign!(
 #[cfg(feature = "subtle")]
 impl CtSelect for subtle::Choice {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        Choice::from(*self)
-            .ct_select(&Choice::from(*other), choice)
-            .into()
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -135,11 +135,11 @@ where
     T: CtSelect + Default + subtle::ConditionallySelectable,
 {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self {
-        CtOption::from(*self)
-            .ct_select(&CtOption::from(*other), choice)
-            .into()
-    }
+    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

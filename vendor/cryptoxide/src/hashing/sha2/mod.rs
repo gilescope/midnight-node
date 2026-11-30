@@ -157,11 +157,11 @@ impl Engine512 {
         }
     }
 
-    fn reset(&mut self, h: &[u64; eng512::STATE_LEN]) {
-        self.processed_bytes = 0;
-        self.buffer.reset();
-        self.state.reset(h);
-    }
+    fn reset(&mut self, h: &[u64; eng512::STATE_LEN]) { unreachable!() 
+
+
+
+}
 
     fn input(&mut self, input: &[u8]) {
         self.processed_bytes += input.len() as u128;

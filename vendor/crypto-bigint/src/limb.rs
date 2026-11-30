@@ -226,126 +226,126 @@ impl One for Limb {
 }
 
 impl num_traits::Zero for Limb {
-    fn zero() -> Self {
-        Self::ZERO
-    }
+    fn zero() -> Self { unreachable!() 
 
-    fn is_zero(&self) -> bool {
-        self.ct_eq(&Self::ZERO).into()
-    }
+}
+
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl num_traits::One for Limb {
-    fn one() -> Self {
-        Self::ONE
-    }
+    fn one() -> Self { unreachable!() 
 
-    fn is_one(&self) -> bool {
-        self.ct_eq(&Self::ONE).into()
-    }
+}
+
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Integer for Limb {
     #[inline]
-    fn as_limbs(&self) -> &[Limb] {
-        self.as_ref()
-    }
+    fn as_limbs(&self) -> &[Limb] { unreachable!() 
+
+}
 
     #[inline]
-    fn as_mut_limbs(&mut self) -> &mut [Limb] {
-        self.as_mut()
-    }
+    fn as_mut_limbs(&mut self) -> &mut [Limb] { unreachable!() 
+
+}
 
     #[inline]
-    fn nlimbs(&self) -> usize {
-        1
-    }
+    fn nlimbs(&self) -> usize { unreachable!() 
 
-    fn is_even(&self) -> Choice {
-        (*self).is_odd().not()
-    }
+}
 
-    fn is_odd(&self) -> Choice {
-        (*self).is_odd()
-    }
+    fn is_even(&self) -> Choice { unreachable!() 
+
+}
+
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Sealed for Limb {}
 
 impl Unsigned for Limb {
     #[inline]
-    fn as_uint_ref(&self) -> &UintRef {
-        self.as_ref()
-    }
+    fn as_uint_ref(&self) -> &UintRef { unreachable!() 
+
+}
 
     #[inline]
-    fn as_mut_uint_ref(&mut self) -> &mut UintRef {
-        self.as_mut()
-    }
+    fn as_mut_uint_ref(&mut self) -> &mut UintRef { unreachable!() 
+
+}
 
     #[inline]
-    fn from_limb_like(limb: Limb, _other: &Self) -> Self {
-        limb
-    }
+    fn from_limb_like(limb: Limb, _other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Limb {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Limb(0x{self:X})")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Limb {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Binary for Limb {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0b")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        write!(f, "{:0width$b}", &self.0, width = Self::BITS as usize)
-    }
+
+
+
+
+}
 }
 
 impl fmt::Octal for Limb {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0o")?;
-        }
-        write!(
-            f,
-            "{:0width$o}",
-            &self.0,
-            width = Self::BITS.div_ceil(3) as usize
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::LowerHex for Limb {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0x")?;
-        }
-        write!(f, "{:0width$x}", &self.0, width = Self::BYTES * 2)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::UpperHex for Limb {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0x")?;
-        }
-        write!(f, "{:0width$X}", &self.0, width = Self::BYTES * 2)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -353,9 +353,9 @@ impl<'de> Deserialize<'de> for Limb {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Ok(Self(Word::deserialize(deserializer)?))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -363,9 +363,9 @@ impl Serialize for Limb {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]

@@ -212,15 +212,15 @@ impl NaiveWeek {
 }
 
 impl PartialEq for NaiveWeek {
-    fn eq(&self, other: &Self) -> bool {
-        self.first_day() == other.first_day()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for NaiveWeek {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.first_day().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 /// A duration in calendar days.

@@ -68,7 +68,7 @@ impl IdProvider for RandomStringIdProvider {
 pub struct NoopIdProvider;
 
 impl IdProvider for NoopIdProvider {
-	fn next_id(&self) -> SubscriptionId<'static> {
-		0.into()
-	}
+	fn next_id(&self) -> SubscriptionId<'static> { unreachable!() 
+
+}
 }

@@ -57,9 +57,9 @@ impl OnDemandInstanceAllocator {
 
     /// Set the stack creator.
     #[cfg(feature = "async")]
-    pub fn set_stack_creator(&mut self, stack_creator: Arc<dyn RuntimeFiberStackCreator>) {
-        self.stack_creator = Some(stack_creator);
-    }
+    pub fn set_stack_creator(&mut self, stack_creator: Arc<dyn RuntimeFiberStackCreator>) { unreachable!() 
+
+}
 }
 
 impl Default for OnDemandInstanceAllocator {
@@ -83,9 +83,9 @@ unsafe impl InstanceAllocatorImpl for OnDemandInstanceAllocator {
         _component: &Component,
         _offsets: &VMComponentOffsets<HostPtr>,
         _get_module: &'a dyn Fn(StaticModuleIndex) -> &'a Module,
-    ) -> Result<()> {
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     fn validate_module_impl(&self, _module: &Module, _offsets: &VMOffsets<HostPtr>) -> Result<()> {
         Ok(())
@@ -97,9 +97,9 @@ unsafe impl InstanceAllocatorImpl for OnDemandInstanceAllocator {
     }
 
     #[cfg(feature = "component-model")]
-    fn increment_component_instance_count(&self) -> Result<()> {
-        Ok(())
-    }
+    fn increment_component_instance_count(&self) -> Result<()> { unreachable!() 
+
+}
 
     #[cfg(feature = "component-model")]
     fn decrement_component_instance_count(&self) {}
@@ -182,26 +182,26 @@ unsafe impl InstanceAllocatorImpl for OnDemandInstanceAllocator {
     }
 
     #[cfg(feature = "async")]
-    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> {
-        if self.stack_size == 0 {
-            anyhow::bail!("fiber stacks are not supported by the allocator")
-        }
-        let stack = match &self.stack_creator {
-            Some(stack_creator) => {
-                let stack = stack_creator.new_stack(self.stack_size, self.stack_zeroing)?;
-                wasmtime_fiber::FiberStack::from_custom(stack)
-            }
-            None => wasmtime_fiber::FiberStack::new(self.stack_size, self.stack_zeroing),
-        }?;
-        Ok(stack)
-    }
+    fn allocate_fiber_stack(&self) -> Result<wasmtime_fiber::FiberStack> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "async")]
-    unsafe fn deallocate_fiber_stack(&self, stack: wasmtime_fiber::FiberStack) {
-        // The on-demand allocator has no further bookkeeping for fiber stacks
-        // beyond dropping them.
-        let _ = stack;
-    }
+    unsafe fn deallocate_fiber_stack(&self, stack: wasmtime_fiber::FiberStack) { unreachable!() 
+
+
+
+}
 
     fn purge_module(&self, _: CompiledModuleId) {}
 

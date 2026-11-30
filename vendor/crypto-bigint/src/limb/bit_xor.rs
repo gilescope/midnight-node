@@ -15,29 +15,29 @@ impl Limb {
 impl BitXor for Limb {
     type Output = Limb;
 
-    fn bitxor(self, rhs: Self) -> Self::Output {
-        self.bitxor(rhs)
-    }
+    fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitXor<&Self> for Limb {
     type Output = Limb;
 
-    fn bitxor(self, rhs: &Self) -> Self::Output {
-        self.bitxor(*rhs)
-    }
+    fn bitxor(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitXorAssign for Limb {
-    fn bitxor_assign(&mut self, rhs: Self) {
-        *self = self.bitxor(rhs);
-    }
+    fn bitxor_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl BitXorAssign<&Limb> for Limb {
-    fn bitxor_assign(&mut self, rhs: &Self) {
-        *self = self.bitxor(*rhs);
-    }
+    fn bitxor_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -77,13 +77,13 @@ impl<A: fmt::Debug + 'static, B: fmt::Debug + 'static>
     where
         AS: Strategy<Value = A> + 'static,
         BS: Strategy<Value = B> + 'static,
-    {
-        prop_oneof![
-            fst.prop_map(CoroutineState::Yielded),
-            snd.prop_map(CoroutineState::Complete)
-        ]
-        .boxed()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

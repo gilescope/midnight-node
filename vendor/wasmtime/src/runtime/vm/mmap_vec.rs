@@ -64,20 +64,20 @@ impl MmapVec {
     }
 
     #[cfg(not(has_virtual_memory))]
-    fn new_alloc(len: usize, alignment: usize) -> MmapVec {
-        let layout = Layout::from_size_align(len, alignment)
-            .expect("Invalid size or alignment for MmapVec allocation");
-        let base = SendSyncPtr::new(
-            NonNull::new(unsafe { alloc::alloc::alloc_zeroed(layout.clone()) })
-                .expect("Allocation of MmapVec storage failed"),
-        );
-        MmapVec::Alloc { base, layout }
-    }
+    fn new_alloc(len: usize, alignment: usize) -> MmapVec { unreachable!() 
 
-    fn new_externally_owned(memory: NonNull<[u8]>) -> MmapVec {
-        let memory = SendSyncPtr::new(memory);
-        MmapVec::ExternallyOwned { memory }
-    }
+
+
+
+
+
+
+}
+
+    fn new_externally_owned(memory: NonNull<[u8]>) -> MmapVec { unreachable!() 
+
+
+}
 
     /// Creates a new zero-initialized `MmapVec` with the given `size`
     /// and `alignment`.
@@ -102,9 +102,9 @@ impl MmapVec {
     /// A new `MmapVec` is allocated to hold the contents of `slice` and then
     /// `slice` is copied into the new mmap. It's recommended to avoid this
     /// method if possible to avoid the need to copy data around.
-    pub fn from_slice(slice: &[u8]) -> Result<MmapVec> {
-        MmapVec::from_slice_with_alignment(slice, 1)
-    }
+    pub fn from_slice(slice: &[u8]) -> Result<MmapVec> { unreachable!() 
+
+}
 
     /// Creates a new `MmapVec` from an existing memory region
     ///
@@ -121,9 +121,9 @@ impl MmapVec {
     /// As there is no copy here, the runtime will be making direct readonly use
     /// of the provided memory. As such, outside writes to this memory region
     /// will result in undefined and likely very undesirable behavior.
-    pub unsafe fn from_raw(memory: NonNull<[u8]>) -> Result<MmapVec> {
-        Ok(MmapVec::new_externally_owned(memory))
-    }
+    pub unsafe fn from_raw(memory: NonNull<[u8]>) -> Result<MmapVec> { unreachable!() 
+
+}
 
     /// Creates a new `MmapVec` from the contents of an existing
     /// `slice`, with a minimum alignment.
@@ -166,15 +166,15 @@ impl MmapVec {
     /// [`MmapVec::as_mut`] will result in a panic.  Note that this method
     /// does not change with runtime changes to portions of the code memory
     /// via `MmapVec::make_readonly` for platforms with virtual memory.
-    pub fn is_always_readonly(&self) -> bool {
-        match self {
-            #[cfg(has_virtual_memory)]
-            MmapVec::Mmap { .. } => false,
-            MmapVec::ExternallyOwned { .. } => true,
-            #[cfg(not(has_virtual_memory))]
-            MmapVec::Alloc { .. } => false,
-        }
-    }
+    pub fn is_always_readonly(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new `MmapVec` which is the given `File` mmap'd into memory.
     ///
@@ -240,11 +240,11 @@ impl MmapVec {
 
     /// Returns the bounds, in host memory, of where this mmap
     /// image resides.
-    pub fn image_range(&self) -> Range<*const u8> {
-        let base = self.as_ptr();
-        let len = self.len();
-        base..base.wrapping_add(len)
-    }
+    pub fn image_range(&self) -> Range<*const u8> { unreachable!() 
+
+
+
+}
 
     /// Views this region of memory as a mutable slice.
     ///

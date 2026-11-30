@@ -34,9 +34,9 @@ impl Arbitrary for String {
     ///
     /// This implementation panics if the input is not a valid regex proptest
     /// can handle.
-    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy {
-        args.into()
-    }
+    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy { unreachable!() 
+
+}
 }
 
 macro_rules! dst_wrapped {
@@ -99,16 +99,16 @@ enum ELBytes {
 impl<'a> IntoIterator for &'a ELBytes {
     type Item = u8;
     type IntoIter = iter::Cloned<slice::Iter<'a, u8>>;
-    fn into_iter(self) -> Self::IntoIter {
-        use self::ELBytes::*;
-        (match *self {
-            B1(ref a) => a.iter(),
-            B2(ref a) => a.iter(),
-            B3(ref a) => a.iter(),
-            B4(ref a) => a.iter(),
-        })
-        .cloned()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // By analysis of run_utf8_validation defined at:

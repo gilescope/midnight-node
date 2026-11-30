@@ -110,62 +110,62 @@ macro_rules! ptr_modifier {
     target_feature(enable = "cmpxchg16b")
 )]
 #[inline]
-unsafe fn cmpxchg16b(dst: *mut u128, old: u128, new: u128) -> (u128, bool) {
-    debug_assert!(dst as usize % 16 == 0);
-    debug_assert_cmpxchg16b!();
+unsafe fn cmpxchg16b(dst: *mut u128, old: u128, new: u128) -> (u128, bool) { unreachable!() 
 
-    // SAFETY: the caller must guarantee that `dst` is valid for both writes and
-    // reads, 16-byte aligned (required by CMPXCHG16B), that there are no
-    // concurrent non-atomic operations, and that the CPU supports CMPXCHG16B.
-    //
-    // If the value at `dst` (destination operand) and rdx:rax are equal, the
-    // 128-bit value in rcx:rbx is stored in the `dst`, otherwise the value at
-    // `dst` is loaded to rdx:rax.
-    //
-    // The ZF flag is set if the value at `dst` and rdx:rax are equal,
-    // otherwise it is cleared. Other flags are unaffected.
-    //
-    // Refs: https://www.felixcloutier.com/x86/cmpxchg8b:cmpxchg16b
-    unsafe {
-        // cmpxchg16b is always SeqCst.
-        let r: u8;
-        let old = U128 { whole: old };
-        let new = U128 { whole: new };
-        let (prev_lo, prev_hi);
-        macro_rules! cmpxchg16b {
-            ($dst:tt) => {
-                asm!(
-                    "xchg r8, rbx", // save rbx which is reserved by LLVM
-                    concat!("lock cmpxchg16b xmmword ptr [", $dst, "]"),
-                    "setne cl",
-                    "mov rbx, r8", // restore rbx
-                    inout("r8") new.pair.lo => _,
-                    in("rcx") new.pair.hi,
-                    inout("rax") old.pair.lo => prev_lo,
-                    inout("rdx") old.pair.hi => prev_hi,
-                    in($dst) dst,
-                    lateout("cl") r,
-                    // Do not use `preserves_flags` because CMPXCHG16B modifies the ZF flag.
-                    options(nostack),
-                )
-            };
-        }
-        // rdi and rsi are call-preserved on Windows.
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("esi");
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("rsi");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("r11d");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("r11");
-        crate::utils::assert_unchecked(r == 0 || r == 1); // needed to remove extra test
-        (U128 { pair: Pair { lo: prev_lo, hi: prev_hi } }.whole, r == 0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // VMOVDQA is atomic when AVX available.
@@ -304,57 +304,57 @@ macro_rules! load_store_detect {
 }
 
 #[inline]
-unsafe fn atomic_load(src: *mut u128, _order: Ordering) -> u128 {
-    #[cfg(all(
-        any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-        target_feature = "avx",
-    ))]
-    // SAFETY: the caller must uphold the safety contract.
-    // cfg guarantees that CMPXCHG16B and AVX are available at compile-time.
-    unsafe {
-        _atomic_load_vmovdqa(src)
-    }
-    #[cfg(not(all(
-        any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-        target_feature = "avx",
-    )))]
-    {
-        // We only use VMOVDQA when SSE is enabled. See _atomic_load_vmovdqa() for more.
-        // SGX doesn't support CPUID.
-        #[cfg(all(
-            any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-            any(
-                portable_atomic_no_outline_atomics,
-                target_env = "sgx",
-                not(target_feature = "sse")
-            ),
-        ))]
-        // SAFETY: the caller must uphold the safety contract.
-        // cfg guarantees that CMPXCHG16B is available at compile-time.
-        unsafe {
-            // cmpxchg16b is always SeqCst.
-            _atomic_load_cmpxchg16b(src)
-        }
-        #[cfg(not(all(
-            any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-            any(
-                portable_atomic_no_outline_atomics,
-                target_env = "sgx",
-                not(target_feature = "sse")
-            ),
-        )))]
-        // SAFETY: the caller must uphold the safety contract.
-        unsafe {
-            ifunc!(unsafe fn(src: *mut u128) -> u128 {
-                load_store_detect! {
-                    vmovdqa = _atomic_load_vmovdqa
-                    cmpxchg16b = _atomic_load_cmpxchg16b
-                    // Use SeqCst because cmpxchg16b and atomic load by vmovdqa is always SeqCst.
-                    fallback = atomic_load_seqcst
-                }
-            })
-        }
-    }
+unsafe fn atomic_load(src: *mut u128, _order: Ordering) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 // See cmpxchg16b() for target_feature(enable).
 #[cfg_attr(
@@ -362,133 +362,133 @@ unsafe fn atomic_load(src: *mut u128, _order: Ordering) -> u128 {
     target_feature(enable = "cmpxchg16b")
 )]
 #[inline]
-unsafe fn _atomic_load_cmpxchg16b(src: *mut u128) -> u128 {
-    debug_assert!(src as usize % 16 == 0);
-    debug_assert_cmpxchg16b!();
+unsafe fn _atomic_load_cmpxchg16b(src: *mut u128) -> u128 { unreachable!() 
 
-    // SAFETY: the caller must guarantee that `src` is valid for both writes and
-    // reads, 16-byte aligned, and that there are no concurrent non-atomic operations.
-    // cfg guarantees that the CPU supports CMPXCHG16B.
-    //
-    // See cmpxchg16b function for more.
-    //
-    // We could use CAS loop by atomic_compare_exchange here, but using an inline assembly allows
-    // omitting the storing of condition flags and avoid use of xchg to handle rbx.
-    unsafe {
-        // cmpxchg16b is always SeqCst.
-        let (out_lo, out_hi);
-        macro_rules! cmpxchg16b {
-            ($dst:tt, $save:tt) => {
-                asm!(
-                    concat!("mov ", $save, ", rbx"), // save rbx which is reserved by LLVM
-                    "xor rbx, rbx", // zeroed rbx
-                    concat!("lock cmpxchg16b xmmword ptr [", $dst, "]"),
-                    concat!("mov rbx, ", $save), // restore rbx
-                    // set old/new args of cmpxchg16b to 0 (rbx is zeroed after saved to rbx_tmp, to avoid xchg)
-                    out($save) _,
-                    in("rcx") 0_u64,
-                    inout("rax") 0_u64 => out_lo,
-                    inout("rdx") 0_u64 => out_hi,
-                    in($dst) src,
-                    // Do not use `preserves_flags` because CMPXCHG16B modifies the ZF flag.
-                    options(nostack),
-                )
-            };
-        }
-        // rdi and rsi are call-preserved on Windows.
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("edi", "rsi");
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("rdi", "rsi");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("r9d", "r8");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("r9", "r8");
-        U128 { pair: Pair { lo: out_lo, hi: out_hi } }.whole
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) {
-    #[cfg(all(
-        any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-        target_feature = "avx",
-    ))]
-    // SAFETY: the caller must uphold the safety contract.
-    // cfg guarantees that CMPXCHG16B and AVX are available at compile-time.
-    unsafe {
-        _atomic_store_vmovdqa(dst, val, order);
-    }
-    #[cfg(not(all(
-        any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-        target_feature = "avx",
-    )))]
-    {
-        // We only use VMOVDQA when SSE is enabled. See _atomic_load_vmovdqa() for more.
-        // SGX doesn't support CPUID.
-        #[cfg(all(
-            any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-            any(
-                portable_atomic_no_outline_atomics,
-                target_env = "sgx",
-                not(target_feature = "sse")
-            ),
-        ))]
-        // SAFETY: the caller must uphold the safety contract.
-        // cfg guarantees that CMPXCHG16B is available at compile-time.
-        unsafe {
-            // cmpxchg16b is always SeqCst.
-            let _ = order;
-            _atomic_store_cmpxchg16b(dst, val);
-        }
-        #[cfg(not(all(
-            any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"),
-            any(
-                portable_atomic_no_outline_atomics,
-                target_env = "sgx",
-                not(target_feature = "sse")
-            ),
-        )))]
-        // SAFETY: the caller must uphold the safety contract.
-        unsafe {
-            #[cfg(target_feature = "sse")]
-            fn_alias! {
-                #[target_feature(enable = "avx")]
-                unsafe fn(dst: *mut u128, val: u128);
-                // atomic store by vmovdqa has at least release semantics.
-                _atomic_store_vmovdqa_non_seqcst = _atomic_store_vmovdqa(Ordering::Release);
-                _atomic_store_vmovdqa_seqcst = _atomic_store_vmovdqa(Ordering::SeqCst);
-            }
-            match order {
-                // Relaxed and Release stores are equivalent in all implementations
-                // that may be called here (vmovdqa, asm-based cmpxchg16b, and fallback).
-                // core::arch's cmpxchg16b will never called here.
-                Ordering::Relaxed | Ordering::Release => {
-                    ifunc!(unsafe fn(dst: *mut u128, val: u128) {
-                        load_store_detect! {
-                            vmovdqa = _atomic_store_vmovdqa_non_seqcst
-                            cmpxchg16b = _atomic_store_cmpxchg16b
-                            fallback = atomic_store_non_seqcst
-                        }
-                    });
-                }
-                Ordering::SeqCst => {
-                    ifunc!(unsafe fn(dst: *mut u128, val: u128) {
-                        load_store_detect! {
-                            vmovdqa = _atomic_store_vmovdqa_seqcst
-                            cmpxchg16b = _atomic_store_cmpxchg16b
-                            fallback = atomic_store_seqcst
-                        }
-                    });
-                }
-                _ => unreachable!(),
-            }
-        }
-    }
+unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 // See cmpxchg16b() for target_feature(enable).
 #[cfg_attr(
@@ -496,12 +496,12 @@ unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) {
     target_feature(enable = "cmpxchg16b")
 )]
 #[inline]
-unsafe fn _atomic_store_cmpxchg16b(dst: *mut u128, val: u128) {
-    // SAFETY: the caller must uphold the safety contract.
-    unsafe {
-        // cmpxchg16b is always SeqCst.
-        atomic_swap_cmpxchg16b(dst, val, Ordering::SeqCst);
-    }
+unsafe fn _atomic_store_cmpxchg16b(dst: *mut u128, val: u128) { unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
@@ -511,26 +511,26 @@ unsafe fn atomic_compare_exchange(
     new: u128,
     _success: Ordering,
     _failure: Ordering,
-) -> Result<u128, u128> {
-    #[cfg(any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"))]
-    // SAFETY: the caller must guarantee that `dst` is valid for both writes and
-    // reads, 16-byte aligned, that there are no concurrent non-atomic operations,
-    // and cfg guarantees that CMPXCHG16B is available at compile-time.
-    let (prev, ok) = unsafe { cmpxchg16b(dst, old, new) };
-    #[cfg(not(any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b")))]
-    // SAFETY: the caller must guarantee that `dst` is valid for both writes and
-    // reads, 16-byte aligned, and that there are no different kinds of concurrent accesses.
-    let (prev, ok) = unsafe {
-        ifunc!(unsafe fn(dst: *mut u128, old: u128, new: u128) -> (u128, bool) {
-            if detect::detect().cmpxchg16b() {
-                cmpxchg16b
-            } else {
-                // Use SeqCst because cmpxchg16b is always SeqCst.
-                fallback::atomic_compare_exchange_seqcst
-            }
-        })
-    };
-    if ok { Ok(prev) } else { Err(prev) }
+) -> Result<u128, u128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // cmpxchg16b is always strong.
@@ -542,68 +542,68 @@ use self::atomic_compare_exchange as atomic_compare_exchange_weak;
     target_feature(enable = "cmpxchg16b")
 )]
 #[inline]
-unsafe fn atomic_swap_cmpxchg16b(dst: *mut u128, val: u128, _order: Ordering) -> u128 {
-    debug_assert!(dst as usize % 16 == 0);
-    debug_assert_cmpxchg16b!();
+unsafe fn atomic_swap_cmpxchg16b(dst: *mut u128, val: u128, _order: Ordering) -> u128 { unreachable!() 
 
-    // SAFETY: the caller must guarantee that `dst` is valid for both writes and
-    // reads, 16-byte aligned, and that there are no concurrent non-atomic operations.
-    // cfg guarantees that the CPU supports CMPXCHG16B.
-    //
-    // See cmpxchg16b function for more.
-    //
-    // We could use CAS loop by atomic_compare_exchange here, but using an inline assembly allows
-    // omitting the storing/comparing of condition flags and reducing uses of xchg/mov to handle rbx.
-    //
-    // Do not use atomic_rmw_cas_3 because it needs extra MOV to implement swap.
-    unsafe {
-        // cmpxchg16b is always SeqCst.
-        let val = U128 { whole: val };
-        let (mut prev_lo, mut prev_hi);
-        macro_rules! cmpxchg16b {
-            ($dst:tt, $save:tt) => {
-                asm!(
-                    concat!("xchg ", $save, ", rbx"), // save rbx which is reserved by LLVM
-                    // This is not single-copy atomic reads, but this is ok because subsequent
-                    // CAS will check for consistency.
-                    //
-                    // This is based on the code generated for the first load in DW RMWs by LLVM.
-                    //
-                    // Note that the C++20 memory model does not allow mixed-sized atomic access,
-                    // so we must use inline assembly to implement this.
-                    // (i.e., byte-wise atomic based on the standard library's atomic types
-                    // cannot be used here).
-                    concat!("mov rax, qword ptr [", $dst, "]"),
-                    concat!("mov rdx, qword ptr [", $dst, " + 8]"),
-                    "2:",
-                        concat!("lock cmpxchg16b xmmword ptr [", $dst, "]"),
-                        "jne 2b",
-                    concat!("mov rbx, ", $save), // restore rbx
-                    inout($save) val.pair.lo => _,
-                    in("rcx") val.pair.hi,
-                    out("rax") prev_lo,
-                    out("rdx") prev_hi,
-                    in($dst) dst,
-                    // Do not use `preserves_flags` because CMPXCHG16B modifies the ZF flag.
-                    options(nostack),
-                )
-            };
-        }
-        // rdi and rsi are call-preserved on Windows.
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("edi", "rsi");
-        #[cfg(not(windows))]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("rdi", "rsi");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "32")]
-        cmpxchg16b!("r9d", "r8");
-        #[cfg(windows)]
-        #[cfg(target_pointer_width = "64")]
-        cmpxchg16b!("r9", "r8");
-        U128 { pair: Pair { lo: prev_lo, hi: prev_hi } }.whole
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Atomic RMW by CAS loop (3 arguments)
@@ -971,16 +971,16 @@ select_atomic_rmw! {
 }
 
 #[inline]
-fn is_lock_free() -> bool {
-    #[cfg(any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"))]
-    {
-        // CMPXCHG16B is available at compile-time.
-        true
-    }
-    #[cfg(not(any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b")))]
-    {
-        detect::detect().cmpxchg16b()
-    }
+fn is_lock_free() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 const IS_ALWAYS_LOCK_FREE: bool =
     cfg!(any(target_feature = "cmpxchg16b", portable_atomic_target_feature = "cmpxchg16b"));

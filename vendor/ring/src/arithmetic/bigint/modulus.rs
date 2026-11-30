@@ -70,12 +70,12 @@ pub struct OwnedModulus<M> {
 }
 
 impl<M: PublicModulus> Clone for OwnedModulus<M> {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-            n0: self.n0,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M> OwnedModulus<M> {

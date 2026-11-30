@@ -14,9 +14,9 @@ impl GaiResolver {
 }
 
 impl Default for GaiResolver {
-    fn default() -> Self {
-        GaiResolver::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Resolve for GaiResolver {

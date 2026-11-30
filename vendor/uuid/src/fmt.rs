@@ -23,46 +23,46 @@ use crate::std::string::{String, ToString};
 
 impl std::fmt::Debug for Uuid {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Uuid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Uuid> for String {
-    fn from(uuid: Uuid) -> Self {
-        uuid.to_string()
-    }
+    fn from(uuid: Uuid) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Variant {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Variant::NCS => write!(f, "NCS"),
-            Variant::RFC4122 => write!(f, "RFC4122"),
-            Variant::Microsoft => write!(f, "Microsoft"),
-            Variant::Future => write!(f, "Future"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::LowerHex for Uuid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(self.as_hyphenated(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::UpperHex for Uuid {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(self.as_hyphenated(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Format a [`Uuid`] as a hyphenated string, like
@@ -138,9 +138,9 @@ impl Uuid {
 
     /// Get a borrowed [`Hyphenated`] formatter.
     #[inline]
-    pub fn as_hyphenated(&self) -> &Hyphenated {
-        unsafe_transmute_ref!(self)
-    }
+    pub fn as_hyphenated(&self) -> &Hyphenated { unreachable!() 
+
+}
 
     /// Get a [`Simple`] formatter.
     #[inline]
@@ -150,9 +150,9 @@ impl Uuid {
 
     /// Get a borrowed [`Simple`] formatter.
     #[inline]
-    pub fn as_simple(&self) -> &Simple {
-        unsafe_transmute_ref!(self)
-    }
+    pub fn as_simple(&self) -> &Simple { unreachable!() 
+
+}
 
     /// Get a [`Urn`] formatter.
     #[inline]
@@ -162,9 +162,9 @@ impl Uuid {
 
     /// Get a borrowed [`Urn`] formatter.
     #[inline]
-    pub fn as_urn(&self) -> &Urn {
-        unsafe_transmute_ref!(self)
-    }
+    pub fn as_urn(&self) -> &Urn { unreachable!() 
+
+}
 
     /// Get a [`Braced`] formatter.
     #[inline]
@@ -174,9 +174,9 @@ impl Uuid {
 
     /// Get a borrowed [`Braced`] formatter.
     #[inline]
-    pub fn as_braced(&self) -> &Braced {
-        unsafe_transmute_ref!(self)
-    }
+    pub fn as_braced(&self) -> &Braced { unreachable!() 
+
+}
 }
 
 const UPPER: [u8; 16] = [
@@ -228,61 +228,61 @@ const fn format_hyphenated(src: &[u8; 16], upper: bool) -> [u8; 36] {
 }
 
 #[inline]
-fn encode_simple<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str {
-    let buf = &mut buffer[..Simple::LENGTH];
-    let buf: &mut [u8; Simple::LENGTH] = buf.try_into().unwrap();
-    *buf = format_simple(src, upper);
+fn encode_simple<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str { unreachable!() 
 
-    // SAFETY: The encoded buffer is ASCII encoded
-    unsafe { str::from_utf8_unchecked_mut(buf) }
+
+
+
+
+
 }
 
 #[inline]
-fn encode_hyphenated<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str {
-    let buf = &mut buffer[..Hyphenated::LENGTH];
-    let buf: &mut [u8; Hyphenated::LENGTH] = buf.try_into().unwrap();
-    *buf = format_hyphenated(src, upper);
+fn encode_hyphenated<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str { unreachable!() 
 
-    // SAFETY: The encoded buffer is ASCII encoded
-    unsafe { str::from_utf8_unchecked_mut(buf) }
+
+
+
+
+
 }
 
 #[inline]
-fn encode_braced<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str {
-    let buf = &mut buffer[..Hyphenated::LENGTH + 2];
-    let buf: &mut [u8; Hyphenated::LENGTH + 2] = buf.try_into().unwrap();
+fn encode_braced<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str { unreachable!() 
 
-    #[cfg_attr(all(uuid_unstable, feature = "zerocopy"), derive(zerocopy::IntoBytes))]
-    #[repr(C)]
-    struct Braced {
-        open_curly: u8,
-        hyphenated: [u8; Hyphenated::LENGTH],
-        close_curly: u8,
-    }
 
-    let braced = Braced {
-        open_curly: b'{',
-        hyphenated: format_hyphenated(src, upper),
-        close_curly: b'}',
-    };
 
-    *buf = unsafe_transmute!(braced);
 
-    // SAFETY: The encoded buffer is ASCII encoded
-    unsafe { str::from_utf8_unchecked_mut(buf) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn encode_urn<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str {
-    let buf = &mut buffer[..Urn::LENGTH];
-    buf[..9].copy_from_slice(b"urn:uuid:");
+fn encode_urn<'b>(src: &[u8; 16], buffer: &'b mut [u8], upper: bool) -> &'b mut str { unreachable!() 
 
-    let dst = &mut buf[9..(9 + Hyphenated::LENGTH)];
-    let dst: &mut [u8; Hyphenated::LENGTH] = dst.try_into().unwrap();
-    *dst = format_hyphenated(src, upper);
 
-    // SAFETY: The encoded buffer is ASCII encoded
-    unsafe { str::from_utf8_unchecked_mut(buf) }
+
+
+
+
+
+
+
 }
 
 impl Hyphenated {
@@ -346,9 +346,9 @@ impl Hyphenated {
     /// ```
     /// */
     #[inline]
-    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_hyphenated(self.0.as_bytes(), buffer, false)
-    }
+    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Writes the [`Uuid`] as an upper-case hyphenated string to
     /// `buffer`, and returns the subslice of the buffer that contains the
@@ -397,9 +397,9 @@ impl Hyphenated {
     /// ```
     /// */
     #[inline]
-    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_hyphenated(self.0.as_bytes(), buffer, true)
-    }
+    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Get a reference to the underlying [`Uuid`].
     ///
@@ -491,9 +491,9 @@ impl Braced {
     /// ```
     /// */
     #[inline]
-    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_braced(self.0.as_bytes(), buffer, false)
-    }
+    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Writes the [`Uuid`] as an upper-case hyphenated string surrounded by
     /// braces to `buffer`, and returns the subslice of the buffer that contains
@@ -542,9 +542,9 @@ impl Braced {
     /// ```
     /// */
     #[inline]
-    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_braced(self.0.as_bytes(), buffer, true)
-    }
+    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Get a reference to the underlying [`Uuid`].
     ///
@@ -637,9 +637,9 @@ impl Simple {
     /// ```
     /// */
     #[inline]
-    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_simple(self.0.as_bytes(), buffer, false)
-    }
+    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Writes the [`Uuid`] as an upper-case simple string to `buffer`,
     /// and returns the subslice of the buffer that contains the encoded UUID.
@@ -685,9 +685,9 @@ impl Simple {
     /// ```
     /// */
     #[inline]
-    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_simple(self.0.as_bytes(), buffer, true)
-    }
+    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Get a reference to the underlying [`Uuid`].
     ///
@@ -782,9 +782,9 @@ impl Urn {
     /// ```
     /// */
     #[inline]
-    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_urn(self.0.as_bytes(), buffer, false)
-    }
+    pub fn encode_lower<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Writes the [`Uuid`] as an upper-case URN string to
     /// `buffer`, and returns the subslice of the buffer that contains the
@@ -835,9 +835,9 @@ impl Urn {
     /// ```
     /// */
     #[inline]
-    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str {
-        encode_urn(self.0.as_bytes(), buffer, true)
-    }
+    pub fn encode_upper<'buf>(&self, buffer: &'buf mut [u8]) -> &'buf mut str { unreachable!() 
+
+}
 
     /// Get a reference to the underlying [`Uuid`].
     ///
@@ -871,41 +871,41 @@ impl Urn {
 impl FromStr for Hyphenated {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        crate::parser::parse_hyphenated(s.as_bytes())
-            .map(|b| Hyphenated(Uuid(b)))
-            .map_err(|invalid| invalid.into_err())
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl FromStr for Simple {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        crate::parser::parse_simple(s.as_bytes())
-            .map(|b| Simple(Uuid(b)))
-            .map_err(|invalid| invalid.into_err())
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl FromStr for Urn {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        crate::parser::parse_urn(s.as_bytes())
-            .map(|b| Urn(Uuid(b)))
-            .map_err(|invalid| invalid.into_err())
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl FromStr for Braced {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        crate::parser::parse_braced(s.as_bytes())
-            .map(|b| Braced(Uuid(b)))
-            .map_err(|invalid| invalid.into_err())
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! impl_fmt_traits {

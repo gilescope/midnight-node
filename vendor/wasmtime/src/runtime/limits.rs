@@ -85,10 +85,10 @@ pub trait ResourceLimiter {
     ///
     /// See the details on the return values for `memory_growing` for what the
     /// return value of this function indicates.
-    fn memory_grow_failed(&mut self, error: anyhow::Error) -> Result<()> {
-        log::debug!("ignoring memory growth failure error: {error:?}");
-        Ok(())
-    }
+    fn memory_grow_failed(&mut self, error: anyhow::Error) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Notifies the resource limiter that an instance's table has been
     /// requested to grow.
@@ -120,37 +120,37 @@ pub trait ResourceLimiter {
     ///
     /// See the details on the return values for `memory_growing` for what the
     /// return value of this function indicates.
-    fn table_grow_failed(&mut self, error: anyhow::Error) -> Result<()> {
-        log::debug!("ignoring table growth failure error: {error:?}");
-        Ok(())
-    }
+    fn table_grow_failed(&mut self, error: anyhow::Error) -> Result<()> { unreachable!() 
+
+
+}
 
     /// The maximum number of instances that can be created for a `Store`.
     ///
     /// Module instantiation will fail if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    fn instances(&self) -> usize {
-        DEFAULT_INSTANCE_LIMIT
-    }
+    fn instances(&self) -> usize { unreachable!() 
+
+}
 
     /// The maximum number of tables that can be created for a `Store`.
     ///
     /// Creation of tables will fail if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    fn tables(&self) -> usize {
-        DEFAULT_TABLE_LIMIT
-    }
+    fn tables(&self) -> usize { unreachable!() 
+
+}
 
     /// The maximum number of linear memories that can be created for a `Store`
     ///
     /// Creation of memories will fail with an error if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    fn memories(&self) -> usize {
-        DEFAULT_MEMORY_LIMIT
-    }
+    fn memories(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Used by hosts to limit resource consumption of instances, blocking
@@ -249,40 +249,40 @@ impl StoreLimitsBuilder {
     /// they're all allowed to reach up to the `limit` specified.
     ///
     /// By default, table elements will not be limited.
-    pub fn table_elements(mut self, limit: usize) -> Self {
-        self.0.table_elements = Some(limit);
-        self
-    }
+    pub fn table_elements(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
 
     /// The maximum number of instances that can be created for a [`Store`](crate::Store).
     ///
     /// Module instantiation will fail if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    pub fn instances(mut self, limit: usize) -> Self {
-        self.0.instances = limit;
-        self
-    }
+    pub fn instances(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
 
     /// The maximum number of tables that can be created for a [`Store`](crate::Store).
     ///
     /// Module instantiation will fail if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    pub fn tables(mut self, tables: usize) -> Self {
-        self.0.tables = tables;
-        self
-    }
+    pub fn tables(mut self, tables: usize) -> Self { unreachable!() 
+
+
+}
 
     /// The maximum number of linear memories that can be created for a [`Store`](crate::Store).
     ///
     /// Instantiation will fail with an error if this limit is exceeded.
     ///
     /// This value defaults to 10,000.
-    pub fn memories(mut self, memories: usize) -> Self {
-        self.0.memories = memories;
-        self
-    }
+    pub fn memories(mut self, memories: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Indicates that a trap should be raised whenever a growth operation
     /// would fail.
@@ -293,10 +293,10 @@ impl StoreLimitsBuilder {
     /// module that fails to allocate memory and might behave oddly as a result.
     ///
     /// This value defaults to `false`.
-    pub fn trap_on_grow_failure(mut self, trap: bool) -> Self {
-        self.0.trap_on_grow_failure = trap;
-        self
-    }
+    pub fn trap_on_grow_failure(mut self, trap: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consumes this builder and returns the [`StoreLimits`].
     pub fn build(self) -> StoreLimits {

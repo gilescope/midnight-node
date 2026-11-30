@@ -117,9 +117,9 @@ impl<'a> event::Source for SourceFd<'a> {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        registry.selector().reregister(*self.0, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
         registry.selector().deregister(*self.0)

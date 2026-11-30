@@ -277,8 +277,8 @@ impl core::error::Error for PodCastError {}
 /// Any ZST becomes an empty slice, and in that case the pointer value of that
 /// empty slice might not match the pointer value of the input reference.
 #[inline]
-pub fn bytes_of<T: NoUninit>(t: &T) -> &[u8] {
-  unsafe { internal::bytes_of(t) }
+pub fn bytes_of<T: NoUninit>(t: &T) -> &[u8] { unreachable!() 
+
 }
 
 /// Re-interprets `&mut T` as `&mut [u8]`.
@@ -286,8 +286,8 @@ pub fn bytes_of<T: NoUninit>(t: &T) -> &[u8] {
 /// Any ZST becomes an empty slice, and in that case the pointer value of that
 /// empty slice might not match the pointer value of the input reference.
 #[inline]
-pub fn bytes_of_mut<T: NoUninit + AnyBitPattern>(t: &mut T) -> &mut [u8] {
-  unsafe { internal::bytes_of_mut(t) }
+pub fn bytes_of_mut<T: NoUninit + AnyBitPattern>(t: &mut T) -> &mut [u8] { unreachable!() 
+
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -297,8 +297,8 @@ pub fn bytes_of_mut<T: NoUninit + AnyBitPattern>(t: &mut T) -> &mut [u8] {
 /// This is like [`try_from_bytes`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn from_bytes<T: AnyBitPattern>(s: &[u8]) -> &T {
-  unsafe { internal::from_bytes(s) }
+pub fn from_bytes<T: AnyBitPattern>(s: &[u8]) -> &T { unreachable!() 
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -308,8 +308,8 @@ pub fn from_bytes<T: AnyBitPattern>(s: &[u8]) -> &T {
 /// This is like [`try_from_bytes_mut`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn from_bytes_mut<T: NoUninit + AnyBitPattern>(s: &mut [u8]) -> &mut T {
-  unsafe { internal::from_bytes_mut(s) }
+pub fn from_bytes_mut<T: NoUninit + AnyBitPattern>(s: &mut [u8]) -> &mut T { unreachable!() 
+
 }
 
 /// Reads from the bytes as if they were a `T`.
@@ -322,8 +322,8 @@ pub fn from_bytes_mut<T: NoUninit + AnyBitPattern>(s: &mut [u8]) -> &mut T {
 #[inline]
 pub fn try_pod_read_unaligned<T: AnyBitPattern>(
   bytes: &[u8],
-) -> Result<T, PodCastError> {
-  unsafe { internal::try_pod_read_unaligned(bytes) }
+) -> Result<T, PodCastError> { unreachable!() 
+
 }
 
 /// Reads the slice into a `T` value.
@@ -335,8 +335,8 @@ pub fn try_pod_read_unaligned<T: AnyBitPattern>(
 /// * This is like `try_pod_read_unaligned` but will panic on failure.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn pod_read_unaligned<T: AnyBitPattern>(bytes: &[u8]) -> T {
-  unsafe { internal::pod_read_unaligned(bytes) }
+pub fn pod_read_unaligned<T: AnyBitPattern>(bytes: &[u8]) -> T { unreachable!() 
+
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -346,8 +346,8 @@ pub fn pod_read_unaligned<T: AnyBitPattern>(bytes: &[u8]) -> T {
 /// * If the slice isn't aligned for the new type
 /// * If the slice's length isn’t exactly the size of the new type
 #[inline]
-pub fn try_from_bytes<T: AnyBitPattern>(s: &[u8]) -> Result<&T, PodCastError> {
-  unsafe { internal::try_from_bytes(s) }
+pub fn try_from_bytes<T: AnyBitPattern>(s: &[u8]) -> Result<&T, PodCastError> { unreachable!() 
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -359,8 +359,8 @@ pub fn try_from_bytes<T: AnyBitPattern>(s: &[u8]) -> Result<&T, PodCastError> {
 #[inline]
 pub fn try_from_bytes_mut<T: NoUninit + AnyBitPattern>(
   s: &mut [u8],
-) -> Result<&mut T, PodCastError> {
-  unsafe { internal::try_from_bytes_mut(s) }
+) -> Result<&mut T, PodCastError> { unreachable!() 
+
 }
 
 /// Cast `A` into `B`
@@ -370,8 +370,8 @@ pub fn try_from_bytes_mut<T: NoUninit + AnyBitPattern>(
 /// * This is like [`try_cast`], but will panic on a size mismatch.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast<A: NoUninit, B: AnyBitPattern>(a: A) -> B {
-  unsafe { internal::cast(a) }
+pub fn cast<A: NoUninit, B: AnyBitPattern>(a: A) -> B { unreachable!() 
+
 }
 
 /// Cast `&mut A` into `&mut B`.
@@ -383,8 +383,8 @@ pub fn cast<A: NoUninit, B: AnyBitPattern>(a: A) -> B {
 #[cfg_attr(feature = "track_caller", track_caller)]
 pub fn cast_mut<A: NoUninit + AnyBitPattern, B: NoUninit + AnyBitPattern>(
   a: &mut A,
-) -> &mut B {
-  unsafe { internal::cast_mut(a) }
+) -> &mut B { unreachable!() 
+
 }
 
 /// Cast `&A` into `&B`.
@@ -394,8 +394,8 @@ pub fn cast_mut<A: NoUninit + AnyBitPattern, B: NoUninit + AnyBitPattern>(
 /// This is [`try_cast_ref`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast_ref<A: NoUninit, B: AnyBitPattern>(a: &A) -> &B {
-  unsafe { internal::cast_ref(a) }
+pub fn cast_ref<A: NoUninit, B: AnyBitPattern>(a: &A) -> &B { unreachable!() 
+
 }
 
 /// Cast `&[A]` into `&[B]`.
@@ -405,8 +405,8 @@ pub fn cast_ref<A: NoUninit, B: AnyBitPattern>(a: &A) -> &B {
 /// This is [`try_cast_slice`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub fn cast_slice<A: NoUninit, B: AnyBitPattern>(a: &[A]) -> &[B] {
-  unsafe { internal::cast_slice(a) }
+pub fn cast_slice<A: NoUninit, B: AnyBitPattern>(a: &[A]) -> &[B] { unreachable!() 
+
 }
 
 /// Cast `&mut [A]` into `&mut [B]`.
@@ -421,8 +421,8 @@ pub fn cast_slice_mut<
   B: NoUninit + AnyBitPattern,
 >(
   a: &mut [A],
-) -> &mut [B] {
-  unsafe { internal::cast_slice_mut(a) }
+) -> &mut [B] { unreachable!() 
+
 }
 
 /// As [`align_to`](https://doc.rust-lang.org/std/primitive.slice.html#method.align_to),
@@ -430,8 +430,8 @@ pub fn cast_slice_mut<
 #[inline]
 pub fn pod_align_to<T: NoUninit, U: AnyBitPattern>(
   vals: &[T],
-) -> (&[T], &[U], &[T]) {
-  unsafe { vals.align_to::<U>() }
+) -> (&[T], &[U], &[T]) { unreachable!() 
+
 }
 
 /// As [`align_to_mut`](https://doc.rust-lang.org/std/primitive.slice.html#method.align_to_mut),
@@ -442,8 +442,8 @@ pub fn pod_align_to_mut<
   U: NoUninit + AnyBitPattern,
 >(
   vals: &mut [T],
-) -> (&mut [T], &mut [U], &mut [T]) {
-  unsafe { vals.align_to_mut::<U>() }
+) -> (&mut [T], &mut [U], &mut [T]) { unreachable!() 
+
 }
 
 /// Try to cast `A` into `B`.
@@ -459,8 +459,8 @@ pub fn pod_align_to_mut<
 #[inline]
 pub fn try_cast<A: NoUninit, B: AnyBitPattern>(
   a: A,
-) -> Result<B, PodCastError> {
-  unsafe { internal::try_cast(a) }
+) -> Result<B, PodCastError> { unreachable!() 
+
 }
 
 /// Try to convert a `&A` into `&B`.
@@ -472,8 +472,8 @@ pub fn try_cast<A: NoUninit, B: AnyBitPattern>(
 #[inline]
 pub fn try_cast_ref<A: NoUninit, B: AnyBitPattern>(
   a: &A,
-) -> Result<&B, PodCastError> {
-  unsafe { internal::try_cast_ref(a) }
+) -> Result<&B, PodCastError> { unreachable!() 
+
 }
 
 /// Try to convert a `&mut A` into `&mut B`.
@@ -485,8 +485,8 @@ pub fn try_cast_mut<
   B: NoUninit + AnyBitPattern,
 >(
   a: &mut A,
-) -> Result<&mut B, PodCastError> {
-  unsafe { internal::try_cast_mut(a) }
+) -> Result<&mut B, PodCastError> { unreachable!() 
+
 }
 
 /// Try to convert `&[A]` into `&[B]` (possibly with a change in length).
@@ -507,8 +507,8 @@ pub fn try_cast_mut<
 #[inline]
 pub fn try_cast_slice<A: NoUninit, B: AnyBitPattern>(
   a: &[A],
-) -> Result<&[B], PodCastError> {
-  unsafe { internal::try_cast_slice(a) }
+) -> Result<&[B], PodCastError> { unreachable!() 
+
 }
 
 /// Try to convert `&mut [A]` into `&mut [B]` (possibly with a change in
@@ -521,8 +521,8 @@ pub fn try_cast_slice_mut<
   B: NoUninit + AnyBitPattern,
 >(
   a: &mut [A],
-) -> Result<&mut [B], PodCastError> {
-  unsafe { internal::try_cast_slice_mut(a) }
+) -> Result<&mut [B], PodCastError> { unreachable!() 
+
 }
 
 /// Fill all bytes of `target` with zeroes (see [`Zeroable`]).
@@ -532,21 +532,21 @@ pub fn try_cast_slice_mut<
 ///
 /// See also [`fill_zeroes`], if you have a slice rather than a single value.
 #[inline]
-pub fn write_zeroes<T: Zeroable>(target: &mut T) {
-  struct EnsureZeroWrite<T>(*mut T);
-  impl<T> Drop for EnsureZeroWrite<T> {
-    #[inline(always)]
-    fn drop(&mut self) {
-      unsafe {
-        core::ptr::write_bytes(self.0, 0u8, 1);
-      }
-    }
-  }
-  unsafe {
-    let guard = EnsureZeroWrite(target);
-    core::ptr::drop_in_place(guard.0);
-    drop(guard);
-  }
+pub fn write_zeroes<T: Zeroable>(target: &mut T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Fill all bytes of `slice` with zeroes (see [`Zeroable`]).
@@ -557,16 +557,16 @@ pub fn write_zeroes<T: Zeroable>(target: &mut T) {
 /// See also [`write_zeroes`], which zeroes all bytes of a single value rather
 /// than a slice.
 #[inline]
-pub fn fill_zeroes<T: Zeroable>(slice: &mut [T]) {
-  if core::mem::needs_drop::<T>() {
-    // If `T` needs to be dropped then we have to do this one item at a time, in
-    // case one of the intermediate drops does a panic.
-    slice.iter_mut().for_each(write_zeroes);
-  } else {
-    // Otherwise we can be really fast and just fill everything with zeros.
-    let len = slice.len();
-    unsafe { core::ptr::write_bytes(slice.as_mut_ptr(), 0u8, len) }
-  }
+pub fn fill_zeroes<T: Zeroable>(slice: &mut [T]) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Same as [`Zeroable::zeroed`], but as a `const fn` const.

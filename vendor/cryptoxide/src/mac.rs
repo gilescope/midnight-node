@@ -58,39 +58,39 @@ impl MacResult {
     /**
      * Create a new `MacResult`.
      */
-    pub fn new(code: &[u8]) -> MacResult {
-        MacResult {
-            code: code.to_vec(),
-        }
-    }
+    pub fn new(code: &[u8]) -> MacResult { unreachable!() 
+
+
+
+}
 
     /**
      * Create a new `MacResult` taking ownership of the specified code value.
      */
-    pub fn new_from_owned(code: Vec<u8>) -> MacResult {
-        MacResult { code: code }
-    }
+    pub fn new_from_owned(code: Vec<u8>) -> MacResult { unreachable!() 
+
+}
 
     /**
      * Get the code value. Be very careful using this method, since incorrect use of the code value
      * may permit timing attacks which defeat the security provided by the Mac function.
      */
-    pub fn code(&self) -> &[u8] {
-        &self.code[..]
-    }
+    pub fn code(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl PartialEq for MacResult {
-    fn eq(&self, x: &MacResult) -> bool {
-        let lhs = self.code();
-        let rhs = x.code();
-        // it's a user error to compare two mac results from two different mac
-        if lhs.len() == rhs.len() {
-            CtEqual::ct_eq(lhs, rhs).into()
-        } else {
-            false
-        }
-    }
+    fn eq(&self, x: &MacResult) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Eq for MacResult {}

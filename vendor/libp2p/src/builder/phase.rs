@@ -49,9 +49,9 @@ where
     type Upgrade = T;
     type Error = E;
 
-    fn into_security_upgrade(self, keypair: &Keypair) -> Result<Self::Upgrade, Self::Error> {
-        (self)(keypair)
-    }
+    fn into_security_upgrade(self, keypair: &Keypair) -> Result<Self::Upgrade, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<F1, F2, C> IntoSecurityUpgrade<C> for (F1, F2)
@@ -62,18 +62,18 @@ where
     type Upgrade = SelectSecurityUpgrade<F1::Upgrade, F2::Upgrade>;
     type Error = either::Either<F1::Error, F2::Error>;
 
-    fn into_security_upgrade(self, keypair: &Keypair) -> Result<Self::Upgrade, Self::Error> {
-        let (f1, f2) = self;
+    fn into_security_upgrade(self, keypair: &Keypair) -> Result<Self::Upgrade, Self::Error> { unreachable!() 
 
-        let u1 = f1
-            .into_security_upgrade(keypair)
-            .map_err(either::Either::Left)?;
-        let u2 = f2
-            .into_security_upgrade(keypair)
-            .map_err(either::Either::Right)?;
 
-        Ok(SelectSecurityUpgrade::new(u1, u2))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(unreachable_pub)]
@@ -89,9 +89,9 @@ where
 {
     type Upgrade = U;
 
-    fn into_multiplexer_upgrade(self) -> Self::Upgrade {
-        (self)()
-    }
+    fn into_multiplexer_upgrade(self) -> Self::Upgrade { unreachable!() 
+
+}
 }
 
 impl<C, U1, U2> IntoMultiplexerUpgrade<C> for (U1, U2)
@@ -101,14 +101,14 @@ where
 {
     type Upgrade = SelectMuxerUpgrade<U1::Upgrade, U2::Upgrade>;
 
-    fn into_multiplexer_upgrade(self) -> Self::Upgrade {
-        let (f1, f2) = self;
+    fn into_multiplexer_upgrade(self) -> Self::Upgrade { unreachable!() 
 
-        let u1 = f1.into_multiplexer_upgrade();
-        let u2 = f2.into_multiplexer_upgrade();
 
-        SelectMuxerUpgrade::new(u1, u2)
-    }
+
+
+
+
+}
 }
 
 pub trait AuthenticatedMultiplexedTransport:

@@ -39,21 +39,21 @@ pub struct Backtrace(Vec<Frame>);
 
 impl Backtrace {
     /// Returns an empty backtrace
-    pub fn empty() -> Backtrace {
-        Backtrace(Vec::new())
-    }
+    pub fn empty() -> Backtrace { unreachable!() 
+
+}
 
     /// Capture the current Wasm stack in a backtrace.
-    pub fn new(store: &StoreOpaque) -> Backtrace {
-        let vm_store_context = store.vm_store_context();
-        let unwind = store.unwinder();
-        tls::with(|state| match state {
-            Some(state) => unsafe {
-                Self::new_with_trap_state(vm_store_context, unwind, state, None)
-            },
-            None => Backtrace(vec![]),
-        })
-    }
+    pub fn new(store: &StoreOpaque) -> Backtrace { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Capture the current Wasm stack trace.
     ///
@@ -96,40 +96,40 @@ impl Backtrace {
         store: &StoreOpaque,
         continuation: &VMContRef,
         f: impl FnMut(Frame) -> ControlFlow<()>,
-    ) {
-        log::trace!("====== Capturing Backtrace (suspended continuation) ======");
+    ) { unreachable!() 
 
-        assert_eq!(
-            continuation.common_stack_information.state,
-            VMStackState::Suspended
-        );
 
-        let unwind = store.unwinder();
 
-        let pc = continuation.stack.control_context_instruction_pointer();
-        let fp = continuation.stack.control_context_frame_pointer();
-        let trampoline_fp = continuation
-            .common_stack_information
-            .limits
-            .last_wasm_entry_fp;
 
-        unsafe {
-            // FIXME(frank-emrich) Casting from *const to *mut pointer is
-            // terrible, but we won't actually modify any of the continuations
-            // here.
-            let stack_chain =
-                VMStackChain::Continuation(continuation as *const VMContRef as *mut VMContRef);
 
-            if let ControlFlow::Break(()) =
-                Self::trace_through_continuations(unwind, stack_chain, pc, fp, trampoline_fp, f)
-            {
-                log::trace!("====== Done Capturing Backtrace (closure break) ======");
-                return;
-            }
-        }
 
-        log::trace!("====== Done Capturing Backtrace (reached end of stack chain) ======");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Walk the current Wasm stack, calling `f` for each frame we walk.
     ///

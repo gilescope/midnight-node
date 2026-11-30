@@ -90,11 +90,11 @@ impl Guard {
     where
         F: FnOnce() -> R,
         F: Send + 'static,
-    {
-        unsafe {
-            self.defer_unchecked(f);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Stores a function so that it can be executed at some point after all currently pinned
     /// threads get unpinned.
@@ -323,11 +323,11 @@ impl Guard {
     /// }
     /// # unsafe { drop(a.into_owned()); } // avoid leak
     /// ```
-    pub fn repin(&mut self) {
-        if let Some(local) = unsafe { self.local.as_ref() } {
-            local.repin();
-        }
-    }
+    pub fn repin(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Temporarily unpins the thread, executes the given function and then re-pins the thread.
     ///
@@ -363,29 +363,29 @@ impl Guard {
     pub fn repin_after<F, R>(&mut self, f: F) -> R
     where
         F: FnOnce() -> R,
-    {
-        // Ensure the Guard is re-pinned even if the function panics
-        struct ScopeGuard(*const Local);
-        impl Drop for ScopeGuard {
-            fn drop(&mut self) {
-                if let Some(local) = unsafe { self.0.as_ref() } {
-                    mem::forget(local.pin());
-                    local.release_handle();
-                }
-            }
-        }
+    { unreachable!() 
 
-        if let Some(local) = unsafe { self.local.as_ref() } {
-            // We need to acquire a handle here to ensure the Local doesn't
-            // disappear from under us.
-            local.acquire_handle();
-            local.unpin();
-        }
 
-        let _guard = ScopeGuard(self.local);
 
-        f()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the `Collector` associated with this guard.
     ///
@@ -403,9 +403,9 @@ impl Guard {
     /// let guard2 = epoch::pin();
     /// assert!(guard1.collector() == guard2.collector());
     /// ```
-    pub fn collector(&self) -> Option<&Collector> {
-        unsafe { self.local.as_ref().map(|local| local.collector()) }
-    }
+    pub fn collector(&self) -> Option<&Collector> { unreachable!() 
+
+}
 }
 
 impl Drop for Guard {
@@ -418,9 +418,9 @@ impl Drop for Guard {
 }
 
 impl fmt::Debug for Guard {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Guard { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Returns a reference to a dummy guard that allows unprotected access to [`Atomic`]s.

@@ -124,9 +124,9 @@ impl PeerId {
 }
 
 impl From<crate::PublicKey> for PeerId {
-    fn from(key: crate::PublicKey) -> PeerId {
-        PeerId::from_public_key(&key)
-    }
+    fn from(key: crate::PublicKey) -> PeerId { unreachable!() 
+
+}
 }
 
 impl From<&crate::PublicKey> for PeerId {
@@ -138,17 +138,17 @@ impl From<&crate::PublicKey> for PeerId {
 impl TryFrom<Vec<u8>> for PeerId {
     type Error = Vec<u8>;
 
-    fn try_from(value: Vec<u8>) -> Result<Self, Self::Error> {
-        PeerId::from_bytes(&value).map_err(|_| value)
-    }
+    fn try_from(value: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Multihash> for PeerId {
     type Error = Multihash;
 
-    fn try_from(value: Multihash) -> Result<Self, Self::Error> {
-        PeerId::from_multihash(value)
-    }
+    fn try_from(value: Multihash) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl AsRef<Multihash> for PeerId {
@@ -158,9 +158,9 @@ impl AsRef<Multihash> for PeerId {
 }
 
 impl From<PeerId> for Multihash {
-    fn from(peer_id: PeerId) -> Self {
-        peer_id.multihash
-    }
+    fn from(peer_id: PeerId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PeerId> for Vec<u8> {
@@ -174,13 +174,13 @@ impl Serialize for PeerId {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        if serializer.is_human_readable() {
-            serializer.serialize_str(&self.to_base58())
-        } else {
-            serializer.serialize_bytes(&self.to_bytes()[..])
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -188,39 +188,39 @@ impl<'de> Deserialize<'de> for PeerId {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        use serde::de::*;
+    { unreachable!() 
 
-        struct PeerIdVisitor;
 
-        impl Visitor<'_> for PeerIdVisitor {
-            type Value = PeerId;
 
-            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                write!(f, "valid peer id")
-            }
 
-            fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
-            where
-                E: Error,
-            {
-                PeerId::from_bytes(v).map_err(|_| Error::invalid_value(Unexpected::Bytes(v), &self))
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-            where
-                E: Error,
-            {
-                PeerId::from_str(v).map_err(|_| Error::invalid_value(Unexpected::Str(v), &self))
-            }
-        }
 
-        if deserializer.is_human_readable() {
-            deserializer.deserialize_str(PeerIdVisitor)
-        } else {
-            deserializer.deserialize_bytes(PeerIdVisitor)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error when parsing a [`PeerId`] from string or bytes.
@@ -238,12 +238,12 @@ impl FromStr for PeerId {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let bytes = bs58::decode(s).into_vec()?;
-        let peer_id = PeerId::from_bytes(&bytes)?;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        Ok(peer_id)
-    }
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -19,133 +19,133 @@ pub enum Tag {
 }
 
 impl Tag {
-    pub fn from_u8(v: u8) -> Option<Tag> {
-        match v {
-            1 => Some(Tag::U8),
-            2 => Some(Tag::U16),
-            3 => Some(Tag::U32),
-            4 => Some(Tag::U64),
-            5 => Some(Tag::U128),
-            6 => Some(Tag::Bytes),
-            7 => Some(Tag::Array),
-            _ => None,
-        }
-    }
+    pub fn from_u8(v: u8) -> Option<Tag> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encoder {
-    pub fn new() -> Self {
-        Encoder {
-            data: Vec::new(),
-            hole: Vec::new(),
-            current_element: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    fn push_byte(self, u: u8) -> Self {
-        let mut v = self.data;
-        v.push(u);
-        Self {
-            data: v,
-            hole: self.hole,
-            current_element: self.current_element,
-        }
-    }
 
-    fn push_tag(self, tag: Tag) -> Self {
-        self.push_byte(tag as u8)
-    }
 
-    fn push_slice(self, s: &[u8]) -> Self {
-        let mut v = self.data;
-        v.extend_from_slice(s);
-        Self {
-            data: v,
-            hole: self.hole,
-            current_element: self.current_element,
-        }
-    }
 
-    fn incr(self) -> Self {
-        Self {
-            data: self.data,
-            hole: self.hole,
-            current_element: self.current_element + 1,
-        }
-    }
+
+}
+
+    fn push_byte(self, u: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn push_tag(self, tag: Tag) -> Self { unreachable!() 
+
+}
+
+    fn push_slice(self, s: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn incr(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add an unsigned byte
-    pub fn u8(self, u: u8) -> Self {
-        self.push_tag(Tag::U8).push_byte(u).incr()
-    }
+    pub fn u8(self, u: u8) -> Self { unreachable!() 
+
+}
 
     /// Add a 16-bit unsigned value in little endian format
-    pub fn u16(self, u: u16) -> Self {
-        self.push_tag(Tag::U16).push_slice(&u.to_le_bytes()).incr()
-    }
+    pub fn u16(self, u: u16) -> Self { unreachable!() 
+
+}
 
     /// Add a 32-bit unsigned value in little endian format
-    pub fn u32(self, u: u32) -> Self {
-        self.push_tag(Tag::U32).push_slice(&u.to_le_bytes()).incr()
-    }
+    pub fn u32(self, u: u32) -> Self { unreachable!() 
+
+}
 
     /// Add a 64-bit unsigned value in little endian format
-    pub fn u64(self, u: u64) -> Self {
-        self.push_tag(Tag::U64).push_slice(&u.to_le_bytes()).incr()
-    }
+    pub fn u64(self, u: u64) -> Self { unreachable!() 
+
+}
 
     /// Add a 128-bit unsigned value in little endian format
-    pub fn u128(self, u: u128) -> Self {
-        self.push_tag(Tag::U128).push_slice(&u.to_le_bytes()).incr()
-    }
+    pub fn u128(self, u: u128) -> Self { unreachable!() 
+
+}
 
     /// cannot serialize more than 256 bytes of contiguous data
-    pub fn bytes(self, bs: &[u8]) -> Self {
-        assert!(bs.len() < 256);
-        self.push_tag(Tag::Bytes)
-            .push_byte(bs.len() as u8)
-            .push_slice(&bs)
-            .incr()
-    }
+    pub fn bytes(self, bs: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Array cannot contain more than 256 elements
-    pub fn struct_start(self) -> Self {
-        let mut d = self.push_tag(Tag::Array);
-        let mut h = d.hole;
-        let c = d.current_element + 1;
-        h.push((c, d.data.len()));
-        d.data.push(0xfe); // placeholder poison until struct end fill the actual size
-        Self {
-            data: d.data,
-            hole: h,
-            current_element: c,
-        }
-    }
+    pub fn struct_start(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Terminate an array
-    pub fn struct_end(self) -> Self {
-        let mut h = self.hole;
-        match h.pop() {
-            None => panic!("unmatched end"),
-            Some((start_element, ofs)) => {
-                let mut v = self.data;
-                let nb_elements = self.current_element - start_element;
-                assert!(nb_elements < 256);
-                v[ofs] = nb_elements as u8;
-                Self {
-                    data: v,
-                    hole: h,
-                    current_element: self.current_element,
-                }
-            }
-        }
-    }
+    pub fn struct_end(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Finalize the encoder into an immutable array of data
-    pub fn finalize(self) -> Box<[u8]> {
-        assert_eq!(self.hole.len(), 0);
-        self.data.into()
-    }
+    pub fn finalize(self) -> Box<[u8]> { unreachable!() 
+
+
+}
 }
 
 /// Create a decoder on some data
@@ -166,132 +166,132 @@ pub enum DecodeError {
 
 impl<'a> Decoder<'a> {
     #[must_use]
-    pub fn new(data: &'a [u8]) -> Self {
-        Decoder { slice: data }
-    }
+    pub fn new(data: &'a [u8]) -> Self { unreachable!() 
+
+}
 
     #[must_use]
-    fn pop(&mut self) -> Result<u8, DecodeError> {
-        if self.slice.len() > 0 {
-            let v = self.slice[0];
-            self.slice = &self.slice[1..];
-            Ok(v)
-        } else {
-            Err(DecodeError::EndOfStream)
-        }
-    }
+    fn pop(&mut self) -> Result<u8, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    fn expect_tag(&mut self, tag: Tag) -> Result<(), DecodeError> {
-        let t = self.pop()?;
-        match Tag::from_u8(t) {
-            None => Err(DecodeError::TypeUnknown(self.slice[0])),
-            Some(got) if got == tag => Ok(()),
-            Some(got) => Err(DecodeError::TypeMismatch { got, expected: tag }),
-        }
-    }
+    fn expect_tag(&mut self, tag: Tag) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[must_use]
-    fn expect_size(&self, nb_bytes: usize) -> Result<(), DecodeError> {
-        if nb_bytes <= self.slice.len() {
-            Ok(())
-        } else {
-            Err(DecodeError::StreamTooSmall {
-                want: nb_bytes,
-                has: self.slice.len(),
-            })
-        }
-    }
+    fn expect_size(&self, nb_bytes: usize) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    fn expect_tag_size(&mut self, tag: Tag, nb_bytes: usize) -> Result<(), DecodeError> {
-        self.expect_tag(tag)?;
-        self.expect_size(nb_bytes)
-    }
+    fn expect_tag_size(&mut self, tag: Tag, nb_bytes: usize) -> Result<(), DecodeError> { unreachable!() 
+
+
+}
 
     #[must_use]
-    pub fn array(&mut self) -> Result<usize, DecodeError> {
-        self.expect_tag_size(Tag::Array, 1)?;
-        let len = self.pop()?;
-        Ok(len as usize)
-    }
+    pub fn array(&mut self) -> Result<usize, DecodeError> { unreachable!() 
+
+
+
+}
 
     #[must_use]
-    pub fn u8(&mut self) -> Result<u8, DecodeError> {
-        self.expect_tag_size(Tag::U8, 1)?;
-        let len = self.pop()?;
-        Ok(len)
-    }
+    pub fn u8(&mut self) -> Result<u8, DecodeError> { unreachable!() 
+
+
+
+}
 
     #[must_use]
-    pub fn u16(&mut self) -> Result<u16, DecodeError> {
-        self.expect_tag_size(Tag::U16, 2)?;
-        let v = {
-            let mut b = [0; 2];
-            b.copy_from_slice(&self.slice[0..2]);
-            u16::from_le_bytes(b)
-        };
-        self.slice = &self.slice[2..];
-        Ok(v)
-    }
+    pub fn u16(&mut self) -> Result<u16, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn u32(&mut self) -> Result<u32, DecodeError> {
-        self.expect_tag_size(Tag::U32, 2)?;
-        let v = {
-            let mut b = [0; 4];
-            b.copy_from_slice(&self.slice[0..4]);
-            u32::from_le_bytes(b)
-        };
-        self.slice = &self.slice[4..];
-        Ok(v)
-    }
+    pub fn u32(&mut self) -> Result<u32, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn u64(&mut self) -> Result<u64, DecodeError> {
-        self.expect_tag_size(Tag::U64, 8)?;
-        let v = {
-            let mut b = [0; 8];
-            b.copy_from_slice(&self.slice[0..8]);
-            u64::from_le_bytes(b)
-        };
-        self.slice = &self.slice[8..];
-        Ok(v)
-    }
+    pub fn u64(&mut self) -> Result<u64, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn u128(&mut self) -> Result<u128, DecodeError> {
-        self.expect_tag_size(Tag::U128, 16)?;
-        let v = {
-            let mut b = [0; 16];
-            b.copy_from_slice(&self.slice[0..16]);
-            u128::from_le_bytes(b)
-        };
-        self.slice = &self.slice[16..];
-        Ok(v)
-    }
+    pub fn u128(&mut self) -> Result<u128, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn bytes(&mut self) -> Result<Box<[u8]>, DecodeError> {
-        self.expect_tag_size(Tag::Bytes, 1)?;
-        let len = self.pop()? as usize;
-        self.expect_size(len)?;
-        let mut v = Vec::with_capacity(len);
-        v.extend_from_slice(&self.slice[0..len]);
-        self.slice = &self.slice[len..];
-        Ok(v.into())
-    }
+    pub fn bytes(&mut self) -> Result<Box<[u8]>, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn end(self) -> Result<(), DecodeError> {
-        if self.slice.len() == 0 {
-            Ok(())
-        } else {
-            Err(DecodeError::StreamPending {
-                left: self.slice.len(),
-            })
-        }
-    }
+    pub fn end(self) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

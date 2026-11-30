@@ -34,142 +34,142 @@ enum LazyValueTreeState<S: Strategy> {
 impl<S: Strategy> LazyValueTree<S> {
     /// Create a new value tree where initial generation is deferred until
     /// `maybe_init` is called.
-    pub(crate) fn new(strategy: Arc<S>, runner: &mut TestRunner) -> Self {
-        let runner = runner.partial_clone();
-        Self {
-            state: LazyValueTreeState::Uninitialized { strategy, runner },
-        }
-    }
+    pub(crate) fn new(strategy: Arc<S>, runner: &mut TestRunner) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new value tree that has already been initialized.
-    pub(crate) fn new_initialized(value_tree: S::Tree) -> Self {
-        Self {
-            state: LazyValueTreeState::Initialized(value_tree),
-        }
-    }
+    pub(crate) fn new_initialized(value_tree: S::Tree) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the inner value tree if initialized.
-    pub(crate) fn as_inner(&self) -> Option<&S::Tree> {
-        match &self.state {
-            LazyValueTreeState::Initialized(v) => Some(v),
-            LazyValueTreeState::Uninitialized { .. }
-            | LazyValueTreeState::Failed => None,
-        }
-    }
+    pub(crate) fn as_inner(&self) -> Option<&S::Tree> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the inner value tree if uninitialized.
-    pub(crate) fn as_inner_mut(&mut self) -> Option<&mut S::Tree> {
-        match &mut self.state {
-            LazyValueTreeState::Initialized(v) => Some(v),
-            LazyValueTreeState::Uninitialized { .. }
-            | LazyValueTreeState::Failed => None,
-        }
-    }
+    pub(crate) fn as_inner_mut(&mut self) -> Option<&mut S::Tree> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try initializing the value tree.
-    pub(crate) fn maybe_init(&mut self) {
-        if !self.is_uninitialized() {
-            return;
-        }
+    pub(crate) fn maybe_init(&mut self) { unreachable!() 
 
-        let state = mem::replace(&mut self.state, LazyValueTreeState::Failed);
-        match state {
-            LazyValueTreeState::Uninitialized {
-                strategy,
-                mut runner,
-            } => {
-                match strategy.new_tree(&mut runner) {
-                    Ok(v) => {
-                        let _ = mem::replace(
-                            &mut self.state,
-                            LazyValueTreeState::Initialized(v),
-                        );
-                    }
-                    Err(_) => {
-                        // self.state is set to Failed above. Keep it that way.
-                    }
-                }
-            }
-            LazyValueTreeState::Initialized(_) | LazyValueTreeState::Failed => {
-                unreachable!("can only reach here if uninitialized")
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Whether this value tree still needs to be initialized.
-    pub(crate) fn is_uninitialized(&self) -> bool {
-        match &self.state {
-            LazyValueTreeState::Uninitialized { .. } => true,
-            LazyValueTreeState::Initialized(_) | LazyValueTreeState::Failed => {
-                false
-            }
-        }
-    }
+    pub(crate) fn is_uninitialized(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Whether the value tree was successfully initialized.
-    pub(crate) fn is_initialized(&self) -> bool {
-        match &self.state {
-            LazyValueTreeState::Initialized(_) => true,
-            LazyValueTreeState::Uninitialized { .. }
-            | LazyValueTreeState::Failed => false,
-        }
-    }
+    pub(crate) fn is_initialized(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Strategy> Clone for LazyValueTree<S>
 where
     S::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            state: self.state.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Strategy> fmt::Debug for LazyValueTree<S>
 where
     S::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("LazyValueTree")
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Strategy> Clone for LazyValueTreeState<S>
 where
     S::Tree: Clone,
 {
-    fn clone(&self) -> Self {
-        use LazyValueTreeState::*;
+    fn clone(&self) -> Self { unreachable!() 
 
-        match self {
-            Initialized(v) => Initialized(v.clone()),
-            Uninitialized { strategy, runner } => Uninitialized {
-                strategy: Arc::clone(strategy),
-                runner: runner.clone(),
-            },
-            Failed => Failed,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Strategy> fmt::Debug for LazyValueTreeState<S>
 where
     S::Tree: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            LazyValueTreeState::Initialized(value_tree) => {
-                f.debug_tuple("Initialized").field(value_tree).finish()
-            }
-            LazyValueTreeState::Uninitialized { strategy, .. } => f
-                .debug_struct("Uninitialized")
-                .field("strategy", strategy)
-                .finish(),
-            LazyValueTreeState::Failed => write!(f, "Failed"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

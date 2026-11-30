@@ -63,11 +63,11 @@ impl Mnemonic {
     /// [Mnemonic]: ./mnemonic/struct.Mnemonic.html
     /// [Mnemonic::phrase()]: ./mnemonic/struct.Mnemonic.html#method.phrase
     #[cfg(feature = "rand")]
-    pub fn new(mtype: MnemonicType, lang: Language) -> Mnemonic {
-        let entropy = gen_random_bytes(mtype.entropy_bits() / 8);
+    pub fn new(mtype: MnemonicType, lang: Language) -> Mnemonic { unreachable!() 
 
-        Mnemonic::from_entropy_unchecked(entropy, lang)
-    }
+
+
+}
 
     /// Create a [`Mnemonic`][Mnemonic] from pre-generated entropy
     ///
@@ -84,46 +84,46 @@ impl Mnemonic {
     /// ```
     ///
     /// [Mnemonic]: ../mnemonic/struct.Mnemonic.html
-    pub fn from_entropy(entropy: &[u8], lang: Language) -> Result<Mnemonic, ErrorKind> {
-        // Validate entropy size
-        MnemonicType::for_key_size(entropy.len() * 8)?;
+    pub fn from_entropy(entropy: &[u8], lang: Language) -> Result<Mnemonic, ErrorKind> { unreachable!() 
 
-        Ok(Self::from_entropy_unchecked(entropy, lang))
-    }
+
+
+
+}
 
     fn from_entropy_unchecked<E>(entropy: E, lang: Language) -> Mnemonic
     where
         E: Into<Vec<u8>>,
-    {
-        let entropy = Zeroizing::new(entropy.into());
-        let wordlist = lang.wordlist();
+    { unreachable!() 
 
-        let checksum_byte = sha256_first_byte(&entropy);
 
-        // First, create a byte iterator for the given entropy and the first byte of the
-        // hash of the entropy that will serve as the checksum (up to 8 bits for biggest
-        // entropy source).
-        //
-        // Then we transform that into a bits iterator that returns 11 bits at a
-        // time (as u16), which we can map to the words on the `wordlist`.
-        //
-        // Given the entropy is of correct size, this ought to give us the correct word
-        // count.
-        let phrase = Zeroizing::new(
-            entropy
-                .iter()
-                .chain(Some(&checksum_byte))
-                .bits()
-                .map(|bits| wordlist.get_word(bits))
-                .join(" "),
-        );
 
-        Mnemonic {
-            phrase,
-            lang,
-            entropy,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a [`Mnemonic`][Mnemonic] from an existing mnemonic phrase
     ///
@@ -142,27 +142,27 @@ impl Mnemonic {
     /// ```
     ///
     /// [Mnemonic]: ../mnemonic/struct.Mnemonic.html
-    pub fn from_phrase(phrase: &str, lang: Language) -> Result<Mnemonic, ErrorKind> {
-        let phrase = Zeroizing::new(
-            phrase
-                .split_whitespace()
-                .map(|w| w.nfkd())
-                .join::<String>(" "),
-        );
+    pub fn from_phrase(phrase: &str, lang: Language) -> Result<Mnemonic, ErrorKind> { unreachable!() 
 
-        // this also validates the checksum and phrase length before returning the entropy so we
-        // can store it. We don't use the validate function here to avoid having a public API that
-        // takes a phrase string and returns the entropy directly.
-        let entropy = Zeroizing::new(Mnemonic::phrase_to_entropy(&phrase, lang)?);
 
-        let mnemonic = Mnemonic {
-            phrase,
-            lang,
-            entropy,
-        };
 
-        Ok(mnemonic)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validate a mnemonic phrase
     ///
@@ -178,63 +178,63 @@ impl Mnemonic {
     ///
     /// assert!(Mnemonic::validate(test_mnemonic, Language::English).is_ok());
     /// ```
-    pub fn validate(phrase: &str, lang: Language) -> Result<(), ErrorKind> {
-        Mnemonic::phrase_to_entropy(phrase, lang)?;
+    pub fn validate(phrase: &str, lang: Language) -> Result<(), ErrorKind> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 
     /// Calculate the checksum, verify it and return the entropy
     ///
     /// Only intended for internal use, as returning a `Vec<u8>` that looks a bit like it could be
     /// used as the seed is likely to cause problems for someone eventually. All the other functions
     /// that return something like that are explicit about what it is and what to use it for.
-    fn phrase_to_entropy(phrase: &str, lang: Language) -> Result<Vec<u8>, ErrorKind> {
-        let wordmap = lang.wordmap();
+    fn phrase_to_entropy(phrase: &str, lang: Language) -> Result<Vec<u8>, ErrorKind> { unreachable!() 
 
-        // Preallocate enough space for the longest possible word list
-        let mut bits = BitWriter::with_capacity(264);
 
-        for (idx, word) in phrase.split(' ').enumerate() {
-            let word_bits = wordmap.get_bits(word).ok_or(ErrorKind::InvalidWord(idx))?;
-            bits.push(word_bits);
-        }
 
-        let mtype = MnemonicType::for_word_count(bits.len() / 11)?;
 
-        debug_assert!(
-            bits.len() == mtype.total_bits(),
-            "Insufficient amount of bits to validate"
-        );
 
-        let mut entropy = bits.into_bytes();
-        let entropy_bytes = mtype.entropy_bits() / 8;
 
-        let actual_checksum = checksum(entropy[entropy_bytes], mtype.checksum_bits());
 
-        // Truncate to get rid of the byte containing the checksum
-        entropy.truncate(entropy_bytes);
 
-        let checksum_byte = sha256_first_byte(&entropy);
-        let expected_checksum = checksum(checksum_byte, mtype.checksum_bits());
 
-        if actual_checksum != expected_checksum {
-            Err(ErrorKind::InvalidChecksum)?;
-        }
 
-        Ok(entropy)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the mnemonic phrase as a string reference.
-    pub fn phrase(&self) -> &str {
-        &self.phrase
-    }
+    pub fn phrase(&self) -> &str { unreachable!() 
+
+}
 
     /// Consume the `Mnemonic` and return the phrase as a `String`.
-    pub fn into_phrase(mut self) -> String {
-        // This allows `Mnemonic` to implement `Drop`, while still returning the phrase.
-        mem::take(&mut self.phrase)
-    }
+    pub fn into_phrase(mut self) -> String { unreachable!() 
+
+
+}
 
     /// Get the original entropy value of the mnemonic phrase as a slice.
     ///
@@ -252,68 +252,68 @@ impl Mnemonic {
     ///
     /// **Note:** You shouldn't use the generated entropy as secrets, for that generate a new
     /// `Seed` from the `Mnemonic`.
-    pub fn entropy(&self) -> &[u8] {
-        &self.entropy
-    }
+    pub fn entropy(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the [`Language`][Language]
     ///
     /// [Language]: ../language/struct.Language.html
-    pub fn language(&self) -> Language {
-        self.lang
-    }
+    pub fn language(&self) -> Language { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Mnemonic {
-    fn as_ref(&self) -> &str {
-        self.phrase()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Mnemonic {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.phrase(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Mnemonic {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self.phrase(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::LowerHex for Mnemonic {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if f.alternate() {
-            f.write_str("0x")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        for byte in self.entropy() {
-            write!(f, "{:02x}", byte)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::UpperHex for Mnemonic {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if f.alternate() {
-            f.write_str("0x")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        for byte in self.entropy() {
-            write!(f, "{:02X}", byte)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl From<Mnemonic> for String {
-    fn from(val: Mnemonic) -> String {
-        val.into_phrase()
-    }
+    fn from(val: Mnemonic) -> String { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

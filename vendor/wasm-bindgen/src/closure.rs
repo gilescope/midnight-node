@@ -184,25 +184,25 @@ pub type Closure<T> = ScopedClosure<'static, T>;
 // referenced through a raw pointer (borrowed), neither of which is stored inline.
 impl<T: ?Sized> Unpin for ScopedClosure<'_, T> {}
 
-fn _assert_compiles<T>(pin: core::pin::Pin<&mut ScopedClosure<'static, T>>) {
-    let _ = &mut *pin.get_mut();
+fn _assert_compiles<T>(pin: core::pin::Pin<&mut ScopedClosure<'static, T>>) { unreachable!() 
+
 }
 
 impl<T: ?Sized> Drop for ScopedClosure<'_, T> {
-    fn drop(&mut self) {
-        // Invalidate the closure on the JS side.
-        //
-        // The JS bindings distinguish owned vs borrowed closures via the `dtor_idx`
-        // encoded in `WasmDescribe`: owned closures pass a non-zero destructor
-        // function pointer, borrowed closures pass `0`.
-        //
-        // For owned closures (`Closure::new`/`ScopedClosure::own`), this decreases
-        // the refcount and frees the Rust heap data when the count reaches zero.
-        //
-        // For borrowed closures (`ScopedClosure::borrow`/`borrow_mut`), this sets
-        // state.a = state.b = 0 to prevent any further calls to the closure.
-        self.js._wbg_cb_unref();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> ScopedClosure<'a, T>
@@ -210,9 +210,9 @@ where
     T: ?Sized + WasmClosure,
 {
     /// Obtain a `&JsValue` reference for this closure
-    pub fn as_js_value(&self) -> &JsValue {
-        self.js.unchecked_ref()
-    }
+    pub fn as_js_value(&self) -> &JsValue { unreachable!() 
+
+}
 }
 
 /// Methods for creating and managing `'static` closures.
@@ -242,9 +242,9 @@ where
     pub fn new<F>(t: F) -> Self
     where
         F: IntoWasmClosure<T> + MaybeUnwindSafe + 'static,
-    {
-        Self::own(t)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new static owned `ScopedClosure<'static, T>` from the provided
     /// Rust function, with panic unwind support.
@@ -263,9 +263,9 @@ where
     pub fn own<F>(t: F) -> Self
     where
         F: IntoWasmClosure<T> + MaybeUnwindSafe + 'static,
-    {
-        Self::wrap_maybe_aborting::<true>(Box::new(t))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new owned `'static` closure that aborts on panic.
     ///
@@ -284,9 +284,9 @@ where
     pub fn own_aborting<F>(t: F) -> Self
     where
         F: IntoWasmClosure<T> + 'static,
-    {
-        Self::wrap_maybe_aborting::<false>(Box::new(t))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new static owned `ScopedClosure<'static, T>` from the provided
     /// Rust function, with panic unwind support.
@@ -303,9 +303,9 @@ where
     pub fn own_assert_unwind_safe<F>(t: F) -> Self
     where
         F: IntoWasmClosure<T> + 'static,
-    {
-        Self::wrap_maybe_aborting::<true>(Box::new(t))
-    }
+    { unreachable!() 
+
+}
 
     /// A more direct version of `Closure::new` which creates a `Closure` from
     /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
@@ -317,9 +317,9 @@ where
     pub fn wrap<F>(data: Box<F>) -> Self
     where
         F: IntoWasmClosure<T> + ?Sized + MaybeUnwindSafe,
-    {
-        Self::wrap_maybe_aborting::<true>(data)
-    }
+    { unreachable!() 
+
+}
 
     /// A more direct version of `Closure::new` which creates a `Closure` from
     /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
@@ -328,9 +328,9 @@ where
     pub fn wrap_aborting<F>(data: Box<F>) -> Self
     where
         F: IntoWasmClosure<T> + ?Sized,
-    {
-        Self::wrap_maybe_aborting::<false>(data)
-    }
+    { unreachable!() 
+
+}
 
     /// A more direct version of `Closure::new` which creates a `Closure` from
     /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
@@ -342,19 +342,19 @@ where
     pub fn wrap_assert_unwind_safe<F>(data: Box<F>) -> Self
     where
         F: IntoWasmClosure<T> + ?Sized,
-    {
-        Self::wrap_maybe_aborting::<true>(data)
-    }
+    { unreachable!() 
+
+}
 
     fn wrap_maybe_aborting<const UNWIND_SAFE: bool>(
         data: Box<impl IntoWasmClosure<T> + ?Sized>,
-    ) -> Self {
-        Self {
-            js: crate::__rt::wbg_cast(OwnedClosure::<T, UNWIND_SAFE>(data.unsize())),
-            _marker: PhantomData,
-            _lifetime: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a scoped closure by borrowing an immutable `Fn` closure with
     /// panic unwind support.
@@ -416,9 +416,9 @@ where
     pub fn borrow<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRef<T> + MaybeUnwindSafe + ?Sized,
-    {
-        Self::borrow_assert_unwind_safe(t)
-    }
+    { unreachable!() 
+
+}
 
     /// Like [`borrow`](Self::borrow), but does not catch panics.
     ///
@@ -430,9 +430,9 @@ where
     pub fn borrow_aborting<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRef<T> + ?Sized,
-    {
-        Self::wrap_borrow::<_, false>(t)
-    }
+    { unreachable!() 
+
+}
 
     /// Like [`borrow`](Self::borrow), but catches panics without requiring `MaybeUnwindSafe`.
     ///
@@ -441,25 +441,25 @@ where
     pub fn borrow_assert_unwind_safe<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRef<T> + ?Sized,
-    {
-        Self::wrap_borrow::<_, true>(t)
-    }
+    { unreachable!() 
+
+}
 
     fn wrap_borrow<'a, F, const UNWIND_SAFE: bool>(t: &'a F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRef<T> + ?Sized,
-    {
-        let t: &T = t.unsize_closure_ref();
-        let (ptr, len): (u32, u32) = unsafe { mem::transmute_copy(&t) };
-        ScopedClosure {
-            js: crate::__rt::wbg_cast(BorrowedClosure::<T, UNWIND_SAFE> {
-                data: WasmSlice { ptr, len },
-                _marker: PhantomData,
-            }),
-            _marker: PhantomData,
-            _lifetime: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a scoped closure by mutably borrowing a `FnMut` closure.
     ///
@@ -495,9 +495,9 @@ where
     pub fn borrow_mut<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRefMut<T> + MaybeUnwindSafe + ?Sized,
-    {
-        Self::borrow_mut_assert_unwind_safe(t)
-    }
+    { unreachable!() 
+
+}
 
     /// Like [`borrow_mut`](Self::borrow_mut), but does not catch panics.
     ///
@@ -509,9 +509,9 @@ where
     pub fn borrow_mut_aborting<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRefMut<T> + ?Sized,
-    {
-        Self::wrap_borrow_mut::<_, false>(t)
-    }
+    { unreachable!() 
+
+}
 
     /// Like [`borrow_mut`](Self::borrow_mut), but catches panics without requiring `MaybeUnwindSafe`.
     ///
@@ -520,25 +520,25 @@ where
     pub fn borrow_mut_assert_unwind_safe<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRefMut<T> + ?Sized,
-    {
-        Self::wrap_borrow_mut::<_, true>(t)
-    }
+    { unreachable!() 
+
+}
 
     fn wrap_borrow_mut<'a, F, const UNWIND_SAFE: bool>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
     where
         F: IntoWasmClosureRefMut<T> + ?Sized,
-    {
-        let t: &mut T = t.unsize_closure_ref();
-        let (ptr, len): (u32, u32) = unsafe { mem::transmute_copy(&t) };
-        ScopedClosure {
-            js: crate::__rt::wbg_cast(BorrowedClosure::<T, UNWIND_SAFE> {
-                data: WasmSlice { ptr, len },
-                _marker: PhantomData,
-            }),
-            _marker: PhantomData,
-            _lifetime: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Release memory management of this closure from Rust to the JS GC.
     ///
@@ -560,11 +560,11 @@ where
     /// This method is only available on `'static` closures. Calling it on a
     /// borrowed `ScopedClosure` would be unsound because the closure data
     /// would become invalid when the borrow ends.
-    pub fn into_js_value(self) -> JsValue {
-        let idx = self.js.idx;
-        mem::forget(self);
-        JsValue::_new(idx)
-    }
+    pub fn into_js_value(self) -> JsValue { unreachable!() 
+
+
+
+}
 
     /// Same as `mem::forget(self)`.
     ///
@@ -575,9 +575,9 @@ where
     /// This method is only available on `'static` closures. Calling it on a borrowed
     /// `ScopedClosure` would be unsound because the closure data would become invalid
     /// when the borrow ends.
-    pub fn forget(self) {
-        mem::forget(self);
-    }
+    pub fn forget(self) { unreachable!() 
+
+}
 
     /// Create a `Closure` from a function that can only be called once.
     ///
@@ -612,9 +612,9 @@ where
     pub fn once<F, A, R>(fn_once: F) -> Self
     where
         F: WasmClosureFnOnce<T, A, R> + MaybeUnwindSafe,
-    {
-        Closure::wrap_maybe_aborting::<true>(fn_once.into_fn_mut())
-    }
+    { unreachable!() 
+
+}
 
     /// Create a `Closure` from a function that can only be called once.
     ///
@@ -639,9 +639,9 @@ where
     pub fn once_aborting<F, A, R>(fn_once: F) -> Self
     where
         F: WasmClosureFnOnceAbort<T, A, R>,
-    {
-        Closure::wrap_maybe_aborting::<false>(fn_once.into_fn_mut())
-    }
+    { unreachable!() 
+
+}
 
     /// Create a `Closure` from a function that can only be called once,
     /// with panic unwind support.
@@ -663,9 +663,9 @@ where
     pub fn once_assert_unwind_safe<F, A, R>(fn_once: F) -> Self
     where
         F: WasmClosureFnOnceAbort<T, A, R>,
-    {
-        Closure::wrap_maybe_aborting::<true>(fn_once.into_fn_mut())
-    }
+    { unreachable!() 
+
+}
 
     // TODO: Update once closures to be generated on construction as once
     // closures instead of using wrap(). Then we can share the same into_js()
@@ -696,9 +696,9 @@ where
     pub fn once_into_js<F, A, R>(fn_once: F) -> JsValue
     where
         F: WasmClosureFnOnce<T, A, R> + MaybeUnwindSafe,
-    {
-        fn_once.into_js_function()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A trait for converting an `FnOnce(A...) -> R` into a `FnMut(A...) -> R` that
@@ -720,9 +720,9 @@ pub trait WasmClosureFnOnceAbort<FnMut: ?Sized, A, R>: 'static {
 }
 
 impl<T: ?Sized> AsRef<JsValue> for ScopedClosure<'_, T> {
-    fn as_ref(&self) -> &JsValue {
-        &self.js
-    }
+    fn as_ref(&self) -> &JsValue { unreachable!() 
+
+}
 }
 
 /// Internal representation of an owned closure sent to JS.
@@ -768,12 +768,12 @@ where
     T: WasmClosure + ?Sized,
 {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(CLOSURE);
-        inform(1);
-        inform(T::IS_MUT as u32);
-        T::describe_invoke::<UNWIND_SAFE>();
-    }
+    fn describe() { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, const UNWIND_SAFE: bool> WasmDescribe for BorrowedClosure<T, UNWIND_SAFE>
@@ -781,12 +781,12 @@ where
     T: WasmClosure + ?Sized,
 {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(CLOSURE);
-        inform(0);
-        inform(T::IS_MUT as u32);
-        T::describe_invoke::<UNWIND_SAFE>();
-    }
+    fn describe() { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, const UNWIND_SAFE: bool> IntoWasmAbi for OwnedClosure<T, UNWIND_SAFE>
@@ -795,13 +795,13 @@ where
 {
     type Abi = WasmSlice;
 
-    fn into_abi(self) -> WasmSlice {
-        let (a, b): (usize, usize) = unsafe { mem::transmute_copy(&ManuallyDrop::new(self)) };
-        WasmSlice {
-            ptr: a as u32,
-            len: b as u32,
-        }
-    }
+    fn into_abi(self) -> WasmSlice { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const UNWIND_SAFE: bool> IntoWasmAbi for BorrowedClosure<T, UNWIND_SAFE>
@@ -809,9 +809,9 @@ where
     T: WasmClosure + ?Sized,
 {
     type Abi = WasmSlice;
-    fn into_abi(self) -> WasmSlice {
-        self.data
-    }
+    fn into_abi(self) -> WasmSlice { unreachable!() 
+
+}
 }
 
 impl<T> WasmDescribe for ScopedClosure<'_, T>
@@ -819,9 +819,9 @@ where
     T: WasmClosure + ?Sized,
 {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe() {
-        inform(EXTERNREF);
-    }
+    fn describe() { unreachable!() 
+
+}
 }
 
 // `ScopedClosure` can be passed by reference to imports (for any lifetime).
@@ -831,18 +831,18 @@ where
 {
     type Abi = u32;
 
-    fn into_abi(self) -> u32 {
-        (&self.js).into_abi()
-    }
+    fn into_abi(self) -> u32 { unreachable!() 
+
+}
 }
 
 impl<T> OptionIntoWasmAbi for &ScopedClosure<'_, T>
 where
     T: WasmClosure + ?Sized,
 {
-    fn none() -> Self::Abi {
-        0
-    }
+    fn none() -> Self::Abi { unreachable!() 
+
+}
 }
 
 /// `'static` closures can be passed by value to JS, transferring ownership.
@@ -869,45 +869,45 @@ where
 {
     type Abi = u32;
 
-    fn into_abi(self) -> u32 {
-        let idx = self.js.idx;
-        mem::forget(self);
-        idx
-    }
+    fn into_abi(self) -> u32 { unreachable!() 
+
+
+
+}
 }
 
 impl<T> OptionIntoWasmAbi for ScopedClosure<'static, T>
 where
     T: WasmClosure + ?Sized,
 {
-    fn none() -> Self::Abi {
-        0
-    }
+    fn none() -> Self::Abi { unreachable!() 
+
+}
 }
 
-fn _check() {
-    fn _assert<T: IntoWasmAbi>() {}
-    // ScopedClosure by reference (any lifetime)
-    _assert::<&ScopedClosure<dyn Fn()>>();
-    _assert::<&ScopedClosure<dyn Fn(String)>>();
-    _assert::<&ScopedClosure<dyn Fn() -> String>>();
-    _assert::<&ScopedClosure<dyn FnMut()>>();
-    _assert::<&ScopedClosure<dyn FnMut(String)>>();
-    _assert::<&ScopedClosure<dyn FnMut() -> String>>();
-    // ScopedClosure by value (only 'static)
-    _assert::<ScopedClosure<'static, dyn Fn()>>();
-    _assert::<ScopedClosure<'static, dyn FnMut()>>();
-    _assert::<Closure<dyn Fn()>>();
-    _assert::<Closure<dyn FnMut()>>();
+fn _check() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T> fmt::Debug for ScopedClosure<'_, T>
 where
     T: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Closure {{ ... }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An internal trait for the `Closure` type.
@@ -934,9 +934,9 @@ unsafe impl<T: WasmClosure> WasmClosure for AssertUnwindSafe<T> {
     type Static = T::Static;
     const IS_MUT: bool = T::IS_MUT;
     type AsMut = T::AsMut;
-    fn describe_invoke<const UNWIND_SAFE: bool>() {
-        T::describe_invoke::<UNWIND_SAFE>();
-    }
+    fn describe_invoke<const UNWIND_SAFE: bool>() { unreachable!() 
+
+}
 }
 
 /// An internal trait for the `Closure` type.
@@ -949,9 +949,9 @@ pub trait IntoWasmClosure<T: ?Sized> {
 }
 
 impl<T: ?Sized + WasmClosure> IntoWasmClosure<T> for T {
-    fn unsize(self: Box<Self>) -> Box<T> {
-        self
-    }
+    fn unsize(self: Box<Self>) -> Box<T> { unreachable!() 
+
+}
 }
 
 /// Trait for converting a reference to a closure into a trait object reference.
@@ -977,18 +977,18 @@ impl<T: ?Sized, F> IntoWasmClosureRef<T> for AssertUnwindSafe<F>
 where
     F: IntoWasmClosureRef<T>,
 {
-    fn unsize_closure_ref(&self) -> &T {
-        self.0.unsize_closure_ref()
-    }
+    fn unsize_closure_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized, F> IntoWasmClosureRefMut<T> for AssertUnwindSafe<F>
 where
     F: IntoWasmClosureRefMut<T>,
 {
-    fn unsize_closure_ref(&mut self) -> &mut T {
-        self.0.unsize_closure_ref()
-    }
+    fn unsize_closure_ref(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // In ScopedClosure, the Rust closure type is the phantom type that erases.

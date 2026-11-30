@@ -112,15 +112,15 @@ cfg_io_source! {
 }
 
 impl AsFd for Selector {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.ep.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl AsRawFd for Selector {
-    fn as_raw_fd(&self) -> RawFd {
-        self.ep.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 fn interests_to_epoll(interests: Interest) -> u32 {
@@ -189,49 +189,49 @@ pub mod event {
         (event.events as libc::c_int & libc::EPOLLPRI) != 0
     }
 
-    pub fn is_aio(_: &Event) -> bool {
-        // Not supported in the kernel, only in libc.
-        false
-    }
+    pub fn is_aio(_: &Event) -> bool { unreachable!() 
 
-    pub fn is_lio(_: &Event) -> bool {
-        // Not supported.
-        false
-    }
 
-    pub fn debug_details(f: &mut fmt::Formatter<'_>, event: &Event) -> fmt::Result {
-        #[allow(clippy::trivially_copy_pass_by_ref)]
-        fn check_events(got: &u32, want: &libc::c_int) -> bool {
-            (*got as libc::c_int & want) != 0
-        }
-        debug_detail!(
-            EventsDetails(u32),
-            check_events,
-            libc::EPOLLIN,
-            libc::EPOLLPRI,
-            libc::EPOLLOUT,
-            libc::EPOLLRDNORM,
-            libc::EPOLLRDBAND,
-            libc::EPOLLWRNORM,
-            libc::EPOLLWRBAND,
-            libc::EPOLLMSG,
-            libc::EPOLLERR,
-            libc::EPOLLHUP,
-            libc::EPOLLET,
-            libc::EPOLLRDHUP,
-            libc::EPOLLONESHOT,
-            libc::EPOLLEXCLUSIVE,
-            libc::EPOLLWAKEUP,
-            libc::EPOLL_CLOEXEC,
-        );
+}
 
-        // Can't reference fields in packed structures.
-        let e_u64 = event.u64;
-        f.debug_struct("epoll_event")
-            .field("events", &EventsDetails(event.events))
-            .field("u64", &e_u64)
-            .finish()
-    }
+    pub fn is_lio(_: &Event) -> bool { unreachable!() 
+
+
+}
+
+    pub fn debug_details(f: &mut fmt::Formatter<'_>, event: &Event) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // No special requirement from the implementation around waking.

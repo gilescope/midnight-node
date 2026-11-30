@@ -67,13 +67,13 @@ impl<T: Config> frame_decode::extrinsics::TransactionExtension<PortableRegistry>
         _type_id: u32,
         _type_resolver: &PortableRegistry,
         v: &mut Vec<u8>,
-    ) -> Result<(), frame_decode::extrinsics::TransactionExtensionError> {
-        // This extension is never encoded to the signer payload, and extensions
-        // prior to this are ignored when creating said payload, so clear anything
-        // we've seen so far.
-        v.clear();
-        Ok(())
-    }
+    ) -> Result<(), frame_decode::extrinsics::TransactionExtensionError> { unreachable!() 
+
+
+
+
+
+}
     fn encode_implicit_to(
         &self,
         _type_id: u32,
@@ -163,12 +163,12 @@ pub enum CheckMetadataHashMode {
 
 impl CheckMetadataHashMode {
     /// Is metadata checking enabled or disabled for this transaction?
-    pub fn is_enabled(&self) -> bool {
-        match self {
-            CheckMetadataHashMode::Disabled => false,
-            CheckMetadataHashMode::Enabled => true,
-        }
-    }
+    pub fn is_enabled(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// The [`CheckSpecVersion`] transaction extension.
@@ -453,9 +453,9 @@ impl<T: Config> Default for CheckMortalityParams<T> {
 
 impl<T: Config> CheckMortalityParams<T> {
     /// Configure a transaction that will be mortal for the number of blocks given.
-    pub fn mortal(for_n_blocks: u64) -> Self {
-        Self(CheckMortalityParamsInner::MortalForBlocks(for_n_blocks))
-    }
+    pub fn mortal(for_n_blocks: u64) -> Self { unreachable!() 
+
+}
 
     /// Configure a transaction that will be mortal for the number of blocks given,
     /// and from the block details provided. Prefer to use [`CheckMortalityParams::mortal()`]
@@ -464,17 +464,17 @@ impl<T: Config> CheckMortalityParams<T> {
         for_n_blocks: u64,
         from_block_n: u64,
         from_block_hash: HashFor<T>,
-    ) -> Self {
-        Self(CheckMortalityParamsInner::MortalFromBlock {
-            for_n_blocks,
-            from_block_n,
-            from_block_hash,
-        })
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
     /// An immortal transaction.
-    pub fn immortal() -> Self {
-        Self(CheckMortalityParamsInner::Immortal)
-    }
+    pub fn immortal() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> Params<T> for CheckMortalityParams<T> {
@@ -506,14 +506,14 @@ pub struct ChargeAssetTxPayment<T: Config> {
 
 impl<T: Config> ChargeAssetTxPayment<T> {
     /// Tip to the extrinsic author in the native chain token.
-    pub fn tip(&self) -> u128 {
-        self.tip.0
-    }
+    pub fn tip(&self) -> u128 { unreachable!() 
+
+}
 
     /// Tip to the extrinsic author using the asset ID given.
-    pub fn asset_id(&self) -> Option<&T::AssetId> {
-        self.asset_id.as_ref()
-    }
+    pub fn asset_id(&self) -> Option<&T::AssetId> { unreachable!() 
+
+}
 }
 
 impl<T: Config> TransactionExtension<T> for ChargeAssetTxPayment<T> {
@@ -574,12 +574,12 @@ impl<T: Config> Default for ChargeAssetTxPaymentParams<T> {
 
 impl<T: Config> ChargeAssetTxPaymentParams<T> {
     /// Don't provide a tip to the extrinsic author.
-    pub fn no_tip() -> Self {
-        ChargeAssetTxPaymentParams {
-            tip: 0,
-            asset_id: None,
-        }
-    }
+    pub fn no_tip() -> Self { unreachable!() 
+
+
+
+
+}
     /// Tip the extrinsic author in the native chain token.
     pub fn tip(tip: u128) -> Self {
         ChargeAssetTxPaymentParams {
@@ -606,9 +606,9 @@ pub struct ChargeTransactionPayment {
 
 impl ChargeTransactionPayment {
     /// Tip to the extrinsic author in the native chain token.
-    pub fn tip(&self) -> u128 {
-        self.tip.0
-    }
+    pub fn tip(&self) -> u128 { unreachable!() 
+
+}
 }
 
 impl<T: Config> TransactionExtension<T> for ChargeTransactionPayment {
@@ -656,9 +656,9 @@ pub struct ChargeTransactionPaymentParams {
 
 impl ChargeTransactionPaymentParams {
     /// Don't provide a tip to the extrinsic author.
-    pub fn no_tip() -> Self {
-        ChargeTransactionPaymentParams { tip: 0 }
-    }
+    pub fn no_tip() -> Self { unreachable!() 
+
+}
     /// Tip the extrinsic author in the native chain token.
     pub fn tip(tip: u128) -> Self {
         ChargeTransactionPaymentParams { tip }

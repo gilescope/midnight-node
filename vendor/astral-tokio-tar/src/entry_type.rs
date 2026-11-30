@@ -88,9 +88,9 @@ impl EntryType {
     }
 
     /// Creates a new entry type representing a hard link.
-    pub fn hard_link() -> EntryType {
-        EntryType::Link
-    }
+    pub fn hard_link() -> EntryType { unreachable!() 
+
+}
 
     /// Creates a new entry type representing a symlink.
     pub fn symlink() -> EntryType {
@@ -118,72 +118,72 @@ impl EntryType {
     }
 
     /// Creates a new entry type representing a contiguous file.
-    pub fn contiguous() -> EntryType {
-        EntryType::Continuous
-    }
+    pub fn contiguous() -> EntryType { unreachable!() 
+
+}
 
     /// Returns whether this type represents a regular file.
-    pub fn is_file(self) -> bool {
-        self == EntryType::Regular
-    }
+    pub fn is_file(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a hard link.
-    pub fn is_hard_link(self) -> bool {
-        self == EntryType::Link
-    }
+    pub fn is_hard_link(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a symlink.
-    pub fn is_symlink(self) -> bool {
-        self == EntryType::Symlink
-    }
+    pub fn is_symlink(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a character special device.
-    pub fn is_character_special(self) -> bool {
-        self == EntryType::Char
-    }
+    pub fn is_character_special(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a block special device.
-    pub fn is_block_special(self) -> bool {
-        self == EntryType::Block
-    }
+    pub fn is_block_special(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a directory.
-    pub fn is_dir(self) -> bool {
-        self == EntryType::Directory
-    }
+    pub fn is_dir(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a FIFO.
-    pub fn is_fifo(self) -> bool {
-        self == EntryType::Fifo
-    }
+    pub fn is_fifo(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a contiguous file.
-    pub fn is_contiguous(self) -> bool {
-        self == EntryType::Continuous
-    }
+    pub fn is_contiguous(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a GNU long name header.
-    pub fn is_gnu_longname(self) -> bool {
-        self == EntryType::GNULongName
-    }
+    pub fn is_gnu_longname(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a GNU sparse header.
-    pub fn is_gnu_sparse(self) -> bool {
-        self == EntryType::GNUSparse
-    }
+    pub fn is_gnu_sparse(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a GNU long link header.
-    pub fn is_gnu_longlink(self) -> bool {
-        self == EntryType::GNULongLink
-    }
+    pub fn is_gnu_longlink(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a GNU long name header.
-    pub fn is_pax_global_extensions(self) -> bool {
-        self == EntryType::XGlobalHeader
-    }
+    pub fn is_pax_global_extensions(self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether this type represents a GNU long link header.
-    pub fn is_pax_local_extensions(self) -> bool {
-        self == EntryType::XHeader
-    }
+    pub fn is_pax_local_extensions(self) -> bool { unreachable!() 
+
+}
 }

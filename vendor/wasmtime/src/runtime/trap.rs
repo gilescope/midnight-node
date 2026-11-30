@@ -235,18 +235,18 @@ impl WasmBacktrace {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn capture(store: impl AsContext) -> WasmBacktrace {
-        let store = store.as_context();
-        if store.engine().config().wasm_backtrace {
-            Self::force_capture(store)
-        } else {
-            WasmBacktrace {
-                wasm_trace: Vec::new(),
-                hint_wasm_backtrace_details_env: false,
-                _runtime_trace: crate::runtime::vm::Backtrace::empty(),
-            }
-        }
-    }
+    pub fn capture(store: impl AsContext) -> WasmBacktrace { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Unconditionally captures a trace of the WebAssembly frames on the stack
     /// for the provided store.
@@ -254,10 +254,10 @@ impl WasmBacktrace {
     /// Same as [`WasmBacktrace::capture`] except that it disregards the
     /// [`Config::wasm_backtrace`](crate::Config::wasm_backtrace) setting and
     /// always captures a backtrace.
-    pub fn force_capture(store: impl AsContext) -> WasmBacktrace {
-        let store = store.as_context();
-        Self::from_captured(store.0, crate::runtime::vm::Backtrace::new(store.0), None)
-    }
+    pub fn force_capture(store: impl AsContext) -> WasmBacktrace { unreachable!() 
+
+
+}
 
     fn from_captured(
         store: &StoreOpaque,
@@ -340,9 +340,9 @@ impl WasmBacktrace {
 
     /// Returns a list of function frames in WebAssembly this backtrace
     /// represents.
-    pub fn frames(&self) -> &[FrameInfo] {
-        self.wasm_trace.as_slice()
-    }
+    pub fn frames(&self) -> &[FrameInfo] { unreachable!() 
+
+}
 }
 
 impl fmt::Display for WasmBacktrace {
@@ -561,10 +561,10 @@ impl FrameInfo {
     /// controlled by the
     /// [`Config::generate_address_map`](crate::Config::generate_address_map)
     /// configuration option.
-    pub fn func_offset(&self) -> Option<usize> {
-        let instr_offset = self.instr?.file_offset()?;
-        Some((instr_offset - self.func_start.file_offset()?) as usize)
-    }
+    pub fn func_offset(&self) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Returns the debug symbols found, if any, for this function frame.
     ///

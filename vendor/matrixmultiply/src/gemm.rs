@@ -134,14 +134,14 @@ pub unsafe fn cgemm(
     b: *const c32, rsb: isize, csb: isize,
     beta: c32,
     c: *mut c32, rsc: isize, csc: isize)
-{
-    let _ = (flaga, flagb);
-    cgemm_kernel::detect(GemmParameters { m, k, n,
-                alpha,
-                a, rsa, csa,
-                b, rsb, csb,
-                beta,
-                c, rsc, csc})
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "cgemm")]
@@ -171,14 +171,14 @@ pub unsafe fn zgemm(
     b: *const c64, rsb: isize, csb: isize,
     beta: c64,
     c: *mut c64, rsc: isize, csc: isize)
-{
-    let _ = (flaga, flagb);
-    zgemm_kernel::detect(GemmParameters { m, k, n,
-                alpha,
-                a, rsa, csa,
-                b, rsb, csb,
-                beta,
-                c, rsc, csc})
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 struct GemmParameters<T> {

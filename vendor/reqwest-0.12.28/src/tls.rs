@@ -102,24 +102,24 @@ enum ClientCert {
 }
 
 impl Clone for ClientCert {
-    fn clone(&self) -> Self {
-        match self {
-            #[cfg(feature = "native-tls")]
-            Self::Pkcs8(i) => Self::Pkcs8(i.clone()),
-            #[cfg(feature = "native-tls")]
-            Self::Pkcs12(i) => Self::Pkcs12(i.clone()),
-            #[cfg(feature = "__rustls")]
-            ClientCert::Pem { key, certs } => ClientCert::Pem {
-                key: key.clone_key(),
-                certs: certs.clone(),
-            },
-            #[cfg_attr(
-                any(feature = "native-tls", feature = "__rustls"),
-                allow(unreachable_patterns)
-            )]
-            _ => unreachable!(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Certificate {
@@ -139,14 +139,14 @@ impl Certificate {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_der(der: &[u8]) -> crate::Result<Certificate> {
-        Ok(Certificate {
-            #[cfg(feature = "default-tls")]
-            native: native_tls_crate::Certificate::from_der(der).map_err(crate::error::builder)?,
-            #[cfg(feature = "__rustls")]
-            original: Cert::Der(der.to_owned()),
-        })
-    }
+    pub fn from_der(der: &[u8]) -> crate::Result<Certificate> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a `Certificate` from a PEM encoded certificate
     ///
@@ -164,14 +164,14 @@ impl Certificate {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_pem(pem: &[u8]) -> crate::Result<Certificate> {
-        Ok(Certificate {
-            #[cfg(feature = "default-tls")]
-            native: native_tls_crate::Certificate::from_pem(pem).map_err(crate::error::builder)?,
-            #[cfg(feature = "__rustls")]
-            original: Cert::Pem(pem.to_owned()),
-        })
-    }
+    pub fn from_pem(pem: &[u8]) -> crate::Result<Certificate> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a collection of `Certificate`s from a PEM encoded certificate bundle.
     /// Example byte sources may be `.crt`, `.cer` or `.pem` files.
@@ -190,19 +190,19 @@ impl Certificate {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn from_pem_bundle(pem_bundle: &[u8]) -> crate::Result<Vec<Certificate>> {
-        let mut reader = BufReader::new(pem_bundle);
+    pub fn from_pem_bundle(pem_bundle: &[u8]) -> crate::Result<Vec<Certificate>> { unreachable!() 
 
-        Self::read_pem_certs(&mut reader)?
-            .iter()
-            .map(|cert_vec| Certificate::from_der(cert_vec))
-            .collect::<crate::Result<Vec<Certificate>>>()
-    }
+
+
+
+
+
+}
 
     #[cfg(feature = "default-tls")]
-    pub(crate) fn add_to_native_tls(self, tls: &mut native_tls_crate::TlsConnectorBuilder) {
-        tls.add_root_certificate(self.native);
-    }
+    pub(crate) fn add_to_native_tls(self, tls: &mut native_tls_crate::TlsConnectorBuilder) { unreachable!() 
+
+}
 
     #[cfg(feature = "__rustls")]
     pub(crate) fn add_to_rustls(
@@ -271,14 +271,14 @@ impl Identity {
     ///
     /// This requires the `native-tls` Cargo feature enabled.
     #[cfg(feature = "native-tls")]
-    pub fn from_pkcs12_der(der: &[u8], password: &str) -> crate::Result<Identity> {
-        Ok(Identity {
-            inner: ClientCert::Pkcs12(
-                native_tls_crate::Identity::from_pkcs12(der, password)
-                    .map_err(crate::error::builder)?,
-            ),
-        })
-    }
+    pub fn from_pkcs12_der(der: &[u8], password: &str) -> crate::Result<Identity> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parses a chain of PEM encoded X509 certificates, with the leaf certificate first.
     /// `key` is a PEM encoded PKCS #8 formatted private key for the leaf certificate.
@@ -305,13 +305,13 @@ impl Identity {
     ///
     /// This requires the `native-tls` Cargo feature enabled.
     #[cfg(feature = "native-tls")]
-    pub fn from_pkcs8_pem(pem: &[u8], key: &[u8]) -> crate::Result<Identity> {
-        Ok(Identity {
-            inner: ClientCert::Pkcs8(
-                native_tls_crate::Identity::from_pkcs8(pem, key).map_err(crate::error::builder)?,
-            ),
-        })
-    }
+    pub fn from_pkcs8_pem(pem: &[u8], key: &[u8]) -> crate::Result<Identity> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses PEM encoded private key and certificate.
     ///
@@ -339,63 +339,63 @@ impl Identity {
     ///
     /// This requires the `rustls-tls(-...)` Cargo feature enabled.
     #[cfg(feature = "__rustls")]
-    pub fn from_pem(buf: &[u8]) -> crate::Result<Identity> {
-        use rustls_pki_types::{pem::SectionKind, PrivateKeyDer};
-        use std::io::Cursor;
+    pub fn from_pem(buf: &[u8]) -> crate::Result<Identity> { unreachable!() 
 
-        let (key, certs) = {
-            let mut pem = Cursor::new(buf);
-            let mut sk = Vec::<rustls_pki_types::PrivateKeyDer>::new();
-            let mut certs = Vec::<rustls_pki_types::CertificateDer>::new();
 
-            while let Some((kind, data)) =
-                rustls_pki_types::pem::from_buf(&mut pem).map_err(|_| {
-                    crate::error::builder(TLSError::General(String::from(
-                        "Invalid identity PEM file",
-                    )))
-                })?
-            {
-                match kind {
-                    SectionKind::Certificate => certs.push(data.into()),
-                    SectionKind::PrivateKey => sk.push(PrivateKeyDer::Pkcs8(data.into())),
-                    SectionKind::RsaPrivateKey => sk.push(PrivateKeyDer::Pkcs1(data.into())),
-                    SectionKind::EcPrivateKey => sk.push(PrivateKeyDer::Sec1(data.into())),
-                    _ => {
-                        return Err(crate::error::builder(TLSError::General(String::from(
-                            "No valid certificate was found",
-                        ))))
-                    }
-                }
-            }
 
-            if let (Some(sk), false) = (sk.pop(), certs.is_empty()) {
-                (sk, certs)
-            } else {
-                return Err(crate::error::builder(TLSError::General(String::from(
-                    "private key or certificate not found",
-                ))));
-            }
-        };
 
-        Ok(Identity {
-            inner: ClientCert::Pem { key, certs },
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "native-tls")]
     pub(crate) fn add_to_native_tls(
         self,
         tls: &mut native_tls_crate::TlsConnectorBuilder,
-    ) -> crate::Result<()> {
-        match self.inner {
-            ClientCert::Pkcs12(id) | ClientCert::Pkcs8(id) => {
-                tls.identity(id);
-                Ok(())
-            }
-            #[cfg(feature = "__rustls")]
-            ClientCert::Pem { .. } => Err(crate::error::builder("incompatible TLS identity type")),
-        }
-    }
+    ) -> crate::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "__rustls")]
     pub(crate) fn add_to_rustls(
@@ -441,12 +441,12 @@ impl CertificateRevocationList {
     ///
     /// This requires the `rustls-tls(-...)` Cargo feature enabled.
     #[cfg(feature = "__rustls")]
-    pub fn from_pem(pem: &[u8]) -> crate::Result<CertificateRevocationList> {
-        Ok(CertificateRevocationList {
-            #[cfg(feature = "__rustls")]
-            inner: rustls_pki_types::CertificateRevocationListDer::from(pem.to_vec()),
-        })
-    }
+    pub fn from_pem(pem: &[u8]) -> crate::Result<CertificateRevocationList> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a collection of `CertificateRevocationList`s from a PEM encoded CRL bundle.
     /// Example byte sources may be `.crl` or `.pem` files.
@@ -470,14 +470,14 @@ impl CertificateRevocationList {
     ///
     /// This requires the `rustls-tls(-...)` Cargo feature enabled.
     #[cfg(feature = "__rustls")]
-    pub fn from_pem_bundle(pem_bundle: &[u8]) -> crate::Result<Vec<CertificateRevocationList>> {
-        rustls_pki_types::CertificateRevocationListDer::pem_slice_iter(pem_bundle)
-            .map(|result| match result {
-                Ok(crl) => Ok(CertificateRevocationList { inner: crl }),
-                Err(_) => Err(crate::error::builder("invalid crl encoding")),
-            })
-            .collect::<crate::Result<Vec<CertificateRevocationList>>>()
-    }
+    pub fn from_pem_bundle(pem_bundle: &[u8]) -> crate::Result<Vec<CertificateRevocationList>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "__rustls")]
     pub(crate) fn as_rustls_crl<'a>(&self) -> rustls_pki_types::CertificateRevocationListDer<'a> {
@@ -486,22 +486,22 @@ impl CertificateRevocationList {
 }
 
 impl fmt::Debug for Certificate {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Certificate").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Identity {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Identity").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "__rustls")]
 impl fmt::Debug for CertificateRevocationList {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("CertificateRevocationList").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A TLS protocol version.
@@ -530,14 +530,14 @@ impl Version {
     pub const TLS_1_3: Version = Version(InnerVersion::Tls1_3);
 
     #[cfg(feature = "default-tls")]
-    pub(crate) fn to_native_tls(self) -> Option<native_tls_crate::Protocol> {
-        match self.0 {
-            InnerVersion::Tls1_0 => Some(native_tls_crate::Protocol::Tlsv10),
-            InnerVersion::Tls1_1 => Some(native_tls_crate::Protocol::Tlsv11),
-            InnerVersion::Tls1_2 => Some(native_tls_crate::Protocol::Tlsv12),
-            InnerVersion::Tls1_3 => None,
-        }
-    }
+    pub(crate) fn to_native_tls(self) -> Option<native_tls_crate::Protocol> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "__rustls")]
     pub(crate) fn from_rustls(version: rustls::ProtocolVersion) -> Option<Self> {
@@ -569,20 +569,20 @@ pub(crate) enum TlsBackend {
 }
 
 impl fmt::Debug for TlsBackend {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            #[cfg(feature = "default-tls")]
-            TlsBackend::Default => write!(f, "Default"),
-            #[cfg(feature = "native-tls")]
-            TlsBackend::BuiltNativeTls(_) => write!(f, "BuiltNativeTls"),
-            #[cfg(feature = "__rustls")]
-            TlsBackend::Rustls => write!(f, "Rustls"),
-            #[cfg(feature = "__rustls")]
-            TlsBackend::BuiltRustls(_) => write!(f, "BuiltRustls"),
-            #[cfg(any(feature = "native-tls", feature = "__rustls",))]
-            TlsBackend::UnknownPreconfigured => write!(f, "UnknownPreconfigured"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(clippy::derivable_impls)]
@@ -731,15 +731,15 @@ pub struct TlsInfo {
 
 impl TlsInfo {
     /// Get the DER encoded leaf certificate of the peer.
-    pub fn peer_certificate(&self) -> Option<&[u8]> {
-        self.peer_certificate.as_ref().map(|der| &der[..])
-    }
+    pub fn peer_certificate(&self) -> Option<&[u8]> { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for TlsInfo {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        f.debug_struct("TlsInfo").finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

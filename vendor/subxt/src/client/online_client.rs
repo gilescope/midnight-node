@@ -36,12 +36,12 @@ struct OnlineClientInner<T: Config> {
 }
 
 impl<T: Config> std::fmt::Debug for OnlineClientInner<T> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("OnlineClientInner")
-            .field("config", &"<config>")
-            .field("backend", &"Arc<backend impl>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Config> OnlineClient<T> {
@@ -51,17 +51,17 @@ impl<T: Config> OnlineClient<T> {
     pub async fn new() -> Result<OnlineClient<T>, OnlineClientError>
     where
         T: Default,
-    {
-        OnlineClient::new_with_config(Default::default()).await
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new [`OnlineClient`] using the provided configuration which
     /// connects to a local running node on `ws://127.0.0.1:9944`.
     #[cfg(all(feature = "jsonrpsee", feature = "runtime"))]
-    pub async fn new_with_config(config: T) -> Result<OnlineClient<T>, OnlineClientError> {
-        let url = "ws://127.0.0.1:9944";
-        OnlineClient::from_url_with_config(config, url).await
-    }
+    pub async fn new_with_config(config: T) -> Result<OnlineClient<T>, OnlineClientError> { unreachable!() 
+
+
+}
 
     /// Construct a new [`OnlineClient`] using default configuration and
     /// connecting to the given URL.
@@ -69,9 +69,9 @@ impl<T: Config> OnlineClient<T> {
     pub async fn from_url(url: impl AsRef<str>) -> Result<OnlineClient<T>, OnlineClientError>
     where
         T: Default,
-    {
-        OnlineClient::from_url_with_config(Default::default(), url).await
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new [`OnlineClient`] using the provided configuration and
     /// connecting to the given URL.
@@ -79,15 +79,15 @@ impl<T: Config> OnlineClient<T> {
     pub async fn from_url_with_config(
         config: T,
         url: impl AsRef<str>,
-    ) -> Result<OnlineClient<T>, OnlineClientError> {
-        let url_str = url.as_ref();
-        if !subxt_rpcs::utils::url_is_secure(url_str).map_err(OnlineClientError::RpcError)? {
-            return Err(OnlineClientError::RpcError(subxt_rpcs::Error::InsecureUrl(
-                url_str.to_string(),
-            )));
-        }
-        OnlineClient::from_insecure_url_with_config(config, url).await
-    }
+    ) -> Result<OnlineClient<T>, OnlineClientError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Construct a new [`OnlineClient`] using default configuration and
     /// connecting to the given URL.
@@ -151,9 +151,9 @@ impl<T: Config> OnlineClient<T> {
     ) -> Result<OnlineClient<T>, OnlineClientError>
     where
         T: Default,
-    {
-        OnlineClient::from_backend_with_config(Default::default(), backend).await
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new [`OnlineClient`] by providing an underlying [`Backend`]
     /// implementation to power it and some chain configuration.
@@ -179,9 +179,9 @@ impl<T: Config> OnlineClient<T> {
     }
 
     /// Return the genesis hash of the connected chain.
-    pub fn genesis_hash(&self) -> HashFor<T> {
-        self.inner.genesis_hash
-    }
+    pub fn genesis_hash(&self) -> HashFor<T> { unreachable!() 
+
+}
 
     /// Construct, sign and submit transactions. This is an alias for `self.at_current_block().await?.transactions()`.
     pub async fn transactions(
@@ -203,68 +203,68 @@ impl<T: Config> OnlineClient<T> {
     /// **Note:** You probably want to use [`Self::stream_blocks()`] most of
     /// the time. Blocks returned here may be pruned at any time and become inaccessible,
     /// leading to errors when trying to work with them.
-    pub async fn stream_all_blocks(&self) -> Result<Blocks<T>, BlocksError> {
-        // We need a hasher to know how to hash things. Thus, we need metadata to instantiate
-        // the hasher, so let's use the current block.
-        let current_block = self
-            .at_current_block()
-            .await
-            .map_err(BlocksError::CannotGetCurrentBlock)?;
-        let hasher = current_block.client.hasher.clone();
+    pub async fn stream_all_blocks(&self) -> Result<Blocks<T>, BlocksError> { unreachable!() 
 
-        let stream = self
-            .inner
-            .backend
-            .stream_all_block_headers(hasher)
-            .await
-            .map_err(BlocksError::CannotGetBlockHeaderStream)?;
 
-        Ok(Blocks::from_headers_stream(self.clone(), stream))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Obtain a stream of blocks imported by the node onto the current best fork.
     ///
     /// **Note:** You probably want to use [`Self::stream_blocks()`] most of
     /// the time. Blocks returned here may be pruned at any time and become inaccessible,
     /// leading to errors when trying to work with them.
-    pub async fn stream_best_blocks(&self) -> Result<Blocks<T>, BlocksError> {
-        // We need a hasher to know how to hash things. Thus, we need metadata to instantiate
-        // the hasher, so let's use the current block.
-        let current_block = self
-            .at_current_block()
-            .await
-            .map_err(BlocksError::CannotGetCurrentBlock)?;
-        let hasher = current_block.client.hasher.clone();
+    pub async fn stream_best_blocks(&self) -> Result<Blocks<T>, BlocksError> { unreachable!() 
 
-        let stream = self
-            .inner
-            .backend
-            .stream_best_block_headers(hasher)
-            .await
-            .map_err(BlocksError::CannotGetBlockHeaderStream)?;
 
-        Ok(Blocks::from_headers_stream(self.clone(), stream))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Obtain a stream of finalized blocks.
-    pub async fn stream_blocks(&self) -> Result<Blocks<T>, BlocksError> {
-        // We need a hasher to know how to hash things. Thus, we need metadata to instantiate
-        // the hasher, so let's use the current block.
-        let current_block = self
-            .at_current_block()
-            .await
-            .map_err(BlocksError::CannotGetCurrentBlock)?;
-        let hasher = current_block.client.hasher.clone();
+    pub async fn stream_blocks(&self) -> Result<Blocks<T>, BlocksError> { unreachable!() 
 
-        let stream = self
-            .inner
-            .backend
-            .stream_finalized_block_headers(hasher)
-            .await
-            .map_err(BlocksError::CannotGetBlockHeaderStream)?;
 
-        Ok(Blocks::from_headers_stream(self.clone(), stream))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Instantiate a client to work at the current finalized block _at the time of instantiation_.
     /// This does not track new blocks.

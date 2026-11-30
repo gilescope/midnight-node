@@ -146,12 +146,12 @@ fn known_abi() {
 }
 
 impl Display for ABI {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        match self {
-            ABI::Unsupported => write!(f, "unsupported"),
-            v => (*v as u32).fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Status of Landlock support for the running system.
@@ -656,12 +656,12 @@ pub trait Compatible: Sized + private::OptionCompatLevelMut {
     fn set_best_effort(self, best_effort: bool) -> Self
     where
         Self: Sized,
-    {
-        self.set_compatibility(match best_effort {
-            true => CompatLevel::BestEffort,
-            false => CompatLevel::HardRequirement,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[test]

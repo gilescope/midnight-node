@@ -78,13 +78,13 @@ impl<T: Config, Client: OfflineClientAtBlockT<T>> TransactionsClient<T, Client> 
     /// Create a [`SubmittableTransaction`] from some already-signed and prepared
     /// transaction bytes, and some client (anything implementing [`OfflineClientAtBlockT`]
     /// or [`OnlineClientAtBlockT`]).
-    pub fn from_bytes(&self, tx_bytes: Vec<u8>) -> SubmittableTransaction<T, Client> {
-        SubmittableTransaction {
-            client: self.client.clone(),
-            encoded: tx_bytes,
-            marker: PhantomData,
-        }
-    }
+    pub fn from_bytes(&self, tx_bytes: Vec<u8>) -> SubmittableTransaction<T, Client> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the SCALE encoded bytes representing the call data of the transaction.
     pub fn call_data<Call>(&self, call: &Call) -> Result<Vec<u8>, ExtrinsicError>
@@ -335,11 +335,11 @@ impl<T: Config, Client: OnlineClientAtBlockT<T>> TransactionsClient<T, Client> {
     ) -> Result<SignableTransaction<'call, T, Client, Call>, ExtrinsicError>
     where
         Call: Payload,
-    {
-        self.inject_account_nonce_and_block(account_id, &mut params)
-            .await?;
-        self.create_v4_signable_offline(call, params)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a signable V5 transaction, without submitting it. This can then be signed and submitted.
     ///
@@ -353,11 +353,11 @@ impl<T: Config, Client: OnlineClientAtBlockT<T>> TransactionsClient<T, Client> {
     ) -> Result<SignableTransaction<'call, T, Client, Call>, ExtrinsicError>
     where
         Call: Payload,
-    {
-        self.inject_account_nonce_and_block(account_id, &mut params)
-            .await?;
-        self.create_v5_signable_offline(call, params)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a signed transaction, without submitting it.
     pub async fn create_signed<Call, S>(
@@ -435,10 +435,10 @@ impl<T: Config, Client: OnlineClientAtBlockT<T>> TransactionsClient<T, Client> {
         Call: Payload,
         S: Signer<T>,
         <T::TransactionExtensions as TransactionExtensions<T>>::Params: DefaultParams,
-    {
-        self.sign_and_submit(call, signer, DefaultParams::default_params())
-            .await
-    }
+    { unreachable!() 
+
+
+}
 
     /// Creates and signs an transaction and submits to the chain for block inclusion.
     ///
@@ -457,12 +457,12 @@ impl<T: Config, Client: OnlineClientAtBlockT<T>> TransactionsClient<T, Client> {
     where
         Call: Payload,
         S: Signer<T>,
-    {
-        self.create_signed(call, signer, params)
-            .await?
-            .submit()
-            .await
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Fetch the block header and account nonce from the current block and use
     /// them to refine our [`TransactionExtensions::Params`].
@@ -617,9 +617,9 @@ where
 
     /// Consumes [`SubmittableTransaction`] and returns the SCALE encoded
     /// transaction bytes.
-    pub fn into_encoded(self) -> Vec<u8> {
-        self.encoded.clone()
-    }
+    pub fn into_encoded(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<T: Config, Client: OnlineClientAtBlockT<T>> SubmittableTransaction<T, Client> {
@@ -647,96 +647,96 @@ impl<T: Config, Client: OnlineClientAtBlockT<T>> SubmittableTransaction<T, Clien
     /// It's usually better to call `submit_and_watch` to get an idea of the progress of the
     /// submission and whether it's eventually successful or not. This call does not guarantee
     /// success, and is just sending the transaction to the chain.
-    pub async fn submit(&self) -> Result<HashFor<T>, ExtrinsicError> {
-        let ext_hash = self.hash();
-        let mut sub = self
-            .client
-            .backend()
-            .submit_transaction(self.encoded())
-            .await
-            .map_err(ExtrinsicError::ErrorSubmittingTransaction)?;
+    pub async fn submit(&self) -> Result<HashFor<T>, ExtrinsicError> { unreachable!() 
 
-        // If we get a bad status or error back straight away then error, else return the hash.
-        match sub.next().await {
-            Some(Ok(status)) => match status {
-                BackendTransactionStatus::Validated
-                | BackendTransactionStatus::Broadcasted
-                | BackendTransactionStatus::InBestBlock { .. }
-                | BackendTransactionStatus::NoLongerInBestBlock
-                | BackendTransactionStatus::InFinalizedBlock { .. } => Ok(ext_hash),
-                BackendTransactionStatus::Error { message } => Err(
-                    ExtrinsicError::TransactionStatusError(TransactionStatusError::Error(message)),
-                ),
-                BackendTransactionStatus::Invalid { message } => {
-                    Err(ExtrinsicError::TransactionStatusError(
-                        TransactionStatusError::Invalid(message),
-                    ))
-                }
-                BackendTransactionStatus::Dropped { message } => {
-                    Err(ExtrinsicError::TransactionStatusError(
-                        TransactionStatusError::Dropped(message),
-                    ))
-                }
-            },
-            Some(Err(e)) => Err(ExtrinsicError::TransactionStatusStreamError(e)),
-            None => Err(ExtrinsicError::UnexpectedEndOfTransactionStatusStream),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validate a transaction by submitting it to the relevant Runtime API. A transaction that is
     /// valid can be added to a block, but may still end up in an error state.
     ///
     /// Returns `Ok` with a [`ValidationResult`], which is the result of attempting to dry run the transaction.
-    pub async fn validate(&self) -> Result<ValidationResult, ExtrinsicError> {
-        let block_hash = self.client.block_ref().hash();
+    pub async fn validate(&self) -> Result<ValidationResult, ExtrinsicError> { unreachable!() 
 
-        // Approach taken from https://github.com/paritytech/json-rpc-interface-spec/issues/55.
-        let mut params = Vec::with_capacity(8 + self.encoded().len() + 8);
-        2u8.encode_to(&mut params);
-        params.extend(self.encoded().iter());
-        block_hash.encode_to(&mut params);
 
-        let res: Vec<u8> = self
-            .client
-            .backend()
-            .call(
-                "TaggedTransactionQueue_validate_transaction",
-                Some(&params),
-                block_hash,
-            )
-            .await
-            .map_err(ExtrinsicError::CannotGetValidationInfo)?;
 
-        ValidationResult::try_from_bytes(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This returns an estimate for what the transaction is expected to cost to execute, less any tips,
     /// based on the block at which you are submitting the transaction. The actual amount paid can vary
     /// from block to block based on node traffic and other factors.
-    pub async fn partial_fee_estimate(&self) -> Result<u128, ExtrinsicError> {
-        let block_hash = self.client.block_ref().hash();
+    pub async fn partial_fee_estimate(&self) -> Result<u128, ExtrinsicError> { unreachable!() 
 
-        // Params for the Runtime API call
-        let mut params = self.encoded().to_vec();
-        (self.encoded().len() as u32).encode_to(&mut params);
 
-        // destructuring RuntimeDispatchInfo, see type information <https://paritytech.github.io/substrate/master/pallet_transaction_payment_rpc_runtime_api/struct.RuntimeDispatchInfo.html>
-        // data layout: {weight_ref_time: Compact<u64>, weight_proof_size: Compact<u64>, class: u8, partial_fee: u128}
-        let response = self
-            .client
-            .backend()
-            .call(
-                "TransactionPaymentApi_query_info",
-                Some(&params),
-                block_hash,
-            )
-            .await
-            .map_err(ExtrinsicError::CannotGetFeeInfo)?;
 
-        let (_, _, _, partial_fee) =
-            <(Compact<u64>, Compact<u64>, u8, u128)>::decode(&mut &*response)
-                .map_err(ExtrinsicError::CannotDecodeFeeInfo)?;
 
-        Ok(partial_fee)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

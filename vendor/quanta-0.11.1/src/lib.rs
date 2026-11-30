@@ -297,9 +297,9 @@ impl Calibration {
 }
 
 impl Default for Calibration {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Unified clock for taking measurements.
@@ -333,14 +333,14 @@ impl Clock {
     ///
     /// Returns a [`Clock`] instance and a handle to the underlying [`Mock`] source so that the
     /// caller can control the passage of time.
-    pub fn mock() -> (Clock, Arc<Mock>) {
-        let mock = Arc::new(Mock::new());
-        let clock = Clock {
-            inner: ClockType::Mock(mock.clone()),
-        };
+    pub fn mock() -> (Clock, Arc<Mock>) { unreachable!() 
 
-        (clock, mock)
-    }
+
+
+
+
+
+}
 
     /// Gets the current time, scaled to reference time.
     ///
@@ -364,13 +364,13 @@ impl Clock {
     ///
     /// [`scaled`]: Clock::scaled
     /// [`delta`]: Clock::delta
-    pub fn raw(&self) -> u64 {
-        match &self.inner {
-            ClockType::Monotonic(monotonic) => monotonic.now(),
-            ClockType::Counter(_, counter, _) => counter.now(),
-            ClockType::Mock(mock) => mock.value(),
-        }
-    }
+    pub fn raw(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Scales a raw measurement to reference time.
     ///
@@ -396,23 +396,23 @@ impl Clock {
     /// into [`Duration`].
     ///
     /// [`delta`]: Clock::delta
-    pub fn delta_as_nanos(&self, start: u64, end: u64) -> u64 {
-        // Safety: we want wrapping_sub on the end/start delta calculation so that two measurements
-        // split across a rollover boundary still return the right result.  However, we also know
-        // the TSC could potentially give us different values between cores/sockets, so we're just
-        // doing our due diligence here to make sure we're not about to create some wacky duration.
-        if end <= start {
-            return 0;
-        }
+    pub fn delta_as_nanos(&self, start: u64, end: u64) -> u64 { unreachable!() 
 
-        let delta = end.wrapping_sub(start);
-        match &self.inner {
-            ClockType::Counter(_, _, calibration) => {
-                mul_div_po2_u64(delta, calibration.scale_factor, calibration.scale_shift)
-            }
-            _ => delta,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calculates the delta between two raw measurements.
     ///
@@ -426,9 +426,9 @@ impl Clock {
     ///
     /// [`scaled`]: Clock::scaled
     /// [`delta_as_nanos`]: Clock::delta_as_nanos
-    pub fn delta(&self, start: u64, end: u64) -> Duration {
-        Duration::from_nanos(self.delta_as_nanos(start, end))
-    }
+    pub fn delta(&self, start: u64, end: u64) -> Duration { unreachable!() 
+
+}
 
     /// Gets the most recent current time, scaled to reference time.
     ///
@@ -445,12 +445,12 @@ impl Clock {
     /// Returns an [`Instant`].
     ///
     /// [upkeep]: crate::Upkeep
-    pub fn recent(&self) -> Instant {
-        match &self.inner {
-            ClockType::Mock(mock) => Instant(mock.value()),
-            _ => Instant(GLOBAL_RECENT.load()),
-        }
-    }
+    pub fn recent(&self) -> Instant { unreachable!() 
+
+
+
+
+}
 
     #[cfg(test)]
     fn reset_timebase(&mut self) -> bool {
@@ -465,34 +465,34 @@ impl Clock {
 }
 
 impl Default for Clock {
-    fn default() -> Clock {
-        Clock::new()
-    }
+    fn default() -> Clock { unreachable!() 
+
+}
 }
 
 // A manual `Clone` impl is required because `atomic_shim`'s `AtomicU64` is not `Clone`.
 impl Clone for ClockType {
-    fn clone(&self) -> Self {
-        match self {
-            ClockType::Mock(mock) => ClockType::Mock(mock.clone()),
-            ClockType::Monotonic(monotonic) => ClockType::Monotonic(*monotonic),
-            ClockType::Counter(monotonic, counter, calibration) => {
-                ClockType::Counter(*monotonic, counter.clone(), *calibration)
-            }
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Sets this clock as the default for the duration of a closure.
 ///
 /// This will only affect calls made against [`Instant`].  [`Clock`] is always self-contained.
-pub fn with_clock<T>(clock: &Clock, f: impl FnOnce() -> T) -> T {
-    CLOCK_OVERRIDE.with(|current| {
-        let old = current.replace(Some(clock.clone()));
-        let result = f();
-        current.replace(old);
-        result
-    })
+pub fn with_clock<T>(clock: &Clock, f: impl FnOnce() -> T) -> T { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Sets the global recent time.
@@ -501,8 +501,8 @@ pub fn with_clock<T>(clock: &Clock, f: impl FnOnce() -> T) -> T {
 /// order to drive the global recent time, this function allows callers to customize how the global
 /// recent time is updated.  For example, programs using an asynchronous runtime may prefer to
 /// schedule a task that does the updating, avoiding an extra thread.
-pub fn set_recent(instant: Instant) {
-    GLOBAL_RECENT.store(instant.0);
+pub fn set_recent(instant: Instant) { unreachable!() 
+
 }
 
 #[inline]
@@ -515,19 +515,19 @@ pub(crate) fn get_now() -> Instant {
 }
 
 #[inline]
-pub(crate) fn get_recent() -> Instant {
-    // We make a small trade-off here where if the global recent time isn't zero, we use that,
-    // regardless of whether or not there's a thread-specific clock override.  Otherwise, we would
-    // blow our performance budget.
-    //
-    // Given that global recent time shouldn't ever be getting _actually_ updated in tests, this
-    // should be a reasonable trade-off.
-    let recent = GLOBAL_RECENT.load();
-    if recent == 0 {
-        get_now()
-    } else {
-        Instant(recent)
-    }
+pub(crate) fn get_recent() -> Instant { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]

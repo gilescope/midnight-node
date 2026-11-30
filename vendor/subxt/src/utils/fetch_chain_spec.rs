@@ -21,36 +21,36 @@ pub enum FetchChainspecError {
 /// Fetch a chain spec from an RPC node at the given URL.
 pub async fn fetch_chainspec_from_rpc_node(
     url: impl AsRef<str>,
-) -> Result<Box<RawValue>, FetchChainspecError> {
-    use jsonrpsee::core::client::{ClientT, SubscriptionClientT};
-    use jsonrpsee::rpc_params;
+) -> Result<Box<RawValue>, FetchChainspecError> { unreachable!() 
 
-    let client = jsonrpsee_helpers::client(url.as_ref()).await?;
 
-    let result = client
-        .request("sync_state_genSyncSpec", jsonrpsee::rpc_params![true])
-        .await
-        .map_err(|err| FetchChainspecError::RpcError(err.to_string()))?;
 
-    // Subscribe to the finalized heads of the chain.
-    let mut subscription = SubscriptionClientT::subscribe::<Box<RawValue>, _>(
-        &client,
-        "chain_subscribeFinalizedHeads",
-        rpc_params![],
-        "chain_unsubscribeFinalizedHeads",
-    )
-    .await
-    .map_err(|err| FetchChainspecError::RpcError(err.to_string()))?;
 
-    // We must ensure that the finalized block of the chain is not the block included
-    // in the chainSpec.
-    // This is a temporary workaround for: https://github.com/smol-dot/smoldot/issues/1562.
-    // The first finalized block that is received might by the finalized block could be the one
-    // included in the chainSpec. Decoding the chainSpec for this purpose is too complex.
-    let _ = subscription.next().await;
-    let _ = subscription.next().await;
 
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(feature = "jsonrpsee", feature = "native"))]
@@ -67,26 +67,26 @@ mod jsonrpsee_helpers {
     pub type Receiver = ws::Receiver<Compat<EitherStream>>;
 
     /// Build WS RPC client from URL
-    pub async fn client(url: &str) -> Result<Client, FetchChainspecError> {
-        let url = Url::parse(url).map_err(|_| FetchChainspecError::InvalidUrl)?;
+    pub async fn client(url: &str) -> Result<Client, FetchChainspecError> { unreachable!() 
 
-        if url.scheme() != "ws" && url.scheme() != "wss" {
-            return Err(FetchChainspecError::InvalidScheme);
-        }
 
-        let (sender, receiver) = ws_transport(url).await?;
 
-        Ok(Client::builder()
-            .max_buffer_capacity_per_subscription(4096)
-            .build_with_tokio(sender, receiver))
-    }
 
-    async fn ws_transport(url: Url) -> Result<(Sender, Receiver), FetchChainspecError> {
-        WsTransportClientBuilder::default()
-            .build(url)
-            .await
-            .map_err(|_| FetchChainspecError::HandshakeError)
-    }
+
+
+
+
+
+
+
+}
+
+    async fn ws_transport(url: Url) -> Result<(Sender, Receiver), FetchChainspecError> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "jsonrpsee", feature = "web"))]
@@ -98,13 +98,13 @@ mod jsonrpsee_helpers {
     };
 
     /// Build web RPC client from URL
-    pub async fn client(url: &str) -> Result<Client, FetchChainspecError> {
-        let (sender, receiver) = web::connect(url)
-            .await
-            .map_err(|_| FetchChainspecError::HandshakeError)?;
+    pub async fn client(url: &str) -> Result<Client, FetchChainspecError> { unreachable!() 
 
-        Ok(ClientBuilder::default()
-            .max_buffer_capacity_per_subscription(4096)
-            .build_with_wasm(sender, receiver))
-    }
+
+
+
+
+
+
+}
 }

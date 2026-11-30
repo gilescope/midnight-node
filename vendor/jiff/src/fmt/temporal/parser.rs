@@ -38,19 +38,19 @@ pub(super) struct ParsedDateTime<'i> {
 
 impl<'i> ParsedDateTime<'i> {
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(super) fn to_pieces(&self) -> Result<Pieces<'i>, Error> {
-        let mut pieces = Pieces::from(self.date.date);
-        if let Some(ref time) = self.time {
-            pieces = pieces.with_time(time.time);
-        }
-        if let Some(ref offset) = self.offset {
-            pieces = pieces.with_offset(offset.to_pieces_offset()?);
-        }
-        if let Some(ann) = self.annotations.to_time_zone_annotation()? {
-            pieces = pieces.with_time_zone_annotation(ann);
-        }
-        Ok(pieces)
-    }
+    pub(super) fn to_pieces(&self) -> Result<Pieces<'i>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(super) fn to_zoned(
@@ -58,127 +58,127 @@ impl<'i> ParsedDateTime<'i> {
         db: &TimeZoneDatabase,
         offset_conflict: OffsetConflict,
         disambiguation: Disambiguation,
-    ) -> Result<Zoned, Error> {
-        self.to_ambiguous_zoned(db, offset_conflict)?
-            .disambiguate(disambiguation)
-    }
+    ) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn to_ambiguous_zoned(
         &self,
         db: &TimeZoneDatabase,
         offset_conflict: OffsetConflict,
-    ) -> Result<AmbiguousZoned, Error> {
-        let time = self.time.as_ref().map_or(Time::midnight(), |p| p.time);
-        let dt = DateTime::from_parts(self.date.date, time);
+    ) -> Result<AmbiguousZoned, Error> { unreachable!() 
 
-        // We always require a time zone when parsing a zoned instant.
-        let tz_annotation = self
-            .annotations
-            .to_time_zone_annotation()?
-            .ok_or(E::MissingTimeZoneAnnotation)?;
-        let tz = tz_annotation.to_time_zone_with(db)?;
 
-        // If there's no offset, then our only choice, regardless of conflict
-        // resolution preference, is to use the time zone. That is, there is no
-        // possible conflict.
-        let Some(ref parsed_offset) = self.offset else {
-            return Ok(tz.into_ambiguous_zoned(dt));
-        };
-        if parsed_offset.is_zulu() {
-            // When `Z` is used, that means the offset to local time is not
-            // known. In this case, there really can't be a conflict because
-            // there is an explicit acknowledgment that the offset could be
-            // anything. So we just always accept `Z` as if it were `UTC` and
-            // respect that. If we didn't have this special check, we'd fall
-            // below and the `Z` would just be treated as `+00:00`, which would
-            // likely result in `OffsetConflict::Reject` raising an error.
-            // (Unless the actual correct offset at the time is `+00:00` for
-            // the time zone parsed.)
-            return OffsetConflict::AlwaysOffset.resolve(dt, Offset::UTC, tz);
-        }
-        let offset = parsed_offset.to_offset()?;
-        let is_equal = |parsed: Offset, candidate: Offset| {
-            // If they're equal down to the second, then no amount of rounding
-            // or whatever should change that.
-            if parsed == candidate {
-                return true;
-            }
-            // If the candidate offset we're considering is a whole minute,
-            // then we never need rounding.
-            //
-            // Alternatively, if the parsed offset has an explicit sub-minute
-            // component (even if it's zero), we should use exact equality.
-            // (The error message for this case when "reject" offset
-            // conflict resolution is used is not the best. But this case
-            // is stupidly rare, so I'm not sure it's worth the effort to
-            // improve the error message. I'd be open to a simple patch
-            // though.)
-            if candidate.seconds() % b::SECS_PER_MIN_32 == 0
-                || parsed_offset.has_subminute()
-            {
-                return parsed == candidate;
-            }
-            let Ok(candidate) = candidate.round(Unit::Minute) else {
-                // This is a degenerate case and this is the only sensible
-                // thing to do.
-                return parsed == candidate;
-            };
-            parsed == candidate
-        };
-        offset_conflict.resolve_with(dt, offset, tz, is_equal)
-    }
 
-    #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(super) fn to_timestamp(&self) -> Result<Timestamp, Error> {
-        let time = self
-            .time
-            .as_ref()
-            .map(|p| p.time)
-            .ok_or(E::MissingTimeInTimestamp)?;
-        let parsed_offset =
-            self.offset.as_ref().ok_or(E::MissingOffsetInTimestamp)?;
-        let offset = parsed_offset.to_offset()?;
-        let dt = DateTime::from_parts(self.date.date, time);
-        let timestamp = offset
-            .to_timestamp(dt)
-            .context(E::ConvertDateTimeToTimestamp { offset })?;
-        Ok(timestamp)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(super) fn to_datetime(&self) -> Result<DateTime, Error> {
-        if self.offset.as_ref().map_or(false, |o| o.is_zulu()) {
-            return Err(Error::from(E::CivilDateTimeZulu));
-        }
-        Ok(DateTime::from_parts(self.date.date, self.time()))
-    }
+    pub(super) fn to_timestamp(&self) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(super) fn to_date(&self) -> Result<Date, Error> {
-        if self.offset.as_ref().map_or(false, |o| o.is_zulu()) {
-            return Err(Error::from(E::CivilDateTimeZulu));
-        }
-        Ok(self.date.date)
-    }
+    pub(super) fn to_datetime(&self) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn time(&self) -> Time {
-        self.time.as_ref().map(|p| p.time).unwrap_or(Time::midnight())
-    }
+    pub(super) fn to_date(&self) -> Result<Date, Error> { unreachable!() 
+
+
+
+
+}
+
+    #[cfg_attr(feature = "perf-inline", inline(always))]
+    fn time(&self) -> Time { unreachable!() 
+
+}
 }
 
 impl<'i> core::fmt::Display for ParsedDateTime<'i> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.date, f)?;
-        if let Some(ref time) = self.time {
-            core::fmt::Display::fmt(&time, f)?;
-        }
-        if let Some(ref offset) = self.offset {
-            core::fmt::Display::fmt(&offset, f)?;
-        }
-        core::fmt::Display::fmt(&self.annotations, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The result of parsing a Gregorian calendar civil date.
@@ -189,9 +189,9 @@ pub(super) struct ParsedDate {
 }
 
 impl core::fmt::Display for ParsedDate {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.date, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// The result of parsing a 24-hour civil time.
@@ -204,15 +204,15 @@ pub(super) struct ParsedTime {
 }
 
 impl ParsedTime {
-    pub(super) fn to_time(&self) -> Time {
-        self.time
-    }
+    pub(super) fn to_time(&self) -> Time { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ParsedTime {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.time, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -224,9 +224,9 @@ pub(super) struct ParsedTimeZone<'i> {
 }
 
 impl<'i> core::fmt::Display for ParsedTimeZone<'i> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self.input, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -241,22 +241,22 @@ impl<'i> ParsedTimeZone<'i> {
     pub(super) fn into_time_zone(
         self,
         db: &TimeZoneDatabase,
-    ) -> Result<TimeZone, Error> {
-        match self.kind {
-            ParsedTimeZoneKind::Named(iana_name) => {
-                db.get(iana_name).context(E::FailedTzdbLookup)
-            }
-            ParsedTimeZoneKind::Offset(poff) => {
-                let offset =
-                    poff.to_offset().context(E::FailedOffsetNumeric)?;
-                Ok(TimeZone::fixed(offset))
-            }
-            #[cfg(feature = "alloc")]
-            ParsedTimeZoneKind::Posix(posix_tz) => {
-                Ok(TimeZone::from_posix_tz(posix_tz))
-            }
-        }
-    }
+    ) -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A parser for Temporal datetimes.
@@ -286,33 +286,33 @@ impl DateTimeParser {
     pub(super) fn parse_temporal_datetime<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedDateTime<'i>>, Error> {
-        let Parsed { value: date, input } = self.parse_date_spec(input)?;
-        let Some((&first, tail)) = input.split_first() else {
-            let value = ParsedDateTime {
-                date,
-                time: None,
-                offset: None,
-                annotations: ParsedAnnotations::none(),
-            };
-            return Ok(Parsed { value, input });
-        };
-        let (time, offset, input) = if !matches!(first, b' ' | b'T' | b't') {
-            (None, None, input)
-        } else {
-            let input = tail;
-            // If there's a separator, then we must parse a time and we are
-            // *allowed* to parse an offset. But without a separator, we don't
-            // support offsets. Just annotations (which are parsed below).
-            let Parsed { value: time, input } = self.parse_time_spec(input)?;
-            let Parsed { value: offset, input } = self.parse_offset(input)?;
-            (Some(time), offset, input)
-        };
-        let Parsed { value: annotations, input } =
-            self.parse_annotations(input)?;
-        let value = ParsedDateTime { date, time, offset, annotations };
-        Ok(Parsed { value, input })
-    }
+    ) -> Result<Parsed<'i, ParsedDateTime<'i>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TemporalTimeString :::
     //   AnnotatedTime
@@ -335,146 +335,146 @@ impl DateTimeParser {
     pub(super) fn parse_temporal_time<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedTime>, Error> {
-        let mkslice = parse::slicer(input);
+    ) -> Result<Parsed<'i, ParsedTime>, Error> { unreachable!() 
 
-        if let Some(input) =
-            input.strip_prefix(b"T").or_else(|| input.strip_prefix(b"t"))
-        {
-            let Parsed { value: time, input } = self.parse_time_spec(input)?;
-            let Parsed { value: offset, input } = self.parse_offset(input)?;
-            if offset.map_or(false, |o| o.is_zulu()) {
-                return Err(Error::from(E::CivilDateTimeZulu));
-            }
-            let Parsed { input, .. } = self.parse_annotations(input)?;
-            return Ok(Parsed { value: time, input });
-        }
-        // We now look for a full datetime and extract the time from that.
-        // We do this before looking for a non-T time-only component because
-        // otherwise things like `2024-06-01T01:02:03` end up having `2024-06`
-        // parsed as a `HHMM-OFFSET` time, and then result in an "ambiguous"
-        // error.
-        //
-        // This is largely a result of us trying to parse a time off of the
-        // beginning of the input without assuming that the time must consume
-        // the entire input.
-        if let Ok(parsed) = self.parse_temporal_datetime(input) {
-            let Parsed { value: dt, input } = parsed;
-            if dt.offset.map_or(false, |o| o.is_zulu()) {
-                return Err(Error::from(E::CivilDateTimeZulu));
-            }
-            let Some(time) = dt.time else {
-                return Err(Error::from(E::MissingTimeInDate));
-            };
-            return Ok(Parsed { value: time, input });
-        }
 
-        // At this point, we look for something that is a time that doesn't
-        // start with a `T`. We need to check that it isn't ambiguous with a
-        // possible date.
-        let Parsed { value: time, input } = self.parse_time_spec(input)?;
-        let Parsed { value: offset, input } = self.parse_offset(input)?;
-        if offset.map_or(false, |o| o.is_zulu()) {
-            return Err(Error::from(E::CivilDateTimeZulu));
-        }
-        // The possible ambiguities occur with the time AND the
-        // optional offset, so try to parse what we have so far as
-        // either a "month-day" or a "year-month." If either succeeds,
-        // then the time is ambiguous and we can report an error.
-        //
-        // ... but this can only happen when the time was parsed in
-        // "basic" mode. i.e., without the `:` separators.
-        if !time.extended {
-            let possibly_ambiguous = mkslice(input);
-            if self.parse_month_day(possibly_ambiguous).is_ok() {
-                return Err(Error::from(E::AmbiguousTimeMonthDay));
-            }
-            if self.parse_year_month(possibly_ambiguous).is_ok() {
-                return Err(Error::from(E::AmbiguousTimeYearMonth));
-            }
-        }
-        // OK... carry on.
-        let Parsed { input, .. } = self.parse_annotations(input)?;
-        Ok(Parsed { value: time, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(super) fn parse_time_zone<'i>(
         &self,
         mut input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedTimeZone<'i>>, Error> {
-        let &first = input.first().ok_or(E::EmptyTimeZone)?;
-        let original = escape::Bytes(input);
-        if matches!(first, b'+' | b'-') {
-            static P: offset::Parser = offset::Parser::new()
-                .zulu(false)
-                .subminute(true)
-                .subsecond(false);
-            let Parsed { value: offset, input } = P.parse(input)?;
-            let kind = ParsedTimeZoneKind::Offset(offset);
-            let value = ParsedTimeZone { input: original, kind };
-            return Ok(Parsed { value, input });
-        }
+    ) -> Result<Parsed<'i, ParsedTimeZone<'i>>, Error> { unreachable!() 
 
-        // Creates a "named" parsed time zone, generally meant to
-        // be an IANA time zone identifier. We do this in a couple
-        // different cases below, hence the helper function.
-        let mknamed = |consumed, remaining| {
-            let tzid = core::str::from_utf8(consumed)
-                .map_err(|_| E::InvalidTimeZoneUtf8)?;
-            let kind = ParsedTimeZoneKind::Named(tzid);
-            let value = ParsedTimeZone { input: original, kind };
-            Ok(Parsed { value, input: remaining })
-        };
-        // This part get tricky. The common case is absolutely an IANA time
-        // zone identifier. So we try to parse something that looks like an IANA
-        // tz id.
-        //
-        // In theory, IANA tz ids can never be valid POSIX TZ strings, since
-        // POSIX TZ strings minimally require an offset in them (e.g., `EST5`)
-        // and IANA tz ids aren't supposed to contain numbers. But there are
-        // some legacy IANA tz ids (`EST5EDT`) that do contain numbers.
-        //
-        // However, the legacy IANA tz ids, like `EST5EDT`, are pretty much
-        // nonsense as POSIX TZ strings since there is no DST transition rule.
-        // So in cases of nonsense tz ids, we assume they are IANA tz ids.
-        let mkconsumed = parse::slicer(input);
-        let mut saw_number = false;
-        loop {
-            let Some((&byte, tail)) = input.split_first() else { break };
-            if byte.is_ascii_whitespace() {
-                break;
-            }
-            saw_number = saw_number || byte.is_ascii_digit();
-            input = tail;
-        }
-        let consumed = mkconsumed(input);
-        if !saw_number {
-            return mknamed(consumed, input);
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            Err(Error::from(E::AllocPosixTimeZone))
-        }
-        #[cfg(feature = "alloc")]
-        {
-            use crate::tz::posix::PosixTimeZone;
 
-            match PosixTimeZone::parse_prefix(consumed) {
-                Ok((posix_tz, input)) => {
-                    let kind = ParsedTimeZoneKind::Posix(posix_tz);
-                    let value = ParsedTimeZone { input: original, kind };
-                    Ok(Parsed { value, input })
-                }
-                // We get here for invalid POSIX tz strings, or even if
-                // they are technically valid according to POSIX but not
-                // "reasonable", i.e., `EST5EDT`. Which in that case would
-                // end up doing an IANA tz lookup. (And it might hit because
-                // `EST5EDT` is a legacy IANA tz id. Lol.)
-                Err(_) => mknamed(consumed, input),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an ISO 8601 week date.
     ///
@@ -485,40 +485,40 @@ impl DateTimeParser {
     pub(super) fn parse_iso_week_date<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ISOWeekDate>, Error> {
-        // Parse year component.
-        let Parsed { value: year, input } =
-            self.parse_year(input).context(E::FailedYearInDate)?;
-        let extended = input.starts_with(b"-");
+    ) -> Result<Parsed<'i, ISOWeekDate>, Error> { unreachable!() 
 
-        // Parse optional separator.
-        let Parsed { input, .. } = self
-            .parse_date_separator(input, extended)
-            .context(E::FailedSeparatorAfterYear)?;
 
-        // Parse 'W' prefix before week num.
-        let Parsed { input, .. } = self
-            .parse_week_prefix(input)
-            .context(E::FailedWeekNumberPrefixInDate)?;
 
-        // Parse week num component.
-        let Parsed { value: week, input } =
-            self.parse_week_num(input).context(E::FailedWeekNumberInDate)?;
 
-        // Parse optional separator.
-        let Parsed { input, .. } = self
-            .parse_date_separator(input, extended)
-            .context(E::FailedSeparatorAfterWeekNumber)?;
 
-        // Parse day component.
-        let Parsed { value: weekday, input } =
-            self.parse_weekday(input).context(E::FailedWeekdayInDate)?;
 
-        let iso_week_date = ISOWeekDate::new(year, week, weekday)
-            .context(E::InvalidWeekDate)?;
 
-        Ok(Parsed { value: iso_week_date, input: input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Date :::
     //   DateYear - DateMonth - DateDay
@@ -527,34 +527,34 @@ impl DateTimeParser {
     fn parse_date_spec<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedDate>, Error> {
-        // Parse year component.
-        let Parsed { value: year, input } =
-            self.parse_year(input).context(E::FailedYearInDate)?;
-        let extended = input.starts_with(b"-");
+    ) -> Result<Parsed<'i, ParsedDate>, Error> { unreachable!() 
 
-        // Parse optional separator.
-        let Parsed { input, .. } = self
-            .parse_date_separator(input, extended)
-            .context(E::FailedSeparatorAfterYear)?;
 
-        // Parse month component.
-        let Parsed { value: month, input } =
-            self.parse_month(input).context(E::FailedMonthInDate)?;
 
-        // Parse optional separator.
-        let Parsed { input, .. } = self
-            .parse_date_separator(input, extended)
-            .context(E::FailedSeparatorAfterMonth)?;
 
-        // Parse day component.
-        let Parsed { value: day, input } =
-            self.parse_day(input).context(E::FailedDayInDate)?;
 
-        let date = Date::new(year, month, day).context(E::InvalidDate)?;
-        let value = ParsedDate { date };
-        Ok(Parsed { value, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TimeSpec :::
     //   TimeHour
@@ -566,58 +566,58 @@ impl DateTimeParser {
     fn parse_time_spec<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedTime>, Error> {
-        // Parse hour component.
-        let Parsed { value: hour, input } =
-            self.parse_hour(input).context(E::FailedHourInTime)?;
-        let extended = input.starts_with(b":");
+    ) -> Result<Parsed<'i, ParsedTime>, Error> { unreachable!() 
 
-        // Parse optional minute component.
-        let Parsed { value: has_minute, input } =
-            self.parse_time_separator(input, extended);
-        if !has_minute {
-            // OK because we know `hour` is in bounds and all combinations of
-            // `hour` with zeros are valid `Time` values.
-            let time = Time::new(hour, 0, 0, 0).unwrap();
-            let value = ParsedTime { time, extended };
-            return Ok(Parsed { value, input });
-        }
-        let Parsed { value: minute, input } =
-            self.parse_minute(input).context(E::FailedMinuteInTime)?;
 
-        // Parse optional second component.
-        let Parsed { value: has_second, input } =
-            self.parse_time_separator(input, extended);
-        if !has_second {
-            // OK because we know `hour` and `minute` are in bounds and all
-            // combinations of `hour` and `minute` with zero seconds/nanos are
-            // valid `Time` values.
-            let time = Time::new(hour, minute, 0, 0).unwrap();
-            let value = ParsedTime { time, extended };
-            return Ok(Parsed { value, input });
-        }
-        let Parsed { value: second, input } =
-            self.parse_second(input).context(E::FailedSecondInTime)?;
 
-        // Parse an optional fractional component.
-        let Parsed { value: nanosecond, input } =
-            parse_temporal_fraction(input)
-                .context(E::FailedFractionalSecondInTime)?;
 
-        // OK because we know that all our components are in bounds and all
-        // combinations of in-bounds components are valid `Time` values.
-        let time = Time::new(
-            hour,
-            minute,
-            second,
-            // OK because `parse_temporal_fraction` guarantees
-            // `0..=999_999_999`.
-            nanosecond.map(|n| i32::try_from(n).unwrap()).unwrap_or(0),
-        )
-        .unwrap();
-        let value = ParsedTime { time, extended };
-        Ok(Parsed { value, input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // ValidMonthDay :::
     //   DateMonth -[opt] 0 NonZeroDigit
@@ -635,30 +635,30 @@ impl DateTimeParser {
     fn parse_month_day<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        // Parse month component.
-        let Parsed { value: month, mut input } =
-            self.parse_month(input).context(E::FailedMonthInMonthDay)?;
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        // Skip over optional separator.
-        if let Some(tail) = input.strip_prefix(b"-") {
-            input = tail;
-        }
 
-        // Parse day component.
-        let Parsed { value: day, input } =
-            self.parse_day(input).context(E::FailedDayInMonthDay)?;
 
-        // Check that the month-day is valid. Since Temporal's month-day
-        // permits 02-29, we use a leap year. The error message here is
-        // probably confusing, but these errors should never be exposed to the
-        // user.
-        let _ = Date::new(2024, month, day).context(E::InvalidMonthDay)?;
 
-        // We have a valid year-month. But we don't return it because we just
-        // need to check validity.
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // DateSpecYearMonth :::
     //   DateYear -[opt] DateMonth
@@ -669,28 +669,28 @@ impl DateTimeParser {
     fn parse_year_month<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        // Parse year component.
-        let Parsed { value: year, mut input } =
-            self.parse_year(input).context(E::FailedYearInYearMonth)?;
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        // Skip over optional separator.
-        if let Some(tail) = input.strip_prefix(b"-") {
-            input = tail;
-        }
 
-        // Parse month component.
-        let Parsed { value: month, input } =
-            self.parse_month(input).context(E::FailedMonthInYearMonth)?;
 
-        // Check that the year-month is valid. We just use a day of 1, since
-        // every month in every year must have a day 1.
-        let _ = Date::new(year, month, 1).context(E::InvalidYearMonth)?;
 
-        // We have a valid year-month. But we don't return it because we just
-        // need to check validity.
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // DateYear :::
     //   DecimalDigit DecimalDigit DecimalDigit DecimalDigit
@@ -706,17 +706,17 @@ impl DateTimeParser {
     fn parse_year<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i16>, Error> {
-        let Parsed { value: sign, input } = self.parse_year_sign(input);
-        if let Some(sign) = sign {
-            return self.parse_signed_year(input, sign);
-        }
+    ) -> Result<Parsed<'i, i16>, Error> { unreachable!() 
 
-        let (year, input) =
-            parse::split(input, 4).ok_or(E::ExpectedFourDigitYear)?;
-        let year = b::Year::parse(year).context(E::ParseYearFourDigit)?;
-        Ok(Parsed { value: year, input })
-    }
+
+
+
+
+
+
+
+
+}
 
     #[cold]
     #[inline(never)]
@@ -724,15 +724,15 @@ impl DateTimeParser {
         &self,
         input: &'i [u8],
         sign: Sign,
-    ) -> Result<Parsed<'i, i16>, Error> {
-        let (year, input) =
-            parse::split(input, 6).ok_or(E::ExpectedSixDigitYear)?;
-        let year = b::Year::parse(year).context(E::ParseYearSixDigit)?;
-        if year == 0 && sign.is_negative() {
-            return Err(Error::from(E::InvalidYearZero));
-        }
-        Ok(Parsed { value: sign * year, input })
-    }
+    ) -> Result<Parsed<'i, i16>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // DateMonth :::
     //   0 NonZeroDigit
@@ -743,12 +743,12 @@ impl DateTimeParser {
     fn parse_month<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (month, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitMonth)?;
-        let month = b::Month::parse(month).context(E::ParseMonthTwoDigit)?;
-        Ok(Parsed { value: month, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+}
 
     // DateDay :::
     //   0 NonZeroDigit
@@ -757,12 +757,12 @@ impl DateTimeParser {
     //   30
     //   31
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_day<'i>(&self, input: &'i [u8]) -> Result<Parsed<'i, i8>, Error> {
-        let (day, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitDay)?;
-        let day = b::Day::parse(day).context(E::ParseDayTwoDigit)?;
-        Ok(Parsed { value: day, input })
-    }
+    fn parse_day<'i>(&self, input: &'i [u8]) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+}
 
     // TimeHour :::
     //   Hour
@@ -778,12 +778,12 @@ impl DateTimeParser {
     fn parse_hour<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (hour, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitHour)?;
-        let hour = b::Hour::parse(hour).context(E::ParseHourTwoDigit)?;
-        Ok(Parsed { value: hour, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+}
 
     // TimeMinute :::
     //   MinuteSecond
@@ -799,13 +799,13 @@ impl DateTimeParser {
     fn parse_minute<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (minute, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitMinute)?;
-        let minute =
-            b::Minute::parse(minute).context(E::ParseMinuteTwoDigit)?;
-        Ok(Parsed { value: minute, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     // TimeSecond :::
     //   MinuteSecond
@@ -822,41 +822,41 @@ impl DateTimeParser {
     fn parse_second<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (second, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitSecond)?;
-        let mut second =
-            b::LeapSecond::parse(second).context(E::ParseSecondTwoDigit)?;
-        // NOTE: I believe Temporal allows one to make this configurable. That
-        // is, to reject it. But for now, we just always clamp a leap second.
-        if second == 60 {
-            second = 59;
-        }
-        Ok(Parsed { value: second, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_offset<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<ParsedOffset>>, Error> {
-        const P: offset::Parser =
-            offset::Parser::new().zulu(true).subminute(true);
-        P.parse_optional(input)
-    }
+    ) -> Result<Parsed<'i, Option<ParsedOffset>>, Error> { unreachable!() 
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_annotations<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ParsedAnnotations<'i>>, Error> {
-        const P: rfc9557::Parser = rfc9557::Parser::new();
-        if input.first().map_or(true, |&b| b != b'[') {
-            let value = ParsedAnnotations::none();
-            return Ok(Parsed { input, value });
-        }
-        P.parse(input)
-    }
+    ) -> Result<Parsed<'i, ParsedAnnotations<'i>>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parses the separator that is expected to appear between
     /// date components.
@@ -868,24 +868,24 @@ impl DateTimeParser {
         &self,
         input: &'i [u8],
         extended: bool,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        if !extended {
-            // If we see a '-' when not in extended mode, then we can report
-            // a better error message than, e.g., "-3 isn't a valid day."
-            if input.starts_with(b"-") {
-                return Err(Error::from(E::ExpectedNoSeparator));
-            }
-            return Ok(Parsed { value: (), input });
-        }
-        let (&first, input) =
-            input.split_first().ok_or(E::ExpectedSeparatorFoundEndOfInput)?;
-        if first != b'-' {
-            return Err(Error::from(E::ExpectedSeparatorFoundByte {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses the separator that is expected to appear between time
     /// components. When `true` is returned, we expect to parse the next
@@ -902,21 +902,21 @@ impl DateTimeParser {
         &self,
         mut input: &'i [u8],
         extended: bool,
-    ) -> Parsed<'i, bool> {
-        if !extended {
-            let expected = parse::split(input, 2)
-                .map_or(false, |(prefix, _)| {
-                    prefix.iter().all(u8::is_ascii_digit)
-                });
-            return Parsed { value: expected, input };
-        }
-        let mut is_separator = false;
-        if let Some(tail) = input.strip_prefix(b":") {
-            is_separator = true;
-            input = tail;
-        }
-        Parsed { value: is_separator, input }
-    }
+    ) -> Parsed<'i, bool> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TemporalSign :::
     //   ASCIISign
@@ -934,19 +934,19 @@ impl DateTimeParser {
     fn parse_year_sign<'i>(
         &self,
         input: &'i [u8],
-    ) -> Parsed<'i, Option<Sign>> {
-        let Some((&sign, tail)) = input.split_first() else {
-            return Parsed { value: None, input };
-        };
-        let sign = if sign == b'+' {
-            Sign::Positive
-        } else if sign == b'-' {
-            Sign::Negative
-        } else {
-            return Parsed { value: None, input };
-        };
-        Parsed { value: Some(sign), input: tail }
-    }
+    ) -> Parsed<'i, Option<Sign>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses the `W` that is expected to appear before the week component in
     /// an ISO 8601 week date.
@@ -954,29 +954,29 @@ impl DateTimeParser {
     fn parse_week_prefix<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let (&first, input) =
-            input.split_first().ok_or(E::ExpectedWeekPrefixFoundEndOfInput)?;
-        if !matches!(first, b'W' | b'w') {
-            return Err(Error::from(E::ExpectedWeekPrefixFoundByte {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parses the week number that follows a `W` in an ISO week date.
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_week_num<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, i8>, Error> {
-        let (week_num, input) =
-            parse::split(input, 2).ok_or(E::ExpectedTwoDigitWeekNumber)?;
-        let week_num =
-            b::ISOWeek::parse(week_num).context(E::ParseWeekNumberTwoDigit)?;
-        Ok(Parsed { value: week_num, input })
-    }
+    ) -> Result<Parsed<'i, i8>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses the weekday (1-indexed, starting with Monday) in an ISO 8601
     /// week date.
@@ -984,15 +984,15 @@ impl DateTimeParser {
     fn parse_weekday<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Weekday>, Error> {
-        let (weekday, input) =
-            parse::split(input, 1).ok_or(E::ExpectedOneDigitWeekday)?;
-        let weekday = b::WeekdayMondayOne::parse(weekday)
-            .context(E::ParseWeekdayOneDigit)?;
-        // OK because we know `weekday` is in bounds from above.
-        let weekday = Weekday::from_monday_one_offset(weekday).unwrap();
-        Ok(Parsed { value: weekday, input })
-    }
+    ) -> Result<Parsed<'i, Weekday>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A parser for Temporal spans.
@@ -1014,110 +1014,110 @@ impl SpanParser {
     pub(super) fn parse_span<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<Span, Error> {
-        #[inline(never)]
-        fn imp(p: &SpanParser, input: &[u8]) -> Result<Span, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = p.parse_calendar_and_time(input, &mut builder)?;
-            let parsed = parsed.and_then(|_| builder.to_span())?;
-            parsed.into_full()
-        }
-        imp(self, input.as_ref())
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(super) fn parse_signed_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<SignedDuration, Error> {
-        #[inline(never)]
-        fn imp(p: &SpanParser, input: &[u8]) -> Result<SignedDuration, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = p.parse_time_only(input, &mut builder)?;
-            let parsed = parsed.and_then(|_| builder.to_signed_duration())?;
-            parsed.into_full()
-        }
-        imp(self, input.as_ref())
-    }
+    ) -> Result<SignedDuration, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     pub(super) fn parse_unsigned_duration<I: AsRef<[u8]>>(
         &self,
         input: I,
-    ) -> Result<core::time::Duration, Error> {
-        #[inline(never)]
-        fn imp(
-            p: &SpanParser,
-            input: &[u8],
-        ) -> Result<core::time::Duration, Error> {
-            let mut builder = DurationUnits::default();
-            let parsed = p.parse_time_only(input, &mut builder)?;
-            let parsed =
-                parsed.and_then(|_| builder.to_unsigned_duration())?;
-            let d = parsed.value;
-            parsed.into_full_with(format_args!("{d:?}"))
-        }
-        imp(self, input.as_ref())
-    }
+    ) -> Result<core::time::Duration, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_calendar_and_time<'i>(
         &self,
         input: &'i [u8],
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let (sign, input) =
-            if !input.first().map_or(false, |&b| matches!(b, b'+' | b'-')) {
-                (Sign::Positive, input)
-            } else {
-                let Parsed { value: sign, input } = self.parse_sign(input);
-                (sign, input)
-            };
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        let Parsed { input, .. } = self.parse_duration_designator(input)?;
-        let Parsed { input, .. } = self.parse_date_units(input, builder)?;
-        let Parsed { value: has_time, mut input } =
-            self.parse_time_designator(input);
-        if has_time {
-            let parsed = self.parse_time_units(input, builder)?;
-            input = parsed.input;
 
-            if builder.get_min().map_or(true, |min| min > Unit::Hour) {
-                return Err(Error::from(E::ExpectedTimeUnits));
-            }
-        }
-        builder.set_sign(sign);
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_time_only<'i>(
         &self,
         input: &'i [u8],
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let (sign, input) =
-            if !input.first().map_or(false, |&b| matches!(b, b'+' | b'-')) {
-                (Sign::Positive, input)
-            } else {
-                let Parsed { value: sign, input } = self.parse_sign(input);
-                (sign, input)
-            };
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-        let Parsed { input, .. } = self.parse_duration_designator(input)?;
-        let Parsed { value: has_time, input } =
-            self.parse_time_designator(input);
-        if !has_time {
-            return Err(Error::from(E::ExpectedTimeDesignator));
-        }
 
-        let Parsed { input, .. } = self.parse_time_units(input, builder)?;
-        if builder.get_min().map_or(true, |min| min > Unit::Hour) {
-            return Err(Error::from(E::ExpectedTimeUnits));
-        }
-        builder.set_sign(sign);
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses consecutive units from an ISO 8601 duration string into the
     /// `DurationUnits` given.
@@ -1126,20 +1126,20 @@ impl SpanParser {
         &self,
         mut input: &'i [u8],
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        loop {
-            let parsed = self.parse_unit_value(input)?;
-            input = parsed.input;
-            let Some(value) = parsed.value else { break };
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-            let parsed = self.parse_unit_date_designator(input)?;
-            input = parsed.input;
-            let unit = parsed.value;
 
-            builder.set_unit_value(unit, value)?;
-        }
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses consecutive time units from an ISO 8601 duration string into the
     /// `DurationUnits` given.
@@ -1148,83 +1148,83 @@ impl SpanParser {
         &self,
         mut input: &'i [u8],
         builder: &mut DurationUnits,
-    ) -> Result<Parsed<'i, ()>, Error> {
-        loop {
-            let parsed = self.parse_unit_value(input)?;
-            input = parsed.input;
-            let Some(value) = parsed.value else { break };
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
 
-            let parsed = parse_temporal_fraction(input)?;
-            input = parsed.input;
-            let fraction = parsed.value;
 
-            let parsed = self.parse_unit_time_designator(input)?;
-            input = parsed.input;
-            let unit = parsed.value;
 
-            builder.set_unit_value(unit, value)?;
-            if let Some(fraction) = fraction {
-                builder.set_fraction(fraction)?;
-                // Once we see a fraction, we are done. We don't permit parsing
-                // any more units. That is, a fraction can only occur on the
-                // lowest unit of time.
-                break;
-            }
-        }
-        Ok(Parsed { value: (), input })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_unit_value<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Option<u64>>, Error> {
-        let (value, input) = parse::u64_prefix(input)?;
-        Ok(Parsed { value, input })
-    }
+    ) -> Result<Parsed<'i, Option<u64>>, Error> { unreachable!() 
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_unit_date_designator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Unit>, Error> {
-        let (&first, input) = input
-            .split_first()
-            .ok_or(E::ExpectedDateDesignatorFoundEndOfInput)?;
-        let unit = match first {
-            b'Y' | b'y' => Unit::Year,
-            b'M' | b'm' => Unit::Month,
-            b'W' | b'w' => Unit::Week,
-            b'D' | b'd' => Unit::Day,
-            _ => {
-                return Err(Error::from(E::ExpectedDateDesignatorFoundByte {
-                    byte: first,
-                }));
-            }
-        };
-        Ok(Parsed { value: unit, input })
-    }
+    ) -> Result<Parsed<'i, Unit>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(feature = "perf-inline", inline(always))]
     fn parse_unit_time_designator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, Unit>, Error> {
-        let (&first, input) = input
-            .split_first()
-            .ok_or(E::ExpectedTimeDesignatorFoundEndOfInput)?;
-        let unit = match first {
-            b'H' | b'h' => Unit::Hour,
-            b'M' | b'm' => Unit::Minute,
-            b'S' | b's' => Unit::Second,
-            _ => {
-                return Err(Error::from(E::ExpectedTimeDesignatorFoundByte {
-                    byte: first,
-                }));
-            }
-        };
-        Ok(Parsed { value: unit, input })
-    }
+    ) -> Result<Parsed<'i, Unit>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // DurationDesignator ::: one of
     //   P p
@@ -1232,30 +1232,30 @@ impl SpanParser {
     fn parse_duration_designator<'i>(
         &self,
         input: &'i [u8],
-    ) -> Result<Parsed<'i, ()>, Error> {
-        let (&first, input) = input
-            .split_first()
-            .ok_or(E::ExpectedDurationDesignatorFoundEndOfInput)?;
-        if !matches!(first, b'P' | b'p') {
-            return Err(Error::from(E::ExpectedDurationDesignatorFoundByte {
-                byte: first,
-            }));
-        }
-        Ok(Parsed { value: (), input })
-    }
+    ) -> Result<Parsed<'i, ()>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // TimeDesignator ::: one of
     //   T t
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    fn parse_time_designator<'i>(&self, input: &'i [u8]) -> Parsed<'i, bool> {
-        let Some((&first, tail)) = input.split_first() else {
-            return Parsed { value: false, input };
-        };
-        if !matches!(first, b'T' | b't') {
-            return Parsed { value: false, input };
-        }
-        Parsed { value: true, input: tail }
-    }
+    fn parse_time_designator<'i>(&self, input: &'i [u8]) -> Parsed<'i, bool> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // TemporalSign :::
     //   ASCIISign
@@ -1265,15 +1265,15 @@ impl SpanParser {
     // <MINUS> sign. Just ASCII.
     #[cold]
     #[inline(never)]
-    fn parse_sign<'i>(&self, input: &'i [u8]) -> Parsed<'i, Sign> {
-        if let Some(tail) = input.strip_prefix(b"+") {
-            Parsed { value: Sign::Positive, input: tail }
-        } else if let Some(tail) = input.strip_prefix(b"-") {
-            Parsed { value: Sign::Negative, input: tail }
-        } else {
-            Parsed { value: Sign::Positive, input }
-        }
-    }
+    fn parse_sign<'i>(&self, input: &'i [u8]) -> Parsed<'i, Sign> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

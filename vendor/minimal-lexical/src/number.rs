@@ -27,12 +27,12 @@ pub struct Number {
 impl Number {
     /// Detect if the float can be accurately reconstructed from native floats.
     #[inline]
-    pub fn is_fast_path<F: Float>(&self) -> bool {
-        F::MIN_EXPONENT_FAST_PATH <= self.exponent
-            && self.exponent <= F::MAX_EXPONENT_DISGUISED_FAST_PATH
-            && self.mantissa <= F::MAX_MANTISSA_FAST_PATH
-            && !self.many_digits
-    }
+    pub fn is_fast_path<F: Float>(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// The fast path algorithmn using machine-sized integers and floats.
     ///
@@ -43,41 +43,41 @@ impl Number {
     ///
     /// There is an exception: disguised fast-path cases, where we can shift
     /// powers-of-10 from the exponent to the significant digits.
-    pub fn try_fast_path<F: Float>(&self) -> Option<F> {
-        // The fast path crucially depends on arithmetic being rounded to the correct number of bits
-        // without any intermediate rounding. On x86 (without SSE or SSE2) this requires the precision
-        // of the x87 FPU stack to be changed so that it directly rounds to 64/32 bit.
-        // The `set_precision` function takes care of setting the precision on architectures which
-        // require setting it by changing the global state (like the control word of the x87 FPU).
-        #[cfg(feature = "nightly")]
-        let _cw = set_precision::<F>();
+    pub fn try_fast_path<F: Float>(&self) -> Option<F> { unreachable!() 
 
-        if self.is_fast_path::<F>() {
-            let max_exponent = F::MAX_EXPONENT_FAST_PATH;
-            Some(if self.exponent <= max_exponent {
-                // normal fast path
-                let value = F::from_u64(self.mantissa);
-                if self.exponent < 0 {
-                    // SAFETY: safe, since the `exponent <= max_exponent`.
-                    value / unsafe { F::pow_fast_path((-self.exponent) as _) }
-                } else {
-                    // SAFETY: safe, since the `exponent <= max_exponent`.
-                    value * unsafe { F::pow_fast_path(self.exponent as _) }
-                }
-            } else {
-                // disguised fast path
-                let shift = self.exponent - max_exponent;
-                // SAFETY: safe, since `shift <= (max_disguised - max_exponent)`.
-                let int_power = unsafe { F::int_pow_fast_path(shift as usize, 10) };
-                let mantissa = self.mantissa.checked_mul(int_power)?;
-                if mantissa > F::MAX_MANTISSA_FAST_PATH {
-                    return None;
-                }
-                // SAFETY: safe, since the `table.len() - 1 == max_exponent`.
-                F::from_u64(mantissa) * unsafe { F::pow_fast_path(max_exponent as _) }
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

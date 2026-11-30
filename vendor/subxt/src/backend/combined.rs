@@ -47,9 +47,9 @@ impl<V> BackendChoice<V> {
 }
 
 impl<T: Config> Default for CombinedBackendBuilder<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config> CombinedBackendBuilder<T> {
@@ -63,39 +63,39 @@ impl<T: Config> CombinedBackendBuilder<T> {
     }
 
     /// Use the given [`ArchiveBackend`] where applicable.
-    pub fn with_archive_backend(mut self, backend: ArchiveBackend<T>) -> Self {
-        self.archive = BackendChoice::Use(backend);
-        self
-    }
+    pub fn with_archive_backend(mut self, backend: ArchiveBackend<T>) -> Self { unreachable!() 
+
+
+}
 
     /// Use the given [`ChainHeadBackend`] where applicable.
-    pub fn with_chainhead_backend(mut self, backend: ChainHeadBackend<T>) -> Self {
-        self.chainhead = BackendChoice::Use(backend);
-        self
-    }
+    pub fn with_chainhead_backend(mut self, backend: ChainHeadBackend<T>) -> Self { unreachable!() 
+
+
+}
 
     /// Use the given [`LegacyBackend`] where applicable.
-    pub fn with_legacy_backend(mut self, backend: LegacyBackend<T>) -> Self {
-        self.legacy = BackendChoice::Use(backend);
-        self
-    }
+    pub fn with_legacy_backend(mut self, backend: LegacyBackend<T>) -> Self { unreachable!() 
+
+
+}
 
     /// Don't use any default backends; only use what is explicitly configured via
     /// [`CombinedBackendBuilder::with_archive_backend`],
     /// [`CombinedBackendBuilder::with_chainhead_backend`] and
     /// [`CombinedBackendBuilder::with_legacy_backend`].
-    pub fn no_default_backends(mut self) -> Self {
-        if matches!(self.legacy, BackendChoice::UseDefault) {
-            self.legacy = BackendChoice::DontUse;
-        }
-        if matches!(self.archive, BackendChoice::UseDefault) {
-            self.archive = BackendChoice::DontUse;
-        }
-        if matches!(self.chainhead, BackendChoice::UseDefault) {
-            self.chainhead = BackendChoice::DontUse;
-        }
-        self
-    }
+    pub fn no_default_backends(mut self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A low-level API to build the backend and driver which requires polling the driver for the backend
     /// to make progress.
@@ -199,9 +199,9 @@ pub struct CombinedBackendDriver<T: Config> {
 impl<T: Config> CombinedBackendDriver<T> {
     /// this returns true if this [`CombinedBackendDriver`] needs polling in
     /// order to drive the [`CombinedBackend`], and false if it does not.
-    pub fn needs_polling(&self) -> bool {
-        self.chainhead_driver.is_some()
-    }
+    pub fn needs_polling(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> Stream for CombinedBackendDriver<T> {

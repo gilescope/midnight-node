@@ -71,9 +71,9 @@ impl StructRefPre {
     ///
     /// Panics if `ty` was not created with the same
     /// [`Engine`](crate::Engine) as `store`.
-    pub fn new(mut store: impl AsContextMut, ty: StructType) -> Self {
-        Self::_new(store.as_context_mut().0, ty)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: StructType) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn _new(store: &mut StoreOpaque, ty: StructType) -> Self {
         store.insert_gc_host_alloc_type(ty.registered_type().clone());
@@ -185,23 +185,23 @@ impl Rooted<StructRef> {
 
     /// Upcast this `structref` into an `eqref`.
     #[inline]
-    pub fn to_eqref(self) -> Rooted<EqRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_eqref(self) -> Rooted<EqRef> { unreachable!() 
+
+}
 }
 
 impl ManuallyRooted<StructRef> {
     /// Upcast this `structref` into an `anyref`.
     #[inline]
-    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_anyref(self) -> ManuallyRooted<AnyRef> { unreachable!() 
+
+}
 
     /// Upcast this `structref` into an `eqref`.
     #[inline]
-    pub fn to_eqref(self) -> ManuallyRooted<EqRef> {
-        self.unchecked_cast()
-    }
+    pub fn to_eqref(self) -> ManuallyRooted<EqRef> { unreachable!() 
+
+}
 }
 
 impl StructRef {
@@ -235,24 +235,24 @@ impl StructRef {
         mut store: impl AsContextMut,
         allocator: &StructRefPre,
         fields: &[Val],
-    ) -> Result<Rooted<StructRef>> {
-        Self::_new(store.as_context_mut().0, allocator, fields)
-    }
+    ) -> Result<Rooted<StructRef>> { unreachable!() 
+
+}
 
     pub(crate) fn _new(
         store: &mut StoreOpaque,
         allocator: &StructRefPre,
         fields: &[Val],
-    ) -> Result<Rooted<StructRef>> {
-        assert!(
-            !store.async_support(),
-            "use `StructRef::new_async` with asynchronous stores"
-        );
-        Self::type_check_fields(store, allocator, fields)?;
-        store.retry_after_gc((), |store, ()| {
-            Self::new_unchecked(store, allocator, fields)
-        })
-    }
+    ) -> Result<Rooted<StructRef>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Asynchronously allocate a new `struct` and get a reference to it.
     ///
@@ -285,27 +285,27 @@ impl StructRef {
         mut store: impl AsContextMut,
         allocator: &StructRefPre,
         fields: &[Val],
-    ) -> Result<Rooted<StructRef>> {
-        Self::_new_async(store.as_context_mut().0, allocator, fields).await
-    }
+    ) -> Result<Rooted<StructRef>> { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
     pub(crate) async fn _new_async(
         store: &mut StoreOpaque,
         allocator: &StructRefPre,
         fields: &[Val],
-    ) -> Result<Rooted<StructRef>> {
-        assert!(
-            store.async_support(),
-            "use `StructRef::new` with synchronous stores"
-        );
-        Self::type_check_fields(store, allocator, fields)?;
-        store
-            .retry_after_gc_async((), |store, ()| {
-                Self::new_unchecked(store, allocator, fields)
-            })
-            .await
-    }
+    ) -> Result<Rooted<StructRef>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `Self::new` but caller's must ensure that if the store is
     /// configured for async, this is only ever called from on a fiber stack.
@@ -408,9 +408,9 @@ impl StructRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn ty(&self, store: impl AsContext) -> Result<StructType> {
-        self._ty(store.as_context().0)
-    }
+    pub fn ty(&self, store: impl AsContext) -> Result<StructType> { unreachable!() 
+
+}
 
     pub(crate) fn _ty(&self, store: &StoreOpaque) -> Result<StructType> {
         assert!(self.comes_from_same_store(store));
@@ -430,26 +430,26 @@ impl StructRef {
     ///
     /// Panics if this reference is associated with a different store or if the
     /// type is not associated with the store's engine.
-    pub fn matches_ty(&self, store: impl AsContext, ty: &StructType) -> Result<bool> {
-        self._matches_ty(store.as_context().0, ty)
-    }
+    pub fn matches_ty(&self, store: impl AsContext, ty: &StructType) -> Result<bool> { unreachable!() 
+
+}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &StructType) -> Result<bool> {
         assert!(self.comes_from_same_store(store));
         Ok(self._ty(store)?.matches(ty))
     }
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &StructType) -> Result<()> {
-        if !self.comes_from_same_store(store) {
-            bail!("function used with wrong store");
-        }
-        if self._matches_ty(store, ty)? {
-            Ok(())
-        } else {
-            let actual_ty = self._ty(store)?;
-            bail!("type mismatch: expected `(ref {ty})`, found `(ref {actual_ty})`")
-        }
-    }
+    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &StructType) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the values of this struct's fields.
     ///
@@ -528,44 +528,44 @@ impl StructRef {
         }
     }
 
-    fn header<'a>(&self, store: &'a AutoAssertNoGc<'_>) -> Result<&'a VMGcHeader> {
-        assert!(self.comes_from_same_store(&store));
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        Ok(store.gc_store()?.header(gc_ref))
-    }
+    fn header<'a>(&self, store: &'a AutoAssertNoGc<'_>) -> Result<&'a VMGcHeader> { unreachable!() 
 
-    fn structref<'a>(&self, store: &'a AutoAssertNoGc<'_>) -> Result<&'a VMStructRef> {
-        assert!(self.comes_from_same_store(&store));
-        let gc_ref = self.inner.try_gc_ref(store)?;
-        debug_assert!(self.header(store)?.kind().matches(VMGcKind::StructRef));
-        Ok(gc_ref.as_structref_unchecked())
-    }
 
-    fn layout(&self, store: &AutoAssertNoGc<'_>) -> Result<GcStructLayout> {
-        assert!(self.comes_from_same_store(&store));
-        let type_index = self.type_index(store)?;
-        let layout = store
-            .engine()
-            .signatures()
-            .layout(type_index)
-            .expect("struct types should have GC layouts");
-        match layout {
-            GcLayout::Struct(s) => Ok(s),
-            GcLayout::Array(_) => unreachable!(),
-            GcLayout::Exception(_) => unreachable!(),
-        }
-    }
 
-    fn field_ty(&self, store: &StoreOpaque, field: usize) -> Result<FieldType> {
-        let ty = self._ty(store)?;
-        match ty.field(field) {
-            Some(f) => Ok(f),
-            None => {
-                let len = ty.fields().len();
-                bail!("cannot access field {field}: struct only has {len} fields")
-            }
-        }
-    }
+}
+
+    fn structref<'a>(&self, store: &'a AutoAssertNoGc<'_>) -> Result<&'a VMStructRef> { unreachable!() 
+
+
+
+
+}
+
+    fn layout(&self, store: &AutoAssertNoGc<'_>) -> Result<GcStructLayout> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn field_ty(&self, store: &StoreOpaque, field: usize) -> Result<FieldType> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get this struct's `index`th field.
     ///
@@ -580,18 +580,18 @@ impl StructRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn field(&self, mut store: impl AsContextMut, index: usize) -> Result<Val> {
-        let mut store = AutoAssertNoGc::new(store.as_context_mut().0);
-        self._field(&mut store, index)
-    }
+    pub fn field(&self, mut store: impl AsContextMut, index: usize) -> Result<Val> { unreachable!() 
 
-    pub(crate) fn _field(&self, store: &mut AutoAssertNoGc<'_>, index: usize) -> Result<Val> {
-        assert!(self.comes_from_same_store(store));
-        let structref = self.structref(store)?.unchecked_copy();
-        let field_ty = self.field_ty(store, index)?;
-        let layout = self.layout(store)?;
-        Ok(structref.read_field(store, &layout, field_ty.element_type(), index))
-    }
+
+}
+
+    pub(crate) fn _field(&self, store: &mut AutoAssertNoGc<'_>, index: usize) -> Result<Val> { unreachable!() 
+
+
+
+
+
+}
 
     /// Set this struct's `index`th field.
     ///
@@ -612,34 +612,34 @@ impl StructRef {
     /// # Panics
     ///
     /// Panics if this reference is associated with a different store.
-    pub fn set_field(&self, mut store: impl AsContextMut, index: usize, value: Val) -> Result<()> {
-        self._set_field(store.as_context_mut().0, index, value)
-    }
+    pub fn set_field(&self, mut store: impl AsContextMut, index: usize, value: Val) -> Result<()> { unreachable!() 
+
+}
 
     pub(crate) fn _set_field(
         &self,
         store: &mut StoreOpaque,
         index: usize,
         value: Val,
-    ) -> Result<()> {
-        assert!(self.comes_from_same_store(store));
-        let mut store = AutoAssertNoGc::new(store);
+    ) -> Result<()> { unreachable!() 
 
-        let field_ty = self.field_ty(&store, index)?;
-        ensure!(
-            field_ty.mutability().is_var(),
-            "cannot set field {index}: field is not mutable"
-        );
 
-        value
-            .ensure_matches_ty(&store, &field_ty.element_type().unpack())
-            .with_context(|| format!("cannot set field {index}: type mismatch"))?;
 
-        let layout = self.layout(&store)?;
-        let structref = self.structref(&store)?.unchecked_copy();
 
-        structref.write_field(&mut store, &layout, field_ty.element_type(), index, value)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn type_index(&self, store: &StoreOpaque) -> Result<VMSharedTypeIndex> {
         let gc_ref = self.inner.try_gc_ref(store)?;
@@ -656,22 +656,22 @@ impl StructRef {
     pub(crate) fn from_cloned_gc_ref(
         store: &mut AutoAssertNoGc<'_>,
         gc_ref: VMGcRef,
-    ) -> Rooted<Self> {
-        debug_assert!(gc_ref.is_structref(&*store.unwrap_gc_store().gc_heap));
-        Rooted::new(store, gc_ref)
-    }
+    ) -> Rooted<Self> { unreachable!() 
+
+
+}
 }
 
 unsafe impl WasmTy for Rooted<StructRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Struct))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -679,51 +679,51 @@ unsafe impl WasmTy for Rooted<StructRef> {
         store: &StoreOpaque,
         _nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match ty {
-            HeapType::Any | HeapType::Eq | HeapType::Struct => Ok(()),
-            HeapType::ConcreteStruct(ty) => self.ensure_matches_ty(store, ty),
+    ) -> Result<()> { unreachable!() 
 
-            HeapType::Extern
-            | HeapType::NoExtern
-            | HeapType::Func
-            | HeapType::ConcreteFunc(_)
-            | HeapType::NoFunc
-            | HeapType::I31
-            | HeapType::Array
-            | HeapType::ConcreteArray(_)
-            | HeapType::None
-            | HeapType::NoCont
-            | HeapType::Cont
-            | HeapType::ConcreteCont(_)
-            | HeapType::NoExn
-            | HeapType::Exn
-            | HeapType::ConcreteExn(_) => bail!(
-                "type mismatch: expected `(ref {ty})`, got `(ref {})`",
-                self._ty(store)?,
-            ),
-        }
-    }
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), StructRef::from_cloned_gc_ref)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<Rooted<StructRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::STRUCTREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -731,47 +731,47 @@ unsafe impl WasmTy for Option<Rooted<StructRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => Rooted::<StructRef>::dynamic_concrete_type_check(s, store, nullable, ty),
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <Rooted<StructRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <Rooted<StructRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_anyref(),
-            StructRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 unsafe impl WasmTy for ManuallyRooted<StructRef> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Struct))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.comes_from_same_store(store)
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -779,52 +779,52 @@ unsafe impl WasmTy for ManuallyRooted<StructRef> {
         store: &StoreOpaque,
         _: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match ty {
-            HeapType::Any | HeapType::Eq | HeapType::Struct => Ok(()),
-            HeapType::ConcreteStruct(ty) => self.ensure_matches_ty(store, ty),
+    ) -> Result<()> { unreachable!() 
 
-            HeapType::Extern
-            | HeapType::NoExtern
-            | HeapType::Func
-            | HeapType::ConcreteFunc(_)
-            | HeapType::NoFunc
-            | HeapType::I31
-            | HeapType::Array
-            | HeapType::ConcreteArray(_)
-            | HeapType::None
-            | HeapType::NoCont
-            | HeapType::Cont
-            | HeapType::ConcreteCont(_)
-            | HeapType::NoExn
-            | HeapType::Exn
-            | HeapType::ConcreteExn(_) => bail!(
-                "type mismatch: expected `(ref {ty})`, got `(ref {})`",
-                self._ty(store)?,
-            ),
-        }
-    }
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        self.wasm_ty_store(store, ptr, ValRaw::anyref)
-    }
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        Self::wasm_ty_load(store, ptr.get_anyref(), StructRef::from_cloned_gc_ref)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<ManuallyRooted<StructRef>> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::STRUCTREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.as_ref()
-            .map_or(true, |x| x.comes_from_same_store(store))
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -832,35 +832,35 @@ unsafe impl WasmTy for Option<ManuallyRooted<StructRef>> {
         store: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        match self {
-            Some(s) => {
-                ManuallyRooted::<StructRef>::dynamic_concrete_type_check(s, store, nullable, ty)
-            }
-            None => {
-                ensure!(
-                    nullable,
-                    "expected a non-null reference, but found a null reference"
-                );
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        self.is_some()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
 
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        <ManuallyRooted<StructRef>>::wasm_ty_option_store(self, store, ptr, ValRaw::anyref)
-    }
+}
 
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        <ManuallyRooted<StructRef>>::wasm_ty_option_load(
-            store,
-            ptr.get_anyref(),
-            StructRef::from_cloned_gc_ref,
-        )
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
+
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

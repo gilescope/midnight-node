@@ -389,7 +389,7 @@ impl fmt::Debug for AlgorithmIdentifier {
 impl Deref for AlgorithmIdentifier {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }

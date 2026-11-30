@@ -44,45 +44,45 @@ pub struct Signature(pub [u8; 65]);
 pub struct AccountId20(pub [u8; 20]);
 
 impl AsRef<[u8]> for AccountId20 {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8; 20]> for AccountId20 {
-    fn as_ref(&self) -> &[u8; 20] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8; 20] { unreachable!() 
+
+}
 }
 
 impl From<[u8; 20]> for AccountId20 {
-    fn from(x: [u8; 20]) -> Self {
-        AccountId20(x)
-    }
+    fn from(x: [u8; 20]) -> Self { unreachable!() 
+
+}
 }
 
 impl AccountId20 {
     /// Convert to a public key hash
-    pub fn checksum(&self) -> String {
-        let hex_address = hex::encode(self.0);
-        let hash = keccak(hex_address.as_bytes());
+    pub fn checksum(&self) -> String { unreachable!() 
 
-        let mut checksum_address = String::with_capacity(42);
-        checksum_address.push_str("0x");
 
-        for (i, ch) in hex_address.chars().enumerate() {
-            // Get the corresponding nibble from the hash
-            let nibble = (hash[i / 2] >> (if i % 2 == 0 { 4 } else { 0 })) & 0xf;
 
-            if nibble >= 8 {
-                checksum_address.push(ch.to_ascii_uppercase());
-            } else {
-                checksum_address.push(ch);
-            }
-        }
 
-        checksum_address
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error obtained from trying to interpret a hex encoded string into an AccountId20
@@ -101,43 +101,43 @@ impl Serialize for AccountId20 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(&self.checksum())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for AccountId20 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        String::deserialize(deserializer)?
-            .parse::<AccountId20>()
-            .map_err(|e| serde::de::Error::custom(format!("{e:?}")))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl core::fmt::Display for AccountId20 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{}", self.checksum())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::str::FromStr for AccountId20 {
     type Err = FromChecksumError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if s.len() != 42 {
-            return Err(FromChecksumError::BadLength);
-        }
-        if !s.starts_with("0x") {
-            return Err(FromChecksumError::InvalidPrefix);
-        }
-        hex::decode(&s.as_bytes()[2..])
-            .map_err(|_| FromChecksumError::InvalidChecksum)?
-            .try_into()
-            .map(AccountId20)
-            .map_err(|_| FromChecksumError::BadLength)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

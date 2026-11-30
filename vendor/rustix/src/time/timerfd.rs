@@ -34,8 +34,8 @@ pub struct Itimerspec {
 /// [illumos]: https://illumos.org/man/3C/timerfd_create
 /// [NetBSD]: https://man.netbsd.org/timerfd_create.2
 #[inline]
-pub fn timerfd_create(clockid: TimerfdClockId, flags: TimerfdFlags) -> io::Result<OwnedFd> {
-    backend::time::syscalls::timerfd_create(clockid, flags)
+pub fn timerfd_create(clockid: TimerfdClockId, flags: TimerfdFlags) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 /// `timerfd_settime(clockid, flags, new_value)`—Set the time on a timer.
@@ -55,8 +55,8 @@ pub fn timerfd_settime<Fd: AsFd>(
     fd: Fd,
     flags: TimerfdTimerFlags,
     new_value: &Itimerspec,
-) -> io::Result<Itimerspec> {
-    backend::time::syscalls::timerfd_settime(fd.as_fd(), flags, new_value)
+) -> io::Result<Itimerspec> { unreachable!() 
+
 }
 
 /// `timerfd_gettime(clockid, flags)`—Query a timer.
@@ -72,6 +72,6 @@ pub fn timerfd_settime<Fd: AsFd>(
 /// [illumos]: https://illumos.org/man/3C/timerfd_gettime
 /// [NetBSD]: https://man.netbsd.org/timerfd_gettime.2
 #[inline]
-pub fn timerfd_gettime<Fd: AsFd>(fd: Fd) -> io::Result<Itimerspec> {
-    backend::time::syscalls::timerfd_gettime(fd.as_fd())
+pub fn timerfd_gettime<Fd: AsFd>(fd: Fd) -> io::Result<Itimerspec> { unreachable!() 
+
 }

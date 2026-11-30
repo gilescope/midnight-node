@@ -27,13 +27,13 @@ pub struct TypedFunc<Params, Results> {
 }
 
 impl<Params, Results> Clone for TypedFunc<Params, Results> {
-    fn clone(&self) -> TypedFunc<Params, Results> {
-        Self {
-            _a: marker::PhantomData,
-            ty: self.ty.clone(),
-            func: self.func,
-        }
-    }
+    fn clone(&self) -> TypedFunc<Params, Results> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Params, Results> TypedFunc<Params, Results>
@@ -53,10 +53,10 @@ where
     /// This function only safe to call if `typed` would otherwise return `Ok`
     /// for the same `Params` and `Results` specified. If `typed` would return
     /// an error then the returned `TypedFunc` is memory unsafe to invoke.
-    pub unsafe fn new_unchecked(store: impl AsContext, func: Func) -> TypedFunc<Params, Results> {
-        let store = store.as_context().0;
-        unsafe { Self::_new_unchecked(store, func) }
-    }
+    pub unsafe fn new_unchecked(store: impl AsContext, func: Func) -> TypedFunc<Params, Results> { unreachable!() 
+
+
+}
 
     pub(crate) unsafe fn _new_unchecked(
         store: &StoreOpaque,
@@ -72,9 +72,9 @@ where
 
     /// Returns the underlying [`Func`] that this is wrapping, losing the static
     /// type information in the process.
-    pub fn func(&self) -> &Func {
-        &self.func
-    }
+    pub fn func(&self) -> &Func { unreachable!() 
+
+}
 
     /// Invokes this WebAssembly function with the specified parameters.
     ///
@@ -131,20 +131,20 @@ where
     where
         Params: Sync,
         Results: Sync,
-    {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "must use `call` with non-async stores"
-        );
+    { unreachable!() 
 
-        store
-            .on_fiber(|store| {
-                let func = self.func.vm_func_ref(store.0);
-                unsafe { Self::call_raw(store, &self.ty, func, params) }
-            })
-            .await?
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Do a raw call of a typed function.
     ///
@@ -345,9 +345,9 @@ pub unsafe trait WasmTy: Send {
     // `i31`). However, it is not okay if this returns false negatives.
     #[doc(hidden)]
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        Self::valtype().is_vmgcref_type_and_points_to_object()
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
+
+}
 
     // Store `self` into `ptr`.
     //
@@ -460,46 +460,46 @@ floats! {
 
 unsafe impl WasmTy for NoFunc {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::NoFunc))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        match self._inner {}
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> {
-        match self._inner {}
-    }
+    fn dynamic_concrete_type_check(&self, _: &StoreOpaque, _: bool, _: &HeapType) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_vmgcref_and_points_to_object(&self) -> bool {
-        match self._inner {}
-    }
+    fn is_vmgcref_and_points_to_object(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn store(self, _store: &mut AutoAssertNoGc<'_>, _ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        match self._inner {}
-    }
+    fn store(self, _store: &mut AutoAssertNoGc<'_>, _ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self {
-        unreachable!("NoFunc is uninhabited")
-    }
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Option<NoFunc> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(true, HeapType::NoFunc))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool {
-        true
-    }
+    fn compatible_with_store(&self, _store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -507,37 +507,37 @@ unsafe impl WasmTy for Option<NoFunc> {
         _: &StoreOpaque,
         nullable: bool,
         ty: &HeapType,
-    ) -> Result<()> {
-        if nullable {
-            // `(ref null nofunc) <: (ref null $f)` for all function types `$f`.
-            Ok(())
-        } else {
-            bail!("argument type mismatch: expected non-nullable (ref {ty}), found null reference")
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        ptr.write(ValRaw::funcref(ptr::null_mut()));
-        Ok(())
-    }
+    fn store(self, _store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self {
-        None
-    }
+    unsafe fn load(_store: &mut AutoAssertNoGc<'_>, _ptr: &ValRaw) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl WasmTy for Func {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::Ref(RefType::new(false, HeapType::Func))
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        self.store == store.id()
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn dynamic_concrete_type_check(
@@ -545,82 +545,82 @@ unsafe impl WasmTy for Func {
         store: &StoreOpaque,
         _nullable: bool,
         expected: &HeapType,
-    ) -> Result<()> {
-        let expected = expected.unwrap_concrete_func();
-        self.ensure_matches_ty(store, expected)
-            .context("argument type mismatch for reference to concrete type")
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        let abi = self.vm_func_ref(store);
-        ptr.write(ValRaw::funcref(abi.cast::<c_void>().as_ptr()));
-        Ok(())
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        let p = NonNull::new(ptr.get_funcref()).unwrap().cast();
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
 
-        // SAFETY: it's an unsafe contract of `load` that it's only provided
-        // valid wasm values owned by `store`.
-        unsafe { Func::from_vm_func_ref(store.id(), p) }
-    }
+
+
+
+
+}
 }
 
 unsafe impl WasmTy for Option<Func> {
     #[inline]
-    fn valtype() -> ValType {
-        ValType::FUNCREF
-    }
+    fn valtype() -> ValType { unreachable!() 
+
+}
 
     #[inline]
-    fn compatible_with_store(&self, store: &StoreOpaque) -> bool {
-        if let Some(f) = self {
-            f.compatible_with_store(store)
-        } else {
-            true
-        }
-    }
+    fn compatible_with_store(&self, store: &StoreOpaque) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     fn dynamic_concrete_type_check(
         &self,
         store: &StoreOpaque,
         nullable: bool,
         expected: &HeapType,
-    ) -> Result<()> {
-        if let Some(f) = self {
-            let expected = expected.unwrap_concrete_func();
-            f.ensure_matches_ty(store, expected)
-                .context("argument type mismatch for reference to concrete type")
-        } else if nullable {
-            Ok(())
-        } else {
-            bail!(
-                "argument type mismatch: expected non-nullable (ref {expected}), found null reference"
-            )
-        }
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> {
-        let raw = if let Some(f) = self {
-            f.vm_func_ref(store).as_ptr()
-        } else {
-            ptr::null_mut()
-        };
-        ptr.write(ValRaw::funcref(raw.cast::<c_void>()));
-        Ok(())
-    }
+    fn store(self, store: &mut AutoAssertNoGc<'_>, ptr: &mut MaybeUninit<ValRaw>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self {
-        let ptr = NonNull::new(ptr.get_funcref())?.cast();
+    unsafe fn load(store: &mut AutoAssertNoGc<'_>, ptr: &ValRaw) -> Self { unreachable!() 
 
-        // SAFETY: it's an unsafe contract of `load` that it's only provided
-        // valid wasm values owned by `store`.
-        unsafe { Some(Func::from_vm_func_ref(store.id(), ptr)) }
-    }
+
+
+
+
+}
 }
 
 /// A trait used for [`Func::typed`] and with [`TypedFunc`] to represent the set of
@@ -668,9 +668,9 @@ where
     }
 
     #[inline]
-    fn vmgcref_pointing_to_object_count(&self) -> usize {
-        T::is_vmgcref_and_points_to_object(self) as usize
-    }
+    fn vmgcref_pointing_to_object_count(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
     fn store(
@@ -678,9 +678,9 @@ where
         store: &mut AutoAssertNoGc<'_>,
         func_ty: &FuncType,
         dst: &mut MaybeUninit<Self::ValRawStorage>,
-    ) -> Result<()> {
-        <(T,) as WasmParams>::store((self,), store, func_ty, dst)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_wasm_params {

@@ -11,12 +11,12 @@ mod inner {
     use core::ptr::NonNull;
 
     #[allow(clippy::map_err_ignore)]
-    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> {
-        match alloc.allocate(layout) {
-            Ok(ptr) => Ok(ptr.as_non_null_ptr()),
-            Err(_) => Err(()),
-        }
-    }
+    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 // Basic non-nightly case.
@@ -64,23 +64,23 @@ mod inner {
 
     unsafe impl Allocator for Global {
         #[inline]
-        fn allocate(&self, layout: Layout) -> Result<NonNull<u8>, ()> {
-            unsafe { NonNull::new(alloc(layout)).ok_or(()) }
-        }
+        fn allocate(&self, layout: Layout) -> Result<NonNull<u8>, ()> { unreachable!() 
+
+}
         #[inline]
-        unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
-            dealloc(ptr.as_ptr(), layout);
-        }
+        unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) { unreachable!() 
+
+}
     }
 
     impl Default for Global {
         #[inline]
-        fn default() -> Self {
-            Global
-        }
+        fn default() -> Self { unreachable!() 
+
+}
     }
 
-    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> {
-        alloc.allocate(layout)
-    }
+    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<u8>, ()> { unreachable!() 
+
+}
 }

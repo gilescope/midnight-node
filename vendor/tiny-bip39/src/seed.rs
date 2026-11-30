@@ -30,58 +30,58 @@ impl Seed {
     /// Generates the seed from the [`Mnemonic`][Mnemonic] and the password.
     ///
     /// [Mnemonic]: ./mnemonic/struct.Mnemonic.html
-    pub fn new(mnemonic: &Mnemonic, password: &str) -> Self {
-        let salt = Zeroizing::new(format!("mnemonic{}", password));
-        let normalized_salt = Zeroizing::new(salt.nfkd().to_string());
-        let bytes = pbkdf2(mnemonic.phrase().as_bytes(), &normalized_salt);
+    pub fn new(mnemonic: &Mnemonic, password: &str) -> Self { unreachable!() 
 
-        Self { bytes }
-    }
+
+
+
+
+}
 
     /// Get the seed value as a byte slice
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Seed {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Seed {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:#X}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::LowerHex for Seed {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if f.alternate() {
-            f.write_str("0x")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        for byte in &self.bytes {
-            write!(f, "{:02x}", byte)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::UpperHex for Seed {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if f.alternate() {
-            f.write_str("0x")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        for byte in &self.bytes {
-            write!(f, "{:02X}", byte)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

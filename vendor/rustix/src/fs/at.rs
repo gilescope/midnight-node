@@ -266,17 +266,17 @@ pub fn renameat<P: path::Arg, Q: path::Arg, PFd: AsFd, QFd: AsFd>(
     old_path: P,
     new_dirfd: QFd,
     new_path: Q,
-) -> io::Result<()> {
-    old_path.into_with_c_str(|old_path| {
-        new_path.into_with_c_str(|new_path| {
-            backend::fs::syscalls::renameat(
-                old_dirfd.as_fd(),
-                old_path,
-                new_dirfd.as_fd(),
-                new_path,
-            )
-        })
-    })
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `renameat2(old_dirfd, old_path, new_dirfd, new_path, flags)`—Renames a
@@ -449,10 +449,10 @@ pub fn fclonefileat<Fd: AsFd, DstFd: AsFd, P: path::Arg>(
     dst_dir: DstFd,
     dst: P,
     flags: CloneFlags,
-) -> io::Result<()> {
-    dst.into_with_c_str(|dst| {
-        backend::fs::syscalls::fclonefileat(src.as_fd(), dst_dir.as_fd(), dst, flags)
-    })
+) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 /// `mknodat(dirfd, path, mode, dev)`—Creates special or normal files.

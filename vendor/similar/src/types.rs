@@ -45,17 +45,17 @@ pub enum ChangeTag {
 }
 
 impl fmt::Display for ChangeTag {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "{}",
-            match &self {
-                ChangeTag::Equal => ' ',
-                ChangeTag::Delete => '-',
-                ChangeTag::Insert => '+',
-            }
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents the expanded [`DiffOp`] change.
@@ -105,14 +105,14 @@ impl<T: Clone> Change<T> {
     }
 
     /// Returns the underlying changed value as reference.
-    pub fn value_ref(&self) -> &T {
-        &self.value
-    }
+    pub fn value_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns the underlying changed value as mutable reference.
-    pub fn value_mut(&mut self) -> &mut T {
-        &mut self.value
-    }
+    pub fn value_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 /// Utility enum to capture a diff operation.
@@ -470,33 +470,33 @@ mod text_additions {
     /// utility methods to make working with standard rust strings more enjoyable.
     impl<'s, T: DiffableStr + ?Sized> Change<&'s T> {
         /// Returns the value as string if it is utf-8.
-        pub fn as_str(&self) -> Option<&'s str> {
-            T::as_str(self.value)
-        }
+        pub fn as_str(&self) -> Option<&'s str> { unreachable!() 
+
+}
 
         /// Returns the value (lossy) decoded as utf-8 string.
-        pub fn to_string_lossy(&self) -> Cow<'s, str> {
-            T::to_string_lossy(self.value)
-        }
+        pub fn to_string_lossy(&self) -> Cow<'s, str> { unreachable!() 
+
+}
 
         /// Returns `true` if this change does not end in a newline and must be
         /// followed up by one if line based diffs are used.
         ///
         /// The [`std::fmt::Display`] implementation of [`Change`] will automatically
         /// insert a newline after the value if this is true.
-        pub fn missing_newline(&self) -> bool {
-            !T::ends_with_newline(self.value)
-        }
+        pub fn missing_newline(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl<T: DiffableStr + ?Sized> fmt::Display for Change<&T> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            write!(
-                f,
-                "{}{}",
-                self.to_string_lossy(),
-                if self.missing_newline() { "\n" } else { "" }
-            )
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
     }
 }

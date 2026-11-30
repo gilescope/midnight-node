@@ -136,17 +136,17 @@ cfg_if! {
 /// [`console.error`](https://developer.mozilla.org/en-US/docs/Web/API/Console/error).
 ///
 /// On non-wasm targets, prints the panic to `stderr`.
-pub fn hook(info: &panic::PanicInfo) {
-    hook_impl(info);
+pub fn hook(info: &panic::PanicInfo) { unreachable!() 
+
 }
 
 /// Set the `console.error` panic hook the first time this is called. Subsequent
 /// invocations do nothing.
 #[inline]
-pub fn set_once() {
-    use std::sync::Once;
-    static SET_HOOK: Once = Once::new();
-    SET_HOOK.call_once(|| {
-        panic::set_hook(Box::new(hook));
-    });
+pub fn set_once() { unreachable!() 
+
+
+
+
+
 }

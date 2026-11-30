@@ -63,11 +63,11 @@ pub(crate) unsafe fn bytes_of<T: Copy>(t: &T) -> &[u8] {
 /// Any ZST becomes an empty slice, and in that case the pointer value of that
 /// empty slice might not match the pointer value of the input reference.
 #[inline]
-pub(crate) unsafe fn bytes_of_mut<T: Copy>(t: &mut T) -> &mut [u8] {
-  match try_cast_slice_mut::<T, u8>(core::slice::from_mut(t)) {
-    Ok(s) => s,
-    Err(_) => unreachable!(),
-  }
+pub(crate) unsafe fn bytes_of_mut<T: Copy>(t: &mut T) -> &mut [u8] { unreachable!() 
+
+
+
+
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -77,11 +77,11 @@ pub(crate) unsafe fn bytes_of_mut<T: Copy>(t: &mut T) -> &mut [u8] {
 /// This is [`try_from_bytes`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn from_bytes<T: Copy>(s: &[u8]) -> &T {
-  match try_from_bytes(s) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("from_bytes", e),
-  }
+pub(crate) unsafe fn from_bytes<T: Copy>(s: &[u8]) -> &T { unreachable!() 
+
+
+
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -91,11 +91,11 @@ pub(crate) unsafe fn from_bytes<T: Copy>(s: &[u8]) -> &T {
 /// This is [`try_from_bytes_mut`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn from_bytes_mut<T: Copy>(s: &mut [u8]) -> &mut T {
-  match try_from_bytes_mut(s) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("from_bytes_mut", e),
-  }
+pub(crate) unsafe fn from_bytes_mut<T: Copy>(s: &mut [u8]) -> &mut T { unreachable!() 
+
+
+
+
 }
 
 /// Reads from the bytes as if they were a `T`.
@@ -105,12 +105,12 @@ pub(crate) unsafe fn from_bytes_mut<T: Copy>(s: &mut [u8]) -> &mut T {
 #[inline]
 pub(crate) unsafe fn try_pod_read_unaligned<T: Copy>(
   bytes: &[u8],
-) -> Result<T, PodCastError> {
-  if bytes.len() != size_of::<T>() {
-    Err(PodCastError::SizeMismatch)
-  } else {
-    Ok(unsafe { (bytes.as_ptr() as *const T).read_unaligned() })
-  }
+) -> Result<T, PodCastError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Reads the slice into a `T` value.
@@ -119,11 +119,11 @@ pub(crate) unsafe fn try_pod_read_unaligned<T: Copy>(
 /// * This is like `try_pod_read_unaligned` but will panic on failure.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn pod_read_unaligned<T: Copy>(bytes: &[u8]) -> T {
-  match try_pod_read_unaligned(bytes) {
-    Ok(t) => t,
-    Err(e) => something_went_wrong("pod_read_unaligned", e),
-  }
+pub(crate) unsafe fn pod_read_unaligned<T: Copy>(bytes: &[u8]) -> T { unreachable!() 
+
+
+
+
 }
 
 /// Checks if `ptr` is aligned to an `align` memory boundary.
@@ -132,19 +132,19 @@ pub(crate) unsafe fn pod_read_unaligned<T: Copy>(bytes: &[u8]) -> T {
 /// * If `align` is not a power of two. This includes when `align` is zero.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) fn is_aligned_to(ptr: *const (), align: usize) -> bool {
-  #[cfg(feature = "align_offset")]
-  {
-    // This is in a way better than `ptr as usize % align == 0`,
-    // because casting a pointer to an integer has the side effect that it
-    // exposes the pointer's provenance, which may theoretically inhibit
-    // some compiler optimizations.
-    ptr.align_offset(align) == 0
-  }
-  #[cfg(not(feature = "align_offset"))]
-  {
-    ((ptr as usize) % align) == 0
-  }
+pub(crate) fn is_aligned_to(ptr: *const (), align: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Re-interprets `&[u8]` as `&T`.
@@ -156,14 +156,14 @@ pub(crate) fn is_aligned_to(ptr: *const (), align: usize) -> bool {
 #[inline]
 pub(crate) unsafe fn try_from_bytes<T: Copy>(
   s: &[u8],
-) -> Result<&T, PodCastError> {
-  if s.len() != size_of::<T>() {
-    Err(PodCastError::SizeMismatch)
-  } else if !is_aligned_to(s.as_ptr() as *const (), align_of::<T>()) {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else {
-    Ok(unsafe { &*(s.as_ptr() as *const T) })
-  }
+) -> Result<&T, PodCastError> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Re-interprets `&mut [u8]` as `&mut T`.
@@ -175,14 +175,14 @@ pub(crate) unsafe fn try_from_bytes<T: Copy>(
 #[inline]
 pub(crate) unsafe fn try_from_bytes_mut<T: Copy>(
   s: &mut [u8],
-) -> Result<&mut T, PodCastError> {
-  if s.len() != size_of::<T>() {
-    Err(PodCastError::SizeMismatch)
-  } else if !is_aligned_to(s.as_ptr() as *const (), align_of::<T>()) {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else {
-    Ok(unsafe { &mut *(s.as_mut_ptr() as *mut T) })
-  }
+) -> Result<&mut T, PodCastError> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Cast `A` into `B`
@@ -192,12 +192,12 @@ pub(crate) unsafe fn try_from_bytes_mut<T: Copy>(
 /// * This is like [`try_cast`](try_cast), but will panic on a size mismatch.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn cast<A: Copy, B: Copy>(a: A) -> B {
-  if size_of::<A>() == size_of::<B>() {
-    unsafe { transmute!(a) }
-  } else {
-    something_went_wrong("cast", PodCastError::SizeMismatch)
-  }
+pub(crate) unsafe fn cast<A: Copy, B: Copy>(a: A) -> B { unreachable!() 
+
+
+
+
+
 }
 
 /// Cast `&mut A` into `&mut B`.
@@ -207,19 +207,19 @@ pub(crate) unsafe fn cast<A: Copy, B: Copy>(a: A) -> B {
 /// This is [`try_cast_mut`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn cast_mut<A: Copy, B: Copy>(a: &mut A) -> &mut B {
-  if size_of::<A>() == size_of::<B>() && align_of::<A>() >= align_of::<B>() {
-    // Plz mr compiler, just notice that we can't ever hit Err in this case.
-    match try_cast_mut(a) {
-      Ok(b) => b,
-      Err(_) => unreachable!(),
-    }
-  } else {
-    match try_cast_mut(a) {
-      Ok(b) => b,
-      Err(e) => something_went_wrong("cast_mut", e),
-    }
-  }
+pub(crate) unsafe fn cast_mut<A: Copy, B: Copy>(a: &mut A) -> &mut B { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Cast `&A` into `&B`.
@@ -229,19 +229,19 @@ pub(crate) unsafe fn cast_mut<A: Copy, B: Copy>(a: &mut A) -> &mut B {
 /// This is [`try_cast_ref`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn cast_ref<A: Copy, B: Copy>(a: &A) -> &B {
-  if size_of::<A>() == size_of::<B>() && align_of::<A>() >= align_of::<B>() {
-    // Plz mr compiler, just notice that we can't ever hit Err in this case.
-    match try_cast_ref(a) {
-      Ok(b) => b,
-      Err(_) => unreachable!(),
-    }
-  } else {
-    match try_cast_ref(a) {
-      Ok(b) => b,
-      Err(e) => something_went_wrong("cast_ref", e),
-    }
-  }
+pub(crate) unsafe fn cast_ref<A: Copy, B: Copy>(a: &A) -> &B { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Cast `&[A]` into `&[B]`.
@@ -251,11 +251,11 @@ pub(crate) unsafe fn cast_ref<A: Copy, B: Copy>(a: &A) -> &B {
 /// This is [`try_cast_slice`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn cast_slice<A: Copy, B: Copy>(a: &[A]) -> &[B] {
-  match try_cast_slice(a) {
-    Ok(b) => b,
-    Err(e) => something_went_wrong("cast_slice", e),
-  }
+pub(crate) unsafe fn cast_slice<A: Copy, B: Copy>(a: &[A]) -> &[B] { unreachable!() 
+
+
+
+
 }
 
 /// Cast `&mut [A]` into `&mut [B]`.
@@ -265,11 +265,11 @@ pub(crate) unsafe fn cast_slice<A: Copy, B: Copy>(a: &[A]) -> &[B] {
 /// This is [`try_cast_slice_mut`] but will panic on error.
 #[inline]
 #[cfg_attr(feature = "track_caller", track_caller)]
-pub(crate) unsafe fn cast_slice_mut<A: Copy, B: Copy>(a: &mut [A]) -> &mut [B] {
-  match try_cast_slice_mut(a) {
-    Ok(b) => b,
-    Err(e) => something_went_wrong("cast_slice_mut", e),
-  }
+pub(crate) unsafe fn cast_slice_mut<A: Copy, B: Copy>(a: &mut [A]) -> &mut [B] { unreachable!() 
+
+
+
+
 }
 
 /// Try to cast `A` into `B`.
@@ -285,12 +285,12 @@ pub(crate) unsafe fn cast_slice_mut<A: Copy, B: Copy>(a: &mut [A]) -> &mut [B] {
 #[inline]
 pub(crate) unsafe fn try_cast<A: Copy, B: Copy>(
   a: A,
-) -> Result<B, PodCastError> {
-  if size_of::<A>() == size_of::<B>() {
-    Ok(unsafe { transmute!(a) })
-  } else {
-    Err(PodCastError::SizeMismatch)
-  }
+) -> Result<B, PodCastError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Try to convert a `&A` into `&B`.
@@ -302,18 +302,18 @@ pub(crate) unsafe fn try_cast<A: Copy, B: Copy>(
 #[inline]
 pub(crate) unsafe fn try_cast_ref<A: Copy, B: Copy>(
   a: &A,
-) -> Result<&B, PodCastError> {
-  // Note(Lokathor): everything with `align_of` and `size_of` will optimize away
-  // after monomorphization.
-  if align_of::<B>() > align_of::<A>()
-    && !is_aligned_to(a as *const A as *const (), align_of::<B>())
-  {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else if size_of::<B>() == size_of::<A>() {
-    Ok(unsafe { &*(a as *const A as *const B) })
-  } else {
-    Err(PodCastError::SizeMismatch)
-  }
+) -> Result<&B, PodCastError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Try to convert a `&mut A` into `&mut B`.
@@ -322,18 +322,18 @@ pub(crate) unsafe fn try_cast_ref<A: Copy, B: Copy>(
 #[inline]
 pub(crate) unsafe fn try_cast_mut<A: Copy, B: Copy>(
   a: &mut A,
-) -> Result<&mut B, PodCastError> {
-  // Note(Lokathor): everything with `align_of` and `size_of` will optimize away
-  // after monomorphization.
-  if align_of::<B>() > align_of::<A>()
-    && !is_aligned_to(a as *const A as *const (), align_of::<B>())
-  {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else if size_of::<B>() == size_of::<A>() {
-    Ok(unsafe { &mut *(a as *mut A as *mut B) })
-  } else {
-    Err(PodCastError::SizeMismatch)
-  }
+) -> Result<&mut B, PodCastError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Try to convert `&[A]` into `&[B]` (possibly with a change in length).
@@ -352,25 +352,25 @@ pub(crate) unsafe fn try_cast_mut<A: Copy, B: Copy>(
 #[inline]
 pub(crate) unsafe fn try_cast_slice<A: Copy, B: Copy>(
   a: &[A],
-) -> Result<&[B], PodCastError> {
-  let input_bytes = core::mem::size_of_val::<[A]>(a);
-  // Note(Lokathor): everything with `align_of` and `size_of` will optimize away
-  // after monomorphization.
-  if align_of::<B>() > align_of::<A>()
-    && !is_aligned_to(a.as_ptr() as *const (), align_of::<B>())
-  {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else if size_of::<B>() == size_of::<A>() {
-    Ok(unsafe { core::slice::from_raw_parts(a.as_ptr() as *const B, a.len()) })
-  } else if (size_of::<B>() != 0 && input_bytes % size_of::<B>() == 0)
-    || (size_of::<B>() == 0 && input_bytes == 0)
-  {
-    let new_len =
-      if size_of::<B>() != 0 { input_bytes / size_of::<B>() } else { 0 };
-    Ok(unsafe { core::slice::from_raw_parts(a.as_ptr() as *const B, new_len) })
-  } else {
-    Err(PodCastError::OutputSliceWouldHaveSlop)
-  }
+) -> Result<&[B], PodCastError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Try to convert `&mut [A]` into `&mut [B]` (possibly with a change in
@@ -380,27 +380,27 @@ pub(crate) unsafe fn try_cast_slice<A: Copy, B: Copy>(
 #[inline]
 pub(crate) unsafe fn try_cast_slice_mut<A: Copy, B: Copy>(
   a: &mut [A],
-) -> Result<&mut [B], PodCastError> {
-  let input_bytes = core::mem::size_of_val::<[A]>(a);
-  // Note(Lokathor): everything with `align_of` and `size_of` will optimize away
-  // after monomorphization.
-  if align_of::<B>() > align_of::<A>()
-    && !is_aligned_to(a.as_ptr() as *const (), align_of::<B>())
-  {
-    Err(PodCastError::TargetAlignmentGreaterAndInputNotAligned)
-  } else if size_of::<B>() == size_of::<A>() {
-    Ok(unsafe {
-      core::slice::from_raw_parts_mut(a.as_mut_ptr() as *mut B, a.len())
-    })
-  } else if (size_of::<B>() != 0 && input_bytes % size_of::<B>() == 0)
-    || (size_of::<B>() == 0 && input_bytes == 0)
-  {
-    let new_len =
-      if size_of::<B>() != 0 { input_bytes / size_of::<B>() } else { 0 };
-    Ok(unsafe {
-      core::slice::from_raw_parts_mut(a.as_mut_ptr() as *mut B, new_len)
-    })
-  } else {
-    Err(PodCastError::OutputSliceWouldHaveSlop)
-  }
+) -> Result<&mut [B], PodCastError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

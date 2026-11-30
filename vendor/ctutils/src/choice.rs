@@ -526,48 +526,48 @@ impl BitOr for Choice {
     type Output = Choice;
 
     #[inline]
-    fn bitor(self, rhs: Choice) -> Choice {
-        self.or(rhs)
-    }
+    fn bitor(self, rhs: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl BitOrAssign for Choice {
     #[inline]
-    fn bitor_assign(&mut self, rhs: Choice) {
-        *self = *self | rhs;
-    }
+    fn bitor_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl BitXor for Choice {
     type Output = Choice;
 
     #[inline]
-    fn bitxor(self, rhs: Choice) -> Choice {
-        Choice(self.0 ^ rhs.0)
-    }
+    fn bitxor(self, rhs: Choice) -> Choice { unreachable!() 
+
+}
 }
 
 impl BitXorAssign for Choice {
     #[inline]
-    fn bitxor_assign(&mut self, rhs: Choice) {
-        *self = *self ^ rhs;
-    }
+    fn bitxor_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl CtAssign for Choice {
     #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: Choice) {
-        self.0.ct_assign(&other.0, choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+}
 }
 impl CtAssignSlice for Choice {}
 impl CtSelectUsingCtAssign for Choice {}
 
 impl CtEq for Choice {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Self {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Self { unreachable!() 
+
+}
 }
 impl CtEqSlice for Choice {}
 
@@ -580,9 +580,9 @@ impl CtEqSlice for Choice {}
 /// discourage future use and warn that this will be removed in a future release.
 /// </div>
 impl From<u8> for Choice {
-    fn from(value: u8) -> Self {
-        Choice::from_u8_lsb(value)
-    }
+    fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Choice> for u8 {
@@ -602,9 +602,9 @@ impl From<Choice> for u8 {
 /// See the security warnings for [`Choice::to_bool`].
 /// </div>
 impl From<Choice> for bool {
-    fn from(choice: Choice) -> bool {
-        choice.to_bool()
-    }
+    fn from(choice: Choice) -> bool { unreachable!() 
+
+}
 }
 
 impl Not for Choice {
@@ -635,17 +635,17 @@ impl From<Choice> for subtle::Choice {
 #[cfg(feature = "subtle")]
 impl subtle::ConditionallySelectable for Choice {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        CtSelect::ct_select(a, b, choice.into())
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
 impl subtle::ConstantTimeEq for Choice {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        CtEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

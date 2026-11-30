@@ -16,33 +16,33 @@ pub(crate) struct Byte(pub u8);
 
 impl core::fmt::Display for Byte {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        if self.0 == b' ' {
-            return f.write_str(" ");
-        }
-        // 10 bytes is enough for any output from ascii::escape_default.
-        let mut bytes = [0u8; 10];
-        let mut len = 0;
-        for (i, mut b) in core::ascii::escape_default(self.0).enumerate() {
-            // capitalize \xab to \xAB
-            if i >= 2 && b'a' <= b && b <= b'f' {
-                b -= 32;
-            }
-            bytes[len] = b;
-            len += 1;
-        }
-        f.write_str(core::str::from_utf8(&bytes[..len]).unwrap())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for Byte {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("\"")?;
-        core::fmt::Display::fmt(self, f)?;
-        f.write_str("\"")?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Provides a convenient `Debug` implementation for `&[u8]`.
@@ -55,42 +55,42 @@ pub(crate) struct Bytes<'a>(pub &'a [u8]);
 
 impl<'a> core::fmt::Display for Bytes<'a> {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        // This is a sad re-implementation of a similar impl found in bstr.
-        let mut bytes = self.0;
-        while let Some(result) = utf8::decode(bytes) {
-            let ch = match result {
-                Ok(ch) => ch,
-                Err(err) => {
-                    // The decode API guarantees `errant_bytes` is non-empty.
-                    write!(f, r"\x{:02x}", err.as_slice()[0])?;
-                    bytes = &bytes[1..];
-                    continue;
-                }
-            };
-            bytes = &bytes[ch.len_utf8()..];
-            match ch {
-                '\0' => f.write_str(r"\0")?,
-                '\x01'..='\x7f' => {
-                    core::fmt::Display::fmt(&(ch as u8).escape_ascii(), f)?;
-                }
-                _ => {
-                    core::fmt::Display::fmt(&ch.escape_debug(), f)?;
-                }
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> core::fmt::Debug for Bytes<'a> {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("\"")?;
-        core::fmt::Display::fmt(self, f)?;
-        f.write_str("\"")?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A helper for repeating a single byte utilizing `Byte`.
@@ -105,20 +105,20 @@ pub(crate) struct RepeatByte {
 
 impl core::fmt::Display for RepeatByte {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        for _ in 0..self.count {
-            core::fmt::Display::fmt(&Byte(self.byte), f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for RepeatByte {
     #[inline(never)]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("\"")?;
-        core::fmt::Display::fmt(self, f)?;
-        f.write_str("\"")?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }

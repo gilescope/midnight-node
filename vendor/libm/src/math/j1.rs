@@ -59,47 +59,47 @@ use super::{cos, fabs, get_high_word, get_low_word, log, sin, sqrt};
 const INVSQRTPI: f64 = 5.64189583547756279280e-01; /* 0x3FE20DD7, 0x50429B6D */
 const TPI: f64 = 6.36619772367581382433e-01; /* 0x3FE45F30, 0x6DC9C883 */
 
-fn common(ix: u32, x: f64, y1: bool, sign: bool) -> f64 {
-    let z: f64;
-    let mut s: f64;
-    let c: f64;
-    let mut ss: f64;
-    let mut cc: f64;
+fn common(ix: u32, x: f64, y1: bool, sign: bool) -> f64 { unreachable!() 
 
-    /*
-     * j1(x) = sqrt(2/(pi*x))*(p1(x)*cos(x-3pi/4)-q1(x)*sin(x-3pi/4))
-     * y1(x) = sqrt(2/(pi*x))*(p1(x)*sin(x-3pi/4)+q1(x)*cos(x-3pi/4))
-     *
-     * sin(x-3pi/4) = -(sin(x) + cos(x))/sqrt(2)
-     * cos(x-3pi/4) = (sin(x) - cos(x))/sqrt(2)
-     * sin(x) +- cos(x) = -cos(2x)/(sin(x) -+ cos(x))
-     */
-    s = sin(x);
-    if y1 {
-        s = -s;
-    }
-    c = cos(x);
-    cc = s - c;
-    if ix < 0x7fe00000 {
-        /* avoid overflow in 2*x */
-        ss = -s - c;
-        z = cos(2.0 * x);
-        if s * c > 0.0 {
-            cc = z / ss;
-        } else {
-            ss = z / cc;
-        }
-        if ix < 0x48000000 {
-            if y1 {
-                ss = -ss;
-            }
-            cc = pone(x) * cc - qone(x) * ss;
-        }
-    }
-    if sign {
-        cc = -cc;
-    }
-    return INVSQRTPI * cc / sqrt(x);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* R0/S0 on [0,2] */
@@ -115,34 +115,34 @@ const S05: f64 = 1.23542274426137913908e-11; /* 0x3DAB2ACF, 0xCFB97ED8 */
 
 /// First order of the [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind (f64).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn j1(x: f64) -> f64 {
-    let mut z: f64;
-    let r: f64;
-    let s: f64;
-    let mut ix: u32;
-    let sign: bool;
+pub fn j1(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    sign = (ix >> 31) != 0;
-    ix &= 0x7fffffff;
-    if ix >= 0x7ff00000 {
-        return 1.0 / (x * x);
-    }
-    if ix >= 0x40000000 {
-        /* |x| >= 2 */
-        return common(ix, fabs(x), false, sign);
-    }
-    if ix >= 0x38000000 {
-        /* |x| >= 2**-127 */
-        z = x * x;
-        r = z * (R00 + z * (R01 + z * (R02 + z * R03)));
-        s = 1.0 + z * (S01 + z * (S02 + z * (S03 + z * (S04 + z * S05))));
-        z = r / s;
-    } else {
-        /* avoid underflow, raise inexact if x!=0 */
-        z = x;
-    }
-    return (0.5 + z) * x;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const U0: [f64; 5] = [
@@ -162,39 +162,39 @@ const V0: [f64; 5] = [
 
 /// First order of the [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the second kind (f64).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn y1(x: f64) -> f64 {
-    let z: f64;
-    let u: f64;
-    let v: f64;
-    let ix: u32;
-    let lx: u32;
+pub fn y1(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    lx = get_low_word(x);
 
-    /* y1(nan)=nan, y1(<0)=nan, y1(0)=-inf, y1(inf)=0 */
-    if (ix << 1) | lx == 0 {
-        return -1.0 / 0.0;
-    }
-    if ix >> 31 != 0 {
-        return 0.0 / 0.0;
-    }
-    if ix >= 0x7ff00000 {
-        return 1.0 / x;
-    }
 
-    if ix >= 0x40000000 {
-        /* x >= 2 */
-        return common(ix, x, true, false);
-    }
-    if ix < 0x3c900000 {
-        /* x < 2**-54 */
-        return -TPI / x;
-    }
-    z = x * x;
-    u = U0[0] + z * (U0[1] + z * (U0[2] + z * (U0[3] + z * U0[4])));
-    v = 1.0 + z * (V0[0] + z * (V0[1] + z * (V0[2] + z * (V0[3] + z * V0[4]))));
-    return x * (u / v) + TPI * (j1(x) * log(x) - 1.0 / x);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* For x >= 8, the asymptotic expansions of pone is
@@ -274,35 +274,35 @@ const PS2: [f64; 5] = [
     8.36463893371618283368e+00, /* 0x4020BAB1, 0xF44E5192 */
 ];
 
-fn pone(x: f64) -> f64 {
-    let p: &[f64; 6];
-    let q: &[f64; 5];
-    let z: f64;
-    let r: f64;
-    let s: f64;
-    let mut ix: u32;
+fn pone(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    ix &= 0x7fffffff;
-    if ix >= 0x40200000 {
-        p = &PR8;
-        q = &PS8;
-    } else if ix >= 0x40122E8B {
-        p = &PR5;
-        q = &PS5;
-    } else if ix >= 0x4006DB6D {
-        p = &PR3;
-        q = &PS3;
-    } else
-    /*ix >= 0x40000000*/
-    {
-        p = &PR2;
-        q = &PS2;
-    }
-    z = 1.0 / (x * x);
-    r = p[0] + z * (p[1] + z * (p[2] + z * (p[3] + z * (p[4] + z * p[5]))));
-    s = 1.0 + z * (q[0] + z * (q[1] + z * (q[2] + z * (q[3] + z * q[4]))));
-    return 1.0 + r / s;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* For x >= 8, the asymptotic expansions of qone is
@@ -386,33 +386,33 @@ const QS2: [f64; 6] = [
     -4.95949898822628210127e+00, /* 0xC013D686, 0xE71BE86B */
 ];
 
-fn qone(x: f64) -> f64 {
-    let p: &[f64; 6];
-    let q: &[f64; 6];
-    let s: f64;
-    let r: f64;
-    let z: f64;
-    let mut ix: u32;
+fn qone(x: f64) -> f64 { unreachable!() 
 
-    ix = get_high_word(x);
-    ix &= 0x7fffffff;
-    if ix >= 0x40200000 {
-        p = &QR8;
-        q = &QS8;
-    } else if ix >= 0x40122E8B {
-        p = &QR5;
-        q = &QS5;
-    } else if ix >= 0x4006DB6D {
-        p = &QR3;
-        q = &QS3;
-    } else
-    /*ix >= 0x40000000*/
-    {
-        p = &QR2;
-        q = &QS2;
-    }
-    z = 1.0 / (x * x);
-    r = p[0] + z * (p[1] + z * (p[2] + z * (p[3] + z * (p[4] + z * p[5]))));
-    s = 1.0 + z * (q[0] + z * (q[1] + z * (q[2] + z * (q[3] + z * (q[4] + z * q[5])))));
-    return (0.375 + r / s) / x;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

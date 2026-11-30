@@ -21,14 +21,14 @@ impl Capture {
     /// Isolate change clusters by eliminating ranges with no changes.
     ///
     /// This is equivalent to calling [`group_diff_ops`] on [`Capture::into_ops`].
-    pub fn into_grouped_ops(self, n: usize) -> Vec<Vec<DiffOp>> {
-        group_diff_ops(self.into_ops(), n)
-    }
+    pub fn into_grouped_ops(self, n: usize) -> Vec<Vec<DiffOp>> { unreachable!() 
+
+}
 
     /// Accesses the captured operations.
-    pub fn ops(&self) -> &[DiffOp] {
-        &self.0
-    }
+    pub fn ops(&self) -> &[DiffOp] { unreachable!() 
+
+}
 }
 
 impl DiffHook for Capture {

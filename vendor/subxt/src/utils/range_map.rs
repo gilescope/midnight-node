@@ -17,11 +17,11 @@ impl<K: Clone + Copy + Display + PartialOrd + Ord, V> RangeMap<K, V> {
     }
 
     /// Build a [`RangeMap`].
-    pub fn builder() -> RangeMapBuilder<K, V> {
-        RangeMapBuilder {
-            mapping: Vec::new(),
-        }
-    }
+    pub fn builder() -> RangeMapBuilder<K, V> { unreachable!() 
+
+
+
+}
 
     /// Return the value whose key is within the range, or None if not found.
     pub fn get(&self, key: K) -> Option<&V> {
@@ -55,47 +55,47 @@ impl<K: Clone + Copy + Display + PartialOrd + Ord, V> RangeMapBuilder<K, V> {
         start: K,
         end: K,
         val: V,
-    ) -> Result<&mut Self, RangeMapError<K>> {
-        let (start, end) = if start < end {
-            (start, end)
-        } else {
-            (end, start)
-        };
+    ) -> Result<&mut Self, RangeMapError<K>> { unreachable!() 
 
-        if start == end {
-            return Err(RangeMapError::EmptyRange(start));
-        }
 
-        if let Some(&(s, e, _)) = self.mapping.iter().find(|&&(s, e, _)| start < e && end > s) {
-            return Err(RangeMapError::OverlappingRanges {
-                proposed: (start, end),
-                existing: (s, e),
-            });
-        }
 
-        self.mapping.push((start, end, val));
-        Ok(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a range of blocks with the given spec version.
     ///
     /// # Panics
     ///
     /// This method will panic if the range is empty or overlaps with an existing range.
-    pub fn add_range(mut self, start: K, end: K, val: V) -> Self {
-        if let Err(e) = self.try_add_range(start, end, val) {
-            panic!("{e}")
-        }
-        self
-    }
+    pub fn add_range(mut self, start: K, end: K, val: V) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Finish adding ranges and build the [`RangeMap`].
-    pub fn build(mut self) -> RangeMap<K, V> {
-        self.mapping.sort_by_key(|&(start, _, _)| start);
-        RangeMap {
-            mapping: self.mapping,
-        }
-    }
+    pub fn build(mut self) -> RangeMap<K, V> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An error that can occur when calling [`RangeMapBuilder::try_add_range()`].

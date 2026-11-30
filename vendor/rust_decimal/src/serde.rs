@@ -31,18 +31,18 @@ pub mod arbitrary_precision {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Decimal, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serde_json::Number::from_str(&value.to_string())
-            .map_err(serde::ser::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// Serialize/deserialize optional Decimals as arbitrary precision numbers in JSON using the `arbitrary_precision` feature within `serde_json`.
@@ -78,21 +78,21 @@ pub mod arbitrary_precision_option {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_option(OptionDecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Option<Decimal>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        match *value {
-            Some(ref decimal) => serde_json::Number::from_str(&decimal.to_string())
-                .map_err(serde::ser::Error::custom)?
-                .serialize(serializer),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize/deserialize Decimals as floats.
@@ -122,17 +122,17 @@ pub mod float {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Decimal, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        use num_traits::ToPrimitive;
-        value.to_f64().unwrap().serialize(serializer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Serialize/deserialize optional Decimals as floats.
@@ -168,22 +168,22 @@ pub mod float_option {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_option(OptionDecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Option<Decimal>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        match *value {
-            Some(ref decimal) => {
-                use num_traits::ToPrimitive;
-                decimal.to_f64().unwrap().serialize(serializer)
-            }
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Serialize/deserialize Decimals as strings. This is particularly useful when using binary encoding formats.
@@ -213,17 +213,17 @@ pub mod str {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_str(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Decimal, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let value = crate::str::to_str_internal(value, true, None);
-        serializer.serialize_str(value.0.as_ref())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Serialize/deserialize optional Decimals as strings. This is particularly useful when using binary encoding formats.
@@ -258,22 +258,22 @@ pub mod str_option {
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_option(OptionDecimalStrVisitor)
-    }
+    { unreachable!() 
+
+}
 
     pub fn serialize<S>(value: &Option<Decimal>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        match *value {
-            Some(ref decimal) => {
-                let decimal = crate::str::to_str_internal(decimal, true, None);
-                serializer.serialize_some::<str>(decimal.0.as_ref())
-            }
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "serde-str"))]
@@ -281,9 +281,9 @@ impl<'de> serde::Deserialize<'de> for Decimal {
     fn deserialize<D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "serde-str", not(feature = "serde-float")))]
@@ -291,9 +291,9 @@ impl<'de> serde::Deserialize<'de> for Decimal {
     fn deserialize<D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_str(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "serde-str", feature = "serde-float"))]
@@ -301,9 +301,9 @@ impl<'de> serde::Deserialize<'de> for Decimal {
     fn deserialize<D>(deserializer: D) -> Result<Decimal, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        deserializer.deserialize_f64(DecimalVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 // It's a shame this needs to be redefined for this feature and not able to be referenced directly
@@ -315,72 +315,72 @@ struct DecimalVisitor;
 impl<'de> serde::de::Visitor<'de> for DecimalVisitor {
     type Value = Decimal;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "a Decimal type representing a fixed-point number")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_i64<E>(self, value: i64) -> Result<Decimal, E>
     where
         E: serde::de::Error,
-    {
-        match Decimal::from_i64(value) {
-            Some(s) => Ok(s),
-            None => Err(E::invalid_value(Unexpected::Signed(value), &self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn visit_u64<E>(self, value: u64) -> Result<Decimal, E>
     where
         E: serde::de::Error,
-    {
-        match Decimal::from_u64(value) {
-            Some(s) => Ok(s),
-            None => Err(E::invalid_value(Unexpected::Unsigned(value), &self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[cfg(not(feature = "serde-with-arbitrary-precision"))]
     fn visit_f64<E>(self, value: f64) -> Result<Decimal, E>
     where
         E: serde::de::Error,
-    {
-        Decimal::from_str(&value.to_string()).map_err(|_| E::invalid_value(Unexpected::Float(value), &self))
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(feature = "serde-with-arbitrary-precision")]
     fn visit_f64<E>(self, value: f64) -> Result<Decimal, E>
     where
         E: serde::de::Error,
-    {
-        let mut buf = zmij::Buffer::new();
-        let formatted = buf.format_finite(value);
-        Decimal::from_str(formatted)
-            .or_else(|_| Decimal::from_scientific(formatted))
-            .map_err(|_| E::invalid_value(Unexpected::Float(value), &self))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_str<E>(self, value: &str) -> Result<Decimal, E>
     where
         E: serde::de::Error,
-    {
-        Decimal::from_str(value)
-            .or_else(|_| Decimal::from_scientific(value))
-            .map_err(|_| E::invalid_value(Unexpected::Str(value), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "serde-with-arbitrary-precision")]
     fn visit_map<A>(self, map: A) -> Result<Decimal, A::Error>
     where
         A: serde::de::MapAccess<'de>,
-    {
-        let mut map = map;
-        let value = map.next_key::<DecimalKey>()?;
-        if value.is_none() {
-            return Err(serde::de::Error::invalid_type(Unexpected::Map, &self));
-        }
-        let v: DecimalFromString = map.next_value()?;
-        Ok(v.value)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "serde-with-float", feature = "serde-with-arbitrary-precision"))]
@@ -390,33 +390,33 @@ struct OptionDecimalVisitor;
 impl<'de> serde::de::Visitor<'de> for OptionDecimalVisitor {
     type Value = Option<Decimal>;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a Decimal type representing a fixed-point number")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_none<E>(self) -> Result<Option<Decimal>, E>
     where
         E: serde::de::Error,
-    {
-        Ok(None)
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(all(feature = "serde-str", feature = "serde-float"))]
     fn visit_some<D>(self, d: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        // We've got multiple types that we may see so we need to use any
-        d.deserialize_any(DecimalVisitor).map(Some)
-    }
+    { unreachable!() 
+
+
+}
 
     #[cfg(not(all(feature = "serde-str", feature = "serde-float")))]
     fn visit_some<D>(self, d: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        <Decimal as serde::Deserialize>::deserialize(d).map(Some)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-with-str")]
@@ -426,38 +426,38 @@ struct OptionDecimalStrVisitor;
 impl<'de> serde::de::Visitor<'de> for OptionDecimalStrVisitor {
     type Value = Option<Decimal>;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a Decimal type representing a fixed-point number")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_none<E>(self) -> Result<Option<Decimal>, E>
     where
         E: serde::de::Error,
-    {
-        Ok(None)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_some<D>(self, d: D) -> Result<Option<Decimal>, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        d.deserialize_str(Self)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        match v.is_empty() {
-            true => Ok(None),
-            false => {
-                let d = Decimal::from_str(v)
-                    .or_else(|_| Decimal::from_scientific(v))
-                    .map_err(serde::de::Error::custom)?;
-                Ok(Some(d))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde-with-arbitrary-precision")]
@@ -468,31 +468,31 @@ impl<'de> serde::de::Deserialize<'de> for DecimalKey {
     fn deserialize<D>(deserializer: D) -> Result<DecimalKey, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        struct FieldVisitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for FieldVisitor {
-            type Value = ();
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a valid decimal field")
-            }
 
-            fn visit_str<E>(self, s: &str) -> Result<(), E>
-            where
-                E: serde::de::Error,
-            {
-                if s == DECIMAL_KEY_TOKEN {
-                    Ok(())
-                } else {
-                    Err(serde::de::Error::custom("expected field with custom name"))
-                }
-            }
-        }
 
-        deserializer.deserialize_identifier(FieldVisitor)?;
-        Ok(DecimalKey)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde-with-arbitrary-precision")]
@@ -505,29 +505,29 @@ impl<'de> serde::de::Deserialize<'de> for DecimalFromString {
     fn deserialize<D>(deserializer: D) -> Result<DecimalFromString, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        struct Visitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for Visitor {
-            type Value = DecimalFromString;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("string containing a decimal")
-            }
 
-            fn visit_str<E>(self, value: &str) -> Result<DecimalFromString, E>
-            where
-                E: serde::de::Error,
-            {
-                let d = Decimal::from_str(value)
-                    .or_else(|_| Decimal::from_scientific(value))
-                    .map_err(serde::de::Error::custom)?;
-                Ok(DecimalFromString { value: d })
-            }
-        }
 
-        deserializer.deserialize_str(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "serde-float"))]
@@ -535,10 +535,10 @@ impl serde::Serialize for Decimal {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let value = crate::str::to_str_internal(self, true, None);
-        serializer.serialize_str(value.0.as_ref())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "serde-float", not(feature = "serde-arbitrary-precision")))]
@@ -546,10 +546,10 @@ impl serde::Serialize for Decimal {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        use num_traits::ToPrimitive;
-        serializer.serialize_f64(self.to_f64().unwrap())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "serde-float", feature = "serde-arbitrary-precision"))]
@@ -557,11 +557,11 @@ impl serde::Serialize for Decimal {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serde_json::Number::from_str(&self.to_string())
-            .map_err(serde::ser::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -94,32 +94,32 @@ pub struct PingConfig {
 }
 
 impl Default for PingConfig {
-	fn default() -> Self {
-		Self { ping_interval: Duration::from_secs(30), max_failures: 1, inactive_limit: Duration::from_secs(40) }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PingConfig {
 	/// Create a new PingConfig.
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Configure the interval when the WebSocket pings are sent out.
-	pub fn ping_interval(mut self, ping_interval: Duration) -> Self {
-		self.ping_interval = ping_interval;
-		self
-	}
+	pub fn ping_interval(mut self, ping_interval: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure how long to wait for the WebSocket pong.
 	/// When this limit is expired it's regarded as inresponsive.
 	///
 	/// You may configure how many times the connection is allowed to
 	/// be inactive by [`PingConfig::max_failures`].
-	pub fn inactive_limit(mut self, inactivity_limit: Duration) -> Self {
-		self.inactive_limit = inactivity_limit;
-		self
-	}
+	pub fn inactive_limit(mut self, inactivity_limit: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure how many times the connection is allowed be
 	/// inactive until the connection is closed.
@@ -127,11 +127,11 @@ impl PingConfig {
 	/// # Panics
 	///
 	/// This method panics if `max` == 0.
-	pub fn max_failures(mut self, max: usize) -> Self {
-		assert!(max > 0);
-		self.max_failures = max;
-		self
-	}
+	pub fn max_failures(mut self, max: usize) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Default, Clone)]
@@ -264,10 +264,10 @@ impl ClientBuilder {
 	/// Disable WebSocket ping/pong on the server.
 	///
 	/// Default: pings are disabled.
-	pub fn disable_ws_ping(mut self) -> Self {
-		self.ping_config = None;
-		self
-	}
+	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
 	///
@@ -436,9 +436,9 @@ impl Client {
 	}
 
 	/// Checks if the client is connected to the target.
-	pub fn is_connected(&self) -> bool {
-		!self.to_back.is_closed()
-	}
+	pub fn is_connected(&self) -> bool { unreachable!() 
+
+}
 
 	/// This is similar to [`Client::on_disconnect`] but it can be used to get
 	/// the reason why the client was disconnected but it's not cancel-safe.
@@ -459,9 +459,9 @@ impl Client {
 	/// # Cancel safety
 	///
 	/// This method is cancel safe.
-	pub async fn on_disconnect(&self) {
-		self.to_back.closed().await;
-	}
+	pub async fn on_disconnect(&self) { unreachable!() 
+
+}
 }
 
 impl Drop for Client {

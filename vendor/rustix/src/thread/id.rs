@@ -81,8 +81,8 @@ pub fn gettid() -> Pid {
 /// [Linux]: https://man7.org/linux/man-pages/man2/setuid.2.html
 /// [linux_notes]: https://man7.org/linux/man-pages/man2/setuid.2.html#NOTES
 #[inline]
-pub fn set_thread_uid(uid: Uid) -> io::Result<()> {
-    backend::thread::syscalls::setuid_thread(uid)
+pub fn set_thread_uid(uid: Uid) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `setresuid(ruid, euid, suid)`—Sets the real, effective, and saved user ID
@@ -110,8 +110,8 @@ where
     R: Into<Option<Uid>>,
     E: Into<Option<Uid>>,
     S: Into<Option<Uid>>,
-{
-    backend::thread::syscalls::setresuid_thread(ruid.into(), euid.into(), suid.into())
+{ unreachable!() 
+
 }
 
 /// `setgid(gid)`—Sets the effective group ID of the current thread.
@@ -135,8 +135,8 @@ where
 /// [Linux]: https://man7.org/linux/man-pages/man2/setgid.2.html
 /// [linux_notes]: https://man7.org/linux/man-pages/man2/setgid.2.html#NOTES
 #[inline]
-pub fn set_thread_gid(gid: Gid) -> io::Result<()> {
-    backend::thread::syscalls::setgid_thread(gid)
+pub fn set_thread_gid(gid: Gid) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `setresgid(rgid, egid, sgid)`—Sets the real, effective, and saved group
@@ -164,8 +164,8 @@ where
     R: Into<Option<Gid>>,
     E: Into<Option<Gid>>,
     S: Into<Option<Gid>>,
-{
-    backend::thread::syscalls::setresgid_thread(rgid.into(), egid.into(), sgid.into())
+{ unreachable!() 
+
 }
 
 /// `setgroups(groups)`—Sets the supplementary group IDs for the calling
@@ -189,6 +189,6 @@ where
 /// [linux_notes]: https://man7.org/linux/man-pages/man2/setgroups.2.html#NOTES
 #[cfg(linux_kernel)]
 #[inline]
-pub fn set_thread_groups(groups: &[Gid]) -> io::Result<()> {
-    backend::thread::syscalls::setgroups_thread(groups)
+pub fn set_thread_groups(groups: &[Gid]) -> io::Result<()> { unreachable!() 
+
 }

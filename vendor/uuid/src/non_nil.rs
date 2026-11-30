@@ -36,39 +36,39 @@ use crate::{
 pub struct NonNilUuid(NonZeroU128);
 
 impl fmt::Debug for NonNilUuid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&Uuid::from(*self), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for NonNilUuid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&Uuid::from(*self), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialEq<Uuid> for NonNilUuid {
-    fn eq(&self, other: &Uuid) -> bool {
-        self.get() == *other
-    }
+    fn eq(&self, other: &Uuid) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<NonNilUuid> for Uuid {
-    fn eq(&self, other: &NonNilUuid) -> bool {
-        *self == other.get()
-    }
+    fn eq(&self, other: &NonNilUuid) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Uuid> for NonNilUuid {
-    fn partial_cmp(&self, other: &Uuid) -> Option<Ordering> {
-        self.get().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &Uuid) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<NonNilUuid> for Uuid {
-    fn partial_cmp(&self, other: &NonNilUuid) -> Option<Ordering> {
-        self.partial_cmp(&other.get())
-    }
+    fn partial_cmp(&self, other: &NonNilUuid) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl NonNilUuid {
@@ -108,9 +108,9 @@ impl From<NonNilUuid> for Uuid {
     ///
     /// assert_eq!(uuid, uuid_again);
     /// ```
-    fn from(non_nil: NonNilUuid) -> Self {
-        Uuid::from_u128(non_nil.0.get())
-    }
+    fn from(non_nil: NonNilUuid) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<Uuid> for NonNilUuid {
@@ -124,11 +124,11 @@ impl TryFrom<Uuid> for NonNilUuid {
     /// let uuid = Uuid::from_u128(0x0123456789abcdef0123456789abcdef);
     /// let non_nil = NonNilUuid::try_from(uuid).unwrap();
     /// ```
-    fn try_from(uuid: Uuid) -> Result<Self, Self::Error> {
-        NonZeroU128::new(uuid.as_u128())
-            .map(Self)
-            .ok_or(Error(ErrorKind::Nil))
-    }
+    fn try_from(uuid: Uuid) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

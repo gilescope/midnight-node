@@ -163,9 +163,9 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn local_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.local_addr()
-    }
+    pub fn local_addr(&self) -> io::Result<SocketAddr> { unreachable!() 
+
+}
 
     /// Returns the socket address of the remote peer this socket was connected to.
     ///
@@ -186,9 +186,9 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn peer_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.peer_addr()
-    }
+    pub fn peer_addr(&self) -> io::Result<SocketAddr> { unreachable!() 
+
+}
 
     /// Sends data on the socket to the given address. On success, returns the
     /// number of bytes written.
@@ -285,15 +285,15 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn peek_from(&self, buf: &mut [u8]) -> io::Result<(usize, SocketAddr)> {
-        self.inner.do_io(|inner| inner.peek_from(buf))
-    }
+    pub fn peek_from(&self, buf: &mut [u8]) -> io::Result<(usize, SocketAddr)> { unreachable!() 
+
+}
 
     /// Sends data on the socket to the address previously bound via connect(). On success,
     /// returns the number of bytes written.
-    pub fn send(&self, buf: &[u8]) -> io::Result<usize> {
-        self.inner.do_io(|inner| inner.send(buf))
-    }
+    pub fn send(&self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Receives data from the socket previously bound with connect(). On success, returns
     /// the number of bytes read.
@@ -305,9 +305,9 @@ impl UdpSocket {
     /// WSAEMSGSIZE(10040). The excess data is lost.
     /// Make sure to always use a sufficiently large buffer to hold the
     /// maximum UDP packet size, which can be up to 65536 bytes in size.
-    pub fn recv(&self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.do_io(|inner| inner.recv(buf))
-    }
+    pub fn recv(&self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Receives data from the socket, without removing it from the input queue.
     /// On success, returns the number of bytes read.
@@ -319,9 +319,9 @@ impl UdpSocket {
     /// WSAEMSGSIZE(10040). The excess data is lost.
     /// Make sure to always use a sufficiently large buffer to hold the
     /// maximum UDP packet size, which can be up to 65536 bytes in size.
-    pub fn peek(&self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.do_io(|inner| inner.peek(buf))
-    }
+    pub fn peek(&self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Connects the UDP socket setting the default destination for `send()`
     /// and limiting packets that are read via `recv` from the address specified
@@ -330,9 +330,9 @@ impl UdpSocket {
     /// This may return a `WouldBlock` in which case the socket connection
     /// cannot be completed immediately, it usually means there are insufficient
     /// entries in the routing cache.
-    pub fn connect(&self, addr: SocketAddr) -> io::Result<()> {
-        self.inner.connect(addr)
-    }
+    pub fn connect(&self, addr: SocketAddr) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Sets the value of the `SO_BROADCAST` option for this socket.
     ///
@@ -360,9 +360,9 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn set_broadcast(&self, on: bool) -> io::Result<()> {
-        self.inner.set_broadcast(on)
-    }
+    pub fn set_broadcast(&self, on: bool) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `SO_BROADCAST` option for this socket.
     ///
@@ -388,17 +388,17 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn broadcast(&self) -> io::Result<bool> {
-        self.inner.broadcast()
-    }
+    pub fn broadcast(&self) -> io::Result<bool> { unreachable!() 
+
+}
 
     /// Sets the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
     /// If enabled, multicast packets will be looped back to the local socket.
     /// Note that this may not have any affect on IPv6 sockets.
-    pub fn set_multicast_loop_v4(&self, on: bool) -> io::Result<()> {
-        self.inner.set_multicast_loop_v4(on)
-    }
+    pub fn set_multicast_loop_v4(&self, on: bool) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
@@ -406,9 +406,9 @@ impl UdpSocket {
     /// [`set_multicast_loop_v4`][link].
     ///
     /// [link]: #method.set_multicast_loop_v4
-    pub fn multicast_loop_v4(&self) -> io::Result<bool> {
-        self.inner.multicast_loop_v4()
-    }
+    pub fn multicast_loop_v4(&self) -> io::Result<bool> { unreachable!() 
+
+}
 
     /// Sets the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -417,9 +417,9 @@ impl UdpSocket {
     /// don't leave the local network unless explicitly requested.
     ///
     /// Note that this may not have any affect on IPv6 sockets.
-    pub fn set_multicast_ttl_v4(&self, ttl: u32) -> io::Result<()> {
-        self.inner.set_multicast_ttl_v4(ttl)
-    }
+    pub fn set_multicast_ttl_v4(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -427,17 +427,17 @@ impl UdpSocket {
     /// [`set_multicast_ttl_v4`][link].
     ///
     /// [link]: #method.set_multicast_ttl_v4
-    pub fn multicast_ttl_v4(&self) -> io::Result<u32> {
-        self.inner.multicast_ttl_v4()
-    }
+    pub fn multicast_ttl_v4(&self) -> io::Result<u32> { unreachable!() 
+
+}
 
     /// Sets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
     /// Controls whether this socket sees the multicast packets it sends itself.
     /// Note that this may not have any affect on IPv4 sockets.
-    pub fn set_multicast_loop_v6(&self, on: bool) -> io::Result<()> {
-        self.inner.set_multicast_loop_v6(on)
-    }
+    pub fn set_multicast_loop_v6(&self, on: bool) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
@@ -445,9 +445,9 @@ impl UdpSocket {
     /// [`set_multicast_loop_v6`][link].
     ///
     /// [link]: #method.set_multicast_loop_v6
-    pub fn multicast_loop_v6(&self) -> io::Result<bool> {
-        self.inner.multicast_loop_v6()
-    }
+    pub fn multicast_loop_v6(&self) -> io::Result<bool> { unreachable!() 
+
+}
 
     /// Sets the value for the `IP_TTL` option on this socket.
     ///
@@ -473,9 +473,9 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> {
-        self.inner.set_ttl(ttl)
-    }
+    pub fn set_ttl(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Gets the value of the `IP_TTL` option for this socket.
     ///
@@ -500,9 +500,9 @@ impl UdpSocket {
     /// #    Ok(())
     /// # }
     /// ```
-    pub fn ttl(&self) -> io::Result<u32> {
-        self.inner.ttl()
-    }
+    pub fn ttl(&self) -> io::Result<u32> { unreachable!() 
+
+}
 
     /// Executes an operation of the `IP_ADD_MEMBERSHIP` type.
     ///
@@ -512,9 +512,9 @@ impl UdpSocket {
     /// multicast group. If it's equal to `INADDR_ANY` then an appropriate
     /// interface is chosen by the system.
     #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn join_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> {
-        self.inner.join_multicast_v4(multiaddr, interface)
-    }
+    pub fn join_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Executes an operation of the `IPV6_ADD_MEMBERSHIP` type.
     ///
@@ -522,9 +522,9 @@ impl UdpSocket {
     /// The address must be a valid multicast address, and `interface` is the
     /// index of the interface to join/leave (or 0 to indicate any interface).
     #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn join_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> {
-        self.inner.join_multicast_v6(multiaddr, interface)
-    }
+    pub fn join_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Executes an operation of the `IP_DROP_MEMBERSHIP` type.
     ///
@@ -533,9 +533,9 @@ impl UdpSocket {
     ///
     /// [link]: #method.join_multicast_v4
     #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> {
-        self.inner.leave_multicast_v4(multiaddr, interface)
-    }
+    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Executes an operation of the `IPV6_DROP_MEMBERSHIP` type.
     ///
@@ -544,24 +544,24 @@ impl UdpSocket {
     ///
     /// [link]: #method.join_multicast_v6
     #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn leave_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> {
-        self.inner.leave_multicast_v6(multiaddr, interface)
-    }
+    pub fn leave_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Get the value of the `IPV6_V6ONLY` option on this socket.
     #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn only_v6(&self) -> io::Result<bool> {
-        sys::udp::only_v6(&self.inner)
-    }
+    pub fn only_v6(&self) -> io::Result<bool> { unreachable!() 
+
+}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///
     /// This will retrieve the stored error in the underlying socket, clearing
     /// the field in the process. This can be useful for checking errors between
     /// calls.
-    pub fn take_error(&self) -> io::Result<Option<io::Error>> {
-        self.inner.take_error()
-    }
+    pub fn take_error(&self) -> io::Result<Option<io::Error>> { unreachable!() 
+
+}
 
     /// Execute an I/O operation ensuring that the socket receives more events
     /// if it hits a [`WouldBlock`] error.
@@ -617,9 +617,9 @@ impl UdpSocket {
     pub fn try_io<F, T>(&self, f: F) -> io::Result<T>
     where
         F: FnOnce() -> io::Result<T>,
-    {
-        self.inner.do_io(|_| f())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl event::Source for UdpSocket {
@@ -637,9 +637,9 @@ impl event::Source for UdpSocket {
         registry: &Registry,
         token: Token,
         interests: Interest,
-    ) -> io::Result<()> {
-        self.inner.reregister(registry, token, interests)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     fn deregister(&mut self, registry: &Registry) -> io::Result<()> {
         self.inner.deregister(registry)
@@ -647,9 +647,9 @@ impl event::Source for UdpSocket {
 }
 
 impl fmt::Debug for UdpSocket {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
@@ -761,19 +761,19 @@ impl From<OwnedSocket> for UdpSocket {
 }
 
 impl From<UdpSocket> for net::UdpSocket {
-    fn from(socket: UdpSocket) -> Self {
-        // Safety: This is safe since we are extracting the raw fd from a well-constructed
-        // mio::net::UdpSocket which ensures that we actually pass in a valid file
-        // descriptor/socket
-        unsafe {
-            #[cfg(any(unix, target_os = "hermit", target_os = "wasi"))]
-            {
-                net::UdpSocket::from_raw_fd(socket.into_raw_fd())
-            }
-            #[cfg(windows)]
-            {
-                net::UdpSocket::from_raw_socket(socket.into_raw_socket())
-            }
-        }
-    }
+    fn from(socket: UdpSocket) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

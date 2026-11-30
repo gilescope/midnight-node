@@ -52,21 +52,21 @@ impl Timestamp {
     ///
     /// This method defers to the standard library's `SystemTime` type.
     #[cfg(feature = "std")]
-    pub fn now(context: impl ClockSequence<Output = impl Into<u128>>) -> Self {
-        let (seconds, subsec_nanos) = now();
+    pub fn now(context: impl ClockSequence<Output = impl Into<u128>>) -> Self { unreachable!() 
 
-        let (counter, seconds, subsec_nanos) =
-            context.generate_timestamp_sequence(seconds, subsec_nanos);
-        let counter = counter.into();
-        let usable_counter_bits = context.usable_bits() as u8;
 
-        Timestamp {
-            seconds,
-            subsec_nanos,
-            counter,
-            usable_counter_bits,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a `Timestamp` from the number of 100 nanosecond ticks since 00:00:00.00,
     /// 15 October 1582 (the date of Gregorian reform to the Christian calendar) and a 14-bit
@@ -107,19 +107,19 @@ impl Timestamp {
         context: impl ClockSequence<Output = impl Into<u128>>,
         seconds: u64,
         subsec_nanos: u32,
-    ) -> Self {
-        let (counter, seconds, subsec_nanos) =
-            context.generate_timestamp_sequence(seconds, subsec_nanos);
-        let counter = counter.into();
-        let usable_counter_bits = context.usable_bits() as u8;
+    ) -> Self { unreachable!() 
 
-        Timestamp {
-            seconds,
-            subsec_nanos,
-            counter,
-            usable_counter_bits,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the timestamp as the number of 100 nanosecond ticks since 00:00:00.00,
     /// 15 October 1582 and a 14-bit counter, as used in versions 1 and 6 UUIDs.
@@ -203,29 +203,29 @@ impl TryFrom<std::time::SystemTime> for Timestamp {
     ///
     /// This method will fail if the system time is earlier than the Unix Epoch.
     /// On some platforms it may panic instead.
-    fn try_from(st: std::time::SystemTime) -> Result<Self, Self::Error> {
-        let dur = st.duration_since(std::time::UNIX_EPOCH).map_err(|_| {
-            crate::Error(crate::error::ErrorKind::InvalidSystemTime(
-                "unable to convert the system tie into a Unix timestamp",
-            ))
-        })?;
+    fn try_from(st: std::time::SystemTime) -> Result<Self, Self::Error> { unreachable!() 
 
-        Ok(Self::from_unix_time(
-            dur.as_secs(),
-            dur.subsec_nanos(),
-            0,
-            0,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Timestamp> for std::time::SystemTime {
-    fn from(ts: Timestamp) -> Self {
-        let (seconds, subsec_nanos) = ts.to_unix();
+    fn from(ts: Timestamp) -> Self { unreachable!() 
 
-        Self::UNIX_EPOCH + std::time::Duration::new(seconds, subsec_nanos)
-    }
+
+
+}
 }
 
 pub(crate) const fn encode_gregorian_timestamp(
@@ -386,18 +386,18 @@ fn now() -> (u64, u32) {
 }
 
 #[cfg(all(feature = "std", miri))]
-fn now() -> (u64, u32) {
-    use std::{sync::Mutex, time::Duration};
+fn now() -> (u64, u32) { unreachable!() 
 
-    static TS: Mutex<u64> = Mutex::new(0);
 
-    let ts = Duration::from_nanos({
-        let mut ts = TS.lock().unwrap();
-        *ts += 1;
-        *ts
-    });
 
-    (ts.as_secs(), ts.subsec_nanos())
+
+
+
+
+
+
+
+
 }
 
 /// A counter that can be used by versions 1 and 6 UUIDs to support
@@ -428,13 +428,13 @@ pub trait ClockSequence {
         &self,
         seconds: u64,
         subsec_nanos: u32,
-    ) -> (Self::Output, u64, u32) {
-        (
-            self.generate_sequence(seconds, subsec_nanos),
-            seconds,
-            subsec_nanos,
-        )
-    }
+    ) -> (Self::Output, u64, u32) { unreachable!() 
+
+
+
+
+
+}
 
     /// The number of usable bits from the least significant bit in the result of [`ClockSequence::generate_sequence`]
     /// or [`ClockSequence::generate_timestamp_sequence`].
@@ -446,32 +446,32 @@ pub trait ClockSequence {
     fn usable_bits(&self) -> usize
     where
         Self::Output: Sized,
-    {
-        cmp::min(128, core::mem::size_of::<Self::Output>() * 8)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: ClockSequence + ?Sized> ClockSequence for &T {
     type Output = T::Output;
 
-    fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-        (**self).generate_sequence(seconds, subsec_nanos)
-    }
+    fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+}
 
     fn generate_timestamp_sequence(
         &self,
         seconds: u64,
         subsec_nanos: u32,
-    ) -> (Self::Output, u64, u32) {
-        (**self).generate_timestamp_sequence(seconds, subsec_nanos)
-    }
+    ) -> (Self::Output, u64, u32) { unreachable!() 
+
+}
 
     fn usable_bits(&self) -> usize
     where
         Self::Output: Sized,
-    {
-        (**self).usable_bits()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Default implementations for the [`ClockSequence`] trait.
@@ -491,9 +491,9 @@ pub mod context {
         static CONTEXT: LazyLock<ContextV1> = LazyLock::new(ContextV1::new_random);
 
         #[cfg(all(feature = "std", feature = "rng"))]
-        pub(crate) fn shared_context_v1() -> &'static ContextV1 {
-            &*CONTEXT
-        }
+        pub(crate) fn shared_context_v1() -> &'static ContextV1 { unreachable!() 
+
+}
 
         /// An internally synchronized, wrapping counter that produces 14-bit values for version 1 and version 6 UUIDs.
         ///
@@ -529,28 +529,28 @@ pub mod context {
 
             /// Construct a new context that's initialized with a random value.
             #[cfg(feature = "rng")]
-            pub fn new_random() -> Self {
-                Self {
-                    count: Atomic::<u16>::new(crate::rng::u16()),
-                }
-            }
+            pub fn new_random() -> Self { unreachable!() 
+
+
+
+}
         }
 
         impl ClockSequence for ContextV1 {
             type Output = u16;
 
-            fn generate_sequence(&self, _seconds: u64, _nanos: u32) -> Self::Output {
-                // RFC 9562 reserves 2 bits of the clock sequence so the actual
-                // maximum value is smaller than `u16::MAX`. Since we unconditionally
-                // increment the clock sequence we want to wrap once it becomes larger
-                // than what we can represent in a "u14". Otherwise there'd be patches
-                // where the clock sequence doesn't change regardless of the timestamp
-                self.count.fetch_add(1, Ordering::AcqRel) & (u16::MAX >> 2)
-            }
+            fn generate_sequence(&self, _seconds: u64, _nanos: u32) -> Self::Output { unreachable!() 
 
-            fn usable_bits(&self) -> usize {
-                14
-            }
+
+
+
+
+
+}
+
+            fn usable_bits(&self) -> usize { unreachable!() 
+
+}
         }
 
         #[deprecated(since = "1.23.0", note = "renamed to `ContextV1`")]
@@ -612,9 +612,9 @@ pub mod context {
         pub struct ThreadLocalContext<C: 'static>(&'static LocalKey<C>);
 
         impl<C> std::fmt::Debug for ThreadLocalContext<C> {
-            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-                f.debug_struct("ThreadLocalContext").finish_non_exhaustive()
-            }
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<C: 'static> ThreadLocalContext<C> {
@@ -627,75 +627,75 @@ pub mod context {
         impl<C: ClockSequence + 'static> ClockSequence for ThreadLocalContext<C> {
             type Output = C::Output;
 
-            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-                self.0
-                    .with(|ctxt| ctxt.generate_sequence(seconds, subsec_nanos))
-            }
+            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+
+}
 
             fn generate_timestamp_sequence(
                 &self,
                 seconds: u64,
                 subsec_nanos: u32,
-            ) -> (Self::Output, u64, u32) {
-                self.0
-                    .with(|ctxt| ctxt.generate_timestamp_sequence(seconds, subsec_nanos))
-            }
+            ) -> (Self::Output, u64, u32) { unreachable!() 
 
-            fn usable_bits(&self) -> usize {
-                self.0.with(|ctxt| ctxt.usable_bits())
-            }
+
+}
+
+            fn usable_bits(&self) -> usize { unreachable!() 
+
+}
         }
 
         impl<C: ClockSequence> ClockSequence for AssertUnwindSafe<C> {
             type Output = C::Output;
 
-            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-                self.0.generate_sequence(seconds, subsec_nanos)
-            }
+            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+}
 
             fn generate_timestamp_sequence(
                 &self,
                 seconds: u64,
                 subsec_nanos: u32,
-            ) -> (Self::Output, u64, u32) {
-                self.0.generate_timestamp_sequence(seconds, subsec_nanos)
-            }
+            ) -> (Self::Output, u64, u32) { unreachable!() 
+
+}
 
             fn usable_bits(&self) -> usize
             where
                 Self::Output: Sized,
-            {
-                self.0.usable_bits()
-            }
+            { unreachable!() 
+
+}
         }
 
         impl<C: ClockSequence + RefUnwindSafe> ClockSequence for Mutex<C> {
             type Output = C::Output;
 
-            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-                self.lock()
-                    .unwrap_or_else(|err| err.into_inner())
-                    .generate_sequence(seconds, subsec_nanos)
-            }
+            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+
+
+}
 
             fn generate_timestamp_sequence(
                 &self,
                 seconds: u64,
                 subsec_nanos: u32,
-            ) -> (Self::Output, u64, u32) {
-                self.lock()
-                    .unwrap_or_else(|err| err.into_inner())
-                    .generate_timestamp_sequence(seconds, subsec_nanos)
-            }
+            ) -> (Self::Output, u64, u32) { unreachable!() 
+
+
+
+}
 
             fn usable_bits(&self) -> usize
             where
                 Self::Output: Sized,
-            {
-                self.lock()
-                    .unwrap_or_else(|err| err.into_inner())
-                    .usable_bits()
-            }
+            { unreachable!() 
+
+
+
+}
         }
     }
 
@@ -713,9 +713,9 @@ pub mod context {
             SharedContextV7(std::sync::Mutex::new(ContextV7::new()));
 
         #[cfg(feature = "std")]
-        pub(crate) fn shared_context_v7() -> &'static SharedContextV7 {
-            &CONTEXT_V7
-        }
+        pub(crate) fn shared_context_v7() -> &'static SharedContextV7 { unreachable!() 
+
+}
 
         const USABLE_BITS: usize = 42;
 
@@ -783,10 +783,10 @@ pub mod context {
             }
 
             /// Specify an amount to shift timestamps by to obfuscate their actual generation time.
-            pub fn with_adjust_by_millis(mut self, millis: u32) -> Self {
-                self.adjust = Adjust::by_millis(millis);
-                self
-            }
+            pub fn with_adjust_by_millis(mut self, millis: u32) -> Self { unreachable!() 
+
+
+}
 
             /// Use the leftmost 12 bits of the counter for additional timestamp precision.
             ///
@@ -794,61 +794,61 @@ pub mod context {
             /// by trading a small amount of entropy for better counter synchronization. Note that the counter
             /// will still be reseeded on millisecond boundaries, even though some of its storage will be
             /// dedicated to the timestamp.
-            pub fn with_additional_precision(mut self) -> Self {
-                self.precision = Precision::new(12);
-                self
-            }
+            pub fn with_additional_precision(mut self) -> Self { unreachable!() 
+
+
+}
         }
 
         impl ClockSequence for ContextV7 {
             type Output = u64;
 
-            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-                self.generate_timestamp_sequence(seconds, subsec_nanos).0
-            }
+            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+}
 
             fn generate_timestamp_sequence(
                 &self,
                 seconds: u64,
                 subsec_nanos: u32,
-            ) -> (Self::Output, u64, u32) {
-                let (seconds, subsec_nanos) = self.adjust.apply(seconds, subsec_nanos);
+            ) -> (Self::Output, u64, u32) { unreachable!() 
 
-                let mut counter;
-                let (mut timestamp, should_reseed) =
-                    self.timestamp.get().advance(seconds, subsec_nanos);
 
-                if should_reseed {
-                    // If the observed system time has shifted forwards then regenerate the counter
-                    counter = Counter::reseed(&self.precision, &timestamp);
-                } else {
-                    // If the observed system time has not shifted forwards then increment the counter
 
-                    // If the incoming timestamp is earlier than the last observed one then
-                    // use it instead. This may happen if the system clock jitters, or if the counter
-                    // has wrapped and the timestamp is artificially incremented
 
-                    counter = self.counter.get().increment(&self.precision, &timestamp);
 
-                    // Unlikely: If the counter has overflowed its 42-bit storage then wrap it
-                    // and increment the timestamp. Until the observed system time shifts past
-                    // this incremented value, all timestamps will use it to maintain monotonicity
-                    if counter.has_overflowed() {
-                        // Increment the timestamp by 1 milli and reseed the counter
-                        timestamp = timestamp.increment();
-                        counter = Counter::reseed(&self.precision, &timestamp);
-                    }
-                };
 
-                self.timestamp.set(timestamp);
-                self.counter.set(counter);
 
-                (counter.value, timestamp.seconds, timestamp.subsec_nanos)
-            }
 
-            fn usable_bits(&self) -> usize {
-                USABLE_BITS
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+            fn usable_bits(&self) -> usize { unreachable!() 
+
+}
         }
 
         /// A timestamp that keeps track of whether a reseed is necessary.
@@ -861,50 +861,50 @@ pub mod context {
 
         impl ReseedingTimestamp {
             #[inline]
-            fn from_ts(seconds: u64, subsec_nanos: u32) -> Self {
-                // Reseed when the millisecond advances
-                let last_seed = seconds
-                    .saturating_mul(1_000)
-                    .saturating_add((subsec_nanos / 1_000_000) as u64);
+            fn from_ts(seconds: u64, subsec_nanos: u32) -> Self { unreachable!() 
 
-                ReseedingTimestamp {
-                    last_seed,
-                    seconds,
-                    subsec_nanos,
-                }
-            }
+
+
+
+
+
+
+
+
+
+}
 
             /// Advance the timestamp to a new value, returning whether a reseed is necessary.
             #[inline]
-            fn advance(&self, seconds: u64, subsec_nanos: u32) -> (Self, bool) {
-                let incoming = ReseedingTimestamp::from_ts(seconds, subsec_nanos);
+            fn advance(&self, seconds: u64, subsec_nanos: u32) -> (Self, bool) { unreachable!() 
 
-                if incoming.last_seed > self.last_seed {
-                    // The incoming value is part of a new millisecond
-                    (incoming, true)
-                } else {
-                    // The incoming value is part of the same or an earlier millisecond
-                    // We may still have advanced the subsecond portion, so use the larger value
-                    let mut value = *self;
-                    value.subsec_nanos = cmp::max(self.subsec_nanos, subsec_nanos);
 
-                    (value, false)
-                }
-            }
+
+
+
+
+
+
+
+
+
+
+
+}
 
             /// Advance the timestamp by a millisecond.
             #[inline]
-            fn increment(&self) -> Self {
-                let (seconds, subsec_nanos) =
-                    Adjust::by_millis(1).apply(self.seconds, self.subsec_nanos);
+            fn increment(&self) -> Self { unreachable!() 
 
-                ReseedingTimestamp::from_ts(seconds, subsec_nanos)
-            }
+
+
+
+}
 
             #[inline]
-            fn submilli_nanos(&self) -> u32 {
-                self.subsec_nanos % 1_000_000
-            }
+            fn submilli_nanos(&self) -> u32 { unreachable!() 
+
+}
         }
 
         /// A counter that initializes to a safe random seed and tracks overflow.
@@ -915,34 +915,34 @@ pub mod context {
 
         impl Counter {
             #[inline]
-            fn reseed(precision: &Precision, timestamp: &ReseedingTimestamp) -> Self {
-                Counter {
-                    value: precision.apply(crate::rng::u64() & RESEED_MASK, timestamp),
-                }
-            }
+            fn reseed(precision: &Precision, timestamp: &ReseedingTimestamp) -> Self { unreachable!() 
+
+
+
+}
 
             /// Advance the counter.
             #[inline]
-            fn increment(&self, precision: &Precision, timestamp: &ReseedingTimestamp) -> Self {
-                let mut counter = Counter {
-                    value: precision.apply(self.value, timestamp),
-                };
+            fn increment(&self, precision: &Precision, timestamp: &ReseedingTimestamp) -> Self { unreachable!() 
 
-                // We unconditionally increment the counter even though the precision
-                // may have set higher bits already. This could technically be avoided,
-                // but the higher bits are a coarse approximation so we just avoid the
-                // `if` branch and increment it either way
 
-                // Guaranteed to never overflow u64
-                counter.value += 1;
 
-                counter
-            }
+
+
+
+
+
+
+
+
+
+
+}
 
             #[inline]
-            fn has_overflowed(&self) -> bool {
-                self.value > MAX_COUNTER
-            }
+            fn has_overflowed(&self) -> bool { unreachable!() 
+
+}
         }
 
         /// A utility that adjusts an input timestamp by a given number of nanoseconds.
@@ -953,27 +953,27 @@ pub mod context {
 
         impl Adjust {
             #[inline]
-            fn by_millis(millis: u32) -> Self {
-                Adjust {
-                    by_ns: (millis as u128).saturating_mul(1_000_000),
-                }
-            }
+            fn by_millis(millis: u32) -> Self { unreachable!() 
+
+
+
+}
 
             /// Apply the adjustment, returning the adjusted timestamp.
             #[inline]
-            fn apply(&self, seconds: u64, subsec_nanos: u32) -> (u64, u32) {
-                if self.by_ns == 0 {
-                    // No shift applied
-                    return (seconds, subsec_nanos);
-                }
+            fn apply(&self, seconds: u64, subsec_nanos: u32) -> (u64, u32) { unreachable!() 
 
-                let ts = (seconds as u128)
-                    .saturating_mul(1_000_000_000)
-                    .saturating_add(subsec_nanos as u128)
-                    .saturating_add(self.by_ns);
 
-                ((ts / 1_000_000_000) as u64, (ts % 1_000_000_000) as u32)
-            }
+
+
+
+
+
+
+
+
+
+}
         }
 
         /// A utility that overwrites some number of counter bits with additional timestamp precision.
@@ -986,36 +986,36 @@ pub mod context {
         }
 
         impl Precision {
-            fn new(bits: usize) -> Self {
-                // The mask and shift are used to paste the sub-millisecond precision
-                // into the most significant bits of the counter
-                let mask = u64::MAX >> (64 - USABLE_BITS + bits);
-                let shift = (USABLE_BITS - bits) as u64;
+            fn new(bits: usize) -> Self { unreachable!() 
 
-                // The factor reduces the size of the sub-millisecond precision to
-                // fit into the specified number of bits
-                let factor = (999_999 / u64::pow(2, bits as u32)) + 1;
 
-                Precision {
-                    bits,
-                    factor,
-                    mask,
-                    shift,
-                }
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
             /// Apply additional precision from the given timestamp to the counter.
             #[inline]
-            fn apply(&self, counter: u64, timestamp: &ReseedingTimestamp) -> u64 {
-                if self.bits == 0 {
-                    // No additional precision is being used
-                    return counter;
-                }
+            fn apply(&self, counter: u64, timestamp: &ReseedingTimestamp) -> u64 { unreachable!() 
 
-                let additional = timestamp.submilli_nanos() as u64 / self.factor;
 
-                (counter & self.mask) | (additional << self.shift)
-            }
+
+
+
+
+
+
+}
         }
 
         #[cfg(feature = "std")]
@@ -1025,24 +1025,24 @@ pub mod context {
         impl ClockSequence for SharedContextV7 {
             type Output = u64;
 
-            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output {
-                self.0.generate_sequence(seconds, subsec_nanos)
-            }
+            fn generate_sequence(&self, seconds: u64, subsec_nanos: u32) -> Self::Output { unreachable!() 
+
+}
 
             fn generate_timestamp_sequence(
                 &self,
                 seconds: u64,
                 subsec_nanos: u32,
-            ) -> (Self::Output, u64, u32) {
-                self.0.generate_timestamp_sequence(seconds, subsec_nanos)
-            }
+            ) -> (Self::Output, u64, u32) { unreachable!() 
+
+}
 
             fn usable_bits(&self) -> usize
             where
                 Self::Output: Sized,
-            {
-                USABLE_BITS
-            }
+            { unreachable!() 
+
+}
         }
 
         #[cfg(test)]
@@ -1191,13 +1191,13 @@ pub mod context {
     impl ClockSequence for NoContext {
         type Output = u16;
 
-        fn generate_sequence(&self, _seconds: u64, _nanos: u32) -> Self::Output {
-            0
-        }
+        fn generate_sequence(&self, _seconds: u64, _nanos: u32) -> Self::Output { unreachable!() 
 
-        fn usable_bits(&self) -> usize {
-            0
-        }
+}
+
+        fn usable_bits(&self) -> usize { unreachable!() 
+
+}
     }
 }
 

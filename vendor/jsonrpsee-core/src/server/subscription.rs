@@ -92,12 +92,12 @@ pub enum SubscriptionCloseResponse {
 }
 
 impl IntoSubscriptionCloseResponse for Result<(), StringError> {
-	fn into_response(self) -> SubscriptionCloseResponse {
-		match self {
-			Ok(()) => SubscriptionCloseResponse::None,
-			Err(e) => SubscriptionCloseResponse::NotifErr(e.0.into()),
-		}
-	}
+	fn into_response(self) -> SubscriptionCloseResponse { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoSubscriptionCloseResponse for () {
@@ -107,9 +107,9 @@ impl IntoSubscriptionCloseResponse for () {
 }
 
 impl IntoSubscriptionCloseResponse for SubscriptionCloseResponse {
-	fn into_response(self) -> Self {
-		self
-	}
+	fn into_response(self) -> Self { unreachable!() 
+
+}
 }
 
 /// A complete subscription message or partial subscription message.
@@ -129,9 +129,9 @@ impl SubscriptionMessage {
 	/// Create a new subscription message from JSON.
 	///
 	/// Fails if the value couldn't be serialized.
-	pub fn from_json(t: &impl Serialize) -> Result<Self, serde_json::Error> {
-		serde_json::to_string(t).map(|json| SubscriptionMessage(SubscriptionMessageInner::NeedsData(json)))
-	}
+	pub fn from_json(t: &impl Serialize) -> Result<Self, serde_json::Error> { unreachable!() 
+
+}
 
 	/// Create a subscription message this is more efficient than [`SubscriptionMessage::from_json`]
 	/// because it only allocates once.
@@ -149,28 +149,28 @@ impl SubscriptionMessage {
 		SubscriptionMessage(SubscriptionMessageInner::Complete(msg))
 	}
 
-	pub(crate) fn empty() -> Self {
-		Self::from_complete_message(String::new())
-	}
+	pub(crate) fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for SubscriptionMessage
 where
 	T: AsRef<str>,
 {
-	fn from(s: T) -> Self {
-		// Add "<s.as_ref()>"
-		let json_str = {
-			let s = s.as_ref();
-			let mut res = String::with_capacity(s.len() + 2);
-			res.push('"');
-			res.push_str(s);
-			res.push('"');
-			res
-		};
+	fn from(s: T) -> Self { unreachable!() 
 
-		SubscriptionMessage(SubscriptionMessageInner::NeedsData(json_str))
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represent a unique subscription entry based on [`SubscriptionId`] and [`ConnectionId`].
@@ -302,9 +302,9 @@ impl PendingSubscriptionSink {
 	}
 
 	/// Get the subscription ID.
-	pub fn subscription_id(&self) -> SubscriptionId<'static> {
-		self.uniq_sub.sub_id.clone()
-	}
+	pub fn subscription_id(&self) -> SubscriptionId<'static> { unreachable!() 
+
+}
 
 	/// Returns connection identifier, which was used to perform pending subscription request
 	pub fn connection_id(&self) -> ConnectionId {
@@ -312,14 +312,14 @@ impl PendingSubscriptionSink {
 	}
 
 	/// Get the capacity of the channel.
-	pub fn capacity(&self) -> usize {
-		self.inner.capacity()
-	}
+	pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the max capacity of the channel.
-	pub fn max_capacity(&self) -> usize {
-		self.inner.max_capacity()
-	}
+	pub fn max_capacity(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the method name.
 	pub fn method_name(&self) -> &str {
@@ -381,15 +381,15 @@ impl SubscriptionSink {
 	}
 
 	/// Similar to `SubscriptionSink::send` but only waits for a limited time.
-	pub async fn send_timeout(&self, msg: SubscriptionMessage, timeout: Duration) -> Result<(), SendTimeoutError> {
-		// Only possible to trigger when the connection is dropped.
-		if self.is_closed() {
-			return Err(SendTimeoutError::Closed(msg));
-		}
+	pub async fn send_timeout(&self, msg: SubscriptionMessage, timeout: Duration) -> Result<(), SendTimeoutError> { unreachable!() 
 
-		let json = sub_message_to_json(msg, SubNotifResultOrError::Result, &self.uniq_sub.sub_id, self.method);
-		self.inner.send_timeout(json, timeout).await.map_err(Into::into)
-	}
+
+
+
+
+
+
+}
 
 	/// Attempts to immediately send out the message as JSON string to the subscribers but fails if the
 	/// channel is full or the connection/subscription is closed
@@ -397,15 +397,15 @@ impl SubscriptionSink {
 	///
 	/// This differs from [`SubscriptionSink::send`] where it will until there is capacity
 	/// in the channel.
-	pub fn try_send(&mut self, msg: SubscriptionMessage) -> Result<(), TrySendError> {
-		// Only possible to trigger when the connection is dropped.
-		if self.is_closed() {
-			return Err(TrySendError::Closed(msg));
-		}
+	pub fn try_send(&mut self, msg: SubscriptionMessage) -> Result<(), TrySendError> { unreachable!() 
 
-		let json = sub_message_to_json(msg, SubNotifResultOrError::Result, &self.uniq_sub.sub_id, self.method);
-		self.inner.try_send(json).map_err(Into::into)
-	}
+
+
+
+
+
+
+}
 
 	/// Returns whether the subscription is closed.
 	pub fn is_closed(&self) -> bool {
@@ -422,14 +422,14 @@ impl SubscriptionSink {
 	}
 
 	/// Get the capacity of the subscription.
-	pub fn capacity(&self) -> usize {
-		self.inner.capacity()
-	}
+	pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the max capacity of the subscription.
-	pub fn max_capacity(&self) -> usize {
-		self.inner.max_capacity()
-	}
+	pub fn max_capacity(&self) -> usize { unreachable!() 
+
+}
 
 	fn is_active_subscription(&self) -> bool {
 		!self.unsubscribe.is_unsubscribed()
@@ -453,39 +453,39 @@ pub struct Subscription {
 
 impl Subscription {
 	/// Close the subscription channel.
-	pub fn close(&mut self) {
-		tracing::trace!(target: LOG_TARGET, "[Subscription::close] Notifying");
-		self.rx.close();
-	}
+	pub fn close(&mut self) { unreachable!() 
+
+
+}
 
 	/// Get the subscription ID
-	pub fn subscription_id(&self) -> &SubscriptionId {
-		&self.sub_id
-	}
+	pub fn subscription_id(&self) -> &SubscriptionId { unreachable!() 
+
+}
 
 	/// Receives the next value on the subscription if the value could be decoded as T.
-	pub async fn next<T: DeserializeOwned>(&mut self) -> Option<Result<(T, SubscriptionId<'static>), MethodsError>> {
-		let raw = self.rx.recv().await?;
+	pub async fn next<T: DeserializeOwned>(&mut self) -> Option<Result<(T, SubscriptionId<'static>), MethodsError>> { unreachable!() 
 
-		tracing::debug!(target: LOG_TARGET, "[Subscription::next]: rx {}", raw);
 
-		// clippy complains about this but it doesn't compile without the extra res binding.
-		#[allow(clippy::let_and_return)]
-		let res = match serde_json::from_str::<SubscriptionResponse<T>>(&raw) {
-			Ok(r) => Some(Ok((r.params.result, r.params.subscription.into_owned()))),
-			Err(e) => match serde_json::from_str::<SubscriptionError<serde_json::Value>>(&raw) {
-				Ok(_) => None,
-				Err(_) => Some(Err(e.into())),
-			},
-		};
-		res
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for Subscription {
-	fn drop(&mut self) {
-		self.close();
-	}
+	fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// This wraps [`tokio::sync::Semaphore`] and is used to limit the number of subscriptions per connection.

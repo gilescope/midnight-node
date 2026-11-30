@@ -81,18 +81,18 @@ pub struct TestRunner {
 }
 
 impl fmt::Debug for TestRunner {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("TestRunner")
-            .field("config", &self.config)
-            .field("successes", &self.successes)
-            .field("local_rejects", &self.local_rejects)
-            .field("global_rejects", &self.global_rejects)
-            .field("rng", &"<TestRng>")
-            .field("flat_map_regens", &self.flat_map_regens)
-            .field("local_reject_detail", &self.local_reject_detail)
-            .field("global_reject_detail", &self.global_reject_detail)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for TestRunner {
@@ -117,9 +117,9 @@ impl fmt::Display for TestRunner {
 
 /// Equivalent to: `TestRunner::new(Config::default())`.
 impl Default for TestRunner {
-    fn default() -> Self {
-        Self::new(Config::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "fork")]
@@ -167,12 +167,12 @@ impl ForkOutput {
     fn append(&mut self, _result: &TestCaseResult) {}
     fn ping(&mut self) {}
     fn terminate(&mut self) {}
-    fn empty() -> Self {
-        ForkOutput
-    }
-    fn is_in_fork(&self) -> bool {
-        false
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
+    fn is_in_fork(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
@@ -189,25 +189,25 @@ where
     V: fmt::Debug,
     F: Fn(V) -> TestCaseResult,
     R: Iterator<Item = TestCaseResult>,
-{
-    if let Some(result) = replay_from_fork.next() {
-        return result.map(|_| TestCaseOk::ReplayFromForkSuccess);
-    }
+{ unreachable!() 
 
-    let cache_key = result_cache.key(&ResultCacheKey::new(&case));
-    if let Some(result) = result_cache.get(cache_key) {
-        return result.clone().map(|_| TestCaseOk::CacheHitSuccess);
-    }
 
-    let result = test(case);
-    result_cache.put(cache_key, &result);
-    result.map(|_| {
-        if is_from_persisted_seed {
-            TestCaseOk::PersistedCaseSuccess
-        } else {
-            TestCaseOk::NewCaseSuccess
-        }
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -334,11 +334,11 @@ impl TestRunner {
     ///
     /// Refer to `TestRng::deterministic_rng()` for more information on the
     /// properties of the RNG used here.
-    pub fn deterministic() -> Self {
-        let config = Config::default();
-        let algorithm = config.rng_algorithm;
-        TestRunner::new_with_rng(config, TestRng::deterministic_rng(algorithm))
-    }
+    pub fn deterministic() -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a fresh `TestRunner` with the given configuration and RNG.
     pub fn new_with_rng(config: Config, rng: TestRng) -> Self {
@@ -357,18 +357,18 @@ impl TestRunner {
     /// Create a fresh `TestRunner` with the same config and global counters as
     /// this one, but with local state reset and an independent `Rng` (but
     /// deterministic).
-    pub(crate) fn partial_clone(&mut self) -> Self {
-        TestRunner {
-            config: self.config.clone(),
-            successes: 0,
-            local_rejects: 0,
-            global_rejects: 0,
-            rng: self.new_rng(),
-            flat_map_regens: Arc::clone(&self.flat_map_regens),
-            local_reject_detail: BTreeMap::new(),
-            global_reject_detail: BTreeMap::new(),
-        }
-    }
+    pub(crate) fn partial_clone(&mut self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the RNG for this test run.
     pub fn rng(&mut self) -> &mut TestRng {
@@ -377,14 +377,14 @@ impl TestRunner {
 
     /// Create a new, independent but deterministic RNG from the RNG in this
     /// runner.
-    pub fn new_rng(&mut self) -> TestRng {
-        self.rng.gen_rng()
-    }
+    pub fn new_rng(&mut self) -> TestRng { unreachable!() 
+
+}
 
     /// Returns the configuration of this runner.
-    pub fn config(&self) -> &Config {
-        &self.config
-    }
+    pub fn config(&self) -> &Config { unreachable!() 
+
+}
 
     /// Dumps the bytes obtained from the RNG so far (only works if the RNG is
     /// set to `Recorder`).
@@ -392,9 +392,9 @@ impl TestRunner {
     /// ## Panics
     ///
     /// Panics if the RNG does not capture generated data.
-    pub fn bytes_used(&self) -> Vec<u8> {
-        self.rng.bytes_used()
-    }
+    pub fn bytes_used(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Run test cases against `f`, choosing inputs via `strategy`.
     ///
@@ -424,9 +424,9 @@ impl TestRunner {
         &mut self,
         _: &S,
         _: impl Fn(S::Value) -> TestCaseResult,
-    ) -> TestRunResult<S> {
-        unreachable!()
-    }
+    ) -> TestRunResult<S> { unreachable!() 
+
+}
 
     #[cfg(feature = "fork")]
     fn run_in_fork<S: Strategy>(
@@ -701,21 +701,21 @@ impl TestRunner {
         &mut self,
         case: V,
         test: impl Fn(V::Value) -> TestCaseResult,
-    ) -> Result<bool, TestError<V::Value>> {
-        let mut result_cache = self.new_cache();
-        self.run_one_with_replay(
-            case,
-            test,
-            &mut iter::empty::<TestCaseResult>().fuse(),
-            &mut *result_cache,
-            &mut ForkOutput::empty(),
-            false,
-        )
-        .map(|ok_type| match ok_type {
-            TestCaseOk::Reject => false,
-            _ => true,
-        })
-    }
+    ) -> Result<bool, TestError<V::Value>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn run_one_with_replay<V: ValueTree>(
         &mut self,
@@ -902,18 +902,18 @@ impl TestRunner {
     pub fn reject_local(
         &mut self,
         whence: impl Into<Reason>,
-    ) -> Result<(), Reason> {
-        if self.local_rejects >= self.config.max_local_rejects {
-            Err("Too many local rejects".into())
-        } else {
-            self.local_rejects += 1;
-            Self::insert_or_increment(
-                &mut self.local_reject_detail,
-                whence.into(),
-            );
-            Ok(())
-        }
-    }
+    ) -> Result<(), Reason> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Update the state to account for a global rejection from `whence`, and
     /// return `Ok` if the caller should keep going or `Err` to abort.
@@ -936,10 +936,10 @@ impl TestRunner {
 
     /// Increment the counter of flat map regenerations and return whether it
     /// is still under the configured limit.
-    pub fn flat_map_regen(&self) -> bool {
-        self.flat_map_regens.fetch_add(1, SeqCst)
-            < self.config.max_flat_map_regens as usize
-    }
+    pub fn flat_map_regen(&self) -> bool { unreachable!() 
+
+
+}
 
     fn new_cache(&self) -> Box<dyn ResultCache> {
         (self.config.result_cache)()
@@ -974,8 +974,8 @@ fn init_replay(rng: &mut TestRng) -> (Vec<TestCaseResult>, ForkOutput) {
 #[cfg(not(feature = "fork"))]
 fn init_replay(
     _rng: &mut TestRng,
-) -> (iter::Empty<TestCaseResult>, ForkOutput) {
-    (iter::empty(), ForkOutput::empty())
+) -> (iter::Empty<TestCaseResult>, ForkOutput) { unreachable!() 
+
 }
 
 #[cfg(feature = "fork")]
@@ -1002,8 +1002,8 @@ fn await_child(
     child: &mut rusty_fork::ChildWrapper,
     _: &mut tempfile::NamedTempFile,
     _timeout: u32,
-) -> (Option<TestCaseError>, Option<u64>) {
-    await_child_without_timeout(child)
+) -> (Option<TestCaseError>, Option<u64>) { unreachable!() 
+
 }
 
 #[cfg(all(feature = "fork", feature = "timeout"))]

@@ -138,9 +138,9 @@ impl EphemeralPrivateKey {
 
     /// The algorithm for the private key.
     #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm {
-        self.algorithm
-    }
+    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
+
+}
 
     /// Do not use.
     #[deprecated]
@@ -169,20 +169,20 @@ impl AsRef<[u8]> for PublicKey {
 }
 
 impl core::fmt::Debug for PublicKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        f.debug_struct("PublicKey")
-            .field("algorithm", &self.algorithm)
-            .field("bytes", &debug::HexStr(self.as_ref()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl PublicKey {
     /// The algorithm for the public key.
     #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm {
-        self.algorithm
-    }
+    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
+
+}
 }
 
 /// An unparsed, possibly malformed, public key for key agreement.
@@ -196,21 +196,21 @@ impl<B> AsRef<[u8]> for UnparsedPublicKey<B>
 where
     B: AsRef<[u8]>,
 {
-    fn as_ref(&self) -> &[u8] {
-        self.bytes.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<B: core::fmt::Debug> core::fmt::Debug for UnparsedPublicKey<B>
 where
     B: AsRef<[u8]>,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        f.debug_struct("UnparsedPublicKey")
-            .field("algorithm", &self.algorithm)
-            .field("bytes", &debug::HexStr(self.bytes.as_ref()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B> UnparsedPublicKey<B> {
@@ -221,15 +221,15 @@ impl<B> UnparsedPublicKey<B> {
 
     /// The algorithm for the public key.
     #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm {
-        self.algorithm
-    }
+    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
+
+}
 
     /// TODO: doc
     #[inline]
-    pub fn bytes(&self) -> &B {
-        &self.bytes
-    }
+    pub fn bytes(&self) -> &B { unreachable!() 
+
+}
 }
 
 /// Performs a key agreement with an ephemeral private key and the given public

@@ -61,9 +61,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<&ConstMontyForm<MOD, 
     for &ConstMontyForm<MOD, LIMBS>
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
-    fn mul(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        self.mul(rhs)
-    }
+    fn mul(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<ConstMontyForm<MOD, LIMBS>>
@@ -71,9 +71,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<ConstMontyForm<MOD, L
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        self * &rhs
-    }
+    fn mul(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<&ConstMontyForm<MOD, LIMBS>>
@@ -81,40 +81,40 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<&ConstMontyForm<MOD, 
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        &self * rhs
-    }
+    fn mul(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Mul<ConstMontyForm<MOD, LIMBS>>
     for ConstMontyForm<MOD, LIMBS>
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
-    fn mul(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        &self * &rhs
-    }
+    fn mul(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> MulAssign<&Self>
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn mul_assign(&mut self, rhs: &ConstMontyForm<MOD, LIMBS>) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &ConstMontyForm<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> MulAssign<Self>
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn mul_assign(&mut self, rhs: Self) {
-        *self *= &rhs;
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Square for ConstMontyForm<MOD, LIMBS> {
-    fn square(&self) -> Self {
-        ConstMontyForm::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

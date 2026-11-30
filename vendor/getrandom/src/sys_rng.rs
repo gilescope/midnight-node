@@ -37,14 +37,14 @@ impl TryRng for SysRng {
     type Error = Error;
 
     #[inline]
-    fn try_next_u32(&mut self) -> Result<u32, Error> {
-        crate::u32()
-    }
+    fn try_next_u32(&mut self) -> Result<u32, Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Error> {
-        crate::u64()
-    }
+    fn try_next_u64(&mut self) -> Result<u64, Error> { unreachable!() 
+
+}
 
     #[inline]
     fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> {

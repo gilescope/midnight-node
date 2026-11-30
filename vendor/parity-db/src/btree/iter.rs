@@ -89,34 +89,34 @@ impl<'a> BTreeIterator<'a> {
 		})
 	}
 
-	pub fn seek(&mut self, key: &[u8]) -> Result<()> {
-		// seek require log do not change
-		let log = self.log.read();
-		let record_id = log.last_record_id(self.col);
-		self.last_key = LastKey::Seeked(key.to_vec());
-		self.pending_backend = None;
-		self.seek_backend(SeekTo::Include(key), record_id, self.table, &*log)
-	}
+	pub fn seek(&mut self, key: &[u8]) -> Result<()> { unreachable!() 
 
-	pub fn seek_to_first(&mut self) -> Result<()> {
-		self.seek(&[])
-	}
 
-	pub fn seek_to_last(&mut self) -> Result<()> {
-		let log = self.log.read();
-		let record_id = log.last_record_id(self.col);
-		self.last_key = LastKey::End;
-		self.seek_backend_to_last(record_id, self.table, &*log)
-	}
+
+
+
+
+}
+
+	pub fn seek_to_first(&mut self) -> Result<()> { unreachable!() 
+
+}
+
+	pub fn seek_to_last(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
 	#[allow(clippy::should_implement_trait)]
 	pub fn next(&mut self) -> IterResult {
 		self.iter_inner(IterDirection::Forward)
 	}
 
-	pub fn prev(&mut self) -> IterResult {
-		self.iter_inner(IterDirection::Backward)
-	}
+	pub fn prev(&mut self) -> IterResult { unreachable!() 
+
+}
 
 	fn iter_inner(&mut self, direction: IterDirection) -> IterResult {
 		let col = self.col;
@@ -239,30 +239,30 @@ impl<'a> BTreeIterator<'a> {
 		record_id: u64,
 		col: &BTreeTable,
 		log: &impl LogQuery,
-	) -> Result<()> {
-		let BtreeIterBackend(tree, iter) = &mut self.iter;
-		if record_id != tree.record_id {
-			let new_tree = col.with_locked(|btree| BTree::open(btree, log, record_id))?;
-			*tree = new_tree;
-			iter.record_id = record_id;
-		}
-		iter.seek(seek_to, tree, col, log)
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn seek_backend_to_last(
 		&mut self,
 		record_id: u64,
 		col: &BTreeTable,
 		log: &impl LogQuery,
-	) -> Result<()> {
-		let BtreeIterBackend(tree, iter) = &mut self.iter;
-		if record_id != tree.record_id {
-			let new_tree = col.with_locked(|btree| BTree::open(btree, log, record_id))?;
-			*tree = new_tree;
-			iter.record_id = record_id;
-		}
-		iter.seek_to_last(tree, col, log)
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]

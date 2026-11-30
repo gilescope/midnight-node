@@ -288,14 +288,14 @@ impl<R: Rounds, V: Variant> ChaChaCore<R, V> {
 }
 
 impl<R: Rounds, V: Variant> fmt::Debug for ChaChaCore<R, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "ChaChaCore<R: {}, V: {}-bit)> {{ ... }}",
-            R::COUNT,
-            size_of::<V::Counter>() * 8
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "cipher")]
@@ -323,63 +323,63 @@ impl<R: Rounds, V: Variant> StreamCipherCore for ChaChaCore<R, V> {
     fn process_with_backend(
         &mut self,
         f: impl cipher::StreamCipherClosure<BlockSize = Self::BlockSize>,
-    ) {
-        cfg_if! {
-            if #[cfg(chacha20_backend = "soft")] {
-                f.call(&mut backends::soft::Backend(self));
-            } else if #[cfg(any(target_arch = "x86", target_arch = "x86_64"))] {
-                cfg_if! {
-                    if #[cfg(all(chacha20_avx512, chacha20_backend = "avx512"))] {
-                        unsafe {
-                            backends::avx512::inner::<R, _, V>(&mut self.state, f);
-                        }
-                    } else if #[cfg(chacha20_backend = "avx2")] {
-                        unsafe {
-                            backends::avx2::inner::<R, _, V>(&mut self.state, f);
-                        }
-                    } else if #[cfg(chacha20_backend = "sse2")] {
-                        unsafe {
-                            backends::sse2::inner::<R, _, V>(&mut self.state, f);
-                        }
-                    } else {
-                        #[cfg(chacha20_avx512)]
-                        let (avx512_token, avx2_token, sse2_token) = self.tokens;
-                        #[cfg(not(chacha20_avx512))]
-                        let (avx2_token, sse2_token) = self.tokens;
+    ) { unreachable!() 
 
-                        #[cfg(chacha20_avx512)]
-                        if avx512_token.get() {
-                            // SAFETY: runtime CPU feature detection above ensures this is valid
-                            unsafe {
-                                backends::avx512::inner::<R, _, V>(&mut self.state, f);
-                            }
-                            return;
-                        }
-                        if avx2_token.get() {
-                            // SAFETY: runtime CPU feature detection above ensures this is valid
-                            unsafe {
-                                backends::avx2::inner::<R, _, V>(&mut self.state, f);
-                            }
-                        } else if sse2_token.get() {
-                            // SAFETY: runtime CPU feature detection above ensures this is valid
-                            unsafe {
-                                backends::sse2::inner::<R, _, V>(&mut self.state, f);
-                            }
-                        } else {
-                            f.call(&mut backends::soft::Backend(self));
-                        }
-                    }
-                }
-            } else if #[cfg(all(target_arch = "aarch64", target_feature = "neon"))] {
-                // SAFETY: we have used conditional compilation to ensure NEON is available
-                unsafe {
-                    backends::neon::inner::<R, _, V>(&mut self.state, f);
-                }
-            } else {
-                f.call(&mut backends::soft::Backend(self));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "cipher")]
@@ -389,9 +389,9 @@ impl<R: Rounds, V: Variant> BlockSizeUser for ChaChaCore<R, V> {
 
 #[cfg(feature = "zeroize")]
 impl<R: Rounds, V: Variant> Drop for ChaChaCore<R, V> {
-    fn drop(&mut self) {
-        self.state.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]

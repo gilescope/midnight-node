@@ -84,9 +84,9 @@ impl Frame {
         }
     }
 
-    pub fn module_base_address(&self) -> Option<*mut c_void> {
-        None
-    }
+    pub fn module_base_address(&self) -> Option<*mut c_void> { unreachable!() 
+
+}
 }
 
 impl Clone for Frame {

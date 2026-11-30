@@ -70,8 +70,8 @@ fn extended_scalar(extended_secret: &[u8; EXTENDED_KEY_LENGTH]) -> Scalar {
 }
 
 /// Extract the scalar part (first 32 bytes) from the extended key
-fn extended_scalar_bytes(extended_secret: &[u8; EXTENDED_KEY_LENGTH]) -> &[u8; 32] {
-    <&[u8; 32]>::try_from(&extended_secret[0..32]).unwrap()
+fn extended_scalar_bytes(extended_secret: &[u8; EXTENDED_KEY_LENGTH]) -> &[u8; 32] { unreachable!() 
+
 }
 
 /// generate the public key associated with an extended secret key
@@ -200,28 +200,28 @@ pub fn verify(
 }
 
 /// Curve25519 DH (Diffie Hellman) between a curve25519 public key and a ED25519 keypair key
-pub fn exchange(public_key: &[u8; 32], private_key: &[u8; PRIVATE_KEY_LENGTH]) -> [u8; 32] {
-    let ed_y = Fe::from_bytes(&public_key);
-    // Produce public key in Montgomery form.
-    let mont_x = edwards_to_montgomery_x(&ed_y);
+pub fn exchange(public_key: &[u8; 32], private_key: &[u8; PRIVATE_KEY_LENGTH]) -> [u8; 32] { unreachable!() 
 
-    // Produce private key from seed component (bytes 0 to 32)
-    // of the Ed25519 extended private key (64 bytes).
-    let extended_secret = extended_secret(private_key);
-    let shared_mont_x = curve25519(extended_scalar_bytes(&extended_secret), &mont_x.to_bytes());
 
-    shared_mont_x
+
+
+
+
+
+
+
+
 }
 
-fn edwards_to_montgomery_x(ed_y: &Fe) -> Fe {
-    let ed_z = &Fe::ONE;
-    let temp_x = ed_z + ed_y;
-    let temp_z = ed_z - ed_y;
-    let temp_z_inv = temp_z.invert();
+fn edwards_to_montgomery_x(ed_y: &Fe) -> Fe { unreachable!() 
 
-    let mont_x = &temp_x * &temp_z_inv;
 
-    mont_x
+
+
+
+
+
+
 }
 
 #[cfg(test)]

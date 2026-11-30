@@ -121,38 +121,38 @@ impl LoopThreadConfig {
     }
 
     #[cfg(feature="threading")]
-    fn new_impl(m: usize, k: usize, n: usize, max_threads: usize, kmc: usize) -> Self {
-        // use a heuristic to try not to use too many threads for smaller matrices
-        let size_factor = m * k + k * n;
-        let thread_factor = 1 << 14;
-        // pure guesswork in terms of what the default should be
-        let arch_factor = if cfg!(target_arch="arm") {
-            20
-        } else {
-            1
-        };
+    fn new_impl(m: usize, k: usize, n: usize, max_threads: usize, kmc: usize) -> Self { unreachable!() 
 
-        // At the moment only a configuration of 1, 2, or 4 threads is supported.
-        //
-        // Prefer to split Loop 3 if only 2 threads are available, (because it was better in a
-        // square matrix benchmark).
 
-        let matrix_max_threads = size_factor / (thread_factor / arch_factor);
-        let mut max_threads = max_threads.min(matrix_max_threads);
 
-        let loop3 = if max_threads >= 2 && m >= 3 * (kmc / 2) {
-            max_threads /= 2;
-            2
-        } else {
-            1
-        };
-        let loop2 = if max_threads >= 2 { 2 } else { 1 };
 
-        LoopThreadConfig {
-            loop3,
-            loop2,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Number of packing buffers for A
     #[inline(always)]
@@ -187,14 +187,14 @@ impl<'a, G> RangeChunkParallel<'a, G> {
     /// Set thread local setup function - called once per thread to setup thread local data.
     pub(crate) fn thread_local<G2, R>(self, func: G2) -> RangeChunkParallel<'a, G2>
         where G2: Fn(usize, usize) -> R + Sync
-    {
-        RangeChunkParallel {
-            nthreads: self.nthreads,
-            pool: self.pool,
-            thread_local: func,
-            range: self.range,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(not(feature="threading"))]
     /// Set thread local setup function - called once per thread to setup thread local data.
@@ -239,36 +239,36 @@ impl<G, R> RangeChunkParallel<'_, G>
     /// - size of chunk (like RangeChunk)
     pub(crate) fn for_each<F>(self, for_each: F)
         where F: Fn(ThreadPoolCtx<'_>, &mut R, usize, usize) + Sync,
-    {
-        fn inner<F, G, R>(range: RangeChunk, index: usize, nthreads: usize, pool: ThreadPoolCtx<'_>,
-                          thread_local: G, for_each: F)
-            where G: Fn(usize, usize) -> R + Sync,
-                  F: Fn(ThreadPoolCtx<'_>, &mut R, usize, usize) + Sync
-        {
-            let mut local = thread_local(index, nthreads);
-            for (ln, chunk_size) in range.part(index, nthreads) {
-                for_each(pool, &mut local, ln, chunk_size)
-            }
-        }
+    { unreachable!() 
 
-        debug_assert!(self.nthreads <= 4, "this method does not support nthreads > 4, got {}",
-                      self.nthreads);
-        let pool = self.pool;
-        let range = self.range;
-        let for_each = &for_each;
-        let local = &self.thread_local;
-        let nthreads = min(self.nthreads as usize, 4);
-        let f = move |ctx: ThreadPoolCtx<'_>, i| inner(range, i, nthreads, ctx, local, for_each);
-        if nthreads >= 4 {
-            pool.join4(&f);
-        } else if nthreads >= 3 {
-            pool.join3l(&f);
-        } else if nthreads >= 2 {
-            pool.join(|ctx| f(ctx, 0), |ctx| f(ctx, 1));
-        } else {
-            f(pool, 0)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 }
 

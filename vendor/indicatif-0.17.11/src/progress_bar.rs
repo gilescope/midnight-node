@@ -29,9 +29,9 @@ pub struct ProgressBar {
 }
 
 impl fmt::Debug for ProgressBar {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ProgressBar").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ProgressBar {
@@ -55,17 +55,17 @@ impl ProgressBar {
     ///
     /// [set]: ProgressBar::set_draw_target
     /// [draw target]: ProgressDrawTarget
-    pub fn no_length() -> Self {
-        Self::with_draw_target(None, ProgressDrawTarget::stderr())
-    }
+    pub fn no_length() -> Self { unreachable!() 
+
+}
 
     /// Creates a completely hidden progress bar
     ///
     /// This progress bar still responds to API changes but it does not have a length or render in
     /// any way.
-    pub fn hidden() -> Self {
-        Self::with_draw_target(None, ProgressDrawTarget::hidden())
-    }
+    pub fn hidden() -> Self { unreachable!() 
+
+}
 
     /// Creates a new progress bar with a given length and draw target
     pub fn with_draw_target(len: Option<u64>, draw_target: ProgressDrawTarget) -> Self {
@@ -78,55 +78,55 @@ impl ProgressBar {
     }
 
     /// Get a clone of the current progress bar style.
-    pub fn style(&self) -> ProgressStyle {
-        self.state().style.clone()
-    }
+    pub fn style(&self) -> ProgressStyle { unreachable!() 
+
+}
 
     /// A convenience builder-like function for a progress bar with a given style
-    pub fn with_style(self, style: ProgressStyle) -> Self {
-        self.set_style(style);
-        self
-    }
+    pub fn with_style(self, style: ProgressStyle) -> Self { unreachable!() 
+
+
+}
 
     /// A convenience builder-like function for a progress bar with a given tab width
-    pub fn with_tab_width(self, tab_width: usize) -> Self {
-        self.state().set_tab_width(tab_width);
-        self
-    }
+    pub fn with_tab_width(self, tab_width: usize) -> Self { unreachable!() 
+
+
+}
 
     /// A convenience builder-like function for a progress bar with a given prefix
     ///
     /// For the prefix to be visible, the `{prefix}` placeholder must be present in the template
     /// (see [`ProgressStyle`]).
-    pub fn with_prefix(self, prefix: impl Into<Cow<'static, str>>) -> Self {
-        let mut state = self.state();
-        state.state.prefix = TabExpandedString::new(prefix.into(), state.tab_width);
-        drop(state);
-        self
-    }
+    pub fn with_prefix(self, prefix: impl Into<Cow<'static, str>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// A convenience builder-like function for a progress bar with a given message
     ///
     /// For the message to be visible, the `{msg}` placeholder must be present in the template (see
     /// [`ProgressStyle`]).
-    pub fn with_message(self, message: impl Into<Cow<'static, str>>) -> Self {
-        let mut state = self.state();
-        state.state.message = TabExpandedString::new(message.into(), state.tab_width);
-        drop(state);
-        self
-    }
+    pub fn with_message(self, message: impl Into<Cow<'static, str>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// A convenience builder-like function for a progress bar with a given position
-    pub fn with_position(self, pos: u64) -> Self {
-        self.state().state.set_pos(pos);
-        self
-    }
+    pub fn with_position(self, pos: u64) -> Self { unreachable!() 
+
+
+}
 
     /// A convenience builder-like function for a progress bar with a given elapsed time
-    pub fn with_elapsed(self, elapsed: Duration) -> Self {
-        self.state().state.started = Instant::now().checked_sub(elapsed).unwrap();
-        self
-    }
+    pub fn with_elapsed(self, elapsed: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the finish behavior for the progress bar
     ///
@@ -139,10 +139,10 @@ impl ProgressBar {
     /// [`ProgressBar`]: crate::ProgressBar
     /// [`ProgressBarIter`]: crate::ProgressBarIter
     /// [`ProgressBar::is_finished()`]: crate::ProgressBar::is_finished
-    pub fn with_finish(self, finish: ProgressFinish) -> Self {
-        self.state().on_finish = finish;
-        self
-    }
+    pub fn with_finish(self, finish: ProgressFinish) -> Self { unreachable!() 
+
+
+}
 
     /// Creates a new spinner
     ///
@@ -161,11 +161,11 @@ impl ProgressBar {
     }
 
     /// Sets the tab width (default: 8). All tabs will be expanded to this many spaces.
-    pub fn set_tab_width(&self, tab_width: usize) {
-        let mut state = self.state();
-        state.set_tab_width(tab_width);
-        state.draw(true, Instant::now()).unwrap();
-    }
+    pub fn set_tab_width(&self, tab_width: usize) { unreachable!() 
+
+
+
+}
 
     /// Spawns a background thread to tick the progress bar
     ///
@@ -199,9 +199,9 @@ impl ProgressBar {
     }
 
     /// Undoes [`ProgressBar::enable_steady_tick()`]
-    pub fn disable_steady_tick(&self) {
-        self.stop_and_replace_ticker(None);
-    }
+    pub fn disable_steady_tick(&self) { unreachable!() 
+
+}
 
     fn stop_and_replace_ticker(&self, interval: Option<Duration>) {
         let mut ticker_state = self.ticker.lock().unwrap();
@@ -215,9 +215,9 @@ impl ProgressBar {
     /// Manually ticks the spinner or progress bar
     ///
     /// This automatically happens on any other change to a progress bar.
-    pub fn tick(&self) {
-        self.tick_inner(Instant::now());
-    }
+    pub fn tick(&self) { unreachable!() 
+
+}
 
     fn tick_inner(&self, now: Instant) {
         // Only tick if a `Ticker` isn't installed
@@ -236,23 +236,23 @@ impl ProgressBar {
     }
 
     /// Decrease the position of the progress bar by `delta`
-    pub fn dec(&self, delta: u64) {
-        self.pos.dec(delta);
-        let now = Instant::now();
-        if self.pos.allow(now) {
-            self.tick_inner(now);
-        }
-    }
+    pub fn dec(&self, delta: u64) { unreachable!() 
+
+
+
+
+
+}
 
     /// A quick convenience check if the progress bar is hidden
-    pub fn is_hidden(&self) -> bool {
-        self.state().draw_target.is_hidden()
-    }
+    pub fn is_hidden(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates that the progress bar finished
-    pub fn is_finished(&self) -> bool {
-        self.state().state.is_finished()
-    }
+    pub fn is_finished(&self) -> bool { unreachable!() 
+
+}
 
     /// Print a log line above the progress bar
     ///
@@ -265,54 +265,54 @@ impl ProgressBar {
     ///
     /// [`ProgressBar::suspend()`]: ProgressBar::suspend
     /// [`MultiProgress`]: crate::MultiProgress
-    pub fn println<I: AsRef<str>>(&self, msg: I) {
-        self.state().println(Instant::now(), msg.as_ref());
-    }
+    pub fn println<I: AsRef<str>>(&self, msg: I) { unreachable!() 
+
+}
 
     /// Update the `ProgressBar`'s inner [`ProgressState`]
-    pub fn update(&self, f: impl FnOnce(&mut ProgressState)) {
-        self.state()
-            .update(Instant::now(), f, self.ticker.lock().unwrap().is_none());
-    }
+    pub fn update(&self, f: impl FnOnce(&mut ProgressState)) { unreachable!() 
+
+
+}
 
     /// Sets the position of the progress bar
-    pub fn set_position(&self, pos: u64) {
-        self.pos.set(pos);
-        let now = Instant::now();
-        if self.pos.allow(now) {
-            self.tick_inner(now);
-        }
-    }
+    pub fn set_position(&self, pos: u64) { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the length of the progress bar to `None`
-    pub fn unset_length(&self) {
-        self.state().unset_length(Instant::now());
-    }
+    pub fn unset_length(&self) { unreachable!() 
+
+}
 
     /// Sets the length of the progress bar
-    pub fn set_length(&self, len: u64) {
-        self.state().set_length(Instant::now(), len);
-    }
+    pub fn set_length(&self, len: u64) { unreachable!() 
+
+}
 
     /// Increase the length of the progress bar
-    pub fn inc_length(&self, delta: u64) {
-        self.state().inc_length(Instant::now(), delta);
-    }
+    pub fn inc_length(&self, delta: u64) { unreachable!() 
+
+}
 
     /// Decrease the length of the progress bar
-    pub fn dec_length(&self, delta: u64) {
-        self.state().dec_length(Instant::now(), delta);
-    }
+    pub fn dec_length(&self, delta: u64) { unreachable!() 
+
+}
 
     /// Sets the current prefix of the progress bar
     ///
     /// For the prefix to be visible, the `{prefix}` placeholder must be present in the template
     /// (see [`ProgressStyle`]).
-    pub fn set_prefix(&self, prefix: impl Into<Cow<'static, str>>) {
-        let mut state = self.state();
-        state.state.prefix = TabExpandedString::new(prefix.into(), state.tab_width);
-        state.update_estimate_and_draw(Instant::now());
-    }
+    pub fn set_prefix(&self, prefix: impl Into<Cow<'static, str>>) { unreachable!() 
+
+
+
+}
 
     /// Sets the current message of the progress bar
     ///
@@ -325,31 +325,31 @@ impl ProgressBar {
     }
 
     /// Creates a new weak reference to this [`ProgressBar`]
-    pub fn downgrade(&self) -> WeakProgressBar {
-        WeakProgressBar {
-            state: Arc::downgrade(&self.state),
-            pos: Arc::downgrade(&self.pos),
-            ticker: Arc::downgrade(&self.ticker),
-        }
-    }
+    pub fn downgrade(&self) -> WeakProgressBar { unreachable!() 
+
+
+
+
+
+}
 
     /// Resets the ETA calculation
     ///
     /// This can be useful if the progress bars made a large jump or was paused for a prolonged
     /// time.
-    pub fn reset_eta(&self) {
-        self.state().reset(Instant::now(), Reset::Eta);
-    }
+    pub fn reset_eta(&self) { unreachable!() 
+
+}
 
     /// Resets elapsed time and the ETA calculation
-    pub fn reset_elapsed(&self) {
-        self.state().reset(Instant::now(), Reset::Elapsed);
-    }
+    pub fn reset_elapsed(&self) { unreachable!() 
+
+}
 
     /// Resets all of the progress bar state
-    pub fn reset(&self) {
-        self.state().reset(Instant::now(), Reset::All);
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     /// Finishes the progress bar and leaves the current message
     pub fn finish(&self) {
@@ -367,36 +367,36 @@ impl ProgressBar {
     }
 
     /// Finishes the progress bar and completely clears it
-    pub fn finish_and_clear(&self) {
-        self.state()
-            .finish_using_style(Instant::now(), ProgressFinish::AndClear);
-    }
+    pub fn finish_and_clear(&self) { unreachable!() 
+
+
+}
 
     /// Finishes the progress bar and leaves the current message and progress
-    pub fn abandon(&self) {
-        self.state()
-            .finish_using_style(Instant::now(), ProgressFinish::Abandon);
-    }
+    pub fn abandon(&self) { unreachable!() 
+
+
+}
 
     /// Finishes the progress bar and sets a message, and leaves the current progress
     ///
     /// For the message to be visible, the `{msg}` placeholder must be present in the template (see
     /// [`ProgressStyle`]).
-    pub fn abandon_with_message(&self, msg: impl Into<Cow<'static, str>>) {
-        self.state().finish_using_style(
-            Instant::now(),
-            ProgressFinish::AbandonWithMessage(msg.into()),
-        );
-    }
+    pub fn abandon_with_message(&self, msg: impl Into<Cow<'static, str>>) { unreachable!() 
+
+
+
+
+}
 
     /// Finishes the progress bar using the behavior stored in the [`ProgressStyle`]
     ///
     /// See [`ProgressBar::with_finish()`].
-    pub fn finish_using_style(&self) {
-        let mut state = self.state();
-        let finish = state.on_finish.clone();
-        state.finish_using_style(Instant::now(), finish);
-    }
+    pub fn finish_using_style(&self) { unreachable!() 
+
+
+
+}
 
     /// Sets a different draw target for the progress bar
     ///
@@ -442,9 +442,9 @@ impl ProgressBar {
     /// ```
     ///
     /// [`MultiProgress`]: crate::MultiProgress
-    pub fn suspend<F: FnOnce() -> R, R>(&self, f: F) -> R {
-        self.state().suspend(Instant::now(), f)
-    }
+    pub fn suspend<F: FnOnce() -> R, R>(&self, f: F) -> R { unreachable!() 
+
+}
 
     /// Wraps an [`Iterator`] with the progress bar
     ///
@@ -456,9 +456,9 @@ impl ProgressBar {
     ///     // ...
     /// }
     /// ```
-    pub fn wrap_iter<It: Iterator>(&self, it: It) -> ProgressBarIter<It> {
-        it.progress_with(self.clone())
-    }
+    pub fn wrap_iter<It: Iterator>(&self, it: It) -> ProgressBarIter<It> { unreachable!() 
+
+}
 
     /// Wraps an [`io::Read`] with the progress bar
     ///
@@ -474,12 +474,12 @@ impl ProgressBar {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn wrap_read<R: io::Read>(&self, read: R) -> ProgressBarIter<R> {
-        ProgressBarIter {
-            progress: self.clone(),
-            it: read,
-        }
-    }
+    pub fn wrap_read<R: io::Read>(&self, read: R) -> ProgressBarIter<R> { unreachable!() 
+
+
+
+
+}
 
     /// Wraps an [`io::Write`] with the progress bar
     ///
@@ -495,12 +495,12 @@ impl ProgressBar {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn wrap_write<W: io::Write>(&self, write: W) -> ProgressBarIter<W> {
-        ProgressBarIter {
-            progress: self.clone(),
-            it: write,
-        }
-    }
+    pub fn wrap_write<W: io::Write>(&self, write: W) -> ProgressBarIter<W> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "tokio")]
     #[cfg_attr(docsrs, doc(cfg(feature = "tokio")))]
@@ -521,12 +521,12 @@ impl ProgressBar {
     pub fn wrap_async_write<W: tokio::io::AsyncWrite + Unpin>(
         &self,
         write: W,
-    ) -> ProgressBarIter<W> {
-        ProgressBarIter {
-            progress: self.clone(),
-            it: write,
-        }
-    }
+    ) -> ProgressBarIter<W> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "tokio")]
     #[cfg_attr(docsrs, doc(cfg(feature = "tokio")))]
@@ -544,12 +544,12 @@ impl ProgressBar {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn wrap_async_read<R: tokio::io::AsyncRead + Unpin>(&self, read: R) -> ProgressBarIter<R> {
-        ProgressBarIter {
-            progress: self.clone(),
-            it: read,
-        }
-    }
+    pub fn wrap_async_read<R: tokio::io::AsyncRead + Unpin>(&self, read: R) -> ProgressBarIter<R> { unreachable!() 
+
+
+
+
+}
 
     /// Wraps a [`futures::Stream`](https://docs.rs/futures/0.3/futures/stream/trait.StreamExt.html) with the progress bar
     ///
@@ -566,17 +566,17 @@ impl ProgressBar {
     /// ```
     #[cfg(feature = "futures")]
     #[cfg_attr(docsrs, doc(cfg(feature = "futures")))]
-    pub fn wrap_stream<S: futures_core::Stream>(&self, stream: S) -> ProgressBarIter<S> {
-        ProgressBarIter {
-            progress: self.clone(),
-            it: stream,
-        }
-    }
+    pub fn wrap_stream<S: futures_core::Stream>(&self, stream: S) -> ProgressBarIter<S> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the current position
-    pub fn position(&self) -> u64 {
-        self.state().state.pos()
-    }
+    pub fn position(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the current length
     pub fn length(&self) -> Option<u64> {
@@ -584,29 +584,29 @@ impl ProgressBar {
     }
 
     /// Returns the current ETA
-    pub fn eta(&self) -> Duration {
-        self.state().state.eta()
-    }
+    pub fn eta(&self) -> Duration { unreachable!() 
+
+}
 
     /// Returns the current rate of progress
-    pub fn per_sec(&self) -> f64 {
-        self.state().state.per_sec()
-    }
+    pub fn per_sec(&self) -> f64 { unreachable!() 
+
+}
 
     /// Returns the current expected duration
-    pub fn duration(&self) -> Duration {
-        self.state().state.duration()
-    }
+    pub fn duration(&self) -> Duration { unreachable!() 
+
+}
 
     /// Returns the current elapsed time
-    pub fn elapsed(&self) -> Duration {
-        self.state().state.elapsed()
-    }
+    pub fn elapsed(&self) -> Duration { unreachable!() 
+
+}
 
     /// Index in the `MultiState`
-    pub(crate) fn index(&self) -> Option<usize> {
-        self.state().draw_target.remote().map(|(_, idx)| idx)
-    }
+    pub(crate) fn index(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Current message
     pub fn message(&self) -> String {
@@ -614,9 +614,9 @@ impl ProgressBar {
     }
 
     /// Current prefix
-    pub fn prefix(&self) -> String {
-        self.state().state.prefix.expanded().to_string()
-    }
+    pub fn prefix(&self) -> String { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) fn state(&self) -> MutexGuard<'_, BarState> {
@@ -638,20 +638,20 @@ impl WeakProgressBar {
     /// Create a new [`WeakProgressBar`] that returns `None` when [`upgrade()`] is called.
     ///
     /// [`upgrade()`]: WeakProgressBar::upgrade
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Attempts to upgrade the Weak pointer to a [`ProgressBar`], delaying dropping of the inner
     /// value if successful. Returns [`None`] if the inner value has since been dropped.
     ///
     /// [`ProgressBar`]: struct.ProgressBar.html
-    pub fn upgrade(&self) -> Option<ProgressBar> {
-        let state = self.state.upgrade()?;
-        let pos = self.pos.upgrade()?;
-        let ticker = self.ticker.upgrade()?;
-        Some(ProgressBar { state, pos, ticker })
-    }
+    pub fn upgrade(&self) -> Option<ProgressBar> { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct Ticker {

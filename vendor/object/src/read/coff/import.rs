@@ -27,86 +27,86 @@ pub struct ImportFile<'data> {
 
 impl<'data> ImportFile<'data> {
     /// Parse it.
-    pub fn parse<R: ReadRef<'data>>(data: R) -> Result<Self> {
-        let mut offset = 0;
-        let header = pe::ImportObjectHeader::parse(data, &mut offset)?;
-        let data = header.parse_data(data, &mut offset)?;
+    pub fn parse<R: ReadRef<'data>>(data: R) -> Result<Self> { unreachable!() 
 
-        // Unmangles a name by removing a `?`, `@` or `_` prefix.
-        fn strip_prefix(s: &[u8]) -> &[u8] {
-            match s.split_first() {
-                Some((b, rest)) if [b'?', b'@', b'_'].contains(b) => rest,
-                _ => s,
-            }
-        }
-        Ok(Self {
-            header,
-            dll: data.dll,
-            symbol: data.symbol,
-            kind: match header.import_type() {
-                pe::IMPORT_OBJECT_CODE => ImportType::Code,
-                pe::IMPORT_OBJECT_DATA => ImportType::Data,
-                pe::IMPORT_OBJECT_CONST => ImportType::Const,
-                _ => return Err(Error("Invalid COFF import library import type")),
-            },
-            import: match header.name_type() {
-                pe::IMPORT_OBJECT_ORDINAL => None,
-                pe::IMPORT_OBJECT_NAME => Some(data.symbol()),
-                pe::IMPORT_OBJECT_NAME_NO_PREFIX => Some(strip_prefix(data.symbol())),
-                pe::IMPORT_OBJECT_NAME_UNDECORATE => Some(
-                    strip_prefix(data.symbol())
-                        .split(|&b| b == b'@')
-                        .next()
-                        .unwrap(),
-                ),
-                pe::IMPORT_OBJECT_NAME_EXPORTAS => data.export(),
-                _ => return Err(Error("Unknown COFF import library name type")),
-            }
-            .map(ByteString),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the machine type.
-    pub fn architecture(&self) -> Architecture {
-        match self.header.machine.get(LE) {
-            pe::IMAGE_FILE_MACHINE_ARMNT => Architecture::Arm,
-            pe::IMAGE_FILE_MACHINE_ARM64 | pe::IMAGE_FILE_MACHINE_ARM64EC => Architecture::Aarch64,
-            pe::IMAGE_FILE_MACHINE_I386 => Architecture::I386,
-            pe::IMAGE_FILE_MACHINE_AMD64 => Architecture::X86_64,
-            _ => Architecture::Unknown,
-        }
-    }
+    pub fn architecture(&self) -> Architecture { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the sub machine type, if available.
-    pub fn sub_architecture(&self) -> Option<SubArchitecture> {
-        match self.header.machine.get(LE) {
-            pe::IMAGE_FILE_MACHINE_ARM64EC => Some(SubArchitecture::Arm64EC),
-            _ => None,
-        }
-    }
+    pub fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
+
+
+
+
+}
 
     /// The public symbol name.
-    pub fn symbol(&self) -> &'data [u8] {
-        self.symbol.0
-    }
+    pub fn symbol(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The name of the DLL to import the symbol from.
-    pub fn dll(&self) -> &'data [u8] {
-        self.dll.0
-    }
+    pub fn dll(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The name exported from the DLL.
-    pub fn import(&self) -> ImportName<'data> {
-        match self.import {
-            Some(name) => ImportName::Name(name.0),
-            None => ImportName::Ordinal(self.header.ordinal_or_hint.get(LE)),
-        }
-    }
+    pub fn import(&self) -> ImportName<'data> { unreachable!() 
+
+
+
+
+}
 
     /// The type of import. Usually either a function or data.
-    pub fn import_type(&self) -> ImportType {
-        self.kind
-    }
+    pub fn import_type(&self) -> ImportType { unreachable!() 
+
+}
 }
 
 /// The name or ordinal to import from a DLL.
@@ -210,14 +210,14 @@ impl<'data> ImportObjectData<'data> {
     }
 
     /// The name of the DLL to import the symbol from.
-    pub fn dll(&self) -> &'data [u8] {
-        self.dll.0
-    }
+    pub fn dll(&self) -> &'data [u8] { unreachable!() 
+
+}
 
     /// The name exported from the DLL.
     ///
     /// This is only set if the name is not derived from the symbol name.
-    pub fn export(&self) -> Option<&'data [u8]> {
-        self.export.map(|export| export.0)
-    }
+    pub fn export(&self) -> Option<&'data [u8]> { unreachable!() 
+
+}
 }

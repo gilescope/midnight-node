@@ -15,9 +15,9 @@ impl Arbitrary for Index {
 
     type Strategy = IndexStrategy;
 
-    fn arbitrary_with(_: ()) -> IndexStrategy {
-        IndexStrategy::new()
-    }
+    fn arbitrary_with(_: ()) -> IndexStrategy { unreachable!() 
+
+}
 }
 
 impl Arbitrary for Selector {
@@ -25,7 +25,7 @@ impl Arbitrary for Selector {
 
     type Strategy = SelectorStrategy;
 
-    fn arbitrary_with(_: ()) -> SelectorStrategy {
-        SelectorStrategy::new()
-    }
+    fn arbitrary_with(_: ()) -> SelectorStrategy { unreachable!() 
+
+}
 }

@@ -13,8 +13,8 @@ mod riscv;
 /// Return an `isa` builder configured for the current host
 /// machine, or `Err(())` if the host machine is not supported
 /// in the current configuration.
-pub fn builder() -> Result<isa::Builder, &'static str> {
-    builder_with_options(true)
+pub fn builder() -> Result<isa::Builder, &'static str> { unreachable!() 
+
 }
 
 /// Return an `isa` builder configured for the current host
@@ -24,15 +24,15 @@ pub fn builder() -> Result<isa::Builder, &'static str> {
 /// Selects the given backend variant specifically; this is
 /// useful when more than one backend exists for a given target
 /// (e.g., on x86-64).
-pub fn builder_with_options(infer_native_flags: bool) -> Result<isa::Builder, &'static str> {
-    let mut isa_builder = isa::lookup(Triple::host()).map_err(|err| match err {
-        isa::LookupError::SupportDisabled => "support for architecture disabled at compile time",
-        isa::LookupError::Unsupported => "unsupported architecture",
-    })?;
-    if infer_native_flags {
-        self::infer_native_flags(&mut isa_builder)?;
-    }
-    Ok(isa_builder)
+pub fn builder_with_options(infer_native_flags: bool) -> Result<isa::Builder, &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Return an `isa` builder configured for the current host

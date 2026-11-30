@@ -31,13 +31,13 @@ impl BitAnd<&Limb> for Limb {
 }
 
 impl BitAndAssign for Limb {
-    fn bitand_assign(&mut self, rhs: Self) {
-        self.0 &= rhs.0;
-    }
+    fn bitand_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl BitAndAssign<&Limb> for Limb {
-    fn bitand_assign(&mut self, rhs: &Limb) {
-        self.0 &= rhs.0;
-    }
+    fn bitand_assign(&mut self, rhs: &Limb) { unreachable!() 
+
+}
 }

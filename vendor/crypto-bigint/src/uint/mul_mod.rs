@@ -5,17 +5,17 @@ use crate::{Limb, MulMod, NonZero, SquareMod, Uint, WideWord, div_limb::mul_rem}
 impl<const LIMBS: usize> Uint<LIMBS> {
     /// Computes `self * rhs mod p`.
     #[must_use]
-    pub fn mul_mod(&self, rhs: &Uint<LIMBS>, p: &NonZero<Uint<LIMBS>>) -> Uint<LIMBS> {
-        let lo_hi = self.widening_mul(rhs);
-        Self::rem_wide(lo_hi, p)
-    }
+    pub fn mul_mod(&self, rhs: &Uint<LIMBS>, p: &NonZero<Uint<LIMBS>>) -> Uint<LIMBS> { unreachable!() 
+
+
+}
 
     /// Computes `self * rhs mod p` in variable time with respect to `p`.
     #[must_use]
-    pub fn mul_mod_vartime(&self, rhs: &Uint<LIMBS>, p: &NonZero<Uint<LIMBS>>) -> Uint<LIMBS> {
-        let lo_hi = self.widening_mul(rhs);
-        Self::rem_wide_vartime(lo_hi, p)
-    }
+    pub fn mul_mod_vartime(&self, rhs: &Uint<LIMBS>, p: &NonZero<Uint<LIMBS>>) -> Uint<LIMBS> { unreachable!() 
+
+
+}
 
     /// Computes `self * rhs mod p` for the special modulus
     /// `p = MAX+1-c` where `c` is small enough to fit in a single [`Limb`].
@@ -84,17 +84,17 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> MulMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn mul_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self {
-        self.mul_mod(rhs, p)
-    }
+    fn mul_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SquareMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn square_mod(&self, p: &NonZero<Self>) -> Self {
-        self.square_mod(p)
-    }
+    fn square_mod(&self, p: &NonZero<Self>) -> Self { unreachable!() 
+
+}
 }
 
 /// Computes `a + (b * c) + carry`, returning the result along with the new carry.

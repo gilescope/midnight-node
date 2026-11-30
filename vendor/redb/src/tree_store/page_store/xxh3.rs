@@ -56,31 +56,31 @@ const INIT_ACCUMULATORS: [u64; 8] = [
     PRIME32[2], PRIME64[0], PRIME64[1], PRIME64[2], PRIME64[3], PRIME32[1], PRIME64[4], PRIME32[0],
 ];
 
-pub fn hash64_with_seed(data: &[u8], seed: u64) -> u64 {
-    if data.len() <= 240 {
-        hash64_0to240(data, &DEFAULT_SECRET, seed)
-    } else {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-        {
-            if is_x86_feature_detected!("avx2") {
-                unsafe {
-                    return hash64_large_avx2(data, seed);
-                }
-            }
-        }
-        #[cfg(target_arch = "aarch64")]
-        {
-            unsafe { hash64_large_neon(data, seed) }
-        }
-        #[cfg(not(target_arch = "aarch64"))]
-        hash64_large_generic(
-            data,
-            seed,
-            gen_secret_generic,
-            scramble_accumulators_generic,
-            accumulate_stripe_generic,
-        )
-    }
+pub fn hash64_with_seed(data: &[u8], seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn hash128_with_seed(data: &[u8], seed: u64) -> u128 {
@@ -242,12 +242,12 @@ fn xorshift(x: u64, shift: u64) -> u64 {
     x ^ (x >> shift)
 }
 
-fn rrmxmx(mut x: u64, y: u64) -> u64 {
-    x ^= x.rotate_left(49) ^ x.rotate_left(24);
-    x = x.wrapping_mul(0x9FB21C651E98DF25);
-    x ^= (x >> 35).wrapping_add(y);
-    x = x.wrapping_mul(0x9FB21C651E98DF25);
-    xorshift(x, 28)
+fn rrmxmx(mut x: u64, y: u64) -> u64 { unreachable!() 
+
+
+
+
+
 }
 
 fn mul128_and_xor(x: u64, y: u64) -> u64 {
@@ -467,96 +467,96 @@ fn hash64_0(secret: &[u8], seed: u64) -> u64 {
     xxh64_avalanche(result)
 }
 
-fn hash64_1to3(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    let x1 = data[0] as u32;
-    let x2 = data[data.len() >> 1] as u32;
-    let x3 = (*data.last().unwrap()) as u32;
-    #[allow(clippy::cast_possible_truncation)]
-    let x4 = data.len() as u32;
+fn hash64_1to3(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
 
-    let combined = ((x1 << 16) | (x2 << 24) | x3 | (x4 << 8)) as u64;
-    let mut result = (get_u32(secret, 0) ^ get_u32(secret, 1)) as u64;
-    result = result.wrapping_add(seed);
-    result ^= combined;
-    xxh64_avalanche(result)
+
+
+
+
+
+
+
+
+
+
 }
 
-fn hash64_4to8(data: &[u8], secret: &[u8], mut seed: u64) -> u64 {
-    #[allow(clippy::cast_possible_truncation)]
-    let truncate_seed = seed as u32;
-    seed ^= u64::from(truncate_seed.swap_bytes()) << 32;
-    let x1 = get_u32(data, 0) as u64;
-    let x2 = get_u32(&data[data.len() - 4..], 0) as u64;
-    let x = x2 | (x1 << 32);
-    let s = (get_u64(secret, 1) ^ get_u64(secret, 2)).wrapping_sub(seed);
-    rrmxmx(x ^ s, data.len() as u64)
+fn hash64_4to8(data: &[u8], secret: &[u8], mut seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
-fn hash64_9to16(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    let s1 = (get_u64(secret, 3) ^ get_u64(secret, 4)).wrapping_add(seed);
-    let s2 = (get_u64(secret, 5) ^ get_u64(secret, 6)).wrapping_sub(seed);
-    let x1 = get_u64(data, 0) ^ s1;
-    let x2 = get_u64(&data[data.len() - 8..], 0) ^ s2;
-    let mut result = data.len() as u64;
-    result = result.wrapping_add(x1.swap_bytes());
-    result = result.wrapping_add(x2);
-    result = result.wrapping_add(mul128_and_xor(x1, x2));
-    xxh3_avalanche(result)
+fn hash64_9to16(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn hash64_0to16(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    if data.is_empty() {
-        hash64_0(secret, seed)
-    } else if data.len() < 4 {
-        hash64_1to3(data, secret, seed)
-    } else if data.len() <= 8 {
-        hash64_4to8(data, secret, seed)
-    } else {
-        hash64_9to16(data, secret, seed)
-    }
+fn hash64_0to16(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn hash64_17to128(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    let mut result = PRIME64[0].wrapping_mul(data.len() as u64);
-    let iterations = (data.len() - 1) / 32;
-    for i in (0..=iterations).rev() {
-        result = result.wrapping_add(mix16(&data[16 * i..], &secret[32 * i..], seed));
-        result = result.wrapping_add(mix16(
-            &data[data.len() - 16 * (i + 1)..],
-            &secret[32 * i + 16..],
-            seed,
-        ));
-    }
-    xxh3_avalanche(result)
+fn hash64_17to128(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn hash64_129to240(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    let mut result = PRIME64[0].wrapping_mul(data.len() as u64);
-    for i in 0..8 {
-        result = result.wrapping_add(mix16(&data[16 * i..], &secret[16 * i..], seed));
-    }
-    result = xxh3_avalanche(result);
-    let iterations = data.len() / 16;
-    for i in 8..iterations {
-        result = result.wrapping_add(mix16(&data[16 * i..], &secret[16 * (i - 8) + 3..], seed));
-    }
-    result = result.wrapping_add(mix16(
-        &data[data.len() - 16..],
-        &secret[MIN_SECRET_SIZE - 17..],
-        seed,
-    ));
+fn hash64_129to240(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
 
-    xxh3_avalanche(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn hash64_0to240(data: &[u8], secret: &[u8], seed: u64) -> u64 {
-    if data.len() <= 16 {
-        hash64_0to16(data, secret, seed)
-    } else if data.len() <= 128 {
-        hash64_17to128(data, secret, seed)
-    } else {
-        hash64_129to240(data, secret, seed)
-    }
+fn hash64_0to240(data: &[u8], secret: &[u8], seed: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(target_arch = "aarch64")]

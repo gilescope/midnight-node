@@ -77,10 +77,10 @@ pub trait RestrictSelfAttr: Sized + private::RestrictSelfFlagsState {
     ///
     /// On error, returns a wrapped
     /// [`SyscallFlagError<RestrictSelfFlag>`](crate::SyscallFlagError).
-    fn log_subdomains(mut self, set: bool) -> Result<Self, RulesetError> {
-        self.try_set_flag(RestrictSelfFlag::LogSubdomains, set)?;
-        Ok(self)
-    }
+    fn log_subdomains(mut self, set: bool) -> Result<Self, RulesetError> { unreachable!() 
+
+
+}
 
     /// Applies the Landlock configuration to **all threads** of the calling
     /// process, rather than only the calling thread.  Disabled by default.
@@ -185,14 +185,14 @@ impl Default for RestrictSelf {
     /// Returns a new `RestrictSelf`.
     /// This call automatically probes the running kernel to know if it
     /// supports Landlock.
-    fn default() -> Self {
-        Self {
-            requested_flags: 0,
-            actual_flags: 0,
-            no_new_privs: true,
-            compat: Compatibility::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -208,36 +208,36 @@ impl From<ABI> for RestrictSelf {
 }
 
 impl RestrictSelfFlagsState for RestrictSelf {
-    fn try_set_flag(&mut self, flag: RestrictSelfFlag, set: bool) -> Result<(), RulesetError> {
-        let raw_bit = flag.raw_bit();
-        // Last-call-wins: requested tracks non-default user intent, actual
-        // tracks the bit that will be passed to the kernel.
-        //
-        // requested_flags is updated unconditionally; actual_flags is
-        // updated only if try_compat succeeds.  On HardRequirement +
-        // unsupported, try_compat returns Err and requested_flags is
-        // left in a "user requested this" state; the builder is consumed
-        // by `?` on error so this inconsistency is not observable.
-        if set == flag.default_value() {
-            self.requested_flags &= !raw_bit;
-        } else {
-            self.requested_flags |= raw_bit;
-        }
-        if flag.try_compat(set, &mut self.compat)? {
-            self.actual_flags |= raw_bit;
-        } else {
-            self.actual_flags &= !raw_bit;
-        }
-        Ok(())
-    }
+    fn try_set_flag(&mut self, flag: RestrictSelfFlag, set: bool) -> Result<(), RulesetError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RestrictSelfAttr for RestrictSelf {}
 
 impl OptionCompatLevelMut for RestrictSelf {
-    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> {
-        &mut self.compat.level
-    }
+    fn as_option_compat_level_mut(&mut self) -> &mut Option<CompatLevel> { unreachable!() 
+
+}
 }
 
 impl Compatible for RestrictSelf {}
@@ -272,10 +272,10 @@ impl RestrictSelf {
     ///
     /// See [`RestrictSelfAttr::log_subdomains()`] for compat-state
     /// behavior when toggling this setter on unsupported kernels.
-    pub fn no_new_privs(mut self, yes: bool) -> Self {
-        self.no_new_privs = yes;
-        self
-    }
+    pub fn no_new_privs(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Applies the configured restrict_self flags by calling
     /// `landlock_restrict_self(-1, flags)`.
@@ -288,42 +288,42 @@ impl RestrictSelf {
     ///
     /// Returns a [`RestrictSelfStatus`] with the Landlock support status.
     /// Skips the restrict_self syscall if no flags are enforceable.
-    pub fn apply(mut self) -> Result<RestrictSelfStatus, RulesetError> {
-        let enforced_nnp = if self.no_new_privs {
-            try_set_no_new_privs(&mut self.compat)?
-        } else {
-            false
-        };
+    pub fn apply(mut self) -> Result<RestrictSelfStatus, RulesetError> { unreachable!() 
 
-        let log_subdomains = RestrictSelfFlag::LogSubdomains.is_set(self.actual_flags);
-        let all_threads = RestrictSelfFlag::AllThreads.is_set(self.actual_flags);
 
-        let status = RestrictSelfStatus {
-            landlock: self.compat.status(),
-            no_new_privs: enforced_nnp,
-            log_subdomains,
-            all_threads,
-        };
 
-        // Skip the syscall when the compat state indicates no features are
-        // enforceable, mirroring RulesetCreated::restrict_self().
-        match self.compat.state {
-            CompatState::Init | CompatState::No | CompatState::Dummy => return Ok(status),
-            CompatState::Full | CompatState::Partial => {
-                if self.actual_flags == 0 {
-                    return Ok(status);
-                }
-            }
-        }
 
-        match unsafe { uapi::landlock_restrict_self(-1, self.actual_flags) } {
-            0 => Ok(status),
-            _ => Err(RestrictSelfError::RestrictSelfCall {
-                source: std::io::Error::last_os_error(),
-            }
-            .into()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

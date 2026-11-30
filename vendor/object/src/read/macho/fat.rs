@@ -29,29 +29,29 @@ pub struct MachOFatFile<'data, Fat: FatArch> {
 
 impl<'data, Fat: FatArch> MachOFatFile<'data, Fat> {
     /// Attempt to parse the fat header and fat arches.
-    pub fn parse<R: ReadRef<'data>>(data: R) -> Result<Self> {
-        let mut offset = 0;
-        let header = data
-            .read::<FatHeader>(&mut offset)
-            .read_error("Invalid fat header size or alignment")?;
-        if header.magic.get(BigEndian) != Fat::MAGIC {
-            return Err(Error("Invalid fat magic"));
-        }
-        let arches = data
-            .read_slice::<Fat>(&mut offset, header.nfat_arch.get(BigEndian) as usize)
-            .read_error("Invalid nfat_arch")?;
-        Ok(MachOFatFile { header, arches })
-    }
+    pub fn parse<R: ReadRef<'data>>(data: R) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the fat header
-    pub fn header(&self) -> &'data macho::FatHeader {
-        self.header
-    }
+    pub fn header(&self) -> &'data macho::FatHeader { unreachable!() 
+
+}
 
     /// Return the array of fat arches.
-    pub fn arches(&self) -> &'data [Fat] {
-        self.arches
-    }
+    pub fn arches(&self) -> &'data [Fat] { unreachable!() 
+
+}
 }
 
 /// A trait for generic access to [`macho::FatArch32`] and [`macho::FatArch64`].
@@ -66,75 +66,75 @@ pub trait FatArch: Pod {
     fn size(&self) -> Self::Word;
     fn align(&self) -> u32;
 
-    fn architecture(&self) -> Architecture {
-        match self.cputype() {
-            macho::CPU_TYPE_ARM => Architecture::Arm,
-            macho::CPU_TYPE_ARM64 => Architecture::Aarch64,
-            macho::CPU_TYPE_X86 => Architecture::I386,
-            macho::CPU_TYPE_X86_64 => Architecture::X86_64,
-            macho::CPU_TYPE_MIPS => Architecture::Mips,
-            macho::CPU_TYPE_POWERPC => Architecture::PowerPc,
-            macho::CPU_TYPE_POWERPC64 => Architecture::PowerPc64,
-            _ => Architecture::Unknown,
-        }
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
 
-    fn file_range(&self) -> (u64, u64) {
-        (self.offset().into(), self.size().into())
-    }
 
-    fn data<'data, R: ReadRef<'data>>(&self, file: R) -> Result<&'data [u8]> {
-        file.read_bytes_at(self.offset().into(), self.size().into())
-            .read_error("Invalid fat arch offset or size")
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn file_range(&self) -> (u64, u64) { unreachable!() 
+
+}
+
+    fn data<'data, R: ReadRef<'data>>(&self, file: R) -> Result<&'data [u8]> { unreachable!() 
+
+
+}
 }
 
 impl FatArch for FatArch32 {
     type Word = u32;
     const MAGIC: u32 = macho::FAT_MAGIC;
 
-    fn cputype(&self) -> u32 {
-        self.cputype.get(BigEndian)
-    }
+    fn cputype(&self) -> u32 { unreachable!() 
 
-    fn cpusubtype(&self) -> u32 {
-        self.cpusubtype.get(BigEndian)
-    }
+}
 
-    fn offset(&self) -> Self::Word {
-        self.offset.get(BigEndian)
-    }
+    fn cpusubtype(&self) -> u32 { unreachable!() 
 
-    fn size(&self) -> Self::Word {
-        self.size.get(BigEndian)
-    }
+}
 
-    fn align(&self) -> u32 {
-        self.align.get(BigEndian)
-    }
+    fn offset(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn size(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn align(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl FatArch for FatArch64 {
     type Word = u64;
     const MAGIC: u32 = macho::FAT_MAGIC_64;
 
-    fn cputype(&self) -> u32 {
-        self.cputype.get(BigEndian)
-    }
+    fn cputype(&self) -> u32 { unreachable!() 
 
-    fn cpusubtype(&self) -> u32 {
-        self.cpusubtype.get(BigEndian)
-    }
+}
 
-    fn offset(&self) -> Self::Word {
-        self.offset.get(BigEndian)
-    }
+    fn cpusubtype(&self) -> u32 { unreachable!() 
 
-    fn size(&self) -> Self::Word {
-        self.size.get(BigEndian)
-    }
+}
 
-    fn align(&self) -> u32 {
-        self.align.get(BigEndian)
-    }
+    fn offset(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn size(&self) -> Self::Word { unreachable!() 
+
+}
+
+    fn align(&self) -> u32 { unreachable!() 
+
+}
 }

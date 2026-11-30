@@ -43,23 +43,23 @@ use crate::tuple::TupleValueTree;
 pub struct SizeRange(Range<usize>);
 
 /// Creates a `SizeRange` from some value that is convertible into it.
-pub fn size_range(from: impl Into<SizeRange>) -> SizeRange {
-    from.into()
+pub fn size_range(from: impl Into<SizeRange>) -> SizeRange { unreachable!() 
+
 }
 
 impl Default for SizeRange {
     /// Constructs a `SizeRange` equivalent to `size_range(0..PROPTEST_MAX_DEFAULT_SIZE_RANGE)`.
     /// The max can be set with the `PROPTEST_MAX_DEFAULT_SIZE_RANGE` env var, which defaults to `100`.
-    fn default() -> Self {
-        size_range(0..Config::default().max_default_size_range)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl SizeRange {
     /// Creates a `SizeBounds` from a `RangeInclusive<usize>`.
-    pub fn new(range: RangeInclusive<usize>) -> Self {
-        range.into()
-    }
+    pub fn new(range: RangeInclusive<usize>) -> Self { unreachable!() 
+
+}
 
     // Don't rely on these existing internally:
 
@@ -67,108 +67,108 @@ impl SizeRange {
     /// type expected by some implementations of `A: Arbitrary` in
     /// `A::Parameters`. This can be more ergonomic to work with and may
     /// help type inference.
-    pub fn with<X>(self, and: X) -> product_type![Self, X] {
-        product_pack![self, and]
-    }
+    pub fn with<X>(self, and: X) -> product_type![Self, X] { unreachable!() 
+
+}
 
     /// Merges self together with some other argument generated with a
     /// default value producing a product type expected by some
     /// implementations of `A: Arbitrary` in `A::Parameters`.
     /// This can be more ergonomic to work with and may help type inference.
-    pub fn lift<X: Default>(self) -> product_type![Self, X] {
-        self.with(Default::default())
-    }
+    pub fn lift<X: Default>(self) -> product_type![Self, X] { unreachable!() 
+
+}
 
     /// The lower bound of the range (inclusive).
-    pub fn start(&self) -> usize {
-        self.0.start
-    }
+    pub fn start(&self) -> usize { unreachable!() 
+
+}
 
     /// Extract the ends `[low, high]` of a `SizeRange`.
-    pub fn start_end_incl(&self) -> (usize, usize) {
-        (self.start(), self.end_incl())
-    }
+    pub fn start_end_incl(&self) -> (usize, usize) { unreachable!() 
+
+}
 
     /// The upper bound of the range (inclusive).
-    pub fn end_incl(&self) -> usize {
-        self.0.end - 1
-    }
+    pub fn end_incl(&self) -> usize { unreachable!() 
+
+}
 
     /// The upper bound of the range (exclusive).
-    pub fn end_excl(&self) -> usize {
-        self.0.end
-    }
+    pub fn end_excl(&self) -> usize { unreachable!() 
+
+}
 
     pub(crate) fn iter(&self) -> impl Iterator<Item = usize> {
         self.0.clone().into_iter()
     }
 
-    pub(crate) fn is_empty(&self) -> bool {
-        self.start() == self.end_excl()
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
 
-    pub(crate) fn assert_nonempty(&self) {
-        if self.is_empty() {
-            panic!(
-                "Invalid use of empty size range. (hint: did you \
-                 accidentally write {}..{} where you meant {}..={} \
-                 somewhere?)",
-                self.start(),
-                self.end_excl(),
-                self.start(),
-                self.end_excl()
-            );
-        }
-    }
+}
+
+    pub(crate) fn assert_nonempty(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Given `(low: usize, high: usize)`,
 /// then a size range of `[low..high)` is the result.
 impl From<(usize, usize)> for SizeRange {
-    fn from((low, high): (usize, usize)) -> Self {
-        size_range(low..high)
-    }
+    fn from((low, high): (usize, usize)) -> Self { unreachable!() 
+
+}
 }
 
 /// Given `exact`, then a size range of `[exact, exact]` is the result.
 impl From<usize> for SizeRange {
-    fn from(exact: usize) -> Self {
-        size_range(exact..=exact)
-    }
+    fn from(exact: usize) -> Self { unreachable!() 
+
+}
 }
 
 /// Given `..high`, then a size range `[0, high)` is the result.
 impl From<RangeTo<usize>> for SizeRange {
-    fn from(high: RangeTo<usize>) -> Self {
-        size_range(0..high.end)
-    }
+    fn from(high: RangeTo<usize>) -> Self { unreachable!() 
+
+}
 }
 
 /// Given `low .. high`, then a size range `[low, high)` is the result.
 impl From<Range<usize>> for SizeRange {
-    fn from(r: Range<usize>) -> Self {
-        SizeRange(r)
-    }
+    fn from(r: Range<usize>) -> Self { unreachable!() 
+
+}
 }
 
 /// Given `low ..= high`, then a size range `[low, high]` is the result.
 impl From<RangeInclusive<usize>> for SizeRange {
-    fn from(r: RangeInclusive<usize>) -> Self {
-        size_range(*r.start()..r.end().saturating_add(1))
-    }
+    fn from(r: RangeInclusive<usize>) -> Self { unreachable!() 
+
+}
 }
 
 /// Given `..=high`, then a size range `[0, high]` is the result.
 impl From<RangeToInclusive<usize>> for SizeRange {
-    fn from(high: RangeToInclusive<usize>) -> Self {
-        size_range(0..=high.end)
-    }
+    fn from(high: RangeToInclusive<usize>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SizeRange> for Range<usize> {
-    fn from(size_range: SizeRange) -> Self {
-        size_range.0
-    }
+    fn from(size_range: SizeRange) -> Self { unreachable!() 
+
+}
 }
 
 /// Adds `usize` to both start and end of the bounds.
@@ -177,10 +177,10 @@ impl From<SizeRange> for Range<usize> {
 impl Add<usize> for SizeRange {
     type Output = SizeRange;
 
-    fn add(self, rhs: usize) -> Self::Output {
-        let (start, end) = self.start_end_incl();
-        size_range((start + rhs)..=(end + rhs))
-    }
+    fn add(self, rhs: usize) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 //==============================================================================
@@ -205,10 +205,10 @@ pub struct VecStrategy<T: Strategy> {
 pub fn vec<T: Strategy>(
     element: T,
     size: impl Into<SizeRange>,
-) -> VecStrategy<T> {
-    let size = size.into();
-    size.assert_nonempty();
-    VecStrategy { element, size }
+) -> VecStrategy<T> { unreachable!() 
+
+
+
 }
 
 mapfn! {
@@ -237,8 +237,8 @@ opaque_strategy_wrapper! {
 pub fn vec_deque<T: Strategy>(
     element: T,
     size: impl Into<SizeRange>,
-) -> VecDequeStrategy<T> {
-    VecDequeStrategy(statics::Map::new(vec(element, size), VecToDeque))
+) -> VecDequeStrategy<T> { unreachable!() 
+
 }
 
 mapfn! {
@@ -267,8 +267,8 @@ opaque_strategy_wrapper! {
 pub fn linked_list<T: Strategy>(
     element: T,
     size: impl Into<SizeRange>,
-) -> LinkedListStrategy<T> {
-    LinkedListStrategy(statics::Map::new(vec(element, size), VecToLl))
+) -> LinkedListStrategy<T> { unreachable!() 
+
 }
 
 mapfn! {
@@ -300,8 +300,8 @@ pub fn binary_heap<T: Strategy>(
 ) -> BinaryHeapStrategy<T>
 where
     T::Value: Ord,
-{
-    BinaryHeapStrategy(statics::Map::new(vec(element, size), VecToBinHeap))
+{ unreachable!() 
+
 }
 
 mapfn! {
@@ -317,9 +317,9 @@ struct MinSize(usize);
 
 #[cfg(feature = "std")]
 impl<T: Eq + Hash> statics::FilterFn<HashSet<T>> for MinSize {
-    fn apply(&self, set: &HashSet<T>) -> bool {
-        set.len() >= self.0
-    }
+    fn apply(&self, set: &HashSet<T>) -> bool { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -353,13 +353,13 @@ pub fn hash_set<T: Strategy>(
 ) -> HashSetStrategy<T>
 where
     T::Value: Hash + Eq,
-{
-    let size = size.into();
-    HashSetStrategy(statics::Filter::new(
-        statics::Map::new(vec(element, size.clone()), VecToHashSet),
-        "HashSet minimum size".into(),
-        MinSize(size.start()),
-    ))
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 mapfn! {
@@ -370,9 +370,9 @@ mapfn! {
 }
 
 impl<T: Ord> statics::FilterFn<BTreeSet<T>> for MinSize {
-    fn apply(&self, set: &BTreeSet<T>) -> bool {
-        set.len() >= self.0
-    }
+    fn apply(&self, set: &BTreeSet<T>) -> bool { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -402,13 +402,13 @@ pub fn btree_set<T: Strategy>(
 ) -> BTreeSetStrategy<T>
 where
     T::Value: Ord,
-{
-    let size = size.into();
-    BTreeSetStrategy(statics::Filter::new(
-        statics::Map::new(vec(element, size.clone()), VecToBTreeSet),
-        "BTreeSet minimum size".into(),
-        MinSize(size.start()),
-    ))
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 mapfn! {
@@ -422,9 +422,9 @@ mapfn! {
 
 #[cfg(feature = "std")]
 impl<K: Hash + Eq, V> statics::FilterFn<HashMap<K, V>> for MinSize {
-    fn apply(&self, map: &HashMap<K, V>) -> bool {
-        map.len() >= self.0
-    }
+    fn apply(&self, map: &HashMap<K, V>) -> bool { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -464,13 +464,13 @@ pub fn hash_map<K: Strategy, V: Strategy>(
 ) -> HashMapStrategy<K, V>
 where
     K::Value: Hash + Eq,
-{
-    let size = size.into();
-    HashMapStrategy(statics::Filter::new(
-        statics::Map::new(vec((key, value), size.clone()), VecToHashMap),
-        "HashMap minimum size".into(),
-        MinSize(size.start()),
-    ))
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 mapfn! {
@@ -482,9 +482,9 @@ mapfn! {
 }
 
 impl<K: Ord, V> statics::FilterFn<BTreeMap<K, V>> for MinSize {
-    fn apply(&self, map: &BTreeMap<K, V>) -> bool {
-        map.len() >= self.0
-    }
+    fn apply(&self, map: &BTreeMap<K, V>) -> bool { unreachable!() 
+
+}
 }
 
 opaque_strategy_wrapper! {
@@ -520,13 +520,13 @@ pub fn btree_map<K: Strategy, V: Strategy>(
 ) -> BTreeMapStrategy<K, V>
 where
     K::Value: Ord,
-{
-    let size = size.into();
-    BTreeMapStrategy(statics::Filter::new(
-        statics::Map::new(vec((key, value), size.clone()), VecToBTreeMap),
-        "BTreeMap minimum size".into(),
-        MinSize(size.start()),
-    ))
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -549,126 +549,126 @@ impl<T: Strategy> Strategy for VecStrategy<T> {
     type Tree = VecValueTree<T::Tree>;
     type Value = Vec<T::Value>;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let (start, end) = self.size.start_end_incl();
-        let max_size = sample_uniform_incl(runner, start, end);
-        let mut elements = Vec::with_capacity(max_size);
-        while elements.len() < max_size {
-            elements.push(self.element.new_tree(runner)?);
-        }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        Ok(VecValueTree {
-            elements,
-            included_elements: VarBitSet::saturated(max_size),
-            min_size: start,
-            shrink: Shrink::DeleteElement(0),
-            prev_shrink: None,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Strategy> Strategy for Vec<T> {
     type Tree = VecValueTree<T::Tree>;
     type Value = Vec<T::Value>;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let len = self.len();
-        let elements = self
-            .iter()
-            .map(|t| t.new_tree(runner))
-            .collect::<Result<Vec<_>, Reason>>()?;
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        Ok(VecValueTree {
-            elements,
-            included_elements: VarBitSet::saturated(len),
-            min_size: len,
-            shrink: Shrink::ShrinkElement(0),
-            prev_shrink: None,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ValueTree> ValueTree for VecValueTree<T> {
     type Value = Vec<T::Value>;
 
-    fn current(&self) -> Vec<T::Value> {
-        self.elements
-            .iter()
-            .enumerate()
-            .filter(|&(ix, _)| self.included_elements.test(ix))
-            .map(|(_, element)| element.current())
-            .collect()
-    }
+    fn current(&self) -> Vec<T::Value> { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        // The overall strategy here is to iteratively delete elements from the
-        // list until we can do so no further, then to shrink each remaining
-        // element in sequence.
-        //
-        // For `complicate()`, we simply undo the last shrink operation, if
-        // there was any.
-        if let Shrink::DeleteElement(ix) = self.shrink {
-            // Can't delete an element if beyond the end of the vec or if it
-            // would put us under the minimum length.
-            if ix >= self.elements.len()
-                || self.included_elements.count() == self.min_size
-            {
-                self.shrink = Shrink::ShrinkElement(0);
-            } else {
-                self.included_elements.clear(ix);
-                self.prev_shrink = Some(self.shrink);
-                self.shrink = Shrink::DeleteElement(ix + 1);
-                return true;
-            }
-        }
 
-        while let Shrink::ShrinkElement(ix) = self.shrink {
-            if ix >= self.elements.len() {
-                // Nothing more we can do
-                return false;
-            }
 
-            if !self.included_elements.test(ix) {
-                // No use shrinking something we're not including.
-                self.shrink = Shrink::ShrinkElement(ix + 1);
-                continue;
-            }
 
-            if !self.elements[ix].simplify() {
-                // Move on to the next element
-                self.shrink = Shrink::ShrinkElement(ix + 1);
-            } else {
-                self.prev_shrink = Some(self.shrink);
-                return true;
-            }
-        }
 
-        panic!("Unexpected shrink state");
-    }
 
-    fn complicate(&mut self) -> bool {
-        match self.prev_shrink {
-            None => false,
-            Some(Shrink::DeleteElement(ix)) => {
-                // Undo the last item we deleted. Can't complicate any further,
-                // so unset prev_shrink.
-                self.included_elements.set(ix);
-                self.prev_shrink = None;
-                true
-            }
-            Some(Shrink::ShrinkElement(ix)) => {
-                if self.elements[ix].complicate() {
-                    // Don't unset prev_shrink; we may be able to complicate
-                    // again.
-                    true
-                } else {
-                    // Can't complicate the last element any further.
-                    self.prev_shrink = None;
-                    false
-                }
-            }
-        }
-    }
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 //==============================================================================

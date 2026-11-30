@@ -146,73 +146,73 @@ pub(crate) fn build_component_artifacts<T: FinishedObject>(
     binary: &[u8],
     _dwarf_package: Option<&[u8]>,
     obj_state: &T::State,
-) -> Result<(T, Option<wasmtime_environ::component::ComponentArtifacts>)> {
-    use wasmtime_environ::ScopeVec;
-    use wasmtime_environ::component::{
-        CompiledComponentInfo, ComponentArtifacts, ComponentTypesBuilder,
-    };
+) -> Result<(T, Option<wasmtime_environ::component::ComponentArtifacts>)> { unreachable!() 
 
-    let tunables = engine.tunables();
-    let compiler = engine.compiler();
 
-    let scope = ScopeVec::new();
-    let mut validator = wasmparser::Validator::new_with_features(engine.features());
-    let mut types = ComponentTypesBuilder::new(&validator);
-    let (component, mut module_translations) =
-        Translator::new(tunables, &mut validator, &mut types, &scope)
-            .translate(binary)
-            .context("failed to parse WebAssembly module")?;
 
-    let compile_inputs = CompileInputs::for_component(
-        engine,
-        &types,
-        &component,
-        module_translations.iter_mut().map(|(i, translation)| {
-            let functions = mem::take(&mut translation.function_body_inputs);
-            (i, &*translation, functions)
-        }),
-    );
-    let unlinked_compile_outputs = compile_inputs.compile(&engine)?;
 
-    let PreLinkOutput {
-        needs_gc_heap,
-        compiled_funcs,
-        indices,
-    } = unlinked_compile_outputs.pre_link();
-    for (_, t) in &mut module_translations {
-        t.module.needs_gc_heap |= needs_gc_heap
-    }
 
-    let mut object = compiler.object(ObjectKind::Component)?;
-    engine.append_compiler_info(&mut object);
-    engine.append_bti(&mut object);
 
-    let (mut object, compilation_artifacts) = indices.link_and_append_code(
-        types.module_types_builder(),
-        object,
-        engine,
-        compiled_funcs,
-        module_translations,
-        None, // TODO: Support dwarf packages for components.
-    )?;
-    let (types, ty) = types.finish(&component.component);
 
-    let info = CompiledComponentInfo {
-        component: component.component,
-        trampolines: compilation_artifacts.trampolines,
-        resource_drop_wasm_to_array_trampoline: compilation_artifacts
-            .resource_drop_wasm_to_array_trampoline,
-    };
-    let artifacts = ComponentArtifacts {
-        info,
-        ty,
-        types,
-        static_modules: compilation_artifacts.modules,
-    };
-    object.serialize_info(&artifacts);
 
-    let result = T::finish_object(object, obj_state)?;
-    Ok((result, Some(artifacts)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 type CompileInput<'a> = Box<dyn FnOnce(&dyn Compiler) -> Result<CompileOutput<'a>> + Send + 'a>;
@@ -251,13 +251,13 @@ impl From<CompileKind> for u32 {
 }
 
 impl core::fmt::Debug for CompileKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("CompileKey")
-            .field("kind", &self.kind())
-            .field("module", &self.module())
-            .field("index", &self.index)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl CompileKey {
@@ -341,19 +341,19 @@ impl CompileKey {
 
 #[cfg(feature = "component-model")]
 impl CompileKey {
-    fn trampoline(index: wasmtime_environ::component::TrampolineIndex) -> Self {
-        Self {
-            namespace: CompileKind::Trampoline.into(),
-            index: index.as_u32(),
-        }
-    }
+    fn trampoline(index: wasmtime_environ::component::TrampolineIndex) -> Self { unreachable!() 
 
-    fn resource_drop_wasm_to_array_trampoline() -> Self {
-        Self {
-            namespace: CompileKind::ResourceDropWasmToArrayTrampoline.into(),
-            index: 0,
-        }
-    }
+
+
+
+}
+
+    fn resource_drop_wasm_to_array_trampoline() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Copy)]
@@ -389,19 +389,19 @@ impl<T> CompiledFunction<T> {
     }
 
     #[cfg(feature = "component-model")]
-    fn unwrap_all_call_func(self) -> wasmtime_environ::component::AllCallFunc<T> {
-        match self {
-            Self::AllCallFunc(f) => f,
-            Self::Function(_) => panic!("CompiledFunction::unwrap_all_call_func"),
-        }
-    }
+    fn unwrap_all_call_func(self) -> wasmtime_environ::component::AllCallFunc<T> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "component-model")]
 impl<T> From<wasmtime_environ::component::AllCallFunc<T>> for CompiledFunction<T> {
-    fn from(f: wasmtime_environ::component::AllCallFunc<T>) -> Self {
-        Self::AllCallFunc(f)
-    }
+    fn from(f: wasmtime_environ::component::AllCallFunc<T>) -> Self { unreachable!() 
+
+}
 }
 
 struct CompileOutput<'a> {
@@ -467,57 +467,57 @@ impl<'a> CompileInputs<'a> {
                 PrimaryMap<DefinedFuncIndex, FunctionBodyData<'a>>,
             ),
         >,
-    ) -> Self {
-        let mut ret = CompileInputs { inputs: vec![] };
+    ) -> Self { unreachable!() 
 
-        ret.collect_inputs_in_translations(types.module_types_builder(), module_translations);
-        let tunables = engine.tunables();
 
-        for (idx, trampoline) in component.trampolines.iter() {
-            ret.push_input(move |compiler| {
-                let symbol = trampoline.symbol_name();
-                Ok(CompileOutput {
-                    key: CompileKey::trampoline(idx),
-                    function: compiler
-                        .component_compiler()
-                        .compile_trampoline(component, types, idx, tunables, &symbol)
-                        .with_context(|| format!("failed to compile {symbol}"))?
-                        .into(),
-                    symbol,
-                    start_srcloc: FilePos::default(),
-                    translation: None,
-                    func_body: None,
-                })
-            });
-        }
 
-        // If there are any resources defined within this component, the
-        // signature for `resource.drop` is mentioned somewhere, and the
-        // wasm-to-native trampoline for `resource.drop` hasn't been created yet
-        // then insert that here. This is possibly required by destruction of
-        // resources from the embedder and otherwise won't be explicitly
-        // requested through initializers above or such.
-        if component.component.num_resources > 0 {
-            if let Some(sig) = types.find_resource_drop_signature() {
-                ret.push_input(move |compiler| {
-                    let symbol = "resource_drop_trampoline".to_string();
-                    let function = compiler
-                        .compile_wasm_to_array_trampoline(types[sig].unwrap_func(), &symbol)
-                        .with_context(|| format!("failed to compile `{symbol}`"))?;
-                    Ok(CompileOutput {
-                        key: CompileKey::resource_drop_wasm_to_array_trampoline(),
-                        function: CompiledFunction::Function(function),
-                        symbol,
-                        start_srcloc: FilePos::default(),
-                        translation: None,
-                        func_body: None,
-                    })
-                });
-            }
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn clean_symbol(name: &str) -> Cow<'_, str> {
         /// Maximum length of symbols generated in objects.

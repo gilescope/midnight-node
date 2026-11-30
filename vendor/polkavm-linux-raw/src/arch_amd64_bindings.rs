@@ -5122,26 +5122,26 @@ impl<T> __IncompleteArrayField<T> {
         __IncompleteArrayField(::core::marker::PhantomData, [])
     }
     #[inline]
-    pub fn as_ptr(&self) -> *const T {
-        self as *const _ as *const T
-    }
+    pub fn as_ptr(&self) -> *const T { unreachable!() 
+
+}
     #[inline]
-    pub fn as_mut_ptr(&mut self) -> *mut T {
-        self as *mut _ as *mut T
-    }
+    pub fn as_mut_ptr(&mut self) -> *mut T { unreachable!() 
+
+}
     #[inline]
-    pub unsafe fn as_slice(&self, len: usize) -> &[T] {
-        ::core::slice::from_raw_parts(self.as_ptr(), len)
-    }
+    pub unsafe fn as_slice(&self, len: usize) -> &[T] { unreachable!() 
+
+}
     #[inline]
-    pub unsafe fn as_mut_slice(&mut self, len: usize) -> &mut [T] {
-        ::core::slice::from_raw_parts_mut(self.as_mut_ptr(), len)
-    }
+    pub unsafe fn as_mut_slice(&mut self, len: usize) -> &mut [T] { unreachable!() 
+
+}
 }
 impl<T> ::core::fmt::Debug for __IncompleteArrayField<T> {
-    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        fmt.write_str("__IncompleteArrayField")
-    }
+    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { unreachable!() 
+
+}
 }
 impl<T> __BindgenUnionField<T> {
     #[inline]
@@ -5149,38 +5149,38 @@ impl<T> __BindgenUnionField<T> {
         __BindgenUnionField(::core::marker::PhantomData)
     }
     #[inline]
-    pub unsafe fn as_ref(&self) -> &T {
-        ::core::mem::transmute(self)
-    }
+    pub unsafe fn as_ref(&self) -> &T { unreachable!() 
+
+}
     #[inline]
-    pub unsafe fn as_mut(&mut self) -> &mut T {
-        ::core::mem::transmute(self)
-    }
+    pub unsafe fn as_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 impl<T> ::core::default::Default for __BindgenUnionField<T> {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 impl<T> ::core::clone::Clone for __BindgenUnionField<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T> ::core::marker::Copy for __BindgenUnionField<T> {}
 impl<T> ::core::fmt::Debug for __BindgenUnionField<T> {
-    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        fmt.write_str("__BindgenUnionField")
-    }
+    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { unreachable!() 
+
+}
 }
 impl<T> ::core::hash::Hash for __BindgenUnionField<T> {
     fn hash<H: ::core::hash::Hasher>(&self, _state: &mut H) {}
 }
 impl<T> ::core::cmp::PartialEq for __BindgenUnionField<T> {
-    fn eq(&self, _other: &__BindgenUnionField<T>) -> bool {
-        true
-    }
+    fn eq(&self, _other: &__BindgenUnionField<T>) -> bool { unreachable!() 
+
+}
 }
 impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}

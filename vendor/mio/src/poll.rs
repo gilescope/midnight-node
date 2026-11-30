@@ -464,9 +464,9 @@ impl AsRawFd for Poll {
 }
 
 impl fmt::Debug for Poll {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Poll").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Registry {
@@ -640,14 +640,14 @@ impl Registry {
     pub fn reregister<S>(&self, source: &mut S, token: Token, interests: Interest) -> io::Result<()>
     where
         S: event::Source + ?Sized,
-    {
-        trace!(
-            "reregistering event source with poller: token={:?}, interests={:?}",
-            token,
-            interests
-        );
-        source.reregister(self, token, interests)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Deregister an [`event::Source`] with the `Poll` instance.
     ///
@@ -738,9 +738,9 @@ impl Registry {
 }
 
 impl fmt::Debug for Registry {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Registry").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(all(

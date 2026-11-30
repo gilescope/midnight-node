@@ -122,43 +122,43 @@ impl WsTransportClientBuilder {
 	///
 	/// This requires the optional `tls` feature.
 	#[cfg(feature = "tls")]
-	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self {
-		self.certificate_store = CertificateStore::Custom(cfg);
-		self
-	}
+	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum size of a request in bytes. Default is 10 MiB.
-	pub fn max_request_size(mut self, size: u32) -> Self {
-		self.max_request_size = size;
-		self
-	}
+	pub fn max_request_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum size of a response in bytes. Default is 10 MiB.
-	pub fn max_response_size(mut self, size: u32) -> Self {
-		self.max_response_size = size;
-		self
-	}
+	pub fn max_response_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set connection timeout for the handshake (default is 10 seconds).
-	pub fn connection_timeout(mut self, timeout: Duration) -> Self {
-		self.connection_timeout = timeout;
-		self
-	}
+	pub fn connection_timeout(mut self, timeout: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Set a custom header passed to the server during the handshake (default is none).
 	///
 	/// The caller is responsible for checking that the headers do not conflict or are duplicated.
-	pub fn set_headers(mut self, headers: http::HeaderMap) -> Self {
-		self.headers = headers;
-		self
-	}
+	pub fn set_headers(mut self, headers: http::HeaderMap) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the max number of redirections to perform until a connection is regarded as failed.
 	/// (default is 5).
-	pub fn max_redirections(mut self, redirect: usize) -> Self {
-		self.max_redirections = redirect;
-		self
-	}
+	pub fn max_redirections(mut self, redirect: usize) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Stream mode, either plain TCP or TLS.
@@ -316,10 +316,10 @@ impl WsTransportClientBuilder {
 	) -> Result<(Sender<Compat<T>>, Receiver<Compat<T>>), WsHandshakeError>
 	where
 		T: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
-	{
-		let target: Target = uri.try_into()?;
-		self.try_connect(&target, data_stream.compat()).await
-	}
+	{ unreachable!() 
+
+
+}
 
 	#[cfg(feature = "tls")]
 	fn tls_connector(&self, target: &Target) -> Result<Option<tokio_rustls::TlsConnector>, WsHandshakeError> {
@@ -540,19 +540,19 @@ async fn connect(
 }
 
 #[cfg(not(feature = "tls"))]
-async fn connect(sockaddr: SocketAddr, timeout_dur: Duration) -> Result<EitherStream, WsHandshakeError> {
-	let socket = TcpStream::connect(sockaddr);
-	let timeout = tokio::time::sleep(timeout_dur);
-	tokio::select! {
-		socket = socket => {
-			let socket = socket?;
-			if let Err(err) = socket.set_nodelay(true) {
-				tracing::warn!(target: LOG_TARGET, "set nodelay failed: {:?}", err);
-			}
-			Ok(EitherStream::Plain(socket))
-		}
-		_ = timeout => Err(WsHandshakeError::Timeout(timeout_dur))
-	}
+async fn connect(sockaddr: SocketAddr, timeout_dur: Duration) -> Result<EitherStream, WsHandshakeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl From<io::Error> for WsHandshakeError {

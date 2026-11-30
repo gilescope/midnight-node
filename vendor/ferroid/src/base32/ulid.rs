@@ -21,9 +21,9 @@ where
     ///
     /// This is a convenience method that returns a [`BeBytes::ByteArray`]
     #[must_use]
-    fn byte_array() -> <<Self as Id>::Ty as BeBytes>::ByteArray {
-        Self::inner_byte_array()
-    }
+    fn byte_array() -> <<Self as Id>::Ty as BeBytes>::ByteArray { unreachable!() 
+
+}
     /// Returns a stack-allocated, zero-initialized buffer for Base32 encoding.
     ///
     /// This is a convenience method that returns a [`BeBytes::Base32Array`]
@@ -34,9 +34,9 @@ where
     ///
     /// See also: [`Base32UlidExt::encode_to_buf`] for usage.
     #[must_use]
-    fn base32_array() -> <<Self as Id>::Ty as BeBytes>::Base32Array {
-        Self::inner_base32_array()
-    }
+    fn base32_array() -> <<Self as Id>::Ty as BeBytes>::Base32Array { unreachable!() 
+
+}
     /// Returns a formatter containing the Crockford Base32 representation of
     /// the ID.
     ///
@@ -56,9 +56,9 @@ where
     ///
     /// assert_eq!(formatter, "000000000000023953MG16DJDJ");
     /// ```
-    fn encode(&self) -> Base32UlidFormatter<Self> {
-        Base32UlidFormatter::new(self)
-    }
+    fn encode(&self) -> Base32UlidFormatter<Self> { unreachable!() 
+
+}
     /// Encodes this ID into the provided buffer without heap allocation and
     /// returns a formatter view over the buffer similar to
     /// [`Base32UlidExt::encode`].
@@ -93,9 +93,9 @@ where
     fn encode_to_buf<'buf>(
         &self,
         buf: &'buf mut <<Self as Id>::Ty as BeBytes>::Base32Array,
-    ) -> Base32UlidFormatterRef<'buf, Self> {
-        Base32UlidFormatterRef::new(self, buf)
-    }
+    ) -> Base32UlidFormatterRef<'buf, Self> { unreachable!() 
+
+}
     /// Decodes a Base32-encoded string back into an ID.
     ///
     /// # ⚠️ Note
@@ -157,13 +157,13 @@ where
     /// let id2 = ULID::decode("ZZZZZZZZZZZZZZZZZZZZZZZZZZ").unwrap();
     /// assert_eq!(id1, id2);
     /// ```
-    fn decode(input: impl AsRef<[u8]>) -> Result<Self, Error<Self>> {
-        let decoded = Self::inner_decode(input)?;
-        if !decoded.is_valid() {
-            return Err(Error::DecodeOverflow { id: decoded });
-        }
-        Ok(decoded)
-    }
+    fn decode(input: impl AsRef<[u8]>) -> Result<Self, Error<Self>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<ID> Base32UlidExt for ID
@@ -188,35 +188,35 @@ impl<T: Base32UlidExt> Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    pub fn new(id: &T) -> Self {
-        let mut buf = T::base32_array();
-        id.inner_encode_to_buf(&mut buf);
-        Self {
-            _id: PhantomData,
-            buf,
-        }
-    }
+    pub fn new(id: &T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the underlying bytes of the base32 encoding.
     #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.buf.as_ref()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns a `&str` view of the base32 encoding.
     #[must_use]
-    pub fn as_str(&self) -> &str {
-        // SAFETY: `self.buf` holds only valid Crockford Base32 ASCII characters
-        unsafe { core::str::from_utf8_unchecked(self.as_bytes()) }
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+
+}
 
     /// Returns an allocated `String` of the base32 encoding.
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub fn as_string(&self) -> alloc::string::String {
-        // SAFETY: `self.buf` holds only valid Crockford Base32 ASCII characters
-        unsafe { alloc::string::String::from_utf8_unchecked(self.as_bytes().to_vec()) }
-    }
+    pub fn as_string(&self) -> alloc::string::String { unreachable!() 
+
+
+}
 
     /// Consumes the formatter and returns the raw buffer.
     pub const fn into_inner(self) -> <T::Ty as BeBytes>::Base32Array {
@@ -228,29 +228,29 @@ impl<T: Base32UlidExt> core::hash::Hash for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.as_str().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> fmt::Display for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> fmt::Debug for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Base32UlidFormatter")
-            .field(&self.as_str())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -258,36 +258,36 @@ impl<T: Base32UlidExt> From<&Base32UlidFormatter<T>> for alloc::string::String
 where
     T::Ty: BeBytes,
 {
-    fn from(formatter: &Base32UlidFormatter<T>) -> Self {
-        formatter.as_string()
-    }
+    fn from(formatter: &Base32UlidFormatter<T>) -> Self { unreachable!() 
+
+}
 }
 #[cfg(feature = "alloc")]
 impl<T: Base32UlidExt> From<Base32UlidFormatter<T>> for alloc::string::String
 where
     T::Ty: BeBytes,
 {
-    fn from(formatter: Base32UlidFormatter<T>) -> Self {
-        formatter.as_string()
-    }
+    fn from(formatter: Base32UlidFormatter<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> AsRef<str> for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> AsRef<[u8]> for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> core::ops::Deref for Base32UlidFormatter<T>
@@ -296,45 +296,45 @@ where
 {
     type Target = str;
 
-    fn deref(&self) -> &str {
-        self.as_str()
-    }
+    fn deref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> core::borrow::Borrow<str> for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> PartialEq<str> for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &str) -> bool {
-        self.as_str() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> PartialEq<&str> for Base32UlidFormatter<T>
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &&str) -> bool {
-        self == *other
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> PartialEq<Base32UlidFormatter<T>> for &str
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &Base32UlidFormatter<T>) -> bool {
-        other == *self
-    }
+    fn eq(&self, other: &Base32UlidFormatter<T>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -342,18 +342,18 @@ impl<T: Base32UlidExt> PartialEq<alloc::string::String> for Base32UlidFormatter<
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &alloc::string::String) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &alloc::string::String) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "alloc")]
 impl<T: Base32UlidExt> PartialEq<Base32UlidFormatter<T>> for alloc::string::String
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &Base32UlidFormatter<T>) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &Base32UlidFormatter<T>) -> bool { unreachable!() 
+
+}
 }
 
 /// A builder that borrows a user-supplied buffer for Base32 formatting.
@@ -371,63 +371,63 @@ impl<'a, T: Base32UlidExt> Base32UlidFormatterRef<'a, T>
 where
     T::Ty: BeBytes,
 {
-    pub fn new(id: &T, buf: &'a mut <T::Ty as BeBytes>::Base32Array) -> Self {
-        id.inner_encode_to_buf(buf);
-        Self {
-            _id: PhantomData,
-            buf,
-        }
-    }
+    pub fn new(id: &T, buf: &'a mut <T::Ty as BeBytes>::Base32Array) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the underlying bytes of the base32 encoding.
     #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.buf.as_ref()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns a `&str` view of the base32 encoding.
     #[must_use]
-    pub fn as_str(&self) -> &str {
-        // SAFETY: `self.buf` holds only valid Crockford Base32 ASCII characters
-        unsafe { core::str::from_utf8_unchecked(self.as_bytes()) }
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+
+}
 
     /// Returns an allocated `String` of the base32 encoding.
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub fn as_string(&self) -> alloc::string::String {
-        // SAFETY: `self.buf` holds only valid Crockford Base32 ASCII characters
-        unsafe { alloc::string::String::from_utf8_unchecked(self.as_bytes().to_vec()) }
-    }
+    pub fn as_string(&self) -> alloc::string::String { unreachable!() 
+
+
+}
 }
 
 impl<T: Base32UlidExt> core::hash::Hash for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.as_str().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> fmt::Display for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> fmt::Debug for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Base32UlidFormatterRef")
-            .field(&self.as_str())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -435,36 +435,36 @@ impl<T: Base32UlidExt> From<&Base32UlidFormatterRef<'_, T>> for alloc::string::S
 where
     T::Ty: BeBytes,
 {
-    fn from(formatter: &Base32UlidFormatterRef<'_, T>) -> Self {
-        formatter.as_string()
-    }
+    fn from(formatter: &Base32UlidFormatterRef<'_, T>) -> Self { unreachable!() 
+
+}
 }
 #[cfg(feature = "alloc")]
 impl<T: Base32UlidExt> From<Base32UlidFormatterRef<'_, T>> for alloc::string::String
 where
     T::Ty: BeBytes,
 {
-    fn from(formatter: Base32UlidFormatterRef<'_, T>) -> Self {
-        formatter.as_string()
-    }
+    fn from(formatter: Base32UlidFormatterRef<'_, T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> AsRef<str> for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> AsRef<[u8]> for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> core::ops::Deref for Base32UlidFormatterRef<'_, T>
@@ -473,43 +473,43 @@ where
 {
     type Target = str;
 
-    fn deref(&self) -> &str {
-        self.as_str()
-    }
+    fn deref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> core::borrow::Borrow<str> for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: Base32UlidExt> PartialEq<str> for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &str) -> bool {
-        self.as_str() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 impl<T: Base32UlidExt> PartialEq<&str> for Base32UlidFormatterRef<'_, T>
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &&str) -> bool {
-        self == *other
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 impl<T: Base32UlidExt> PartialEq<Base32UlidFormatterRef<'_, T>> for &str
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &Base32UlidFormatterRef<'_, T>) -> bool {
-        other == *self
-    }
+    fn eq(&self, other: &Base32UlidFormatterRef<'_, T>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -517,18 +517,18 @@ impl<T: Base32UlidExt> PartialEq<alloc::string::String> for Base32UlidFormatterR
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &alloc::string::String) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &alloc::string::String) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "alloc")]
 impl<T: Base32UlidExt> PartialEq<Base32UlidFormatterRef<'_, T>> for alloc::string::String
 where
     T::Ty: BeBytes,
 {
-    fn eq(&self, other: &Base32UlidFormatterRef<'_, T>) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &Base32UlidFormatterRef<'_, T>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "alloc", feature = "ulid"))]

@@ -73,8 +73,8 @@ where
     D: DiffHook,
     Old::Output: Hash + Eq + Ord,
     New::Output: PartialEq<Old::Output> + Hash + Eq + Ord,
-{
-    diff_deadline(alg, d, old, old_range, new, new_range, None)
+{ unreachable!() 
+
 }
 
 /// Creates a diff between old and new with the given algorithm with deadline.
@@ -114,8 +114,8 @@ pub fn diff_slices<D, T>(alg: Algorithm, d: &mut D, old: &[T], new: &[T]) -> Res
 where
     D: DiffHook,
     T: Eq + Hash + Ord,
-{
-    diff(alg, d, old, 0..old.len(), new, 0..new.len())
+{ unreachable!() 
+
 }
 
 /// Shortcut for diffing slices with a specific algorithm.
@@ -129,6 +129,6 @@ pub fn diff_slices_deadline<D, T>(
 where
     D: DiffHook,
     T: Eq + Hash + Ord,
-{
-    diff_deadline(alg, d, old, 0..old.len(), new, 0..new.len(), deadline)
+{ unreachable!() 
+
 }

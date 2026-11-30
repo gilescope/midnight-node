@@ -76,59 +76,59 @@ where
     }
 
     /// Returns this binary data.
-    pub fn data(&self) -> R {
-        self.data
-    }
+    pub fn data(&self) -> R { unreachable!() 
+
+}
 
     /// Return the DOS header of this file.
-    pub fn dos_header(&self) -> &'data pe::ImageDosHeader {
-        self.dos_header
-    }
+    pub fn dos_header(&self) -> &'data pe::ImageDosHeader { unreachable!() 
+
+}
 
     /// Return the NT Headers of this file.
-    pub fn nt_headers(&self) -> &'data Pe {
-        self.nt_headers
-    }
+    pub fn nt_headers(&self) -> &'data Pe { unreachable!() 
+
+}
 
     /// Returns information about the rich header of this file (if any).
-    pub fn rich_header_info(&self) -> Option<RichHeaderInfo<'_>> {
-        RichHeaderInfo::parse(self.data, self.dos_header.nt_headers_offset().into())
-    }
+    pub fn rich_header_info(&self) -> Option<RichHeaderInfo<'_>> { unreachable!() 
+
+}
 
     /// Returns the section table of this binary.
-    pub fn section_table(&self) -> SectionTable<'data> {
-        self.common.sections
-    }
+    pub fn section_table(&self) -> SectionTable<'data> { unreachable!() 
+
+}
 
     /// Returns the data directories of this file.
-    pub fn data_directories(&self) -> DataDirectories<'data> {
-        self.data_directories
-    }
+    pub fn data_directories(&self) -> DataDirectories<'data> { unreachable!() 
+
+}
 
     /// Returns the data directory at the given index.
-    pub fn data_directory(&self, id: usize) -> Option<&'data pe::ImageDataDirectory> {
-        self.data_directories.get(id)
-    }
+    pub fn data_directory(&self, id: usize) -> Option<&'data pe::ImageDataDirectory> { unreachable!() 
+
+}
 
     /// Returns the export table of this file.
     ///
     /// The export table is located using the data directory.
-    pub fn export_table(&self) -> Result<Option<ExportTable<'data>>> {
-        self.data_directories
-            .export_table(self.data, &self.common.sections)
-    }
+    pub fn export_table(&self) -> Result<Option<ExportTable<'data>>> { unreachable!() 
+
+
+}
 
     /// Returns the import table of this file.
     ///
     /// The import table is located using the data directory.
-    pub fn import_table(&self) -> Result<Option<ImportTable<'data>>> {
-        self.data_directories
-            .import_table(self.data, &self.common.sections)
-    }
+    pub fn import_table(&self) -> Result<Option<ImportTable<'data>>> { unreachable!() 
 
-    pub(super) fn section_alignment(&self) -> u64 {
-        u64::from(self.nt_headers.optional_header().section_alignment())
-    }
+
+}
+
+    pub(super) fn section_alignment(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<'data, Pe, R> read::private::Sealed for PeFile<'data, Pe, R>
@@ -194,74 +194,74 @@ where
         Self: 'file,
         'data: 'file;
 
-    fn architecture(&self) -> Architecture {
-        match self.nt_headers.file_header().machine.get(LE) {
-            pe::IMAGE_FILE_MACHINE_ARMNT => Architecture::Arm,
-            pe::IMAGE_FILE_MACHINE_ARM64 | pe::IMAGE_FILE_MACHINE_ARM64EC => Architecture::Aarch64,
-            pe::IMAGE_FILE_MACHINE_I386 => Architecture::I386,
-            pe::IMAGE_FILE_MACHINE_AMD64 => Architecture::X86_64,
-            _ => Architecture::Unknown,
-        }
-    }
+    fn architecture(&self) -> Architecture { unreachable!() 
 
-    fn sub_architecture(&self) -> Option<SubArchitecture> {
-        match self.nt_headers.file_header().machine.get(LE) {
-            pe::IMAGE_FILE_MACHINE_ARM64EC => Some(SubArchitecture::Arm64EC),
-            _ => None,
-        }
-    }
 
-    #[inline]
-    fn is_little_endian(&self) -> bool {
-        // Only little endian is supported.
-        true
-    }
+
+
+
+
+
+}
+
+    fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn is_64(&self) -> bool {
-        self.nt_headers.is_type_64()
-    }
+    fn is_little_endian(&self) -> bool { unreachable!() 
 
-    fn kind(&self) -> ObjectKind {
-        let characteristics = self.nt_headers.file_header().characteristics.get(LE);
-        if characteristics & pe::IMAGE_FILE_DLL != 0 {
-            ObjectKind::Dynamic
-        } else if characteristics & pe::IMAGE_FILE_SYSTEM != 0 {
-            ObjectKind::Unknown
-        } else {
-            ObjectKind::Executable
-        }
-    }
 
-    fn segments(&self) -> PeSegmentIterator<'data, '_, Pe, R> {
-        PeSegmentIterator {
-            file: self,
-            iter: self.common.sections.iter(),
-        }
-    }
+}
+
+    #[inline]
+    fn is_64(&self) -> bool { unreachable!() 
+
+}
+
+    fn kind(&self) -> ObjectKind { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn segments(&self) -> PeSegmentIterator<'data, '_, Pe, R> { unreachable!() 
+
+
+
+
+}
 
     fn section_by_name_bytes<'file>(
         &'file self,
         section_name: &[u8],
-    ) -> Option<PeSection<'data, 'file, Pe, R>> {
-        self.common
-            .sections
-            .section_by_name(self.common.symbols.strings(), section_name)
-            .map(|(index, section)| PeSection {
-                file: self,
-                index,
-                section,
-            })
-    }
+    ) -> Option<PeSection<'data, 'file, Pe, R>> { unreachable!() 
 
-    fn section_by_index(&self, index: SectionIndex) -> Result<PeSection<'data, '_, Pe, R>> {
-        let section = self.common.sections.section(index)?;
-        Ok(PeSection {
-            file: self,
-            index,
-            section,
-        })
-    }
+
+
+
+
+
+
+
+}
+
+    fn section_by_index(&self, index: SectionIndex) -> Result<PeSection<'data, '_, Pe, R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn sections(&self) -> PeSectionIterator<'data, '_, Pe, R> {
         PeSectionIterator {
@@ -270,152 +270,152 @@ where
         }
     }
 
-    fn comdats(&self) -> PeComdatIterator<'data, '_, Pe, R> {
-        PeComdatIterator { file: self }
-    }
+    fn comdats(&self) -> PeComdatIterator<'data, '_, Pe, R> { unreachable!() 
 
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<CoffSymbol<'data, '_, R>> {
-        let symbol = self.common.symbols.symbol(index)?;
-        Ok(CoffSymbol {
-            file: &self.common,
-            index,
-            symbol,
-        })
-    }
+}
+
+    fn symbol_by_index(&self, index: SymbolIndex) -> Result<CoffSymbol<'data, '_, R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn symbols(&self) -> CoffSymbolIterator<'data, '_, R> {
         CoffSymbolIterator::new(&self.common)
     }
 
-    fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R>> {
-        Some(CoffSymbolTable { file: &self.common })
-    }
+    fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R>> { unreachable!() 
 
-    fn dynamic_symbols(&self) -> CoffSymbolIterator<'data, '_, R> {
-        CoffSymbolIterator::empty(&self.common)
-    }
+}
 
-    fn dynamic_symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R>> {
-        None
-    }
+    fn dynamic_symbols(&self) -> CoffSymbolIterator<'data, '_, R> { unreachable!() 
 
-    fn dynamic_relocations(&self) -> Option<NoDynamicRelocationIterator> {
-        None
-    }
+}
 
-    fn imports(&self) -> Result<Vec<Import<'data>>> {
-        let mut imports = Vec::new();
-        if let Some(import_table) = self.import_table()? {
-            let mut import_descs = import_table.descriptors()?;
-            while let Some(import_desc) = import_descs.next()? {
-                let library = import_table.name(import_desc.name.get(LE))?;
-                let mut first_thunk = import_desc.original_first_thunk.get(LE);
-                if first_thunk == 0 {
-                    first_thunk = import_desc.first_thunk.get(LE);
-                }
-                let mut thunks = import_table.thunks(first_thunk)?;
-                while let Some(thunk) = thunks.next::<Pe>()? {
-                    if !thunk.is_ordinal() {
-                        let (_hint, name) = import_table.hint_name(thunk.address())?;
-                        imports.push(Import {
-                            library: ByteString(library),
-                            name: ByteString(name),
-                        });
-                    }
-                }
-            }
-        }
-        Ok(imports)
-    }
+    fn dynamic_symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R>> { unreachable!() 
 
-    fn exports(&self) -> Result<Vec<Export<'data>>> {
-        let mut exports = Vec::new();
-        if let Some(export_table) = self.export_table()? {
-            for (name_pointer, address_index) in export_table.name_iter() {
-                let name = export_table.name_from_pointer(name_pointer)?;
-                let address = export_table.address_by_index(address_index.into())?;
-                if !export_table.is_forward(address) {
-                    exports.push(Export {
-                        name: ByteString(name),
-                        address: self.common.image_base.wrapping_add(address.into()),
-                    })
-                }
-            }
-        }
-        Ok(exports)
-    }
+}
 
-    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> {
-        let data_dir = match self.data_directory(pe::IMAGE_DIRECTORY_ENTRY_DEBUG) {
-            Some(data_dir) => data_dir,
-            None => return Ok(None),
-        };
-        let debug_data = data_dir.data(self.data, &self.common.sections)?;
-        let debug_dirs = pod::slice_from_all_bytes::<pe::ImageDebugDirectory>(debug_data)
-            .read_error("Invalid PE debug dir size")?;
+    fn dynamic_relocations(&self) -> Option<NoDynamicRelocationIterator> { unreachable!() 
 
-        for debug_dir in debug_dirs {
-            if debug_dir.typ.get(LE) != pe::IMAGE_DEBUG_TYPE_CODEVIEW {
-                continue;
-            }
+}
 
-            let info = self
-                .data
-                .read_slice_at::<u8>(
-                    debug_dir.pointer_to_raw_data.get(LE) as u64,
-                    debug_dir.size_of_data.get(LE) as usize,
-                )
-                .read_error("Invalid CodeView Info address")?;
+    fn imports(&self) -> Result<Vec<Import<'data>>> { unreachable!() 
 
-            let mut info = Bytes(info);
 
-            let sig = info
-                .read_bytes(4)
-                .read_error("Invalid CodeView signature")?;
-            if sig.0 != b"RSDS" {
-                continue;
-            }
 
-            let guid: [u8; 16] = info
-                .read_bytes(16)
-                .read_error("Invalid CodeView GUID")?
-                .0
-                .try_into()
-                .unwrap();
 
-            let age = info.read::<U32<LE>>().read_error("Invalid CodeView Age")?;
 
-            let path = info
-                .read_string()
-                .read_error("Invalid CodeView file path")?;
 
-            return Ok(Some(CodeView {
-                path: ByteString(path),
-                guid,
-                age: age.get(LE),
-            }));
-        }
-        Ok(None)
-    }
 
-    fn has_debug_symbols(&self) -> bool {
-        self.section_by_name(".debug_info").is_some()
-    }
 
-    fn relative_address_base(&self) -> u64 {
-        self.common.image_base
-    }
 
-    fn entry(&self) -> u64 {
-        u64::from(self.nt_headers.optional_header().address_of_entry_point())
-            .wrapping_add(self.common.image_base)
-    }
 
-    fn flags(&self) -> FileFlags {
-        FileFlags::Coff {
-            characteristics: self.nt_headers.file_header().characteristics.get(LE),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn exports(&self) -> Result<Vec<Export<'data>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn has_debug_symbols(&self) -> bool { unreachable!() 
+
+}
+
+    fn relative_address_base(&self) -> u64 { unreachable!() 
+
+}
+
+    fn entry(&self) -> u64 { unreachable!() 
+
+
+}
+
+    fn flags(&self) -> FileFlags { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator for the COMDAT section groups in a [`PeFile32`].
@@ -446,9 +446,9 @@ where
     type Item = PeComdat<'data, 'file, Pe, R>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A COMDAT section group in a [`PeFile32`].
@@ -486,29 +486,29 @@ where
     type SectionIterator = PeComdatSectionIterator<'data, 'file, Pe, R>;
 
     #[inline]
-    fn kind(&self) -> ComdatKind {
-        unreachable!();
-    }
+    fn kind(&self) -> ComdatKind { unreachable!() 
+
+}
 
     #[inline]
-    fn symbol(&self) -> SymbolIndex {
-        unreachable!();
-    }
+    fn symbol(&self) -> SymbolIndex { unreachable!() 
+
+}
 
     #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        unreachable!();
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn name(&self) -> Result<&'data str> {
-        unreachable!();
-    }
+    fn name(&self) -> Result<&'data str> { unreachable!() 
+
+}
 
     #[inline]
-    fn sections(&self) -> Self::SectionIterator {
-        unreachable!();
-    }
+    fn sections(&self) -> Self::SectionIterator { unreachable!() 
+
+}
 }
 
 /// An iterator for the sections in a COMDAT section group in a [`PeFile32`].
@@ -538,9 +538,9 @@ where
 {
     type Item = SectionIndex;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl pe::ImageDosHeader {
@@ -713,9 +713,9 @@ impl ImageNtHeaders for pe::ImageNtHeaders32 {
     type ImageThunkData = pe::ImageThunkData32;
 
     #[inline]
-    fn is_type_64(&self) -> bool {
-        false
-    }
+    fn is_type_64(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_valid_optional_magic(&self) -> bool {
@@ -745,44 +745,44 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
     }
 
     #[inline]
-    fn major_linker_version(&self) -> u8 {
-        self.major_linker_version
-    }
+    fn major_linker_version(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_linker_version(&self) -> u8 {
-        self.minor_linker_version
-    }
+    fn minor_linker_version(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_code(&self) -> u32 {
-        self.size_of_code.get(LE)
-    }
+    fn size_of_code(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_initialized_data(&self) -> u32 {
-        self.size_of_initialized_data.get(LE)
-    }
+    fn size_of_initialized_data(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_uninitialized_data(&self) -> u32 {
-        self.size_of_uninitialized_data.get(LE)
-    }
+    fn size_of_uninitialized_data(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn address_of_entry_point(&self) -> u32 {
-        self.address_of_entry_point.get(LE)
-    }
+    fn address_of_entry_point(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn base_of_code(&self) -> u32 {
-        self.base_of_code.get(LE)
-    }
+    fn base_of_code(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn base_of_data(&self) -> Option<u32> {
-        Some(self.base_of_data.get(LE))
-    }
+    fn base_of_data(&self) -> Option<u32> { unreachable!() 
+
+}
 
     #[inline]
     fn image_base(&self) -> u64 {
@@ -790,99 +790,99 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
     }
 
     #[inline]
-    fn section_alignment(&self) -> u32 {
-        self.section_alignment.get(LE)
-    }
+    fn section_alignment(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_alignment(&self) -> u32 {
-        self.file_alignment.get(LE)
-    }
+    fn file_alignment(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_operating_system_version(&self) -> u16 {
-        self.major_operating_system_version.get(LE)
-    }
+    fn major_operating_system_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_operating_system_version(&self) -> u16 {
-        self.minor_operating_system_version.get(LE)
-    }
+    fn minor_operating_system_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_image_version(&self) -> u16 {
-        self.major_image_version.get(LE)
-    }
+    fn major_image_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_image_version(&self) -> u16 {
-        self.minor_image_version.get(LE)
-    }
+    fn minor_image_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_subsystem_version(&self) -> u16 {
-        self.major_subsystem_version.get(LE)
-    }
+    fn major_subsystem_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_subsystem_version(&self) -> u16 {
-        self.minor_subsystem_version.get(LE)
-    }
+    fn minor_subsystem_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn win32_version_value(&self) -> u32 {
-        self.win32_version_value.get(LE)
-    }
+    fn win32_version_value(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_image(&self) -> u32 {
-        self.size_of_image.get(LE)
-    }
+    fn size_of_image(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_headers(&self) -> u32 {
-        self.size_of_headers.get(LE)
-    }
+    fn size_of_headers(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn check_sum(&self) -> u32 {
-        self.check_sum.get(LE)
-    }
+    fn check_sum(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn subsystem(&self) -> u16 {
-        self.subsystem.get(LE)
-    }
+    fn subsystem(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn dll_characteristics(&self) -> u16 {
-        self.dll_characteristics.get(LE)
-    }
+    fn dll_characteristics(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_stack_reserve(&self) -> u64 {
-        self.size_of_stack_reserve.get(LE).into()
-    }
+    fn size_of_stack_reserve(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_stack_commit(&self) -> u64 {
-        self.size_of_stack_commit.get(LE).into()
-    }
+    fn size_of_stack_commit(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_heap_reserve(&self) -> u64 {
-        self.size_of_heap_reserve.get(LE).into()
-    }
+    fn size_of_heap_reserve(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_heap_commit(&self) -> u64 {
-        self.size_of_heap_commit.get(LE).into()
-    }
+    fn size_of_heap_commit(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn loader_flags(&self) -> u32 {
-        self.loader_flags.get(LE)
-    }
+    fn loader_flags(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
     fn number_of_rva_and_sizes(&self) -> u32 {
@@ -895,9 +895,9 @@ impl ImageNtHeaders for pe::ImageNtHeaders64 {
     type ImageThunkData = pe::ImageThunkData64;
 
     #[inline]
-    fn is_type_64(&self) -> bool {
-        true
-    }
+    fn is_type_64(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_valid_optional_magic(&self) -> bool {
@@ -922,49 +922,49 @@ impl ImageNtHeaders for pe::ImageNtHeaders64 {
 
 impl ImageOptionalHeader for pe::ImageOptionalHeader64 {
     #[inline]
-    fn magic(&self) -> u16 {
-        self.magic.get(LE)
-    }
+    fn magic(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_linker_version(&self) -> u8 {
-        self.major_linker_version
-    }
+    fn major_linker_version(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_linker_version(&self) -> u8 {
-        self.minor_linker_version
-    }
+    fn minor_linker_version(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_code(&self) -> u32 {
-        self.size_of_code.get(LE)
-    }
+    fn size_of_code(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_initialized_data(&self) -> u32 {
-        self.size_of_initialized_data.get(LE)
-    }
+    fn size_of_initialized_data(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_uninitialized_data(&self) -> u32 {
-        self.size_of_uninitialized_data.get(LE)
-    }
+    fn size_of_uninitialized_data(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn address_of_entry_point(&self) -> u32 {
-        self.address_of_entry_point.get(LE)
-    }
+    fn address_of_entry_point(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn base_of_code(&self) -> u32 {
-        self.base_of_code.get(LE)
-    }
+    fn base_of_code(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn base_of_data(&self) -> Option<u32> {
-        None
-    }
+    fn base_of_data(&self) -> Option<u32> { unreachable!() 
+
+}
 
     #[inline]
     fn image_base(&self) -> u64 {
@@ -972,99 +972,99 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader64 {
     }
 
     #[inline]
-    fn section_alignment(&self) -> u32 {
-        self.section_alignment.get(LE)
-    }
+    fn section_alignment(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_alignment(&self) -> u32 {
-        self.file_alignment.get(LE)
-    }
+    fn file_alignment(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_operating_system_version(&self) -> u16 {
-        self.major_operating_system_version.get(LE)
-    }
+    fn major_operating_system_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_operating_system_version(&self) -> u16 {
-        self.minor_operating_system_version.get(LE)
-    }
+    fn minor_operating_system_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_image_version(&self) -> u16 {
-        self.major_image_version.get(LE)
-    }
+    fn major_image_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_image_version(&self) -> u16 {
-        self.minor_image_version.get(LE)
-    }
+    fn minor_image_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn major_subsystem_version(&self) -> u16 {
-        self.major_subsystem_version.get(LE)
-    }
+    fn major_subsystem_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn minor_subsystem_version(&self) -> u16 {
-        self.minor_subsystem_version.get(LE)
-    }
+    fn minor_subsystem_version(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn win32_version_value(&self) -> u32 {
-        self.win32_version_value.get(LE)
-    }
+    fn win32_version_value(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_image(&self) -> u32 {
-        self.size_of_image.get(LE)
-    }
+    fn size_of_image(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_headers(&self) -> u32 {
-        self.size_of_headers.get(LE)
-    }
+    fn size_of_headers(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn check_sum(&self) -> u32 {
-        self.check_sum.get(LE)
-    }
+    fn check_sum(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn subsystem(&self) -> u16 {
-        self.subsystem.get(LE)
-    }
+    fn subsystem(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn dll_characteristics(&self) -> u16 {
-        self.dll_characteristics.get(LE)
-    }
+    fn dll_characteristics(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_stack_reserve(&self) -> u64 {
-        self.size_of_stack_reserve.get(LE)
-    }
+    fn size_of_stack_reserve(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_stack_commit(&self) -> u64 {
-        self.size_of_stack_commit.get(LE)
-    }
+    fn size_of_stack_commit(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_heap_reserve(&self) -> u64 {
-        self.size_of_heap_reserve.get(LE)
-    }
+    fn size_of_heap_reserve(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn size_of_heap_commit(&self) -> u64 {
-        self.size_of_heap_commit.get(LE)
-    }
+    fn size_of_heap_commit(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn loader_flags(&self) -> u32 {
-        self.loader_flags.get(LE)
-    }
+    fn loader_flags(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
     fn number_of_rva_and_sizes(&self) -> u32 {

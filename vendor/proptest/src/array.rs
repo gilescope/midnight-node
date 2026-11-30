@@ -64,12 +64,12 @@ impl<S, T> UniformArrayStrategy<S, T> {
     ///
     /// Prefer the `uniformXX` functions at module-level unless something
     /// precludes their use.
-    pub fn new(strategy: S) -> Self {
-        UniformArrayStrategy {
-            strategy,
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(strategy: S) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A `ValueTree` operating over a fixed-size array.
@@ -89,11 +89,11 @@ pub struct ArrayValueTree<T> {
 /// example usage.
 pub fn uniform<S: Strategy, const N: usize>(
     strategy: S,
-) -> UniformArrayStrategy<S, [S::Value; N]> {
-    UniformArrayStrategy {
-        strategy,
-        _marker: PhantomData,
-    }
+) -> UniformArrayStrategy<S, [S::Value; N]> { unreachable!() 
+
+
+
+
 }
 
 macro_rules! small_array {
@@ -121,13 +121,13 @@ impl<S: Strategy, const N: usize> Strategy for [S; N] {
     type Tree = ArrayValueTree<[S::Tree; N]>;
     type Value = [S::Value; N];
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(ArrayValueTree {
-            tree: unarray::build_array_result(|i| self[i].new_tree(runner))?,
-            shrinker: 0,
-            last_shrinker: None,
-        })
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 impl<S: Strategy, const N: usize> Strategy
     for UniformArrayStrategy<S, [S::Value; N]>
@@ -135,48 +135,48 @@ impl<S: Strategy, const N: usize> Strategy
     type Tree = ArrayValueTree<[S::Tree; N]>;
     type Value = [S::Value; N];
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        Ok(ArrayValueTree {
-            tree: unarray::build_array_result(|_| {
-                self.strategy.new_tree(runner)
-            })?,
-            shrinker: 0,
-            last_shrinker: None,
-        })
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 impl<T: ValueTree, const N: usize> ValueTree for ArrayValueTree<[T; N]> {
     type Value = [T::Value; N];
 
-    fn current(&self) -> [T::Value; N] {
-        core::array::from_fn(|i| self.tree[i].current())
-    }
+    fn current(&self) -> [T::Value; N] { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        while self.shrinker < N {
-            if self.tree[self.shrinker].simplify() {
-                self.last_shrinker = Some(self.shrinker);
-                return true;
-            } else {
-                self.shrinker += 1;
-            }
-        }
-        false
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        if let Some(shrinker) = self.last_shrinker {
-            self.shrinker = shrinker;
-            if self.tree[shrinker].complicate() {
-                true
-            } else {
-                self.last_shrinker = None;
-                false
-            }
-        } else {
-            false
-        }
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 small_array!(1 uniform1);

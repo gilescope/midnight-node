@@ -126,15 +126,15 @@ impl Allocators {
         }
     }
 
-    pub(crate) fn xxh3_hash(&self) -> u128 {
-        // Ignore the region tracker because it is an optimistic cache, and so may not match
-        // between repairs of the allocators
-        let mut result = 0;
-        for allocator in &self.region_allocators {
-            result ^= allocator.xxh3_hash();
-        }
-        result
-    }
+    pub(crate) fn xxh3_hash(&self) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(super) fn resize_to(&mut self, new_layout: DatabaseLayout) {
         let shrink = match (new_layout.num_regions() as usize).cmp(&self.region_allocators.len()) {

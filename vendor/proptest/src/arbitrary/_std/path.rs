@@ -43,21 +43,21 @@ impl Arbitrary for PathParamsOutput {
     type Parameters = PathParams;
     type Strategy = SMapped<(bool, Vec<String>), Self>;
 
-    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy {
-        static_map(
-            (
-                any::<bool>(),
-                any_with::<Vec<String>>((
-                    args.components(),
-                    args.component_regex(),
-                )),
-            ),
-            |(is_absolute, components)| Self {
-                is_absolute,
-                components,
-            },
-        )
-    }
+    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This implementation accepts as its argument a [`PathParams`] struct. It generates either a
@@ -72,32 +72,32 @@ impl Arbitrary for PathBuf {
     type Parameters = PathParams;
     type Strategy = SMapped<PathParamsOutput, Self>;
 
-    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy {
-        static_map(
-            any_with::<PathParamsOutput>(args),
-            |PathParamsOutput {
-                 is_absolute,
-                 components,
-             }| {
-                let mut out = PathBuf::new();
-                if is_absolute {
-                    out.push(&MAIN_SEPARATOR.to_string());
-                }
+    fn arbitrary_with(args: Self::Parameters) -> Self::Strategy { unreachable!() 
 
-                for component in components {
-                    // If a component has an embedded / (or \ on Windows), remove it from the
-                    // string.
-                    let component = component
-                        .chars()
-                        .filter(|&c| !std::path::is_separator(c))
-                        .collect::<String>();
-                    out.push(&component);
-                }
 
-                out
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! dst_wrapped {

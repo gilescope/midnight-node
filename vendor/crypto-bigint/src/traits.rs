@@ -28,9 +28,9 @@ pub trait BitOps {
 
     /// `floor(log2(self.bits_precision()))`.
     #[must_use]
-    fn log2_bits(&self) -> u32 {
-        u32_bits(self.bits_precision()) - 1
-    }
+    fn log2_bits(&self) -> u32 { unreachable!() 
+
+}
 
     /// Precision of this integer in bytes.
     #[must_use]
@@ -49,10 +49,10 @@ pub trait BitOps {
     /// Returns zero if `self` is zero.
     #[must_use]
     #[allow(deprecated)]
-    fn bit_width(&self) -> u32 {
-        // Preserve overrides in existing implementations of this trait.
-        self.bits()
-    }
+    fn bit_width(&self) -> u32 { unreachable!() 
+
+
+}
 
     /// Deprecated alias for [`Self::bit_width`].
     #[deprecated(since = "0.7.11", note = "please use `bit_width` instead")]
@@ -86,17 +86,17 @@ pub trait BitOps {
     /// Returns zero if `self` is zero.
     #[must_use]
     #[allow(deprecated)]
-    fn bit_width_vartime(&self) -> u32 {
-        // Preserve overrides in existing implementations of this trait.
-        self.bits_vartime()
-    }
+    fn bit_width_vartime(&self) -> u32 { unreachable!() 
+
+
+}
 
     /// Deprecated alias for [`Self::bit_width_vartime`].
     #[deprecated(since = "0.7.11", note = "please use `bit_width_vartime` instead")]
     #[must_use]
-    fn bits_vartime(&self) -> u32 {
-        self.bit_width()
-    }
+    fn bits_vartime(&self) -> u32 { unreachable!() 
+
+}
 
     /// Sets the bit at `index` to 0 or 1 depending on the value of `bit_value`,
     /// variable time in `self`.
@@ -104,23 +104,23 @@ pub trait BitOps {
 
     /// Calculate the number of leading zeros in the binary representation of this number.
     #[must_use]
-    fn leading_zeros_vartime(&self) -> u32 {
-        self.bits_precision() - self.bit_width_vartime()
-    }
+    fn leading_zeros_vartime(&self) -> u32 { unreachable!() 
+
+}
 
     /// Calculate the number of trailing zeros in the binary representation of this number in
     /// variable-time with respect to `self`.
     #[must_use]
-    fn trailing_zeros_vartime(&self) -> u32 {
-        self.trailing_zeros()
-    }
+    fn trailing_zeros_vartime(&self) -> u32 { unreachable!() 
+
+}
 
     /// Calculate the number of trailing ones in the binary representation of this number,
     /// variable time in `self`.
     #[must_use]
-    fn trailing_ones_vartime(&self) -> u32 {
-        self.trailing_ones()
-    }
+    fn trailing_ones_vartime(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Integers whose representation takes a bounded amount of space.
@@ -223,12 +223,12 @@ pub trait Integer:
     ///
     /// If odd, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
     #[must_use]
-    fn is_odd(&self) -> Choice {
-        self.as_ref()
-            .first()
-            .copied()
-            .map_or(Choice::FALSE, Limb::is_odd)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+
+
+
+}
 
     /// Is this integer value an even number?
     ///
@@ -236,9 +236,9 @@ pub trait Integer:
     ///
     /// If even, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
     #[must_use]
-    fn is_even(&self) -> Choice {
-        !self.is_odd()
-    }
+    fn is_even(&self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Signed [`Integer`]s.
@@ -261,9 +261,9 @@ pub trait Signed:
 
     /// The magnitude of this [`Signed`].
     #[must_use]
-    fn abs(&self) -> Self::Unsigned {
-        self.abs_sign().0
-    }
+    fn abs(&self) -> Self::Unsigned { unreachable!() 
+
+}
 
     /// Whether this [`Signed`] is negative (and non-zero), as a [`Choice`].
     #[must_use]
@@ -325,23 +325,23 @@ pub trait ToUnsigned: AsRef<UintRef> + AsMut<UintRef> {
     fn to_unsigned(&self) -> Self::Unsigned;
 
     /// Convert from a reference into an owned instance representing zero.
-    fn to_unsigned_zero(&self) -> Self::Unsigned {
-        let mut res = self.to_unsigned();
-        res.set_zero();
-        res
-    }
+    fn to_unsigned_zero(&self) -> Self::Unsigned { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Unsigned> ToUnsigned for T {
     type Unsigned = T;
 
-    fn to_unsigned(&self) -> Self::Unsigned {
-        self.clone()
-    }
+    fn to_unsigned(&self) -> Self::Unsigned { unreachable!() 
 
-    fn to_unsigned_zero(&self) -> Self::Unsigned {
-        T::zero_like(self)
-    }
+}
+
+    fn to_unsigned_zero(&self) -> Self::Unsigned { unreachable!() 
+
+}
 }
 
 /// Zero values: additive identity element for `Self`.
@@ -363,20 +363,20 @@ pub trait Zero: CtEq + Sized {
 
     /// Set `self` to its additive identity, i.e. `Self::zero`.
     #[inline]
-    fn set_zero(&mut self) {
-        *self = Zero::zero();
-    }
+    fn set_zero(&mut self) { unreachable!() 
+
+}
 
     /// Return the value `0` with the same precision as `other`.
     #[must_use]
     fn zero_like(other: &Self) -> Self
     where
         Self: Clone,
-    {
-        let mut ret = other.clone();
-        ret.set_zero();
-        ret
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// One values: multiplicative identity element for `Self`.
@@ -392,21 +392,21 @@ pub trait One: CtEq + Sized {
     /// If one, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
     #[inline]
     #[must_use]
-    fn is_one(&self) -> Choice {
-        self.ct_eq(&Self::one())
-    }
+    fn is_one(&self) -> Choice { unreachable!() 
+
+}
 
     /// Set `self` to its multiplicative identity, i.e. `Self::one`.
     #[inline]
-    fn set_one(&mut self) {
-        *self = One::one();
-    }
+    fn set_one(&mut self) { unreachable!() 
+
+}
 
     /// Return the value `0` with the same precision as `other`.
     #[must_use]
-    fn one_like(_other: &Self) -> Self {
-        One::one()
-    }
+    fn one_like(_other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 /// Trait for associating constant values with a type.
@@ -478,10 +478,10 @@ pub trait Random: Sized {
     ///
     /// If `rng` is a CSRNG, the generation is cryptographically secure as well.
     #[must_use]
-    fn random_from_rng<R: Rng + ?Sized>(rng: &mut R) -> Self {
-        let Ok(out) = Self::try_random_from_rng(rng);
-        out
-    }
+    fn random_from_rng<R: Rng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Randomly generate a value of this type using the system's ambient cryptographically secure
     /// random number generator.
@@ -490,9 +490,9 @@ pub trait Random: Sized {
     /// Returns [`getrandom::Error`] in the event the system's ambient RNG experiences an internal
     /// failure.
     #[cfg(feature = "getrandom")]
-    fn try_random() -> Result<Self, getrandom::Error> {
-        Self::try_random_from_rng(&mut getrandom::SysRng)
-    }
+    fn try_random() -> Result<Self, getrandom::Error> { unreachable!() 
+
+}
 
     /// Randomly generate a value of this type using the system's ambient cryptographically secure
     /// random number generator.
@@ -504,9 +504,9 @@ pub trait Random: Sized {
     /// This shouldn't happen on most modern operating systems.
     #[cfg(feature = "getrandom")]
     #[must_use]
-    fn random() -> Self {
-        Self::try_random().expect("RNG failure")
-    }
+    fn random() -> Self { unreachable!() 
+
+}
 }
 
 /// Possible errors of the methods in [`RandomBits`] trait.
@@ -537,29 +537,29 @@ impl<T> fmt::Display for RandomBitsError<T>
 where
     T: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::RandCore(err) => write!(f, "{err}"),
-            Self::BitsPrecisionMismatch {
-                bits_precision,
-                integer_bits,
-            } => write!(
-                f,
-                concat![
-                    "The requested `bits_precision` ({}) does not match ",
-                    "the size of the integer corresponding to the type ({})"
-                ],
-                bits_precision, integer_bits
-            ),
-            Self::BitLengthTooLarge {
-                bit_length,
-                bits_precision,
-            } => write!(
-                f,
-                "The requested `bit_length` ({bit_length}) is larger than `bits_precision` ({bits_precision}).",
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand_core")]
@@ -572,9 +572,9 @@ pub trait RandomBits: Sized {
     ///
     /// A wrapper for [`RandomBits::try_random_bits`] that panics on error.
     #[must_use]
-    fn random_bits<R: TryRng + ?Sized>(rng: &mut R, bit_length: u32) -> Self {
-        Self::try_random_bits(rng, bit_length).expect("try_random_bits() failed")
-    }
+    fn random_bits<R: TryRng + ?Sized>(rng: &mut R, bit_length: u32) -> Self { unreachable!() 
+
+}
 
     /// Generate a random value in range `[0, 2^bit_length)`.
     ///
@@ -600,10 +600,10 @@ pub trait RandomBits: Sized {
         rng: &mut R,
         bit_length: u32,
         bits_precision: u32,
-    ) -> Self {
-        Self::try_random_bits_with_precision(rng, bit_length, bits_precision)
-            .expect("try_random_bits_with_precision() failed")
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Generate a random value in range `[0, 2^bit_length)`,
     /// returning an integer with the closest available size to `bits_precision`
@@ -635,10 +635,10 @@ pub trait RandomMod: Sized + Zero {
     /// leak anything about the output value aside from it being less than
     /// `modulus`.
     #[must_use]
-    fn random_mod_vartime<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self {
-        let Ok(out) = Self::try_random_mod_vartime(rng, modulus);
-        out
-    }
+    fn random_mod_vartime<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self { unreachable!() 
+
+
+}
 
     /// Generate a random number which is less than a given `modulus`.
     ///
@@ -668,9 +668,9 @@ pub trait RandomMod: Sized + Zero {
     /// `modulus`.
     #[deprecated(since = "0.7.0", note = "please use `random_mod_vartime` instead")]
     #[must_use]
-    fn random_mod<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self {
-        Self::random_mod_vartime(rng, modulus)
-    }
+    fn random_mod<R: Rng + ?Sized>(rng: &mut R, modulus: &NonZero<Self>) -> Self { unreachable!() 
+
+}
 
     /// Generate a random number which is less than a given `modulus`.
     ///
@@ -688,9 +688,9 @@ pub trait RandomMod: Sized + Zero {
     fn try_random_mod<R: TryRng + ?Sized>(
         rng: &mut R,
         modulus: &NonZero<Self>,
-    ) -> Result<Self, R::Error> {
-        Self::try_random_mod_vartime(rng, modulus)
-    }
+    ) -> Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 /// Compute `self + rhs mod p`.
@@ -765,9 +765,9 @@ where
 {
     type Output = <T as InvertMod<Rhs>>::Output;
 
-    fn inv_mod(&self, p: &Rhs) -> CtOption<Self::Output> {
-        self.invert_mod(p)
-    }
+    fn inv_mod(&self, p: &Rhs) -> CtOption<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Compute `1 / self mod p`.
@@ -880,9 +880,9 @@ pub trait DivRemLimb: Sized {
     /// Computes `self / rhs` using a pre-made reciprocal,
     /// returns the quotient (q) and remainder (r).
     #[must_use]
-    fn div_rem_limb(&self, rhs: NonZero<Limb>) -> (Self, Limb) {
-        self.div_rem_limb_with_reciprocal(&Reciprocal::new(rhs))
-    }
+    fn div_rem_limb(&self, rhs: NonZero<Limb>) -> (Self, Limb) { unreachable!() 
+
+}
 
     /// Computes `self / rhs`, returns the quotient (q) and remainder (r).
     #[must_use]
@@ -919,9 +919,9 @@ pub trait DivVartime: Sized {
 pub trait RemLimb: Sized {
     /// Computes `self % rhs` using a pre-made reciprocal.
     #[must_use]
-    fn rem_limb(&self, rhs: NonZero<Limb>) -> Limb {
-        self.rem_limb_with_reciprocal(&Reciprocal::new(rhs))
-    }
+    fn rem_limb(&self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
+
+}
 
     /// Computes `self % rhs`.
     #[must_use]
@@ -936,9 +936,9 @@ pub trait Pow<Exponent> {
 }
 
 impl<T: PowBoundedExp<Exponent>, Exponent: Unsigned> Pow<Exponent> for T {
-    fn pow(&self, exponent: &Exponent) -> Self {
-        self.pow_bounded_exp(exponent, exponent.bits_precision())
-    }
+    fn pow(&self, exponent: &Exponent) -> Self { unreachable!() 
+
+}
 }
 
 /// Constant-time exponentiation with exponent of a bounded bit size.
@@ -970,9 +970,9 @@ where
     Exponent: Bounded,
     BasesAndExponents: AsRef<[(Self, Exponent)]> + ?Sized,
 {
-    fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self {
-        Self::multi_exponentiate_bounded_exp(bases_and_exponents, Exponent::BITS)
-    }
+    fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self { unreachable!() 
+
+}
 }
 
 /// Performs modular multi-exponentiation using Montgomery's ladder.
@@ -1002,9 +1002,9 @@ pub trait Invert {
     fn invert(&self) -> Self::Output;
 
     /// Computes the inverse in variable-time.
-    fn invert_vartime(&self) -> Self::Output {
-        self.invert()
-    }
+    fn invert_vartime(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Widening multiply: returns a value with a number of limbs equal to the sum of the inputs.
@@ -1045,9 +1045,9 @@ where
 {
     type Output = <T as ConcatenatingMul<Rhs>>::Output;
 
-    fn widening_mul(&self, rhs: Rhs) -> Self::Output {
-        self.concatenating_mul(rhs)
-    }
+    fn widening_mul(&self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Left shifts, variable time in `shift`.
@@ -1112,11 +1112,11 @@ pub trait Resize: Sized {
     /// Variable-time w.r.t. `at_least_bits_precision`.
     #[must_use]
     #[track_caller]
-    fn resize(self, at_least_bits_precision: u32) -> Self::Output {
-        self.try_resize(at_least_bits_precision).unwrap_or_else(|| {
-            panic!("The bit size of `self` is larger than `at_least_bits_precision`")
-        })
-    }
+    fn resize(self, at_least_bits_precision: u32) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 /// A representation of an integer optimized for the performance of modular operations.
@@ -1186,9 +1186,9 @@ pub trait MontyForm:
     ///
     /// If zero, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
     #[must_use]
-    fn is_zero(&self) -> Choice {
-        self.as_montgomery().is_zero()
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns one in this representation.
     #[must_use]
@@ -1200,9 +1200,9 @@ pub trait MontyForm:
     ///
     /// If one, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
     #[must_use]
-    fn is_one(&self) -> Choice {
-        self.as_montgomery().ct_eq(self.params().as_ref().one())
-    }
+    fn is_one(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns the parameter struct used to initialize this object.
     #[must_use]
@@ -1234,9 +1234,9 @@ pub trait MontyForm:
 
     /// Performs division by 2 inplace, that is finds `x` such that `x + x = self`
     /// and writes it into `self`.
-    fn div_by_2_assign(&mut self) {
-        *self = self.div_by_2();
-    }
+    fn div_by_2_assign(&mut self) { unreachable!() 
+
+}
 
     /// Calculate the sum of products of pairs `(a, b)` in `products`.
     ///

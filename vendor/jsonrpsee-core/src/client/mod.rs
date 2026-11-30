@@ -68,9 +68,9 @@ impl SubscriptionLagged {
 	}
 
 	/// Check whether the subscription has missed a message.
-	pub(crate) fn has_lagged(&self) -> bool {
-		*self.0.read().expect("RwLock not poised; qed")
-	}
+	pub(crate) fn has_lagged(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Re-exports for the `rpc_params` macro.
@@ -293,39 +293,39 @@ impl<Notif> Subscription<Notif> {
 	}
 
 	/// Unsubscribe and consume the subscription.
-	pub async fn unsubscribe(mut self) -> Result<(), Error> {
-		let msg = match self.kind.take().expect("only None after unsubscribe; qed") {
-			SubscriptionKind::Method(notif) => FrontToBack::UnregisterNotification(notif),
-			SubscriptionKind::Subscription(sub_id) => FrontToBack::SubscriptionClosed(sub_id),
-		};
-		// If this fails the connection was already closed i.e, already "unsubscribed".
-		let _ = self.to_back.send(msg).await;
+	pub async fn unsubscribe(mut self) -> Result<(), Error> { unreachable!() 
 
-		// wait until notif channel is closed then the subscription was closed.
-		while self.rx.next().await.is_some() {}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// The reason why the subscription was closed.
 	///
 	/// Returns Some(reason) is the subscription was closed otherwise
 	/// None is returned.
-	pub fn close_reason(&self) -> Option<SubscriptionCloseReason> {
-		let lagged = self.rx.lagged.has_lagged();
+	pub fn close_reason(&self) -> Option<SubscriptionCloseReason> { unreachable!() 
 
-		// `is_closed` is only set if the subscription has been polled
-		// and that is why lagged is checked here as well.
-		if !self.is_closed && !lagged {
-			return None;
-		}
 
-		if lagged {
-			Some(SubscriptionCloseReason::Lagged)
-		} else {
-			Some(SubscriptionCloseReason::ConnectionClosed)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Batch request message.
@@ -413,9 +413,9 @@ where
 	/// method (and delegates to that). Import [`StreamExt`] if you'd like
 	/// access to other stream combinator methods.
 	#[allow(clippy::should_implement_trait)]
-	pub async fn next(&mut self) -> Option<Result<Notif, serde_json::Error>> {
-		StreamExt::next(self).await
-	}
+	pub async fn next(&mut self) -> Option<Result<Notif, serde_json::Error>> { unreachable!() 
+
+}
 }
 
 impl<Notif> Stream for Subscription<Notif>
@@ -473,9 +473,9 @@ impl RequestIdManager {
 	}
 
 	/// Get a handle to the `IdKind`.
-	pub fn as_id_kind(&self) -> IdKind {
-		self.id_kind
-	}
+	pub fn as_id_kind(&self) -> IdKind { unreachable!() 
+
+}
 }
 
 /// JSON-RPC request object id data type.
@@ -514,13 +514,13 @@ impl CurrentId {
 }
 
 /// Generate a range of IDs to be used in a batch request.
-pub fn generate_batch_id_range(id: Id, len: u64) -> Result<Range<u64>, Error> {
-	let id_start = id.try_parse_inner_as_number()?;
-	let id_end = id_start
-		.checked_add(len)
-		.ok_or_else(|| Error::Custom("BatchID range wrapped; restart the client or try again later".to_string()))?;
+pub fn generate_batch_id_range(id: Id, len: u64) -> Result<Range<u64>, Error> { unreachable!() 
 
-	Ok(id_start..id_end)
+
+
+
+
+
 }
 
 /// Represent a single entry in a batch response.
@@ -536,29 +536,29 @@ pub struct BatchResponse<'a, R> {
 
 impl<'a, R: fmt::Debug + 'a> BatchResponse<'a, R> {
 	/// Create a new [`BatchResponse`].
-	pub fn new(successful_calls: usize, responses: Vec<BatchEntry<'a, R>>, failed_calls: usize) -> Self {
-		Self { successful_calls, responses, failed_calls }
-	}
+	pub fn new(successful_calls: usize, responses: Vec<BatchEntry<'a, R>>, failed_calls: usize) -> Self { unreachable!() 
+
+}
 
 	/// Get the length of the batch response.
-	pub fn len(&self) -> usize {
-		self.responses.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Is empty.
-	pub fn is_empty(&self) -> bool {
-		self.responses.len() == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Get the number of successful calls in the batch.
-	pub fn num_successful_calls(&self) -> usize {
-		self.successful_calls
-	}
+	pub fn num_successful_calls(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the number of failed calls in the batch.
-	pub fn num_failed_calls(&self) -> usize {
-		self.failed_calls
-	}
+	pub fn num_failed_calls(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns `Ok(iterator)` if all responses were successful
 	/// otherwise `Err(iterator)` is returned.
@@ -597,9 +597,9 @@ impl<'a, R> IntoIterator for BatchResponse<'a, R> {
 	type Item = BatchEntry<'a, R>;
 	type IntoIter = std::vec::IntoIter<Self::Item>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.responses.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[derive(thiserror::Error, Debug)]

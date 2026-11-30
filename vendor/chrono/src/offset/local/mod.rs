@@ -130,9 +130,9 @@ impl Local {
     #[deprecated(since = "0.4.23", note = "use `Local::now()` instead")]
     #[allow(deprecated)]
     #[must_use]
-    pub fn today() -> Date<Local> {
-        Local::now().date()
-    }
+    pub fn today() -> Date<Local> { unreachable!() 
+
+}
 
     /// Returns a `DateTime<Local>` which corresponds to the current date, time and offset from
     /// UTC.
@@ -169,25 +169,25 @@ impl Local {
 impl TimeZone for Local {
     type Offset = FixedOffset;
 
-    fn from_offset(_offset: &FixedOffset) -> Local {
-        Local
-    }
+    fn from_offset(_offset: &FixedOffset) -> Local { unreachable!() 
+
+}
 
     #[allow(deprecated)]
-    fn offset_from_local_date(&self, local: &NaiveDate) -> MappedLocalTime<FixedOffset> {
-        // Get the offset at local midnight.
-        self.offset_from_local_datetime(&local.and_time(NaiveTime::MIN))
-    }
+    fn offset_from_local_date(&self, local: &NaiveDate) -> MappedLocalTime<FixedOffset> { unreachable!() 
 
-    fn offset_from_local_datetime(&self, local: &NaiveDateTime) -> MappedLocalTime<FixedOffset> {
-        inner::offset_from_local_datetime(local)
-    }
+
+}
+
+    fn offset_from_local_datetime(&self, local: &NaiveDateTime) -> MappedLocalTime<FixedOffset> { unreachable!() 
+
+}
 
     #[allow(deprecated)]
-    fn offset_from_utc_date(&self, utc: &NaiveDate) -> FixedOffset {
-        // Get the offset at midnight.
-        self.offset_from_utc_datetime(&utc.and_time(NaiveTime::MIN))
-    }
+    fn offset_from_utc_date(&self, utc: &NaiveDate) -> FixedOffset { unreachable!() 
+
+
+}
 
     fn offset_from_utc_datetime(&self, utc: &NaiveDateTime) -> FixedOffset {
         inner::offset_from_utc_datetime(utc).unwrap()

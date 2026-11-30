@@ -43,8 +43,8 @@ const PR_GET_KEEPCAPS: c_int = 7;
 ///
 /// [`prctl(PR_GET_KEEPCAPS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn get_keep_capabilities() -> io::Result<bool> {
-    unsafe { prctl_1arg(PR_GET_KEEPCAPS) }.map(|r| r != 0)
+pub fn get_keep_capabilities() -> io::Result<bool> { unreachable!() 
+
 }
 
 const PR_SET_KEEPCAPS: c_int = 8;
@@ -56,8 +56,8 @@ const PR_SET_KEEPCAPS: c_int = 8;
 ///
 /// [`prctl(PR_SET_KEEPCAPS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_keep_capabilities(enable: bool) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_KEEPCAPS, usize::from(enable) as *mut _) }.map(|_r| ())
+pub fn set_keep_capabilities(enable: bool) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -76,12 +76,12 @@ const PR_GET_NAME: c_int = 16;
 #[inline]
 #[cfg(feature = "alloc")]
 #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-pub fn name() -> io::Result<CString> {
-    let mut buffer = [0_u8; 16];
-    unsafe { prctl_2args(PR_GET_NAME, buffer.as_mut_ptr().cast())? };
+pub fn name() -> io::Result<CString> { unreachable!() 
 
-    let len = buffer.iter().position(|&x| x == 0_u8).unwrap_or(0);
-    CString::new(&buffer[..len]).map_err(|_r| io::Errno::ILSEQ)
+
+
+
+
 }
 
 const PR_SET_NAME: c_int = 15;
@@ -96,8 +96,8 @@ const PR_SET_NAME: c_int = 15;
 ///
 /// [`prctl(PR_SET_NAME,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_name(name: &CStr) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_NAME, name.as_ptr() as *mut _) }.map(|_r| ())
+pub fn set_name(name: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -125,14 +125,14 @@ pub enum SecureComputingMode {
 impl TryFrom<i32> for SecureComputingMode {
     type Error = io::Errno;
 
-    fn try_from(value: i32) -> Result<Self, Self::Error> {
-        match value {
-            SECCOMP_MODE_DISABLED => Ok(Self::Disabled),
-            SECCOMP_MODE_STRICT => Ok(Self::Strict),
-            SECCOMP_MODE_FILTER => Ok(Self::Filter),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Get the secure computing mode of the calling thread.
@@ -156,8 +156,8 @@ impl TryFrom<i32> for SecureComputingMode {
 /// [`prctl(PR_GET_SECCOMP,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 /// [the `proc` manual page]: https://man7.org/linux/man-pages/man5/proc.5.html
 #[inline]
-pub fn secure_computing_mode() -> io::Result<SecureComputingMode> {
-    unsafe { prctl_1arg(PR_GET_SECCOMP) }.and_then(TryInto::try_into)
+pub fn secure_computing_mode() -> io::Result<SecureComputingMode> { unreachable!() 
+
 }
 
 const PR_SET_SECCOMP: c_int = 22;
@@ -170,8 +170,8 @@ const PR_SET_SECCOMP: c_int = 22;
 ///
 /// [`prctl(PR_SET_SECCOMP,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_secure_computing_mode(mode: SecureComputingMode) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_SECCOMP, mode as usize as *mut _) }.map(|_r| ())
+pub fn set_secure_computing_mode(mode: SecureComputingMode) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -404,56 +404,56 @@ pub trait CompatCapability: private::Sealed + Copy {
 }
 #[allow(deprecated)]
 impl CompatCapability for Capability {
-    fn as_capability_set(self, _: private::Token) -> CapabilitySet {
-        match self {
-            Self::ChangeOwnership => CapabilitySet::CHOWN,
-            Self::DACOverride => CapabilitySet::DAC_OVERRIDE,
-            Self::DACReadSearch => CapabilitySet::DAC_READ_SEARCH,
-            Self::FileOwner => CapabilitySet::FOWNER,
-            Self::FileSetID => CapabilitySet::FSETID,
-            Self::Kill => CapabilitySet::KILL,
-            Self::SetGroupID => CapabilitySet::SETGID,
-            Self::SetUserID => CapabilitySet::SETUID,
-            Self::SetPermittedCapabilities => CapabilitySet::SETPCAP,
-            Self::LinuxImmutable => CapabilitySet::LINUX_IMMUTABLE,
-            Self::NetBindService => CapabilitySet::NET_BIND_SERVICE,
-            Self::NetBroadcast => CapabilitySet::NET_BROADCAST,
-            Self::NetAdmin => CapabilitySet::NET_ADMIN,
-            Self::NetRaw => CapabilitySet::NET_RAW,
-            Self::IPCLock => CapabilitySet::IPC_LOCK,
-            Self::IPCOwner => CapabilitySet::IPC_OWNER,
-            Self::SystemModule => CapabilitySet::SYS_MODULE,
-            Self::SystemRawIO => CapabilitySet::SYS_RAWIO,
-            Self::SystemChangeRoot => CapabilitySet::SYS_CHROOT,
-            Self::SystemProcessTrace => CapabilitySet::SYS_PTRACE,
-            Self::SystemProcessAccounting => CapabilitySet::SYS_PACCT,
-            Self::SystemAdmin => CapabilitySet::SYS_ADMIN,
-            Self::SystemBoot => CapabilitySet::SYS_BOOT,
-            Self::SystemNice => CapabilitySet::SYS_NICE,
-            Self::SystemResource => CapabilitySet::SYS_RESOURCE,
-            Self::SystemTime => CapabilitySet::SYS_TIME,
-            Self::SystemTTYConfig => CapabilitySet::SYS_TTY_CONFIG,
-            Self::MakeNode => CapabilitySet::MKNOD,
-            Self::Lease => CapabilitySet::LEASE,
-            Self::AuditWrite => CapabilitySet::AUDIT_WRITE,
-            Self::AuditControl => CapabilitySet::AUDIT_CONTROL,
-            Self::SetFileCapabilities => CapabilitySet::SETFCAP,
-            Self::MACOverride => CapabilitySet::MAC_OVERRIDE,
-            Self::MACAdmin => CapabilitySet::MAC_ADMIN,
-            Self::SystemLog => CapabilitySet::SYSLOG,
-            Self::WakeAlarm => CapabilitySet::WAKE_ALARM,
-            Self::BlockSuspend => CapabilitySet::BLOCK_SUSPEND,
-            Self::AuditRead => CapabilitySet::AUDIT_READ,
-            Self::PerformanceMonitoring => CapabilitySet::PERFMON,
-            Self::BerkeleyPacketFilters => CapabilitySet::BPF,
-            Self::CheckpointRestore => CapabilitySet::CHECKPOINT_RESTORE,
-        }
-    }
+    fn as_capability_set(self, _: private::Token) -> CapabilitySet { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl CompatCapability for CapabilitySet {
-    fn as_capability_set(self, _: private::Token) -> CapabilitySet {
-        self
-    }
+    fn as_capability_set(self, _: private::Token) -> CapabilitySet { unreachable!() 
+
+}
 }
 
 /// Check if the specified capability is in the calling thread's capability
@@ -464,15 +464,15 @@ impl CompatCapability for CapabilitySet {
 ///
 /// [`prctl(PR_CAPBSET_READ,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn capability_is_in_bounding_set(capability: impl CompatCapability) -> io::Result<bool> {
-    let capset = capability.as_capability_set(private::Token).bits();
-    if capset.count_ones() != 1 {
-        return Err(Errno::INVAL);
-    }
-    let cap = capset.trailing_zeros();
+pub fn capability_is_in_bounding_set(capability: impl CompatCapability) -> io::Result<bool> { unreachable!() 
 
-    // as *mut _ should be ptr::without_provenance_mut but our MSRV does not allow it.
-    unsafe { prctl_2args(PR_CAPBSET_READ, cap as usize as *mut _) }.map(|r| r != 0)
+
+
+
+
+
+
+
 }
 
 const PR_CAPBSET_DROP: c_int = 24;
@@ -486,15 +486,15 @@ const PR_CAPBSET_DROP: c_int = 24;
 ///
 /// [`prctl(PR_CAPBSET_DROP,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn remove_capability_from_bounding_set(capability: impl CompatCapability) -> io::Result<()> {
-    let capset = capability.as_capability_set(private::Token).bits();
-    if capset.count_ones() != 1 {
-        return Err(Errno::INVAL);
-    }
-    let cap = capset.trailing_zeros();
+pub fn remove_capability_from_bounding_set(capability: impl CompatCapability) -> io::Result<()> { unreachable!() 
 
-    // as *mut _ should be ptr::without_provenance_mut but our MSRV does not allow it.
-    unsafe { prctl_2args(PR_CAPBSET_DROP, cap as usize as *mut _) }.map(|_r| ())
+
+
+
+
+
+
+
 }
 
 //
@@ -553,9 +553,9 @@ bitflags! {
 ///
 /// [`prctl(PR_GET_SECUREBITS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn capabilities_secure_bits() -> io::Result<CapabilitiesSecureBits> {
-    let r = unsafe { prctl_1arg(PR_GET_SECUREBITS)? } as c_uint;
-    CapabilitiesSecureBits::from_bits(r).ok_or(io::Errno::RANGE)
+pub fn capabilities_secure_bits() -> io::Result<CapabilitiesSecureBits> { unreachable!() 
+
+
 }
 
 const PR_SET_SECUREBITS: c_int = 28;
@@ -567,8 +567,8 @@ const PR_SET_SECUREBITS: c_int = 28;
 ///
 /// [`prctl(PR_SET_SECUREBITS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_capabilities_secure_bits(bits: CapabilitiesSecureBits) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_SECUREBITS, bits.bits() as usize as *mut _) }.map(|_r| ())
+pub fn set_capabilities_secure_bits(bits: CapabilitiesSecureBits) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -584,8 +584,8 @@ const PR_GET_TIMERSLACK: c_int = 30;
 ///
 /// [`prctl(PR_GET_TIMERSLACK,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn current_timer_slack() -> io::Result<u64> {
-    unsafe { prctl_1arg(PR_GET_TIMERSLACK) }.map(|r| r as u64)
+pub fn current_timer_slack() -> io::Result<u64> { unreachable!() 
+
 }
 
 const PR_SET_TIMERSLACK: c_int = 29;
@@ -597,9 +597,9 @@ const PR_SET_TIMERSLACK: c_int = 29;
 ///
 /// [`prctl(PR_SET_TIMERSLACK,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_current_timer_slack(value: Option<NonZeroU64>) -> io::Result<()> {
-    let value = usize::try_from(value.map_or(0, NonZeroU64::get)).map_err(|_r| io::Errno::RANGE)?;
-    unsafe { prctl_2args(PR_SET_TIMERSLACK, value as *mut _) }.map(|_r| ())
+pub fn set_current_timer_slack(value: Option<NonZeroU64>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 //
@@ -615,8 +615,8 @@ const PR_GET_NO_NEW_PRIVS: c_int = 39;
 ///
 /// [`prctl(PR_GET_NO_NEW_PRIVS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn no_new_privs() -> io::Result<bool> {
-    unsafe { prctl_1arg(PR_GET_NO_NEW_PRIVS) }.map(|r| r != 0)
+pub fn no_new_privs() -> io::Result<bool> { unreachable!() 
+
 }
 
 const PR_SET_NO_NEW_PRIVS: c_int = 38;
@@ -628,8 +628,8 @@ const PR_SET_NO_NEW_PRIVS: c_int = 38;
 ///
 /// [`prctl(PR_SET_NO_NEW_PRIVS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn set_no_new_privs(no_new_privs: bool) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_NO_NEW_PRIVS, usize::from(no_new_privs) as *mut _) }.map(|_r| ())
+pub fn set_no_new_privs(no_new_privs: bool) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -646,8 +646,8 @@ const PR_GET_TID_ADDRESS: c_int = 40;
 ///
 /// [`prctl(PR_GET_TID_ADDRESS,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn get_clear_child_tid_address() -> io::Result<Option<NonNull<c_void>>> {
-    unsafe { prctl_get_at_arg2_optional::<*mut c_void>(PR_GET_TID_ADDRESS) }.map(NonNull::new)
+pub fn get_clear_child_tid_address() -> io::Result<Option<NonNull<c_void>>> { unreachable!() 
+
 }
 
 //
@@ -663,8 +663,8 @@ const PR_GET_THP_DISABLE: c_int = 42;
 ///
 /// [`prctl(PR_GET_THP_DISABLE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn transparent_huge_pages_are_disabled() -> io::Result<bool> {
-    unsafe { prctl_1arg(PR_GET_THP_DISABLE) }.map(|r| r != 0)
+pub fn transparent_huge_pages_are_disabled() -> io::Result<bool> { unreachable!() 
+
 }
 
 const PR_SET_THP_DISABLE: c_int = 41;
@@ -676,8 +676,8 @@ const PR_SET_THP_DISABLE: c_int = 41;
 ///
 /// [`prctl(PR_SET_THP_DISABLE,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn disable_transparent_huge_pages(thp_disable: bool) -> io::Result<()> {
-    unsafe { prctl_2args(PR_SET_THP_DISABLE, usize::from(thp_disable) as *mut _) }.map(|_r| ())
+pub fn disable_transparent_huge_pages(thp_disable: bool) -> io::Result<()> { unreachable!() 
+
 }
 
 //
@@ -695,22 +695,22 @@ const PR_CAP_AMBIENT_IS_SET: usize = 1;
 ///
 /// [`prctl(PR_CAP_AMBIENT,PR_CAP_AMBIENT_IS_SET,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn capability_is_in_ambient_set(capability: impl CompatCapability) -> io::Result<bool> {
-    let capset = capability.as_capability_set(private::Token).bits();
-    if capset.count_ones() != 1 {
-        return Err(Errno::INVAL);
-    }
-    let cap = capset.trailing_zeros();
+pub fn capability_is_in_ambient_set(capability: impl CompatCapability) -> io::Result<bool> { unreachable!() 
 
-    unsafe {
-        prctl_3args(
-            PR_CAP_AMBIENT,
-            PR_CAP_AMBIENT_IS_SET as *mut _,
-            // as *mut _ should be ptr::without_provenance_mut but our MSRV does not allow it.
-            cap as usize as *mut _,
-        )
-    }
-    .map(|r| r != 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const PR_CAP_AMBIENT_CLEAR_ALL: usize = 4;
@@ -722,8 +722,8 @@ const PR_CAP_AMBIENT_CLEAR_ALL: usize = 4;
 ///
 /// [`prctl(PR_CAP_AMBIENT,PR_CAP_AMBIENT_CLEAR_ALL,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn clear_ambient_capability_set() -> io::Result<()> {
-    unsafe { prctl_2args(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL as *mut _) }.map(|_r| ())
+pub fn clear_ambient_capability_set() -> io::Result<()> { unreachable!() 
+
 }
 
 const PR_CAP_AMBIENT_RAISE: usize = 2;
@@ -739,27 +739,27 @@ const PR_CAP_AMBIENT_LOWER: usize = 3;
 pub fn configure_capability_in_ambient_set(
     capability: impl CompatCapability,
     enable: bool,
-) -> io::Result<()> {
-    let sub_operation = if enable {
-        PR_CAP_AMBIENT_RAISE
-    } else {
-        PR_CAP_AMBIENT_LOWER
-    };
-    let capset = capability.as_capability_set(private::Token).bits();
-    if capset.count_ones() != 1 {
-        return Err(Errno::INVAL);
-    }
-    let cap = capset.trailing_zeros();
+) -> io::Result<()> { unreachable!() 
 
-    unsafe {
-        prctl_3args(
-            PR_CAP_AMBIENT,
-            sub_operation as *mut _,
-            // as *mut _ should be ptr::without_provenance_mut but our MSRV does not allow it.
-            cap as usize as *mut _,
-        )
-    }
-    .map(|_r| ())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 //
@@ -787,12 +787,12 @@ pub struct SVEVectorLengthConfig {
 ///
 /// [`prctl(PR_SVE_GET_VL,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn sve_vector_length_configuration() -> io::Result<SVEVectorLengthConfig> {
-    let bits = unsafe { prctl_1arg(PR_SVE_GET_VL)? } as c_uint;
-    Ok(SVEVectorLengthConfig {
-        vector_length_in_bytes: bits & PR_SVE_VL_LEN_MASK,
-        vector_length_inherited_across_execve: (bits & PR_SVE_VL_INHERIT) != 0,
-    })
+pub fn sve_vector_length_configuration() -> io::Result<SVEVectorLengthConfig> { unreachable!() 
+
+
+
+
+
 }
 
 const PR_SVE_SET_VL: c_int = 50;
@@ -815,21 +815,21 @@ pub unsafe fn set_sve_vector_length_configuration(
     vector_length_in_bytes: usize,
     vector_length_inherited_across_execve: bool,
     defer_change_to_next_execve: bool,
-) -> io::Result<()> {
-    let vector_length_in_bytes =
-        u32::try_from(vector_length_in_bytes).map_err(|_r| io::Errno::RANGE)?;
+) -> io::Result<()> { unreachable!() 
 
-    let mut bits = vector_length_in_bytes & PR_SVE_VL_LEN_MASK;
 
-    if vector_length_inherited_across_execve {
-        bits |= PR_SVE_VL_INHERIT;
-    }
 
-    if defer_change_to_next_execve {
-        bits |= PR_SVE_SET_VL_ONEXEC;
-    }
 
-    prctl_2args(PR_SVE_SET_VL, bits as usize as *mut _).map(|_r| ())
+
+
+
+
+
+
+
+
+
+
 }
 
 //
@@ -854,9 +854,9 @@ const PR_PAC_RESET_KEYS: c_int = 54;
 #[cfg(linux_raw_dep)]
 pub unsafe fn reset_pointer_authentication_keys(
     keys: Option<PointerAuthenticationKeys>,
-) -> io::Result<()> {
-    let keys = keys.as_ref().map_or(0_u32, PointerAuthenticationKeys::bits);
-    prctl_2args(PR_PAC_RESET_KEYS, keys as usize as *mut _).map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
 //
@@ -894,11 +894,11 @@ bitflags! {
 ///
 /// [`prctl(PR_GET_TAGGED_ADDR_CTRL,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub fn current_tagged_address_mode() -> io::Result<(Option<TaggedAddressMode>, u32)> {
-    let r = unsafe { prctl_1arg(PR_GET_TAGGED_ADDR_CTRL)? } as c_uint;
-    let mode = r & 0b111_u32;
-    let mte_tag = (r & PR_MTE_TAG_MASK) >> PR_MTE_TAG_SHIFT;
-    Ok((TaggedAddressMode::from_bits(mode), mte_tag))
+pub fn current_tagged_address_mode() -> io::Result<(Option<TaggedAddressMode>, u32)> { unreachable!() 
+
+
+
+
 }
 
 const PR_SET_TAGGED_ADDR_CTRL: c_int = 55;
@@ -918,10 +918,10 @@ const PR_SET_TAGGED_ADDR_CTRL: c_int = 55;
 pub unsafe fn set_current_tagged_address_mode(
     mode: Option<TaggedAddressMode>,
     mte_tag: u32,
-) -> io::Result<()> {
-    let config = mode.as_ref().map_or(0_u32, TaggedAddressMode::bits)
-        | ((mte_tag << PR_MTE_TAG_SHIFT) & PR_MTE_TAG_MASK);
-    prctl_2args(PR_SET_TAGGED_ADDR_CTRL, config as usize as *mut _).map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 //
@@ -944,8 +944,8 @@ const PR_SYS_DISPATCH_OFF: usize = 0;
 ///
 /// [`prctl(PR_SET_SYSCALL_USER_DISPATCH,PR_SYS_DISPATCH_OFF,…)`]: https://man7.org/linux/man-pages/man2/prctl.2.html
 #[inline]
-pub unsafe fn disable_syscall_user_dispatch() -> io::Result<()> {
-    prctl_2args(PR_SET_SYSCALL_USER_DISPATCH, PR_SYS_DISPATCH_OFF as *mut _).map(|_r| ())
+pub unsafe fn disable_syscall_user_dispatch() -> io::Result<()> { unreachable!() 
+
 }
 
 const PR_SYS_DISPATCH_ON: usize = 1;
@@ -969,13 +969,13 @@ pub enum SysCallUserDispatchFastSwitch {
 impl TryFrom<u8> for SysCallUserDispatchFastSwitch {
     type Error = io::Errno;
 
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match value {
-            SYSCALL_DISPATCH_FILTER_ALLOW => Ok(Self::Allow),
-            SYSCALL_DISPATCH_FILTER_BLOCK => Ok(Self::Block),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Enable Syscall User Dispatch mechanism.
@@ -993,15 +993,15 @@ impl TryFrom<u8> for SysCallUserDispatchFastSwitch {
 pub unsafe fn enable_syscall_user_dispatch(
     always_allowed_region: &[u8],
     fast_switch_flag: &AtomicU8,
-) -> io::Result<()> {
-    syscalls::prctl(
-        PR_SET_SYSCALL_USER_DISPATCH,
-        PR_SYS_DISPATCH_ON as *mut _,
-        always_allowed_region.as_ptr() as *mut _,
-        always_allowed_region.len() as *mut _,
-        as_ptr(fast_switch_flag) as *mut _,
-    )
-    .map(|_r| ())
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 //
@@ -1032,14 +1032,14 @@ pub enum CoreSchedulingScope {
 impl TryFrom<u32> for CoreSchedulingScope {
     type Error = io::Errno;
 
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            PR_SCHED_CORE_SCOPE_THREAD => Ok(Self::Thread),
-            PR_SCHED_CORE_SCOPE_THREAD_GROUP => Ok(Self::ThreadGroup),
-            PR_SCHED_CORE_SCOPE_PROCESS_GROUP => Ok(Self::ProcessGroup),
-            _ => Err(io::Errno::RANGE),
-        }
-    }
+    fn try_from(value: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Get core scheduling cookie of a process.
@@ -1049,18 +1049,18 @@ impl TryFrom<u32> for CoreSchedulingScope {
 ///
 /// [`prctl(PR_SCHED_CORE,PR_SCHED_CORE_GET,…)`]: https://www.kernel.org/doc/html/v6.13/admin-guide/hw-vuln/core-scheduling.html
 #[inline]
-pub fn core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<u64> {
-    let mut value: MaybeUninit<u64> = MaybeUninit::uninit();
-    unsafe {
-        syscalls::prctl(
-            PR_SCHED_CORE,
-            PR_SCHED_CORE_GET as *mut _,
-            pid.as_raw_nonzero().get() as usize as *mut _,
-            scope as usize as *mut _,
-            value.as_mut_ptr().cast(),
-        )?;
-        Ok(value.assume_init())
-    }
+pub fn core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const PR_SCHED_CORE_CREATE: usize = 1;
@@ -1072,17 +1072,17 @@ const PR_SCHED_CORE_CREATE: usize = 1;
 ///
 /// [`prctl(PR_SCHED_CORE,PR_SCHED_CORE_CREATE,…)`]: https://www.kernel.org/doc/html/v6.13/admin-guide/hw-vuln/core-scheduling.html
 #[inline]
-pub fn create_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> {
-    unsafe {
-        syscalls::prctl(
-            PR_SCHED_CORE,
-            PR_SCHED_CORE_CREATE as *mut _,
-            pid.as_raw_nonzero().get() as usize as *mut _,
-            scope as usize as *mut _,
-            ptr::null_mut(),
-        )
-        .map(|_r| ())
-    }
+pub fn create_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 const PR_SCHED_CORE_SHARE_TO: usize = 2;
@@ -1094,17 +1094,17 @@ const PR_SCHED_CORE_SHARE_TO: usize = 2;
 ///
 /// [`prctl(PR_SCHED_CORE,PR_SCHED_CORE_SHARE_TO,…)`]: https://www.kernel.org/doc/html/v6.13/admin-guide/hw-vuln/core-scheduling.html
 #[inline]
-pub fn push_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> {
-    unsafe {
-        syscalls::prctl(
-            PR_SCHED_CORE,
-            PR_SCHED_CORE_SHARE_TO as *mut _,
-            pid.as_raw_nonzero().get() as usize as *mut _,
-            scope as usize as *mut _,
-            ptr::null_mut(),
-        )
-        .map(|_r| ())
-    }
+pub fn push_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 const PR_SCHED_CORE_SHARE_FROM: usize = 3;
@@ -1116,15 +1116,15 @@ const PR_SCHED_CORE_SHARE_FROM: usize = 3;
 ///
 /// [`prctl(PR_SCHED_CORE,PR_SCHED_CORE_SHARE_FROM,…)`]: https://www.kernel.org/doc/html/v6.13/admin-guide/hw-vuln/core-scheduling.html
 #[inline]
-pub fn pull_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> {
-    unsafe {
-        syscalls::prctl(
-            PR_SCHED_CORE,
-            PR_SCHED_CORE_SHARE_FROM as *mut _,
-            pid.as_raw_nonzero().get() as usize as *mut _,
-            scope as usize as *mut _,
-            ptr::null_mut(),
-        )
-        .map(|_r| ())
-    }
+pub fn pull_core_scheduling_cookie(pid: Pid, scope: CoreSchedulingScope) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }

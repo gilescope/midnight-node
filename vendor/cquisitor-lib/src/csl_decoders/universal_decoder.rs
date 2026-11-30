@@ -9,16 +9,16 @@ use bs58;
 use cardano_serialization_lib as csl;
 use hex;
 
-fn is_valid_hex(input: &str) -> bool {
-    hex::decode(input).is_ok()
+fn is_valid_hex(input: &str) -> bool { unreachable!() 
+
 }
 
-fn is_valid_base58(input: &str) -> bool {
-    bs58::decode(input).into_vec().is_ok()
+fn is_valid_base58(input: &str) -> bool { unreachable!() 
+
 }
 
-fn is_valid_bech32(input: &str) -> bool {
-    bech32::decode(input).is_ok()
+fn is_valid_bech32(input: &str) -> bool { unreachable!() 
+
 }
 
 // Returns a list of all the types that we can attempt to decode

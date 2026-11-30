@@ -7,9 +7,9 @@ use crate::chain_crypto::bech32::Bech32;
 pub struct PrivateKey(pub(crate) key::EitherEd25519SecretKey);
 
 impl From<key::EitherEd25519SecretKey> for PrivateKey {
-    fn from(secret_key: key::EitherEd25519SecretKey) -> PrivateKey {
-        PrivateKey(secret_key)
-    }
+    fn from(secret_key: key::EitherEd25519SecretKey) -> PrivateKey { unreachable!() 
+
+}
 }
 
 #[wasm_bindgen]

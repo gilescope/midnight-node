@@ -284,32 +284,32 @@ pub(crate) fn nanosleep(request: &Timespec) -> NanosleepRelativeResult {
 }
 
 #[cfg(fix_y2038)]
-fn nanosleep_old(request: &Timespec) -> NanosleepRelativeResult {
-    let tv_sec = match request.tv_sec.try_into() {
-        Ok(tv_sec) => tv_sec,
-        Err(_) => return NanosleepRelativeResult::Err(io::Errno::OVERFLOW),
-    };
-    let tv_nsec = match request.tv_nsec.try_into() {
-        Ok(tv_nsec) => tv_nsec,
-        Err(_) => return NanosleepRelativeResult::Err(io::Errno::INVAL),
-    };
-    let old_request = c::timespec { tv_sec, tv_nsec };
-    let mut old_remain = MaybeUninit::<c::timespec>::uninit();
+fn nanosleep_old(request: &Timespec) -> NanosleepRelativeResult { unreachable!() 
 
-    unsafe {
-        match ret(c::nanosleep(&old_request, old_remain.as_mut_ptr())) {
-            Ok(()) => NanosleepRelativeResult::Ok,
-            Err(io::Errno::INTR) => {
-                let old_remain = old_remain.assume_init();
-                let remain = Timespec {
-                    tv_sec: old_remain.tv_sec.into(),
-                    tv_nsec: old_remain.tv_nsec.into(),
-                };
-                NanosleepRelativeResult::Interrupted(remain)
-            }
-            Err(err) => NanosleepRelativeResult::Err(err),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
@@ -331,20 +331,20 @@ pub(crate) fn gettid() -> Pid {
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) fn setns(fd: BorrowedFd<'_>, nstype: c::c_int) -> io::Result<c::c_int> {
-    // `setns` wasn't supported in glibc until 2.14, and musl until 0.9.5,
-    // so use `syscall`.
-    weak_or_syscall! {
-        fn setns(fd: c::c_int, nstype: c::c_int) via SYS_setns -> c::c_int
-    }
+pub(crate) fn setns(fd: BorrowedFd<'_>, nstype: c::c_int) -> io::Result<c::c_int> { unreachable!() 
 
-    unsafe { ret_c_int(setns(borrowed_fd(fd), nstype)) }
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) unsafe fn unshare(flags: crate::thread::UnshareFlags) -> io::Result<()> {
-    ret(c::unshare(flags.bits() as i32))
+pub(crate) unsafe fn unshare(flags: crate::thread::UnshareFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(linux_kernel)]
@@ -352,21 +352,21 @@ pub(crate) unsafe fn unshare(flags: crate::thread::UnshareFlags) -> io::Result<(
 pub(crate) fn capget(
     header: &mut linux_raw_sys::general::__user_cap_header_struct,
     data: &mut [MaybeUninit<linux_raw_sys::general::__user_cap_data_struct>],
-) -> io::Result<()> {
-    syscall! {
-        fn capget(
-            hdrp: *mut linux_raw_sys::general::__user_cap_header_struct,
-            data: *mut linux_raw_sys::general::__user_cap_data_struct
-        ) via SYS_capget -> c::c_int
-    }
+) -> io::Result<()> { unreachable!() 
 
-    unsafe {
-        ret(capget(
-            as_mut_ptr(header),
-            data.as_mut_ptr()
-                .cast::<linux_raw_sys::general::__user_cap_data_struct>(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
@@ -374,25 +374,25 @@ pub(crate) fn capget(
 pub(crate) fn capset(
     header: &mut linux_raw_sys::general::__user_cap_header_struct,
     data: &[linux_raw_sys::general::__user_cap_data_struct],
-) -> io::Result<()> {
-    syscall! {
-        fn capset(
-            hdrp: *mut linux_raw_sys::general::__user_cap_header_struct,
-            data: *const linux_raw_sys::general::__user_cap_data_struct
-        ) via SYS_capset -> c::c_int
-    }
+) -> io::Result<()> { unreachable!() 
 
-    unsafe { ret(capset(as_mut_ptr(header), data.as_ptr())) }
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) fn setuid_thread(uid: crate::ugid::Uid) -> io::Result<()> {
-    syscall! {
-        fn setuid(uid: c::uid_t) via SYS_setuid -> c::c_int
-    }
+pub(crate) fn setuid_thread(uid: crate::ugid::Uid) -> io::Result<()> { unreachable!() 
 
-    unsafe { ret(setuid(uid.as_raw())) }
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
@@ -401,33 +401,33 @@ pub(crate) fn setresuid_thread(
     ruid: Option<crate::ugid::Uid>,
     euid: Option<crate::ugid::Uid>,
     suid: Option<crate::ugid::Uid>,
-) -> io::Result<()> {
-    #[cfg(any(target_arch = "x86", target_arch = "arm", target_arch = "sparc"))]
-    const SYS: c::c_long = c::SYS_setresuid32 as c::c_long;
-    #[cfg(not(any(target_arch = "x86", target_arch = "arm", target_arch = "sparc")))]
-    const SYS: c::c_long = c::SYS_setresuid as c::c_long;
+) -> io::Result<()> { unreachable!() 
 
-    syscall! {
-        fn setresuid(ruid: c::uid_t, euid: c::uid_t, suid: c::uid_t) via SYS -> c::c_int
-    }
 
-    unsafe {
-        ret(setresuid(
-            ruid.map_or(-1_i32 as u32, |x| x.as_raw()),
-            euid.map_or(-1_i32 as u32, |x| x.as_raw()),
-            suid.map_or(-1_i32 as u32, |x| x.as_raw()),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) fn setgid_thread(gid: crate::ugid::Gid) -> io::Result<()> {
-    syscall! {
-        fn setgid(gid: c::gid_t) via SYS_setgid -> c::c_int
-    }
+pub(crate) fn setgid_thread(gid: crate::ugid::Gid) -> io::Result<()> { unreachable!() 
 
-    unsafe { ret(setgid(gid.as_raw())) }
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
@@ -436,23 +436,23 @@ pub(crate) fn setresgid_thread(
     rgid: Option<crate::ugid::Gid>,
     egid: Option<crate::ugid::Gid>,
     sgid: Option<crate::ugid::Gid>,
-) -> io::Result<()> {
-    #[cfg(any(target_arch = "x86", target_arch = "arm", target_arch = "sparc"))]
-    const SYS: c::c_long = c::SYS_setresgid32 as c::c_long;
-    #[cfg(not(any(target_arch = "x86", target_arch = "arm", target_arch = "sparc")))]
-    const SYS: c::c_long = c::SYS_setresgid as c::c_long;
+) -> io::Result<()> { unreachable!() 
 
-    syscall! {
-        fn setresgid(rgid: c::gid_t, egid: c::gid_t, sgid: c::gid_t) via SYS -> c::c_int
-    }
 
-    unsafe {
-        ret(setresgid(
-            rgid.map_or(-1_i32 as u32, |x| x.as_raw()),
-            egid.map_or(-1_i32 as u32, |x| x.as_raw()),
-            sgid.map_or(-1_i32 as u32, |x| x.as_raw()),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// # Safety
@@ -467,71 +467,71 @@ pub(crate) unsafe fn futex_val2(
     val2: u32,
     uaddr2: *const AtomicU32,
     val3: u32,
-) -> io::Result<usize> {
-    // Pass `val2` in the least-significant bytes of the `timeout` argument.
-    // [“the kernel casts the timeout value first to unsigned long, then to
-    // uint32_t”], so we perform that exact conversion in reverse to create
-    // the pointer.
-    //
-    // [“the kernel casts the timeout value first to unsigned long, then to uint32_t”]: https://man7.org/linux/man-pages/man2/futex.2.html
-    let timeout = val2 as usize as *const Timespec;
+) -> io::Result<usize> { unreachable!() 
 
-    #[cfg(all(
-        target_pointer_width = "32",
-        not(any(target_arch = "aarch64", target_arch = "x86_64"))
-    ))]
-    {
-        // TODO: Upstream this to the libc crate.
-        #[allow(non_upper_case_globals)]
-        const SYS_futex_time64: i32 = linux_raw_sys::general::__NR_futex_time64 as i32;
 
-        syscall! {
-            fn futex_time64(
-                uaddr: *const AtomicU32,
-                futex_op: c::c_int,
-                val: u32,
-                timeout: *const Timespec,
-                uaddr2: *const AtomicU32,
-                val3: u32
-            ) via SYS_futex_time64 -> c::ssize_t
-        }
 
-        ret_usize(futex_time64(
-            uaddr,
-            op as i32 | flags.bits() as i32,
-            val,
-            timeout,
-            uaddr2,
-            val3,
-        ))
-    }
 
-    #[cfg(any(
-        target_pointer_width = "64",
-        target_arch = "aarch64",
-        target_arch = "x86_64"
-    ))]
-    {
-        syscall! {
-            fn futex(
-                uaddr: *const AtomicU32,
-                futex_op: c::c_int,
-                val: u32,
-                timeout: *const Timespec,
-                uaddr2: *const AtomicU32,
-                val3: u32
-            ) via SYS_futex -> c::c_long
-        }
 
-        ret_usize(futex(
-            uaddr,
-            op as i32 | flags.bits() as i32,
-            val,
-            timeout.cast(),
-            uaddr2,
-            val3,
-        ) as isize)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// # Safety
@@ -546,71 +546,71 @@ pub(crate) unsafe fn futex_timeout(
     timeout: Option<&Timespec>,
     uaddr2: *const AtomicU32,
     val3: u32,
-) -> io::Result<usize> {
-    #[cfg(all(
-        target_pointer_width = "32",
-        not(any(target_arch = "aarch64", target_arch = "x86_64"))
-    ))]
-    {
-        // TODO: Upstream this to the libc crate.
-        #[allow(non_upper_case_globals)]
-        const SYS_futex_time64: i32 = linux_raw_sys::general::__NR_futex_time64 as i32;
+) -> io::Result<usize> { unreachable!() 
 
-        syscall! {
-            fn futex_time64(
-                uaddr: *const AtomicU32,
-                futex_op: c::c_int,
-                val: u32,
-                timeout: *const Timespec,
-                uaddr2: *const AtomicU32,
-                val3: u32
-            ) via SYS_futex_time64 -> c::ssize_t
-        }
 
-        ret_usize(futex_time64(
-            uaddr,
-            op as i32 | flags.bits() as i32,
-            val,
-            option_as_ptr(timeout),
-            uaddr2,
-            val3,
-        ))
-        .or_else(|err| {
-            // See the comments in `clock_gettime_via_syscall` about emulation.
-            if err == io::Errno::NOSYS {
-                futex_old_timespec(uaddr, op, flags, val, timeout, uaddr2, val3)
-            } else {
-                Err(err)
-            }
-        })
-    }
 
-    #[cfg(any(
-        target_pointer_width = "64",
-        target_arch = "aarch64",
-        target_arch = "x86_64"
-    ))]
-    {
-        syscall! {
-            fn futex(
-                uaddr: *const AtomicU32,
-                futex_op: c::c_int,
-                val: u32,
-                timeout: *const Timespec,
-                uaddr2: *const AtomicU32,
-                val3: u32
-            ) via SYS_futex -> c::c_long
-        }
 
-        ret_usize(futex(
-            uaddr,
-            op as i32 | flags.bits() as i32,
-            val,
-            option_as_ptr(timeout).cast(),
-            uaddr2,
-            val3,
-        ) as isize)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// # Safety
@@ -665,40 +665,40 @@ pub(crate) fn futex_waitv(
     flags: futex::WaitvFlags,
     timeout: Option<&Timespec>,
     clockid: ClockId,
-) -> io::Result<usize> {
-    use futex::Wait as FutexWait;
-    use linux_raw_sys::general::__kernel_clockid_t as clockid_t;
-    syscall! {
-        fn futex_waitv(
-            waiters: *const FutexWait,
-            nr_futexes: c::c_uint,
-            flags: c::c_uint,
-            timeout: *const Timespec,
-            clockid: clockid_t
-        ) via SYS_futex_waitv -> c::c_int
-    }
+) -> io::Result<usize> { unreachable!() 
 
-    let nr_futexes: c::c_uint = waiters.len().try_into().map_err(|_| io::Errno::INVAL)?;
 
-    unsafe {
-        ret_c_int(futex_waitv(
-            waiters.as_ptr(),
-            nr_futexes,
-            flags.bits(),
-            option_as_ptr(timeout).cast(),
-            clockid as _,
-        ))
-        .map(|n| n as usize)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
 #[inline]
-pub(crate) fn setgroups_thread(groups: &[crate::ugid::Gid]) -> io::Result<()> {
-    syscall! {
-        fn setgroups(size: c::size_t, list: *const c::gid_t) via SYS_setgroups -> c::c_int
-    }
-    ret(unsafe { setgroups(groups.len(), groups.as_ptr().cast()) })
+pub(crate) fn setgroups_thread(groups: &[crate::ugid::Gid]) -> io::Result<()> { unreachable!() 
+
+
+
+
 }
 
 #[cfg(any(linux_kernel, target_os = "dragonfly"))]
@@ -734,10 +734,10 @@ pub(crate) fn sched_setaffinity(pid: Option<Pid>, cpuset: &RawCpuSet) -> io::Res
 }
 
 #[inline]
-pub(crate) fn sched_yield() {
-    unsafe {
-        let _ = c::sched_yield();
-    }
+pub(crate) fn sched_yield() { unreachable!() 
+
+
+
 }
 
 // The `membarrier` syscall has a third argument, but it's only used when
@@ -751,42 +751,42 @@ syscall! {
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn membarrier_query() -> MembarrierQuery {
-    // glibc does not have a wrapper for `membarrier`; [the documentation]
-    // says to use `syscall`.
-    //
-    // [the documentation]: https://man7.org/linux/man-pages/man2/membarrier.2.html#NOTES
-    const MEMBARRIER_CMD_QUERY: u32 = 0;
-    unsafe {
-        match ret_u32(membarrier_all(MEMBARRIER_CMD_QUERY as i32, 0)) {
-            Ok(query) => MembarrierQuery::from_bits_retain(query),
-            Err(_) => MembarrierQuery::empty(),
-        }
-    }
+pub(crate) fn membarrier_query() -> MembarrierQuery { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn membarrier(cmd: MembarrierCommand) -> io::Result<()> {
-    unsafe { ret(membarrier_all(cmd as i32, 0)) }
+pub(crate) fn membarrier(cmd: MembarrierCommand) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn membarrier_cpu(cmd: MembarrierCommand, cpu: Cpuid) -> io::Result<()> {
-    const MEMBARRIER_CMD_FLAG_CPU: u32 = 1;
+pub(crate) fn membarrier_cpu(cmd: MembarrierCommand, cpu: Cpuid) -> io::Result<()> { unreachable!() 
 
-    syscall! {
-        fn membarrier_cpu(
-            cmd: c::c_int,
-            flags: c::c_uint,
-            cpu_id: c::c_int
-        ) via SYS_membarrier -> c::c_int
-    }
 
-    unsafe {
-        ret(membarrier_cpu(
-            cmd as i32,
-            MEMBARRIER_CMD_FLAG_CPU,
-            bitcast!(cpu.as_raw()),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

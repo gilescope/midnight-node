@@ -88,25 +88,25 @@ impl<W: io::Write> FrameEncoder<W> {
     ///
     /// If flushing the writer caused an error, then an `IntoInnerError` is
     /// returned, which contains both the writer and the original writer.
-    pub fn into_inner(mut self) -> Result<W, IntoInnerError<FrameEncoder<W>>> {
-        match self.flush() {
-            Ok(()) => Ok(self.inner.take().unwrap().w),
-            Err(err) => Err(IntoInnerError::new(self, err)),
-        }
-    }
+    pub fn into_inner(mut self) -> Result<W, IntoInnerError<FrameEncoder<W>>> { unreachable!() 
+
+
+
+
+}
 
     /// Gets a reference to the underlying writer in this encoder.
-    pub fn get_ref(&self) -> &W {
-        &self.inner.as_ref().unwrap().w
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying writer in this encoder.
     ///
     /// Note that mutating the output/input state of the stream may corrupt
     /// this encoder, so care must be taken when using this method.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.inner.as_mut().unwrap().w
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> Drop for FrameEncoder<W> {
@@ -193,23 +193,23 @@ impl<W: io::Write> Inner<W> {
 }
 
 impl<W: fmt::Debug + io::Write> fmt::Debug for FrameEncoder<W> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("FrameEncoder")
-            .field("inner", &self.inner)
-            .field("src", &"[...]")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<W: fmt::Debug + io::Write> fmt::Debug for Inner<W> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Inner")
-            .field("w", &self.w)
-            .field("enc", &self.enc)
-            .field("checksummer", &self.checksummer)
-            .field("dst", &"[...]")
-            .field("wrote_stream_ident", &self.wrote_stream_ident)
-            .field("chunk_header", &self.chunk_header)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

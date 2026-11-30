@@ -100,19 +100,19 @@ impl ThreadRng {
     /// Immediately reseed the generator
     ///
     /// This discards any remaining random data in the cache.
-    pub fn reseed(&mut self) -> Result<(), rand_core::OsError> {
-        // SAFETY: We must make sure to stop using `rng` before anyone else
-        // creates another mutable reference
-        let rng = unsafe { &mut *self.rng.get() };
-        rng.reseed()
-    }
+    pub fn reseed(&mut self) -> Result<(), rand_core::OsError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Debug implementation does not leak internal state
 impl fmt::Debug for ThreadRng {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "ThreadRng {{ .. }}")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 thread_local!(
@@ -160,9 +160,9 @@ pub fn rng() -> ThreadRng {
 }
 
 impl Default for ThreadRng {
-    fn default() -> ThreadRng {
-        rng()
-    }
+    fn default() -> ThreadRng { unreachable!() 
+
+}
 }
 
 impl RngCore for ThreadRng {

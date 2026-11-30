@@ -39,13 +39,13 @@ impl LinesCodec {
     /// for information on why this could be a potential security risk.
     ///
     /// [`new_with_max_length`]: crate::codec::LinesCodec::new_with_max_length()
-    pub fn new() -> LinesCodec {
-        LinesCodec {
-            next_index: 0,
-            max_length: usize::MAX,
-            is_discarding: false,
-        }
-    }
+    pub fn new() -> LinesCodec { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `LinesCodec` with a maximum line length limit.
     ///
@@ -65,12 +65,12 @@ impl LinesCodec {
     /// without any `\n` characters, causing unbounded memory consumption.
     ///
     /// [`LinesCodecError`]: crate::codec::LinesCodecError
-    pub fn new_with_max_length(max_length: usize) -> Self {
-        LinesCodec {
-            max_length,
-            ..LinesCodec::new()
-        }
-    }
+    pub fn new_with_max_length(max_length: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the maximum line length when decoding.
     ///
@@ -87,101 +87,101 @@ impl LinesCodec {
     /// let codec = LinesCodec::new_with_max_length(256);
     /// assert_eq!(codec.max_length(), 256);
     /// ```
-    pub fn max_length(&self) -> usize {
-        self.max_length
-    }
+    pub fn max_length(&self) -> usize { unreachable!() 
+
+}
 }
 
-fn utf8(buf: &[u8]) -> Result<&str, io::Error> {
-    str::from_utf8(buf)
-        .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Unable to decode input as UTF8"))
+fn utf8(buf: &[u8]) -> Result<&str, io::Error> { unreachable!() 
+
+
 }
 
-fn without_carriage_return(s: &[u8]) -> &[u8] {
-    if let Some(&b'\r') = s.last() {
-        &s[..s.len() - 1]
-    } else {
-        s
-    }
+fn without_carriage_return(s: &[u8]) -> &[u8] { unreachable!() 
+
+
+
+
+
 }
 
 impl Decoder for LinesCodec {
     type Item = String;
     type Error = LinesCodecError;
 
-    fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<String>, LinesCodecError> {
-        loop {
-            // Determine how far into the buffer we'll search for a newline. If
-            // there's no max_length set, we'll read to the end of the buffer.
-            let read_to = cmp::min(self.max_length.saturating_add(1), buf.len());
+    fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<String>, LinesCodecError> { unreachable!() 
 
-            let newline_offset = buf[self.next_index..read_to]
-                .iter()
-                .position(|b| *b == b'\n');
 
-            match (self.is_discarding, newline_offset) {
-                (true, Some(offset)) => {
-                    // If we found a newline, discard up to that offset and
-                    // then stop discarding. On the next iteration, we'll try
-                    // to read a line normally.
-                    buf.advance(offset + self.next_index + 1);
-                    self.is_discarding = false;
-                    self.next_index = 0;
-                }
-                (true, None) => {
-                    // Otherwise, we didn't find a newline, so we'll discard
-                    // everything we read. On the next iteration, we'll continue
-                    // discarding up to max_len bytes unless we find a newline.
-                    buf.advance(read_to);
-                    self.next_index = 0;
-                    if buf.is_empty() {
-                        return Ok(None);
-                    }
-                }
-                (false, Some(offset)) => {
-                    // Found a line!
-                    let newline_index = offset + self.next_index;
-                    self.next_index = 0;
-                    let line = buf.split_to(newline_index + 1);
-                    let line = &line[..line.len() - 1];
-                    let line = without_carriage_return(line);
-                    let line = utf8(line)?;
-                    return Ok(Some(line.to_string()));
-                }
-                (false, None) if buf.len() > self.max_length => {
-                    // Reached the maximum length without finding a
-                    // newline, return an error and start discarding on the
-                    // next call.
-                    self.is_discarding = true;
-                    return Err(LinesCodecError::MaxLineLengthExceeded);
-                }
-                (false, None) => {
-                    // We didn't find a line or reach the length limit, so the next
-                    // call will resume searching at the current offset.
-                    self.next_index = read_to;
-                    return Ok(None);
-                }
-            }
-        }
-    }
 
-    fn decode_eof(&mut self, buf: &mut BytesMut) -> Result<Option<String>, LinesCodecError> {
-        Ok(match self.decode(buf)? {
-            Some(frame) => Some(frame),
-            None => {
-                self.next_index = 0;
-                // No terminating newline - return remaining data, if any
-                if buf.is_empty() || buf == &b"\r"[..] {
-                    None
-                } else {
-                    let line = buf.split_to(buf.len());
-                    let line = without_carriage_return(&line);
-                    let line = utf8(line)?;
-                    Some(line.to_string())
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn decode_eof(&mut self, buf: &mut BytesMut) -> Result<Option<String>, LinesCodecError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Encoder<T> for LinesCodec
@@ -190,19 +190,19 @@ where
 {
     type Error = LinesCodecError;
 
-    fn encode(&mut self, line: T, buf: &mut BytesMut) -> Result<(), LinesCodecError> {
-        let line = line.as_ref();
-        buf.reserve(line.len() + 1);
-        buf.put(line.as_bytes());
-        buf.put_u8(b'\n');
-        Ok(())
-    }
+    fn encode(&mut self, line: T, buf: &mut BytesMut) -> Result<(), LinesCodecError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Default for LinesCodec {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// An error occurred while encoding or decoding a line.
@@ -215,18 +215,18 @@ pub enum LinesCodecError {
 }
 
 impl fmt::Display for LinesCodecError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            LinesCodecError::MaxLineLengthExceeded => write!(f, "max line length exceeded"),
-            LinesCodecError::Io(e) => write!(f, "{e}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<io::Error> for LinesCodecError {
-    fn from(e: io::Error) -> LinesCodecError {
-        LinesCodecError::Io(e)
-    }
+    fn from(e: io::Error) -> LinesCodecError { unreachable!() 
+
+}
 }
 
 impl std::error::Error for LinesCodecError {}

@@ -35,28 +35,28 @@ impl<T> AtomicPtr<T> {
         Self { inner: core::sync::atomic::AtomicPtr::new(v), _not_ref_unwind_safe: PhantomData }
     }
     #[inline]
-    pub(crate) fn is_lock_free() -> bool {
-        Self::IS_ALWAYS_LOCK_FREE
-    }
+    pub(crate) fn is_lock_free() -> bool { unreachable!() 
+
+}
     pub(crate) const IS_ALWAYS_LOCK_FREE: bool = true;
     #[inline]
     #[cfg_attr(
         any(all(debug_assertions, not(portable_atomic_no_track_caller)), miri),
         track_caller
     )]
-    pub(crate) fn load(&self, order: Ordering) -> *mut T {
-        crate::utils::assert_load_ordering(order); // for track_caller (compiler can omit double check)
-        self.inner.load(order)
-    }
+    pub(crate) fn load(&self, order: Ordering) -> *mut T { unreachable!() 
+
+
+}
     #[inline]
     #[cfg_attr(
         any(all(debug_assertions, not(portable_atomic_no_track_caller)), miri),
         track_caller
     )]
-    pub(crate) fn store(&self, ptr: *mut T, order: Ordering) {
-        crate::utils::assert_store_ordering(order); // for track_caller (compiler can omit double check)
-        self.inner.store(ptr, order);
-    }
+    pub(crate) fn store(&self, ptr: *mut T, order: Ordering) { unreachable!() 
+
+
+}
     const_fn! {
         const_if: #[cfg(not(portable_atomic_no_const_raw_ptr_deref))];
         #[inline]
@@ -236,9 +236,9 @@ impl<T> core::ops::Deref for AtomicPtr<T> {
     type Target = core::sync::atomic::AtomicPtr<T>;
     #[inline]
     #[cfg_attr(miri, track_caller)] // even without panics, this helps for Miri backtraces
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 macro_rules! atomic_int {

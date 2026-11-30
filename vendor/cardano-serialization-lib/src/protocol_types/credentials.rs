@@ -114,28 +114,28 @@ impl PartialEq for Credentials {
 impl Eq for Credentials {}
 
 impl PartialOrd for Credentials {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.credentials.partial_cmp(&other.credentials)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Credentials {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.credentials.cmp(&other.credentials)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for Credentials {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        self.credentials
-            .iter()
-            .map(|x| x.deref())
-            .collect_vec()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Hash for Credentials {
@@ -148,22 +148,22 @@ impl<'de> serde::de::Deserialize<'de> for Credentials {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let vec = <Vec<_> as serde::de::Deserialize>::deserialize(
-            deserializer,
-        )?;
-        Ok(Self::from_vec(vec))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl JsonSchema for Credentials {
-    fn schema_name() -> String {
-        String::from("Credentials")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        Vec::<Credential>::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        Vec::<Credential>::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }

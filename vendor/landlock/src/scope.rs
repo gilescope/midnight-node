@@ -48,10 +48,10 @@ pub enum Scope {
 /// If `ABI <= ABI::V5`, `Scope::from_all()` returns an empty `BitFlags<AccessScope>`, which
 /// makes `Ruleset::handle_access(AccessScope::from_all(ABI::V5))` return an error.
 impl Access for Scope {
-    fn from_all(abi: ABI) -> BitFlags<Self> {
-        match abi {
-            ABI::Unsupported | ABI::V1 | ABI::V2 | ABI::V3 | ABI::V4 | ABI::V5 => BitFlags::EMPTY,
-            ABI::V6 | ABI::V7 | ABI::V8 | ABI::V9 => Scope::AbstractUnixSocket | Scope::Signal,
-        }
-    }
+    fn from_all(abi: ABI) -> BitFlags<Self> { unreachable!() 
+
+
+
+
+}
 }

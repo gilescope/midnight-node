@@ -27,20 +27,20 @@ impl Error {
     pub(crate) fn into_full_error(
         _value: &dyn core::fmt::Display,
         _unparsed: &[u8],
-    ) -> Error {
-        Error::IntoFull {
-            #[cfg(feature = "alloc")]
-            value: alloc::string::ToString::to_string(_value).into(),
-            #[cfg(feature = "alloc")]
-            unparsed: _unparsed.into(),
-        }
-    }
+    ) -> Error { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl error::IntoError for Error {
-    fn into_error(self) -> error::Error {
-        self.into()
-    }
+    fn into_error(self) -> error::Error { unreachable!() 
+
+}
 }
 
 impl From<Error> for error::Error {
@@ -52,36 +52,36 @@ impl From<Error> for error::Error {
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use self::Error::*;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        match *self {
-            HybridDurationEmpty => f.write_str(
-                "an empty string is not a valid duration in either \
-                 the ISO 8601 format or Jiff's \"friendly\" format",
-            ),
-            HybridDurationPrefix { sign } => write!(
-                f,
-                "found nothing after sign `{sign}`, \
-                 which is not a valid duration in either \
-                 the ISO 8601 format or Jiff's \"friendly\" format",
-                sign = escape::Byte(sign),
-            ),
-            #[cfg(not(feature = "alloc"))]
-            IntoFull { .. } => f.write_str(
-                "parsed value, but unparsed input remains \
-                 (expected no unparsed input)",
-            ),
-            #[cfg(feature = "alloc")]
-            IntoFull { ref value, ref unparsed } => write!(
-                f,
-                "parsed value '{value}', but unparsed input {unparsed:?} \
-                 remains (expected no unparsed input)",
-                unparsed = escape::Bytes(unparsed),
-            ),
-            StdFmtWriteAdapter => {
-                f.write_str("an error occurred when formatting an argument")
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

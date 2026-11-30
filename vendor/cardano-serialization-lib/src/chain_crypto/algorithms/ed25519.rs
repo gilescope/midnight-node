@@ -23,17 +23,17 @@ pub struct Pub(pub(crate) [u8; ed25519::PUBLIC_KEY_LENGTH]);
 pub struct Sig(pub(crate) [u8; ed25519::SIGNATURE_LENGTH]);
 
 impl Pub {
-    pub fn from_xpub(xpub: &XPub) -> Self {
-        let mut buf = [0; ed25519::PUBLIC_KEY_LENGTH];
-        xpub.get_without_chaincode(&mut buf);
-        Pub(buf)
-    }
+    pub fn from_xpub(xpub: &XPub) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<[u8]> for Priv {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Pub {
@@ -70,11 +70,11 @@ impl AsymmetricKey for Ed25519 {
 
     const SECRET_BECH32_HRP: &'static str = "ed25519_sk";
 
-    fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self::Secret {
-        let mut priv_bytes = [0u8; ed25519::PRIVATE_KEY_LENGTH];
-        rng.fill_bytes(&mut priv_bytes);
-        Priv(priv_bytes)
-    }
+    fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self::Secret { unreachable!() 
+
+
+
+}
 
     fn compute_public(key: &Self::Secret) -> <Self::PubAlg as AsymmetricPublicKey>::Public {
         let (_, pk) = ed25519::keypair(&key.0);
@@ -117,9 +117,9 @@ impl VerificationAlgorithm for Ed25519 {
         pubkey: &Self::Public,
         signature: &Self::Signature,
         msg: &[u8],
-    ) -> Verification {
-        ed25519::verify(msg, &pubkey.0, &signature.0).into()
-    }
+    ) -> Verification { unreachable!() 
+
+}
 }
 
 impl SigningAlgorithm for Ed25519 {

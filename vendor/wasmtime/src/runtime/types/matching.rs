@@ -71,33 +71,33 @@ fn type_reference(
 }
 
 #[cfg(feature = "component-model")]
-pub fn entity_ty(engine: &Engine, expected: &EntityType, actual: &EntityType) -> Result<()> {
-    match expected {
-        EntityType::Memory(expected) => match actual {
-            EntityType::Memory(actual) => memory_ty(expected, actual, None),
-            _ => bail!("expected memory found {}", entity_desc(actual)),
-        },
-        EntityType::Global(expected) => match actual {
-            EntityType::Global(actual) => global_ty(engine, expected, actual),
-            _ => bail!("expected global found {}", entity_desc(actual)),
-        },
-        EntityType::Table(expected) => match actual {
-            EntityType::Table(actual) => table_ty(expected, actual, None),
-            _ => bail!("expected table found {}", entity_desc(actual)),
-        },
-        EntityType::Function(expected) => match actual {
-            EntityType::Function(actual) => {
-                let expected = expected.unwrap_engine_type_index();
-                let actual = actual.unwrap_engine_type_index();
-                type_reference(engine, expected, actual)
-            }
-            _ => bail!("expected func found {}", entity_desc(actual)),
-        },
-        EntityType::Tag(expected) => match actual {
-            EntityType::Tag(actual) => tag_ty(expected, actual),
-            _ => bail!("expected tag found {}", entity_desc(actual)),
-        },
-    }
+pub fn entity_ty(engine: &Engine, expected: &EntityType, actual: &EntityType) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn concrete_type_mismatch(
@@ -415,12 +415,12 @@ fn match_limits(
 }
 
 #[cfg(feature = "component-model")]
-fn entity_desc(ty: &EntityType) -> &'static str {
-    match ty {
-        EntityType::Global(_) => "global",
-        EntityType::Table(_) => "table",
-        EntityType::Memory(_) => "memory",
-        EntityType::Function(_) => "func",
-        EntityType::Tag(_) => "tag",
-    }
+fn entity_desc(ty: &EntityType) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
 }

@@ -32,11 +32,11 @@ where
 {
     pub(super) fn new(
         file: &'file ElfFile<'data, Elf, R>,
-    ) -> ElfComdatIterator<'data, 'file, Elf, R> {
-        let mut iter = file.sections.iter().enumerate();
-        iter.next(); // Skip null section.
-        ElfComdatIterator { file, iter }
-    }
+    ) -> ElfComdatIterator<'data, 'file, Elf, R> { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, 'file, Elf, R> Iterator for ElfComdatIterator<'data, 'file, Elf, R>
@@ -46,14 +46,14 @@ where
 {
     type Item = ElfComdat<'data, 'file, Elf, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        for (_index, section) in self.iter.by_ref() {
-            if let Some(comdat) = ElfComdat::parse(self.file, section) {
-                return Some(comdat);
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A COMDAT section group in an [`ElfFile32`](super::ElfFile32).
@@ -85,27 +85,27 @@ where
     fn parse(
         file: &'file ElfFile<'data, Elf, R>,
         section: &'data Elf::SectionHeader,
-    ) -> Option<ElfComdat<'data, 'file, Elf, R>> {
-        let (flag, sections) = section.group(file.endian, file.data).ok()??;
-        if flag != elf::GRP_COMDAT {
-            return None;
-        }
-        Some(ElfComdat {
-            file,
-            section,
-            sections,
-        })
-    }
+    ) -> Option<ElfComdat<'data, 'file, Elf, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the ELF file containing this COMDAT section group.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> {
-        self.file
-    }
+    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
+
+}
 
     /// Get the raw ELF section header for the COMDAT section group.
-    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader {
-        self.section
-    }
+    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader { unreachable!() 
+
+}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfComdat<'data, 'file, Elf, R>
@@ -123,35 +123,35 @@ where
     type SectionIterator = ElfComdatSectionIterator<'data, 'file, Elf, R>;
 
     #[inline]
-    fn kind(&self) -> ComdatKind {
-        ComdatKind::Any
-    }
+    fn kind(&self) -> ComdatKind { unreachable!() 
+
+}
 
     #[inline]
-    fn symbol(&self) -> SymbolIndex {
-        SymbolIndex(self.section.sh_info(self.file.endian) as usize)
-    }
+    fn symbol(&self) -> SymbolIndex { unreachable!() 
 
-    fn name_bytes(&self) -> read::Result<&'data [u8]> {
-        // FIXME: check sh_link
-        let index = self.symbol();
-        let symbol = self.file.symbols.symbol(index)?;
-        symbol.name(self.file.endian, self.file.symbols.strings())
-    }
+}
 
-    fn name(&self) -> read::Result<&'data str> {
-        let name = self.name_bytes()?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 ELF COMDAT name")
-    }
+    fn name_bytes(&self) -> read::Result<&'data [u8]> { unreachable!() 
 
-    fn sections(&self) -> Self::SectionIterator {
-        ElfComdatSectionIterator {
-            file: self.file,
-            sections: self.sections.iter(),
-        }
-    }
+
+
+
+}
+
+    fn name(&self) -> read::Result<&'data str> { unreachable!() 
+
+
+
+
+}
+
+    fn sections(&self) -> Self::SectionIterator { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator for the sections in a COMDAT section group in an [`ElfFile32`](super::ElfFile32).
@@ -179,8 +179,8 @@ where
 {
     type Item = SectionIndex;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let index = self.sections.next()?;
-        Some(SectionIndex(index.get(self.file.endian) as usize))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }

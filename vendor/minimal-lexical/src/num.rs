@@ -172,33 +172,33 @@ pub trait Float:
 
     /// Returns true if the float is a denormal.
     #[inline]
-    fn is_denormal(self) -> bool {
-        self.to_bits() & Self::EXPONENT_MASK == 0
-    }
+    fn is_denormal(self) -> bool { unreachable!() 
+
+}
 
     /// Get exponent component from the float.
     #[inline]
-    fn exponent(self) -> i32 {
-        if self.is_denormal() {
-            return Self::DENORMAL_EXPONENT;
-        }
+    fn exponent(self) -> i32 { unreachable!() 
 
-        let bits = self.to_bits();
-        let biased_e: i32 = ((bits & Self::EXPONENT_MASK) >> Self::MANTISSA_SIZE) as i32;
-        biased_e - Self::EXPONENT_BIAS
-    }
+
+
+
+
+
+
+}
 
     /// Get mantissa (significand) component from float.
     #[inline]
-    fn mantissa(self) -> u64 {
-        let bits = self.to_bits();
-        let s = bits & Self::MANTISSA_MASK;
-        if !self.is_denormal() {
-            s + Self::HIDDEN_BIT_MASK
-        } else {
-            s
-        }
-    }
+    fn mantissa(self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Float for f32 {
@@ -232,21 +232,21 @@ impl Float for f32 {
     }
 
     #[inline]
-    fn from_u64(u: u64) -> f32 {
-        u as _
-    }
+    fn from_u64(u: u64) -> f32 { unreachable!() 
+
+}
 
     #[inline]
-    fn from_bits(u: u64) -> f32 {
-        // Constant is `u32::MAX` for older Rustc versions.
-        debug_assert!(u <= 0xffff_ffff);
-        f32::from_bits(u as u32)
-    }
+    fn from_bits(u: u64) -> f32 { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn to_bits(self) -> u64 {
-        f32::to_bits(self) as u64
-    }
+    fn to_bits(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Float for f64 {
@@ -280,19 +280,19 @@ impl Float for f64 {
     }
 
     #[inline]
-    fn from_u64(u: u64) -> f64 {
-        u as _
-    }
+    fn from_u64(u: u64) -> f64 { unreachable!() 
+
+}
 
     #[inline]
-    fn from_bits(u: u64) -> f64 {
-        f64::from_bits(u)
-    }
+    fn from_bits(u: u64) -> f64 { unreachable!() 
+
+}
 
     #[inline]
-    fn to_bits(self) -> u64 {
-        f64::to_bits(self)
-    }
+    fn to_bits(self) -> u64 { unreachable!() 
+
+}
 }
 
 #[inline(always)]

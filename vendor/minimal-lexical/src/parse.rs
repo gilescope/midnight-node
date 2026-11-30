@@ -26,28 +26,28 @@ fn parse_number_fast<'a, Iter1, Iter2>(
 where
     Iter1: Iterator<Item = &'a u8>,
     Iter2: Iterator<Item = &'a u8>,
-{
-    let mut num = Number::default();
-    let mut integer_count: usize = 0;
-    let mut fraction_count: usize = 0;
-    for &c in integer {
-        integer_count += 1;
-        let digit = c - b'0';
-        num.mantissa = num.mantissa.wrapping_mul(10).wrapping_add(digit as u64);
-    }
-    for &c in fraction {
-        fraction_count += 1;
-        let digit = c - b'0';
-        num.mantissa = num.mantissa.wrapping_mul(10).wrapping_add(digit as u64);
-    }
+{ unreachable!() 
 
-    if integer_count + fraction_count <= 19 {
-        // Can't overflow, since must be <= 19.
-        num.exponent = exponent.saturating_sub(fraction_count as i32);
-        Some(num)
-    } else {
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse the significant digits of the float and adjust the exponent.
@@ -59,63 +59,63 @@ fn parse_number<'a, Iter1, Iter2>(mut integer: Iter1, mut fraction: Iter2, expon
 where
     Iter1: Iterator<Item = &'a u8> + Clone,
     Iter2: Iterator<Item = &'a u8> + Clone,
-{
-    // NOTE: for performance, we do this in 2 passes:
-    if let Some(num) = parse_number_fast(integer.clone(), fraction.clone(), exponent) {
-        return num;
-    }
+{ unreachable!() 
 
-    // Can only add 19 digits.
-    let mut num = Number::default();
-    let mut count = 0;
-    while let Some(&c) = integer.next() {
-        count += 1;
-        if count == 20 {
-            // Only the integer digits affect the exponent.
-            num.many_digits = true;
-            num.exponent = exponent.saturating_add(into_i32(1 + integer.count()));
-            return num;
-        } else {
-            let digit = c - b'0';
-            num.mantissa = num.mantissa * 10 + digit as u64;
-        }
-    }
 
-    // Skip leading fraction zeros.
-    // This is required otherwise we might have a 0 mantissa and many digits.
-    let mut fraction_count: usize = 0;
-    if count == 0 {
-        for &c in &mut fraction {
-            fraction_count += 1;
-            if c != b'0' {
-                count += 1;
-                let digit = c - b'0';
-                num.mantissa = num.mantissa * 10 + digit as u64;
-                break;
-            }
-        }
-    }
-    for c in fraction {
-        fraction_count += 1;
-        count += 1;
-        if count == 20 {
-            num.many_digits = true;
-            // This can't wrap, since we have at most 20 digits.
-            // We've adjusted the exponent too high by `fraction_count - 1`.
-            // Note: -1 is due to incrementing this loop iteration, which we
-            // didn't use.
-            num.exponent = exponent.saturating_sub(fraction_count as i32 - 1);
-            return num;
-        } else {
-            let digit = c - b'0';
-            num.mantissa = num.mantissa * 10 + digit as u64;
-        }
-    }
 
-    // No truncated digits: easy.
-    // Cannot overflow: <= 20 digits.
-    num.exponent = exponent.saturating_sub(fraction_count as i32);
-    num
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse float from extracted float components.
@@ -148,37 +148,37 @@ where
     F: Float,
     Iter1: Iterator<Item = &'a u8> + Clone,
     Iter2: Iterator<Item = &'a u8> + Clone,
-{
-    // Parse the mantissa and attempt the fast and moderate-path algorithms.
-    let num = parse_number(integer.clone(), fraction.clone(), exponent);
-    // Try the fast-path algorithm.
-    if let Some(value) = num.try_fast_path() {
-        return value;
-    }
+{ unreachable!() 
 
-    // Now try the moderate path algorithm.
-    let mut fp = moderate_path::<F>(&num);
-    if fp.exp < 0 {
-        // Undo the invalid extended float biasing.
-        fp.exp -= F::INVALID_FP;
-        fp = slow::<F, _, _>(num, fp, integer, fraction);
-    }
 
-    // Unable to correctly round the float using the fast or moderate algorithms.
-    // Fallback to a slower, but always correct algorithm. If we have
-    // lossy, we can't be here.
-    extended_to_float::<F>(fp)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Wrapper for different moderate-path algorithms.
 /// A return exponent of `-1` indicates an invalid value.
 #[inline]
-pub fn moderate_path<F: Float>(num: &Number) -> ExtendedFloat {
-    #[cfg(not(feature = "compact"))]
-    return lemire::<F>(num);
+pub fn moderate_path<F: Float>(num: &Number) -> ExtendedFloat { unreachable!() 
 
-    #[cfg(feature = "compact")]
-    return bellerophon::<F>(num);
+
+
+
+
 }
 
 /// Convert usize into i32 without overflow.
@@ -186,16 +186,16 @@ pub fn moderate_path<F: Float>(num: &Number) -> ExtendedFloat {
 /// This is needed to ensure when adjusting the exponent relative to
 /// the mantissa we do not overflow for comically-long exponents.
 #[inline]
-fn into_i32(value: usize) -> i32 {
-    if value > i32::max_value() as usize {
-        i32::max_value()
-    } else {
-        value as i32
-    }
+fn into_i32(value: usize) -> i32 { unreachable!() 
+
+
+
+
+
 }
 
 // Add digit to mantissa.
 #[inline]
-pub fn add_digit(value: u64, digit: u8) -> Option<u64> {
-    value.checked_mul(10)?.checked_add(digit as u64)
+pub fn add_digit(value: u64, digit: u8) -> Option<u64> { unreachable!() 
+
 }

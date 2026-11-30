@@ -88,19 +88,19 @@ pub trait Object<'data>: read::private::Sealed {
     /// A value of `None` has a range of meanings: the file supports all
     /// sub-architectures, the file does not explicitly specify a
     /// sub-architecture, or the sub-architecture is currently unrecognized.
-    fn sub_architecture(&self) -> Option<SubArchitecture> {
-        None
-    }
+    fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
+
+}
 
     /// Get the endianness of the file.
     #[inline]
-    fn endianness(&self) -> Endianness {
-        if self.is_little_endian() {
-            Endianness::Little
-        } else {
-            Endianness::Big
-        }
-    }
+    fn endianness(&self) -> Endianness { unreachable!() 
+
+
+
+
+
+}
 
     /// Return true if the file is little endian, false if it is big endian.
     fn is_little_endian(&self) -> bool;
@@ -178,15 +178,15 @@ pub trait Object<'data>: read::private::Sealed {
     fn symbols(&self) -> Self::SymbolIterator<'_>;
 
     /// Get the symbol named `symbol_name`, if the symbol exists.
-    fn symbol_by_name<'file>(&'file self, symbol_name: &str) -> Option<Self::Symbol<'file>> {
-        self.symbol_by_name_bytes(symbol_name.as_bytes())
-    }
+    fn symbol_by_name<'file>(&'file self, symbol_name: &str) -> Option<Self::Symbol<'file>> { unreachable!() 
+
+}
 
     /// Like [`Self::symbol_by_name`], but allows names that are not UTF-8.
-    fn symbol_by_name_bytes<'file>(&'file self, symbol_name: &[u8]) -> Option<Self::Symbol<'file>> {
-        self.symbols()
-            .find(|sym| sym.name_bytes() == Ok(symbol_name))
-    }
+    fn symbol_by_name_bytes<'file>(&'file self, symbol_name: &[u8]) -> Option<Self::Symbol<'file>> { unreachable!() 
+
+
+}
 
     /// Get the dynamic linking symbol table, if any.
     ///
@@ -214,71 +214,71 @@ pub trait Object<'data>: read::private::Sealed {
     ///
     /// The map will only contain defined text and data symbols.
     /// The dynamic symbol table will only be used if there are no debugging symbols.
-    fn symbol_map(&self) -> SymbolMap<SymbolMapName<'data>> {
-        let mut symbols = Vec::new();
-        if let Some(table) = self.symbol_table().or_else(|| self.dynamic_symbol_table()) {
-            // Sometimes symbols share addresses. Collect them all then choose the "best".
-            let mut all_symbols = Vec::new();
-            for symbol in table.symbols() {
-                // Must have an address.
-                if !symbol.is_definition() {
-                    continue;
-                }
-                // Must have a name.
-                let name = match symbol.name() {
-                    Ok(name) => name,
-                    _ => continue,
-                };
-                if name.is_empty() {
-                    continue;
-                }
+    fn symbol_map(&self) -> SymbolMap<SymbolMapName<'data>> { unreachable!() 
 
-                // Lower is better.
-                let mut priority = 0u32;
 
-                // Prefer known kind.
-                match symbol.kind() {
-                    SymbolKind::Text | SymbolKind::Data => {}
-                    SymbolKind::Unknown => priority += 1,
-                    _ => continue,
-                }
-                priority *= 2;
 
-                // Prefer global visibility.
-                priority += match symbol.scope() {
-                    SymbolScope::Unknown => 3,
-                    SymbolScope::Compilation => 2,
-                    SymbolScope::Linkage => 1,
-                    SymbolScope::Dynamic => 0,
-                };
-                priority *= 4;
 
-                // Prefer later entries (earlier symbol is likely to be less specific).
-                let index = !0 - symbol.index().0;
 
-                // Tuple is ordered for sort.
-                all_symbols.push((symbol.address(), priority, index, name));
-            }
-            // Unstable sort is okay because tuple includes index.
-            all_symbols.sort_unstable();
 
-            let mut previous_address = !0;
-            for (address, _priority, _index, name) in all_symbols {
-                if address != previous_address {
-                    symbols.push(SymbolMapName::new(address, name));
-                    previous_address = address;
-                }
-            }
-        }
-        SymbolMap::new(symbols)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a map from addresses to symbol names and object file names.
     ///
     /// This is derived from Mach-O STAB entries.
-    fn object_map(&self) -> ObjectMap<'data> {
-        ObjectMap::default()
-    }
+    fn object_map(&self) -> ObjectMap<'data> { unreachable!() 
+
+}
 
     /// Get the imported symbols.
     fn imports(&self) -> Result<Vec<Import<'data>>>;
@@ -294,33 +294,33 @@ pub trait Object<'data>: read::private::Sealed {
 
     /// The UUID from a Mach-O [`LC_UUID`](crate::macho::LC_UUID) load command.
     #[inline]
-    fn mach_uuid(&self) -> Result<Option<[u8; 16]>> {
-        Ok(None)
-    }
+    fn mach_uuid(&self) -> Result<Option<[u8; 16]>> { unreachable!() 
+
+}
 
     /// The build ID from an ELF [`NT_GNU_BUILD_ID`](crate::elf::NT_GNU_BUILD_ID) note.
     #[inline]
-    fn build_id(&self) -> Result<Option<&'data [u8]>> {
-        Ok(None)
-    }
+    fn build_id(&self) -> Result<Option<&'data [u8]>> { unreachable!() 
+
+}
 
     /// The filename and CRC from a `.gnu_debuglink` section.
     #[inline]
-    fn gnu_debuglink(&self) -> Result<Option<(&'data [u8], u32)>> {
-        Ok(None)
-    }
+    fn gnu_debuglink(&self) -> Result<Option<(&'data [u8], u32)>> { unreachable!() 
+
+}
 
     /// The filename and build ID from a `.gnu_debugaltlink` section.
     #[inline]
-    fn gnu_debugaltlink(&self) -> Result<Option<(&'data [u8], &'data [u8])>> {
-        Ok(None)
-    }
+    fn gnu_debugaltlink(&self) -> Result<Option<(&'data [u8], &'data [u8])>> { unreachable!() 
+
+}
 
     /// The filename and GUID from the PE CodeView section.
     #[inline]
-    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> {
-        Ok(None)
-    }
+    fn pdb_info(&self) -> Result<Option<CodeView<'_>>> { unreachable!() 
+
+}
 
     /// Get the base address used for relative virtual addresses.
     ///
@@ -428,9 +428,9 @@ pub trait ObjectSection<'data>: read::private::Sealed {
     ///
     /// If no compression is detected, then returns the data unchanged.
     /// Returns `Err` if decompression fails.
-    fn uncompressed_data(&self) -> Result<Cow<'data, [u8]>> {
-        self.compressed_data()?.decompress()
-    }
+    fn uncompressed_data(&self) -> Result<Cow<'data, [u8]>> { unreachable!() 
+
+}
 
     /// Returns the name of the section.
     fn name_bytes(&self) -> Result<&'data [u8]>;
@@ -539,9 +539,9 @@ pub trait ObjectSymbol<'data>: read::private::Sealed {
     /// Returns the section index for the section containing this symbol.
     ///
     /// May return `None` if the symbol is not defined in a section.
-    fn section_index(&self) -> Option<SectionIndex> {
-        self.section().index()
-    }
+    fn section_index(&self) -> Option<SectionIndex> { unreachable!() 
+
+}
 
     /// Return true if the symbol is undefined.
     fn is_undefined(&self) -> bool;
@@ -583,7 +583,7 @@ impl Iterator for NoDynamicRelocationIterator {
     type Item = (u64, Relocation);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }

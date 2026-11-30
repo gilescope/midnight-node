@@ -44,10 +44,10 @@ pub trait Cmov {
     /// Move if zero.
     ///
     /// Moves `value` to `self` in constant-time if `condition` is equal to zero.
-    fn cmovz(&mut self, value: &Self, condition: Condition) {
-        let nz = masknz!(condition: Condition);
-        self.cmovnz(value, !nz);
-    }
+    fn cmovz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+
+}
 }
 
 /// Conditional move with equality comparison
@@ -55,11 +55,11 @@ pub trait CmovEq {
     /// Move if both inputs are not equal.
     ///
     /// Moves `input` to `output` in constant-time if `self` and `rhs` are NOT equal.
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        let mut tmp = 1u8;
-        self.cmoveq(rhs, 0u8, &mut tmp);
-        tmp.cmoveq(&1u8, input, output);
-    }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+
+
+}
 
     /// Move if both inputs are equal.
     ///
@@ -81,36 +81,36 @@ impl Cmov for u8 {
     }
 
     #[inline]
-    fn cmovz(&mut self, value: &Self, condition: Condition) {
-        let mut tmp = u16::from(*self);
-        tmp.cmovz(&u16::from(*value), condition);
-        debug_assert!(u8::try_from(tmp).is_ok());
-        *self = (tmp & 0xFF) as u8;
-    }
+    fn cmovz(&mut self, value: &Self, condition: Condition) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Cmov for u128 {
     #[inline]
-    fn cmovnz(&mut self, value: &Self, condition: Condition) {
-        let mut lo = (*self & 0xFFFF_FFFF_FFFF_FFFF) as u64;
-        let mut hi = (*self >> 64) as u64;
+    fn cmovnz(&mut self, value: &Self, condition: Condition) { unreachable!() 
 
-        lo.cmovnz(&((*value & 0xFFFF_FFFF_FFFF_FFFF) as u64), condition);
-        hi.cmovnz(&((*value >> 64) as u64), condition);
 
-        *self = u128::from(lo) | (u128::from(hi) << 64);
-    }
+
+
+
+
+
+}
 
     #[inline]
-    fn cmovz(&mut self, value: &Self, condition: Condition) {
-        let mut lo = (*self & 0xFFFF_FFFF_FFFF_FFFF) as u64;
-        let mut hi = (*self >> 64) as u64;
+    fn cmovz(&mut self, value: &Self, condition: Condition) { unreachable!() 
 
-        lo.cmovz(&((*value & 0xFFFF_FFFF_FFFF_FFFF) as u64), condition);
-        hi.cmovz(&((*value >> 64) as u64), condition);
 
-        *self = u128::from(lo) | (u128::from(hi) << 64);
-    }
+
+
+
+
+
+}
 }
 
 impl CmovEq for u8 {
@@ -120,33 +120,33 @@ impl CmovEq for u8 {
     }
 
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        u16::from(*self).cmovne(&u16::from(*rhs), input, output);
-    }
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+}
 }
 
 impl CmovEq for u128 {
     #[inline]
-    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        let lo = (*self & 0xFFFF_FFFF_FFFF_FFFF) as u64;
-        let hi = (*self >> 64) as u64;
+    fn cmovne(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
 
-        let mut tmp = 1u8;
-        lo.cmovne(&((*rhs & 0xFFFF_FFFF_FFFF_FFFF) as u64), 0, &mut tmp);
-        hi.cmovne(&((*rhs >> 64) as u64), 0, &mut tmp);
-        tmp.cmoveq(&0, input, output);
-    }
+
+
+
+
+
+
+}
 
     #[inline]
-    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        let lo = (*self & 0xFFFF_FFFF_FFFF_FFFF) as u64;
-        let hi = (*self >> 64) as u64;
+    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
 
-        let mut tmp = 1u8;
-        lo.cmovne(&((*rhs & 0xFFFF_FFFF_FFFF_FFFF) as u64), 0, &mut tmp);
-        hi.cmovne(&((*rhs >> 64) as u64), 0, &mut tmp);
-        tmp.cmoveq(&1, input, output);
-    }
+
+
+
+
+
+
+}
 }
 
 /// Impl `Cmov*` by first casting to unsigned then using the unsigned `Cmov` impls
@@ -308,30 +308,30 @@ impl_cmov_traits_for_nonzero_integers!(
 
 impl Cmov for cmp::Ordering {
     #[inline]
-    fn cmovnz(&mut self, src: &Self, condition: Condition) {
-        // `Ordering` is `#[repr(i8)]` where:
-        //
-        // - `Less` => -1
-        // - `Equal` => 0
-        // - `Greater` => 1
-        //
-        // Given this, it's possible to operate on orderings as if they're `i8`, which allows us to
-        // use the `CtSelect` impl on `i8` to select between them.
-        let mut n = *self as i8;
-        n.cmovnz(&(*src as i8), condition);
+    fn cmovnz(&mut self, src: &Self, condition: Condition) { unreachable!() 
 
-        // SAFETY: `Ordering` is `#[repr(i8)]` and `ret` has been assigned to
-        // a value which was originally a valid `Ordering` then cast to `i8`
-        #[allow(trivial_casts, unsafe_code)]
-        unsafe {
-            *self = *(&raw const n).cast::<Self>();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CmovEq for cmp::Ordering {
     #[inline]
-    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) {
-        (*self as i8).cmoveq(&(*rhs as i8), input, output);
-    }
+    fn cmoveq(&self, rhs: &Self, input: Condition, output: &mut Condition) { unreachable!() 
+
+}
 }

@@ -48,87 +48,87 @@ impl Add for Limb {
     type Output = Self;
 
     #[inline]
-    fn add(self, rhs: Self) -> Self {
-        self.checked_add(&rhs)
-            .expect("attempted to add with overflow")
-    }
+    fn add(self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Add<&Self> for Limb {
     type Output = Self;
 
     #[inline]
-    fn add(self, rhs: &Self) -> Self {
-        self + *rhs
-    }
+    fn add(self, rhs: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl AddAssign for Limb {
     #[inline]
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Limb> for Limb {
     #[inline]
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + *other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign for Wrapping<Limb> {
     #[inline]
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Wrapping<Limb>> for Wrapping<Limb> {
     #[inline]
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign for Checked<Limb> {
     #[inline]
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Checked<Limb>> for Checked<Limb> {
     #[inline]
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl CheckedAdd for Limb {
     #[inline]
-    fn checked_add(&self, rhs: &Self) -> CtOption<Self> {
-        let (result, carry) = self.overflowing_add(*rhs);
-        CtOption::new(result, carry.is_zero())
-    }
+    fn checked_add(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl WrappingAdd for Limb {
     #[inline]
-    fn wrapping_add(&self, v: &Self) -> Self {
-        self.wrapping_add(*v)
-    }
+    fn wrapping_add(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl AddMod for Limb {
     type Output = Self;
 
-    fn add_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output {
-        let (res, carry) = self.carrying_add(*rhs, Limb::ZERO);
-        let (out, borrow) = res.borrowing_sub(p.get(), Limb::ZERO);
-        let revert = borrow.lsb_to_choice().and(carry.is_zero());
-        Self::select(out, res, revert)
-    }
+    fn add_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

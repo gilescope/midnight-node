@@ -43,21 +43,21 @@ impl Request {
 
     /// Get the method.
     #[inline]
-    pub fn method(&self) -> &Method {
-        self.inner.method()
-    }
+    pub fn method(&self) -> &Method { unreachable!() 
+
+}
 
     /// Get a mutable reference to the method.
     #[inline]
-    pub fn method_mut(&mut self) -> &mut Method {
-        self.inner.method_mut()
-    }
+    pub fn method_mut(&mut self) -> &mut Method { unreachable!() 
+
+}
 
     /// Get the url.
     #[inline]
-    pub fn url(&self) -> &Url {
-        self.inner.url()
-    }
+    pub fn url(&self) -> &Url { unreachable!() 
+
+}
 
     /// Get a mutable reference to the url.
     #[inline]
@@ -67,9 +67,9 @@ impl Request {
 
     /// Get the headers.
     #[inline]
-    pub fn headers(&self) -> &HeaderMap {
-        self.inner.headers()
-    }
+    pub fn headers(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     /// Get a mutable reference to the headers.
     #[inline]
@@ -79,21 +79,21 @@ impl Request {
 
     /// Get the http version.
     #[inline]
-    pub fn version(&self) -> Version {
-        self.inner.version()
-    }
+    pub fn version(&self) -> Version { unreachable!() 
+
+}
 
     /// Get a mutable reference to the http version.
     #[inline]
-    pub fn version_mut(&mut self) -> &mut Version {
-        self.inner.version_mut()
-    }
+    pub fn version_mut(&mut self) -> &mut Version { unreachable!() 
+
+}
 
     /// Get the body.
     #[inline]
-    pub fn body(&self) -> Option<&Body> {
-        self.body.as_ref()
-    }
+    pub fn body(&self) -> Option<&Body> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the body.
     #[inline]
@@ -103,37 +103,37 @@ impl Request {
 
     /// Get the timeout.
     #[inline]
-    pub fn timeout(&self) -> Option<&Duration> {
-        self.inner.timeout()
-    }
+    pub fn timeout(&self) -> Option<&Duration> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the timeout.
     #[inline]
-    pub fn timeout_mut(&mut self) -> &mut Option<Duration> {
-        self.inner.timeout_mut()
-    }
+    pub fn timeout_mut(&mut self) -> &mut Option<Duration> { unreachable!() 
+
+}
 
     /// Attempts to clone the `Request`.
     ///
     /// None is returned if a body is which can not be cloned. This can be because the body is a
     /// stream.
-    pub fn try_clone(&self) -> Option<Request> {
-        let body = if let Some(ref body) = self.body.as_ref() {
-            if let Some(body) = body.try_clone() {
-                Some(body)
-            } else {
-                return None;
-            }
-        } else {
-            None
-        };
-        let mut req = Request::new(self.method().clone(), self.url().clone());
-        *req.timeout_mut() = self.timeout().copied();
-        *req.headers_mut() = self.headers().clone();
-        *req.version_mut() = self.version().clone();
-        req.body = body;
-        Some(req)
-    }
+    pub fn try_clone(&self) -> Option<Request> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn into_async(self) -> (async_impl::Request, Option<body::Sender>) {
         use crate::header::CONTENT_LENGTH;
@@ -169,12 +169,12 @@ impl RequestBuilder {
     }
 
     /// Assemble a builder starting from an existing `Client` and a `Request`.
-    pub fn from_parts(client: Client, request: Request) -> RequestBuilder {
-        RequestBuilder {
-            client,
-            request: crate::Result::Ok(request),
-        }
-    }
+    pub fn from_parts(client: Client, request: Request) -> RequestBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Add a `Header` to this Request.
     ///
@@ -256,12 +256,12 @@ impl RequestBuilder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn headers(mut self, headers: crate::header::HeaderMap) -> RequestBuilder {
-        if let Ok(ref mut req) = self.request {
-            crate::util::replace_headers(req.headers_mut(), headers);
-        }
-        self
-    }
+    pub fn headers(mut self, headers: crate::header::HeaderMap) -> RequestBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Enable HTTP basic authentication.
     ///
@@ -297,10 +297,10 @@ impl RequestBuilder {
     pub fn bearer_auth<T>(self, token: T) -> RequestBuilder
     where
         T: fmt::Display,
-    {
-        let header_value = format!("Bearer {token}");
-        self.header_sensitive(crate::header::AUTHORIZATION, &*header_value, true)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the request body.
     ///
@@ -357,12 +357,12 @@ impl RequestBuilder {
     /// The timeout is applied from when the request starts connecting until the
     /// response body has finished. It affects only this request and overrides
     /// the timeout configured using `ClientBuilder::timeout()`.
-    pub fn timeout(mut self, timeout: Duration) -> RequestBuilder {
-        if let Ok(ref mut req) = self.request {
-            *req.timeout_mut() = Some(timeout);
-        }
-        self
-    }
+    pub fn timeout(mut self, timeout: Duration) -> RequestBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Modify the query string of the URL.
     ///
@@ -394,35 +394,35 @@ impl RequestBuilder {
     /// # Errors
     /// This method will fail if the object you provide cannot be serialized
     /// into a query string.
-    pub fn query<T: Serialize + ?Sized>(mut self, query: &T) -> RequestBuilder {
-        let mut error = None;
-        if let Ok(ref mut req) = self.request {
-            let url = req.url_mut();
-            let mut pairs = url.query_pairs_mut();
-            let serializer = serde_urlencoded::Serializer::new(&mut pairs);
+    pub fn query<T: Serialize + ?Sized>(mut self, query: &T) -> RequestBuilder { unreachable!() 
 
-            if let Err(err) = query.serialize(serializer) {
-                error = Some(crate::error::builder(err));
-            }
-        }
-        if let Ok(ref mut req) = self.request {
-            if let Some("") = req.url().query() {
-                req.url_mut().set_query(None);
-            }
-        }
-        if let Some(err) = error {
-            self.request = Err(err);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set HTTP version
-    pub fn version(mut self, version: Version) -> RequestBuilder {
-        if let Ok(ref mut req) = self.request {
-            *req.version_mut() = version;
-        }
-        self
-    }
+    pub fn version(mut self, version: Version) -> RequestBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Send a form body.
     ///
@@ -450,26 +450,26 @@ impl RequestBuilder {
     ///
     /// This method fails if the passed value cannot be serialized into
     /// url encoded format
-    pub fn form<T: Serialize + ?Sized>(mut self, form: &T) -> RequestBuilder {
-        let mut error = None;
-        if let Ok(ref mut req) = self.request {
-            match serde_urlencoded::to_string(form) {
-                Ok(body) => {
-                    req.headers_mut()
-                        .entry(CONTENT_TYPE)
-                        .or_insert(HeaderValue::from_static(
-                            "application/x-www-form-urlencoded",
-                        ));
-                    *req.body_mut() = Some(body.into());
-                }
-                Err(err) => error = Some(crate::error::builder(err)),
-            }
-        }
-        if let Some(err) = error {
-            self.request = Err(err);
-        }
-        self
-    }
+    pub fn form<T: Serialize + ?Sized>(mut self, form: &T) -> RequestBuilder { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Send a JSON body.
     ///
@@ -504,25 +504,25 @@ impl RequestBuilder {
     /// fail, or if `T` contains a map with non-string keys.
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn json<T: Serialize + ?Sized>(mut self, json: &T) -> RequestBuilder {
-        let mut error = None;
-        if let Ok(ref mut req) = self.request {
-            match serde_json::to_vec(json) {
-                Ok(body) => {
-                    if !req.headers().contains_key(CONTENT_TYPE) {
-                        req.headers_mut()
-                            .insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
-                    }
-                    *req.body_mut() = Some(body.into());
-                }
-                Err(err) => error = Some(crate::error::builder(err)),
-            }
-        }
-        if let Some(err) = error {
-            self.request = Err(err);
-        }
-        self
-    }
+    pub fn json<T: Serialize + ?Sized>(mut self, json: &T) -> RequestBuilder { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sends a multipart/form-data body.
     ///
@@ -545,34 +545,34 @@ impl RequestBuilder {
     /// See [`multipart`](multipart/) for more examples.
     #[cfg(feature = "multipart")]
     #[cfg_attr(docsrs, doc(cfg(feature = "multipart")))]
-    pub fn multipart(self, mut multipart: multipart::Form) -> RequestBuilder {
-        let mut builder = self.header(
-            CONTENT_TYPE,
-            format!("multipart/form-data; boundary={}", multipart.boundary()).as_str(),
-        );
-        if let Ok(ref mut req) = builder.request {
-            *req.body_mut() = Some(match multipart.compute_length() {
-                Some(length) => Body::sized(multipart.reader(), length),
-                None => Body::new(multipart.reader()),
-            })
-        }
-        builder
-    }
+    pub fn multipart(self, mut multipart: multipart::Form) -> RequestBuilder { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Build a `Request`, which can be inspected, modified and executed with
     /// `Client::execute()`.
-    pub fn build(self) -> crate::Result<Request> {
-        self.request
-    }
+    pub fn build(self) -> crate::Result<Request> { unreachable!() 
+
+}
 
     /// Build a `Request`, which can be inspected, modified and executed with
     /// `Client::execute()`.
     ///
     /// This is similar to [`RequestBuilder::build()`], but also returns the
     /// embedded `Client`.
-    pub fn build_split(self) -> (Client, crate::Result<Request>) {
-        (self.client, self.request)
-    }
+    pub fn build_split(self) -> (Client, crate::Result<Request>) { unreachable!() 
+
+}
 
     /// Constructs the Request and sends it the target URL, returning a Response.
     ///
@@ -628,16 +628,16 @@ impl RequestBuilder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn try_clone(&self) -> Option<RequestBuilder> {
-        self.request
-            .as_ref()
-            .ok()
-            .and_then(|req| req.try_clone())
-            .map(|req| RequestBuilder {
-                client: self.client.clone(),
-                request: Ok(req),
-            })
-    }
+    pub fn try_clone(&self) -> Option<RequestBuilder> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> TryFrom<HttpRequest<T>> for Request
@@ -646,37 +646,37 @@ where
 {
     type Error = crate::Error;
 
-    fn try_from(req: HttpRequest<T>) -> crate::Result<Self> {
-        let (parts, body) = req.into_parts();
-        let Parts {
-            method,
-            uri,
-            headers,
-            ..
-        } = parts;
-        let url = Url::parse(&uri.to_string()).map_err(crate::error::builder)?;
-        let mut inner = async_impl::Request::new(method, url);
-        crate::util::replace_headers(inner.headers_mut(), headers);
-        Ok(Request {
-            body: Some(body.into()),
-            inner,
-        })
-    }
+    fn try_from(req: HttpRequest<T>) -> crate::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Request {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt_request_fields(&mut f.debug_struct("Request"), self).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 fn fmt_request_fields<'a, 'b>(
     f: &'a mut fmt::DebugStruct<'a, 'b>,
     req: &Request,
-) -> &'a mut fmt::DebugStruct<'a, 'b> {
-    f.field("method", req.method())
-        .field("url", req.url())
-        .field("headers", req.headers())
+) -> &'a mut fmt::DebugStruct<'a, 'b> { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

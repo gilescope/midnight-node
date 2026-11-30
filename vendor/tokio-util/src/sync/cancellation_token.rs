@@ -104,43 +104,43 @@ pin_project! {
 // ===== impl CancellationToken =====
 
 impl core::fmt::Debug for CancellationToken {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("CancellationToken")
-            .field("is_cancelled", &self.is_cancelled())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl Clone for CancellationToken {
     /// Creates a clone of the [`CancellationToken`] which will get cancelled
     /// whenever the current token gets cancelled, and vice versa.
-    fn clone(&self) -> Self {
-        tree_node::increase_handle_refcount(&self.inner);
-        CancellationToken {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Drop for CancellationToken {
-    fn drop(&mut self) {
-        tree_node::decrease_handle_refcount(&self.inner);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl Default for CancellationToken {
-    fn default() -> CancellationToken {
-        CancellationToken::new()
-    }
+    fn default() -> CancellationToken { unreachable!() 
+
+}
 }
 
 impl CancellationToken {
     /// Creates a new [`CancellationToken`] in the non-cancelled state.
-    pub fn new() -> CancellationToken {
-        CancellationToken {
-            inner: Arc::new(tree_node::TreeNode::new()),
-        }
-    }
+    pub fn new() -> CancellationToken { unreachable!() 
+
+
+
+}
 
     /// Creates a [`CancellationToken`] which will get cancelled whenever the
     /// current token gets cancelled. Unlike a cloned [`CancellationToken`],
@@ -181,11 +181,11 @@ impl CancellationToken {
     ///     assert_eq!(5, join_handle.await.unwrap());
     /// }
     /// ```
-    pub fn child_token(&self) -> CancellationToken {
-        CancellationToken {
-            inner: tree_node::child_node(&self.inner),
-        }
-    }
+    pub fn child_token(&self) -> CancellationToken { unreachable!() 
+
+
+
+}
 
     /// Cancel the [`CancellationToken`] and all child tokens which had been
     /// derived from it.
@@ -197,14 +197,14 @@ impl CancellationToken {
     /// receive `true` from `is_cancelled` on one child node, and then receive
     /// `false` from `is_cancelled` on another child node. However, once the
     /// call to `cancel` returns, all child nodes have been fully cancelled.
-    pub fn cancel(&self) {
-        tree_node::cancel(&self.inner);
-    }
+    pub fn cancel(&self) { unreachable!() 
+
+}
 
     /// Returns `true` if the `CancellationToken` is cancelled.
-    pub fn is_cancelled(&self) -> bool {
-        tree_node::is_cancelled(&self.inner)
-    }
+    pub fn is_cancelled(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a [`Future`] that gets fulfilled when cancellation is requested.
     ///
@@ -220,12 +220,12 @@ impl CancellationToken {
     /// # Cancellation safety
     ///
     /// This method is cancel safe.
-    pub fn cancelled(&self) -> WaitForCancellationFuture<'_> {
-        WaitForCancellationFuture {
-            cancellation_token: self,
-            future: self.inner.notified(),
-        }
-    }
+    pub fn cancelled(&self) -> WaitForCancellationFuture<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a [`Future`] that gets fulfilled when cancellation is requested.
     ///
@@ -244,25 +244,25 @@ impl CancellationToken {
     /// # Cancellation safety
     ///
     /// This method is cancel safe.
-    pub fn cancelled_owned(self) -> WaitForCancellationFutureOwned {
-        WaitForCancellationFutureOwned::new(self)
-    }
+    pub fn cancelled_owned(self) -> WaitForCancellationFutureOwned { unreachable!() 
+
+}
 
     /// Creates a [`DropGuard`] for this token.
     ///
     /// Returned guard will cancel this token (and all its children) on drop
     /// unless disarmed.
-    pub fn drop_guard(self) -> DropGuard {
-        DropGuard { inner: Some(self) }
-    }
+    pub fn drop_guard(self) -> DropGuard { unreachable!() 
+
+}
 
     /// Creates a [`DropGuardRef`] for this token.
     ///
     /// Returned guard will cancel this token (and all its children) on drop
     /// unless disarmed.
-    pub fn drop_guard_ref(&self) -> DropGuardRef<'_> {
-        DropGuardRef { inner: Some(self) }
-    }
+    pub fn drop_guard_ref(&self) -> DropGuardRef<'_> { unreachable!() 
+
+}
 
     /// Runs a future to completion and returns its result wrapped inside of an `Option`
     /// unless the [`CancellationToken`] is cancelled. In that case the function returns
@@ -280,17 +280,17 @@ impl CancellationToken {
     pub async fn run_until_cancelled<F>(&self, fut: F) -> Option<F::Output>
     where
         F: Future,
-    {
-        if self.is_cancelled() {
-            None
-        } else {
-            RunUntilCancelledFuture {
-                cancellation: self.cancelled(),
-                future: fut,
-            }
-            .await
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Runs a future to completion and returns its result wrapped inside of an `Option`
     /// unless the [`CancellationToken`] is cancelled. In that case the function returns
@@ -310,106 +310,106 @@ impl CancellationToken {
     pub async fn run_until_cancelled_owned<F>(self, fut: F) -> Option<F::Output>
     where
         F: Future,
-    {
-        self.run_until_cancelled(fut).await
-    }
+    { unreachable!() 
+
+}
 }
 
 // ===== impl WaitForCancellationFuture =====
 
 impl<'a> core::fmt::Debug for WaitForCancellationFuture<'a> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("WaitForCancellationFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Future for WaitForCancellationFuture<'a> {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        let mut this = self.project();
-        loop {
-            if this.cancellation_token.is_cancelled() {
-                return Poll::Ready(());
-            }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-            // No wakeups can be lost here because there is always a call to
-            // `is_cancelled` between the creation of the future and the call to
-            // `poll`, and the code that sets the cancelled flag does so before
-            // waking the `Notified`.
-            if this.future.as_mut().poll(cx).is_pending() {
-                return Poll::Pending;
-            }
 
-            this.future.set(this.cancellation_token.inner.notified());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl WaitForCancellationFutureOwned =====
 
 impl core::fmt::Debug for WaitForCancellationFutureOwned {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("WaitForCancellationFutureOwned").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl WaitForCancellationFutureOwned {
-    fn new(cancellation_token: CancellationToken) -> Self {
-        WaitForCancellationFutureOwned {
-            // cancellation_token holds a heap allocation and is guaranteed to have a
-            // stable deref, thus it would be ok to move the cancellation_token while
-            // the future holds a reference to it.
-            //
-            // # Safety
-            //
-            // cancellation_token is dropped after future due to the field ordering.
-            future: MaybeDangling::new(unsafe { Self::new_future(&cancellation_token) }),
-            cancellation_token,
-        }
-    }
+    fn new(cancellation_token: CancellationToken) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// # Safety
     /// The returned future must be destroyed before the cancellation token is
     /// destroyed.
     unsafe fn new_future(
         cancellation_token: &CancellationToken,
-    ) -> tokio::sync::futures::Notified<'static> {
-        let inner_ptr = Arc::as_ptr(&cancellation_token.inner);
-        // SAFETY: The `Arc::as_ptr` method guarantees that `inner_ptr` remains
-        // valid until the strong count of the Arc drops to zero, and the caller
-        // guarantees that they will drop the future before that happens.
-        (*inner_ptr).notified()
-    }
+    ) -> tokio::sync::futures::Notified<'static> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Future for WaitForCancellationFutureOwned {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        let mut this = self.project();
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-        loop {
-            if this.cancellation_token.is_cancelled() {
-                return Poll::Ready(());
-            }
 
-            // No wakeups can be lost here because there is always a call to
-            // `is_cancelled` between the creation of the future and the call to
-            // `poll`, and the code that sets the cancelled flag does so before
-            // waking the `Notified`.
-            if this.future.as_mut().poll(cx).is_pending() {
-                return Poll::Pending;
-            }
 
-            // # Safety
-            //
-            // cancellation_token is dropped after future due to the field ordering.
-            this.future.set(MaybeDangling::new(unsafe {
-                Self::new_future(this.cancellation_token)
-            }));
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -426,27 +426,27 @@ pin_project! {
 }
 
 impl<'a, F: Future> RunUntilCancelledFuture<'a, F> {
-    pub(crate) fn new(cancellation_token: &'a CancellationToken, future: F) -> Self {
-        Self {
-            cancellation: cancellation_token.cancelled(),
-            future,
-        }
-    }
+    pub(crate) fn new(cancellation_token: &'a CancellationToken, future: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, F: Future> Future for RunUntilCancelledFuture<'a, F> {
     type Output = Option<F::Output>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        if let Poll::Ready(res) = this.future.poll(cx) {
-            Poll::Ready(Some(res))
-        } else if this.cancellation.poll(cx).is_ready() {
-            Poll::Ready(None)
-        } else {
-            Poll::Pending
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -465,23 +465,23 @@ pin_project! {
 impl<F: Future> Future for RunUntilCancelledFutureOwned<F> {
     type Output = Option<F::Output>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        if let Poll::Ready(res) = this.future.poll(cx) {
-            Poll::Ready(Some(res))
-        } else if this.cancellation.poll(cx).is_ready() {
-            Poll::Ready(None)
-        } else {
-            Poll::Pending
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Future> RunUntilCancelledFutureOwned<F> {
-    pub(crate) fn new(cancellation_token: CancellationToken, future: F) -> Self {
-        Self {
-            cancellation: cancellation_token.cancelled_owned(),
-            future,
-        }
-    }
+    pub(crate) fn new(cancellation_token: CancellationToken, future: F) -> Self { unreachable!() 
+
+
+
+
+}
 }

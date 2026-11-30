@@ -329,10 +329,10 @@ impl AsRef<[u8]> for Digest {
 }
 
 impl core::fmt::Debug for Digest {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(fmt, "{:?}:", self.algorithm)?;
-        debug::write_hex_bytes(fmt, self.as_ref())
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// A digest algorithm.
@@ -387,9 +387,9 @@ impl Algorithm {
     /// SHA-512/256), this is equal to the length before truncation. This is
     /// mostly helpful for determining the size of an HMAC key that is
     /// appropriate for the digest algorithm.
-    pub fn chaining_len(&self) -> usize {
-        self.chaining_len
-    }
+    pub fn chaining_len(&self) -> usize { unreachable!() 
+
+}
 
     /// The length of a finalized digest.
     pub fn output_len(&self) -> usize {

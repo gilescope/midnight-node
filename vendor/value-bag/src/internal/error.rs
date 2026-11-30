@@ -11,11 +11,11 @@ impl<'v> ValueBag<'v> {
     pub fn capture_error<T>(value: &'v T) -> Self
     where
         T: error::Error + 'static,
-    {
-        ValueBag {
-            inner: Internal::Error(value),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Get a value from an erased value.
     #[inline]
@@ -27,13 +27,13 @@ impl<'v> ValueBag<'v> {
 
     /// Try get an error from this value.
     #[inline]
-    pub fn to_borrowed_error(&self) -> Option<&'v (dyn Error + 'static)> {
-        match self.inner {
-            Internal::Error(value) => Some(value.as_super()),
-            Internal::AnonError(value) => Some(value),
-            _ => None,
-        }
-    }
+    pub fn to_borrowed_error(&self) -> Option<&'v (dyn Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "error")]
@@ -44,13 +44,13 @@ pub(crate) trait DowncastError {
 
 #[cfg(feature = "error")]
 impl<T: error::Error + 'static> DowncastError for T {
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
+    fn as_any(&self) -> &dyn Any { unreachable!() 
 
-    fn as_super(&self) -> &(dyn error::Error + 'static) {
-        self
-    }
+}
+
+    fn as_super(&self) -> &(dyn error::Error + 'static) { unreachable!() 
+
+}
 }
 
 impl<'s, 'f> Slot<'s, 'f> {
@@ -60,14 +60,14 @@ impl<'s, 'f> Slot<'s, 'f> {
     pub fn fill_error<T>(self, value: T) -> Result<(), crate::Error>
     where
         T: error::Error + 'static,
-    {
-        self.fill(|visitor| visitor.error(&value))
-    }
+    { unreachable!() 
+
+}
 
     /// Fill the slot with an error.
-    pub fn fill_dyn_error(self, value: &(dyn error::Error + 'static)) -> Result<(), crate::Error> {
-        self.fill(|visitor| visitor.error(value))
-    }
+    pub fn fill_dyn_error(self, value: &(dyn error::Error + 'static)) -> Result<(), crate::Error> { unreachable!() 
+
+}
 }
 
 pub use self::error::Error;
@@ -83,51 +83,51 @@ pub(crate) mod owned {
     }
 
     impl fmt::Display for OwnedError {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            fmt::Display::fmt(&self.display, f)
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl error::Error for OwnedError {
-        fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-            if let Some(ref source) = self.source {
-                Some(&**source)
-            } else {
-                None
-            }
-        }
+        fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
     }
 
-    pub(crate) fn buffer(err: &(dyn error::Error + 'static)) -> OwnedError {
-        OwnedError {
-            display: err.to_string().into(),
-            source: err.source().map(buffer).map(Box::new),
-        }
-    }
+    pub(crate) fn buffer(err: &(dyn error::Error + 'static)) -> OwnedError { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'v> From<&'v (dyn error::Error + 'static)> for ValueBag<'v> {
     #[inline]
-    fn from(v: &'v (dyn error::Error + 'static)) -> Self {
-        ValueBag::from_dyn_error(v)
-    }
+    fn from(v: &'v (dyn error::Error + 'static)) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> From<Option<&'v (dyn error::Error + 'static)>> for ValueBag<'v> {
     #[inline]
-    fn from(v: Option<&'v (dyn error::Error + 'static)>) -> Self {
-        ValueBag::from_option(v)
-    }
+    fn from(v: Option<&'v (dyn error::Error + 'static)>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'v> TryFrom<ValueBag<'v>> for &'v (dyn error::Error + 'static) {
     type Error = crate::Error;
 
     #[inline]
-    fn try_from(v: ValueBag<'v>) -> Result<Self, Self::Error> {
-        v.to_borrowed_error()
-            .ok_or_else(|| Self::Error::msg("conversion failed"))
-    }
+    fn try_from(v: ValueBag<'v>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl<'v, 'u> From<&'v &'u (dyn error::Error + 'static)> for ValueBag<'v>
@@ -135,9 +135,9 @@ where
     'u: 'v,
 {
     #[inline]
-    fn from(v: &'v &'u (dyn error::Error + 'static)) -> Self {
-        ValueBag::from_dyn_error(*v)
-    }
+    fn from(v: &'v &'u (dyn error::Error + 'static)) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -81,42 +81,42 @@ impl serde::Serialize for MalformedAddress {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        let bech32 = self
-            .to_address()
-            .to_bech32(None)
-            .map_err(|e| serde::ser::Error::custom(format!("to_bech32: {:?}", e)))?;
-        serializer.serialize_str(&bech32)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for MalformedAddress {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let bech32 = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        match Address::from_bech32(&bech32).map(|addr| addr.0)
-        {
-            Ok(AddrType::Malformed(malformed_address)) => Ok(malformed_address),
-            _ => Err(serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&bech32),
-                &"bech32 malformed address string",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for MalformedAddress {
-    fn schema_name() -> String {
-        String::from("MalformedAddress")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Eq, Ord, PartialEq, PartialOrd)]
@@ -246,39 +246,39 @@ impl serde::Serialize for Address {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let bech32 = self
-            .to_bech32(None)
-            .map_err(|e| serde::ser::Error::custom(format!("to_bech32: {:?}", e)))?;
-        serializer.serialize_str(&bech32)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for Address {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let bech32 = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        Address::from_bech32(&bech32).map_err(|_e| {
-            serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&bech32),
-                &"bech32 address string",
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for Address {
-    fn schema_name() -> String {
-        String::from("Address")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 // to/from_bytes() are the raw encoding without a wrapping CBOR Bytes tag
@@ -688,44 +688,44 @@ impl serde::Serialize for RewardAddress {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let bech32 = self
-            .to_address()
-            .to_bech32(None)
-            .map_err(|e| serde::ser::Error::custom(format!("to_bech32: {:?}", e)))?;
-        serializer.serialize_str(&bech32)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for RewardAddress {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'de>,
-    {
-        let bech32 = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        match Address::from_bech32(&bech32)
-            .ok()
-            .map(|addr| RewardAddress::from_address(&addr))
-        {
-            Some(Some(ra)) => Ok(ra),
-            _ => Err(serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&bech32),
-                &"bech32 reward address string",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for RewardAddress {
-    fn schema_name() -> String {
-        String::from("RewardAddress")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 // needed since we treat RewardAccount like RewardAddress

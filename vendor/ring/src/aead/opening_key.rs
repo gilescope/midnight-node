@@ -36,23 +36,23 @@ pub struct OpeningKey<N: NonceSequence> {
 }
 
 impl<N: NonceSequence> BoundKey<N> for OpeningKey<N> {
-    fn new(key: UnboundKey, nonce_sequence: N) -> Self {
-        Self {
-            key: key.into_inner(),
-            nonce_sequence,
-        }
-    }
+    fn new(key: UnboundKey, nonce_sequence: N) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn algorithm(&self) -> &'static Algorithm {
-        self.key.algorithm()
-    }
+    fn algorithm(&self) -> &'static Algorithm { unreachable!() 
+
+}
 }
 
 impl<N: NonceSequence> core::fmt::Debug for OpeningKey<N> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        self.key.fmt_debug("OpeningKey", f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<N: NonceSequence> OpeningKey<N> {
@@ -75,10 +75,10 @@ impl<N: NonceSequence> OpeningKey<N> {
     ) -> Result<&'in_out mut [u8], error::Unspecified>
     where
         A: AsRef<[u8]>,
-    {
-        self.key
-            .open_in_place(self.nonce_sequence.advance()?, aad, in_out)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Authenticates and decrypts (“opens”) data in place, with a shift.
     ///
@@ -132,12 +132,12 @@ impl<N: NonceSequence> OpeningKey<N> {
     ) -> Result<&'in_out mut [u8], error::Unspecified>
     where
         A: AsRef<[u8]>,
-    {
-        self.key.open_within(
-            self.nonce_sequence.advance()?,
-            aad,
-            in_out,
-            ciphertext_and_tag,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

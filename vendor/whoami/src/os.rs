@@ -80,15 +80,15 @@ pub(crate) trait Target: Sized {
 
     /// Return the user's account name (usually just the username, but may
     /// include an account server hostname).
-    fn account(self) -> Result<OsString> {
-        self.username()
-    }
+    fn account(self) -> Result<OsString> { unreachable!() 
+
+}
 }
 
 // This is only used on some platforms
 #[allow(dead_code)]
-fn err_missing_record() -> Error {
-    Error::new(ErrorKind::NotFound, "Missing record")
+fn err_missing_record() -> Error { unreachable!() 
+
 }
 
 // This is only used on some platforms
@@ -105,32 +105,32 @@ fn err_empty_record() -> Error {
 
 // This is only used on some platforms
 #[allow(dead_code)]
-fn unix_lang() -> Result<String> {
-    let check_var = |var| {
-        env::var(var).map_err(|e| {
-            let kind = match e {
-                VarError::NotPresent => ErrorKind::NotFound,
-                VarError::NotUnicode(_) => ErrorKind::InvalidData,
-            };
-            Error::new(kind, e)
-        })
-    };
+fn unix_lang() -> Result<String> { unreachable!() 
 
-    // Uses priority defined in
-    // <https://www.gnu.org/software/gettext/manual/html_node/Locale-Environment-Variables.html>
-    let locale = check_var("LC_ALL").or_else(|_| check_var("LANG"));
 
-    // The LANGUAGE environment variable takes precedence if and only if
-    // localization is enabled, i.e., LC_ALL / LANG is not "C".
-    // <https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html>
-    let langs = match &locale {
-        Ok(loc) if loc != "C" => check_var("LANGUAGE").or(locale),
-        _ => locale,
-    }?;
 
-    if langs.is_empty() {
-        return Err(err_empty_record());
-    }
 
-    Ok(langs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

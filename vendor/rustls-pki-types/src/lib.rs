@@ -149,23 +149,23 @@ impl zeroize::Zeroize for PrivateKeyDer<'static> {
 impl PrivateKeyDer<'_> {
     /// Clone the private key to a `'static` value
     #[cfg(feature = "alloc")]
-    pub fn clone_key(&self) -> PrivateKeyDer<'static> {
-        use PrivateKeyDer::*;
-        match self {
-            Pkcs1(key) => Pkcs1(key.clone_key()),
-            Sec1(key) => Sec1(key.clone_key()),
-            Pkcs8(key) => Pkcs8(key.clone_key()),
-        }
-    }
+    pub fn clone_key(&self) -> PrivateKeyDer<'static> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Yield the DER-encoded bytes of the private key
-    pub fn secret_der(&self) -> &[u8] {
-        match self {
-            PrivateKeyDer::Pkcs1(key) => key.secret_pkcs1_der(),
-            PrivateKeyDer::Sec1(key) => key.secret_sec1_der(),
-            PrivateKeyDer::Pkcs8(key) => key.secret_pkcs8_der(),
-        }
-    }
+    pub fn secret_der(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -181,103 +181,103 @@ impl PemObject for PrivateKeyDer<'static> {
 }
 
 impl<'a> From<PrivatePkcs1KeyDer<'a>> for PrivateKeyDer<'a> {
-    fn from(key: PrivatePkcs1KeyDer<'a>) -> Self {
-        Self::Pkcs1(key)
-    }
+    fn from(key: PrivatePkcs1KeyDer<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<PrivateSec1KeyDer<'a>> for PrivateKeyDer<'a> {
-    fn from(key: PrivateSec1KeyDer<'a>) -> Self {
-        Self::Sec1(key)
-    }
+    fn from(key: PrivateSec1KeyDer<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<PrivatePkcs8KeyDer<'a>> for PrivateKeyDer<'a> {
-    fn from(key: PrivatePkcs8KeyDer<'a>) -> Self {
-        Self::Pkcs8(key)
-    }
+    fn from(key: PrivatePkcs8KeyDer<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for PrivateKeyDer<'a> {
     type Error = &'static str;
 
-    fn try_from(key: &'a [u8]) -> Result<Self, Self::Error> {
-        const SHORT_FORM_LEN_MAX: u8 = 128;
-        const TAG_SEQUENCE: u8 = 0x30;
-        const TAG_INTEGER: u8 = 0x02;
+    fn try_from(key: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
 
-        // We expect all key formats to begin with a SEQUENCE, which requires at least 2 bytes
-        // in the short length encoding.
-        if key.first() != Some(&TAG_SEQUENCE) || key.len() < 2 {
-            return Err(INVALID_KEY_DER_ERR);
-        }
 
-        // The length of the SEQUENCE is encoded in the second byte. We must skip this many bytes.
-        let skip_len = match key[1] >= SHORT_FORM_LEN_MAX {
-            // 1 byte for SEQUENCE tag, 1 byte for short-form len
-            false => 2,
-            // 1 byte for SEQUENCE tag, 1 byte for start of len, remaining bytes encoded
-            // in key[1].
-            true => 2 + (key[1] - SHORT_FORM_LEN_MAX) as usize,
-        };
-        let key_bytes = key.get(skip_len..).ok_or(INVALID_KEY_DER_ERR)?;
 
-        // PKCS#8 (https://www.rfc-editor.org/rfc/rfc5208) describes the PrivateKeyInfo
-        // structure as:
-        //   PrivateKeyInfo ::= SEQUENCE {
-        //      version Version,
-        //      privateKeyAlgorithm AlgorithmIdentifier {{PrivateKeyAlgorithms}},
-        //      privateKey PrivateKey,
-        //      attributes [0] Attributes OPTIONAL
-        //   }
-        // PKCS#5 (https://www.rfc-editor.org/rfc/rfc8018) describes the AlgorithmIdentifier
-        // as a SEQUENCE.
-        //
-        // Therefore, we consider the outer SEQUENCE, a version number, and the start of
-        // an AlgorithmIdentifier to be enough to identify a PKCS#8 key. If it were PKCS#1 or SEC1
-        // the version would not be followed by a SEQUENCE.
-        if matches!(key_bytes, [TAG_INTEGER, 0x01, _, TAG_SEQUENCE, ..]) {
-            return Ok(Self::Pkcs8(key.into()));
-        }
 
-        // PKCS#1 (https://www.rfc-editor.org/rfc/rfc8017) describes the RSAPrivateKey structure
-        // as:
-        //  RSAPrivateKey ::= SEQUENCE {
-        //              version           Version,
-        //              modulus           INTEGER,  -- n
-        //              publicExponent    INTEGER,  -- e
-        //              privateExponent   INTEGER,  -- d
-        //              prime1            INTEGER,  -- p
-        //              prime2            INTEGER,  -- q
-        //              exponent1         INTEGER,  -- d mod (p-1)
-        //              exponent2         INTEGER,  -- d mod (q-1)
-        //              coefficient       INTEGER,  -- (inverse of q) mod p
-        //              otherPrimeInfos   OtherPrimeInfos OPTIONAL
-        //          }
-        //
-        // Therefore, we consider the outer SEQUENCE and a Version of 0 to be enough to identify
-        // a PKCS#1 key. If it were PKCS#8, the version would be followed by a SEQUENCE. If it
-        // were SEC1, the VERSION would have been 1.
-        if key_bytes.starts_with(&[TAG_INTEGER, 0x01, 0x00]) {
-            return Ok(Self::Pkcs1(key.into()));
-        }
 
-        // SEC1 (https://www.rfc-editor.org/rfc/rfc5915) describes the ECPrivateKey structure as:
-        //   ECPrivateKey ::= SEQUENCE {
-        //      version        INTEGER { ecPrivkeyVer1(1) } (ecPrivkeyVer1),
-        //      privateKey     OCTET STRING,
-        //      parameters [0] ECParameters {{ NamedCurve }} OPTIONAL,
-        //      publicKey  [1] BIT STRING OPTIONAL
-        //   }
-        //
-        // Therefore, we consider the outer SEQUENCE and an INTEGER of 1 to be enough to
-        // identify a SEC1 key. If it were PKCS#8 or PKCS#1, the version would have been 0.
-        if key_bytes.starts_with(&[TAG_INTEGER, 0x01, 0x01]) {
-            return Ok(Self::Sec1(key.into()));
-        }
 
-        Err(INVALID_KEY_DER_ERR)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 static INVALID_KEY_DER_ERR: &str = "unknown or invalid key format";
@@ -286,13 +286,13 @@ static INVALID_KEY_DER_ERR: &str = "unknown or invalid key format";
 impl TryFrom<Vec<u8>> for PrivateKeyDer<'_> {
     type Error = &'static str;
 
-    fn try_from(key: Vec<u8>) -> Result<Self, Self::Error> {
-        Ok(match PrivateKeyDer::try_from(&key[..])? {
-            PrivateKeyDer::Pkcs1(_) => Self::Pkcs1(key.into()),
-            PrivateKeyDer::Sec1(_) => Self::Sec1(key.into()),
-            PrivateKeyDer::Pkcs8(_) => Self::Pkcs8(key.into()),
-        })
-    }
+    fn try_from(key: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A DER-encoded plaintext RSA private key; as specified in PKCS#1/RFC 3447
@@ -318,9 +318,9 @@ pub struct PrivatePkcs1KeyDer<'a>(Der<'a>);
 impl PrivatePkcs1KeyDer<'_> {
     /// Clone the private key to a `'static` value
     #[cfg(feature = "alloc")]
-    pub fn clone_key(&self) -> PrivatePkcs1KeyDer<'static> {
-        PrivatePkcs1KeyDer::from(self.0.as_ref().to_vec())
-    }
+    pub fn clone_key(&self) -> PrivatePkcs1KeyDer<'static> { unreachable!() 
+
+}
 
     /// Yield the DER-encoded bytes of the private key
     pub fn secret_pkcs1_der(&self) -> &[u8] {
@@ -341,9 +341,9 @@ impl PemObjectFilter for PrivatePkcs1KeyDer<'static> {
 }
 
 impl<'a> From<&'a [u8]> for PrivatePkcs1KeyDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der(BytesInner::Borrowed(slice)))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -354,11 +354,11 @@ impl From<Vec<u8>> for PrivatePkcs1KeyDer<'_> {
 }
 
 impl fmt::Debug for PrivatePkcs1KeyDer<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("PrivatePkcs1KeyDer")
-            .field(&"[secret key elided]")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A Sec1-encoded plaintext private key; as specified in RFC 5915
@@ -385,9 +385,9 @@ pub struct PrivateSec1KeyDer<'a>(Der<'a>);
 impl PrivateSec1KeyDer<'_> {
     /// Clone the private key to a `'static` value
     #[cfg(feature = "alloc")]
-    pub fn clone_key(&self) -> PrivateSec1KeyDer<'static> {
-        PrivateSec1KeyDer::from(self.0.as_ref().to_vec())
-    }
+    pub fn clone_key(&self) -> PrivateSec1KeyDer<'static> { unreachable!() 
+
+}
 
     /// Yield the DER-encoded bytes of the private key
     pub fn secret_sec1_der(&self) -> &[u8] {
@@ -408,9 +408,9 @@ impl PemObjectFilter for PrivateSec1KeyDer<'static> {
 }
 
 impl<'a> From<&'a [u8]> for PrivateSec1KeyDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der(BytesInner::Borrowed(slice)))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -421,11 +421,11 @@ impl From<Vec<u8>> for PrivateSec1KeyDer<'_> {
 }
 
 impl fmt::Debug for PrivateSec1KeyDer<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("PrivateSec1KeyDer")
-            .field(&"[secret key elided]")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A DER-encoded plaintext private key; as specified in PKCS#8/RFC 5958
@@ -453,9 +453,9 @@ pub struct PrivatePkcs8KeyDer<'a>(Der<'a>);
 impl PrivatePkcs8KeyDer<'_> {
     /// Clone the private key to a `'static` value
     #[cfg(feature = "alloc")]
-    pub fn clone_key(&self) -> PrivatePkcs8KeyDer<'static> {
-        PrivatePkcs8KeyDer::from(self.0.as_ref().to_vec())
-    }
+    pub fn clone_key(&self) -> PrivatePkcs8KeyDer<'static> { unreachable!() 
+
+}
 
     /// Yield the DER-encoded bytes of the private key
     pub fn secret_pkcs8_der(&self) -> &[u8] {
@@ -476,9 +476,9 @@ impl PemObjectFilter for PrivatePkcs8KeyDer<'static> {
 }
 
 impl<'a> From<&'a [u8]> for PrivatePkcs8KeyDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der(BytesInner::Borrowed(slice)))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -489,11 +489,11 @@ impl From<Vec<u8>> for PrivatePkcs8KeyDer<'_> {
 }
 
 impl fmt::Debug for PrivatePkcs8KeyDer<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("PrivatePkcs8KeyDer")
-            .field(&"[secret key elided]")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A trust anchor (a.k.a. root CA)
@@ -577,22 +577,22 @@ impl AsRef<[u8]> for CertificateRevocationListDer<'_> {
 impl Deref for CertificateRevocationListDer<'_> {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for CertificateRevocationListDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der::from(slice))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<Vec<u8>> for CertificateRevocationListDer<'_> {
-    fn from(vec: Vec<u8>) -> Self {
-        Self(Der::from(vec))
-    }
+    fn from(vec: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 /// A Certificate Signing Request; as specified in RFC 2986
@@ -621,30 +621,30 @@ impl PemObjectFilter for CertificateSigningRequestDer<'static> {
 }
 
 impl AsRef<[u8]> for CertificateSigningRequestDer<'_> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Deref for CertificateSigningRequestDer<'_> {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for CertificateSigningRequestDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der::from(slice))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<Vec<u8>> for CertificateSigningRequestDer<'_> {
-    fn from(vec: Vec<u8>) -> Self {
-        Self(Der::from(vec))
-    }
+    fn from(vec: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 /// A DER-encoded X.509 certificate; as specified in RFC 5280
@@ -752,23 +752,23 @@ impl PemObjectFilter for SubjectPublicKeyInfoDer<'static> {
 }
 
 impl AsRef<[u8]> for SubjectPublicKeyInfoDer<'_> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Deref for SubjectPublicKeyInfoDer<'_> {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for SubjectPublicKeyInfoDer<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(Der::from(slice))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -781,9 +781,9 @@ impl From<Vec<u8>> for SubjectPublicKeyInfoDer<'_> {
 impl SubjectPublicKeyInfoDer<'_> {
     /// Converts this SubjectPublicKeyInfo into its owned variant, unfreezing borrowed content (if any)
     #[cfg(feature = "alloc")]
-    pub fn into_owned(self) -> SubjectPublicKeyInfoDer<'static> {
-        SubjectPublicKeyInfoDer(Der(self.0.0.into_owned()))
-    }
+    pub fn into_owned(self) -> SubjectPublicKeyInfoDer<'static> { unreachable!() 
+
+}
 }
 
 /// A TLS-encoded Encrypted Client Hello (ECH) configuration list (`ECHConfigList`); as specified in
@@ -794,9 +794,9 @@ pub struct EchConfigListBytes<'a>(BytesInner<'a>);
 impl EchConfigListBytes<'_> {
     /// Converts this config into its owned variant, unfreezing borrowed content (if any)
     #[cfg(feature = "alloc")]
-    pub fn into_owned(self) -> EchConfigListBytes<'static> {
-        EchConfigListBytes(self.0.into_owned())
-    }
+    pub fn into_owned(self) -> EchConfigListBytes<'static> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -818,29 +818,29 @@ impl EchConfigListBytes<'static> {
     /// ```
     pub fn config_and_key_from_iter(
         iter: impl Iterator<Item = Result<(SectionKind, Vec<u8>), pem::Error>>,
-    ) -> Result<(Self, PrivatePkcs8KeyDer<'static>), pem::Error> {
-        let mut key = None;
-        let mut config = None;
+    ) -> Result<(Self, PrivatePkcs8KeyDer<'static>), pem::Error> { unreachable!() 
 
-        for item in iter {
-            let (kind, data) = item?;
-            match kind {
-                SectionKind::PrivateKey => {
-                    key = PrivatePkcs8KeyDer::from_pem(kind, data);
-                }
-                SectionKind::EchConfigList => {
-                    config = Self::from_pem(kind, data);
-                }
-                _ => continue,
-            };
 
-            if let (Some(_key), Some(_config)) = (&key, &config) {
-                return Ok((config.take().unwrap(), key.take().unwrap()));
-            }
-        }
 
-        Err(pem::Error::NoItemsFound)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -849,36 +849,36 @@ impl PemObjectFilter for EchConfigListBytes<'static> {
 }
 
 impl fmt::Debug for EchConfigListBytes<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        hex(f, self.as_ref())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for EchConfigListBytes<'_> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Deref for EchConfigListBytes<'_> {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for EchConfigListBytes<'a> {
-    fn from(slice: &'a [u8]) -> Self {
-        Self(BytesInner::Borrowed(slice))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<Vec<u8>> for EchConfigListBytes<'_> {
-    fn from(vec: Vec<u8>) -> Self {
-        Self(BytesInner::Owned(vec))
-    }
+    fn from(vec: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 /// An abstract signature verification algorithm.
@@ -1007,9 +1007,9 @@ impl AsRef<[u8]> for Der<'_> {
 impl Deref for Der<'_> {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_ref()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for Der<'a> {
@@ -1069,9 +1069,9 @@ impl AsRef<[u8]> for BytesInner<'_> {
 }
 
 impl core::hash::Hash for BytesInner<'_> {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        state.write(self.as_ref());
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialEq for BytesInner<'_> {

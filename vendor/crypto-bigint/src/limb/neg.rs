@@ -13,17 +13,17 @@ impl Limb {
 
 impl WrappingNeg for Limb {
     #[inline]
-    fn wrapping_neg(&self) -> Self {
-        Self(self.0.wrapping_neg())
-    }
+    fn wrapping_neg(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl NegMod for Limb {
     type Output = Self;
 
-    fn neg_mod(&self, p: &NonZero<Self>) -> Self::Output {
-        let nz = self.is_nonzero();
-        let res = p.borrowing_sub(*self, Limb::ZERO).0;
-        Self::select(Limb::ZERO, res, nz)
-    }
+    fn neg_mod(&self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
+
+
+
+}
 }

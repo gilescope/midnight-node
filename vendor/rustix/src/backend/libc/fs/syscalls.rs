@@ -143,37 +143,37 @@ fn open_via_syscall(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<Owned
     }
 }
 
-pub(crate) fn open(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<OwnedFd> {
-    // Work around <https://sourceware.org/bugzilla/show_bug.cgi?id=17523>.
-    // glibc versions before 2.25 don't handle `O_TMPFILE` correctly.
-    #[cfg(all(
-        unix,
-        target_env = "gnu",
-        not(target_os = "hurd"),
-        not(target_os = "freebsd")
-    ))]
-    if oflags.contains(OFlags::TMPFILE) && crate::backend::if_glibc_is_less_than_2_25() {
-        return open_via_syscall(path, oflags, mode);
-    }
+pub(crate) fn open(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<OwnedFd> { unreachable!() 
 
-    // On these platforms, `mode_t` is `u16` and can't be passed directly to a
-    // variadic function.
-    #[cfg(any(
-        apple,
-        freebsdlike,
-        all(target_os = "android", target_pointer_width = "32")
-    ))]
-    let mode: c::c_uint = mode.bits().into();
 
-    // Otherwise, cast to `mode_t` as that's what `open` is documented to take.
-    #[cfg(not(any(
-        apple,
-        freebsdlike,
-        all(target_os = "android", target_pointer_width = "32")
-    )))]
-    let mode: c::mode_t = mode.bits() as _;
 
-    unsafe { ret_owned_fd(c::open(c_str(path), bitflags_bits!(oflags), mode)) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Use a direct syscall (via libc) for `openat`.
@@ -283,8 +283,8 @@ pub(crate) fn statvfs(filename: &CStr) -> io::Result<StatVfs> {
 
 #[cfg(feature = "alloc")]
 #[inline]
-pub(crate) fn readlink(path: &CStr, buf: &mut [u8]) -> io::Result<usize> {
-    unsafe { ret_usize(c::readlink(c_str(path), buf.as_mut_ptr().cast(), buf.len()) as isize) }
+pub(crate) fn readlink(path: &CStr, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -297,8 +297,8 @@ pub(crate) unsafe fn readlinkat(
     ret_usize(c::readlinkat(borrowed_fd(dirfd), c_str(path), buf.0.cast(), buf.1) as isize)
 }
 
-pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> {
-    unsafe { ret(c::mkdir(c_str(path), mode.bits() as c::mode_t)) }
+pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -316,25 +316,25 @@ pub(crate) fn mkdirat(dirfd: BorrowedFd<'_>, path: &CStr, mode: Mode) -> io::Res
 pub(crate) fn getdents_uninit(
     fd: BorrowedFd<'_>,
     buf: &mut [MaybeUninit<u8>],
-) -> io::Result<usize> {
-    syscall! {
-        fn getdents64(
-            fd: c::c_int,
-            dirp: *mut c::c_void,
-            count: usize
-        ) via SYS_getdents64 -> c::ssize_t
-    }
-    unsafe {
-        ret_usize(getdents64(
-            borrowed_fd(fd),
-            buf.as_mut_ptr().cast::<c::c_void>(),
-            buf.len(),
-        ))
-    }
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    unsafe { ret(c::link(c_str(old_path), c_str(new_path))) }
+pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox")))]
@@ -392,8 +392,8 @@ pub(crate) fn linkat(
     }
 }
 
-pub(crate) fn rmdir(path: &CStr) -> io::Result<()> {
-    unsafe { ret(c::rmdir(c_str(path))) }
+pub(crate) fn rmdir(path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 pub(crate) fn unlink(path: &CStr) -> io::Result<()> {
@@ -453,43 +453,43 @@ pub(crate) fn renameat(
     old_path: &CStr,
     new_dirfd: BorrowedFd<'_>,
     new_path: &CStr,
-) -> io::Result<()> {
-    // macOS ≤ 10.9 lacks `renameat`.
-    #[cfg(target_os = "macos")]
-    unsafe {
-        weak! {
-            fn renameat(
-                c::c_int,
-                *const ffi::c_char,
-                c::c_int,
-                *const ffi::c_char
-            ) -> c::c_int
-        }
-        // If we have `renameat`, use it.
-        if let Some(libc_renameat) = renameat.get() {
-            return ret(libc_renameat(
-                borrowed_fd(old_dirfd),
-                c_str(old_path),
-                borrowed_fd(new_dirfd),
-                c_str(new_path),
-            ));
-        }
-        // Otherwise, see if we can emulate the `AT_FDCWD` case.
-        if borrowed_fd(old_dirfd) != c::AT_FDCWD || borrowed_fd(new_dirfd) != c::AT_FDCWD {
-            return Err(io::Errno::NOSYS);
-        }
-        ret(c::rename(c_str(old_path), c_str(new_path)))
-    }
+) -> io::Result<()> { unreachable!() 
 
-    #[cfg(not(target_os = "macos"))]
-    unsafe {
-        ret(c::renameat(
-            borrowed_fd(old_dirfd),
-            c_str(old_path),
-            borrowed_fd(new_dirfd),
-            c_str(new_path),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(target_os = "redox")]
@@ -588,43 +588,43 @@ pub(crate) fn renameat2(
     new_dirfd: BorrowedFd<'_>,
     new_path: &CStr,
     flags: RenameFlags,
-) -> io::Result<()> {
-    unsafe {
-        // macOS < 10.12 lacks `renameatx_np`.
-        weak! {
-            fn renameatx_np(
-                c::c_int,
-                *const ffi::c_char,
-                c::c_int,
-                *const ffi::c_char,
-                c::c_uint
-            ) -> c::c_int
-        }
-        // If we have `renameatx_np`, use it.
-        if let Some(libc_renameatx_np) = renameatx_np.get() {
-            return ret(libc_renameatx_np(
-                borrowed_fd(old_dirfd),
-                c_str(old_path),
-                borrowed_fd(new_dirfd),
-                c_str(new_path),
-                flags.bits(),
-            ));
-        }
-        // Otherwise, see if we can use `rename`. There's no point in trying
-        // `renamex_np` because it was added in the same macOS release as
-        // `renameatx_np`.
-        if !flags.is_empty()
-            || borrowed_fd(old_dirfd) != c::AT_FDCWD
-            || borrowed_fd(new_dirfd) != c::AT_FDCWD
-        {
-            return Err(io::Errno::NOSYS);
-        }
-        ret(c::rename(c_str(old_path), c_str(new_path)))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    unsafe { ret(c::symlink(c_str(old_path), c_str(new_path))) }
+pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -642,91 +642,91 @@ pub(crate) fn symlinkat(
     }
 }
 
-pub(crate) fn stat(path: &CStr) -> io::Result<Stat> {
-    // See the comments in `fstat` about using `crate::fs::statx` here.
-    #[cfg(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    ))]
-    {
-        match crate::fs::statx(CWD, path, AtFlags::empty(), StatxFlags::BASIC_STATS) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => statat_old(CWD, path, AtFlags::empty()),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn stat(path: &CStr) -> io::Result<Stat> { unreachable!() 
 
-    // Main version: libc is y2038 safe. Or, the platform is not y2038 safe and
-    // there's nothing practical we can do.
-    #[cfg(not(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    )))]
-    unsafe {
-        #[cfg(test)]
-        assert_eq_size!(Stat, c::stat);
 
-        let mut stat = MaybeUninit::<Stat>::uninit();
-        ret(c::stat(c_str(path), stat.as_mut_ptr().cast()))?;
-        let stat = stat.assume_init();
-        #[cfg(apple)]
-        let stat = fix_negative_stat_nsecs(stat);
-        Ok(stat)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> {
-    // See the comments in `fstat` about using `crate::fs::statx` here.
-    #[cfg(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    ))]
-    {
-        match crate::fs::statx(
-            CWD,
-            path,
-            AtFlags::SYMLINK_NOFOLLOW,
-            StatxFlags::BASIC_STATS,
-        ) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => statat_old(CWD, path, AtFlags::SYMLINK_NOFOLLOW),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> { unreachable!() 
 
-    // Main version: libc is y2038 safe. Or, the platform is not y2038 safe and
-    // there's nothing practical we can do.
-    #[cfg(not(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    )))]
-    unsafe {
-        #[cfg(test)]
-        assert_eq_size!(Stat, c::stat);
 
-        let mut stat = MaybeUninit::<Stat>::uninit();
-        ret(c::lstat(c_str(path), stat.as_mut_ptr().cast()))?;
-        let stat = stat.assume_init();
-        #[cfg(apple)]
-        let stat = fix_negative_stat_nsecs(stat);
-        Ok(stat)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox")))]
@@ -1050,41 +1050,41 @@ fn utimensat_old(
     path: &CStr,
     times: &Timestamps,
     flags: AtFlags,
-) -> io::Result<()> {
-    let old_times = [
-        c::timespec {
-            tv_sec: times
-                .last_access
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times
-                .last_access
-                .tv_nsec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-        },
-        c::timespec {
-            tv_sec: times
-                .last_modification
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times
-                .last_modification
-                .tv_nsec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-        },
-    ];
-    unsafe {
-        ret(c::utimensat(
-            borrowed_fd(dirfd),
-            c_str(path),
-            old_times.as_ptr(),
-            bitflags_bits!(flags),
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "wasi"))]
@@ -1120,33 +1120,33 @@ pub(crate) fn chmodat(
     path: &CStr,
     mode: Mode,
     flags: AtFlags,
-) -> io::Result<()> {
-    // Linux's `fchmodat` does not have a flags argument.
-    //
-    // Use `c::syscall` rather than `c::fchmodat` because some libc
-    // implementations, such as musl, add extra logic to `fchmod` to emulate
-    // support for `AT_SYMLINK_NOFOLLOW`, which uses `/proc` outside our
-    // control.
-    syscall! {
-        fn fchmodat(
-            base_dirfd: c::c_int,
-            pathname: *const ffi::c_char,
-            mode: c::mode_t
-        ) via SYS_fchmodat -> c::c_int
-    }
-    if flags == AtFlags::SYMLINK_NOFOLLOW {
-        return Err(io::Errno::OPNOTSUPP);
-    }
-    if !flags.is_empty() {
-        return Err(io::Errno::INVAL);
-    }
-    unsafe {
-        ret(fchmodat(
-            borrowed_fd(dirfd),
-            c_str(path),
-            mode.bits() as c::mode_t,
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
@@ -1155,24 +1155,24 @@ pub(crate) fn fclonefileat(
     dst_dirfd: BorrowedFd<'_>,
     dst: &CStr,
     flags: CloneFlags,
-) -> io::Result<()> {
-    syscall! {
-        fn fclonefileat(
-            srcfd: BorrowedFd<'_>,
-            dst_dirfd: BorrowedFd<'_>,
-            dst: *const ffi::c_char,
-            flags: c::c_int
-        ) via SYS_fclonefileat -> c::c_int
-    }
+) -> io::Result<()> { unreachable!() 
 
-    unsafe {
-        ret(fclonefileat(
-            srcfd,
-            dst_dirfd,
-            c_str(dst),
-            bitflags_bits!(flags),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox", target_os = "wasi")))]
@@ -1227,50 +1227,50 @@ pub(crate) fn copy_file_range(
     fd_out: BorrowedFd<'_>,
     off_out: Option<&mut u64>,
     len: usize,
-) -> io::Result<usize> {
-    syscall! {
-        fn copy_file_range(
-            fd_in: c::c_int,
-            off_in: *mut c::loff_t,
-            fd_out: c::c_int,
-            off_out: *mut c::loff_t,
-            len: usize,
-            flags: c::c_uint
-        ) via SYS_copy_file_range -> c::ssize_t
-    }
+) -> io::Result<usize> { unreachable!() 
 
-    let mut off_in_val: c::loff_t = 0;
-    let mut off_out_val: c::loff_t = 0;
-    // Silently cast; we'll get `EINVAL` if the value is negative.
-    let off_in_ptr = if let Some(off_in) = &off_in {
-        off_in_val = **off_in as i64;
-        &mut off_in_val
-    } else {
-        null_mut()
-    };
-    let off_out_ptr = if let Some(off_out) = &off_out {
-        off_out_val = **off_out as i64;
-        &mut off_out_val
-    } else {
-        null_mut()
-    };
-    let copied = unsafe {
-        ret_usize(copy_file_range(
-            borrowed_fd(fd_in),
-            off_in_ptr,
-            borrowed_fd(fd_out),
-            off_out_ptr,
-            len,
-            0, // no flags are defined yet
-        ))?
-    };
-    if let Some(off_in) = off_in {
-        *off_in = off_in_val as u64;
-    }
-    if let Some(off_out) = off_out {
-        *off_out = off_out_val as u64;
-    }
-    Ok(copied)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(
@@ -1342,13 +1342,13 @@ pub(crate) fn fadvise(
     }
 }
 
-pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> {
-    let flags = unsafe { ret_c_int(c::fcntl(borrowed_fd(fd), c::F_GETFL))? };
-    Ok(OFlags::from_bits_retain(bitcast!(flags)))
+pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> { unreachable!() 
+
+
 }
 
-pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> {
-    unsafe { ret(c::fcntl(borrowed_fd(fd), c::F_SETFL, flags.bits())) }
+pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(any(linux_kernel, target_os = "freebsd", target_os = "fuchsia"))]
@@ -1399,39 +1399,39 @@ pub(crate) fn fcntl_lock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::R
     }
 }
 
-pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> {
-    let (whence, offset) = match pos {
-        SeekFrom::Start(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (c::SEEK_SET, pos as i64)
-        }
-        SeekFrom::End(offset) => (c::SEEK_END, offset),
-        SeekFrom::Current(offset) => (c::SEEK_CUR, offset),
-        #[cfg(any(apple, freebsdlike, linux_kernel, solarish))]
-        SeekFrom::Data(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (c::SEEK_DATA, pos as i64)
-        }
-        #[cfg(any(apple, freebsdlike, linux_kernel, solarish))]
-        SeekFrom::Hole(pos) => {
-            let pos: u64 = pos;
-            // Silently cast; we'll get `EINVAL` if the value is negative.
-            (c::SEEK_HOLE, pos as i64)
-        }
-    };
+pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
 
-    // ESP-IDF and Vita don't support 64-bit offsets, for example.
-    let offset = offset.try_into().map_err(|_| io::Errno::OVERFLOW)?;
 
-    let offset = unsafe { ret_off_t(c::lseek(borrowed_fd(fd), offset, whence))? };
-    Ok(offset as u64)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> {
-    let offset = unsafe { ret_off_t(c::lseek(borrowed_fd(fd), 0, c::SEEK_CUR))? };
-    Ok(offset as u64)
+pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> { unreachable!() 
+
+
 }
 
 #[cfg(not(any(linux_kernel, target_os = "wasi")))]
@@ -1440,18 +1440,18 @@ pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> {
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> {
-    // Use `c::syscall` rather than `c::fchmod` because some libc
-    // implementations, such as musl, add extra logic to `fchmod` to emulate
-    // support for `O_PATH`, which uses `/proc` outside our control and
-    // interferes with our own use of `O_PATH`.
-    syscall! {
-        fn fchmod(
-            fd: c::c_int,
-            mode: c::mode_t
-        ) via SYS_fchmod -> c::c_int
-    }
-    unsafe { ret(fchmod(borrowed_fd(fd), mode.bits() as c::mode_t)) }
+pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "wasi"))]
@@ -1463,22 +1463,22 @@ pub(crate) fn chown(path: &CStr, owner: Option<Uid>, group: Option<Gid>) -> io::
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn fchown(fd: BorrowedFd<'_>, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> {
-    // Use `c::syscall` rather than `c::fchown` because some libc
-    // implementations, such as musl, add extra logic to `fchown` to emulate
-    // support for `O_PATH`, which uses `/proc` outside our control and
-    // interferes with our own use of `O_PATH`.
-    syscall! {
-        fn fchown(
-            fd: c::c_int,
-            owner: c::uid_t,
-            group: c::gid_t
-        ) via SYS_fchown -> c::c_int
-    }
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(fchown(borrowed_fd(fd), ow, gr))
-    }
+pub(crate) fn fchown(fd: BorrowedFd<'_>, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(linux_kernel, target_os = "wasi")))]
@@ -1501,20 +1501,20 @@ pub(crate) fn flock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result
 }
 
 #[cfg(linux_kernel)]
-pub(crate) fn syncfs(fd: BorrowedFd<'_>) -> io::Result<()> {
-    // Some versions of Android libc lack a `syncfs` function.
-    #[cfg(target_os = "android")]
-    syscall! {
-        fn syncfs(fd: c::c_int) via SYS_syncfs -> c::c_int
-    }
+pub(crate) fn syncfs(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
 
-    // `syncfs` was added to glibc in 2.20.
-    #[cfg(not(target_os = "android"))]
-    weak_or_syscall! {
-        fn syncfs(fd: c::c_int) via SYS_syncfs -> c::c_int
-    }
 
-    unsafe { ret(syncfs(borrowed_fd(fd))) }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(
@@ -1528,50 +1528,50 @@ pub(crate) fn sync() {
     unsafe { c::sync() }
 }
 
-pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> {
-    // 32-bit and mips64 Linux: `struct stat64` is not y2038 compatible; use
-    // `statx`.
-    //
-    // And, some old platforms don't support `statx`, and some fail with a
-    // confusing error code, so we call `crate::fs::statx` to handle that. If
-    // `statx` isn't available, fall back to the buggy system call.
-    #[cfg(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    ))]
-    {
-        match crate::fs::statx(fd, cstr!(""), AtFlags::EMPTY_PATH, StatxFlags::BASIC_STATS) {
-            Ok(x) => statx_to_stat(x),
-            Err(io::Errno::NOSYS) => fstat_old(fd),
-            Err(err) => Err(err),
-        }
-    }
+pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> { unreachable!() 
 
-    // Main version: libc is y2038 safe. Or, the platform is not y2038 safe and
-    // there's nothing practical we can do.
-    #[cfg(not(all(
-        linux_kernel,
-        any(
-            target_pointer_width = "32",
-            target_arch = "mips64",
-            target_arch = "mips64r6"
-        )
-    )))]
-    unsafe {
-        #[cfg(test)]
-        assert_eq_size!(Stat, c::stat);
 
-        let mut stat = MaybeUninit::<Stat>::uninit();
-        ret(c::fstat(borrowed_fd(fd), stat.as_mut_ptr().cast()))?;
-        let stat = stat.assume_init();
-        #[cfg(apple)]
-        let stat = fix_negative_stat_nsecs(stat);
-        Ok(stat)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(
@@ -1704,35 +1704,35 @@ pub(crate) fn futimens(fd: BorrowedFd<'_>, times: &Timestamps) -> io::Result<()>
 }
 
 #[cfg(all(fix_y2038, not(apple)))]
-fn futimens_old(fd: BorrowedFd<'_>, times: &Timestamps) -> io::Result<()> {
-    let old_times = [
-        c::timespec {
-            tv_sec: times
-                .last_access
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times
-                .last_access
-                .tv_nsec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-        },
-        c::timespec {
-            tv_sec: times
-                .last_modification
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times
-                .last_modification
-                .tv_nsec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-        },
-    ];
+fn futimens_old(fd: BorrowedFd<'_>, times: &Timestamps) -> io::Result<()> { unreachable!() 
 
-    unsafe { ret(c::futimens(borrowed_fd(fd), old_times.as_ptr())) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(
@@ -1790,33 +1790,33 @@ pub(crate) fn fallocate(
     mode: FallocateFlags,
     offset: u64,
     len: u64,
-) -> io::Result<()> {
-    let offset: i64 = offset.try_into().map_err(|_e| io::Errno::INVAL)?;
-    let len = len as i64;
+) -> io::Result<()> { unreachable!() 
 
-    assert!(mode.is_empty());
 
-    let new_len = offset.checked_add(len).ok_or(io::Errno::FBIG)?;
-    let mut store = c::fstore_t {
-        fst_flags: c::F_ALLOCATECONTIG,
-        fst_posmode: c::F_PEOFPOSMODE,
-        fst_offset: 0,
-        fst_length: new_len,
-        fst_bytesalloc: 0,
-    };
-    unsafe {
-        if c::fcntl(borrowed_fd(fd), c::F_PREALLOCATE, &store) == -1 {
-            // Unable to allocate contiguous disk space; attempt to allocate
-            // non-contiguously.
-            store.fst_flags = c::F_ALLOCATEALL;
-            let _ = ret_c_int(c::fcntl(borrowed_fd(fd), c::F_PREALLOCATE, &store))?;
-        }
-        ret(c::ftruncate(borrowed_fd(fd), new_len))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> {
-    unsafe { ret(c::fsync(borrowed_fd(fd))) }
+pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(any(
@@ -1832,9 +1832,9 @@ pub(crate) fn fdatasync(fd: BorrowedFd<'_>) -> io::Result<()> {
     unsafe { ret(c::fdatasync(borrowed_fd(fd))) }
 }
 
-pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> {
-    let length = length.try_into().map_err(|_overflow_err| io::Errno::FBIG)?;
-    unsafe { ret(c::ftruncate(borrowed_fd(fd), length)) }
+pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> { unreachable!() 
+
+
 }
 
 #[cfg(any(linux_kernel, target_os = "freebsd"))]
@@ -1865,33 +1865,33 @@ pub(crate) fn openat2(
     oflags: OFlags,
     mode: Mode,
     resolve: ResolveFlags,
-) -> io::Result<OwnedFd> {
-    use linux_raw_sys::general::open_how;
+) -> io::Result<OwnedFd> { unreachable!() 
 
-    syscall! {
-        fn openat2(
-            base_dirfd: c::c_int,
-            pathname: *const ffi::c_char,
-            how: *mut open_how,
-            size: usize
-        ) via SYS_OPENAT2 -> c::c_int
-    }
 
-    let oflags = oflags.bits();
-    let mut open_how = open_how {
-        flags: u64::from(oflags),
-        mode: u64::from(mode.bits()),
-        resolve: resolve.bits(),
-    };
 
-    unsafe {
-        ret_owned_fd(openat2(
-            borrowed_fd(dirfd),
-            c_str(path),
-            &mut open_how,
-            size_of::<open_how>(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 #[cfg(all(linux_kernel, target_pointer_width = "32"))]
 const SYS_OPENAT2: i32 = 437;
@@ -2057,53 +2057,53 @@ pub(crate) fn statx(
     path: &CStr,
     flags: AtFlags,
     mask: StatxFlags,
-) -> io::Result<Statx> {
-    // If a future Linux kernel adds more fields to `struct statx` and users
-    // passing flags unknown to rustix in `StatxFlags`, we could end up
-    // writing outside of the buffer. To prevent this possibility, we mask off
-    // any flags that we don't know about.
-    //
-    // This includes `STATX__RESERVED`, which has a value that we know, but
-    // which could take on arbitrary new meaning in the future. Linux currently
-    // rejects this flag with `EINVAL`, so we do the same.
-    //
-    // This doesn't rely on `STATX_ALL` because [it's deprecated] and already
-    // doesn't represent all the known flags.
-    //
-    // [it's deprecated]: https://patchwork.kernel.org/project/linux-fsdevel/patch/20200505095915.11275-7-mszeredi@redhat.com/
-    #[cfg(any(not(linux_raw_dep), not(target_env = "musl")))]
-    const STATX__RESERVED: u32 = c::STATX__RESERVED as u32;
-    #[cfg(target_env = "musl")]
-    const STATX__RESERVED: u32 = linux_raw_sys::general::STATX__RESERVED;
-    if (mask.bits() & STATX__RESERVED) == STATX__RESERVED {
-        return Err(io::Errno::INVAL);
-    }
-    let mask = mask & StatxFlags::all();
+) -> io::Result<Statx> { unreachable!() 
 
-    let mut statx_buf = MaybeUninit::<Statx>::uninit();
-    unsafe {
-        ret(sys::statx(
-            dirfd,
-            c_str(path),
-            bitflags_bits!(flags),
-            mask.bits(),
-            statx_buf.as_mut_ptr(),
-        ))?;
-        Ok(statx_buf.assume_init())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(linux_kernel, not(feature = "linux_4_11")))]
 #[inline]
-pub(crate) fn is_statx_available() -> bool {
-    unsafe {
-        // Call `statx` with null pointers so that if it fails for any reason
-        // other than `EFAULT`, we know it's not supported.
-        matches!(
-            ret(sys::statx(CWD, null(), 0, 0, null_mut())),
-            Err(io::Errno::FAULT)
-        )
-    }
+pub(crate) fn is_statx_available() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
@@ -2112,55 +2112,55 @@ pub(crate) unsafe fn fcopyfile(
     to: BorrowedFd<'_>,
     state: copyfile_state_t,
     flags: CopyfileFlags,
-) -> io::Result<()> {
-    extern "C" {
-        fn fcopyfile(
-            from: c::c_int,
-            to: c::c_int,
-            state: copyfile_state_t,
-            flags: c::c_uint,
-        ) -> c::c_int;
-    }
+) -> io::Result<()> { unreachable!() 
 
-    nonnegative_ret(fcopyfile(
-        borrowed_fd(from),
-        borrowed_fd(to),
-        state,
-        bitflags_bits!(flags),
-    ))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
-pub(crate) fn copyfile_state_alloc() -> io::Result<copyfile_state_t> {
-    extern "C" {
-        fn copyfile_state_alloc() -> copyfile_state_t;
-    }
+pub(crate) fn copyfile_state_alloc() -> io::Result<copyfile_state_t> { unreachable!() 
 
-    let result = unsafe { copyfile_state_alloc() };
-    if result.0.is_null() {
-        Err(io::Errno::last_os_error())
-    } else {
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
-pub(crate) unsafe fn copyfile_state_free(state: copyfile_state_t) -> io::Result<()> {
-    extern "C" {
-        fn copyfile_state_free(state: copyfile_state_t) -> c::c_int;
-    }
+pub(crate) unsafe fn copyfile_state_free(state: copyfile_state_t) -> io::Result<()> { unreachable!() 
 
-    nonnegative_ret(copyfile_state_free(state))
+
+
+
+
 }
 
 #[cfg(apple)]
 const COPYFILE_STATE_COPIED: u32 = 8;
 
 #[cfg(apple)]
-pub(crate) unsafe fn copyfile_state_get_copied(state: copyfile_state_t) -> io::Result<u64> {
-    let mut copied = MaybeUninit::<u64>::uninit();
-    copyfile_state_get(state, COPYFILE_STATE_COPIED, copied.as_mut_ptr().cast())?;
-    Ok(copied.assume_init())
+pub(crate) unsafe fn copyfile_state_get_copied(state: copyfile_state_t) -> io::Result<u64> { unreachable!() 
+
+
+
 }
 
 #[cfg(apple)]
@@ -2168,185 +2168,185 @@ pub(crate) unsafe fn copyfile_state_get(
     state: copyfile_state_t,
     flag: u32,
     dst: *mut c::c_void,
-) -> io::Result<()> {
-    extern "C" {
-        fn copyfile_state_get(state: copyfile_state_t, flag: u32, dst: *mut c::c_void) -> c::c_int;
-    }
+) -> io::Result<()> { unreachable!() 
 
-    nonnegative_ret(copyfile_state_get(state, flag, dst))
+
+
+
+
 }
 
 #[cfg(all(apple, feature = "alloc"))]
-pub(crate) fn getpath(fd: BorrowedFd<'_>) -> io::Result<CString> {
-    // The use of `PATH_MAX` is generally not encouraged, but it
-    // is inevitable in this case because macOS defines `fcntl` with
-    // `F_GETPATH` in terms of `MAXPATHLEN`, and there are no
-    // alternatives. If a better method is invented, it should be used
-    // instead.
-    let mut buf = vec![0; c::PATH_MAX as usize];
+pub(crate) fn getpath(fd: BorrowedFd<'_>) -> io::Result<CString> { unreachable!() 
 
-    // From the [macOS `fcntl` manual page]:
-    // `F_GETPATH` - Get the path of the file descriptor `Fildes`. The argument
-    //               must be a buffer of size `MAXPATHLEN` or greater.
-    //
-    // [macOS `fcntl` manual page]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html
-    unsafe {
-        ret(c::fcntl(borrowed_fd(fd), c::F_GETPATH, buf.as_mut_ptr()))?;
-    }
 
-    let l = buf.iter().position(|&c| c == 0).unwrap();
-    buf.truncate(l);
-    buf.shrink_to_fit();
 
-    Ok(CString::new(buf).unwrap())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
-pub(crate) fn fcntl_rdadvise(fd: BorrowedFd<'_>, offset: u64, len: u64) -> io::Result<()> {
-    // From the [macOS `fcntl` manual page]:
-    // `F_RDADVISE` - Issue an advisory read async with no copy to user.
-    //
-    // The `F_RDADVISE` command operates on the following structure which holds
-    // information passed from the user to the system:
-    //
-    // ```c
-    // struct radvisory {
-    //      off_t   ra_offset;  /* offset into the file */
-    //      int     ra_count;   /* size of the read     */
-    // };
-    // ```
-    //
-    // [macOS `fcntl` manual page]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html
-    let ra_offset = match offset.try_into() {
-        Ok(len) => len,
-        // If this conversion fails, the user is providing an offset outside
-        // any possible file extent, so just ignore it.
-        Err(_) => return Ok(()),
-    };
-    let ra_count = match len.try_into() {
-        Ok(len) => len,
-        // If this conversion fails, the user is providing a dubiously large
-        // hint which is unlikely to improve performance.
-        Err(_) => return Ok(()),
-    };
-    unsafe {
-        let radvisory = c::radvisory {
-            ra_offset,
-            ra_count,
-        };
-        ret(c::fcntl(borrowed_fd(fd), c::F_RDADVISE, &radvisory))
-    }
+pub(crate) fn fcntl_rdadvise(fd: BorrowedFd<'_>, offset: u64, len: u64) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(apple)]
-pub(crate) fn fcntl_fullfsync(fd: BorrowedFd<'_>) -> io::Result<()> {
-    unsafe { ret(c::fcntl(borrowed_fd(fd), c::F_FULLFSYNC)) }
+pub(crate) fn fcntl_fullfsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(apple)]
-pub(crate) fn fcntl_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> {
-    unsafe { ret(c::fcntl(borrowed_fd(fd), c::F_NOCACHE, value as c::c_int)) }
+pub(crate) fn fcntl_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(apple)]
-pub(crate) fn fcntl_global_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> {
-    unsafe {
-        ret(c::fcntl(
-            borrowed_fd(fd),
-            c::F_GLOBAL_NOCACHE,
-            value as c::c_int,
-        ))
-    }
+pub(crate) fn fcntl_global_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Convert `times` from a `futimens`/`utimensat` argument into `setattrlist`
 /// arguments.
 #[cfg(apple)]
-fn times_to_attrlist(times: &Timestamps) -> io::Result<(c::size_t, [c::timespec; 2], Attrlist)> {
-    // ABI details.
-    const ATTR_CMN_MODTIME: u32 = 0x0000_0400;
-    const ATTR_CMN_ACCTIME: u32 = 0x0000_1000;
-    const ATTR_BIT_MAP_COUNT: u16 = 5;
+fn times_to_attrlist(times: &Timestamps) -> io::Result<(c::size_t, [c::timespec; 2], Attrlist)> { unreachable!() 
 
-    let mut times = times.clone();
 
-    // If we have any `UTIME_NOW` elements, replace them with the current time.
-    if times.last_access.tv_nsec == c::UTIME_NOW.into()
-        || times.last_modification.tv_nsec == c::UTIME_NOW.into()
-    {
-        let now = {
-            let mut tv = c::timeval {
-                tv_sec: 0,
-                tv_usec: 0,
-            };
-            unsafe {
-                let r = c::gettimeofday(&mut tv, null_mut());
-                assert_eq!(r, 0);
-            }
-            c::timespec {
-                tv_sec: tv.tv_sec,
-                tv_nsec: (tv.tv_usec * 1000) as _,
-            }
-        };
-        if times.last_access.tv_nsec == c::UTIME_NOW.into() {
-            times.last_access = crate::timespec::Timespec {
-                tv_sec: now.tv_sec.into(),
-                tv_nsec: now.tv_nsec as _,
-            };
-        }
-        if times.last_modification.tv_nsec == c::UTIME_NOW.into() {
-            times.last_modification = crate::timespec::Timespec {
-                tv_sec: now.tv_sec.into(),
-                tv_nsec: now.tv_nsec as _,
-            };
-        }
-    }
 
-    // Pack the return values following the rules for [`getattrlist`].
-    //
-    // [`getattrlist`]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getattrlist.2.html
-    let mut times_size = 0;
-    let mut attrs = Attrlist {
-        bitmapcount: ATTR_BIT_MAP_COUNT,
-        reserved: 0,
-        commonattr: 0,
-        volattr: 0,
-        dirattr: 0,
-        fileattr: 0,
-        forkattr: 0,
-    };
-    let mut return_times = [c::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    }; 2];
-    let mut times_index = 0;
-    if times.last_modification.tv_nsec != c::UTIME_OMIT.into() {
-        attrs.commonattr |= ATTR_CMN_MODTIME;
-        return_times[times_index] = c::timespec {
-            tv_sec: times
-                .last_modification
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times.last_modification.tv_nsec as _,
-        };
-        times_index += 1;
-        times_size += size_of::<c::timespec>();
-    }
-    if times.last_access.tv_nsec != c::UTIME_OMIT.into() {
-        attrs.commonattr |= ATTR_CMN_ACCTIME;
-        return_times[times_index] = c::timespec {
-            tv_sec: times
-                .last_access
-                .tv_sec
-                .try_into()
-                .map_err(|_| io::Errno::OVERFLOW)?,
-            tv_nsec: times.last_access.tv_nsec as _,
-        };
-        times_size += size_of::<c::timespec>();
-    }
 
-    Ok((times_size, return_times, attrs))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Support type for `Attrlist`.
@@ -2674,21 +2674,21 @@ pub(crate) fn fremovexattr(fd: BorrowedFd<'_>, name: &CStr) -> io::Result<()> {
 
 /// See [`crate::timespec::fix_negative_nsec`] for details.
 #[cfg(apple)]
-fn fix_negative_stat_nsecs(mut stat: Stat) -> Stat {
-    (stat.st_atime, stat.st_atime_nsec) =
-        crate::timespec::fix_negative_nsecs(stat.st_atime, stat.st_atime_nsec);
-    (stat.st_mtime, stat.st_mtime_nsec) =
-        crate::timespec::fix_negative_nsecs(stat.st_mtime, stat.st_mtime_nsec);
-    (stat.st_ctime, stat.st_ctime_nsec) =
-        crate::timespec::fix_negative_nsecs(stat.st_ctime, stat.st_ctime_nsec);
-    stat
+fn fix_negative_stat_nsecs(mut stat: Stat) -> Stat { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
 #[cfg(linux_kernel)]
-pub(crate) fn inotify_init1(flags: super::inotify::CreateFlags) -> io::Result<OwnedFd> {
-    // SAFETY: `inotify_init1` has no safety preconditions.
-    unsafe { ret_owned_fd(c::inotify_init1(bitflags_bits!(flags))) }
+pub(crate) fn inotify_init1(flags: super::inotify::CreateFlags) -> io::Result<OwnedFd> { unreachable!() 
+
+
 }
 
 #[inline]
@@ -2697,27 +2697,27 @@ pub(crate) fn inotify_add_watch(
     inot: BorrowedFd<'_>,
     path: &CStr,
     flags: super::inotify::WatchFlags,
-) -> io::Result<i32> {
-    // SAFETY: The fd and path we are passing is guaranteed valid by the
-    // type system.
-    unsafe {
-        ret_c_int(c::inotify_add_watch(
-            borrowed_fd(inot),
-            c_str(path),
-            flags.bits(),
-        ))
-    }
+) -> io::Result<i32> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
 #[cfg(linux_kernel)]
-pub(crate) fn inotify_rm_watch(inot: BorrowedFd<'_>, wd: i32) -> io::Result<()> {
-    // Android's `inotify_rm_watch` takes `u32` despite that
-    // `inotify_add_watch` expects a `i32`.
-    #[cfg(target_os = "android")]
-    let wd = wd as u32;
-    // SAFETY: The fd is valid and closing an arbitrary wd is valid.
-    unsafe { ret(c::inotify_rm_watch(borrowed_fd(inot), wd)) }
+pub(crate) fn inotify_rm_watch(inot: BorrowedFd<'_>, wd: i32) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(test)]

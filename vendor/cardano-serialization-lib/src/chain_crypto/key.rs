@@ -57,59 +57,59 @@ pub struct PublicKey<A: AsymmetricPublicKey>(pub(crate) A::Public);
 pub struct KeyPair<A: AsymmetricKey>(SecretKey<A>, PublicKey<A::PubAlg>);
 
 impl<A: AsymmetricKey> KeyPair<A> {
-    pub fn private_key(&self) -> &SecretKey<A> {
-        &self.0
-    }
-    pub fn public_key(&self) -> &PublicKey<A::PubAlg> {
-        &self.1
-    }
-    pub fn into_keys(self) -> (SecretKey<A>, PublicKey<A::PubAlg>) {
-        (self.0, self.1)
-    }
-    pub fn generate<R: RngCore + CryptoRng>(rng: &mut R) -> Self {
-        let sk = A::generate(rng);
-        let pk = A::compute_public(&sk);
-        KeyPair(SecretKey(sk), PublicKey(pk))
-    }
+    pub fn private_key(&self) -> &SecretKey<A> { unreachable!() 
+
+}
+    pub fn public_key(&self) -> &PublicKey<A::PubAlg> { unreachable!() 
+
+}
+    pub fn into_keys(self) -> (SecretKey<A>, PublicKey<A::PubAlg>) { unreachable!() 
+
+}
+    pub fn generate<R: RngCore + CryptoRng>(rng: &mut R) -> Self { unreachable!() 
+
+
+
+}
 }
 impl<A: AsymmetricKey> std::fmt::Debug for KeyPair<A> {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        write!(f, "KeyPair(<secret key>, {:?})", self.public_key())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 impl<A: AsymmetricKey> std::fmt::Display for KeyPair<A> {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        write!(f, "KeyPair(<secret key>, {})", self.public_key())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricPublicKey> fmt::Debug for PublicKey<A> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", hex::encode(self.0.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<A: AsymmetricPublicKey> fmt::Display for PublicKey<A> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", hex::encode(self.0.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricPublicKey> FromStr for PublicKey<A> {
     type Err = PublicKeyFromStrError;
 
-    fn from_str(hex: &str) -> Result<Self, Self::Err> {
-        let bytes = hex::decode(hex).map_err(PublicKeyFromStrError::HexMalformed)?;
-        Self::from_binary(&bytes).map_err(PublicKeyFromStrError::KeyInvalid)
-    }
+    fn from_str(hex: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for SecretKeyError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            SecretKeyError::SizeInvalid => write!(f, "Invalid Secret Key size"),
-            SecretKeyError::StructureInvalid => write!(f, "Invalid Secret Key structure"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for PublicKeyError {
@@ -122,13 +122,13 @@ impl fmt::Display for PublicKeyError {
 }
 
 impl fmt::Display for PublicKeyFromStrError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            PublicKeyFromStrError::HexMalformed(_) => "hex encoding malformed",
-            PublicKeyFromStrError::KeyInvalid(_) => "invalid public key data",
-        }
-        .fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::error::Error for SecretKeyError {}
@@ -136,12 +136,12 @@ impl std::error::Error for SecretKeyError {}
 impl std::error::Error for PublicKeyError {}
 
 impl std::error::Error for PublicKeyFromStrError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            PublicKeyFromStrError::HexMalformed(e) => Some(e),
-            PublicKeyFromStrError::KeyInvalid(e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A: AsymmetricPublicKey> AsRef<[u8]> for PublicKey<A> {
@@ -151,22 +151,22 @@ impl<A: AsymmetricPublicKey> AsRef<[u8]> for PublicKey<A> {
 }
 
 impl<A: AsymmetricKey> AsRef<[u8]> for SecretKey<A> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricKey> From<SecretKey<A>> for KeyPair<A> {
-    fn from(secret_key: SecretKey<A>) -> Self {
-        let public_key = secret_key.to_public();
-        KeyPair(secret_key, public_key)
-    }
+    fn from(secret_key: SecretKey<A>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<A: AsymmetricKey> SecretKey<A> {
-    pub fn generate<T: RngCore + CryptoRng>(rng: T) -> Self {
-        SecretKey(A::generate(rng))
-    }
+    pub fn generate<T: RngCore + CryptoRng>(rng: T) -> Self { unreachable!() 
+
+}
     pub fn to_public(&self) -> PublicKey<A::PubAlg> {
         PublicKey(<A as AsymmetricKey>::compute_public(&self.0))
     }
@@ -184,9 +184,9 @@ impl<A: AsymmetricPublicKey> PublicKey<A> {
 }
 
 impl<A: AsymmetricKey> Clone for SecretKey<A> {
-    fn clone(&self) -> Self {
-        SecretKey(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<A: AsymmetricPublicKey> Clone for PublicKey<A> {
     fn clone(&self) -> Self {
@@ -194,9 +194,9 @@ impl<A: AsymmetricPublicKey> Clone for PublicKey<A> {
     }
 }
 impl<A: AsymmetricKey> Clone for KeyPair<A> {
-    fn clone(&self) -> Self {
-        KeyPair(self.0.clone(), self.1.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricPublicKey> std::cmp::PartialEq<Self> for PublicKey<A> {
@@ -208,15 +208,15 @@ impl<A: AsymmetricPublicKey> std::cmp::PartialEq<Self> for PublicKey<A> {
 impl<A: AsymmetricPublicKey> std::cmp::Eq for PublicKey<A> {}
 
 impl<A: AsymmetricPublicKey> std::cmp::PartialOrd<Self> for PublicKey<A> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.0.as_ref().partial_cmp(other.0.as_ref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricPublicKey> std::cmp::Ord for PublicKey<A> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.0.as_ref().cmp(other.0.as_ref())
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricPublicKey> Hash for PublicKey<A> {
@@ -231,27 +231,27 @@ impl<A: AsymmetricPublicKey> Hash for PublicKey<A> {
 impl<A: AsymmetricPublicKey> Bech32 for PublicKey<A> {
     const BECH32_HRP: &'static str = A::PUBLIC_BECH32_HRP;
 
-    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> {
-        let bytes = bech32::try_from_bech32_to_bytes::<Self>(bech32_str)?;
-        Self::from_binary(&bytes).map_err(bech32::Error::data_invalid)
-    }
+    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> { unreachable!() 
 
-    fn to_bech32_str(&self) -> String {
-        bech32::to_bech32_from_bytes::<Self>(self.as_ref())
-    }
+
+}
+
+    fn to_bech32_str(&self) -> String { unreachable!() 
+
+}
 }
 
 impl<A: AsymmetricKey> Bech32 for SecretKey<A> {
     const BECH32_HRP: &'static str = A::SECRET_BECH32_HRP;
 
-    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> {
-        let bytes = bech32::try_from_bech32_to_bytes::<Self>(bech32_str)?;
-        Self::from_binary(&bytes).map_err(bech32::Error::data_invalid)
-    }
+    fn try_from_bech32_str(bech32_str: &str) -> Result<Self, bech32::Error> { unreachable!() 
 
-    fn to_bech32_str(&self) -> String {
-        bech32::to_bech32_from_bytes::<Self>(self.0.as_ref())
-    }
+
+}
+
+    fn to_bech32_str(&self) -> String { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

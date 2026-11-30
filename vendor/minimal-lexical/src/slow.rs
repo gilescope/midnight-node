@@ -43,53 +43,53 @@ where
     F: Float,
     Iter1: Iterator<Item = &'a u8> + Clone,
     Iter2: Iterator<Item = &'a u8> + Clone,
-{
-    // Ensure our preconditions are valid:
-    //  1. The significant digits are not shifted into place.
-    debug_assert!(fp.mant & (1 << 63) != 0);
+{ unreachable!() 
 
-    // This assumes the sign bit has already been parsed, and we're
-    // starting with the integer digits, and the float format has been
-    // correctly validated.
-    let sci_exp = scientific_exponent(&num);
 
-    // We have 2 major algorithms we use for this:
-    //  1. An algorithm with a finite number of digits and a positive exponent.
-    //  2. An algorithm with a finite number of digits and a negative exponent.
-    let (bigmant, digits) = parse_mantissa(integer, fraction, F::MAX_DIGITS);
-    let exponent = sci_exp + 1 - digits as i32;
-    if exponent >= 0 {
-        positive_digit_comp::<F>(bigmant, exponent)
-    } else {
-        negative_digit_comp::<F>(bigmant, fp, exponent)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate the significant digits with a positive exponent relative to mantissa.
-pub fn positive_digit_comp<F: Float>(mut bigmant: Bigint, exponent: i32) -> ExtendedFloat {
-    // Simple, we just need to multiply by the power of the radix.
-    // Now, we can calculate the mantissa and the exponent from this.
-    // The binary exponent is the binary exponent for the mantissa
-    // shifted to the hidden bit.
-    bigmant.pow(10, exponent as u32).unwrap();
+pub fn positive_digit_comp<F: Float>(mut bigmant: Bigint, exponent: i32) -> ExtendedFloat { unreachable!() 
 
-    // Get the exact representation of the float from the big integer.
-    // hi64 checks **all** the remaining bits after the mantissa,
-    // so it will check if **any** truncated digits exist.
-    let (mant, is_truncated) = bigmant.hi64();
-    let exp = bigmant.bit_length() as i32 - 64 + F::EXPONENT_BIAS;
-    let mut fp = ExtendedFloat {
-        mant,
-        exp,
-    };
 
-    // Shift the digits into position and determine if we need to round-up.
-    round::<F, _>(&mut fp, |f, s| {
-        round_nearest_tie_even(f, s, |is_odd, is_halfway, is_above| {
-            is_above || (is_halfway && is_truncated) || (is_odd && is_halfway)
-        });
-    });
-    fp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate the significant digits with a negative exponent relative to mantissa.
@@ -117,67 +117,67 @@ pub fn negative_digit_comp<F: Float>(
     bigmant: Bigint,
     mut fp: ExtendedFloat,
     exponent: i32,
-) -> ExtendedFloat {
-    // Ensure our preconditions are valid:
-    //  1. The significant digits are not shifted into place.
-    debug_assert!(fp.mant & (1 << 63) != 0);
+) -> ExtendedFloat { unreachable!() 
 
-    // Get the significant digits and radix exponent for the real digits.
-    let mut real_digits = bigmant;
-    let real_exp = exponent;
-    debug_assert!(real_exp < 0);
 
-    // Round down our extended-precision float and calculate `b`.
-    let mut b = fp;
-    round::<F, _>(&mut b, round_down);
-    let b = extended_to_float::<F>(b);
 
-    // Get the significant digits and the binary exponent for `b+h`.
-    let theor = bh(b);
-    let mut theor_digits = Bigint::from_u64(theor.mant);
-    let theor_exp = theor.exp;
 
-    // We need to scale the real digits and `b+h` digits to be the same
-    // order. We currently have `real_exp`, in `radix`, that needs to be
-    // shifted to `theor_digits` (since it is negative), and `theor_exp`
-    // to either `theor_digits` or `real_digits` as a power of 2 (since it
-    // may be positive or negative). Try to remove as many powers of 2
-    // as possible. All values are relative to `theor_digits`, that is,
-    // reflect the power you need to multiply `theor_digits` by.
-    //
-    // Both are on opposite-sides of equation, can factor out a
-    // power of two.
-    //
-    // Example: 10^-10, 2^-10   -> ( 0, 10, 0)
-    // Example: 10^-10, 2^-15   -> (-5, 10, 0)
-    // Example: 10^-10, 2^-5    -> ( 5, 10, 0)
-    // Example: 10^-10, 2^5     -> (15, 10, 0)
-    let binary_exp = theor_exp - real_exp;
-    let halfradix_exp = -real_exp;
-    if halfradix_exp != 0 {
-        theor_digits.pow(5, halfradix_exp as u32).unwrap();
-    }
-    if binary_exp > 0 {
-        theor_digits.pow(2, binary_exp as u32).unwrap();
-    } else if binary_exp < 0 {
-        real_digits.pow(2, (-binary_exp) as u32).unwrap();
-    }
 
-    // Compare our theoretical and real digits and round nearest, tie even.
-    let ord = real_digits.data.cmp(&theor_digits.data);
-    round::<F, _>(&mut fp, |f, s| {
-        round_nearest_tie_even(f, s, |is_odd, _, _| {
-            // Can ignore `is_halfway` and `is_above`, since those were
-            // calculates using less significant digits.
-            match ord {
-                cmp::Ordering::Greater => true,
-                cmp::Ordering::Less => false,
-                cmp::Ordering::Equal if is_odd => true,
-                cmp::Ordering::Equal => false,
-            }
-        });
-    });
-    fp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Add a digit to the temporary value.
@@ -270,92 +270,92 @@ pub fn parse_mantissa<'a, Iter1, Iter2>(
 where
     Iter1: Iterator<Item = &'a u8> + Clone,
     Iter2: Iterator<Item = &'a u8> + Clone,
-{
-    // Iteratively process all the data in the mantissa.
-    // We do this via small, intermediate values which once we reach
-    // the maximum number of digits we can process without overflow,
-    // we add the temporary to the big integer.
-    let mut counter: usize = 0;
-    let mut count: usize = 0;
-    let mut value: Limb = 0;
-    let mut result = Bigint::new();
+{ unreachable!() 
 
-    // Now use our pre-computed small powers iteratively.
-    // This is calculated as `⌊log(2^BITS - 1, 10)⌋`.
-    let step: usize = if LIMB_BITS == 32 {
-        9
-    } else {
-        19
-    };
-    let max_native = (10 as Limb).pow(step as u32);
 
-    // Process the integer digits.
-    'integer: loop {
-        // Parse a digit at a time, until we reach step.
-        while counter < step && count < max_digits {
-            if let Some(&c) = integer.next() {
-                add_digit!(c, value, counter, count);
-            } else {
-                break 'integer;
-            }
-        }
 
-        // Check if we've exhausted our max digits.
-        if count == max_digits {
-            // Need to check if we're truncated, and round-up accordingly.
-            // SAFETY: safe since `counter <= step`.
-            add_temporary!(@end format, result, counter, value);
-            round_up_nonzero!(format, integer, result, count);
-            round_up_nonzero!(format, fraction, result, count);
-            return (result, count);
-        } else {
-            // Add our temporary from the loop.
-            // SAFETY: safe since `counter <= step`.
-            add_temporary!(@max format, result, counter, value, max_native);
-        }
-    }
 
-    // Skip leading fraction zeros.
-    // Required to get an accurate count.
-    if count == 0 {
-        for &c in &mut fraction {
-            if c != b'0' {
-                add_digit!(c, value, counter, count);
-                break;
-            }
-        }
-    }
 
-    // Process the fraction digits.
-    'fraction: loop {
-        // Parse a digit at a time, until we reach step.
-        while counter < step && count < max_digits {
-            if let Some(&c) = fraction.next() {
-                add_digit!(c, value, counter, count);
-            } else {
-                break 'fraction;
-            }
-        }
 
-        // Check if we've exhausted our max digits.
-        if count == max_digits {
-            // SAFETY: safe since `counter <= step`.
-            add_temporary!(@end format, result, counter, value);
-            round_up_nonzero!(format, fraction, result, count);
-            return (result, count);
-        } else {
-            // Add our temporary from the loop.
-            // SAFETY: safe since `counter <= step`.
-            add_temporary!(@max format, result, counter, value, max_native);
-        }
-    }
 
-    // We will always have a remainder, as long as we entered the loop
-    // once, or counter % step is 0.
-    // SAFETY: safe since `counter <= step`.
-    add_temporary!(@end format, result, counter, value);
 
-    (result, count)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // SCALING
@@ -364,40 +364,40 @@ where
 /// Calculate the scientific exponent from a `Number` value.
 /// Any other attempts would require slowdowns for faster algorithms.
 #[inline]
-pub fn scientific_exponent(num: &Number) -> i32 {
-    // Use power reduction to make this faster.
-    let mut mantissa = num.mantissa;
-    let mut exponent = num.exponent;
-    while mantissa >= 10000 {
-        mantissa /= 10000;
-        exponent += 4;
-    }
-    while mantissa >= 100 {
-        mantissa /= 100;
-        exponent += 2;
-    }
-    while mantissa >= 10 {
-        mantissa /= 10;
-        exponent += 1;
-    }
-    exponent as i32
+pub fn scientific_exponent(num: &Number) -> i32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculate `b` from a a representation of `b` as a float.
 #[inline]
-pub fn b<F: Float>(float: F) -> ExtendedFloat {
-    ExtendedFloat {
-        mant: float.mantissa(),
-        exp: float.exponent(),
-    }
+pub fn b<F: Float>(float: F) -> ExtendedFloat { unreachable!() 
+
+
+
+
 }
 
 /// Calculate `b+h` from a a representation of `b` as a float.
 #[inline]
-pub fn bh<F: Float>(float: F) -> ExtendedFloat {
-    let fp = b(float);
-    ExtendedFloat {
-        mant: (fp.mant << 1) + 1,
-        exp: fp.exp - 1,
-    }
+pub fn bh<F: Float>(float: F) -> ExtendedFloat { unreachable!() 
+
+
+
+
+
 }

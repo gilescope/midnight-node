@@ -446,10 +446,10 @@ impl<'n> Pieces<'n> {
     #[inline]
     pub fn parse<I: ?Sized + AsRef<[u8]> + 'n>(
         input: &'n I,
-    ) -> Result<Pieces<'n>, Error> {
-        let input = input.as_ref();
-        super::DEFAULT_DATETIME_PARSER.parse_pieces(input)
-    }
+    ) -> Result<Pieces<'n>, Error> { unreachable!() 
+
+
+}
 
     /// Returns the civil date in this `Pieces`.
     ///
@@ -466,9 +466,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn date(&self) -> Date {
-        self.date
-    }
+    pub fn date(&self) -> Date { unreachable!() 
+
+}
 
     /// Returns the civil time in this `Pieces`.
     ///
@@ -502,9 +502,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time(&self) -> Option<Time> {
-        self.time
-    }
+    pub fn time(&self) -> Option<Time> { unreachable!() 
+
+}
 
     /// Returns the offset in this `Pieces`.
     ///
@@ -553,9 +553,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Option<PiecesOffset> {
-        self.offset
-    }
+    pub fn offset(&self) -> Option<PiecesOffset> { unreachable!() 
+
+}
 
     /// Returns the time zone annotation in this `Pieces`.
     ///
@@ -588,9 +588,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time_zone_annotation(&self) -> Option<&TimeZoneAnnotation<'n>> {
-        self.time_zone_annotation.as_ref()
-    }
+    pub fn time_zone_annotation(&self) -> Option<&TimeZoneAnnotation<'n>> { unreachable!() 
+
+}
 
     /// A convenience routine for converting an offset on this `Pieces`,
     /// if present, to a numeric [`Offset`].
@@ -619,9 +619,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_numeric_offset(&self) -> Option<Offset> {
-        self.offset().map(|poffset| poffset.to_numeric_offset())
-    }
+    pub fn to_numeric_offset(&self) -> Option<Offset> { unreachable!() 
+
+}
 
     /// A convenience routine for converting a time zone annotation, if
     /// present, into a [`TimeZone`].
@@ -658,9 +658,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_time_zone(&self) -> Result<Option<TimeZone>, Error> {
-        self.to_time_zone_with(crate::tz::db())
-    }
+    pub fn to_time_zone(&self) -> Result<Option<TimeZone>, Error> { unreachable!() 
+
+}
 
     /// A convenience routine for converting a time zone annotation, if
     /// present, into a [`TimeZone`] using the given [`TimeZoneDatabase`].
@@ -688,10 +688,10 @@ impl<'n> Pieces<'n> {
     pub fn to_time_zone_with(
         &self,
         db: &TimeZoneDatabase,
-    ) -> Result<Option<TimeZone>, Error> {
-        let Some(ann) = self.time_zone_annotation() else { return Ok(None) };
-        ann.to_time_zone_with(db).map(Some)
-    }
+    ) -> Result<Option<TimeZone>, Error> { unreachable!() 
+
+
+}
 
     /// Set the date on this `Pieces` to the one given.
     ///
@@ -715,9 +715,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with_date(self, date: Date) -> Pieces<'n> {
-        Pieces { date, ..self }
-    }
+    pub fn with_date(self, date: Date) -> Pieces<'n> { unreachable!() 
+
+}
 
     /// Set the time on this `Pieces` to the one given.
     ///
@@ -740,9 +740,9 @@ impl<'n> Pieces<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with_time(self, time: Time) -> Pieces<'n> {
-        Pieces { time: Some(time), ..self }
-    }
+    pub fn with_time(self, time: Time) -> Pieces<'n> { unreachable!() 
+
+}
 
     /// Set the offset on this `Pieces` to the one given.
     ///
@@ -921,9 +921,9 @@ impl<'n> Pieces<'n> {
     ///
     /// [RFC 3339]: https://www.rfc-editor.org/rfc/rfc3339
     #[inline]
-    pub fn with_offset<T: Into<PiecesOffset>>(self, offset: T) -> Pieces<'n> {
-        Pieces { offset: Some(offset.into()), ..self }
-    }
+    pub fn with_offset<T: Into<PiecesOffset>>(self, offset: T) -> Pieces<'n> { unreachable!() 
+
+}
 
     /// Sets the time zone annotation on this `Pieces` to the given time zone
     /// name.
@@ -953,9 +953,9 @@ impl<'n> Pieces<'n> {
     /// This exemplifies that `Pieces` is a mostly "dumb" type that passes
     /// through the data it contains, even if it doesn't make sense.
     #[inline]
-    pub fn with_time_zone_name<'a>(self, name: &'a str) -> Pieces<'a> {
-        self.with_time_zone_annotation(TimeZoneAnnotation::from(name))
-    }
+    pub fn with_time_zone_name<'a>(self, name: &'a str) -> Pieces<'a> { unreachable!() 
+
+}
 
     /// Sets the time zone annotation on this `Pieces` to the given offset.
     ///
@@ -992,9 +992,9 @@ impl<'n> Pieces<'n> {
     /// This exemplifies that `Pieces` is a mostly "dumb" type that passes
     /// through the data it contains, even if it doesn't make sense.
     #[inline]
-    pub fn with_time_zone_offset(self, offset: Offset) -> Pieces<'static> {
-        self.with_time_zone_annotation(TimeZoneAnnotation::from(offset))
-    }
+    pub fn with_time_zone_offset(self, offset: Offset) -> Pieces<'static> { unreachable!() 
+
+}
 
     /// Returns a new `Pieces` with the given time zone annotation.
     ///
@@ -1028,9 +1028,9 @@ impl<'n> Pieces<'n> {
     pub fn with_time_zone_annotation<'a>(
         self,
         ann: TimeZoneAnnotation<'a>,
-    ) -> Pieces<'a> {
-        Pieces { time_zone_annotation: Some(ann), ..self }
-    }
+    ) -> Pieces<'a> { unreachable!() 
+
+}
 
     /// Converts this `Pieces` into an "owned" value whose lifetime is
     /// `'static`.
@@ -1047,72 +1047,72 @@ impl<'n> Pieces<'n> {
     /// the time zone annotation is an offset, then this is a no-op.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> Pieces<'static> {
-        Pieces {
-            date: self.date,
-            time: self.time,
-            offset: self.offset,
-            time_zone_annotation: self
-                .time_zone_annotation
-                .map(|ann| ann.into_owned()),
-        }
-    }
+    pub fn into_owned(self) -> Pieces<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Date> for Pieces<'static> {
     #[inline]
-    fn from(date: Date) -> Pieces<'static> {
-        Pieces { date, time: None, offset: None, time_zone_annotation: None }
-    }
+    fn from(date: Date) -> Pieces<'static> { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for Pieces<'static> {
     #[inline]
-    fn from(dt: DateTime) -> Pieces<'static> {
-        Pieces::from(dt.date()).with_time(dt.time())
-    }
+    fn from(dt: DateTime) -> Pieces<'static> { unreachable!() 
+
+}
 }
 
 impl From<Timestamp> for Pieces<'static> {
     #[inline]
-    fn from(ts: Timestamp) -> Pieces<'static> {
-        let dt = Offset::UTC.to_datetime(ts);
-        Pieces::from(dt).with_offset(PiecesOffset::Zulu)
-    }
+    fn from(ts: Timestamp) -> Pieces<'static> { unreachable!() 
+
+
+}
 }
 
 impl From<(Timestamp, Offset)> for Pieces<'static> {
     #[inline]
-    fn from((ts, offset): (Timestamp, Offset)) -> Pieces<'static> {
-        Pieces::from(offset.to_datetime(ts)).with_offset(offset)
-    }
+    fn from((ts, offset): (Timestamp, Offset)) -> Pieces<'static> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for Pieces<'a> {
     #[inline]
-    fn from(zdt: &'a Zoned) -> Pieces<'a> {
-        let mut pieces =
-            Pieces::from(zdt.datetime()).with_offset(zdt.offset());
-        if let Some(name) = zdt.time_zone().iana_name() {
-            pieces = pieces.with_time_zone_name(name);
-        } else {
-            pieces = pieces.with_time_zone_offset(zdt.offset());
-        }
-        pieces
-    }
+    fn from(zdt: &'a Zoned) -> Pieces<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'n> core::fmt::Display for Pieces<'n> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let precision =
-            f.precision().map(|p| u8::try_from(p).unwrap_or(u8::MAX));
-        super::DateTimePrinter::new()
-            .precision(precision)
-            .print_pieces(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// An offset parsed from a Temporal ISO 8601 datetime string, for use with
@@ -1245,27 +1245,27 @@ impl PiecesOffset {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_numeric_offset(&self) -> Offset {
-        match *self {
-            PiecesOffset::Zulu => Offset::UTC,
-            // -00:00 and +00:00 both collapse to zero here.
-            PiecesOffset::Numeric(ref noffset) => noffset.offset(),
-        }
-    }
+    pub fn to_numeric_offset(&self) -> Offset { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Offset> for PiecesOffset {
     #[inline]
-    fn from(offset: Offset) -> PiecesOffset {
-        PiecesOffset::from(PiecesNumericOffset::from(offset))
-    }
+    fn from(offset: Offset) -> PiecesOffset { unreachable!() 
+
+}
 }
 
 impl From<PiecesNumericOffset> for PiecesOffset {
     #[inline]
-    fn from(offset: PiecesNumericOffset) -> PiecesOffset {
-        PiecesOffset::Numeric(offset)
-    }
+    fn from(offset: PiecesNumericOffset) -> PiecesOffset { unreachable!() 
+
+}
 }
 
 /// A specific numeric offset, including the sign of the offset, for use with
@@ -1313,9 +1313,9 @@ impl PiecesNumericOffset {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn offset(&self) -> Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> Offset { unreachable!() 
+
+}
 
     /// Returns whether the sign of the offset is negative or not.
     ///
@@ -1351,9 +1351,9 @@ impl PiecesNumericOffset {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn is_negative(&self) -> bool {
-        self.is_negative
-    }
+    pub fn is_negative(&self) -> bool { unreachable!() 
+
+}
 
     /// Sets this numeric offset to use `-00:00` if and only if the offset
     /// is zero.
@@ -1389,17 +1389,17 @@ impl PiecesNumericOffset {
     /// assert_eq!(pieces.to_string(), "1970-01-01T00:00:00-00:00");
     /// ```
     #[inline]
-    pub fn with_negative_zero(self) -> PiecesNumericOffset {
-        PiecesNumericOffset { is_negative: true, ..self }
-    }
+    pub fn with_negative_zero(self) -> PiecesNumericOffset { unreachable!() 
+
+}
 }
 
 impl From<Offset> for PiecesNumericOffset {
     #[inline]
-    fn from(offset: Offset) -> PiecesNumericOffset {
-        // This can of course never return a -00:00 offset, only +00:00.
-        PiecesNumericOffset { offset, is_negative: offset.is_negative() }
-    }
+    fn from(offset: Offset) -> PiecesNumericOffset { unreachable!() 
+
+
+}
 }
 
 /// An [RFC 9557] time zone annotation, for use with [`Pieces`].
@@ -1481,9 +1481,9 @@ impl<'n> TimeZoneAnnotation<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn kind(&self) -> &TimeZoneAnnotationKind<'n> {
-        &self.kind
-    }
+    pub fn kind(&self) -> &TimeZoneAnnotationKind<'n> { unreachable!() 
+
+}
 
     /// Returns true when this time zone is marked as "critical." This occurs
     /// when the time zone annotation is preceded by a `!`. It is meant to
@@ -1518,9 +1518,9 @@ impl<'n> TimeZoneAnnotation<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn is_critical(&self) -> bool {
-        self.critical
-    }
+    pub fn is_critical(&self) -> bool { unreachable!() 
+
+}
 
     /// A convenience routine for converting this annotation into a time zone.
     ///
@@ -1554,9 +1554,9 @@ impl<'n> TimeZoneAnnotation<'n> {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_time_zone(&self) -> Result<TimeZone, Error> {
-        self.to_time_zone_with(crate::tz::db())
-    }
+    pub fn to_time_zone(&self) -> Result<TimeZone, Error> { unreachable!() 
+
+}
 
     /// This is like [`TimeZoneAnnotation::to_time_zone`], but permits the
     /// caller to pass in their own time zone database.
@@ -1587,19 +1587,19 @@ impl<'n> TimeZoneAnnotation<'n> {
     pub fn to_time_zone_with(
         &self,
         db: &TimeZoneDatabase,
-    ) -> Result<TimeZone, Error> {
-        // NOTE: We don't currently utilize the critical flag here. Temporal
-        // seems to ignore it. It's not quite clear what else we'd do with it,
-        // particularly given that we provide a way to do conflict resolution
-        // between offsets and time zones.
-        let tz = match *self.kind() {
-            TimeZoneAnnotationKind::Named(ref name) => {
-                db.get(name.as_str())?
-            }
-            TimeZoneAnnotationKind::Offset(offset) => TimeZone::fixed(offset),
-        };
-        Ok(tz)
-    }
+    ) -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts this time zone annotation into an "owned" value whose lifetime
     /// is `'static`.
@@ -1608,26 +1608,26 @@ impl<'n> TimeZoneAnnotation<'n> {
     /// then this is a no-op.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> TimeZoneAnnotation<'static> {
-        TimeZoneAnnotation {
-            kind: self.kind.into_owned(),
-            critical: self.critical,
-        }
-    }
+    pub fn into_owned(self) -> TimeZoneAnnotation<'static> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'n> From<&'n str> for TimeZoneAnnotation<'n> {
-    fn from(string: &'n str) -> TimeZoneAnnotation<'n> {
-        let kind = TimeZoneAnnotationKind::from(string);
-        TimeZoneAnnotation { kind, critical: false }
-    }
+    fn from(string: &'n str) -> TimeZoneAnnotation<'n> { unreachable!() 
+
+
+}
 }
 
 impl From<Offset> for TimeZoneAnnotation<'static> {
-    fn from(offset: Offset) -> TimeZoneAnnotation<'static> {
-        let kind = TimeZoneAnnotationKind::from(offset);
-        TimeZoneAnnotation { kind, critical: false }
-    }
+    fn from(offset: Offset) -> TimeZoneAnnotation<'static> { unreachable!() 
+
+
+}
 }
 
 /// The kind of time zone found in an [RFC 9557] timestamp, for use with
@@ -1658,29 +1658,29 @@ impl<'n> TimeZoneAnnotationKind<'n> {
     /// then this is a no-op.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> TimeZoneAnnotationKind<'static> {
-        match self {
-            TimeZoneAnnotationKind::Named(named) => {
-                TimeZoneAnnotationKind::Named(named.into_owned())
-            }
-            TimeZoneAnnotationKind::Offset(offset) => {
-                TimeZoneAnnotationKind::Offset(offset)
-            }
-        }
-    }
+    pub fn into_owned(self) -> TimeZoneAnnotationKind<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'n> From<&'n str> for TimeZoneAnnotationKind<'n> {
-    fn from(string: &'n str) -> TimeZoneAnnotationKind<'n> {
-        let name = TimeZoneAnnotationName::from(string);
-        TimeZoneAnnotationKind::Named(name)
-    }
+    fn from(string: &'n str) -> TimeZoneAnnotationKind<'n> { unreachable!() 
+
+
+}
 }
 
 impl From<Offset> for TimeZoneAnnotationKind<'static> {
-    fn from(offset: Offset) -> TimeZoneAnnotationKind<'static> {
-        TimeZoneAnnotationKind::Offset(offset)
-    }
+    fn from(offset: Offset) -> TimeZoneAnnotationKind<'static> { unreachable!() 
+
+}
 }
 
 /// A time zone annotation parsed from a datetime string.
@@ -1705,9 +1705,9 @@ impl<'n> TimeZoneAnnotationName<'n> {
     /// lifetime of this time zone annotation. This may be shorter than the
     /// lifetime of the string, `'n`, in this annotation.
     #[inline]
-    pub fn as_str<'a>(&'a self) -> &'a str {
-        self.name.as_str()
-    }
+    pub fn as_str<'a>(&'a self) -> &'a str { unreachable!() 
+
+}
 
     /// Converts this time zone annotation name into an "owned" value whose
     /// lifetime is `'static`.
@@ -1715,13 +1715,13 @@ impl<'n> TimeZoneAnnotationName<'n> {
     /// If this was already an "owned" value, then this is a no-op.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> TimeZoneAnnotationName<'static> {
-        TimeZoneAnnotationName { name: self.name.into_owned() }
-    }
+    pub fn into_owned(self) -> TimeZoneAnnotationName<'static> { unreachable!() 
+
+}
 }
 
 impl<'n> From<&'n str> for TimeZoneAnnotationName<'n> {
-    fn from(string: &'n str) -> TimeZoneAnnotationName<'n> {
-        TimeZoneAnnotationName { name: StringCow::from(string) }
-    }
+    fn from(string: &'n str) -> TimeZoneAnnotationName<'n> { unreachable!() 
+
+}
 }

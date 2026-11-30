@@ -310,11 +310,11 @@ impl NaiveDateTime {
     /// );
     /// assert_eq!(remainder, " trailing text");
     /// ```
-    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveDateTime, &'a str)> {
-        let mut parsed = Parsed::new();
-        let remainder = parse_and_remainder(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_naive_datetime_with_offset(0).map(|d| (d, remainder)) // no offset adjustment
-    }
+    pub fn parse_and_remainder<'a>(s: &'a str, fmt: &str) -> ParseResult<(NaiveDateTime, &'a str)> { unreachable!() 
+
+
+
+}
 
     /// Retrieves a date component.
     ///
@@ -623,15 +623,15 @@ impl NaiveDateTime {
     /// should not be exposed to library users.
     #[must_use]
     #[allow(unused)] // currently only used in `Local` but not on all platforms
-    pub(crate) fn overflowing_sub_offset(self, rhs: FixedOffset) -> NaiveDateTime {
-        let (time, days) = self.time.overflowing_sub_offset(rhs);
-        let date = match days {
-            -1 => self.date.pred_opt().unwrap_or(NaiveDate::BEFORE_MIN),
-            1 => self.date.succ_opt().unwrap_or(NaiveDate::AFTER_MAX),
-            _ => self.date,
-        };
-        NaiveDateTime { date, time }
-    }
+    pub(crate) fn overflowing_sub_offset(self, rhs: FixedOffset) -> NaiveDateTime { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Subtracts given `TimeDelta` from the current date and time.
     ///
@@ -858,9 +858,9 @@ impl NaiveDateTime {
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        DelayedFormat::new(Some(self.date), Some(self.time), items)
-    }
+    { unreachable!() 
+
+}
 
     /// Formats the combined date and time with the specified format string.
     /// See the [`format::strftime` module](crate::format::strftime)
@@ -897,9 +897,9 @@ impl NaiveDateTime {
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_with_items(StrftimeItems::new(fmt))
-    }
+    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Converts the `NaiveDateTime` into a timezone-aware `DateTime<Tz>` with the provided
     /// time zone.
@@ -919,9 +919,9 @@ impl NaiveDateTime {
     /// assert_eq!(dt.timezone(), tz);
     /// ```
     #[must_use]
-    pub fn and_local_timezone<Tz: TimeZone>(&self, tz: Tz) -> MappedLocalTime<DateTime<Tz>> {
-        tz.from_local_datetime(self)
-    }
+    pub fn and_local_timezone<Tz: TimeZone>(&self, tz: Tz) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
+
+}
 
     /// Converts the `NaiveDateTime` into the timezone-aware `DateTime<Utc>`.
     ///
@@ -964,9 +964,9 @@ impl From<NaiveDate> for NaiveDateTime {
     /// let nd = NaiveDate::from_ymd_opt(2016, 5, 28).unwrap();
     /// let ndt = NaiveDate::from_ymd_opt(2016, 5, 28).unwrap().and_hms_opt(0, 0, 0).unwrap();
     /// assert_eq!(ndt, NaiveDateTime::from(nd));
-    fn from(date: NaiveDate) -> Self {
-        date.and_hms_opt(0, 0, 0).unwrap()
-    }
+    fn from(date: NaiveDate) -> Self { unreachable!() 
+
+}
 }
 
 impl Datelike for NaiveDateTime {
@@ -1064,9 +1064,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.day0(), 24);
     /// ```
     #[inline]
-    fn day0(&self) -> u32 {
-        self.date.day0()
-    }
+    fn day0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of year starting from 1.
     ///
@@ -1104,9 +1104,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.ordinal0(), 267);
     /// ```
     #[inline]
-    fn ordinal0(&self) -> u32 {
-        self.date.ordinal0()
-    }
+    fn ordinal0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of week.
     ///
@@ -1127,9 +1127,9 @@ impl Datelike for NaiveDateTime {
     }
 
     #[inline]
-    fn iso_week(&self) -> IsoWeek {
-        self.date.iso_week()
-    }
+    fn iso_week(&self) -> IsoWeek { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the year number changed, while keeping the same month and
     /// day.
@@ -1159,9 +1159,9 @@ impl Datelike for NaiveDateTime {
     /// );
     /// ```
     #[inline]
-    fn with_year(&self, year: i32) -> Option<NaiveDateTime> {
-        self.date.with_year(year).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_year(&self, year: i32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the month number (starting from 1) changed.
     ///
@@ -1190,9 +1190,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.with_month(2), None); // No February 30
     /// ```
     #[inline]
-    fn with_month(&self, month: u32) -> Option<NaiveDateTime> {
-        self.date.with_month(month).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_month(&self, month: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the month number (starting from 0) changed.
     ///
@@ -1219,9 +1219,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.with_month0(1), None); // No February 30
     /// ```
     #[inline]
-    fn with_month0(&self, month0: u32) -> Option<NaiveDateTime> {
-        self.date.with_month0(month0).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_month0(&self, month0: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the day of month (starting from 1) changed.
     ///
@@ -1247,9 +1247,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.with_day(31), None); // no September 31
     /// ```
     #[inline]
-    fn with_day(&self, day: u32) -> Option<NaiveDateTime> {
-        self.date.with_day(day).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_day(&self, day: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the day of month (starting from 0) changed.
     ///
@@ -1275,9 +1275,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.with_day0(30), None); // no September 31
     /// ```
     #[inline]
-    fn with_day0(&self, day0: u32) -> Option<NaiveDateTime> {
-        self.date.with_day0(day0).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_day0(&self, day0: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the day of year (starting from 1) changed.
     ///
@@ -1314,9 +1314,9 @@ impl Datelike for NaiveDateTime {
     /// );
     /// ```
     #[inline]
-    fn with_ordinal(&self, ordinal: u32) -> Option<NaiveDateTime> {
-        self.date.with_ordinal(ordinal).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_ordinal(&self, ordinal: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the day of year (starting from 0) changed.
     ///
@@ -1353,9 +1353,9 @@ impl Datelike for NaiveDateTime {
     /// );
     /// ```
     #[inline]
-    fn with_ordinal0(&self, ordinal0: u32) -> Option<NaiveDateTime> {
-        self.date.with_ordinal0(ordinal0).map(|d| NaiveDateTime { date: d, ..*self })
-    }
+    fn with_ordinal0(&self, ordinal0: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 }
 
 impl Timelike for NaiveDateTime {
@@ -1457,9 +1457,9 @@ impl Timelike for NaiveDateTime {
     /// assert_eq!(dt.with_hour(24), None);
     /// ```
     #[inline]
-    fn with_hour(&self, hour: u32) -> Option<NaiveDateTime> {
-        self.time.with_hour(hour).map(|t| NaiveDateTime { time: t, ..*self })
-    }
+    fn with_hour(&self, hour: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the minute number changed.
     ///
@@ -1488,9 +1488,9 @@ impl Timelike for NaiveDateTime {
     /// assert_eq!(dt.with_minute(60), None);
     /// ```
     #[inline]
-    fn with_minute(&self, min: u32) -> Option<NaiveDateTime> {
-        self.time.with_minute(min).map(|t| NaiveDateTime { time: t, ..*self })
-    }
+    fn with_minute(&self, min: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with the second number changed.
     ///
@@ -1522,9 +1522,9 @@ impl Timelike for NaiveDateTime {
     /// assert_eq!(dt.with_second(60), None);
     /// ```
     #[inline]
-    fn with_second(&self, sec: u32) -> Option<NaiveDateTime> {
-        self.time.with_second(sec).map(|t| NaiveDateTime { time: t, ..*self })
-    }
+    fn with_second(&self, sec: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 
     /// Makes a new `NaiveDateTime` with nanoseconds since the whole non-leap second changed.
     ///
@@ -1566,9 +1566,9 @@ impl Timelike for NaiveDateTime {
     /// assert_eq!(dt.with_nanosecond(2_000_000_000), None);
     /// ```
     #[inline]
-    fn with_nanosecond(&self, nano: u32) -> Option<NaiveDateTime> {
-        self.time.with_nanosecond(nano).map(|t| NaiveDateTime { time: t, ..*self })
-    }
+    fn with_nanosecond(&self, nano: u32) -> Option<NaiveDateTime> { unreachable!() 
+
+}
 }
 
 /// Add `TimeDelta` to `NaiveDateTime`.
@@ -1652,11 +1652,11 @@ impl Add<Duration> for NaiveDateTime {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: Duration) -> NaiveDateTime {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        self.checked_add_signed(rhs).expect("`NaiveDateTime + TimeDelta` overflowed")
-    }
+    fn add(self, rhs: Duration) -> NaiveDateTime { unreachable!() 
+
+
+
+}
 }
 
 /// Add-assign `TimeDelta` to `NaiveDateTime`.
@@ -1672,9 +1672,9 @@ impl Add<Duration> for NaiveDateTime {
 impl AddAssign<TimeDelta> for NaiveDateTime {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: TimeDelta) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: TimeDelta) { unreachable!() 
+
+}
 }
 
 /// Add-assign `std::time::Duration` to `NaiveDateTime`.
@@ -1690,9 +1690,9 @@ impl AddAssign<TimeDelta> for NaiveDateTime {
 impl AddAssign<Duration> for NaiveDateTime {
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = self.add(rhs);
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 /// Add `FixedOffset` to `NaiveDateTime`.
@@ -1706,9 +1706,9 @@ impl Add<FixedOffset> for NaiveDateTime {
 
     #[inline]
     #[track_caller]
-    fn add(self, rhs: FixedOffset) -> NaiveDateTime {
-        self.checked_add_offset(rhs).expect("`NaiveDateTime + FixedOffset` out of range")
-    }
+    fn add(self, rhs: FixedOffset) -> NaiveDateTime { unreachable!() 
+
+}
 }
 
 /// Add `Months` to `NaiveDateTime`.
@@ -1760,9 +1760,9 @@ impl Add<Months> for NaiveDateTime {
     type Output = NaiveDateTime;
 
     #[track_caller]
-    fn add(self, rhs: Months) -> Self::Output {
-        self.checked_add_months(rhs).expect("`NaiveDateTime + Months` out of range")
-    }
+    fn add(self, rhs: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `TimeDelta` from `NaiveDateTime`.
@@ -1846,11 +1846,11 @@ impl Sub<Duration> for NaiveDateTime {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Duration) -> NaiveDateTime {
-        let rhs = TimeDelta::from_std(rhs)
-            .expect("overflow converting from core::time::Duration to TimeDelta");
-        self.checked_sub_signed(rhs).expect("`NaiveDateTime - TimeDelta` overflowed")
-    }
+    fn sub(self, rhs: Duration) -> NaiveDateTime { unreachable!() 
+
+
+
+}
 }
 
 /// Subtract-assign `TimeDelta` from `NaiveDateTime`.
@@ -1886,9 +1886,9 @@ impl SubAssign<TimeDelta> for NaiveDateTime {
 impl SubAssign<Duration> for NaiveDateTime {
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = self.sub(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 /// Subtract `FixedOffset` from `NaiveDateTime`.
@@ -1902,9 +1902,9 @@ impl Sub<FixedOffset> for NaiveDateTime {
 
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: FixedOffset) -> NaiveDateTime {
-        self.checked_sub_offset(rhs).expect("`NaiveDateTime - FixedOffset` out of range")
-    }
+    fn sub(self, rhs: FixedOffset) -> NaiveDateTime { unreachable!() 
+
+}
 }
 
 /// Subtract `Months` from `NaiveDateTime`.
@@ -1942,9 +1942,9 @@ impl Sub<Months> for NaiveDateTime {
     type Output = NaiveDateTime;
 
     #[track_caller]
-    fn sub(self, rhs: Months) -> Self::Output {
-        self.checked_sub_months(rhs).expect("`NaiveDateTime - Months` out of range")
-    }
+    fn sub(self, rhs: Months) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtracts another `NaiveDateTime` from the current date and time.
@@ -2015,9 +2015,9 @@ impl Add<Days> for NaiveDateTime {
     type Output = NaiveDateTime;
 
     #[track_caller]
-    fn add(self, days: Days) -> Self::Output {
-        self.checked_add_days(days).expect("`NaiveDateTime + Days` out of range")
-    }
+    fn add(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtract `Days` from `NaiveDateTime`.
@@ -2030,9 +2030,9 @@ impl Sub<Days> for NaiveDateTime {
     type Output = NaiveDateTime;
 
     #[track_caller]
-    fn sub(self, days: Days) -> Self::Output {
-        self.checked_sub_days(days).expect("`NaiveDateTime - Days` out of range")
-    }
+    fn sub(self, days: Days) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// The `Debug` output of the naive date and time `dt` is the same as
@@ -2073,9 +2073,9 @@ impl fmt::Debug for NaiveDateTime {
 
 #[cfg(feature = "defmt")]
 impl defmt::Format for NaiveDateTime {
-    fn format(&self, fmt: defmt::Formatter) {
-        defmt::write!(fmt, "{}T{}", self.date, self.time);
-    }
+    fn format(&self, fmt: defmt::Formatter) { unreachable!() 
+
+}
 }
 
 /// The `Display` output of the naive date and time `dt` is the same as
@@ -2165,7 +2165,7 @@ impl str::FromStr for NaiveDateTime {
 /// time zone. The actual UNIX epoch cannot be expressed by this type,
 /// however it is available as [`DateTime::UNIX_EPOCH`].
 impl Default for NaiveDateTime {
-    fn default() -> Self {
-        DateTime::UNIX_EPOCH.naive_local()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

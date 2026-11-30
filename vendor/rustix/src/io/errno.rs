@@ -20,9 +20,9 @@ impl Errno {
     /// Shorthand for `std::io::Error::from(self).kind()`.
     #[cfg(feature = "std")]
     #[inline]
-    pub fn kind(self) -> std::io::ErrorKind {
-        std::io::Error::from(self).kind()
-    }
+    pub fn kind(self) -> std::io::ErrorKind { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Errno {
@@ -64,11 +64,11 @@ impl From<Errno> for std::io::Error {
 
 /// Call `f` until it either succeeds or fails other than [`Errno::INTR`].
 #[inline]
-pub fn retry_on_intr<T, F: FnMut() -> Result<T>>(mut f: F) -> Result<T> {
-    loop {
-        match f() {
-            Err(Errno::INTR) => (),
-            result => return result,
-        }
-    }
+pub fn retry_on_intr<T, F: FnMut() -> Result<T>>(mut f: F) -> Result<T> { unreachable!() 
+
+
+
+
+
+
 }

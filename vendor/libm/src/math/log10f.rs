@@ -25,66 +25,66 @@ const LG4: f32 = 0.24279078841; /* 0xf89e26.0p-26 */
 
 /// The base 10 logarithm of `x` (f32).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
-pub fn log10f(mut x: f32) -> f32 {
-    let x1p25f = f32::from_bits(0x4c000000); // 0x1p25f === 2 ^ 25
+pub fn log10f(mut x: f32) -> f32 { unreachable!() 
 
-    let mut ui: u32 = x.to_bits();
-    let hfsq: f32;
-    let f: f32;
-    let s: f32;
-    let z: f32;
-    let r: f32;
-    let w: f32;
-    let t1: f32;
-    let t2: f32;
-    let dk: f32;
-    let mut hi: f32;
-    let lo: f32;
-    let mut ix: u32;
-    let mut k: i32;
 
-    ix = ui;
-    k = 0;
-    if ix < 0x00800000 || (ix >> 31) > 0 {
-        /* x < 2**-126  */
-        if ix << 1 == 0 {
-            return -1. / (x * x); /* log(+-0)=-inf */
-        }
-        if (ix >> 31) > 0 {
-            return (x - x) / 0.0; /* log(-#) = NaN */
-        }
-        /* subnormal number, scale up x */
-        k -= 25;
-        x *= x1p25f;
-        ui = x.to_bits();
-        ix = ui;
-    } else if ix >= 0x7f800000 {
-        return x;
-    } else if ix == 0x3f800000 {
-        return 0.;
-    }
 
-    /* reduce x into [sqrt(2)/2, sqrt(2)] */
-    ix += 0x3f800000 - 0x3f3504f3;
-    k += (ix >> 23) as i32 - 0x7f;
-    ix = (ix & 0x007fffff) + 0x3f3504f3;
-    ui = ix;
-    x = f32::from_bits(ui);
 
-    f = x - 1.0;
-    s = f / (2.0 + f);
-    z = s * s;
-    w = z * z;
-    t1 = w * (LG2 + w * LG4);
-    t2 = z * (LG1 + w * LG3);
-    r = t2 + t1;
-    hfsq = 0.5 * f * f;
 
-    hi = f - hfsq;
-    ui = hi.to_bits();
-    ui &= 0xfffff000;
-    hi = f32::from_bits(ui);
-    lo = f - hi - hfsq + s * (hfsq + r);
-    dk = k as f32;
-    dk * LOG10_2LO + (lo + hi) * IVLN10LO + lo * IVLN10HI + hi * IVLN10HI + dk * LOG10_2HI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

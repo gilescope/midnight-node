@@ -68,19 +68,19 @@ where
 
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> XcoffSection<'data, 'file, Xcoff, R> {
     /// Get the XCOFF file containing this section.
-    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> {
-        self.file
-    }
+    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> { unreachable!() 
+
+}
 
     /// Get the raw XCOFF section header.
-    pub fn xcoff_section(&self) -> &'data Xcoff::SectionHeader {
-        self.section
-    }
+    pub fn xcoff_section(&self) -> &'data Xcoff::SectionHeader { unreachable!() 
+
+}
 
     /// Get the raw XCOFF relocation entries for this section.
-    pub fn xcoff_relocations(&self) -> Result<&'data [Xcoff::Rel]> {
-        self.section.relocations(self.file.data)
-    }
+    pub fn xcoff_relocations(&self) -> Result<&'data [Xcoff::Rel]> { unreachable!() 
+
+}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.section
@@ -103,55 +103,55 @@ where
 {
     type RelocationIterator = XcoffRelocationIterator<'data, 'file, Xcoff, R>;
 
-    fn index(&self) -> SectionIndex {
-        self.index
-    }
+    fn index(&self) -> SectionIndex { unreachable!() 
 
-    fn address(&self) -> u64 {
-        self.section.s_paddr().into()
-    }
+}
 
-    fn size(&self) -> u64 {
-        self.section.s_size().into()
-    }
+    fn address(&self) -> u64 { unreachable!() 
 
-    fn align(&self) -> u64 {
-        // The default section alignment is 4.
-        if let Some(aux_header) = self.file.aux_header {
-            match self.kind() {
-                SectionKind::Text => aux_header.o_algntext().into(),
-                SectionKind::Data => aux_header.o_algndata().into(),
-                _ => 4,
-            }
-        } else {
-            4
-        }
-    }
+}
 
-    fn file_range(&self) -> Option<(u64, u64)> {
-        self.section.file_range()
-    }
+    fn size(&self) -> u64 { unreachable!() 
+
+}
+
+    fn align(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+}
 
     fn data(&self) -> Result<&'data [u8]> {
         self.bytes()
     }
 
-    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> {
-        Ok(read::util::data_range(
-            self.bytes()?,
-            self.address(),
-            address,
-            size,
-        ))
-    }
+    fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
-    fn compressed_file_range(&self) -> Result<CompressedFileRange> {
-        Ok(CompressedFileRange::none(self.file_range()))
-    }
 
-    fn compressed_data(&self) -> Result<CompressedData<'data>> {
-        self.data().map(CompressedData::none)
-    }
+
+
+
+
+}
+
+    fn compressed_file_range(&self) -> Result<CompressedFileRange> { unreachable!() 
+
+}
+
+    fn compressed_data(&self) -> Result<CompressedData<'data>> { unreachable!() 
+
+}
 
     fn name_bytes(&self) -> read::Result<&'data [u8]> {
         Ok(self.section.name())
@@ -164,13 +164,13 @@ where
             .read_error("Non UTF-8 XCOFF section name")
     }
 
-    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> {
-        Ok(None)
-    }
+    fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
 
-    fn segment_name(&self) -> Result<Option<&str>> {
-        Ok(None)
-    }
+}
+
+    fn segment_name(&self) -> Result<Option<&str>> { unreachable!() 
+
+}
 
     fn kind(&self) -> SectionKind {
         let section_type = self.section.s_flags() as u16;
@@ -198,27 +198,27 @@ where
         }
     }
 
-    fn relocations(&self) -> Self::RelocationIterator {
-        let rel = self.xcoff_relocations().unwrap_or(&[]);
-        XcoffRelocationIterator {
-            file: self.file,
-            relocations: rel.iter(),
-        }
-    }
+    fn relocations(&self) -> Self::RelocationIterator { unreachable!() 
 
-    fn relocation_map(&self) -> read::Result<RelocationMap> {
-        RelocationMap::new(self.file, self)
-    }
 
-    fn flags(&self) -> SectionFlags {
-        SectionFlags::Xcoff {
-            s_flags: self.section.s_flags(),
-        }
-    }
 
-    fn uncompressed_data(&self) -> Result<alloc::borrow::Cow<'data, [u8]>> {
-        self.compressed_data()?.decompress()
-    }
+
+
+}
+
+    fn relocation_map(&self) -> read::Result<RelocationMap> { unreachable!() 
+
+}
+
+    fn flags(&self) -> SectionFlags { unreachable!() 
+
+
+
+}
+
+    fn uncompressed_data(&self) -> Result<alloc::borrow::Cow<'data, [u8]>> { unreachable!() 
+
+}
 }
 
 /// The table of section headers in an XCOFF file.
@@ -265,24 +265,24 @@ where
 
     /// Return true if the section table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.sections.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of section headers.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.sections.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the section header at the given index.
     ///
     /// The index is 1-based.
-    pub fn section(&self, index: SectionIndex) -> read::Result<&'data Xcoff::SectionHeader> {
-        self.sections
-            .get(index.0.wrapping_sub(1))
-            .read_error("Invalid XCOFF section index")
-    }
+    pub fn section(&self, index: SectionIndex) -> read::Result<&'data Xcoff::SectionHeader> { unreachable!() 
+
+
+
+}
 }
 
 /// A trait for generic access to [`xcoff::SectionHeader32`] and [`xcoff::SectionHeader64`].
@@ -344,13 +344,13 @@ impl SectionHeader for xcoff::SectionHeader32 {
         &self.s_name
     }
 
-    fn s_paddr(&self) -> Self::Word {
-        self.s_paddr.get(BE)
-    }
+    fn s_paddr(&self) -> Self::Word { unreachable!() 
 
-    fn s_vaddr(&self) -> Self::Word {
-        self.s_vaddr.get(BE)
-    }
+}
+
+    fn s_vaddr(&self) -> Self::Word { unreachable!() 
+
+}
 
     fn s_size(&self) -> Self::Word {
         self.s_size.get(BE)
@@ -360,21 +360,21 @@ impl SectionHeader for xcoff::SectionHeader32 {
         self.s_scnptr.get(BE)
     }
 
-    fn s_relptr(&self) -> Self::Word {
-        self.s_relptr.get(BE)
-    }
+    fn s_relptr(&self) -> Self::Word { unreachable!() 
 
-    fn s_lnnoptr(&self) -> Self::Word {
-        self.s_lnnoptr.get(BE)
-    }
+}
 
-    fn s_nreloc(&self) -> Self::HalfWord {
-        self.s_nreloc.get(BE)
-    }
+    fn s_lnnoptr(&self) -> Self::Word { unreachable!() 
 
-    fn s_nlnno(&self) -> Self::HalfWord {
-        self.s_nlnno.get(BE)
-    }
+}
+
+    fn s_nreloc(&self) -> Self::HalfWord { unreachable!() 
+
+}
+
+    fn s_nlnno(&self) -> Self::HalfWord { unreachable!() 
+
+}
 
     fn s_flags(&self) -> u32 {
         self.s_flags.get(BE)
@@ -383,17 +383,17 @@ impl SectionHeader for xcoff::SectionHeader32 {
     /// Read the relocations in a XCOFF32 file.
     ///
     /// `data` must be the entire file data.
-    fn relocations<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [Self::Rel]> {
-        let reloc_num = self.s_nreloc() as usize;
-        // TODO: If more than 65,534 relocation entries are required, the field value will be 65535,
-        // and an STYP_OVRFLO section header will contain the actual count of relocation entries in
-        // the s_paddr field.
-        if reloc_num == 65535 {
-            return Err(Error("Overflow section is not supported yet."));
-        }
-        data.read_slice_at(self.s_relptr().into(), reloc_num)
-            .read_error("Invalid XCOFF relocation offset or number")
-    }
+    fn relocations<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [Self::Rel]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SectionHeader for xcoff::SectionHeader64 {
@@ -406,13 +406,13 @@ impl SectionHeader for xcoff::SectionHeader64 {
         &self.s_name
     }
 
-    fn s_paddr(&self) -> Self::Word {
-        self.s_paddr.get(BE)
-    }
+    fn s_paddr(&self) -> Self::Word { unreachable!() 
 
-    fn s_vaddr(&self) -> Self::Word {
-        self.s_vaddr.get(BE)
-    }
+}
+
+    fn s_vaddr(&self) -> Self::Word { unreachable!() 
+
+}
 
     fn s_size(&self) -> Self::Word {
         self.s_size.get(BE)
@@ -422,21 +422,21 @@ impl SectionHeader for xcoff::SectionHeader64 {
         self.s_scnptr.get(BE)
     }
 
-    fn s_relptr(&self) -> Self::Word {
-        self.s_relptr.get(BE)
-    }
+    fn s_relptr(&self) -> Self::Word { unreachable!() 
 
-    fn s_lnnoptr(&self) -> Self::Word {
-        self.s_lnnoptr.get(BE)
-    }
+}
 
-    fn s_nreloc(&self) -> Self::HalfWord {
-        self.s_nreloc.get(BE)
-    }
+    fn s_lnnoptr(&self) -> Self::Word { unreachable!() 
 
-    fn s_nlnno(&self) -> Self::HalfWord {
-        self.s_nlnno.get(BE)
-    }
+}
+
+    fn s_nreloc(&self) -> Self::HalfWord { unreachable!() 
+
+}
+
+    fn s_nlnno(&self) -> Self::HalfWord { unreachable!() 
+
+}
 
     fn s_flags(&self) -> u32 {
         self.s_flags.get(BE)
@@ -445,8 +445,8 @@ impl SectionHeader for xcoff::SectionHeader64 {
     /// Read the relocations in a XCOFF64 file.
     ///
     /// `data` must be the entire file data.
-    fn relocations<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [Self::Rel]> {
-        data.read_slice_at(self.s_relptr(), self.s_nreloc() as usize)
-            .read_error("Invalid XCOFF relocation offset or number")
-    }
+    fn relocations<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [Self::Rel]> { unreachable!() 
+
+
+}
 }

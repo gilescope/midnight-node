@@ -28,9 +28,9 @@ pub struct Response {
 }
 
 impl fmt::Debug for Response {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.inner, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Response {
@@ -91,9 +91,9 @@ impl Response {
     /// # }
     /// ```
     #[inline]
-    pub fn status(&self) -> StatusCode {
-        self.inner.status()
-    }
+    pub fn status(&self) -> StatusCode { unreachable!() 
+
+}
 
     /// Get the `Headers` of this `Response`.
     ///
@@ -120,15 +120,15 @@ impl Response {
     /// # }
     /// ```
     #[inline]
-    pub fn headers(&self) -> &HeaderMap {
-        self.inner.headers()
-    }
+    pub fn headers(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     /// Get a mutable reference to the `Headers` of this `Response`.
     #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap {
-        self.inner.headers_mut()
-    }
+    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
+
+}
 
     /// Retrieve the cookies contained in the response.
     ///
@@ -145,9 +145,9 @@ impl Response {
 
     /// Get the HTTP `Version` of this `Response`.
     #[inline]
-    pub fn version(&self) -> Version {
-        self.inner.version()
-    }
+    pub fn version(&self) -> Version { unreachable!() 
+
+}
 
     /// Get the final `Url` of this `Response`.
     ///
@@ -161,9 +161,9 @@ impl Response {
     /// # }
     /// ```
     #[inline]
-    pub fn url(&self) -> &Url {
-        self.inner.url()
-    }
+    pub fn url(&self) -> &Url { unreachable!() 
+
+}
 
     /// Get the remote address used to get this `Response`.
     ///
@@ -176,19 +176,19 @@ impl Response {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn remote_addr(&self) -> Option<SocketAddr> {
-        self.inner.remote_addr()
-    }
+    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
+
+}
 
     /// Returns a reference to the associated extensions.
-    pub fn extensions(&self) -> &http::Extensions {
-        self.inner.extensions()
-    }
+    pub fn extensions(&self) -> &http::Extensions { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the associated extensions.
-    pub fn extensions_mut(&mut self) -> &mut http::Extensions {
-        self.inner.extensions_mut()
-    }
+    pub fn extensions_mut(&mut self) -> &mut http::Extensions { unreachable!() 
+
+}
 
     /// Get the content length of the response, if it is known.
     ///
@@ -203,9 +203,9 @@ impl Response {
     ///   request).
     /// - The response is gzipped and automatically decoded (thus changing the
     ///   actual decoded length).
-    pub fn content_length(&self) -> Option<u64> {
-        self.inner.content_length()
-    }
+    pub fn content_length(&self) -> Option<u64> { unreachable!() 
+
+}
 
     /// Try and deserialize the response body as JSON using `serde`.
     ///
@@ -264,12 +264,12 @@ impl Response {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn bytes(self) -> crate::Result<Bytes> {
-        wait::timeout(self.inner.bytes(), self.timeout).map_err(|e| match e {
-            wait::Waited::TimedOut(e) => crate::error::decode(e),
-            wait::Waited::Inner(e) => e,
-        })
-    }
+    pub fn bytes(self) -> crate::Result<Bytes> { unreachable!() 
+
+
+
+
+}
 
     /// Get the response text.
     ///
@@ -292,12 +292,12 @@ impl Response {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn text(self) -> crate::Result<String> {
-        wait::timeout(self.inner.text(), self.timeout).map_err(|e| match e {
-            wait::Waited::TimedOut(e) => crate::error::decode(e),
-            wait::Waited::Inner(e) => e,
-        })
-    }
+    pub fn text(self) -> crate::Result<String> { unreachable!() 
+
+
+
+
+}
 
     /// Get the response text given a specific encoding.
     ///
@@ -325,14 +325,14 @@ impl Response {
     /// ```
     #[cfg(feature = "charset")]
     #[cfg_attr(docsrs, doc(cfg(feature = "charset")))]
-    pub fn text_with_charset(self, default_encoding: &str) -> crate::Result<String> {
-        wait::timeout(self.inner.text_with_charset(default_encoding), self.timeout).map_err(|e| {
-            match e {
-                wait::Waited::TimedOut(e) => crate::error::decode(e),
-                wait::Waited::Inner(e) => e,
-            }
-        })
-    }
+    pub fn text_with_charset(self, default_encoding: &str) -> crate::Result<String> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Copy the response body into a writer.
     ///
@@ -357,9 +357,9 @@ impl Response {
     pub fn copy_to<W: ?Sized>(&mut self, w: &mut W) -> crate::Result<u64>
     where
         W: io::Write,
-    {
-        io::copy(self, w).map_err(crate::error::decode_io)
-    }
+    { unreachable!() 
+
+}
 
     /// Turn a response into an error if the server returned an error.
     ///
@@ -377,20 +377,20 @@ impl Response {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn error_for_status(self) -> crate::Result<Self> {
-        let Response {
-            body,
-            inner,
-            timeout,
-            _thread_handle,
-        } = self;
-        inner.error_for_status().map(move |inner| Response {
-            inner,
-            body,
-            timeout,
-            _thread_handle,
-        })
-    }
+    pub fn error_for_status(self) -> crate::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Turn a reference to a response into an error if the server returned an error.
     ///
@@ -408,45 +408,45 @@ impl Response {
     /// # }
     /// # fn main() {}
     /// ```
-    pub fn error_for_status_ref(&self) -> crate::Result<&Self> {
-        self.inner.error_for_status_ref().and_then(|_| Ok(self))
-    }
+    pub fn error_for_status_ref(&self) -> crate::Result<&Self> { unreachable!() 
+
+}
 
     // private
 
-    fn body_mut(&mut self) -> Pin<&mut dyn futures_util::io::AsyncRead> {
-        if self.body.is_none() {
-            let body = mem::replace(
-                self.inner.body_mut(),
-                async_impl::body::boxed(http_body_util::Empty::new()),
-            );
+    fn body_mut(&mut self) -> Pin<&mut dyn futures_util::io::AsyncRead> { unreachable!() 
 
-            self.body = Some(Box::pin(
-                async_impl::body::Body::wrap(body)
-                    .into_data_stream()
-                    .map_err(crate::error::Error::into_io)
-                    .into_async_read(),
-            ));
-        }
-        self.body.as_mut().expect("body was init").as_mut()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Read for Response {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        use futures_util::io::AsyncReadExt;
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-        let timeout = self.timeout;
-        wait::timeout(self.body_mut().read(buf), timeout).map_err(|e| match e {
-            wait::Waited::TimedOut(e) => crate::error::decode(e).into_io(),
-            wait::Waited::Inner(e) => e,
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T: Into<async_impl::body::Body>> From<http::Response<T>> for Response {
-    fn from(r: http::Response<T>) -> Response {
-        let response = async_impl::Response::from(r);
-        Response::new(response, None, KeepCoreThreadAlive::empty())
-    }
+    fn from(r: http::Response<T>) -> Response { unreachable!() 
+
+
+}
 }

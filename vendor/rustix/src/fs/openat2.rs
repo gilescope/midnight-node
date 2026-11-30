@@ -17,8 +17,8 @@ pub fn openat2<Fd: AsFd, P: path::Arg>(
     oflags: OFlags,
     mode: Mode,
     resolve: ResolveFlags,
-) -> io::Result<OwnedFd> {
-    path.into_with_c_str(|path| {
-        backend::fs::syscalls::openat2(dirfd.as_fd(), path, oflags, mode, resolve)
-    })
+) -> io::Result<OwnedFd> { unreachable!() 
+
+
+
 }

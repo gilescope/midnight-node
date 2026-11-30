@@ -260,15 +260,15 @@ impl Event {
     /// event.notify(2);
     /// ```
     #[inline]
-    pub fn notify_relaxed(&self, n: usize) {
-        if let Some(inner) = self.try_inner() {
-            // Notify if there is at least one unnotified listener and the number of notified
-            // listeners is less than `n`.
-            if inner.notified.load(Ordering::Acquire) < n {
-                inner.lock().notify(n);
-            }
-        }
-    }
+    pub fn notify_relaxed(&self, n: usize) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Notifies a number of active and still unnotified listeners.
     ///
@@ -349,14 +349,14 @@ impl Event {
     /// event.notify_additional_relaxed(1);
     /// ```
     #[inline]
-    pub fn notify_additional_relaxed(&self, n: usize) {
-        if let Some(inner) = self.try_inner() {
-            // Notify if there is at least one unnotified listener.
-            if inner.notified.load(Ordering::Acquire) < usize::MAX {
-                inner.lock().notify_additional(n);
-            }
-        }
-    }
+    pub fn notify_additional_relaxed(&self, n: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns a reference to the inner state if it was initialized.
     #[inline]
@@ -432,15 +432,15 @@ impl Drop for Event {
 }
 
 impl fmt::Debug for Event {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Event { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Default for Event {
-    fn default() -> Event {
-        Event::new()
-    }
+    fn default() -> Event { unreachable!() 
+
+}
 }
 
 /// A guard waiting for a notification from an [`Event`].
@@ -484,9 +484,9 @@ impl EventListener {
     /// // Receive the notification.
     /// listener.wait();
     /// ```
-    pub fn wait(self) {
-        self.wait_internal(None);
-    }
+    pub fn wait(self) { unreachable!() 
+
+}
 
     /// Blocks until a notification is received or a timeout is reached.
     ///
@@ -504,9 +504,9 @@ impl EventListener {
     /// // There are no notification so this times out.
     /// assert!(!listener.wait_timeout(Duration::from_secs(1)));
     /// ```
-    pub fn wait_timeout(self, timeout: Duration) -> bool {
-        self.wait_internal(Some(Instant::now() + timeout))
-    }
+    pub fn wait_timeout(self, timeout: Duration) -> bool { unreachable!() 
+
+}
 
     /// Blocks until a notification is received or a deadline is reached.
     ///
@@ -524,9 +524,9 @@ impl EventListener {
     /// // There are no notification so this times out.
     /// assert!(!listener.wait_deadline(Instant::now() + Duration::from_secs(1)));
     /// ```
-    pub fn wait_deadline(self, deadline: Instant) -> bool {
-        self.wait_internal(Some(deadline))
-    }
+    pub fn wait_deadline(self, deadline: Instant) -> bool { unreachable!() 
+
+}
 
     /// Drops this listener and discards its notification (if any) without notifying another
     /// active listener.
@@ -546,17 +546,17 @@ impl EventListener {
     /// assert!(listener1.discard());
     /// assert!(!listener2.discard());
     /// ```
-    pub fn discard(mut self) -> bool {
-        // If this listener has never picked up a notification...
-        if let Some(entry) = self.entry.take() {
-            let mut list = self.inner.lock();
-            // Remove the listener from the list and return `true` if it was notified.
-            if let State::Notified(_) = list.remove(entry, self.inner.cache_ptr()) {
-                return true;
-            }
-        }
-        false
-    }
+    pub fn discard(mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if this listener listens to the given `Event`.
     ///
@@ -571,9 +571,9 @@ impl EventListener {
     /// assert!(listener.listens_to(&event));
     /// ```
     #[inline]
-    pub fn listens_to(&self, event: &Event) -> bool {
-        ptr::eq::<Inner>(&*self.inner, event.inner.load(Ordering::Acquire))
-    }
+    pub fn listens_to(&self, event: &Event) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if both listeners listen to the same `Event`.
     ///
@@ -588,77 +588,77 @@ impl EventListener {
     ///
     /// assert!(listener1.same_event(&listener2));
     /// ```
-    pub fn same_event(&self, other: &EventListener) -> bool {
-        ptr::eq::<Inner>(&*self.inner, &*other.inner)
-    }
+    pub fn same_event(&self, other: &EventListener) -> bool { unreachable!() 
 
-    fn wait_internal(mut self, deadline: Option<Instant>) -> bool {
-        // Take out the entry pointer and set it to `None`.
-        let entry = match self.entry.take() {
-            None => unreachable!("cannot wait twice on an `EventListener`"),
-            Some(entry) => entry,
-        };
+}
 
-        // Set this listener's state to `Waiting`.
-        {
-            let mut list = self.inner.lock();
-            let e = unsafe { entry.as_ref() };
+    fn wait_internal(mut self, deadline: Option<Instant>) -> bool { unreachable!() 
 
-            // Do a dummy replace operation in order to take out the state.
-            match e.state.replace(State::Notified(false)) {
-                State::Notified(_) => {
-                    // If this listener has been notified, remove it from the list and return.
-                    list.remove(entry, self.inner.cache_ptr());
-                    return true;
-                }
-                // Otherwise, set the state to `Waiting`.
-                _ => e.state.set(State::Waiting(thread::current())),
-            }
-        }
 
-        // Wait until a notification is received or the timeout is reached.
-        loop {
-            match deadline {
-                None => thread::park(),
 
-                Some(deadline) => {
-                    // Check for timeout.
-                    let now = Instant::now();
-                    if now >= deadline {
-                        // Remove the entry and check if notified.
-                        return self
-                            .inner
-                            .lock()
-                            .remove(entry, self.inner.cache_ptr())
-                            .is_notified();
-                    }
 
-                    // Park until the deadline.
-                    thread::park_timeout(deadline - now);
-                }
-            }
 
-            let mut list = self.inner.lock();
-            let e = unsafe { entry.as_ref() };
 
-            // Do a dummy replace operation in order to take out the state.
-            match e.state.replace(State::Notified(false)) {
-                State::Notified(_) => {
-                    // If this listener has been notified, remove it from the list and return.
-                    list.remove(entry, self.inner.cache_ptr());
-                    return true;
-                }
-                // Otherwise, set the state back to `Waiting`.
-                state => e.state.set(state),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for EventListener {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("EventListener { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Future for EventListener {
@@ -750,9 +750,9 @@ impl Deref for ListGuard<'_> {
     type Target = List;
 
     #[inline]
-    fn deref(&self) -> &List {
-        &*self.guard
-    }
+    fn deref(&self) -> &List { unreachable!() 
+
+}
 }
 
 impl DerefMut for ListGuard<'_> {

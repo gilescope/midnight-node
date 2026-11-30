@@ -16,9 +16,9 @@ pub trait CtNeg: Sized {
 
     /// Conditionally negate `self` in-place, replacing it with `-self` if `choice` is
     /// [`Choice::TRUE`].
-    fn ct_neg_assign(&mut self, choice: Choice) {
-        *self = self.ct_neg(choice);
-    }
+    fn ct_neg_assign(&mut self, choice: Choice) { unreachable!() 
+
+}
 }
 
 // Impl `CtNeg` for a signed integer (`i*`) type which impls `CtSelect`

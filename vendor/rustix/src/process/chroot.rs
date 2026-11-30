@@ -11,6 +11,6 @@ use crate::{backend, io, path};
 #[cfg(feature = "fs")]
 #[cfg_attr(docsrs, doc(cfg(feature = "fs")))]
 #[inline]
-pub fn chroot<P: path::Arg>(path: P) -> io::Result<()> {
-    path.into_with_c_str(backend::process::syscalls::chroot)
+pub fn chroot<P: path::Arg>(path: P) -> io::Result<()> { unreachable!() 
+
 }

@@ -39,13 +39,13 @@ impl BeBytes for u32 {
     type ByteArray = [u8; Self::SIZE];
     type Base32Array = [u8; Self::BASE32_SIZE];
 
-    fn to_be_bytes(self) -> Self::ByteArray {
-        self.to_be_bytes()
-    }
+    fn to_be_bytes(self) -> Self::ByteArray { unreachable!() 
 
-    fn from_be_bytes(bytes: Self::ByteArray) -> Self {
-        Self::from_be_bytes(bytes)
-    }
+}
+
+    fn from_be_bytes(bytes: Self::ByteArray) -> Self { unreachable!() 
+
+}
 }
 impl BeBytes for u64 {
     const SIZE: usize = core::mem::size_of::<Self>();
@@ -54,13 +54,13 @@ impl BeBytes for u64 {
     type ByteArray = [u8; Self::SIZE];
     type Base32Array = [u8; Self::BASE32_SIZE];
 
-    fn to_be_bytes(self) -> Self::ByteArray {
-        self.to_be_bytes()
-    }
+    fn to_be_bytes(self) -> Self::ByteArray { unreachable!() 
 
-    fn from_be_bytes(bytes: Self::ByteArray) -> Self {
-        Self::from_be_bytes(bytes)
-    }
+}
+
+    fn from_be_bytes(bytes: Self::ByteArray) -> Self { unreachable!() 
+
+}
 }
 impl BeBytes for u128 {
     const SIZE: usize = core::mem::size_of::<Self>();
@@ -69,11 +69,11 @@ impl BeBytes for u128 {
     type ByteArray = [u8; Self::SIZE];
     type Base32Array = [u8; Self::BASE32_SIZE];
 
-    fn to_be_bytes(self) -> Self::ByteArray {
-        self.to_be_bytes()
-    }
+    fn to_be_bytes(self) -> Self::ByteArray { unreachable!() 
 
-    fn from_be_bytes(bytes: Self::ByteArray) -> Self {
-        Self::from_be_bytes(bytes)
-    }
+}
+
+    fn from_be_bytes(bytes: Self::ByteArray) -> Self { unreachable!() 
+
+}
 }

@@ -390,10 +390,10 @@ impl Timestamp {
     /// assert!(Timestamp::now() > Timestamp::UNIX_EPOCH);
     /// ```
     #[cfg(feature = "std")]
-    pub fn now() -> Timestamp {
-        Timestamp::try_from(crate::now::system_time())
-            .expect("system time is valid")
-    }
+    pub fn now() -> Timestamp { unreachable!() 
+
+
+}
 
     /// Creates a new instant in time represented as a timestamp.
     ///
@@ -479,20 +479,20 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn new(second: i64, nanosecond: i32) -> Result<Timestamp, Error> {
-        let secs = b::UnixSeconds::check(second)?;
-        let nanos = b::SignedSubsecNanosecond::check(nanosecond)?;
-        if secs == b::UnixSeconds::MIN && nanos < 0 {
-            return Err(b::UnixSeconds::error().into());
-        }
-        // Technically, `SignedDuration::new` is doing a little more work
-        // than is needed here. That is, the check on nanos above ensures
-        // that it's in the range `-999_999_999..=999_999_999`, but
-        // `SignedDuration::new` handles any `i32` value. It's not clear if
-        // it's worth inlining the work here.
-        let dur = SignedDuration::new(secs, nanos);
-        Ok(Timestamp { dur })
-    }
+    pub fn new(second: i64, nanosecond: i32) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Timestamp` value in a `const` context.
     ///
@@ -599,14 +599,14 @@ impl Timestamp {
     /// );
     /// ```
     #[inline]
-    pub fn from_second(second: i64) -> Result<Timestamp, Error> {
-        // We specialize this instead of going through `Timestamp::new` to
-        // avoid calling `SignedDuration::new`, which has to handle the case
-        // of balancing nanos.
-        let second = b::UnixSeconds::check(second)?;
-        let dur = SignedDuration::from_secs(second);
-        Ok(Timestamp { dur })
-    }
+    pub fn from_second(second: i64) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a new instant in time from the number of milliseconds elapsed
     /// since the Unix epoch.
@@ -675,11 +675,11 @@ impl Timestamp {
     /// );
     /// ```
     #[inline]
-    pub fn from_millisecond(millisecond: i64) -> Result<Timestamp, Error> {
-        let millisecond = b::UnixMilliseconds::check(millisecond)?;
-        let dur = SignedDuration::from_millis(millisecond);
-        Ok(Timestamp { dur })
-    }
+    pub fn from_millisecond(millisecond: i64) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+}
 
     /// Creates a new instant in time from the number of microseconds elapsed
     /// since the Unix epoch.
@@ -748,11 +748,11 @@ impl Timestamp {
     /// );
     /// ```
     #[inline]
-    pub fn from_microsecond(microsecond: i64) -> Result<Timestamp, Error> {
-        let microsecond = b::UnixMicroseconds::check(microsecond)?;
-        let dur = SignedDuration::from_micros(microsecond);
-        Ok(Timestamp { dur })
-    }
+    pub fn from_microsecond(microsecond: i64) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+}
 
     /// Creates a new instant in time from the number of nanoseconds elapsed
     /// since the Unix epoch.
@@ -821,12 +821,12 @@ impl Timestamp {
     /// );
     /// ```
     #[inline]
-    pub fn from_nanosecond(nanosecond: i128) -> Result<Timestamp, Error> {
-        let dur = SignedDuration::try_from_nanos_i128(nanosecond)
-            .ok_or_else(|| b::SpecialBoundsError::UnixNanoseconds)?;
-        b::UnixSeconds::check(dur.as_secs())?;
-        Ok(Timestamp { dur })
-    }
+    pub fn from_nanosecond(nanosecond: i128) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new timestamp from a `Duration` with the given sign since the
     /// Unix epoch.
@@ -962,9 +962,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn as_second(self) -> i64 {
-        self.dur.as_secs()
-    }
+    pub fn as_second(self) -> i64 { unreachable!() 
+
+}
 
     /// Returns this timestamp as a number of milliseconds since the Unix
     /// epoch.
@@ -991,17 +991,17 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn as_millisecond(self) -> i64 {
-        // N.B. The below is inlined from `SignedDuration::as_millis`
-        // to avoid materializing an `i128`.
+    pub fn as_millisecond(self) -> i64 { unreachable!() 
 
-        // OK because the range of `Timestamp` guarantees that its
-        // representation as milliseconds fits into an i64.
-        let millis = self.dur.as_secs() * b::MILLIS_PER_SEC;
-        // OK because subsec_millis maxes out at 999, and adding that to
-        // b::UnixSeconds::MAX*1_000 will never overflow an i64.
-        millis + i64::from(self.dur.subsec_millis())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns this timestamp as a number of microseconds since the Unix
     /// epoch.
@@ -1028,17 +1028,17 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn as_microsecond(self) -> i64 {
-        // N.B. The below is inlined from `SignedDuration::as_micros`
-        // to avoid materializing an `i128`.
+    pub fn as_microsecond(self) -> i64 { unreachable!() 
 
-        // OK because the range of `Timestamp` guarantees that its
-        // representation as microseconds fits into an i64.
-        let millis = self.dur.as_secs() * b::MICROS_PER_SEC;
-        // OK because subsec_millis maxes out at 999, and adding that to
-        // b::UnixSeconds::MAX*1_000 will never overflow an i64.
-        millis + i64::from(self.dur.subsec_micros())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns this timestamp as a number of nanoseconds since the Unix
     /// epoch.
@@ -1066,9 +1066,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn as_nanosecond(self) -> i128 {
-        self.dur.as_nanos()
-    }
+    pub fn as_nanosecond(self) -> i128 { unreachable!() 
+
+}
 
     /// Returns the fractional second component of this timestamp in units
     /// of milliseconds.
@@ -1098,9 +1098,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_millisecond(self) -> i32 {
-        self.dur.subsec_millis()
-    }
+    pub fn subsec_millisecond(self) -> i32 { unreachable!() 
+
+}
 
     /// Returns the fractional second component of this timestamp in units of
     /// microseconds.
@@ -1130,9 +1130,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_microsecond(self) -> i32 {
-        self.dur.subsec_micros()
-    }
+    pub fn subsec_microsecond(self) -> i32 { unreachable!() 
+
+}
 
     /// Returns the fractional second component of this timestamp in units of
     /// nanoseconds.
@@ -1185,9 +1185,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn as_duration(self) -> SignedDuration {
-        self.dur
-    }
+    pub fn as_duration(self) -> SignedDuration { unreachable!() 
+
+}
 
     /// Returns the sign of this timestamp.
     ///
@@ -1224,9 +1224,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn signum(self) -> i8 {
-        self.dur.signum()
-    }
+    pub fn signum(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns true if and only if this timestamp corresponds to the instant
     /// in time known as the Unix epoch.
@@ -1239,9 +1239,9 @@ impl Timestamp {
     /// assert!(Timestamp::UNIX_EPOCH.is_zero());
     /// ```
     #[inline]
-    pub fn is_zero(self) -> bool {
-        self.dur.is_zero()
-    }
+    pub fn is_zero(self) -> bool { unreachable!() 
+
+}
 
     /// Creates a [`Zoned`] value by attaching a time zone for the given name
     /// to this instant in time.
@@ -1305,10 +1305,10 @@ impl Timestamp {
     /// assert!(Timestamp::UNIX_EPOCH.in_tz("does not exist").is_err());
     /// ```
     #[inline]
-    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> {
-        let tz = crate::tz::db().get(time_zone_name)?;
-        Ok(self.to_zoned(tz))
-    }
+    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// Creates a [`Zoned`] value by attaching the given time zone to this
     /// instant in time.
@@ -1364,9 +1364,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_zoned(self, tz: TimeZone) -> Zoned {
-        Zoned::new(self, tz)
-    }
+    pub fn to_zoned(self, tz: TimeZone) -> Zoned { unreachable!() 
+
+}
 
     /// Add the given span of time to this timestamp.
     ///
@@ -1483,48 +1483,48 @@ impl Timestamp {
     pub fn checked_add<A: Into<TimestampArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Timestamp, Error> {
-        let duration: TimestampArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<Timestamp, Error> {
-        if let Some(err) = span.smallest_non_time_non_zero_unit_error() {
-            return Err(err);
-        }
-        if span.is_zero() {
-            return Ok(self);
-        }
-        // The common case is probably a span without fractional seconds, so
-        // we specialize for that since it requires a fair bit less math.
-        //
-        // Note that this only works when *both* the span and timestamp lack
-        // fractional seconds.
-        if self.subsec_nanosecond() == 0 && !span.has_fractional_seconds() {
-            let span_seconds = span.to_hms_seconds();
-            let time_seconds = self.as_second();
-            let sum = b::UnixSeconds::checked_add(span_seconds, time_seconds)
-                .context(E::OverflowAddSpan)?;
-            // We know `sum` is in bounds so we don't need to recheck.
-            return Ok(Timestamp { dur: SignedDuration::from_secs(sum) });
-        }
-        let sum = self
-            .as_duration()
-            .checked_add(span.to_invariant_duration())
-            .ok_or(E::OverflowAddSpan)?;
-        Timestamp::from_duration(sum)
-    }
+    fn checked_add_span(self, span: &Span) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<Timestamp, Error> {
-        let start = self.as_duration();
-        let end = start.checked_add(duration).ok_or(E::OverflowAddDuration)?;
-        Timestamp::from_duration(end)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+}
 
     /// This routine is identical to [`Timestamp::checked_add`] with the
     /// duration negated.
@@ -1578,10 +1578,10 @@ impl Timestamp {
     pub fn checked_sub<A: Into<TimestampArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Timestamp, Error> {
-        let duration: TimestampArithmetic = duration.into();
-        duration.checked_neg().and_then(|ta| ta.checked_add(self))
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Timestamp::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -1626,10 +1626,10 @@ impl Timestamp {
     pub fn saturating_add<A: Into<TimestampArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Timestamp, Error> {
-        let duration: TimestampArithmetic = duration.into();
-        duration.saturating_add(self)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`Timestamp::saturating_add`] with the
     /// span parameter negated.
@@ -1673,13 +1673,13 @@ impl Timestamp {
     pub fn saturating_sub<A: Into<TimestampArithmetic>>(
         self,
         duration: A,
-    ) -> Result<Timestamp, Error> {
-        let duration: TimestampArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else {
-            return Ok(Timestamp::MIN);
-        };
-        self.saturating_add(duration)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a span representing the elapsed time from this timestamp until
     /// the given `other` timestamp.
@@ -1800,15 +1800,15 @@ impl Timestamp {
     pub fn until<A: Into<TimestampDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: TimestampDifference = other.into();
-        let span = args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round)
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`Timestamp::until`], but the order of the
     /// parameters is flipped.
@@ -1836,15 +1836,15 @@ impl Timestamp {
     pub fn since<A: Into<TimestampDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: TimestampDifference = other.into();
-        let span = -args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round)
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an absolute duration representing the elapsed time from this
     /// timestamp until the given `other` timestamp.
@@ -1935,9 +1935,9 @@ impl Timestamp {
     /// a `SignedDuration` since a `SignedDuration` is only represented as a
     /// single 96-bit integer of nanoseconds.)
     #[inline]
-    pub fn duration_until(self, other: Timestamp) -> SignedDuration {
-        SignedDuration::timestamp_until(self, other)
-    }
+    pub fn duration_until(self, other: Timestamp) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`Timestamp::duration_until`], but the
     /// order of the parameters is flipped.
@@ -1957,9 +1957,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_since(self, other: Timestamp) -> SignedDuration {
-        SignedDuration::timestamp_until(other, self)
-    }
+    pub fn duration_since(self, other: Timestamp) -> SignedDuration { unreachable!() 
+
+}
 
     /// Rounds this timestamp according to the [`TimestampRound`] configuration
     /// given.
@@ -2065,10 +2065,10 @@ impl Timestamp {
     pub fn round<R: Into<TimestampRound>>(
         self,
         options: R,
-    ) -> Result<Timestamp, Error> {
-        let options: TimestampRound = options.into();
-        options.round(self)
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+}
 
     /// Return an iterator of periodic timestamps determined by the given span.
     ///
@@ -2109,9 +2109,9 @@ impl Timestamp {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn series(self, period: Span) -> TimestampSeries {
-        TimestampSeries::new(self, period)
-    }
+    pub fn series(self, period: Span) -> TimestampSeries { unreachable!() 
+
+}
 }
 
 /// Parsing and formatting APIs.
@@ -2151,9 +2151,9 @@ impl Timestamp {
     pub fn strptime(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<Timestamp, Error> {
-        fmt::strtime::parse(format, input).and_then(|tm| tm.to_timestamp())
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+}
 
     /// Formats this timestamp according to the given `format`.
     ///
@@ -2189,9 +2189,9 @@ impl Timestamp {
     pub fn strftime<'f, F: 'f + ?Sized + AsRef<[u8]>>(
         &self,
         format: &'f F,
-    ) -> fmt::strtime::Display<'f> {
-        fmt::strtime::Display { fmt: format.as_ref(), tm: (*self).into() }
-    }
+    ) -> fmt::strtime::Display<'f> { unreachable!() 
+
+}
 
     /// Format a `Timestamp` datetime into a string with the given offset.
     ///
@@ -2223,9 +2223,9 @@ impl Timestamp {
     pub fn display_with_offset(
         &self,
         offset: Offset,
-    ) -> TimestampDisplayWithOffset {
-        TimestampDisplayWithOffset { timestamp: *self, offset }
-    }
+    ) -> TimestampDisplayWithOffset { unreachable!() 
+
+}
 }
 
 /// Internal APIs.
@@ -2251,9 +2251,9 @@ impl Timestamp {
 
 impl Default for Timestamp {
     #[inline]
-    fn default() -> Timestamp {
-        Timestamp::UNIX_EPOCH
-    }
+    fn default() -> Timestamp { unreachable!() 
+
+}
 }
 
 /// Converts a `Timestamp` datetime into a human readable datetime string.
@@ -2292,9 +2292,9 @@ impl Default for Timestamp {
 /// ```
 impl core::fmt::Debug for Timestamp {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Converts a `Timestamp` datetime into a RFC 3339 compliant string.
@@ -2372,39 +2372,39 @@ impl core::str::FromStr for Timestamp {
     type Err = Error;
 
     #[inline]
-    fn from_str(string: &str) -> Result<Timestamp, Error> {
-        DEFAULT_DATETIME_PARSER.parse_timestamp(string)
-    }
+    fn from_str(string: &str) -> Result<Timestamp, Error> { unreachable!() 
+
+}
 }
 
 impl Eq for Timestamp {}
 
 impl PartialEq for Timestamp {
     #[inline]
-    fn eq(&self, rhs: &Timestamp) -> bool {
-        self.dur == rhs.dur
-    }
+    fn eq(&self, rhs: &Timestamp) -> bool { unreachable!() 
+
+}
 }
 
 impl Ord for Timestamp {
     #[inline]
-    fn cmp(&self, rhs: &Timestamp) -> core::cmp::Ordering {
-        self.dur.cmp(&rhs.dur)
-    }
+    fn cmp(&self, rhs: &Timestamp) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Timestamp {
     #[inline]
-    fn partial_cmp(&self, rhs: &Timestamp) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &Timestamp) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Timestamp {
     #[inline]
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.dur.hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a timestamp.
@@ -2417,9 +2417,9 @@ impl core::ops::Add<Span> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn add(self, rhs: Span) -> Timestamp {
-        self.checked_add_span(&rhs).expect("adding span to timestamp failed")
-    }
+    fn add(self, rhs: Span) -> Timestamp { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a timestamp in place.
@@ -2430,9 +2430,9 @@ impl core::ops::Add<Span> for Timestamp {
 /// than hours.
 impl core::ops::AddAssign<Span> for Timestamp {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from a timestamp.
@@ -2445,10 +2445,10 @@ impl core::ops::Sub<Span> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn sub(self, rhs: Span) -> Timestamp {
-        self.checked_add_span(&rhs.negate())
-            .expect("subtracting span from timestamp failed")
-    }
+    fn sub(self, rhs: Span) -> Timestamp { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a span of time from a timestamp in place.
@@ -2459,9 +2459,9 @@ impl core::ops::Sub<Span> for Timestamp {
 /// than hours.
 impl core::ops::SubAssign<Span> for Timestamp {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two timestamps.
@@ -2478,9 +2478,9 @@ impl core::ops::Sub for Timestamp {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: Timestamp) -> Span {
-        self.since(rhs).expect("since never fails when given Timestamp")
-    }
+    fn sub(self, rhs: Timestamp) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time to a timestamp.
@@ -2491,10 +2491,10 @@ impl core::ops::Add<SignedDuration> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> Timestamp {
-        self.checked_add_duration(rhs)
-            .expect("adding signed duration to timestamp overflowed")
-    }
+    fn add(self, rhs: SignedDuration) -> Timestamp { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to a timestamp in place.
@@ -2503,9 +2503,9 @@ impl core::ops::Add<SignedDuration> for Timestamp {
 /// without panics, use [`Timestamp::checked_add`].
 impl core::ops::AddAssign<SignedDuration> for Timestamp {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time from a timestamp.
@@ -2516,13 +2516,13 @@ impl core::ops::Sub<SignedDuration> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> Timestamp {
-        let rhs = rhs
-            .checked_neg()
-            .expect("signed duration negation resulted in overflow");
-        self.checked_add_duration(rhs)
-            .expect("subtracting signed duration from timestamp overflowed")
-    }
+    fn sub(self, rhs: SignedDuration) -> Timestamp { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Subtracts a signed duration of time from a timestamp in place.
@@ -2531,9 +2531,9 @@ impl core::ops::Sub<SignedDuration> for Timestamp {
 /// without panics, use [`Timestamp::checked_sub`].
 impl core::ops::SubAssign<SignedDuration> for Timestamp {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time to a timestamp.
@@ -2544,10 +2544,10 @@ impl core::ops::Add<UnsignedDuration> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> Timestamp {
-        self.checked_add(rhs)
-            .expect("adding unsigned duration to timestamp overflowed")
-    }
+    fn add(self, rhs: UnsignedDuration) -> Timestamp { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to a timestamp in place.
@@ -2556,9 +2556,9 @@ impl core::ops::Add<UnsignedDuration> for Timestamp {
 /// without panics, use [`Timestamp::checked_add`].
 impl core::ops::AddAssign<UnsignedDuration> for Timestamp {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a timestamp.
@@ -2569,10 +2569,10 @@ impl core::ops::Sub<UnsignedDuration> for Timestamp {
     type Output = Timestamp;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> Timestamp {
-        self.checked_sub(rhs)
-            .expect("subtracting unsigned duration from timestamp overflowed")
-    }
+    fn sub(self, rhs: UnsignedDuration) -> Timestamp { unreachable!() 
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a timestamp in place.
@@ -2581,41 +2581,41 @@ impl core::ops::Sub<UnsignedDuration> for Timestamp {
 /// without panics, use [`Timestamp::checked_sub`].
 impl core::ops::SubAssign<UnsignedDuration> for Timestamp {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for Timestamp {
     #[inline]
-    fn from(zdt: Zoned) -> Timestamp {
-        zdt.timestamp()
-    }
+    fn from(zdt: Zoned) -> Timestamp { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for Timestamp {
     #[inline]
-    fn from(zdt: &'a Zoned) -> Timestamp {
-        zdt.timestamp()
-    }
+    fn from(zdt: &'a Zoned) -> Timestamp { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Timestamp> for std::time::SystemTime {
     #[inline]
-    fn from(time: Timestamp) -> std::time::SystemTime {
-        let unix_epoch = std::time::SystemTime::UNIX_EPOCH;
-        let sdur = time.as_duration();
-        let dur = sdur.unsigned_abs();
-        // These are guaranteed to succeed because we assume that SystemTime
-        // uses at least 64 bits for the time, and our durations are capped via
-        // the range on UnixSeconds.
-        if sdur.is_negative() {
-            unix_epoch.checked_sub(dur).expect("duration too big (negative)")
-        } else {
-            unix_epoch.checked_add(dur).expect("duration too big (positive)")
-        }
-    }
+    fn from(time: Timestamp) -> std::time::SystemTime { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -2638,9 +2638,9 @@ impl serde_core::Serialize for Timestamp {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2648,42 +2648,42 @@ impl<'de> serde_core::Deserialize<'de> for Timestamp {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<Timestamp, D::Error> {
-        use serde_core::de;
+    ) -> Result<Timestamp, D::Error> { unreachable!() 
 
-        struct TimestampVisitor;
 
-        impl<'de> de::Visitor<'de> for TimestampVisitor {
-            type Value = Timestamp;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a timestamp string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<Timestamp, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_timestamp(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(
-                self,
-                value: &str,
-            ) -> Result<Timestamp, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(TimestampVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -2763,20 +2763,20 @@ pub struct TimestampDisplayWithOffset {
 
 impl core::fmt::Display for TimestampDisplayWithOffset {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let precision =
-            f.precision().map(|p| u8::try_from(p).unwrap_or(u8::MAX));
-        temporal::DateTimePrinter::new()
-            .precision(precision)
-            .print_timestamp_with_offset(
-                &self.timestamp,
-                self.offset,
-                StdFmtWrite(f),
-            )
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over periodic timestamps, created by [`Timestamp::series`].
@@ -2793,22 +2793,22 @@ pub struct TimestampSeries {
 
 impl TimestampSeries {
     #[inline]
-    fn new(ts: Timestamp, period: Span) -> TimestampSeries {
-        let duration = SignedDuration::try_from(period).ok();
-        TimestampSeries { ts, duration }
-    }
+    fn new(ts: Timestamp, period: Span) -> TimestampSeries { unreachable!() 
+
+
+}
 }
 
 impl Iterator for TimestampSeries {
     type Item = Timestamp;
 
     #[inline]
-    fn next(&mut self) -> Option<Timestamp> {
-        let duration = self.duration?;
-        let this = self.ts;
-        self.ts = self.ts.checked_add_duration(duration).ok()?;
-        Some(this)
-    }
+    fn next(&mut self) -> Option<Timestamp> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::iter::FusedIterator for TimestampSeries {}
@@ -2858,86 +2858,86 @@ pub struct TimestampArithmetic {
 
 impl TimestampArithmetic {
     #[inline]
-    fn checked_add(self, ts: Timestamp) -> Result<Timestamp, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => ts.checked_add_span(span),
-            SDuration::Absolute(sdur) => ts.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, ts: Timestamp) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn saturating_add(self, ts: Timestamp) -> Result<Timestamp, Error> {
-        let Ok(signed) = self.duration.to_signed() else {
-            return Ok(Timestamp::MAX);
-        };
-        let result = match signed {
-            SDuration::Span(span) => {
-                if let Some(err) = span.smallest_non_time_non_zero_unit_error()
-                {
-                    return Err(err);
-                }
-                ts.checked_add_span(span)
-            }
-            SDuration::Absolute(sdur) => ts.checked_add_duration(sdur),
-        };
-        Ok(result.unwrap_or_else(|_| {
-            if self.is_negative() {
-                Timestamp::MIN
-            } else {
-                Timestamp::MAX
-            }
-        }))
-    }
+    fn saturating_add(self, ts: Timestamp) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<TimestampArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(TimestampArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<TimestampArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for TimestampArithmetic {
-    fn from(span: Span) -> TimestampArithmetic {
-        let duration = Duration::from(span);
-        TimestampArithmetic { duration }
-    }
+    fn from(span: Span) -> TimestampArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for TimestampArithmetic {
-    fn from(sdur: SignedDuration) -> TimestampArithmetic {
-        let duration = Duration::from(sdur);
-        TimestampArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> TimestampArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for TimestampArithmetic {
-    fn from(udur: UnsignedDuration) -> TimestampArithmetic {
-        let duration = Duration::from(udur);
-        TimestampArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> TimestampArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for TimestampArithmetic {
-    fn from(span: &'a Span) -> TimestampArithmetic {
-        TimestampArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> TimestampArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for TimestampArithmetic {
-    fn from(sdur: &'a SignedDuration) -> TimestampArithmetic {
-        TimestampArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> TimestampArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for TimestampArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> TimestampArithmetic {
-        TimestampArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> TimestampArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`Timestamp::since`] and [`Timestamp::until`].
@@ -3017,15 +3017,15 @@ impl TimestampDifference {
     /// the given timestamp and some other time (specified as the receiver in
     /// [`Timestamp::since`] or [`Timestamp::until`]).
     #[inline]
-    pub fn new(timestamp: Timestamp) -> TimestampDifference {
-        // We use truncation rounding by default since it seems that's
-        // what is generally expected when computing the difference between
-        // datetimes.
-        //
-        // See: https://github.com/tc39/proposal-temporal/issues/1122
-        let round = SpanRound::new().mode(RoundMode::Trunc);
-        TimestampDifference { timestamp, round }
-    }
+    pub fn new(timestamp: Timestamp) -> TimestampDifference { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the span returned.
     ///
@@ -3067,9 +3067,9 @@ impl TimestampDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> TimestampDifference {
-        TimestampDifference { round: self.round.smallest(unit), ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> TimestampDifference { unreachable!() 
+
+}
 
     /// Set the largest units allowed in the span returned.
     ///
@@ -3104,9 +3104,9 @@ impl TimestampDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn largest(self, unit: Unit) -> TimestampDifference {
-        TimestampDifference { round: self.round.largest(unit), ..self }
-    }
+    pub fn largest(self, unit: Unit) -> TimestampDifference { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -3146,9 +3146,9 @@ impl TimestampDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> TimestampDifference {
-        TimestampDifference { round: self.round.mode(mode), ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> TimestampDifference { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -3195,80 +3195,80 @@ impl TimestampDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> TimestampDifference {
-        TimestampDifference { round: self.round.increment(increment), ..self }
-    }
+    pub fn increment(self, increment: i64) -> TimestampDifference { unreachable!() 
+
+}
 
     /// Returns true if and only if this configuration could change the span
     /// via rounding.
     #[inline]
-    fn rounding_may_change_span(&self) -> bool {
-        self.round.rounding_may_change_span()
-    }
+    fn rounding_may_change_span(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the span of time from `ts1` to the timestamp in this
     /// configuration. The biggest units allowed are determined by the
     /// `smallest` and `largest` settings, but defaults to `Unit::Second`.
     #[inline]
-    fn until_with_largest_unit(&self, t1: Timestamp) -> Result<Span, Error> {
-        let t2 = self.timestamp;
-        let largest = self
-            .round
-            .get_largest()
-            .unwrap_or_else(|| self.round.get_smallest().max(Unit::Second));
-        if largest >= Unit::Day {
-            return Err(Error::from(
-                UnitConfigError::RoundToUnitUnsupported { unit: largest },
-            ));
-        }
+    fn until_with_largest_unit(&self, t1: Timestamp) -> Result<Span, Error> { unreachable!() 
 
-        let diff = t2.as_duration() - t1.as_duration();
-        // This can fail when `largest` is nanoseconds since not all intervals
-        // can be represented by a single i64 in units of nanoseconds.
-        Span::from_invariant_duration(largest, diff)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Timestamp> for TimestampDifference {
     #[inline]
-    fn from(ts: Timestamp) -> TimestampDifference {
-        TimestampDifference::new(ts)
-    }
+    fn from(ts: Timestamp) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for TimestampDifference {
     #[inline]
-    fn from(zdt: Zoned) -> TimestampDifference {
-        TimestampDifference::new(Timestamp::from(zdt))
-    }
+    fn from(zdt: Zoned) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for TimestampDifference {
     #[inline]
-    fn from(zdt: &'a Zoned) -> TimestampDifference {
-        TimestampDifference::from(Timestamp::from(zdt))
-    }
+    fn from(zdt: &'a Zoned) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Timestamp)> for TimestampDifference {
     #[inline]
-    fn from((largest, ts): (Unit, Timestamp)) -> TimestampDifference {
-        TimestampDifference::from(ts).largest(largest)
-    }
+    fn from((largest, ts): (Unit, Timestamp)) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Zoned)> for TimestampDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, Zoned)) -> TimestampDifference {
-        TimestampDifference::from((largest, Timestamp::from(zdt)))
-    }
+    fn from((largest, zdt): (Unit, Zoned)) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<(Unit, &'a Zoned)> for TimestampDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, &'a Zoned)) -> TimestampDifference {
-        TimestampDifference::from((largest, Timestamp::from(zdt)))
-    }
+    fn from((largest, zdt): (Unit, &'a Zoned)) -> TimestampDifference { unreachable!() 
+
+}
 }
 
 /// Options for [`Timestamp::round`].
@@ -3334,13 +3334,13 @@ pub struct TimestampRound {
 impl TimestampRound {
     /// Create a new default configuration for rounding a [`Timestamp`].
     #[inline]
-    pub fn new() -> TimestampRound {
-        TimestampRound {
-            smallest: Unit::Nanosecond,
-            mode: RoundMode::HalfExpand,
-            increment: 1,
-        }
-    }
+    pub fn new() -> TimestampRound { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the timestamp returned after
     /// rounding.
@@ -3376,9 +3376,9 @@ impl TimestampRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> TimestampRound {
-        TimestampRound { smallest: unit, ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> TimestampRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -3406,9 +3406,9 @@ impl TimestampRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> TimestampRound {
-        TimestampRound { mode, ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> TimestampRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -3448,42 +3448,42 @@ impl TimestampRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> TimestampRound {
-        TimestampRound { increment, ..self }
-    }
+    pub fn increment(self, increment: i64) -> TimestampRound { unreachable!() 
+
+}
 
     /// Does the actual rounding.
     pub(crate) fn round(
         &self,
         timestamp: Timestamp,
-    ) -> Result<Timestamp, Error> {
-        let increment =
-            Increment::for_timestamp(self.smallest, self.increment)?;
-        Timestamp::from_duration(
-            increment.round(self.mode, timestamp.as_duration())?,
-        )
-    }
+    ) -> Result<Timestamp, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Default for TimestampRound {
     #[inline]
-    fn default() -> TimestampRound {
-        TimestampRound::new()
-    }
+    fn default() -> TimestampRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for TimestampRound {
     #[inline]
-    fn from(unit: Unit) -> TimestampRound {
-        TimestampRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> TimestampRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for TimestampRound {
     #[inline]
-    fn from((unit, increment): (Unit, i64)) -> TimestampRound {
-        TimestampRound::from(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> TimestampRound { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -143,21 +143,21 @@ impl UintRef {
 impl Eq for UintRef {}
 
 impl Ord for UintRef {
-    fn cmp(&self, other: &Self) -> Ordering {
-        Self::cmp(self, other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for UintRef {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq for UintRef {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

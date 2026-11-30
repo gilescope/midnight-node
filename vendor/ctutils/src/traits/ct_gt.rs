@@ -53,13 +53,13 @@ impl_ct_gt_for_nonzero_integer!(
 impl CtGt for cmp::Ordering {
     #[inline]
     #[allow(clippy::arithmetic_side_effects, clippy::cast_sign_loss)]
-    fn ct_gt(&self, other: &Self) -> Choice {
-        let a = (*self as i8) + 1;
-        let b = (*other as i8) + 1;
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
 
-        // No impl of `CtGt` for `i8`, so use `u8`
-        a.cast_unsigned().ct_gt(&b.cast_unsigned())
-    }
+
+
+
+
+}
 }
 
 #[cfg(test)]

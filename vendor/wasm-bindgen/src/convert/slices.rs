@@ -41,19 +41,19 @@ impl WasmAbi for WasmSlice {
     type Prim4 = ();
 
     #[inline]
-    fn split(self) -> (u32, u32, (), ()) {
-        (self.ptr, self.len, (), ())
-    }
+    fn split(self) -> (u32, u32, (), ()) { unreachable!() 
+
+}
 
     #[inline]
-    fn join(ptr: u32, len: u32, _: (), _: ()) -> Self {
-        Self { ptr, len }
-    }
+    fn join(ptr: u32, len: u32, _: (), _: ()) -> Self { unreachable!() 
+
+}
 }
 
 #[inline]
-fn null_slice() -> WasmSlice {
-    WasmSlice { ptr: 0, len: 0 }
+fn null_slice() -> WasmSlice { unreachable!() 
+
 }
 
 pub struct WasmMutSlice {
@@ -71,17 +71,17 @@ impl WasmAbi for WasmMutSlice {
     type Prim4 = ();
 
     #[inline]
-    fn split(self) -> (u32, u32, u32, ()) {
-        (self.slice.ptr, self.slice.len, self.idx, ())
-    }
+    fn split(self) -> (u32, u32, u32, ()) { unreachable!() 
+
+}
 
     #[inline]
-    fn join(ptr: u32, len: u32, idx: u32, _: ()) -> Self {
-        Self {
-            slice: WasmSlice { ptr, len },
-            idx,
-        }
-    }
+    fn join(ptr: u32, len: u32, idx: u32, _: ()) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// The representation of a mutable slice passed from JS to Rust.
@@ -93,29 +93,29 @@ pub struct MutSlice<T> {
 }
 
 impl<T> Drop for MutSlice<T> {
-    fn drop(&mut self) {
-        let byte_slice = unsafe {
-            core::slice::from_raw_parts(
-                self.contents.as_ptr() as *const u8,
-                self.contents.len() * mem::size_of::<T>(),
-            )
-        };
-        __wbindgen_copy_to_typed_array(byte_slice, &self.js);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Deref for MutSlice<T> {
     type Target = [T];
 
-    fn deref(&self) -> &[T] {
-        &self.contents
-    }
+    fn deref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for MutSlice<T> {
-    fn deref_mut(&mut self) -> &mut [T] {
-        &mut self.contents
-    }
+    fn deref_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 macro_rules! vectors {
@@ -236,34 +236,34 @@ vectors! {
 
 impl WasmDescribeVector for String {
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    fn describe_vector() {
-        inform(VECTOR);
-        inform(NAMED_EXTERNREF);
-        // Trying to use an actual loop for this breaks the Wasm interpreter.
-        inform(6);
-        inform('s' as u32);
-        inform('t' as u32);
-        inform('r' as u32);
-        inform('i' as u32);
-        inform('n' as u32);
-        inform('g' as u32);
-    }
+    fn describe_vector() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl VectorIntoWasmAbi for String {
     type Abi = <Box<[JsValue]> as IntoWasmAbi>::Abi;
 
-    fn vector_into_abi(vector: Box<[Self]>) -> Self::Abi {
-        js_value_vector_into_abi(vector)
-    }
+    fn vector_into_abi(vector: Box<[Self]>) -> Self::Abi { unreachable!() 
+
+}
 }
 
 impl VectorFromWasmAbi for String {
     type Abi = <Box<[JsValue]> as FromWasmAbi>::Abi;
 
-    unsafe fn vector_from_abi(js: Self::Abi) -> Box<[Self]> {
-        js_value_vector_from_abi(js)
-    }
+    unsafe fn vector_from_abi(js: Self::Abi) -> Box<[Self]> { unreachable!() 
+
+}
 }
 
 cfg_if! {
@@ -289,9 +289,9 @@ where
     type Abi = <Box<[T]> as IntoWasmAbi>::Abi;
 
     #[inline]
-    fn into_abi(self) -> Self::Abi {
-        self.into_boxed_slice().into_abi()
-    }
+    fn into_abi(self) -> Self::Abi { unreachable!() 
+
+}
 }
 
 impl<T> OptionIntoWasmAbi for Vec<T>
@@ -299,9 +299,9 @@ where
     Box<[T]>: IntoWasmAbi<Abi = WasmSlice>,
 {
     #[inline]
-    fn none() -> WasmSlice {
-        null_slice()
-    }
+    fn none() -> WasmSlice { unreachable!() 
+
+}
 }
 
 impl<T> FromWasmAbi for Vec<T>
@@ -311,9 +311,9 @@ where
     type Abi = <Box<[T]> as FromWasmAbi>::Abi;
 
     #[inline]
-    unsafe fn from_abi(js: Self::Abi) -> Self {
-        <Box<[T]>>::from_abi(js).into()
-    }
+    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> OptionFromWasmAbi for Vec<T>
@@ -321,61 +321,61 @@ where
     Box<[T]>: FromWasmAbi<Abi = WasmSlice>,
 {
     #[inline]
-    fn is_none(abi: &WasmSlice) -> bool {
-        abi.ptr == 0
-    }
+    fn is_none(abi: &WasmSlice) -> bool { unreachable!() 
+
+}
 }
 
 impl IntoWasmAbi for String {
     type Abi = <Vec<u8> as IntoWasmAbi>::Abi;
 
     #[inline]
-    fn into_abi(self) -> Self::Abi {
-        // This is safe because the JsValue is immediately looked up in the heap and
-        // then returned, so use-after-free cannot occur.
-        unsafe_get_cached_str(&self).unwrap_or_else(|| self.into_bytes().into_abi())
-    }
+    fn into_abi(self) -> Self::Abi { unreachable!() 
+
+
+
+}
 }
 
 impl OptionIntoWasmAbi for String {
     #[inline]
-    fn none() -> Self::Abi {
-        null_slice()
-    }
+    fn none() -> Self::Abi { unreachable!() 
+
+}
 }
 
 impl FromWasmAbi for String {
     type Abi = <Vec<u8> as FromWasmAbi>::Abi;
 
     #[inline]
-    unsafe fn from_abi(js: Self::Abi) -> Self {
-        String::from_utf8_unchecked(<Vec<u8>>::from_abi(js))
-    }
+    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
+
+}
 }
 
 impl OptionFromWasmAbi for String {
     #[inline]
-    fn is_none(slice: &WasmSlice) -> bool {
-        slice.ptr == 0
-    }
+    fn is_none(slice: &WasmSlice) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> IntoWasmAbi for &'a str {
     type Abi = <&'a [u8] as IntoWasmAbi>::Abi;
 
     #[inline]
-    fn into_abi(self) -> Self::Abi {
-        // This is safe because the JsValue is immediately looked up in the heap and
-        // then returned, so use-after-free cannot occur.
-        unsafe_get_cached_str(self).unwrap_or_else(|| self.as_bytes().into_abi())
-    }
+    fn into_abi(self) -> Self::Abi { unreachable!() 
+
+
+
+}
 }
 
 impl OptionIntoWasmAbi for &str {
     #[inline]
-    fn none() -> Self::Abi {
-        null_slice()
-    }
+    fn none() -> Self::Abi { unreachable!() 
+
+}
 }
 
 impl RefFromWasmAbi for str {
@@ -383,9 +383,9 @@ impl RefFromWasmAbi for str {
     type Anchor = Box<str>;
 
     #[inline]
-    unsafe fn ref_from_abi(js: Self::Abi) -> Self::Anchor {
-        mem::transmute::<Box<[u8]>, Box<str>>(<Box<[u8]>>::from_abi(js))
-    }
+    unsafe fn ref_from_abi(js: Self::Abi) -> Self::Anchor { unreachable!() 
+
+}
 }
 
 impl LongRefFromWasmAbi for str {
@@ -393,9 +393,9 @@ impl LongRefFromWasmAbi for str {
     type Anchor = Box<str>;
 
     #[inline]
-    unsafe fn long_ref_from_abi(js: Self::Abi) -> Self::Anchor {
-        Self::ref_from_abi(js)
-    }
+    unsafe fn long_ref_from_abi(js: Self::Abi) -> Self::Anchor { unreachable!() 
+
+}
 }
 
 unsafe impl ErasableGeneric for &str {
@@ -419,61 +419,61 @@ impl<T, Target> UpcastFrom<Vec<T>> for Vec<Target> where Target: UpcastFrom<T> {
 impl<T: VectorIntoWasmAbi> IntoWasmAbi for Box<[T]> {
     type Abi = <T as VectorIntoWasmAbi>::Abi;
 
-    fn into_abi(self) -> Self::Abi {
-        T::vector_into_abi(self)
-    }
+    fn into_abi(self) -> Self::Abi { unreachable!() 
+
+}
 }
 
 impl<T> OptionIntoWasmAbi for Box<[T]>
 where
     Self: IntoWasmAbi<Abi = WasmSlice>,
 {
-    fn none() -> WasmSlice {
-        null_slice()
-    }
+    fn none() -> WasmSlice { unreachable!() 
+
+}
 }
 
 impl<T: VectorFromWasmAbi> FromWasmAbi for Box<[T]> {
     type Abi = <T as VectorFromWasmAbi>::Abi;
 
-    unsafe fn from_abi(js: Self::Abi) -> Self {
-        T::vector_from_abi(js)
-    }
+    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> OptionFromWasmAbi for Box<[T]>
 where
     Self: FromWasmAbi<Abi = WasmSlice>,
 {
-    fn is_none(slice: &WasmSlice) -> bool {
-        slice.ptr == 0
-    }
+    fn is_none(slice: &WasmSlice) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> VectorFromWasmAbi for T {
     type Abi = WasmSlice;
 
     #[inline]
-    unsafe fn vector_from_abi(js: WasmSlice) -> Box<[Self]> {
-        let ptr = <*mut T>::from_abi(js.ptr);
-        let len = js.len as usize;
-        Vec::from_raw_parts(ptr, len, len).into_boxed_slice()
-    }
+    unsafe fn vector_from_abi(js: WasmSlice) -> Box<[Self]> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> VectorIntoWasmAbi for T {
     type Abi = WasmSlice;
 
     #[inline]
-    fn vector_into_abi(vector: Box<[T]>) -> WasmSlice {
-        let ptr = vector.as_ptr();
-        let len = vector.len();
-        mem::forget(vector);
-        WasmSlice {
-            ptr: ptr.into_abi(),
-            len: len as u32,
-        }
-    }
+    fn vector_into_abi(vector: Box<[T]>) -> WasmSlice { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // JsValue-like slice support (Rust-to-JS only)
@@ -489,17 +489,17 @@ impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> IntoWasmAbi for &[T] {
     type Abi = WasmSlice;
 
     #[inline]
-    fn into_abi(self) -> WasmSlice {
-        WasmSlice {
-            ptr: self.as_ptr() as u32,
-            len: self.len() as u32,
-        }
-    }
+    fn into_abi(self) -> WasmSlice { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> OptionIntoWasmAbi for &[T] {
     #[inline]
-    fn none() -> WasmSlice {
-        null_slice()
-    }
+    fn none() -> WasmSlice { unreachable!() 
+
+}
 }

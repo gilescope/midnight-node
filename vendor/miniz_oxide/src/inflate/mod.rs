@@ -79,21 +79,21 @@ pub enum TINFLStatus {
 }
 
 impl TINFLStatus {
-    pub fn from_i32(value: i32) -> Option<TINFLStatus> {
-        use self::TINFLStatus::*;
-        match value {
-            TINFL_STATUS_FAILED_CANNOT_MAKE_PROGRESS => Some(FailedCannotMakeProgress),
-            TINFL_STATUS_BAD_PARAM => Some(BadParam),
-            TINFL_STATUS_ADLER32_MISMATCH => Some(Adler32Mismatch),
-            TINFL_STATUS_FAILED => Some(Failed),
-            TINFL_STATUS_DONE => Some(Done),
-            TINFL_STATUS_NEEDS_MORE_INPUT => Some(NeedsMoreInput),
-            TINFL_STATUS_HAS_MORE_OUTPUT => Some(HasMoreOutput),
-            #[cfg(feature = "block-boundary")]
-            TINFL_STATUS_BLOCK_BOUNDARY => Some(BlockBoundary),
-            _ => None,
-        }
-    }
+    pub fn from_i32(value: i32) -> Option<TINFLStatus> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Struct return when decompress_to_vec functions fail.
@@ -109,19 +109,19 @@ pub struct DecompressError {
 #[cfg(feature = "with-alloc")]
 impl alloc::fmt::Display for DecompressError {
     #[cold]
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        f.write_str(match self.status {
-            TINFLStatus::FailedCannotMakeProgress => "Truncated input stream",
-            TINFLStatus::BadParam => "Invalid output buffer size",
-            TINFLStatus::Adler32Mismatch => "Adler32 checksum mismatch",
-            TINFLStatus::Failed => "Invalid input data",
-            TINFLStatus::Done => "", // Unreachable
-            TINFLStatus::NeedsMoreInput => "Truncated input stream",
-            TINFLStatus::HasMoreOutput => "Output size exceeded the specified limit",
-            #[cfg(feature = "block-boundary")]
-            TINFLStatus::BlockBoundary => "Reached end of a deflate block",
-        })
-    }
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implement Error trait only if std feature is requested as it requires std.
@@ -129,8 +129,8 @@ impl alloc::fmt::Display for DecompressError {
 impl Error for DecompressError {}
 
 #[cfg(feature = "with-alloc")]
-fn decompress_error(status: TINFLStatus, output: Vec<u8>) -> Result<Vec<u8>, DecompressError> {
-    Err(DecompressError { status, output })
+fn decompress_error(status: TINFLStatus, output: Vec<u8>) -> Result<Vec<u8>, DecompressError> { unreachable!() 
+
 }
 
 /// Decompress the deflate-encoded data in `input` to a vector.
@@ -142,8 +142,8 @@ fn decompress_error(status: TINFLStatus, output: Vec<u8>) -> Result<Vec<u8>, Dec
 /// Returns a [`Result`] containing the [`Vec`] of decompressed data on success, and a [struct][DecompressError] containing the status and so far decompressed data if any on failure.
 #[inline]
 #[cfg(feature = "with-alloc")]
-pub fn decompress_to_vec(input: &[u8]) -> Result<Vec<u8>, DecompressError> {
-    decompress_to_vec_inner(input, 0, usize::MAX)
+pub fn decompress_to_vec(input: &[u8]) -> Result<Vec<u8>, DecompressError> { unreachable!() 
+
 }
 
 /// Decompress the deflate-encoded data (with a zlib wrapper) in `input` to a vector.
@@ -155,12 +155,12 @@ pub fn decompress_to_vec(input: &[u8]) -> Result<Vec<u8>, DecompressError> {
 /// Returns a [`Result`] containing the [`Vec`] of decompressed data on success, and a [struct][DecompressError] containing the status and so far decompressed data if any on failure.
 #[inline]
 #[cfg(feature = "with-alloc")]
-pub fn decompress_to_vec_zlib(input: &[u8]) -> Result<Vec<u8>, DecompressError> {
-    decompress_to_vec_inner(
-        input,
-        inflate_flags::TINFL_FLAG_PARSE_ZLIB_HEADER,
-        usize::MAX,
-    )
+pub fn decompress_to_vec_zlib(input: &[u8]) -> Result<Vec<u8>, DecompressError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Decompress the deflate-encoded data in `input` to a vector.
@@ -177,8 +177,8 @@ pub fn decompress_to_vec_zlib(input: &[u8]) -> Result<Vec<u8>, DecompressError> 
 pub fn decompress_to_vec_with_limit(
     input: &[u8],
     max_size: usize,
-) -> Result<Vec<u8>, DecompressError> {
-    decompress_to_vec_inner(input, 0, max_size)
+) -> Result<Vec<u8>, DecompressError> { unreachable!() 
+
 }
 
 /// Decompress the deflate-encoded data (with a zlib wrapper) in `input` to a vector.
@@ -194,8 +194,8 @@ pub fn decompress_to_vec_with_limit(
 pub fn decompress_to_vec_zlib_with_limit(
     input: &[u8],
     max_size: usize,
-) -> Result<Vec<u8>, DecompressError> {
-    decompress_to_vec_inner(input, inflate_flags::TINFL_FLAG_PARSE_ZLIB_HEADER, max_size)
+) -> Result<Vec<u8>, DecompressError> { unreachable!() 
+
 }
 
 /// Backend of various to-[`Vec`] decompressions.
@@ -206,46 +206,46 @@ fn decompress_to_vec_inner(
     mut input: &[u8],
     flags: u32,
     max_output_size: usize,
-) -> Result<Vec<u8>, DecompressError> {
-    let flags = flags | inflate_flags::TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF;
-    let mut ret: Vec<u8> = vec![0; input.len().saturating_mul(2).min(max_output_size)];
+) -> Result<Vec<u8>, DecompressError> { unreachable!() 
 
-    let mut decomp = Box::<DecompressorOxide>::default();
 
-    let mut out_pos = 0;
-    loop {
-        // Wrap the whole output slice so we know we have enough of the
-        // decompressed data for matches.
-        let (status, in_consumed, out_consumed) =
-            decompress(&mut decomp, input, &mut ret, out_pos, flags);
-        out_pos += out_consumed;
 
-        match status {
-            TINFLStatus::Done => {
-                ret.truncate(out_pos);
-                return Ok(ret);
-            }
 
-            TINFLStatus::HasMoreOutput => {
-                // in_consumed is not expected to be out of bounds,
-                // but the check eliminates a panicking code path
-                if in_consumed > input.len() {
-                    return decompress_error(TINFLStatus::HasMoreOutput, ret);
-                }
-                input = &input[in_consumed..];
 
-                // if the buffer has already reached the size limit, return an error
-                if ret.len() >= max_output_size {
-                    return decompress_error(TINFLStatus::HasMoreOutput, ret);
-                }
-                // calculate the new length, capped at `max_output_size`
-                let new_len = ret.len().saturating_mul(2).min(max_output_size);
-                ret.resize(new_len, 0);
-            }
 
-            _ => return decompress_error(status, ret),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decompress one or more source slices from an iterator into the output slice.
@@ -267,38 +267,38 @@ pub fn decompress_slice_iter_to_slice<'out, 'inp>(
     it: impl Iterator<Item = &'inp [u8]>,
     zlib_header: bool,
     ignore_adler32: bool,
-) -> Result<usize, TINFLStatus> {
-    use self::core::inflate_flags::*;
+) -> Result<usize, TINFLStatus> { unreachable!() 
 
-    let mut it = it.peekable();
-    let r = &mut DecompressorOxide::new();
-    let mut out_pos = 0;
-    while let Some(in_buf) = it.next() {
-        let has_more = it.peek().is_some();
-        let flags = {
-            let mut f = TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF;
-            if zlib_header {
-                f |= TINFL_FLAG_PARSE_ZLIB_HEADER;
-            }
-            if ignore_adler32 {
-                f |= TINFL_FLAG_IGNORE_ADLER32;
-            }
-            if has_more {
-                f |= TINFL_FLAG_HAS_MORE_INPUT;
-            }
-            f
-        };
-        let (status, _input_read, bytes_written) = decompress(r, in_buf, out, out_pos, flags);
-        out_pos += bytes_written;
-        match status {
-            TINFLStatus::NeedsMoreInput => continue,
-            TINFLStatus::Done => return Ok(out_pos),
-            e => return Err(e),
-        }
-    }
-    // If we ran out of source slices without getting a `Done` from the
-    // decompression we can call it a failure.
-    Err(TINFLStatus::FailedCannotMakeProgress)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(test, feature = "with-alloc"))]

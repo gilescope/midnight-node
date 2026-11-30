@@ -38,39 +38,39 @@ where
 {
     type Item = (u64, Relocation);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.relocations.next().map(|relocation| {
-            let r_rtype = relocation.r_rtype();
-            let r_rsize = relocation.r_rsize();
-            let flags = RelocationFlags::Xcoff { r_rtype, r_rsize };
-            let encoding = RelocationEncoding::Generic;
-            let (kind, addend) = match r_rtype {
-                xcoff::R_POS
-                | xcoff::R_RL
-                | xcoff::R_RLA
-                | xcoff::R_BA
-                | xcoff::R_RBA
-                | xcoff::R_TLS => (RelocationKind::Absolute, 0),
-                xcoff::R_REL | xcoff::R_BR | xcoff::R_RBR => (RelocationKind::Relative, -4),
-                xcoff::R_TOC | xcoff::R_TOCL | xcoff::R_TOCU => (RelocationKind::Got, 0),
-                _ => (RelocationKind::Unknown, 0),
-            };
-            let size = (r_rsize & 0x3F) + 1;
-            let target = RelocationTarget::Symbol(relocation.symbol());
-            (
-                relocation.r_vaddr().into(),
-                Relocation {
-                    kind,
-                    encoding,
-                    size,
-                    target,
-                    addend,
-                    implicit_addend: true,
-                    flags,
-                },
-            )
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, 'file, Xcoff, R> fmt::Debug for XcoffRelocationIterator<'data, 'file, Xcoff, R>
@@ -78,9 +78,9 @@ where
     Xcoff: FileHeader,
     R: ReadRef<'data>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("XcoffRelocationIterator").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A trait for generic access to [`xcoff::Rel32`] and [`xcoff::Rel64`].
@@ -92,47 +92,47 @@ pub trait Rel: Debug + Pod {
     fn r_rsize(&self) -> u8;
     fn r_rtype(&self) -> u8;
 
-    fn symbol(&self) -> SymbolIndex {
-        SymbolIndex(self.r_symndx() as usize)
-    }
+    fn symbol(&self) -> SymbolIndex { unreachable!() 
+
+}
 }
 
 impl Rel for xcoff::Rel32 {
     type Word = u32;
 
-    fn r_vaddr(&self) -> Self::Word {
-        self.r_vaddr.get(BE)
-    }
+    fn r_vaddr(&self) -> Self::Word { unreachable!() 
 
-    fn r_symndx(&self) -> u32 {
-        self.r_symndx.get(BE)
-    }
+}
 
-    fn r_rsize(&self) -> u8 {
-        self.r_rsize
-    }
+    fn r_symndx(&self) -> u32 { unreachable!() 
 
-    fn r_rtype(&self) -> u8 {
-        self.r_rtype
-    }
+}
+
+    fn r_rsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn r_rtype(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl Rel for xcoff::Rel64 {
     type Word = u64;
 
-    fn r_vaddr(&self) -> Self::Word {
-        self.r_vaddr.get(BE)
-    }
+    fn r_vaddr(&self) -> Self::Word { unreachable!() 
 
-    fn r_symndx(&self) -> u32 {
-        self.r_symndx.get(BE)
-    }
+}
 
-    fn r_rsize(&self) -> u8 {
-        self.r_rsize
-    }
+    fn r_symndx(&self) -> u32 { unreachable!() 
 
-    fn r_rtype(&self) -> u8 {
-        self.r_rtype
-    }
+}
+
+    fn r_rsize(&self) -> u8 { unreachable!() 
+
+}
+
+    fn r_rtype(&self) -> u8 { unreachable!() 
+
+}
 }

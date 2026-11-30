@@ -10,25 +10,25 @@ pub struct WordList {
 }
 
 impl WordMap {
-    pub fn get_bits(&self, word: &str) -> Option<Bits11> {
-        self.inner.get(word).cloned()
-    }
+    pub fn get_bits(&self, word: &str) -> Option<Bits11> { unreachable!() 
+
+}
 }
 
 impl WordList {
-    pub fn get_word(&self, bits: Bits11) -> &'static str {
-        self.inner[bits.bits() as usize]
-    }
+    pub fn get_word(&self, bits: Bits11) -> &'static str { unreachable!() 
 
-    pub fn get_words_by_prefix(&self, prefix: &str) -> &[&'static str] {
-        let start = self.inner.binary_search(&prefix).unwrap_or_else(|idx| idx);
-        let count = self.inner[start..]
-            .iter()
-            .take_while(|word| word.starts_with(prefix))
-            .count();
+}
 
-        &self.inner[start..start + count]
-    }
+    pub fn get_words_by_prefix(&self, prefix: &str) -> &[&'static str] { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 mod lazy {
@@ -36,25 +36,25 @@ mod lazy {
     use once_cell::sync::Lazy;
 
     /// lazy generation of the word list
-    fn gen_wordlist(lang_words: &'static str) -> WordList {
-        let inner: Vec<_> = lang_words.split_whitespace().collect();
+    fn gen_wordlist(lang_words: &'static str) -> WordList { unreachable!() 
 
-        debug_assert!(inner.len() == 2048, "Invalid wordlist length");
 
-        WordList { inner }
-    }
+
+
+
+}
 
     /// lazy generation of the word map
-    fn gen_wordmap(wordlist: &WordList) -> WordMap {
-        let inner = wordlist
-            .inner
-            .iter()
-            .enumerate()
-            .map(|(i, item)| (*item, Bits11::from(i as u16)))
-            .collect();
+    fn gen_wordmap(wordlist: &WordList) -> WordMap { unreachable!() 
 
-        WordMap { inner }
-    }
+
+
+
+
+
+
+
+}
 
     pub static WORDLIST_ENGLISH: Lazy<WordList> =
         Lazy::new(|| gen_wordlist(include_str!("langs/english.txt")));
@@ -130,71 +130,71 @@ pub enum Language {
 impl Language {
     /// Construct a word list from its language code. Returns None
     /// if the language code is not valid or not supported.
-    pub fn from_language_code(language_code: &str) -> Option<Self> {
-        match &language_code.to_ascii_lowercase()[..] {
-            "en" => Some(Language::English),
-            #[cfg(feature = "chinese-simplified")]
-            "zh-hans" => Some(Language::ChineseSimplified),
-            #[cfg(feature = "chinese-traditional")]
-            "zh-hant" => Some(Language::ChineseTraditional),
-            #[cfg(feature = "french")]
-            "fr" => Some(Language::French),
-            #[cfg(feature = "italian")]
-            "it" => Some(Language::Italian),
-            #[cfg(feature = "japanese")]
-            "ja" => Some(Language::Japanese),
-            #[cfg(feature = "korean")]
-            "ko" => Some(Language::Korean),
-            #[cfg(feature = "spanish")]
-            "es" => Some(Language::Spanish),
-            _ => None,
-        }
-    }
+    pub fn from_language_code(language_code: &str) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the word list for this language
-    pub fn wordlist(&self) -> &'static WordList {
-        match *self {
-            Language::English => &lazy::WORDLIST_ENGLISH,
-            #[cfg(feature = "chinese-simplified")]
-            Language::ChineseSimplified => &lazy::WORDLIST_CHINESE_SIMPLIFIED,
-            #[cfg(feature = "chinese-traditional")]
-            Language::ChineseTraditional => &lazy::WORDLIST_CHINESE_TRADITIONAL,
-            #[cfg(feature = "french")]
-            Language::French => &lazy::WORDLIST_FRENCH,
-            #[cfg(feature = "italian")]
-            Language::Italian => &lazy::WORDLIST_ITALIAN,
-            #[cfg(feature = "japanese")]
-            Language::Japanese => &lazy::WORDLIST_JAPANESE,
-            #[cfg(feature = "korean")]
-            Language::Korean => &lazy::WORDLIST_KOREAN,
-            #[cfg(feature = "spanish")]
-            Language::Spanish => &lazy::WORDLIST_SPANISH,
-        }
-    }
+    pub fn wordlist(&self) -> &'static WordList { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a [`WordMap`][WordMap] that allows word -> index lookups in the word list
     ///
     /// The index of an individual word in the word list is used as the binary value of that word
     /// when the phrase is turned into a [`Seed`][Seed].
-    pub fn wordmap(&self) -> &'static WordMap {
-        match *self {
-            Language::English => &lazy::WORDMAP_ENGLISH,
-            #[cfg(feature = "chinese-simplified")]
-            Language::ChineseSimplified => &lazy::WORDMAP_CHINESE_SIMPLIFIED,
-            #[cfg(feature = "chinese-traditional")]
-            Language::ChineseTraditional => &lazy::WORDMAP_CHINESE_TRADITIONAL,
-            #[cfg(feature = "french")]
-            Language::French => &lazy::WORDMAP_FRENCH,
-            #[cfg(feature = "italian")]
-            Language::Italian => &lazy::WORDMAP_ITALIAN,
-            #[cfg(feature = "japanese")]
-            Language::Japanese => &lazy::WORDMAP_JAPANESE,
-            #[cfg(feature = "korean")]
-            Language::Korean => &lazy::WORDMAP_KOREAN,
-            #[cfg(feature = "spanish")]
-            Language::Spanish => &lazy::WORDMAP_SPANISH,
-        }
-    }
+    pub fn wordmap(&self) -> &'static WordMap { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

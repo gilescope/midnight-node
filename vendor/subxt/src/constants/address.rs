@@ -23,43 +23,43 @@ pub trait Address {
     /// An optional hash which, if present, will be checked against
     /// the node metadata to confirm that the return type matches what
     /// we are expecting.
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        None
-    }
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // Any reference to an address is a valid address.
 impl<A: Address + ?Sized> Address for &'_ A {
     type Target = A::Target;
 
-    fn pallet_name(&self) -> &str {
-        A::pallet_name(*self)
-    }
+    fn pallet_name(&self) -> &str { unreachable!() 
 
-    fn constant_name(&self) -> &str {
-        A::constant_name(*self)
-    }
+}
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        A::validation_hash(*self)
-    }
+    fn constant_name(&self) -> &str { unreachable!() 
+
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 // (str, str) and similar are valid addresses.
 impl<A: AsRef<str>, B: AsRef<str>> Address for (A, B) {
     type Target = scale_value::Value;
 
-    fn pallet_name(&self) -> &str {
-        self.0.as_ref()
-    }
+    fn pallet_name(&self) -> &str { unreachable!() 
 
-    fn constant_name(&self) -> &str {
-        self.1.as_ref()
-    }
+}
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        None
-    }
+    fn constant_name(&self) -> &str { unreachable!() 
+
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 /// This represents the address of a constant.
@@ -76,14 +76,14 @@ pub type DynamicAddress<ReturnTy> = StaticAddress<ReturnTy>;
 
 impl<ReturnTy> StaticAddress<ReturnTy> {
     /// Create a new [`StaticAddress`] to use to look up a constant.
-    pub fn new(pallet_name: impl Into<String>, constant_name: impl Into<String>) -> Self {
-        Self {
-            pallet_name: Cow::Owned(pallet_name.into()),
-            constant_name: Cow::Owned(constant_name.into()),
-            constant_hash: None,
-            _marker: core::marker::PhantomData,
-        }
-    }
+    pub fn new(pallet_name: impl Into<String>, constant_name: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a new [`StaticAddress`] that will be validated
     /// against node metadata using the hash given.
@@ -92,46 +92,46 @@ impl<ReturnTy> StaticAddress<ReturnTy> {
         pallet_name: &'static str,
         constant_name: &'static str,
         hash: [u8; 32],
-    ) -> Self {
-        Self {
-            pallet_name: Cow::Borrowed(pallet_name),
-            constant_name: Cow::Borrowed(constant_name),
-            constant_hash: Some(hash),
-            _marker: core::marker::PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Do not validate this constant prior to accessing it.
-    pub fn unvalidated(self) -> Self {
-        Self {
-            pallet_name: self.pallet_name,
-            constant_name: self.constant_name,
-            constant_hash: None,
-            _marker: self._marker,
-        }
-    }
+    pub fn unvalidated(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<ReturnTy: DecodeAsType> Address for StaticAddress<ReturnTy> {
     type Target = ReturnTy;
 
-    fn pallet_name(&self) -> &str {
-        &self.pallet_name
-    }
+    fn pallet_name(&self) -> &str { unreachable!() 
 
-    fn constant_name(&self) -> &str {
-        &self.constant_name
-    }
+}
 
-    fn validation_hash(&self) -> Option<[u8; 32]> {
-        self.constant_hash
-    }
+    fn constant_name(&self) -> &str { unreachable!() 
+
+}
+
+    fn validation_hash(&self) -> Option<[u8; 32]> { unreachable!() 
+
+}
 }
 
 /// Construct a new dynamic constant lookup.
 pub fn dynamic<ReturnTy: DecodeAsType>(
     pallet_name: impl Into<String>,
     constant_name: impl Into<String>,
-) -> DynamicAddress<ReturnTy> {
-    DynamicAddress::new(pallet_name, constant_name)
+) -> DynamicAddress<ReturnTy> { unreachable!() 
+
 }

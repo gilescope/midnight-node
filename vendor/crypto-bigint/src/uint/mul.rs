@@ -178,78 +178,78 @@ where
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> CheckedMul<Uint<RHS_LIMBS>> for Uint<LIMBS> {
-    fn checked_mul(&self, rhs: &Uint<RHS_LIMBS>) -> CtOption<Self> {
-        self.checked_mul(rhs)
-    }
+    fn checked_mul(&self, rhs: &Uint<RHS_LIMBS>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<Uint<RHS_LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self {
-        self.mul(&rhs)
-    }
+    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<&Uint<RHS_LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self {
-        (&self).mul(rhs)
-    }
+    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<Uint<RHS_LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self::Output {
-        self.mul(&rhs)
-    }
+    fn mul(self, rhs: Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Mul<&Uint<RHS_LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self::Output {
-        self.checked_mul(rhs)
-            .expect("attempted to multiply with overflow")
-    }
+    fn mul(self, rhs: &Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> MulAssign<Uint<RHS_LIMBS>> for Uint<LIMBS> {
-    fn mul_assign(&mut self, rhs: Uint<RHS_LIMBS>) {
-        *self = self.mul(&rhs);
-    }
+    fn mul_assign(&mut self, rhs: Uint<RHS_LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> MulAssign<&Uint<RHS_LIMBS>> for Uint<LIMBS> {
-    fn mul_assign(&mut self, rhs: &Uint<RHS_LIMBS>) {
-        *self = self.mul(rhs);
-    }
+    fn mul_assign(&mut self, rhs: &Uint<RHS_LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn mul_assign(&mut self, other: Wrapping<Uint<LIMBS>>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Wrapping<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn mul_assign(&mut self, other: &Wrapping<Uint<LIMBS>>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Wrapping<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<Checked<Uint<LIMBS>>> for Checked<Uint<LIMBS>> {
-    fn mul_assign(&mut self, other: Checked<Uint<LIMBS>>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Checked<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<&Checked<Uint<LIMBS>>> for Checked<Uint<LIMBS>> {
-    fn mul_assign(&mut self, other: &Checked<Uint<LIMBS>>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Checked<Uint<LIMBS>>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize, const WIDE_LIMBS: usize>
@@ -260,9 +260,9 @@ where
     type Output = Uint<WIDE_LIMBS>;
 
     #[inline]
-    fn concatenating_mul(&self, rhs: Uint<RHS_LIMBS>) -> Self::Output {
-        self.concatenating_mul(&rhs)
-    }
+    fn concatenating_mul(&self, rhs: Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize, const WIDE_LIMBS: usize>
@@ -273,9 +273,9 @@ where
     type Output = Uint<WIDE_LIMBS>;
 
     #[inline]
-    fn concatenating_mul(&self, rhs: &Uint<RHS_LIMBS>) -> Self::Output {
-        self.concatenating_mul(rhs)
-    }
+    fn concatenating_mul(&self, rhs: &Uint<RHS_LIMBS>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const WIDE_LIMBS: usize> ConcatenatingSquare for Uint<LIMBS>
@@ -285,15 +285,15 @@ where
     type Output = Uint<WIDE_LIMBS>;
 
     #[inline]
-    fn concatenating_square(&self) -> Self::Output {
-        self.concatenating_square()
-    }
+    fn concatenating_square(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> WrappingMul for Uint<LIMBS> {
-    fn wrapping_mul(&self, v: &Self) -> Self {
-        self.wrapping_mul(v)
-    }
+    fn wrapping_mul(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

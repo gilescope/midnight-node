@@ -190,76 +190,76 @@ impl Timespec {
     }
 
     /// Convert from `Timespec` to `c::c_int` milliseconds, rounded up.
-    pub(crate) fn as_c_int_millis(&self) -> Option<c::c_int> {
-        let secs = self.tv_sec;
-        if secs < 0 {
-            return None;
-        }
-        secs.checked_mul(1000)
-            .and_then(|millis| {
-                // Add the nanoseconds, converted to milliseconds, rounding up.
-                // With Rust 1.73.0 this can use `div_ceil`.
-                millis.checked_add((i64::from(self.tv_nsec) + 999_999) / 1_000_000)
-            })
-            .and_then(|millis| c::c_int::try_from(millis).ok())
-    }
+    pub(crate) fn as_c_int_millis(&self) -> Option<c::c_int> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<Timespec> for Duration {
     type Error = TryFromIntError;
 
-    fn try_from(ts: Timespec) -> Result<Self, Self::Error> {
-        Ok(Self::new(ts.tv_sec.try_into()?, ts.tv_nsec as _))
-    }
+    fn try_from(ts: Timespec) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Duration> for Timespec {
     type Error = TryFromIntError;
 
-    fn try_from(dur: Duration) -> Result<Self, Self::Error> {
-        Ok(Self {
-            tv_sec: dur.as_secs().try_into()?,
-            tv_nsec: dur.subsec_nanos() as _,
-        })
-    }
+    fn try_from(dur: Duration) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add for Timespec {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self {
-        self.checked_add(rhs)
-            .expect("overflow when adding timespecs")
-    }
+    fn add(self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl AddAssign for Timespec {
-    fn add_assign(&mut self, rhs: Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl Sub for Timespec {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Self {
-        self.checked_sub(rhs)
-            .expect("overflow when subtracting timespecs")
-    }
+    fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl SubAssign for Timespec {
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl Neg for Timespec {
     type Output = Self;
 
-    fn neg(self) -> Self {
-        Self::default() - self
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 /// On 32-bit glibc platforms, `timespec` has anonymous padding fields, which
@@ -283,33 +283,33 @@ pub(crate) struct LibcTimespec {
 #[cfg(fix_y2038)]
 impl From<LibcTimespec> for Timespec {
     #[inline]
-    fn from(t: LibcTimespec) -> Self {
-        Self {
-            tv_sec: t.tv_sec,
-            tv_nsec: t.tv_nsec as _,
-        }
-    }
+    fn from(t: LibcTimespec) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(fix_y2038)]
 impl From<Timespec> for LibcTimespec {
     #[inline]
-    fn from(t: Timespec) -> Self {
-        Self {
-            tv_sec: t.tv_sec,
-            tv_nsec: t.tv_nsec as _,
-            padding: core::mem::MaybeUninit::uninit(),
-        }
-    }
+    fn from(t: Timespec) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(not(fix_y2038))]
-pub(crate) fn as_libc_timespec_ptr(timespec: &Timespec) -> *const c::timespec {
-    #[cfg(test)]
-    {
-        assert_eq_size!(Timespec, c::timespec);
-    }
-    crate::utils::as_ptr(timespec).cast::<c::timespec>()
+pub(crate) fn as_libc_timespec_ptr(timespec: &Timespec) -> *const c::timespec { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(not(fix_y2038))]
@@ -324,11 +324,11 @@ pub(crate) fn as_libc_timespec_mut_ptr(
 }
 
 #[cfg(not(fix_y2038))]
-pub(crate) fn option_as_libc_timespec_ptr(timespec: Option<&Timespec>) -> *const c::timespec {
-    match timespec {
-        None => null(),
-        Some(timespec) => as_libc_timespec_ptr(timespec),
-    }
+pub(crate) fn option_as_libc_timespec_ptr(timespec: Option<&Timespec>) -> *const c::timespec { unreachable!() 
+
+
+
+
 }
 
 /// As described [here], Apple platforms may return a negative nanoseconds
@@ -341,20 +341,20 @@ pub(crate) fn option_as_libc_timespec_ptr(timespec: Option<&Timespec>) -> *const
 pub(crate) fn fix_negative_nsecs(
     mut secs: c::time_t,
     mut nsecs: c::c_long,
-) -> (c::time_t, c::c_long) {
-    #[cold]
-    fn adjust(secs: &mut c::time_t, nsecs: c::c_long) -> c::c_long {
-        assert!(nsecs >= -1_000_000_000);
-        assert!(*secs < 0);
-        assert!(*secs > c::time_t::MIN);
-        *secs -= 1;
-        nsecs + 1_000_000_000
-    }
+) -> (c::time_t, c::c_long) { unreachable!() 
 
-    if nsecs < 0 {
-        nsecs = adjust(&mut secs, nsecs);
-    }
-    (secs, nsecs)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

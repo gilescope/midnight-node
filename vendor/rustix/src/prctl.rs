@@ -33,15 +33,15 @@ bitflags! {
 }
 
 #[inline]
-pub(crate) unsafe fn prctl_1arg(option: c_int) -> io::Result<c_int> {
-    const NULL: *mut c_void = null_mut();
-    syscalls::prctl(option, NULL, NULL, NULL, NULL)
+pub(crate) unsafe fn prctl_1arg(option: c_int) -> io::Result<c_int> { unreachable!() 
+
+
 }
 
 #[inline]
-pub(crate) unsafe fn prctl_2args(option: c_int, arg2: *mut c_void) -> io::Result<c_int> {
-    const NULL: *mut c_void = null_mut();
-    syscalls::prctl(option, arg2, NULL, NULL, NULL)
+pub(crate) unsafe fn prctl_2args(option: c_int, arg2: *mut c_void) -> io::Result<c_int> { unreachable!() 
+
+
 }
 
 #[inline]
@@ -49,15 +49,15 @@ pub(crate) unsafe fn prctl_3args(
     option: c_int,
     arg2: *mut c_void,
     arg3: *mut c_void,
-) -> io::Result<c_int> {
-    syscalls::prctl(option, arg2, arg3, null_mut(), null_mut())
+) -> io::Result<c_int> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) unsafe fn prctl_get_at_arg2_optional<P>(option: i32) -> io::Result<P> {
-    let mut value: MaybeUninit<P> = MaybeUninit::uninit();
-    prctl_2args(option, value.as_mut_ptr().cast())?;
-    Ok(value.assume_init())
+pub(crate) unsafe fn prctl_get_at_arg2_optional<P>(option: i32) -> io::Result<P> { unreachable!() 
+
+
+
 }
 
 #[inline]
@@ -65,8 +65,8 @@ pub(crate) unsafe fn prctl_get_at_arg2<P, T>(option: i32) -> io::Result<T>
 where
     P: Default,
     T: TryFrom<P, Error = io::Errno>,
-{
-    let mut value: P = Default::default();
-    prctl_2args(option, as_mut_ptr(&mut value).cast())?;
-    TryFrom::try_from(value)
+{ unreachable!() 
+
+
+
 }

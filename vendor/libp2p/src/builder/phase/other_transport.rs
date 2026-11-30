@@ -57,15 +57,15 @@ impl<Provider, T: AuthenticatedMultiplexedTransport>
         })
     }
 
-    pub(crate) fn without_any_other_transports(self) -> SwarmBuilder<Provider, DnsPhase<T>> {
-        SwarmBuilder {
-            keypair: self.keypair,
-            phantom: PhantomData,
-            phase: DnsPhase {
-                transport: self.phase.transport,
-            },
-        }
-    }
+    pub(crate) fn without_any_other_transports(self) -> SwarmBuilder<Provider, DnsPhase<T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Shortcuts
@@ -221,14 +221,14 @@ impl<Provider, T: AuthenticatedMultiplexedTransport>
     pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
         self,
         constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> {
-        self.without_any_other_transports()
-            .without_dns()
-            .without_websocket()
-            .without_relay()
-            .without_bandwidth_logging()
-            .with_behaviour(constructor)
-    }
+    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub trait TryIntoTransport<T>: private::Sealed<Self::Error> {
@@ -240,17 +240,17 @@ pub trait TryIntoTransport<T>: private::Sealed<Self::Error> {
 impl<T: Transport> TryIntoTransport<T> for T {
     type Error = Infallible;
 
-    fn try_into_transport(self) -> Result<T, Self::Error> {
-        Ok(self)
-    }
+    fn try_into_transport(self) -> Result<T, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Transport> TryIntoTransport<T> for Result<T, Box<dyn std::error::Error + Send + Sync>> {
     type Error = TransportError;
 
-    fn try_into_transport(self) -> Result<T, Self::Error> {
-        self.map_err(TransportError)
-    }
+    fn try_into_transport(self) -> Result<T, Self::Error> { unreachable!() 
+
+}
 }
 
 mod private {

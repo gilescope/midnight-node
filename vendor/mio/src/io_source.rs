@@ -77,9 +77,9 @@ impl<T> IoSource<T> {
     /// [`deregister`] it.
     ///
     /// [`deregister`]: Registry::deregister
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 /// Be careful when using this method. All I/O operations that may block must go
@@ -99,9 +99,9 @@ impl<T> Deref for IoSource<T> {
 ///
 /// [`do_io`]: IoSource::do_io
 impl<T> DerefMut for IoSource<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(any(
@@ -221,9 +221,9 @@ impl<T> fmt::Debug for IoSource<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Used to associate an `IoSource` with a `sys::Selector`.

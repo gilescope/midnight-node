@@ -20,19 +20,19 @@ pub(crate) struct State<const ROUNDS: usize> {
 pub struct Align128([u32; 4]);
 
 impl Align128 {
-    pub fn zero() -> Self {
-        Self([0u32; 4])
-    }
+    pub fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn to_m128i(&self) -> __m128i {
-        unsafe { _mm_load_si128(self.0.as_ptr() as *const __m128i) }
-    }
+    fn to_m128i(&self) -> __m128i { unreachable!() 
+
+}
 
     #[inline]
-    fn from_m128i(&mut self, v: __m128i) {
-        unsafe { _mm_store_si128(self.0.as_mut_ptr() as *mut __m128i, v) }
-    }
+    fn from_m128i(&mut self, v: __m128i) { unreachable!() 
+
+}
 }
 
 macro_rules! swizzle {
@@ -75,119 +75,119 @@ impl<const ROUNDS: usize> State<ROUNDS> {
     // N1 N2 N3 N4 (16 bytes nonce) or 0 N1 N2 N3 (12 bytes nonce) or 0 0 N1 N2 (8 bytes nonce)
 
     #[inline]
-    unsafe fn constant32() -> __m128i {
-        _mm_loadu_si128(Self::CST32.as_ptr() as *const __m128i)
-    }
+    unsafe fn constant32() -> __m128i { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn constant16() -> __m128i {
-        _mm_loadu_si128(Self::CST16.as_ptr() as *const __m128i)
-    }
+    unsafe fn constant16() -> __m128i { unreachable!() 
+
+}
 
     #[inline]
-    fn key32(key: &[u8]) -> (__m128i, __m128i, __m128i) {
-        let k = key.as_ptr();
-        unsafe {
-            (
-                Self::constant32(),
-                _mm_loadu_si128(k as *const __m128i),
-                _mm_loadu_si128(k.add(16) as *const __m128i),
-            )
-        }
-    }
+    fn key32(key: &[u8]) -> (__m128i, __m128i, __m128i) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn key16(key: &[u8]) -> (__m128i, __m128i, __m128i) {
-        let k = unsafe { _mm_loadu_si128(key.as_ptr() as *const __m128i) };
-        (unsafe { Self::constant16() }, k, k)
-    }
+    fn key16(key: &[u8]) -> (__m128i, __m128i, __m128i) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn nonce(nonce: &[u8]) -> __m128i {
-        if nonce.len() == 16 {
-            unsafe { _mm_loadu_si128(nonce.as_ptr() as *const __m128i) }
-        } else {
-            let mut n = Align128::zero();
-            if nonce.len() == 12 {
-                n.0[1] = u32::from_le_bytes(nonce[0..4].try_into().unwrap());
-                n.0[2] = u32::from_le_bytes(nonce[4..8].try_into().unwrap());
-                n.0[3] = u32::from_le_bytes(nonce[8..12].try_into().unwrap());
-                n.to_m128i()
-            } else if nonce.len() == 8 {
-                n.0[2] = u32::from_le_bytes(nonce[0..4].try_into().unwrap());
-                n.0[3] = u32::from_le_bytes(nonce[4..8].try_into().unwrap());
-                n.to_m128i()
-            } else {
-                unreachable!()
-            }
-        }
-    }
+    fn nonce(nonce: &[u8]) -> __m128i { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initialize the state with key and nonce
-    pub(crate) fn init(key: &[u8], nonce: &[u8]) -> Self {
-        let (a, b, c) = match key.len() {
-            32 => Self::key32(key),
-            16 => Self::key16(key),
-            _ => unreachable!(),
-        };
-        let d = Self::nonce(nonce);
-        Self { a, b, c, d }
-    }
+    pub(crate) fn init(key: &[u8], nonce: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn rounds(&mut self) {
-        unsafe {
-            for _ in 0..(ROUNDS / 2) {
-                round!(self.a, self.b, self.c, self.d);
-                swizzle!(self.b, self.c, self.d);
-                round!(self.a, self.b, self.c, self.d);
-                swizzle!(self.d, self.c, self.b);
-            }
-        }
-    }
+    pub(crate) fn rounds(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn increment(&mut self) {
-        let mut align = Align128::zero();
-        align.from_m128i(self.d);
-        let (a, overflowed) = align.0[0].overflowing_add(1);
-        if overflowed {
-            align.0[1] = align.0[1].wrapping_add(1);
-        }
-        align.0[0] = a;
-        self.d = align.to_m128i();
-    }
+    pub(crate) fn increment(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// Add back the initial state
-    pub(crate) fn add_back(&mut self, initial: &Self) {
-        unsafe {
-            self.a = _mm_add_epi32(self.a, initial.a);
-            self.b = _mm_add_epi32(self.b, initial.b);
-            self.c = _mm_add_epi32(self.c, initial.c);
-            self.d = _mm_add_epi32(self.d, initial.d);
-        }
-    }
+    pub(crate) fn add_back(&mut self, initial: &Self) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn output_bytes(&self, output: &mut [u8]) {
-        #[allow(clippy::cast_ptr_alignment)]
-        let o = output.as_mut_ptr() as *mut __m128i;
-        unsafe {
-            _mm_storeu_si128(o, self.a);
-            _mm_storeu_si128(o.add(1), self.b);
-            _mm_storeu_si128(o.add(2), self.c);
-            _mm_storeu_si128(o.add(3), self.d);
-        }
-    }
+    pub(crate) fn output_bytes(&self, output: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn output_ad_bytes(&self, output: &mut [u8; 32]) {
-        #[allow(clippy::cast_ptr_alignment)]
-        let o = output.as_mut_ptr() as *mut __m128i;
-        unsafe {
-            _mm_storeu_si128(o, self.a);
-            _mm_storeu_si128(o.add(1), self.d);
-        }
-    }
+    pub(crate) fn output_ad_bytes(&self, output: &mut [u8; 32]) { unreachable!() 
+
+
+
+
+
+
+}
 }

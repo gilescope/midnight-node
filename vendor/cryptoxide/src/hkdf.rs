@@ -32,14 +32,14 @@ use crate::mac::Mac;
 /// * ikm - The input keying material to use.
 /// * prk - The output buffer to fill with a `digest.output_bytes()` length
 ///         pseudo random key.
-pub fn hkdf_extract<D: Digest>(mut digest: D, salt: &[u8], ikm: &[u8], prk: &mut [u8]) {
-    assert!(prk.len() == digest.output_bytes());
-    digest.reset();
+pub fn hkdf_extract<D: Digest>(mut digest: D, salt: &[u8], ikm: &[u8], prk: &mut [u8]) { unreachable!() 
 
-    let mut mac = Hmac::new(digest, salt);
-    mac.input(ikm);
-    mac.raw_result(prk);
-    mac.reset();
+
+
+
+
+
+
 }
 
 /// Execute the HKDF-Expand function.  Applications MUST NOT use this for
@@ -50,29 +50,29 @@ pub fn hkdf_extract<D: Digest>(mut digest: D, salt: &[u8], ikm: &[u8], prk: &mut
 /// * prk - The pseudorandom key of at least `digest.output_bytes()` octets.
 /// * info - The optional context and application specific information to use.
 /// * okm - The output buffer to fill with the derived key value.
-pub fn hkdf_expand<D: Digest>(mut digest: D, prk: &[u8], info: &[u8], okm: &mut [u8]) {
-    digest.reset();
+pub fn hkdf_expand<D: Digest>(mut digest: D, prk: &[u8], info: &[u8], okm: &mut [u8]) { unreachable!() 
 
-    let mut mac = Hmac::new(digest, prk);
-    let os = mac.output_bytes();
-    let mut t: Vec<u8> = repeat(0).take(os).collect();
-    let mut n: u8 = 0;
 
-    for chunk in okm.chunks_mut(os) {
-        // The block index starts at 1. So, this is supposed to run on the first execution.
-        n = n.checked_add(1).expect("HKDF size limit exceeded.");
 
-        if n != 1 {
-            mac.input(&t[..]);
-        }
-        let nbuf = [n];
-        mac.input(info);
-        mac.input(&nbuf);
-        mac.raw_result(&mut t);
-        mac.reset();
-        let chunk_len = chunk.len();
-        chunk[0..chunk_len].copy_from_slice(&t[..chunk_len]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

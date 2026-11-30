@@ -37,43 +37,43 @@ impl EngineS {
     pub const MAX_OUTLEN: usize = s::MAX_OUTLEN;
     pub const MAX_KEYLEN: usize = s::MAX_KEYLEN;
 
-    pub fn new(outlen: usize, keylen: usize) -> Self {
-        assert!(outlen > 0 && outlen <= s::MAX_OUTLEN);
-        assert!(keylen <= s::MAX_KEYLEN);
-        let mut h = s::IV;
-        h[0] ^= 0x01010000 ^ ((keylen as u32) << 8) ^ outlen as u32;
-        Self { h, t: [0, 0] }
-    }
+    pub fn new(outlen: usize, keylen: usize) -> Self { unreachable!() 
 
-    pub fn reset(&mut self, outlen: usize, keylen: usize) {
-        self.h = s::IV;
-        self.h[0] ^= 0x01010000 ^ ((keylen as u32) << 8) ^ outlen as u32;
-        self.t[0] = 0;
-        self.t[1] = 0;
-    }
+
+
+
+
+}
+
+    pub fn reset(&mut self, outlen: usize, keylen: usize) { unreachable!() 
+
+
+
+
+}
     #[inline]
-    pub fn increment_counter(&mut self, inc: u32) {
-        self.t[0] += inc;
-        self.t[1] += if self.t[0] < inc { 1 } else { 0 };
-    }
+    pub fn increment_counter(&mut self, inc: u32) { unreachable!() 
 
-    pub fn compress(&mut self, buf: &[u8], last: LastBlock) {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-        {
-            #[cfg(target_feature = "avx")]
-            const HAS_AVX: bool = true;
-            #[cfg(not(target_feature = "avx"))]
-            const HAS_AVX: bool = false;
 
-            #[cfg(target_feature = "avx")]
-            {
-                if HAS_AVX {
-                    return avx::compress_s(&mut self.h, &mut self.t, buf, last);
-                }
-            }
-        }
-        reference::compress_s(&mut self.h, &mut self.t, buf, last)
-    }
+}
+
+    pub fn compress(&mut self, buf: &[u8], last: LastBlock) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Blake2b Context

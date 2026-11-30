@@ -10,43 +10,43 @@ use std::mem::size_of;
 /// See the CHANGELOG.md file for more details
 pub struct Legacy<T>(T);
 
-fn serialize_tuple_elements_variable(slices: &[&[u8]]) -> Vec<u8> {
-    let total_len: usize = slices.iter().map(|x| x.len()).sum();
-    let mut output = Vec::with_capacity((slices.len() - 1) * size_of::<u32>() + total_len);
-    for len in slices.iter().map(|x| x.len()).take(slices.len() - 1) {
-        output.extend_from_slice(&(u32::try_from(len).unwrap()).to_le_bytes());
-    }
+fn serialize_tuple_elements_variable(slices: &[&[u8]]) -> Vec<u8> { unreachable!() 
 
-    for slice in slices {
-        output.extend_from_slice(slice);
-    }
 
-    output
+
+
+
+
+
+
+
+
+
 }
 
-fn serialize_tuple_elements_fixed(slices: &[&[u8]]) -> Vec<u8> {
-    let total_len: usize = slices.iter().map(|x| x.len()).sum();
-    let mut output = Vec::with_capacity(total_len);
-    for slice in slices {
-        output.extend_from_slice(slice);
-    }
-    output
+fn serialize_tuple_elements_fixed(slices: &[&[u8]]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
 }
 
-fn parse_lens<const N: usize>(data: &[u8]) -> [usize; N] {
-    let mut result = [0; N];
-    for i in 0..N {
-        result[i] = u32::from_le_bytes(data[4 * i..4 * (i + 1)].try_into().unwrap()) as usize;
-    }
-    result
+fn parse_lens<const N: usize>(data: &[u8]) -> [usize; N] { unreachable!() 
+
+
+
+
+
 }
 
-fn not_equal<T: Key>(data1: &[u8], data2: &[u8]) -> Option<Ordering> {
-    match T::compare(data1, data2) {
-        Ordering::Less => Some(Ordering::Less),
-        Ordering::Equal => None,
-        Ordering::Greater => Some(Ordering::Greater),
-    }
+fn not_equal<T: Key>(data1: &[u8], data2: &[u8]) -> Option<Ordering> { unreachable!() 
+
+
+
+
+
 }
 
 macro_rules! fixed_width_impl {
@@ -252,34 +252,34 @@ impl<T: Value> Value for Legacy<(T,)> {
     where
         Self: 'a;
 
-    fn fixed_width() -> Option<usize> {
-        T::fixed_width()
-    }
+    fn fixed_width() -> Option<usize> { unreachable!() 
+
+}
 
     fn from_bytes<'a>(data: &'a [u8]) -> Self::SelfType<'a>
     where
         Self: 'a,
-    {
-        (T::from_bytes(data),)
-    }
+    { unreachable!() 
+
+}
 
     fn as_bytes<'a, 'b: 'a>(value: &'a Self::SelfType<'b>) -> Self::AsBytes<'a>
     where
         Self: 'a,
         Self: 'b,
-    {
-        T::as_bytes(&value.0)
-    }
+    { unreachable!() 
 
-    fn type_name() -> TypeName {
-        TypeName::internal(&format!("({},)", T::type_name().name()))
-    }
+}
+
+    fn type_name() -> TypeName { unreachable!() 
+
+}
 }
 
 impl<T: Key> Key for Legacy<(T,)> {
-    fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
-        T::compare(data1, data2)
-    }
+    fn compare(data1: &[u8], data2: &[u8]) -> Ordering { unreachable!() 
+
+}
 }
 
 tuple_impl! {

@@ -46,11 +46,11 @@ pub struct SealingKey {
 
 impl SealingKey {
     /// Constructs a new `SealingKey`.
-    pub fn new(key_material: &[u8; KEY_LEN]) -> Self {
-        Self {
-            key: Key::new(key_material),
-        }
-    }
+    pub fn new(key_material: &[u8; KEY_LEN]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Seals (encrypts and signs) a packet.
     ///
@@ -72,35 +72,35 @@ impl SealingKey {
         sequence_number: u32,
         plaintext_in_ciphertext_out: &mut [u8],
         tag_out: &mut [u8; TAG_LEN],
-    ) {
-        // XXX/TODO(SemVer): Refactor API to return an error.
-        let (len_in_out, data_and_padding_in_out): (&mut [u8; PACKET_LENGTH_LEN], _) =
-            slice::split_first_chunk_mut(plaintext_in_ciphertext_out).unwrap();
+    ) { unreachable!() 
 
-        let cpu = cpu::features();
-        // XXX/TODO(SemVer): Refactor API to return an error.
-        let (counter, poly_key) = chacha20_poly1305::begin(
-            &self.key.k_2,
-            make_nonce(sequence_number),
-            Aad::from(len_in_out),
-            data_and_padding_in_out,
-            cpu,
-        )
-        .map_err(error::erase::<InputTooLongError>)
-        .unwrap();
 
-        let _: Counter = self.key.k_1.encrypt_single_block_with_ctr_0(
-            make_nonce(sequence_number),
-            len_in_out,
-            cpu,
-        );
-        self.key
-            .k_2
-            .encrypt(counter, data_and_padding_in_out.into(), cpu);
 
-        let Tag(tag) = poly1305::sign(poly_key, plaintext_in_ciphertext_out, cpu);
-        *tag_out = tag;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A key for opening packets.
@@ -110,11 +110,11 @@ pub struct OpeningKey {
 
 impl OpeningKey {
     /// Constructs a new `OpeningKey`.
-    pub fn new(key_material: &[u8; KEY_LEN]) -> Self {
-        Self {
-            key: Key::new(key_material),
-        }
-    }
+    pub fn new(key_material: &[u8; KEY_LEN]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the decrypted, but unauthenticated, packet length.
     ///
@@ -124,16 +124,16 @@ impl OpeningKey {
         &self,
         sequence_number: u32,
         encrypted_packet_length: [u8; PACKET_LENGTH_LEN],
-    ) -> [u8; PACKET_LENGTH_LEN] {
-        let cpu = cpu::features();
-        let mut packet_length = encrypted_packet_length;
-        let _: Counter = self.key.k_1.encrypt_single_block_with_ctr_0(
-            make_nonce(sequence_number),
-            &mut packet_length,
-            cpu,
-        );
-        packet_length
-    }
+    ) -> [u8; PACKET_LENGTH_LEN] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Opens (authenticates and decrypts) a packet.
     ///
@@ -149,35 +149,35 @@ impl OpeningKey {
         sequence_number: u32,
         ciphertext_in_plaintext_out: &'a mut [u8],
         tag: &[u8; TAG_LEN],
-    ) -> Result<&'a [u8], error::Unspecified> {
-        let (packet_length, after_packet_length): (&mut [u8; PACKET_LENGTH_LEN], _) =
-            slice::split_first_chunk_mut(ciphertext_in_plaintext_out).ok_or(error::Unspecified)?;
+    ) -> Result<&'a [u8], error::Unspecified> { unreachable!() 
 
-        let cpu = cpu::features();
-        let (counter, poly_key) = chacha20_poly1305::begin(
-            &self.key.k_2,
-            make_nonce(sequence_number),
-            Aad::from(packet_length),
-            after_packet_length,
-            cpu,
-        )
-        .map_err(error::erase::<InputTooLongError>)?;
 
-        // We must verify the tag before decrypting so that
-        // `ciphertext_in_plaintext_out` is unmodified if verification fails.
-        // This is beyond what we guarantee.
-        let calculated_tag = poly1305::sign(poly_key, ciphertext_in_plaintext_out, cpu);
-        bb::verify_slices_are_equal(calculated_tag.as_ref(), tag)?;
 
-        // Won't panic because the length was checked above.
-        let after_packet_length = &mut ciphertext_in_plaintext_out[PACKET_LENGTH_LEN..];
 
-        self.key
-            .k_2
-            .encrypt(counter, after_packet_length.into(), cpu);
 
-        Ok(after_packet_length)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct Key {
@@ -186,20 +186,20 @@ struct Key {
 }
 
 impl Key {
-    fn new(key_material: &[u8; KEY_LEN]) -> Self {
-        // The first half becomes K_2 and the second half becomes K_1.
-        let (k_2, k_1) = key_material.split_at(chacha::KEY_LEN);
-        Self {
-            k_1: chacha::Key::new(k_1.try_into().unwrap()),
-            k_2: chacha::Key::new(k_2.try_into().unwrap()),
-        }
-    }
+    fn new(key_material: &[u8; KEY_LEN]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-fn make_nonce(sequence_number: u32) -> Nonce {
-    let [s0, s1, s2, s3] = sequence_number.to_be_bytes();
-    let nonce = [0, 0, 0, 0, 0, 0, 0, 0, s0, s1, s2, s3];
-    Nonce::assume_unique_for_key(nonce)
+fn make_nonce(sequence_number: u32) -> Nonce { unreachable!() 
+
+
+
 }
 
 /// The length of key.

@@ -19,17 +19,17 @@ impl Duration {
     /// This returns an error only in the case where this is an unsigned
     /// duration with a number of whole seconds that exceeds `|i64::MIN|`.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn to_signed(&self) -> Result<SDuration<'_>, Error> {
-        match *self {
-            Duration::Span(ref span) => Ok(SDuration::Span(span)),
-            Duration::Signed(sdur) => Ok(SDuration::Absolute(sdur)),
-            Duration::Unsigned(udur) => {
-                let sdur = SignedDuration::try_from(udur)
-                    .context(E::RangeUnsignedDuration)?;
-                Ok(SDuration::Absolute(sdur))
-            }
-        }
-    }
+    pub(crate) fn to_signed(&self) -> Result<SDuration<'_>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Negates this duration.
     ///
@@ -52,79 +52,79 @@ impl Duration {
     ///
     /// TODO: Write unit tests for this.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn checked_neg(self) -> Result<Duration, Error> {
-        match self {
-            Duration::Span(span) => Ok(Duration::Span(span.negate())),
-            Duration::Signed(sdur) => {
-                // We try to stick with signed durations, but in the case
-                // where negation fails, we can represent its negation using
-                // an unsigned duration.
-                if let Some(sdur) = sdur.checked_neg() {
-                    Ok(Duration::Signed(sdur))
-                } else {
-                    let udur = UnsignedDuration::new(
-                        i64::MIN.unsigned_abs(),
-                        sdur.subsec_nanos().unsigned_abs(),
-                    );
-                    Ok(Duration::Unsigned(udur))
-                }
-            }
-            Duration::Unsigned(udur) => {
-                // We can permit negating i64::MIN.unsigned_abs() to
-                // i64::MIN, but we need to handle it specially since
-                // i64::MIN.unsigned_abs() exceeds i64::MAX.
-                let sdur = if udur.as_secs() == i64::MIN.unsigned_abs() {
-                    SignedDuration::new_without_nano_overflow(
-                        i64::MIN,
-                        // OK because `udur.subsec_nanos()` < 999_999_999.
-                        -i32::try_from(udur.subsec_nanos()).unwrap(),
-                    )
-                } else {
-                    // The negation here is always correct because it can only
-                    // panic with `sdur.as_secs() == i64::MIN`, which is
-                    // impossible because it must be positive.
-                    //
-                    // Otherwise, this is the only failure point in this entire
-                    // routine. And specifically, we fail here in precisely
-                    // the cases where `udur.as_secs() > |i64::MIN|`.
-                    -SignedDuration::try_from(udur)
-                        .context(E::FailedNegateUnsignedDuration)?
-                };
-                Ok(Duration::Signed(sdur))
-            }
-        }
-    }
+    pub(crate) fn checked_neg(self) -> Result<Duration, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if and only if this duration is negative.
     #[cfg_attr(feature = "perf-inline", inline(always))]
-    pub(crate) fn is_negative(&self) -> bool {
-        match *self {
-            Duration::Span(ref span) => span.is_negative(),
-            Duration::Signed(ref sdur) => sdur.is_negative(),
-            Duration::Unsigned(_) => false,
-        }
-    }
+    pub(crate) fn is_negative(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Span> for Duration {
     #[inline]
-    fn from(span: Span) -> Duration {
-        Duration::Span(span)
-    }
+    fn from(span: Span) -> Duration { unreachable!() 
+
+}
 }
 
 impl From<SignedDuration> for Duration {
     #[inline]
-    fn from(sdur: SignedDuration) -> Duration {
-        Duration::Signed(sdur)
-    }
+    fn from(sdur: SignedDuration) -> Duration { unreachable!() 
+
+}
 }
 
 impl From<UnsignedDuration> for Duration {
     #[inline]
-    fn from(udur: UnsignedDuration) -> Duration {
-        Duration::Unsigned(udur)
-    }
+    fn from(udur: UnsignedDuration) -> Duration { unreachable!() 
+
+}
 }
 
 /// An internal type for abstracting over signed durations.

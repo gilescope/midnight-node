@@ -276,13 +276,13 @@ impl Ge {
     }
 
     /// Drop the t coordinate to become a `GePartial`
-    pub fn to_partial(self) -> GePartial {
-        GePartial {
-            x: self.x,
-            y: self.y,
-            z: self.z,
-        }
-    }
+    pub fn to_partial(self) -> GePartial { unreachable!() 
+
+
+
+
+
+}
 
     pub fn to_cached(&self) -> GeCached {
         GeCached {
@@ -313,9 +313,9 @@ impl Ge {
     }
 
     /// Double the point
-    pub fn double(&self) -> Ge {
-        self.double_p1p1().to_full()
-    }
+    pub fn double(&self) -> Ge { unreachable!() 
+
+}
 
     pub fn double_partial(&self) -> GePartial {
         self.double_p1p1().to_partial()
@@ -428,9 +428,9 @@ impl Add<&GePrecomp> for &Ge {
 impl Sub<GeCached> for Ge {
     type Output = GeP1P1;
 
-    fn sub(self, rhs: GeCached) -> GeP1P1 {
-        &self - &rhs
-    }
+    fn sub(self, rhs: GeCached) -> GeP1P1 { unreachable!() 
+
+}
 }
 
 impl Sub<&GeCached> for &Ge {
@@ -462,9 +462,9 @@ impl Sub<&GeCached> for &Ge {
 impl Sub<GePrecomp> for Ge {
     type Output = GeP1P1;
 
-    fn sub(self, rhs: GePrecomp) -> GeP1P1 {
-        &self - &rhs
-    }
+    fn sub(self, rhs: GePrecomp) -> GeP1P1 { unreachable!() 
+
+}
 }
 
 impl Sub<&GePrecomp> for &Ge {

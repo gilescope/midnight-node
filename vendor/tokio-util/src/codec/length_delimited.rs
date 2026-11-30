@@ -466,18 +466,18 @@ enum DecodeState {
 
 impl LengthDelimitedCodec {
     /// Creates a new `LengthDelimitedCodec` with the default configuration values.
-    pub fn new() -> Self {
-        Self {
-            builder: Builder::new(),
-            state: DecodeState::Head,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new length delimited codec builder with default configuration
     /// values.
-    pub fn builder() -> Builder {
-        Builder::new()
-    }
+    pub fn builder() -> Builder { unreachable!() 
+
+}
 
     /// Returns the current max frame setting
     ///
@@ -602,51 +602,51 @@ impl Decoder for LengthDelimitedCodec {
 impl Encoder<Bytes> for LengthDelimitedCodec {
     type Error = io::Error;
 
-    fn encode(&mut self, data: Bytes, dst: &mut BytesMut) -> Result<(), io::Error> {
-        let n = data.len();
+    fn encode(&mut self, data: Bytes, dst: &mut BytesMut) -> Result<(), io::Error> { unreachable!() 
 
-        if n > self.builder.max_frame_len {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                LengthDelimitedCodecError { _priv: () },
-            ));
-        }
 
-        // Adjust `n` with bounds checking
-        let n = if self.builder.length_adjustment < 0 {
-            n.checked_add(-self.builder.length_adjustment as usize)
-        } else {
-            n.checked_sub(self.builder.length_adjustment as usize)
-        };
 
-        let n = n.ok_or_else(|| {
-            io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "provided length would overflow after adjustment",
-            )
-        })?;
 
-        // Reserve capacity in the destination buffer to fit the frame and
-        // length field (plus adjustment).
-        dst.reserve(self.builder.length_field_len + n);
 
-        if self.builder.length_field_is_big_endian {
-            dst.put_uint(n as u64, self.builder.length_field_len);
-        } else {
-            dst.put_uint_le(n as u64, self.builder.length_field_len);
-        }
 
-        // Write the frame to the buffer
-        dst.extend_from_slice(&data[..]);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for LengthDelimitedCodec {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // ===== impl Builder =====
@@ -753,10 +753,10 @@ impl Builder {
     /// # }
     /// # pub fn main() {}
     /// ```
-    pub fn little_endian(&mut self) -> &mut Self {
-        self.length_field_is_big_endian = false;
-        self
-    }
+    pub fn little_endian(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Read the length field as a native endian integer
     ///
@@ -777,13 +777,13 @@ impl Builder {
     /// # }
     /// # pub fn main() {}
     /// ```
-    pub fn native_endian(&mut self) -> &mut Self {
-        if cfg!(target_endian = "big") {
-            self.big_endian()
-        } else {
-            self.little_endian()
-        }
-    }
+    pub fn native_endian(&mut self) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the max frame length in bytes
     ///
@@ -848,9 +848,9 @@ impl Builder {
     /// # }
     /// # pub fn main() {}
     /// ```
-    pub fn length_field_type<T: builder::LengthFieldType>(&mut self) -> &mut Self {
-        self.length_field_length(mem::size_of::<T>())
-    }
+    pub fn length_field_type<T: builder::LengthFieldType>(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Sets the number of bytes used to represent the length field
     ///
@@ -894,10 +894,10 @@ impl Builder {
     /// # }
     /// # pub fn main() {}
     /// ```
-    pub fn length_field_offset(&mut self, val: usize) -> &mut Self {
-        self.length_field_offset = val;
-        self
-    }
+    pub fn length_field_offset(&mut self, val: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Delta between the payload length specified in the header and the real
     /// payload length
@@ -1012,9 +1012,9 @@ impl Builder {
     pub fn new_write<T>(&self, inner: T) -> FramedWrite<T, LengthDelimitedCodec>
     where
         T: AsyncWrite,
-    {
-        FramedWrite::new(inner, self.new_codec())
-    }
+    { unreachable!() 
+
+}
 
     /// Create a configured length delimited `Framed`
     ///
@@ -1034,9 +1034,9 @@ impl Builder {
     pub fn new_framed<T>(&self, inner: T) -> Framed<T, LengthDelimitedCodec>
     where
         T: AsyncRead + AsyncWrite,
-    {
-        Framed::new(inner, self.new_codec())
-    }
+    { unreachable!() 
+
+}
 
     fn num_head_bytes(&self) -> usize {
         let num = self.length_field_offset + self.length_field_len;
@@ -1064,9 +1064,9 @@ impl Builder {
 }
 
 impl Default for Builder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // ===== impl LengthDelimitedCodecError =====

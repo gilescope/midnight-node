@@ -29,18 +29,18 @@ impl Engine {
     }
 
     #[allow(dead_code)]
-    pub(super) fn output_224bits(&self, out: &mut [u8; 28]) {
-        write_u32v_be(out, &self.h[0..7]);
-    }
+    pub(super) fn output_224bits(&self, out: &mut [u8; 28]) { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(super) fn output_256bits(&self, out: &mut [u8; 32]) {
-        write_u32v_be(out, &self.h);
-    }
+    pub(super) fn output_256bits(&self, out: &mut [u8; 32]) { unreachable!() 
 
-    pub(super) fn output_224bits_at(&self, out: &mut [u8]) {
-        write_u32v_be(&mut out[0..28], &self.h[0..7]);
-    }
+}
+
+    pub(super) fn output_224bits_at(&self, out: &mut [u8]) { unreachable!() 
+
+}
 
     pub(super) fn output_256bits_at(&self, out: &mut [u8]) {
         write_u32v_be(&mut out[0..32], &self.h);

@@ -84,18 +84,18 @@ pub fn from_last_access_time(meta: &fs::Metadata) -> FileTime {
     }
 }
 
-pub fn from_creation_time(meta: &fs::Metadata) -> Option<FileTime> {
-    #[cfg(target_os = "bitrig")]
-    {
-        use std::os::bitrig::fs::MetadataExt;
-        Some(FileTime {
-            seconds: meta.st_birthtime(),
-            nanos: meta.st_birthtime_nsec() as u32,
-        })
-    }
+pub fn from_creation_time(meta: &fs::Metadata) -> Option<FileTime> { unreachable!() 
 
-    #[cfg(not(target_os = "bitrig"))]
-    {
-        meta.created().map(|i| i.into()).ok()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }

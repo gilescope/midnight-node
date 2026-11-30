@@ -58,7 +58,7 @@ pub fn init_traps(macos_use_mach_ports: bool) {
 ///
 /// There's more reasons for unsafety here than those articulated above,
 /// generally this can only be called "if you know what you're doing".
-pub unsafe fn deinit_traps() {
-    let mut lock = TRAP_HANDLER.write();
-    let _ = lock.take();
+pub unsafe fn deinit_traps() { unreachable!() 
+
+
 }

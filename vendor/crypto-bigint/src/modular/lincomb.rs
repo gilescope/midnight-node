@@ -160,41 +160,41 @@ pub fn lincomb_boxed_monty_form(
     modulus: &Odd<BoxedUint>,
     mod_neg_inv: Limb,
     mod_leading_zeros: u32,
-) -> BoxedUint {
-    let max_accum = 1 << u32_min(mod_leading_zeros, usize::BITS - 1);
-    let nlimbs = modulus.as_ref().nlimbs();
-    let mut ret = BoxedUint::zero_with_precision(modulus.as_ref().bits_precision());
-    let mut remain = products.len();
-    if remain <= max_accum {
-        let carry = impl_longa_monty_lincomb!(
-            products,
-            ret.limbs,
-            modulus.as_ref().limbs,
-            mod_neg_inv,
-            nlimbs
-        );
-        ret.sub_assign_mod_with_carry(carry, modulus.as_ref(), modulus.as_ref());
-    } else {
-        let mut window;
-        let mut buf = BoxedUint::zero_with_precision(modulus.as_ref().bits_precision());
-        while remain > 0 {
-            buf.limbs.fill(Limb::ZERO);
-            let mut count = remain;
-            if count > max_accum {
-                count = max_accum;
-            }
-            (window, products) = products.split_at(count);
-            let carry = impl_longa_monty_lincomb!(
-                window,
-                buf.limbs,
-                modulus.as_ref().limbs,
-                mod_neg_inv,
-                nlimbs
-            );
-            buf.sub_assign_mod_with_carry(carry, modulus.as_ref(), modulus.as_ref());
-            ret.add_mod_assign(&buf, modulus.as_nz_ref());
-            remain -= count;
-        }
-    }
-    ret
+) -> BoxedUint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

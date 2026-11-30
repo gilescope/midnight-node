@@ -180,16 +180,16 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self {
-        Self {
-            raw: RawTable::with_capacity_in(capacity, alloc),
-        }
-    }
+    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the underlying allocator.
-    pub fn allocator(&self) -> &A {
-        self.raw.allocator()
-    }
+    pub fn allocator(&self) -> &A { unreachable!() 
+
+}
 
     /// Returns a reference to an entry in the table with the given hash and
     /// which satisfies the equality function passed.
@@ -260,9 +260,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn find_mut(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<&mut T> {
-        self.raw.get_mut(hash, eq)
-    }
+    pub fn find_mut(&mut self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<&mut T> { unreachable!() 
+
+}
 
     /// Returns an `OccupiedEntry` for an entry in the table with the given hash
     /// and which satisfies the equality function passed.
@@ -365,20 +365,20 @@ where
         hash: u64,
         eq: impl FnMut(&T) -> bool,
         hasher: impl Fn(&T) -> u64,
-    ) -> Entry<'_, T, A> {
-        match self.raw.find_or_find_insert_slot(hash, eq, hasher) {
-            Ok(bucket) => Entry::Occupied(OccupiedEntry {
-                hash,
-                bucket,
-                table: self,
-            }),
-            Err(insert_slot) => Entry::Vacant(VacantEntry {
-                hash,
-                insert_slot,
-                table: self,
-            }),
-        }
-    }
+    ) -> Entry<'_, T, A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts an element into the `HashTable` with the given hash value, but
     /// without checking whether an equivalent element already exists within the
@@ -443,9 +443,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn clear(&mut self) {
-        self.raw.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the table as much as possible. It will drop
     /// down as much as possible while maintaining the internal rules
@@ -477,9 +477,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn shrink_to_fit(&mut self, hasher: impl Fn(&T) -> u64) {
-        self.raw.shrink_to(self.len(), hasher)
-    }
+    pub fn shrink_to_fit(&mut self, hasher: impl Fn(&T) -> u64) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the table with a lower limit. It will drop
     /// down no lower than the supplied limit while maintaining the internal rules
@@ -516,9 +516,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn shrink_to(&mut self, min_capacity: usize, hasher: impl Fn(&T) -> u64) {
-        self.raw.shrink_to(min_capacity, hasher);
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize, hasher: impl Fn(&T) -> u64) { unreachable!() 
+
+}
 
     /// Reserves capacity for at least `additional` more elements to be inserted
     /// in the `HashTable`. The collection may reserve more space to avoid
@@ -556,9 +556,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn reserve(&mut self, additional: usize, hasher: impl Fn(&T) -> u64) {
-        self.raw.reserve(additional, hasher)
-    }
+    pub fn reserve(&mut self, additional: usize, hasher: impl Fn(&T) -> u64) { unreachable!() 
+
+}
 
     /// Tries to reserve capacity for at least `additional` more elements to be inserted
     /// in the given `HashTable`. The collection may reserve more space to avoid
@@ -597,9 +597,9 @@ where
         &mut self,
         additional: usize,
         hasher: impl Fn(&T) -> u64,
-    ) -> Result<(), TryReserveError> {
-        self.raw.try_reserve(additional, hasher)
-    }
+    ) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Returns the number of elements the table can hold without reallocating.
     ///
@@ -610,9 +610,9 @@ where
     /// let table: HashTable<i32> = HashTable::with_capacity(100);
     /// assert!(table.capacity() >= 100);
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.raw.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of elements in the table.
     ///
@@ -664,9 +664,9 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.raw.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// An iterator visiting all elements in arbitrary order.
     /// The iterator element type is `&'a T`.
@@ -696,12 +696,12 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            inner: unsafe { self.raw.iter() },
-            marker: PhantomData,
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+
+}
 
     /// An iterator visiting all elements in arbitrary order,
     /// with mutable references to the elements.
@@ -748,12 +748,12 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_, T> {
-        IterMut {
-            inner: unsafe { self.raw.iter() },
-            marker: PhantomData,
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, T> { unreachable!() 
+
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -782,16 +782,16 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn retain(&mut self, mut f: impl FnMut(&mut T) -> bool) {
-        // Here we only use `iter` as a temporary, preventing use-after-free
-        unsafe {
-            for item in self.raw.iter() {
-                if !f(item.as_mut()) {
-                    self.raw.erase(item);
-                }
-            }
-        }
-    }
+    pub fn retain(&mut self, mut f: impl FnMut(&mut T) -> bool) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Clears the set, returning all elements in an iterator.
     ///
@@ -824,11 +824,11 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn drain(&mut self) -> Drain<'_, T, A> {
-        Drain {
-            inner: self.raw.drain(),
-        }
-    }
+    pub fn drain(&mut self) -> Drain<'_, T, A> { unreachable!() 
+
+
+
+}
 
     /// Drains elements which are true under the given predicate,
     /// and returns an iterator over the removed items.
@@ -875,15 +875,15 @@ where
     pub fn extract_if<F>(&mut self, f: F) -> ExtractIf<'_, T, F, A>
     where
         F: FnMut(&mut T) -> bool,
-    {
-        ExtractIf {
-            f,
-            inner: RawExtractIf {
-                iter: unsafe { self.raw.iter() },
-                table: &mut self.raw,
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once.
     ///
@@ -942,9 +942,9 @@ where
         &mut self,
         hashes: [u64; N],
         eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> {
-        self.raw.get_many_mut(hashes, eq)
-    }
+    ) -> Option<[&'_ mut T; N]> { unreachable!() 
+
+}
 
     /// Attempts to get mutable references to `N` values in the map at once, without validating that
     /// the values are unique.
@@ -1012,9 +1012,9 @@ where
         &mut self,
         hashes: [u64; N],
         eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> {
-        self.raw.get_many_unchecked_mut(hashes, eq)
-    }
+    ) -> Option<[&'_ mut T; N]> { unreachable!() 
+
+}
 }
 
 impl<T, A> IntoIterator for HashTable<T, A>
@@ -1024,11 +1024,11 @@ where
     type Item = T;
     type IntoIter = IntoIter<T, A>;
 
-    fn into_iter(self) -> IntoIter<T, A> {
-        IntoIter {
-            inner: self.raw.into_iter(),
-        }
-    }
+    fn into_iter(self) -> IntoIter<T, A> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, A> IntoIterator for &'a HashTable<T, A>
@@ -1038,9 +1038,9 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Iter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> IntoIterator for &'a mut HashTable<T, A>
@@ -1050,20 +1050,20 @@ where
     type Item = &'a mut T;
     type IntoIter = IterMut<'a, T>;
 
-    fn into_iter(self) -> IterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T, A> Default for HashTable<T, A>
 where
     A: Allocator + Default,
 {
-    fn default() -> Self {
-        Self {
-            raw: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, A> Clone for HashTable<T, A>
@@ -1071,11 +1071,11 @@ where
     T: Clone,
     A: Allocator + Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            raw: self.raw.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, A> fmt::Debug for HashTable<T, A>
@@ -1083,9 +1083,9 @@ where
     T: fmt::Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A view into a single entry in a table, which may either be vacant or occupied.
@@ -1204,12 +1204,12 @@ where
 }
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for Entry<'_, T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Entry::Vacant(ref v) => f.debug_tuple("Entry").field(v).finish(),
-            Entry::Occupied(ref o) => f.debug_tuple("Entry").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, A> Entry<'a, T, A>
@@ -1243,15 +1243,15 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn insert(self, value: T) -> OccupiedEntry<'a, T, A> {
-        match self {
-            Entry::Occupied(mut entry) => {
-                *entry.get_mut() = value;
-                entry
-            }
-            Entry::Vacant(entry) => entry.insert(value),
-        }
-    }
+    pub fn insert(self, value: T) -> OccupiedEntry<'a, T, A> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting if it was vacant.
     ///
@@ -1292,12 +1292,12 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn or_insert(self, default: T) -> OccupiedEntry<'a, T, A> {
-        match self {
-            Entry::Occupied(entry) => entry,
-            Entry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    pub fn or_insert(self, default: T) -> OccupiedEntry<'a, T, A> { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty..
     ///
@@ -1329,12 +1329,12 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn or_insert_with(self, default: impl FnOnce() -> T) -> OccupiedEntry<'a, T, A> {
-        match self {
-            Entry::Occupied(entry) => entry,
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    pub fn or_insert_with(self, default: impl FnOnce() -> T) -> OccupiedEntry<'a, T, A> { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the table.
@@ -1383,15 +1383,15 @@ where
     /// #     test()
     /// # }
     /// ```
-    pub fn and_modify(self, f: impl FnOnce(&mut T)) -> Self {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    pub fn and_modify(self, f: impl FnOnce(&mut T)) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a `HashTable`.
@@ -1467,11 +1467,11 @@ where
 }
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for OccupiedEntry<'_, T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OccupiedEntry")
-            .field("value", self.get())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, A> OccupiedEntry<'a, T, A>
@@ -1517,17 +1517,17 @@ where
     /// # }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn remove(self) -> (T, VacantEntry<'a, T, A>) {
-        let (val, slot) = unsafe { self.table.raw.remove(self.bucket) };
-        (
-            val,
-            VacantEntry {
-                hash: self.hash,
-                insert_slot: slot,
-                table: self.table,
-            },
-        )
-    }
+    pub fn remove(self) -> (T, VacantEntry<'a, T, A>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets a reference to the value in the entry.
     ///
@@ -1557,9 +1557,9 @@ where
     /// # }
     /// ```
     #[inline]
-    pub fn get(&self) -> &T {
-        unsafe { self.bucket.as_ref() }
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     ///
@@ -1669,9 +1669,9 @@ where
 
     /// Converts the OccupiedEntry into a mutable reference to the underlying
     /// table.
-    pub fn into_table(self) -> &'a mut HashTable<T, A> {
-        self.table
-    }
+    pub fn into_table(self) -> &'a mut HashTable<T, A> { unreachable!() 
+
+}
 }
 
 /// A view into a vacant entry in a `HashTable`.
@@ -1723,9 +1723,9 @@ where
 }
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for VacantEntry<'_, T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("VacantEntry")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> VacantEntry<'a, T, A>
@@ -1765,24 +1765,24 @@ where
     /// # }
     /// ```
     #[inline]
-    pub fn insert(self, value: T) -> OccupiedEntry<'a, T, A> {
-        let bucket = unsafe {
-            self.table
-                .raw
-                .insert_in_slot(self.hash, self.insert_slot, value)
-        };
-        OccupiedEntry {
-            hash: self.hash,
-            bucket,
-            table: self.table,
-        }
-    }
+    pub fn insert(self, value: T) -> OccupiedEntry<'a, T, A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the VacantEntry into a mutable reference to the underlying
     /// table.
-    pub fn into_table(self) -> &'a mut HashTable<T, A> {
-        self.table
-    }
+    pub fn into_table(self) -> &'a mut HashTable<T, A> { unreachable!() 
+
+}
 }
 
 /// Type representing the absence of an entry, as returned by [`HashTable::find_entry`].
@@ -1834,9 +1834,9 @@ where
 }
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for AbsentEntry<'_, T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("AbsentEntry")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> AbsentEntry<'a, T, A>
@@ -1866,32 +1866,32 @@ pub struct Iter<'a, T> {
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some(bucket) => Some(unsafe { bucket.as_ref() }),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner
-            .fold(init, |acc, bucket| unsafe { f(acc, bucket.as_ref()) })
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T> ExactSizeIterator for Iter<'_, T> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for Iter<'_, T> {}
@@ -1912,32 +1912,32 @@ pub struct IterMut<'a, T> {
 impl<'a, T> Iterator for IterMut<'a, T> {
     type Item = &'a mut T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // Avoid `Option::map` because it bloats LLVM IR.
-        match self.inner.next() {
-            Some(bucket) => Some(unsafe { bucket.as_mut() }),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner
-            .fold(init, |acc, bucket| unsafe { f(acc, bucket.as_mut()) })
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T> ExactSizeIterator for IterMut<'_, T> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IterMut<'_, T> {}
@@ -1965,30 +1965,30 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.inner.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, A> ExactSizeIterator for IntoIter<T, A>
 where
     A: Allocator,
 {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, A> FusedIterator for IntoIter<T, A> where A: Allocator {}
@@ -2006,35 +2006,35 @@ pub struct Drain<'a, T, A: Allocator = Global> {
 
 impl<T, A: Allocator> Drain<'_, T, A> {
     /// Returns a iterator of references over the remaining items.
-    fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            inner: self.inner.iter(),
-            marker: PhantomData,
-        }
-    }
+    fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, A: Allocator> Iterator for Drain<'_, T, A> {
     type Item = T;
 
-    fn next(&mut self) -> Option<T> {
-        self.inner.next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 impl<T, A: Allocator> ExactSizeIterator for Drain<'_, T, A> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<T, A: Allocator> FusedIterator for Drain<'_, T, A> {}
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for Drain<'_, T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A draining iterator over entries of a `HashTable` which don't satisfy the predicate `f`.
@@ -2057,14 +2057,14 @@ where
     type Item = T;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next(|val| (self.f)(val))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.inner.iter.size_hint().1)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, F, A: Allocator> FusedIterator for ExtractIf<'_, T, F, A> where F: FnMut(&mut T) -> bool {}

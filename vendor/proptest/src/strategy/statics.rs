@@ -51,84 +51,84 @@ pub struct Filter<S, F> {
 impl<S, F> Filter<S, F> {
     /// Adapt strategy `source` to reject values which do not pass `filter`,
     /// using `whence` as the reported reason/location.
-    pub fn new(source: S, whence: Reason, filter: F) -> Self {
-        // NOTE: We don't use universal quantification R: Into<Reason>
-        // since the module is not conveniently exposed.
-        Filter {
-            source,
-            whence,
-            fun: filter,
-        }
-    }
+    pub fn new(source: S, whence: Reason, filter: F) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for Filter<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Filter")
-            .field("source", &self.source)
-            .field("whence", &self.whence)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: Strategy, F: FilterFn<S::Value> + Clone> Strategy for Filter<S, F> {
     type Tree = Filter<S::Tree, F>;
     type Value = S::Value;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        loop {
-            let val = self.source.new_tree(runner)?;
-            if !self.fun.apply(&val.current()) {
-                runner.reject_local(self.whence.clone())?;
-            } else {
-                return Ok(Filter {
-                    source: val,
-                    whence: "unused".into(),
-                    fun: self.fun.clone(),
-                });
-            }
-        }
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree, F: FilterFn<S::Value>> Filter<S, F> {
-    fn ensure_acceptable(&mut self) {
-        while !self.fun.apply(&self.source.current()) {
-            if !self.source.complicate() {
-                panic!(
-                    "Unable to complicate filtered strategy \
-                     back into acceptable value"
-                );
-            }
-        }
-    }
+    fn ensure_acceptable(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: ValueTree, F: FilterFn<S::Value>> ValueTree for Filter<S, F> {
     type Value = S::Value;
 
-    fn current(&self) -> S::Value {
-        self.source.current()
-    }
+    fn current(&self) -> S::Value { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.source.simplify() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        if self.source.complicate() {
-            self.ensure_acceptable();
-            true
-        } else {
-            false
-        }
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 //==============================================================================
@@ -154,60 +154,60 @@ pub struct Map<S, F> {
 
 impl<S, F> Map<S, F> {
     /// Adapt strategy `source` by applying `fun` to values it produces.
-    pub fn new(source: S, fun: F) -> Self {
-        Map { source, fun }
-    }
+    pub fn new(source: S, fun: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<S: fmt::Debug, F> fmt::Debug for Map<S, F> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Map")
-            .field("source", &self.source)
-            .field("fun", &"<function>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Strategy, F: Clone + MapFn<S::Value>> Strategy for Map<S, F> {
     type Tree = Map<S::Tree, F>;
     type Value = F::Output;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        self.source.new_tree(runner).map(|v| Map {
-            source: v,
-            fun: self.fun.clone(),
-        })
-    }
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: ValueTree, F: MapFn<S::Value>> ValueTree for Map<S, F> {
     type Value = F::Output;
 
-    fn current(&self) -> F::Output {
-        self.fun.apply(self.source.current())
-    }
+    fn current(&self) -> F::Output { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        self.source.simplify()
-    }
+}
 
-    fn complicate(&mut self) -> bool {
-        self.source.complicate()
-    }
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 impl<I, O: fmt::Debug> MapFn<I> for fn(I) -> O {
     type Output = O;
-    fn apply(&self, x: I) -> Self::Output {
-        self(x)
-    }
+    fn apply(&self, x: I) -> Self::Output { unreachable!() 
+
+}
 }
 
 pub(crate) fn static_map<S: Strategy, O: fmt::Debug>(
     strat: S,
     fun: fn(S::Value) -> O,
-) -> Map<S, fn(S::Value) -> O> {
-    Map::new(strat, fun)
+) -> Map<S, fn(S::Value) -> O> { unreachable!() 
+
 }
 
 //==============================================================================

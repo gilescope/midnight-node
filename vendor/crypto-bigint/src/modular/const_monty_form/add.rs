@@ -32,9 +32,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<&ConstMontyForm<MOD, 
     for &ConstMontyForm<MOD, LIMBS>
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
-    fn add(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        self.add(rhs)
-    }
+    fn add(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<ConstMontyForm<MOD, LIMBS>>
@@ -42,9 +42,9 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<ConstMontyForm<MOD, L
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        self + &rhs
-    }
+    fn add(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<&ConstMontyForm<MOD, LIMBS>>
@@ -52,34 +52,34 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<&ConstMontyForm<MOD, 
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        &self + rhs
-    }
+    fn add(self, rhs: &ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Add<ConstMontyForm<MOD, LIMBS>>
     for ConstMontyForm<MOD, LIMBS>
 {
     type Output = ConstMontyForm<MOD, LIMBS>;
-    fn add(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> {
-        &self + &rhs
-    }
+    fn add(self, rhs: ConstMontyForm<MOD, LIMBS>) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> AddAssign<&Self>
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn add_assign(&mut self, rhs: &Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> AddAssign<Self>
     for ConstMontyForm<MOD, LIMBS>
 {
-    fn add_assign(&mut self, rhs: Self) {
-        *self += &rhs;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

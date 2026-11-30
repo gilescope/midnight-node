@@ -37,34 +37,34 @@ pub struct Drg<const ROUNDS: usize>(ChaCha<ROUNDS>);
 
 impl<const ROUNDS: usize> Drg<ROUNDS> {
     /// Create a new DRG using the seed
-    pub fn new(seed: &[u8; 32]) -> Self {
-        Self(ChaCha::new(seed, &[0; 8]))
-    }
+    pub fn new(seed: &[u8; 32]) -> Self { unreachable!() 
+
+}
 
     /// Return the next N bytes of random data as a byte array
-    pub fn bytes<const N: usize>(&mut self) -> [u8; N] {
-        let mut out = [0; N];
-        self.0.process_mut(&mut out);
-        out
-    }
+    pub fn bytes<const N: usize>(&mut self) -> [u8; N] { unreachable!() 
+
+
+
+}
 
     /// fill N bytes of the mutable byte array with random data
-    pub fn fill_bytes<const N: usize>(&mut self, out: &mut [u8; N]) {
-        self.0.process_mut(out)
-    }
+    pub fn fill_bytes<const N: usize>(&mut self, out: &mut [u8; N]) { unreachable!() 
+
+}
 
     /// fill bytes of the mutable byte slice with random data
-    pub fn fill_slice(&mut self, out: &mut [u8]) {
-        self.0.process_mut(out)
-    }
+    pub fn fill_slice(&mut self, out: &mut [u8]) { unreachable!() 
+
+}
 
     /// Return the next 8 bytes as a u64
-    pub fn u64(&mut self) -> u64 {
-        u64::from_be_bytes(self.bytes())
-    }
+    pub fn u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     /// Return the next 4 bytes as a u32
-    pub fn u32(&mut self) -> u32 {
-        u32::from_be_bytes(self.bytes())
-    }
+    pub fn u32(&mut self) -> u32 { unreachable!() 
+
+}
 }

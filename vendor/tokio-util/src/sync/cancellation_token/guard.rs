@@ -13,17 +13,17 @@ impl DropGuard {
     /// Returns stored cancellation token and removes this drop guard instance
     /// (i.e. it will no longer cancel token). Other guards for this token
     /// are not affected.
-    pub fn disarm(mut self) -> CancellationToken {
-        self.inner
-            .take()
-            .expect("`inner` can be only None in a destructor")
-    }
+    pub fn disarm(mut self) -> CancellationToken { unreachable!() 
+
+
+
+}
 }
 
 impl Drop for DropGuard {
-    fn drop(&mut self) {
-        if let Some(inner) = &self.inner {
-            inner.cancel();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }

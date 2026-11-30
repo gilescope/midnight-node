@@ -33,46 +33,46 @@ impl<const LIMBS: usize> Int<LIMBS> {
 impl<const LIMBS: usize> BitOr for Int<LIMBS> {
     type Output = Self;
 
-    fn bitor(self, rhs: Self) -> Int<LIMBS> {
-        self.bitor(&rhs)
-    }
+    fn bitor(self, rhs: Self) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Int<LIMBS>> for Int<LIMBS> {
     type Output = Int<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        (&self).bitor(rhs)
-    }
+    fn bitor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitor(self, rhs: Int<LIMBS>) -> Int<LIMBS> {
-        self.bitor(&rhs)
-    }
+    fn bitor(self, rhs: Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Int<LIMBS>> for &Int<LIMBS> {
     type Output = Int<LIMBS>;
 
-    fn bitor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> {
-        self.bitor(rhs)
-    }
+    fn bitor(self, rhs: &Int<LIMBS>) -> Int<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign for Int<LIMBS> {
-    fn bitor_assign(&mut self, other: Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign<&Int<LIMBS>> for Int<LIMBS> {
-    fn bitor_assign(&mut self, other: &Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

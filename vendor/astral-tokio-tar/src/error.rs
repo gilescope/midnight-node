@@ -14,32 +14,32 @@ pub struct TarError {
 }
 
 impl TarError {
-    pub(crate) fn new(desc: impl Into<Cow<'static, str>>, err: io::Error) -> TarError {
-        TarError {
-            desc: desc.into(),
-            io: err,
-        }
-    }
+    pub(crate) fn new(desc: impl Into<Cow<'static, str>>, err: io::Error) -> TarError { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for TarError {
-    fn description(&self) -> &str {
-        &self.desc
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        Some(&self.io)
-    }
+}
+
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for TarError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.desc.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<TarError> for io::Error {
-    fn from(t: TarError) -> io::Error {
-        io::Error::new(t.io.kind(), t)
-    }
+    fn from(t: TarError) -> io::Error { unreachable!() 
+
+}
 }

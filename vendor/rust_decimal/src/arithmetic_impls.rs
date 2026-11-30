@@ -165,46 +165,46 @@ impl Add<&Decimal> for &Decimal {
 
 impl CheckedAdd for Decimal {
     #[inline]
-    fn checked_add(&self, v: &Decimal) -> Option<Decimal> {
-        Decimal::checked_add(*self, *v)
-    }
+    fn checked_add(&self, v: &Decimal) -> Option<Decimal> { unreachable!() 
+
+}
 }
 
 impl CheckedSub for Decimal {
     #[inline]
-    fn checked_sub(&self, v: &Decimal) -> Option<Decimal> {
-        Decimal::checked_sub(*self, *v)
-    }
+    fn checked_sub(&self, v: &Decimal) -> Option<Decimal> { unreachable!() 
+
+}
 }
 
 impl CheckedMul for Decimal {
     #[inline]
-    fn checked_mul(&self, v: &Decimal) -> Option<Decimal> {
-        Decimal::checked_mul(*self, *v)
-    }
+    fn checked_mul(&self, v: &Decimal) -> Option<Decimal> { unreachable!() 
+
+}
 }
 
 impl CheckedDiv for Decimal {
     #[inline]
-    fn checked_div(&self, v: &Decimal) -> Option<Decimal> {
-        Decimal::checked_div(*self, *v)
-    }
+    fn checked_div(&self, v: &Decimal) -> Option<Decimal> { unreachable!() 
+
+}
 }
 
 impl CheckedRem for Decimal {
     #[inline]
-    fn checked_rem(&self, v: &Decimal) -> Option<Decimal> {
-        Decimal::checked_rem(*self, *v)
-    }
+    fn checked_rem(&self, v: &Decimal) -> Option<Decimal> { unreachable!() 
+
+}
 }
 
 impl Inv for Decimal {
     type Output = Self;
 
     #[inline]
-    fn inv(self) -> Self {
-        Decimal::ONE / self
-    }
+    fn inv(self) -> Self { unreachable!() 
+
+}
 }
 
 forward_all_binop!(impl Div for Decimal, div);
@@ -212,13 +212,13 @@ impl Div<&Decimal> for &Decimal {
     type Output = Decimal;
 
     #[inline]
-    fn div(self, other: &Decimal) -> Decimal {
-        match ops::div_impl(self, other) {
-            CalculationResult::Ok(quot) => quot,
-            CalculationResult::Overflow => panic!("Division overflowed"),
-            CalculationResult::DivByZero => panic!("Division by zero"),
-        }
-    }
+    fn div(self, other: &Decimal) -> Decimal { unreachable!() 
+
+
+
+
+
+}
 }
 
 forward_all_binop!(impl Mul for Decimal, mul);
@@ -226,12 +226,12 @@ impl Mul<&Decimal> for &Decimal {
     type Output = Decimal;
 
     #[inline]
-    fn mul(self, other: &Decimal) -> Decimal {
-        match ops::mul_impl(self, other) {
-            CalculationResult::Ok(prod) => prod,
-            _ => panic!("Multiplication overflowed"),
-        }
-    }
+    fn mul(self, other: &Decimal) -> Decimal { unreachable!() 
+
+
+
+
+}
 }
 
 forward_all_binop!(impl Rem for Decimal, rem);
@@ -239,13 +239,13 @@ impl Rem<&Decimal> for &Decimal {
     type Output = Decimal;
 
     #[inline]
-    fn rem(self, other: &Decimal) -> Decimal {
-        match ops::rem_impl(self, other) {
-            CalculationResult::Ok(rem) => rem,
-            CalculationResult::Overflow => panic!("Division overflowed"),
-            CalculationResult::DivByZero => panic!("Division by zero"),
-        }
-    }
+    fn rem(self, other: &Decimal) -> Decimal { unreachable!() 
+
+
+
+
+
+}
 }
 
 forward_all_binop!(impl Sub for Decimal, sub);

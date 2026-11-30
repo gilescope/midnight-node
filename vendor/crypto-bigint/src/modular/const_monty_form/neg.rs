@@ -18,16 +18,16 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Neg for ConstMontyForm<MOD, LIMBS> {
     type Output = Self;
-    fn neg(self) -> Self {
-        ConstMontyForm::neg(&self)
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> Neg for &ConstMontyForm<MOD, LIMBS> {
     type Output = ConstMontyForm<MOD, LIMBS>;
-    fn neg(self) -> ConstMontyForm<MOD, LIMBS> {
-        ConstMontyForm::neg(self)
-    }
+    fn neg(self) -> ConstMontyForm<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

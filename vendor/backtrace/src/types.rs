@@ -30,14 +30,14 @@ impl<'a> BytesOrWideString<'a> {
     ///
     /// This function requires the `std` feature of the `backtrace` crate to be
     /// enabled, and the `std` feature is enabled by default.
-    pub fn to_str_lossy(&self) -> Cow<'a, str> {
-        use self::BytesOrWideString::*;
+    pub fn to_str_lossy(&self) -> Cow<'a, str> { unreachable!() 
 
-        match *self {
-            Bytes(slice) => String::from_utf8_lossy(slice),
-            Wide(wide) => Cow::Owned(String::from_utf16_lossy(wide)),
-        }
-    }
+
+
+
+
+
+}
 
     /// Provides a `Path` representation of `BytesOrWideString`.
     ///
@@ -77,7 +77,7 @@ impl<'a> BytesOrWideString<'a> {
 
 #[cfg(feature = "std")]
 impl<'a> fmt::Display for BytesOrWideString<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.to_str_lossy().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

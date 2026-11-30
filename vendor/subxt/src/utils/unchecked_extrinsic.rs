@@ -23,28 +23,28 @@ pub struct UncheckedExtrinsic<Address, Call, Signature, Extra>(
 
 impl<Address, Call, Signature, Extra> UncheckedExtrinsic<Address, Call, Signature, Extra> {
     /// Construct a new [`UncheckedExtrinsic`].
-    pub fn new(bytes: Vec<u8>) -> Self {
-        Self(Static(Encoded(bytes)), PhantomData)
-    }
+    pub fn new(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 
     /// Get the bytes of the encoded extrinsic.
-    pub fn bytes(&self) -> &[u8] {
-        self.0.0.0.as_slice()
-    }
+    pub fn bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<Address, Call, Signature, Extra> Decode
     for UncheckedExtrinsic<Address, Call, Signature, Extra>
 {
-    fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-        // The bytes for an UncheckedExtrinsic are first a compact
-        // encoded length, and then the bytes following. This is the
-        // same encoding as a Vec, so easiest ATM is just to decode
-        // into that, and then encode the vec bytes to get our extrinsic
-        // bytes, which we save into an `Encoded` to preserve as-is.
-        let xt_vec: Vec<u8> = Decode::decode(input)?;
-        Ok(UncheckedExtrinsic::new(xt_vec))
-    }
+    fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Address, Call, Signature, Extra> scale_encode::EncodeAsType
@@ -55,25 +55,25 @@ impl<Address, Call, Signature, Extra> scale_encode::EncodeAsType
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), scale_encode::Error> {
-        self.0.encode_as_type_to(type_id, types, out)
-    }
+    ) -> Result<(), scale_encode::Error> { unreachable!() 
+
+}
 }
 
 impl<Address, Call, Signature, Extra> From<Vec<u8>>
     for UncheckedExtrinsic<Address, Call, Signature, Extra>
 {
-    fn from(bytes: Vec<u8>) -> Self {
-        UncheckedExtrinsic::new(bytes)
-    }
+    fn from(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Address, Call, Signature, Extra> From<UncheckedExtrinsic<Address, Call, Signature, Extra>>
     for Vec<u8>
 {
-    fn from(bytes: UncheckedExtrinsic<Address, Call, Signature, Extra>) -> Self {
-        bytes.0.0.0
-    }
+    fn from(bytes: UncheckedExtrinsic<Address, Call, Signature, Extra>) -> Self { unreachable!() 
+
+}
 }
 
 pub struct UncheckedExtrinsicDecodeAsTypeVisitor<Address, Call, Signature, Extra, R: TypeResolver>(
@@ -92,9 +92,9 @@ impl<Address, Call, Signature, Extra, R: TypeResolver> Visitor
         input: &mut &'scale [u8],
         type_id: R::TypeId,
         types: &'info R,
-    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'info>, Self::Error>> {
-        DecodeAsTypeResult::Decoded(Self::Value::decode_as_type(input, type_id, types))
-    }
+    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'info>, Self::Error>> { unreachable!() 
+
+}
 }
 
 impl<Address, Call, Signature, Extra> IntoVisitor
@@ -104,9 +104,9 @@ impl<Address, Call, Signature, Extra> IntoVisitor
         UncheckedExtrinsicDecodeAsTypeVisitor<Address, Call, Signature, Extra, R>;
 
     fn into_visitor<R: TypeResolver>()
-    -> UncheckedExtrinsicDecodeAsTypeVisitor<Address, Call, Signature, Extra, R> {
-        UncheckedExtrinsicDecodeAsTypeVisitor(PhantomData)
-    }
+    -> UncheckedExtrinsicDecodeAsTypeVisitor<Address, Call, Signature, Extra, R> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

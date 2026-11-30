@@ -305,11 +305,11 @@ impl DateTime {
         minute: i8,
         second: i8,
         subsec_nanosecond: i32,
-    ) -> Result<DateTime, Error> {
-        let date = Date::new(year, month, day)?;
-        let time = Time::new(hour, minute, second, subsec_nanosecond)?;
-        Ok(DateTime { date, time })
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+}
 
     /// Creates a new `DateTime` value in a `const` context.
     ///
@@ -436,9 +436,9 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn with(self) -> DateTimeWith {
-        DateTimeWith::new(self)
-    }
+    pub fn with(self) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Returns the year for this datetime.
     ///
@@ -459,9 +459,9 @@ impl DateTime {
     /// assert_eq!(dt3.year(), 0);
     /// ```
     #[inline]
-    pub fn year(self) -> i16 {
-        self.date().year()
-    }
+    pub fn year(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the year and its era.
     ///
@@ -500,9 +500,9 @@ impl DateTime {
     /// assert_eq!(dt.era_year(), (10_000, Era::BCE));
     /// ```
     #[inline]
-    pub fn era_year(self) -> (i16, Era) {
-        self.date().era_year()
-    }
+    pub fn era_year(self) -> (i16, Era) { unreachable!() 
+
+}
 
     /// Returns the month for this datetime.
     ///
@@ -517,9 +517,9 @@ impl DateTime {
     /// assert_eq!(dt1.month(), 3);
     /// ```
     #[inline]
-    pub fn month(self) -> i8 {
-        self.date().month()
-    }
+    pub fn month(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the day for this datetime.
     ///
@@ -534,9 +534,9 @@ impl DateTime {
     /// assert_eq!(dt1.day(), 29);
     /// ```
     #[inline]
-    pub fn day(self) -> i8 {
-        self.date().day()
-    }
+    pub fn day(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "hour" component of this datetime.
     ///
@@ -551,9 +551,9 @@ impl DateTime {
     /// assert_eq!(dt.hour(), 3);
     /// ```
     #[inline]
-    pub fn hour(self) -> i8 {
-        self.time().hour()
-    }
+    pub fn hour(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "minute" component of this datetime.
     ///
@@ -568,9 +568,9 @@ impl DateTime {
     /// assert_eq!(dt.minute(), 4);
     /// ```
     #[inline]
-    pub fn minute(self) -> i8 {
-        self.time().minute()
-    }
+    pub fn minute(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "second" component of this datetime.
     ///
@@ -585,9 +585,9 @@ impl DateTime {
     /// assert_eq!(dt.second(), 5);
     /// ```
     #[inline]
-    pub fn second(self) -> i8 {
-        self.time().second()
-    }
+    pub fn second(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the "millisecond" component of this datetime.
     ///
@@ -602,9 +602,9 @@ impl DateTime {
     /// assert_eq!(dt.millisecond(), 123);
     /// ```
     #[inline]
-    pub fn millisecond(self) -> i16 {
-        self.time().millisecond()
-    }
+    pub fn millisecond(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the "microsecond" component of this datetime.
     ///
@@ -619,9 +619,9 @@ impl DateTime {
     /// assert_eq!(dt.microsecond(), 456);
     /// ```
     #[inline]
-    pub fn microsecond(self) -> i16 {
-        self.time().microsecond()
-    }
+    pub fn microsecond(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the "nanosecond" component of this datetime.
     ///
@@ -636,9 +636,9 @@ impl DateTime {
     /// assert_eq!(dt.nanosecond(), 789);
     /// ```
     #[inline]
-    pub fn nanosecond(self) -> i16 {
-        self.time().nanosecond()
-    }
+    pub fn nanosecond(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the fractional nanosecond for this `DateTime` value.
     ///
@@ -690,9 +690,9 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(self) -> i32 {
-        self.time().subsec_nanosecond()
-    }
+    pub fn subsec_nanosecond(self) -> i32 { unreachable!() 
+
+}
 
     /// Returns the weekday corresponding to this datetime.
     ///
@@ -711,9 +711,9 @@ impl DateTime {
     /// assert_eq!(dt.weekday().to_sunday_one_offset(), 5);
     /// ```
     #[inline]
-    pub fn weekday(self) -> Weekday {
-        self.date().weekday()
-    }
+    pub fn weekday(self) -> Weekday { unreachable!() 
+
+}
 
     /// Returns the ordinal day of the year that this datetime resides in.
     ///
@@ -735,9 +735,9 @@ impl DateTime {
     /// assert_eq!(dt.day_of_year(), 366);
     /// ```
     #[inline]
-    pub fn day_of_year(self) -> i16 {
-        self.date().day_of_year()
-    }
+    pub fn day_of_year(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns the ordinal day of the year that this datetime resides in, but
     /// ignores leap years.
@@ -767,9 +767,9 @@ impl DateTime {
     /// assert_eq!(dt.day_of_year_no_leap(), None);
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(self) -> Option<i16> {
-        self.date().day_of_year_no_leap()
-    }
+    pub fn day_of_year_no_leap(self) -> Option<i16> { unreachable!() 
+
+}
 
     /// Returns the beginning of the day that this datetime resides in.
     ///
@@ -785,9 +785,9 @@ impl DateTime {
     /// assert_eq!(dt.start_of_day(), date(2024, 7, 3).at(0, 0, 0, 0));
     /// ```
     #[inline]
-    pub fn start_of_day(&self) -> DateTime {
-        DateTime::from_parts(self.date(), Time::MIN)
-    }
+    pub fn start_of_day(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the end of the day that this datetime resides in.
     ///
@@ -806,9 +806,9 @@ impl DateTime {
     /// );
     /// ```
     #[inline]
-    pub fn end_of_day(&self) -> DateTime {
-        DateTime::from_parts(self.date(), Time::MAX)
-    }
+    pub fn end_of_day(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the first date of the month that this datetime resides in.
     ///
@@ -823,9 +823,9 @@ impl DateTime {
     /// assert_eq!(dt.first_of_month(), date(2024, 2, 1).at(7, 30, 0, 0));
     /// ```
     #[inline]
-    pub fn first_of_month(self) -> DateTime {
-        DateTime::from_parts(self.date().first_of_month(), self.time())
-    }
+    pub fn first_of_month(self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the last date of the month that this datetime resides in.
     ///
@@ -840,9 +840,9 @@ impl DateTime {
     /// assert_eq!(dt.last_of_month(), date(2024, 2, 29).at(7, 30, 0, 0));
     /// ```
     #[inline]
-    pub fn last_of_month(self) -> DateTime {
-        DateTime::from_parts(self.date().last_of_month(), self.time())
-    }
+    pub fn last_of_month(self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the total number of days in the the month in which this
     /// datetime resides.
@@ -865,9 +865,9 @@ impl DateTime {
     /// assert_eq!(dt.days_in_month(), 31);
     /// ```
     #[inline]
-    pub fn days_in_month(self) -> i8 {
-        self.date().days_in_month()
-    }
+    pub fn days_in_month(self) -> i8 { unreachable!() 
+
+}
 
     /// Returns the first date of the year that this datetime resides in.
     ///
@@ -882,9 +882,9 @@ impl DateTime {
     /// assert_eq!(dt.first_of_year(), date(2024, 1, 1).at(7, 30, 0, 0));
     /// ```
     #[inline]
-    pub fn first_of_year(self) -> DateTime {
-        DateTime::from_parts(self.date().first_of_year(), self.time())
-    }
+    pub fn first_of_year(self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the last date of the year that this datetime resides in.
     ///
@@ -899,9 +899,9 @@ impl DateTime {
     /// assert_eq!(dt.last_of_year(), date(2024, 12, 31).at(7, 30, 0, 0));
     /// ```
     #[inline]
-    pub fn last_of_year(self) -> DateTime {
-        DateTime::from_parts(self.date().last_of_year(), self.time())
-    }
+    pub fn last_of_year(self) -> DateTime { unreachable!() 
+
+}
 
     /// Returns the total number of days in the the year in which this datetime
     /// resides.
@@ -920,9 +920,9 @@ impl DateTime {
     /// assert_eq!(dt.days_in_year(), 365);
     /// ```
     #[inline]
-    pub fn days_in_year(self) -> i16 {
-        self.date().days_in_year()
-    }
+    pub fn days_in_year(self) -> i16 { unreachable!() 
+
+}
 
     /// Returns true if and only if the year in which this datetime resides is
     /// a leap year.
@@ -936,9 +936,9 @@ impl DateTime {
     /// assert!(!date(2023, 12, 31).at(7, 30, 0, 0).in_leap_year());
     /// ```
     #[inline]
-    pub fn in_leap_year(self) -> bool {
-        self.date().in_leap_year()
-    }
+    pub fn in_leap_year(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the datetime with a date immediately following this one.
     ///
@@ -962,9 +962,9 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn tomorrow(self) -> Result<DateTime, Error> {
-        Ok(DateTime::from_parts(self.date().tomorrow()?, self.time()))
-    }
+    pub fn tomorrow(self) -> Result<DateTime, Error> { unreachable!() 
+
+}
 
     /// Returns the datetime with a date immediately preceding this one.
     ///
@@ -988,9 +988,9 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn yesterday(self) -> Result<DateTime, Error> {
-        Ok(DateTime::from_parts(self.date().yesterday()?, self.time()))
-    }
+    pub fn yesterday(self) -> Result<DateTime, Error> { unreachable!() 
+
+}
 
     /// Returns the "nth" weekday from the beginning or end of the month in
     /// which this datetime resides.
@@ -1061,10 +1061,10 @@ impl DateTime {
         self,
         nth: i8,
         weekday: Weekday,
-    ) -> Result<DateTime, Error> {
-        let date = self.date().nth_weekday_of_month(nth, weekday)?;
-        Ok(DateTime::from_parts(date, self.time()))
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+}
 
     /// Returns the "nth" weekday from this datetime, not including itself.
     ///
@@ -1219,10 +1219,10 @@ impl DateTime {
         self,
         nth: i32,
         weekday: Weekday,
-    ) -> Result<DateTime, Error> {
-        let date = self.date().nth_weekday(nth, weekday)?;
-        Ok(DateTime::from_parts(date, self.time()))
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+}
 
     /// Returns the date component of this datetime.
     ///
@@ -1310,9 +1310,9 @@ impl DateTime {
     /// assert_eq!(weekdate.weekday(), Weekday::Friday);
     /// ```
     #[inline]
-    pub fn iso_week_date(self) -> ISOWeekDate {
-        self.date().iso_week_date()
-    }
+    pub fn iso_week_date(self) -> ISOWeekDate { unreachable!() 
+
+}
 
     /// Converts a civil datetime to a [`Zoned`] datetime by adding the given
     /// time zone.
@@ -1441,10 +1441,10 @@ impl DateTime {
     /// always a way to convert a `Zoned` instant to a human readable wall
     /// clock time.
     #[inline]
-    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> {
-        let tz = crate::tz::db().get(time_zone_name)?;
-        self.to_zoned(tz)
-    }
+    pub fn in_tz(self, time_zone_name: &str) -> Result<Zoned, Error> { unreachable!() 
+
+
+}
 
     /// Converts a civil datetime to a [`Zoned`] datetime by adding the given
     /// [`TimeZone`].
@@ -1509,64 +1509,64 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn to_zoned(self, tz: TimeZone) -> Result<Zoned, Error> {
-        use crate::tz::AmbiguousOffset;
+    pub fn to_zoned(self, tz: TimeZone) -> Result<Zoned, Error> { unreachable!() 
 
-        // It's pretty disappointing that we do this instead of the
-        // simpler:
-        //
-        //     tz.into_ambiguous_zoned(self).compatible()
-        //
-        // Below, in the common case of an unambiguous datetime,
-        // we avoid doing the work to re-derive the datetime *and*
-        // offset from the timestamp we find from tzdb. In particular,
-        // `Zoned::new` does this work given a timestamp and a time
-        // zone. But we circumvent `Zoned::new` and use a special
-        // `Zoned::from_parts` crate-internal constructor to handle
-        // this case.
-        //
-        // Ideally we could do this in `AmbiguousZoned::compatible`
-        // itself, but it turns out that it doesn't always work.
-        // Namely, that API supports providing an unambiguous
-        // offset even when the civil datetime is within a
-        // DST transition. In that case, once the timestamp
-        // is resolved, the offset given might actually
-        // change. See `2024-03-11T02:02[America/New_York]`
-        // example for `AlwaysOffset` conflict resolution on
-        // `ZonedWith::disambiguation`.
-        //
-        // But the optimization works here because if we get an
-        // unambiguous offset from tzdb, then we know it isn't in a DST
-        // transition and that it won't change with the timestamp.
-        //
-        // This ends up saving a fair bit of cycles re-computing
-        // the offset (which requires another tzdb lookup) and
-        // re-generating the civil datetime from the timestamp for the
-        // re-computed offset. This helps the
-        // `civil_datetime_to_timestamp_tzdb_lookup/zoneinfo/jiff`
-        // micro-benchmark quite a bit.
-        let dt = self;
-        let amb_ts = tz.to_ambiguous_timestamp(dt);
-        let (offset, ts, dt) = match amb_ts.offset() {
-            AmbiguousOffset::Unambiguous { offset } => {
-                let ts = offset.to_timestamp(dt)?;
-                (offset, ts, dt)
-            }
-            AmbiguousOffset::Gap { before, .. } => {
-                let ts = before.to_timestamp(dt)?;
-                let offset = tz.to_offset(ts);
-                let dt = offset.to_datetime(ts);
-                (offset, ts, dt)
-            }
-            AmbiguousOffset::Fold { before, .. } => {
-                let ts = before.to_timestamp(dt)?;
-                let offset = tz.to_offset(ts);
-                let dt = offset.to_datetime(ts);
-                (offset, ts, dt)
-            }
-        };
-        Ok(Zoned::from_parts(ts, tz, offset, dt))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add the given span of time to this datetime. If the sum would overflow
     /// the minimum or maximum datetime values, then an error is returned.
@@ -1678,67 +1678,67 @@ impl DateTime {
     pub fn checked_add<A: Into<DateTimeArithmetic>>(
         self,
         duration: A,
-    ) -> Result<DateTime, Error> {
-        let duration: DateTimeArithmetic = duration.into();
-        duration.checked_add(self)
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn checked_add_span(self, span: &Span) -> Result<DateTime, Error> {
-        let (old_date, old_time) = (self.date(), self.time());
-        let units = span.units();
-        match (units.only_calendar().is_empty(), units.only_time().is_empty())
-        {
-            (true, true) => Ok(self),
-            (false, true) => {
-                let new_date = old_date
-                    .checked_add(span)
-                    .context(E::FailedAddSpanDate)?;
-                Ok(DateTime::from_parts(new_date, old_time))
-            }
-            (true, false) => {
-                let (new_time, leftovers) = old_time
-                    .overflowing_add(span)
-                    .context(E::FailedAddSpanTime)?;
-                let new_date = old_date
-                    .checked_add(leftovers)
-                    .context(E::FailedAddSpanOverflowing)?;
-                Ok(DateTime::from_parts(new_date, new_time))
-            }
-            (false, false) => self.checked_add_span_general(span),
-        }
-    }
+    fn checked_add_span(self, span: &Span) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(never)]
     #[cold]
-    fn checked_add_span_general(self, span: &Span) -> Result<DateTime, Error> {
-        let (old_date, old_time) = (self.date(), self.time());
-        let span_date = span.without_lower(Unit::Day);
-        let span_time = span.only_lower(Unit::Day);
+    fn checked_add_span_general(self, span: &Span) -> Result<DateTime, Error> { unreachable!() 
 
-        let (new_time, leftovers) = old_time
-            .overflowing_add(&span_time)
-            .context(E::FailedAddSpanTime)?;
-        let new_date =
-            old_date.checked_add(span_date).context(E::FailedAddSpanDate)?;
-        let new_date = new_date
-            .checked_add(leftovers)
-            .context(E::FailedAddSpanOverflowing)?;
-        Ok(DateTime::from_parts(new_date, new_time))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn checked_add_duration(
         self,
         duration: SignedDuration,
-    ) -> Result<DateTime, Error> {
-        let (date, time) = (self.date(), self.time());
-        let (new_time, leftovers) = time.overflowing_add_duration(duration)?;
-        let new_date = date
-            .checked_add(leftovers)
-            .context(E::FailedAddDurationOverflowing)?;
-        Ok(DateTime::from_parts(new_date, new_time))
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`DateTime::checked_add`] with the
     /// duration negated.
@@ -1775,10 +1775,10 @@ impl DateTime {
     pub fn checked_sub<A: Into<DateTimeArithmetic>>(
         self,
         duration: A,
-    ) -> Result<DateTime, Error> {
-        let duration: DateTimeArithmetic = duration.into();
-        duration.checked_neg().and_then(|dta| dta.checked_add(self))
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+}
 
     /// This routine is identical to [`DateTime::checked_add`], except the
     /// result saturates on overflow. That is, instead of overflow, either
@@ -1800,16 +1800,16 @@ impl DateTime {
     pub fn saturating_add<A: Into<DateTimeArithmetic>>(
         self,
         duration: A,
-    ) -> DateTime {
-        let duration: DateTimeArithmetic = duration.into();
-        self.checked_add(duration).unwrap_or_else(|_| {
-            if duration.is_negative() {
-                DateTime::MIN
-            } else {
-                DateTime::MAX
-            }
-        })
-    }
+    ) -> DateTime { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`DateTime::saturating_add`] with the span
     /// parameter negated.
@@ -1830,13 +1830,13 @@ impl DateTime {
     pub fn saturating_sub<A: Into<DateTimeArithmetic>>(
         self,
         duration: A,
-    ) -> DateTime {
-        let duration: DateTimeArithmetic = duration.into();
-        let Ok(duration) = duration.checked_neg() else {
-            return DateTime::MIN;
-        };
-        self.saturating_add(duration)
-    }
+    ) -> DateTime { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a span representing the elapsed time from this datetime until
     /// the given `other` datetime.
@@ -1993,15 +1993,15 @@ impl DateTime {
     pub fn until<A: Into<DateTimeDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: DateTimeDifference = other.into();
-        let span = args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// This routine is identical to [`DateTime::until`], but the order of the
     /// parameters is flipped.
@@ -2030,15 +2030,15 @@ impl DateTime {
     pub fn since<A: Into<DateTimeDifference>>(
         self,
         other: A,
-    ) -> Result<Span, Error> {
-        let args: DateTimeDifference = other.into();
-        let span = -args.until_with_largest_unit(self)?;
-        if args.rounding_may_change_span() {
-            span.round(args.round.relative(self))
-        } else {
-            Ok(span)
-        }
-    }
+    ) -> Result<Span, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an absolute duration representing the elapsed time from this
     /// datetime until the given `other` datetime.
@@ -2143,9 +2143,9 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn duration_until(self, other: DateTime) -> SignedDuration {
-        SignedDuration::datetime_until(self, other)
-    }
+    pub fn duration_until(self, other: DateTime) -> SignedDuration { unreachable!() 
+
+}
 
     /// This routine is identical to [`DateTime::duration_until`], but the
     /// order of the parameters is flipped.
@@ -2165,9 +2165,9 @@ impl DateTime {
     /// );
     /// ```
     #[inline]
-    pub fn duration_since(self, other: DateTime) -> SignedDuration {
-        SignedDuration::datetime_until(other, self)
-    }
+    pub fn duration_since(self, other: DateTime) -> SignedDuration { unreachable!() 
+
+}
 
     /// Rounds this datetime according to the [`DateTimeRound`] configuration
     /// given.
@@ -2312,10 +2312,10 @@ impl DateTime {
     pub fn round<R: Into<DateTimeRound>>(
         self,
         options: R,
-    ) -> Result<DateTime, Error> {
-        let options: DateTimeRound = options.into();
-        options.round(self)
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+
+}
 
     /// Return an iterator of periodic datetimes determined by the given span.
     ///
@@ -2356,19 +2356,19 @@ impl DateTime {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn series(self, period: Span) -> DateTimeSeries {
-        DateTimeSeries { start: self, period, step: 0 }
-    }
+    pub fn series(self, period: Span) -> DateTimeSeries { unreachable!() 
+
+}
 
     /// Converts this datetime to a nanosecond timestamp assuming a Zulu time
     /// zone offset and where all days are exactly 24 hours long.
     #[inline]
-    fn to_duration(self) -> SignedDuration {
-        let mut dur =
-            SignedDuration::from_civil_days32(self.date().to_unix_epoch_day());
-        dur += self.time().to_duration();
-        dur
-    }
+    fn to_duration(self) -> SignedDuration { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub(crate) const fn to_idatetime_const(&self) -> IDateTime {
@@ -2421,9 +2421,9 @@ impl DateTime {
     pub fn strptime(
         format: impl AsRef<[u8]>,
         input: impl AsRef<[u8]>,
-    ) -> Result<DateTime, Error> {
-        fmt::strtime::parse(format, input).and_then(|tm| tm.to_datetime())
-    }
+    ) -> Result<DateTime, Error> { unreachable!() 
+
+}
 
     /// Formats this civil datetime according to the given `format`.
     ///
@@ -2456,16 +2456,16 @@ impl DateTime {
     pub fn strftime<'f, F: 'f + ?Sized + AsRef<[u8]>>(
         &self,
         format: &'f F,
-    ) -> fmt::strtime::Display<'f> {
-        fmt::strtime::Display { fmt: format.as_ref(), tm: (*self).into() }
-    }
+    ) -> fmt::strtime::Display<'f> { unreachable!() 
+
+}
 }
 
 impl Default for DateTime {
     #[inline]
-    fn default() -> DateTime {
-        DateTime::ZERO
-    }
+    fn default() -> DateTime { unreachable!() 
+
+}
 }
 
 /// Converts a `DateTime` into a human readable datetime string.
@@ -2495,9 +2495,9 @@ impl Default for DateTime {
 /// ```
 impl core::fmt::Debug for DateTime {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Converts a `DateTime` into an ISO 8601 compliant string.
@@ -2543,49 +2543,49 @@ impl core::fmt::Debug for DateTime {
 /// ```
 impl core::fmt::Display for DateTime {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use crate::fmt::StdFmtWrite;
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-        let precision =
-            f.precision().map(|p| u8::try_from(p).unwrap_or(u8::MAX));
-        temporal::DateTimePrinter::new()
-            .precision(precision)
-            .print_datetime(self, StdFmtWrite(f))
-            .map_err(|_| core::fmt::Error)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl core::str::FromStr for DateTime {
     type Err = Error;
 
     #[inline]
-    fn from_str(string: &str) -> Result<DateTime, Error> {
-        DEFAULT_DATETIME_PARSER.parse_datetime(string)
-    }
+    fn from_str(string: &str) -> Result<DateTime, Error> { unreachable!() 
+
+}
 }
 
 /// Converts a [`Date`] to a [`DateTime`] with the time set to midnight.
 impl From<Date> for DateTime {
     #[inline]
-    fn from(date: Date) -> DateTime {
-        date.to_datetime(Time::midnight())
-    }
+    fn from(date: Date) -> DateTime { unreachable!() 
+
+}
 }
 
 /// Converts a [`Zoned`] to a [`DateTime`].
 impl From<Zoned> for DateTime {
     #[inline]
-    fn from(zdt: Zoned) -> DateTime {
-        zdt.datetime()
-    }
+    fn from(zdt: Zoned) -> DateTime { unreachable!() 
+
+}
 }
 
 /// Converts a [`&Zoned`](Zoned) to a [`DateTime`].
 impl<'a> From<&'a Zoned> for DateTime {
     #[inline]
-    fn from(zdt: &'a Zoned) -> DateTime {
-        zdt.datetime()
-    }
+    fn from(zdt: &'a Zoned) -> DateTime { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a datetime.
@@ -2596,9 +2596,9 @@ impl core::ops::Add<Span> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn add(self, rhs: Span) -> DateTime {
-        self.checked_add(rhs).expect("adding span to datetime overflowed")
-    }
+    fn add(self, rhs: Span) -> DateTime { unreachable!() 
+
+}
 }
 
 /// Adds a span of time to a datetime in place.
@@ -2607,9 +2607,9 @@ impl core::ops::Add<Span> for DateTime {
 /// without panics, use [`DateTime::checked_add`].
 impl core::ops::AddAssign<Span> for DateTime {
     #[inline]
-    fn add_assign(&mut self, rhs: Span) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Subtracts a span of time from a datetime.
@@ -2620,10 +2620,10 @@ impl core::ops::Sub<Span> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn sub(self, rhs: Span) -> DateTime {
-        self.checked_sub(rhs)
-            .expect("subtracting span from datetime overflowed")
-    }
+    fn sub(self, rhs: Span) -> DateTime { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a span of time from a datetime in place.
@@ -2632,9 +2632,9 @@ impl core::ops::Sub<Span> for DateTime {
 /// without panics, use [`DateTime::checked_sub`].
 impl core::ops::SubAssign<Span> for DateTime {
     #[inline]
-    fn sub_assign(&mut self, rhs: Span) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: Span) { unreachable!() 
+
+}
 }
 
 /// Computes the span of time between two datetimes.
@@ -2655,9 +2655,9 @@ impl core::ops::Sub for DateTime {
     type Output = Span;
 
     #[inline]
-    fn sub(self, rhs: DateTime) -> Span {
-        self.since(rhs).expect("since never fails when given DateTime")
-    }
+    fn sub(self, rhs: DateTime) -> Span { unreachable!() 
+
+}
 }
 
 /// Adds a signed duration of time to a datetime.
@@ -2668,10 +2668,10 @@ impl core::ops::Add<SignedDuration> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn add(self, rhs: SignedDuration) -> DateTime {
-        self.checked_add(rhs)
-            .expect("adding signed duration to datetime overflowed")
-    }
+    fn add(self, rhs: SignedDuration) -> DateTime { unreachable!() 
+
+
+}
 }
 
 /// Adds a signed duration of time to a datetime in place.
@@ -2680,9 +2680,9 @@ impl core::ops::Add<SignedDuration> for DateTime {
 /// without panics, use [`DateTime::checked_add`].
 impl core::ops::AddAssign<SignedDuration> for DateTime {
     #[inline]
-    fn add_assign(&mut self, rhs: SignedDuration) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts a signed duration of time from a datetime.
@@ -2693,10 +2693,10 @@ impl core::ops::Sub<SignedDuration> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn sub(self, rhs: SignedDuration) -> DateTime {
-        self.checked_sub(rhs)
-            .expect("subtracting signed duration from datetime overflowed")
-    }
+    fn sub(self, rhs: SignedDuration) -> DateTime { unreachable!() 
+
+
+}
 }
 
 /// Subtracts a signed duration of time from a datetime in place.
@@ -2705,9 +2705,9 @@ impl core::ops::Sub<SignedDuration> for DateTime {
 /// without panics, use [`DateTime::checked_sub`].
 impl core::ops::SubAssign<SignedDuration> for DateTime {
     #[inline]
-    fn sub_assign(&mut self, rhs: SignedDuration) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: SignedDuration) { unreachable!() 
+
+}
 }
 
 /// Adds an unsigned duration of time to a datetime.
@@ -2718,10 +2718,10 @@ impl core::ops::Add<UnsignedDuration> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn add(self, rhs: UnsignedDuration) -> DateTime {
-        self.checked_add(rhs)
-            .expect("adding unsigned duration to datetime overflowed")
-    }
+    fn add(self, rhs: UnsignedDuration) -> DateTime { unreachable!() 
+
+
+}
 }
 
 /// Adds an unsigned duration of time to a datetime in place.
@@ -2730,9 +2730,9 @@ impl core::ops::Add<UnsignedDuration> for DateTime {
 /// without panics, use [`DateTime::checked_add`].
 impl core::ops::AddAssign<UnsignedDuration> for DateTime {
     #[inline]
-    fn add_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a datetime.
@@ -2743,10 +2743,10 @@ impl core::ops::Sub<UnsignedDuration> for DateTime {
     type Output = DateTime;
 
     #[inline]
-    fn sub(self, rhs: UnsignedDuration) -> DateTime {
-        self.checked_sub(rhs)
-            .expect("subtracting unsigned duration from datetime overflowed")
-    }
+    fn sub(self, rhs: UnsignedDuration) -> DateTime { unreachable!() 
+
+
+}
 }
 
 /// Subtracts an unsigned duration of time from a datetime in place.
@@ -2755,9 +2755,9 @@ impl core::ops::Sub<UnsignedDuration> for DateTime {
 /// without panics, use [`DateTime::checked_sub`].
 impl core::ops::SubAssign<UnsignedDuration> for DateTime {
     #[inline]
-    fn sub_assign(&mut self, rhs: UnsignedDuration) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: UnsignedDuration) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2766,9 +2766,9 @@ impl serde_core::Serialize for DateTime {
     fn serialize<S: serde_core::Serializer>(
         &self,
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        serializer.collect_str(self)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2776,42 +2776,42 @@ impl<'de> serde_core::Deserialize<'de> for DateTime {
     #[inline]
     fn deserialize<D: serde_core::Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<DateTime, D::Error> {
-        use serde_core::de;
+    ) -> Result<DateTime, D::Error> { unreachable!() 
 
-        struct DateTimeVisitor;
 
-        impl<'de> de::Visitor<'de> for DateTimeVisitor {
-            type Value = DateTime;
 
-            fn expecting(
-                &self,
-                f: &mut core::fmt::Formatter,
-            ) -> core::fmt::Result {
-                f.write_str("a datetime string")
-            }
 
-            #[inline]
-            fn visit_bytes<E: de::Error>(
-                self,
-                value: &[u8],
-            ) -> Result<DateTime, E> {
-                DEFAULT_DATETIME_PARSER
-                    .parse_datetime(value)
-                    .map_err(de::Error::custom)
-            }
 
-            #[inline]
-            fn visit_str<E: de::Error>(
-                self,
-                value: &str,
-            ) -> Result<DateTime, E> {
-                self.visit_bytes(value.as_bytes())
-            }
-        }
 
-        deserializer.deserialize_str(DateTimeVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -2848,12 +2848,12 @@ impl Iterator for DateTimeSeries {
     type Item = DateTime;
 
     #[inline]
-    fn next(&mut self) -> Option<DateTime> {
-        let span = self.period.checked_mul(self.step).ok()?;
-        self.step = self.step.checked_add(1)?;
-        let date = self.start.checked_add(span).ok()?;
-        Some(date)
-    }
+    fn next(&mut self) -> Option<DateTime> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::iter::FusedIterator for DateTimeSeries {}
@@ -2903,62 +2903,62 @@ pub struct DateTimeArithmetic {
 
 impl DateTimeArithmetic {
     #[inline]
-    fn checked_add(self, dt: DateTime) -> Result<DateTime, Error> {
-        match self.duration.to_signed()? {
-            SDuration::Span(span) => dt.checked_add_span(span),
-            SDuration::Absolute(sdur) => dt.checked_add_duration(sdur),
-        }
-    }
+    fn checked_add(self, dt: DateTime) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_neg(self) -> Result<DateTimeArithmetic, Error> {
-        let duration = self.duration.checked_neg()?;
-        Ok(DateTimeArithmetic { duration })
-    }
+    fn checked_neg(self) -> Result<DateTimeArithmetic, Error> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.duration.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<Span> for DateTimeArithmetic {
-    fn from(span: Span) -> DateTimeArithmetic {
-        let duration = Duration::from(span);
-        DateTimeArithmetic { duration }
-    }
+    fn from(span: Span) -> DateTimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<SignedDuration> for DateTimeArithmetic {
-    fn from(sdur: SignedDuration) -> DateTimeArithmetic {
-        let duration = Duration::from(sdur);
-        DateTimeArithmetic { duration }
-    }
+    fn from(sdur: SignedDuration) -> DateTimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl From<UnsignedDuration> for DateTimeArithmetic {
-    fn from(udur: UnsignedDuration) -> DateTimeArithmetic {
-        let duration = Duration::from(udur);
-        DateTimeArithmetic { duration }
-    }
+    fn from(udur: UnsignedDuration) -> DateTimeArithmetic { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a Span> for DateTimeArithmetic {
-    fn from(span: &'a Span) -> DateTimeArithmetic {
-        DateTimeArithmetic::from(*span)
-    }
+    fn from(span: &'a Span) -> DateTimeArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a SignedDuration> for DateTimeArithmetic {
-    fn from(sdur: &'a SignedDuration) -> DateTimeArithmetic {
-        DateTimeArithmetic::from(*sdur)
-    }
+    fn from(sdur: &'a SignedDuration) -> DateTimeArithmetic { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a UnsignedDuration> for DateTimeArithmetic {
-    fn from(udur: &'a UnsignedDuration) -> DateTimeArithmetic {
-        DateTimeArithmetic::from(*udur)
-    }
+    fn from(udur: &'a UnsignedDuration) -> DateTimeArithmetic { unreachable!() 
+
+}
 }
 
 /// Options for [`DateTime::since`] and [`DateTime::until`].
@@ -3027,15 +3027,15 @@ impl DateTimeDifference {
     /// given datetime and some other datetime (specified as the receiver in
     /// [`DateTime::since`] or [`DateTime::until`]).
     #[inline]
-    pub fn new(datetime: DateTime) -> DateTimeDifference {
-        // We use truncation rounding by default since it seems that's
-        // what is generally expected when computing the difference between
-        // datetimes.
-        //
-        // See: https://github.com/tc39/proposal-temporal/issues/1122
-        let round = SpanRound::new().mode(RoundMode::Trunc);
-        DateTimeDifference { datetime, round }
-    }
+    pub fn new(datetime: DateTime) -> DateTimeDifference { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the span returned.
     ///
@@ -3073,9 +3073,9 @@ impl DateTimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> DateTimeDifference {
-        DateTimeDifference { round: self.round.smallest(unit), ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> DateTimeDifference { unreachable!() 
+
+}
 
     /// Set the largest units allowed in the span returned.
     ///
@@ -3112,9 +3112,9 @@ impl DateTimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn largest(self, unit: Unit) -> DateTimeDifference {
-        DateTimeDifference { round: self.round.largest(unit), ..self }
-    }
+    pub fn largest(self, unit: Unit) -> DateTimeDifference { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -3157,9 +3157,9 @@ impl DateTimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> DateTimeDifference {
-        DateTimeDifference { round: self.round.mode(mode), ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> DateTimeDifference { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -3209,129 +3209,129 @@ impl DateTimeDifference {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> DateTimeDifference {
-        DateTimeDifference { round: self.round.increment(increment), ..self }
-    }
+    pub fn increment(self, increment: i64) -> DateTimeDifference { unreachable!() 
+
+}
 
     /// Returns true if and only if this configuration could change the span
     /// via rounding.
     #[inline]
-    fn rounding_may_change_span(&self) -> bool {
-        self.round.rounding_may_change_span()
-    }
+    fn rounding_may_change_span(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the span of time from `dt1` to the datetime in this
     /// configuration. The biggest units allowed are determined by the
     /// `smallest` and `largest` settings, but defaults to `Unit::Day`.
     #[inline]
-    fn until_with_largest_unit(&self, dt1: DateTime) -> Result<Span, Error> {
-        let dt2 = self.datetime;
-        let largest = self
-            .round
-            .get_largest()
-            .unwrap_or_else(|| self.round.get_smallest().max(Unit::Day));
-        if largest <= Unit::Day {
-            let diff = dt2.to_duration() - dt1.to_duration();
-            // Note that this can fail! If largest unit is nanoseconds and the
-            // datetimes are far enough apart, a single i64 won't be able to
-            // represent the time difference.
-            //
-            // This is only true for nanoseconds. A single i64 in units of
-            // microseconds can represent the interval between all valid
-            // datetimes.
-            return Span::from_invariant_duration(largest, diff);
-        }
+    fn until_with_largest_unit(&self, dt1: DateTime) -> Result<Span, Error> { unreachable!() 
 
-        let (d1, mut d2) = (dt1.date(), dt2.date());
-        let (t1, t2) = (dt1.time(), dt2.time());
-        let sign = b::Sign::from_ordinals(d2, d1);
-        let mut time_diff = t1.until_nanoseconds(t2);
-        if b::Sign::from(time_diff) == -sign {
-            // These unwraps will always succeed, but the argument for why is
-            // subtle. The key here is that the only way, e.g., d2.tomorrow()
-            // can fail is when d2 is the max date. But, if d2 is the max date,
-            // then it's impossible for `sign < 0` since the max date is at
-            // least as big as every other date. And thus, d2.tomorrow() is
-            // never reached in cases where it would fail.
-            if sign.is_positive() {
-                d2 = d2.yesterday().unwrap();
-            } else if sign.is_negative() {
-                d2 = d2.tomorrow().unwrap();
-            }
-            time_diff += b::NANOS_PER_CIVIL_DAY * sign;
-        }
-        let date_span = d1.until((largest, d2))?;
-        // Unlike in the <=Unit::Day case, this always succeeds because
-        // every unit except for nanoseconds (which is not used here) can
-        // represent all possible spans of time between any two civil
-        // datetimes.
-        let time_span = Span::from_invariant_duration(
-            largest,
-            SignedDuration::from_nanos(time_diff),
-        )
-        .expect("difference between time always fits in span");
-        Ok(time_span
-            .years(date_span.get_years())
-            .months(date_span.get_months())
-            .weeks(date_span.get_weeks())
-            .days(date_span.get_days()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<DateTime> for DateTimeDifference {
     #[inline]
-    fn from(dt: DateTime) -> DateTimeDifference {
-        DateTimeDifference::new(dt)
-    }
+    fn from(dt: DateTime) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl From<Date> for DateTimeDifference {
     #[inline]
-    fn from(date: Date) -> DateTimeDifference {
-        DateTimeDifference::from(DateTime::from(date))
-    }
+    fn from(date: Date) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl From<Zoned> for DateTimeDifference {
     #[inline]
-    fn from(zdt: Zoned) -> DateTimeDifference {
-        DateTimeDifference::from(DateTime::from(zdt))
-    }
+    fn from(zdt: Zoned) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Zoned> for DateTimeDifference {
     #[inline]
-    fn from(zdt: &'a Zoned) -> DateTimeDifference {
-        DateTimeDifference::from(zdt.datetime())
-    }
+    fn from(zdt: &'a Zoned) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, DateTime)> for DateTimeDifference {
     #[inline]
-    fn from((largest, dt): (Unit, DateTime)) -> DateTimeDifference {
-        DateTimeDifference::from(dt).largest(largest)
-    }
+    fn from((largest, dt): (Unit, DateTime)) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Date)> for DateTimeDifference {
     #[inline]
-    fn from((largest, date): (Unit, Date)) -> DateTimeDifference {
-        DateTimeDifference::from(date).largest(largest)
-    }
+    fn from((largest, date): (Unit, Date)) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl From<(Unit, Zoned)> for DateTimeDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, Zoned)) -> DateTimeDifference {
-        DateTimeDifference::from((largest, DateTime::from(zdt)))
-    }
+    fn from((largest, zdt): (Unit, Zoned)) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 impl<'a> From<(Unit, &'a Zoned)> for DateTimeDifference {
     #[inline]
-    fn from((largest, zdt): (Unit, &'a Zoned)) -> DateTimeDifference {
-        DateTimeDifference::from((largest, zdt.datetime()))
-    }
+    fn from((largest, zdt): (Unit, &'a Zoned)) -> DateTimeDifference { unreachable!() 
+
+}
 }
 
 /// Options for [`DateTime::round`].
@@ -3397,13 +3397,13 @@ pub struct DateTimeRound {
 impl DateTimeRound {
     /// Create a new default configuration for rounding a [`DateTime`].
     #[inline]
-    pub fn new() -> DateTimeRound {
-        DateTimeRound {
-            smallest: Unit::Nanosecond,
-            mode: RoundMode::HalfExpand,
-            increment: 1,
-        }
-    }
+    pub fn new() -> DateTimeRound { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the smallest units allowed in the datetime returned after rounding.
     ///
@@ -3440,9 +3440,9 @@ impl DateTimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn smallest(self, unit: Unit) -> DateTimeRound {
-        DateTimeRound { smallest: unit, ..self }
-    }
+    pub fn smallest(self, unit: Unit) -> DateTimeRound { unreachable!() 
+
+}
 
     /// Set the rounding mode.
     ///
@@ -3470,9 +3470,9 @@ impl DateTimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn mode(self, mode: RoundMode) -> DateTimeRound {
-        DateTimeRound { mode, ..self }
-    }
+    pub fn mode(self, mode: RoundMode) -> DateTimeRound { unreachable!() 
+
+}
 
     /// Set the rounding increment for the smallest unit.
     ///
@@ -3515,9 +3515,9 @@ impl DateTimeRound {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn increment(self, increment: i64) -> DateTimeRound {
-        DateTimeRound { increment, ..self }
-    }
+    pub fn increment(self, increment: i64) -> DateTimeRound { unreachable!() 
+
+}
 
     /// Does the actual rounding.
     ///
@@ -3525,75 +3525,75 @@ impl DateTimeRound {
     /// datetimes, this should always be `NANOS_PER_CIVIL_DAY`. But this
     /// rounding routine is also used for `Zoned` rounding, and in that
     /// context, the length of a day can vary based on the time zone.
-    pub(crate) fn round(&self, dt: DateTime) -> Result<DateTime, Error> {
-        // ref: https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.round
+    pub(crate) fn round(&self, dt: DateTime) -> Result<DateTime, Error> { unreachable!() 
 
-        // We don't do any rounding in this case and there are no possible
-        // error conditions under this configuration. So just bail.
-        if self.smallest == Unit::Nanosecond && self.increment == 1 {
-            return Ok(dt);
-        }
 
-        let increment =
-            Increment::for_datetime(self.smallest, self.increment)?;
-        let time_nanos = dt.time().to_duration();
-        let sign = b::Sign::from(dt.date().year());
-        let time_rounded = increment.round(self.mode, time_nanos)?;
-        let (days, time_nanos) = time_rounded.as_civil_days_with_remainder();
-        // OK because `abs(days)` here can never be greater than 1. Namely,
-        // rounding time increments are limited to values that divide evenly
-        // into the corresponding maximal value. And a `day` increment is
-        // limited to `1`. So even starting with the maximal `dt.time()` value
-        // (the last nanosecond in a civil day), we can never round past 1 day.
-        let days = sign * days;
-        let time = Time::from_duration_unchecked(time_nanos);
 
-        // OK because `abs(days) <= 1` (see above comment) and
-        // `dt.date().day()` can never exceed `31`. So the result always fits
-        // into an `i64`.
-        let days_len = (i64::from(dt.date().day()) - 1) + days;
-        let start = dt.date().first_of_month();
-        // `abs(days)` is always <= 1, and so `days_len` should
-        // always be at most 1 greater (or less) than where we started. If we
-        // started at, e.g., `DateTime::MAX`, then this could overflow.
-        let date = start
-            .checked_add(Span::new().days(days_len))
-            .context(E::FailedAddDays)?;
-        Ok(DateTime::from_parts(date, time))
-    }
 
-    pub(crate) fn get_smallest(&self) -> Unit {
-        self.smallest
-    }
 
-    pub(crate) fn get_mode(&self) -> RoundMode {
-        self.mode
-    }
 
-    pub(crate) fn get_increment(&self) -> i64 {
-        self.increment
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn get_smallest(&self) -> Unit { unreachable!() 
+
+}
+
+    pub(crate) fn get_mode(&self) -> RoundMode { unreachable!() 
+
+}
+
+    pub(crate) fn get_increment(&self) -> i64 { unreachable!() 
+
+}
 }
 
 impl Default for DateTimeRound {
     #[inline]
-    fn default() -> DateTimeRound {
-        DateTimeRound::new()
-    }
+    fn default() -> DateTimeRound { unreachable!() 
+
+}
 }
 
 impl From<Unit> for DateTimeRound {
     #[inline]
-    fn from(unit: Unit) -> DateTimeRound {
-        DateTimeRound::default().smallest(unit)
-    }
+    fn from(unit: Unit) -> DateTimeRound { unreachable!() 
+
+}
 }
 
 impl From<(Unit, i64)> for DateTimeRound {
     #[inline]
-    fn from((unit, increment): (Unit, i64)) -> DateTimeRound {
-        DateTimeRound::from(unit).increment(increment)
-    }
+    fn from((unit, increment): (Unit, i64)) -> DateTimeRound { unreachable!() 
+
+}
 }
 
 /// A builder for setting the fields on a [`DateTime`].
@@ -3632,12 +3632,12 @@ pub struct DateTimeWith {
 
 impl DateTimeWith {
     #[inline]
-    fn new(original: DateTime) -> DateTimeWith {
-        DateTimeWith {
-            date_with: original.date().with(),
-            time_with: original.time().with(),
-        }
-    }
+    fn new(original: DateTime) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 
     /// Create a new `DateTime` from the fields set on this configuration.
     ///
@@ -3687,11 +3687,11 @@ impl DateTimeWith {
     /// assert!(dt.with().year(2023).build().is_err());
     /// ```
     #[inline]
-    pub fn build(self) -> Result<DateTime, Error> {
-        let date = self.date_with.build()?;
-        let time = self.time_with.build()?;
-        Ok(DateTime::from_parts(date, time))
-    }
+    pub fn build(self) -> Result<DateTime, Error> { unreachable!() 
+
+
+
+}
 
     /// Set the year, month and day fields via the `Date` given.
     ///
@@ -3712,9 +3712,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn date(self, date: Date) -> DateTimeWith {
-        DateTimeWith { date_with: date.with(), ..self }
-    }
+    pub fn date(self, date: Date) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the hour, minute, second, millisecond, microsecond and nanosecond
     /// fields via the `Time` given.
@@ -3737,9 +3737,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn time(self, time: Time) -> DateTimeWith {
-        DateTimeWith { time_with: time.with(), ..self }
-    }
+    pub fn time(self, time: Time) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the year field on a [`DateTime`].
     ///
@@ -3780,9 +3780,9 @@ impl DateTimeWith {
     /// assert!(dt.with().year(2023).build().is_err());
     /// ```
     #[inline]
-    pub fn year(self, year: i16) -> DateTimeWith {
-        DateTimeWith { date_with: self.date_with.year(year), ..self }
-    }
+    pub fn year(self, year: i16) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set year of a datetime via its era and its non-negative numeric
     /// component.
@@ -3868,9 +3868,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn era_year(self, year: i16, era: Era) -> DateTimeWith {
-        DateTimeWith { date_with: self.date_with.era_year(year, era), ..self }
-    }
+    pub fn era_year(self, year: i16, era: Era) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the month field on a [`DateTime`].
     ///
@@ -3911,9 +3911,9 @@ impl DateTimeWith {
     /// assert!(dt.with().month(11).build().is_err());
     /// ```
     #[inline]
-    pub fn month(self, month: i8) -> DateTimeWith {
-        DateTimeWith { date_with: self.date_with.month(month), ..self }
-    }
+    pub fn month(self, month: i8) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`DateTime`].
     ///
@@ -3960,9 +3960,9 @@ impl DateTimeWith {
     /// assert!(dt1.with().day(31).build().is_err());
     /// ```
     #[inline]
-    pub fn day(self, day: i8) -> DateTimeWith {
-        DateTimeWith { date_with: self.date_with.day(day), ..self }
-    }
+    pub fn day(self, day: i8) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`DateTime`] via the ordinal number of a day
     /// within a year.
@@ -4025,9 +4025,9 @@ impl DateTimeWith {
     /// assert!(dt.with().day_of_year(366).build().is_err());
     /// ```
     #[inline]
-    pub fn day_of_year(self, day: i16) -> DateTimeWith {
-        DateTimeWith { date_with: self.date_with.day_of_year(day), ..self }
-    }
+    pub fn day_of_year(self, day: i16) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the day field on a [`DateTime`] via the ordinal number of a day
     /// within a year, but ignoring leap years.
@@ -4106,12 +4106,12 @@ impl DateTimeWith {
     /// assert!(dt.with().day_of_year_no_leap(366).build().is_err());
     /// ```
     #[inline]
-    pub fn day_of_year_no_leap(self, day: i16) -> DateTimeWith {
-        DateTimeWith {
-            date_with: self.date_with.day_of_year_no_leap(day),
-            ..self
-        }
-    }
+    pub fn day_of_year_no_leap(self, day: i16) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the hour field on a [`DateTime`].
     ///
@@ -4137,9 +4137,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn hour(self, hour: i8) -> DateTimeWith {
-        DateTimeWith { time_with: self.time_with.hour(hour), ..self }
-    }
+    pub fn hour(self, hour: i8) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the minute field on a [`DateTime`].
     ///
@@ -4165,9 +4165,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn minute(self, minute: i8) -> DateTimeWith {
-        DateTimeWith { time_with: self.time_with.minute(minute), ..self }
-    }
+    pub fn minute(self, minute: i8) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the second field on a [`DateTime`].
     ///
@@ -4193,9 +4193,9 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn second(self, second: i8) -> DateTimeWith {
-        DateTimeWith { time_with: self.time_with.second(second), ..self }
-    }
+    pub fn second(self, second: i8) -> DateTimeWith { unreachable!() 
+
+}
 
     /// Set the millisecond field on a [`DateTime`].
     ///
@@ -4229,12 +4229,12 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn millisecond(self, millisecond: i16) -> DateTimeWith {
-        DateTimeWith {
-            time_with: self.time_with.millisecond(millisecond),
-            ..self
-        }
-    }
+    pub fn millisecond(self, millisecond: i16) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the microsecond field on a [`DateTime`].
     ///
@@ -4268,12 +4268,12 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn microsecond(self, microsecond: i16) -> DateTimeWith {
-        DateTimeWith {
-            time_with: self.time_with.microsecond(microsecond),
-            ..self
-        }
-    }
+    pub fn microsecond(self, microsecond: i16) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the nanosecond field on a [`DateTime`].
     ///
@@ -4307,12 +4307,12 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn nanosecond(self, nanosecond: i16) -> DateTimeWith {
-        DateTimeWith {
-            time_with: self.time_with.nanosecond(nanosecond),
-            ..self
-        }
-    }
+    pub fn nanosecond(self, nanosecond: i16) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 
     /// Set the subsecond nanosecond field on a [`DateTime`].
     ///
@@ -4351,12 +4351,12 @@ impl DateTimeWith {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[inline]
-    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> DateTimeWith {
-        DateTimeWith {
-            time_with: self.time_with.subsec_nanosecond(subsec_nanosecond),
-            ..self
-        }
-    }
+    pub fn subsec_nanosecond(self, subsec_nanosecond: i32) -> DateTimeWith { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

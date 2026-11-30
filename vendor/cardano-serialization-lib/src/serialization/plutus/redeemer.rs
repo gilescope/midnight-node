@@ -5,10 +5,10 @@ impl cbor_event::se::Serialize for Redeemer {
     fn serialize<'se, W: Write>(
         &self,
         serializer: &'se mut Serializer<W>,
-    ) -> cbor_event::Result<&'se mut Serializer<W>> {
-        self.serialize_as_array_item(serializer)?;
-        Ok(serializer)
-    }
+    ) -> cbor_event::Result<&'se mut Serializer<W>> { unreachable!() 
+
+
+}
 }
 
 impl Redeemer {
@@ -53,9 +53,9 @@ impl Redeemer {
 }
 
 impl Deserialize for Redeemer {
-    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> {
-        Self::deserialize_as_array_item(raw).map_err(|e| e.annotate("Redeemer"))
-    }
+    fn deserialize<R: BufRead + Seek>(raw: &mut Deserializer<R>) -> Result<Self, DeserializeError> { unreachable!() 
+
+}
 }
 
 impl Redeemer {

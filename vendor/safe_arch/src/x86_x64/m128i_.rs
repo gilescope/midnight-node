@@ -223,16 +223,16 @@ impl Debug for m128i {
   /// let f = format!("{:?}", m128i::default());
   /// assert_eq!(&f, "m128i(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "m128i(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Debug::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for m128i {
@@ -242,16 +242,16 @@ impl Display for m128i {
   /// let f = format!("{}", m128i::default());
   /// assert_eq!(&f, "(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Display::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Binary for m128i {
@@ -261,16 +261,16 @@ impl Binary for m128i {
   /// let f = format!("{:b}", m128i::default());
   /// assert_eq!(&f, "(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Binary::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerExp for m128i {
@@ -280,16 +280,16 @@ impl LowerExp for m128i {
   /// let f = format!("{:e}", m128i::default());
   /// assert_eq!(&f, "(0e0, 0e0, 0e0, 0e0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerExp::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperExp for m128i {
@@ -299,16 +299,16 @@ impl UpperExp for m128i {
   /// let f = format!("{:E}", m128i::default());
   /// assert_eq!(&f, "(0E0, 0E0, 0E0, 0E0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperExp::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl LowerHex for m128i {
@@ -318,16 +318,16 @@ impl LowerHex for m128i {
   /// let f = format!("{:x}", m128i::default());
   /// assert_eq!(&f, "(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      LowerHex::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpperHex for m128i {
@@ -337,16 +337,16 @@ impl UpperHex for m128i {
   /// let f = format!("{:X}", m128i::default());
   /// assert_eq!(&f, "(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      UpperHex::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Octal for m128i {
@@ -356,14 +356,14 @@ impl Octal for m128i {
   /// let f = format!("{:o}", m128i::default());
   /// assert_eq!(&f, "(0, 0, 0, 0)");
   /// ```
-  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-    write!(f, "(")?;
-    for (i, int) in <[i32; 4]>::from(*self).iter().enumerate() {
-      if i != 0 {
-        write!(f, ", ")?;
-      }
-      Octal::fmt(int, f)?;
-    }
-    write!(f, ")")
-  }
+  fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

@@ -84,9 +84,9 @@ impl Context {
 ///
 /// This is used by chacha20_poly1305_openssh and the standalone
 /// poly1305 test vectors.
-pub(super) fn sign(key: Key, input: &[u8], cpu_features: cpu::Features) -> Tag {
-    let ctx = Context::from_key(key, cpu_features);
-    ctx.finish(input)
+pub(super) fn sign(key: Key, input: &[u8], cpu_features: cpu::Features) -> Tag { unreachable!() 
+
+
 }
 
 #[cfg(test)]

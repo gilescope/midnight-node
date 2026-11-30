@@ -13,36 +13,36 @@ impl serde::Serialize for BigInt {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-    {
-        serializer.serialize_str(&self.to_str())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for BigInt {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::de::Deserializer<'de>,
-    {
-        let s = <String as serde::de::Deserialize>::deserialize(deserializer)?;
-        BigInt::from_str(&s).map_err(|_e| {
-            serde::de::Error::invalid_value(
-                serde::de::Unexpected::Str(&s),
-                &"string rep of a big int",
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl JsonSchema for BigInt {
-    fn schema_name() -> String {
-        String::from("BigInt")
-    }
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        String::json_schema(gen)
-    }
-    fn is_referenceable() -> bool {
-        String::is_referenceable()
-    }
+    fn schema_name() -> String { unreachable!() 
+
+}
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
+    fn is_referenceable() -> bool { unreachable!() 
+
+}
 }
 
 #[wasm_bindgen]
@@ -153,6 +153,6 @@ impl From<&BigNum> for BigInt {
     }
 }
 
-pub fn to_bigint(val: u64) -> BigInt {
-    BigInt::from_str(&val.to_string()).unwrap()
+pub fn to_bigint(val: u64) -> BigInt { unreachable!() 
+
 }

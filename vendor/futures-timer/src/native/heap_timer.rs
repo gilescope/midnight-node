@@ -13,9 +13,9 @@ pub(crate) struct HeapTimer {
 }
 
 impl PartialEq for HeapTimer {
-    fn eq(&self, other: &HeapTimer) -> bool {
-        self.at == other.at
-    }
+    fn eq(&self, other: &HeapTimer) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for HeapTimer {}

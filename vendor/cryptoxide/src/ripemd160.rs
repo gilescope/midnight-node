@@ -37,10 +37,10 @@ impl Ripemd160 {
 }
 
 impl Digest for Ripemd160 {
-    fn reset(&mut self) {
-        self.ctx.reset();
-        self.computed = false;
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+}
     fn input(&mut self, msg: &[u8]) {
         assert!(!self.computed, "context is already finalized, needs reset");
         self.ctx.update_mut(msg);
@@ -53,7 +53,7 @@ impl Digest for Ripemd160 {
     fn output_bits(&self) -> usize {
         ripemd160::Ripemd160::OUTPUT_BITS
     }
-    fn block_size(&self) -> usize {
-        ripemd160::Ripemd160::BLOCK_BYTES
-    }
+    fn block_size(&self) -> usize { unreachable!() 
+
+}
 }

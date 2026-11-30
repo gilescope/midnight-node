@@ -208,19 +208,19 @@ pub enum CallHook {
 
 impl CallHook {
     /// Indicates the VM is entering host code (exiting WebAssembly code)
-    pub fn entering_host(&self) -> bool {
-        match self {
-            CallHook::ReturningFromWasm | CallHook::CallingHost => true,
-            _ => false,
-        }
-    }
+    pub fn entering_host(&self) -> bool { unreachable!() 
+
+
+
+
+}
     /// Indicates the VM is exiting host code (entering WebAssembly code)
-    pub fn exiting_host(&self) -> bool {
-        match self {
-            CallHook::ReturningFromHost | CallHook::CallingWasm => true,
-            _ => false,
-        }
-    }
+    pub fn exiting_host(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// Internal contents of a `Store<T>` that live on the heap.
@@ -677,39 +677,39 @@ impl<T> Store<T> {
     }
 
     /// Consumes this [`Store`], destroying it, and returns the underlying data.
-    pub fn into_data(mut self) -> T {
-        self.run_manual_drop_routines();
+    pub fn into_data(mut self) -> T { unreachable!() 
 
-        // This is an unsafe operation because we want to avoid having a runtime
-        // check or boolean for whether the data is actually contained within a
-        // `Store`. The data itself is stored as `ManuallyDrop` since we're
-        // manually managing the memory here, and there's also a `ManuallyDrop`
-        // around the `Box<StoreInner<T>>`. The way this works though is a bit
-        // tricky, so here's how things get dropped appropriately:
-        //
-        // * When a `Store<T>` is normally dropped, the custom destructor for
-        //   `Store<T>` will drop `T`, then the `self.inner` field. The
-        //   rustc-glue destructor runs for `Box<StoreInner<T>>` which drops
-        //   `StoreInner<T>`. This cleans up all internal fields and doesn't
-        //   touch `T` because it's wrapped in `ManuallyDrop`.
-        //
-        // * When calling this method we skip the top-level destructor for
-        //   `Store<T>` with `mem::forget`. This skips both the destructor for
-        //   `T` and the destructor for `StoreInner<T>`. We do, however, run the
-        //   destructor for `Box<StoreInner<T>>` which, like above, will skip
-        //   the destructor for `T` since it's `ManuallyDrop`.
-        //
-        // In both cases all the other fields of `StoreInner<T>` should all get
-        // dropped, and the manual management of destructors is basically
-        // between this method and `Drop for Store<T>`. Note that this also
-        // means that `Drop for StoreInner<T>` cannot access `self.data`, so
-        // there is a comment indicating this as well.
-        unsafe {
-            let mut inner = ManuallyDrop::take(&mut self.inner);
-            core::mem::forget(self);
-            ManuallyDrop::take(&mut inner.data)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Configures the [`ResourceLimiter`] used to limit resource creation
     /// within this [`Store`].
@@ -799,14 +799,14 @@ impl<T> Store<T> {
     pub fn call_hook(
         &mut self,
         hook: impl FnMut(StoreContextMut<'_, T>, CallHook) -> Result<()> + Send + Sync + 'static,
-    ) {
-        self.inner.call_hook = Some(CallHookInner::Sync(Box::new(hook)));
-    }
+    ) { unreachable!() 
+
+}
 
     /// Returns the [`Engine`] that this store is associated with.
-    pub fn engine(&self) -> &Engine {
-        self.inner.engine()
-    }
+    pub fn engine(&self) -> &Engine { unreachable!() 
+
+}
 
     /// Perform garbage collection.
     ///
@@ -822,10 +822,10 @@ impl<T> Store<T> {
     ///
     /// This method is only available when the `gc` Cargo feature is enabled.
     #[cfg(feature = "gc")]
-    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) {
-        assert!(!self.inner.async_support());
-        self.inner.gc(why);
-    }
+    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) { unreachable!() 
+
+
+}
 
     /// Returns the amount fuel in this [`Store`]. When fuel is enabled, it must
     /// be configured via [`Store::set_fuel`].
@@ -834,9 +834,9 @@ impl<T> Store<T> {
     ///
     /// This function will return an error if fuel consumption is not enabled
     /// via [`Config::consume_fuel`](crate::Config::consume_fuel).
-    pub fn get_fuel(&self) -> Result<u64> {
-        self.inner.get_fuel()
-    }
+    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
+
+}
 
     /// Set the fuel to this [`Store`] for wasm to consume while executing.
     ///
@@ -857,9 +857,9 @@ impl<T> Store<T> {
     ///
     /// This function will return an error if fuel consumption is not enabled via
     /// [`Config::consume_fuel`](crate::Config::consume_fuel).
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> {
-        self.inner.set_fuel(fuel)
-    }
+    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
+
+}
 
     /// Configures a [`Store`] to yield execution of async WebAssembly code
     /// periodically.
@@ -889,9 +889,9 @@ impl<T> Store<T> {
     ///
     /// This method will error if it is not called on a store associated with an [async
     /// config](crate::Config::async_support).
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> {
-        self.inner.fuel_async_yield_interval(interval)
-    }
+    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
+
+}
 
     /// Sets the epoch deadline to a certain number of ticks in the future.
     ///
@@ -992,14 +992,14 @@ impl<T> Store<T> {
 }
 
 impl<'a, T> StoreContext<'a, T> {
-    pub(crate) fn async_support(&self) -> bool {
-        self.0.async_support()
-    }
+    pub(crate) fn async_support(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the underlying [`Engine`] this store is connected to.
-    pub fn engine(&self) -> &Engine {
-        self.0.engine()
-    }
+    pub fn engine(&self) -> &Engine { unreachable!() 
+
+}
 
     /// Access the underlying data owned by this `Store`.
     ///
@@ -1011,9 +1011,9 @@ impl<'a, T> StoreContext<'a, T> {
     /// Returns the remaining fuel in this store.
     ///
     /// For more information see [`Store::get_fuel`].
-    pub fn get_fuel(&self) -> Result<u64> {
-        self.0.get_fuel()
-    }
+    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
+
+}
 }
 
 impl<'a, T> StoreContextMut<'a, T> {
@@ -1042,30 +1042,30 @@ impl<'a, T> StoreContextMut<'a, T> {
     ///
     /// This method is only available when the `gc` Cargo feature is enabled.
     #[cfg(feature = "gc")]
-    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) {
-        self.0.gc(why);
-    }
+    pub fn gc(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) { unreachable!() 
+
+}
 
     /// Returns remaining fuel in this store.
     ///
     /// For more information see [`Store::get_fuel`]
-    pub fn get_fuel(&self) -> Result<u64> {
-        self.0.get_fuel()
-    }
+    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
+
+}
 
     /// Set the amount of fuel in this store.
     ///
     /// For more information see [`Store::set_fuel`]
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> {
-        self.0.set_fuel(fuel)
-    }
+    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
+
+}
 
     /// Configures this `Store` to periodically yield while executing futures.
     ///
     /// For more information see [`Store::fuel_async_yield_interval`]
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> {
-        self.0.fuel_async_yield_interval(interval)
-    }
+    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
+
+}
 
     /// Sets the epoch deadline to a certain number of ticks in the future.
     ///
@@ -1126,27 +1126,27 @@ impl<T> StoreInner<T> {
         Ok(())
     }
 
-    fn invoke_call_hook(&mut self, call_hook: &mut CallHookInner<T>, s: CallHook) -> Result<()> {
-        match call_hook {
-            #[cfg(feature = "call-hook")]
-            CallHookInner::Sync(hook) => hook((&mut *self).as_context_mut(), s),
+    fn invoke_call_hook(&mut self, call_hook: &mut CallHookInner<T>, s: CallHook) -> Result<()> { unreachable!() 
 
-            #[cfg(all(feature = "async", feature = "call-hook"))]
-            CallHookInner::Async(handler) => {
-                if !self.can_block() {
-                    bail!("couldn't grab async_cx for call hook")
-                }
-                return (&mut *self)
-                    .as_context_mut()
-                    .with_blocking(|store, cx| cx.block_on(handler.handle_call_event(store, s)))?;
-            }
 
-            CallHookInner::ForceTypeParameterToBeUsed { uninhabited, .. } => {
-                let _ = s;
-                match *uninhabited {}
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "async"))]
     fn flush_fiber_stack(&mut self) {
@@ -1240,14 +1240,14 @@ impl StoreOpaque {
     }
 
     #[inline]
-    pub fn store_data(&self) -> &StoreData {
-        &self.store_data
-    }
+    pub fn store_data(&self) -> &StoreData { unreachable!() 
+
+}
 
     #[inline]
-    pub fn store_data_mut(&mut self) -> &mut StoreData {
-        &mut self.store_data
-    }
+    pub fn store_data_mut(&mut self) -> &mut StoreData { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) fn modules(&self) -> &ModuleRegistry {
@@ -1273,23 +1273,23 @@ impl StoreOpaque {
 
     pub(crate) fn host_globals_mut(
         &mut self,
-    ) -> &mut PrimaryMap<DefinedGlobalIndex, StoreBox<VMHostGlobalContext>> {
-        &mut self.host_globals
-    }
+    ) -> &mut PrimaryMap<DefinedGlobalIndex, StoreBox<VMHostGlobalContext>> { unreachable!() 
 
-    pub fn module_for_instance(&self, instance: StoreInstanceId) -> Option<&'_ Module> {
-        instance.store_id().assert_belongs_to(self.id());
-        match self.instances[instance.instance()].kind {
-            StoreInstanceKind::Dummy => None,
-            StoreInstanceKind::Real { module_id } => {
-                let module = self
-                    .modules()
-                    .lookup_module_by_id(module_id)
-                    .expect("should always have a registered module for real instances");
-                Some(module)
-            }
-        }
-    }
+}
+
+    pub fn module_for_instance(&self, instance: StoreInstanceId) -> Option<&'_ Module> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Accessor from `InstanceId` to `&vm::Instance`.
     ///
@@ -1417,9 +1417,9 @@ impl StoreOpaque {
     }
 
     #[inline]
-    pub fn vm_store_context_mut(&mut self) -> &mut VMStoreContext {
-        &mut self.vm_store_context
-    }
+    pub fn vm_store_context_mut(&mut self) -> &mut VMStoreContext { unreachable!() 
+
+}
 
     #[inline(never)]
     pub(crate) fn allocate_gc_heap(&mut self) -> Result<()> {
@@ -1664,43 +1664,43 @@ impl StoreOpaque {
     }
 
     #[cfg(all(feature = "gc", feature = "stack-switching"))]
-    fn trace_wasm_continuation_roots(&mut self, gc_roots_list: &mut GcRootsList) {
-        use crate::{runtime::vm::Backtrace, vm::VMStackState};
-        log::trace!("Begin trace GC roots :: continuations");
+    fn trace_wasm_continuation_roots(&mut self, gc_roots_list: &mut GcRootsList) { unreachable!() 
 
-        for continuation in &self.continuations {
-            let state = continuation.common_stack_information.state;
 
-            // FIXME(frank-emrich) In general, it is not enough to just trace
-            // through the stacks of continuations; we also need to look through
-            // their `cont.bind` arguments. However, we don't currently have
-            // enough RTTI information to check if any of the values in the
-            // buffers used by `cont.bind` are GC values. As a workaround, note
-            // that we currently disallow cont.bind-ing GC values altogether.
-            // This way, it is okay not to check them here.
-            match state {
-                VMStackState::Suspended => {
-                    Backtrace::trace_suspended_continuation(self, continuation.deref(), |frame| {
-                        self.trace_wasm_stack_frame(gc_roots_list, frame);
-                        core::ops::ControlFlow::Continue(())
-                    });
-                }
-                VMStackState::Running => {
-                    // Handled by `trace_wasm_stack_roots`.
-                }
-                VMStackState::Parent => {
-                    // We don't know whether our child is suspended or running, but in
-                    // either case things should be hanlded correctly when traversing
-                    // further along in the chain, nothing required at this point.
-                }
-                VMStackState::Fresh | VMStackState::Returned => {
-                    // Fresh/Returned continuations have no gc values on their stack.
-                }
-            }
-        }
 
-        log::trace!("End trace GC roots :: continuations");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "gc")]
     fn trace_vmctx_roots(&mut self, gc_roots_list: &mut GcRootsList) {
@@ -1738,14 +1738,14 @@ impl StoreOpaque {
         self.gc_host_alloc_types.insert(ty);
     }
 
-    pub fn get_fuel(&self) -> Result<u64> {
-        anyhow::ensure!(
-            self.engine().tunables().consume_fuel,
-            "fuel is not configured in this store"
-        );
-        let injected_fuel = unsafe { *self.vm_store_context.fuel_consumed.get() };
-        Ok(get_fuel(injected_fuel, self.fuel_reserve))
-    }
+    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn refuel(&mut self) -> bool {
         let injected_fuel = unsafe { &mut *self.vm_store_context.fuel_consumed.get() };
@@ -1756,38 +1756,38 @@ impl StoreOpaque {
         )
     }
 
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> {
-        anyhow::ensure!(
-            self.engine().tunables().consume_fuel,
-            "fuel is not configured in this store"
-        );
-        let injected_fuel = unsafe { &mut *self.vm_store_context.fuel_consumed.get() };
-        set_fuel(
-            injected_fuel,
-            &mut self.fuel_reserve,
-            self.fuel_yield_interval,
-            fuel,
-        );
-        Ok(())
-    }
+    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
 
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> {
-        anyhow::ensure!(
-            self.engine().tunables().consume_fuel,
-            "fuel is not configured in this store"
-        );
-        anyhow::ensure!(
-            self.engine().config().async_support,
-            "async support is not configured in this store"
-        );
-        anyhow::ensure!(
-            interval != Some(0),
-            "fuel_async_yield_interval must not be 0"
-        );
-        self.fuel_yield_interval = interval.and_then(|i| NonZeroU64::new(i));
-        // Reset the fuel active + reserve states by resetting the amount.
-        self.set_fuel(self.get_fuel()?)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn signal_handler(&self) -> Option<*const SignalHandler> {
@@ -1811,9 +1811,9 @@ impl StoreOpaque {
     }
 
     #[inline]
-    pub fn traitobj_mut(&mut self) -> &mut dyn vm::VMStore {
-        unsafe { self.traitobj().as_mut() }
-    }
+    pub fn traitobj_mut(&mut self) -> &mut dyn vm::VMStore { unreachable!() 
+
+}
 
     /// Takes the cached `Vec<Val>` stored internally across hostcalls to get
     /// used as part of calling the host in a `Func::new` method invocation.
@@ -1835,18 +1835,18 @@ impl StoreOpaque {
     /// Same as `take_hostcall_val_storage`, but for the direction of the host
     /// calling wasm.
     #[inline]
-    pub fn take_wasm_val_raw_storage(&mut self) -> Vec<ValRaw> {
-        mem::take(&mut self.wasm_val_raw_storage)
-    }
+    pub fn take_wasm_val_raw_storage(&mut self) -> Vec<ValRaw> { unreachable!() 
+
+}
 
     /// Same as `save_hostcall_val_storage`, but for the direction of the host
     /// calling wasm.
     #[inline]
-    pub fn save_wasm_val_raw_storage(&mut self, storage: Vec<ValRaw>) {
-        if storage.capacity() > self.wasm_val_raw_storage.capacity() {
-            self.wasm_val_raw_storage = storage;
-        }
-    }
+    pub fn save_wasm_val_raw_storage(&mut self, storage: Vec<ValRaw>) { unreachable!() 
+
+
+
+}
 
     /// Translates a WebAssembly fault at the native `pc` and native `addr` to a
     /// WebAssembly-relative fault.
@@ -1972,24 +1972,24 @@ at https://bytecodealliance.org/security.
         &mut vm::component::ResourceTable,
         &mut vm::component::HandleCounter,
         &mut crate::component::HostResourceData,
-    ) {
-        (
-            &mut self.component_calls,
-            &mut self.component_host_table,
-            self.store_data.handle_counter_mut(),
-            &mut self.host_resource_data,
-        )
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
-    pub(crate) fn push_component_instance(&mut self, instance: crate::component::Instance) {
-        // We don't actually need the instance itself right now, but it seems
-        // like something we will almost certainly eventually want to keep
-        // around, so force callers to provide it.
-        let _ = instance;
+    pub(crate) fn push_component_instance(&mut self, instance: crate::component::Instance) { unreachable!() 
 
-        self.num_component_instances += 1;
-    }
+
+
+
+
+
+}
 
     #[inline]
     #[cfg(feature = "component-model")]
@@ -2002,34 +2002,34 @@ at https://bytecodealliance.org/security.
         &mut vm::component::HandleCounter,
         &mut crate::component::HostResourceData,
         Pin<&mut vm::component::ComponentInstance>,
-    ) {
-        instance.id().assert_belongs_to(self.store_data.id());
-        let (instance, handle_counter) = self
-            .store_data
-            .component_instance_and_handle_counter_mut(instance.id().instance());
-        (
-            &mut self.component_calls,
-            &mut self.component_host_table,
-            handle_counter,
-            &mut self.host_resource_data,
-            instance,
-        )
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "async")]
-    pub(crate) fn fiber_async_state_mut(&mut self) -> &mut fiber::AsyncState {
-        &mut self.async_state
-    }
+    pub(crate) fn fiber_async_state_mut(&mut self) -> &mut fiber::AsyncState { unreachable!() 
+
+}
 
     #[cfg(feature = "component-model-async")]
-    pub(crate) fn concurrent_async_state_mut(&mut self) -> &mut concurrent::AsyncState {
-        &mut self.concurrent_async_state
-    }
+    pub(crate) fn concurrent_async_state_mut(&mut self) -> &mut concurrent::AsyncState { unreachable!() 
+
+}
 
     #[cfg(feature = "async")]
-    pub(crate) fn has_pkey(&self) -> bool {
-        self.pkey.is_some()
-    }
+    pub(crate) fn has_pkey(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn executor(&mut self) -> ExecutorRef<'_> {
         match &mut self.executor {
@@ -2040,9 +2040,9 @@ at https://bytecodealliance.org/security.
     }
 
     #[cfg(feature = "async")]
-    pub(crate) fn swap_executor(&mut self, executor: &mut Executor) {
-        mem::swap(&mut self.executor, executor);
-    }
+    pub(crate) fn swap_executor(&mut self, executor: &mut Executor) { unreachable!() 
+
+}
 
     pub(crate) fn unwinder(&self) -> &'static dyn Unwind {
         match &self.executor {
@@ -2056,16 +2056,16 @@ at https://bytecodealliance.org/security.
     /// deallocating them. Instead, all continuations remain allocated
     /// throughout the store's lifetime.
     #[cfg(feature = "stack-switching")]
-    pub fn allocate_continuation(&mut self) -> Result<*mut VMContRef> {
-        // FIXME(frank-emrich) Do we need to pin this?
-        let mut continuation = Box::new(VMContRef::empty());
-        let stack_size = self.engine.config().async_stack_size;
-        let stack = crate::vm::VMContinuationStack::new(stack_size)?;
-        continuation.stack = stack;
-        let ptr = continuation.deref_mut() as *mut VMContRef;
-        self.continuations.push(continuation);
-        Ok(ptr)
-    }
+    pub fn allocate_continuation(&mut self) -> Result<*mut VMContRef> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Constructs and executes an `InstanceAllocationRequest` and pushes the
     /// returned instance into the store.
@@ -2167,9 +2167,9 @@ unsafe impl<T> vm::VMStore for StoreInner<T> {
     #[cfg(feature = "component-model-async")]
     fn component_async_store(
         &mut self,
-    ) -> &mut dyn crate::runtime::component::VMComponentAsyncStore {
-        self
-    }
+    ) -> &mut dyn crate::runtime::component::VMComponentAsyncStore { unreachable!() 
+
+}
 
     fn store_opaque(&self) -> &StoreOpaque {
         &self.inner
@@ -2332,14 +2332,14 @@ unsafe impl<T> vm::VMStore for StoreInner<T> {
         &mut self,
         root: Option<VMGcRef>,
         _bytes_needed: Option<u64>,
-    ) -> Result<Option<VMGcRef>> {
-        Ok(root)
-    }
+    ) -> Result<Option<VMGcRef>> { unreachable!() 
+
+}
 
     #[cfg(feature = "component-model")]
-    fn component_calls(&mut self) -> &mut vm::component::CallContexts {
-        &mut self.component_calls
-    }
+    fn component_calls(&mut self) -> &mut vm::component::CallContexts { unreachable!() 
+
+}
 }
 
 impl<T> StoreInner<T> {
@@ -2374,19 +2374,19 @@ impl<T> StoreInner<T> {
 }
 
 impl<T: Default> Default for Store<T> {
-    fn default() -> Store<T> {
-        Store::new(&Engine::default(), T::default())
-    }
+    fn default() -> Store<T> { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Store<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let inner = &**self.inner as *const StoreInner<T>;
-        f.debug_struct("Store")
-            .field("inner", &inner)
-            .field("data", &self.inner.data)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Store<T> {

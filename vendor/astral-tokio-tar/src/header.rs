@@ -169,18 +169,18 @@ impl Header {
     /// too long) path name.
     ///
     /// UStar is also the basis used for pax archives.
-    pub fn new_ustar() -> Header {
-        let mut header = Header {
-            bytes: [0; BLOCK_SIZE as usize],
-        };
-        unsafe {
-            let gnu = cast_mut::<_, UstarHeader>(&mut header);
-            gnu.magic = *b"ustar\0";
-            gnu.version = *b"00";
-        }
-        header.set_mtime(0);
-        header
-    }
+    pub fn new_ustar() -> Header { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new blank old header.
     ///
@@ -188,13 +188,13 @@ impl Header {
     /// versions are compatible with (e.g. they are a superset). This header
     /// format limits the path name limit and isn't able to contain extra
     /// metadata like atime/ctime.
-    pub fn new_old() -> Header {
-        let mut header = Header {
-            bytes: [0; BLOCK_SIZE as usize],
-        };
-        header.set_mtime(0);
-        header
-    }
+    pub fn new_old() -> Header { unreachable!() 
+
+
+
+
+
+}
 
     fn is_ustar(&self) -> bool {
         let ustar = unsafe { cast::<_, UstarHeader>(self) };
@@ -254,13 +254,13 @@ impl Header {
     /// This cast may not succeed as this function will test whether the
     /// magic/version fields of the GNU format have the appropriate values,
     /// returning `None` if they aren't correct.
-    pub fn as_gnu(&self) -> Option<&GnuHeader> {
-        if self.is_gnu() {
-            Some(unsafe { cast(self) })
-        } else {
-            None
-        }
-    }
+    pub fn as_gnu(&self) -> Option<&GnuHeader> { unreachable!() 
+
+
+
+
+
+}
 
     /// Same as `as_gnu`, but the mutable version.
     pub fn as_gnu_mut(&mut self) -> Option<&mut GnuHeader> {
@@ -274,11 +274,11 @@ impl Header {
     /// Treats the given byte slice as a header.
     ///
     /// Panics if the length of the passed slice is not equal to 512.
-    pub fn from_byte_slice(bytes: &[u8]) -> &Header {
-        assert_eq!(bytes.len(), mem::size_of::<Header>());
-        assert_eq!(mem::align_of_val(bytes), mem::align_of::<Header>());
-        unsafe { &*(bytes.as_ptr() as *const Header) }
-    }
+    pub fn from_byte_slice(bytes: &[u8]) -> &Header { unreachable!() 
+
+
+
+}
 
     /// Returns a view into this header as a byte array.
     pub fn as_bytes(&self) -> &[u8; BLOCK_SIZE as usize] {
@@ -286,9 +286,9 @@ impl Header {
     }
 
     /// Returns a view into this header as a byte array.
-    pub fn as_mut_bytes(&mut self) -> &mut [u8; BLOCK_SIZE as usize] {
-        &mut self.bytes
-    }
+    pub fn as_mut_bytes(&mut self) -> &mut [u8; BLOCK_SIZE as usize] { unreachable!() 
+
+}
 
     /// Blanket sets the metadata in this header from the metadata argument
     /// provided.
@@ -296,9 +296,9 @@ impl Header {
     /// This is useful for initializing a `Header` from the OS's metadata from a
     /// file. By default, this will use `HeaderMode::Complete` to include all
     /// metadata.
-    pub fn set_metadata(&mut self, meta: &Metadata) {
-        self.fill_from(meta, HeaderMode::Complete);
-    }
+    pub fn set_metadata(&mut self, meta: &Metadata) { unreachable!() 
+
+}
 
     /// Sets only the metadata relevant to the given HeaderMode in this header
     /// from the metadata argument provided.
@@ -314,27 +314,27 @@ impl Header {
     /// describes.
     ///
     /// May return an error if the field is corrupted.
-    pub fn entry_size(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.as_old().size).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting size for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn entry_size(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the file size this header represents.
     ///
     /// May return an error if the field is corrupted.
-    pub fn size(&self) -> io::Result<u64> {
-        if self.entry_type().is_gnu_sparse() {
-            self.as_gnu()
-                .ok_or_else(|| other("sparse header was not a gnu header"))
-                .and_then(|h| h.real_size())
-        } else {
-            self.entry_size()
-        }
-    }
+    pub fn size(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encodes the `size` argument into the size field of this header.
     pub fn set_size(&mut self, size: u64) {
@@ -348,9 +348,9 @@ impl Header {
     ///
     /// Note that this function will convert any `\` characters to directory
     /// separators.
-    pub fn path(&self) -> io::Result<Cow<'_, Path>> {
-        bytes2path(self.path_bytes())
-    }
+    pub fn path(&self) -> io::Result<Cow<'_, Path>> { unreachable!() 
+
+}
 
     /// Returns the pathname stored in this header as a byte array.
     ///
@@ -427,12 +427,12 @@ impl Header {
     ///
     /// Note that this function will convert any `\` characters to directory
     /// separators.
-    pub fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> {
-        match self.link_name_bytes() {
-            Some(bytes) => bytes2path(bytes).map(Some),
-            None => Ok(None),
-        }
-    }
+    pub fn link_name(&self) -> io::Result<Option<Cow<'_, Path>>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the link name stored in this header as a byte array, if any.
     ///
@@ -441,14 +441,14 @@ impl Header {
     ///
     /// Note that this function will convert any `\` characters to directory
     /// separators.
-    pub fn link_name_bytes(&self) -> Option<Cow<'_, [u8]>> {
-        let old = self.as_old();
-        if old.linkname[0] != 0 {
-            Some(Cow::Borrowed(truncate(&old.linkname)))
-        } else {
-            None
-        }
-    }
+    pub fn link_name_bytes(&self) -> Option<Cow<'_, [u8]>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the link name for this header.
     ///
@@ -472,16 +472,16 @@ impl Header {
     /// Returns the mode bits for this file
     ///
     /// May return an error if the field is corrupted.
-    pub fn mode(&self) -> io::Result<u32> {
-        octal_from(&self.as_old().mode)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!("{} when getting mode for {}", err, self.path_lossy()),
-                )
-            })
-    }
+    pub fn mode(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Encodes the `mode` provided into this header.
     pub fn set_mode(&mut self, mode: u32) {
@@ -491,14 +491,14 @@ impl Header {
     /// Returns the value of the owner's user ID field
     ///
     /// May return an error if the field is corrupted.
-    pub fn uid(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.as_old().uid).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting uid for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn uid(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encodes the `uid` provided into this header.
     pub fn set_uid(&mut self, uid: u64) {
@@ -506,14 +506,14 @@ impl Header {
     }
 
     /// Returns the value of the group's user ID field
-    pub fn gid(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.as_old().gid).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting gid for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn gid(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encodes the `gid` provided into this header.
     pub fn set_gid(&mut self, gid: u64) {
@@ -521,14 +521,14 @@ impl Header {
     }
 
     /// Returns the last modification time in Unix time format
-    pub fn mtime(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.as_old().mtime).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting mtime for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn mtime(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encodes the `mtime` provided into this header.
     ///
@@ -544,42 +544,42 @@ impl Header {
     /// present and was valid utf-8, `Ok(None)` indicates that the user name is
     /// not present in this archive format, and `Err` indicates that the user
     /// name was present but was not valid utf-8.
-    pub fn username(&self) -> Result<Option<&str>, str::Utf8Error> {
-        match self.username_bytes() {
-            Some(bytes) => str::from_utf8(bytes).map(Some),
-            None => Ok(None),
-        }
-    }
+    pub fn username(&self) -> Result<Option<&str>, str::Utf8Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the user name of the owner of this file, if present.
     ///
     /// A return value of `None` indicates that the user name is not present in
     /// this header format.
     #[allow(clippy::manual_map)]
-    pub fn username_bytes(&self) -> Option<&[u8]> {
-        if let Some(ustar) = self.as_ustar() {
-            Some(ustar.username_bytes())
-        } else if let Some(gnu) = self.as_gnu() {
-            Some(gnu.username_bytes())
-        } else {
-            None
-        }
-    }
+    pub fn username_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sets the username inside this header.
     ///
     /// This function will return an error if this header format cannot encode a
     /// user name or the name is too long.
-    pub fn set_username(&mut self, name: &str) -> io::Result<()> {
-        if let Some(ustar) = self.as_ustar_mut() {
-            return ustar.set_username(name);
-        }
-        if let Some(gnu) = self.as_gnu_mut() {
-            gnu.set_username(name)
-        } else {
-            Err(other("not a ustar or gnu archive, cannot set username"))
-        }
-    }
+    pub fn set_username(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the group name of the owner of this file.
     ///
@@ -587,42 +587,42 @@ impl Header {
     /// present and was valid utf-8, `Ok(None)` indicates that the group name is
     /// not present in this archive format, and `Err` indicates that the group
     /// name was present but was not valid utf-8.
-    pub fn groupname(&self) -> Result<Option<&str>, str::Utf8Error> {
-        match self.groupname_bytes() {
-            Some(bytes) => str::from_utf8(bytes).map(Some),
-            None => Ok(None),
-        }
-    }
+    pub fn groupname(&self) -> Result<Option<&str>, str::Utf8Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the group name of the owner of this file, if present.
     ///
     /// A return value of `None` indicates that the group name is not present in
     /// this header format.
     #[allow(clippy::manual_map)]
-    pub fn groupname_bytes(&self) -> Option<&[u8]> {
-        if let Some(ustar) = self.as_ustar() {
-            Some(ustar.groupname_bytes())
-        } else if let Some(gnu) = self.as_gnu() {
-            Some(gnu.groupname_bytes())
-        } else {
-            None
-        }
-    }
+    pub fn groupname_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sets the group name inside this header.
     ///
     /// This function will return an error if this header format cannot encode a
     /// group name or the name is too long.
-    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> {
-        if let Some(ustar) = self.as_ustar_mut() {
-            return ustar.set_groupname(name);
-        }
-        if let Some(gnu) = self.as_gnu_mut() {
-            gnu.set_groupname(name)
-        } else {
-            Err(other("not a ustar or gnu archive, cannot set groupname"))
-        }
-    }
+    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the device major number, if present.
     ///
@@ -631,15 +631,15 @@ impl Header {
     /// and correctly decoded, `Ok(None)` indicates that this header format does
     /// not include the device major number, and `Err` indicates that it was
     /// present and failed to decode.
-    pub fn device_major(&self) -> io::Result<Option<u32>> {
-        if let Some(ustar) = self.as_ustar() {
-            ustar.device_major().map(Some)
-        } else if let Some(gnu) = self.as_gnu() {
-            gnu.device_major().map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn device_major(&self) -> io::Result<Option<u32>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encodes the value `major` into the dev_major field of this header.
     ///
@@ -664,15 +664,15 @@ impl Header {
     /// and correctly decoded, `Ok(None)` indicates that this header format does
     /// not include the device minor number, and `Err` indicates that it was
     /// present and failed to decode.
-    pub fn device_minor(&self) -> io::Result<Option<u32>> {
-        if let Some(ustar) = self.as_ustar() {
-            ustar.device_minor().map(Some)
-        } else if let Some(gnu) = self.as_gnu() {
-            gnu.device_minor().map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn device_minor(&self) -> io::Result<Option<u32>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encodes the value `minor` into the dev_minor field of this header.
     ///
@@ -691,9 +691,9 @@ impl Header {
     }
 
     /// Returns the type of file described by this header.
-    pub fn entry_type(&self) -> EntryType {
-        EntryType::new(self.as_old().linkflag[0])
-    }
+    pub fn entry_type(&self) -> EntryType { unreachable!() 
+
+}
 
     /// Sets the type of file that will be described by this header.
     pub fn set_entry_type(&mut self, ty: EntryType) {
@@ -703,16 +703,16 @@ impl Header {
     /// Returns the checksum field of this header.
     ///
     /// May return an error if the field is corrupted.
-    pub fn cksum(&self) -> io::Result<u32> {
-        octal_from(&self.as_old().cksum)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!("{} when getting cksum for {}", err, self.path_lossy()),
-                )
-            })
-    }
+    pub fn cksum(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets the checksum field of this header based on the current fields in
     /// this header.
@@ -858,56 +858,56 @@ impl Header {
         });
     }
 
-    fn debug_fields(&self, b: &mut fmt::DebugStruct) {
-        if let Ok(entry_size) = self.entry_size() {
-            b.field("entry_size", &entry_size);
-        }
-        if let Ok(size) = self.size() {
-            b.field("size", &size);
-        }
-        if let Ok(path) = self.path() {
-            b.field("path", &path);
-        }
-        if let Ok(link_name) = self.link_name() {
-            b.field("link_name", &link_name);
-        }
-        if let Ok(mode) = self.mode() {
-            b.field("mode", &DebugAsOctal(mode));
-        }
-        if let Ok(uid) = self.uid() {
-            b.field("uid", &uid);
-        }
-        if let Ok(gid) = self.gid() {
-            b.field("gid", &gid);
-        }
-        if let Ok(mtime) = self.mtime() {
-            b.field("mtime", &mtime);
-        }
-        if let Ok(username) = self.username() {
-            b.field("username", &username);
-        }
-        if let Ok(groupname) = self.groupname() {
-            b.field("groupname", &groupname);
-        }
-        if let Ok(device_major) = self.device_major() {
-            b.field("device_major", &device_major);
-        }
-        if let Ok(device_minor) = self.device_minor() {
-            b.field("device_minor", &device_minor);
-        }
-        if let Ok(cksum) = self.cksum() {
-            b.field("cksum", &cksum);
-            b.field("cksum_valid", &(cksum == self.calculate_cksum()));
-        }
-    }
+    fn debug_fields(&self, b: &mut fmt::DebugStruct) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct DebugAsOctal<T>(T);
 
 impl<T: fmt::Octal> fmt::Debug for DebugAsOctal<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Octal::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 unsafe fn cast<T, U>(a: &T) -> &U {
@@ -923,41 +923,41 @@ unsafe fn cast_mut<T, U>(a: &mut T) -> &mut U {
 }
 
 impl Clone for Header {
-    fn clone(&self) -> Header {
-        Header { bytes: self.bytes }
-    }
+    fn clone(&self) -> Header { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Header {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if let Some(me) = self.as_ustar() {
-            me.fmt(f)
-        } else if let Some(me) = self.as_gnu() {
-            me.fmt(f)
-        } else {
-            self.as_old().fmt(f)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl OldHeader {
     /// Views this as a normal `Header`
-    pub fn as_header(&self) -> &Header {
-        unsafe { cast(self) }
-    }
+    pub fn as_header(&self) -> &Header { unreachable!() 
+
+}
 
     /// Views this as a normal `Header`
-    pub fn as_header_mut(&mut self) -> &mut Header {
-        unsafe { cast_mut(self) }
-    }
+    pub fn as_header_mut(&mut self) -> &mut Header { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for OldHeader {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_struct("OldHeader");
-        self.as_header().debug_fields(&mut f);
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl UstarHeader {
@@ -1041,50 +1041,50 @@ impl UstarHeader {
     }
 
     /// See `Header::username_bytes`
-    pub fn username_bytes(&self) -> &[u8] {
-        truncate(&self.uname)
-    }
+    pub fn username_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// See `Header::set_username`
-    pub fn set_username(&mut self, name: &str) -> io::Result<()> {
-        copy_into(&mut self.uname, name.as_bytes()).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when setting username for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn set_username(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// See `Header::groupname_bytes`
-    pub fn groupname_bytes(&self) -> &[u8] {
-        truncate(&self.gname)
-    }
+    pub fn groupname_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// See `Header::set_groupname`
-    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> {
-        copy_into(&mut self.gname, name.as_bytes()).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when setting groupname for {}", err, self.path_lossy()),
-            )
-        })
-    }
+    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// See `Header::device_major`
-    pub fn device_major(&self) -> io::Result<u32> {
-        octal_from(&self.dev_major)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!(
-                        "{} when getting device_major for {}",
-                        err,
-                        self.path_lossy()
-                    ),
-                )
-            })
-    }
+    pub fn device_major(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::set_device_major`
     pub fn set_device_major(&mut self, major: u32) {
@@ -1092,20 +1092,20 @@ impl UstarHeader {
     }
 
     /// See `Header::device_minor`
-    pub fn device_minor(&self) -> io::Result<u32> {
-        octal_from(&self.dev_minor)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!(
-                        "{} when getting device_minor for {}",
-                        err,
-                        self.path_lossy()
-                    ),
-                )
-            })
-    }
+    pub fn device_minor(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::set_device_minor`
     pub fn set_device_minor(&mut self, minor: u32) {
@@ -1113,87 +1113,87 @@ impl UstarHeader {
     }
 
     /// Views this as a normal `Header`
-    pub fn as_header(&self) -> &Header {
-        unsafe { cast(self) }
-    }
+    pub fn as_header(&self) -> &Header { unreachable!() 
+
+}
 
     /// Views this as a normal `Header`
-    pub fn as_header_mut(&mut self) -> &mut Header {
-        unsafe { cast_mut(self) }
-    }
+    pub fn as_header_mut(&mut self) -> &mut Header { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UstarHeader {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_struct("UstarHeader");
-        self.as_header().debug_fields(&mut f);
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl GnuHeader {
     /// See `Header::username_bytes`
-    pub fn username_bytes(&self) -> &[u8] {
-        truncate(&self.uname)
-    }
+    pub fn username_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Gets the fullname (group:user) in a "lossy" way, used for error reporting ONLY.
-    fn fullname_lossy(&self) -> String {
-        format!(
-            "{}:{}",
-            String::from_utf8_lossy(self.groupname_bytes()),
-            String::from_utf8_lossy(self.username_bytes()),
-        )
-    }
+    fn fullname_lossy(&self) -> String { unreachable!() 
+
+
+
+
+
+}
 
     /// See `Header::set_username`
-    pub fn set_username(&mut self, name: &str) -> io::Result<()> {
-        copy_into(&mut self.uname, name.as_bytes()).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!(
-                    "{} when setting username for {}",
-                    err,
-                    self.fullname_lossy()
-                ),
-            )
-        })
-    }
+    pub fn set_username(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::groupname_bytes`
-    pub fn groupname_bytes(&self) -> &[u8] {
-        truncate(&self.gname)
-    }
+    pub fn groupname_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// See `Header::set_groupname`
-    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> {
-        copy_into(&mut self.gname, name.as_bytes()).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!(
-                    "{} when setting groupname for {}",
-                    err,
-                    self.fullname_lossy()
-                ),
-            )
-        })
-    }
+    pub fn set_groupname(&mut self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::device_major`
-    pub fn device_major(&self) -> io::Result<u32> {
-        octal_from(&self.dev_major)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!(
-                        "{} when getting device_major for {}",
-                        err,
-                        self.fullname_lossy()
-                    ),
-                )
-            })
-    }
+    pub fn device_major(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::set_device_major`
     pub fn set_device_major(&mut self, major: u32) {
@@ -1201,20 +1201,20 @@ impl GnuHeader {
     }
 
     /// See `Header::device_minor`
-    pub fn device_minor(&self) -> io::Result<u32> {
-        octal_from(&self.dev_minor)
-            .map(|u| u as u32)
-            .map_err(|err| {
-                io::Error::new(
-                    err.kind(),
-                    format!(
-                        "{} when getting device_minor for {}",
-                        err,
-                        self.fullname_lossy()
-                    ),
-                )
-            })
-    }
+    pub fn device_minor(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See `Header::set_device_minor`
     pub fn set_device_minor(&mut self, minor: u32) {
@@ -1222,205 +1222,205 @@ impl GnuHeader {
     }
 
     /// Returns the last modification time in Unix time format
-    pub fn atime(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.atime).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting atime for {}", err, self.fullname_lossy()),
-            )
-        })
-    }
+    pub fn atime(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encodes the `atime` provided into this header.
     ///
     /// Note that this time is typically a number of seconds passed since
     /// January 1, 1970.
-    pub fn set_atime(&mut self, atime: u64) {
-        num_field_wrapper_into(&mut self.atime, atime);
-    }
+    pub fn set_atime(&mut self, atime: u64) { unreachable!() 
+
+}
 
     /// Returns the last modification time in Unix time format
-    pub fn ctime(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.ctime).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting ctime for {}", err, self.fullname_lossy()),
-            )
-        })
-    }
+    pub fn ctime(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encodes the `ctime` provided into this header.
     ///
     /// Note that this time is typically a number of seconds passed since
     /// January 1, 1970.
-    pub fn set_ctime(&mut self, ctime: u64) {
-        num_field_wrapper_into(&mut self.ctime, ctime);
-    }
+    pub fn set_ctime(&mut self, ctime: u64) { unreachable!() 
+
+}
 
     /// Returns the "real size" of the file this header represents.
     ///
     /// This is applicable for sparse files where the returned size here is the
     /// size of the entire file after the sparse regions have been filled in.
-    pub fn real_size(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.realsize).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!(
-                    "{} when getting real_size for {}",
-                    err,
-                    self.fullname_lossy()
-                ),
-            )
-        })
-    }
+    pub fn real_size(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Indicates whether this header will be followed by additional
     /// sparse-header records.
     ///
     /// Note that this is handled internally by this library, and is likely only
     /// interesting if a `raw` iterator is being used.
-    pub fn is_extended(&self) -> bool {
-        self.isextended[0] == 1
-    }
+    pub fn is_extended(&self) -> bool { unreachable!() 
+
+}
 
     /// Views this as a normal `Header`
-    pub fn as_header(&self) -> &Header {
-        unsafe { cast(self) }
-    }
+    pub fn as_header(&self) -> &Header { unreachable!() 
+
+}
 
     /// Views this as a normal `Header`
-    pub fn as_header_mut(&mut self) -> &mut Header {
-        unsafe { cast_mut(self) }
-    }
+    pub fn as_header_mut(&mut self) -> &mut Header { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for GnuHeader {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_struct("GnuHeader");
-        self.as_header().debug_fields(&mut f);
-        if let Ok(atime) = self.atime() {
-            f.field("atime", &atime);
-        }
-        if let Ok(ctime) = self.ctime() {
-            f.field("ctime", &ctime);
-        }
-        f.field("is_extended", &self.is_extended())
-            .field("sparse", &DebugSparseHeaders(&self.sparse))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct DebugSparseHeaders<'a>(&'a [GnuSparseHeader]);
 
 impl fmt::Debug for DebugSparseHeaders<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_list();
-        for header in self.0 {
-            if !header.is_empty() {
-                f.entry(header);
-            }
-        }
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl GnuSparseHeader {
     /// Returns true if block is empty
-    pub fn is_empty(&self) -> bool {
-        self.offset[0] == 0 || self.numbytes[0] == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Offset of the block from the start of the file
     ///
     /// Returns `Err` for a malformed `offset` field.
-    pub fn offset(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.offset).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting offset from sparse header", err),
-            )
-        })
-    }
+    pub fn offset(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Length of the block
     ///
     /// Returns `Err` for a malformed `numbytes` field.
-    pub fn length(&self) -> io::Result<u64> {
-        num_field_wrapper_from(&self.numbytes).map_err(|err| {
-            io::Error::new(
-                err.kind(),
-                format!("{} when getting length from sparse header", err),
-            )
-        })
-    }
+    pub fn length(&self) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for GnuSparseHeader {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut f = f.debug_struct("GnuSparseHeader");
-        if let Ok(offset) = self.offset() {
-            f.field("offset", &offset);
-        }
-        if let Ok(length) = self.length() {
-            f.field("length", &length);
-        }
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl GnuExtSparseHeader {
     /// Crates a new zero'd out sparse header entry.
-    pub fn new() -> GnuExtSparseHeader {
-        unsafe { mem::zeroed() }
-    }
+    pub fn new() -> GnuExtSparseHeader { unreachable!() 
+
+}
 
     /// Returns a view into this header as a byte array.
-    pub fn as_bytes(&self) -> &[u8; BLOCK_SIZE as usize] {
-        debug_assert_eq!(mem::size_of_val(self), BLOCK_SIZE as usize);
-        unsafe { &*(self as *const GnuExtSparseHeader as *const [u8; BLOCK_SIZE as usize]) }
-    }
+    pub fn as_bytes(&self) -> &[u8; BLOCK_SIZE as usize] { unreachable!() 
+
+
+}
 
     /// Returns a view into this header as a byte array.
-    pub fn as_mut_bytes(&mut self) -> &mut [u8; BLOCK_SIZE as usize] {
-        debug_assert_eq!(mem::size_of_val(self), BLOCK_SIZE as usize);
-        unsafe { &mut *(self as *mut GnuExtSparseHeader as *mut [u8; BLOCK_SIZE as usize]) }
-    }
+    pub fn as_mut_bytes(&mut self) -> &mut [u8; BLOCK_SIZE as usize] { unreachable!() 
+
+
+}
 
     /// Returns a slice of the underlying sparse headers.
     ///
     /// Some headers may represent empty chunks of both the offset and numbytes
     /// fields are 0.
-    pub fn sparse(&self) -> &[GnuSparseHeader; 21] {
-        &self.sparse
-    }
+    pub fn sparse(&self) -> &[GnuSparseHeader; 21] { unreachable!() 
+
+}
 
     /// Indicates if another sparse header should be following this one.
-    pub fn is_extended(&self) -> bool {
-        self.isextended[0] == 1
-    }
+    pub fn is_extended(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Default for GnuExtSparseHeader {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
-fn octal_from(slice: &[u8]) -> io::Result<u64> {
-    let trun = truncate(slice);
-    let num = match str::from_utf8(trun) {
-        Ok(n) => n,
-        Err(_) => {
-            return Err(other(&format!(
-                "numeric field did not have utf-8 text: {}",
-                String::from_utf8_lossy(trun)
-            )));
-        }
-    };
-    match u64::from_str_radix(num.trim(), 8) {
-        Ok(n) => Ok(n),
-        Err(_) => Err(other(&format!("numeric field was not a number: {}", num))),
-    }
+fn octal_from(slice: &[u8]) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn octal_into<T: fmt::Octal>(dst: &mut [u8], val: T) {
@@ -1443,12 +1443,12 @@ fn num_field_wrapper_into(dst: &mut [u8], src: u64) {
 
 // Wrapper to figure out if we should read the header field in binary (numeric
 // extension) or octal (standard encoding).
-fn num_field_wrapper_from(src: &[u8]) -> io::Result<u64> {
-    if src[0] & 0x80 != 0 {
-        Ok(numeric_extended_from(src))
-    } else {
-        octal_from(src)
-    }
+fn num_field_wrapper_from(src: &[u8]) -> io::Result<u64> { unreachable!() 
+
+
+
+
+
 }
 
 // When writing numeric fields with is the extended form, the high bit of the
@@ -1466,21 +1466,21 @@ fn numeric_extended_into(dst: &mut [u8], src: u64) {
     dst[0] |= 0x80;
 }
 
-fn numeric_extended_from(src: &[u8]) -> u64 {
-    let mut dst: u64 = 0;
-    let mut b_to_skip = 1;
-    if src.len() == 8 {
-        // read first byte without extension flag bit
-        dst = (src[0] ^ 0x80) as u64;
-    } else {
-        // only read last 8 bytes
-        b_to_skip = src.len() - 8;
-    }
-    for byte in src.iter().skip(b_to_skip) {
-        dst <<= 8;
-        dst |= *byte as u64;
-    }
-    dst
+fn numeric_extended_from(src: &[u8]) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn truncate(slice: &[u8]) -> &[u8] {

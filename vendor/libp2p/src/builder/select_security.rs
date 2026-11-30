@@ -40,9 +40,9 @@ impl<A, B> SelectSecurityUpgrade<A, B> {
     /// Combines two upgrades into an `SelectUpgrade`.
     ///
     /// The protocols supported by the first element have a higher priority.
-    pub fn new(a: A, b: B) -> Self {
-        SelectSecurityUpgrade(a, b)
-    }
+    pub fn new(a: A, b: B) -> Self { unreachable!() 
+
+}
 }
 
 impl<A, B> UpgradeInfo for SelectSecurityUpgrade<A, B>
@@ -56,20 +56,20 @@ where
         Map<<B::InfoIter as IntoIterator>::IntoIter, fn(B::Info) -> Self::Info>,
     >;
 
-    fn protocol_info(&self) -> Self::InfoIter {
-        let a = self
-            .0
-            .protocol_info()
-            .into_iter()
-            .map(Either::Left as fn(A::Info) -> _);
-        let b = self
-            .1
-            .protocol_info()
-            .into_iter()
-            .map(Either::Right as fn(B::Info) -> _);
+    fn protocol_info(&self) -> Self::InfoIter { unreachable!() 
 
-        a.chain(b)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C, A, B, TA, TB, EA, EB> InboundConnectionUpgrade<C> for SelectSecurityUpgrade<A, B>
@@ -84,13 +84,13 @@ where
         fn(future::Either<(PeerId, TA), (PeerId, TB)>) -> (PeerId, future::Either<TA, TB>),
     >;
 
-    fn upgrade_inbound(self, sock: C, info: Self::Info) -> Self::Future {
-        match info {
-            Either::Left(info) => EitherFuture::First(self.0.upgrade_inbound(sock, info)),
-            Either::Right(info) => EitherFuture::Second(self.1.upgrade_inbound(sock, info)),
-        }
-        .map_ok(future::Either::factor_first)
-    }
+    fn upgrade_inbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C, A, B, TA, TB, EA, EB> OutboundConnectionUpgrade<C> for SelectSecurityUpgrade<A, B>
@@ -105,11 +105,11 @@ where
         fn(future::Either<(PeerId, TA), (PeerId, TB)>) -> (PeerId, future::Either<TA, TB>),
     >;
 
-    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future {
-        match info {
-            Either::Left(info) => EitherFuture::First(self.0.upgrade_outbound(sock, info)),
-            Either::Right(info) => EitherFuture::Second(self.1.upgrade_outbound(sock, info)),
-        }
-        .map_ok(future::Either::factor_first)
-    }
+    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+
+}
 }

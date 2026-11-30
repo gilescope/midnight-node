@@ -169,9 +169,9 @@ impl Event {
     /// [OS selector]: ../struct.Poll.html#implementation-notes
     /// [epoll]: https://man7.org/linux/man-pages/man7/epoll.7.html
     /// [kqueue]: https://www.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2
-    pub fn is_aio(&self) -> bool {
-        sys::event::is_aio(&self.inner)
-    }
+    pub fn is_aio(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the event contains LIO readiness.
     ///
@@ -179,9 +179,9 @@ impl Event {
     ///
     /// Method is available on all platforms, but only FreeBSD supports LIO. On
     /// FreeBSD this method checks the `EVFILT_LIO` flag.
-    pub fn is_lio(&self) -> bool {
-        sys::event::is_lio(&self.inner)
-    }
+    pub fn is_lio(&self) -> bool { unreachable!() 
+
+}
 
     /// Create a reference to an `Event` from a platform specific event.
     pub(crate) fn from_sys_event_ref(sys_event: &sys::Event) -> &Event {
@@ -200,31 +200,31 @@ impl Event {
 ///
 /// [alternate]: fmt::Formatter::alternate
 impl fmt::Debug for Event {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let alternate = f.alternate();
-        let mut d = f.debug_struct("Event");
-        d.field("token", &self.token())
-            .field("readable", &self.is_readable())
-            .field("writable", &self.is_writable())
-            .field("error", &self.is_error())
-            .field("read_closed", &self.is_read_closed())
-            .field("write_closed", &self.is_write_closed())
-            .field("priority", &self.is_priority())
-            .field("aio", &self.is_aio())
-            .field("lio", &self.is_lio());
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if alternate {
-            struct EventDetails<'a>(&'a sys::Event);
 
-            impl fmt::Debug for EventDetails<'_> {
-                fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                    sys::event::debug_details(f, self.0)
-                }
-            }
 
-            d.field("details", &EventDetails(&self.inner)).finish()
-        } else {
-            d.finish()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

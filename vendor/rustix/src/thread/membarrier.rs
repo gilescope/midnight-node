@@ -44,11 +44,11 @@ bitflags::bitflags! {
 impl MembarrierQuery {
     /// Test whether this query result contains the given command.
     #[inline]
-    pub fn contains_command(self, cmd: MembarrierCommand) -> bool {
-        // `MembarrierCommand` is an enum that only contains values also valid
-        // in `MembarrierQuery`.
-        self.contains(Self::from_bits_retain(cmd as _))
-    }
+    pub fn contains_command(self, cmd: MembarrierCommand) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// `membarrier(MEMBARRIER_CMD_QUERY, 0, 0)`—Query the supported `membarrier`
@@ -64,8 +64,8 @@ impl MembarrierQuery {
 /// [Linux]: https://man7.org/linux/man-pages/man2/membarrier.2.html
 #[inline]
 #[doc(alias = "MEMBARRIER_CMD_QUERY")]
-pub fn membarrier_query() -> MembarrierQuery {
-    backend::thread::syscalls::membarrier_query()
+pub fn membarrier_query() -> MembarrierQuery { unreachable!() 
+
 }
 
 /// `membarrier(cmd, 0, 0)`—Perform a memory barrier.
@@ -75,8 +75,8 @@ pub fn membarrier_query() -> MembarrierQuery {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/membarrier.2.html
 #[inline]
-pub fn membarrier(cmd: MembarrierCommand) -> io::Result<()> {
-    backend::thread::syscalls::membarrier(cmd)
+pub fn membarrier(cmd: MembarrierCommand) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `membarrier(cmd, MEMBARRIER_CMD_FLAG_CPU, cpu)`—Perform a memory barrier
@@ -87,6 +87,6 @@ pub fn membarrier(cmd: MembarrierCommand) -> io::Result<()> {
 ///
 /// [Linux]: https://man7.org/linux/man-pages/man2/membarrier.2.html
 #[inline]
-pub fn membarrier_cpu(cmd: MembarrierCommand, cpu: Cpuid) -> io::Result<()> {
-    backend::thread::syscalls::membarrier_cpu(cmd, cpu)
+pub fn membarrier_cpu(cmd: MembarrierCommand, cpu: Cpuid) -> io::Result<()> { unreachable!() 
+
 }

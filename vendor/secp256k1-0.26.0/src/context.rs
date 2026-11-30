@@ -41,23 +41,23 @@ pub mod global {
         type Target = Secp256k1<All>;
 
         #[allow(unused_mut)] // Unused when `rand-std` is not enabled.
-        fn deref(&self) -> &Self::Target {
-            static ONCE: Once = Once::new();
-            static mut CONTEXT: Option<Secp256k1<All>> = None;
-            ONCE.call_once(|| unsafe {
-                let mut ctx = Secp256k1::new();
-                #[cfg(all(
-                    not(target_arch = "wasm32"),
-                    feature = "rand-std",
-                    not(feature = "global-context-less-secure")
-                ))]
-                {
-                    ctx.randomize(&mut rand::thread_rng());
-                }
-                CONTEXT = Some(ctx);
-            });
-            unsafe { CONTEXT.as_ref().unwrap() }
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -153,10 +153,10 @@ mod alloc_only {
         const FLAGS: c_uint = ffi::SECP256K1_START_SIGN;
         const DESCRIPTION: &'static str = "signing only";
 
-        unsafe fn deallocate(ptr: *mut u8, size: usize) {
-            let layout = alloc::Layout::from_size_align(size, ALIGN_TO).unwrap();
-            alloc::dealloc(ptr, layout);
-        }
+        unsafe fn deallocate(ptr: *mut u8, size: usize) { unreachable!() 
+
+
+}
     }
 
     unsafe impl Context for VerifyOnly {
@@ -173,10 +173,10 @@ mod alloc_only {
         const FLAGS: c_uint = VerifyOnly::FLAGS | SignOnly::FLAGS;
         const DESCRIPTION: &'static str = "all capabilities";
 
-        unsafe fn deallocate(ptr: *mut u8, size: usize) {
-            let layout = alloc::Layout::from_size_align(size, ALIGN_TO).unwrap();
-            alloc::dealloc(ptr, layout);
-        }
+        unsafe fn deallocate(ptr: *mut u8, size: usize) { unreachable!() 
+
+
+}
     }
 
     impl<C: Context> Secp256k1<C> {
@@ -259,18 +259,18 @@ mod alloc_only {
     }
 
     impl<C: Context> Clone for Secp256k1<C> {
-        fn clone(&self) -> Secp256k1<C> {
-            let size = unsafe { ffi::secp256k1_context_preallocated_clone_size(self.ctx.as_ptr()) };
-            let layout = alloc::Layout::from_size_align(size, ALIGN_TO).unwrap();
-            let ptr = unsafe { alloc::alloc(layout) };
-            let ptr = NonNull::new(ptr as *mut c_void)
-                .unwrap_or_else(|| alloc::handle_alloc_error(layout));
+        fn clone(&self) -> Secp256k1<C> { unreachable!() 
 
-            Secp256k1 {
-                ctx: unsafe { ffi::secp256k1_context_preallocated_clone(self.ctx.as_ptr(), ptr) },
-                phantom: PhantomData,
-            }
-        }
+
+
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -284,27 +284,27 @@ unsafe impl<'buf> Context for SignOnlyPreallocated<'buf> {
     const FLAGS: c_uint = ffi::SECP256K1_START_SIGN;
     const DESCRIPTION: &'static str = "signing only";
 
-    unsafe fn deallocate(_ptr: *mut u8, _size: usize) {
-        // Allocated by the user
-    }
+    unsafe fn deallocate(_ptr: *mut u8, _size: usize) { unreachable!() 
+
+}
 }
 
 unsafe impl<'buf> Context for VerifyOnlyPreallocated<'buf> {
     const FLAGS: c_uint = ffi::SECP256K1_START_VERIFY;
     const DESCRIPTION: &'static str = "verification only";
 
-    unsafe fn deallocate(_ptr: *mut u8, _size: usize) {
-        // Allocated by the user.
-    }
+    unsafe fn deallocate(_ptr: *mut u8, _size: usize) { unreachable!() 
+
+}
 }
 
 unsafe impl<'buf> Context for AllPreallocated<'buf> {
     const FLAGS: c_uint = SignOnlyPreallocated::FLAGS | VerifyOnlyPreallocated::FLAGS;
     const DESCRIPTION: &'static str = "all capabilities";
 
-    unsafe fn deallocate(_ptr: *mut u8, _size: usize) {
-        // Allocated by the user.
-    }
+    unsafe fn deallocate(_ptr: *mut u8, _size: usize) { unreachable!() 
+
+}
 }
 
 /// Trait marking that a particular context object internally points to
@@ -323,30 +323,30 @@ unsafe impl<'buf> PreallocatedContext<'buf> for VerifyOnlyPreallocated<'buf> {}
 
 impl<'buf, C: Context + PreallocatedContext<'buf>> Secp256k1<C> {
     /// Lets you create a context with a preallocated buffer in a generic manner (sign/verify/all).
-    pub fn preallocated_gen_new(buf: &'buf mut [AlignedType]) -> Result<Secp256k1<C>, Error> {
-        #[cfg(target_arch = "wasm32")]
-        ffi::types::sanity_checks_for_wasm();
+    pub fn preallocated_gen_new(buf: &'buf mut [AlignedType]) -> Result<Secp256k1<C>, Error> { unreachable!() 
 
-        if buf.len() < Self::preallocate_size_gen() {
-            return Err(Error::NotEnoughMemory);
-        }
-        // Safe because buf is not null since it is not empty.
-        let buf = unsafe { NonNull::new_unchecked(buf.as_mut_c_ptr() as *mut c_void) };
 
-        Ok(Secp256k1 {
-            ctx: unsafe { ffi::secp256k1_context_preallocated_create(buf, AllPreallocated::FLAGS) },
-            phantom: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'buf> Secp256k1<AllPreallocated<'buf>> {
     /// Creates a new Secp256k1 context with all capabilities.
     pub fn preallocated_new(
         buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<AllPreallocated<'buf>>, Error> {
-        Secp256k1::preallocated_gen_new(buf)
-    }
+    ) -> Result<Secp256k1<AllPreallocated<'buf>>, Error> { unreachable!() 
+
+}
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for a context.
     pub fn preallocate_size() -> usize { Self::preallocate_size_gen() }
 
@@ -363,18 +363,18 @@ impl<'buf> Secp256k1<AllPreallocated<'buf>> {
     ///
     pub unsafe fn from_raw_all(
         raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<AllPreallocated<'buf>>> {
-        ManuallyDrop::new(Secp256k1 { ctx: raw_ctx, phantom: PhantomData })
-    }
+    ) -> ManuallyDrop<Secp256k1<AllPreallocated<'buf>>> { unreachable!() 
+
+}
 }
 
 impl<'buf> Secp256k1<SignOnlyPreallocated<'buf>> {
     /// Creates a new Secp256k1 context that can only be used for signing.
     pub fn preallocated_signing_only(
         buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<SignOnlyPreallocated<'buf>>, Error> {
-        Secp256k1::preallocated_gen_new(buf)
-    }
+    ) -> Result<Secp256k1<SignOnlyPreallocated<'buf>>, Error> { unreachable!() 
+
+}
 
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for the context.
     #[inline]
@@ -394,18 +394,18 @@ impl<'buf> Secp256k1<SignOnlyPreallocated<'buf>> {
     ///
     pub unsafe fn from_raw_signing_only(
         raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<SignOnlyPreallocated<'buf>>> {
-        ManuallyDrop::new(Secp256k1 { ctx: raw_ctx, phantom: PhantomData })
-    }
+    ) -> ManuallyDrop<Secp256k1<SignOnlyPreallocated<'buf>>> { unreachable!() 
+
+}
 }
 
 impl<'buf> Secp256k1<VerifyOnlyPreallocated<'buf>> {
     /// Creates a new Secp256k1 context that can only be used for verification
     pub fn preallocated_verification_only(
         buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<VerifyOnlyPreallocated<'buf>>, Error> {
-        Secp256k1::preallocated_gen_new(buf)
-    }
+    ) -> Result<Secp256k1<VerifyOnlyPreallocated<'buf>>, Error> { unreachable!() 
+
+}
 
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for the context.
     #[inline]
@@ -425,7 +425,7 @@ impl<'buf> Secp256k1<VerifyOnlyPreallocated<'buf>> {
     ///
     pub unsafe fn from_raw_verification_only(
         raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<VerifyOnlyPreallocated<'buf>>> {
-        ManuallyDrop::new(Secp256k1 { ctx: raw_ctx, phantom: PhantomData })
-    }
+    ) -> ManuallyDrop<Secp256k1<VerifyOnlyPreallocated<'buf>>> { unreachable!() 
+
+}
 }

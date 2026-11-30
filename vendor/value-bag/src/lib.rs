@@ -457,12 +457,12 @@ impl<'v> ValueBag<'v> {
     ///
     /// This method will return `ValueBag::empty` if the value is `None`.
     #[inline]
-    pub fn from_option(v: Option<impl Into<ValueBag<'v>>>) -> ValueBag<'v> {
-        match v {
-            Some(v) => v.into(),
-            None => ValueBag::empty(),
-        }
-    }
+    pub fn from_option(v: Option<impl Into<ValueBag<'v>>>) -> ValueBag<'v> { unreachable!() 
+
+
+
+
+}
 
     /// Get a `ValueBag` from a `u8`.
     #[inline]

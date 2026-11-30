@@ -15,27 +15,27 @@ where
     I: Iterator,
     Peekable<I>: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<I> LeadingZerosStripped<I>
 where
     I: ExactSizeIterator<Item = u8>,
 {
-    pub fn new(inner: I) -> Self {
-        let mut len = inner.len();
-        let mut inner = inner.peekable();
-        // Strip all leading zeroes, but don't strip the last byte if all bytes
-        // were zero.
-        while len > 1 && inner.next_if_eq(&0).is_some() {
-            len -= 1;
-        }
-        Self { inner }
-    }
+    pub fn new(inner: I) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> Iterator for LeadingZerosStripped<I>
@@ -44,13 +44,13 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I> ExactSizeIterator for LeadingZerosStripped<I> where I: ExactSizeIterator {}

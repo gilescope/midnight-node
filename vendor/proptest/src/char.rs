@@ -95,9 +95,9 @@ pub fn select_char(
     special: &[char],
     preferred: &[CharRange],
     ranges: &[CharRange],
-) -> char {
-    let (base, offset) = select_range_index(rnd, special, preferred, ranges);
-    ::core::char::from_u32(base + offset).expect("bad character selected")
+) -> char { unreachable!() 
+
+
 }
 
 fn select_range_index(
@@ -105,43 +105,43 @@ fn select_range_index(
     special: &[char],
     preferred: &[CharRange],
     ranges: &[CharRange],
-) -> (u32, u32) {
-    fn in_range(ranges: &[CharRange], ch: char) -> Option<(u32, u32)> {
-        ranges
-            .iter()
-            .find(|r| ch >= *r.start() && ch <= *r.end())
-            .map(|r| (*r.start() as u32, ch as u32 - *r.start() as u32))
-    }
+) -> (u32, u32) { unreachable!() 
 
-    if !special.is_empty() && rnd.random() {
-        let s = special[rnd.random_range(0..special.len())];
-        if let Some(ret) = in_range(ranges, s) {
-            return ret;
-        }
-    }
 
-    if !preferred.is_empty() && rnd.random() {
-        let range = preferred[rnd.random_range(0..preferred.len())].clone();
-        if let Some(ch) = ::core::char::from_u32(
-            rnd.random_range(*range.start() as u32..*range.end() as u32 + 1),
-        ) {
-            if let Some(ret) = in_range(ranges, ch) {
-                return ret;
-            }
-        }
-    }
 
-    for _ in 0..65_536 {
-        let range = ranges[rnd.random_range(0..ranges.len())].clone();
-        if let Some(ch) = ::core::char::from_u32(
-            rnd.random_range(*range.start() as u32..*range.end() as u32 + 1),
-        ) {
-            return (*range.start() as u32, ch as u32 - *range.start() as u32);
-        }
-    }
 
-    // Give up and return a character we at least know is valid.
-    (*ranges[0].start() as u32, 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Strategy for generating `char`s.
@@ -185,58 +185,58 @@ impl<'a> CharStrategy<'a> {
         special: Cow<'a, [char]>,
         preferred: Cow<'a, [CharRange]>,
         ranges: Cow<'a, [CharRange]>,
-    ) -> Self {
-        CharStrategy {
-            special,
-            preferred,
-            ranges,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Same as `CharStrategy::new()` but using `Cow::Borrowed` for all parts.
     pub fn new_borrowed(
         special: &'a [char],
         preferred: &'a [CharRange],
         ranges: &'a [CharRange],
-    ) -> Self {
-        CharStrategy::new(
-            Cow::Borrowed(special),
-            Cow::Borrowed(preferred),
-            Cow::Borrowed(ranges),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 const WHOLE_RANGE: &[CharRange] = &['\x00'..=char::MAX];
 
 /// Creates a `CharStrategy` which picks from literally any character, with the
 /// default biases.
-pub fn any() -> CharStrategy<'static> {
-    CharStrategy {
-        special: Cow::Borrowed(DEFAULT_SPECIAL_CHARS),
-        preferred: Cow::Borrowed(DEFAULT_PREFERRED_RANGES),
-        ranges: Cow::Borrowed(WHOLE_RANGE),
-    }
+pub fn any() -> CharStrategy<'static> { unreachable!() 
+
+
+
+
+
 }
 
 /// Creates a `CharStrategy` which selects characters within the given
 /// endpoints, inclusive, using the default biases.
-pub fn range(start: char, end: char) -> CharStrategy<'static> {
-    CharStrategy {
-        special: Cow::Borrowed(DEFAULT_SPECIAL_CHARS),
-        preferred: Cow::Borrowed(DEFAULT_PREFERRED_RANGES),
-        ranges: Cow::Owned(vec![start..=end]),
-    }
+pub fn range(start: char, end: char) -> CharStrategy<'static> { unreachable!() 
+
+
+
+
+
 }
 
 /// Creates a `CharStrategy` which selects characters within the given ranges,
 /// all inclusive, using the default biases.
-pub fn ranges(ranges: Cow<[CharRange]>) -> CharStrategy {
-    CharStrategy {
-        special: Cow::Borrowed(DEFAULT_SPECIAL_CHARS),
-        preferred: Cow::Borrowed(DEFAULT_PREFERRED_RANGES),
-        ranges,
-    }
+pub fn ranges(ranges: Cow<[CharRange]>) -> CharStrategy { unreachable!() 
+
+
+
+
+
 }
 
 /// The `ValueTree` corresponding to `CharStrategy`.
@@ -249,71 +249,71 @@ impl<'a> Strategy for CharStrategy<'a> {
     type Tree = CharValueTree;
     type Value = char;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
-        let (base, offset) = select_range_index(
-            runner.rng(),
-            &self.special,
-            &self.preferred,
-            &self.ranges,
-        );
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> { unreachable!() 
 
-        // Select a minimum point more convenient than 0
-        let start = base + offset;
-        let bottom = if start >= '¡' as u32 && base < '¡' as u32 {
-            '¡' as u32
-        } else if start >= 'a' as u32 && base < 'a' as u32 {
-            'a' as u32
-        } else if start >= 'A' as u32 && base < 'A' as u32 {
-            'A' as u32
-        } else if start >= '0' as u32 && base < '0' as u32 {
-            '0' as u32
-        } else if start >= ' ' as u32 && base < ' ' as u32 {
-            ' ' as u32
-        } else {
-            base
-        };
 
-        Ok(CharValueTree {
-            value: num::u32::BinarySearch::new_above(bottom, start),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CharValueTree {
-    fn reposition(&mut self) {
-        while ::core::char::from_u32(self.value.current()).is_none() {
-            if !self.value.complicate() {
-                panic!("Converged to non-char value");
-            }
-        }
-    }
+    fn reposition(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ValueTree for CharValueTree {
     type Value = char;
 
-    fn current(&self) -> char {
-        ::core::char::from_u32(self.value.current())
-            .expect("Generated non-char value")
-    }
+    fn current(&self) -> char { unreachable!() 
 
-    fn simplify(&mut self) -> bool {
-        if self.value.simplify() {
-            self.reposition();
-            true
-        } else {
-            false
-        }
-    }
 
-    fn complicate(&mut self) -> bool {
-        if self.value.complicate() {
-            self.reposition();
-            true
-        } else {
-            false
-        }
-    }
+}
+
+    fn simplify(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn complicate(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

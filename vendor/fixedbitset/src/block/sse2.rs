@@ -12,93 +12,93 @@ pub struct Block(pub(super) __m128i);
 
 impl Block {
     #[inline]
-    pub fn is_empty(self) -> bool {
-        #[cfg(not(target_feature = "sse4.1"))]
-        {
-            self == Self::NONE
-        }
-        #[cfg(target_feature = "sse4.1")]
-        {
-            unsafe { _mm_test_all_zeros(self.0, self.0) == 1 }
-        }
-    }
+    pub fn is_empty(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn andnot(self, other: Self) -> Self {
-        Self(unsafe { _mm_andnot_si128(other.0, self.0) })
-    }
+    pub fn andnot(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Not for Block {
     type Output = Block;
     #[inline]
-    fn not(self) -> Self::Output {
-        unsafe { Self(_mm_xor_si128(self.0, Self::ALL.0)) }
-    }
+    fn not(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitAnd for Block {
     type Output = Block;
     #[inline]
-    fn bitand(self, other: Self) -> Self::Output {
-        unsafe { Self(_mm_and_si128(self.0, other.0)) }
-    }
+    fn bitand(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitAndAssign for Block {
     #[inline]
-    fn bitand_assign(&mut self, other: Self) {
-        unsafe {
-            self.0 = _mm_and_si128(self.0, other.0);
-        }
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+
+
+}
 }
 
 impl BitOr for Block {
     type Output = Block;
     #[inline]
-    fn bitor(self, other: Self) -> Self::Output {
-        unsafe { Self(_mm_or_si128(self.0, other.0)) }
-    }
+    fn bitor(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitOrAssign for Block {
     #[inline]
-    fn bitor_assign(&mut self, other: Self) {
-        unsafe {
-            self.0 = _mm_or_si128(self.0, other.0);
-        }
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+
+
+}
 }
 
 impl BitXor for Block {
     type Output = Block;
     #[inline]
-    fn bitxor(self, other: Self) -> Self::Output {
-        unsafe { Self(_mm_xor_si128(self.0, other.0)) }
-    }
+    fn bitxor(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl BitXorAssign for Block {
     #[inline]
-    fn bitxor_assign(&mut self, other: Self) {
-        unsafe { self.0 = _mm_xor_si128(self.0, other.0) }
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl PartialEq for Block {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            #[cfg(not(target_feature = "sse4.1"))]
-            {
-                _mm_movemask_epi8(_mm_cmpeq_epi8(self.0, other.0)) == 0xffff
-            }
-            #[cfg(target_feature = "sse4.1")]
-            {
-                let neq = _mm_xor_si128(self.0, other.0);
-                _mm_test_all_zeros(neq, neq) == 1
-            }
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

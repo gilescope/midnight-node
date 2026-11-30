@@ -28,25 +28,25 @@ mod zoneinfo;
 /// assert!(tz::db().get("Antarctica/Troll").is_ok());
 /// assert!(tz::db().get("does-not-exist").is_err());
 /// ```
-pub fn db() -> &'static TimeZoneDatabase {
-    // #[cfg(any(not(feature = "std"), miri))]
-    #[cfg(not(feature = "std"))]
-    {
-        static NONE: TimeZoneDatabase = TimeZoneDatabase::none();
-        &NONE
-    }
-    // #[cfg(all(feature = "std", not(miri)))]
-    #[cfg(feature = "std")]
-    {
-        use std::sync::OnceLock;
+pub fn db() -> &'static TimeZoneDatabase { unreachable!() 
 
-        static DB: OnceLock<TimeZoneDatabase> = OnceLock::new();
-        DB.get_or_init(|| {
-            let db = TimeZoneDatabase::from_env();
-            debug!("initialized global time zone database: {db:?}");
-            db
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A handle to a [IANA Time Zone Database].
@@ -247,51 +247,51 @@ impl TimeZoneDatabase {
     /// On Windows systems, under the default crate configuration, this will
     /// return an embedded copy of the Time Zone Database since Windows does
     /// not have a canonical installation of the Time Zone Database.
-    pub fn from_env() -> TimeZoneDatabase {
-        // On Android, try the concatenated database first, since that's
-        // typically what is used.
-        //
-        // Overall this logic might be sub-optimal. Like, does it really make
-        // sense to check for the zoneinfo or concatenated database on non-Unix
-        // platforms? Probably not to be honest. But these should only be
-        // executed ~once generally, so it doesn't seem like a big deal to try.
-        // And trying makes things a little more flexible I think.
-        #[cfg(not(miri))]
-        {
-            if cfg!(target_os = "android") {
-                let db = concatenated::Database::from_env();
-                if !db.is_definitively_empty() {
-                    return TimeZoneDatabase::new(Kind::Concatenated(db));
-                }
+    pub fn from_env() -> TimeZoneDatabase { unreachable!() 
 
-                let db = zoneinfo::Database::from_env();
-                if !db.is_definitively_empty() {
-                    return TimeZoneDatabase::new(Kind::ZoneInfo(db));
-                }
-            } else {
-                let db = zoneinfo::Database::from_env();
-                if !db.is_definitively_empty() {
-                    return TimeZoneDatabase::new(Kind::ZoneInfo(db));
-                }
 
-                let db = concatenated::Database::from_env();
-                if !db.is_definitively_empty() {
-                    return TimeZoneDatabase::new(Kind::Concatenated(db));
-                }
-            }
-        }
 
-        let db = bundled::Database::new();
-        if !db.is_definitively_empty() {
-            return TimeZoneDatabase::new(Kind::Bundled(db));
-        }
 
-        warn!(
-            "could not find zoneinfo, concatenated tzdata or \
-             bundled time zone database",
-        );
-        TimeZoneDatabase::none()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a time zone database initialized from the given directory.
     ///
@@ -311,17 +311,17 @@ impl TimeZoneDatabase {
     #[cfg(feature = "std")]
     pub fn from_dir<P: AsRef<std::path::Path>>(
         path: P,
-    ) -> Result<TimeZoneDatabase, Error> {
-        let path = path.as_ref();
-        let db = zoneinfo::Database::from_dir(path)?;
-        if db.is_definitively_empty() {
-            warn!(
-                "could not find zoneinfo data at directory {path}",
-                path = path.display(),
-            );
-        }
-        Ok(TimeZoneDatabase::new(Kind::ZoneInfo(db)))
-    }
+    ) -> Result<TimeZoneDatabase, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a time zone database initialized from a path pointing to a
     /// concatenated `tzdata` file. This type of format is only known to be
@@ -349,17 +349,17 @@ impl TimeZoneDatabase {
     #[cfg(feature = "std")]
     pub fn from_concatenated_path<P: AsRef<std::path::Path>>(
         path: P,
-    ) -> Result<TimeZoneDatabase, Error> {
-        let path = path.as_ref();
-        let db = concatenated::Database::from_path(path)?;
-        if db.is_definitively_empty() {
-            warn!(
-                "could not find concatenated tzdata in file {path}",
-                path = path.display(),
-            );
-        }
-        Ok(TimeZoneDatabase::new(Kind::Concatenated(db)))
-    }
+    ) -> Result<TimeZoneDatabase, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a time zone database initialized from the bundled copy of
     /// the [IANA Time Zone Database].
@@ -426,18 +426,18 @@ impl TimeZoneDatabase {
     /// [IANA Time Zone Database]: https://en.wikipedia.org/wiki/Tz_database
     /// [`jiff-cli`]: https://github.com/BurntSushi/jiff/tree/master/crates/jiff-cli
     /// [localization of time zone names]: https://github.com/BurntSushi/jiff/issues/258
-    pub fn bundled() -> TimeZoneDatabase {
-        let db = bundled::Database::new();
-        if db.is_definitively_empty() {
-            warn!("could not find embedded/bundled zoneinfo");
-        }
-        TimeZoneDatabase::new(Kind::Bundled(db))
-    }
+    pub fn bundled() -> TimeZoneDatabase { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a new DB from the internal kind.
-    fn new(kind: Kind) -> TimeZoneDatabase {
-        TimeZoneDatabase { inner: Some(Arc::new(kind)) }
-    }
+    fn new(kind: Kind) -> TimeZoneDatabase { unreachable!() 
+
+}
 
     /// Returns a [`TimeZone`] corresponding to the IANA time zone identifier
     /// given.
@@ -461,33 +461,33 @@ impl TimeZoneDatabase {
     ///
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
-    pub fn get(&self, name: &str) -> Result<TimeZone, Error> {
-        let inner = self
-            .inner
-            .as_deref()
-            .ok_or_else(|| E::failed_time_zone_no_database_configured(name))?;
-        match *inner {
-            Kind::ZoneInfo(ref db) => {
-                if let Some(tz) = db.get(name) {
-                    trace!("found time zone `{name}` in {db:?}", db = self);
-                    return Ok(tz);
-                }
-            }
-            Kind::Concatenated(ref db) => {
-                if let Some(tz) = db.get(name) {
-                    trace!("found time zone `{name}` in {db:?}", db = self);
-                    return Ok(tz);
-                }
-            }
-            Kind::Bundled(ref db) => {
-                if let Some(tz) = db.get(name) {
-                    trace!("found time zone `{name}` in {db:?}", db = self);
-                    return Ok(tz);
-                }
-            }
-        }
-        Err(Error::from(E::failed_time_zone(name)))
-    }
+    pub fn get(&self, name: &str) -> Result<TimeZone, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a list of all available time zone identifiers from this
     /// database.
@@ -507,16 +507,16 @@ impl TimeZoneDatabase {
     ///     println!("{tzid}");
     /// }
     /// ```
-    pub fn available<'d>(&'d self) -> TimeZoneNameIter<'d> {
-        let Some(inner) = self.inner.as_deref() else {
-            return TimeZoneNameIter::empty();
-        };
-        match *inner {
-            Kind::ZoneInfo(ref db) => db.available(),
-            Kind::Concatenated(ref db) => db.available(),
-            Kind::Bundled(ref db) => db.available(),
-        }
-    }
+    pub fn available<'d>(&'d self) -> TimeZoneNameIter<'d> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Resets the internal cache of this database.
     ///
@@ -527,14 +527,14 @@ impl TimeZoneDatabase {
     /// has changed on disk and want to force Jiff to re-load it immediately
     /// without spawning a new process or waiting for Jiff's internal cache
     /// invalidation heuristics to kick in.
-    pub fn reset(&self) {
-        let Some(inner) = self.inner.as_deref() else { return };
-        match *inner {
-            Kind::ZoneInfo(ref db) => db.reset(),
-            Kind::Concatenated(ref db) => db.reset(),
-            Kind::Bundled(ref db) => db.reset(),
-        }
-    }
+    pub fn reset(&self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns true if it is known that this time zone database is empty.
     ///
@@ -553,29 +553,29 @@ impl TimeZoneDatabase {
     /// let db = TimeZoneDatabase::none();
     /// assert!(db.is_definitively_empty());
     /// ```
-    pub fn is_definitively_empty(&self) -> bool {
-        let Some(inner) = self.inner.as_deref() else { return true };
-        match *inner {
-            Kind::ZoneInfo(ref db) => db.is_definitively_empty(),
-            Kind::Concatenated(ref db) => db.is_definitively_empty(),
-            Kind::Bundled(ref db) => db.is_definitively_empty(),
-        }
-    }
+    pub fn is_definitively_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for TimeZoneDatabase {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("TimeZoneDatabase(")?;
-        let Some(inner) = self.inner.as_deref() else {
-            return f.write_str("unavailable)");
-        };
-        match *inner {
-            Kind::ZoneInfo(ref db) => core::fmt::Debug::fmt(db, f)?,
-            Kind::Concatenated(ref db) => core::fmt::Debug::fmt(db, f)?,
-            Kind::Bundled(ref db) => core::fmt::Debug::fmt(db, f)?,
-        }
-        f.write_str(")")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over the time zone identifiers in a [`TimeZoneDatabase`].
@@ -597,35 +597,35 @@ pub struct TimeZoneNameIter<'d> {
 
 impl<'d> TimeZoneNameIter<'d> {
     /// Creates a time zone name iterator that never yields any elements.
-    fn empty() -> TimeZoneNameIter<'d> {
-        #[cfg(feature = "alloc")]
-        {
-            TimeZoneNameIter { it: alloc::vec::Vec::new().into_iter() }
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            TimeZoneNameIter { it: core::iter::empty() }
-        }
-    }
+    fn empty() -> TimeZoneNameIter<'d> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a time zone name iterator that yields the elements from the
     /// iterator given. (They are collected into a `Vec`.)
     #[cfg(feature = "alloc")]
     fn from_iter(
         it: impl Iterator<Item = impl Into<alloc::string::String>>,
-    ) -> TimeZoneNameIter<'d> {
-        let names: alloc::vec::Vec<TimeZoneName<'d>> =
-            it.map(|name| TimeZoneName::new(name.into())).collect();
-        TimeZoneNameIter { it: names.into_iter() }
-    }
+    ) -> TimeZoneNameIter<'d> { unreachable!() 
+
+
+
+}
 }
 
 impl<'d> Iterator for TimeZoneNameIter<'d> {
     type Item = TimeZoneName<'d>;
 
-    fn next(&mut self) -> Option<TimeZoneName<'d>> {
-        self.it.next()
-    }
+    fn next(&mut self) -> Option<TimeZoneName<'d>> { unreachable!() 
+
+}
 }
 
 /// A name for a time zone yield by the [`TimeZoneNameIter`] iterator.
@@ -654,9 +654,9 @@ impl<'d> TimeZoneName<'d> {
     ///
     /// The lifetime returned is inferred according to the caller's context.
     #[cfg(feature = "alloc")]
-    fn new(name: alloc::string::String) -> TimeZoneName<'d> {
-        TimeZoneName { lifetime: core::marker::PhantomData, name }
-    }
+    fn new(name: alloc::string::String) -> TimeZoneName<'d> { unreachable!() 
+
+}
 
     /// Returns this time zone name as a borrowed string.
     ///
@@ -664,38 +664,38 @@ impl<'d> TimeZoneName<'d> {
     /// which may be shorter than the lifetime `'d` of the originating
     /// `TimeZoneDatabase`.
     #[inline]
-    pub fn as_str<'a>(&'a self) -> &'a str {
-        #[cfg(feature = "alloc")]
-        {
-            self.name.as_str()
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            // Can never be reached because `TimeZoneName` cannot currently
-            // be constructed in core-only environments.
-            unreachable!()
-        }
-    }
+    pub fn as_str<'a>(&'a self) -> &'a str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'d> core::fmt::Display for TimeZoneName<'d> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Checks if `name` is a "special" time zone and returns one if so.
 ///
 /// This is limited to special constants that should have consistent values
 /// across time zone database implementations. For example, `UTC`.
-fn special_time_zone(name: &str) -> Option<TimeZone> {
-    if utf8::cmp_ignore_ascii_case("utc", name).is_eq() {
-        return Some(TimeZone::UTC);
-    }
-    if utf8::cmp_ignore_ascii_case("etc/unknown", name).is_eq() {
-        return Some(TimeZone::unknown());
-    }
-    None
+fn special_time_zone(name: &str) -> Option<TimeZone> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

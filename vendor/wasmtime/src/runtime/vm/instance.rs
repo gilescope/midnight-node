@@ -740,9 +740,9 @@ impl Instance {
     /// Specifically, it provides access to the key-value pairs, where the keys
     /// are export names, and the values are export declarations which can be
     /// resolved `lookup_by_declaration`.
-    pub fn exports(&self) -> wasmparser::collections::index_map::Iter<'_, String, EntityIndex> {
-        self.env_module().exports.iter()
-    }
+    pub fn exports(&self) -> wasmparser::collections::index_map::Iter<'_, String, EntityIndex> { unreachable!() 
+
+}
 
     /// Grow memory by the specified amount of pages.
     ///
@@ -1672,10 +1672,10 @@ impl Instance {
     }
 
     #[cfg(feature = "wmemcheck")]
-    pub(super) fn wmemcheck_state_mut(self: Pin<&mut Self>) -> &mut Option<Wmemcheck> {
-        // SAFETY: see `store_mut` above.
-        unsafe { &mut self.get_unchecked_mut().wmemcheck_state }
-    }
+    pub(super) fn wmemcheck_state_mut(self: Pin<&mut Self>) -> &mut Option<Wmemcheck> { unreachable!() 
+
+
+}
 }
 
 // SAFETY: `layout` should describe this accurately and `OwnedVMContext` is the

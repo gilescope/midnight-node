@@ -4,41 +4,41 @@ use crate::tz::{TimeZone, TimeZoneNameIter};
 pub(crate) struct Database;
 
 impl Database {
-    pub(crate) fn from_env() -> Database {
-        Database
-    }
+    pub(crate) fn from_env() -> Database { unreachable!() 
+
+}
 
     #[cfg(feature = "std")]
     pub(crate) fn from_dir(
         _dir: &std::path::Path,
-    ) -> Result<Database, crate::Error> {
-        Err(crate::error::Error::from(
-            crate::error::CrateFeatureError::TzdbZoneInfo,
-        )
-        .context(crate::error::tz::db::Error::DisabledZoneInfo))
-    }
+    ) -> Result<Database, crate::Error> { unreachable!() 
 
-    pub(crate) fn none() -> Database {
-        Database
-    }
+
+
+
+}
+
+    pub(crate) fn none() -> Database { unreachable!() 
+
+}
 
     pub(crate) fn reset(&self) {}
 
-    pub(crate) fn get(&self, _query: &str) -> Option<TimeZone> {
-        None
-    }
+    pub(crate) fn get(&self, _query: &str) -> Option<TimeZone> { unreachable!() 
 
-    pub(crate) fn available<'d>(&'d self) -> TimeZoneNameIter<'d> {
-        TimeZoneNameIter::empty()
-    }
+}
 
-    pub(crate) fn is_definitively_empty(&self) -> bool {
-        true
-    }
+    pub(crate) fn available<'d>(&'d self) -> TimeZoneNameIter<'d> { unreachable!() 
+
+}
+
+    pub(crate) fn is_definitively_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for Database {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("ZoneInfo(unavailable)")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }

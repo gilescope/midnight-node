@@ -22,14 +22,14 @@ impl<'extrinsic, T: Config> ExtrinsicTransactionExtensions<'extrinsic, T> {
         bytes: &'extrinsic [u8],
         metadata: ArcMetadata,
         decoded_info: &'extrinsic ExtrinsicExtensionsInfo<'extrinsic, u32>,
-    ) -> Self {
-        Self {
-            bytes,
-            metadata,
-            decoded_info,
-            marker: core::marker::PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns an iterator over each of the signed extension details of the extrinsic.
     pub fn iter(&self) -> impl Iterator<Item = ExtrinsicTransactionExtension<'extrinsic, T>> {
@@ -47,36 +47,36 @@ impl<'extrinsic, T: Config> ExtrinsicTransactionExtensions<'extrinsic, T> {
     /// Searches through all signed extensions to find a specific one.
     /// If the Signed Extension is not found `Ok(None)` is returned.
     /// If the Signed Extension is found but decoding failed `Err(_)` is returned.
-    pub fn find<S: TransactionExtension<T>>(&self) -> Option<Result<S::Decoded, ExtrinsicError>> {
-        for ext in self.iter() {
-            if let Some(e) = ext.decode_as::<S>() {
-                return Some(e);
-            }
-        }
-        None
-    }
+    pub fn find<S: TransactionExtension<T>>(&self) -> Option<Result<S::Decoded, ExtrinsicError>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The tip of an extrinsic, extracted from the ChargeTransactionPayment or ChargeAssetTxPayment
     /// signed extension, depending on which is present.
     ///
     /// Returns `None` if  `tip` was not found or decoding failed.
-    pub fn tip(&self) -> Option<u128> {
-        // Note: the overhead of iterating multiple time should be negligible.
-        if let Some(tip) = self.find::<ChargeTransactionPayment>() {
-            return Some(tip.ok()?.tip());
-        }
-        if let Some(tip) = self.find::<ChargeAssetTxPayment<T>>() {
-            return Some(tip.ok()?.tip());
-        }
-        None
-    }
+    pub fn tip(&self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// The nonce of the account that submitted the extrinsic, extracted from the CheckNonce signed extension.
     ///
     /// Returns `None` if `nonce` was not found or decoding failed.
-    pub fn nonce(&self) -> Option<u64> {
-        self.find::<CheckNonce>()?.ok()
-    }
+    pub fn nonce(&self) -> Option<u64> { unreachable!() 
+
+}
 }
 
 /// A single signed extension
@@ -91,29 +91,29 @@ pub struct ExtrinsicTransactionExtension<'extrinsic, T: Config> {
 
 impl<'extrinsic, T: Config> ExtrinsicTransactionExtension<'extrinsic, T> {
     /// The bytes representing this transaction extension.
-    pub fn bytes(&self) -> &'extrinsic [u8] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> &'extrinsic [u8] { unreachable!() 
+
+}
 
     /// The name of the transaction extension.
-    pub fn name(&self) -> &'extrinsic str {
-        self.identifier
-    }
+    pub fn name(&self) -> &'extrinsic str { unreachable!() 
+
+}
 
     /// The type id of the transaction extension.
-    pub fn type_id(&self) -> u32 {
-        self.ty_id
-    }
+    pub fn type_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Decodes this transaction extension based on the provided [`TransactionExtension`] type.
     pub fn decode_as<S: TransactionExtension<T>>(
         &self,
-    ) -> Option<Result<S::Decoded, ExtrinsicError>> {
-        if S::NAME != self.identifier {
-            return None;
-        }
-        Some(self.decode_unchecked_as::<S::Decoded>())
-    }
+    ) -> Option<Result<S::Decoded, ExtrinsicError>> { unreachable!() 
+
+
+
+
+}
 
     /// Decode the extension into some type which implements [`DecodeAsType`].
     ///
@@ -121,12 +121,12 @@ impl<'extrinsic, T: Config> ExtrinsicTransactionExtension<'extrinsic, T> {
     /// via [`Self::name()`].
     ///
     /// Prefer to use [`Self::decode_as`] where possible.
-    pub fn decode_unchecked_as<E: DecodeAsType>(&self) -> Result<E, ExtrinsicError> {
-        let value = E::decode_as_type(&mut &self.bytes[..], self.ty_id, self.metadata.types())
-            .map_err(|e| ExtrinsicError::CouldNotDecodeTransactionExtension {
-                name: self.identifier.to_owned(),
-                error: e,
-            })?;
-        Ok(value)
-    }
+    pub fn decode_unchecked_as<E: DecodeAsType>(&self) -> Result<E, ExtrinsicError> { unreachable!() 
+
+
+
+
+
+
+}
 }

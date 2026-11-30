@@ -16,9 +16,9 @@ pub(crate) struct BtreeBitmap {
 // layer data: u64s
 // ...consecutive layers. Except for the last level, all sub-trees of the root must be complete
 impl BtreeBitmap {
-    pub(crate) fn count_unset(&self) -> u32 {
-        self.get_level(self.get_height() - 1).count_unset()
-    }
+    pub(crate) fn count_unset(&self) -> u32 { unreachable!() 
+
+}
 
     pub(crate) fn has_unset(&self) -> bool {
         self.get_level(self.get_height() - 1).any_unset()
@@ -60,13 +60,13 @@ impl BtreeBitmap {
         self.heights.len().try_into().unwrap()
     }
 
-    pub(crate) fn xxh3_hash(&self) -> u128 {
-        let mut result = 0;
-        for height in &self.heights {
-            result ^= height.xxh3_hash();
-        }
-        result
-    }
+    pub(crate) fn xxh3_hash(&self) -> u128 { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn to_vec(&self) -> Vec<u8> {
         let mut result = vec![];
@@ -234,25 +234,25 @@ impl U64GroupedBitmap {
         Self { len, data }
     }
 
-    pub fn xxh3_hash(&self) -> u128 {
-        if self.len == 0 {
-            return 0;
-        }
-        let mut bytes = vec![];
-        bytes.extend(self.len.to_le_bytes());
-        // Hash all the whole words
-        for x in &self.data[0..Self::required_words(self.len) - 1] {
-            bytes.extend(x.to_le_bytes());
-        }
-        let (index, bit) = Self::data_index_of(self.len - 1);
-        // Select the bit and all lower ones
-        let mask = ((1 << bit) - 1) | (1 << bit);
-        let group = self.data[index];
-        let group = group & mask;
-        bytes.extend(group.to_le_bytes());
+    pub fn xxh3_hash(&self) -> u128 { unreachable!() 
 
-        xxh3_checksum(&bytes)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Format:
     // 4 bytes: number of elements
@@ -292,9 +292,9 @@ impl U64GroupedBitmap {
         1u64 << (bit as u64)
     }
 
-    fn count_unset(&self) -> u32 {
-        self.data.iter().map(|x| x.count_zeros()).sum()
-    }
+    fn count_unset(&self) -> u32 { unreachable!() 
+
+}
 
     fn any_unset(&self) -> bool {
         self.data.iter().any(|x| x.count_zeros() > 0)

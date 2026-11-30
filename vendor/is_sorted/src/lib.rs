@@ -68,16 +68,16 @@ pub trait IsSorted: Iterator {
     where
         Self: Sized,
         Self::Item: PartialOrd,
-    {
-        #[cfg(feature = "unstable")]
-        {
-            self.is_sorted_by(Increasing)
-        }
-        #[cfg(not(feature = "unstable"))]
-        {
-            self.is_sorted_by(<Self::Item as PartialOrd>::partial_cmp)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the elements of the iterator
     /// are sorted according to the `compare` function.
@@ -101,9 +101,9 @@ pub trait IsSorted: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Option<Ordering>,
-    {
-        is_sorted_by_impl(self, compare)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if the elements of the iterator
     /// are sorted according to the `key` extraction function.
@@ -122,9 +122,9 @@ pub trait IsSorted: Iterator {
         Self: Sized,
         B: PartialOrd,
         F: FnMut(&Self::Item) -> B,
-    {
-        IsSorted::is_sorted(&mut self.map(|v| key(&v)))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the first unsorted pair of items in the iterator and its tail.
     ///
@@ -142,9 +142,9 @@ pub trait IsSorted: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Option<Ordering>,
-    {
-        is_sorted_until_by_impl(self, compare)
-    }
+    { unreachable!() 
+
+}
 }
 
 // Blanket implementation for all types that implement `Iterator`:
@@ -156,8 +156,8 @@ fn is_sorted_by_impl<I, F>(iter: &mut I, compare: F) -> bool
 where
     I: Iterator,
     F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{
-    <I as IsSortedBy<F>>::is_sorted_by(iter, compare)
+{ unreachable!() 
+
 }
 
 // This trait is used to provide specialized implementations of `is_sorted_by`
@@ -178,15 +178,15 @@ where
 {
     #[inline]
     #[cfg(feature = "unstable")]
-    default fn is_sorted_by(&mut self, compare: F) -> bool {
-        is_sorted_by_scalar_impl(self, compare)
-    }
+    default fn is_sorted_by(&mut self, compare: F) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(not(feature = "unstable"))]
-    fn is_sorted_by(&mut self, compare: F) -> bool {
-        is_sorted_by_scalar_impl(self, compare)
-    }
+    fn is_sorted_by(&mut self, compare: F) -> bool { unreachable!() 
+
+}
 }
 
 /// Scalar `is_sorted_by` implementation.
@@ -197,20 +197,20 @@ fn is_sorted_by_scalar_impl<I, F>(iter: &mut I, mut compare: F) -> bool
 where
     I: Iterator,
     F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{
-    let first = iter.next();
-    if let Some(mut first) = first {
-        return iter.all(|second| {
-            if let Some(ord) = compare(&first, &second) {
-                if ord != Ordering::Greater {
-                    first = second;
-                    return true;
-                }
-            }
-            false
-        });
-    }
-    true
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Scalar `is_sorted_by` implementation for slices.
@@ -224,23 +224,23 @@ fn is_sorted_by_scalar_slice_impl<'a, T, F>(
 where
     T: PartialOrd,
     F: FnMut(&&'a T, &&'a T) -> Option<Ordering>,
-{
-    let s = iter.as_slice();
-    if s.len() < 2 {
-        return true;
-    }
-    let mut first = unsafe { s.get_unchecked(0) };
-    for i in 1..s.len() {
-        let second = unsafe { s.get_unchecked(i) };
-        if let Some(ord) = compare(&first, &second) {
-            if ord != Ordering::Greater {
-                first = second;
-                continue;
-            }
-        }
-        return false;
-    }
-    true
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // This function dispatch to the appropriate `is_sorted_until_by`
@@ -252,8 +252,8 @@ fn is_sorted_until_by_impl<I, F>(
 where
     I: Iterator,
     F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{
-    <I as IsSortedUntilBy<F>>::is_sorted_until_by(iter, compare)
+{ unreachable!() 
+
 }
 
 // This trait is used to provide specialized implementations of
@@ -278,17 +278,17 @@ where
     #[cfg(feature = "unstable")]
     default fn is_sorted_until_by(
         self, compare: F,
-    ) -> (Option<(Self::Item, Self::Item)>, Self) {
-        is_sorted_until_by_scalar_impl(self, compare)
-    }
+    ) -> (Option<(Self::Item, Self::Item)>, Self) { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(not(feature = "unstable"))]
     fn is_sorted_until_by(
         self, compare: F,
-    ) -> (Option<(Self::Item, Self::Item)>, Self) {
-        is_sorted_until_by_scalar_impl(self, compare)
-    }
+    ) -> (Option<(Self::Item, Self::Item)>, Self) { unreachable!() 
+
+}
 }
 
 /// Scalar `is_sorted_until_by` implementation.
@@ -299,24 +299,24 @@ fn is_sorted_until_by_scalar_impl<I, F>(
 where
     I: Iterator,
     F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{
-    let first = iter.next();
-    if let Some(mut first) = first {
-        loop {
-            let next = iter.next();
-            if let Some(next) = next {
-                if let Some(ord) = compare(&first, &next) {
-                    if ord != Ordering::Greater {
-                        first = next;
-                        continue;
-                    }
-                }
-                return (Some((first, next)), iter);
-            }
-            return (None, iter);
-        }
-    }
-    (None, iter)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Scalar `is_sorted_until_by` implementation for slices.
@@ -330,42 +330,42 @@ fn is_sorted_until_by_scalar_slice_impl<'a, T, F>(
 where
     T: PartialOrd,
     F: FnMut(&&'a T, &&'a T) -> Option<Ordering>,
-{
-    let s = iter.as_slice();
-    if s.len() < 2 {
-        return (None, unsafe { s.get_unchecked(s.len()..).iter() });
-    }
-    let mut first = unsafe { s.get_unchecked(0) };
-    for i in 0..s.len() {
-        let second = unsafe { s.get_unchecked(i) };
-        if let Some(ord) = compare(&first, &second) {
-            if ord != Ordering::Greater {
-                first = second;
-                continue;
-            }
-        }
-        return (Some((first, second)), unsafe {
-            s.get_unchecked((i + 1)..).iter()
-        });
-    }
-    return (None, unsafe { s.get_unchecked(s.len()..).iter() });
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn is_sorted_until_by<T, F>(slice: &[T], f: F) -> usize
 where
     for<'r, 's> F: FnMut(&'r &T, &'s &T) -> Option<Ordering>,
-{
-    let (boundary, tail) = IsSorted::is_sorted_until_by(slice.iter(), f);
-    match boundary {
-        Some(_) => {
-            debug_assert!(tail.as_slice().len() < slice.len());
-            slice.len() - tail.as_slice().len() - 1
-        }
-        None => {
-            debug_assert!(tail.as_slice().is_empty());
-            slice.len()
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "unstable")]
@@ -375,9 +375,9 @@ where
     F: FnMut(&&'a T, &&'a T) -> Option<Ordering>,
 {
     #[inline]
-    default fn is_sorted_by(&mut self, compare: F) -> bool {
-        is_sorted_by_scalar_slice_impl(self, compare)
-    }
+    default fn is_sorted_by(&mut self, compare: F) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "unstable")]
@@ -389,9 +389,9 @@ where
     #[inline]
     default fn is_sorted_until_by(
         self, compare: F,
-    ) -> (Option<(&'a T, &'a T)>, Self) {
-        return is_sorted_until_by_scalar_slice_impl(self, compare);
-    }
+    ) -> (Option<(&'a T, &'a T)>, Self) { unreachable!() 
+
+}
 }
 
 /// Adds a specialization of the IsSortedBy trait for a slice iterator.

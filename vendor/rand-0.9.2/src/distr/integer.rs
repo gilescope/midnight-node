@@ -34,9 +34,9 @@ impl Distribution<u8> for StandardUniform {
 
 impl Distribution<u16> for StandardUniform {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u16 {
-        rng.next_u32() as u16
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u16 { unreachable!() 
+
+}
 }
 
 impl Distribution<u32> for StandardUniform {
@@ -55,12 +55,12 @@ impl Distribution<u64> for StandardUniform {
 
 impl Distribution<u128> for StandardUniform {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u128 {
-        // Use LE; we explicitly generate one value before the next.
-        let x = u128::from(rng.next_u64());
-        let y = u128::from(rng.next_u64());
-        (y << 64) | x
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u128 { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! impl_int_from_uint {

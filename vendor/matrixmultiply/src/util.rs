@@ -49,23 +49,23 @@ impl RangeChunk {
     #[cfg(feature="threading")]
     /// Split the iterator in `total` parts and only iterate the `index`th part of it.
     /// The iterator must not have started when this is called.
-    pub(crate) fn part(self, index: usize, total: usize) -> Self {
-        debug_assert_eq!(self.i, 0, "range must be uniterated");
-        debug_assert_ne!(total, 0);
-        let (n, chunk) = (self.n, self.chunk);
+    pub(crate) fn part(self, index: usize, total: usize) -> Self { unreachable!() 
 
-        // round up
-        let mut nchunks = n / chunk;
-        nchunks += (n % chunk != 0) as usize;
 
-        // chunks per thread
-        // round up
-        let mut chunks_per = nchunks / total;
-        chunks_per += (nchunks % total != 0) as usize;
 
-        let i = chunks_per * index;
-        let nn = min(n, (i + chunks_per) * chunk).saturating_sub(i * chunk);
 
-        RangeChunk { i, n: nn, chunk }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

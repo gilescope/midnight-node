@@ -66,14 +66,14 @@ impl BuddyAllocator {
         }
     }
 
-    pub(crate) fn xxh3_hash(&self) -> u128 {
-        let mut result = 0;
-        for x in &self.free {
-            result ^= x.xxh3_hash();
-        }
+    pub(crate) fn xxh3_hash(&self) -> u128 { unreachable!() 
 
-        result
-    }
+
+
+
+
+
+}
 
     // Data structure format:
     // max_order: u8
@@ -139,17 +139,17 @@ impl BuddyAllocator {
             .find(|order| self.get_order_free(*order).has_unset())
     }
 
-    pub(crate) fn count_allocated_pages(&self) -> u32 {
-        self.len() - self.count_free_pages()
-    }
+    pub(crate) fn count_allocated_pages(&self) -> u32 { unreachable!() 
 
-    pub(crate) fn count_free_pages(&self) -> u32 {
-        let mut pages = 0;
-        for order in 0..=self.max_order {
-            pages += self.get_order_free(order).count_unset() * 2u32.pow(order.into());
-        }
-        pages
-    }
+}
+
+    pub(crate) fn count_free_pages(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn get_max_order(&self) -> u8 {
         self.max_order
@@ -183,24 +183,24 @@ impl BuddyAllocator {
     #[cfg_attr(not(debug_assertions), expect(dead_code))]
     #[cfg_attr(not(test), expect(clippy::unused_self))]
     #[cfg_attr(not(test), expect(unused_variables))]
-    pub(crate) fn check_allocated_pages(&self, region: u32, allocated_pages: &[PageNumber]) {
-        #[cfg(test)]
-        // Check the result against the free index to be sure it matches
-        {
-            let mut free_check = HashSet::new();
-            for i in 0..self.len() {
-                if self.find_free_order(i).is_none() {
-                    free_check.insert(PageNumber::new(region, i, 0));
-                }
-            }
+    pub(crate) fn check_allocated_pages(&self, region: u32, allocated_pages: &[PageNumber]) { unreachable!() 
 
-            let mut check_result = HashSet::new();
-            for page in allocated_pages {
-                check_result.extend(page.to_order0());
-            }
-            assert_eq!(free_check, check_result);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn len(&self) -> u32 {
         self.len

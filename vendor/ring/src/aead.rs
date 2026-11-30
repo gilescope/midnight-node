@@ -91,18 +91,18 @@ where
 
 impl Aad<[u8; 0]> {
     /// Construct an empty `Aad`.
-    pub fn empty() -> Self {
-        Self::from([])
-    }
+    pub fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl<A> core::fmt::Debug for Aad<A>
 where
     A: core::fmt::Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_tuple("Aad").field(&self.0).finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A> PartialEq for Aad<A>
@@ -110,9 +110,9 @@ where
     A: PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.0.eq(&other.0)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<A> Eq for Aad<A> where A: Eq {}

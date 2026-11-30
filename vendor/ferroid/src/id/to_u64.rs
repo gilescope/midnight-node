@@ -17,31 +17,31 @@ pub trait ToU64 {
 }
 
 impl ToU64 for u8 {
-    fn to_u64(self) -> u64 {
-        u64::from(self)
-    }
+    fn to_u64(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl ToU64 for u16 {
-    fn to_u64(self) -> u64 {
-        u64::from(self)
-    }
+    fn to_u64(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl ToU64 for u32 {
-    fn to_u64(self) -> u64 {
-        u64::from(self)
-    }
+    fn to_u64(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl ToU64 for u64 {
-    fn to_u64(self) -> u64 {
-        self
-    }
+    fn to_u64(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl ToU64 for u128 {
-    fn to_u64(self) -> u64 {
-        self.try_into().unwrap_or(u64::MAX)
-    }
+    fn to_u64(self) -> u64 { unreachable!() 
+
+}
 }

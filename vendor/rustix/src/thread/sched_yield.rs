@@ -11,6 +11,6 @@ use crate::backend;
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/sched_yield.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/sched_yield.2.html
 #[inline]
-pub fn sched_yield() {
-    backend::thread::syscalls::sched_yield()
+pub fn sched_yield() { unreachable!() 
+
 }

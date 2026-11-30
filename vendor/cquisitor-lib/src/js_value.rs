@@ -27,19 +27,19 @@ impl JsValue {
     }
 }
 
-pub fn from_serde_json_value(value: &JsonValue) -> Result<JsValue, String> {
-    #[cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))]
-    {
-        let mut serializer = serde_wasm_bindgen::Serializer::json_compatible();
-        serializer = serializer.serialize_large_number_types_as_bigints(true);
-        value.serialize(&serializer)
-            .map_err(|err| format!("Failed to convert JSON to JsValue: {:?}", err))
-    }
+pub fn from_serde_json_value(value: &JsonValue) -> Result<JsValue, String> { unreachable!() 
 
-    #[cfg(not(all(target_arch = "wasm32", not(target_os = "emscripten"))))]
-    {
-        Ok(JsValue::new(&value.to_string()))
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))]
@@ -64,13 +64,13 @@ where
 }
 
 #[allow(unused)]
-pub fn empty_js_value() -> JsValue {
-    #[cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))]
-    {
-        js_sys::Object::new().into()
-    }
-    #[cfg(not(all(target_arch = "wasm32", not(target_os = "emscripten"))))]
-    {
-        JsValue::new("{}")
-    }
+pub fn empty_js_value() -> JsValue { unreachable!() 
+
+
+
+
+
+
+
+
 }

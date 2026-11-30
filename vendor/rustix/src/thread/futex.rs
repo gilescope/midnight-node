@@ -58,16 +58,16 @@ pub fn wait(
     flags: Flags,
     val: u32,
     timeout: Option<&Timespec>,
-) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_timeout(uaddr, Operation::Wait, flags, val, timeout, ptr::null(), 0).map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_WAKE, val, NULL, NULL, 0)`
@@ -82,9 +82,9 @@ pub fn wait(
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn wake(uaddr: &AtomicU32, flags: Flags, val: u32) -> io::Result<usize> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe { futex_val2(uaddr, Operation::Wake, flags, val, 0, ptr::null(), 0) }
+pub fn wake(uaddr: &AtomicU32, flags: Flags, val: u32) -> io::Result<usize> { unreachable!() 
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_FD, val, NULL, NULL, 0)`
@@ -99,15 +99,15 @@ pub fn wake(uaddr: &AtomicU32, flags: Flags, val: u32) -> io::Result<usize> {
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn fd(uaddr: &AtomicU32, flags: Flags, val: u32) -> io::Result<OwnedFd> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_val2(uaddr, Operation::Fd, flags, val, 0, ptr::null(), 0).map(|val| {
-            let fd = val as RawFd;
-            debug_assert_eq!(fd as usize, val, "return value should be a valid fd");
-            OwnedFd::from_raw_fd(fd)
-        })
-    }
+pub fn fd(uaddr: &AtomicU32, flags: Flags, val: u32) -> io::Result<OwnedFd> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_REQUEUE, val, val2, uaddr2, 0)`
@@ -128,9 +128,9 @@ pub fn requeue(
     val: u32,
     val2: u32,
     uaddr2: &AtomicU32,
-) -> io::Result<usize> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe { futex_val2(uaddr, Operation::Requeue, flags, val, val2, uaddr2, 0) }
+) -> io::Result<usize> { unreachable!() 
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_CMP_REQUEUE, val, val2, uaddr2, val3)`
@@ -152,9 +152,9 @@ pub fn cmp_requeue(
     val2: u32,
     uaddr2: &AtomicU32,
     val3: u32,
-) -> io::Result<usize> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe { futex_val2(uaddr, Operation::CmpRequeue, flags, val, val2, uaddr2, val3) }
+) -> io::Result<usize> { unreachable!() 
+
+
 }
 
 /// `FUTEX_OP_*` operations for use with [`wake_op`].
@@ -225,16 +225,16 @@ pub fn wake_op(
     cmp: WakeOpCmp,
     oparg: u16,
     cmparg: u16,
-) -> io::Result<usize> {
-    if oparg >= 1 << 12 || cmparg >= 1 << 12 {
-        return Err(io::Errno::INVAL);
-    }
+) -> io::Result<usize> { unreachable!() 
 
-    let val3 =
-        ((op as u32) << 28) | ((cmp as u32) << 24) | ((oparg as u32) << 12) | (cmparg as u32);
 
-    // SAFETY: The raw pointers come from references or null.
-    unsafe { futex_val2(uaddr, Operation::WakeOp, flags, val, val2, uaddr2, val3) }
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_LOCK_PI, 0, timeout, NULL, 0)`
@@ -249,16 +249,16 @@ pub fn wake_op(
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn lock_pi(uaddr: &AtomicU32, flags: Flags, timeout: Option<&Timespec>) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_timeout(uaddr, Operation::LockPi, flags, 0, timeout, ptr::null(), 0).map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+pub fn lock_pi(uaddr: &AtomicU32, flags: Flags, timeout: Option<&Timespec>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_UNLOCK_PI, 0, NULL, NULL, 0)`
@@ -273,16 +273,16 @@ pub fn lock_pi(uaddr: &AtomicU32, flags: Flags, timeout: Option<&Timespec>) -> i
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn unlock_pi(uaddr: &AtomicU32, flags: Flags) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_val2(uaddr, Operation::UnlockPi, flags, 0, 0, ptr::null(), 0).map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+pub fn unlock_pi(uaddr: &AtomicU32, flags: Flags) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_TRYLOCK_PI, 0, NULL, NULL, 0)`
@@ -297,11 +297,11 @@ pub fn unlock_pi(uaddr: &AtomicU32, flags: Flags) -> io::Result<()> {
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn trylock_pi(uaddr: &AtomicU32, flags: Flags) -> io::Result<bool> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_val2(uaddr, Operation::TrylockPi, flags, 0, 0, ptr::null(), 0).map(|ret| ret == 0)
-    }
+pub fn trylock_pi(uaddr: &AtomicU32, flags: Flags) -> io::Result<bool> { unreachable!() 
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_WAIT_BITSET, val, timeout, NULL, val3)`
@@ -322,25 +322,25 @@ pub fn wait_bitset(
     val: u32,
     timeout: Option<&Timespec>,
     val3: NonZeroU32,
-) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_timeout(
-            uaddr,
-            Operation::WaitBitset,
-            flags,
-            val,
-            timeout,
-            ptr::null(),
-            val3.get(),
-        )
-        .map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_WAKE_BITSET, val, NULL, NULL, val3)`
@@ -360,19 +360,19 @@ pub fn wake_bitset(
     flags: Flags,
     val: u32,
     val3: NonZeroU32,
-) -> io::Result<usize> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_val2(
-            uaddr,
-            Operation::WakeBitset,
-            flags,
-            val,
-            0,
-            ptr::null(),
-            val3.get(),
-        )
-    }
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_WAIT_REQUEUE_PI, val, timeout, uaddr2, 0)`
@@ -393,25 +393,25 @@ pub fn wait_requeue_pi(
     val: u32,
     timeout: Option<&Timespec>,
     uaddr2: &AtomicU32,
-) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_timeout(
-            uaddr,
-            Operation::WaitRequeuePi,
-            flags,
-            val,
-            timeout,
-            uaddr2,
-            0,
-        )
-        .map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_CMP_REQUEUE_PI, 1, val2, uaddr2, val3)`
@@ -432,9 +432,9 @@ pub fn cmp_requeue_pi(
     val2: u32,
     uaddr2: &AtomicU32,
     val3: u32,
-) -> io::Result<usize> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe { futex_val2(uaddr, Operation::CmpRequeuePi, flags, 1, val2, uaddr2, val3) }
+) -> io::Result<usize> { unreachable!() 
+
+
 }
 
 /// `syscall(SYS_futex, uaddr, FUTEX_LOCK_PI2, 0, timeout, NULL, 0)`
@@ -449,16 +449,16 @@ pub fn cmp_requeue_pi(
 /// [Linux `futex` system call]: https://man7.org/linux/man-pages/man2/futex.2.html
 /// [Linux `futex` feature]: https://man7.org/linux/man-pages/man7/futex.7.html
 #[inline]
-pub fn lock_pi2(uaddr: &AtomicU32, flags: Flags, timeout: Option<&Timespec>) -> io::Result<()> {
-    // SAFETY: The raw pointers come from references or null.
-    unsafe {
-        futex_timeout(uaddr, Operation::LockPi2, flags, 0, timeout, ptr::null(), 0).map(|val| {
-            debug_assert_eq!(
-                val, 0,
-                "The return value should always equal zero, if the call is successful"
-            );
-        })
-    }
+pub fn lock_pi2(uaddr: &AtomicU32, flags: Flags, timeout: Option<&Timespec>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// A pointer in the [`Wait`] struct.
@@ -501,22 +501,22 @@ impl WaitPtr {
 
 impl Default for WaitPtr {
     #[inline]
-    fn default() -> Self {
-        Self::new(ptr::null_mut())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<*mut c_void> for WaitPtr {
     #[inline]
-    fn from(ptr: *mut c_void) -> Self {
-        Self::new(ptr)
-    }
+    fn from(ptr: *mut c_void) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for WaitPtr {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.ptr.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// For use with [`waitv`].
@@ -550,9 +550,9 @@ impl Wait {
 
 impl Default for Wait {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// `futex_waitv(waiters.as_ptr(), waiters.len(), flags, timeout, clockd)`—
@@ -570,8 +570,8 @@ pub fn waitv(
     flags: WaitvFlags,
     timeout: Option<&Timespec>,
     clockid: ClockId,
-) -> io::Result<usize> {
-    backend::thread::syscalls::futex_waitv(waiters, flags, timeout, clockid)
+) -> io::Result<usize> { unreachable!() 
+
 }
 
 bitflags::bitflags! {

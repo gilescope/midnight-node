@@ -20,9 +20,9 @@ pub struct MemoryAccessError {
 }
 
 impl fmt::Display for MemoryAccessError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "out of bounds memory access")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for MemoryAccessError {}
@@ -258,9 +258,9 @@ impl Memory {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn new(mut store: impl AsContextMut, ty: MemoryType) -> Result<Memory> {
-        Self::_new(store.as_context_mut().0, ty)
-    }
+    pub fn new(mut store: impl AsContextMut, ty: MemoryType) -> Result<Memory> { unreachable!() 
+
+}
 
     /// Async variant of [`Memory::new`]. You must use this variant with
     /// [`Store`](`crate::Store`)s which have a
@@ -274,22 +274,22 @@ impl Memory {
     pub async fn new_async(
         mut store: impl AsContextMut<Data: Send>,
         ty: MemoryType,
-    ) -> Result<Memory> {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "cannot use `new_async` without enabling async support on the config"
-        );
-        store.on_fiber(|store| Self::_new(store.0, ty)).await?
-    }
+    ) -> Result<Memory> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Helper function for attaching the memory to a "frankenstein" instance
-    fn _new(store: &mut StoreOpaque, ty: MemoryType) -> Result<Memory> {
-        if ty.is_shared() {
-            bail!("shared memories must be created through `SharedMemory`")
-        }
-        generate_memory_export(store, &ty, None)
-    }
+    fn _new(store: &mut StoreOpaque, ty: MemoryType) -> Result<Memory> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the underlying type of this memory.
     ///
@@ -332,16 +332,16 @@ impl Memory {
         store: impl AsContext,
         offset: usize,
         buffer: &mut [u8],
-    ) -> Result<(), MemoryAccessError> {
-        let store = store.as_context();
-        let slice = self
-            .data(&store)
-            .get(offset..)
-            .and_then(|s| s.get(..buffer.len()))
-            .ok_or(MemoryAccessError { _private: () })?;
-        buffer.copy_from_slice(slice);
-        Ok(())
-    }
+    ) -> Result<(), MemoryAccessError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Safely writes contents of a buffer to this memory at the given offset.
     ///
@@ -357,15 +357,15 @@ impl Memory {
         mut store: impl AsContextMut,
         offset: usize,
         buffer: &[u8],
-    ) -> Result<(), MemoryAccessError> {
-        let mut context = store.as_context_mut();
-        self.data_mut(&mut context)
-            .get_mut(offset..)
-            .and_then(|s| s.get_mut(..buffer.len()))
-            .ok_or(MemoryAccessError { _private: () })?
-            .copy_from_slice(buffer);
-        Ok(())
-    }
+    ) -> Result<(), MemoryAccessError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns this memory as a native Rust slice.
     ///
@@ -419,23 +419,23 @@ impl Memory {
     pub fn data_and_store_mut<'a, T: 'static>(
         &self,
         store: impl Into<StoreContextMut<'a, T>>,
-    ) -> (&'a mut [u8], &'a mut T) {
-        // Note the unsafety here. Our goal is to simultaneously borrow the
-        // memory and custom data from `store`, and the store it's connected
-        // to. Rust will not let us do that, however, because we must call two
-        // separate methods (both of which borrow the whole `store`) and one of
-        // our borrows is mutable (the custom data).
-        //
-        // This operation, however, is safe because these borrows do not overlap
-        // and in the process of borrowing them mutability doesn't actually
-        // touch anything. This is akin to mutably borrowing two indices in an
-        // array, which is safe so long as the indices are separate.
-        unsafe {
-            let mut store = store.into();
-            let data = &mut *(store.data_mut() as *mut T);
-            (self.data_mut(store), data)
-        }
-    }
+    ) -> (&'a mut [u8], &'a mut T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the base pointer, in the host's address space, that the memory
     /// is located at.
@@ -446,12 +446,12 @@ impl Memory {
     /// # Panics
     ///
     /// Panics if this memory doesn't belong to `store`.
-    pub fn data_ptr(&self, store: impl AsContext) -> *mut u8 {
-        store.as_context()[self.instance]
-            .memory(self.index)
-            .base
-            .as_ptr()
-    }
+    pub fn data_ptr(&self, store: impl AsContext) -> *mut u8 { unreachable!() 
+
+
+
+
+}
 
     /// Returns the byte length of this memory.
     ///
@@ -519,9 +519,9 @@ impl Memory {
     /// `1`. Future extensions might allow any power of two as a page size.
     ///
     /// [the custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn page_size(&self, store: impl AsContext) -> u64 {
-        self._page_size(store.as_context().0)
-    }
+    pub fn page_size(&self, store: impl AsContext) -> u64 { unreachable!() 
+
+}
 
     pub(crate) fn _page_size(&self, store: &StoreOpaque) -> u64 {
         self.wasmtime_ty(store).page_size()
@@ -539,13 +539,13 @@ impl Memory {
     /// size.
     ///
     /// [the custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn page_size_log2(&self, store: impl AsContext) -> u8 {
-        self._page_size_log2(store.as_context().0)
-    }
+    pub fn page_size_log2(&self, store: impl AsContext) -> u8 { unreachable!() 
 
-    pub(crate) fn _page_size_log2(&self, store: &StoreOpaque) -> u8 {
-        self.wasmtime_ty(store).page_size_log2
-    }
+}
+
+    pub(crate) fn _page_size_log2(&self, store: &StoreOpaque) -> u8 { unreachable!() 
+
+}
 
     /// Grows this WebAssembly memory by `delta` pages.
     ///
@@ -630,14 +630,14 @@ impl Memory {
         &self,
         mut store: impl AsContextMut<Data: Send>,
         delta: u64,
-    ) -> Result<u64> {
-        let mut store = store.as_context_mut();
-        assert!(
-            store.0.async_support(),
-            "cannot use `grow_async` without enabling async support on the config"
-        );
-        store.on_fiber(|store| self.grow(store, delta)).await?
-    }
+    ) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn wasmtime_memory<'a>(
         &self,
@@ -821,23 +821,23 @@ impl SharedMemory {
     /// `maximum` number of 64K-sized pages. This call allocates the necessary
     /// pages on the system.
     #[cfg(feature = "threads")]
-    pub fn new(engine: &Engine, ty: MemoryType) -> Result<Self> {
-        if !ty.is_shared() {
-            bail!("shared memory must have the `shared` flag enabled on its memory type")
-        }
-        debug_assert!(ty.maximum().is_some());
+    pub fn new(engine: &Engine, ty: MemoryType) -> Result<Self> { unreachable!() 
 
-        let tunables = engine.tunables();
-        let ty = ty.wasmtime_memory();
-        let page_size_log2 = ty.page_size_log2;
-        let memory = crate::runtime::vm::SharedMemory::new(ty, tunables)?;
 
-        Ok(Self {
-            vm: memory,
-            engine: engine.clone(),
-            page_size_log2,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the type of the shared memory.
     pub fn ty(&self) -> MemoryType {
@@ -893,12 +893,12 @@ impl SharedMemory {
     /// The memory returned must be accessed safely through the `Atomic*` types
     /// in the [`std::sync::atomic`] module. Casting to those types must
     /// currently be done unsafely.
-    pub fn data(&self) -> &[UnsafeCell<u8>] {
-        unsafe {
-            let definition = self.vm.vmmemory_ptr().as_ref();
-            slice::from_raw_parts(definition.base.as_ptr().cast(), definition.current_length())
-        }
-    }
+    pub fn data(&self) -> &[UnsafeCell<u8>] { unreachable!() 
+
+
+
+
+}
 
     /// Grows this WebAssembly memory by `delta` pages.
     ///
@@ -916,16 +916,16 @@ impl SharedMemory {
     /// the maximum limits of this memory. A
     /// [`ResourceLimiter`](crate::ResourceLimiter) is another example of
     /// preventing a memory to grow.
-    pub fn grow(&self, delta: u64) -> Result<u64> {
-        match self.vm.grow(delta, None)? {
-            Some((old_size, _new_size)) => {
-                // For shared memory, the `VMMemoryDefinition` is updated inside
-                // the locked region.
-                Ok(u64::try_from(old_size).unwrap() / u64::from(self.page_size()))
-            }
-            None => bail!("failed to grow memory by `{}`", delta),
-        }
-    }
+    pub fn grow(&self, delta: u64) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Equivalent of the WebAssembly `memory.atomic.notify` instruction for
     /// this shared memory.
@@ -943,9 +943,9 @@ impl SharedMemory {
     ///
     /// This function will return an error if `addr` is not within bounds or
     /// not aligned to a 4-byte boundary.
-    pub fn atomic_notify(&self, addr: u64, count: u32) -> Result<u32, Trap> {
-        self.vm.atomic_notify(addr, count)
-    }
+    pub fn atomic_notify(&self, addr: u64, count: u32) -> Result<u32, Trap> { unreachable!() 
+
+}
 
     /// Equivalent of the WebAssembly `memory.atomic.wait32` instruction for
     /// this shared memory.
@@ -985,9 +985,9 @@ impl SharedMemory {
         addr: u64,
         expected: u32,
         timeout: Option<Duration>,
-    ) -> Result<WaitResult, Trap> {
-        self.vm.atomic_wait32(addr, expected, timeout)
-    }
+    ) -> Result<WaitResult, Trap> { unreachable!() 
+
+}
 
     /// Equivalent of the WebAssembly `memory.atomic.wait64` instruction for
     /// this shared memory.
@@ -1003,9 +1003,9 @@ impl SharedMemory {
         addr: u64,
         expected: u64,
         timeout: Option<Duration>,
-    ) -> Result<WaitResult, Trap> {
-        self.vm.atomic_wait64(addr, expected, timeout)
-    }
+    ) -> Result<WaitResult, Trap> { unreachable!() 
+
+}
 
     /// Return a reference to the [`Engine`] used to configure the shared
     /// memory.
@@ -1050,9 +1050,9 @@ impl SharedMemory {
 }
 
 impl fmt::Debug for SharedMemory {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SharedMemory").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

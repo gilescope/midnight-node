@@ -246,115 +246,115 @@ impl UintRef {
 
 impl AsRef<[Limb]> for UintRef {
     #[inline]
-    fn as_ref(&self) -> &[Limb] {
-        self.as_limbs()
-    }
+    fn as_ref(&self) -> &[Limb] { unreachable!() 
+
+}
 }
 
 impl AsRef<UintRef> for UintRef {
     #[inline]
-    fn as_ref(&self) -> &Self {
-        self
-    }
+    fn as_ref(&self) -> &Self { unreachable!() 
+
+}
 }
 
 impl AsMut<[Limb]> for UintRef {
     #[inline]
-    fn as_mut(&mut self) -> &mut [Limb] {
-        self.as_mut_limbs()
-    }
+    fn as_mut(&mut self) -> &mut [Limb] { unreachable!() 
+
+}
 }
 
 impl AsMut<UintRef> for UintRef {
     #[inline]
-    fn as_mut(&mut self) -> &mut Self {
-        self
-    }
+    fn as_mut(&mut self) -> &mut Self { unreachable!() 
+
+}
 }
 
 impl Index<usize> for UintRef {
     type Output = Limb;
 
     #[inline]
-    fn index(&self, index: usize) -> &Limb {
-        self.limbs.index(index)
-    }
+    fn index(&self, index: usize) -> &Limb { unreachable!() 
+
+}
 }
 
 impl IndexMut<usize> for UintRef {
     #[inline]
-    fn index_mut(&mut self, index: usize) -> &mut Limb {
-        self.limbs.index_mut(index)
-    }
+    fn index_mut(&mut self, index: usize) -> &mut Limb { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl ToOwned for UintRef {
     type Owned = BoxedUint;
 
-    fn to_owned(&self) -> BoxedUint {
-        BoxedUint::from(self)
-    }
+    fn to_owned(&self) -> BoxedUint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl ToUnsigned for UintRef {
     type Unsigned = BoxedUint;
 
-    fn to_unsigned(&self) -> Self::Unsigned {
-        BoxedUint::from(self)
-    }
+    fn to_unsigned(&self) -> Self::Unsigned { unreachable!() 
 
-    fn to_unsigned_zero(&self) -> Self::Unsigned {
-        BoxedUint::zero_with_precision(self.bits_precision())
-    }
+}
+
+    fn to_unsigned_zero(&self) -> Self::Unsigned { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UintRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "UintRef(0x{self:X})")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Binary for UintRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0b")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for limb in self.iter().rev() {
-            write!(f, "{:0width$b}", &limb.0, width = Limb::BITS as usize)?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for UintRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::LowerHex for UintRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0x")?;
-        }
-        for limb in self.iter().rev() {
-            write!(f, "{:0width$x}", &limb.0, width = Limb::BYTES * 2)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::UpperHex for UintRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            write!(f, "0x")?;
-        }
-        for limb in self.iter().rev() {
-            write!(f, "{:0width$X}", &limb.0, width = Limb::BYTES * 2)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }

@@ -24,10 +24,10 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> NegMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn neg_mod(&self, p: &NonZero<Self>) -> Self {
-        debug_assert!(self < p.as_ref());
-        self.neg_mod(p)
-    }
+    fn neg_mod(&self, p: &NonZero<Self>) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]
