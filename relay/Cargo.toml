@@ -16,7 +16,7 @@ rs_merkle = { git = "https://github.com/midnightntwrk/rs-merkle.git", rev = "7c9
 
 pallas = "0.33.0"
 clap = { workspace = true, default-features = true, features = ["derive", "env"] }
-env_logger = "0.11.8"
+env_logger = { version = "0.11.8", default-features = false, features = ["auto-color", "regex"] }
 log = { workspace = true, default-features = true, features = ["kv"] }
 serde = { workspace = true, default-features = true }
 serde_json = { workspace = true, default-features = true }
