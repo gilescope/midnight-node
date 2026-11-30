@@ -33,7 +33,7 @@ struct Value {
 	message_id: MessageId,
 }
 
-pub struct Entry<'a>(linked_hash_map::OccupiedEntry<'a, SurbId, Value, hashlink::DefaultHashBuilder>);
+pub struct Entry<'a>(linked_hash_map::OccupiedEntry<'a, SurbId, Value>);
 
 impl<'a> Entry<'a> {
 	pub fn keys(&self) -> &SurbPayloadEncryptionKeys { unreachable!() 
