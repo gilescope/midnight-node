@@ -169,10 +169,6 @@ default-features = false
 path = "../sc-sysinfo"
 default-features = true
 
-[dependencies.sc-virtualization]
-path = "../sc-virtualization"
-default-features = true
-
 [dependencies.serde]
 version = "1.0.214"
 default-features = true
@@ -255,10 +251,6 @@ default-features = true
 
 [dependencies.sp-version]
 path = "../sp-version"
-default-features = true
-
-[dependencies.sp-virtualization]
-path = "../sp-virtualization"
 default-features = true
 
 [dependencies.sp-wasm-interface]

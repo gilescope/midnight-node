@@ -83,7 +83,7 @@ version = "0.1"
 [dependencies.bollard]
 version = "0.21.0"
 features = [
-    "buildkit_providerless",
+    "ssl_providerless",
     "time",
 ]
 

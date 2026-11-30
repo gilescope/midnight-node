@@ -52,7 +52,6 @@ component-model = [
 demangle = [
     "std",
     "dep:rustc-demangle",
-    "dep:cpp_demangle",
 ]
 gc = []
 gc-drc = ["gc"]
@@ -74,10 +73,6 @@ path = "src/lib.rs"
 [dependencies.anyhow]
 version = "1.0.93"
 default-features = false
-
-[dependencies.cpp_demangle]
-version = "0.4.3"
-optional = true
 
 [dependencies.cranelift-bitset]
 version = "0.123.19"
