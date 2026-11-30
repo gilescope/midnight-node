@@ -70,7 +70,7 @@ default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.prost]
-version = "0.12.4"
+version = "0.13"
 
 [dependencies.sc-client-api]
 path = "../sc-client-api"
