@@ -59,14 +59,14 @@ impl<C: cfg::Config> super::FreeList<C> for TransferStack<C> {
 }
 
 impl<C> fmt::Debug for TransferStack<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TransferStack")
-            .field(
-                "head",
-                &format_args!("{:#0x}", &self.head.load(Ordering::Relaxed)),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(loom, test))]

@@ -50,121 +50,121 @@ impl Type<Postgres> for PgPath {
 }
 
 impl PgHasArrayType for PgPath {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_path")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgPath {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgPath::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgPath::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgPath {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("path"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
+
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for PgPath {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let closed = !s.contains('[');
-        let sanitised = s.replace(['(', ')', '[', ']', ' '], "");
-        let parts = sanitised.split(',').collect::<Vec<_>>();
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let mut points = vec![];
 
-        if parts.len() % 2 != 0 {
-            return Err(Error::Decode(
-                format!("Unmatched pair in PATH: {}", s).into(),
-            ));
-        }
 
-        for chunk in parts.chunks_exact(2) {
-            if let [x_str, y_str] = chunk {
-                let x = parse_float_from_str(x_str, "could not get x")?;
-                let y = parse_float_from_str(y_str, "could not get y")?;
 
-                let point = PgPoint { x, y };
-                points.push(point);
-            }
-        }
 
-        if !points.is_empty() {
-            return Ok(PgPath { points, closed });
-        }
 
-        Err(Error::Decode(
-            format!("could not get path from {}", s).into(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgPath {
-    fn header(&self) -> Header {
-        Header {
-            is_closed: self.closed,
-            length: self.points.len(),
-        }
-    }
+    fn header(&self) -> Header { unreachable!() 
 
-    fn from_bytes(mut bytes: &[u8]) -> Result<Self, BoxDynError> {
-        let header = Header::try_read(&mut bytes)?;
 
-        if bytes.len() != header.data_size() {
-            return Err(format!(
-                "expected {} bytes after header, got {}",
-                header.data_size(),
-                bytes.len()
-            )
-            .into());
-        }
 
-        if bytes.len() % BYTE_WIDTH * 2 != 0 {
-            return Err(format!(
-                "data length not divisible by pairs of {BYTE_WIDTH}: {}",
-                bytes.len()
-            )
-            .into());
-        }
 
-        let mut out_points = Vec::with_capacity(bytes.len() / (BYTE_WIDTH * 2));
+}
 
-        while bytes.has_remaining() {
-            let point = PgPoint {
-                x: bytes.get_f64(),
-                y: bytes.get_f64(),
-            };
-            out_points.push(point)
-        }
-        Ok(PgPath {
-            closed: header.is_closed,
-            points: out_points,
-        })
-    }
+    fn from_bytes(mut bytes: &[u8]) -> Result<Self, BoxDynError> { unreachable!() 
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> {
-        let header = self.header();
-        buff.reserve(header.data_size());
-        header.try_write(buff)?;
 
-        for point in &self.points {
-            buff.extend_from_slice(&point.x.to_be_bytes());
-            buff.extend_from_slice(&point.y.to_be_bytes());
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {
@@ -177,55 +177,55 @@ impl PgPath {
 impl Header {
     const HEADER_WIDTH: usize = mem::size_of::<i8>() + mem::size_of::<i32>();
 
-    fn data_size(&self) -> usize {
-        self.length * BYTE_WIDTH * 2
-    }
+    fn data_size(&self) -> usize { unreachable!() 
 
-    fn try_read(buf: &mut &[u8]) -> Result<Self, String> {
-        if buf.len() < Self::HEADER_WIDTH {
-            return Err(format!(
-                "expected PATH data to contain at least {} bytes, got {}",
-                Self::HEADER_WIDTH,
-                buf.len()
-            ));
-        }
-
-        let is_closed = buf.get_i8();
-        let length = buf.get_i32();
-
-        let length = usize::try_from(length).ok().ok_or_else(|| {
-            format!(
-                "received PATH data length: {length}. Expected length between 0 and {}",
-                usize::MAX
-            )
-        })?;
-
-        Ok(Self {
-            is_closed: is_closed != 0,
-            length,
-        })
-    }
-
-    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> {
-        let is_closed = self.is_closed as i8;
-
-        let length = i32::try_from(self.length).map_err(|_| {
-            format!(
-                "PATH length exceeds allowed maximum ({} > {})",
-                self.length,
-                i32::MAX
-            )
-        })?;
-
-        buff.extend(is_closed.to_be_bytes());
-        buff.extend(length.to_be_bytes());
-
-        Ok(())
-    }
 }
 
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> {
-    s.parse().map_err(|_| Error::Decode(error_msg.into()))
+    fn try_read(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
+
 }
 
 #[cfg(test)]

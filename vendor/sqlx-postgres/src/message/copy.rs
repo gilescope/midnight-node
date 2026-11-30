@@ -30,18 +30,18 @@ pub struct CopyDone;
 
 impl CopyResponseData {
     #[inline]
-    fn decode(mut buf: Bytes) -> Result<Self> {
-        let format = buf.get_i8();
-        let num_columns = buf.get_i16();
+    fn decode(mut buf: Bytes) -> Result<Self> { unreachable!() 
 
-        let format_codes = (0..num_columns).map(|_| buf.get_i16()).collect();
 
-        Ok(CopyResponseData {
-            format,
-            num_columns,
-            format_codes,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl BackendMessage for CopyInResponse {

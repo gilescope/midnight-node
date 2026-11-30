@@ -152,9 +152,9 @@ impl CommonState {
     /// Retrieves the ciphersuite agreed with the peer.
     ///
     /// This returns None until the ciphersuite is agreed.
-    pub fn negotiated_cipher_suite(&self) -> Option<SupportedCipherSuite> {
-        self.suite
-    }
+    pub fn negotiated_cipher_suite(&self) -> Option<SupportedCipherSuite> { unreachable!() 
+
+}
 
     /// Retrieves the key exchange group agreed with the peer.
     ///
@@ -165,19 +165,19 @@ impl CommonState {
     /// Similarly, if the [`CommonState::handshake_kind()`] is [`HandshakeKind::Resumed`]
     /// and the [`CommonState::protocol_version()`] is TLS 1.2, then no key exchange will have
     /// occurred and this function will return `None`.
-    pub fn negotiated_key_exchange_group(&self) -> Option<&'static dyn SupportedKxGroup> {
-        match self.kx_state {
-            KxState::Complete(group) => Some(group),
-            _ => None,
-        }
-    }
+    pub fn negotiated_key_exchange_group(&self) -> Option<&'static dyn SupportedKxGroup> { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the protocol version agreed with the peer.
     ///
     /// This returns `None` until the version is agreed.
-    pub fn protocol_version(&self) -> Option<ProtocolVersion> {
-        self.negotiated_version
-    }
+    pub fn protocol_version(&self) -> Option<ProtocolVersion> { unreachable!() 
+
+}
 
     /// Which kind of handshake was performed.
     ///
@@ -185,9 +185,9 @@ impl CommonState {
     ///
     /// This will return `None` before it is known which sort of
     /// handshake occurred.
-    pub fn handshake_kind(&self) -> Option<HandshakeKind> {
-        self.handshake_kind
-    }
+    pub fn handshake_kind(&self) -> Option<HandshakeKind> { unreachable!() 
+
+}
 
     pub(crate) fn is_tls13(&self) -> bool {
         matches!(self.negotiated_version, Some(ProtocolVersion::TLSv1_3))
@@ -237,85 +237,85 @@ impl CommonState {
     /// take the last sequence number allowed by the current keys.
     ///
     /// The key update then takes that sequence number instead.
-    pub(crate) fn request_key_update_for(&mut self, payload: OutboundChunks<'_>) {
-        let records = self
-            .message_fragmenter
-            .fragment_payload(
-                ContentType::ApplicationData,
-                ProtocolVersion::TLSv1_2,
-                payload,
-            )
-            .len();
+    pub(crate) fn request_key_update_for(&mut self, payload: OutboundChunks<'_>) { unreachable!() 
 
-        if records > 0
-            && self.negotiated_version == Some(ProtocolVersion::TLSv1_3)
-            && self.record_layer.write_seq() > 0
-            && self
-                .record_layer
-                .pre_encrypt_action(records as u64)
-                != PreEncryptAction::Nothing
-        {
-            // driven by caller, as we don't have the `State` here
-            self.refresh_traffic_keys_pending = true;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn write_plaintext(
         &mut self,
         payload: OutboundChunks<'_>,
         outgoing_tls: &mut [u8],
-    ) -> Result<usize, EncryptError> {
-        if payload.is_empty() {
-            return Ok(0);
-        }
+    ) -> Result<usize, EncryptError> { unreachable!() 
 
-        let fragments = self
-            .message_fragmenter
-            .fragment_payload(
-                ContentType::ApplicationData,
-                ProtocolVersion::TLSv1_2,
-                payload.clone(),
-            );
 
-        for f in 0..fragments.len() {
-            match self
-                .record_layer
-                .pre_encrypt_action(f as u64)
-            {
-                PreEncryptAction::Nothing => {}
-                PreEncryptAction::RefreshOrClose => match self.negotiated_version {
-                    Some(ProtocolVersion::TLSv1_3) => {
-                        // driven by caller, as we don't have the `State` here
-                        self.refresh_traffic_keys_pending = true;
-                    }
-                    _ => {
-                        error!(
-                            "traffic keys exhausted, closing connection to prevent security failure"
-                        );
-                        self.send_close_notify();
-                        return Err(EncryptError::EncryptExhausted);
-                    }
-                },
-                PreEncryptAction::Refuse => {
-                    return Err(EncryptError::EncryptExhausted);
-                }
-            }
-        }
 
-        self.perhaps_write_key_update();
 
-        self.check_required_size(outgoing_tls, fragments)?;
 
-        let fragments = self
-            .message_fragmenter
-            .fragment_payload(
-                ContentType::ApplicationData,
-                ProtocolVersion::TLSv1_2,
-                payload,
-            );
 
-        Ok(self.write_fragments(outgoing_tls, fragments))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Changing the keys must not span any fragmented handshake
     // messages.  Otherwise the defragmented messages will have
@@ -662,11 +662,11 @@ impl CommonState {
     pub(crate) fn eager_send_close_notify(
         &mut self,
         outgoing_tls: &mut [u8],
-    ) -> Result<usize, EncryptError> {
-        self.send_close_notify();
-        self.check_required_size(outgoing_tls, [].into_iter())?;
-        Ok(self.write_fragments(outgoing_tls, [].into_iter()))
-    }
+    ) -> Result<usize, EncryptError> { unreachable!() 
+
+
+
+}
 
     fn send_warning_alert_no_log(&mut self, desc: AlertDescription) {
         let m = Message::build_alert(AlertLevel::Warning, desc);
@@ -677,50 +677,50 @@ impl CommonState {
         &self,
         outgoing_tls: &mut [u8],
         fragments: impl Iterator<Item = OutboundPlainMessage<'a>>,
-    ) -> Result<(), EncryptError> {
-        let mut required_size = self.sendable_tls.len();
+    ) -> Result<(), EncryptError> { unreachable!() 
 
-        for m in fragments {
-            required_size += m.encoded_len(&self.record_layer);
-        }
 
-        if required_size > outgoing_tls.len() {
-            return Err(EncryptError::InsufficientSize(InsufficientSizeError {
-                required_size,
-            }));
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn write_fragments<'a>(
         &mut self,
         outgoing_tls: &mut [u8],
         fragments: impl Iterator<Item = OutboundPlainMessage<'a>>,
-    ) -> usize {
-        let mut written = 0;
+    ) -> usize { unreachable!() 
 
-        // Any pre-existing encrypted messages in `sendable_tls` must
-        // be output before encrypting any of the `fragments`.
-        while let Some(message) = self.sendable_tls.pop() {
-            let len = message.len();
-            outgoing_tls[written..written + len].copy_from_slice(&message);
-            written += len;
-        }
 
-        for m in fragments {
-            let em = self
-                .record_layer
-                .encrypt_outgoing(m)
-                .encode();
 
-            let len = em.len();
-            outgoing_tls[written..written + len].copy_from_slice(&em);
-            written += len;
-        }
 
-        written
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn set_max_fragment_size(&mut self, new: Option<usize>) -> Result<(), Error> {
         self.message_fragmenter
@@ -814,17 +814,17 @@ impl CommonState {
         self.send_plain(payload, Limit::Yes, sendable_plaintext)
     }
 
-    pub(crate) fn send_early_plaintext(&mut self, data: &[u8]) -> usize {
-        debug_assert!(self.early_traffic);
-        debug_assert!(self.record_layer.is_encrypting());
+    pub(crate) fn send_early_plaintext(&mut self, data: &[u8]) -> usize { unreachable!() 
 
-        if data.is_empty() {
-            // Don't send empty fragments.
-            return 0;
-        }
 
-        self.send_appdata_encrypt(data.into(), Limit::Yes, false)
-    }
+
+
+
+
+
+
+
+}
 
     /// Encrypt and send some plaintext `data`.  `limit` controls
     /// whether the per-connection buffer limits apply.
@@ -891,15 +891,15 @@ impl IoState {
     /// right now.  A non-zero value implies [`CommonState::wants_write`].
     ///
     /// [`Connection::write_tls`]: crate::Connection::write_tls
-    pub fn tls_bytes_to_write(&self) -> usize {
-        self.tls_bytes_to_write
-    }
+    pub fn tls_bytes_to_write(&self) -> usize { unreachable!() 
+
+}
 
     /// How many plaintext bytes could be obtained via [`std::io::Read`]
     /// without further I/O.
-    pub fn plaintext_bytes_to_read(&self) -> usize {
-        self.plaintext_bytes_to_read
-    }
+    pub fn plaintext_bytes_to_read(&self) -> usize { unreachable!() 
+
+}
 
     /// True if the peer has sent us a close_notify alert.  This is
     /// the TLS mechanism to securely half-close a TLS connection,

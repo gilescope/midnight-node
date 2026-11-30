@@ -158,28 +158,28 @@ where
     }
 
     /// Send a new SETTINGS frame with extended CONNECT protocol enabled.
-    pub(crate) fn set_enable_connect_protocol(&mut self) -> Result<(), UserError> {
-        let mut settings = frame::Settings::default();
-        settings.set_enable_connect_protocol(Some(1));
-        self.inner.settings.send_settings(settings)
-    }
+    pub(crate) fn set_enable_connect_protocol(&mut self) -> Result<(), UserError> { unreachable!() 
+
+
+
+}
 
     /// Returns the maximum number of concurrent streams that may be initiated
     /// by this peer.
-    pub(crate) fn max_send_streams(&self) -> usize {
-        self.inner.streams.max_send_streams()
-    }
+    pub(crate) fn max_send_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the maximum number of concurrent streams that may be initiated
     /// by the remote peer.
-    pub(crate) fn max_recv_streams(&self) -> usize {
-        self.inner.streams.max_recv_streams()
-    }
+    pub(crate) fn max_recv_streams(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize {
-        self.inner.streams.num_wired_streams()
-    }
+    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `Ready` when the connection is ready to receive a frame.
     ///
@@ -245,9 +245,9 @@ where
     }
 
     /// Checks if there are any streams
-    pub fn has_streams(&self) -> bool {
-        self.inner.streams.has_streams()
-    }
+    pub fn has_streams(&self) -> bool { unreachable!() 
+
+}
 
     /// Checks if there are any streams or references left
     pub fn has_streams_or_other_references(&self) -> bool {

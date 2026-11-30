@@ -490,9 +490,9 @@ where
         }
     }
 
-    fn is_mem_access(&self) -> bool {
-        todo!()
-    }
+    fn is_mem_access(&self) -> bool { unreachable!() 
+
+}
 
     fn gen_move(to_reg: Writable<Reg>, from_reg: Reg, ty: Type) -> Self {
         match ty {
@@ -565,9 +565,9 @@ where
         22
     }
 
-    fn ref_type_regclass(_settings: &settings::Flags) -> RegClass {
-        RegClass::Int
-    }
+    fn ref_type_regclass(_settings: &settings::Flags) -> RegClass { unreachable!() 
+
+}
 
     fn function_alignment() -> FunctionAlignment {
         FunctionAlignment {

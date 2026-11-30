@@ -30,18 +30,18 @@ pub enum PublicKey {
 
 impl PublicKey {
 	/// Protobuf-encode [`PublicKey`].
-	pub fn encode_protobuf(&self) -> Vec<u8> {
-		match self {
-			Self::Libp2p(public) => public.encode_protobuf(),
-		}
-	}
+	pub fn encode_protobuf(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
 	/// Get `PeerId` of the [`PublicKey`].
-	pub fn to_peer_id(&self) -> sc_network_types::PeerId {
-		match self {
-			Self::Libp2p(public) => public.to_peer_id().into(),
-		}
-	}
+	pub fn to_peer_id(&self) -> sc_network_types::PeerId { unreachable!() 
+
+
+
+}
 }
 
 /// Keypair.
@@ -52,16 +52,16 @@ pub enum Keypair {
 
 impl Keypair {
 	/// Generate ed25519 keypair.
-	pub fn generate_ed25519() -> Self {
-		Keypair::Libp2p(libp2p::identity::Keypair::generate_ed25519())
-	}
+	pub fn generate_ed25519() -> Self { unreachable!() 
+
+}
 
 	/// Get [`Keypair`]'s public key.
-	pub fn public(&self) -> PublicKey {
-		match self {
-			Keypair::Libp2p(keypair) => PublicKey::Libp2p(keypair.public()),
-		}
-	}
+	pub fn public(&self) -> PublicKey { unreachable!() 
+
+
+
+}
 }
 
 /// A result of signing a message with a network identity. Since `PeerId` is potentially a hash of a
@@ -77,22 +77,22 @@ pub struct Signature {
 
 impl Signature {
 	/// Create new [`Signature`].
-	pub fn new(public_key: PublicKey, bytes: Vec<u8>) -> Self {
-		Self { public_key, bytes }
-	}
+	pub fn new(public_key: PublicKey, bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 
 	/// Create a signature for a message with a given network identity.
 	pub fn sign_message(
 		message: impl AsRef<[u8]>,
 		keypair: &Keypair,
-	) -> Result<Self, SigningError> {
-		match keypair {
-			Keypair::Libp2p(keypair) => {
-				let public_key = keypair.public();
-				let bytes = keypair.sign(message.as_ref())?;
+	) -> Result<Self, SigningError> { unreachable!() 
 
-				Ok(Signature { public_key: PublicKey::Libp2p(public_key), bytes })
-			},
-		}
-	}
+
+
+
+
+
+
+
+}
 }

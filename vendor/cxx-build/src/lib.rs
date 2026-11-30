@@ -429,46 +429,46 @@ fn generate_bridge(prj: &Project, build: &mut Build, rust_source_file: &Path) ->
     Ok(())
 }
 
-fn best_effort_copy_headers(src: &Path, dst: &Path, max_depth: usize) {
-    // Not using crate::gen::fs because we aren't reporting the errors.
-    use std::fs;
+fn best_effort_copy_headers(src: &Path, dst: &Path, max_depth: usize) { unreachable!() 
 
-    let mut dst_created = false;
-    let Ok(mut entries) = fs::read_dir(src) else {
-        return;
-    };
 
-    while let Some(Ok(entry)) = entries.next() {
-        let file_name = entry.file_name();
-        if file_name.to_string_lossy().starts_with('.') {
-            continue;
-        }
-        match entry.file_type() {
-            Ok(file_type) if file_type.is_dir() && max_depth > 0 => {
-                let src = entry.path();
-                if src.join("Cargo.toml").exists() || src.join("CACHEDIR.TAG").exists() {
-                    continue;
-                }
-                let dst = dst.join(file_name);
-                best_effort_copy_headers(&src, &dst, max_depth - 1);
-            }
-            Ok(file_type) if file_type.is_file() => {
-                let src = entry.path();
-                match src.extension().and_then(OsStr::to_str) {
-                    Some("h" | "hh" | "hpp") => {}
-                    _ => continue,
-                }
-                if !dst_created && fs::create_dir_all(dst).is_err() {
-                    return;
-                }
-                dst_created = true;
-                let dst = dst.join(file_name);
-                let _ = fs::remove_file(&dst);
-                let _ = fs::copy(src, dst);
-            }
-            _ => {}
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn env_os(key: impl AsRef<OsStr>) -> Result<OsString> {

@@ -20,12 +20,12 @@ pub enum ProgramPoint {
 
 impl ProgramPoint {
     /// Get the instruction we know is inside.
-    pub fn unwrap_inst(self) -> Inst {
-        match self {
-            Self::Inst(x) => x,
-            Self::Block(x) => panic!("expected inst: {x}"),
-        }
-    }
+    pub fn unwrap_inst(self) -> Inst { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Inst> for ProgramPoint {
@@ -41,18 +41,18 @@ impl From<Block> for ProgramPoint {
 }
 
 impl fmt::Display for ProgramPoint {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Inst(x) => write!(f, "{x}"),
-            Self::Block(x) => write!(f, "{x}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for ProgramPoint {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ProgramPoint({self})")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

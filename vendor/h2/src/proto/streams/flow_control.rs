@@ -263,7 +263,7 @@ impl fmt::Display for Window {
 }
 
 impl From<Window> for isize {
-    fn from(w: Window) -> isize {
-        w.0 as isize
-    }
+    fn from(w: Window) -> isize { unreachable!() 
+
+}
 }

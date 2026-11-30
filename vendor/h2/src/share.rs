@@ -112,9 +112,9 @@ pub struct SendStream<B> {
 pub struct StreamId(u32);
 
 impl From<StreamId> for u32 {
-    fn from(src: StreamId) -> Self {
-        src.0
-    }
+    fn from(src: StreamId) -> Self { unreachable!() 
+
+}
 }
 
 /// Receives the body stream and trailers from the remote peer.
@@ -377,17 +377,17 @@ impl<B: Buf> SendStream<B> {
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> StreamId {
-        StreamId::from_internal(self.inner.stream_id())
-    }
+    pub fn stream_id(&self) -> StreamId { unreachable!() 
+
+}
 }
 
 // ===== impl StreamId =====
 
 impl StreamId {
-    pub(crate) fn from_internal(id: crate::frame::StreamId) -> Self {
-        StreamId(id.into())
-    }
+    pub(crate) fn from_internal(id: crate::frame::StreamId) -> Self { unreachable!() 
+
+}
 
     /// Returns the `u32` corresponding to this `StreamId`
     ///
@@ -397,9 +397,9 @@ impl StreamId {
     /// included as an inherent method because that implementation doesn't
     /// appear in rustdocs, as well as a way to force the type instead of
     /// relying on inference.
-    pub fn as_u32(&self) -> u32 {
-        (*self).into()
-    }
+    pub fn as_u32(&self) -> u32 { unreachable!() 
+
+}
 }
 // ===== impl RecvStream =====
 
@@ -409,14 +409,14 @@ impl RecvStream {
     }
 
     /// Get the next data frame.
-    pub async fn data(&mut self) -> Option<Result<Bytes, crate::Error>> {
-        crate::poll_fn(move |cx| self.poll_data(cx)).await
-    }
+    pub async fn data(&mut self) -> Option<Result<Bytes, crate::Error>> { unreachable!() 
+
+}
 
     /// Get optional trailers for this stream.
-    pub async fn trailers(&mut self) -> Result<Option<HeaderMap>, crate::Error> {
-        crate::poll_fn(move |cx| self.poll_trailers(cx)).await
-    }
+    pub async fn trailers(&mut self) -> Result<Option<HeaderMap>, crate::Error> { unreachable!() 
+
+}
 
     /// Poll for the next data frame.
     pub fn poll_data(&mut self, cx: &mut Context<'_>) -> Poll<Option<Result<Bytes, crate::Error>>> {
@@ -455,26 +455,26 @@ impl RecvStream {
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> StreamId {
-        self.inner.stream_id()
-    }
+    pub fn stream_id(&self) -> StreamId { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stream")]
 impl futures_core::Stream for RecvStream {
     type Item = Result<Bytes, crate::Error>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.poll_data(cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for RecvStream {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("RecvStream")
-            .field("inner", &self.inner)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl Drop for RecvStream {
@@ -497,21 +497,21 @@ impl FlowControl {
 
     /// Returns the stream ID of the stream whose capacity will
     /// be released by this `FlowControl`.
-    pub fn stream_id(&self) -> StreamId {
-        StreamId::from_internal(self.inner.stream_id())
-    }
+    pub fn stream_id(&self) -> StreamId { unreachable!() 
+
+}
 
     /// Get the current available capacity of data this stream *could* receive.
-    pub fn available_capacity(&self) -> isize {
-        self.inner.available_recv_capacity()
-    }
+    pub fn available_capacity(&self) -> isize { unreachable!() 
+
+}
 
     /// Get the currently *used* capacity for this stream.
     ///
     /// This is the amount of bytes that can be released back to the remote.
-    pub fn used_capacity(&self) -> usize {
-        self.inner.used_recv_capacity() as usize
-    }
+    pub fn used_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Release window capacity back to remote stream.
     ///
@@ -547,10 +547,10 @@ impl PingPong {
     }
 
     /// Send a PING frame and wait for the peer to send the pong.
-    pub async fn ping(&mut self, ping: Ping) -> Result<Pong, crate::Error> {
-        self.send_ping(ping)?;
-        crate::poll_fn(|cx| self.poll_pong(cx)).await
-    }
+    pub async fn ping(&mut self, ping: Ping) -> Result<Pong, crate::Error> { unreachable!() 
+
+
+}
 
     #[doc(hidden)]
     pub fn send_ping(&mut self, ping: Ping) -> Result<(), crate::Error> {
@@ -573,9 +573,9 @@ impl PingPong {
 }
 
 impl fmt::Debug for PingPong {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("PingPong").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl Ping =====
@@ -592,15 +592,15 @@ impl Ping {
 }
 
 impl fmt::Debug for Ping {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("Ping").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl Pong =====
 
 impl fmt::Debug for Pong {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("Pong").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

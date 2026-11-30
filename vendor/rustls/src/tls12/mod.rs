@@ -84,11 +84,11 @@ impl PartialEq for Tls12CipherSuite {
 }
 
 impl fmt::Debug for Tls12CipherSuite {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Tls12CipherSuite")
-            .field("suite", &self.common.suite)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// TLS1.2 per-connection keying material

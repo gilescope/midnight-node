@@ -38,15 +38,15 @@ pub trait LocalMetric {
 pub trait MayFlush: LocalMetric {
     /// If the LocalMetric is already flushed in last `flush_interval_sec` seconds, then do nothing,
     /// else flush and update last flush time.
-    fn try_flush(&self, last_flush: &Cell<u64>, flush_interval_millis: u64) {
-        let now = timer::recent_millis();
-        let last_tick = last_flush.get();
-        if now < last_tick + flush_interval_millis {
-            return;
-        }
-        self.flush();
-        last_flush.set(now);
-    }
+    fn try_flush(&self, last_flush: &Cell<u64>, flush_interval_millis: u64) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Open to implementation to fill try_flush parameters
     fn may_flush(&self);
@@ -123,22 +123,22 @@ impl Opts {
     }
 
     /// `namespace` sets the namespace.
-    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self {
-        self.namespace = namespace.into();
-        self
-    }
+    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self { unreachable!() 
+
+
+}
 
     /// `subsystem` sets the sub system.
-    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self {
-        self.subsystem = subsystem.into();
-        self
-    }
+    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self { unreachable!() 
+
+
+}
 
     /// `const_labels` sets the const labels.
-    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self {
-        self.const_labels = const_labels;
-        self
-    }
+    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self { unreachable!() 
+
+
+}
 
     /// `const_label` adds a const label.
     pub fn const_label<S1: Into<String>, S2: Into<String>>(mut self, name: S1, value: S2) -> Self {

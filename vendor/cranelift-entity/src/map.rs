@@ -107,9 +107,9 @@ where
     }
 
     /// Iterate over all the keys and values in this map, mutable edition.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut::new(self.elems.iter_mut())
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+
+}
 
     /// Iterate over all the keys in this map.
     pub fn keys(&self) -> Keys<K> {
@@ -122,9 +122,9 @@ where
     }
 
     /// Iterate over all the values in this map, mutable edition.
-    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> {
-        self.elems.iter_mut()
-    }
+    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> { unreachable!() 
+
+}
 
     /// Resize the map to have `n` entries by adding default entries as needed.
     pub fn resize(&mut self, n: usize) {
@@ -205,13 +205,13 @@ where
     K: EntityRef,
     V: Clone + PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        let min_size = min(self.elems.len(), other.elems.len());
-        self.default == other.default
-            && self.elems[..min_size] == other.elems[..min_size]
-            && self.elems[min_size..].iter().all(|e| *e == self.default)
-            && other.elems[min_size..].iter().all(|e| *e == other.default)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V> Eq for SecondaryMap<K, V>

@@ -69,17 +69,17 @@ impl<T> AddressExt for *const T {
 	type Permission = Const;
 	type Referent = T;
 
-	unsafe fn into_address(self) -> Address<Const, T> {
-		if cfg!(debug_assertions) {
-			self.try_conv::<Address<_, _>>()
-				.unwrap_or_else(|err| panic!("{}", err))
-				.pipe(check_alignment)
-				.unwrap_or_else(|err| panic!("{}", err))
-		}
-		else {
-			Address::new(NonNull::new_unchecked(self as *mut T))
-		}
-	}
+	unsafe fn into_address(self) -> Address<Const, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -105,9 +105,9 @@ impl<T> AddressExt for &T {
 	type Permission = Const;
 	type Referent = T;
 
-	unsafe fn into_address(self) -> Address<Self::Permission, Self::Referent> {
-		self.into()
-	}
+	unsafe fn into_address(self) -> Address<Self::Permission, Self::Referent> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -115,9 +115,9 @@ impl<T> AddressExt for &mut T {
 	type Permission = Mut;
 	type Referent = T;
 
-	unsafe fn into_address(self) -> Address<Self::Permission, Self::Referent> {
-		self.into()
-	}
+	unsafe fn into_address(self) -> Address<Self::Permission, Self::Referent> { unreachable!() 
+
+}
 }
 
 /// The error produced when an address is insufficiently aligned to the width of

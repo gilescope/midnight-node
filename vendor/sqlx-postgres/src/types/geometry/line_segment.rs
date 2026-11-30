@@ -43,93 +43,93 @@ impl Type<Postgres> for PgLSeg {
 }
 
 impl PgHasArrayType for PgLSeg {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_lseg")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgLSeg {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgLSeg::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgLSeg::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgLSeg {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("lseg"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
+
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for PgLSeg {
     type Err = BoxDynError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let sanitised = s.replace(['(', ')', '[', ']', ' '], "");
-        let mut parts = sanitised.split(',');
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let start_x = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get start_x from {}", ERROR, s))?;
 
-        let start_y = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get start_y from {}", ERROR, s))?;
 
-        let end_x = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get end_x from {}", ERROR, s))?;
 
-        let end_y = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get end_y from {}", ERROR, s))?;
 
-        if parts.next().is_some() {
-            return Err(format!("{}: too many numbers inputted in {}", ERROR, s).into());
-        }
 
-        Ok(PgLSeg {
-            start_x,
-            start_y,
-            end_x,
-            end_y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgLSeg {
-    fn from_bytes(mut bytes: &[u8]) -> Result<PgLSeg, BoxDynError> {
-        let start_x = bytes.get_f64();
-        let start_y = bytes.get_f64();
-        let end_x = bytes.get_f64();
-        let end_y = bytes.get_f64();
+    fn from_bytes(mut bytes: &[u8]) -> Result<PgLSeg, BoxDynError> { unreachable!() 
 
-        Ok(PgLSeg {
-            start_x,
-            start_y,
-            end_x,
-            end_y,
-        })
-    }
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> {
-        buff.extend_from_slice(&self.start_x.to_be_bytes());
-        buff.extend_from_slice(&self.start_y.to_be_bytes());
-        buff.extend_from_slice(&self.end_x.to_be_bytes());
-        buff.extend_from_slice(&self.end_y.to_be_bytes());
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {

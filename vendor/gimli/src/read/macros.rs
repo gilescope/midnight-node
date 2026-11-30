@@ -30,9 +30,9 @@ where
     /// # let read_section_somehow = || &buf;
     /// let debug_str = DebugMacinfo::new(read_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(macinfo_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(macinfo_section, endian))
-    }
+    pub fn new(macinfo_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugMacinfo<R> {
@@ -56,15 +56,15 @@ impl<R: Reader> DebugMacinfo<R> {
     /// }
     /// # Ok(()) }
     /// ```
-    pub fn get_macinfo(&self, offset: DebugMacinfoOffset<R::Offset>) -> Result<MacroIter<R>> {
-        let mut input = self.section.clone();
-        input.skip(offset.0)?;
-        Ok(MacroIter {
-            input,
-            format: Format::Dwarf32,
-            is_macro: false,
-        })
-    }
+    pub fn get_macinfo(&self, offset: DebugMacinfoOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DebugMacinfo<T> {
@@ -76,9 +76,9 @@ impl<T> DebugMacinfo<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugMacinfo<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugMacinfo<R> {
@@ -86,9 +86,9 @@ impl<R> Section<R> for DebugMacinfo<R> {
         SectionId::DebugMacinfo
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugMacinfo<R> {
@@ -123,9 +123,9 @@ where
     /// # let read_section_somehow = || &buf;
     /// let debug_str = DebugMacro::new(read_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(macro_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(macro_section, endian))
-    }
+    pub fn new(macro_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugMacro<R> {
@@ -149,16 +149,16 @@ impl<R: Reader> DebugMacro<R> {
     /// }
     /// # Ok(()) }
     /// ```
-    pub fn get_macros(&self, offset: DebugMacroOffset<R::Offset>) -> Result<MacroIter<R>> {
-        let mut input = self.section.clone();
-        input.skip(offset.0)?;
-        let header = MacroUnitHeader::parse(&mut input)?;
-        Ok(MacroIter {
-            input,
-            format: header.format(),
-            is_macro: true,
-        })
-    }
+    pub fn get_macros(&self, offset: DebugMacroOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DebugMacro<T> {
@@ -170,9 +170,9 @@ impl<T> DebugMacro<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugMacro<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugMacro<R> {
@@ -180,9 +180,9 @@ impl<R> Section<R> for DebugMacro<R> {
         SectionId::DebugMacro
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugMacro<R> {
@@ -206,37 +206,37 @@ impl<R: Reader> MacroUnitHeader<R> {
     const DEBUG_LINE_OFFSET_FLAG: u8 = 0b0000_0010;
     const OPCODE_OPERANDS_TABLE_FLAG: u8 = 0b0000_0100;
 
-    fn parse(input: &mut R) -> Result<Self> {
-        let version = input.read_u16()?;
-        let flags = input.read_u8()?;
-        let format = if flags & Self::OFFSET_SIZE_FLAG == 0 {
-            Format::Dwarf32
-        } else {
-            Format::Dwarf64
-        };
-        let _debug_line_offset = if flags & Self::DEBUG_LINE_OFFSET_FLAG != 0 {
-            DebugLineOffset(input.read_offset(format)?)
-        } else {
-            DebugLineOffset(R::Offset::from_u64(0)?)
-        };
-        // if the opcode operands table flag is set, there is a table in the header which currently isn't parsed
-        if flags & Self::OPCODE_OPERANDS_TABLE_FLAG != 0 {
-            return Err(Error::UnsupportedOpcodeOperandsTable);
-        }
-        Ok(MacroUnitHeader {
-            _version: version,
-            flags,
-            _debug_line_offset,
-        })
-    }
+    fn parse(input: &mut R) -> Result<Self> { unreachable!() 
 
-    fn format(&self) -> Format {
-        if self.flags & Self::OFFSET_SIZE_FLAG == 0 {
-            Format::Dwarf32
-        } else {
-            Format::Dwarf64
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn format(&self) -> Format { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A string in a macro entry.
@@ -259,17 +259,17 @@ where
 
 impl<R: Reader> MacroString<R> {
     /// Get the string slice from the macro entry.
-    pub fn string(&self, unit: UnitRef<'_, R>) -> Result<R> {
-        match self {
-            MacroString::Direct(s) => Ok(s.clone()),
-            MacroString::StringPointer(offset) => unit.string(*offset),
-            MacroString::IndirectStringPointer(index) => {
-                let str_offset = unit.string_offset(*index)?;
-                unit.string(str_offset)
-            }
-            MacroString::Supplementary(offset) => unit.sup_string(*offset),
-        }
-    }
+    pub fn string(&self, unit: UnitRef<'_, R>) -> Result<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// an Entry in the `.debug_macro` section.
@@ -332,109 +332,109 @@ pub struct MacroIter<R: Reader> {
 
 impl<R: Reader> MacroIter<R> {
     /// Advance the iterator to the next entry in the `.debug_macro` section.
-    pub fn next(&mut self) -> Result<Option<MacroEntry<R>>> {
-        // DW_MACINFO_* and DW_MACRO_* have the same values, so we can use the same parsing logic.
-        let macro_type = DwMacro(self.input.read_u8()?);
-        match macro_type {
-            DwMacro(0) => {
-                self.input.empty();
-                Ok(None)
-            }
-            constants::DW_MACRO_define => {
-                let line = self.input.read_uleb128()?;
-                let text = self.input.read_null_terminated_slice()?;
-                Ok(Some(MacroEntry::Define {
-                    line,
-                    text: MacroString::Direct(text),
-                }))
-            }
-            constants::DW_MACRO_undef => {
-                let line = self.input.read_uleb128()?;
-                let name = self.input.read_null_terminated_slice()?;
-                Ok(Some(MacroEntry::Undef {
-                    line,
-                    name: MacroString::Direct(name),
-                }))
-            }
-            constants::DW_MACRO_start_file => {
-                let line = self.input.read_uleb128()?;
-                let file = self.input.read_uleb128()?;
-                Ok(Some(MacroEntry::StartFile { line, file }))
-            }
-            constants::DW_MACRO_end_file => Ok(Some(MacroEntry::EndFile)),
-            constants::DW_MACRO_define_strp if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let text_offset = DebugStrOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::Define {
-                    line,
-                    text: MacroString::StringPointer(text_offset),
-                }))
-            }
-            constants::DW_MACRO_undef_strp if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let name_offset = DebugStrOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::Undef {
-                    line,
-                    name: MacroString::StringPointer(name_offset),
-                }))
-            }
-            constants::DW_MACRO_import if self.is_macro => {
-                let offset = DebugMacroOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::Import { offset }))
-            }
-            constants::DW_MACRO_define_sup if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let text_offset = DebugStrOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::Define {
-                    line,
-                    text: MacroString::Supplementary(text_offset),
-                }))
-            }
-            constants::DW_MACRO_undef_sup if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let name_offset = DebugStrOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::Undef {
-                    line,
-                    name: MacroString::Supplementary(name_offset),
-                }))
-            }
-            constants::DW_MACRO_import_sup if self.is_macro => {
-                let offset = DebugMacroOffset(self.input.read_offset(self.format)?);
-                Ok(Some(MacroEntry::ImportSup { offset }))
-            }
-            constants::DW_MACRO_define_strx if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let index = self.input.read_uleb128().and_then(R::Offset::from_u64)?;
-                let text_index = DebugStrOffsetsIndex(index);
-                Ok(Some(MacroEntry::Define {
-                    line,
-                    text: MacroString::IndirectStringPointer(text_index),
-                }))
-            }
-            constants::DW_MACRO_undef_strx if self.is_macro => {
-                let line = self.input.read_uleb128()?;
-                let index = self.input.read_uleb128().and_then(R::Offset::from_u64)?;
-                let name_index = DebugStrOffsetsIndex(index);
-                Ok(Some(MacroEntry::Undef {
-                    line,
-                    name: MacroString::IndirectStringPointer(name_index),
-                }))
-            }
-            _ => {
-                if self.is_macro {
-                    self.input.empty();
-                    Err(Error::InvalidMacroType(macro_type))
-                } else if macro_type.0 == constants::DW_MACINFO_vendor_ext.0 {
-                    let numeric = self.input.read_uleb128()?;
-                    let string = self.input.read_null_terminated_slice()?;
-                    Ok(Some(MacroEntry::VendorExt { numeric, string }))
-                } else {
-                    self.input.empty();
-                    Err(Error::InvalidMacinfoType(DwMacinfo(macro_type.0)))
-                }
-            }
-        }
-    }
+    pub fn next(&mut self) -> Result<Option<MacroEntry<R>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -442,9 +442,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for MacroIter<R> {
     type Item = MacroEntry<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Error> {
-        MacroIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

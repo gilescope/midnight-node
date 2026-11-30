@@ -12,9 +12,9 @@ type AnyMap = HashMap<TypeId, Box<dyn AnyClone + Send + Sync>, BuildHasherDefaul
 struct IdHasher(u64);
 
 impl Hasher for IdHasher {
-    fn write(&mut self, _: &[u8]) {
-        unreachable!("TypeId calls write_u64");
-    }
+    fn write(&mut self, _: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(&mut self, id: u64) {
@@ -116,9 +116,9 @@ impl Extensions {
     ///
     /// assert_eq!(*ext.get::<i32>().unwrap(), 3);
     /// ```
-    pub fn get_or_insert<T: Clone + Send + Sync + 'static>(&mut self, value: T) -> &mut T {
-        self.get_or_insert_with(|| value)
-    }
+    pub fn get_or_insert<T: Clone + Send + Sync + 'static>(&mut self, value: T) -> &mut T { unreachable!() 
+
+}
 
     /// Get a mutable reference to a type, inserting the value created by `f` if not already present
     /// on this `Extensions`.
@@ -135,14 +135,14 @@ impl Extensions {
     pub fn get_or_insert_with<T: Clone + Send + Sync + 'static, F: FnOnce() -> T>(
         &mut self,
         f: F,
-    ) -> &mut T {
-        let out = self
-            .map
-            .get_or_insert_with(Box::default)
-            .entry(TypeId::of::<T>())
-            .or_insert_with(|| Box::new(f()));
-        (**out).as_any_mut().downcast_mut().unwrap()
-    }
+    ) -> &mut T { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get a mutable reference to a type, inserting the type's default value if not already present
     /// on this `Extensions`.
@@ -156,9 +156,9 @@ impl Extensions {
     ///
     /// assert_eq!(*ext.get::<i32>().unwrap(), 2);
     /// ```
-    pub fn get_or_insert_default<T: Default + Clone + Send + Sync + 'static>(&mut self) -> &mut T {
-        self.get_or_insert_with(T::default)
-    }
+    pub fn get_or_insert_default<T: Default + Clone + Send + Sync + 'static>(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Remove a type from this `Extensions`.
     ///
@@ -211,9 +211,9 @@ impl Extensions {
     /// assert!(!ext.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.as_ref().map_or(true, |map| map.is_empty())
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the number of extensions available.
     ///
@@ -227,9 +227,9 @@ impl Extensions {
     /// assert_eq!(ext.len(), 1);
     /// ```
     #[inline]
-    pub fn len(&self) -> usize {
-        self.map.as_ref().map_or(0, |map| map.len())
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Extends `self` with another `Extensions`.
     ///
@@ -254,35 +254,35 @@ impl Extensions {
     /// assert_eq!(ext_a.get::<u16>(), Some(&16u16));
     /// assert_eq!(ext_a.get::<&'static str>().copied(), Some("hello"));
     /// ```
-    pub fn extend(&mut self, other: Self) {
-        if let Some(other) = other.map {
-            if let Some(map) = &mut self.map {
-                map.extend(*other);
-            } else {
-                self.map = Some(other);
-            }
-        }
-    }
+    pub fn extend(&mut self, other: Self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Extensions {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        struct TypeName(&'static str);
-        impl fmt::Debug for TypeName {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.write_str(self.0)
-            }
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        let mut set = f.debug_set();
-        if let Some(map) = &self.map {
-            set.entries(
-                map.values()
-                    .map(|any_clone| TypeName(any_clone.as_ref().type_name())),
-            );
-        }
-        set.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 trait AnyClone: Any {

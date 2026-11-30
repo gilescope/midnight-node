@@ -80,20 +80,20 @@ pub use self::original_uri::OriginalUri;
 pub use self::ws::WebSocketUpgrade;
 
 // this is duplicated in `axum-extra/src/extract/form.rs`
-pub(super) fn has_content_type(headers: &HeaderMap, expected_content_type: &mime::Mime) -> bool {
-    let content_type = if let Some(content_type) = headers.get(header::CONTENT_TYPE) {
-        content_type
-    } else {
-        return false;
-    };
+pub(super) fn has_content_type(headers: &HeaderMap, expected_content_type: &mime::Mime) -> bool { unreachable!() 
 
-    let content_type = if let Ok(content_type) = content_type.to_str() {
-        content_type
-    } else {
-        return false;
-    };
 
-    content_type.starts_with(expected_content_type.as_ref())
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

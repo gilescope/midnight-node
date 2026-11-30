@@ -7,11 +7,11 @@ use core::marker;
 pub(crate) struct ExecutingPc;
 
 impl ExecutingPc {
-    pub(crate) fn as_ref(&self) -> ExecutingPcRef<'_> {
-        ExecutingPcRef {
-            _marker: marker::PhantomData,
-        }
-    }
+    pub(crate) fn as_ref(&self) -> ExecutingPcRef<'_> { unreachable!() 
+
+
+
+}
 
     pub(crate) fn set_done(&self) {}
 }
@@ -23,7 +23,7 @@ pub(crate) struct ExecutingPcRef<'a> {
 }
 
 impl ExecutingPcRef<'_> {
-    pub(crate) fn record(&self, pc: usize) {
-        let _ = pc;
-    }
+    pub(crate) fn record(&self, pc: usize) { unreachable!() 
+
+}
 }

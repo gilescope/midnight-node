@@ -55,20 +55,20 @@ impl TransactionManager for PgTransactionManager {
         })
     }
 
-    fn rollback(conn: &mut PgConnection) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move {
-            if conn.inner.transaction_depth > 0 {
-                conn.execute(&*rollback_ansi_transaction_sql(
-                    conn.inner.transaction_depth,
-                ))
-                .await?;
+    fn rollback(conn: &mut PgConnection) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
 
-                conn.inner.transaction_depth -= 1;
-            }
 
-            Ok(())
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn start_rollback(conn: &mut PgConnection) {
         if conn.inner.transaction_depth > 0 {
@@ -79,9 +79,9 @@ impl TransactionManager for PgTransactionManager {
         }
     }
 
-    fn get_transaction_depth(conn: &<Self::Database as Database>::Connection) -> usize {
-        conn.inner.transaction_depth
-    }
+    fn get_transaction_depth(conn: &<Self::Database as Database>::Connection) -> usize { unreachable!() 
+
+}
 }
 
 struct Rollback<'c> {

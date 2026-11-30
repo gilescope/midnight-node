@@ -39,18 +39,18 @@ impl ClientCertVerifierBuilder {
     pub(crate) fn new(
         roots: Arc<RootCertStore>,
         supported_algs: WebPkiSupportedAlgorithms,
-    ) -> Self {
-        Self {
-            root_hint_subjects: roots.subjects(),
-            roots,
-            crls: Vec::new(),
-            anon_policy: AnonymousClientPolicy::Deny,
-            revocation_check_depth: RevocationCheckDepth::Chain,
-            unknown_revocation_policy: UnknownStatusPolicy::Deny,
-            revocation_expiration_policy: ExpirationPolicy::Ignore,
-            supported_algs,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clear the list of trust anchor hint subjects.
     ///
@@ -61,10 +61,10 @@ impl ClientCertVerifierBuilder {
     ///
     /// See [`ClientCertVerifier::root_hint_subjects`] for more information on
     /// circumstances where you may want to clear the default hint subjects.
-    pub fn clear_root_hint_subjects(mut self) -> Self {
-        self.root_hint_subjects = Vec::default();
-        self
-    }
+    pub fn clear_root_hint_subjects(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Add additional [`DistinguishedName`]s to the list of trust anchor hint subjects.
     ///
@@ -78,10 +78,10 @@ impl ClientCertVerifierBuilder {
     pub fn add_root_hint_subjects(
         mut self,
         subjects: impl IntoIterator<Item = DistinguishedName>,
-    ) -> Self {
-        self.root_hint_subjects.extend(subjects);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Verify the revocation state of presented client certificates against the provided
     /// certificate revocation lists (CRLs). Calling `with_crls` multiple times appends the
@@ -99,10 +99,10 @@ impl ClientCertVerifierBuilder {
     pub fn with_crls(
         mut self,
         crls: impl IntoIterator<Item = CertificateRevocationListDer<'static>>,
-    ) -> Self {
-        self.crls.extend(crls);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Only check the end entity certificate revocation status when using CRLs.
     ///
@@ -113,19 +113,19 @@ impl ClientCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect. Neither the end entity certificate
     /// or any intermediates will have revocation status checked.
-    pub fn only_check_end_entity_revocation(mut self) -> Self {
-        self.revocation_check_depth = RevocationCheckDepth::EndEntity;
-        self
-    }
+    pub fn only_check_end_entity_revocation(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Allow unauthenticated clients to connect.
     ///
     /// Clients that offer a client certificate issued by a trusted root, and clients that offer no
     /// client certificate will be allowed to connect.
-    pub fn allow_unauthenticated(mut self) -> Self {
-        self.anon_policy = AnonymousClientPolicy::Allow;
-        self
-    }
+    pub fn allow_unauthenticated(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Allow unknown certificate revocation status when using CRLs.
     ///
@@ -135,10 +135,10 @@ impl ClientCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect as revocation status checks
     /// are not performed.
-    pub fn allow_unknown_revocation_status(mut self) -> Self {
-        self.unknown_revocation_policy = UnknownStatusPolicy::Allow;
-        self
-    }
+    pub fn allow_unknown_revocation_status(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Enforce the CRL nextUpdate field (i.e. expiration)
     ///
@@ -148,10 +148,10 @@ impl ClientCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect as revocation status checks
     /// are not performed.
-    pub fn enforce_revocation_expiration(mut self) -> Self {
-        self.revocation_expiration_policy = ExpirationPolicy::Enforce;
-        self
-    }
+    pub fn enforce_revocation_expiration(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Build a client certificate verifier. The built verifier will be used for the server to offer
     /// client certificate authentication, to control how offered client certificates are validated,
@@ -169,22 +169,22 @@ impl ClientCertVerifierBuilder {
     /// This function will return a [`VerifierBuilderError`] if:
     /// 1. No trust anchors have been provided.
     /// 2. DER encoded CRLs have been provided that can not be parsed successfully.
-    pub fn build(self) -> Result<Arc<dyn ClientCertVerifier>, VerifierBuilderError> {
-        if self.roots.is_empty() {
-            return Err(VerifierBuilderError::NoRootAnchors);
-        }
+    pub fn build(self) -> Result<Arc<dyn ClientCertVerifier>, VerifierBuilderError> { unreachable!() 
 
-        Ok(Arc::new(WebPkiClientVerifier::new(
-            self.roots,
-            self.root_hint_subjects,
-            parse_crls(self.crls)?,
-            self.revocation_check_depth,
-            self.unknown_revocation_policy,
-            self.revocation_expiration_policy,
-            self.anon_policy,
-            self.supported_algs,
-        )))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A client certificate verifier that uses the `webpki` crate[^1] to perform client certificate
@@ -271,12 +271,12 @@ impl WebPkiClientVerifier {
     /// Use [`Self::builder_with_provider`] if you wish to specify an explicit provider.
     ///
     /// For more information, see the [`ClientCertVerifierBuilder`] documentation.
-    pub fn builder(roots: Arc<RootCertStore>) -> ClientCertVerifierBuilder {
-        Self::builder_with_provider(
-            roots,
-            CryptoProvider::get_default_or_install_from_crate_features().clone(),
-        )
-    }
+    pub fn builder(roots: Arc<RootCertStore>) -> ClientCertVerifierBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Create a builder for the `webpki` client certificate verifier configuration using
     /// a specified [`CryptoProvider`].
@@ -291,18 +291,18 @@ impl WebPkiClientVerifier {
     pub fn builder_with_provider(
         roots: Arc<RootCertStore>,
         provider: Arc<CryptoProvider>,
-    ) -> ClientCertVerifierBuilder {
-        ClientCertVerifierBuilder::new(roots, provider.signature_verification_algorithms)
-    }
+    ) -> ClientCertVerifierBuilder { unreachable!() 
+
+}
 
     /// Create a new `WebPkiClientVerifier` that disables client authentication. The server will
     /// not offer client authentication and anonymous clients will be accepted.
     ///
     /// This is in contrast to using `WebPkiClientVerifier::builder().allow_unauthenticated().build()`,
     /// which will produce a verifier that will offer client authentication, but not require it.
-    pub fn no_client_auth() -> Arc<dyn ClientCertVerifier> {
-        Arc::new(NoClientAuth {})
-    }
+    pub fn no_client_auth() -> Arc<dyn ClientCertVerifier> { unreachable!() 
+
+}
 
     /// Construct a new `WebpkiClientVerifier`.
     ///
@@ -327,96 +327,96 @@ impl WebPkiClientVerifier {
         revocation_expiration_policy: ExpirationPolicy,
         anonymous_policy: AnonymousClientPolicy,
         supported_algs: WebPkiSupportedAlgorithms,
-    ) -> Self {
-        Self {
-            roots,
-            root_hint_subjects,
-            crls,
-            revocation_check_depth,
-            unknown_revocation_policy,
-            revocation_expiration_policy,
-            anonymous_policy,
-            supported_algs,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ClientCertVerifier for WebPkiClientVerifier {
-    fn offer_client_auth(&self) -> bool {
-        true
-    }
+    fn offer_client_auth(&self) -> bool { unreachable!() 
 
-    fn client_auth_mandatory(&self) -> bool {
-        match self.anonymous_policy {
-            AnonymousClientPolicy::Allow => false,
-            AnonymousClientPolicy::Deny => true,
-        }
-    }
+}
 
-    fn root_hint_subjects(&self) -> &[DistinguishedName] {
-        &self.root_hint_subjects
-    }
+    fn client_auth_mandatory(&self) -> bool { unreachable!() 
+
+
+
+
+}
+
+    fn root_hint_subjects(&self) -> &[DistinguishedName] { unreachable!() 
+
+}
 
     fn verify_client_cert(
         &self,
         end_entity: &CertificateDer<'_>,
         intermediates: &[CertificateDer<'_>],
         now: UnixTime,
-    ) -> Result<ClientCertVerified, Error> {
-        let cert = ParsedCertificate::try_from(end_entity)?;
+    ) -> Result<ClientCertVerified, Error> { unreachable!() 
 
-        let crl_refs = self.crls.iter().collect::<Vec<_>>();
 
-        let revocation = if self.crls.is_empty() {
-            None
-        } else {
-            Some(
-                webpki::RevocationOptionsBuilder::new(&crl_refs)
-                    // Note: safe to unwrap here - new is only fallible if no CRLs are provided
-                    //       and we verify this above.
-                    .unwrap()
-                    .with_depth(self.revocation_check_depth)
-                    .with_status_policy(self.unknown_revocation_policy)
-                    .with_expiration_policy(self.revocation_expiration_policy)
-                    .build(),
-            )
-        };
 
-        cert.0
-            .verify_for_usage(
-                self.supported_algs.all,
-                &self.roots.roots,
-                intermediates,
-                now,
-                webpki::KeyUsage::client_auth(),
-                revocation,
-                None,
-            )
-            .map_err(pki_error)
-            .map(|_| ClientCertVerified::assertion())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn verify_tls12_signature(
         &self,
         message: &[u8],
         cert: &CertificateDer<'_>,
         dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> {
-        verify_tls12_signature(message, cert, dss, &self.supported_algs)
-    }
+    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
+
+}
 
     fn verify_tls13_signature(
         &self,
         message: &[u8],
         cert: &CertificateDer<'_>,
         dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> {
-        verify_tls13_signature(message, cert, dss, &self.supported_algs)
-    }
+    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
 
-    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
-        self.supported_algs.supported_schemes()
-    }
+}
+
+    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> { unreachable!() 
+
+}
 }
 
 /// Controls how the [WebPkiClientVerifier] handles anonymous clients.

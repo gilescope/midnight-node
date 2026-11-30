@@ -112,9 +112,9 @@ where
 	/// New revalidation queue without background worker.
 	///
 	/// All validation requests will be blocking.
-	pub fn new() -> Self {
-		Self { background: None }
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// New revalidation queue with background worker.
 	///

@@ -1408,12 +1408,12 @@ pub mod opcode;
 pub use opcode::*;
 
 #[cfg(any(feature = "encode", feature = "decode"))]
-pub(crate) unsafe fn unreachable_unchecked<T>() -> T {
-    #[cfg(debug_assertions)]
-    unreachable!();
+pub(crate) unsafe fn unreachable_unchecked<T>() -> T { unreachable!() 
 
-    #[cfg(not(debug_assertions))]
-    unsafe {
-        core::hint::unreachable_unchecked()
-    }
+
+
+
+
+
+
 }

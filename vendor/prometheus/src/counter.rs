@@ -77,14 +77,14 @@ impl<P: Atomic> GenericCounter<P> {
 
     /// Restart the counter, resetting its value back to 0.
     #[inline]
-    pub fn reset(&self) {
-        self.v.set(P::T::from_i64(0))
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     /// Return a [`GenericLocalCounter`] for single thread usage.
-    pub fn local(&self) -> GenericLocalCounter<P> {
-        GenericLocalCounter::new(self.clone())
-    }
+    pub fn local(&self) -> GenericLocalCounter<P> { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> Collector for GenericCounter<P> {
@@ -117,9 +117,9 @@ impl<P: Atomic> CounterVecBuilder<P> {
 }
 
 impl<P: Atomic> Clone for CounterVecBuilder<P> {
-    fn clone(&self) -> Self {
-        Self::new()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> MetricVecBuilder for CounterVecBuilder<P> {
@@ -158,9 +158,9 @@ impl<P: Atomic> GenericCounterVec<P> {
     }
 
     /// Return a [`GenericLocalCounterVec`] for single thread usage.
-    pub fn local(&self) -> GenericLocalCounterVec<P> {
-        GenericLocalCounterVec::new(self.clone())
-    }
+    pub fn local(&self) -> GenericLocalCounterVec<P> { unreachable!() 
+
+}
 }
 
 /// The underlying implementation for [`LocalCounter`]
@@ -189,12 +189,12 @@ pub type LocalCounter = GenericLocalCounter<AtomicF64>;
 pub type LocalIntCounter = GenericLocalCounter<AtomicU64>;
 
 impl<P: Atomic> GenericLocalCounter<P> {
-    fn new(counter: GenericCounter<P>) -> Self {
-        Self {
-            counter,
-            val: RefCell::new(P::T::from_i64(0)),
-        }
-    }
+    fn new(counter: GenericCounter<P>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Increase the given value to the local counter.
     ///
@@ -202,52 +202,52 @@ impl<P: Atomic> GenericLocalCounter<P> {
     ///
     /// Panics in debug build if the value is < 0.
     #[inline]
-    pub fn inc_by(&self, v: P::T) {
-        debug_assert!(v >= P::T::from_i64(0));
-        *self.val.borrow_mut() += v;
-    }
+    pub fn inc_by(&self, v: P::T) { unreachable!() 
+
+
+}
 
     /// Increase the local counter by 1.
     #[inline]
-    pub fn inc(&self) {
-        *self.val.borrow_mut() += P::T::from_i64(1);
-    }
+    pub fn inc(&self) { unreachable!() 
+
+}
 
     /// Return the local counter value.
     #[inline]
-    pub fn get(&self) -> P::T {
-        *self.val.borrow()
-    }
+    pub fn get(&self) -> P::T { unreachable!() 
+
+}
 
     /// Restart the counter, resetting its value back to 0.
     #[inline]
-    pub fn reset(&self) {
-        *self.val.borrow_mut() = P::T::from_i64(0);
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     /// Flush the local metrics to the [`Counter`].
     #[inline]
-    pub fn flush(&self) {
-        if *self.val.borrow() == P::T::from_i64(0) {
-            return;
-        }
-        self.counter.inc_by(*self.val.borrow());
-        *self.val.borrow_mut() = P::T::from_i64(0);
-    }
+    pub fn flush(&self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<P: Atomic> LocalMetric for GenericLocalCounter<P> {
     /// Flush the local metrics to the [`Counter`].
     #[inline]
-    fn flush(&self) {
-        GenericLocalCounter::flush(self);
-    }
+    fn flush(&self) { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> Clone for GenericLocalCounter<P> {
-    fn clone(&self) -> Self {
-        Self::new(self.counter.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// The underlying implementation for [`LocalCounterVec`]
@@ -258,13 +258,13 @@ pub struct GenericLocalCounterVec<P: Atomic> {
 }
 
 impl<P: Atomic> std::fmt::Debug for GenericLocalCounterVec<P> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "GenericLocalCounterVec ({} locals)",
-            self.local.keys().len()
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An unsync [`CounterVec`].
@@ -276,48 +276,48 @@ pub type LocalCounterVec = GenericLocalCounterVec<AtomicF64>;
 pub type LocalIntCounterVec = GenericLocalCounterVec<AtomicU64>;
 
 impl<P: Atomic> GenericLocalCounterVec<P> {
-    fn new(vec: GenericCounterVec<P>) -> Self {
-        let local = HashMap::with_capacity(vec.v.children.read().len());
-        Self { vec, local }
-    }
+    fn new(vec: GenericCounterVec<P>) -> Self { unreachable!() 
+
+
+}
 
     /// Get a [`GenericLocalCounter`] by label values.
     /// See more [MetricVec::with_label_values].
-    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a mut GenericLocalCounter<P> {
-        let hash = self.vec.v.hash_label_values(vals).unwrap();
-        let vec = &self.vec;
-        self.local
-            .entry(hash)
-            .or_insert_with(|| vec.with_label_values(vals).local())
-    }
+    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a mut GenericLocalCounter<P> { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove a [`GenericLocalCounter`] by label values.
     /// See more [MetricVec::remove_label_values].
-    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> {
-        let hash = self.vec.v.hash_label_values(vals)?;
-        self.local.remove(&hash);
-        self.vec.v.delete_label_values(vals)
-    }
+    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Flush the local metrics to the [`CounterVec`] metric.
-    pub fn flush(&self) {
-        for h in self.local.values() {
-            h.flush();
-        }
-    }
+    pub fn flush(&self) { unreachable!() 
+
+
+
+}
 }
 
 impl<P: Atomic> LocalMetric for GenericLocalCounterVec<P> {
     /// Flush the local metrics to the [`CounterVec`] metric.
-    fn flush(&self) {
-        GenericLocalCounterVec::flush(self);
-    }
+    fn flush(&self) { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> Clone for GenericLocalCounterVec<P> {
-    fn clone(&self) -> Self {
-        Self::new(self.vec.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

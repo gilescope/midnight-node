@@ -40,22 +40,22 @@ struct V1Plan<'a, F: Field, CS: Assignment<F> + 'a> {
 }
 
 impl<'a, F: Field, CS: Assignment<F> + 'a> fmt::Debug for V1Plan<'a, F, CS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("floor_planner::V1Plan").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, F: Field, CS: Assignment<F> + SyncDeps> V1Plan<'a, F, CS> {
     /// Creates a new v1 layouter.
-    pub fn new(cs: &'a mut CS) -> Result<Self, Error> {
-        let ret = V1Plan {
-            cs,
-            regions: vec![],
-            constants: vec![],
-            table_columns: vec![],
-        };
-        Ok(ret)
-    }
+    pub fn new(cs: &'a mut CS) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FloorPlanner for V1 {
@@ -64,82 +64,82 @@ impl FloorPlanner for V1 {
         circuit: &C,
         config: C::Config,
         constants: Vec<Column<Fixed>>,
-    ) -> Result<(), Error> {
-        let mut plan = V1Plan::new(cs)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // First pass: measure the regions within the circuit.
-        let mut measure = MeasurementPass::new();
-        {
-            let pass = &mut measure;
-            circuit
-                .without_witnesses()
-                .synthesize(config.clone(), V1Pass::<_, CS>::measure(pass))?;
-        }
 
-        // Planning:
-        // - Position the regions.
-        let (regions, column_allocations) = strategy::slot_in_biggest_advice_first(measure.regions);
-        plan.regions = regions;
 
-        // - Determine how many rows our planned circuit will require.
-        let first_unassigned_row = column_allocations
-            .values()
-            .map(|a| a.unbounded_interval_start())
-            .max()
-            .unwrap_or(0);
 
-        // - Position the constants within those rows.
-        let fixed_allocations: Vec<_> = constants
-            .into_iter()
-            .map(|c| {
-                (
-                    c,
-                    column_allocations
-                        .get(&Column::<Any>::from(c).into())
-                        .cloned()
-                        .unwrap_or_default(),
-                )
-            })
-            .collect();
-        let constant_positions = || {
-            fixed_allocations.iter().flat_map(|(c, a)| {
-                let c = *c;
-                a.free_intervals(0, Some(first_unassigned_row))
-                    .flat_map(move |e| e.range().unwrap().map(move |i| (c, i)))
-            })
-        };
 
-        // Second pass:
-        // - Assign the regions.
-        let mut assign = AssignmentPass::new(&mut plan);
-        {
-            let pass = &mut assign;
-            circuit.synthesize(config, V1Pass::assign(pass))?;
-        }
 
-        // - Assign the constants.
-        if constant_positions().count() < plan.constants.len() {
-            return Err(Error::NotEnoughColumnsForConstants);
-        }
-        for ((fixed_column, fixed_row), (value, advice)) in
-            constant_positions().zip(plan.constants.into_iter())
-        {
-            plan.cs.assign_fixed(
-                || format!("Constant({:?})", value.evaluate()),
-                fixed_column,
-                fixed_row,
-                || Value::known(value),
-            )?;
-            plan.cs.copy(
-                fixed_column.into(),
-                fixed_row,
-                advice.column,
-                *plan.regions[*advice.region_index] + advice.row_offset,
-            )?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -153,13 +153,13 @@ enum Pass<'p, 'a, F: Field, CS: Assignment<F> + 'a> {
 pub struct V1Pass<'p, 'a, F: Field, CS: Assignment<F> + 'a>(Pass<'p, 'a, F, CS>);
 
 impl<'p, 'a, F: Field, CS: Assignment<F> + 'a> V1Pass<'p, 'a, F, CS> {
-    fn measure(pass: &'p mut MeasurementPass) -> Self {
-        V1Pass(Pass::Measurement(pass))
-    }
+    fn measure(pass: &'p mut MeasurementPass) -> Self { unreachable!() 
 
-    fn assign(pass: &'p mut AssignmentPass<'p, 'a, F, CS>) -> Self {
-        V1Pass(Pass::Assignment(pass))
-    }
+}
+
+    fn assign(pass: &'p mut AssignmentPass<'p, 'a, F, CS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field, CS: Assignment<F> + SyncDeps> Layouter<F> for V1Pass<'_, '_, F, CS> {
@@ -170,63 +170,63 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> Layouter<F> for V1Pass<'_, '_, F, C
         A: FnMut(Region<'_, F>) -> Result<AR, Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        match &mut self.0 {
-            Pass::Measurement(pass) => pass.assign_region(assignment),
-            Pass::Assignment(pass) => pass.assign_region(name, assignment),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn assign_table<A, N, NR>(&mut self, name: N, assignment: A) -> Result<(), Error>
     where
         A: FnMut(Table<'_, F>) -> Result<(), Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        match &mut self.0 {
-            Pass::Measurement(_) => Ok(()),
-            Pass::Assignment(pass) => pass.assign_table(name, assignment),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn constrain_instance(
         &mut self,
         cell: Cell,
         instance: Column<Instance>,
         row: usize,
-    ) -> Result<(), Error> {
-        match &mut self.0 {
-            Pass::Measurement(_) => Ok(()),
-            Pass::Assignment(pass) => pass.constrain_instance(cell, instance, row),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn get_challenge(&self, challenge: Challenge) -> Value<F> {
-        match &self.0 {
-            Pass::Measurement(_) => Value::unknown(),
-            Pass::Assignment(pass) => pass.plan.cs.get_challenge(challenge),
-        }
-    }
 
-    fn get_root(&mut self) -> &mut Self::Root {
-        self
-    }
+
+
+}
+
+    fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
+
+
+
+
+}
+
+    fn get_root(&mut self) -> &mut Self::Root { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, name_fn: N)
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        if let Pass::Assignment(pass) = &mut self.0 {
-            pass.plan.cs.push_namespace(name_fn);
-        }
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, gadget_name: Option<String>) {
-        if let Pass::Assignment(pass) = &mut self.0 {
-            pass.plan.cs.pop_namespace(gadget_name);
-        }
-    }
+
+
+}
+
+    fn pop_namespace(&mut self, gadget_name: Option<String>) { unreachable!() 
+
+
+
+}
 }
 
 /// Measures the circuit.
@@ -236,26 +236,26 @@ pub struct MeasurementPass {
 }
 
 impl MeasurementPass {
-    fn new() -> Self {
-        MeasurementPass { regions: vec![] }
-    }
+    fn new() -> Self { unreachable!() 
+
+}
 
     fn assign_region<F: Field, A, AR>(&mut self, mut assignment: A) -> Result<AR, Error>
     where
         A: FnMut(Region<'_, F>) -> Result<AR, Error>,
-    {
-        let region_index = self.regions.len();
+    { unreachable!() 
 
-        // Get shape of the region.
-        let mut shape = RegionShape::new(region_index.into());
-        let result = {
-            let region: &mut dyn RegionLayouter<F> = &mut shape;
-            assignment(region.into())
-        }?;
-        self.regions.push(shape);
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Assigns the circuit.
@@ -267,85 +267,85 @@ pub struct AssignmentPass<'p, 'a, F: Field, CS: Assignment<F> + 'a> {
 }
 
 impl<'p, 'a, F: Field, CS: Assignment<F> + SyncDeps> AssignmentPass<'p, 'a, F, CS> {
-    fn new(plan: &'p mut V1Plan<'a, F, CS>) -> Self {
-        AssignmentPass {
-            plan,
-            region_index: 0,
-        }
-    }
+    fn new(plan: &'p mut V1Plan<'a, F, CS>) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn assign_region<A, AR, N, NR>(&mut self, name: N, mut assignment: A) -> Result<AR, Error>
     where
         A: FnMut(Region<'_, F>) -> Result<AR, Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        // Get the next region we are assigning.
-        let region_index = self.region_index;
-        self.region_index += 1;
+    { unreachable!() 
 
-        self.plan.cs.enter_region(name);
-        let mut region = V1Region::new(self.plan, region_index.into());
-        let result = {
-            let region: &mut dyn RegionLayouter<F> = &mut region;
-            assignment(region.into())
-        }?;
-        self.plan.cs.exit_region();
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_table<A, AR, N, NR>(&mut self, name: N, mut assignment: A) -> Result<AR, Error>
     where
         A: FnMut(Table<'_, F>) -> Result<AR, Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        // Maintenance hazard: there is near-duplicate code in
-        // `SingleChipLayouter::assign_table`.
+    { unreachable!() 
 
-        // Assign table cells.
-        self.plan.cs.enter_region(name);
-        let mut table = SimpleTableLayouter::new(self.plan.cs, &self.plan.table_columns);
-        let result = {
-            let table: &mut dyn TableLayouter<F> = &mut table;
-            assignment(table.into())
-        }?;
-        let default_and_assigned = table.default_and_assigned;
-        self.plan.cs.exit_region();
 
-        // Check that all table columns have the same length `first_unused`,
-        // and all cells up to that length are assigned.
-        let first_unused = compute_table_lengths(&default_and_assigned)?;
 
-        // Record these columns so that we can prevent them from being used again.
-        for column in default_and_assigned.keys() {
-            self.plan.table_columns.push(*column);
-        }
 
-        for (col, (default_val, _)) in default_and_assigned {
-            // default_val must be Some because we must have assigned
-            // at least one cell in each column, and in that case we checked
-            // that all cells up to first_unused were assigned.
-            self.plan.cs.fill_from_row(col.inner(), first_unused, default_val.unwrap())?;
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn constrain_instance(
         &mut self,
         cell: Cell,
         instance: Column<Instance>,
         row: usize,
-    ) -> Result<(), Error> {
-        self.plan.cs.copy(
-            cell.column,
-            *self.plan.regions[*cell.region_index] + cell.row_offset,
-            instance.into(),
-            row,
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct V1Region<'r, 'a, F: Field, CS: Assignment<F> + 'a> {
@@ -354,18 +354,18 @@ struct V1Region<'r, 'a, F: Field, CS: Assignment<F> + 'a> {
 }
 
 impl<'a, F: Field, CS: Assignment<F> + 'a> fmt::Debug for V1Region<'_, 'a, F, CS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("V1Region")
-            .field("plan", &self.plan)
-            .field("region_index", &self.region_index)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'r, 'a, F: Field, CS: Assignment<F> + 'a> V1Region<'r, 'a, F, CS> {
-    fn new(plan: &'r mut V1Plan<'a, F, CS>, region_index: RegionIndex) -> Self {
-        V1Region { plan, region_index }
-    }
+    fn new(plan: &'r mut V1Plan<'a, F, CS>, region_index: RegionIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, '_, F, CS> {
@@ -374,13 +374,13 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, 
         annotation: &'v (dyn Fn() -> String + 'v),
         selector: &Selector,
         offset: usize,
-    ) -> Result<(), Error> {
-        self.plan.cs.enable_selector(
-            annotation,
-            selector,
-            *self.plan.regions[*self.region_index] + offset,
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn assign_advice<'v>(
         &'v mut self,
@@ -388,20 +388,20 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, 
         column: Column<Advice>,
         offset: usize,
         to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        self.plan.cs.assign_advice(
-            annotation,
-            column,
-            *self.plan.regions[*self.region_index] + offset,
-            to,
-        )?;
+    ) -> Result<Cell, Error> { unreachable!() 
 
-        Ok(Cell {
-            region_index: self.region_index,
-            row_offset: offset,
-            column: column.into(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_advice_from_constant<'v>(
         &'v mut self,
@@ -409,13 +409,13 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, 
         column: Column<Advice>,
         offset: usize,
         constant: Rational<F>,
-    ) -> Result<Cell, Error> {
-        let advice =
-            self.assign_advice(annotation, column, offset, &mut || Value::known(constant))?;
-        self.constrain_constant(advice, constant)?;
+    ) -> Result<Cell, Error> { unreachable!() 
 
-        Ok(advice)
-    }
+
+
+
+
+}
 
     fn assign_advice_from_instance<'v>(
         &mut self,
@@ -424,28 +424,28 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, 
         row: usize,
         advice: Column<Advice>,
         offset: usize,
-    ) -> Result<(Cell, Value<F>), Error> {
-        let value = self.plan.cs.query_instance(instance, row)?;
+    ) -> Result<(Cell, Value<F>), Error> { unreachable!() 
 
-        let cell = self.assign_advice(annotation, advice, offset, &mut || value.to_field())?;
 
-        self.plan.cs.copy(
-            cell.column,
-            *self.plan.regions[*cell.region_index] + cell.row_offset,
-            instance.into(),
-            row,
-        )?;
 
-        Ok((cell, value))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn instance_value(
         &mut self,
         instance: Column<Instance>,
         row: usize,
-    ) -> Result<Value<F>, Error> {
-        self.plan.cs.query_instance(instance, row)
-    }
+    ) -> Result<Value<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed<'v>(
         &'v mut self,
@@ -453,44 +453,44 @@ impl<F: Field, CS: Assignment<F> + SyncDeps> RegionLayouter<F> for V1Region<'_, 
         column: Column<Fixed>,
         offset: usize,
         to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        self.plan.cs.assign_fixed(
-            annotation,
-            column,
-            *self.plan.regions[*self.region_index] + offset,
-            to,
-        )?;
+    ) -> Result<Cell, Error> { unreachable!() 
 
-        Ok(Cell {
-            region_index: self.region_index,
-            row_offset: offset,
-            column: column.into(),
-        })
-    }
 
-    fn constrain_constant(&mut self, cell: Cell, constant: Rational<F>) -> Result<(), Error> {
-        self.plan.constants.push((constant, cell));
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn constrain_constant(&mut self, cell: Cell, constant: Rational<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn name_column<'v>(
         &'v mut self,
         annotation: &'v (dyn Fn() -> String + 'v),
         column: Column<Any>,
-    ) {
-        self.plan.cs.annotate_column(annotation, column)
-    }
+    ) { unreachable!() 
 
-    fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> {
-        self.plan.cs.copy(
-            left.column,
-            *self.plan.regions[*left.region_index] + left.row_offset,
-            right.column,
-            *self.plan.regions[*right.region_index] + right.row_offset,
-        )?;
+}
 
-        Ok(())
-    }
+    fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

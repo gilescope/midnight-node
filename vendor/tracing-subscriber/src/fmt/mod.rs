@@ -331,8 +331,8 @@ pub fn fmt() -> SubscriberBuilder {
 /// [composed]: crate::layer
 /// [`Layer::default()`]: Layer::default
 #[cfg_attr(docsrs, doc(cfg(all(feature = "fmt", feature = "std"))))]
-pub fn layer<S>() -> Layer<S> {
-    Layer::default()
+pub fn layer<S>() -> Layer<S> { unreachable!() 
+
 }
 
 impl Subscriber {
@@ -351,15 +351,15 @@ impl Subscriber {
     }
 
     /// Returns a new format subscriber with the default configuration.
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for Subscriber {
-    fn default() -> Self {
-        SubscriberBuilder::default().finish()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // === impl Subscriber ===
@@ -526,9 +526,9 @@ where
     F: layer::Layer<Formatter<N, E, W>> + Send + Sync + 'static,
     fmt_layer::Layer<Registry, N, E, W>: layer::Layer<Registry> + Send + Sync + 'static,
 {
-    fn from(builder: SubscriberBuilder<N, E, F, W>) -> tracing_core::Dispatch {
-        tracing_core::Dispatch::new(builder.finish())
-    }
+    fn from(builder: SubscriberBuilder<N, E, F, W>) -> tracing_core::Dispatch { unreachable!() 
+
+}
 }
 
 impl<N, L, T, F, W> SubscriberBuilder<N, format::Format<L, T>, F, W>
@@ -549,12 +549,12 @@ where
     /// [`UtcTime`]: time::UtcTime
     /// [`LocalTime`]: time::LocalTime
     /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> SubscriberBuilder<N, format::Format<L, T2>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.with_timer(timer),
-        }
-    }
+    pub fn with_timer<T2>(self, timer: T2) -> SubscriberBuilder<N, format::Format<L, T2>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Do not emit timestamps with log messages.
     pub fn without_time(self) -> SubscriberBuilder<N, format::Format<L, ()>, F, W> {
@@ -627,12 +627,12 @@ where
     /// ANSI escape codes can ensure that they are not used, regardless of
     /// whether or not other crates in the dependency graph enable the "ansi"
     /// feature flag.
-    pub fn with_ansi(self, ansi: bool) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_ansi(ansi),
-            ..self
-        }
-    }
+    pub fn with_ansi(self, ansi: bool) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether to write errors from [`FormatEvent`] to the writer.
     /// Defaults to true.
@@ -712,12 +712,12 @@ where
     pub fn with_thread_names(
         self,
         display_thread_names: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_thread_names(display_thread_names),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [thread ID] of the current thread is displayed
     /// when formatting events.
@@ -726,12 +726,12 @@ where
     pub fn with_thread_ids(
         self,
         display_thread_ids: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_thread_ids(display_thread_ids),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the subscriber being built to use a less verbose formatter.
     ///
@@ -739,24 +739,24 @@ where
     pub fn compact(self) -> SubscriberBuilder<N, format::Format<format::Compact, T>, F, W>
     where
         N: for<'writer> FormatFields<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.compact(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Sets the subscriber being built to use an [excessively pretty, human-readable formatter](crate::fmt::format::Pretty).
     #[cfg(feature = "ansi")]
     #[cfg_attr(docsrs, doc(cfg(feature = "ansi")))]
     pub fn pretty(
         self,
-    ) -> SubscriberBuilder<format::Pretty, format::Format<format::Pretty, T>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.pretty(),
-        }
-    }
+    ) -> SubscriberBuilder<format::Pretty, format::Format<format::Pretty, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the subscriber being built to use a JSON formatter.
     ///
@@ -785,12 +785,12 @@ impl<T, F, W> SubscriberBuilder<format::JsonFields, format::Format<format::Json,
     pub fn flatten_event(
         self,
         flatten_event: bool,
-    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.flatten_event(flatten_event),
-        }
-    }
+    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the JSON subscriber being built will include the current span
     /// in formatted events.
@@ -799,12 +799,12 @@ impl<T, F, W> SubscriberBuilder<format::JsonFields, format::Format<format::Json,
     pub fn with_current_span(
         self,
         display_current_span: bool,
-    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.with_current_span(display_current_span),
-        }
-    }
+    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the JSON subscriber being built will include a list (from
     /// root to leaf) of all currently entered spans in formatted events.
@@ -813,12 +813,12 @@ impl<T, F, W> SubscriberBuilder<format::JsonFields, format::Format<format::Json,
     pub fn with_span_list(
         self,
         display_span_list: bool,
-    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.with_span_list(display_span_list),
-        }
-    }
+    ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "env-filter")]
@@ -878,12 +878,12 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
     pub fn fmt_fields<N2>(self, fmt_fields: N2) -> SubscriberBuilder<N2, E, F, W>
     where
         N2: for<'writer> FormatFields<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.fmt_fields(fmt_fields),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Sets the [`EnvFilter`] that the subscriber will use to determine if
     /// a span or event is enabled.
@@ -981,13 +981,13 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
     pub fn with_max_level(
         self,
         filter: impl Into<LevelFilter>,
-    ) -> SubscriberBuilder<N, E, LevelFilter, W> {
-        let filter = filter.into();
-        SubscriberBuilder {
-            filter,
-            inner: self.inner,
-        }
-    }
+    ) -> SubscriberBuilder<N, E, LevelFilter, W> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the [event formatter][`FormatEvent`] that the subscriber being built
     /// will use to format events that occur.
@@ -1094,12 +1094,12 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
         E2: FormatEvent<Registry, N> + 'static,
         N: for<'writer> FormatFields<'writer> + 'static,
         W: for<'writer> MakeWriter<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.map_event_format(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Updates the field formatter by applying a function to the existing field formatter.
     ///
@@ -1118,12 +1118,12 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
     pub fn map_fmt_fields<N2>(self, f: impl FnOnce(N) -> N2) -> SubscriberBuilder<N2, E, F, W>
     where
         N2: for<'writer> FormatFields<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.map_fmt_fields(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Updates the [`MakeWriter`] by applying a function to the existing [`MakeWriter`].
     ///
@@ -1145,12 +1145,12 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
     pub fn map_writer<W2>(self, f: impl FnOnce(W) -> W2) -> SubscriberBuilder<N, E, F, W2>
     where
         W2: for<'writer> MakeWriter<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.map_writer(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Install a global tracing subscriber that listens for events and
@@ -1178,43 +1178,43 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
 /// [`LogTracer`]:
 ///     https://docs.rs/tracing-log/0.1.0/tracing_log/struct.LogTracer.html
 /// [`RUST_LOG` environment variable]: crate::filter::EnvFilter::DEFAULT_ENV
-pub fn try_init() -> Result<(), Box<dyn Error + Send + Sync + 'static>> {
-    let builder = Subscriber::builder();
+pub fn try_init() -> Result<(), Box<dyn Error + Send + Sync + 'static>> { unreachable!() 
 
-    #[cfg(feature = "env-filter")]
-    let builder = builder.with_env_filter(crate::EnvFilter::from_default_env());
 
-    // If `env-filter` is disabled, remove the default max level filter from the
-    // subscriber; it will be added to the `Targets` filter instead if no filter
-    // is set in `RUST_LOG`.
-    // Replacing the default `LevelFilter` with an `EnvFilter` would imply this,
-    // but we can't replace the builder's filter with a `Targets` filter yet.
-    #[cfg(not(feature = "env-filter"))]
-    let builder = builder.with_max_level(LevelFilter::TRACE);
 
-    let subscriber = builder.finish();
-    #[cfg(not(feature = "env-filter"))]
-    let subscriber = {
-        use crate::{filter::Targets, layer::SubscriberExt};
-        use std::{env, str::FromStr};
-        let targets = match env::var("RUST_LOG") {
-            Ok(var) => Targets::from_str(&var)
-                .map_err(|e| {
-                    eprintln!("Ignoring `RUST_LOG={:?}`: {}", var, e);
-                })
-                .unwrap_or_default(),
-            Err(env::VarError::NotPresent) => {
-                Targets::new().with_default(Subscriber::DEFAULT_MAX_LEVEL)
-            }
-            Err(e) => {
-                eprintln!("Ignoring `RUST_LOG`: {}", e);
-                Targets::new().with_default(Subscriber::DEFAULT_MAX_LEVEL)
-            }
-        };
-        subscriber.with(targets)
-    };
 
-    subscriber.try_init().map_err(Into::into)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Install a global tracing subscriber that listens for events and
@@ -1240,8 +1240,8 @@ pub fn try_init() -> Result<(), Box<dyn Error + Send + Sync + 'static>> {
 /// global subscriber was already installed by another call to `try_init`.
 ///
 /// [`RUST_LOG` environment variable]: crate::filter::EnvFilter::DEFAULT_ENV
-pub fn init() {
-    try_init().expect("Unable to install global subscriber")
+pub fn init() { unreachable!() 
+
 }
 
 #[cfg(test)]

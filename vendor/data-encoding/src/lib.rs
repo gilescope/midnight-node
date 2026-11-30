@@ -290,15 +290,15 @@ pub enum DecodeKind {
 }
 
 impl core::fmt::Display for DecodeKind {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let description = match self {
-            DecodeKind::Length => "invalid length",
-            DecodeKind::Symbol => "invalid symbol",
-            DecodeKind::Trailing => "non-zero trailing bits",
-            DecodeKind::Padding => "invalid padding length",
-        };
-        write!(f, "{}", description)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Decoding error
@@ -317,9 +317,9 @@ pub struct DecodeError {
 impl std::error::Error for DecodeError {}
 
 impl core::fmt::Display for DecodeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{} at {}", self.kind, self.position)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Decoding error with partial result
@@ -1198,9 +1198,9 @@ pub struct Specification {
 
 #[cfg(feature = "alloc")]
 impl Default for Specification {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Encoding {
@@ -1233,13 +1233,13 @@ impl Encoding {
     }
 
     /// Minimum number of input and output blocks when encoding
-    fn block_len(&self) -> (usize, usize) {
-        let bit = self.bit();
-        match self.wrap() {
-            Some((col, end)) => (col / dec(bit) * enc(bit), col + end.len()),
-            None => (enc(bit), dec(bit)),
-        }
-    }
+    fn block_len(&self) -> (usize, usize) { unreachable!() 
+
+
+
+
+
+}
 
     fn wrap(&self) -> Option<(usize, &[u8])> {
         if self.0.len() <= 515 {
@@ -1290,13 +1290,13 @@ impl Encoding {
     ///
     /// [`encode_len`]: struct.Encoding.html#method.encode_len
     #[must_use]
-    pub fn encode_align(&self) -> usize {
-        let bit = self.bit();
-        match self.wrap() {
-            None => enc(bit),
-            Some((col, _)) => col * bit / 8,
-        }
-    }
+    pub fn encode_align(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Encodes `input` in `output`
     ///
@@ -1350,12 +1350,12 @@ impl Encoding {
     /// ```
     ///
     /// [`encode_len`]: struct.Encoding.html#method.encode_len
-    pub fn encode_mut_str<'a>(&self, input: &[u8], output: &'a mut [u8]) -> &'a str {
-        self.encode_mut(input, output);
-        safety_assert!(output.is_ascii());
-        // SAFETY: Ensured by correctness guarantees of encode_mut (and asserted above).
-        unsafe { core::str::from_utf8_unchecked(output) }
-    }
+    pub fn encode_mut_str<'a>(&self, input: &[u8], output: &'a mut [u8]) -> &'a str { unreachable!() 
+
+
+
+
+}
 
     /// Appends the encoding of `input` to `output`
     ///
@@ -1370,22 +1370,22 @@ impl Encoding {
     /// assert_eq!(output, "Result: SGVsbG8gd29ybGQ=");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn encode_append(&self, input: &[u8], output: &mut String) {
-        // SAFETY: Ensured by correctness guarantees of encode_mut (and asserted below).
-        let output = unsafe { output.as_mut_vec() };
-        let output_len = output.len();
-        output.resize(output_len + self.encode_len(input.len()), 0u8);
-        self.encode_mut(input, &mut output[output_len ..]);
-        safety_assert!(output[output_len ..].is_ascii());
-    }
+    pub fn encode_append(&self, input: &[u8], output: &mut String) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns an object to encode a fragmented input and append it to `output`
     ///
     /// See the documentation of [`Encoder`] for more details and examples.
     #[cfg(feature = "alloc")]
-    pub fn new_encoder<'a>(&'a self, output: &'a mut String) -> Encoder<'a> {
-        Encoder::new(self, output)
-    }
+    pub fn new_encoder<'a>(&'a self, output: &'a mut String) -> Encoder<'a> { unreachable!() 
+
+}
 
     /// Writes the encoding of `input` to `output`
     ///
@@ -1397,9 +1397,9 @@ impl Encoding {
     /// Returns an error when writing to the output fails.
     pub fn encode_write(
         &self, input: &[u8], output: &mut impl core::fmt::Write,
-    ) -> core::fmt::Result {
-        self.encode_write_buffer(input, output, &mut [0; 1024])
-    }
+    ) -> core::fmt::Result { unreachable!() 
+
+}
 
     /// Writes the encoding of `input` to `output` using a temporary `buffer`
     ///
@@ -1412,18 +1412,18 @@ impl Encoding {
     /// Returns an error when writing to the output fails.
     pub fn encode_write_buffer(
         &self, input: &[u8], output: &mut impl core::fmt::Write, buffer: &mut [u8],
-    ) -> core::fmt::Result {
-        assert!(510 <= buffer.len());
-        let (enc, dec) = self.block_len();
-        for input in input.chunks(buffer.len() / dec * enc) {
-            let buffer = &mut buffer[.. self.encode_len(input.len())];
-            self.encode_mut(input, buffer);
-            safety_assert!(buffer.is_ascii());
-            // SAFETY: Ensured by correctness guarantees of encode_mut (and asserted above).
-            output.write_str(unsafe { core::str::from_utf8_unchecked(buffer) })?;
-        }
-        Ok(())
-    }
+    ) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an object to display the encoding of `input`
     ///
@@ -1437,9 +1437,9 @@ impl Encoding {
     /// );
     /// ```
     #[must_use]
-    pub fn encode_display<'a>(&'a self, input: &'a [u8]) -> Display<'a> {
-        Display { encoding: self, input }
-    }
+    pub fn encode_display<'a>(&'a self, input: &'a [u8]) -> Display<'a> { unreachable!() 
+
+}
 
     /// Returns encoded `input`
     ///
@@ -1596,9 +1596,9 @@ impl Encoding {
 
     /// Returns the bit-width
     #[must_use]
-    pub fn bit_width(&self) -> usize {
-        self.bit()
-    }
+    pub fn bit_width(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the encoding is canonical
     ///
@@ -1609,68 +1609,68 @@ impl Encoding {
     /// - characters are ignored
     /// - characters are translated
     #[must_use]
-    pub fn is_canonical(&self) -> bool {
-        if !self.ctb() {
-            return false;
-        }
-        let bit = self.bit();
-        let sym = self.sym();
-        let val = self.val();
-        for i in 0 .. 256 {
-            if val[i] == INVALID {
-                continue;
-            }
-            if val[i] >= 1 << bit {
-                return false;
-            }
-            if sym[val[i] as usize] as usize != i {
-                return false;
-            }
-        }
-        true
-    }
+    pub fn is_canonical(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the encoding specification
     #[allow(clippy::missing_panics_doc)] // no panic
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub fn specification(&self) -> Specification {
-        let mut specification = Specification::new();
-        specification
-            .symbols
-            .push_str(core::str::from_utf8(&self.sym()[0 .. 1 << self.bit()]).unwrap());
-        specification.bit_order =
-            if self.msb() { MostSignificantFirst } else { LeastSignificantFirst };
-        specification.check_trailing_bits = self.ctb();
-        if let Some(pad) = self.pad() {
-            specification.padding = Some(pad as char);
-        }
-        for i in 0 .. 128u8 {
-            if self.val()[i as usize] != IGNORE {
-                continue;
-            }
-            specification.ignore.push(i as char);
-        }
-        if let Some((col, end)) = self.wrap() {
-            specification.wrap.width = col;
-            specification.wrap.separator = core::str::from_utf8(end).unwrap().to_owned();
-        }
-        for i in 0 .. 128u8 {
-            let canonical = if self.val()[i as usize] < 1 << self.bit() {
-                self.sym()[self.val()[i as usize] as usize]
-            } else if self.val()[i as usize] == PADDING {
-                self.pad().unwrap()
-            } else {
-                continue;
-            };
-            if i == canonical {
-                continue;
-            }
-            specification.translate.from.push(i as char);
-            specification.translate.to.push(canonical as char);
-        }
-        specification
-    }
+    pub fn specification(&self) -> Specification { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[must_use]
@@ -1720,44 +1720,44 @@ pub struct Encoder<'a> {
 
 #[cfg(feature = "alloc")]
 impl Drop for Encoder<'_> {
-    fn drop(&mut self) {
-        self.encoding.encode_append(&self.buffer[.. self.length as usize], self.output);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> Encoder<'a> {
-    fn new(encoding: &'a Encoding, output: &'a mut String) -> Self {
-        Encoder { encoding, output, buffer: [0; 255], length: 0 }
-    }
+    fn new(encoding: &'a Encoding, output: &'a mut String) -> Self { unreachable!() 
+
+}
 
     /// Encodes the provided input fragment and appends the result to the output
-    pub fn append(&mut self, mut input: &[u8]) {
-        #[allow(clippy::cast_possible_truncation)] // no truncation
-        let max = self.encoding.block_len().0 as u8;
-        if self.length != 0 {
-            let len = self.length;
-            #[allow(clippy::cast_possible_truncation)] // no truncation
-            let add = core::cmp::min((max - len) as usize, input.len()) as u8;
-            self.buffer[len as usize ..][.. add as usize].copy_from_slice(&input[.. add as usize]);
-            self.length += add;
-            input = &input[add as usize ..];
-            if self.length != max {
-                debug_assert!(self.length < max);
-                debug_assert!(input.is_empty());
-                return;
-            }
-            self.encoding.encode_append(&self.buffer[.. max as usize], self.output);
-            self.length = 0;
-        }
-        let len = floor(input.len(), max as usize);
-        self.encoding.encode_append(&input[.. len], self.output);
-        input = &input[len ..];
-        #[allow(clippy::cast_possible_truncation)] // no truncation
-        let len = input.len() as u8;
-        self.buffer[.. len as usize].copy_from_slice(input);
-        self.length = len;
-    }
+    pub fn append(&mut self, mut input: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Makes sure all inputs have been encoded and appended to the output
     ///
@@ -1774,9 +1774,9 @@ pub struct Display<'a> {
 }
 
 impl core::fmt::Display for Display<'_> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.encoding.encode_write(self.input, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Copy, Clone)]
@@ -1801,34 +1801,34 @@ pub struct SpecificationError(SpecificationErrorImpl);
 
 #[cfg(feature = "alloc")]
 impl core::fmt::Display for SpecificationError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self.0 {
-            BadSize => write!(f, "invalid number of symbols"),
-            NotAscii => write!(f, "non-ascii character"),
-            Duplicate(c) => write!(f, "{:?} has conflicting definitions", c as char),
-            ExtraPadding => write!(f, "unnecessary padding"),
-            WrapLength => write!(f, "invalid wrap width or separator length"),
-            WrapWidth(x) => write!(f, "wrap width not a multiple of {}", x),
-            FromTo => write!(f, "translate from/to length mismatch"),
-            Undefined(c) => write!(f, "{:?} is undefined", c as char),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for SpecificationError {
-    fn description(&self) -> &str {
-        match self.0 {
-            BadSize => "invalid number of symbols",
-            NotAscii => "non-ascii character",
-            Duplicate(_) => "conflicting definitions",
-            ExtraPadding => "unnecessary padding",
-            WrapLength => "invalid wrap width or separator length",
-            WrapWidth(_) => "wrap width not a multiple",
-            FromTo => "translate from/to length mismatch",
-            Undefined(_) => "undefined character",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

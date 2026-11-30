@@ -51,9 +51,9 @@ impl Curve25519Affine {
     }
 
     /// Returns the cached EdwardsPoint.
-    pub fn to_edwards(&self) -> EdwardsPoint {
-        self.point
-    }
+    pub fn to_edwards(&self) -> EdwardsPoint { unreachable!() 
+
+}
 
     /// Creates a new `Curve25519Affine` from an `EdwardsPoint`.
     pub fn from_edwards(point: EdwardsPoint) -> Self {
@@ -110,43 +110,43 @@ impl Curve25519Affine {
 }
 
 impl Default for Curve25519Affine {
-    fn default() -> Self {
-        Self {
-            x: Fp::ZERO,
-            y: Fp::ONE,
-            point: EdwardsPoint::identity(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialEq for Curve25519Affine {
-    fn eq(&self, other: &Self) -> bool {
-        self.x == other.x && self.y == other.y
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Curve25519Affine {}
 
 impl ConstantTimeEq for Curve25519Affine {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.x.ct_eq(&other.x) & self.y.ct_eq(&other.y)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for Curve25519Affine {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            x: Fp::conditional_select(&a.x, &b.x, choice),
-            y: Fp::conditional_select(&a.y, &b.y, choice),
-            point: EdwardsPoint::conditional_select(&a.point, &b.point, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Curve25519> for Curve25519Affine {
-    fn from(point: Curve25519) -> Self {
-        Curve25519Affine::from_edwards(point.0)
-    }
+    fn from(point: Curve25519) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Curve25519Affine> for Curve25519 {
@@ -158,19 +158,19 @@ impl From<Curve25519Affine> for Curve25519 {
 impl GroupEncoding for Curve25519Affine {
     type Repr = [u8; 32];
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let compressed = CompressedEdwardsY(*bytes);
-        match compressed.decompress() {
-            Some(point) => CtOption::new(Curve25519Affine::from_edwards(point), Choice::from(1u8)),
-            None => CtOption::new(Curve25519Affine::default(), Choice::from(0u8)),
-        }
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(bytes)
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.point.compress().to_bytes()
-    }
+
+
+
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }

@@ -35,100 +35,100 @@ pub fn new<'i, R: RuleType>(
     input: &'i str,
     start: usize,
     end: usize,
-) -> Tokens<'i, R> {
-    if cfg!(debug_assertions) {
-        for tok in queue.iter() {
-            match *tok {
-                QueueableToken::Start { input_pos, .. } | QueueableToken::End { input_pos, .. } => {
-                    assert!(
-                        input.get(input_pos..).is_some(),
-                        "💥 INVALID `Tokens` CREATED 💥"
-                    )
-                }
-            }
-        }
-    }
+) -> Tokens<'i, R> { unreachable!() 
 
-    Tokens {
-        queue,
-        input,
-        start,
-        end,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'i, R: RuleType> Tokens<'i, R> {
-    fn create_token(&self, index: usize) -> Token<'i, R> {
-        match self.queue[index] {
-            QueueableToken::Start {
-                end_token_index,
-                input_pos,
-            } => {
-                let rule = match self.queue[end_token_index] {
-                    QueueableToken::End { rule, .. } => rule,
-                    _ => unreachable!(),
-                };
+    fn create_token(&self, index: usize) -> Token<'i, R> { unreachable!() 
 
-                Token::Start {
-                    rule,
-                    pos: position::Position::new_internal(self.input, input_pos),
-                }
-            }
-            QueueableToken::End {
-                rule, input_pos, ..
-            } => Token::End {
-                rule,
-                pos: position::Position::new_internal(self.input, input_pos),
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> ExactSizeIterator for Tokens<'_, R> {
-    fn len(&self) -> usize {
-        self.end - self.start
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'i, R: RuleType> Iterator for Tokens<'i, R> {
     type Item = Token<'i, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.start >= self.end {
-            return None;
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        let token = self.create_token(self.start);
 
-        self.start += 1;
 
-        Some(token)
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = <Self as ExactSizeIterator>::len(self);
-        (len, Some(len))
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<R: RuleType> DoubleEndedIterator for Tokens<'_, R> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if self.end <= self.start {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        let token = self.create_token(self.end - 1);
 
-        self.end -= 1;
 
-        Some(token)
-    }
+
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> fmt::Debug for Tokens<'_, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

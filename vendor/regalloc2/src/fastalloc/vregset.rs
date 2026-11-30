@@ -54,9 +54,9 @@ impl VRegSet {
         self.items[vreg_num].vreg = VReg::invalid();
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.items[self.head.index()].next == self.head
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     pub fn iter(&self) -> VRegSetIter {
         VRegSetIter {
@@ -88,13 +88,13 @@ impl<'a> Iterator for VRegSetIter<'a> {
 }
 
 impl fmt::Debug for VRegSet {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{{ ")?;
-        for vreg in self.iter() {
-            write!(f, "{vreg} ")?;
-        }
-        write!(f, "}}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

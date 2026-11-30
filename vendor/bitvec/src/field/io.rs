@@ -25,17 +25,17 @@ where
 	BitSlice<T, O>: BitField,
 {
 	#[inline]
-	fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-		let mut count = 0;
-		self.chunks_exact(bits_of::<u8>())
-			.zip(buf.iter_mut())
-			.for_each(|(byte, slot)| {
-				*slot = byte.load_be();
-				count += 1;
-			});
-		*self = unsafe { self.get_unchecked(count * bits_of::<u8>() ..) };
-		Ok(count)
-	}
+	fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc = include_str!("../../doc/field/io/Write_BitSlice.md")]
@@ -46,25 +46,25 @@ where
 	BitSlice<T, O>: BitField,
 {
 	#[inline]
-	fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-		let mut count = 0;
-		unsafe { self.chunks_exact_mut(bits_of::<u8>()).remove_alias() }
-			.zip(buf.iter().copied())
-			.for_each(|(slot, byte)| {
-				slot.store_be(byte);
-				count += 1;
-			});
-		*self = unsafe {
-			mem::take(self).get_unchecked_mut(count * bits_of::<u8>() ..)
-		};
-		Ok(count)
-	}
+	fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn flush(&mut self) -> io::Result<()> {
-		Ok(())
-	}
+	fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[doc = include_str!("../../doc/field/io/Read_BitVec.md")]
@@ -75,13 +75,13 @@ where
 	BitSlice<T, O>: BitField,
 {
 	#[inline]
-	fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-		let bytes_read = self.as_bitslice().read(buf)?;
-		let bits = bytes_read * bits_of::<u8>();
-		self.shift_left(bits);
-		self.truncate(self.len() - bits);
-		Ok(bytes_read)
-	}
+	fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[doc = include_str!("../../doc/field/io/Write_BitVec.md")]
@@ -92,15 +92,15 @@ where
 	BitSlice<T, O>: BitField,
 {
 	#[inline]
-	fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-		let len = self.len();
-		self.resize(len + buf.len() * bits_of::<u8>(), false);
-		unsafe { self.get_unchecked_mut(len ..) }.write(buf)
-	}
+	fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn flush(&mut self) -> io::Result<()> {
-		Ok(())
-	}
+	fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }

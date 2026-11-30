@@ -176,17 +176,17 @@ impl<Side: ConfigSide, State> ConfigBuilder<Side, State> {
 }
 
 impl<Side: ConfigSide, State: fmt::Debug> fmt::Debug for ConfigBuilder<Side, State> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let side_name = core::any::type_name::<Side>();
-        let (ty, _) = side_name
-            .split_once('<')
-            .unwrap_or((side_name, ""));
-        let (_, name) = ty.rsplit_once("::").unwrap_or(("", ty));
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct(&format!("ConfigBuilder<{name}, _>",))
-            .field("state", &self.state)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// Config builder state where the caller must supply TLS protocol versions.

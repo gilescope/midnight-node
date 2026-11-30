@@ -48,37 +48,37 @@ pub enum DecodingError {
 }
 
 impl core::fmt::Debug for DecodingError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for DecodingError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Self::UnexpectedEof { position } => {
-                write!(f, "unexpected end-of-file at bytecode offset {position:#x}")
-            }
-            Self::InvalidOpcode { position, code } => {
-                write!(
-                    f,
-                    "found invalid opcode {code:#x} at bytecode offset {position:#x}"
-                )
-            }
-            Self::InvalidExtendedOpcode { position, code } => {
-                write!(
-                    f,
-                    "found invalid opcode {code:#x} at bytecode offset {position:#x}"
-                )
-            }
-            Self::InvalidReg { position, reg } => {
-                write!(
-                    f,
-                    "found invalid register {reg:#x} at bytecode offset {position:#x}"
-                )
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -129,63 +129,63 @@ pub struct SafeBytecodeStream<'a> {
 impl<'a> SafeBytecodeStream<'a> {
     /// Create a new `SafeBytecodeStream` from the given slice and with an
     /// initial position pointing at the start of the slice.
-    pub fn new(bytecode: &'a [u8]) -> Self {
-        Self {
-            bytecode,
-            position: 0,
-        }
-    }
+    pub fn new(bytecode: &'a [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get this stream's current position within its underlying slice.
-    pub fn position(&self) -> usize {
-        self.position
-    }
+    pub fn position(&self) -> usize { unreachable!() 
+
+}
 
     /// Get this stream's underlying bytecode slice.
-    pub fn as_slice(&self) -> &[u8] {
-        &self.bytecode
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl BytecodeStream for SafeBytecodeStream<'_> {
-    fn read<const N: usize>(&mut self) -> Result<[u8; N], Self::Error> {
-        let (bytes, rest) = self
-            .bytecode
-            .split_first_chunk()
-            .ok_or_else(|| self.unexpected_eof())?;
-        self.bytecode = rest;
-        self.position += N;
-        Ok(*bytes)
-    }
+    fn read<const N: usize>(&mut self) -> Result<[u8; N], Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     type Error = DecodingError;
 
-    fn unexpected_eof(&self) -> Self::Error {
-        DecodingError::UnexpectedEof {
-            position: self.position,
-        }
-    }
+    fn unexpected_eof(&self) -> Self::Error { unreachable!() 
 
-    fn invalid_opcode(&self, code: u8) -> Self::Error {
-        DecodingError::InvalidOpcode {
-            position: self.position - 1,
-            code,
-        }
-    }
 
-    fn invalid_extended_opcode(&self, code: u16) -> Self::Error {
-        DecodingError::InvalidExtendedOpcode {
-            position: self.position,
-            code,
-        }
-    }
 
-    fn invalid_reg(&self, reg: u8) -> Self::Error {
-        DecodingError::InvalidReg {
-            position: self.position,
-            reg,
-        }
-    }
+}
+
+    fn invalid_opcode(&self, code: u8) -> Self::Error { unreachable!() 
+
+
+
+
+}
+
+    fn invalid_extended_opcode(&self, code: u16) -> Self::Error { unreachable!() 
+
+
+
+
+}
+
+    fn invalid_reg(&self, reg: u8) -> Self::Error { unreachable!() 
+
+
+
+
+}
 }
 
 /// An uninhabited type that cannot be constructed at runtime.
@@ -210,9 +210,9 @@ impl UnsafeBytecodeStream {
     /// new PC, this stream must not be used to read just after the
     /// unconditional jump instruction because there is no guarantee that that
     /// memory is part of the bytecode stream or not.
-    pub unsafe fn new(pc: NonNull<u8>) -> Self {
-        UnsafeBytecodeStream(pc)
-    }
+    pub unsafe fn new(pc: NonNull<u8>) -> Self { unreachable!() 
+
+}
 
     /// Get a new `UnsafeBytecodeStream` pointing at the bytecode that is at the
     /// given relative offset from this stream's current position.
@@ -222,40 +222,40 @@ impl UnsafeBytecodeStream {
     /// Same as the `new` constructor. May only be used when it is guaranteed
     /// that the address at `self._as_ptr() + offset` contains valid Pulley
     /// bytecode.
-    pub unsafe fn offset(&self, offset: isize) -> Self {
-        UnsafeBytecodeStream(unsafe { NonNull::new_unchecked(self.0.as_ptr().offset(offset)) })
-    }
+    pub unsafe fn offset(&self, offset: isize) -> Self { unreachable!() 
+
+}
 
     /// Get this stream's underlying raw pointer.
-    pub fn as_ptr(&self) -> NonNull<u8> {
-        self.0
-    }
+    pub fn as_ptr(&self) -> NonNull<u8> { unreachable!() 
+
+}
 }
 
 impl BytecodeStream for UnsafeBytecodeStream {
-    fn read<const N: usize>(&mut self) -> Result<[u8; N], Self::Error> {
-        let bytes = unsafe { self.0.cast::<[u8; N]>().as_ptr().read() };
-        self.0 = unsafe { NonNull::new_unchecked(self.0.as_ptr().add(N)) };
-        Ok(bytes)
-    }
+    fn read<const N: usize>(&mut self) -> Result<[u8; N], Self::Error> { unreachable!() 
+
+
+
+}
 
     type Error = Uninhabited;
 
-    fn unexpected_eof(&self) -> Self::Error {
-        unsafe { crate::unreachable_unchecked() }
-    }
+    fn unexpected_eof(&self) -> Self::Error { unreachable!() 
 
-    fn invalid_opcode(&self, _code: u8) -> Self::Error {
-        unsafe { crate::unreachable_unchecked() }
-    }
+}
 
-    fn invalid_extended_opcode(&self, _code: u16) -> Self::Error {
-        unsafe { crate::unreachable_unchecked() }
-    }
+    fn invalid_opcode(&self, _code: u8) -> Self::Error { unreachable!() 
 
-    fn invalid_reg(&self, _reg: u8) -> Self::Error {
-        unsafe { crate::unreachable_unchecked() }
-    }
+}
+
+    fn invalid_extended_opcode(&self, _code: u16) -> Self::Error { unreachable!() 
+
+}
+
+    fn invalid_reg(&self, _reg: u8) -> Self::Error { unreachable!() 
+
+}
 }
 
 /// Anything that can be decoded from a bytecode stream, e.g. opcodes,
@@ -271,233 +271,233 @@ impl Decode for u8 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        bytecode.read::<1>().map(|a| a[0])
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for u16 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(u16::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for u32 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(u32::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for u64 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(u64::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for u128 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(u128::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for i8 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        bytecode.read::<1>().map(|a| a[0] as i8)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for i16 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(i16::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for i32 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(i32::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for i64 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(i64::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for i128 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(i128::from_le_bytes(bytecode.read()?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for XReg {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        let byte = u8::decode(bytecode)?;
-        XReg::new(byte).ok_or_else(|| bytecode.invalid_reg(byte))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Decode for FReg {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        let byte = u8::decode(bytecode)?;
-        FReg::new(byte).ok_or_else(|| bytecode.invalid_reg(byte))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Decode for VReg {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        let byte = u8::decode(bytecode)?;
-        VReg::new(byte).ok_or_else(|| bytecode.invalid_reg(byte))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Decode for PcRelOffset {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        i32::decode(bytecode).map(|x| Self::from(x))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for Opcode {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        let byte = u8::decode(bytecode)?;
-        match Opcode::new(byte) {
-            Some(v) => Ok(v),
-            None => Err(bytecode.invalid_opcode(byte)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Decode for ExtendedOpcode {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        let word = u16::decode(bytecode)?;
-        match ExtendedOpcode::new(word) {
-            Some(v) => Ok(v),
-            None => Err(bytecode.invalid_extended_opcode(word)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<D: Reg, S1: Reg, S2: Reg> Decode for BinaryOperands<D, S1, S2> {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        u16::decode(bytecode).map(|bits| Self::from_bits(bits))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<D: Reg, S1: Reg> Decode for BinaryOperands<D, S1, U6> {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        u16::decode(bytecode).map(|bits| Self::from_bits(bits))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<S: Decode + ScalarBitSetStorage> Decode for ScalarBitSet<S> {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        S::decode(bytecode).map(ScalarBitSet::from)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R: Reg + Decode> Decode for UpperRegSet<R> {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        ScalarBitSet::decode(bytecode).map(Self::from)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for AddrO32 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(AddrO32 {
-            addr: XReg::decode(bytecode)?,
-            offset: i32::decode(bytecode)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl Decode for AddrZ {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(AddrZ {
-            addr: XReg::decode(bytecode)?,
-            offset: i32::decode(bytecode)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl Decode for AddrG32 {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(AddrG32::from_bits(u32::decode(bytecode)?))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Decode for AddrG32Bne {
     fn decode<T>(bytecode: &mut T) -> Result<Self, T::Error>
     where
         T: BytecodeStream,
-    {
-        Ok(AddrG32Bne::from_bits(u32::decode(bytecode)?))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A Pulley bytecode decoder.
@@ -514,9 +514,9 @@ pub struct Decoder {
 
 impl Decoder {
     /// Create a new decoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Decode all instructions in the visitor's bytecode stream.
     ///
@@ -525,16 +525,16 @@ impl Decoder {
     pub fn decode_all<'a, V>(visitor: &mut V) -> Result<Vec<V::Return>>
     where
         V: OpVisitor<BytecodeStream = SafeBytecodeStream<'a>> + ExtendedOpVisitor,
-    {
-        let mut decoder = Decoder::new();
-        let mut results = Vec::new();
+    { unreachable!() 
 
-        while !visitor.bytecode().as_slice().is_empty() {
-            results.push(decoder.decode_one(visitor)?);
-        }
 
-        Ok(results)
-    }
+
+
+
+
+
+
+}
 }
 
 /// An `OpVisitor` combinator to sequence one visitor and then another.
@@ -549,9 +549,9 @@ impl<'a, F, V1, V2> SequencedVisitor<'a, F, V1, V2> {
     ///
     /// The given `join` function is used to combine the results of each
     /// sub-visitor so that it can be returned from this combined visitor.
-    pub fn new(join: F, v1: &'a mut V1, v2: &'a mut V2) -> Self {
-        SequencedVisitor { join, v1, v2 }
-    }
+    pub fn new(join: F, v1: &'a mut V1, v2: &'a mut V2) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! define_decoder {
@@ -783,9 +783,9 @@ pub mod operands {
 
     /// Decode an extended opcode from `pc` to match the payload of the
     /// "extended" opcode.
-    pub fn extended<T: BytecodeStream>(pc: &mut T) -> Result<(ExtendedOpcode,), T::Error> {
-        Ok((ExtendedOpcode::decode(pc)?,))
-    }
+    pub fn extended<T: BytecodeStream>(pc: &mut T) -> Result<(ExtendedOpcode,), T::Error> { unreachable!() 
+
+}
 
     for_each_extended_op!(define_operands_decoder);
 }

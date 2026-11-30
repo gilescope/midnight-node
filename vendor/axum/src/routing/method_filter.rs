@@ -72,15 +72,15 @@ pub struct NoMatchingMethodFilter {
 
 impl NoMatchingMethodFilter {
     /// Get the [`Method`] that couldn't be converted to a [`MethodFilter`].
-    pub fn method(&self) -> &Method {
-        &self.method
-    }
+    pub fn method(&self) -> &Method { unreachable!() 
+
+}
 }
 
 impl fmt::Display for NoMatchingMethodFilter {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "no `MethodFilter` for `{}`", self.method.as_str())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for NoMatchingMethodFilter {}
@@ -88,20 +88,20 @@ impl std::error::Error for NoMatchingMethodFilter {}
 impl TryFrom<Method> for MethodFilter {
     type Error = NoMatchingMethodFilter;
 
-    fn try_from(m: Method) -> Result<Self, NoMatchingMethodFilter> {
-        match m {
-            Method::CONNECT => Ok(MethodFilter::CONNECT),
-            Method::DELETE => Ok(MethodFilter::DELETE),
-            Method::GET => Ok(MethodFilter::GET),
-            Method::HEAD => Ok(MethodFilter::HEAD),
-            Method::OPTIONS => Ok(MethodFilter::OPTIONS),
-            Method::PATCH => Ok(MethodFilter::PATCH),
-            Method::POST => Ok(MethodFilter::POST),
-            Method::PUT => Ok(MethodFilter::PUT),
-            Method::TRACE => Ok(MethodFilter::TRACE),
-            other => Err(NoMatchingMethodFilter { method: other }),
-        }
-    }
+    fn try_from(m: Method) -> Result<Self, NoMatchingMethodFilter> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

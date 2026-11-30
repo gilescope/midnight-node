@@ -84,33 +84,33 @@ pub struct KernelConnection<Data> {
 }
 
 impl<Data> KernelConnection<Data> {
-    pub(crate) fn new(state: Box<dyn KernelState>, common: CommonState) -> Result<Self, Error> {
-        Ok(Self {
-            state,
+    pub(crate) fn new(state: Box<dyn KernelState>, common: CommonState) -> Result<Self, Error> { unreachable!() 
 
-            peer_certificates: common.peer_certificates,
-            quic: common.quic,
-            negotiated_version: common
-                .negotiated_version
-                .ok_or(Error::HandshakeNotComplete)?,
-            protocol: common.protocol,
-            suite: common
-                .suite
-                .ok_or(Error::HandshakeNotComplete)?,
 
-            _data: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieves the ciphersuite agreed with the peer.
-    pub fn negotiated_cipher_suite(&self) -> SupportedCipherSuite {
-        self.suite
-    }
+    pub fn negotiated_cipher_suite(&self) -> SupportedCipherSuite { unreachable!() 
+
+}
 
     /// Retrieves the protocol version agreed with the peer.
-    pub fn protocol_version(&self) -> ProtocolVersion {
-        self.negotiated_version
-    }
+    pub fn protocol_version(&self) -> ProtocolVersion { unreachable!() 
+
+}
 
     /// Update the traffic secret used for encrypting messages sent to the peer.
     ///
@@ -123,12 +123,12 @@ impl<Data> KernelConnection<Data> {
     /// Note that it is only possible to update the traffic secrets on a TLS 1.3
     /// connection. Attempting to do so on a non-TLS 1.3 connection will result
     /// in an error.
-    pub fn update_tx_secret(&mut self) -> Result<(u64, ConnectionTrafficSecrets), Error> {
-        // The sequence number always starts at 0 after a key update.
-        self.state
-            .update_secrets(Direction::Transmit)
-            .map(|secret| (0, secret))
-    }
+    pub fn update_tx_secret(&mut self) -> Result<(u64, ConnectionTrafficSecrets), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Update the traffic secret used for decrypting messages received from the
     /// peer.
@@ -141,12 +141,12 @@ impl<Data> KernelConnection<Data> {
     /// Note that it is only possible to update the traffic secrets on a TLS 1.3
     /// connection. Attempting to do so on a non-TLS 1.3 connection will result
     /// in an error.
-    pub fn update_rx_secret(&mut self) -> Result<(u64, ConnectionTrafficSecrets), Error> {
-        // The sequence number always starts at 0 after a key update.
-        self.state
-            .update_secrets(Direction::Receive)
-            .map(|secret| (0, secret))
-    }
+    pub fn update_rx_secret(&mut self) -> Result<(u64, ConnectionTrafficSecrets), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl KernelConnection<ClientConnectionData> {
@@ -213,25 +213,25 @@ impl KernelConnection<ClientConnectionData> {
     /// - An error occurs while the connection updates the session ticket store.
     ///
     /// [0]: https://datatracker.ietf.org/doc/html/rfc8446#section-4
-    pub fn handle_new_session_ticket(&mut self, payload: &[u8]) -> Result<(), Error> {
-        // We want to return a more specific error here first if this is called
-        // on a non-TLS 1.3 connection since a parsing error isn't the real issue
-        // here.
-        if self.protocol_version() != ProtocolVersion::TLSv1_3 {
-            return Err(Error::General(
-                "TLS 1.2 session tickets may not be sent once the handshake has completed".into(),
-            ));
-        }
+    pub fn handle_new_session_ticket(&mut self, payload: &[u8]) -> Result<(), Error> { unreachable!() 
 
-        let nst = NewSessionTicketPayloadTls13::read_bytes(payload)?;
-        let mut cx = KernelContext {
-            peer_certificates: self.peer_certificates.as_ref(),
-            protocol: self.protocol,
-            quic: &self.quic,
-        };
-        self.state
-            .handle_new_session_ticket(&mut cx, &nst)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) trait KernelState: Send + Sync {

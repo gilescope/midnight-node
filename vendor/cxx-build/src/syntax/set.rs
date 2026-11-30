@@ -46,17 +46,17 @@ mod ordered {
     impl<'s, 'a, T> IntoIterator for &'s OrderedSet<&'a T> {
         type Item = &'a T;
         type IntoIter = Iter<'s, 'a, T>;
-        fn into_iter(self) -> Self::IntoIter {
-            self.iter()
-        }
+        fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
     }
 
     impl<'a, T> IntoIterator for OrderedSet<&'a T> {
         type Item = &'a T;
         type IntoIter = <Vec<&'a T> as IntoIterator>::IntoIter;
-        fn into_iter(self) -> Self::IntoIter {
-            self.vec.into_iter()
-        }
+        fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
     }
 }
 
@@ -103,11 +103,11 @@ mod unordered {
         }
 
         #[cfg_attr(not(proc_macro), expect(dead_code))]
-        pub(crate) fn extend(&mut self, iter: impl IntoIterator<Item = T>) {
-            for value in iter {
-                self.insert(value);
-            }
-        }
+        pub(crate) fn extend(&mut self, iter: impl IntoIterator<Item = T>) { unreachable!() 
+
+
+
+}
     }
 }
 
@@ -120,16 +120,16 @@ impl<'s, 'a, T> Iterator for Iter<'s, 'a, T> {
         self.0.next().copied()
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> Debug for OrderedSet<&T>
 where
     T: Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.debug_set().entries(self).finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

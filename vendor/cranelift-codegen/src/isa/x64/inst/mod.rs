@@ -1337,9 +1337,9 @@ impl MachInst for Inst {
         }
     }
 
-    fn is_mem_access(&self) -> bool {
-        panic!("TODO FILL ME OUT")
-    }
+    fn is_mem_access(&self) -> bool { unreachable!() 
+
+}
 
     fn gen_move(dst_reg: Writable<Reg>, src_reg: Reg, ty: Type) -> Inst {
         trace!(
@@ -1440,9 +1440,9 @@ impl MachInst for Inst {
         15
     }
 
-    fn ref_type_regclass(_: &settings::Flags) -> RegClass {
-        RegClass::Int
-    }
+    fn ref_type_regclass(_: &settings::Flags) -> RegClass { unreachable!() 
+
+}
 
     fn is_safepoint(&self) -> bool {
         match self {

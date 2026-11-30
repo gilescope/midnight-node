@@ -37,9 +37,9 @@ where
     #[inline]
     #[doc(hidden)]
     #[deprecated(note = "Method renamed to EndianSlice::slice; use that instead.")]
-    pub fn buf(&self) -> &'input [u8] {
-        self.slice
-    }
+    pub fn buf(&self) -> &'input [u8] { unreachable!() 
+
+}
 
     /// Return a reference to the raw slice.
     #[inline]
@@ -54,9 +54,9 @@ where
     pub fn split_at(
         &self,
         idx: usize,
-    ) -> (EndianSlice<'input, Endian>, EndianSlice<'input, Endian>) {
-        (self.range_to(..idx), self.range_from(idx..))
-    }
+    ) -> (EndianSlice<'input, Endian>, EndianSlice<'input, Endian>) { unreachable!() 
+
+}
 
     /// Find the first occurrence of a byte in the slice, and return its index.
     #[inline]
@@ -124,12 +124,12 @@ where
     /// assert_eq!(endian_slice.range(1..3),
     ///            EndianSlice::new(&slice[1..3], LittleEndian));
     /// ```
-    pub fn range(&self, idx: Range<usize>) -> EndianSlice<'input, Endian> {
-        EndianSlice {
-            slice: &self.slice[idx],
-            endian: self.endian,
-        }
-    }
+    pub fn range(&self, idx: Range<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
+
+
+
+
+}
 
     /// Take the given `start..` range of the underlying slice and return a new
     /// `EndianSlice`.
@@ -142,12 +142,12 @@ where
     /// assert_eq!(endian_slice.range_from(2..),
     ///            EndianSlice::new(&slice[2..], LittleEndian));
     /// ```
-    pub fn range_from(&self, idx: RangeFrom<usize>) -> EndianSlice<'input, Endian> {
-        EndianSlice {
-            slice: &self.slice[idx],
-            endian: self.endian,
-        }
-    }
+    pub fn range_from(&self, idx: RangeFrom<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
+
+
+
+
+}
 
     /// Take the given `..end` range of the underlying slice and return a new
     /// `EndianSlice`.
@@ -160,12 +160,12 @@ where
     /// assert_eq!(endian_slice.range_to(..3),
     ///            EndianSlice::new(&slice[..3], LittleEndian));
     /// ```
-    pub fn range_to(&self, idx: RangeTo<usize>) -> EndianSlice<'input, Endian> {
-        EndianSlice {
-            slice: &self.slice[idx],
-            endian: self.endian,
-        }
-    }
+    pub fn range_to(&self, idx: RangeTo<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'input, Endian> Deref for EndianSlice<'input, Endian>
@@ -264,16 +264,16 @@ where
     }
 
     #[inline]
-    fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<Self::Offset> {
-        let id = id.0;
-        let self_id = self.slice.as_ptr() as u64;
-        let self_len = self.slice.len() as u64;
-        if id >= self_id && id <= self_id + self_len {
-            Some((id - self_id) as usize)
-        } else {
-            None
-        }
-    }
+    fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<Self::Offset> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn find(&self, byte: u8) -> Result<usize> {
@@ -298,9 +298,9 @@ where
     }
 
     #[cfg(not(feature = "read"))]
-    fn cannot_implement() -> super::reader::seal_if_no_alloc::Sealed {
-        super::reader::seal_if_no_alloc::Sealed
-    }
+    fn cannot_implement() -> super::reader::seal_if_no_alloc::Sealed { unreachable!() 
+
+}
 
     #[cfg(feature = "read")]
     #[inline]
@@ -310,12 +310,12 @@ where
 
     #[cfg(feature = "read")]
     #[inline]
-    fn to_string(&self) -> Result<Cow<'_, str>> {
-        match str::from_utf8(self.slice) {
-            Ok(s) => Ok(s.into()),
-            _ => Err(Error::BadUtf8),
-        }
-    }
+    fn to_string(&self) -> Result<Cow<'_, str>> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "read")]
     #[inline]

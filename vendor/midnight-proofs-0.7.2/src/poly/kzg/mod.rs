@@ -63,13 +63,13 @@ where
     type Commitment = E::G1;
     type VerificationGuard = DualMSM<E>;
 
-    fn gen_params(k: u32) -> Self::Parameters {
-        ParamsKZG::unsafe_setup(k, OsRng)
-    }
+    fn gen_params(k: u32) -> Self::Parameters { unreachable!() 
 
-    fn get_verifier_params(params: &Self::Parameters) -> Self::VerifierParameters {
-        params.verifier_params()
-    }
+}
+
+    fn get_verifier_params(params: &Self::Parameters) -> Self::VerifierParameters { unreachable!() 
+
+}
 
     fn commit(
         params: &Self::Parameters,

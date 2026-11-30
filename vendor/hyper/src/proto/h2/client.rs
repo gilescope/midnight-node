@@ -439,15 +439,15 @@ where
     B::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
     T: Read + Write + Unpin,
 {
-    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool {
-        self.h2_tx.is_extended_connect_protocol_enabled()
-    }
-    pub(crate) fn current_max_send_streams(&self) -> usize {
-        self.h2_tx.current_max_send_streams()
-    }
-    pub(crate) fn current_max_recv_streams(&self) -> usize {
-        self.h2_tx.current_max_recv_streams()
-    }
+    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
+
+}
+    pub(crate) fn current_max_send_streams(&self) -> usize { unreachable!() 
+
+}
+    pub(crate) fn current_max_recv_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 pin_project! {

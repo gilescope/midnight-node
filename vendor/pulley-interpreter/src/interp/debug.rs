@@ -79,47 +79,47 @@ impl<'a> OpVisitor for Debug<'a> {
     type BytecodeStream = <Interpreter<'a> as OpVisitor>::BytecodeStream;
     type Return = <Interpreter<'a> as OpVisitor>::Return;
 
-    fn bytecode(&mut self) -> &mut Self::BytecodeStream {
-        self.0.bytecode()
-    }
+    fn bytecode(&mut self) -> &mut Self::BytecodeStream { unreachable!() 
 
-    fn before_visit(&mut self) {
-        self.0.record_executing_pc_for_profiling();
-        if !DEBUG {
-            return;
-        }
-        print!("\t{:?}\t", self.bytecode().as_ptr());
-    }
+}
 
-    fn after_visit(&mut self) {
-        if !DEBUG {
-            return;
-        }
-        if DEBUG_X_REGS {
-            for (i, regs) in self.0.state.x_regs.chunks(4).enumerate() {
-                print!("\t\t");
-                for (j, reg) in regs.iter().enumerate() {
-                    let n = i * 4 + j;
-                    let val = reg.get_u64();
-                    let reg = XReg::new(n as u8).unwrap().to_string();
-                    print!(" {reg:>3}={val:#018x}");
-                }
-                println!();
-            }
-        }
-        if DEBUG_F_REGS {
-            for (i, regs) in self.0.state.f_regs.chunks(4).enumerate() {
-                print!("\t\t");
-                for (j, reg) in regs.iter().enumerate() {
-                    let n = i * 4 + j;
-                    let val = reg.get_f64().to_bits();
-                    let reg = FReg::new(n as u8).unwrap().to_string();
-                    print!(" {reg:>3}={val:#018x}");
-                }
-                println!();
-            }
-        }
-    }
+    fn before_visit(&mut self) { unreachable!() 
+
+
+
+
+
+}
+
+    fn after_visit(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     for_each_op!(debug_then_delegate);
 }

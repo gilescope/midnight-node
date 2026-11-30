@@ -65,22 +65,22 @@ pub fn dag_to_toposorted_adjacency_list<G, Ix: IndexType>(
 where
     G: GraphBase + IntoNeighborsDirected + NodeCompactIndexable + NodeCount,
     G::NodeId: IndexType,
-{
-    let mut res = List::with_capacity(g.node_count());
-    // map from old node index to rank in toposort
-    let mut revmap = vec![Ix::default(); g.node_bound()];
-    for (ix, &old_ix) in toposort.iter().enumerate() {
-        let ix = Ix::new(ix);
-        revmap[old_ix.index()] = ix;
-        let iter = g.neighbors_directed(old_ix, Direction::Incoming);
-        let new_ix: Ix = res.add_node_with_capacity(iter.size_hint().0);
-        debug_assert_eq!(new_ix.index(), ix.index());
-        for old_pre in iter {
-            let pre: Ix = revmap[old_pre.index()];
-            res.add_edge(pre, ix, ());
-        }
-    }
-    (res, revmap)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the transitive reduction and closure of a DAG.
@@ -108,35 +108,35 @@ where
 /// Space complexity: **O(|E|)**.
 pub fn dag_transitive_reduction_closure<E, Ix: IndexType>(
     g: &List<E, Ix>,
-) -> (UnweightedList<Ix>, UnweightedList<Ix>) {
-    let mut tred = List::with_capacity(g.node_count());
-    let mut tclos = List::with_capacity(g.node_count());
-    let mut mark = FixedBitSet::with_capacity(g.node_count());
-    for i in g.node_indices() {
-        tred.add_node();
-        tclos.add_node_with_capacity(g.neighbors(i).len());
-    }
-    // the algorithm relies on this iterator being toposorted
-    for i in g.node_indices().rev() {
-        // the algorighm relies on this iterator being toposorted
-        for x in g.neighbors(i) {
-            if !mark[x.index()] {
-                tred.add_edge(i, x, ());
-                tclos.add_edge(i, x, ());
-                for e in tclos.edge_indices_from(x) {
-                    let y = tclos.edge_endpoints(e).unwrap().1;
-                    if !mark[y.index()] {
-                        mark.insert(y.index());
-                        tclos.add_edge(i, y, ());
-                    }
-                }
-            }
-        }
-        for y in tclos.neighbors(i) {
-            mark.set(y.index(), false);
-        }
-    }
-    (tred, tclos)
+) -> (UnweightedList<Ix>, UnweightedList<Ix>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

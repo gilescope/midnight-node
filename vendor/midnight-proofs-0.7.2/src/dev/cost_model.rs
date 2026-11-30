@@ -567,9 +567,9 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
         Ok(())
     }
 
-    fn get_challenge(&self, _challenge: Challenge) -> circuit::Value<F> {
-        Value::unknown()
-    }
+    fn get_challenge(&self, _challenge: Challenge) -> circuit::Value<F> { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, _: N)
     where
@@ -579,9 +579,9 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
         // Do nothing; we don't care about namespaces in this context.
     }
 
-    fn pop_namespace(&mut self, _: Option<String>) {
-        // Do nothing; we don't care about namespaces in this context.
-    }
+    fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
+
+}
 }
 
 /// This function makes a dummy pass on the synthesize function associated to
@@ -591,8 +591,8 @@ pub fn dummy_synthesize_run<F, C>(circuit: &C) -> Result<(), Error>
 where
     F: Ord + Field + FromUniformBytes<64>,
     C: Circuit<F>,
-{
-    DevAssembly::run(circuit).map(|_| ())
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

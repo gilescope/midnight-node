@@ -190,13 +190,13 @@ impl PackedIndex {
 
     /// Get the underlying index into the containing recursion group, if any.
     #[inline]
-    pub fn as_rec_group_index(&self) -> Option<u32> {
-        if self.kind() == Self::REC_GROUP_KIND {
-            Some(self.index())
-        } else {
-            None
-        }
-    }
+    pub fn as_rec_group_index(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the underlying `CoreTypeId`, if any.
     #[inline]
@@ -268,29 +268,29 @@ impl UnpackedIndex {
     /// Is this index in canonical form?
     #[inline]
     #[cfg(feature = "validate")]
-    pub fn is_canonical(&self) -> bool {
-        matches!(self, UnpackedIndex::RecGroup(_) | UnpackedIndex::Id(_))
-    }
+    pub fn is_canonical(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying index into a module's types space, if any.
     #[inline]
-    pub fn as_module_index(&self) -> Option<u32> {
-        if let Self::Module(i) = *self {
-            Some(i)
-        } else {
-            None
-        }
-    }
+    pub fn as_module_index(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the underlying index into the containing recursion group, if any.
     #[inline]
-    pub fn as_rec_group_index(&self) -> Option<u32> {
-        if let Self::RecGroup(i) = *self {
-            Some(i)
-        } else {
-            None
-        }
-    }
+    pub fn as_rec_group_index(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the underlying `CoreTypeId`, if any.
     #[inline]
@@ -411,21 +411,21 @@ impl RecGroup {
 }
 
 impl Hash for RecGroup {
-    fn hash<H: Hasher>(&self, hasher: &mut H) {
-        let types = self.types();
-        types.len().hash(hasher);
-        for ty in types {
-            ty.hash(hasher);
-        }
-    }
+    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialEq for RecGroup {
-    fn eq(&self, other: &RecGroup) -> bool {
-        let self_tys = self.types();
-        let other_tys = other.types();
-        self_tys.len() == other_tys.len() && self_tys.zip(other_tys).all(|(a, b)| a == b)
-    }
+    fn eq(&self, other: &RecGroup) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl Eq for RecGroup {}
@@ -439,9 +439,9 @@ impl Ord for RecGroup {
 }
 
 impl PartialOrd for RecGroup {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /// Represents a subtype of possible other types in a WebAssembly module.
@@ -477,9 +477,9 @@ impl SubType {
     /// Unwrap an `ArrayType` or panic.
     ///
     /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_array(&self) -> &ArrayType {
-        self.composite_type.unwrap_array()
-    }
+    pub fn unwrap_array(&self) -> &ArrayType { unreachable!() 
+
+}
 
     /// Construct a function `SubType`.
     pub fn func(signature: FuncType, shared: bool) -> Self {
@@ -503,16 +503,16 @@ impl SubType {
     /// Unwrap an `StructType` or panic.
     ///
     /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_struct(&self) -> &StructType {
-        self.composite_type.unwrap_struct()
-    }
+    pub fn unwrap_struct(&self) -> &StructType { unreachable!() 
+
+}
 
     /// Unwrap an `ContType` or panic.
     ///
     /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_cont(&self) -> &ContType {
-        self.composite_type.unwrap_cont()
-    }
+    pub fn unwrap_cont(&self) -> &ContType { unreachable!() 
+
+}
 
     /// Maps any `UnpackedIndex` via the specified closure.
     #[cfg(feature = "validate")]
@@ -605,28 +605,28 @@ impl CompositeType {
     }
 
     /// Unwrap a `ArrayType` or panic.
-    pub fn unwrap_array(&self) -> &ArrayType {
-        match &self.inner {
-            CompositeInnerType::Array(a) => a,
-            _ => panic!("not a array"),
-        }
-    }
+    pub fn unwrap_array(&self) -> &ArrayType { unreachable!() 
+
+
+
+
+}
 
     /// Unwrap a `StructType` or panic.
-    pub fn unwrap_struct(&self) -> &StructType {
-        match &self.inner {
-            CompositeInnerType::Struct(s) => s,
-            _ => panic!("not a struct"),
-        }
-    }
+    pub fn unwrap_struct(&self) -> &StructType { unreachable!() 
+
+
+
+
+}
 
     /// Unwrap a `ContType` or panic.
-    pub fn unwrap_cont(&self) -> &ContType {
-        match &self.inner {
-            CompositeInnerType::Cont(c) => c,
-            _ => panic!("not a cont"),
-        }
-    }
+    pub fn unwrap_cont(&self) -> &ContType { unreachable!() 
+
+
+
+
+}
 }
 
 /// Represents a type of a function in a WebAssembly module.
@@ -905,9 +905,9 @@ impl ValType {
     ///
     /// Only reference types are allowed in tables, for example, and with some
     /// instructions. Current reference types include `funcref` and `externref`.
-    pub fn is_reference_type(&self) -> bool {
-        matches!(self, ValType::Ref(_))
-    }
+    pub fn is_reference_type(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying reference type, if any.
     pub fn as_reference_type(&self) -> Option<RefType> {
@@ -2011,9 +2011,9 @@ impl<'a> TypeSectionReader<'a> {
 }
 
 impl<'a> FromReader<'a> for CompositeType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        read_composite_type(reader.read_u8()?, reader)
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 fn read_composite_type(

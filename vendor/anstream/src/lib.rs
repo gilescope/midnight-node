@@ -67,9 +67,9 @@ pub type Stderr = AutoStream<std::io::Stderr>;
 /// **Note:** Call [`AutoStream::lock`] in loops to avoid the performance hit of acquiring/releasing
 /// from the implicit locking in each [`std::io::Write`] call
 #[cfg(feature = "auto")]
-pub fn stdout() -> Stdout {
-    let stdout = std::io::stdout();
-    AutoStream::auto(stdout)
+pub fn stdout() -> Stdout { unreachable!() 
+
+
 }
 
 /// Create an ANSI escape code compatible stderr

@@ -48,9 +48,9 @@ impl fmt::Display for Error {
 
 impl Error {
     /// Return true if the underlying error has the same type as T.
-    pub fn is<T: error::Error + 'static>(&self) -> bool {
-        self.get_ref().is::<T>()
-    }
+    pub fn is<T: error::Error + 'static>(&self) -> bool { unreachable!() 
+
+}
 
     /// Return a reference to the lower level, inner error.
     pub fn get_ref(&self) -> &(dyn error::Error + 'static) {
@@ -133,9 +133,9 @@ impl From<header::InvalidHeaderValue> for Error {
 }
 
 impl From<std::convert::Infallible> for Error {
-    fn from(err: std::convert::Infallible) -> Error {
-        match err {}
-    }
+    fn from(err: std::convert::Infallible) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -129,9 +129,9 @@ pub trait ResolvesServerCert: Debug + Send + Sync {
     fn resolve(&self, client_hello: ClientHello<'_>) -> Option<Arc<sign::CertifiedKey>>;
 
     /// Return true when the server only supports raw public keys.
-    fn only_raw_public_keys(&self) -> bool {
-        false
-    }
+    fn only_raw_public_keys(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A struct representing the received Client Hello
@@ -154,18 +154,18 @@ impl<'a> ClientHello<'a> {
     /// Get the server name indicator.
     ///
     /// Returns `None` if the client did not supply a SNI.
-    pub fn server_name(&self) -> Option<&str> {
-        self.server_name
-            .as_ref()
-            .map(<DnsName<'_> as AsRef<str>>::as_ref)
-    }
+    pub fn server_name(&self) -> Option<&str> { unreachable!() 
+
+
+
+}
 
     /// Get the compatible signature schemes.
     ///
     /// Returns standard-specified default if the client omitted this extension.
-    pub fn signature_schemes(&self) -> &[SignatureScheme] {
-        self.signature_schemes
-    }
+    pub fn signature_schemes(&self) -> &[SignatureScheme] { unreachable!() 
+
+}
 
     /// Get the ALPN protocol identifiers submitted by the client.
     ///
@@ -193,32 +193,32 @@ impl<'a> ClientHello<'a> {
     }
 
     /// Get cipher suites.
-    pub fn cipher_suites(&self) -> &[CipherSuite] {
-        self.cipher_suites
-    }
+    pub fn cipher_suites(&self) -> &[CipherSuite] { unreachable!() 
+
+}
 
     /// Get the server certificate types offered in the ClientHello.
     ///
     /// Returns `None` if the client did not include a certificate type extension.
-    pub fn server_cert_types(&self) -> Option<&'a [CertificateType]> {
-        self.server_cert_types
-    }
+    pub fn server_cert_types(&self) -> Option<&'a [CertificateType]> { unreachable!() 
+
+}
 
     /// Get the client certificate types offered in the ClientHello.
     ///
     /// Returns `None` if the client did not include a certificate type extension.
-    pub fn client_cert_types(&self) -> Option<&'a [CertificateType]> {
-        self.client_cert_types
-    }
+    pub fn client_cert_types(&self) -> Option<&'a [CertificateType]> { unreachable!() 
+
+}
 
     /// Get the [certificate_authorities] extension sent by the client.
     ///
     /// Returns `None` if the client did not send this extension.
     ///
     /// [certificate_authorities]: https://datatracker.ietf.org/doc/html/rfc8446#section-4.2.4
-    pub fn certificate_authorities(&self) -> Option<&'a [DistinguishedName]> {
-        self.certificate_authorities
-    }
+    pub fn certificate_authorities(&self) -> Option<&'a [DistinguishedName]> { unreachable!() 
+
+}
 
     /// Get the [`named_groups`] extension sent by the client.
     ///
@@ -237,9 +237,9 @@ impl<'a> ClientHello<'a> {
     /// [`elliptic_curves`]: https://datatracker.ietf.org/doc/html/rfc4492#section-5.1.1
     /// [RFC7919]: https://datatracker.ietf.org/doc/html/rfc7919#section-2
     /// [`named_groups`]:https://datatracker.ietf.org/doc/html/rfc8446#section-4.2.7
-    pub fn named_groups(&self) -> Option<&'a [NamedGroup]> {
-        self.named_groups
-    }
+    pub fn named_groups(&self) -> Option<&'a [NamedGroup]> { unreachable!() 
+
+}
 }
 
 /// Common configuration for a set of server sessions.
@@ -468,9 +468,9 @@ impl ServerConfig {
     ///
     /// For more information, see the [`ConfigBuilder`] documentation.
     #[cfg(feature = "std")]
-    pub fn builder() -> ConfigBuilder<Self, WantsVerifier> {
-        Self::builder_with_protocol_versions(versions::DEFAULT_VERSIONS)
-    }
+    pub fn builder() -> ConfigBuilder<Self, WantsVerifier> { unreachable!() 
+
+}
 
     /// Create a builder for a server configuration with
     /// [the process-default `CryptoProvider`][CryptoProvider#using-the-per-process-default-cryptoprovider]
@@ -487,16 +487,16 @@ impl ServerConfig {
     #[cfg(feature = "std")]
     pub fn builder_with_protocol_versions(
         versions: &[&'static versions::SupportedProtocolVersion],
-    ) -> ConfigBuilder<Self, WantsVerifier> {
-        // Safety assumptions:
-        // 1. that the provider has been installed (explicitly or implicitly)
-        // 2. that the process-level default provider is usable with the supplied protocol versions.
-        Self::builder_with_provider(
-            CryptoProvider::get_default_or_install_from_crate_features().clone(),
-        )
-        .with_protocol_versions(versions)
-        .unwrap()
-    }
+    ) -> ConfigBuilder<Self, WantsVerifier> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a builder for a server configuration with a specific [`CryptoProvider`].
     ///
@@ -509,14 +509,14 @@ impl ServerConfig {
     #[cfg(feature = "std")]
     pub fn builder_with_provider(
         provider: Arc<CryptoProvider>,
-    ) -> ConfigBuilder<Self, WantsVersions> {
-        ConfigBuilder {
-            state: WantsVersions {},
-            provider,
-            time_provider: Arc::new(DefaultTimeProvider),
-            side: PhantomData,
-        }
-    }
+    ) -> ConfigBuilder<Self, WantsVersions> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a builder for a server configuration with no default implementation details.
     ///
@@ -535,14 +535,14 @@ impl ServerConfig {
     pub fn builder_with_details(
         provider: Arc<CryptoProvider>,
         time_provider: Arc<dyn TimeProvider>,
-    ) -> ConfigBuilder<Self, WantsVersions> {
-        ConfigBuilder {
-            state: WantsVersions {},
-            provider,
-            time_provider,
-            side: PhantomData,
-        }
-    }
+    ) -> ConfigBuilder<Self, WantsVersions> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return `true` if connections made with this `ServerConfig` will
     /// operate in FIPS mode.
@@ -563,9 +563,9 @@ impl ServerConfig {
     }
 
     /// Return the crypto provider used to construct this client configuration.
-    pub fn crypto_provider(&self) -> &Arc<CryptoProvider> {
-        &self.provider
-    }
+    pub fn crypto_provider(&self) -> &Arc<CryptoProvider> { unreachable!() 
+
+}
 
     /// We support a given TLS version if it's quoted in the configured
     /// versions *and* at least one ciphersuite for this version is
@@ -581,12 +581,12 @@ impl ServerConfig {
     }
 
     #[cfg(feature = "std")]
-    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool {
-        self.provider
-            .cipher_suites
-            .iter()
-            .any(|cs| cs.usable_for_protocol(proto))
-    }
+    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub(super) fn current_time(&self) -> Result<UnixTime, Error> {
         self.time_provider
@@ -625,20 +625,20 @@ mod connection {
     }
 
     impl<'a> ReadEarlyData<'a> {
-        fn new(early_data: &'a mut EarlyDataState) -> Self {
-            ReadEarlyData { early_data }
-        }
+        fn new(early_data: &'a mut EarlyDataState) -> Self { unreachable!() 
+
+}
     }
 
     impl io::Read for ReadEarlyData<'_> {
-        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-            self.early_data.read(buf)
-        }
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
         #[cfg(read_buf)]
-        fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> {
-            self.early_data.read_buf(cursor)
-        }
+        fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> { unreachable!() 
+
+}
     }
 
     /// This represents a single TLS server connection.
@@ -676,23 +676,23 @@ mod connection {
         /// when the client provides the SNI extension.
         ///
         /// The server name is also used to match sessions during session resumption.
-        pub fn server_name(&self) -> Option<&str> {
-            self.inner.core.get_sni_str()
-        }
+        pub fn server_name(&self) -> Option<&str> { unreachable!() 
+
+}
 
         /// Application-controlled portion of the resumption ticket supplied by the client, if any.
         ///
         /// Recovered from the prior session's `set_resumption_data`. Integrity is guaranteed by rustls.
         ///
         /// Returns `Some` if and only if a valid resumption ticket has been received from the client.
-        pub fn received_resumption_data(&self) -> Option<&[u8]> {
-            self.inner
-                .core
-                .data
-                .received_resumption_data
-                .as_ref()
-                .map(|x| &x[..])
-        }
+        pub fn received_resumption_data(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Set the resumption data to embed in future resumption tickets supplied to the client.
         ///
@@ -702,19 +702,19 @@ mod connection {
         ///
         /// Integrity will be assured by rustls, but the data will be visible to the client. If secrecy
         /// from the client is desired, encrypt the data separately.
-        pub fn set_resumption_data(&mut self, data: &[u8]) {
-            assert!(data.len() < 2usize.pow(15));
-            self.inner.core.data.resumption_data = data.into();
-        }
+        pub fn set_resumption_data(&mut self, data: &[u8]) { unreachable!() 
+
+
+}
 
         /// Explicitly discard early data, notifying the client
         ///
         /// Useful if invariants encoded in `received_resumption_data()` cannot be respected.
         ///
         /// Must be called while `is_handshaking` is true.
-        pub fn reject_early_data(&mut self) {
-            self.inner.core.reject_early_data()
-        }
+        pub fn reject_early_data(&mut self) { unreachable!() 
+
+}
 
         /// Returns an `io::Read` implementer you can read bytes from that are
         /// received from a client as TLS1.3 0RTT/"early" data, during the handshake.
@@ -726,36 +726,36 @@ mod connection {
         /// - The client just doesn't support early data.
         /// - The connection doesn't resume an existing session.
         /// - The client hasn't sent a full ClientHello yet.
-        pub fn early_data(&mut self) -> Option<ReadEarlyData<'_>> {
-            let data = &mut self.inner.core.data;
-            if data.early_data.was_accepted() {
-                Some(ReadEarlyData::new(&mut data.early_data))
-            } else {
-                None
-            }
-        }
+        pub fn early_data(&mut self) -> Option<ReadEarlyData<'_>> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Return true if the connection was made with a `ServerConfig` that is FIPS compatible.
         ///
         /// This is different from [`crate::crypto::CryptoProvider::fips()`]:
         /// it is concerned only with cryptography, whereas this _also_ covers TLS-level
         /// configuration that NIST recommends, as well as ECH HPKE suites if applicable.
-        pub fn fips(&self) -> bool {
-            self.inner.core.common_state.fips
-        }
+        pub fn fips(&self) -> bool { unreachable!() 
+
+}
 
         /// Extract secrets, so they can be used when configuring kTLS, for example.
         /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-            self.inner.dangerous_extract_secrets()
-        }
+        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
     }
 
     impl Debug for ServerConnection {
-        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-            f.debug_struct("ServerConnection")
-                .finish()
-        }
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl Deref for ServerConnection {
@@ -773,9 +773,9 @@ mod connection {
     }
 
     impl From<ServerConnection> for crate::Connection {
-        fn from(conn: ServerConnection) -> Self {
-            Self::Server(conn)
-        }
+        fn from(conn: ServerConnection) -> Self { unreachable!() 
+
+}
     }
 
     /// Handle a server-side connection before configuration is available.
@@ -830,18 +830,18 @@ mod connection {
 
     impl Default for Acceptor {
         /// Return an empty Acceptor, ready to receive bytes from a new client connection.
-        fn default() -> Self {
-            Self {
-                inner: Some(
-                    ConnectionCore::new(
-                        Box::new(Accepting),
-                        ServerConnectionData::default(),
-                        CommonState::new(Side::Server),
-                    )
-                    .into(),
-                ),
-            }
-        }
+        fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Acceptor {
@@ -851,15 +851,15 @@ mod connection {
         /// refer to [`Connection::read_tls()`].
         ///
         /// [`Connection::read_tls()`]: crate::Connection::read_tls
-        pub fn read_tls(&mut self, rd: &mut dyn io::Read) -> Result<usize, io::Error> {
-            match &mut self.inner {
-                Some(conn) => conn.read_tls(rd),
-                None => Err(io::Error::new(
-                    io::ErrorKind::Other,
-                    "acceptor cannot read after successful acceptance",
-                )),
-            }
-        }
+        pub fn read_tls(&mut self, rd: &mut dyn io::Read) -> Result<usize, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
         /// Check if a `ClientHello` message has been received.
         ///
@@ -872,37 +872,37 @@ mod connection {
         /// Returns `Err((err, alert))` if an error occurred. If an alert is returned, the
         /// application should call `alert.write()` to send the alert to the client. It should
         /// not call `accept()` again.
-        pub fn accept(&mut self) -> Result<Option<Accepted>, (Error, AcceptedAlert)> {
-            let Some(mut connection) = self.inner.take() else {
-                return Err((
-                    Error::General("Acceptor polled after completion".into()),
-                    AcceptedAlert::empty(),
-                ));
-            };
+        pub fn accept(&mut self) -> Result<Option<Accepted>, (Error, AcceptedAlert)> { unreachable!() 
 
-            let message = match connection.first_handshake_message() {
-                Ok(Some(msg)) => msg,
-                Ok(None) => {
-                    self.inner = Some(connection);
-                    return Ok(None);
-                }
-                Err(err) => return Err((err, AcceptedAlert::from(connection))),
-            };
 
-            let mut cx = Context::from(&mut connection);
-            let sig_schemes = match hs::process_client_hello(&message, false, &mut cx) {
-                Ok((_, sig_schemes)) => sig_schemes,
-                Err(err) => {
-                    return Err((err, AcceptedAlert::from(connection)));
-                }
-            };
 
-            Ok(Some(Accepted {
-                connection,
-                message,
-                sig_schemes,
-            }))
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// Represents a TLS alert resulting from handling the client's `ClientHello` message.
@@ -912,9 +912,9 @@ mod connection {
     pub struct AcceptedAlert(ChunkVecBuffer);
 
     impl AcceptedAlert {
-        pub(super) fn empty() -> Self {
-            Self(ChunkVecBuffer::new(None))
-        }
+        pub(super) fn empty() -> Self { unreachable!() 
+
+}
 
         /// Send the alert to the client.
         ///
@@ -927,22 +927,22 @@ mod connection {
         /// Send the alert to the client.
         ///
         /// This function will invoke the writer until the buffer is empty.
-        pub fn write_all(&mut self, wr: &mut dyn io::Write) -> Result<(), io::Error> {
-            while self.write(wr)? != 0 {}
-            Ok(())
-        }
+        pub fn write_all(&mut self, wr: &mut dyn io::Write) -> Result<(), io::Error> { unreachable!() 
+
+
+}
     }
 
     impl From<ConnectionCommon<ServerConnectionData>> for AcceptedAlert {
-        fn from(conn: ConnectionCommon<ServerConnectionData>) -> Self {
-            Self(conn.core.common_state.sendable_tls)
-        }
+        fn from(conn: ConnectionCommon<ServerConnectionData>) -> Self { unreachable!() 
+
+}
     }
 
     impl Debug for AcceptedAlert {
-        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-            f.debug_struct("AcceptedAlert").finish()
-        }
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
     }
 }
 
@@ -958,22 +958,22 @@ pub struct UnbufferedServerConnection {
 
 impl UnbufferedServerConnection {
     /// Make a new ServerConnection. `config` controls how we behave in the TLS protocol.
-    pub fn new(config: Arc<ServerConfig>) -> Result<Self, Error> {
-        Ok(Self {
-            inner: UnbufferedConnectionCommon::from(ConnectionCore::for_server(
-                config,
-                ServerExtensionsInput::default(),
-            )?),
-        })
-    }
+    pub fn new(config: Arc<ServerConfig>) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Extract secrets, so they can be used when configuring kTLS, for example.
     /// Should be used with care as it exposes secret key material.
     #[deprecated = "dangerous_extract_secrets() does not support session tickets or \
                     key updates, use dangerous_into_kernel_connection() instead"]
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-        self.inner.dangerous_extract_secrets()
-    }
+    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
 
     /// Extract secrets and an [`KernelConnection`] object.
     ///
@@ -986,35 +986,35 @@ impl UnbufferedServerConnection {
     /// for calling this method.
     pub fn dangerous_into_kernel_connection(
         self,
-    ) -> Result<(ExtractedSecrets, KernelConnection<ServerConnectionData>), Error> {
-        self.inner
-            .core
-            .dangerous_into_kernel_connection()
-    }
+    ) -> Result<(ExtractedSecrets, KernelConnection<ServerConnectionData>), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl Deref for UnbufferedServerConnection {
     type Target = UnbufferedConnectionCommon<ServerConnectionData>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for UnbufferedServerConnection {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl UnbufferedConnectionCommon<ServerConnectionData> {
-    pub(crate) fn pop_early_data(&mut self) -> Option<Vec<u8>> {
-        self.core.data.early_data.pop()
-    }
+    pub(crate) fn pop_early_data(&mut self) -> Option<Vec<u8>> { unreachable!() 
 
-    pub(crate) fn peek_early_data(&self) -> Option<&[u8]> {
-        self.core.data.early_data.peek()
-    }
+}
+
+    pub(crate) fn peek_early_data(&self) -> Option<&[u8]> { unreachable!() 
+
+}
 }
 
 /// Represents a `ClientHello` message received through the [`Acceptor`].
@@ -1028,28 +1028,28 @@ pub struct Accepted {
 
 impl Accepted {
     /// Get the [`ClientHello`] for this connection.
-    pub fn client_hello(&self) -> ClientHello<'_> {
-        let payload = Self::client_hello_payload(&self.message);
-        let ch = ClientHello {
-            server_name: &self.connection.core.data.sni,
-            signature_schemes: &self.sig_schemes,
-            alpn: payload.protocols.as_ref(),
-            server_cert_types: payload
-                .server_certificate_types
-                .as_deref(),
-            client_cert_types: payload
-                .client_certificate_types
-                .as_deref(),
-            cipher_suites: &payload.cipher_suites,
-            certificate_authorities: payload
-                .certificate_authority_names
-                .as_deref(),
-            named_groups: payload.named_groups.as_deref(),
-        };
+    pub fn client_hello(&self) -> ClientHello<'_> { unreachable!() 
 
-        trace!("Accepted::client_hello(): {ch:#?}");
-        ch
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert the [`Accepted`] into a [`ServerConnection`].
     ///
@@ -1060,48 +1060,48 @@ impl Accepted {
     pub fn into_connection(
         mut self,
         config: Arc<ServerConfig>,
-    ) -> Result<ServerConnection, (Error, AcceptedAlert)> {
-        if let Err(err) = self
-            .connection
-            .set_max_fragment_size(config.max_fragment_size)
-        {
-            // We have a connection here, but it won't contain an alert since the error
-            // is with the fragment size configured in the `ServerConfig`.
-            return Err((err, AcceptedAlert::empty()));
-        }
+    ) -> Result<ServerConnection, (Error, AcceptedAlert)> { unreachable!() 
 
-        self.connection.enable_secret_extraction = config.enable_secret_extraction;
 
-        let state = hs::ExpectClientHello::new(config, ServerExtensionsInput::default());
-        let mut cx = hs::ServerContext::from(&mut self.connection);
 
-        let ch = Self::client_hello_payload(&self.message);
-        let new = match state.with_certified_key(self.sig_schemes, ch, &self.message, &mut cx) {
-            Ok(new) => new,
-            Err(err) => return Err((err, AcceptedAlert::from(self.connection))),
-        };
 
-        self.connection.replace_state(new);
-        Ok(ServerConnection {
-            inner: self.connection,
-        })
-    }
 
-    fn client_hello_payload<'a>(message: &'a Message<'_>) -> &'a ClientHelloPayload {
-        match &message.payload {
-            crate::msgs::message::MessagePayload::Handshake { parsed, .. } => match &parsed.0 {
-                crate::msgs::handshake::HandshakePayload::ClientHello(ch) => ch,
-                _ => unreachable!(),
-            },
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn client_hello_payload<'a>(message: &'a Message<'_>) -> &'a ClientHelloPayload { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for Accepted {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Accepted").finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1116,13 +1116,13 @@ impl State<ServerConnectionData> for Accepting {
     ) -> Result<Box<dyn State<ServerConnectionData> + 'm>, Error>
     where
         Self: 'm,
-    {
-        Err(Error::General("unreachable state".into()))
-    }
+    { unreachable!() 
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        self
-    }
+}
+
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+}
 }
 
 #[derive(Default)]
@@ -1149,43 +1149,43 @@ impl EarlyDataState {
     }
 
     #[cfg(feature = "std")]
-    fn was_accepted(&self) -> bool {
-        matches!(self, Self::Accepted { .. })
-    }
+    fn was_accepted(&self) -> bool { unreachable!() 
+
+}
 
     pub(super) fn was_rejected(&self) -> bool {
         matches!(self, Self::Rejected)
     }
 
-    fn peek(&self) -> Option<&[u8]> {
-        match self {
-            Self::Accepted { received, .. } => received.peek(),
-            _ => None,
-        }
-    }
+    fn peek(&self) -> Option<&[u8]> { unreachable!() 
 
-    fn pop(&mut self) -> Option<Vec<u8>> {
-        match self {
-            Self::Accepted { received, .. } => received.pop(),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    fn pop(&mut self) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "std")]
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        match self {
-            Self::Accepted { received, .. } => received.read(buf),
-            _ => Err(io::Error::from(io::ErrorKind::BrokenPipe)),
-        }
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(read_buf)]
-    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> {
-        match self {
-            Self::Accepted { received, .. } => received.read_buf(cursor),
-            _ => Err(io::Error::from(io::ErrorKind::BrokenPipe)),
-        }
-    }
+    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     pub(super) fn take_received_plaintext(&mut self, bytes: Payload<'_>) -> bool {
         let available = bytes.bytes().len();
@@ -1204,18 +1204,18 @@ impl EarlyDataState {
 }
 
 impl Debug for EarlyDataState {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::New => write!(f, "EarlyDataState::New"),
-            Self::Accepted { received, left } => write!(
-                f,
-                "EarlyDataState::Accepted {{ received: {}, left: {} }}",
-                received.len(),
-                left
-            ),
-            Self::Rejected => write!(f, "EarlyDataState::Rejected"),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ConnectionCore<ServerConnectionData> {
@@ -1235,18 +1235,18 @@ impl ConnectionCore<ServerConnectionData> {
     }
 
     #[cfg(feature = "std")]
-    pub(crate) fn reject_early_data(&mut self) {
-        assert!(
-            self.common_state.is_handshaking(),
-            "cannot retroactively reject early data"
-        );
-        self.data.early_data.reject();
-    }
+    pub(crate) fn reject_early_data(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "std")]
-    pub(crate) fn get_sni_str(&self) -> Option<&str> {
-        self.data.get_sni_str()
-    }
+    pub(crate) fn get_sni_str(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 /// State associated with a server connection.
@@ -1260,9 +1260,9 @@ pub struct ServerConnectionData {
 
 impl ServerConnectionData {
     #[cfg(feature = "std")]
-    pub(super) fn get_sni_str(&self) -> Option<&str> {
-        self.sni.as_ref().map(AsRef::as_ref)
-    }
+    pub(super) fn get_sni_str(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl crate::conn::SideData for ServerConnectionData {}

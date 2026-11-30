@@ -14,9 +14,9 @@ pub trait Hmac: Send + Sync {
     fn hash_output_len(&self) -> usize;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A HMAC tag, stored as a value.

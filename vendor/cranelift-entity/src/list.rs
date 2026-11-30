@@ -92,17 +92,17 @@ pub struct ListPool<T: EntityRef + ReservedValue> {
 }
 
 impl<T: EntityRef + ReservedValue> PartialEq for ListPool<T> {
-    fn eq(&self, other: &Self) -> bool {
-        // ignore the free list
-        self.data == other.data
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: core::hash::Hash + EntityRef + ReservedValue> core::hash::Hash for ListPool<T> {
-    fn hash<H: __core::hash::Hasher>(&self, state: &mut H) {
-        // ignore the free list
-        self.data.hash(state);
-    }
+    fn hash<H: __core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl<T: EntityRef + ReservedValue> Default for ListPool<T> {
@@ -145,12 +145,12 @@ impl<T: EntityRef + ReservedValue> ListPool<T> {
     }
 
     /// Create a new list pool with the given capacity for data pre-allocated.
-    pub fn with_capacity(len: usize) -> Self {
-        Self {
-            data: Vec::with_capacity(len),
-            free: Vec::new(),
-        }
-    }
+    pub fn with_capacity(len: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the capacity of this pool. This will be somewhat higher
     /// than the total length of lists that can be stored without
@@ -158,9 +158,9 @@ impl<T: EntityRef + ReservedValue> ListPool<T> {
     /// mostly useful to allow another pool to be allocated that is
     /// likely to hold data transferred from this one without the need
     /// to grow.
-    pub fn capacity(&self) -> usize {
-        self.data.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Clear the pool, forgetting about all lists that use it.
     ///
@@ -274,21 +274,21 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
     }
 
     /// Create a new list with the contents initialized from a slice.
-    pub fn from_slice(slice: &[T], pool: &mut ListPool<T>) -> Self {
-        let len = slice.len();
-        if len == 0 {
-            return Self::new();
-        }
+    pub fn from_slice(slice: &[T], pool: &mut ListPool<T>) -> Self { unreachable!() 
 
-        let block = pool.alloc(sclass_for_length(len));
-        pool.data[block] = T::new(len);
-        pool.data[block + 1..=block + len].copy_from_slice(slice);
 
-        Self {
-            index: (block + 1) as u32,
-            unused: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the list has a length of 0.
     pub fn is_empty(&self) -> bool {
@@ -380,9 +380,9 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
     /// Take all elements from this list and return them as a new list. Leave this list empty.
     ///
     /// This is the equivalent of `Option::take()`.
-    pub fn take(&mut self) -> Self {
-        mem::replace(self, Default::default())
-    }
+    pub fn take(&mut self) -> Self { unreachable!() 
+
+}
 
     /// Appends an element to the back of the list.
     /// Returns the index where the element was inserted.
@@ -456,11 +456,11 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
     pub fn from_iter<I>(elements: I, pool: &mut ListPool<T>) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        let mut list = Self::new();
-        list.extend(elements, pool);
-        list
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Appends multiple elements to the back of the list.
     pub fn extend<I>(&mut self, elements: I, pool: &mut ListPool<T>)
@@ -492,57 +492,57 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
         slice: impl core::ops::RangeBounds<usize>,
         index: usize,
         pool: &mut ListPool<T>,
-    ) {
-        assert!(
-            index <= self.len(pool),
-            "attempted to copy a slice out of bounds of `self`"
-        );
-        assert_ne!(
-            self.index, other.index,
-            "cannot copy within one `EntityList`"
-        );
+    ) { unreachable!() 
 
-        let (other_index, other_len) = (other.index, other.len(pool));
 
-        let start = match slice.start_bound() {
-            core::ops::Bound::Included(&x) => x,
-            core::ops::Bound::Excluded(&x) => x + 1,
-            core::ops::Bound::Unbounded => 0,
-        } + other_index as usize;
-        let end = match slice.end_bound() {
-            core::ops::Bound::Included(&x) => x + 1,
-            core::ops::Bound::Excluded(&x) => x,
-            core::ops::Bound::Unbounded => other_len,
-        } + other_index as usize;
-        let count = end - start;
-        assert!(
-            count <= other_len,
-            "attempted to copy a slice from out of bounds of `other`"
-        );
 
-        self.grow_at(index, count, pool);
-        pool.data
-            .copy_within(start..end, index + self.index as usize);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts an element as position `index` in the list, shifting all elements after it to the
     /// right.
-    pub fn insert(&mut self, index: usize, element: T, pool: &mut ListPool<T>) {
-        // Increase size by 1.
-        self.push(element, pool);
+    pub fn insert(&mut self, index: usize, element: T, pool: &mut ListPool<T>) { unreachable!() 
 
-        // Move tail elements.
-        let seq = self.as_mut_slice(pool);
-        if index < seq.len() {
-            let tail = &mut seq[index..];
-            for i in (1..tail.len()).rev() {
-                tail[i] = tail[i - 1];
-            }
-            tail[0] = element;
-        } else {
-            debug_assert_eq!(index, seq.len());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the last element from the list.
     fn remove_last(&mut self, len: usize, pool: &mut ListPool<T>) {
@@ -597,47 +597,47 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
     /// Shortens the list down to `len` elements.
     ///
     /// Does nothing if the list is already shorter than `len`.
-    pub fn truncate(&mut self, new_len: usize, pool: &mut ListPool<T>) {
-        if new_len == 0 {
-            self.clear(pool);
-            return;
-        }
+    pub fn truncate(&mut self, new_len: usize, pool: &mut ListPool<T>) { unreachable!() 
 
-        match pool.len_of(self) {
-            None => return,
-            Some(len) => {
-                if len <= new_len {
-                    return;
-                }
 
-                let block;
-                let idx = self.index as usize;
-                let sclass = sclass_for_length(len);
-                let new_sclass = sclass_for_length(new_len);
-                if sclass != new_sclass {
-                    block = pool.realloc(idx - 1, sclass, new_sclass, new_len + 1);
-                    self.index = (block + 1) as u32;
-                } else {
-                    block = idx - 1;
-                }
-                pool.data[block] = T::new(new_len);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Grow the list by inserting `count` elements at `index`.
     ///
     /// The new elements are not initialized, they will contain whatever happened to be in memory.
     /// Since the memory comes from the pool, this will be either zero entity references or
     /// whatever where in a previously deallocated list.
-    pub fn grow_at(&mut self, index: usize, count: usize, pool: &mut ListPool<T>) {
-        let data = self.grow(count, pool);
+    pub fn grow_at(&mut self, index: usize, count: usize, pool: &mut ListPool<T>) { unreachable!() 
 
-        // Copy elements after `index` up.
-        for i in (index + count..data.len()).rev() {
-            data[i] = data[i - count];
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

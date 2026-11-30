@@ -878,13 +878,13 @@ impl Hash for JumpTargetMarker {
     }
 }
 impl std::fmt::Debug for JumpTargetMarker {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::result::Result<(), std::fmt::Error> {
-        write!(
-            f,
-            "JumpMarker<{:08x}>",
-            self.0.as_ref() as *const u32 as usize
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::result::Result<(), std::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

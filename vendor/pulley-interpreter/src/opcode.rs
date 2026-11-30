@@ -36,23 +36,23 @@ impl Opcode {
     /// Create a new `Opcode` from the given byte.
     ///
     /// Returns `None` if `byte` is not a valid opcode.
-    pub fn new(byte: u8) -> Option<Self> {
-        if byte <= Self::MAX {
-            Some(unsafe { Self::unchecked_new(byte) })
-        } else {
-            None
-        }
-    }
+    pub fn new(byte: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `new` but does not check whether `byte` is a valid opcode.
     ///
     /// # Safety
     ///
     /// It is unsafe to pass a `byte` that is not a valid opcode.
-    pub unsafe fn unchecked_new(byte: u8) -> Self {
-        debug_assert!(byte <= Self::MAX);
-        unsafe { core::mem::transmute(byte) }
-    }
+    pub unsafe fn unchecked_new(byte: u8) -> Self { unreachable!() 
+
+
+}
 }
 
 macro_rules! define_extended_opcode {
@@ -86,21 +86,21 @@ impl ExtendedOpcode {
     /// Create a new `ExtendedOpcode` from the given bytes.
     ///
     /// Returns `None` if `bytes` is not a valid extended opcode.
-    pub fn new(bytes: u16) -> Option<Self> {
-        if bytes <= Self::MAX {
-            Some(unsafe { Self::unchecked_new(bytes) })
-        } else {
-            None
-        }
-    }
+    pub fn new(bytes: u16) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Like `new` but does not check whether `bytes` is a valid opcode.
     ///
     /// # Safety
     ///
     /// It is unsafe to pass `bytes` that is not a valid opcode.
-    pub unsafe fn unchecked_new(byte: u16) -> Self {
-        debug_assert!(byte <= Self::MAX);
-        unsafe { core::mem::transmute(byte) }
-    }
+    pub unsafe fn unchecked_new(byte: u16) -> Self { unreachable!() 
+
+
+}
 }

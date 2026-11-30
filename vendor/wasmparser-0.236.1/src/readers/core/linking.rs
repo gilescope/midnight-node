@@ -52,15 +52,15 @@ bitflags::bitflags! {
 }
 
 impl<'a> FromReader<'a> for SymbolFlags {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok(Self::from_bits_retain(reader.read_var_u32()?))
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> FromReader<'a> for SegmentFlags {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok(Self::from_bits_retain(reader.read_var_u32()?))
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// A reader for the `linking` custom section of a WebAssembly module.
@@ -92,16 +92,16 @@ pub struct Segment<'a> {
 }
 
 impl<'a> FromReader<'a> for Segment<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let name = reader.read_string()?;
-        let alignment = reader.read_var_u32()?;
-        let flags = reader.read()?;
-        Ok(Self {
-            name,
-            alignment,
-            flags,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a reader for init functions from the linking custom section.
@@ -117,14 +117,14 @@ pub struct InitFunc {
 }
 
 impl<'a> FromReader<'a> for InitFunc {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let priority = reader.read_var_u32()?;
-        let symbol_index = reader.read_var_u32()?;
-        Ok(Self {
-            priority,
-            symbol_index,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Represents a reader for COMDAT data from the linking custom section.
@@ -142,23 +142,23 @@ pub struct Comdat<'a> {
 }
 
 impl<'a> FromReader<'a> for Comdat<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let name = reader.read_string()?;
-        let flags = reader.read_var_u32()?;
-        // FIXME(#188) ideally shouldn't need to skip here
-        let symbols = reader.skip(|reader| {
-            let count = reader.read_var_u32()?;
-            for _ in 0..count {
-                reader.read::<ComdatSymbol>()?;
-            }
-            Ok(())
-        })?;
-        Ok(Self {
-            name,
-            flags,
-            symbols: SectionLimited::new(symbols)?,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a symbol that is part of a comdat.
@@ -171,11 +171,11 @@ pub struct ComdatSymbol {
 }
 
 impl<'a> FromReader<'a> for ComdatSymbol {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let kind = reader.read()?;
-        let index = reader.read_var_u32()?;
-        Ok(Self { kind, index })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Represents a symbol kind.
@@ -196,22 +196,22 @@ pub enum ComdatSymbolKind {
 }
 
 impl<'a> FromReader<'a> for ComdatSymbolKind {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let offset = reader.original_position();
-        match reader.read_u8()? {
-            0 => Ok(Self::Data),
-            1 => Ok(Self::Func),
-            2 => Ok(Self::Global),
-            3 => Ok(Self::Event),
-            4 => Ok(Self::Table),
-            5 => Ok(Self::Section),
-            k => Err(BinaryReader::invalid_leading_byte_error(
-                k,
-                "comdat symbol kind",
-                offset,
-            )),
-        }
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a reader for symbol info from the linking custom section.
@@ -279,60 +279,60 @@ pub enum SymbolInfo<'a> {
 }
 
 impl<'a> FromReader<'a> for SymbolInfo<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let offset = reader.original_position();
-        let kind = reader.read_u8()?;
-        let flags: SymbolFlags = reader.read()?;
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        let defined = !flags.contains(SymbolFlags::UNDEFINED);
-        let explicit_name = flags.contains(SymbolFlags::EXPLICIT_NAME);
 
-        const SYMTAB_FUNCTION: u8 = 0;
-        const SYMTAB_DATA: u8 = 1;
-        const SYMTAB_GLOBAL: u8 = 2;
-        const SYMTAB_SECTION: u8 = 3;
-        const SYMTAB_EVENT: u8 = 4;
-        const SYMTAB_TABLE: u8 = 5;
 
-        // https://github.com/WebAssembly/wabt/blob/1.0.34/src/binary-writer.cc#L1226
-        match kind {
-            SYMTAB_FUNCTION | SYMTAB_GLOBAL | SYMTAB_EVENT | SYMTAB_TABLE => {
-                let index = reader.read_var_u32()?;
-                let name = match defined || explicit_name {
-                    true => Some(reader.read_string()?),
-                    false => None,
-                };
-                Ok(match kind {
-                    SYMTAB_FUNCTION => Self::Func { flags, index, name },
-                    SYMTAB_GLOBAL => Self::Global { flags, index, name },
-                    SYMTAB_EVENT => Self::Event { flags, index, name },
-                    SYMTAB_TABLE => Self::Table { flags, index, name },
-                    _ => unreachable!(),
-                })
-            }
-            SYMTAB_DATA => {
-                let name = reader.read_string()?;
-                let data = match defined {
-                    true => Some(reader.read()?),
-                    false => None,
-                };
-                Ok(Self::Data {
-                    flags,
-                    name,
-                    symbol: data,
-                })
-            }
-            SYMTAB_SECTION => {
-                let section = reader.read_var_u32()?;
-                Ok(Self::Section { flags, section })
-            }
-            k => Err(BinaryReader::invalid_leading_byte_error(
-                k,
-                "symbol kind",
-                offset,
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents the metadata about a data symbol defined in the wasm file.
@@ -347,16 +347,16 @@ pub struct DefinedDataSymbol {
 }
 
 impl<'a> FromReader<'a> for DefinedDataSymbol {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let index = reader.read_var_u32()?;
-        let offset = reader.read_var_u32()?;
-        let size = reader.read_var_u32()?;
-        Ok(Self {
-            index,
-            offset,
-            size,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a subsection read from the linking custom section.
@@ -383,21 +383,21 @@ pub enum Linking<'a> {
 }
 
 impl<'a> Subsection<'a> for Linking<'a> {
-    fn from_reader(id: u8, reader: BinaryReader<'a>) -> Result<Self> {
-        let data = reader.remaining_buffer();
-        let offset = reader.original_position();
-        Ok(match id {
-            5 => Self::SegmentInfo(SegmentMap::new(reader)?),
-            6 => Self::InitFuncs(InitFuncMap::new(reader)?),
-            7 => Self::ComdatInfo(ComdatMap::new(reader)?),
-            8 => Self::SymbolTable(SymbolInfoMap::new(reader)?),
-            ty => Self::Unknown {
-                ty,
-                data,
-                range: offset..offset + data.len(),
-            },
-        })
-    }
+    fn from_reader(id: u8, reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> LinkingSectionReader<'a> {
@@ -424,34 +424,34 @@ impl<'a> LinkingSectionReader<'a> {
     }
 
     /// Returns the version of linking metadata contained in this section.
-    pub fn version(&self) -> u32 {
-        self.version
-    }
+    pub fn version(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the original byte offset of this section.
-    pub fn original_position(&self) -> usize {
-        self.subsections.original_position()
-    }
+    pub fn original_position(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the range, as byte offsets, of this section within the original
     /// wasm binary.
-    pub fn range(&self) -> Range<usize> {
-        self.range.clone()
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Returns the iterator for advancing through the subsections.
     ///
     /// You can also use [`IntoIterator::into_iter`] directly on this type.
-    pub fn subsections(&self) -> Subsections<'a, Linking<'a>> {
-        self.subsections.clone()
-    }
+    pub fn subsections(&self) -> Subsections<'a, Linking<'a>> { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for LinkingSectionReader<'a> {
     type Item = Result<Linking<'a>>;
     type IntoIter = Subsections<'a, Linking<'a>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.subsections
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }

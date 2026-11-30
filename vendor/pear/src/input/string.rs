@@ -28,9 +28,9 @@ impl<'a> Input for &'a str {
     /// Checks if the current slice of size `n` (if any) fulfills `cond`.
     fn peek_slice<F>(&mut self, n: usize, mut cond: F) -> bool
         where F: FnMut(&Self::Slice) -> bool
-    {
-        self.slice(n).map(|s| cond(&s)).unwrap_or(false)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the current token fulfills `cond`. If so, the token is
     /// consumed and returned. Otherwise, returns `None`.
@@ -91,12 +91,12 @@ impl<'a> Input for &'a str {
         self.len() >= n
     }
 
-    fn mark(&mut self, _info: &ParserInfo) -> Self::Marker {
-        *self
-    }
+    fn mark(&mut self, _info: &ParserInfo) -> Self::Marker { unreachable!() 
 
-    fn context(&mut self, mark: Self::Marker) -> Self::Context {
-        let consumed = mark.len() - self.len();
-        &mark[..consumed]
-    }
+}
+
+    fn context(&mut self, mark: Self::Marker) -> Self::Context { unreachable!() 
+
+
+}
 }

@@ -41,9 +41,9 @@ impl UnitTable {
 
     /// Return the number of units.
     #[inline]
-    pub fn count(&self) -> usize {
-        self.units.len()
-    }
+    pub fn count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the id of a unit.
     ///
@@ -51,10 +51,10 @@ impl UnitTable {
     ///
     /// Panics if `index >= self.count()`.
     #[inline]
-    pub fn id(&self, index: usize) -> UnitId {
-        assert!(index < self.count());
-        UnitId::new(self.base_id, index)
-    }
+    pub fn id(&self, index: usize) -> UnitId { unreachable!() 
+
+
+}
 
     /// Get a reference to a unit.
     ///
@@ -62,10 +62,10 @@ impl UnitTable {
     ///
     /// Panics if `id` is invalid.
     #[inline]
-    pub fn get(&self, id: UnitId) -> &Unit {
-        debug_assert_eq!(self.base_id, id.base_id);
-        &self.units[id.index]
-    }
+    pub fn get(&self, id: UnitId) -> &Unit { unreachable!() 
+
+
+}
 
     /// Get a mutable reference to a unit.
     ///
@@ -238,9 +238,9 @@ impl Unit {
     ///
     /// This includes entries that no longer have a parent.
     #[inline]
-    pub fn count(&self) -> usize {
-        self.entries.len()
-    }
+    pub fn count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the id of the root entry.
     #[inline]
@@ -475,15 +475,15 @@ impl DebuggingInformationEntry {
 
     /// Return the id of this entry.
     #[inline]
-    pub fn id(&self) -> UnitEntryId {
-        self.id
-    }
+    pub fn id(&self) -> UnitEntryId { unreachable!() 
+
+}
 
     /// Return the parent of this entry.
     #[inline]
-    pub fn parent(&self) -> Option<UnitEntryId> {
-        self.parent
-    }
+    pub fn parent(&self) -> Option<UnitEntryId> { unreachable!() 
+
+}
 
     /// Return the tag of this entry.
     #[inline]
@@ -493,17 +493,17 @@ impl DebuggingInformationEntry {
 
     /// Return `true` if a `DW_AT_sibling` attribute will be emitted.
     #[inline]
-    pub fn sibling(&self) -> bool {
-        self.sibling
-    }
+    pub fn sibling(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether a `DW_AT_sibling` attribute will be emitted.
     ///
     /// The attribute will only be emitted if the DIE has children.
     #[inline]
-    pub fn set_sibling(&mut self, sibling: bool) {
-        self.sibling = sibling;
-    }
+    pub fn set_sibling(&mut self, sibling: bool) { unreachable!() 
+
+}
 
     /// Iterate over the attributes of this entry.
     #[inline]
@@ -513,25 +513,25 @@ impl DebuggingInformationEntry {
 
     /// Iterate over the attributes of this entry for modification.
     #[inline]
-    pub fn attrs_mut(&mut self) -> slice::IterMut<'_, Attribute> {
-        self.attrs.iter_mut()
-    }
+    pub fn attrs_mut(&mut self) -> slice::IterMut<'_, Attribute> { unreachable!() 
+
+}
 
     /// Get an attribute.
-    pub fn get(&self, name: constants::DwAt) -> Option<&AttributeValue> {
-        self.attrs
-            .iter()
-            .find(|attr| attr.name == name)
-            .map(|attr| &attr.value)
-    }
+    pub fn get(&self, name: constants::DwAt) -> Option<&AttributeValue> { unreachable!() 
+
+
+
+
+}
 
     /// Get an attribute for modification.
-    pub fn get_mut(&mut self, name: constants::DwAt) -> Option<&mut AttributeValue> {
-        self.attrs
-            .iter_mut()
-            .find(|attr| attr.name == name)
-            .map(|attr| &mut attr.value)
-    }
+    pub fn get_mut(&mut self, name: constants::DwAt) -> Option<&mut AttributeValue> { unreachable!() 
+
+
+
+
+}
 
     /// Set an attribute.
     ///
@@ -560,14 +560,14 @@ impl DebuggingInformationEntry {
     ///
     /// Note: use `Unit::add` to add a new child to this entry.
     #[inline]
-    pub fn children(&self) -> slice::Iter<'_, UnitEntryId> {
-        self.children.iter()
-    }
+    pub fn children(&self) -> slice::Iter<'_, UnitEntryId> { unreachable!() 
+
+}
 
     /// Delete a child entry and all of its children.
-    pub fn delete_child(&mut self, id: UnitEntryId) {
-        self.children.retain(|&child| child != id);
-    }
+    pub fn delete_child(&mut self, id: UnitEntryId) { unreachable!() 
+
+}
 
     /// Return the type abbreviation for this DIE.
     fn abbreviation(&self, encoding: Encoding) -> Result<Abbreviation> {
@@ -714,9 +714,9 @@ impl Attribute {
 
     /// Set the value of this attribute.
     #[inline]
-    pub fn set(&mut self, value: AttributeValue) {
-        self.value = value;
-    }
+    pub fn set(&mut self, value: AttributeValue) { unreachable!() 
+
+}
 
     /// Return the type specification for this attribute.
     fn specification(&self, encoding: Encoding) -> Result<AttributeSpecification> {
@@ -1399,10 +1399,10 @@ pub struct DebugInfoOffsets {
 impl DebugInfoOffsets {
     /// Get the `.debug_info` section offset for the given unit.
     #[inline]
-    pub fn unit(&self, unit: UnitId) -> DebugInfoOffset {
-        debug_assert_eq!(self.base_id, unit.base_id);
-        self.units[unit.index].unit
-    }
+    pub fn unit(&self, unit: UnitId) -> DebugInfoOffset { unreachable!() 
+
+
+}
 
     /// Get the `.debug_info` section offset for the given entry.
     #[inline]
@@ -1529,38 +1529,38 @@ pub(crate) mod convert {
             line_strings: &mut write::LineStringTable,
             strings: &mut write::StringTable,
             convert_address: &dyn Fn(u64) -> Option<Address>,
-        ) -> ConvertResult<UnitTable> {
-            let base_id = BaseId::default();
-            let mut unit_entries = Vec::new();
-            let mut entry_ids = HashMap::new();
+        ) -> ConvertResult<UnitTable> { unreachable!() 
 
-            let mut from_units = dwarf.units();
-            while let Some(from_unit) = from_units.next()? {
-                let unit_id = UnitId::new(base_id, unit_entries.len());
-                unit_entries.push(Unit::convert_entries(
-                    from_unit,
-                    unit_id,
-                    &mut entry_ids,
-                    dwarf,
-                )?);
-            }
 
-            // Attributes must be converted in a separate pass so that we can handle
-            // references to other compilation units.
-            let mut units = Vec::new();
-            for unit_entries in unit_entries.drain(..) {
-                units.push(Unit::convert_attributes(
-                    unit_entries,
-                    &entry_ids,
-                    dwarf,
-                    line_strings,
-                    strings,
-                    convert_address,
-                )?);
-            }
 
-            Ok(UnitTable { base_id, units })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Unit {
@@ -1572,41 +1572,41 @@ pub(crate) mod convert {
             unit_id: UnitId,
             entry_ids: &mut HashMap<UnitSectionOffset, (UnitId, UnitEntryId)>,
             dwarf: &read::Dwarf<R>,
-        ) -> ConvertResult<ConvertUnit<R>> {
-            match from_header.type_() {
-                read::UnitType::Compilation => (),
-                _ => return Err(ConvertError::UnsupportedUnitType),
-            }
-            let base_id = BaseId::default();
+        ) -> ConvertResult<ConvertUnit<R>> { unreachable!() 
 
-            let from_unit = dwarf.unit(from_header)?;
-            let encoding = from_unit.encoding();
 
-            let mut entries = Vec::new();
-            let mut entry_offsets = Vec::new();
 
-            let mut from_tree = from_unit.entries_tree(None)?;
-            let from_root = from_tree.root()?;
-            let root = DebuggingInformationEntry::convert_entry(
-                from_root,
-                &from_unit,
-                base_id,
-                &mut entries,
-                &mut entry_offsets,
-                entry_ids,
-                None,
-                unit_id,
-            )?;
 
-            Ok(ConvertUnit {
-                from_unit,
-                base_id,
-                encoding,
-                entries,
-                entry_offsets,
-                root,
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Create entry attributes by reading the data in the input sections.
         fn convert_attributes<R: Reader<Offset = usize>>(
@@ -1616,60 +1616,60 @@ pub(crate) mod convert {
             line_strings: &mut write::LineStringTable,
             strings: &mut write::StringTable,
             convert_address: &dyn Fn(u64) -> Option<Address>,
-        ) -> ConvertResult<Unit> {
-            let from_unit = unit.from_unit;
-            let base_address =
-                convert_address(from_unit.low_pc).ok_or(ConvertError::InvalidAddress)?;
+        ) -> ConvertResult<Unit> { unreachable!() 
 
-            let (line_program_offset, line_program, line_program_files) =
-                match from_unit.line_program {
-                    Some(ref from_program) => {
-                        let from_program = from_program.clone();
-                        let line_program_offset = from_program.header().offset();
-                        let (line_program, line_program_files) = LineProgram::from(
-                            from_program,
-                            dwarf,
-                            line_strings,
-                            strings,
-                            convert_address,
-                        )?;
-                        (Some(line_program_offset), line_program, line_program_files)
-                    }
-                    None => (None, LineProgram::none(), Vec::new()),
-                };
 
-            let mut ranges = RangeListTable::default();
-            let mut locations = LocationListTable::default();
 
-            let mut context = ConvertUnitContext {
-                entry_ids,
-                dwarf,
-                unit: &from_unit,
-                line_strings,
-                strings,
-                ranges: &mut ranges,
-                locations: &mut locations,
-                convert_address,
-                base_address,
-                line_program_offset,
-                line_program_files,
-            };
 
-            let mut entries = unit.entries;
-            for entry in &mut entries {
-                entry.convert_attributes(&mut context, &unit.entry_offsets)?;
-            }
 
-            Ok(Unit {
-                base_id: unit.base_id,
-                encoding: unit.encoding,
-                line_program,
-                ranges,
-                locations,
-                entries,
-                root: unit.root,
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl DebuggingInformationEntry {
@@ -1685,51 +1685,51 @@ pub(crate) mod convert {
             entry_ids: &mut HashMap<UnitSectionOffset, (UnitId, UnitEntryId)>,
             parent: Option<UnitEntryId>,
             unit_id: UnitId,
-        ) -> ConvertResult<UnitEntryId> {
-            let from_entry = from.entry();
-            let id = DebuggingInformationEntry::new(base_id, entries, parent, from_entry.tag());
-            let offset = from_entry.offset();
-            entry_offsets.push(offset);
-            entry_ids.insert(offset.to_unit_section_offset(from_unit), (unit_id, id));
+        ) -> ConvertResult<UnitEntryId> { unreachable!() 
 
-            let mut from_children = from.children();
-            while let Some(from_child) = from_children.next()? {
-                DebuggingInformationEntry::convert_entry(
-                    from_child,
-                    from_unit,
-                    base_id,
-                    entries,
-                    entry_offsets,
-                    entry_ids,
-                    Some(id),
-                    unit_id,
-                )?;
-            }
-            Ok(id)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Create an entry's attributes by reading the data in the input sections.
         fn convert_attributes<R: Reader<Offset = usize>>(
             &mut self,
             context: &mut ConvertUnitContext<'_, R>,
             entry_offsets: &[read::UnitOffset],
-        ) -> ConvertResult<()> {
-            let offset = entry_offsets[self.id.index];
-            let from = context.unit.entry(offset)?;
-            let mut from_attrs = from.attrs();
-            while let Some(from_attr) = from_attrs.next()? {
-                if from_attr.name() == constants::DW_AT_sibling {
-                    // This may point to a null entry, so we have to treat it differently.
-                    self.set_sibling(true);
-                } else if from_attr.name() == constants::DW_AT_GNU_locviews {
-                    // This is a GNU extension that is not supported, and is safe to ignore.
-                    // TODO: remove this when we support it.
-                } else if let Some(attr) = Attribute::from(context, &from_attr)? {
-                    self.set(attr.name, attr.value);
-                }
-            }
-            Ok(())
-        }
+        ) -> ConvertResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Attribute {
@@ -1737,13 +1737,13 @@ pub(crate) mod convert {
         pub(crate) fn from<R: Reader<Offset = usize>>(
             context: &mut ConvertUnitContext<'_, R>,
             from: &read::Attribute<R>,
-        ) -> ConvertResult<Option<Attribute>> {
-            let value = AttributeValue::from(context, from.value())?;
-            Ok(value.map(|value| Attribute {
-                name: from.name(),
-                value,
-            }))
-        }
+        ) -> ConvertResult<Option<Attribute>> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl AttributeValue {
@@ -1751,176 +1751,176 @@ pub(crate) mod convert {
         pub(crate) fn from<R: Reader<Offset = usize>>(
             context: &mut ConvertUnitContext<'_, R>,
             from: read::AttributeValue<R>,
-        ) -> ConvertResult<Option<AttributeValue>> {
-            let to = match from {
-                read::AttributeValue::Addr(val) => match (context.convert_address)(val) {
-                    Some(val) => AttributeValue::Address(val),
-                    None => return Err(ConvertError::InvalidAddress),
-                },
-                read::AttributeValue::Block(r) => AttributeValue::Block(r.to_slice()?.into()),
-                read::AttributeValue::Data1(val) => AttributeValue::Data1(val),
-                read::AttributeValue::Data2(val) => AttributeValue::Data2(val),
-                read::AttributeValue::Data4(val) => AttributeValue::Data4(val),
-                read::AttributeValue::Data8(val) => AttributeValue::Data8(val),
-                read::AttributeValue::Sdata(val) => AttributeValue::Sdata(val),
-                read::AttributeValue::Udata(val) => AttributeValue::Udata(val),
-                read::AttributeValue::Exprloc(expression) => {
-                    let expression = Expression::from(
-                        expression,
-                        context.unit.encoding(),
-                        Some(context.dwarf),
-                        Some(context.unit),
-                        Some(context.entry_ids),
-                        context.convert_address,
-                    )?;
-                    AttributeValue::Exprloc(expression)
-                }
-                // TODO: it would be nice to preserve the flag form.
-                read::AttributeValue::Flag(val) => AttributeValue::Flag(val),
-                read::AttributeValue::DebugAddrBase(_base) => {
-                    // We convert all address indices to addresses,
-                    // so this is unneeded.
-                    return Ok(None);
-                }
-                read::AttributeValue::DebugAddrIndex(index) => {
-                    let val = context.dwarf.address(context.unit, index)?;
-                    match (context.convert_address)(val) {
-                        Some(val) => AttributeValue::Address(val),
-                        None => return Err(ConvertError::InvalidAddress),
-                    }
-                }
-                read::AttributeValue::UnitRef(val) => {
-                    if !context.unit.header.is_valid_offset(val) {
-                        return Err(ConvertError::InvalidUnitRef);
-                    }
-                    let id = context
-                        .entry_ids
-                        .get(&val.to_unit_section_offset(context.unit))
-                        .ok_or(ConvertError::InvalidUnitRef)?;
-                    AttributeValue::UnitRef(id.1)
-                }
-                read::AttributeValue::DebugInfoRef(val) => {
-                    // TODO: support relocation of this value
-                    let id = context
-                        .entry_ids
-                        .get(&UnitSectionOffset::DebugInfoOffset(val))
-                        .ok_or(ConvertError::InvalidDebugInfoRef)?;
-                    AttributeValue::DebugInfoRef(Reference::Entry(id.0, id.1))
-                }
-                read::AttributeValue::DebugInfoRefSup(val) => AttributeValue::DebugInfoRefSup(val),
-                read::AttributeValue::DebugLineRef(val) => {
-                    // There should only be the line program in the CU DIE which we've already
-                    // converted, so check if it matches that.
-                    if Some(val) == context.line_program_offset {
-                        AttributeValue::LineProgramRef
-                    } else {
-                        return Err(ConvertError::InvalidLineRef);
-                    }
-                }
-                read::AttributeValue::DebugMacinfoRef(val) => AttributeValue::DebugMacinfoRef(val),
-                read::AttributeValue::DebugMacroRef(val) => AttributeValue::DebugMacroRef(val),
-                read::AttributeValue::LocationListsRef(val) => {
-                    let iter = context
-                        .dwarf
-                        .locations
-                        .raw_locations(val, context.unit.encoding())?;
-                    let loc_list = LocationList::from(iter, context)?;
-                    let loc_id = context.locations.add(loc_list);
-                    AttributeValue::LocationListRef(loc_id)
-                }
-                read::AttributeValue::DebugLocListsBase(_base) => {
-                    // We convert all location list indices to offsets,
-                    // so this is unneeded.
-                    return Ok(None);
-                }
-                read::AttributeValue::DebugLocListsIndex(index) => {
-                    let offset = context.dwarf.locations_offset(context.unit, index)?;
-                    let iter = context
-                        .dwarf
-                        .locations
-                        .raw_locations(offset, context.unit.encoding())?;
-                    let loc_list = LocationList::from(iter, context)?;
-                    let loc_id = context.locations.add(loc_list);
-                    AttributeValue::LocationListRef(loc_id)
-                }
-                read::AttributeValue::RangeListsRef(offset) => {
-                    let offset = context.dwarf.ranges_offset_from_raw(context.unit, offset);
-                    let iter = context.dwarf.raw_ranges(context.unit, offset)?;
-                    let range_list = RangeList::from(iter, context)?;
-                    let range_id = context.ranges.add(range_list);
-                    AttributeValue::RangeListRef(range_id)
-                }
-                read::AttributeValue::DebugRngListsBase(_base) => {
-                    // We convert all range list indices to offsets,
-                    // so this is unneeded.
-                    return Ok(None);
-                }
-                read::AttributeValue::DebugRngListsIndex(index) => {
-                    let offset = context.dwarf.ranges_offset(context.unit, index)?;
-                    let iter = context
-                        .dwarf
-                        .ranges
-                        .raw_ranges(offset, context.unit.encoding())?;
-                    let range_list = RangeList::from(iter, context)?;
-                    let range_id = context.ranges.add(range_list);
-                    AttributeValue::RangeListRef(range_id)
-                }
-                read::AttributeValue::DebugTypesRef(val) => AttributeValue::DebugTypesRef(val),
-                read::AttributeValue::DebugStrRef(offset) => {
-                    let r = context.dwarf.string(offset)?;
-                    let id = context.strings.add(r.to_slice()?);
-                    AttributeValue::StringRef(id)
-                }
-                read::AttributeValue::DebugStrRefSup(val) => AttributeValue::DebugStrRefSup(val),
-                read::AttributeValue::DebugStrOffsetsBase(_base) => {
-                    // We convert all string offsets to `.debug_str` references,
-                    // so this is unneeded.
-                    return Ok(None);
-                }
-                read::AttributeValue::DebugStrOffsetsIndex(index) => {
-                    let offset = context.dwarf.string_offset(context.unit, index)?;
-                    let r = context.dwarf.string(offset)?;
-                    let id = context.strings.add(r.to_slice()?);
-                    AttributeValue::StringRef(id)
-                }
-                read::AttributeValue::DebugLineStrRef(offset) => {
-                    let r = context.dwarf.line_string(offset)?;
-                    let id = context.line_strings.add(r.to_slice()?);
-                    AttributeValue::LineStringRef(id)
-                }
-                read::AttributeValue::String(r) => AttributeValue::String(r.to_slice()?.into()),
-                read::AttributeValue::Encoding(val) => AttributeValue::Encoding(val),
-                read::AttributeValue::DecimalSign(val) => AttributeValue::DecimalSign(val),
-                read::AttributeValue::Endianity(val) => AttributeValue::Endianity(val),
-                read::AttributeValue::Accessibility(val) => AttributeValue::Accessibility(val),
-                read::AttributeValue::Visibility(val) => AttributeValue::Visibility(val),
-                read::AttributeValue::Virtuality(val) => AttributeValue::Virtuality(val),
-                read::AttributeValue::Language(val) => AttributeValue::Language(val),
-                read::AttributeValue::AddressClass(val) => AttributeValue::AddressClass(val),
-                read::AttributeValue::IdentifierCase(val) => AttributeValue::IdentifierCase(val),
-                read::AttributeValue::CallingConvention(val) => {
-                    AttributeValue::CallingConvention(val)
-                }
-                read::AttributeValue::Inline(val) => AttributeValue::Inline(val),
-                read::AttributeValue::Ordering(val) => AttributeValue::Ordering(val),
-                read::AttributeValue::FileIndex(val) => {
-                    if val == 0 && context.unit.encoding().version <= 4 {
-                        AttributeValue::FileIndex(None)
-                    } else {
-                        match context.line_program_files.get(val as usize) {
-                            Some(id) => AttributeValue::FileIndex(Some(*id)),
-                            None => return Err(ConvertError::InvalidFileIndex),
-                        }
-                    }
-                }
-                // Should always be a more specific section reference.
-                read::AttributeValue::SecOffset(_) => {
-                    return Err(ConvertError::InvalidAttributeValue);
-                }
-                read::AttributeValue::DwoId(DwoId(val)) => AttributeValue::Udata(val),
-            };
-            Ok(Some(to))
-        }
+        ) -> ConvertResult<Option<AttributeValue>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

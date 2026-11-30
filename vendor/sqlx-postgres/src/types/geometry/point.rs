@@ -36,65 +36,65 @@ impl Type<Postgres> for PgPoint {
 }
 
 impl PgHasArrayType for PgPoint {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_point")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgPoint {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgPoint::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgPoint::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgPoint {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("point"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
 }
 
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> {
-    s.trim()
-        .parse()
-        .map_err(|_| Error::Decode(error_msg.into()))
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
+}
+
+fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
+
+
+
 }
 
 impl FromStr for PgPoint {
     type Err = BoxDynError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let (x_str, y_str) = s
-            .trim_matches(|c| c == '(' || c == ')' || c == ' ')
-            .split_once(',')
-            .ok_or_else(|| format!("error decoding POINT: could not get x and y from {}", s))?;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let x = parse_float_from_str(x_str, "error decoding POINT: could not get x")?;
-        let y = parse_float_from_str(y_str, "error decoding POINT: could not get y")?;
 
-        Ok(PgPoint { x, y })
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl PgPoint {
-    fn from_bytes(mut bytes: &[u8]) -> Result<PgPoint, BoxDynError> {
-        let x = bytes.get_f64();
-        let y = bytes.get_f64();
-        Ok(PgPoint { x, y })
-    }
+    fn from_bytes(mut bytes: &[u8]) -> Result<PgPoint, BoxDynError> { unreachable!() 
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> {
-        buff.extend_from_slice(&self.x.to_be_bytes());
-        buff.extend_from_slice(&self.y.to_be_bytes());
-        Ok(())
-    }
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> { unreachable!() 
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {

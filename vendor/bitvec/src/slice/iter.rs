@@ -48,9 +48,9 @@ where
 	type Item = <Self::IntoIter as Iterator>::Item;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		Iter::new(self)
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/iter/trait.IntoIterator.html#impl-IntoIterator-3)
@@ -64,9 +64,9 @@ where
 	type Item = <Self::IntoIter as Iterator>::Item;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		IterMut::new(self)
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -123,17 +123,17 @@ where
 	/// ```
 	#[inline]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_bitslice(&self) -> &'a BitSlice<T, O> {
-		unsafe { self.range.clone().into_bitspan().into_bitslice_ref() }
-	}
+	pub fn as_bitslice(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_slice(&self) -> &'a BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Adapts the iterator to yield regular `&bool` references rather than the
 	/// [proxy reference][0].
@@ -157,12 +157,12 @@ where
 	///
 	/// [0]: crate::ptr::BitRef
 	#[inline]
-	pub fn by_refs(self) -> BitRefIter<'a, T, O> {
-		self.by_vals().map(|bit| match bit {
-			true => &true,
-			false => &false,
-		})
-	}
+	pub fn by_refs(self) -> BitRefIter<'a, T, O> { unreachable!() 
+
+
+
+
+}
 
 	/// Adapts the iterator to yield `bool` values rather than the
 	/// [proxy reference][0].
@@ -221,9 +221,9 @@ where
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "`Iterator::copied` does not exist on this type. Use \
 	                `.by_vals()` instead"]
-	pub fn copied(self) -> BitValIter<'a, T, O> {
-		self.by_vals()
-	}
+	pub fn copied(self) -> BitValIter<'a, T, O> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/slice/struct.Iter.html#impl-Clone)
@@ -234,12 +234,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		Self {
-			range: self.range.clone(),
-			..*self
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/slice/struct.Iter.html#impl-AsRef%3C%5BT%5D%3E)
@@ -250,9 +250,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	fn as_ref(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/slice/struct.Iter.html#impl-Debug)
@@ -263,9 +263,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("Iter").field(&self.as_bitslice()).finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -291,12 +291,12 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a mut BitSlice<T, O>) -> Self {
-		Self {
-			range: slice.alias_mut().as_mut_bitptr_range(),
-			_ref:  PhantomData,
-		}
-	}
+	pub(super) fn new(slice: &'a mut BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Views the underlying bit-slice as a subslice of the original data.
 	///
@@ -323,17 +323,17 @@ where
 	/// ```
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_bitslice(self) -> &'a mut BitSlice<T::Alias, O> {
-		unsafe { self.range.into_bitspan().into_bitslice_mut() }
-	}
+	pub fn into_bitslice(self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.into_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn into_slice(self) -> &'a mut BitSlice<T::Alias, O> {
-		self.into_bitslice()
-	}
+	pub fn into_slice(self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	/// Views the remaining bit-slice that has not yet been iterated.
 	///
@@ -363,17 +363,17 @@ where
 	/// ```
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn as_bitslice(&self) -> &BitSlice<T::Alias, O> {
-		unsafe { self.range.clone().into_bitspan().into_bitslice_ref() }
-	}
+	pub fn as_bitslice(&self) -> &BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_slice(&self) -> &BitSlice<T::Alias, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &BitSlice<T::Alias, O> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/slice/struct.IterMut.html#impl-AsRef%3C%5BT%5D%3E)
@@ -384,9 +384,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &BitSlice<T::Alias, O> {
-		self.as_bitslice()
-	}
+	fn as_ref(&self) -> &BitSlice<T::Alias, O> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/core/slice/struct.IterMut.html#impl-Debug)
@@ -397,11 +397,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("IterMut")
-			.field(&self.as_bitslice())
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// `Iter` and `IterMut` have very nearly the same implementation text.
@@ -863,17 +863,17 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a BitSlice<T, O>, width: usize) -> Self {
-		assert_ne!(width, 0, "Chunk width cannot be 0");
-		let len = slice.len();
-		let rem = len % width;
-		let (slice, extra) = unsafe { slice.split_at_unchecked(len - rem) };
-		Self {
-			slice,
-			extra,
-			width,
-		}
-	}
+	pub(super) fn new(slice: &'a BitSlice<T, O>, width: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Gets the remnant bit-slice that the iterator will not yield.
 	///
@@ -882,9 +882,9 @@ where
 	/// [`ChunksExact::remainder`](core::slice::ChunksExact::remainder)
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn remainder(&self) -> &'a BitSlice<T, O> {
-		self.extra
-	}
+	pub fn remainder(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 group!(ChunksExact => &'a BitSlice<T, O> {
@@ -965,17 +965,17 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a mut BitSlice<T, O>, width: usize) -> Self {
-		assert_ne!(width, 0, "Chunk width cannot be 0");
-		let len = slice.len();
-		let rem = len % width;
-		let (slice, extra) = unsafe { slice.split_at_unchecked_mut(len - rem) };
-		Self {
-			slice,
-			extra,
-			width,
-		}
-	}
+	pub(super) fn new(slice: &'a mut BitSlice<T, O>, width: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes the iterator, returning the remnant bit-slice that it will not
 	/// yield.
@@ -987,9 +987,9 @@ where
 	/// [0]: core::slice::ChunksExactMut::into_remainder
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T::Alias, O> {
-		self.extra
-	}
+	pub fn into_remainder(self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	/// Takes the remnant bit-slice out of the iterator.
 	///
@@ -1008,9 +1008,9 @@ where
 	/// assert!(chunks.take_remainder().is_empty());
 	/// ```
 	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> {
-		mem::take(&mut self.extra)
-	}
+	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 }
 
 group!(ChunksExactMut => &'a mut BitSlice<T::Alias, O> {
@@ -1275,16 +1275,16 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a BitSlice<T, O>, width: usize) -> Self {
-		assert_ne!(width, 0, "Chunk width cannot be 0");
-		let (extra, slice) =
-			unsafe { slice.split_at_unchecked(slice.len() % width) };
-		Self {
-			slice,
-			extra,
-			width,
-		}
-	}
+	pub(super) fn new(slice: &'a BitSlice<T, O>, width: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Gets the remnant bit-slice that the iterator will not yield.
 	///
@@ -1293,9 +1293,9 @@ where
 	/// [`RChunksExact::remainder`](core::slice::RChunksExact::remainder)
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn remainder(&self) -> &'a BitSlice<T, O> {
-		self.extra
-	}
+	pub fn remainder(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 group!(RChunksExact => &'a BitSlice<T, O> {
@@ -1377,16 +1377,16 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a mut BitSlice<T, O>, width: usize) -> Self {
-		assert_ne!(width, 0, "Chunk width cannot be 0");
-		let (extra, slice) =
-			unsafe { slice.split_at_unchecked_mut(slice.len() % width) };
-		Self {
-			slice,
-			extra,
-			width,
-		}
-	}
+	pub(super) fn new(slice: &'a mut BitSlice<T, O>, width: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes the iterator, returning the remnant bit-slice that it will not
 	/// yield.
@@ -1398,9 +1398,9 @@ where
 	/// [0]: core::slice::RChunksExactMut::into_remainder
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T::Alias, O> {
-		self.extra
-	}
+	pub fn into_remainder(self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	/// Takes the remnant bit-slice out of the iterator.
 	///
@@ -1419,9 +1419,9 @@ where
 	/// assert!(chunks.take_remainder().is_empty());
 	/// ```
 	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> {
-		mem::take(&mut self.extra)
-	}
+	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 }
 
 group!(RChunksExactMut => &'a mut BitSlice<T::Alias, O> {
@@ -2123,12 +2123,12 @@ where
 {
 	#[inline]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self {
-		Self {
-			inner: slice,
-			front: 0,
-		}
-	}
+	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, O> Default for IterOnes<'_, T, O>
@@ -2137,12 +2137,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		Self {
-			inner: Default::default(),
-			front: 0,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, O> Iterator for IterOnes<'_, T, O>
@@ -2155,34 +2155,34 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		let pos = if let Some(bits) = self.inner.coerce::<T, Lsb0>() {
-			bits.sp_first_one()
-		}
-		else if let Some(bits) = self.inner.coerce::<T, Msb0>() {
-			bits.sp_first_one()
-		}
-		else {
-			self.inner.iter().by_vals().position(|b| b)
-		};
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-		match pos {
-			Some(n) => {
-				//  Split at the index *past* the discovered bit. This is always
-				//  safe, as `split_at(len)` produces `(self, [])`.
-				let (_, rest) = unsafe { self.inner.split_at_unchecked(n + 1) };
-				self.inner = rest;
-				let out = self.front + n;
-				//  Search resumes from the next index after the found position.
-				self.front = out + 1;
-				Some(out)
-			},
-			None => {
-				*self = Default::default();
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> DoubleEndedIterator for IterOnes<'_, T, O>
@@ -2191,29 +2191,29 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		let pos = if let Some(bits) = self.inner.coerce::<T, Lsb0>() {
-			bits.sp_last_one()
-		}
-		else if let Some(bits) = self.inner.coerce::<T, Msb0>() {
-			bits.sp_last_one()
-		}
-		else {
-			self.inner.iter().by_vals().rposition(|b| b)
-		};
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-		match pos {
-			Some(n) => {
-				let (rest, _) = unsafe { self.inner.split_at_unchecked(n) };
-				self.inner = rest;
-				Some(self.front + n)
-			},
-			None => {
-				*self = Default::default();
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> ExactSizeIterator for IterOnes<'_, T, O>
@@ -2222,9 +2222,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		self.inner.count_ones()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, O> FusedIterator for IterOnes<'_, T, O>
@@ -2254,12 +2254,12 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self {
-		Self {
-			inner: slice,
-			front: 0,
-		}
-	}
+	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, O> Default for IterZeros<'_, T, O>
@@ -2268,12 +2268,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		Self {
-			inner: Default::default(),
-			front: 0,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, O> Iterator for IterZeros<'_, T, O>
@@ -2286,31 +2286,31 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		let pos = if let Some(bits) = self.inner.coerce::<T, Lsb0>() {
-			bits.sp_first_zero()
-		}
-		else if let Some(bits) = self.inner.coerce::<T, Msb0>() {
-			bits.sp_first_zero()
-		}
-		else {
-			self.inner.iter().by_vals().position(|b| !b)
-		};
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-		match pos {
-			Some(n) => {
-				let (_, rest) = unsafe { self.inner.split_at_unchecked(n + 1) };
-				self.inner = rest;
-				let out = self.front + n;
-				self.front = out + 1;
-				Some(out)
-			},
-			None => {
-				*self = Default::default();
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> DoubleEndedIterator for IterZeros<'_, T, O>
@@ -2319,29 +2319,29 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		let pos = if let Some(bits) = self.inner.coerce::<T, Lsb0>() {
-			bits.sp_last_zero()
-		}
-		else if let Some(bits) = self.inner.coerce::<T, Msb0>() {
-			bits.sp_last_zero()
-		}
-		else {
-			self.inner.iter().by_vals().rposition(|b| !b)
-		};
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-		match pos {
-			Some(n) => {
-				let (rest, _) = unsafe { self.inner.split_at_unchecked(n) };
-				self.inner = rest;
-				Some(self.front + n)
-			},
-			None => {
-				*self = Default::default();
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> ExactSizeIterator for IterZeros<'_, T, O>
@@ -2350,9 +2350,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		self.inner.count_zeros()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, O> FusedIterator for IterZeros<'_, T, O>
@@ -2559,17 +2559,17 @@ where
 	///
 	/// [0]: crate::slice::ChunksExactMut::into_remainder
 	#[inline]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> {
-		unsafe { BitSlice::unalias_mut(self.inner.into_remainder()) }
-	}
+	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// See [`ChunksExactMut::take_remainder()`][0]
 	///
 	/// [0]: crate::slice::ChunksExactMut::take_remainder
 	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> {
-		unsafe { BitSlice::unalias_mut(self.inner.take_remainder()) }
-	}
+	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 impl<'a, T, O> RChunksExactMutNoAlias<'a, T, O>
@@ -2581,15 +2581,15 @@ where
 	///
 	/// [0]: crate::slice::RChunksExactMut::into_remainder
 	#[inline]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> {
-		unsafe { BitSlice::unalias_mut(self.inner.into_remainder()) }
-	}
+	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// See [`RChunksExactMut::take_remainder()`][0]
 	///
 	/// [0]:  crate::slice::RChunksExactMut::take_remainder
 	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> {
-		unsafe { BitSlice::unalias_mut(self.inner.take_remainder()) }
-	}
+	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 }

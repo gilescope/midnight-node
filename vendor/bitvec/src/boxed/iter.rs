@@ -30,9 +30,9 @@ where
 	type Item = bool;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		IntoIter::new(self)
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /** An iterator over a `BitBox`.
@@ -60,10 +60,10 @@ where
 {
 	/// Wraps a bit-array in an iterator view. This is irreversible.
 	#[inline]
-	fn new(this: BitBox<T, O>) -> Self {
-		let iter = 0 .. this.len();
-		Self { _buf: this, iter }
-	}
+	fn new(this: BitBox<T, O>) -> Self { unreachable!() 
+
+
+}
 
 	/// Views the remaining unyielded bits as a bit-slice.
 	///
@@ -71,26 +71,26 @@ where
 	///
 	/// [`IntoIter::as_slice`](alloc::vec::IntoIter::as_slice)
 	#[inline]
-	pub fn as_bitslice(&self) -> &BitSlice<T, O> {
-		//  While the memory is never actually deïnitialized, this is still a
-		//  good habit to do.
-		unsafe {
-			self._buf
-				.as_bitptr()
-				.add(self.iter.start)
-				.span_unchecked(self.iter.len())
-				.into_bitslice_ref()
-		}
-	}
+	pub fn as_bitslice(&self) -> &BitSlice<T, O> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc(hidden)]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_slice(&self) -> &BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Views the remaining unyielded bits as a mutable bit-slice.
 	///
@@ -98,24 +98,24 @@ where
 	///
 	/// [`IntoIter::as_mut_slice`](alloc::vec::IntoIter::as_mut_slice)
 	#[inline]
-	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> {
-		unsafe {
-			self._buf
-				.as_mut_bitptr()
-				.add(self.iter.start)
-				.span_unchecked(self.iter.len())
-				.into_bitslice_mut()
-		}
-	}
+	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc(hidden)]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_mut_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_mut_slice(&mut self) -> &mut BitSlice<T, O> {
-		self.as_mut_bitslice()
-	}
+	pub fn as_mut_slice(&mut self) -> &mut BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.IntoIter.html#impl-AsRef%3C%5BT%5D%3E)
@@ -126,9 +126,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	fn as_ref(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -138,12 +138,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		Self {
-			_buf: self._buf.clone(),
-			iter: self.iter.clone(),
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.IntoIter.html#impl-Debug)
@@ -154,11 +154,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("IntoIter")
-			.field(&self.as_bitslice())
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> Iterator for IntoIter<T, O>
@@ -171,18 +171,18 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		self.iter
-			.next()
-			.map(|idx| unsafe { self._buf.as_bitptr().add(idx).read() })
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 
 	#[inline]
-	fn nth(&mut self, n: usize) -> Option<Self::Item> {
-		self.iter
-			.nth(n)
-			.map(|idx| unsafe { self._buf.as_bitptr().add(idx).read() })
-	}
+	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> DoubleEndedIterator for IntoIter<T, O>
@@ -191,18 +191,18 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		self.iter
-			.next_back()
-			.map(|idx| unsafe { self._buf.as_bitptr().add(idx).read() })
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 
 	#[inline]
-	fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-		self.iter
-			.nth_back(n)
-			.map(|idx| unsafe { self._buf.as_bitptr().add(idx).read() })
-	}
+	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> ExactSizeIterator for IntoIter<T, O>
@@ -211,9 +211,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		self.iter.len()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, O> FusedIterator for IntoIter<T, O>

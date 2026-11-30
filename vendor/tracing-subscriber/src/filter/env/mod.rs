@@ -297,12 +297,12 @@ impl EnvFilter {
     /// ```
     ///
     /// [`ERROR`]: tracing::Level::ERROR
-    pub fn from_env<A: AsRef<str>>(env: A) -> Self {
-        Self::builder()
-            .with_default_directive(LevelFilter::ERROR.into())
-            .with_env_var(env.as_ref())
-            .from_env_lossy()
-    }
+    pub fn from_env<A: AsRef<str>>(env: A) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns a new `EnvFilter` from the directives in the given string,
     /// ignoring any that are invalid.
@@ -356,9 +356,9 @@ impl EnvFilter {
     /// ```
     ///
     /// [`ERROR`]: tracing::Level::ERROR
-    pub fn try_new<S: AsRef<str>>(dirs: S) -> Result<Self, directive::ParseError> {
-        Self::builder().parse(dirs)
-    }
+    pub fn try_new<S: AsRef<str>>(dirs: S) -> Result<Self, directive::ParseError> { unreachable!() 
+
+}
 
     /// Returns a new `EnvFilter` from the value of the `RUST_LOG` environment
     /// variable, or an error if the environment variable is unset or contains
@@ -397,9 +397,9 @@ impl EnvFilter {
     /// EnvFilter::builder().with_env_var(env).try_from_env()
     /// # }
     /// ```
-    pub fn try_from_env<A: AsRef<str>>(env: A) -> Result<Self, FromEnvError> {
-        Self::builder().with_env_var(env.as_ref()).try_from_env()
-    }
+    pub fn try_from_env<A: AsRef<str>>(env: A) -> Result<Self, FromEnvError> { unreachable!() 
+
+}
 
     /// Add a filtering directive to this `EnvFilter`.
     ///
@@ -731,9 +731,9 @@ feature! {
 impl FromStr for EnvFilter {
     type Err = directive::ParseError;
 
-    fn from_str(spec: &str) -> Result<Self, Self::Err> {
-        Self::try_new(spec)
-    }
+    fn from_str(spec: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl<S> From<S> for EnvFilter
@@ -797,21 +797,21 @@ impl From<env::VarError> for FromEnvError {
 }
 
 impl fmt::Display for FromEnvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.kind {
-            ErrorKind::Parse(ref p) => p.fmt(f),
-            ErrorKind::Env(ref e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Error for FromEnvError {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match self.kind {
-            ErrorKind::Parse(ref p) => Some(p),
-            ErrorKind::Env(ref e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

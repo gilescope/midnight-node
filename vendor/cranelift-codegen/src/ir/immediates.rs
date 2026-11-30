@@ -22,33 +22,33 @@ pub trait IntoBytes {
 }
 
 impl IntoBytes for u8 {
-    fn into_bytes(self) -> Vec<u8> {
-        vec![self]
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl IntoBytes for i8 {
-    fn into_bytes(self) -> Vec<u8> {
-        vec![self as u8]
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl IntoBytes for i16 {
-    fn into_bytes(self) -> Vec<u8> {
-        self.to_le_bytes().to_vec()
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl IntoBytes for i32 {
-    fn into_bytes(self) -> Vec<u8> {
-        self.to_le_bytes().to_vec()
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl IntoBytes for Vec<u8> {
-    fn into_bytes(self) -> Vec<u8> {
-        self
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// 64-bit immediate signed integer operand.
@@ -66,9 +66,9 @@ impl Imm64 {
     }
 
     /// Return self negated.
-    pub fn wrapping_neg(self) -> Self {
-        Self(self.0.wrapping_neg())
-    }
+    pub fn wrapping_neg(self) -> Self { unreachable!() 
+
+}
 
     /// Returns the value of this immediate.
     pub fn bits(&self) -> i64 {
@@ -136,9 +136,9 @@ impl From<Imm64> for i64 {
 }
 
 impl IntoBytes for Imm64 {
-    fn into_bytes(self) -> Vec<u8> {
-        self.0.to_le_bytes().to_vec()
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl From<i64> for Imm64 {
@@ -160,34 +160,34 @@ impl Display for Imm64 {
 }
 
 /// Parse a 64-bit signed number.
-fn parse_i64(s: &str) -> Result<i64, &'static str> {
-    let negative = s.starts_with('-');
-    let s2 = if negative || s.starts_with('+') {
-        &s[1..]
-    } else {
-        s
-    };
+fn parse_i64(s: &str) -> Result<i64, &'static str> { unreachable!() 
 
-    let mut value = parse_u64(s2)?;
 
-    // We support the range-and-a-half from -2^63 .. 2^64-1.
-    if negative {
-        value = value.wrapping_neg();
-        // Don't allow large negative values to wrap around and become positive.
-        if value as i64 > 0 {
-            return Err("Negative number too small");
-        }
-    }
-    Ok(value as i64)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FromStr for Imm64 {
     type Err = &'static str;
 
     // Parse a decimal or hexadecimal `Imm64`, formatted as above.
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        parse_i64(s).map(Self::new)
-    }
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
+
+}
 }
 
 /// 64-bit immediate unsigned integer operand.
@@ -200,26 +200,26 @@ pub struct Uimm64(u64);
 
 impl Uimm64 {
     /// Create a new `Uimm64` representing the unsigned number `x`.
-    pub fn new(x: u64) -> Self {
-        Self(x)
-    }
+    pub fn new(x: u64) -> Self { unreachable!() 
+
+}
 
     /// Return self negated.
-    pub fn wrapping_neg(self) -> Self {
-        Self(self.0.wrapping_neg())
-    }
+    pub fn wrapping_neg(self) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Uimm64> for u64 {
-    fn from(val: Uimm64) -> u64 {
-        val.0
-    }
+    fn from(val: Uimm64) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<u64> for Uimm64 {
-    fn from(x: u64) -> Self {
-        Self(x)
-    }
+    fn from(x: u64) -> Self { unreachable!() 
+
+}
 }
 
 /// Hexadecimal with a multiple of 4 digits and group separators:
@@ -239,83 +239,83 @@ fn write_hex(x: u64, f: &mut Formatter) -> fmt::Result {
 }
 
 impl Display for Uimm64 {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        let x = self.0;
-        if x < 10_000 {
-            // Use decimal for small numbers.
-            write!(f, "{x}")
-        } else {
-            write_hex(x, f)
-        }
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Parse a 64-bit unsigned number.
-fn parse_u64(s: &str) -> Result<u64, &'static str> {
-    let mut value: u64 = 0;
-    let mut digits = 0;
+fn parse_u64(s: &str) -> Result<u64, &'static str> { unreachable!() 
 
-    if s.starts_with("-0x") {
-        return Err("Invalid character in hexadecimal number");
-    } else if let Some(num) = s.strip_prefix("0x") {
-        // Hexadecimal.
-        for ch in num.chars() {
-            match ch.to_digit(16) {
-                Some(digit) => {
-                    digits += 1;
-                    if digits > 16 {
-                        return Err("Too many hexadecimal digits");
-                    }
-                    // This can't overflow given the digit limit.
-                    value = (value << 4) | u64::from(digit);
-                }
-                None => {
-                    // Allow embedded underscores, but fail on anything else.
-                    if ch != '_' {
-                        return Err("Invalid character in hexadecimal number");
-                    }
-                }
-            }
-        }
-    } else {
-        // Decimal number, possibly negative.
-        for ch in s.chars() {
-            match ch.to_digit(10) {
-                Some(digit) => {
-                    digits += 1;
-                    match value.checked_mul(10) {
-                        None => return Err("Too large decimal number"),
-                        Some(v) => value = v,
-                    }
-                    match value.checked_add(u64::from(digit)) {
-                        None => return Err("Too large decimal number"),
-                        Some(v) => value = v,
-                    }
-                }
-                None => {
-                    // Allow embedded underscores, but fail on anything else.
-                    if ch != '_' {
-                        return Err("Invalid character in decimal number");
-                    }
-                }
-            }
-        }
-    }
 
-    if digits == 0 {
-        return Err("No digits in number");
-    }
 
-    Ok(value)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FromStr for Uimm64 {
     type Err = &'static str;
 
     // Parse a decimal or hexadecimal `Uimm64`, formatted as above.
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        parse_u64(s).map(Self::new)
-    }
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
+
+}
 }
 
 /// 8-bit unsigned integer immediate operand.
@@ -331,52 +331,52 @@ pub type Uimm8 = u8;
 pub struct Uimm32(u32);
 
 impl From<Uimm32> for u32 {
-    fn from(val: Uimm32) -> u32 {
-        val.0
-    }
+    fn from(val: Uimm32) -> u32 { unreachable!() 
+
+}
 }
 
 impl From<Uimm32> for u64 {
-    fn from(val: Uimm32) -> u64 {
-        val.0.into()
-    }
+    fn from(val: Uimm32) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<Uimm32> for i64 {
-    fn from(val: Uimm32) -> i64 {
-        i64::from(val.0)
-    }
+    fn from(val: Uimm32) -> i64 { unreachable!() 
+
+}
 }
 
 impl From<u32> for Uimm32 {
-    fn from(x: u32) -> Self {
-        Self(x)
-    }
+    fn from(x: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl Display for Uimm32 {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        if self.0 < 10_000 {
-            write!(f, "{}", self.0)
-        } else {
-            write_hex(u64::from(self.0), f)
-        }
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for Uimm32 {
     type Err = &'static str;
 
     // Parse a decimal or hexadecimal `Uimm32`, formatted as above.
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        parse_i64(s).and_then(|x| {
-            if 0 <= x && x <= i64::from(u32::MAX) {
-                Ok(Self(x as u32))
-            } else {
-                Err("Uimm32 out of range")
-            }
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A 128-bit immediate operand.
@@ -398,24 +398,24 @@ impl V128Imm {
     }
 
     /// Convert the immediate into a slice.
-    pub fn as_slice(&self) -> &[u8] {
-        &self.0[..]
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<&[u8]> for V128Imm {
-    fn from(slice: &[u8]) -> Self {
-        assert_eq!(slice.len(), 16);
-        let mut buffer = [0; 16];
-        buffer.copy_from_slice(slice);
-        Self(buffer)
-    }
+    fn from(slice: &[u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<u128> for V128Imm {
-    fn from(val: u128) -> Self {
-        V128Imm(val.to_le_bytes())
-    }
+    fn from(val: u128) -> Self { unreachable!() 
+
+}
 }
 
 /// 32-bit signed immediate offset.
@@ -433,17 +433,17 @@ impl Offset32 {
     }
 
     /// Create a new `Offset32` representing the signed number `x` if possible.
-    pub fn try_from_i64(x: i64) -> Option<Self> {
-        let x = i32::try_from(x).ok()?;
-        Some(Self::new(x))
-    }
+    pub fn try_from_i64(x: i64) -> Option<Self> { unreachable!() 
+
+
+}
 
     /// Add in the signed number `x` if possible.
-    pub fn try_add_i64(self, x: i64) -> Option<Self> {
-        let x = i32::try_from(x).ok()?;
-        let ret = self.0.checked_add(x)?;
-        Some(Self::new(ret))
-    }
+    pub fn try_add_i64(self, x: i64) -> Option<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl From<Offset32> for i32 {
@@ -453,9 +453,9 @@ impl From<Offset32> for i32 {
 }
 
 impl From<Offset32> for i64 {
-    fn from(val: Offset32) -> i64 {
-        i64::from(val.0)
-    }
+    fn from(val: Offset32) -> i64 { unreachable!() 
+
+}
 }
 
 impl From<i32> for Offset32 {
@@ -493,18 +493,18 @@ impl FromStr for Offset32 {
     type Err = &'static str;
 
     // Parse a decimal or hexadecimal `Offset32`, formatted as above.
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        if !(s.starts_with('-') || s.starts_with('+')) {
-            return Err("Offset must begin with sign");
-        }
-        parse_i64(s).and_then(|x| {
-            if i64::from(i32::MIN) <= x && x <= i64::from(i32::MAX) {
-                Ok(Self::new(x as i32))
-            } else {
-                Err("Offset out of range")
-            }
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // FIXME(rust-lang/rust#83527): Replace with `${ignore()}` once it is stabilised.
@@ -968,156 +968,156 @@ fn format_float(bits: u128, w: u8, t: u8, f: &mut Formatter) -> fmt::Result {
 /// w - exponent field width in bits
 /// t - trailing significand field width in bits
 ///
-fn parse_float(s: &str, w: u8, t: u8) -> Result<u128, &'static str> {
-    debug_assert!(w > 0 && w <= 16, "Invalid exponent range");
-    debug_assert!(1 + w + t <= 128, "Too large IEEE format for u128");
-    debug_assert!((t + w + 1).is_power_of_two(), "Unexpected IEEE format size");
+fn parse_float(s: &str, w: u8, t: u8) -> Result<u128, &'static str> { unreachable!() 
 
-    let (sign_bit, s2) = if let Some(num) = s.strip_prefix('-') {
-        (1u128 << (t + w), num)
-    } else if let Some(num) = s.strip_prefix('+') {
-        (0, num)
-    } else {
-        (0, s)
-    };
 
-    if !s2.starts_with("0x") {
-        let max_e_bits = ((1u128 << w) - 1) << t;
-        let quiet_bit = 1u128 << (t - 1);
 
-        // The only decimal encoding allowed is 0.
-        if s2 == "0.0" {
-            return Ok(sign_bit);
-        }
 
-        if s2 == "Inf" {
-            // +/- infinity: e = max, t = 0.
-            return Ok(sign_bit | max_e_bits);
-        }
-        if s2 == "NaN" {
-            // Canonical quiet NaN: e = max, t = quiet.
-            return Ok(sign_bit | max_e_bits | quiet_bit);
-        }
-        if let Some(nan) = s2.strip_prefix("NaN:0x") {
-            // Quiet NaN with payload.
-            return match u128::from_str_radix(nan, 16) {
-                Ok(payload) if payload < quiet_bit => {
-                    Ok(sign_bit | max_e_bits | quiet_bit | payload)
-                }
-                _ => Err("Invalid NaN payload"),
-            };
-        }
-        if let Some(nan) = s2.strip_prefix("sNaN:0x") {
-            // Signaling NaN with payload.
-            return match u128::from_str_radix(nan, 16) {
-                Ok(payload) if 0 < payload && payload < quiet_bit => {
-                    Ok(sign_bit | max_e_bits | payload)
-                }
-                _ => Err("Invalid sNaN payload"),
-            };
-        }
 
-        return Err("Float must be hexadecimal");
-    }
-    let s3 = &s2[2..];
 
-    let mut digits = 0u8;
-    let mut digits_before_period: Option<u8> = None;
-    let mut significand = 0u128;
-    let mut exponent = 0i32;
 
-    for (idx, ch) in s3.char_indices() {
-        match ch {
-            '.' => {
-                // This is the radix point. There can only be one.
-                if digits_before_period != None {
-                    return Err("Multiple radix points");
-                } else {
-                    digits_before_period = Some(digits);
-                }
-            }
-            'p' => {
-                // The following exponent is a decimal number.
-                let exp_str = &s3[1 + idx..];
-                match exp_str.parse::<i16>() {
-                    Ok(e) => {
-                        exponent = i32::from(e);
-                        break;
-                    }
-                    Err(_) => return Err("Bad exponent"),
-                }
-            }
-            _ => match ch.to_digit(16) {
-                Some(digit) => {
-                    digits += 1;
-                    if digits > 32 {
-                        return Err("Too many digits");
-                    }
-                    significand = (significand << 4) | u128::from(digit);
-                }
-                None => return Err("Invalid character"),
-            },
-        }
-    }
 
-    if digits == 0 {
-        return Err("No digits");
-    }
 
-    if significand == 0 {
-        // This is +/- 0.0.
-        return Ok(sign_bit);
-    }
 
-    // Number of bits appearing after the radix point.
-    match digits_before_period {
-        None => {} // No radix point present.
-        Some(d) => exponent -= 4 * i32::from(digits - d),
-    };
 
-    // Normalize the significand and exponent.
-    let significant_bits = (128 - significand.leading_zeros()) as u8;
-    if significant_bits > t + 1 {
-        let adjust = significant_bits - (t + 1);
-        if significand & ((1u128 << adjust) - 1) != 0 {
-            return Err("Too many significant bits");
-        }
-        // Adjust significand down.
-        significand >>= adjust;
-        exponent += i32::from(adjust);
-    } else {
-        let adjust = t + 1 - significant_bits;
-        significand <<= adjust;
-        exponent -= i32::from(adjust);
-    }
-    debug_assert_eq!(significand >> t, 1);
 
-    // Trailing significand excludes the high bit.
-    let t_bits = significand & ((1 << t) - 1);
 
-    let max_exp = (1i32 << w) - 2;
-    let bias: i32 = (1 << (w - 1)) - 1;
-    exponent += bias + i32::from(t);
 
-    if exponent > max_exp {
-        Err("Magnitude too large")
-    } else if exponent > 0 {
-        // This is a normal number.
-        let e_bits = (exponent as u128) << t;
-        Ok(sign_bit | e_bits | t_bits)
-    } else if 1 - exponent <= i32::from(t) {
-        // This is a subnormal number: e = 0, t = significand bits.
-        // Renormalize significand for exponent = 1.
-        let adjust = 1 - exponent;
-        if significand & ((1u128 << adjust) - 1) != 0 {
-            Err("Subnormal underflow")
-        } else {
-            significand >>= adjust;
-            Ok(sign_bit | significand)
-        }
-    } else {
-        Err("Magnitude too small")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

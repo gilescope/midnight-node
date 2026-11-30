@@ -50,32 +50,32 @@ where
 {
 	#[inline]
 	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = bool> {
-		let mut iter = iter.into_iter();
-		#[allow(irrefutable_let_patterns)] // Removing the `if` is unstable.
-		if let (_, Some(n)) | (n, None) = iter.size_hint() {
-			self.reserve(n);
-			let len = self.len();
-			//  If the reservation did not panic, then this will not overflow.
-			let new_len = len.wrapping_add(n);
-			let new = unsafe { self.get_unchecked_mut(len .. new_len) };
+	where I: IntoIterator<Item = bool> { unreachable!() 
 
-			let pulled = new
-				.as_mut_bitptr_range()
-				.zip(iter.by_ref())
-				.map(|(ptr, bit)| unsafe {
-					ptr.write(bit);
-				})
-				.count();
-			unsafe {
-				self.set_len(len + pulled);
-			}
-		}
 
-		//  If the iterator is well-behaved and finite, this should never
-		//  enter; if the iterator is infinite, then this will eventually crash.
-		iter.for_each(|bit| self.push(bit));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -86,9 +86,9 @@ where
 {
 	#[inline]
 	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = &'a bool> {
-		self.extend(iter.into_iter().copied());
-	}
+	where I: IntoIterator<Item = &'a bool> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -103,9 +103,9 @@ where
 {
 	#[inline]
 	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = BitRef<'a, M, T2, O2>> {
-		self.extend(iter.into_iter().map(|bit| *bit));
-	}
+	where I: IntoIterator<Item = BitRef<'a, M, T2, O2>> { unreachable!() 
+
+}
 }
 
 impl<T, O> Extend<T> for BitVec<T, O>
@@ -115,14 +115,14 @@ where
 {
 	#[inline]
 	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = T> {
-		let iter = iter.into_iter();
-		#[allow(irrefutable_let_patterns)]
-		if let (_, Some(n)) | (n, None) = iter.size_hint() {
-			self.reserve(n.checked_mul(bits_of::<T::Mem>()).unwrap());
-		}
-		iter.for_each(|elem| self.extend_from_bitslice(elem.view_bits::<O>()));
-	}
+	where I: IntoIterator<Item = T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -133,13 +133,13 @@ where
 {
 	#[inline]
 	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = &'a T> {
-		self.extend(
-			iter.into_iter()
-				.map(BitStore::load_value)
-				.map(<T as BitStore>::new),
-		);
-	}
+	where I: IntoIterator<Item = &'a T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -151,9 +151,9 @@ where
 {
 	#[inline]
 	fn from_iter<I>(iter: I) -> Self
-	where I: IntoIterator<Item = bool> {
-		Self::new().tap_mut(|bv| bv.extend(iter))
-	}
+	where I: IntoIterator<Item = bool> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -164,9 +164,9 @@ where
 {
 	#[inline]
 	fn from_iter<I>(iter: I) -> Self
-	where I: IntoIterator<Item = &'a bool> {
-		iter.into_iter().copied().collect::<Self>()
-	}
+	where I: IntoIterator<Item = &'a bool> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -182,9 +182,9 @@ where
 {
 	#[inline]
 	fn from_iter<I>(iter: I) -> Self
-	where I: IntoIterator<Item = BitRef<'a, M, T2, O2>> {
-		iter.into_iter().map(|br| *br).pipe(Self::from_iter)
-	}
+	where I: IntoIterator<Item = BitRef<'a, M, T2, O2>> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -195,9 +195,9 @@ where
 {
 	#[inline]
 	fn from_iter<I>(iter: I) -> Self
-	where I: IntoIterator<Item = T> {
-		iter.into_iter().collect::<Vec<T>>().pipe(Self::from_vec)
-	}
+	where I: IntoIterator<Item = T> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -208,12 +208,12 @@ where
 {
 	#[inline]
 	fn from_iter<I>(iter: I) -> Self
-	where I: IntoIterator<Item = &'a T> {
-		iter.into_iter()
-			.map(<T as BitStore>::load_value)
-			.map(<T as BitStore>::new)
-			.collect::<Self>()
-	}
+	where I: IntoIterator<Item = &'a T> { unreachable!() 
+
+
+
+
+}
 }
 
 #[doc = include_str!("../../doc/vec/iter/IntoIterator.md")]
@@ -226,9 +226,9 @@ where
 	type Item = <BitBox<T, O> as IntoIterator>::Item;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		self.into_boxed_bitslice().into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -242,9 +242,9 @@ where
 	type Item = <&'a BitSlice<T, O> as IntoIterator>::Item;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		self.as_bitslice().iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -258,9 +258,9 @@ where
 	type Item = <&'a mut BitSlice<T, O> as IntoIterator>::Item;
 
 	#[inline]
-	fn into_iter(self) -> Self::IntoIter {
-		self.as_mut_bitslice().iter_mut()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[doc = include_str!("../../doc/vec/iter/Drain.md")]
@@ -286,33 +286,33 @@ where
 {
 	/// Produces a new drain over a region of a bit-vector.
 	pub(super) fn new<R>(source: &'a mut BitVec<T, O>, range: R) -> Self
-	where R: RangeExt<usize> {
-		let len = source.len();
-		let region = range.normalize(None, len);
-		assert!(
-			region.end <= len,
-			"drains cannot extend past the length of their source bit-vector",
-		);
+	where R: RangeExt<usize> { unreachable!() 
 
-		//  The `.tail` region is everything in the bit-vector after the drain.
-		let tail = region.end .. len;
-		let drain = unsafe {
-			//  Artificially truncate the source bit-vector to before the drain
-			//  region. This is restored in the destructor.
-			source.set_len_unchecked(region.start);
-			let base = source.as_mut_bitptr();
-			BitPtrRange {
-				start: base.add(region.start),
-				end:   base.add(region.end),
-			}
-		};
 
-		Self {
-			source,
-			drain,
-			tail,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Views the unyielded bits remaining in the drain.
 	///
@@ -321,17 +321,17 @@ where
 	/// [`Drain::as_slice`](alloc::vec::Drain::as_slice)
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn as_bitslice(&self) -> &'a BitSlice<T, O> {
-		unsafe { self.drain.clone().into_bitspan().into_bitslice_ref() }
-	}
+	pub fn as_bitslice(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_slice(&self) -> &'a BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Attempts to fill the `drain` region with the contents of another
 	/// iterator.
@@ -345,30 +345,30 @@ where
 	///
 	/// [`Splice`]: crate::vec::Splice
 	#[inline]
-	fn fill(&mut self, iter: &mut impl Iterator<Item = bool>) -> FillStatus {
-		let bv = &mut *self.source;
-		let mut len = bv.len();
-		let span =
-			unsafe { bv.as_mut_bitptr().add(len).range(self.tail.start - len) };
+	fn fill(&mut self, iter: &mut impl Iterator<Item = bool>) -> FillStatus { unreachable!() 
 
-		let mut out = FillStatus::FullSpan;
-		for ptr in span {
-			if let Some(bit) = iter.next() {
-				unsafe {
-					ptr.write(bit);
-				}
-				len += 1;
-			}
-			else {
-				out = FillStatus::EmptyInput;
-				break;
-			}
-		}
-		unsafe {
-			bv.set_len_unchecked(len);
-		}
-		out
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reserves space for `additional` more bits at the end of the `drain`
 	/// region by moving the `tail` region upwards in memory.
@@ -384,26 +384,26 @@ where
 	///
 	/// [`BitVec::resize`]: crate::vec::BitVec::resize
 	/// [`Splice`]: crate::vec::Splice
-	unsafe fn move_tail(&mut self, additional: usize) {
-		if additional == 0 {
-			return;
-		}
+	unsafe fn move_tail(&mut self, additional: usize) { unreachable!() 
 
-		let bv = &mut *self.source;
-		let tail_len = self.tail.len();
 
-		let full_len = additional + tail_len;
-		bv.reserve(full_len);
-		let new_tail_start = additional + self.tail.start;
-		let orig_tail = mem::replace(
-			&mut self.tail,
-			new_tail_start .. new_tail_start + tail_len,
-		);
-		let len = bv.len();
-		bv.set_len_unchecked(full_len);
-		bv.copy_within_unchecked(orig_tail, new_tail_start);
-		bv.set_len_unchecked(len);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-AsRef%3C%5BT%5D%3E)
@@ -414,9 +414,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	fn as_ref(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -426,9 +426,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("Drain").field(&self.as_bitslice()).finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-Iterator)
@@ -443,14 +443,14 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		self.drain.next().map(|bp| unsafe { bp.read() })
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
-	fn nth(&mut self, n: usize) -> Option<Self::Item> {
-		self.drain.nth(n).map(|bp| unsafe { bp.read() })
-	}
+	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-DoubleEndedIterator)
@@ -461,14 +461,14 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		self.drain.next_back().map(|bp| unsafe { bp.read() })
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
-	fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-		self.drain.nth_back(n).map(|bp| unsafe { bp.read() })
-	}
+	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-ExactSizeIterator)
@@ -479,9 +479,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		self.drain.len()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-FusedIterator)
@@ -518,21 +518,21 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn drop(&mut self) {
-		let tail = mem::take(&mut self.tail);
-		let tail_len = tail.len();
-		if tail_len == 0 {
-			return;
-		}
+	fn drop(&mut self) { unreachable!() 
 
-		let bv = &mut *self.source;
-		let old_len = bv.len();
-		unsafe {
-			bv.set_len_unchecked(tail.end);
-			bv.copy_within_unchecked(tail, old_len);
-			bv.set_len_unchecked(old_len + tail_len);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[repr(u8)]
@@ -569,10 +569,10 @@ where
 	pub(super) fn new(
 		drain: Drain<'a, T, O>,
 		splice: impl IntoIterator<IntoIter = I, Item = bool>,
-	) -> Self {
-		let splice = splice.into_iter();
-		Self { drain, splice }
-	}
+	) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T, O, I> Iterator for Splice<'_, T, O, I>
@@ -586,16 +586,16 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		self.drain.next().tap_some(|_| unsafe {
-			if let Some(bit) = self.splice.next() {
-				let bv = &mut *self.drain.source;
-				let len = bv.len();
-				bv.set_len_unchecked(len + 1);
-				bv.set_unchecked(len, bit);
-			}
-		})
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -606,14 +606,14 @@ where
 	I: Iterator<Item = bool>,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		self.drain.next_back()
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
-	fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-		self.drain.nth_back(n)
-	}
+	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -624,9 +624,9 @@ where
 	I: Iterator<Item = bool>,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		self.drain.len()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, O, I> FusedIterator for Splice<'_, T, O, I>
@@ -645,45 +645,45 @@ where
 	I: Iterator<Item = bool>,
 {
 	#[inline]
-	fn drop(&mut self) {
-		let tail = self.drain.tail.clone();
-		let tail_len = tail.len();
-		let bv = &mut *self.drain.source;
+	fn drop(&mut self) { unreachable!() 
 
-		if tail_len == 0 {
-			bv.extend(self.splice.by_ref());
-			return;
-		}
 
-		if let FillStatus::EmptyInput = self.drain.fill(&mut self.splice) {
-			return;
-		}
 
-		let len = match self.splice.size_hint() {
-			(n, None) | (_, Some(n)) => n,
-		};
 
-		unsafe {
-			self.drain.move_tail(len);
-		}
-		if let FillStatus::EmptyInput = self.drain.fill(&mut self.splice) {
-			return;
-		}
 
-		/* If the `.splice` *still* has bits to provide, then its
-		 * `.size_hint()` is untrustworthy. Collect the `.splice` into a
-		 * bit-vector, then insert the bit-vector into the spliced region.
-		 */
-		let mut collected =
-			self.splice.by_ref().collect::<BitVec<T, O>>().into_iter();
-		let len = collected.len();
-		if len > 0 {
-			unsafe {
-				self.drain.move_tail(len);
-			}
-			let filled = self.drain.fill(collected.by_ref());
-			debug_assert_eq!(filled, FillStatus::EmptyInput);
-			debug_assert_eq!(collected.len(), 0);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -373,17 +373,17 @@ impl WasmFeatures {
 #[cfg(feature = "features")]
 impl From<WasmFeaturesInflated> for WasmFeatures {
     #[inline]
-    fn from(inflated: WasmFeaturesInflated) -> Self {
-        Self::from_inflated(inflated)
-    }
+    fn from(inflated: WasmFeaturesInflated) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "features")]
 impl From<WasmFeatures> for WasmFeaturesInflated {
     #[inline]
-    fn from(features: WasmFeatures) -> Self {
-        features.inflate()
-    }
+    fn from(features: WasmFeatures) -> Self { unreachable!() 
+
+}
 }
 
 impl WasmFeatures {

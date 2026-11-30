@@ -116,9 +116,9 @@ where
     L: crate::Layer<S> + 'static,
     S: Subscriber,
 {
-    fn on_register_dispatch(&self, subscriber: &Dispatch) {
-        try_lock!(self.inner.read()).on_register_dispatch(subscriber);
-    }
+    fn on_register_dispatch(&self, subscriber: &Dispatch) { unreachable!() 
+
+}
 
     fn on_layer(&mut self, subscriber: &mut S) {
         try_lock!(self.inner.write(), else return).on_layer(subscriber);
@@ -214,44 +214,44 @@ where
     S: Subscriber,
 {
     #[inline]
-    fn callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest {
-        try_lock!(self.inner.read(), else return Interest::sometimes()).callsite_enabled(metadata)
-    }
+    fn callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
 
     #[inline]
-    fn enabled(&self, metadata: &Metadata<'_>, ctx: &layer::Context<'_, S>) -> bool {
-        try_lock!(self.inner.read(), else return false).enabled(metadata, ctx)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, ctx: &layer::Context<'_, S>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: layer::Context<'_, S>) {
-        try_lock!(self.inner.read()).on_new_span(attrs, id, ctx)
-    }
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: layer::Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: layer::Context<'_, S>) {
-        try_lock!(self.inner.read()).on_record(span, values, ctx)
-    }
+    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: layer::Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &span::Id, ctx: layer::Context<'_, S>) {
-        try_lock!(self.inner.read()).on_enter(id, ctx)
-    }
+    fn on_enter(&self, id: &span::Id, ctx: layer::Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &span::Id, ctx: layer::Context<'_, S>) {
-        try_lock!(self.inner.read()).on_exit(id, ctx)
-    }
+    fn on_exit(&self, id: &span::Id, ctx: layer::Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_close(&self, id: span::Id, ctx: layer::Context<'_, S>) {
-        try_lock!(self.inner.read()).on_close(id, ctx)
-    }
+    fn on_close(&self, id: span::Id, ctx: layer::Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        try_lock!(self.inner.read(), else return None).max_level_hint()
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 impl<L, S> Layer<L, S> {
@@ -335,28 +335,28 @@ impl<L, S> Handle<L, S> {
     pub fn clone_current(&self) -> Option<L>
     where
         L: Clone,
-    {
-        self.with_current(L::clone).ok()
-    }
+    { unreachable!() 
+
+}
 
     /// Invokes a closure with a borrowed reference to the current layer or filter,
     /// returning the result (or an error if the subscriber no longer exists).
-    pub fn with_current<T>(&self, f: impl FnOnce(&L) -> T) -> Result<T, Error> {
-        let inner = self.inner.upgrade().ok_or(Error {
-            kind: ErrorKind::SubscriberGone,
-        })?;
-        let inner = try_lock!(inner.read(), else return Err(Error::poisoned()));
-        Ok(f(&*inner))
-    }
+    pub fn with_current<T>(&self, f: impl FnOnce(&L) -> T) -> Result<T, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<L, S> Clone for Handle<L, S> {
-    fn clone(&self) -> Self {
-        Handle {
-            inner: self.inner.clone(),
-            _s: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== impl Error =====
@@ -370,15 +370,15 @@ impl Error {
 
     /// Returns `true` if this error occurred because the layer was poisoned by
     /// a panic on another thread.
-    pub fn is_poisoned(&self) -> bool {
-        matches!(self.kind, ErrorKind::Poisoned)
-    }
+    pub fn is_poisoned(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this error occurred because the `Subscriber`
     /// containing the reloadable layer was dropped.
-    pub fn is_dropped(&self) -> bool {
-        matches!(self.kind, ErrorKind::SubscriberGone)
-    }
+    pub fn is_dropped(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {

@@ -276,9 +276,9 @@ pub trait MakeWriterExt<'a>: MakeWriter<'a> {
     fn with_max_level(self, level: tracing_core::Level) -> WithMaxLevel<Self>
     where
         Self: Sized,
-    {
-        WithMaxLevel::new(self, level)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps `self` and returns a [`MakeWriter`] that will only write output
     /// for events at or above the provided verbosity [`Level`].
@@ -318,9 +318,9 @@ pub trait MakeWriterExt<'a>: MakeWriter<'a> {
     fn with_min_level(self, level: tracing_core::Level) -> WithMinLevel<Self>
     where
         Self: Sized,
-    {
-        WithMinLevel::new(self, level)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps `self` with a predicate that takes a span or event's [`Metadata`]
     /// and returns a `bool`. The returned [`MakeWriter`]'s
@@ -398,9 +398,9 @@ pub trait MakeWriterExt<'a>: MakeWriter<'a> {
     where
         Self: Sized,
         F: Fn(&Metadata<'_>) -> bool,
-    {
-        WithFilter::new(self, filter)
-    }
+    { unreachable!() 
+
+}
 
     /// Combines `self` with another type implementing [`MakeWriter`], returning
     /// a new [`MakeWriter`] that produces [writers] that write to *both*
@@ -453,9 +453,9 @@ pub trait MakeWriterExt<'a>: MakeWriter<'a> {
     where
         Self: Sized,
         B: MakeWriter<'a> + Sized,
-    {
-        Tee::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Combines `self` with another type implementing [`MakeWriter`], returning
     /// a new [`MakeWriter`] that calls `other`'s [`make_writer`] if `self`'s
@@ -485,9 +485,9 @@ pub trait MakeWriterExt<'a>: MakeWriter<'a> {
         Self: MakeWriter<'a, Writer = OptionalWriter<W>> + Sized,
         B: MakeWriter<'a> + Sized,
         W: Write,
-    {
-        OrElse::new(self, other)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A writer intended to support [`libtest`'s output capturing][capturing] for use in unit tests.
@@ -689,25 +689,25 @@ where
     &'a W: io::Write + 'a,
 {
     type Writer = &'a W;
-    fn make_writer(&'a self) -> Self::Writer {
-        self
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 }
 
 impl<'a> MakeWriter<'a> for std::fs::File {
     type Writer = &'a std::fs::File;
-    fn make_writer(&'a self) -> Self::Writer {
-        self
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 }
 
 // === impl TestWriter ===
 
 impl TestWriter {
     /// Returns a new `TestWriter` with the default configuration.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl io::Write for TestWriter {
@@ -717,9 +717,9 @@ impl io::Write for TestWriter {
         Ok(buf.len())
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> MakeWriter<'a> for TestWriter {
@@ -738,34 +738,34 @@ impl BoxMakeWriter {
     pub fn new<M>(make_writer: M) -> Self
     where
         M: for<'a> MakeWriter<'a> + Send + Sync + 'static,
-    {
-        Self {
-            inner: Box::new(Boxed(make_writer)),
-            name: std::any::type_name::<M>(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for BoxMakeWriter {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("BoxMakeWriter")
-            .field(&format_args!("<{}>", self.name))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> MakeWriter<'a> for BoxMakeWriter {
     type Writer = Box<dyn Write + 'a>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        self.inner.make_writer()
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        self.inner.make_writer_for(meta)
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+}
 }
 
 struct Boxed<M>(M);
@@ -776,15 +776,15 @@ where
 {
     type Writer = Box<dyn Write + 'a>;
 
-    fn make_writer(&'a self) -> Self::Writer {
-        let w = self.0.make_writer();
-        Box::new(w)
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
 
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        let w = self.0.make_writer_for(meta);
-        Box::new(w)
-    }
+
+}
+
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+}
 }
 
 // === impl Mutex/MutexGuardWriter ===
@@ -795,9 +795,9 @@ where
 {
     type Writer = MutexGuardWriter<'a, W>;
 
-    fn make_writer(&'a self) -> Self::Writer {
-        MutexGuardWriter(self.lock().expect("lock poisoned"))
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 }
 
 impl<W> io::Write for MutexGuardWriter<'_, W>
@@ -805,29 +805,29 @@ where
     W: io::Write,
 {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.0.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.0.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        self.0.write_vectored(bufs)
-    }
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        self.0.write_all(buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> {
-        self.0.write_fmt(fmt)
-    }
+    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 // === impl EitherWriter ===
@@ -838,44 +838,44 @@ where
     B: io::Write,
 {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match self {
-            EitherWriter::A(a) => a.write(buf),
-            EitherWriter::B(b) => b.write(buf),
-        }
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        match self {
-            EitherWriter::A(a) => a.flush(),
-            EitherWriter::B(b) => b.flush(),
-        }
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        match self {
-            EitherWriter::A(a) => a.write_vectored(bufs),
-            EitherWriter::B(b) => b.write_vectored(bufs),
-        }
-    }
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        match self {
-            EitherWriter::A(a) => a.write_all(buf),
-            EitherWriter::B(b) => b.write_all(buf),
-        }
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> {
-        match self {
-            EitherWriter::A(a) => a.write_fmt(fmt),
-            EitherWriter::B(b) => b.write_fmt(fmt),
-        }
-    }
+    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> OptionalWriter<T> {
@@ -887,27 +887,27 @@ impl<T> OptionalWriter<T> {
     ///
     /// [disabled writer]: std::io::sink
     #[inline]
-    pub fn none() -> Self {
-        EitherWriter::B(std::io::sink())
-    }
+    pub fn none() -> Self { unreachable!() 
+
+}
 
     /// Returns an enabled writer of type `T`.
     ///
     /// This is equivalent to returning [`Option::Some`].
     #[inline]
-    pub fn some(t: T) -> Self {
-        EitherWriter::A(t)
-    }
+    pub fn some(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Option<T>> for OptionalWriter<T> {
     #[inline]
-    fn from(opt: Option<T>) -> Self {
-        match opt {
-            Some(writer) => Self::some(writer),
-            None => Self::none(),
-        }
-    }
+    fn from(opt: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl WithMaxLevel ===
@@ -920,27 +920,27 @@ impl<M> WithMaxLevel<M> {
     /// See [`MakeWriterExt::with_max_level`] for details.
     ///
     /// [`Level`]: tracing_core::Level
-    pub fn new(make: M, level: tracing_core::Level) -> Self {
-        Self { make, level }
-    }
+    pub fn new(make: M, level: tracing_core::Level) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, M: MakeWriter<'a>> MakeWriter<'a> for WithMaxLevel<M> {
     type Writer = OptionalWriter<M::Writer>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        // If we don't know the level, assume it's disabled.
-        OptionalWriter::none()
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        if meta.level() <= &self.level {
-            return OptionalWriter::some(self.make.make_writer_for(meta));
-        }
-        OptionalWriter::none()
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl WithMinLevel ===
@@ -953,27 +953,27 @@ impl<M> WithMinLevel<M> {
     /// See [`MakeWriterExt::with_min_level`] for details.
     ///
     /// [`Level`]: tracing_core::Level
-    pub fn new(make: M, level: tracing_core::Level) -> Self {
-        Self { make, level }
-    }
+    pub fn new(make: M, level: tracing_core::Level) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, M: MakeWriter<'a>> MakeWriter<'a> for WithMinLevel<M> {
     type Writer = OptionalWriter<M::Writer>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        // If we don't know the level, assume it's disabled.
-        OptionalWriter::none()
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        if meta.level() >= &self.level {
-            return OptionalWriter::some(self.make.make_writer_for(meta));
-        }
-        OptionalWriter::none()
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+
+
+}
 }
 
 // ==== impl WithFilter ===
@@ -990,9 +990,9 @@ impl<M, F> WithFilter<M, F> {
     pub fn new(make: M, filter: F) -> Self
     where
         F: Fn(&Metadata<'_>) -> bool,
-    {
-        Self { make, filter }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, M, F> MakeWriter<'a> for WithFilter<M, F>
@@ -1003,18 +1003,18 @@ where
     type Writer = OptionalWriter<M::Writer>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        OptionalWriter::some(self.make.make_writer())
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        if (self.filter)(meta) {
-            OptionalWriter::some(self.make.make_writer_for(meta))
-        } else {
-            OptionalWriter::none()
-        }
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+
+
+
+}
 }
 
 // === impl Tee ===
@@ -1027,9 +1027,9 @@ impl<A, B> Tee<A, B> {
     /// See the documentation for [`MakeWriterExt::and`] for details.
     ///
     /// [writers]: std::io::Write
-    pub fn new(a: A, b: B) -> Self {
-        Self { a, b }
-    }
+    pub fn new(a: A, b: B) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, A, B> MakeWriter<'a> for Tee<A, B>
@@ -1040,14 +1040,14 @@ where
     type Writer = Tee<A::Writer, B::Writer>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        Tee::new(self.a.make_writer(), self.b.make_writer())
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        Tee::new(self.a.make_writer_for(meta), self.b.make_writer_for(meta))
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+}
 }
 
 macro_rules! impl_tee {
@@ -1066,34 +1066,34 @@ where
     B: io::Write,
 {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        let (a, b) = impl_tee!(self.write(buf));
-        Ok(std::cmp::max(a, b))
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        impl_tee!(self.flush());
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        let (a, b) = impl_tee!(self.write_vectored(bufs));
-        Ok(std::cmp::max(a, b))
-    }
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        impl_tee!(self.write_all(buf));
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> {
-        impl_tee!(self.write_fmt(fmt));
-        Ok(())
-    }
+    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 // === impl OrElse ===
@@ -1105,9 +1105,9 @@ impl<A, B> OrElse<A, B> {
         A: MakeWriter<'a, Writer = OptionalWriter<W>>,
         B: MakeWriter<'a>,
         W: Write,
-    {
-        Self { inner, or_else }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, A, B, W> MakeWriter<'a> for OrElse<A, B>
@@ -1119,20 +1119,20 @@ where
     type Writer = EitherWriter<W, B::Writer>;
 
     #[inline]
-    fn make_writer(&'a self) -> Self::Writer {
-        match self.inner.make_writer() {
-            EitherWriter::A(writer) => EitherWriter::A(writer),
-            EitherWriter::B(_) => EitherWriter::B(self.or_else.make_writer()),
-        }
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        match self.inner.make_writer_for(meta) {
-            EitherWriter::A(writer) => EitherWriter::A(writer),
-            EitherWriter::B(_) => EitherWriter::B(self.or_else.make_writer_for(meta)),
-        }
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl ArcWriter ===
@@ -1143,29 +1143,29 @@ where
     for<'a> &'a W: io::Write,
 {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        (&*self.0).write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        (&*self.0).flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        (&*self.0).write_vectored(bufs)
-    }
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        (&*self.0).write_all(buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> {
-        (&*self.0).write_fmt(fmt)
-    }
+    fn write_fmt(&mut self, fmt: std::fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 // === impl WriteAdaptor ===
@@ -1189,16 +1189,16 @@ impl io::Write for WriteAdaptor<'_> {
         Ok(s.as_bytes().len())
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "json", feature = "time"))]
 impl fmt::Debug for WriteAdaptor<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("WriteAdaptor { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 // === blanket impls ===
 

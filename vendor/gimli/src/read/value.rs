@@ -10,15 +10,15 @@ use crate::read::{Error, Reader, Result};
 /// This is primarily used when needing to treat `Value::Generic`
 /// as a signed value.
 #[inline]
-fn sign_extend(value: u64, mask: u64) -> i64 {
-    let value = (value & mask) as i64;
-    let sign = ((mask >> 1) + 1) as i64;
-    (value ^ sign).wrapping_sub(sign)
+fn sign_extend(value: u64, mask: u64) -> i64 { unreachable!() 
+
+
+
 }
 
 #[inline]
-fn mask_bit_size(addr_mask: u64) -> u32 {
-    64 - addr_mask.leading_zeros()
+fn mask_bit_size(addr_mask: u64) -> u32 { unreachable!() 
+
 }
 
 /// The type of an entry on the DWARF stack.
@@ -79,197 +79,197 @@ pub enum Value {
 
 impl ValueType {
     /// The size in bits of a value for this type.
-    pub fn bit_size(self, addr_mask: u64) -> u32 {
-        match self {
-            ValueType::Generic => mask_bit_size(addr_mask),
-            ValueType::I8 | ValueType::U8 => 8,
-            ValueType::I16 | ValueType::U16 => 16,
-            ValueType::I32 | ValueType::U32 | ValueType::F32 => 32,
-            ValueType::I64 | ValueType::U64 | ValueType::F64 => 64,
-        }
-    }
+    pub fn bit_size(self, addr_mask: u64) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Construct a `ValueType` from the attributes of a base type DIE.
-    pub fn from_encoding(encoding: constants::DwAte, byte_size: u64) -> Option<ValueType> {
-        Some(match (encoding, byte_size) {
-            (constants::DW_ATE_signed, 1) => ValueType::I8,
-            (constants::DW_ATE_signed, 2) => ValueType::I16,
-            (constants::DW_ATE_signed, 4) => ValueType::I32,
-            (constants::DW_ATE_signed, 8) => ValueType::I64,
-            (constants::DW_ATE_unsigned, 1) => ValueType::U8,
-            (constants::DW_ATE_unsigned, 2) => ValueType::U16,
-            (constants::DW_ATE_unsigned, 4) => ValueType::U32,
-            (constants::DW_ATE_unsigned, 8) => ValueType::U64,
-            (constants::DW_ATE_float, 4) => ValueType::F32,
-            (constants::DW_ATE_float, 8) => ValueType::F64,
-            _ => return None,
-        })
-    }
+    pub fn from_encoding(encoding: constants::DwAte, byte_size: u64) -> Option<ValueType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a `ValueType` from a base type DIE.
     #[cfg(feature = "read")]
     pub fn from_entry<R: Reader>(
         entry: &DebuggingInformationEntry<'_, '_, R>,
-    ) -> Result<Option<ValueType>> {
-        if entry.tag() != constants::DW_TAG_base_type {
-            return Ok(None);
-        }
-        let mut encoding = None;
-        let mut byte_size = None;
-        let mut endianity = constants::DW_END_default;
-        let mut attrs = entry.attrs();
-        while let Some(attr) = attrs.next()? {
-            match attr.name() {
-                constants::DW_AT_byte_size => byte_size = attr.udata_value(),
-                constants::DW_AT_encoding => {
-                    if let AttributeValue::Encoding(x) = attr.value() {
-                        encoding = Some(x);
-                    }
-                }
-                constants::DW_AT_endianity => {
-                    if let AttributeValue::Endianity(x) = attr.value() {
-                        endianity = x;
-                    }
-                }
-                _ => {}
-            }
-        }
+    ) -> Result<Option<ValueType>> { unreachable!() 
 
-        if endianity != constants::DW_END_default {
-            // TODO: we could check if it matches the reader endianity,
-            // but normally it would use DW_END_default in that case.
-            return Ok(None);
-        }
 
-        if let (Some(encoding), Some(byte_size)) = (encoding, byte_size) {
-            Ok(ValueType::from_encoding(encoding, byte_size))
-        } else {
-            Ok(None)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Value {
     /// Return the `ValueType` corresponding to this `Value`.
-    pub fn value_type(&self) -> ValueType {
-        match *self {
-            Value::Generic(_) => ValueType::Generic,
-            Value::I8(_) => ValueType::I8,
-            Value::U8(_) => ValueType::U8,
-            Value::I16(_) => ValueType::I16,
-            Value::U16(_) => ValueType::U16,
-            Value::I32(_) => ValueType::I32,
-            Value::U32(_) => ValueType::U32,
-            Value::I64(_) => ValueType::I64,
-            Value::U64(_) => ValueType::U64,
-            Value::F32(_) => ValueType::F32,
-            Value::F64(_) => ValueType::F64,
-        }
-    }
+    pub fn value_type(&self) -> ValueType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a `Value` with the given `value_type` from a `Reader`.
-    pub fn parse<R: Reader>(value_type: ValueType, mut bytes: R) -> Result<Value> {
-        let value = match value_type {
-            ValueType::I8 => Value::I8(bytes.read_i8()?),
-            ValueType::U8 => Value::U8(bytes.read_u8()?),
-            ValueType::I16 => Value::I16(bytes.read_i16()?),
-            ValueType::U16 => Value::U16(bytes.read_u16()?),
-            ValueType::I32 => Value::I32(bytes.read_i32()?),
-            ValueType::U32 => Value::U32(bytes.read_u32()?),
-            ValueType::I64 => Value::I64(bytes.read_i64()?),
-            ValueType::U64 => Value::U64(bytes.read_u64()?),
-            ValueType::F32 => Value::F32(bytes.read_f32()?),
-            ValueType::F64 => Value::F64(bytes.read_f64()?),
-            _ => return Err(Error::UnsupportedTypeOperation),
-        };
-        Ok(value)
-    }
+    pub fn parse<R: Reader>(value_type: ValueType, mut bytes: R) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a `Value` to a `u64`.
     ///
     /// The `ValueType` of `self` must be integral.
     /// Values are sign extended if the source value is signed.
-    pub fn to_u64(self, addr_mask: u64) -> Result<u64> {
-        let value = match self {
-            Value::Generic(value) => value & addr_mask,
-            Value::I8(value) => value as u64,
-            Value::U8(value) => u64::from(value),
-            Value::I16(value) => value as u64,
-            Value::U16(value) => u64::from(value),
-            Value::I32(value) => value as u64,
-            Value::U32(value) => u64::from(value),
-            Value::I64(value) => value as u64,
-            Value::U64(value) => value,
-            _ => return Err(Error::IntegralTypeRequired),
-        };
-        Ok(value)
-    }
+    pub fn to_u64(self, addr_mask: u64) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a `Value` with the given `value_type` from a `u64` value.
     ///
     /// The `value_type` may be integral or floating point.
     /// The result is truncated if the `u64` value does
     /// not fit the bounds of the `value_type`.
-    pub fn from_u64(value_type: ValueType, value: u64) -> Result<Value> {
-        let value = match value_type {
-            ValueType::Generic => Value::Generic(value),
-            ValueType::I8 => Value::I8(value as i8),
-            ValueType::U8 => Value::U8(value as u8),
-            ValueType::I16 => Value::I16(value as i16),
-            ValueType::U16 => Value::U16(value as u16),
-            ValueType::I32 => Value::I32(value as i32),
-            ValueType::U32 => Value::U32(value as u32),
-            ValueType::I64 => Value::I64(value as i64),
-            ValueType::U64 => Value::U64(value),
-            ValueType::F32 => Value::F32(value as f32),
-            ValueType::F64 => Value::F64(value as f64),
-        };
-        Ok(value)
-    }
+    pub fn from_u64(value_type: ValueType, value: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a `Value` with the given `value_type` from a `f32` value.
     ///
     /// The `value_type` may be integral or floating point.
     /// The result is not defined if the `f32` value does
     /// not fit the bounds of the `value_type`.
-    fn from_f32(value_type: ValueType, value: f32) -> Result<Value> {
-        let value = match value_type {
-            ValueType::Generic => Value::Generic(value as u64),
-            ValueType::I8 => Value::I8(value as i8),
-            ValueType::U8 => Value::U8(value as u8),
-            ValueType::I16 => Value::I16(value as i16),
-            ValueType::U16 => Value::U16(value as u16),
-            ValueType::I32 => Value::I32(value as i32),
-            ValueType::U32 => Value::U32(value as u32),
-            ValueType::I64 => Value::I64(value as i64),
-            ValueType::U64 => Value::U64(value as u64),
-            ValueType::F32 => Value::F32(value),
-            ValueType::F64 => Value::F64(f64::from(value)),
-        };
-        Ok(value)
-    }
+    fn from_f32(value_type: ValueType, value: f32) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a `Value` with the given `value_type` from a `f64` value.
     ///
     /// The `value_type` may be integral or floating point.
     /// The result is not defined if the `f64` value does
     /// not fit the bounds of the `value_type`.
-    fn from_f64(value_type: ValueType, value: f64) -> Result<Value> {
-        let value = match value_type {
-            ValueType::Generic => Value::Generic(value as u64),
-            ValueType::I8 => Value::I8(value as i8),
-            ValueType::U8 => Value::U8(value as u8),
-            ValueType::I16 => Value::I16(value as i16),
-            ValueType::U16 => Value::U16(value as u16),
-            ValueType::I32 => Value::I32(value as i32),
-            ValueType::U32 => Value::U32(value as u32),
-            ValueType::I64 => Value::I64(value as i64),
-            ValueType::U64 => Value::U64(value as u64),
-            ValueType::F32 => Value::F32(value as f32),
-            ValueType::F64 => Value::F64(value),
-        };
-        Ok(value)
-    }
+    fn from_f64(value_type: ValueType, value: f64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a `Value` to the given `value_type`.
     ///
@@ -279,177 +279,177 @@ impl Value {
     /// if the source value does not fit the bounds of the `value_type`.
     ///
     /// This corresponds to the DWARF `DW_OP_convert` operation.
-    pub fn convert(self, value_type: ValueType, addr_mask: u64) -> Result<Value> {
-        match self {
-            Value::F32(value) => Value::from_f32(value_type, value),
-            Value::F64(value) => Value::from_f64(value_type, value),
-            _ => Value::from_u64(value_type, self.to_u64(addr_mask)?),
-        }
-    }
+    pub fn convert(self, value_type: ValueType, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+}
 
     /// Reinterpret the bits in a `Value` as the given `value_type`.
     ///
     /// The source and result value types must have equal sizes.
     ///
     /// This corresponds to the DWARF `DW_OP_reinterpret` operation.
-    pub fn reinterpret(self, value_type: ValueType, addr_mask: u64) -> Result<Value> {
-        if self.value_type().bit_size(addr_mask) != value_type.bit_size(addr_mask) {
-            return Err(Error::TypeMismatch);
-        }
-        let bits = match self {
-            Value::Generic(value) => value,
-            Value::I8(value) => value as u64,
-            Value::U8(value) => u64::from(value),
-            Value::I16(value) => value as u64,
-            Value::U16(value) => u64::from(value),
-            Value::I32(value) => value as u64,
-            Value::U32(value) => u64::from(value),
-            Value::I64(value) => value as u64,
-            Value::U64(value) => value,
-            Value::F32(value) => u64::from(f32::to_bits(value)),
-            Value::F64(value) => f64::to_bits(value),
-        };
-        let value = match value_type {
-            ValueType::Generic => Value::Generic(bits),
-            ValueType::I8 => Value::I8(bits as i8),
-            ValueType::U8 => Value::U8(bits as u8),
-            ValueType::I16 => Value::I16(bits as i16),
-            ValueType::U16 => Value::U16(bits as u16),
-            ValueType::I32 => Value::I32(bits as i32),
-            ValueType::U32 => Value::U32(bits as u32),
-            ValueType::I64 => Value::I64(bits as i64),
-            ValueType::U64 => Value::U64(bits),
-            ValueType::F32 => Value::F32(f32::from_bits(bits as u32)),
-            ValueType::F64 => Value::F64(f64::from_bits(bits)),
-        };
-        Ok(value)
-    }
+    pub fn reinterpret(self, value_type: ValueType, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform an absolute value operation.
     ///
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_abs` operation.
-    pub fn abs(self, addr_mask: u64) -> Result<Value> {
-        // wrapping_abs() can be used because DWARF specifies that the result is undefined
-        // for negative minimal values.
-        let value = match self {
-            Value::Generic(value) => {
-                Value::Generic(sign_extend(value, addr_mask).wrapping_abs() as u64)
-            }
-            Value::I8(value) => Value::I8(value.wrapping_abs()),
-            Value::I16(value) => Value::I16(value.wrapping_abs()),
-            Value::I32(value) => Value::I32(value.wrapping_abs()),
-            Value::I64(value) => Value::I64(value.wrapping_abs()),
-            // f32/f64::abs() is not available in libcore
-            Value::F32(value) => Value::F32(if value < 0. { -value } else { value }),
-            Value::F64(value) => Value::F64(if value < 0. { -value } else { value }),
-            Value::U8(_) | Value::U16(_) | Value::U32(_) | Value::U64(_) => self,
-        };
-        Ok(value)
-    }
+    pub fn abs(self, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a negation operation.
     ///
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_neg` operation.
-    pub fn neg(self, addr_mask: u64) -> Result<Value> {
-        // wrapping_neg() can be used because DWARF specifies that the result is undefined
-        // for negative minimal values.
-        let value = match self {
-            Value::Generic(value) => {
-                Value::Generic(sign_extend(value, addr_mask).wrapping_neg() as u64)
-            }
-            Value::I8(value) => Value::I8(value.wrapping_neg()),
-            Value::I16(value) => Value::I16(value.wrapping_neg()),
-            Value::I32(value) => Value::I32(value.wrapping_neg()),
-            Value::I64(value) => Value::I64(value.wrapping_neg()),
-            Value::F32(value) => Value::F32(-value),
-            Value::F64(value) => Value::F64(-value),
-            // It's unclear if these should implicitly convert to a signed value.
-            // For now, we don't support them.
-            Value::U8(_) | Value::U16(_) | Value::U32(_) | Value::U64(_) => {
-                return Err(Error::UnsupportedTypeOperation);
-            }
-        };
-        Ok(value)
-    }
+    pub fn neg(self, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform an addition operation.
     ///
     /// This operation requires matching types.
     ///
     /// This corresponds to the DWARF `DW_OP_plus` operation.
-    pub fn add(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                Value::Generic(v1.wrapping_add(v2) & addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => Value::I8(v1.wrapping_add(v2)),
-            (Value::U8(v1), Value::U8(v2)) => Value::U8(v1.wrapping_add(v2)),
-            (Value::I16(v1), Value::I16(v2)) => Value::I16(v1.wrapping_add(v2)),
-            (Value::U16(v1), Value::U16(v2)) => Value::U16(v1.wrapping_add(v2)),
-            (Value::I32(v1), Value::I32(v2)) => Value::I32(v1.wrapping_add(v2)),
-            (Value::U32(v1), Value::U32(v2)) => Value::U32(v1.wrapping_add(v2)),
-            (Value::I64(v1), Value::I64(v2)) => Value::I64(v1.wrapping_add(v2)),
-            (Value::U64(v1), Value::U64(v2)) => Value::U64(v1.wrapping_add(v2)),
-            (Value::F32(v1), Value::F32(v2)) => Value::F32(v1 + v2),
-            (Value::F64(v1), Value::F64(v2)) => Value::F64(v1 + v2),
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(value)
-    }
+    pub fn add(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a subtraction operation.
     ///
     /// This operation requires matching types.
     ///
     /// This corresponds to the DWARF `DW_OP_minus` operation.
-    pub fn sub(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                Value::Generic(v1.wrapping_sub(v2) & addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => Value::I8(v1.wrapping_sub(v2)),
-            (Value::U8(v1), Value::U8(v2)) => Value::U8(v1.wrapping_sub(v2)),
-            (Value::I16(v1), Value::I16(v2)) => Value::I16(v1.wrapping_sub(v2)),
-            (Value::U16(v1), Value::U16(v2)) => Value::U16(v1.wrapping_sub(v2)),
-            (Value::I32(v1), Value::I32(v2)) => Value::I32(v1.wrapping_sub(v2)),
-            (Value::U32(v1), Value::U32(v2)) => Value::U32(v1.wrapping_sub(v2)),
-            (Value::I64(v1), Value::I64(v2)) => Value::I64(v1.wrapping_sub(v2)),
-            (Value::U64(v1), Value::U64(v2)) => Value::U64(v1.wrapping_sub(v2)),
-            (Value::F32(v1), Value::F32(v2)) => Value::F32(v1 - v2),
-            (Value::F64(v1), Value::F64(v2)) => Value::F64(v1 - v2),
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(value)
-    }
+    pub fn sub(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a multiplication operation.
     ///
     /// This operation requires matching types.
     ///
     /// This corresponds to the DWARF `DW_OP_mul` operation.
-    pub fn mul(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                Value::Generic(v1.wrapping_mul(v2) & addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => Value::I8(v1.wrapping_mul(v2)),
-            (Value::U8(v1), Value::U8(v2)) => Value::U8(v1.wrapping_mul(v2)),
-            (Value::I16(v1), Value::I16(v2)) => Value::I16(v1.wrapping_mul(v2)),
-            (Value::U16(v1), Value::U16(v2)) => Value::U16(v1.wrapping_mul(v2)),
-            (Value::I32(v1), Value::I32(v2)) => Value::I32(v1.wrapping_mul(v2)),
-            (Value::U32(v1), Value::U32(v2)) => Value::U32(v1.wrapping_mul(v2)),
-            (Value::I64(v1), Value::I64(v2)) => Value::I64(v1.wrapping_mul(v2)),
-            (Value::U64(v1), Value::U64(v2)) => Value::U64(v1.wrapping_mul(v2)),
-            (Value::F32(v1), Value::F32(v2)) => Value::F32(v1 * v2),
-            (Value::F64(v1), Value::F64(v2)) => Value::F64(v1 * v2),
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(value)
-    }
+    pub fn mul(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a division operation.
     ///
@@ -457,44 +457,44 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_div` operation.
-    pub fn div(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        match rhs {
-            Value::Generic(v2) if sign_extend(v2, addr_mask) == 0 => {
-                return Err(Error::DivisionByZero);
-            }
-            Value::I8(0)
-            | Value::U8(0)
-            | Value::I16(0)
-            | Value::U16(0)
-            | Value::I32(0)
-            | Value::U32(0)
-            | Value::I64(0)
-            | Value::U64(0) => {
-                return Err(Error::DivisionByZero);
-            }
-            _ => {}
-        }
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                // Signed division
-                Value::Generic(
-                    sign_extend(v1, addr_mask).wrapping_div(sign_extend(v2, addr_mask)) as u64,
-                )
-            }
-            (Value::I8(v1), Value::I8(v2)) => Value::I8(v1.wrapping_div(v2)),
-            (Value::U8(v1), Value::U8(v2)) => Value::U8(v1.wrapping_div(v2)),
-            (Value::I16(v1), Value::I16(v2)) => Value::I16(v1.wrapping_div(v2)),
-            (Value::U16(v1), Value::U16(v2)) => Value::U16(v1.wrapping_div(v2)),
-            (Value::I32(v1), Value::I32(v2)) => Value::I32(v1.wrapping_div(v2)),
-            (Value::U32(v1), Value::U32(v2)) => Value::U32(v1.wrapping_div(v2)),
-            (Value::I64(v1), Value::I64(v2)) => Value::I64(v1.wrapping_div(v2)),
-            (Value::U64(v1), Value::U64(v2)) => Value::U64(v1.wrapping_div(v2)),
-            (Value::F32(v1), Value::F32(v2)) => Value::F32(v1 / v2),
-            (Value::F64(v1), Value::F64(v2)) => Value::F64(v1 / v2),
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(value)
-    }
+    pub fn div(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a remainder operation.
     ///
@@ -502,117 +502,117 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as an unsigned value.
     ///
     /// This corresponds to the DWARF `DW_OP_mod` operation.
-    pub fn rem(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        match rhs {
-            Value::Generic(rhs) if (rhs & addr_mask) == 0 => {
-                return Err(Error::DivisionByZero);
-            }
-            Value::I8(0)
-            | Value::U8(0)
-            | Value::I16(0)
-            | Value::U16(0)
-            | Value::I32(0)
-            | Value::U32(0)
-            | Value::I64(0)
-            | Value::U64(0) => {
-                return Err(Error::DivisionByZero);
-            }
-            _ => {}
-        }
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                // Unsigned modulus
-                Value::Generic((v1 & addr_mask).wrapping_rem(v2 & addr_mask))
-            }
-            (Value::I8(v1), Value::I8(v2)) => Value::I8(v1.wrapping_rem(v2)),
-            (Value::U8(v1), Value::U8(v2)) => Value::U8(v1.wrapping_rem(v2)),
-            (Value::I16(v1), Value::I16(v2)) => Value::I16(v1.wrapping_rem(v2)),
-            (Value::U16(v1), Value::U16(v2)) => Value::U16(v1.wrapping_rem(v2)),
-            (Value::I32(v1), Value::I32(v2)) => Value::I32(v1.wrapping_rem(v2)),
-            (Value::U32(v1), Value::U32(v2)) => Value::U32(v1.wrapping_rem(v2)),
-            (Value::I64(v1), Value::I64(v2)) => Value::I64(v1.wrapping_rem(v2)),
-            (Value::U64(v1), Value::U64(v2)) => Value::U64(v1.wrapping_rem(v2)),
-            (Value::F32(_), Value::F32(_)) => return Err(Error::IntegralTypeRequired),
-            (Value::F64(_), Value::F64(_)) => return Err(Error::IntegralTypeRequired),
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(value)
-    }
+    pub fn rem(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a bitwise not operation.
     ///
     /// This operation requires matching integral types.
     ///
     /// This corresponds to the DWARF `DW_OP_not` operation.
-    pub fn not(self, addr_mask: u64) -> Result<Value> {
-        let value_type = self.value_type();
-        let v = self.to_u64(addr_mask)?;
-        Value::from_u64(value_type, !v)
-    }
+    pub fn not(self, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+}
 
     /// Perform a bitwise and operation.
     ///
     /// This operation requires matching integral types.
     ///
     /// This corresponds to the DWARF `DW_OP_and` operation.
-    pub fn and(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value_type = self.value_type();
-        if value_type != rhs.value_type() {
-            return Err(Error::TypeMismatch);
-        }
-        let v1 = self.to_u64(addr_mask)?;
-        let v2 = rhs.to_u64(addr_mask)?;
-        Value::from_u64(value_type, v1 & v2)
-    }
+    pub fn and(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Perform a bitwise or operation.
     ///
     /// This operation requires matching integral types.
     ///
     /// This corresponds to the DWARF `DW_OP_or` operation.
-    pub fn or(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value_type = self.value_type();
-        if value_type != rhs.value_type() {
-            return Err(Error::TypeMismatch);
-        }
-        let v1 = self.to_u64(addr_mask)?;
-        let v2 = rhs.to_u64(addr_mask)?;
-        Value::from_u64(value_type, v1 | v2)
-    }
+    pub fn or(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Perform a bitwise exclusive-or operation.
     ///
     /// This operation requires matching integral types.
     ///
     /// This corresponds to the DWARF `DW_OP_xor` operation.
-    pub fn xor(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value_type = self.value_type();
-        if value_type != rhs.value_type() {
-            return Err(Error::TypeMismatch);
-        }
-        let v1 = self.to_u64(addr_mask)?;
-        let v2 = rhs.to_u64(addr_mask)?;
-        Value::from_u64(value_type, v1 ^ v2)
-    }
+    pub fn xor(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Convert value to bit length suitable for a shift operation.
     ///
     /// If the value is negative then an error is returned.
-    fn shift_length(self) -> Result<u64> {
-        let value = match self {
-            Value::Generic(value) => value,
-            Value::I8(value) if value >= 0 => value as u64,
-            Value::U8(value) => u64::from(value),
-            Value::I16(value) if value >= 0 => value as u64,
-            Value::U16(value) => u64::from(value),
-            Value::I32(value) if value >= 0 => value as u64,
-            Value::U32(value) => u64::from(value),
-            Value::I64(value) if value >= 0 => value as u64,
-            Value::U64(value) => value,
-            _ => return Err(Error::InvalidShiftExpression),
-        };
-        Ok(value)
-    }
+    fn shift_length(self) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a shift left operation.
     ///
@@ -621,26 +621,26 @@ impl Value {
     /// If the shift length is negative then an error is returned.
     ///
     /// This corresponds to the DWARF `DW_OP_shl` operation.
-    pub fn shl(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let v2 = rhs.shift_length()?;
-        let value = match self {
-            Value::Generic(v1) => Value::Generic(if v2 >= u64::from(mask_bit_size(addr_mask)) {
-                0
-            } else {
-                (v1 & addr_mask) << v2
-            }),
-            Value::I8(v1) => Value::I8(if v2 >= 8 { 0 } else { v1 << v2 }),
-            Value::U8(v1) => Value::U8(if v2 >= 8 { 0 } else { v1 << v2 }),
-            Value::I16(v1) => Value::I16(if v2 >= 16 { 0 } else { v1 << v2 }),
-            Value::U16(v1) => Value::U16(if v2 >= 16 { 0 } else { v1 << v2 }),
-            Value::I32(v1) => Value::I32(if v2 >= 32 { 0 } else { v1 << v2 }),
-            Value::U32(v1) => Value::U32(if v2 >= 32 { 0 } else { v1 << v2 }),
-            Value::I64(v1) => Value::I64(if v2 >= 64 { 0 } else { v1 << v2 }),
-            Value::U64(v1) => Value::U64(if v2 >= 64 { 0 } else { v1 << v2 }),
-            _ => return Err(Error::IntegralTypeRequired),
-        };
-        Ok(value)
-    }
+    pub fn shl(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a logical shift right operation.
     ///
@@ -652,27 +652,27 @@ impl Value {
     /// If the shift length is negative then an error is returned.
     ///
     /// This corresponds to the DWARF `DW_OP_shr` operation.
-    pub fn shr(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let v2 = rhs.shift_length()?;
-        let value = match self {
-            Value::Generic(v1) => Value::Generic(if v2 >= u64::from(mask_bit_size(addr_mask)) {
-                0
-            } else {
-                (v1 & addr_mask) >> v2
-            }),
-            Value::U8(v1) => Value::U8(if v2 >= 8 { 0 } else { v1 >> v2 }),
-            Value::U16(v1) => Value::U16(if v2 >= 16 { 0 } else { v1 >> v2 }),
-            Value::U32(v1) => Value::U32(if v2 >= 32 { 0 } else { v1 >> v2 }),
-            Value::U64(v1) => Value::U64(if v2 >= 64 { 0 } else { v1 >> v2 }),
-            // It's unclear if signed values should implicitly convert to an unsigned value.
-            // For now, we don't support them.
-            Value::I8(_) | Value::I16(_) | Value::I32(_) | Value::I64(_) => {
-                return Err(Error::UnsupportedTypeOperation);
-            }
-            _ => return Err(Error::IntegralTypeRequired),
-        };
-        Ok(value)
-    }
+    pub fn shr(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform an arithmetic shift right operation.
     ///
@@ -685,67 +685,67 @@ impl Value {
     /// If the shift length is negative then an error is returned.
     ///
     /// This corresponds to the DWARF `DW_OP_shra` operation.
-    pub fn shra(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let v2 = rhs.shift_length()?;
-        let value = match self {
-            Value::Generic(v1) => {
-                let v1 = sign_extend(v1, addr_mask);
-                let value = if v2 >= u64::from(mask_bit_size(addr_mask)) {
-                    if v1 < 0 {
-                        !0
-                    } else {
-                        0
-                    }
-                } else {
-                    (v1 >> v2) as u64
-                };
-                Value::Generic(value)
-            }
-            Value::I8(v1) => Value::I8(if v2 >= 8 {
-                if v1 < 0 {
-                    !0
-                } else {
-                    0
-                }
-            } else {
-                v1 >> v2
-            }),
-            Value::I16(v1) => Value::I16(if v2 >= 16 {
-                if v1 < 0 {
-                    !0
-                } else {
-                    0
-                }
-            } else {
-                v1 >> v2
-            }),
-            Value::I32(v1) => Value::I32(if v2 >= 32 {
-                if v1 < 0 {
-                    !0
-                } else {
-                    0
-                }
-            } else {
-                v1 >> v2
-            }),
-            Value::I64(v1) => Value::I64(if v2 >= 64 {
-                if v1 < 0 {
-                    !0
-                } else {
-                    0
-                }
-            } else {
-                v1 >> v2
-            }),
-            // It's unclear if unsigned values should implicitly convert to a signed value.
-            // For now, we don't support them.
-            Value::U8(_) | Value::U16(_) | Value::U32(_) | Value::U64(_) => {
-                return Err(Error::UnsupportedTypeOperation);
-            }
-            _ => return Err(Error::IntegralTypeRequired),
-        };
-        Ok(value)
-    }
+    pub fn shra(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `==` relational operation.
     ///
@@ -753,25 +753,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_eq` operation.
-    pub fn eq(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) == sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 == v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 == v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 == v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 == v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 == v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 == v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 == v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 == v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 == v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 == v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn eq(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `>=` relational operation.
     ///
@@ -779,25 +779,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_ge` operation.
-    pub fn ge(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) >= sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 >= v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 >= v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 >= v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 >= v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 >= v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 >= v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 >= v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 >= v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 >= v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 >= v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn ge(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `>` relational operation.
     ///
@@ -805,25 +805,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_gt` operation.
-    pub fn gt(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) > sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 > v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 > v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 > v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 > v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 > v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 > v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 > v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 > v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 > v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 > v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn gt(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `<= relational operation.
     ///
@@ -831,25 +831,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_le` operation.
-    pub fn le(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) <= sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 <= v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 <= v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 <= v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 <= v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 <= v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 <= v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 <= v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 <= v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 <= v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 <= v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn le(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `< relational operation.
     ///
@@ -857,25 +857,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_lt` operation.
-    pub fn lt(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) < sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 < v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 < v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 < v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 < v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 < v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 < v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 < v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 < v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 < v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 < v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn lt(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform the `!= relational operation.
     ///
@@ -883,25 +883,25 @@ impl Value {
     /// If the value type is `Generic`, then it is interpreted as a signed value.
     ///
     /// This corresponds to the DWARF `DW_OP_ne` operation.
-    pub fn ne(self, rhs: Value, addr_mask: u64) -> Result<Value> {
-        let value = match (self, rhs) {
-            (Value::Generic(v1), Value::Generic(v2)) => {
-                sign_extend(v1, addr_mask) != sign_extend(v2, addr_mask)
-            }
-            (Value::I8(v1), Value::I8(v2)) => v1 != v2,
-            (Value::U8(v1), Value::U8(v2)) => v1 != v2,
-            (Value::I16(v1), Value::I16(v2)) => v1 != v2,
-            (Value::U16(v1), Value::U16(v2)) => v1 != v2,
-            (Value::I32(v1), Value::I32(v2)) => v1 != v2,
-            (Value::U32(v1), Value::U32(v2)) => v1 != v2,
-            (Value::I64(v1), Value::I64(v2)) => v1 != v2,
-            (Value::U64(v1), Value::U64(v2)) => v1 != v2,
-            (Value::F32(v1), Value::F32(v2)) => v1 != v2,
-            (Value::F64(v1), Value::F64(v2)) => v1 != v2,
-            _ => return Err(Error::TypeMismatch),
-        };
-        Ok(Value::Generic(value as u64))
-    }
+    pub fn ne(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

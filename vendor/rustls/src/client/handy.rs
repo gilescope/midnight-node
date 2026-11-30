@@ -12,23 +12,23 @@ pub(super) struct NoClientSessionStorage;
 impl client::ClientSessionStore for NoClientSessionStorage {
     fn set_kx_hint(&self, _: ServerName<'static>, _: NamedGroup) {}
 
-    fn kx_hint(&self, _: &ServerName<'_>) -> Option<NamedGroup> {
-        None
-    }
+    fn kx_hint(&self, _: &ServerName<'_>) -> Option<NamedGroup> { unreachable!() 
+
+}
 
     fn set_tls12_session(&self, _: ServerName<'static>, _: persist::Tls12ClientSessionValue) {}
 
-    fn tls12_session(&self, _: &ServerName<'_>) -> Option<persist::Tls12ClientSessionValue> {
-        None
-    }
+    fn tls12_session(&self, _: &ServerName<'_>) -> Option<persist::Tls12ClientSessionValue> { unreachable!() 
+
+}
 
     fn remove_tls12_session(&self, _: &ServerName<'_>) {}
 
     fn insert_tls13_ticket(&self, _: ServerName<'static>, _: persist::Tls13ClientSessionValue) {}
 
-    fn take_tls13_ticket(&self, _: &ServerName<'_>) -> Option<persist::Tls13ClientSessionValue> {
-        None
-    }
+    fn take_tls13_ticket(&self, _: &ServerName<'_>) -> Option<persist::Tls13ClientSessionValue> { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "hashbrown"))]
@@ -106,14 +106,14 @@ mod cache {
         /// from 1 to 8 remembers one server, and a `size` of 0 remembers
         /// none.
         #[cfg(not(feature = "std"))]
-        pub fn new<M: crate::lock::MakeMutex>(size: usize) -> Self {
-            // Round up so that any non-zero size holds at least one server.
-            let max_servers = size.saturating_add(MAX_TLS13_TICKETS_PER_SERVER - 1)
-                / MAX_TLS13_TICKETS_PER_SERVER;
-            Self {
-                servers: Mutex::new::<M>(limited_cache::LimitedCache::new(max_servers)),
-            }
-        }
+        pub fn new<M: crate::lock::MakeMutex>(size: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl super::client::ClientSessionStore for ClientSessionMemoryCache {
@@ -235,9 +235,9 @@ impl client::ResolvesClientCert for FailResolveClientCert {
 pub struct AlwaysResolvesClientRawPublicKeys(Arc<sign::CertifiedKey>);
 impl AlwaysResolvesClientRawPublicKeys {
     /// Create a new `AlwaysResolvesClientRawPublicKeys` instance.
-    pub fn new(certified_key: Arc<sign::CertifiedKey>) -> Self {
-        Self(certified_key)
-    }
+    pub fn new(certified_key: Arc<sign::CertifiedKey>) -> Self { unreachable!() 
+
+}
 }
 
 impl client::ResolvesClientCert for AlwaysResolvesClientRawPublicKeys {
@@ -245,21 +245,21 @@ impl client::ResolvesClientCert for AlwaysResolvesClientRawPublicKeys {
         &self,
         _root_hint_subjects: &[&[u8]],
         _sigschemes: &[SignatureScheme],
-    ) -> Option<Arc<sign::CertifiedKey>> {
-        Some(self.0.clone())
-    }
+    ) -> Option<Arc<sign::CertifiedKey>> { unreachable!() 
 
-    fn only_raw_public_keys(&self) -> bool {
-        true
-    }
+}
+
+    fn only_raw_public_keys(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the resolver is ready to present an identity.
     ///
     /// Even though the function is called `has_certs`, it returns true
     /// although only an RPK (Raw Public Key) is available, not an actual certificate.
-    fn has_certs(&self) -> bool {
-        true
-    }
+    fn has_certs(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

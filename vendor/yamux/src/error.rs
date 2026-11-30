@@ -72,13 +72,13 @@ impl From<FrameDecodeError> for ConnectionError {
 }
 
 impl From<futures::channel::mpsc::SendError> for ConnectionError {
-    fn from(_: futures::channel::mpsc::SendError) -> Self {
-        ConnectionError::Closed
-    }
+    fn from(_: futures::channel::mpsc::SendError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<futures::channel::oneshot::Canceled> for ConnectionError {
-    fn from(_: futures::channel::oneshot::Canceled) -> Self {
-        ConnectionError::Closed
-    }
+    fn from(_: futures::channel::oneshot::Canceled) -> Self { unreachable!() 
+
+}
 }

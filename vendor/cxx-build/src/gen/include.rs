@@ -211,13 +211,13 @@ impl From<&syntax::Include> for Include {
 impl<'a> Deref for Includes<'a> {
     type Target = Content<'a>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.content
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> DerefMut for Includes<'a> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.content
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }

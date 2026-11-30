@@ -61,13 +61,13 @@ struct Patch {
 }
 
 impl fmt::Debug for Patch {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Patch")
-            .field("buf_offset", &self.buf_offset)
-            .field("arg_index", &self.arg_index)
-            .field("callback", &"<callback>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Implementation of [`Arguments`] for PostgreSQL.
@@ -199,16 +199,16 @@ impl PgArgumentBuffer {
     pub(crate) fn patch<F>(&mut self, callback: F)
     where
         F: Fn(&mut [u8], &PgTypeInfo) + 'static + Send + Sync,
-    {
-        let offset = self.len();
-        let arg_index = self.count;
+    { unreachable!() 
 
-        self.patches.push(Patch {
-            buf_offset: offset,
-            arg_index,
-            callback: Arc::new(callback),
-        });
-    }
+
+
+
+
+
+
+
+}
 
     // Extends the inner buffer by enough space to have an OID
     // Remembers where the OID goes and type name for the OID

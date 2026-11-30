@@ -184,9 +184,9 @@ impl std::error::Error for VerifierErrors {}
 impl VerifierErrors {
     /// Return a new `VerifierErrors` struct.
     #[inline]
-    pub fn new() -> Self {
-        Self(Vec::new())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Return whether no errors were reported.
     #[inline]
@@ -226,25 +226,25 @@ impl VerifierErrors {
 }
 
 impl From<Vec<VerifierError>> for VerifierErrors {
-    fn from(v: Vec<VerifierError>) -> Self {
-        Self(v)
-    }
+    fn from(v: Vec<VerifierError>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<VerifierErrors> for Vec<VerifierError> {
-    fn from(errors: VerifierErrors) -> Vec<VerifierError> {
-        errors.0
-    }
+    fn from(errors: VerifierErrors) -> Vec<VerifierError> { unreachable!() 
+
+}
 }
 
 impl From<VerifierErrors> for VerifierResult<()> {
-    fn from(errors: VerifierErrors) -> VerifierResult<()> {
-        if errors.is_empty() {
-            Ok(())
-        } else {
-            Err(errors)
-        }
-    }
+    fn from(errors: VerifierErrors) -> VerifierResult<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Display for VerifierErrors {
@@ -260,17 +260,17 @@ impl Display for VerifierErrors {
 pub fn verify_function<'a, FOI: Into<FlagsOrIsa<'a>>>(
     func: &Function,
     fisa: FOI,
-) -> VerifierResult<()> {
-    let _tt = timing::verifier();
-    let mut errors = VerifierErrors::default();
-    let verifier = Verifier::new(func, fisa.into());
-    let result = verifier.run(&mut errors);
-    if errors.is_empty() {
-        result.unwrap();
-        Ok(())
-    } else {
-        Err(errors)
-    }
+) -> VerifierResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Verify `func` after checking the integrity of associated context data structures `cfg` and

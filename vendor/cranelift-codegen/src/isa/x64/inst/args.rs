@@ -582,9 +582,9 @@ impl From<Amode> for SyntheticAmode {
 }
 
 impl From<VCodeConstant> for SyntheticAmode {
-    fn from(c: VCodeConstant) -> SyntheticAmode {
-        SyntheticAmode::ConstantOffset(c)
-    }
+    fn from(c: VCodeConstant) -> SyntheticAmode { unreachable!() 
+
+}
 }
 
 impl PrettyPrint for SyntheticAmode {
@@ -634,9 +634,9 @@ impl RegMemImm {
     }
 
     /// Create a memory operand.
-    pub fn mem(addr: impl Into<SyntheticAmode>) -> Self {
-        Self::Mem { addr: addr.into() }
-    }
+    pub fn mem(addr: impl Into<SyntheticAmode>) -> Self { unreachable!() 
+
+}
 
     /// Create an immediate operand.
     pub fn imm(simm32: u32) -> Self {
@@ -644,13 +644,13 @@ impl RegMemImm {
     }
 
     /// Add the regs mentioned by `self` to `collector`.
-    pub(crate) fn get_operands(&mut self, collector: &mut impl OperandVisitor) {
-        match self {
-            Self::Reg { reg } => collector.reg_use(reg),
-            Self::Mem { addr } => addr.get_operands(collector),
-            Self::Imm { .. } => {}
-        }
-    }
+    pub(crate) fn get_operands(&mut self, collector: &mut impl OperandVisitor) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<RegMem> for RegMemImm {
@@ -663,19 +663,19 @@ impl From<RegMem> for RegMemImm {
 }
 
 impl From<Reg> for RegMemImm {
-    fn from(reg: Reg) -> Self {
-        RegMemImm::Reg { reg }
-    }
+    fn from(reg: Reg) -> Self { unreachable!() 
+
+}
 }
 
 impl PrettyPrint for RegMemImm {
-    fn pretty_print(&self, size: u8) -> String {
-        match self {
-            Self::Reg { reg } => pretty_print_reg(*reg, size),
-            Self::Mem { addr } => addr.pretty_print(size),
-            Self::Imm { simm32 } => format!("${}", *simm32 as i32),
-        }
-    }
+    fn pretty_print(&self, size: u8) -> String { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An operand which is either an integer Register or a value in Memory.  This can denote an 8, 16,
@@ -721,15 +721,15 @@ impl RegMem {
 }
 
 impl From<Reg> for RegMem {
-    fn from(reg: Reg) -> RegMem {
-        RegMem::Reg { reg }
-    }
+    fn from(reg: Reg) -> RegMem { unreachable!() 
+
+}
 }
 
 impl From<Writable<Reg>> for RegMem {
-    fn from(r: Writable<Reg>) -> Self {
-        RegMem::reg(r.to_reg())
-    }
+    fn from(r: Writable<Reg>) -> Self { unreachable!() 
+
+}
 }
 
 impl PrettyPrint for RegMem {
@@ -821,9 +821,9 @@ impl fmt::Debug for ExtMode {
 }
 
 impl fmt::Display for ExtMode {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// These indicate condition code tests.  Not all are represented since not all are useful in
@@ -982,19 +982,19 @@ impl FcmpImm {
 }
 
 impl From<FloatCC> for FcmpImm {
-    fn from(cond: FloatCC) -> Self {
-        match cond {
-            FloatCC::Equal => FcmpImm::Equal,
-            FloatCC::LessThan => FcmpImm::LessThan,
-            FloatCC::LessThanOrEqual => FcmpImm::LessThanOrEqual,
-            FloatCC::Unordered => FcmpImm::Unordered,
-            FloatCC::NotEqual => FcmpImm::NotEqual,
-            FloatCC::UnorderedOrGreaterThanOrEqual => FcmpImm::UnorderedOrGreaterThanOrEqual,
-            FloatCC::UnorderedOrGreaterThan => FcmpImm::UnorderedOrGreaterThan,
-            FloatCC::Ordered => FcmpImm::Ordered,
-            _ => panic!("unable to create comparison predicate for {cond}"),
-        }
-    }
+    fn from(cond: FloatCC) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Encode the rounding modes used as part of the Rounding Control field.

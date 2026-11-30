@@ -217,9 +217,9 @@ where
         ctx: &FmtContext<'_, S, N>,
         writer: Writer<'_>,
         event: &Event<'_>,
-    ) -> fmt::Result {
-        (*self)(ctx, writer, event)
-    }
+    ) -> fmt::Result { unreachable!() 
+
+}
 }
 /// A type that can format a [set of fields] to a [`Writer`].
 ///
@@ -267,15 +267,15 @@ pub trait FormatFields<'writer> {
 ///     .event_format(format)
 ///     .init();
 /// ```
-pub fn format() -> Format {
-    Format::default()
+pub fn format() -> Format { unreachable!() 
+
 }
 
 /// Returns the default configuration for a JSON [event formatter].
 #[cfg(feature = "json")]
 #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-pub fn json() -> Format<Json> {
-    format().json()
+pub fn json() -> Format<Json> { unreachable!() 
+
 }
 
 /// Returns a [`FormatFields`] implementation that formats fields using the
@@ -284,8 +284,8 @@ pub fn json() -> Format<Json> {
 pub fn debug_fn<F>(f: F) -> FieldFn<F>
 where
     F: Fn(&mut Writer<'_>, &Field, &dyn fmt::Debug) -> fmt::Result + Clone,
-{
-    FieldFn(f)
+{ unreachable!() 
+
 }
 
 /// A writer to which formatted representations of spans and events are written.
@@ -576,12 +576,12 @@ impl fmt::Write for Writer<'_> {
 }
 
 impl fmt::Debug for Writer<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Writer")
-            .field("writer", &format_args!("<&mut dyn fmt::Write>"))
-            .field("is_ansi", &self.is_ansi)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl Format ===
@@ -607,20 +607,20 @@ impl<F, T> Format<F, T> {
     /// Use a less verbose output format.
     ///
     /// See [`Compact`].
-    pub fn compact(self) -> Format<Compact, T> {
-        Format {
-            format: Compact,
-            timer: self.timer,
-            ansi: self.ansi,
-            display_target: self.display_target,
-            display_timestamp: self.display_timestamp,
-            display_level: self.display_level,
-            display_thread_id: self.display_thread_id,
-            display_thread_name: self.display_thread_name,
-            display_filename: self.display_filename,
-            display_line_number: self.display_line_number,
-        }
-    }
+    pub fn compact(self) -> Format<Compact, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use an excessively pretty, human-readable output format.
     ///
@@ -646,20 +646,20 @@ impl<F, T> Format<F, T> {
     /// ```
     #[cfg(feature = "ansi")]
     #[cfg_attr(docsrs, doc(cfg(feature = "ansi")))]
-    pub fn pretty(self) -> Format<Pretty, T> {
-        Format {
-            format: Pretty::default(),
-            timer: self.timer,
-            ansi: self.ansi,
-            display_target: self.display_target,
-            display_timestamp: self.display_timestamp,
-            display_level: self.display_level,
-            display_thread_id: self.display_thread_id,
-            display_thread_name: self.display_thread_name,
-            display_filename: true,
-            display_line_number: true,
-        }
-    }
+    pub fn pretty(self) -> Format<Pretty, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use the full JSON format.
     ///
@@ -706,20 +706,20 @@ impl<F, T> Format<F, T> {
     /// [`UtcTime`]: super::time::UtcTime
     /// [`LocalTime`]: super::time::LocalTime
     /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> Format<F, T2> {
-        Format {
-            format: self.format,
-            timer,
-            ansi: self.ansi,
-            display_target: self.display_target,
-            display_timestamp: self.display_timestamp,
-            display_level: self.display_level,
-            display_thread_id: self.display_thread_id,
-            display_thread_name: self.display_thread_name,
-            display_filename: self.display_filename,
-            display_line_number: self.display_line_number,
-        }
-    }
+    pub fn with_timer<T2>(self, timer: T2) -> Format<F, T2> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Do not emit timestamps with log messages.
     pub fn without_time(self) -> Format<F, ()> {
@@ -738,12 +738,12 @@ impl<F, T> Format<F, T> {
     }
 
     /// Enable ANSI terminal colors for formatted output.
-    pub fn with_ansi(self, ansi: bool) -> Format<F, T> {
-        Format {
-            ansi: Some(ansi),
-            ..self
-        }
-    }
+    pub fn with_ansi(self, ansi: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's target is displayed.
     pub fn with_target(self, display_target: bool) -> Format<F, T> {
@@ -765,23 +765,23 @@ impl<F, T> Format<F, T> {
     /// when formatting events.
     ///
     /// [thread ID]: std::thread::ThreadId
-    pub fn with_thread_ids(self, display_thread_id: bool) -> Format<F, T> {
-        Format {
-            display_thread_id,
-            ..self
-        }
-    }
+    pub fn with_thread_ids(self, display_thread_id: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [name] of the current thread is displayed
     /// when formatting events.
     ///
     /// [name]: std::thread#naming-threads
-    pub fn with_thread_names(self, display_thread_name: bool) -> Format<F, T> {
-        Format {
-            display_thread_name,
-            ..self
-        }
-    }
+    pub fn with_thread_names(self, display_thread_name: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's [source code file path][file] is
     /// displayed.
@@ -810,10 +810,10 @@ impl<F, T> Format<F, T> {
     ///
     /// This is equivalent to calling [`Format::with_file`] and
     /// [`Format::with_line_number`] with the same value.
-    pub fn with_source_location(self, display_location: bool) -> Self {
-        self.with_line_number(display_location)
-            .with_file(display_location)
-    }
+    pub fn with_source_location(self, display_location: bool) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
     fn format_timestamp(&self, writer: &mut Writer<'_>) -> fmt::Result
@@ -867,10 +867,10 @@ impl<T> Format<Json, T> {
     /// See [`Json`][super::format::Json].
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn flatten_event(mut self, flatten_event: bool) -> Format<Json, T> {
-        self.format.flatten_event(flatten_event);
-        self
-    }
+    pub fn flatten_event(mut self, flatten_event: bool) -> Format<Json, T> { unreachable!() 
+
+
+}
 
     /// Sets whether or not the formatter will include the current span in
     /// formatted events.
@@ -878,10 +878,10 @@ impl<T> Format<Json, T> {
     /// See [`format::Json`][Json]
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn with_current_span(mut self, display_current_span: bool) -> Format<Json, T> {
-        self.format.with_current_span(display_current_span);
-        self
-    }
+    pub fn with_current_span(mut self, display_current_span: bool) -> Format<Json, T> { unreachable!() 
+
+
+}
 
     /// Sets whether or not the formatter will include a list (from root to
     /// leaf) of all currently entered spans in formatted events.
@@ -889,10 +889,10 @@ impl<T> Format<Json, T> {
     /// See [`format::Json`][Json]
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn with_span_list(mut self, display_span_list: bool) -> Format<Json, T> {
-        self.format.with_span_list(display_span_list);
-        self
-    }
+    pub fn with_span_list(mut self, display_span_list: bool) -> Format<Json, T> { unreachable!() 
+
+
+}
 }
 
 impl<S, N, T> FormatEvent<S, N> for Format<Full, T>
@@ -1034,125 +1034,125 @@ where
         ctx: &FmtContext<'_, S, N>,
         mut writer: Writer<'_>,
         event: &Event<'_>,
-    ) -> fmt::Result {
-        #[cfg(feature = "tracing-log")]
-        let normalized_meta = event.normalized_metadata();
-        #[cfg(feature = "tracing-log")]
-        let meta = normalized_meta.as_ref().unwrap_or_else(|| event.metadata());
-        #[cfg(not(feature = "tracing-log"))]
-        let meta = event.metadata();
+    ) -> fmt::Result { unreachable!() 
 
-        // if the `Format` struct *also* has an ANSI color configuration,
-        // override the writer...the API for configuring ANSI color codes on the
-        // `Format` struct is deprecated, but we still need to honor those
-        // configurations.
-        if let Some(ansi) = self.ansi {
-            writer = writer.with_ansi(ansi);
-        }
 
-        self.format_timestamp(&mut writer)?;
 
-        if self.display_level {
-            let fmt_level = {
-                #[cfg(feature = "ansi")]
-                {
-                    FmtLevel::new(meta.level(), writer.has_ansi_escapes())
-                }
-                #[cfg(not(feature = "ansi"))]
-                {
-                    FmtLevel::new(meta.level())
-                }
-            };
-            write!(writer, "{} ", fmt_level)?;
-        }
 
-        if self.display_thread_name {
-            let current_thread = std::thread::current();
-            match current_thread.name() {
-                Some(name) => {
-                    write!(writer, "{} ", FmtThreadName::new(name))?;
-                }
-                // fall-back to thread id when name is absent and ids are not enabled
-                None if !self.display_thread_id => {
-                    write!(writer, "{:0>2?} ", current_thread.id())?;
-                }
-                _ => {}
-            }
-        }
 
-        if self.display_thread_id {
-            write!(writer, "{:0>2?} ", std::thread::current().id())?;
-        }
 
-        let fmt_ctx = {
-            #[cfg(feature = "ansi")]
-            {
-                FmtCtx::new(ctx, event.parent(), writer.has_ansi_escapes())
-            }
-            #[cfg(not(feature = "ansi"))]
-            {
-                FmtCtx::new(&ctx, event.parent())
-            }
-        };
-        write!(writer, "{}", fmt_ctx)?;
 
-        let dimmed = writer.dimmed();
 
-        let mut needs_space = false;
-        if self.display_target {
-            write!(
-                writer,
-                "{}{}",
-                dimmed.paint(meta.target()),
-                dimmed.paint(":")
-            )?;
-            needs_space = true;
-        }
 
-        if self.display_filename {
-            if let Some(filename) = meta.file() {
-                if self.display_target {
-                    writer.write_char(' ')?;
-                }
-                write!(writer, "{}{}", dimmed.paint(filename), dimmed.paint(":"))?;
-                needs_space = true;
-            }
-        }
 
-        if self.display_line_number {
-            if let Some(line_number) = meta.line() {
-                write!(
-                    writer,
-                    "{}{}{}{}",
-                    dimmed.prefix(),
-                    line_number,
-                    dimmed.suffix(),
-                    dimmed.paint(":")
-                )?;
-                needs_space = true;
-            }
-        }
 
-        if needs_space {
-            writer.write_char(' ')?;
-        }
 
-        ctx.format_fields(writer.by_ref(), event)?;
 
-        for span in ctx
-            .event_scope()
-            .into_iter()
-            .flat_map(crate::registry::Scope::from_root)
-        {
-            let exts = span.extensions();
-            if let Some(fields) = exts.get::<FormattedFields<N>>() {
-                if !fields.is_empty() {
-                    write!(writer, " {}", dimmed.paint(&fields.fields))?;
-                }
-            }
-        }
-        writeln!(writer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl FormatFields ===
@@ -1305,9 +1305,9 @@ impl crate::field::VisitOutput<fmt::Result> for DefaultVisitor<'_> {
 }
 
 impl crate::field::VisitFmt for DefaultVisitor<'_> {
-    fn writer(&mut self) -> &mut dyn fmt::Write {
-        &mut self.writer
-    }
+    fn writer(&mut self) -> &mut dyn fmt::Write { unreachable!() 
+
+}
 }
 
 /// Renders an error into a list of sources, *including* the error
@@ -1342,25 +1342,25 @@ where
         ctx: &'a FmtContext<'_, S, N>,
         span: Option<&'a span::Id>,
         ansi: bool,
-    ) -> Self {
-        Self { ctx, span, ansi }
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     #[cfg(not(feature = "ansi"))]
-    pub(crate) fn new(ctx: &'a FmtContext<'_, S, N>, span: Option<&'a span::Id>) -> Self {
-        Self { ctx, span }
-    }
+    pub(crate) fn new(ctx: &'a FmtContext<'_, S, N>, span: Option<&'a span::Id>) -> Self { unreachable!() 
 
-    fn bold(&self) -> Style {
-        #[cfg(feature = "ansi")]
-        {
-            if self.ansi {
-                return Style::new().bold();
-            }
-        }
+}
 
-        Style::new()
-    }
+    fn bold(&self) -> Style { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, S, N: 'a> fmt::Display for FmtCtx<'a, S, N>
@@ -1368,27 +1368,27 @@ where
     S: Subscriber + for<'lookup> LookupSpan<'lookup>,
     N: for<'writer> FormatFields<'writer> + 'static,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let bold = self.bold();
-        let mut seen = false;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        let span = self
-            .span
-            .and_then(|id| self.ctx.ctx.span(id))
-            .or_else(|| self.ctx.ctx.lookup_current());
 
-        let scope = span.into_iter().flat_map(|span| span.scope().from_root());
 
-        for span in scope {
-            seen = true;
-            write!(f, "{}:", bold.paint(span.metadata().name()))?;
-        }
 
-        if seen {
-            f.write_char(' ')?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "ansi"))]
@@ -1396,13 +1396,13 @@ struct Style;
 
 #[cfg(not(feature = "ansi"))]
 impl Style {
-    fn new() -> Self {
-        Style
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn bold(self) -> Self {
-        self
-    }
+}
+
+    fn bold(self) -> Self { unreachable!() 
+
+}
 
     fn paint(&self, d: impl fmt::Display) -> impl fmt::Display {
         d
@@ -1473,9 +1473,9 @@ impl<'a> FmtLevel<'a> {
     }
 
     #[cfg(not(feature = "ansi"))]
-    pub(crate) fn new(level: &'a Level) -> Self {
-        Self { level }
-    }
+    pub(crate) fn new(level: &'a Level) -> Self { unreachable!() 
+
+}
 }
 
 const TRACE_STR: &str = "TRACE";
@@ -1486,15 +1486,15 @@ const ERROR_STR: &str = "ERROR";
 
 #[cfg(not(feature = "ansi"))]
 impl<'a> fmt::Display for FmtLevel<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self.level {
-            Level::TRACE => f.pad(TRACE_STR),
-            Level::DEBUG => f.pad(DEBUG_STR),
-            Level::INFO => f.pad(INFO_STR),
-            Level::WARN => f.pad(WARN_STR),
-            Level::ERROR => f.pad(ERROR_STR),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ansi")]
@@ -1528,52 +1528,52 @@ where
 {
     type Visitor = FieldFnVisitor<'a, F>;
 
-    fn make_visitor(&self, writer: Writer<'a>) -> Self::Visitor {
-        FieldFnVisitor {
-            writer,
-            f: self.0.clone(),
-            result: Ok(()),
-        }
-    }
+    fn make_visitor(&self, writer: Writer<'a>) -> Self::Visitor { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, F> Visit for FieldFnVisitor<'a, F>
 where
     F: Fn(&mut Writer<'a>, &Field, &dyn fmt::Debug) -> fmt::Result,
 {
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        if self.result.is_ok() {
-            self.result = (self.f)(&mut self.writer, field, value)
-        }
-    }
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, F> VisitOutput<fmt::Result> for FieldFnVisitor<'a, F>
 where
     F: Fn(&mut Writer<'a>, &Field, &dyn fmt::Debug) -> fmt::Result,
 {
-    fn finish(self) -> fmt::Result {
-        self.result
-    }
+    fn finish(self) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, F> VisitFmt for FieldFnVisitor<'a, F>
 where
     F: Fn(&mut Writer<'a>, &Field, &dyn fmt::Debug) -> fmt::Result,
 {
-    fn writer(&mut self) -> &mut dyn fmt::Write {
-        &mut self.writer
-    }
+    fn writer(&mut self) -> &mut dyn fmt::Write { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Debug for FieldFnVisitor<'_, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FieldFnVisitor")
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .field("writer", &self.writer)
-            .field("result", &self.result)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 // === printing synthetic Span events ===
@@ -1639,32 +1639,32 @@ impl_fmt_span_bit_assign_op!(BitOrAssign, bitor_assign, |);
 impl_fmt_span_bit_assign_op!(BitXorAssign, bitxor_assign, ^);
 
 impl Debug for FmtSpan {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut wrote_flag = false;
-        let mut write_flags = |flag, flag_str| -> fmt::Result {
-            if self.contains(flag) {
-                if wrote_flag {
-                    f.write_str(" | ")?;
-                }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                f.write_str(flag_str)?;
-                wrote_flag = true;
-            }
 
-            Ok(())
-        };
 
-        if FmtSpan::NONE | self.clone() == FmtSpan::NONE {
-            f.write_str("FmtSpan::NONE")?;
-        } else {
-            write_flags(FmtSpan::NEW, "FmtSpan::NEW")?;
-            write_flags(FmtSpan::ENTER, "FmtSpan::ENTER")?;
-            write_flags(FmtSpan::EXIT, "FmtSpan::EXIT")?;
-            write_flags(FmtSpan::CLOSE, "FmtSpan::CLOSE")?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(super) struct FmtSpanConfig {
@@ -1700,9 +1700,9 @@ impl FmtSpanConfig {
 }
 
 impl Debug for FmtSpanConfig {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.kind.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Default for FmtSpanConfig {

@@ -69,9 +69,9 @@ where
 
     /// Ensure that the set has enough capacity to hold `capacity` total
     /// elements.
-    pub fn ensure_capacity(&mut self, capacity: usize) {
-        self.bitset.ensure_capacity(capacity);
-    }
+    pub fn ensure_capacity(&mut self, capacity: usize) { unreachable!() 
+
+}
 
     /// Get the element at `k` if it exists.
     pub fn contains(&self, k: K) -> bool {
@@ -157,10 +157,10 @@ where
     }
 
     /// Removes and returns the entity from the set if it exists.
-    pub fn pop(&mut self) -> Option<K> {
-        let index = self.bitset.pop()?;
-        Some(K::new(index))
-    }
+    pub fn pop(&mut self) -> Option<K> { unreachable!() 
+
+
+}
 }
 
 /// An iterator over the elements in an `EntitySet`.

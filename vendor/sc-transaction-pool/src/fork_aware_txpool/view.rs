@@ -170,9 +170,9 @@ impl<C: graph::ChainApi> graph::EventHandler<C> for ViewPoolObserver<C> {
 	fn broadcasted(&self, _: ExtrinsicHash<C>, _: Vec<String>) {}
 	fn dropped(&self, _: ExtrinsicHash<C>) {}
 	fn finalized(&self, _: ExtrinsicHash<C>, _: BlockHash<C>, _: usize) {}
-	fn retracted(&self, _: ExtrinsicHash<C>, _: BlockHash<C>) {
-		// note: [#5479], we do not send to aggregated stream.
-	}
+	fn retracted(&self, _: ExtrinsicHash<C>, _: BlockHash<C>) { unreachable!() 
+
+}
 
 	fn ready(&self, tx: ExtrinsicHash<C>) {
 		let status = TransactionStatus::Ready;

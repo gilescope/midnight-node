@@ -85,9 +85,9 @@ where
 	/// [`.fill_uninitialized()`]: Self::fill_uninitialized
 	/// [`.force_align()`]: Self::force_align
 	#[inline]
-	pub fn from_bitslice(slice: &BitSlice<T, O>) -> Self {
-		BitVec::from_bitslice(slice).into_boxed_bitslice()
-	}
+	pub fn from_bitslice(slice: &BitSlice<T, O>) -> Self { unreachable!() 
+
+}
 
 	/// Converts a `Box<[T]>` into a `BitBox<T, O>`, in place.
 	///
@@ -111,10 +111,10 @@ where
 	/// assert_eq!(addr, bb.as_raw_slice().as_ptr());
 	/// ```
 	#[inline]
-	pub fn from_boxed_slice(boxed: Box<[T]>) -> Self {
-		Self::try_from_boxed_slice(boxed)
-			.expect("slice was too long to be converted into a `BitBox`")
-	}
+	pub fn from_boxed_slice(boxed: Box<[T]>) -> Self { unreachable!() 
+
+
+}
 
 	/// Attempts to convert an ordinary boxed slice into a boxed bit-slice.
 	///
@@ -141,14 +141,14 @@ where
 	/// [`MAX_BITS`]: crate::slice::BitSlice::MAX_BITS
 	/// [`MAX_ELTS`]: crate::slice::BitSlice::MAX_ELTS
 	#[inline]
-	pub fn try_from_boxed_slice(boxed: Box<[T]>) -> Result<Self, Box<[T]>> {
-		let mut boxed = ManuallyDrop::new(boxed);
+	pub fn try_from_boxed_slice(boxed: Box<[T]>) -> Result<Self, Box<[T]>> { unreachable!() 
 
-		BitPtr::from_mut_slice(boxed.as_mut())
-			.span(boxed.len() * mem::bits_of::<T::Mem>())
-			.map(|bitspan| Self { bitspan })
-			.map_err(|_| ManuallyDrop::into_inner(boxed))
-	}
+
+
+
+
+
+}
 
 	/// Converts the bit-box back into an ordinary boxed element slice.
 	///
@@ -167,11 +167,11 @@ where
 	/// assert_eq!(addr, boxed.as_ptr());
 	/// ```
 	#[inline]
-	pub fn into_boxed_slice(self) -> Box<[T]> {
-		self.pipe(ManuallyDrop::new)
-			.as_raw_mut_slice()
-			.pipe(|slice| unsafe { Box::from_raw(slice) })
-	}
+	pub fn into_boxed_slice(self) -> Box<[T]> { unreachable!() 
+
+
+
+}
 
 	/// Converts the bit-box into a bit-vector.
 	///
@@ -205,59 +205,59 @@ where
 	///
 	/// [0]: crate::vec::BitVec::into_boxed_bitslice
 	#[inline]
-	pub fn into_bitvec(self) -> BitVec<T, O> {
-		let bitspan = self.bitspan;
-		/* This pipeline converts the underlying `Box<[T]>` into a `Vec<T>`,
-		 * then converts that into a `BitVec`. This handles any changes that
-		 * may occur in the allocator. Once done, the original head/span
-		 * values need to be written into the `BitVec`, since the conversion
-		 * from `Vec` always fully spans the live elements.
-		 */
-		self.pipe(ManuallyDrop::new)
-			.with_box(|b| unsafe { ManuallyDrop::take(b) })
-			.into_vec()
-			.pipe(BitVec::from_vec)
-			.tap_mut(|bv| unsafe {
-				// len first! Otherwise, the descriptor might briefly go out of
-				// bounds.
-				bv.set_len_unchecked(bitspan.len());
-				bv.set_head(bitspan.head());
-			})
-	}
+	pub fn into_bitvec(self) -> BitVec<T, O> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Explicitly views the bit-box as a bit-slice.
 	#[inline]
-	pub fn as_bitslice(&self) -> &BitSlice<T, O> {
-		unsafe { self.bitspan.into_bitslice_ref() }
-	}
+	pub fn as_bitslice(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Explicitly views the bit-box as a mutable bit-slice.
 	#[inline]
-	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> {
-		unsafe { self.bitspan.into_bitslice_mut() }
-	}
+	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Views the bit-box as a slice of its underlying memory elements.
 	///
 	/// Because bit-boxes uniquely own their buffer, they can safely view the
 	/// underlying buffer without dealing with contending neighbors.
 	#[inline]
-	pub fn as_raw_slice(&self) -> &[T] {
-		let (data, len) =
-			(self.bitspan.address().to_const(), self.bitspan.elements());
-		unsafe { slice::from_raw_parts(data, len) }
-	}
+	pub fn as_raw_slice(&self) -> &[T] { unreachable!() 
+
+
+
+}
 
 	/// Views the bit-box as a mutable slice of its underlying memory elements.
 	///
 	/// Because bit-boxes uniquely own their buffer, they can safely view the
 	/// underlying buffer without dealing with contending neighbors.
 	#[inline]
-	pub fn as_raw_mut_slice(&mut self) -> &mut [T] {
-		let (data, len) =
-			(self.bitspan.address().to_mut(), self.bitspan.elements());
-		unsafe { slice::from_raw_parts_mut(data, len) }
-	}
+	pub fn as_raw_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+
+
+}
 
 	/// Sets the unused bits outside the `BitBox` buffer to a fixed value.
 	///
@@ -291,16 +291,16 @@ where
 	/// assert_eq!(bb.as_raw_slice(), &[0b11_1101_11u8]);
 	/// ```
 	#[inline]
-	pub fn fill_uninitialized(&mut self, value: bool) {
-		let (_, head, bits) = self.bitspan.raw_parts();
-		let head = head.into_inner() as usize;
-		let tail = head + bits;
-		let all = self.as_raw_mut_slice().view_bits_mut::<O>();
-		unsafe {
-			all.get_unchecked_mut(.. head).fill(value);
-			all.get_unchecked_mut(tail ..).fill(value);
-		}
-	}
+	pub fn fill_uninitialized(&mut self, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Ensures that the allocated buffer has no dead bits between the start of
 	/// the buffer and the start of the live bit-slice.
@@ -335,18 +335,18 @@ where
 	/// [`::from_bitslice()`]: Self::from_bitslice
 	/// [`.fill_uninitialized()`]: Self::fill_uninitialized
 	#[inline]
-	pub fn force_align(&mut self) {
-		let head = self.bitspan.head();
-		if head == BitIdx::MIN {
-			return;
-		}
-		let head = head.into_inner() as usize;
-		let last = self.len() + head;
-		unsafe {
-			self.bitspan.set_head(BitIdx::MIN);
-			self.copy_within_unchecked(head .. last, 0);
-		}
-	}
+	pub fn force_align(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Permits a function to modify the `Box` backing storage of a `BitBox`
 	/// handle.
@@ -356,10 +356,10 @@ where
 	/// `Box` is written back into `self` and forgotten.
 	#[inline]
 	fn with_box<F, R>(&mut self, func: F) -> R
-	where F: FnOnce(&mut ManuallyDrop<Box<[T]>>) -> R {
-		self.as_raw_mut_slice()
-			.pipe(|raw| unsafe { Box::from_raw(raw) })
-			.pipe(ManuallyDrop::new)
-			.pipe_ref_mut(func)
-	}
+	where F: FnOnce(&mut ManuallyDrop<Box<[T]>>) -> R { unreachable!() 
+
+
+
+
+}
 }

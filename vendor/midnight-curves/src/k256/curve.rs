@@ -42,9 +42,9 @@ pub struct K256Affine(pub AffinePoint);
 
 impl K256 {
     /// Returns the identity point.
-    pub fn identity() -> Self {
-        Self(ProjectivePoint::IDENTITY)
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// Returns the designated generator.
     pub fn generator() -> Self {
@@ -79,14 +79,14 @@ impl K256 {
 
 impl K256Affine {
     /// Returns the identity point.
-    pub fn identity() -> Self {
-        Self(AffinePoint::IDENTITY)
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// Returns the generator point.
-    pub fn generator() -> Self {
-        Self(AffinePoint::GENERATOR)
-    }
+    pub fn generator() -> Self { unreachable!() 
+
+}
 
     /// Returns the x coordinate.
     pub fn x(&self) -> Fp {
@@ -117,9 +117,9 @@ impl K256Affine {
 }
 
 impl Default for K256Affine {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -147,9 +147,9 @@ impl Group for K256 {
         <ProjectivePoint as K256Group>::is_identity(&self.0)
     }
 
-    fn double(&self) -> Self {
-        Self(self.0.double())
-    }
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Curve for K256 {
@@ -159,17 +159,17 @@ impl Curve for K256 {
         K256Affine(self.0.to_affine())
     }
 
-    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) {
-        assert_eq!(p.len(), q.len());
-        let inner: Vec<ProjectivePoint> = p.iter().map(|pt| pt.0).collect();
+    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) { unreachable!() 
 
-        let affine_points: Vec<AffinePoint> =
-            <ProjectivePoint as BatchNormalize<[ProjectivePoint]>>::batch_normalize(&inner);
 
-        for (dst, src) in q.iter_mut().zip(affine_points.into_iter()) {
-            *dst = K256Affine(src);
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 // ============================================================================
@@ -182,9 +182,9 @@ impl Curve for K256 {
 pub struct CompressedPoint([u8; 33]);
 
 impl Default for CompressedPoint {
-    fn default() -> Self {
-        Self([0u8; 33])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for CompressedPoint {
@@ -194,9 +194,9 @@ impl AsRef<[u8]> for CompressedPoint {
 }
 
 impl AsMut<[u8]> for CompressedPoint {
-    fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl From<[u8; 33]> for CompressedPoint {
@@ -206,9 +206,9 @@ impl From<[u8; 33]> for CompressedPoint {
 }
 
 impl From<CompressedPoint> for [u8; 33] {
-    fn from(cp: CompressedPoint) -> Self {
-        cp.0
-    }
+    fn from(cp: CompressedPoint) -> Self { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for K256 {
@@ -219,9 +219,9 @@ impl GroupEncoding for K256 {
         <ProjectivePoint as K256GroupEncoding>::from_bytes(&compressed).map(Self)
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(bytes)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         let bytes: [u8; 33] = <ProjectivePoint as K256GroupEncoding>::to_bytes(&self.0).into();
@@ -232,19 +232,19 @@ impl GroupEncoding for K256 {
 impl GroupEncoding for K256Affine {
     type Repr = CompressedPoint;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let compressed = k256::CompressedPoint::from(bytes.0);
-        <AffinePoint as K256GroupEncoding>::from_bytes(&compressed).map(Self)
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(bytes)
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        let bytes: [u8; 33] = <AffinePoint as K256GroupEncoding>::to_bytes(&self.0).into();
-        CompressedPoint(bytes)
-    }
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+
+}
 }
 
 // ============================================================================
@@ -267,35 +267,35 @@ impl PartialEq for K256 {
 impl Eq for K256 {}
 
 impl PartialEq for K256Affine {
-    fn eq(&self, other: &Self) -> bool {
-        self.0 == other.0
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for K256Affine {}
 
 impl ConstantTimeEq for K256 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for K256Affine {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for K256 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(ProjectivePoint::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for K256Affine {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(AffinePoint::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 // Arithmetic operations for K256.
@@ -315,92 +315,92 @@ impl Add<&K256> for K256 {
 
 impl Add<K256Affine> for K256 {
     type Output = Self;
-    fn add(self, rhs: K256Affine) -> Self {
-        Self(self.0 + rhs.0)
-    }
+    fn add(self, rhs: K256Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl Add<&K256Affine> for K256 {
     type Output = Self;
-    fn add(self, rhs: &K256Affine) -> Self {
-        Self(self.0 + rhs.0)
-    }
+    fn add(self, rhs: &K256Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl AddAssign for K256 {
-    fn add_assign(&mut self, rhs: Self) {
-        self.0 += rhs.0;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&K256> for K256 {
-    fn add_assign(&mut self, rhs: &K256) {
-        self.0 += rhs.0;
-    }
+    fn add_assign(&mut self, rhs: &K256) { unreachable!() 
+
+}
 }
 
 impl AddAssign<K256Affine> for K256 {
-    fn add_assign(&mut self, rhs: K256Affine) {
-        self.0 += rhs.0;
-    }
+    fn add_assign(&mut self, rhs: K256Affine) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&K256Affine> for K256 {
-    fn add_assign(&mut self, rhs: &K256Affine) {
-        self.0 += rhs.0;
-    }
+    fn add_assign(&mut self, rhs: &K256Affine) { unreachable!() 
+
+}
 }
 
 impl Sub for K256 {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        Self(self.0 - rhs.0)
-    }
+    fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<&K256> for K256 {
     type Output = Self;
-    fn sub(self, rhs: &K256) -> Self {
-        Self(self.0 - rhs.0)
-    }
+    fn sub(self, rhs: &K256) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<K256Affine> for K256 {
     type Output = Self;
-    fn sub(self, rhs: K256Affine) -> Self {
-        Self(self.0 - rhs.0)
-    }
+    fn sub(self, rhs: K256Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<&K256Affine> for K256 {
     type Output = Self;
-    fn sub(self, rhs: &K256Affine) -> Self {
-        Self(self.0 - rhs.0)
-    }
+    fn sub(self, rhs: &K256Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl SubAssign for K256 {
-    fn sub_assign(&mut self, rhs: Self) {
-        self.0 -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&K256> for K256 {
-    fn sub_assign(&mut self, rhs: &K256) {
-        self.0 -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: &K256) { unreachable!() 
+
+}
 }
 
 impl SubAssign<K256Affine> for K256 {
-    fn sub_assign(&mut self, rhs: K256Affine) {
-        self.0 -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: K256Affine) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&K256Affine> for K256 {
-    fn sub_assign(&mut self, rhs: &K256Affine) {
-        self.0 -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: &K256Affine) { unreachable!() 
+
+}
 }
 
 impl Neg for K256 {
@@ -434,41 +434,41 @@ impl Mul<&Fq> for K256 {
 
 impl Mul<K256> for Fq {
     type Output = K256;
-    fn mul(self, rhs: K256) -> K256 {
-        K256(rhs.0 * self)
-    }
+    fn mul(self, rhs: K256) -> K256 { unreachable!() 
+
+}
 }
 
 impl Mul<&K256> for Fq {
     type Output = K256;
-    fn mul(self, rhs: &K256) -> K256 {
-        K256(rhs.0 * self)
-    }
+    fn mul(self, rhs: &K256) -> K256 { unreachable!() 
+
+}
 }
 
 impl MulAssign<Fq> for K256 {
-    fn mul_assign(&mut self, rhs: Fq) {
-        self.0 *= rhs;
-    }
+    fn mul_assign(&mut self, rhs: Fq) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fq> for K256 {
-    fn mul_assign(&mut self, rhs: &Fq) {
-        self.0 *= rhs;
-    }
+    fn mul_assign(&mut self, rhs: &Fq) { unreachable!() 
+
+}
 }
 
 // Sum trait.
 impl Sum for K256 {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(K256::identity(), |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a K256> for K256 {
-    fn sum<I: Iterator<Item = &'a K256>>(iter: I) -> Self {
-        iter.fold(K256::identity(), |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = &'a K256>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 // Conversions between K256 and K256Affine.
@@ -479,21 +479,21 @@ impl From<K256Affine> for K256 {
 }
 
 impl From<&K256Affine> for K256 {
-    fn from(affine: &K256Affine) -> Self {
-        Self(affine.0.into())
-    }
+    fn from(affine: &K256Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl From<K256> for K256Affine {
-    fn from(proj: K256) -> Self {
-        proj.to_affine()
-    }
+    fn from(proj: K256) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&K256> for K256Affine {
-    fn from(proj: &K256) -> Self {
-        proj.to_affine()
-    }
+    fn from(proj: &K256) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

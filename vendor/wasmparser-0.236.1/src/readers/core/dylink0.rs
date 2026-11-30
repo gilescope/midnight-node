@@ -64,47 +64,47 @@ pub enum Dylink0Subsection<'a> {
 }
 
 impl<'a> Subsection<'a> for Dylink0Subsection<'a> {
-    fn from_reader(id: u8, mut reader: BinaryReader<'a>) -> Result<Self> {
-        let data = reader.remaining_buffer();
-        let offset = reader.original_position();
-        Ok(match id {
-            WASM_DYLINK_MEM_INFO => Self::MemInfo(MemInfo {
-                memory_size: reader.read_var_u32()?,
-                memory_alignment: reader.read_var_u32()?,
-                table_size: reader.read_var_u32()?,
-                table_alignment: reader.read_var_u32()?,
-            }),
-            WASM_DYLINK_NEEDED => Self::Needed(
-                (0..reader.read_var_u32()?)
-                    .map(|_| reader.read_string())
-                    .collect::<Result<_, _>>()?,
-            ),
-            WASM_DYLINK_EXPORT_INFO => Self::ExportInfo(
-                (0..reader.read_var_u32()?)
-                    .map(|_| {
-                        Ok(ExportInfo {
-                            name: reader.read_string()?,
-                            flags: reader.read()?,
-                        })
-                    })
-                    .collect::<Result<_, _>>()?,
-            ),
-            WASM_DYLINK_IMPORT_INFO => Self::ImportInfo(
-                (0..reader.read_var_u32()?)
-                    .map(|_| {
-                        Ok(ImportInfo {
-                            module: reader.read_string()?,
-                            field: reader.read_string()?,
-                            flags: reader.read()?,
-                        })
-                    })
-                    .collect::<Result<_, _>>()?,
-            ),
-            ty => Self::Unknown {
-                ty,
-                data,
-                range: offset..offset + data.len(),
-            },
-        })
-    }
+    fn from_reader(id: u8, mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

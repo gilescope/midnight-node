@@ -163,21 +163,21 @@ impl Signature {
 impl Eq for Signature {}
 
 impl From<Signature> for SignatureBytes {
-    fn from(signature: Signature) -> SignatureBytes {
-        signature.to_bytes()
-    }
+    fn from(signature: Signature) -> SignatureBytes { unreachable!() 
+
+}
 }
 
 impl From<&Signature> for SignatureBytes {
-    fn from(signature: &Signature) -> SignatureBytes {
-        signature.to_bytes()
-    }
+    fn from(signature: &Signature) -> SignatureBytes { unreachable!() 
+
+}
 }
 
 impl PartialEq for Signature {
-    fn eq(&self, other: &Self) -> bool {
-        (self.r == other.r) && (self.s.ct_eq(&other.s).into())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl TryFrom<SignatureBytes> for Signature {
@@ -191,9 +191,9 @@ impl TryFrom<SignatureBytes> for Signature {
 impl TryFrom<&SignatureBytes> for Signature {
     type Error = Error;
 
-    fn try_from(signature: &SignatureBytes) -> Result<Signature> {
-        Signature::from_bytes(signature)
-    }
+    fn try_from(signature: &SignatureBytes) -> Result<Signature> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for Signature {
@@ -213,9 +213,9 @@ impl fmt::Debug for Signature {
 impl signature::SignatureEncoding for Signature {
     type Repr = SignatureBytes;
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.into()
-    }
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 fn tagged_hash(tag: &[u8]) -> Sha256 {

@@ -37,9 +37,9 @@ impl FrameTable {
     }
 
     /// The number of CIEs.
-    pub fn cie_count(&self) -> usize {
-        self.cies.len()
-    }
+    pub fn cie_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Add a FDE.
     ///
@@ -54,9 +54,9 @@ impl FrameTable {
     }
 
     /// The number of FDEs.
-    pub fn fde_count(&self) -> usize {
-        self.fdes.len()
-    }
+    pub fn fde_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Write the frame table entries to the given `.debug_frame` section.
     pub fn write_debug_frame<W: Writer>(&self, w: &mut DebugFrame<W>) -> Result<()> {
@@ -615,39 +615,39 @@ pub(crate) mod convert {
             R: Reader<Offset = usize>,
             Section: read::UnwindSection<R>,
             Section::Offset: read::UnwindOffset<usize>,
-        {
-            let bases = read::BaseAddresses::default().set_eh_frame(0);
+        { unreachable!() 
 
-            let mut frame_table = FrameTable::default();
 
-            let mut cie_ids = HashMap::new();
-            let mut entries = frame.entries(&bases);
-            while let Some(entry) = entries.next()? {
-                let partial = match entry {
-                    read::CieOrFde::Cie(_) => continue,
-                    read::CieOrFde::Fde(partial) => partial,
-                };
 
-                // TODO: is it worth caching the parsed CIEs? It would be better if FDEs only
-                // stored a reference.
-                let from_fde = partial.parse(Section::cie_from_offset)?;
-                let from_cie = from_fde.cie();
-                let cie_id = match cie_ids.entry(from_cie.offset()) {
-                    hash_map::Entry::Occupied(o) => *o.get(),
-                    hash_map::Entry::Vacant(e) => {
-                        let cie =
-                            CommonInformationEntry::from(from_cie, frame, &bases, convert_address)?;
-                        let cie_id = frame_table.add_cie(cie);
-                        e.insert(cie_id);
-                        cie_id
-                    }
-                };
-                let fde = FrameDescriptionEntry::from(&from_fde, frame, &bases, convert_address)?;
-                frame_table.add_fde(cie_id, fde);
-            }
 
-            Ok(frame_table)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl CommonInformationEntry {
@@ -661,45 +661,45 @@ pub(crate) mod convert {
             R: Reader<Offset = usize>,
             Section: read::UnwindSection<R>,
             Section::Offset: read::UnwindOffset<usize>,
-        {
-            let mut cie = CommonInformationEntry::new(
-                from_cie.encoding(),
-                from_cie.code_alignment_factor() as u8,
-                from_cie.data_alignment_factor() as i8,
-                from_cie.return_address_register(),
-            );
+        { unreachable!() 
 
-            cie.personality = match from_cie.personality_with_encoding() {
-                // We treat these the same because the encoding already determines
-                // whether it is indirect.
-                Some((eh_pe, read::Pointer::Direct(p)))
-                | Some((eh_pe, read::Pointer::Indirect(p))) => {
-                    let address = convert_address(p).ok_or(ConvertError::InvalidAddress)?;
-                    Some((eh_pe, address))
-                }
-                _ => None,
-            };
-            cie.lsda_encoding = from_cie.lsda_encoding();
-            cie.fde_address_encoding = from_cie
-                .fde_address_encoding()
-                .unwrap_or(constants::DW_EH_PE_absptr);
-            cie.signal_trampoline = from_cie.is_signal_trampoline();
 
-            let mut offset = 0;
-            let mut from_instructions = from_cie.instructions(frame, bases);
-            while let Some(from_instruction) = from_instructions.next()? {
-                if let Some(instruction) = CallFrameInstruction::from(
-                    from_instruction,
-                    from_cie,
-                    frame,
-                    convert_address,
-                    &mut offset,
-                )? {
-                    cie.instructions.push(instruction);
-                }
-            }
-            Ok(cie)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl FrameDescriptionEntry {
@@ -713,39 +713,39 @@ pub(crate) mod convert {
             R: Reader<Offset = usize>,
             Section: read::UnwindSection<R>,
             Section::Offset: read::UnwindOffset<usize>,
-        {
-            let address =
-                convert_address(from_fde.initial_address()).ok_or(ConvertError::InvalidAddress)?;
-            let length = from_fde.len() as u32;
-            let mut fde = FrameDescriptionEntry::new(address, length);
+        { unreachable!() 
 
-            match from_fde.lsda() {
-                // We treat these the same because the encoding already determines
-                // whether it is indirect.
-                Some(read::Pointer::Direct(p)) | Some(read::Pointer::Indirect(p)) => {
-                    let address = convert_address(p).ok_or(ConvertError::InvalidAddress)?;
-                    fde.lsda = Some(address);
-                }
-                None => {}
-            }
 
-            let from_cie = from_fde.cie();
-            let mut offset = 0;
-            let mut from_instructions = from_fde.instructions(frame, bases);
-            while let Some(from_instruction) = from_instructions.next()? {
-                if let Some(instruction) = CallFrameInstruction::from(
-                    from_instruction,
-                    from_cie,
-                    frame,
-                    convert_address,
-                    &mut offset,
-                )? {
-                    fde.instructions.push((offset, instruction));
-                }
-            }
 
-            Ok(fde)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl CallFrameInstruction {
@@ -759,107 +759,107 @@ pub(crate) mod convert {
         where
             R: Reader<Offset = usize>,
             Section: read::UnwindSection<R>,
-        {
-            let convert_expression =
-                |x| Expression::from(x, from_cie.encoding(), None, None, None, convert_address);
-            // TODO: validate integer type conversions
-            Ok(Some(match from_instruction {
-                read::CallFrameInstruction::SetLoc { .. } => {
-                    return Err(ConvertError::UnsupportedCfiInstruction);
-                }
-                read::CallFrameInstruction::AdvanceLoc { delta } => {
-                    *offset += delta * from_cie.code_alignment_factor() as u32;
-                    return Ok(None);
-                }
-                read::CallFrameInstruction::DefCfa { register, offset } => {
-                    CallFrameInstruction::Cfa(register, offset as i32)
-                }
-                read::CallFrameInstruction::DefCfaSf {
-                    register,
-                    factored_offset,
-                } => {
-                    let offset = factored_offset * from_cie.data_alignment_factor();
-                    CallFrameInstruction::Cfa(register, offset as i32)
-                }
-                read::CallFrameInstruction::DefCfaRegister { register } => {
-                    CallFrameInstruction::CfaRegister(register)
-                }
+        { unreachable!() 
 
-                read::CallFrameInstruction::DefCfaOffset { offset } => {
-                    CallFrameInstruction::CfaOffset(offset as i32)
-                }
-                read::CallFrameInstruction::DefCfaOffsetSf { factored_offset } => {
-                    let offset = factored_offset * from_cie.data_alignment_factor();
-                    CallFrameInstruction::CfaOffset(offset as i32)
-                }
-                read::CallFrameInstruction::DefCfaExpression { expression } => {
-                    let expression = expression.get(frame)?;
-                    CallFrameInstruction::CfaExpression(convert_expression(expression)?)
-                }
-                read::CallFrameInstruction::Undefined { register } => {
-                    CallFrameInstruction::Undefined(register)
-                }
-                read::CallFrameInstruction::SameValue { register } => {
-                    CallFrameInstruction::SameValue(register)
-                }
-                read::CallFrameInstruction::Offset {
-                    register,
-                    factored_offset,
-                } => {
-                    let offset = factored_offset as i64 * from_cie.data_alignment_factor();
-                    CallFrameInstruction::Offset(register, offset as i32)
-                }
-                read::CallFrameInstruction::OffsetExtendedSf {
-                    register,
-                    factored_offset,
-                } => {
-                    let offset = factored_offset * from_cie.data_alignment_factor();
-                    CallFrameInstruction::Offset(register, offset as i32)
-                }
-                read::CallFrameInstruction::ValOffset {
-                    register,
-                    factored_offset,
-                } => {
-                    let offset = factored_offset as i64 * from_cie.data_alignment_factor();
-                    CallFrameInstruction::ValOffset(register, offset as i32)
-                }
-                read::CallFrameInstruction::ValOffsetSf {
-                    register,
-                    factored_offset,
-                } => {
-                    let offset = factored_offset * from_cie.data_alignment_factor();
-                    CallFrameInstruction::ValOffset(register, offset as i32)
-                }
-                read::CallFrameInstruction::Register {
-                    dest_register,
-                    src_register,
-                } => CallFrameInstruction::Register(dest_register, src_register),
-                read::CallFrameInstruction::Expression {
-                    register,
-                    expression,
-                } => {
-                    let expression = expression.get(frame)?;
-                    CallFrameInstruction::Expression(register, convert_expression(expression)?)
-                }
-                read::CallFrameInstruction::ValExpression {
-                    register,
-                    expression,
-                } => {
-                    let expression = expression.get(frame)?;
-                    CallFrameInstruction::ValExpression(register, convert_expression(expression)?)
-                }
-                read::CallFrameInstruction::Restore { register } => {
-                    CallFrameInstruction::Restore(register)
-                }
-                read::CallFrameInstruction::RememberState => CallFrameInstruction::RememberState,
-                read::CallFrameInstruction::RestoreState => CallFrameInstruction::RestoreState,
-                read::CallFrameInstruction::ArgsSize { size } => {
-                    CallFrameInstruction::ArgsSize(size as u32)
-                }
-                read::CallFrameInstruction::NegateRaState => CallFrameInstruction::NegateRaState,
-                read::CallFrameInstruction::Nop => return Ok(None),
-            }))
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

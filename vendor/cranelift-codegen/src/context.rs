@@ -98,9 +98,9 @@ impl Context {
 
     /// Returns the compilation result for this function, available after any `compile` function
     /// has been called.
-    pub fn compiled_code(&self) -> Option<&CompiledCode> {
-        self.compiled_code.as_ref()
-    }
+    pub fn compiled_code(&self) -> Option<&CompiledCode> { unreachable!() 
+
+}
 
     /// Returns the compilation result for this function, available after any `compile` function
     /// has been called.
@@ -110,9 +110,9 @@ impl Context {
 
     /// Set the flag to request a disassembly when compiling with a
     /// `MachBackend` backend.
-    pub fn set_disasm(&mut self, val: bool) {
-        self.want_disasm = val;
-    }
+    pub fn set_disasm(&mut self, val: bool) { unreachable!() 
+
+}
 
     /// Compile the function, and emit machine code into a `Vec<u8>`.
     #[deprecated = "use Context::compile"]
@@ -121,11 +121,11 @@ impl Context {
         isa: &dyn TargetIsa,
         mem: &mut Vec<u8>,
         ctrl_plane: &mut ControlPlane,
-    ) -> CompileResult<'_, &CompiledCode> {
-        let compiled_code = self.compile(isa, ctrl_plane)?;
-        mem.extend_from_slice(compiled_code.code_buffer());
-        Ok(compiled_code)
-    }
+    ) -> CompileResult<'_, &CompiledCode> { unreachable!() 
+
+
+
+}
 
     /// Internally compiles the function into a stencil.
     ///
@@ -233,9 +233,9 @@ impl Context {
     /// final machine code: the offsets (in bytes) of each basic-block
     /// start, and all basic-block edges.
     #[deprecated = "use CompiledCode::get_code_bb_layout"]
-    pub fn get_code_bb_layout(&self) -> Option<(Vec<usize>, Vec<(usize, usize)>)> {
-        self.compiled_code().map(CompiledCode::get_code_bb_layout)
-    }
+    pub fn get_code_bb_layout(&self) -> Option<(Vec<usize>, Vec<(usize, usize)>)> { unreachable!() 
+
+}
 
     /// Creates unwind information for the function.
     ///
@@ -245,9 +245,9 @@ impl Context {
     pub fn create_unwind_info(
         &self,
         isa: &dyn TargetIsa,
-    ) -> CodegenResult<Option<crate::isa::unwind::UnwindInfo>> {
-        self.compiled_code().unwrap().create_unwind_info(isa)
-    }
+    ) -> CodegenResult<Option<crate::isa::unwind::UnwindInfo>> { unreachable!() 
+
+}
 
     /// Run the verifier on the function.
     ///
@@ -329,10 +329,10 @@ impl Context {
     }
 
     /// Compute the control flow graph and dominator tree.
-    pub fn flowgraph(&mut self) {
-        self.compute_cfg();
-        self.compute_domtree()
-    }
+    pub fn flowgraph(&mut self) { unreachable!() 
+
+
+}
 
     /// Perform unreachable code elimination.
     pub fn eliminate_unreachable_code<'a, FOI>(&mut self, fisa: FOI) -> CodegenResult<()>
@@ -348,21 +348,21 @@ impl Context {
     /// other loads earlier, as well as loads whose values were stored
     /// by a store instruction to the same instruction (so-called
     /// "store-to-load forwarding").
-    pub fn replace_redundant_loads(&mut self) -> CodegenResult<()> {
-        let mut analysis = AliasAnalysis::new(&self.func, &self.domtree_preorder);
-        analysis.compute_and_update_aliases(&mut self.func);
-        Ok(())
-    }
+    pub fn replace_redundant_loads(&mut self) -> CodegenResult<()> { unreachable!() 
+
+
+
+}
 
     /// Harvest candidate left-hand sides for superoptimization with Souper.
     #[cfg(feature = "souper-harvest")]
     pub fn souper_harvest(
         &mut self,
         out: &mut std::sync::mpsc::Sender<String>,
-    ) -> CodegenResult<()> {
-        do_souper_harvest(&self.func, out);
-        Ok(())
-    }
+    ) -> CodegenResult<()> { unreachable!() 
+
+
+}
 
     /// Run optimizations via the egraph infrastructure.
     pub fn egraph_pass<'a, FOI>(

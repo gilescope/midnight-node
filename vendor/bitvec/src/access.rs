@@ -94,9 +94,9 @@ where <Self as Radium>::Item: BitRegister
 	/// All bits in `*self` corresponding to `1` bits in the `mask` are
 	/// inverted; all others retain their original value.
 	#[inline]
-	fn invert_bits(&self, mask: BitMask<Self::Item>) -> Self::Item {
-		self.fetch_xor(mask.into_inner(), Ordering::Relaxed)
-	}
+	fn invert_bits(&self, mask: BitMask<Self::Item>) -> Self::Item { unreachable!() 
+
+}
 
 	/// Writes a value to one bit in a memory element, returning the previous
 	/// value.
@@ -155,14 +155,14 @@ where <Self as Radium>::Item: BitRegister
 	#[inline]
 	fn get_writers(
 		value: bool,
-	) -> for<'a> fn(&'a Self, BitMask<Self::Item>) -> Self::Item {
-		if value {
-			Self::set_bits
-		}
-		else {
-			Self::clear_bits
-		}
-	}
+	) -> for<'a> fn(&'a Self, BitMask<Self::Item>) -> Self::Item { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<A> BitAccess for A

@@ -83,12 +83,12 @@ impl RootCertStore {
     /// [RFC 5280 A.1], including the outer `SEQUENCE`.
     ///
     /// [RFC 5280 A.1]: https://www.rfc-editor.org/rfc/rfc5280#appendix-A.1
-    pub fn subjects(&self) -> Vec<DistinguishedName> {
-        self.roots
-            .iter()
-            .map(|ta| DistinguishedName::in_sequence(ta.subject.as_ref()))
-            .collect()
-    }
+    pub fn subjects(&self) -> Vec<DistinguishedName> { unreachable!() 
+
+
+
+
+}
 
     /// Return true if there are no certificates.
     pub fn is_empty(&self) -> bool {

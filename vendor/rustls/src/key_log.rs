@@ -43,9 +43,9 @@ pub trait KeyLog: Debug + Send + Sync {
     /// If `will_log` returns true then `log` will be called with the secret.
     /// Otherwise, `log` will not be called for the secret. This is a
     /// performance optimization.
-    fn will_log(&self, _label: &str) -> bool {
-        true
-    }
+    fn will_log(&self, _label: &str) -> bool { unreachable!() 
+
+}
 }
 
 /// KeyLog that does exactly nothing.

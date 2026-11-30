@@ -30,70 +30,70 @@ impl TranscriptHash for Blake2bState {
 }
 
 impl<T: TranscriptHash<Input = Vec<u8>>> Hashable<T> for u32 {
-    fn to_input(&self) -> Vec<u8> {
-        self.to_le_bytes().to_vec()
-    }
+    fn to_input(&self) -> Vec<u8> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_le_bytes().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = [0u8; 4];
-        buffer.read_exact(&mut bytes)?;
-        Ok(u32::from_le_bytes(bytes))
-    }
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
 impl Hashable<Blake2bState> for G1 {
     /// Converts it to compressed form in bytes
-    fn to_input(&self) -> Vec<u8> {
-        Hashable::to_bytes(self)
-    }
+    fn to_input(&self) -> Vec<u8> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        <Self as GroupEncoding>::to_bytes(self).as_ref().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = <Self as GroupEncoding>::Repr::default();
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
+}
 
-        Option::from(Self::from_bytes(&bytes))
-            .ok_or_else(|| io::Error::other("Invalid BN point encoding in proof"))
-    }
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
 impl Hashable<Blake2bState> for Fr {
-    fn to_input(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+    fn to_input(&self) -> Vec<u8> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = <Self as PrimeField>::Repr::default();
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
+}
 
-        Option::from(Self::from_repr(bytes))
-            .ok_or_else(|| io::Error::other("Invalid BN scalar encoding in proof"))
-    }
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
 impl Sampleable<Blake2bState> for Fr {
-    fn sample(hash_output: Vec<u8>) -> Self {
-        assert!(hash_output.len() <= 64);
-        let mut bytes = [0u8; 64];
-        bytes[..hash_output.len()].copy_from_slice(&hash_output);
-        Fr::from_uniform_bytes(&bytes)
-    }
+    fn sample(hash_output: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // //////////////////////////////////////////////////////////

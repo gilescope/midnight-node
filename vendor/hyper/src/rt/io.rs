@@ -311,13 +311,13 @@ impl<'data> ReadBuf<'data> {
 }
 
 impl fmt::Debug for ReadBuf<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ReadBuf")
-            .field("filled", &self.filled)
-            .field("init", &self.init)
-            .field("capacity", &self.capacity())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ReadBufCursor<'_> {
@@ -413,9 +413,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: ReadBufCursor<'_>,
-    ) -> Poll<std::io::Result<()>> {
-        pin_as_deref_mut(self).poll_read(cx, buf)
-    }
+    ) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 }
 
 macro_rules! deref_async_write {
@@ -470,35 +470,35 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<std::io::Result<usize>> {
-        pin_as_deref_mut(self).poll_write(cx, buf)
-    }
+    ) -> Poll<std::io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[std::io::IoSlice<'_>],
-    ) -> Poll<std::io::Result<usize>> {
-        pin_as_deref_mut(self).poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<std::io::Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        (**self).is_write_vectored()
-    }
+}
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
-        pin_as_deref_mut(self).poll_flush(cx)
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
-        pin_as_deref_mut(self).poll_shutdown(cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 }
 
 /// Polyfill for Pin::as_deref_mut()
 /// TODO: use Pin::as_deref_mut() instead once stabilized
-fn pin_as_deref_mut<P: DerefMut>(pin: Pin<&mut Pin<P>>) -> Pin<&mut P::Target> {
-    // SAFETY: we go directly from Pin<&mut Pin<P>> to Pin<&mut P::Target>, without moving or
-    // giving out the &mut Pin<P> in the process. See Pin::as_deref_mut() for more detail.
-    unsafe { pin.get_unchecked_mut() }.as_mut()
+fn pin_as_deref_mut<P: DerefMut>(pin: Pin<&mut Pin<P>>) -> Pin<&mut P::Target> { unreachable!() 
+
+
+
 }

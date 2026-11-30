@@ -232,17 +232,17 @@ where
 		best_block_hash: Block::Hash,
 		finalized_hash: Block::Hash,
 		finality_timeout_threshold: Option<usize>,
-	) -> (Self, [ForkAwareTxPoolTask; 2]) {
-		Self::new_test_with_limits(
-			pool_api,
-			best_block_hash,
-			finalized_hash,
-			Options::default().ready,
-			Options::default().future,
-			usize::MAX,
-			finality_timeout_threshold,
-		)
-	}
+	) -> (Self, [ForkAwareTxPoolTask; 2]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create new fork aware transaction pool with given limits and with provided shared instance
 	/// of `ChainApi` intended for tests.
@@ -254,78 +254,78 @@ where
 		future_limits: crate::PoolLimit,
 		mempool_max_transactions_count: usize,
 		finality_timeout_threshold: Option<usize>,
-	) -> (Self, [ForkAwareTxPoolTask; 2]) {
-		let (listener, listener_task) = MultiViewListener::new_with_worker(Default::default());
-		let listener = Arc::new(listener);
+	) -> (Self, [ForkAwareTxPoolTask; 2]) { unreachable!() 
 
-		let (import_notification_sink, import_notification_sink_task) =
-			MultiViewImportNotificationSink::new_with_worker();
 
-		let (mempool, mempool_task) = TxMemPool::new(
-			pool_api.clone(),
-			listener.clone(),
-			Default::default(),
-			mempool_max_transactions_count,
-			ready_limits.total_bytes + future_limits.total_bytes,
-		);
-		let mempool = Arc::from(mempool);
 
-		let (dropped_stream_controller, dropped_stream) =
-			MultiViewDroppedWatcherController::<ChainApi>::new();
 
-		let view_store = Arc::new(ViewStore::new(
-			pool_api.clone(),
-			listener,
-			dropped_stream_controller,
-			import_notification_sink.clone(),
-		));
 
-		let dropped_monitor_task = Self::dropped_monitor_task(
-			dropped_stream,
-			mempool.clone(),
-			view_store.clone(),
-			import_notification_sink.clone(),
-		);
 
-		let combined_tasks = async move {
-			tokio::select! {
-				_ = listener_task => {},
-				_ = import_notification_sink_task => {},
-				_ = dropped_monitor_task => {}
-			}
-		}
-		.boxed();
 
-		let options = Options { ready: ready_limits, future: future_limits, ..Default::default() };
 
-		(
-			Self {
-				mempool,
-				api: pool_api,
-				view_store,
-				ready_poll: Arc::from(Mutex::from(ReadyPoll::new())),
-				enactment_state: Arc::new(Mutex::new(EnactmentState::new(
-					best_block_hash,
-					finalized_hash,
-				))),
-				revalidation_queue: Arc::from(revalidation_worker::RevalidationQueue::new()),
-				import_notification_sink,
-				options,
-				is_validator: false.into(),
-				metrics: Default::default(),
-				events_metrics_collector: EventsMetricsCollector::default(),
-				finality_timeout_threshold: finality_timeout_threshold
-					.unwrap_or(FINALITY_TIMEOUT_THRESHOLD),
-				included_transactions: Default::default(),
-				submit_stats: DurationSlidingStats::new(Duration::from_secs(STAT_SLIDING_WINDOW)),
-				submit_and_watch_stats: DurationSlidingStats::new(Duration::from_secs(
-					STAT_SLIDING_WINDOW,
-				)),
-			}
-			.inject_initial_view(best_block_hash),
-			[combined_tasks, mempool_task],
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Monitors the stream of dropped transactions and removes them from the mempool and
 	/// view_store.
@@ -499,9 +499,9 @@ where
 	}
 
 	/// Provides a status for all views at the tips of the forks.
-	pub fn status_all(&self) -> HashMap<Block::Hash, PoolStatus> {
-		self.view_store.status()
-	}
+	pub fn status_all(&self) -> HashMap<Block::Hash, PoolStatus> { unreachable!() 
+
+}
 
 	/// Provides a number of views at the tips of the forks.
 	pub fn active_views_count(&self) -> usize {
@@ -544,9 +544,9 @@ where
 	pub fn futures_at(
 		&self,
 		at: Block::Hash,
-	) -> Option<Vec<Transaction<ExtrinsicHash<ChainApi>, ExtrinsicFor<ChainApi>>>> {
-		self.view_store.futures_at(at)
-	}
+	) -> Option<Vec<Transaction<ExtrinsicHash<ChainApi>, ExtrinsicFor<ChainApi>>>> { unreachable!() 
+
+}
 
 	/// Returns a best-effort set of ready transactions for a given block, without executing full
 	/// maintain process.
@@ -893,9 +893,9 @@ where
 	/// Number of notified items in import_notification_sink.
 	///
 	/// Internal detail, exposed only for testing.
-	pub fn import_notification_sink_len(&self) -> usize {
-		self.import_notification_sink.notified_items_len()
-	}
+	pub fn import_notification_sink_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Converts the input view-to-statuses map into the output vector of statuses.

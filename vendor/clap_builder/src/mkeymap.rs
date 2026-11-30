@@ -62,12 +62,12 @@ impl PartialEq<str> for KeyType {
 }
 
 impl PartialEq<OsStr> for KeyType {
-    fn eq(&self, rhs: &OsStr) -> bool {
-        match self {
-            KeyType::Long(l) => l == rhs,
-            _ => false,
-        }
-    }
+    fn eq(&self, rhs: &OsStr) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<char> for KeyType {
@@ -127,10 +127,10 @@ impl MKeyMap {
     pub(crate) fn mut_args<F>(&mut self, f: F)
     where
         F: FnMut(Arg) -> Arg,
-    {
-        let mut args = std::mem::take(&mut self.args);
-        self.args.extend(args.drain(..).map(f));
-    }
+    { unreachable!() 
+
+
+}
 
     /// We need a lazy build here since some we may change args after creating
     /// the map, you can checkout who uses `args_mut`.
@@ -144,13 +144,13 @@ impl MKeyMap {
 
     /// Remove an arg in the graph by Id, usually used by `mut_arg`. Return
     /// `Some(arg)` if removed.
-    pub(crate) fn remove_by_name(&mut self, name: &str) -> Option<Arg> {
-        self.args
-            .iter()
-            .position(|arg| arg.id == name)
-            // since it's a cold function, using this wouldn't hurt much
-            .map(|i| self.args.remove(i))
-    }
+    pub(crate) fn remove_by_name(&mut self, name: &str) -> Option<Arg> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Index<&'_ KeyType> for MKeyMap {

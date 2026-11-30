@@ -64,24 +64,24 @@ impl<'i> Span<'i> {
     /// ```
     ///
     /// # Examples
-    pub fn get(&self, range: impl RangeBounds<usize>) -> Option<Span<'i>> {
-        let start = match range.start_bound() {
-            Bound::Included(offset) => *offset,
-            Bound::Excluded(offset) => *offset + 1,
-            Bound::Unbounded => 0,
-        };
-        let end = match range.end_bound() {
-            Bound::Included(offset) => *offset + 1,
-            Bound::Excluded(offset) => *offset,
-            Bound::Unbounded => self.as_str().len(),
-        };
+    pub fn get(&self, range: impl RangeBounds<usize>) -> Option<Span<'i>> { unreachable!() 
 
-        self.as_str().get(start..end).map(|_| Span {
-            input: self.input,
-            start: self.start + start,
-            end: self.start + end,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the `Span`'s start byte position as a `usize`.
     ///
@@ -169,12 +169,12 @@ impl<'i> Span<'i> {
     /// assert_eq!(span.split(), (start, end));
     /// ```
     #[inline]
-    pub fn split(self) -> (position::Position<'i>, position::Position<'i>) {
-        let pos1 = position::Position::new_internal(self.input, self.start);
-        let pos2 = position::Position::new_internal(self.input, self.end);
+    pub fn split(self) -> (position::Position<'i>, position::Position<'i>) { unreachable!() 
 
-        (pos1, pos2)
-    }
+
+
+
+}
 
     /// Captures a slice from the `&str` defined by the `Span`.
     ///
@@ -216,9 +216,9 @@ impl<'i> Span<'i> {
     /// let span = Span::new(input, 1, 7).unwrap();
     /// assert_eq!(span.get_input(), input);
     /// ```
-    pub fn get_input(&self) -> &'i str {
-        self.input
-    }
+    pub fn get_input(&self) -> &'i str { unreachable!() 
+
+}
 
     /// Iterates over all lines (partially) covered by this span. Yielding a `&str` for each line.
     ///
@@ -271,29 +271,29 @@ impl<'i> Span<'i> {
 }
 
 impl fmt::Debug for Span<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let range = self.start..self.end;
-        f.debug_struct("Span")
-            .field("str", &self.as_str())
-            .field("range", &range)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'i> PartialEq for Span<'i> {
-    fn eq(&self, other: &Span<'i>) -> bool {
-        ptr::eq(self.input, other.input) && self.start == other.start && self.end == other.end
-    }
+    fn eq(&self, other: &Span<'i>) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Span<'_> {}
 
 impl Hash for Span<'_> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (self.input as *const str).hash(state);
-        self.start.hash(state);
-        self.end.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 /// Merges two spans into one.
@@ -337,18 +337,18 @@ impl Hash for Span<'_> {
 /// let merged = merge_spans(&span1, &span2);
 /// assert!(merged.is_none());
 /// ```
-pub fn merge_spans<'i>(a: &Span<'i>, b: &Span<'i>) -> Option<Span<'i>> {
-    if a.end() >= b.start() && a.start() <= b.end() {
-        // The spans overlap or are contiguous, so they can be merged.
-        Span::new(
-            a.get_input(),
-            core::cmp::min(a.start(), b.start()),
-            core::cmp::max(a.end(), b.end()),
-        )
-    } else {
-        // The spans don't overlap and aren't contiguous, so they can't be merged.
-        None
-    }
+pub fn merge_spans<'i>(a: &Span<'i>, b: &Span<'i>) -> Option<Span<'i>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Line iterator for Spans, created by [`Span::lines_span()`].

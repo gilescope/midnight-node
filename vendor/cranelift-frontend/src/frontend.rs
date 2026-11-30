@@ -228,18 +228,18 @@ pub enum UseVariableError {
 }
 
 impl fmt::Display for UseVariableError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            UseVariableError::UsedBeforeDeclared(variable) => {
-                write!(
-                    f,
-                    "variable {} was used before it was defined",
-                    variable.index()
-                )?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for UseVariableError {}
@@ -259,28 +259,28 @@ pub enum DefVariableError {
 }
 
 impl fmt::Display for DefVariableError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            DefVariableError::TypeMismatch(variable, value) => {
-                write!(
-                    f,
-                    "the types of variable {} and value {} are not the same.
-                    The `Value` supplied to `def_var` must be of the same type as
-                    the variable was declared to be of in `declare_var`.",
-                    variable.index(),
-                    value.as_u32()
-                )?;
-            }
-            DefVariableError::DefinedBeforeDeclared(variable) => {
-                write!(
-                    f,
-                    "the value of variable {} was declared before it was defined",
-                    variable.index()
-                )?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This module allows you to create a function in Cranelift IR in a straightforward way, hiding
@@ -402,10 +402,10 @@ impl<'a> FunctionBuilder<'a> {
     /// translation, but for frontends where this is impractical to do, this
     /// function can be used at the end of translating all blocks to ensure
     /// that everything is sealed.
-    pub fn seal_all_blocks(&mut self) {
-        let side_effects = self.func_ctx.ssa.seal_all_blocks(self.func);
-        self.handle_ssa_side_effects(side_effects);
-    }
+    pub fn seal_all_blocks(&mut self) { unreachable!() 
+
+
+}
 
     /// Declares the type of a variable.
     ///
@@ -562,32 +562,32 @@ impl<'a> FunctionBuilder<'a> {
 
     /// Creates a sized stack slot in the function, to be used by [`stack_load`](InstBuilder::stack_load),
     /// [`stack_store`](InstBuilder::stack_store) and [`stack_addr`](InstBuilder::stack_addr) instructions.
-    pub fn create_sized_stack_slot(&mut self, data: StackSlotData) -> StackSlot {
-        self.func.create_sized_stack_slot(data)
-    }
+    pub fn create_sized_stack_slot(&mut self, data: StackSlotData) -> StackSlot { unreachable!() 
+
+}
 
     /// Creates a dynamic stack slot in the function, to be used by
     /// [`dynamic_stack_load`](InstBuilder::dynamic_stack_load),
     /// [`dynamic_stack_store`](InstBuilder::dynamic_stack_store) and
     /// [`dynamic_stack_addr`](InstBuilder::dynamic_stack_addr) instructions.
-    pub fn create_dynamic_stack_slot(&mut self, data: DynamicStackSlotData) -> DynamicStackSlot {
-        self.func.create_dynamic_stack_slot(data)
-    }
+    pub fn create_dynamic_stack_slot(&mut self, data: DynamicStackSlotData) -> DynamicStackSlot { unreachable!() 
+
+}
 
     /// Adds a signature which can later be used to declare an external function import.
-    pub fn import_signature(&mut self, signature: Signature) -> SigRef {
-        self.func.import_signature(signature)
-    }
+    pub fn import_signature(&mut self, signature: Signature) -> SigRef { unreachable!() 
+
+}
 
     /// Declare an external function import.
-    pub fn import_function(&mut self, data: ExtFuncData) -> FuncRef {
-        self.func.import_function(data)
-    }
+    pub fn import_function(&mut self, data: ExtFuncData) -> FuncRef { unreachable!() 
+
+}
 
     /// Declares a global value accessible to the function.
-    pub fn create_global_value(&mut self, data: GlobalValueData) -> GlobalValue {
-        self.func.create_global_value(data)
-    }
+    pub fn create_global_value(&mut self, data: GlobalValueData) -> GlobalValue { unreachable!() 
+
+}
 
     /// Returns an object with the [`InstBuilder`]
     /// trait that allows to conveniently append an instruction to the current [`Block`] being built.
@@ -741,9 +741,9 @@ impl<'a> FunctionBuilder<'a> {
 
     /// Retrieves the signature with reference `sigref` previously added with
     /// [`import_signature`](Self::import_signature).
-    pub fn signature(&self, sigref: SigRef) -> Option<&Signature> {
-        self.func.dfg.signatures.get(sigref)
-    }
+    pub fn signature(&self, sigref: SigRef) -> Option<&Signature> { unreachable!() 
+
+}
 
     /// Creates a parameter for a specific [`Block`] by appending it to the list of already existing
     /// parameters.
@@ -823,25 +823,25 @@ impl<'a> FunctionBuilder<'a> {
         dest: Value,
         src: Value,
         size: Value,
-    ) {
-        let pointer_type = config.pointer_type();
-        let signature = {
-            let mut s = Signature::new(config.default_call_conv);
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.returns.push(AbiParam::new(pointer_type));
-            self.import_signature(s)
-        };
+    ) { unreachable!() 
 
-        let libc_memcpy = self.import_function(ExtFuncData {
-            name: ExternalName::LibCall(LibCall::Memcpy),
-            signature,
-            colocated: false,
-        });
 
-        self.ins().call(libc_memcpy, &[dest, src, size]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Optimised memcpy or memmove for small copies.
     ///
@@ -861,59 +861,59 @@ impl<'a> FunctionBuilder<'a> {
         src_align: u8,
         non_overlapping: bool,
         mut flags: MemFlags,
-    ) {
-        // Currently the result of guess work, not actual profiling.
-        const THRESHOLD: u64 = 4;
+    ) { unreachable!() 
 
-        if size == 0 {
-            return;
-        }
 
-        let access_size = greatest_divisible_power_of_two(size);
-        assert!(
-            access_size.is_power_of_two(),
-            "`size` is not a power of two"
-        );
-        assert!(
-            access_size >= u64::from(::core::cmp::min(src_align, dest_align)),
-            "`size` is smaller than `dest` and `src`'s alignment value."
-        );
 
-        let (access_size, int_type) = if access_size <= 8 {
-            (access_size, Type::int((access_size * 8) as u16).unwrap())
-        } else {
-            (8, types::I64)
-        };
 
-        let load_and_store_amount = size / access_size;
 
-        if load_and_store_amount > THRESHOLD {
-            let size_value = self.ins().iconst(config.pointer_type(), size as i64);
-            if non_overlapping {
-                self.call_memcpy(config, dest, src, size_value);
-            } else {
-                self.call_memmove(config, dest, src, size_value);
-            }
-            return;
-        }
 
-        if u64::from(src_align) >= access_size && u64::from(dest_align) >= access_size {
-            flags.set_aligned();
-        }
 
-        // Load all of the memory first. This is necessary in case `dest` overlaps.
-        // It can also improve performance a bit.
-        let registers: smallvec::SmallVec<[_; THRESHOLD as usize]> = (0..load_and_store_amount)
-            .map(|i| {
-                let offset = (access_size * i) as i32;
-                (self.ins().load(int_type, flags, src, offset), offset)
-            })
-            .collect();
 
-        for (value, offset) in registers {
-            self.ins().store(flags, value, dest, offset);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calls libc.memset
     ///
@@ -924,26 +924,26 @@ impl<'a> FunctionBuilder<'a> {
         buffer: Value,
         ch: Value,
         size: Value,
-    ) {
-        let pointer_type = config.pointer_type();
-        let signature = {
-            let mut s = Signature::new(config.default_call_conv);
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(types::I32));
-            s.params.push(AbiParam::new(pointer_type));
-            s.returns.push(AbiParam::new(pointer_type));
-            self.import_signature(s)
-        };
+    ) { unreachable!() 
 
-        let libc_memset = self.import_function(ExtFuncData {
-            name: ExternalName::LibCall(LibCall::Memset),
-            signature,
-            colocated: false,
-        });
 
-        let ch = self.ins().uextend(types::I32, ch);
-        self.ins().call(libc_memset, &[buffer, ch, size]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calls libc.memset
     ///
@@ -956,60 +956,60 @@ impl<'a> FunctionBuilder<'a> {
         size: u64,
         buffer_align: u8,
         mut flags: MemFlags,
-    ) {
-        // Currently the result of guess work, not actual profiling.
-        const THRESHOLD: u64 = 4;
+    ) { unreachable!() 
 
-        if size == 0 {
-            return;
-        }
 
-        let access_size = greatest_divisible_power_of_two(size);
-        assert!(
-            access_size.is_power_of_two(),
-            "`size` is not a power of two"
-        );
-        assert!(
-            access_size >= u64::from(buffer_align),
-            "`size` is smaller than `dest` and `src`'s alignment value."
-        );
 
-        let (access_size, int_type) = if access_size <= 8 {
-            (access_size, Type::int((access_size * 8) as u16).unwrap())
-        } else {
-            (8, types::I64)
-        };
 
-        let load_and_store_amount = size / access_size;
 
-        if load_and_store_amount > THRESHOLD {
-            let ch = self.ins().iconst(types::I8, i64::from(ch));
-            let size = self.ins().iconst(config.pointer_type(), size as i64);
-            self.call_memset(config, buffer, ch, size);
-        } else {
-            if u64::from(buffer_align) >= access_size {
-                flags.set_aligned();
-            }
 
-            let ch = u64::from(ch);
-            let raw_value = if int_type == types::I64 {
-                ch * 0x0101010101010101_u64
-            } else if int_type == types::I32 {
-                ch * 0x01010101_u64
-            } else if int_type == types::I16 {
-                (ch << 8) | ch
-            } else {
-                assert_eq!(int_type, types::I8);
-                ch
-            };
 
-            let value = self.ins().iconst(int_type, raw_value as i64);
-            for i in 0..load_and_store_amount {
-                let offset = (access_size * i) as i32;
-                self.ins().store(flags, value, buffer, offset);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calls libc.memmove
     ///
@@ -1021,25 +1021,25 @@ impl<'a> FunctionBuilder<'a> {
         dest: Value,
         source: Value,
         size: Value,
-    ) {
-        let pointer_type = config.pointer_type();
-        let signature = {
-            let mut s = Signature::new(config.default_call_conv);
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.returns.push(AbiParam::new(pointer_type));
-            self.import_signature(s)
-        };
+    ) { unreachable!() 
 
-        let libc_memmove = self.import_function(ExtFuncData {
-            name: ExternalName::LibCall(LibCall::Memmove),
-            signature,
-            colocated: false,
-        });
 
-        self.ins().call(libc_memmove, &[dest, source, size]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calls libc.memcmp
     ///
@@ -1055,27 +1055,27 @@ impl<'a> FunctionBuilder<'a> {
         left: Value,
         right: Value,
         size: Value,
-    ) -> Value {
-        let pointer_type = config.pointer_type();
-        let signature = {
-            let mut s = Signature::new(config.default_call_conv);
-            s.params.reserve(3);
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.params.push(AbiParam::new(pointer_type));
-            s.returns.push(AbiParam::new(types::I32));
-            self.import_signature(s)
-        };
+    ) -> Value { unreachable!() 
 
-        let libc_memcmp = self.import_function(ExtFuncData {
-            name: ExternalName::LibCall(LibCall::Memcmp),
-            signature,
-            colocated: false,
-        });
 
-        let call = self.ins().call(libc_memcmp, &[left, right, size]);
-        self.func.dfg.first_result(call)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Optimised [`Self::call_memcmp`] for small copies.
     ///
@@ -1099,66 +1099,66 @@ impl<'a> FunctionBuilder<'a> {
         left_align: std::num::NonZeroU8,
         right_align: std::num::NonZeroU8,
         flags: MemFlags,
-    ) -> Value {
-        use IntCC::*;
-        let (zero_cc, empty_imm) = match int_cc {
-            //
-            Equal => (Equal, 1),
-            NotEqual => (NotEqual, 0),
+    ) -> Value { unreachable!() 
 
-            UnsignedLessThan => (SignedLessThan, 0),
-            UnsignedGreaterThanOrEqual => (SignedGreaterThanOrEqual, 1),
-            UnsignedGreaterThan => (SignedGreaterThan, 0),
-            UnsignedLessThanOrEqual => (SignedLessThanOrEqual, 1),
 
-            SignedLessThan
-            | SignedGreaterThanOrEqual
-            | SignedGreaterThan
-            | SignedLessThanOrEqual => {
-                panic!("Signed comparison {int_cc} not supported by memcmp")
-            }
-        };
 
-        if size == 0 {
-            return self.ins().iconst(types::I8, empty_imm);
-        }
 
-        // Future work could consider expanding this to handle more-complex scenarios.
-        if let Some(small_type) = size.try_into().ok().and_then(Type::int_with_byte_size) {
-            if let Equal | NotEqual = zero_cc {
-                let mut left_flags = flags;
-                if size == left_align.get() as u64 {
-                    left_flags.set_aligned();
-                }
-                let mut right_flags = flags;
-                if size == right_align.get() as u64 {
-                    right_flags.set_aligned();
-                }
-                let left_val = self.ins().load(small_type, left_flags, left, 0);
-                let right_val = self.ins().load(small_type, right_flags, right, 0);
-                return self.ins().icmp(int_cc, left_val, right_val);
-            } else if small_type == types::I8 {
-                // Once the big-endian loads from wasmtime#2492 are implemented in
-                // the backends, we could easily handle comparisons for more sizes here.
-                // But for now, just handle single bytes where we don't need to worry.
 
-                let mut aligned_flags = flags;
-                aligned_flags.set_aligned();
-                let left_val = self.ins().load(small_type, aligned_flags, left, 0);
-                let right_val = self.ins().load(small_type, aligned_flags, right, 0);
-                return self.ins().icmp(int_cc, left_val, right_val);
-            }
-        }
 
-        let pointer_type = config.pointer_type();
-        let size = self.ins().iconst(pointer_type, size as i64);
-        let cmp = self.call_memcmp(config, left, right, size);
-        self.ins().icmp_imm(zero_cc, cmp, 0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn greatest_divisible_power_of_two(size: u64) -> u64 {
-    (size as i64 & -(size as i64)) as u64
+fn greatest_divisible_power_of_two(size: u64) -> u64 { unreachable!() 
+
 }
 
 // Helper functions

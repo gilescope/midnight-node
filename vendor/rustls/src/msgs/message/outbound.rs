@@ -18,9 +18,9 @@ pub struct OutboundPlainMessage<'a> {
 }
 
 impl OutboundPlainMessage<'_> {
-    pub(crate) fn encoded_len(&self, record_layer: &RecordLayer) -> usize {
-        HEADER_SIZE + record_layer.encrypted_len(self.payload.len())
-    }
+    pub(crate) fn encoded_len(&self, record_layer: &RecordLayer) -> usize { unreachable!() 
+
+}
 
     pub(crate) fn to_unencrypted_opaque(&self) -> OutboundOpaqueMessage {
         let mut payload = PrefixedPayload::with_capacity(self.payload.len());
@@ -70,9 +70,9 @@ impl<'a> OutboundChunks<'a> {
     }
 
     /// Create a payload with a single empty slice
-    pub fn new_empty() -> Self {
-        Self::Single(&[])
-    }
+    pub fn new_empty() -> Self { unreachable!() 
+
+}
 
     /// Flatten the slice of byte slices to an owned vector of bytes
     pub fn to_vec(&self) -> Vec<u8> {
@@ -175,19 +175,19 @@ impl OutboundOpaqueMessage {
     ///
     /// `MessageError` allows callers to distinguish between valid prefixes (might
     /// become valid if we read more data) and invalid data.
-    pub fn read(r: &mut Reader<'_>) -> Result<Self, MessageError> {
-        let (typ, version, len) = read_opaque_message_header(r)?;
+    pub fn read(r: &mut Reader<'_>) -> Result<Self, MessageError> { unreachable!() 
 
-        let content = r
-            .take(len as usize)
-            .ok_or(MessageError::TooShortForLength)?;
 
-        Ok(Self {
-            typ,
-            version,
-            payload: PrefixedPayload::from(content),
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode(self) -> Vec<u8> {
         let length = self.payload.len() as u16;
@@ -202,13 +202,13 @@ impl OutboundOpaqueMessage {
     ///
     /// This should only be used for messages that are known to be in plaintext. Otherwise, the
     /// `OutboundOpaqueMessage` should be decrypted into a `PlainMessage` using a `MessageDecrypter`.
-    pub fn into_plain_message(self) -> PlainMessage {
-        PlainMessage {
-            version: self.version,
-            typ: self.typ,
-            payload: Payload::Owned(self.payload.as_ref().to_vec()),
-        }
-    }
+    pub fn into_plain_message(self) -> PlainMessage { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -229,9 +229,9 @@ impl PrefixedPayload {
         chunks.copy_to_vec(&mut self.0)
     }
 
-    pub fn truncate(&mut self, len: usize) {
-        self.0.truncate(len + HEADER_SIZE)
-    }
+    pub fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.0.len() - HEADER_SIZE
@@ -239,9 +239,9 @@ impl PrefixedPayload {
 }
 
 impl AsRef<[u8]> for PrefixedPayload {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[HEADER_SIZE..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for PrefixedPayload {
@@ -257,18 +257,18 @@ impl<'a> Extend<&'a u8> for PrefixedPayload {
 }
 
 impl From<&[u8]> for PrefixedPayload {
-    fn from(content: &[u8]) -> Self {
-        let mut payload = Vec::with_capacity(HEADER_SIZE + content.len());
-        payload.extend(&[0u8; HEADER_SIZE]);
-        payload.extend(content);
-        Self(payload)
-    }
+    fn from(content: &[u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const N: usize> From<&[u8; N]> for PrefixedPayload {
-    fn from(content: &[u8; N]) -> Self {
-        Self::from(&content[..])
-    }
+    fn from(content: &[u8; N]) -> Self { unreachable!() 
+
+}
 }
 
 pub(crate) fn read_opaque_message_header(

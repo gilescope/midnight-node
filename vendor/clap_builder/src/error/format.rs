@@ -37,22 +37,22 @@ pub trait ErrorFormatter: Sized {
 pub struct KindFormatter;
 
 impl ErrorFormatter for KindFormatter {
-    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {
-        use std::fmt::Write as _;
-        let styles = &error.inner.styles;
+    fn format_error(error: &crate::error::Error<Self>) -> StyledStr { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        start_error(&mut styled, styles);
-        if let Some(msg) = error.kind().as_str() {
-            styled.push_str(msg);
-        } else if let Some(source) = error.inner.source.as_ref() {
-            let _ = write!(styled, "{source}");
-        } else {
-            styled.push_str("unknown cause");
-        }
-        styled.push_str("\n");
-        styled
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Richly formatted error context

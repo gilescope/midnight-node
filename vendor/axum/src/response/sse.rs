@@ -63,27 +63,27 @@ impl<S> Sse<S> {
     where
         S: TryStream<Ok = Event> + Send + 'static,
         S::Error: Into<BoxError>,
-    {
-        Sse { stream }
-    }
+    { unreachable!() 
+
+}
 
     /// Configure the interval between keep-alive messages.
     ///
     /// Defaults to no keep-alive messages.
     #[cfg(feature = "tokio")]
-    pub fn keep_alive(self, keep_alive: KeepAlive) -> Sse<KeepAliveStream<S>> {
-        Sse {
-            stream: KeepAliveStream::new(keep_alive, self.stream),
-        }
-    }
+    pub fn keep_alive(self, keep_alive: KeepAlive) -> Sse<KeepAliveStream<S>> { unreachable!() 
+
+
+
+}
 }
 
 impl<S> fmt::Debug for Sse<S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Sse")
-            .field("stream", &format_args!("{}", std::any::type_name::<S>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<S, E> IntoResponse for Sse<S>
@@ -91,18 +91,18 @@ where
     S: Stream<Item = Result<Event, E>> + Send + 'static,
     E: Into<BoxError>,
 {
-    fn into_response(self) -> Response {
-        (
-            [
-                (http::header::CONTENT_TYPE, mime::TEXT_EVENT_STREAM.as_ref()),
-                (http::header::CACHE_CONTROL, "no-cache"),
-            ],
-            Body::new(SseBody {
-                event_stream: SyncWrapper::new(self.stream),
-            }),
-        )
-            .into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -122,15 +122,15 @@ where
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
-        let this = self.project();
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
 
-        match ready!(this.event_stream.get_pin_mut().poll_next(cx)) {
-            Some(Ok(event)) => Poll::Ready(Some(Ok(Frame::data(event.finalize())))),
-            Some(Err(error)) => Poll::Ready(Some(Err(error))),
-            None => Poll::Ready(None),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 /// The state of an event's buffer.
@@ -153,18 +153,18 @@ impl Buffer {
     ///
     /// If the buffer was finalized, this method creates
     /// a new active buffer with the previous contents.
-    fn as_mut(&mut self) -> &mut BytesMut {
-        match self {
-            Buffer::Active(bytes_mut) => bytes_mut,
-            Buffer::Finalized(bytes) => {
-                *self = Buffer::Active(BytesMut::from(mem::take(bytes)));
-                match self {
-                    Buffer::Active(bytes_mut) => bytes_mut,
-                    Buffer::Finalized(_) => unreachable!(),
-                }
-            }
-        }
-    }
+    fn as_mut(&mut self) -> &mut BytesMut { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Server-sent event
@@ -213,12 +213,12 @@ impl Event {
     /// - [`Self::json_data`] can be used as a shortcut to write `json` data
     ///
     /// Turn it into an [`Event`] again using [`EventDataWriter::into_event`].
-    pub fn into_data_writer(self) -> EventDataWriter {
-        EventDataWriter {
-            event: self,
-            data_written: false,
-        }
-    }
+    pub fn into_data_writer(self) -> EventDataWriter { unreachable!() 
+
+
+
+
+}
 
     /// Set the event's data data field(s) (`data: <content>`)
     ///
@@ -236,11 +236,11 @@ impl Event {
     pub fn data<T>(self, data: T) -> Self
     where
         T: AsRef<str>,
-    {
-        let mut writer = self.into_data_writer();
-        let _ = writer.write_str(data.as_ref());
-        writer.into_event()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Set the event's data field to a value serialized as unformatted JSON (`data: <content>`).
     ///
@@ -255,25 +255,25 @@ impl Event {
     pub fn json_data<T>(self, data: T) -> Result<Self, axum_core::Error>
     where
         T: serde_core::Serialize,
-    {
-        struct JsonWriter<'a>(&'a mut EventDataWriter);
-        impl std::io::Write for JsonWriter<'_> {
-            #[inline]
-            fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-                Ok(self.0.write_buf(buf))
-            }
-            fn flush(&mut self) -> std::io::Result<()> {
-                Ok(())
-            }
-        }
+    { unreachable!() 
 
-        let mut writer = self.into_data_writer();
 
-        let json_writer = JsonWriter(&mut writer);
-        serde_json::to_writer(json_writer, &data).map_err(axum_core::Error::new)?;
 
-        Ok(writer.into_event())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the event's comment field (`:<comment-text>`).
     ///
@@ -288,10 +288,10 @@ impl Event {
     pub fn comment<T>(mut self, comment: T) -> Event
     where
         T: AsRef<str>,
-    {
-        self.field("", comment.as_ref());
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the event's name field (`event:<event-name>`).
     ///
@@ -310,16 +310,16 @@ impl Event {
     pub fn event<T>(mut self, event: T) -> Event
     where
         T: AsRef<str>,
-    {
-        if self.flags.contains(EventFlags::HAS_EVENT) {
-            panic!("Called `Event::event` multiple times");
-        }
-        self.flags.insert(EventFlags::HAS_EVENT);
+    { unreachable!() 
 
-        self.field("event", event.as_ref());
 
-        self
-    }
+
+
+
+
+
+
+}
 
     /// Set the event's retry timeout field (`retry: <timeout>`).
     ///
@@ -330,37 +330,37 @@ impl Event {
     /// # Panics
     ///
     /// Panics if this function has already been called on this event.
-    pub fn retry(mut self, duration: Duration) -> Event {
-        if self.flags.contains(EventFlags::HAS_RETRY) {
-            panic!("Called `Event::retry` multiple times");
-        }
-        self.flags.insert(EventFlags::HAS_RETRY);
+    pub fn retry(mut self, duration: Duration) -> Event { unreachable!() 
 
-        let buffer = self.buffer.as_mut();
-        buffer.extend_from_slice(b"retry: ");
 
-        let secs = duration.as_secs();
-        let millis = duration.subsec_millis();
 
-        if secs > 0 {
-            // format seconds
-            buffer.extend_from_slice(itoa::Buffer::new().format(secs).as_bytes());
 
-            // pad milliseconds
-            if millis < 10 {
-                buffer.extend_from_slice(b"00");
-            } else if millis < 100 {
-                buffer.extend_from_slice(b"0");
-            }
-        }
 
-        // format milliseconds
-        buffer.extend_from_slice(itoa::Buffer::new().format(millis).as_bytes());
 
-        buffer.put_u8(b'\n');
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the event's identifier field (`id:<identifier>`).
     ///
@@ -377,48 +377,48 @@ impl Event {
     pub fn id<T>(mut self, id: T) -> Event
     where
         T: AsRef<str>,
-    {
-        if self.flags.contains(EventFlags::HAS_ID) {
-            panic!("Called `Event::id` multiple times");
-        }
-        self.flags.insert(EventFlags::HAS_ID);
+    { unreachable!() 
 
-        let id = id.as_ref().as_bytes();
-        assert_eq!(
-            memchr::memchr(b'\0', id),
-            None,
-            "Event ID cannot contain null characters",
-        );
 
-        self.field("id", id);
-        self
-    }
 
-    fn field(&mut self, name: &str, value: impl AsRef<[u8]>) {
-        let value = value.as_ref();
-        assert_eq!(
-            memchr::memchr2(b'\r', b'\n', value),
-            None,
-            "SSE field value cannot contain newlines or carriage returns",
-        );
 
-        let buffer = self.buffer.as_mut();
-        buffer.extend_from_slice(name.as_bytes());
-        buffer.put_u8(b':');
-        buffer.put_u8(b' ');
-        buffer.extend_from_slice(value);
-        buffer.put_u8(b'\n');
-    }
 
-    fn finalize(self) -> Bytes {
-        match self.buffer {
-            Buffer::Finalized(bytes) => bytes,
-            Buffer::Active(mut bytes_mut) => {
-                bytes_mut.put_u8(b'\n');
-                bytes_mut.freeze()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn field(&mut self, name: &str, value: impl AsRef<[u8]>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn finalize(self) -> Bytes { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl EventDataWriter {
@@ -426,62 +426,62 @@ impl EventDataWriter {
     ///
     /// In case any data was written by this instance
     /// it will also write the trailing `\n` character.
-    pub fn into_event(self) -> Event {
-        let mut event = self.event;
-        if self.data_written {
-            let _ = event.buffer.as_mut().write_char('\n');
-        }
-        event
-    }
+    pub fn into_event(self) -> Event { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl EventDataWriter {
     // Assumption: underlying writer never returns an error:
     // <https://docs.rs/bytes/latest/src/bytes/buf/writer.rs.html#79-82>
-    fn write_buf(&mut self, buf: &[u8]) -> usize {
-        if buf.is_empty() {
-            return 0;
-        }
+    fn write_buf(&mut self, buf: &[u8]) -> usize { unreachable!() 
 
-        let buffer = self.event.buffer.as_mut();
 
-        if !std::mem::replace(&mut self.data_written, true) {
-            if self.event.flags.contains(EventFlags::HAS_DATA) {
-                panic!("Called `Event::data*` multiple times");
-            }
 
-            let _ = buffer.write_str("data: ");
-            self.event.flags.insert(EventFlags::HAS_DATA);
-        }
 
-        let mut writer = buffer.writer();
 
-        let mut last_split = 0;
-        for delimiter in memchr::memchr2_iter(b'\n', b'\r', buf) {
-            let _ = writer.write_all(&buf[last_split..=delimiter]);
-            let _ = writer.write_all(b"data: ");
-            last_split = delimiter + 1;
-        }
-        let _ = writer.write_all(&buf[last_split..]);
 
-        buf.len()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Write for EventDataWriter {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        let _ = self.write_buf(s.as_bytes());
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl Default for Event {
-    fn default() -> Self {
-        Self {
-            buffer: Buffer::Active(BytesMut::new()),
-            flags: EventFlags::from_bits(0),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Copy, Clone, PartialEq)]
@@ -505,9 +505,9 @@ impl EventFlags {
         self.bits() & other.bits() == other.bits()
     }
 
-    fn insert(&mut self, other: Self) {
-        *self = Self::from_bits(self.bits() | other.bits());
-    }
+    fn insert(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 /// Configure the interval between keep-alive messages, the content
@@ -521,20 +521,20 @@ pub struct KeepAlive {
 
 impl KeepAlive {
     /// Create a new `KeepAlive`.
-    pub fn new() -> Self {
-        Self {
-            event: Event::DEFAULT_KEEP_ALIVE,
-            max_interval: Duration::from_secs(15),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Customize the interval between keep-alive messages.
     ///
     /// Default is 15 seconds.
-    pub fn interval(mut self, time: Duration) -> Self {
-        self.max_interval = time;
-        self
-    }
+    pub fn interval(mut self, time: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Customize the text of the keep-alive message.
     ///
@@ -547,9 +547,9 @@ impl KeepAlive {
     pub fn text<I>(self, text: I) -> Self
     where
         I: AsRef<str>,
-    {
-        self.event(Event::default().comment(text))
-    }
+    { unreachable!() 
+
+}
 
     /// Customize the event of the keep-alive message.
     ///
@@ -559,16 +559,16 @@ impl KeepAlive {
     ///
     /// Panics if `event` contains any newline or carriage returns, as they are not allowed in SSE
     /// comments.
-    pub fn event(mut self, event: Event) -> Self {
-        self.event = Event::finalized(event.finalize());
-        self
-    }
+    pub fn event(mut self, event: Event) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for KeepAlive {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "tokio")]
@@ -586,19 +586,19 @@ pin_project! {
 
 #[cfg(feature = "tokio")]
 impl<S> KeepAliveStream<S> {
-    fn new(keep_alive: KeepAlive, inner: S) -> Self {
-        Self {
-            alive_timer: tokio::time::sleep(keep_alive.max_interval),
-            inner,
-            keep_alive,
-        }
-    }
+    fn new(keep_alive: KeepAlive, inner: S) -> Self { unreachable!() 
 
-    fn reset(self: Pin<&mut Self>) {
-        let this = self.project();
-        this.alive_timer
-            .reset(tokio::time::Instant::now() + this.keep_alive.max_interval);
-    }
+
+
+
+
+}
+
+    fn reset(self: Pin<&mut Self>) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "tokio")]
@@ -608,30 +608,30 @@ where
 {
     type Item = Result<Event, E>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        use std::future::Future;
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let mut this = self.as_mut().project();
 
-        match this.inner.as_mut().poll_next(cx) {
-            Poll::Ready(Some(Ok(event))) => {
-                self.reset();
 
-                Poll::Ready(Some(Ok(event)))
-            }
-            Poll::Ready(Some(Err(error))) => Poll::Ready(Some(Err(error))),
-            Poll::Ready(None) => Poll::Ready(None),
-            Poll::Pending => {
-                ready!(this.alive_timer.poll(cx));
 
-                let event = this.keep_alive.event.clone();
 
-                self.reset();
 
-                Poll::Ready(Some(Ok(event)))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

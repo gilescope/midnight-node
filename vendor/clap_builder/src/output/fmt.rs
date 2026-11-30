@@ -57,27 +57,27 @@ impl Colorizer {
     }
 
     #[cfg(not(feature = "color"))]
-    pub(crate) fn print(&self) -> std::io::Result<()> {
-        // [e]println can't be used here because it panics
-        // if something went wrong. We don't want that.
-        match self.stream {
-            Stream::Stdout => {
-                let stdout = std::io::stdout();
-                let mut stdout = stdout.lock();
-                self.content.write_to(&mut stdout)
-            }
-            Stream::Stderr => {
-                let stderr = std::io::stderr();
-                let mut stderr = stderr.lock();
-                self.content.write_to(&mut stderr)
-            }
-        }
-    }
+    pub(crate) fn print(&self) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Color-unaware printing. Never uses coloring.
 impl std::fmt::Display for Colorizer {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.content.fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }

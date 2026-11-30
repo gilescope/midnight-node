@@ -374,16 +374,16 @@ impl CompiledCodeStencil {
 
 impl<T: CompilePhase> CompiledCodeBase<T> {
     /// Get a `CodeInfo` describing section sizes from this compilation result.
-    pub fn code_info(&self) -> CodeInfo {
-        CodeInfo {
-            total_size: self.buffer.total_size(),
-        }
-    }
+    pub fn code_info(&self) -> CodeInfo { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the machine code generated for this function compilation.
-    pub fn code_buffer(&self) -> &[u8] {
-        self.buffer.data()
-    }
+    pub fn code_buffer(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the disassembly of the buffer, using the given capstone context.
     #[cfg(feature = "disas")]
@@ -391,72 +391,72 @@ impl<T: CompilePhase> CompiledCodeBase<T> {
         &self,
         params: Option<&crate::ir::function::FunctionParameters>,
         cs: &capstone::Capstone,
-    ) -> Result<String, anyhow::Error> {
-        use std::fmt::Write;
+    ) -> Result<String, anyhow::Error> { unreachable!() 
 
-        let mut buf = String::new();
 
-        let relocs = self.buffer.relocs();
-        let traps = self.buffer.traps();
 
-        // Normalize the block starts to include an initial block of offset 0.
-        let mut block_starts = Vec::new();
-        if self.bb_starts.first().copied() != Some(0) {
-            block_starts.push(0);
-        }
-        block_starts.extend_from_slice(&self.bb_starts);
-        block_starts.push(self.buffer.data().len() as u32);
 
-        // Iterate over block regions, to ensure that we always produce block labels
-        for (n, (&start, &end)) in block_starts
-            .iter()
-            .zip(block_starts.iter().skip(1))
-            .enumerate()
-        {
-            writeln!(buf, "block{n}: ; offset 0x{start:x}")?;
 
-            let buffer = &self.buffer.data()[start as usize..end as usize];
-            let insns = cs.disasm_all(buffer, start as u64).map_err(map_caperr)?;
-            for i in insns.iter() {
-                write!(buf, "  ")?;
 
-                let op_str = i.op_str().unwrap_or("");
-                if let Some(s) = i.mnemonic() {
-                    write!(buf, "{s}")?;
-                    if !op_str.is_empty() {
-                        write!(buf, " ")?;
-                    }
-                }
 
-                write!(buf, "{op_str}")?;
 
-                let end = i.address() + i.bytes().len() as u64;
-                let contains = |off| i.address() <= off && off < end;
 
-                for reloc in relocs.iter().filter(|reloc| contains(reloc.offset as u64)) {
-                    write!(
-                        buf,
-                        " ; reloc_external {} {} {}",
-                        reloc.kind,
-                        reloc.target.display(params),
-                        reloc.addend,
-                    )?;
-                }
 
-                if let Some(trap) = traps.iter().find(|trap| contains(trap.offset as u64)) {
-                    write!(buf, " ; trap: {}", trap.code)?;
-                }
 
-                writeln!(buf)?;
-            }
-        }
 
-        return Ok(buf);
 
-        fn map_caperr(err: capstone::Error) -> anyhow::Error {
-            anyhow::format_err!("{}", err)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Result of compiling a `FunctionStencil`, before applying `FunctionParameters` onto it.
@@ -472,15 +472,15 @@ impl CompiledCode {
     /// If available, return information about the code layout in the
     /// final machine code: the offsets (in bytes) of each basic-block
     /// start, and all basic-block edges.
-    pub fn get_code_bb_layout(&self) -> (Vec<usize>, Vec<(usize, usize)>) {
-        (
-            self.bb_starts.iter().map(|&off| off as usize).collect(),
-            self.bb_edges
-                .iter()
-                .map(|&(from, to)| (from as usize, to as usize))
-                .collect(),
-        )
-    }
+    pub fn get_code_bb_layout(&self) -> (Vec<usize>, Vec<(usize, usize)>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates unwind information for the function.
     ///

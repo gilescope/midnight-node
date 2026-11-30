@@ -41,9 +41,9 @@ impl Block {
     /// Create a new block reference from its number. This corresponds to the `blockNN` representation.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to an SSA value.
@@ -72,13 +72,13 @@ impl Value {
     /// This is the number in the `vNN` notation.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX / 2 {
-            Some(Self(n))
-        } else {
-            None
-        }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An opaque reference to an instruction in a [`Function`](super::Function).
@@ -123,9 +123,9 @@ impl StackSlot {
     /// Create a new stack slot reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a dynamic stack slot.
@@ -138,9 +138,9 @@ impl DynamicStackSlot {
     /// Create a new stack slot reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a dynamic type.
@@ -153,9 +153,9 @@ impl DynamicType {
     /// Create a new dynamic type reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a global value.
@@ -183,9 +183,9 @@ impl GlobalValue {
     /// Create a new global value reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a memory type.
@@ -202,9 +202,9 @@ impl MemoryType {
     /// Create a new memory type reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a constant.
@@ -224,9 +224,9 @@ impl Constant {
     /// Create a const reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to an immediate.
@@ -246,9 +246,9 @@ impl Immediate {
     /// Create an immediate reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to a [jump table](https://en.wikipedia.org/wiki/Branch_table).
@@ -272,9 +272,9 @@ impl JumpTable {
     /// Create a new jump table reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to another [`Function`](super::Function).
@@ -301,9 +301,9 @@ impl FuncRef {
     /// Create a new external function reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// A reference to an `UserExternalName`, declared with `Function::declare_imported_user_function`.
@@ -335,9 +335,9 @@ impl SigRef {
     /// Create a new function signature reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque exception tag.
@@ -358,9 +358,9 @@ impl ExceptionTag {
     /// Create a new exception tag from its arbitrary index.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to an exception table.
@@ -376,9 +376,9 @@ impl ExceptionTable {
     /// Create a new exception table reference from its number.
     ///
     /// This method is for use by the parser.
-    pub fn with_number(n: u32) -> Option<Self> {
-        if n < u32::MAX { Some(Self(n)) } else { None }
-    }
+    pub fn with_number(n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// An opaque reference to any of the entities defined in this module that can appear in CLIF IR.
@@ -476,9 +476,9 @@ impl From<DynamicStackSlot> for AnyEntity {
 }
 
 impl From<DynamicType> for AnyEntity {
-    fn from(r: DynamicType) -> Self {
-        Self::DynamicType(r)
-    }
+    fn from(r: DynamicType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<GlobalValue> for AnyEntity {
@@ -494,9 +494,9 @@ impl From<MemoryType> for AnyEntity {
 }
 
 impl From<JumpTable> for AnyEntity {
-    fn from(r: JumpTable) -> Self {
-        Self::JumpTable(r)
-    }
+    fn from(r: JumpTable) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Constant> for AnyEntity {
@@ -518,9 +518,9 @@ impl From<SigRef> for AnyEntity {
 }
 
 impl From<ExceptionTable> for AnyEntity {
-    fn from(r: ExceptionTable) -> Self {
-        Self::ExceptionTable(r)
-    }
+    fn from(r: ExceptionTable) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

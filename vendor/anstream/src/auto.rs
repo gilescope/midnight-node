@@ -133,18 +133,18 @@ where
     }
 
     #[inline]
-    fn wincon(raw: S) -> Result<Self, S> {
-        #[cfg(all(windows, feature = "wincon"))]
-        {
-            Ok(Self {
-                inner: StreamInner::Wincon(WinconStream::new(raw)),
-            })
-        }
-        #[cfg(not(all(windows, feature = "wincon")))]
-        {
-            Err(raw)
-        }
-    }
+    fn wincon(raw: S) -> Result<Self, S> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the wrapped [`RawStream`]
     #[inline]
@@ -159,39 +159,39 @@ where
 
     /// Get the wrapped [`RawStream`]
     #[inline]
-    pub fn as_inner(&self) -> &S {
-        match &self.inner {
-            StreamInner::PassThrough(w) => w,
-            StreamInner::Strip(w) => w.as_inner(),
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(w) => w.as_inner(),
-        }
-    }
+    pub fn as_inner(&self) -> &S { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns `true` if the descriptor/handle refers to a terminal/tty.
     #[inline]
-    pub fn is_terminal(&self) -> bool {
-        match &self.inner {
-            StreamInner::PassThrough(w) => w.is_terminal(),
-            StreamInner::Strip(w) => w.is_terminal(),
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(_) => true, // its only ever a terminal
-        }
-    }
+    pub fn is_terminal(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Prefer [`AutoStream::choice`]
     ///
     /// This doesn't report what is requested but what is currently active.
     #[inline]
     #[cfg(feature = "auto")]
-    pub fn current_choice(&self) -> ColorChoice {
-        match &self.inner {
-            StreamInner::PassThrough(_) => ColorChoice::AlwaysAnsi,
-            StreamInner::Strip(_) => ColorChoice::Never,
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(_) => ColorChoice::Always,
-        }
-    }
+    pub fn current_choice(&self) -> ColorChoice { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "auto")]

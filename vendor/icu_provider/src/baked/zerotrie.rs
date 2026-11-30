@@ -23,24 +23,24 @@ fn get_index(
     trie: ZeroTrieSimpleAscii<&'static [u8]>,
     id: DataIdentifierBorrowed,
     attributes_prefix_match: bool,
-) -> Option<usize> {
-    use writeable::Writeable;
-    let mut cursor = trie.cursor();
-    let _is_ascii = id.locale.write_to(&mut cursor);
-    if !id.marker_attributes.is_empty() {
-        cursor.step(ID_SEPARATOR);
-        id.marker_attributes.write_to(&mut cursor).ok()?;
-        loop {
-            if let Some(v) = cursor.take_value() {
-                break Some(v);
-            }
-            if !attributes_prefix_match || cursor.probe(0).is_none() {
-                break None;
-            }
-        }
-    } else {
-        cursor.take_value()
-    }
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
@@ -50,18 +50,18 @@ fn iter(
 ) -> core::iter::FilterMap<
     zerotrie::ZeroTrieStringIterator<'static>,
     fn((String, usize)) -> Option<DataIdentifierCow<'static>>,
-> {
-    use alloc::borrow::ToOwned;
-    trie.iter().filter_map(move |(s, _)| {
-        if let Some((locale, attrs)) = s.split_once(ID_SEPARATOR as char) {
-            Some(DataIdentifierCow::from_owned(
-                DataMarkerAttributes::try_from_str(attrs).ok()?.to_owned(),
-                locale.parse().ok()?,
-            ))
-        } else {
-            s.parse().ok().map(DataIdentifierCow::from_locale)
-        }
-    })
+> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Regular baked data: a trie for lookups and a slice of values
@@ -91,12 +91,12 @@ impl<M: DataMarker> super::DataStore<M> for Data<M> {
         &self,
         id: DataIdentifierBorrowed,
         attributes_prefix_match: bool,
-    ) -> Option<DataPayload<M>> {
-        get_index(self.trie, id, attributes_prefix_match)
-            // Safety: Allowed since `i` came from the trie and the field safety invariant
-            .map(|i| unsafe { self.values.get_unchecked(i) })
-            .map(DataPayload::from_static_ref)
-    }
+    ) -> Option<DataPayload<M>> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     type IterReturn = core::iter::FilterMap<
@@ -104,9 +104,9 @@ impl<M: DataMarker> super::DataStore<M> for Data<M> {
         fn((String, usize)) -> Option<DataIdentifierCow<'static>>,
     >;
     #[cfg(feature = "alloc")]
-    fn iter(&'static self) -> Self::IterReturn {
-        iter(&self.trie)
-    }
+    fn iter(&'static self) -> Self::IterReturn { unreachable!() 
+
+}
 }
 
 /// Regular baked data: a trie for lookups and a slice of values
@@ -136,13 +136,13 @@ impl<M: DataMarker> super::DataStore<M> for DataRef<M> {
         &self,
         id: DataIdentifierBorrowed,
         attributes_prefix_match: bool,
-    ) -> Option<DataPayload<M>> {
-        get_index(self.trie, id, attributes_prefix_match)
-            // Safety: Allowed since `i` came from the trie and the field safety invariant
-            .map(|i| unsafe { self.values.get_unchecked(i) })
-            .copied()
-            .map(DataPayload::from_static_ref)
-    }
+    ) -> Option<DataPayload<M>> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     type IterReturn = core::iter::FilterMap<
@@ -150,9 +150,9 @@ impl<M: DataMarker> super::DataStore<M> for DataRef<M> {
         fn((String, usize)) -> Option<DataIdentifierCow<'static>>,
     >;
     #[cfg(feature = "alloc")]
-    fn iter(&'static self) -> Self::IterReturn {
-        iter(&self.trie)
-    }
+    fn iter(&'static self) -> Self::IterReturn { unreachable!() 
+
+}
 }
 
 /// Optimized data stored as a single [`VarZeroSlice`] to reduce token count
@@ -200,13 +200,13 @@ where
         &self,
         id: DataIdentifierBorrowed,
         attributes_prefix_match: bool,
-    ) -> Option<DataPayload<M>> {
-        get_index(self.trie, id, attributes_prefix_match)
-            // Safety: Allowed since `i` came from the trie and the field safety invariant
-            .map(|i| unsafe { self.values.get_unchecked(i) })
-            .map(M::DataStruct::zero_from)
-            .map(DataPayload::from_owned)
-    }
+    ) -> Option<DataPayload<M>> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     type IterReturn = core::iter::FilterMap<
@@ -214,7 +214,7 @@ where
         fn((String, usize)) -> Option<DataIdentifierCow<'static>>,
     >;
     #[cfg(feature = "alloc")]
-    fn iter(&'static self) -> Self::IterReturn {
-        iter(&self.trie)
-    }
+    fn iter(&'static self) -> Self::IterReturn { unreachable!() 
+
+}
 }

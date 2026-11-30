@@ -153,11 +153,11 @@ impl Default for Builder {
 }
 
 impl From<Uri> for Builder {
-    fn from(uri: Uri) -> Self {
-        Self {
-            parts: Ok(uri.into_parts()),
-        }
-    }
+    fn from(uri: Uri) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -56,21 +56,21 @@ pub unsafe fn copy<T1, T2, O1, O2>(
 	O2: BitOrder,
 	T1: BitStore,
 	T2: BitStore,
-{
-	//  Overlap is only defined if the orderings are identical.
-	if dvl::match_order::<O1, O2>() {
-		let (addr, head) = dst.raw_parts();
-		let dst = BitPtr::<Mut, T2, O1>::new_unchecked(addr, head);
-		let src_pair = src.range(count);
+{ unreachable!() 
 
-		let rev = src_pair.contains(&dst);
-		for (from, to) in src_pair.zip(dst.range(count)).bidi(rev) {
-			to.write(from.read());
-		}
-	}
-	else {
-		copy_nonoverlapping(src, dst, count);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -84,10 +84,10 @@ pub unsafe fn copy_nonoverlapping<T1, T2, O1, O2>(
 	O2: BitOrder,
 	T1: BitStore,
 	T2: BitStore,
-{
-	for (from, to) in src.range(count).zip(dst.range(count)) {
-		to.write(from.read());
-	}
+{ unreachable!() 
+
+
+
 }
 
 #[inline]
@@ -110,8 +110,8 @@ where
 	T1: BitStore,
 	T2: BitStore,
 	O: BitOrder,
-{
-	this == that
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -122,8 +122,8 @@ where
 	T: BitStore,
 	O: BitOrder,
 	S: Hasher,
-{
-	ptr.hash(into);
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -133,8 +133,8 @@ pub fn null<T, O>() -> BitPtr<Const, T, O>
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	BitPtr::DANGLING
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -144,8 +144,8 @@ pub fn null_mut<T, O>() -> BitPtr<Mut, T, O>
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	BitPtr::DANGLING
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -155,8 +155,8 @@ pub unsafe fn read<T, O>(src: BitPtr<Const, T, O>) -> bool
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	src.read()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -168,8 +168,8 @@ pub unsafe fn read_unaligned<T, O>(src: BitPtr<Const, T, O>) -> bool
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	src.read_unaligned()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -179,8 +179,8 @@ pub unsafe fn read_volatile<T, O>(src: BitPtr<Const, T, O>) -> bool
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	src.read_volatile()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -190,8 +190,8 @@ pub unsafe fn replace<T, O>(dst: BitPtr<Mut, T, O>, src: bool) -> bool
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	dst.replace(src)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -204,8 +204,8 @@ pub fn slice_from_raw_parts<T, O>(
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	bitslice_from_raw_parts(ptr, len)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -218,8 +218,8 @@ pub fn slice_from_raw_parts_mut<T, O>(
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	bitslice_from_raw_parts_mut(ptr, len)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -232,8 +232,8 @@ pub unsafe fn swap<T1, T2, O1, O2>(
 	T2: BitStore,
 	O1: BitOrder,
 	O2: BitOrder,
-{
-	one.write(two.replace(one.read()));
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -247,13 +247,13 @@ pub unsafe fn swap_nonoverlapping<T1, T2, O1, O2>(
 	O2: BitOrder,
 	T1: BitStore,
 	T2: BitStore,
-{
-	//  Note: compare codegen with `one.range(count).zip(two.range(count))`.
-	for _ in 0 .. count {
-		swap(one, two);
-		one = one.add(1);
-		two = two.add(1);
-	}
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
@@ -263,8 +263,8 @@ pub unsafe fn write<T, O>(dst: BitPtr<Mut, T, O>, value: bool)
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	dst.write(value);
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -278,8 +278,8 @@ pub unsafe fn write_bytes<T, O>(
 ) where
 	T: BitStore,
 	O: BitOrder,
-{
-	write_bits(dst, value, count)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -291,8 +291,8 @@ pub unsafe fn write_unaligned<T, O>(dst: BitPtr<Mut, T, O>, value: bool)
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	dst.write_unaligned(value);
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -302,8 +302,8 @@ pub unsafe fn write_volatile<T, O>(dst: BitPtr<Mut, T, O>, value: bool)
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	dst.write_volatile(value);
+{ unreachable!() 
+
 }
 
 //  Renamed variants.
@@ -318,8 +318,8 @@ pub fn bitslice_from_raw_parts<T, O>(
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	ptr.span(len).unwrap().into_bitslice_ptr()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -332,8 +332,8 @@ pub fn bitslice_from_raw_parts_mut<T, O>(
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	ptr.span(len).unwrap().into_bitslice_ptr_mut()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -342,8 +342,8 @@ pub unsafe fn write_bits<T, O>(dst: BitPtr<Mut, T, O>, value: bool, count: usize
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	for bit in dst.range(count) {
-		bit.write(value);
-	}
+{ unreachable!() 
+
+
+
 }

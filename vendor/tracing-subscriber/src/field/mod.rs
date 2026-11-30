@@ -46,10 +46,10 @@ pub trait VisitOutput<Out>: Visit {
     where
         R: RecordFields,
         Self: Sized,
-    {
-        fields.record(&mut self);
-        self.finish()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Extension trait implemented by types which can be recorded by a [visitor].
@@ -102,9 +102,9 @@ where
     fn visit_with<F>(&self, target: T, fields: &F) -> Out
     where
         F: RecordFields,
-    {
-        self.make_visitor(target).visit(fields)
-    }
+    { unreachable!() 
+
+}
 }
 
 feature! {
@@ -134,15 +134,15 @@ where
 {
     /// Wraps `self` so that any `fmt::Debug` fields are recorded using the
     /// alternate formatter (`{:#?}`).
-    fn debug_alt(self) -> debug::Alt<Self> {
-        debug::Alt::new(self)
-    }
+    fn debug_alt(self) -> debug::Alt<Self> { unreachable!() 
+
+}
 
     /// Wraps `self` so that any string fields named "message" are recorded
     /// using `fmt::Display`.
-    fn display_messages(self) -> display::Messages<Self> {
-        display::Messages::new(self)
-    }
+    fn display_messages(self) -> display::Messages<Self> { unreachable!() 
+
+}
 
     /// Wraps `self` so that when fields are formatted to a writer, they are
     /// separated by the provided `delimiter`.
@@ -150,9 +150,9 @@ where
     where
         D: AsRef<str> + Clone,
         Self::Visitor: VisitFmt,
-    {
-        delimited::Delimited::new(delimiter, self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // === impl RecordFields ===
@@ -196,9 +196,9 @@ where
     V: Visit,
 {
     type Visitor = V;
-    fn make_visitor(&self, target: T) -> Self::Visitor {
-        (self)(target)
-    }
+    fn make_visitor(&self, target: T) -> Self::Visitor { unreachable!() 
+
+}
 }
 
 impl<T, Out, M> crate::sealed::Sealed<(T, Out)> for M

@@ -183,12 +183,12 @@ enum CheckerValue {
 }
 
 impl CheckerValue {
-    fn vregs(&self) -> Option<&FxHashSet<VReg>> {
-        match self {
-            CheckerValue::Universe => None,
-            CheckerValue::VRegs(vregs) => Some(vregs),
-        }
-    }
+    fn vregs(&self) -> Option<&FxHashSet<VReg>> { unreachable!() 
+
+
+
+
+}
 
     fn vregs_mut(&mut self) -> Option<&mut FxHashSet<VReg>> {
         match self {
@@ -237,43 +237,43 @@ impl CheckerValue {
         }
     }
 
-    fn copy_vreg(&mut self, src: VReg, dst: VReg) {
-        match self {
-            CheckerValue::Universe => {
-                // Nothing.
-            }
-            CheckerValue::VRegs(vregs) => {
-                if vregs.contains(&src) {
-                    vregs.insert(dst);
-                }
-            }
-        }
-    }
+    fn copy_vreg(&mut self, src: VReg, dst: VReg) { unreachable!() 
 
-    fn empty() -> CheckerValue {
-        CheckerValue::VRegs(FxHashSet::default())
-    }
+
+
+
+
+
+
+
+
+
 }
 
-fn visit_all_vregs<F: Function, V: FnMut(VReg)>(f: &F, mut v: V) {
-    for block in 0..f.num_blocks() {
-        let block = Block::new(block);
-        for inst in f.block_insns(block).iter() {
-            for op in f.inst_operands(inst) {
-                v(op.vreg());
-            }
-            if f.is_branch(inst) {
-                for succ_idx in 0..f.block_succs(block).len() {
-                    for &param in f.branch_blockparams(block, inst, succ_idx) {
-                        v(param);
-                    }
-                }
-            }
-        }
-        for &vreg in f.block_params(block) {
-            v(vreg);
-        }
-    }
+    fn empty() -> CheckerValue { unreachable!() 
+
+}
+}
+
+fn visit_all_vregs<F: Function, V: FnMut(VReg)>(f: &F, mut v: V) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// State that steps through program points as we scan over the instruction stream.
@@ -331,18 +331,18 @@ impl CheckerState {
         }
     }
 
-    fn copy_vreg(&mut self, src: VReg, dst: VReg) {
-        match self {
-            CheckerState::Top => {
-                // Nothing.
-            }
-            CheckerState::Allocations(allocs) => {
-                for value in allocs.values_mut() {
-                    value.copy_vreg(src, dst);
-                }
-            }
-        }
-    }
+    fn copy_vreg(&mut self, src: VReg, dst: VReg) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn remove_value(&mut self, alloc: &Allocation) {
         match self {
@@ -355,9 +355,9 @@ impl CheckerState {
         }
     }
 
-    fn initial() -> Self {
-        CheckerState::Allocations(FxHashMap::default())
-    }
+    fn initial() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for CheckerState {
@@ -367,21 +367,21 @@ impl Default for CheckerState {
 }
 
 impl core::fmt::Display for CheckerValue {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match self {
-            CheckerValue::Universe => {
-                write!(f, "top")
-            }
-            CheckerValue::VRegs(vregs) => {
-                write!(f, "{{ ")?;
-                for vreg in vregs {
-                    write!(f, "{} ", vreg)?;
-                }
-                write!(f, "}}")?;
-                Ok(())
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Meet function for analysis value: meet individual values at
@@ -401,9 +401,9 @@ fn merge_map<K: Copy + Clone + PartialEq + Eq + Hash>(
 
 impl CheckerState {
     /// Create a new checker state.
-    fn new() -> CheckerState {
-        Default::default()
-    }
+    fn new() -> CheckerState { unreachable!() 
+
+}
 
     /// Merge this checker state with another at a CFG join-point.
     fn meet_with(&mut self, other: &CheckerState) {

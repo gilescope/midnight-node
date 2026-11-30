@@ -360,8 +360,8 @@ mod unstable {
     use super::*;
 
     impl<T, B> FramedWrite<T, B> {
-        pub fn get_ref(&self) -> &T {
-            &self.inner
-        }
+        pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
     }
 }

@@ -19,62 +19,62 @@ struct KeyLogFileInner {
 }
 
 impl KeyLogFileInner {
-    fn new(var: Option<OsString>) -> Self {
-        let Some(path) = &var else {
-            return Self {
-                file: None,
-                buf: Vec::new(),
-            };
-        };
+    fn new(var: Option<OsString>) -> Self { unreachable!() 
 
-        let mut options = OpenOptions::new();
-        options.append(true).create(true);
-        // Key material is extremely sensitive. On Unix, create with owner-only
-        // access so a default umask does not leave the file world-readable.
-        #[cfg(unix)]
-        options.mode(0o600);
 
-        #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
-        let file = match options.open(path) {
-            Ok(f) => Some(f),
-            Err(e) => {
-                warn!("unable to create key log file {path:?}: {e}");
-                None
-            }
-        };
 
-        Self {
-            file,
-            buf: Vec::new(),
-        }
-    }
 
-    fn try_write(&mut self, label: &str, client_random: &[u8], secret: &[u8]) -> io::Result<()> {
-        let Some(file) = &mut self.file else {
-            return Ok(());
-        };
 
-        self.buf.clear();
-        write!(self.buf, "{label} ")?;
-        for b in client_random.iter() {
-            write!(self.buf, "{b:02x}")?;
-        }
-        write!(self.buf, " ")?;
-        for b in secret.iter() {
-            write!(self.buf, "{b:02x}")?;
-        }
-        writeln!(self.buf)?;
-        file.write_all(&self.buf)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_write(&mut self, label: &str, client_random: &[u8], secret: &[u8]) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for KeyLogFileInner {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("KeyLogFileInner")
-            // Note: we omit self.buf deliberately as it may contain key data.
-            .field("file", &self.file)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// [`KeyLog`] implementation that opens a file whose name is
@@ -90,36 +90,36 @@ pub struct KeyLogFile(Mutex<KeyLogFileInner>);
 impl KeyLogFile {
     /// Makes a new `KeyLogFile`.  The environment variable is
     /// inspected and the named file is opened during this call.
-    pub fn new() -> Self {
-        let var = var_os("SSLKEYLOGFILE");
-        Self(Mutex::new(KeyLogFileInner::new(var)))
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+}
 }
 
 impl KeyLog for KeyLogFile {
-    fn log(&self, label: &str, client_random: &[u8], secret: &[u8]) {
-        #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
-        match self
-            .0
-            .lock()
-            .unwrap()
-            .try_write(label, client_random, secret)
-        {
-            Ok(()) => {}
-            Err(e) => {
-                warn!("error writing to key log file: {e}");
-            }
-        }
-    }
+    fn log(&self, label: &str, client_random: &[u8], secret: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for KeyLogFile {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        match self.0.try_lock() {
-            Ok(key_log_file) => write!(f, "{key_log_file:?}"),
-            Err(_) => write!(f, "KeyLogFile {{ <locked> }}"),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(all(test, unix))]

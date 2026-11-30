@@ -56,23 +56,23 @@ pub struct PgLQuery {
 // TODO: maybe a QueryBuilder pattern would be nice here
 impl PgLQuery {
     /// creates default/empty lquery
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn from(levels: Vec<PgLQueryLevel>) -> Self {
-        Self { levels }
-    }
+}
+
+    pub fn from(levels: Vec<PgLQueryLevel>) -> Self { unreachable!() 
+
+}
 
     /// push a query level
-    pub fn push(&mut self, level: PgLQueryLevel) {
-        self.levels.push(level);
-    }
+    pub fn push(&mut self, level: PgLQueryLevel) { unreachable!() 
+
+}
 
     /// pop a query level
-    pub fn pop(&mut self) -> Option<PgLQueryLevel> {
-        self.levels.pop()
-    }
+    pub fn pop(&mut self) -> Option<PgLQueryLevel> { unreachable!() 
+
+}
 
     /// creates lquery from an iterator with checking labels
     // TODO: this should just be removed but I didn't want to bury it in a massive diff
@@ -82,13 +82,13 @@ impl PgLQuery {
     where
         S: Into<String>,
         I: IntoIterator<Item = S>,
-    {
-        let mut lquery = Self::default();
-        for level in levels {
-            lquery.push(PgLQueryLevel::from_str(&level.into())?);
-        }
-        Ok(lquery)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Create an `LQUERY` from an iterator of label strings.
     ///
@@ -97,61 +97,61 @@ impl PgLQuery {
     where
         S: AsRef<str>,
         I: IntoIterator<Item = S>,
-    {
-        levels
-            .into_iter()
-            .map(|level| level.as_ref().parse::<PgLQueryLevel>())
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromIterator<PgLQueryLevel> for PgLQuery {
-    fn from_iter<T: IntoIterator<Item = PgLQueryLevel>>(iter: T) -> Self {
-        Self::from(iter.into_iter().collect())
-    }
+    fn from_iter<T: IntoIterator<Item = PgLQueryLevel>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl IntoIterator for PgLQuery {
     type Item = PgLQueryLevel;
     type IntoIter = std::vec::IntoIter<Self::Item>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.levels.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl FromStr for PgLQuery {
     type Err = PgLQueryParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(Self {
-            levels: s
-                .split('.')
-                .map(PgLQueryLevel::from_str)
-                .collect::<Result<_, Self::Err>>()?,
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Display for PgLQuery {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let mut iter = self.levels.iter();
-        if let Some(label) = iter.next() {
-            write!(f, "{label}")?;
-            for label in iter {
-                write!(f, ".{label}")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for PgLQuery {
     type Target = [PgLQueryLevel];
 
-    fn deref(&self) -> &Self::Target {
-        &self.levels
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl Type<Postgres> for PgLQuery {
@@ -162,34 +162,34 @@ impl Type<Postgres> for PgLQuery {
 }
 
 impl PgHasArrayType for PgLQuery {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_lquery")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for PgLQuery {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.extend(1i8.to_le_bytes());
-        write!(buf, "{self}")?;
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
+
+
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgLQuery {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        match value.format() {
-            PgValueFormat::Binary => {
-                let bytes = value.as_bytes()?;
-                let version = i8::from_le_bytes([bytes[0]; 1]);
-                if version != 1 {
-                    return Err(Box::new(PgLQueryParseError::InvalidLqueryVersion));
-                }
-                Ok(Self::from_str(std::str::from_utf8(&bytes[1..])?)?)
-            }
-            PgValueFormat::Text => Ok(Self::from_str(value.as_str()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -206,19 +206,19 @@ bitflags! {
 }
 
 impl Display for PgLQueryVariantFlag {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        if self.contains(PgLQueryVariantFlag::ANY_END) {
-            write!(f, "*")?;
-        }
-        if self.contains(PgLQueryVariantFlag::IN_CASE) {
-            write!(f, "@")?;
-        }
-        if self.contains(PgLQueryVariantFlag::SUBLEXEME) {
-            write!(f, "%")?;
-        }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -228,9 +228,9 @@ pub struct PgLQueryVariant {
 }
 
 impl Display for PgLQueryVariant {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "{}{}", self.label, self.modifiers)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -246,96 +246,96 @@ pub enum PgLQueryLevel {
 impl FromStr for PgLQueryLevel {
     type Err = PgLQueryParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let bytes = s.as_bytes();
-        if bytes.is_empty() {
-            Err(PgLQueryParseError::EmptyString)
-        } else {
-            match bytes[0] {
-                b'*' => {
-                    if bytes.len() > 1 {
-                        let parts = s[2..s.len() - 1].split(',').collect::<Vec<_>>();
-                        match parts.len() {
-                            1 => {
-                                let number = parts[0].parse()?;
-                                Ok(PgLQueryLevel::Star(Some(number), Some(number)))
-                            }
-                            2 => Ok(PgLQueryLevel::Star(
-                                Some(parts[0].parse()?),
-                                Some(parts[1].parse()?),
-                            )),
-                            _ => Err(PgLQueryParseError::UnexpectedCharacter),
-                        }
-                    } else {
-                        Ok(PgLQueryLevel::Star(None, None))
-                    }
-                }
-                b'!' => Ok(PgLQueryLevel::NotNonStar(
-                    s[1..]
-                        .split('|')
-                        .map(PgLQueryVariant::from_str)
-                        .collect::<Result<Vec<_>, PgLQueryParseError>>()?,
-                )),
-                _ => Ok(PgLQueryLevel::NonStar(
-                    s.split('|')
-                        .map(PgLQueryVariant::from_str)
-                        .collect::<Result<Vec<_>, PgLQueryParseError>>()?,
-                )),
-            }
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for PgLQueryVariant {
     type Err = PgLQueryParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut label_length = s.len();
-        let mut modifiers = PgLQueryVariantFlag::empty();
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        for b in s.bytes().rev() {
-            match b {
-                b'@' => modifiers.insert(PgLQueryVariantFlag::IN_CASE),
-                b'*' => modifiers.insert(PgLQueryVariantFlag::ANY_END),
-                b'%' => modifiers.insert(PgLQueryVariantFlag::SUBLEXEME),
-                _ => break,
-            }
-            label_length -= 1;
-        }
 
-        Ok(PgLQueryVariant {
-            label: PgLTreeLabel::new(&s[0..label_length])?,
-            modifiers,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn write_variants(f: &mut Formatter<'_>, variants: &[PgLQueryVariant], not: bool) -> fmt::Result {
-    let mut iter = variants.iter();
-    if let Some(variant) = iter.next() {
-        write!(f, "{}{}", if not { "!" } else { "" }, variant)?;
-        for variant in iter {
-            write!(f, ".{variant}")?;
-        }
-    }
-    Ok(())
+fn write_variants(f: &mut Formatter<'_>, variants: &[PgLQueryVariant], not: bool) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 impl Display for PgLQueryLevel {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        match self {
-            PgLQueryLevel::Star(Some(at_least), Some(at_most)) => {
-                if at_least == at_most {
-                    write!(f, "*{{{at_least}}}")
-                } else {
-                    write!(f, "*{{{at_least},{at_most}}}")
-                }
-            }
-            PgLQueryLevel::Star(Some(at_least), _) => write!(f, "*{{{at_least},}}"),
-            PgLQueryLevel::Star(_, Some(at_most)) => write!(f, "*{{,{at_most}}}"),
-            PgLQueryLevel::Star(_, _) => write!(f, "*"),
-            PgLQueryLevel::NonStar(variants) => write_variants(f, variants, false),
-            PgLQueryLevel::NotNonStar(variants) => write_variants(f, variants, true),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

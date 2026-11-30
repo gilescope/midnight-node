@@ -39,221 +39,221 @@ impl Expression {
     }
 
     /// Add a `DW_OP_addr` operation to the expression.
-    pub fn op_addr(&mut self, address: Address) {
-        self.operations.push(Operation::Address(address));
-    }
+    pub fn op_addr(&mut self, address: Address) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_constu` operation to the expression.
     ///
     /// This may be emitted as a smaller equivalent operation.
-    pub fn op_constu(&mut self, value: u64) {
-        self.operations.push(Operation::UnsignedConstant(value));
-    }
+    pub fn op_constu(&mut self, value: u64) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_consts` operation to the expression.
     ///
     /// This may be emitted as a smaller equivalent operation.
-    pub fn op_consts(&mut self, value: i64) {
-        self.operations.push(Operation::SignedConstant(value));
-    }
+    pub fn op_consts(&mut self, value: i64) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_const_type` or `DW_OP_GNU_const_type` operation to the expression.
-    pub fn op_const_type(&mut self, base: UnitEntryId, value: Box<[u8]>) {
-        self.operations.push(Operation::ConstantType(base, value));
-    }
+    pub fn op_const_type(&mut self, base: UnitEntryId, value: Box<[u8]>) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_fbreg` operation to the expression.
-    pub fn op_fbreg(&mut self, offset: i64) {
-        self.operations.push(Operation::FrameOffset(offset));
-    }
+    pub fn op_fbreg(&mut self, offset: i64) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_bregx` operation to the expression.
     ///
     /// This may be emitted as a smaller equivalent operation.
-    pub fn op_breg(&mut self, register: Register, offset: i64) {
-        self.operations
-            .push(Operation::RegisterOffset(register, offset));
-    }
+    pub fn op_breg(&mut self, register: Register, offset: i64) { unreachable!() 
+
+
+}
 
     /// Add a `DW_OP_regval_type` or `DW_OP_GNU_regval_type` operation to the expression.
     ///
     /// This may be emitted as a smaller equivalent operation.
-    pub fn op_regval_type(&mut self, register: Register, base: UnitEntryId) {
-        self.operations
-            .push(Operation::RegisterType(register, base));
-    }
+    pub fn op_regval_type(&mut self, register: Register, base: UnitEntryId) { unreachable!() 
+
+
+}
 
     /// Add a `DW_OP_pick` operation to the expression.
     ///
     /// This may be emitted as a `DW_OP_dup` or `DW_OP_over` operation.
-    pub fn op_pick(&mut self, index: u8) {
-        self.operations.push(Operation::Pick(index));
-    }
+    pub fn op_pick(&mut self, index: u8) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_deref` operation to the expression.
-    pub fn op_deref(&mut self) {
-        self.operations.push(Operation::Deref { space: false });
-    }
+    pub fn op_deref(&mut self) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_xderef` operation to the expression.
-    pub fn op_xderef(&mut self) {
-        self.operations.push(Operation::Deref { space: true });
-    }
+    pub fn op_xderef(&mut self) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_deref_size` operation to the expression.
-    pub fn op_deref_size(&mut self, size: u8) {
-        self.operations
-            .push(Operation::DerefSize { size, space: false });
-    }
+    pub fn op_deref_size(&mut self, size: u8) { unreachable!() 
+
+
+}
 
     /// Add a `DW_OP_xderef_size` operation to the expression.
-    pub fn op_xderef_size(&mut self, size: u8) {
-        self.operations
-            .push(Operation::DerefSize { size, space: true });
-    }
+    pub fn op_xderef_size(&mut self, size: u8) { unreachable!() 
+
+
+}
 
     /// Add a `DW_OP_deref_type` or `DW_OP_GNU_deref_type` operation to the expression.
-    pub fn op_deref_type(&mut self, size: u8, base: UnitEntryId) {
-        self.operations.push(Operation::DerefType {
-            size,
-            base,
-            space: false,
-        });
-    }
+    pub fn op_deref_type(&mut self, size: u8, base: UnitEntryId) { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a `DW_OP_xderef_type` operation to the expression.
-    pub fn op_xderef_type(&mut self, size: u8, base: UnitEntryId) {
-        self.operations.push(Operation::DerefType {
-            size,
-            base,
-            space: true,
-        });
-    }
+    pub fn op_xderef_type(&mut self, size: u8, base: UnitEntryId) { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a `DW_OP_plus_uconst` operation to the expression.
-    pub fn op_plus_uconst(&mut self, value: u64) {
-        self.operations.push(Operation::PlusConstant(value));
-    }
+    pub fn op_plus_uconst(&mut self, value: u64) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_skip` operation to the expression.
     ///
     /// Returns the index of the operation. The caller must call `set_target` with
     /// this index to set the target of the branch.
-    pub fn op_skip(&mut self) -> usize {
-        let index = self.next_index();
-        self.operations.push(Operation::Skip(!0));
-        index
-    }
+    pub fn op_skip(&mut self) -> usize { unreachable!() 
+
+
+
+}
 
     /// Add a `DW_OP_bra` operation to the expression.
     ///
     /// Returns the index of the operation. The caller must call `set_target` with
     /// this index to set the target of the branch.
-    pub fn op_bra(&mut self) -> usize {
-        let index = self.next_index();
-        self.operations.push(Operation::Branch(!0));
-        index
-    }
+    pub fn op_bra(&mut self) -> usize { unreachable!() 
+
+
+
+}
 
     /// Return the index that will be assigned to the next operation.
     ///
     /// This can be passed to `set_target`.
     #[inline]
-    pub fn next_index(&self) -> usize {
-        self.operations.len()
-    }
+    pub fn next_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Set the target of a `DW_OP_skip` or `DW_OP_bra` operation .
-    pub fn set_target(&mut self, operation: usize, new_target: usize) {
-        debug_assert!(new_target <= self.next_index());
-        debug_assert_ne!(operation, new_target);
-        match self.operations[operation] {
-            Operation::Skip(ref mut target) | Operation::Branch(ref mut target) => {
-                *target = new_target;
-            }
-            _ => unimplemented!(),
-        }
-    }
+    pub fn set_target(&mut self, operation: usize, new_target: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Add a `DW_OP_call4` operation to the expression.
-    pub fn op_call(&mut self, entry: UnitEntryId) {
-        self.operations.push(Operation::Call(entry));
-    }
+    pub fn op_call(&mut self, entry: UnitEntryId) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_call_ref` operation to the expression.
-    pub fn op_call_ref(&mut self, entry: Reference) {
-        self.operations.push(Operation::CallRef(entry));
-    }
+    pub fn op_call_ref(&mut self, entry: Reference) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_convert` or `DW_OP_GNU_convert` operation to the expression.
     ///
     /// `base` is the DIE of the base type, or `None` for the generic type.
-    pub fn op_convert(&mut self, base: Option<UnitEntryId>) {
-        self.operations.push(Operation::Convert(base));
-    }
+    pub fn op_convert(&mut self, base: Option<UnitEntryId>) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_reinterpret` or `DW_OP_GNU_reinterpret` operation to the expression.
     ///
     /// `base` is the DIE of the base type, or `None` for the generic type.
-    pub fn op_reinterpret(&mut self, base: Option<UnitEntryId>) {
-        self.operations.push(Operation::Reinterpret(base));
-    }
+    pub fn op_reinterpret(&mut self, base: Option<UnitEntryId>) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_entry_value` or `DW_OP_GNU_entry_value` operation to the expression.
-    pub fn op_entry_value(&mut self, expression: Expression) {
-        self.operations.push(Operation::EntryValue(expression));
-    }
+    pub fn op_entry_value(&mut self, expression: Expression) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_regx` operation to the expression.
     ///
     /// This may be emitted as a smaller equivalent operation.
-    pub fn op_reg(&mut self, register: Register) {
-        self.operations.push(Operation::Register(register));
-    }
+    pub fn op_reg(&mut self, register: Register) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_implicit_value` operation to the expression.
-    pub fn op_implicit_value(&mut self, data: Box<[u8]>) {
-        self.operations.push(Operation::ImplicitValue(data));
-    }
+    pub fn op_implicit_value(&mut self, data: Box<[u8]>) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_implicit_pointer` or `DW_OP_GNU_implicit_pointer` operation to the expression.
-    pub fn op_implicit_pointer(&mut self, entry: Reference, byte_offset: i64) {
-        self.operations
-            .push(Operation::ImplicitPointer { entry, byte_offset });
-    }
+    pub fn op_implicit_pointer(&mut self, entry: Reference, byte_offset: i64) { unreachable!() 
+
+
+}
 
     /// Add a `DW_OP_piece` operation to the expression.
-    pub fn op_piece(&mut self, size_in_bytes: u64) {
-        self.operations.push(Operation::Piece { size_in_bytes });
-    }
+    pub fn op_piece(&mut self, size_in_bytes: u64) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_bit_piece` operation to the expression.
-    pub fn op_bit_piece(&mut self, size_in_bits: u64, bit_offset: u64) {
-        self.operations.push(Operation::BitPiece {
-            size_in_bits,
-            bit_offset,
-        });
-    }
+    pub fn op_bit_piece(&mut self, size_in_bits: u64, bit_offset: u64) { unreachable!() 
+
+
+
+
+}
 
     /// Add a `DW_OP_GNU_parameter_ref` operation to the expression.
-    pub fn op_gnu_parameter_ref(&mut self, entry: UnitEntryId) {
-        self.operations.push(Operation::ParameterRef(entry));
-    }
+    pub fn op_gnu_parameter_ref(&mut self, entry: UnitEntryId) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_WASM_location 0x0` operation to the expression.
-    pub fn op_wasm_local(&mut self, index: u32) {
-        self.operations.push(Operation::WasmLocal(index));
-    }
+    pub fn op_wasm_local(&mut self, index: u32) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_WASM_location 0x1` operation to the expression.
-    pub fn op_wasm_global(&mut self, index: u32) {
-        self.operations.push(Operation::WasmGlobal(index));
-    }
+    pub fn op_wasm_global(&mut self, index: u32) { unreachable!() 
+
+}
 
     /// Add a `DW_OP_WASM_location 0x2` operation to the expression.
-    pub fn op_wasm_stack(&mut self, index: u32) {
-        self.operations.push(Operation::WasmStack(index));
-    }
+    pub fn op_wasm_stack(&mut self, index: u32) { unreachable!() 
+
+}
 
     pub(crate) fn size(
         &self,
@@ -851,210 +851,210 @@ pub(crate) mod convert {
             unit: Option<&read::Unit<R>>,
             entry_ids: Option<&HashMap<UnitSectionOffset, (UnitId, UnitEntryId)>>,
             convert_address: &dyn Fn(u64) -> Option<Address>,
-        ) -> ConvertResult<Expression> {
-            let convert_unit_offset = |offset: read::UnitOffset| -> ConvertResult<_> {
-                let entry_ids = entry_ids.ok_or(ConvertError::UnsupportedOperation)?;
-                let unit = unit.ok_or(ConvertError::UnsupportedOperation)?;
-                let id = entry_ids
-                    .get(&offset.to_unit_section_offset(unit))
-                    .ok_or(ConvertError::InvalidUnitRef)?;
-                Ok(id.1)
-            };
-            let convert_debug_info_offset = |offset| -> ConvertResult<_> {
-                // TODO: support relocations
-                let entry_ids = entry_ids.ok_or(ConvertError::UnsupportedOperation)?;
-                let id = entry_ids
-                    .get(&UnitSectionOffset::DebugInfoOffset(offset))
-                    .ok_or(ConvertError::InvalidDebugInfoRef)?;
-                Ok(Reference::Entry(id.0, id.1))
-            };
+        ) -> ConvertResult<Expression> { unreachable!() 
 
-            // Calculate offsets for use in branch/skip operations.
-            let mut offsets = Vec::new();
-            let mut offset = 0;
-            let mut from_operations = from_expression.clone().operations(encoding);
-            while from_operations.next()?.is_some() {
-                offsets.push(offset);
-                offset = from_operations.offset_from(&from_expression);
-            }
-            offsets.push(from_expression.0.len());
 
-            let mut from_operations = from_expression.clone().operations(encoding);
-            let mut operations = Vec::new();
-            while let Some(from_operation) = from_operations.next()? {
-                let operation = match from_operation {
-                    read::Operation::Deref {
-                        base_type,
-                        size,
-                        space,
-                    } => {
-                        if base_type.0 != 0 {
-                            let base = convert_unit_offset(base_type)?;
-                            Operation::DerefType { space, size, base }
-                        } else if size != encoding.address_size {
-                            Operation::DerefSize { space, size }
-                        } else {
-                            Operation::Deref { space }
-                        }
-                    }
-                    read::Operation::Drop => Operation::Simple(constants::DW_OP_drop),
-                    read::Operation::Pick { index } => Operation::Pick(index),
-                    read::Operation::Swap => Operation::Simple(constants::DW_OP_swap),
-                    read::Operation::Rot => Operation::Simple(constants::DW_OP_rot),
-                    read::Operation::Abs => Operation::Simple(constants::DW_OP_abs),
-                    read::Operation::And => Operation::Simple(constants::DW_OP_and),
-                    read::Operation::Div => Operation::Simple(constants::DW_OP_div),
-                    read::Operation::Minus => Operation::Simple(constants::DW_OP_minus),
-                    read::Operation::Mod => Operation::Simple(constants::DW_OP_mod),
-                    read::Operation::Mul => Operation::Simple(constants::DW_OP_mul),
-                    read::Operation::Neg => Operation::Simple(constants::DW_OP_neg),
-                    read::Operation::Not => Operation::Simple(constants::DW_OP_not),
-                    read::Operation::Or => Operation::Simple(constants::DW_OP_or),
-                    read::Operation::Plus => Operation::Simple(constants::DW_OP_plus),
-                    read::Operation::PlusConstant { value } => Operation::PlusConstant(value),
-                    read::Operation::Shl => Operation::Simple(constants::DW_OP_shl),
-                    read::Operation::Shr => Operation::Simple(constants::DW_OP_shr),
-                    read::Operation::Shra => Operation::Simple(constants::DW_OP_shra),
-                    read::Operation::Xor => Operation::Simple(constants::DW_OP_xor),
-                    read::Operation::Eq => Operation::Simple(constants::DW_OP_eq),
-                    read::Operation::Ge => Operation::Simple(constants::DW_OP_ge),
-                    read::Operation::Gt => Operation::Simple(constants::DW_OP_gt),
-                    read::Operation::Le => Operation::Simple(constants::DW_OP_le),
-                    read::Operation::Lt => Operation::Simple(constants::DW_OP_lt),
-                    read::Operation::Ne => Operation::Simple(constants::DW_OP_ne),
-                    read::Operation::Bra { target } => {
-                        let offset = from_operations
-                            .offset_from(&from_expression)
-                            .wrapping_add(i64::from(target) as usize);
-                        let index = offsets
-                            .binary_search(&offset)
-                            .map_err(|_| ConvertError::InvalidBranchTarget)?;
-                        Operation::Branch(index)
-                    }
-                    read::Operation::Skip { target } => {
-                        let offset = from_operations
-                            .offset_from(&from_expression)
-                            .wrapping_add(i64::from(target) as usize);
-                        let index = offsets
-                            .binary_search(&offset)
-                            .map_err(|_| ConvertError::InvalidBranchTarget)?;
-                        Operation::Skip(index)
-                    }
-                    read::Operation::UnsignedConstant { value } => {
-                        Operation::UnsignedConstant(value)
-                    }
-                    read::Operation::SignedConstant { value } => Operation::SignedConstant(value),
-                    read::Operation::Register { register } => Operation::Register(register),
-                    read::Operation::RegisterOffset {
-                        register,
-                        offset,
-                        base_type,
-                    } => {
-                        if base_type.0 != 0 {
-                            Operation::RegisterType(register, convert_unit_offset(base_type)?)
-                        } else {
-                            Operation::RegisterOffset(register, offset)
-                        }
-                    }
-                    read::Operation::FrameOffset { offset } => Operation::FrameOffset(offset),
-                    read::Operation::Nop => Operation::Simple(constants::DW_OP_nop),
-                    read::Operation::PushObjectAddress => {
-                        Operation::Simple(constants::DW_OP_push_object_address)
-                    }
-                    read::Operation::Call { offset } => match offset {
-                        read::DieReference::UnitRef(offset) => {
-                            Operation::Call(convert_unit_offset(offset)?)
-                        }
-                        read::DieReference::DebugInfoRef(offset) => {
-                            Operation::CallRef(convert_debug_info_offset(offset)?)
-                        }
-                    },
-                    read::Operation::TLS => Operation::Simple(constants::DW_OP_form_tls_address),
-                    read::Operation::CallFrameCFA => {
-                        Operation::Simple(constants::DW_OP_call_frame_cfa)
-                    }
-                    read::Operation::Piece {
-                        size_in_bits,
-                        bit_offset: None,
-                    } => Operation::Piece {
-                        size_in_bytes: size_in_bits / 8,
-                    },
-                    read::Operation::Piece {
-                        size_in_bits,
-                        bit_offset: Some(bit_offset),
-                    } => Operation::BitPiece {
-                        size_in_bits,
-                        bit_offset,
-                    },
-                    read::Operation::ImplicitValue { data } => {
-                        Operation::ImplicitValue(data.to_slice()?.into_owned().into())
-                    }
-                    read::Operation::StackValue => Operation::Simple(constants::DW_OP_stack_value),
-                    read::Operation::ImplicitPointer { value, byte_offset } => {
-                        let entry = convert_debug_info_offset(value)?;
-                        Operation::ImplicitPointer { entry, byte_offset }
-                    }
-                    read::Operation::EntryValue { expression } => {
-                        let expression = Expression::from(
-                            read::Expression(expression),
-                            encoding,
-                            dwarf,
-                            unit,
-                            entry_ids,
-                            convert_address,
-                        )?;
-                        Operation::EntryValue(expression)
-                    }
-                    read::Operation::ParameterRef { offset } => {
-                        let entry = convert_unit_offset(offset)?;
-                        Operation::ParameterRef(entry)
-                    }
-                    read::Operation::Address { address } => {
-                        let address =
-                            convert_address(address).ok_or(ConvertError::InvalidAddress)?;
-                        Operation::Address(address)
-                    }
-                    read::Operation::AddressIndex { index } => {
-                        let dwarf = dwarf.ok_or(ConvertError::UnsupportedOperation)?;
-                        let unit = unit.ok_or(ConvertError::UnsupportedOperation)?;
-                        let val = dwarf.address(unit, index)?;
-                        let address = convert_address(val).ok_or(ConvertError::InvalidAddress)?;
-                        Operation::Address(address)
-                    }
-                    read::Operation::ConstantIndex { index } => {
-                        let dwarf = dwarf.ok_or(ConvertError::UnsupportedOperation)?;
-                        let unit = unit.ok_or(ConvertError::UnsupportedOperation)?;
-                        let val = dwarf.address(unit, index)?;
-                        Operation::UnsignedConstant(val)
-                    }
-                    read::Operation::TypedLiteral { base_type, value } => {
-                        let entry = convert_unit_offset(base_type)?;
-                        Operation::ConstantType(entry, value.to_slice()?.into_owned().into())
-                    }
-                    read::Operation::Convert { base_type } => {
-                        if base_type.0 == 0 {
-                            Operation::Convert(None)
-                        } else {
-                            let entry = convert_unit_offset(base_type)?;
-                            Operation::Convert(Some(entry))
-                        }
-                    }
-                    read::Operation::Reinterpret { base_type } => {
-                        if base_type.0 == 0 {
-                            Operation::Reinterpret(None)
-                        } else {
-                            let entry = convert_unit_offset(base_type)?;
-                            Operation::Reinterpret(Some(entry))
-                        }
-                    }
-                    read::Operation::WasmLocal { index } => Operation::WasmLocal(index),
-                    read::Operation::WasmGlobal { index } => Operation::WasmGlobal(index),
-                    read::Operation::WasmStack { index } => Operation::WasmStack(index),
-                };
-                operations.push(operation);
-            }
-            Ok(Expression { operations })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

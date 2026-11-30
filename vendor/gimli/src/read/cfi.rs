@@ -44,16 +44,16 @@ impl<R: Reader> DebugFrame<R> {
     ///
     /// This defaults to the native word size.
     /// This is only used if the CIE version is less than 4.
-    pub fn set_address_size(&mut self, address_size: u8) {
-        self.address_size = address_size
-    }
+    pub fn set_address_size(&mut self, address_size: u8) { unreachable!() 
+
+}
 
     /// Set the vendor extensions to use.
     ///
     /// This defaults to `Vendor::Default`.
-    pub fn set_vendor(&mut self, vendor: Vendor) {
-        self.vendor = vendor;
-    }
+    pub fn set_vendor(&mut self, vendor: Vendor) { unreachable!() 
+
+}
 }
 
 impl<'input, Endian> DebugFrame<EndianSlice<'input, Endian>>
@@ -75,30 +75,30 @@ where
     /// # let read_debug_frame_section_somehow = || &buf;
     /// let debug_frame = DebugFrame::new(read_debug_frame_section_somehow(), NativeEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> Section<R> for DebugFrame<R> {
-    fn id() -> SectionId {
-        SectionId::DebugFrame
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R: Reader> From<R> for DebugFrame<R> {
-    fn from(section: R) -> Self {
-        // Default to native word size.
-        DebugFrame {
-            section,
-            address_size: mem::size_of::<usize>() as u8,
-            vendor: Vendor::Default,
-        }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// `EhFrameHdr` contains the information about the `.eh_frame_hdr` section.
@@ -125,98 +125,98 @@ where
     Endian: Endianity,
 {
     /// Constructs a new `EhFrameHdr` instance from the data in the `.eh_frame_hdr` section.
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> EhFrameHdr<R> {
     /// Parses this `EhFrameHdr` to a `ParsedEhFrameHdr`.
-    pub fn parse(&self, bases: &BaseAddresses, address_size: u8) -> Result<ParsedEhFrameHdr<R>> {
-        let mut reader = self.0.clone();
-        let version = reader.read_u8()?;
-        if version != 1 {
-            return Err(Error::UnknownVersion(u64::from(version)));
-        }
+    pub fn parse(&self, bases: &BaseAddresses, address_size: u8) -> Result<ParsedEhFrameHdr<R>> { unreachable!() 
 
-        let eh_frame_ptr_enc = parse_pointer_encoding(&mut reader)?;
-        let fde_count_enc = parse_pointer_encoding(&mut reader)?;
-        let table_enc = parse_pointer_encoding(&mut reader)?;
 
-        let parameters = PointerEncodingParameters {
-            bases: &bases.eh_frame_hdr,
-            func_base: None,
-            address_size,
-            section: &self.0,
-        };
 
-        // Omitting this pointer is not valid (defeats the purpose of .eh_frame_hdr entirely)
-        if eh_frame_ptr_enc == constants::DW_EH_PE_omit {
-            return Err(Error::CannotParseOmitPointerEncoding);
-        }
-        let eh_frame_ptr = parse_encoded_pointer(eh_frame_ptr_enc, &parameters, &mut reader)?;
 
-        let fde_count;
-        if fde_count_enc == constants::DW_EH_PE_omit || table_enc == constants::DW_EH_PE_omit {
-            fde_count = 0
-        } else {
-            if fde_count_enc != fde_count_enc.format() {
-                return Err(Error::UnsupportedPointerEncoding);
-            }
-            fde_count = parse_encoded_value(fde_count_enc, &parameters, &mut reader)?;
-        }
 
-        Ok(ParsedEhFrameHdr {
-            address_size,
-            section: self.0.clone(),
 
-            eh_frame_ptr,
-            fde_count,
-            table_enc,
-            table: reader,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Reader> Section<R> for EhFrameHdr<R> {
-    fn id() -> SectionId {
-        SectionId::EhFrameHdr
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        &self.0
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R: Reader> From<R> for EhFrameHdr<R> {
-    fn from(section: R) -> Self {
-        EhFrameHdr(section)
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> ParsedEhFrameHdr<R> {
     /// Returns the address of the binary's `.eh_frame` section.
-    pub fn eh_frame_ptr(&self) -> Pointer {
-        self.eh_frame_ptr
-    }
+    pub fn eh_frame_ptr(&self) -> Pointer { unreachable!() 
+
+}
 
     /// Retrieves the CFI binary search table, if there is one.
-    pub fn table(&self) -> Option<EhHdrTable<'_, R>> {
-        // There are two big edge cases here:
-        // * You search the table for an invalid address. As this is just a binary
-        //   search table, we always have to return a valid result for that (unless
-        //   you specify an address that is lower than the first address in the
-        //   table). Since this means that you have to recheck that the FDE contains
-        //   your address anyways, we just return the first FDE even when the address
-        //   is too low. After all, we're just doing a normal binary search.
-        // * This falls apart when the table is empty - there is no entry we could
-        //   return. We conclude that an empty table is not really a table at all.
-        if self.fde_count == 0 {
-            None
-        } else {
-            Some(EhHdrTable { hdr: self })
-        }
-    }
+    pub fn table(&self) -> Option<EhHdrTable<'_, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for `.eh_frame_hdr` section's binary search table.
@@ -235,63 +235,63 @@ pub struct EhHdrTableIter<'a, 'bases, R: Reader> {
 
 impl<'a, 'bases, R: Reader> EhHdrTableIter<'a, 'bases, R> {
     /// Yield the next entry in the `EhHdrTableIter`.
-    pub fn next(&mut self) -> Result<Option<(Pointer, Pointer)>> {
-        if self.remain == 0 {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<(Pointer, Pointer)>> { unreachable!() 
 
-        let parameters = PointerEncodingParameters {
-            bases: &self.bases.eh_frame_hdr,
-            func_base: None,
-            address_size: self.hdr.address_size,
-            section: &self.hdr.section,
-        };
 
-        self.remain -= 1;
-        let from = parse_encoded_pointer(self.hdr.table_enc, &parameters, &mut self.table)?;
-        let to = parse_encoded_pointer(self.hdr.table_enc, &parameters, &mut self.table)?;
-        Ok(Some((from, to)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Yield the nth entry in the `EhHdrTableIter`
-    pub fn nth(&mut self, n: usize) -> Result<Option<(Pointer, Pointer)>> {
-        use core::convert::TryFrom;
-        let size = match self.hdr.table_enc.format() {
-            constants::DW_EH_PE_uleb128 | constants::DW_EH_PE_sleb128 => {
-                return Err(Error::VariableLengthSearchTable);
-            }
-            constants::DW_EH_PE_sdata2 | constants::DW_EH_PE_udata2 => 2,
-            constants::DW_EH_PE_sdata4 | constants::DW_EH_PE_udata4 => 4,
-            constants::DW_EH_PE_sdata8 | constants::DW_EH_PE_udata8 => 8,
-            _ => return Err(Error::UnknownPointerEncoding(self.hdr.table_enc)),
-        };
+    pub fn nth(&mut self, n: usize) -> Result<Option<(Pointer, Pointer)>> { unreachable!() 
 
-        let row_size = size * 2;
-        let n = u64::try_from(n).map_err(|_| Error::UnsupportedOffset)?;
-        self.remain = self.remain.saturating_sub(n);
-        self.table.skip(R::Offset::from_u64(n * row_size)?)?;
-        self.next()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
 impl<'a, 'bases, R: Reader> fallible_iterator::FallibleIterator for EhHdrTableIter<'a, 'bases, R> {
     type Item = (Pointer, Pointer);
     type Error = Error;
-    fn next(&mut self) -> Result<Option<Self::Item>> {
-        EhHdrTableIter::next(self)
-    }
+    fn next(&mut self) -> Result<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        use core::convert::TryInto;
-        (
-            self.remain.try_into().unwrap_or(0),
-            self.remain.try_into().ok(),
-        )
-    }
+}
 
-    fn nth(&mut self, n: usize) -> Result<Option<Self::Item>> {
-        EhHdrTableIter::nth(self, n)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
+
+    fn nth(&mut self, n: usize) -> Result<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 /// The CFI binary search table that is an optional part of the `.eh_frame_hdr` section.
@@ -307,82 +307,82 @@ impl<'a, R: Reader + 'a> EhHdrTable<'a, R> {
     /// The `initial location` represents the first address that the targeted FDE
     /// is able to decode. The `address` is the address of the FDE in the `.eh_frame` section.
     /// The `address` can be converted with `EhHdrTable::pointer_to_offset` and `EhFrame::fde_from_offset` to an FDE.
-    pub fn iter<'bases>(&self, bases: &'bases BaseAddresses) -> EhHdrTableIter<'_, 'bases, R> {
-        EhHdrTableIter {
-            hdr: self.hdr,
-            bases,
-            remain: self.hdr.fde_count,
-            table: self.hdr.table.clone(),
-        }
-    }
+    pub fn iter<'bases>(&self, bases: &'bases BaseAddresses) -> EhHdrTableIter<'_, 'bases, R> { unreachable!() 
+
+
+
+
+
+
+}
     /// *Probably* returns a pointer to the FDE for the given address.
     ///
     /// This performs a binary search, so if there is no FDE for the given address,
     /// this function **will** return a pointer to any other FDE that's close by.
     ///
     /// To be sure, you **must** call `contains` on the FDE.
-    pub fn lookup(&self, address: u64, bases: &BaseAddresses) -> Result<Pointer> {
-        let size = match self.hdr.table_enc.format() {
-            constants::DW_EH_PE_uleb128 | constants::DW_EH_PE_sleb128 => {
-                return Err(Error::VariableLengthSearchTable);
-            }
-            constants::DW_EH_PE_sdata2 | constants::DW_EH_PE_udata2 => 2,
-            constants::DW_EH_PE_sdata4 | constants::DW_EH_PE_udata4 => 4,
-            constants::DW_EH_PE_sdata8 | constants::DW_EH_PE_udata8 => 8,
-            _ => return Err(Error::UnknownPointerEncoding(self.hdr.table_enc)),
-        };
+    pub fn lookup(&self, address: u64, bases: &BaseAddresses) -> Result<Pointer> { unreachable!() 
 
-        let row_size = size * 2;
 
-        let mut len = self.hdr.fde_count;
 
-        let mut reader = self.hdr.table.clone();
 
-        let parameters = PointerEncodingParameters {
-            bases: &bases.eh_frame_hdr,
-            func_base: None,
-            address_size: self.hdr.address_size,
-            section: &self.hdr.section,
-        };
 
-        while len > 1 {
-            let head = reader.split(R::Offset::from_u64((len / 2) * row_size)?)?;
-            let tail = reader.clone();
 
-            let pivot =
-                parse_encoded_pointer(self.hdr.table_enc, &parameters, &mut reader)?.direct()?;
 
-            match pivot.cmp(&address) {
-                Ordering::Equal => {
-                    reader = tail;
-                    break;
-                }
-                Ordering::Less => {
-                    reader = tail;
-                    len = len - (len / 2);
-                }
-                Ordering::Greater => {
-                    reader = head;
-                    len /= 2;
-                }
-            }
-        }
 
-        reader.skip(R::Offset::from_u64(size)?)?;
 
-        parse_encoded_pointer(self.hdr.table_enc, &parameters, &mut reader)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a `Pointer` to a section offset.
     ///
     /// This does not support indirect pointers.
-    pub fn pointer_to_offset(&self, ptr: Pointer) -> Result<EhFrameOffset<R::Offset>> {
-        let ptr = ptr.direct()?;
-        let eh_frame_ptr = self.hdr.eh_frame_ptr().direct()?;
+    pub fn pointer_to_offset(&self, ptr: Pointer) -> Result<EhFrameOffset<R::Offset>> { unreachable!() 
 
-        // Calculate the offset in the EhFrame section
-        R::Offset::from_u64(ptr - eh_frame_ptr).map(EhFrameOffset)
-    }
+
+
+
+
+}
 
     /// Returns a parsed FDE for the given address, or `NoUnwindInfoForAddress`
     /// if there are none.
@@ -417,16 +417,16 @@ impl<'a, R: Reader + 'a> EhHdrTable<'a, R> {
             &BaseAddresses,
             EhFrameOffset<R::Offset>,
         ) -> Result<CommonInformationEntry<R>>,
-    {
-        let fdeptr = self.lookup(address, bases)?;
-        let offset = self.pointer_to_offset(fdeptr)?;
-        let entry = frame.fde_from_offset(bases, offset, get_cie)?;
-        if entry.contains(address) {
-            Ok(entry)
-        } else {
-            Err(Error::NoUnwindInfoForAddress)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     #[doc(hidden)]
@@ -444,9 +444,9 @@ impl<'a, R: Reader + 'a> EhHdrTable<'a, R> {
             &BaseAddresses,
             EhFrameOffset<R::Offset>,
         ) -> Result<CommonInformationEntry<R>>,
-    {
-        self.fde_for_address(&frame, bases, address, get_cie)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the frame unwind information for the given address,
     /// or `NoUnwindInfoForAddress` if there are none.
@@ -468,10 +468,10 @@ impl<'a, R: Reader + 'a> EhHdrTable<'a, R> {
             EhFrameOffset<R::Offset>,
         ) -> Result<CommonInformationEntry<R>>,
         S: UnwindContextStorage<R::Offset>,
-    {
-        let fde = self.fde_for_address(frame, bases, address, get_cie)?;
-        fde.unwind_info_for_address(frame, bases, ctx, address)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// `EhFrame` contains the frame unwinding information needed during exception
@@ -495,16 +495,16 @@ impl<R: Reader> EhFrame<R> {
     /// Set the size of a target address in bytes.
     ///
     /// This defaults to the native word size.
-    pub fn set_address_size(&mut self, address_size: u8) {
-        self.address_size = address_size
-    }
+    pub fn set_address_size(&mut self, address_size: u8) { unreachable!() 
+
+}
 
     /// Set the vendor extensions to use.
     ///
     /// This defaults to `Vendor::Default`.
-    pub fn set_vendor(&mut self, vendor: Vendor) {
-        self.vendor = vendor;
-    }
+    pub fn set_vendor(&mut self, vendor: Vendor) { unreachable!() 
+
+}
 }
 
 impl<'input, Endian> EhFrame<EndianSlice<'input, Endian>>
@@ -526,30 +526,30 @@ where
     /// # let read_eh_frame_section_somehow = || &buf;
     /// let eh_frame = EhFrame::new(read_eh_frame_section_somehow(), NativeEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> Section<R> for EhFrame<R> {
-    fn id() -> SectionId {
-        SectionId::EhFrame
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R: Reader> From<R> for EhFrame<R> {
-    fn from(section: R) -> Self {
-        // Default to native word size.
-        EhFrame {
-            section,
-            address_size: mem::size_of::<usize>() as u8,
-            vendor: Vendor::Default,
-        }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // This has to be `pub` to silence a warning (that is deny(..)'d by default) in
@@ -578,9 +578,9 @@ where
     T: ReaderOffset,
 {
     #[inline]
-    fn into(self) -> T {
-        self.0
-    }
+    fn into(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> UnwindOffset<T> for EhFrameOffset<T>
@@ -588,9 +588,9 @@ where
     T: ReaderOffset,
 {
     #[inline]
-    fn into(self) -> T {
-        self.0
-    }
+    fn into(self) -> T { unreachable!() 
+
+}
 }
 
 /// This trait completely encapsulates everything that is different between
@@ -642,37 +642,37 @@ pub trait UnwindSection<R: Reader>: Clone + Debug + _UnwindSectionPrivate<R> {
     ///
     /// Can be [used with
     /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    fn entries<'bases>(&self, bases: &'bases BaseAddresses) -> CfiEntriesIter<'bases, Self, R> {
-        CfiEntriesIter {
-            section: self.clone(),
-            bases,
-            input: self.section().clone(),
-        }
-    }
+    fn entries<'bases>(&self, bases: &'bases BaseAddresses) -> CfiEntriesIter<'bases, Self, R> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse the `CommonInformationEntry` at the given offset.
     fn cie_from_offset(
         &self,
         bases: &BaseAddresses,
         offset: Self::Offset,
-    ) -> Result<CommonInformationEntry<R>> {
-        let offset = UnwindOffset::into(offset);
-        let input = &mut self.section().clone();
-        input.skip(offset)?;
-        CommonInformationEntry::parse(bases, self, input)
-    }
+    ) -> Result<CommonInformationEntry<R>> { unreachable!() 
+
+
+
+
+}
 
     /// Parse the `PartialFrameDescriptionEntry` at the given offset.
     fn partial_fde_from_offset<'bases>(
         &self,
         bases: &'bases BaseAddresses,
         offset: Self::Offset,
-    ) -> Result<PartialFrameDescriptionEntry<'bases, Self, R>> {
-        let offset = UnwindOffset::into(offset);
-        let input = &mut self.section().clone();
-        input.skip(offset)?;
-        PartialFrameDescriptionEntry::parse_partial(self, bases, input)
-    }
+    ) -> Result<PartialFrameDescriptionEntry<'bases, Self, R>> { unreachable!() 
+
+
+
+
+}
 
     /// Parse the `FrameDescriptionEntry` at the given offset.
     fn fde_from_offset<F>(
@@ -683,10 +683,10 @@ pub trait UnwindSection<R: Reader>: Clone + Debug + _UnwindSectionPrivate<R> {
     ) -> Result<FrameDescriptionEntry<R>>
     where
         F: FnMut(&Self, &BaseAddresses, Self::Offset) -> Result<CommonInformationEntry<R>>,
-    {
-        let partial = self.partial_fde_from_offset(bases, offset)?;
-        partial.parse(get_cie)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Find the `FrameDescriptionEntry` for the given address.
     ///
@@ -707,21 +707,21 @@ pub trait UnwindSection<R: Reader>: Clone + Debug + _UnwindSectionPrivate<R> {
     ) -> Result<FrameDescriptionEntry<R>>
     where
         F: FnMut(&Self, &BaseAddresses, Self::Offset) -> Result<CommonInformationEntry<R>>,
-    {
-        let mut entries = self.entries(bases);
-        while let Some(entry) = entries.next()? {
-            match entry {
-                CieOrFde::Cie(_) => {}
-                CieOrFde::Fde(partial) => {
-                    let fde = partial.parse(&mut get_cie)?;
-                    if fde.contains(address) {
-                        return Ok(fde);
-                    }
-                }
-            }
-        }
-        Err(Error::NoUnwindInfoForAddress)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Find the frame unwind information for the given address.
     ///
@@ -779,50 +779,50 @@ pub trait UnwindSection<R: Reader>: Clone + Debug + _UnwindSectionPrivate<R> {
     where
         F: FnMut(&Self, &BaseAddresses, Self::Offset) -> Result<CommonInformationEntry<R>>,
         S: UnwindContextStorage<R::Offset>,
-    {
-        let fde = self.fde_for_address(bases, address, get_cie)?;
-        fde.unwind_info_for_address(self, bases, ctx, address)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<R: Reader> _UnwindSectionPrivate<R> for DebugFrame<R> {
-    fn section(&self) -> &R {
-        &self.section
-    }
+    fn section(&self) -> &R { unreachable!() 
 
-    fn has_zero_terminator() -> bool {
-        false
-    }
+}
 
-    fn is_cie(format: Format, id: u64) -> bool {
-        match format {
-            Format::Dwarf32 => id == 0xffff_ffff,
-            Format::Dwarf64 => id == 0xffff_ffff_ffff_ffff,
-        }
-    }
+    fn has_zero_terminator() -> bool { unreachable!() 
 
-    fn cie_offset_encoding(format: Format) -> CieOffsetEncoding {
-        match format {
-            Format::Dwarf32 => CieOffsetEncoding::U32,
-            Format::Dwarf64 => CieOffsetEncoding::U64,
-        }
-    }
+}
 
-    fn resolve_cie_offset(&self, _: R::Offset, offset: R::Offset) -> Option<R::Offset> {
-        Some(offset)
-    }
+    fn is_cie(format: Format, id: u64) -> bool { unreachable!() 
 
-    fn has_address_and_segment_sizes(version: u8) -> bool {
-        version == 4
-    }
 
-    fn address_size(&self) -> u8 {
-        self.address_size
-    }
 
-    fn vendor(&self) -> Vendor {
-        self.vendor
-    }
+
+}
+
+    fn cie_offset_encoding(format: Format) -> CieOffsetEncoding { unreachable!() 
+
+
+
+
+}
+
+    fn resolve_cie_offset(&self, _: R::Offset, offset: R::Offset) -> Option<R::Offset> { unreachable!() 
+
+}
+
+    fn has_address_and_segment_sizes(version: u8) -> bool { unreachable!() 
+
+}
+
+    fn address_size(&self) -> u8 { unreachable!() 
+
+}
+
+    fn vendor(&self) -> Vendor { unreachable!() 
+
+}
 }
 
 impl<R: Reader> UnwindSection<R> for DebugFrame<R> {
@@ -830,39 +830,39 @@ impl<R: Reader> UnwindSection<R> for DebugFrame<R> {
 }
 
 impl<R: Reader> _UnwindSectionPrivate<R> for EhFrame<R> {
-    fn section(&self) -> &R {
-        &self.section
-    }
+    fn section(&self) -> &R { unreachable!() 
 
-    fn has_zero_terminator() -> bool {
-        true
-    }
+}
 
-    fn is_cie(_: Format, id: u64) -> bool {
-        id == 0
-    }
+    fn has_zero_terminator() -> bool { unreachable!() 
 
-    fn cie_offset_encoding(_format: Format) -> CieOffsetEncoding {
-        // `.eh_frame` offsets are always 4 bytes, regardless of the DWARF
-        // format.
-        CieOffsetEncoding::U32
-    }
+}
 
-    fn resolve_cie_offset(&self, base: R::Offset, offset: R::Offset) -> Option<R::Offset> {
-        base.checked_sub(offset)
-    }
+    fn is_cie(_: Format, id: u64) -> bool { unreachable!() 
 
-    fn has_address_and_segment_sizes(_version: u8) -> bool {
-        false
-    }
+}
 
-    fn address_size(&self) -> u8 {
-        self.address_size
-    }
+    fn cie_offset_encoding(_format: Format) -> CieOffsetEncoding { unreachable!() 
 
-    fn vendor(&self) -> Vendor {
-        self.vendor
-    }
+
+
+}
+
+    fn resolve_cie_offset(&self, base: R::Offset, offset: R::Offset) -> Option<R::Offset> { unreachable!() 
+
+}
+
+    fn has_address_and_segment_sizes(_version: u8) -> bool { unreachable!() 
+
+}
+
+    fn address_size(&self) -> u8 { unreachable!() 
+
+}
+
+    fn vendor(&self) -> Vendor { unreachable!() 
+
+}
 }
 
 impl<R: Reader> UnwindSection<R> for EhFrame<R> {
@@ -926,33 +926,33 @@ pub struct SectionBaseAddresses {
 impl BaseAddresses {
     /// Set the `.eh_frame_hdr` section base address.
     #[inline]
-    pub fn set_eh_frame_hdr(mut self, addr: u64) -> Self {
-        self.eh_frame_hdr.section = Some(addr);
-        self.eh_frame_hdr.data = Some(addr);
-        self
-    }
+    pub fn set_eh_frame_hdr(mut self, addr: u64) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set the `.eh_frame` section base address.
     #[inline]
-    pub fn set_eh_frame(mut self, addr: u64) -> Self {
-        self.eh_frame.section = Some(addr);
-        self
-    }
+    pub fn set_eh_frame(mut self, addr: u64) -> Self { unreachable!() 
+
+
+}
 
     /// Set the `.text` section base address.
     #[inline]
-    pub fn set_text(mut self, addr: u64) -> Self {
-        self.eh_frame_hdr.text = Some(addr);
-        self.eh_frame.text = Some(addr);
-        self
-    }
+    pub fn set_text(mut self, addr: u64) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set the `.got` section base address.
     #[inline]
-    pub fn set_got(mut self, addr: u64) -> Self {
-        self.eh_frame.data = Some(addr);
-        self
-    }
+    pub fn set_got(mut self, addr: u64) -> Self { unreachable!() 
+
+
+}
 }
 
 /// An iterator over CIE and FDE entries in a `.debug_frame` or `.eh_frame`
@@ -1011,33 +1011,33 @@ where
     Section: UnwindSection<R>,
 {
     /// Advance the iterator to the next entry.
-    pub fn next(&mut self) -> Result<Option<CieOrFde<'bases, Section, R>>> {
-        loop {
-            if self.input.is_empty() {
-                return Ok(None);
-            }
+    pub fn next(&mut self) -> Result<Option<CieOrFde<'bases, Section, R>>> { unreachable!() 
 
-            match parse_cfi_entry(self.bases, &self.section, &mut self.input) {
-                Ok(Some(entry)) => return Ok(Some(entry)),
-                Err(e) => {
-                    self.input.empty();
-                    return Err(e);
-                }
-                Ok(None) => {
-                    if Section::has_zero_terminator() {
-                        self.input.empty();
-                        return Ok(None);
-                    }
 
-                    // Hack: If we get to here, then we're reading `.debug_frame` and
-                    // encountered a length of 0. This is a compiler or linker bug
-                    // (originally seen for NASM, fixed in 2.15rc9).
-                    // Skip this value and try again.
-                    continue;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -1049,9 +1049,9 @@ where
     type Item = CieOrFde<'bases, Section, R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        CfiEntriesIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Either a `CommonInformationEntry` (CIE) or a `FrameDescriptionEntry` (FDE).
@@ -1077,42 +1077,42 @@ fn parse_cfi_entry<'bases, Section, R>(
 where
     R: Reader,
     Section: UnwindSection<R>,
-{
-    let offset = input.offset_from(section.section());
-    let (length, format) = input.read_initial_length()?;
-    if length.into_u64() == 0 {
-        return Ok(None);
-    }
+{ unreachable!() 
 
-    let mut rest = input.split(length)?;
-    let cie_offset_base = rest.offset_from(section.section());
-    let cie_id_or_offset = match Section::cie_offset_encoding(format) {
-        CieOffsetEncoding::U32 => rest.read_u32().map(u64::from)?,
-        CieOffsetEncoding::U64 => rest.read_u64()?,
-    };
 
-    if Section::is_cie(format, cie_id_or_offset) {
-        let cie = CommonInformationEntry::parse_rest(offset, length, format, bases, section, rest)?;
-        Ok(Some(CieOrFde::Cie(cie)))
-    } else {
-        let cie_offset = R::Offset::from_u64(cie_id_or_offset)?;
-        let cie_offset = match section.resolve_cie_offset(cie_offset_base, cie_offset) {
-            None => return Err(Error::OffsetOutOfBounds),
-            Some(cie_offset) => cie_offset,
-        };
 
-        let fde = PartialFrameDescriptionEntry {
-            offset,
-            length,
-            format,
-            cie_offset: cie_offset.into(),
-            rest,
-            section: section.clone(),
-            bases,
-        };
 
-        Ok(Some(CieOrFde::Fde(fde)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// We support the z-style augmentation [defined by `.eh_frame`][ehframe].
@@ -1162,60 +1162,60 @@ impl Augmentation {
     where
         R: Reader,
         Section: UnwindSection<R>,
-    {
-        debug_assert!(
-            !augmentation_str.is_empty(),
-            "Augmentation::parse should only be called if we have an augmentation"
-        );
+    { unreachable!() 
 
-        let mut augmentation = Augmentation::default();
 
-        let mut parsed_first = false;
-        let mut data = None;
 
-        while !augmentation_str.is_empty() {
-            let ch = augmentation_str.read_u8()?;
-            match ch {
-                b'z' => {
-                    if parsed_first {
-                        return Err(Error::UnknownAugmentation);
-                    }
 
-                    let augmentation_length = input.read_uleb128().and_then(R::Offset::from_u64)?;
-                    data = Some(input.split(augmentation_length)?);
-                }
-                b'L' => {
-                    let rest = data.as_mut().ok_or(Error::UnknownAugmentation)?;
-                    let encoding = parse_pointer_encoding(rest)?;
-                    augmentation.lsda = Some(encoding);
-                }
-                b'P' => {
-                    let rest = data.as_mut().ok_or(Error::UnknownAugmentation)?;
-                    let encoding = parse_pointer_encoding(rest)?;
-                    let parameters = PointerEncodingParameters {
-                        bases: &bases.eh_frame,
-                        func_base: None,
-                        address_size,
-                        section: section.section(),
-                    };
 
-                    let personality = parse_encoded_pointer(encoding, &parameters, rest)?;
-                    augmentation.personality = Some((encoding, personality));
-                }
-                b'R' => {
-                    let rest = data.as_mut().ok_or(Error::UnknownAugmentation)?;
-                    let encoding = parse_pointer_encoding(rest)?;
-                    augmentation.fde_address_encoding = Some(encoding);
-                }
-                b'S' => augmentation.is_signal_trampoline = true,
-                _ => return Err(Error::UnknownAugmentation),
-            }
 
-            parsed_first = true;
-        }
 
-        Ok(augmentation)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parsed augmentation data for a `FrameDescriptEntry`.
@@ -1229,22 +1229,22 @@ impl AugmentationData {
         augmentation: &Augmentation,
         encoding_parameters: &PointerEncodingParameters<'_, R>,
         input: &mut R,
-    ) -> Result<AugmentationData> {
-        // In theory, we should be iterating over the original augmentation
-        // string, interpreting each character, and reading the appropriate bits
-        // out of the augmentation data as we go. However, the only character
-        // that defines augmentation data in the FDE is the 'L' character, so we
-        // can just check for its presence directly.
+    ) -> Result<AugmentationData> { unreachable!() 
 
-        let aug_data_len = input.read_uleb128().and_then(R::Offset::from_u64)?;
-        let rest = &mut input.split(aug_data_len)?;
-        let mut augmentation_data = AugmentationData::default();
-        if let Some(encoding) = augmentation.lsda {
-            let lsda = parse_encoded_pointer(encoding, encoding_parameters, rest)?;
-            augmentation_data.lsda = Some(lsda);
-        }
-        Ok(augmentation_data)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// > A Common Information Entry holds information that is shared among many
@@ -1310,13 +1310,13 @@ impl<R: Reader> CommonInformationEntry<R> {
         bases: &BaseAddresses,
         section: &Section,
         input: &mut R,
-    ) -> Result<CommonInformationEntry<R>> {
-        match parse_cfi_entry(bases, section, input)? {
-            Some(CieOrFde::Cie(cie)) => Ok(cie),
-            Some(CieOrFde::Fde(_)) => Err(Error::NotCieId),
-            None => Err(Error::NoEntryAtGivenOffset),
-        }
-    }
+    ) -> Result<CommonInformationEntry<R>> { unreachable!() 
+
+
+
+
+
+}
 
     fn parse_rest<Section: UnwindSection<R>>(
         offset: R::Offset,
@@ -1325,66 +1325,66 @@ impl<R: Reader> CommonInformationEntry<R> {
         bases: &BaseAddresses,
         section: &Section,
         mut rest: R,
-    ) -> Result<CommonInformationEntry<R>> {
-        let version = rest.read_u8()?;
+    ) -> Result<CommonInformationEntry<R>> { unreachable!() 
 
-        // Version 1 of `.debug_frame` corresponds to DWARF 2, and then for
-        // DWARF 3 and 4, I think they decided to just match the standard's
-        // version.
-        match version {
-            1 | 3 | 4 => (),
-            _ => return Err(Error::UnknownVersion(u64::from(version))),
-        }
 
-        let mut augmentation_string = rest.read_null_terminated_slice()?;
 
-        let address_size = if Section::has_address_and_segment_sizes(version) {
-            let address_size = rest.read_address_size()?;
-            let segment_size = rest.read_u8()?;
-            if segment_size != 0 {
-                return Err(Error::UnsupportedSegmentSize);
-            }
-            address_size
-        } else {
-            section.address_size()
-        };
 
-        let code_alignment_factor = rest.read_uleb128()?;
-        let data_alignment_factor = rest.read_sleb128()?;
 
-        let return_address_register = if version == 1 {
-            Register(rest.read_u8()?.into())
-        } else {
-            rest.read_uleb128().and_then(Register::from_u64)?
-        };
 
-        let augmentation = if augmentation_string.is_empty() {
-            None
-        } else {
-            Some(Augmentation::parse(
-                &mut augmentation_string,
-                bases,
-                address_size,
-                section,
-                &mut rest,
-            )?)
-        };
 
-        let entry = CommonInformationEntry {
-            offset,
-            length,
-            format,
-            version,
-            augmentation,
-            address_size,
-            code_alignment_factor,
-            data_alignment_factor,
-            return_address_register,
-            initial_instructions: rest,
-        };
 
-        Ok(entry)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Signal Safe Methods
@@ -1393,23 +1393,23 @@ impl<R: Reader> CommonInformationEntry<R> {
 /// other signal-unsafe operations.
 impl<R: Reader> CommonInformationEntry<R> {
     /// Get the offset of this entry from the start of its containing section.
-    pub fn offset(&self) -> R::Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Return the encoding parameters for this CIE.
-    pub fn encoding(&self) -> Encoding {
-        Encoding {
-            format: self.format,
-            version: u16::from(self.version),
-            address_size: self.address_size,
-        }
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+
+
+
+
+}
 
     /// The size of addresses (in bytes) in this CIE.
-    pub fn address_size(&self) -> u8 {
-        self.address_size
-    }
+    pub fn address_size(&self) -> u8 { unreachable!() 
+
+}
 
     /// Iterate over this CIE's initial instructions.
     ///
@@ -1422,95 +1422,95 @@ impl<R: Reader> CommonInformationEntry<R> {
     ) -> CallFrameInstructionIter<'a, R>
     where
         Section: UnwindSection<R>,
-    {
-        CallFrameInstructionIter {
-            input: self.initial_instructions.clone(),
-            address_encoding: None,
-            parameters: PointerEncodingParameters {
-                bases: &bases.eh_frame,
-                func_base: None,
-                address_size: self.address_size,
-                section: section.section(),
-            },
-            vendor: section.vendor(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// > A constant that gives the number of bytes of the CIE structure, not
     /// > including the length field itself (see Section 7.2.2). The size of the
     /// > length field plus the value of length must be an integral multiple of
     /// > the address size.
-    pub fn entry_len(&self) -> R::Offset {
-        self.length
-    }
+    pub fn entry_len(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// > A version number (see Section 7.23). This number is specific to the
     /// > call frame information and is independent of the DWARF version number.
-    pub fn version(&self) -> u8 {
-        self.version
-    }
+    pub fn version(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the augmentation data, if any exists.
     ///
     /// The only augmentation understood by `gimli` is that which is defined by
     /// `.eh_frame`.
-    pub fn augmentation(&self) -> Option<&Augmentation> {
-        self.augmentation.as_ref()
-    }
+    pub fn augmentation(&self) -> Option<&Augmentation> { unreachable!() 
+
+}
 
     /// True if this CIE's FDEs have a LSDA.
-    pub fn has_lsda(&self) -> bool {
-        self.augmentation.map_or(false, |a| a.lsda.is_some())
-    }
+    pub fn has_lsda(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the encoding of the LSDA address for this CIE's FDEs.
-    pub fn lsda_encoding(&self) -> Option<constants::DwEhPe> {
-        self.augmentation.and_then(|a| a.lsda)
-    }
+    pub fn lsda_encoding(&self) -> Option<constants::DwEhPe> { unreachable!() 
+
+}
 
     /// Return the encoding and address of the personality routine handler
     /// for this CIE's FDEs.
-    pub fn personality_with_encoding(&self) -> Option<(constants::DwEhPe, Pointer)> {
-        self.augmentation.as_ref().and_then(|a| a.personality)
-    }
+    pub fn personality_with_encoding(&self) -> Option<(constants::DwEhPe, Pointer)> { unreachable!() 
+
+}
 
     /// Return the address of the personality routine handler
     /// for this CIE's FDEs.
-    pub fn personality(&self) -> Option<Pointer> {
-        self.augmentation
-            .as_ref()
-            .and_then(|a| a.personality)
-            .map(|(_, p)| p)
-    }
+    pub fn personality(&self) -> Option<Pointer> { unreachable!() 
+
+
+
+
+}
 
     /// Return the encoding of the addresses for this CIE's FDEs.
-    pub fn fde_address_encoding(&self) -> Option<constants::DwEhPe> {
-        self.augmentation.and_then(|a| a.fde_address_encoding)
-    }
+    pub fn fde_address_encoding(&self) -> Option<constants::DwEhPe> { unreachable!() 
+
+}
 
     /// True if this CIE's FDEs are trampolines for signal handlers.
-    pub fn is_signal_trampoline(&self) -> bool {
-        self.augmentation.map_or(false, |a| a.is_signal_trampoline)
-    }
+    pub fn is_signal_trampoline(&self) -> bool { unreachable!() 
+
+}
 
     /// > A constant that is factored out of all advance location instructions
     /// > (see Section 6.4.2.1).
-    pub fn code_alignment_factor(&self) -> u64 {
-        self.code_alignment_factor
-    }
+    pub fn code_alignment_factor(&self) -> u64 { unreachable!() 
+
+}
 
     /// > A constant that is factored out of certain offset instructions (see
     /// > below). The resulting value is (operand * data_alignment_factor).
-    pub fn data_alignment_factor(&self) -> i64 {
-        self.data_alignment_factor
-    }
+    pub fn data_alignment_factor(&self) -> i64 { unreachable!() 
+
+}
 
     /// > An unsigned ... constant that indicates which column in the rule
     /// > table represents the return address of the function. Note that this
     /// > column might not correspond to an actual machine register.
-    pub fn return_address_register(&self) -> Register {
-        self.return_address_register
-    }
+    pub fn return_address_register(&self) -> Register { unreachable!() 
+
+}
 }
 
 /// A partially parsed `FrameDescriptionEntry`.
@@ -1540,13 +1540,13 @@ where
         section: &Section,
         bases: &'bases BaseAddresses,
         input: &mut R,
-    ) -> Result<PartialFrameDescriptionEntry<'bases, Section, R>> {
-        match parse_cfi_entry(bases, section, input)? {
-            Some(CieOrFde::Cie(_)) => Err(Error::NotFdePointer),
-            Some(CieOrFde::Fde(partial)) => Ok(partial),
-            None => Err(Error::NoEntryAtGivenOffset),
-        }
-    }
+    ) -> Result<PartialFrameDescriptionEntry<'bases, Section, R>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Fully parse this FDE.
     ///
@@ -1556,36 +1556,36 @@ where
     pub fn parse<F>(&self, get_cie: F) -> Result<FrameDescriptionEntry<R>>
     where
         F: FnMut(&Section, &BaseAddresses, Section::Offset) -> Result<CommonInformationEntry<R>>,
-    {
-        FrameDescriptionEntry::parse_rest(
-            self.offset,
-            self.length,
-            self.format,
-            self.cie_offset,
-            self.rest.clone(),
-            &self.section,
-            self.bases,
-            get_cie,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the offset of this entry from the start of its containing section.
-    pub fn offset(&self) -> R::Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Get the offset of this FDE's CIE.
-    pub fn cie_offset(&self) -> Section::Offset {
-        self.cie_offset
-    }
+    pub fn cie_offset(&self) -> Section::Offset { unreachable!() 
+
+}
 
     /// > A constant that gives the number of bytes of the header and
     /// > instruction stream for this function, not including the length field
     /// > itself (see Section 7.2.2). The size of the length field plus the value
     /// > of length must be an integral multiple of the address size.
-    pub fn entry_len(&self) -> R::Offset {
-        self.length
-    }
+    pub fn entry_len(&self) -> R::Offset { unreachable!() 
+
+}
 }
 
 /// A `FrameDescriptionEntry` is a set of CFA instructions for an address range.
@@ -1644,60 +1644,60 @@ impl<R: Reader> FrameDescriptionEntry<R> {
     where
         Section: UnwindSection<R>,
         F: FnMut(&Section, &BaseAddresses, Section::Offset) -> Result<CommonInformationEntry<R>>,
-    {
-        let cie = get_cie(section, bases, cie_pointer)?;
+    { unreachable!() 
 
-        let mut parameters = PointerEncodingParameters {
-            bases: &bases.eh_frame,
-            func_base: None,
-            address_size: cie.address_size,
-            section: section.section(),
-        };
 
-        let (initial_address, address_range) = Self::parse_addresses(&mut rest, &cie, &parameters)?;
-        parameters.func_base = Some(initial_address);
 
-        let aug_data = if let Some(ref augmentation) = cie.augmentation {
-            Some(AugmentationData::parse(
-                augmentation,
-                &parameters,
-                &mut rest,
-            )?)
-        } else {
-            None
-        };
 
-        let entry = FrameDescriptionEntry {
-            offset,
-            length,
-            format,
-            cie,
-            initial_address,
-            address_range,
-            augmentation: aug_data,
-            instructions: rest,
-        };
 
-        Ok(entry)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_addresses(
         input: &mut R,
         cie: &CommonInformationEntry<R>,
         parameters: &PointerEncodingParameters<'_, R>,
-    ) -> Result<(u64, u64)> {
-        let encoding = cie.augmentation().and_then(|a| a.fde_address_encoding);
-        if let Some(encoding) = encoding {
-            // Ignore indirection.
-            let initial_address = parse_encoded_pointer(encoding, parameters, input)?.pointer();
-            let address_range = parse_encoded_value(encoding, parameters, input)?;
-            Ok((initial_address, address_range))
-        } else {
-            let initial_address = input.read_address(cie.address_size)?;
-            let address_range = input.read_address(cie.address_size)?;
-            Ok((initial_address, address_range))
-        }
-    }
+    ) -> Result<(u64, u64)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the table of unwind information for this FDE.
     #[inline]
@@ -1710,9 +1710,9 @@ impl<R: Reader> FrameDescriptionEntry<R> {
     where
         Section: UnwindSection<R>,
         S: UnwindContextStorage<R::Offset>,
-    {
-        UnwindTable::new(section, bases, ctx, self)
-    }
+    { unreachable!() 
+
+}
 
     /// Find the frame unwind information for the given address.
     ///
@@ -1730,15 +1730,15 @@ impl<R: Reader> FrameDescriptionEntry<R> {
     where
         Section: UnwindSection<R>,
         S: UnwindContextStorage<R::Offset>,
-    {
-        let mut table = self.rows(section, bases, ctx)?;
-        while let Some(row) = table.next_row()? {
-            if row.contains(address) {
-                return Ok(table.ctx.row());
-            }
-        }
-        Err(Error::NoUnwindInfoForAddress)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// # Signal Safe Methods
@@ -1748,22 +1748,22 @@ impl<R: Reader> FrameDescriptionEntry<R> {
 #[allow(clippy::len_without_is_empty)]
 impl<R: Reader> FrameDescriptionEntry<R> {
     /// Get the offset of this entry from the start of its containing section.
-    pub fn offset(&self) -> R::Offset {
-        self.offset
-    }
+    pub fn offset(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Get a reference to this FDE's CIE.
-    pub fn cie(&self) -> &CommonInformationEntry<R> {
-        &self.cie
-    }
+    pub fn cie(&self) -> &CommonInformationEntry<R> { unreachable!() 
+
+}
 
     /// > A constant that gives the number of bytes of the header and
     /// > instruction stream for this function, not including the length field
     /// > itself (see Section 7.2.2). The size of the length field plus the value
     /// > of length must be an integral multiple of the address size.
-    pub fn entry_len(&self) -> R::Offset {
-        self.length
-    }
+    pub fn entry_len(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Iterate over this FDE's instructions.
     ///
@@ -1779,68 +1779,68 @@ impl<R: Reader> FrameDescriptionEntry<R> {
     ) -> CallFrameInstructionIter<'a, R>
     where
         Section: UnwindSection<R>,
-    {
-        CallFrameInstructionIter {
-            input: self.instructions.clone(),
-            address_encoding: self.cie.augmentation().and_then(|a| a.fde_address_encoding),
-            parameters: PointerEncodingParameters {
-                bases: &bases.eh_frame,
-                func_base: None,
-                address_size: self.cie.address_size,
-                section: section.section(),
-            },
-            vendor: section.vendor(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The first address for which this entry has unwind information for.
-    pub fn initial_address(&self) -> u64 {
-        self.initial_address
-    }
+    pub fn initial_address(&self) -> u64 { unreachable!() 
+
+}
 
     /// One more than the last address that this entry has unwind information for.
     ///
     /// This uses wrapping arithmetic, so the result may be less than
     /// `initial_address`.
-    pub fn end_address(&self) -> u64 {
-        self.initial_address
-            .wrapping_add_sized(self.address_range, self.cie.address_size)
-    }
+    pub fn end_address(&self) -> u64 { unreachable!() 
+
+
+}
 
     /// The number of bytes of instructions that this entry has unwind
     /// information for.
-    pub fn len(&self) -> u64 {
-        self.address_range
-    }
+    pub fn len(&self) -> u64 { unreachable!() 
+
+}
 
     /// Return `true` if the given address is within this FDE, `false`
     /// otherwise.
     ///
     /// This is equivalent to `entry.initial_address() <= address <
     /// entry.initial_address() + entry.len()`.
-    pub fn contains(&self, address: u64) -> bool {
-        self.initial_address() <= address && address < self.end_address()
-    }
+    pub fn contains(&self, address: u64) -> bool { unreachable!() 
+
+}
 
     /// The address of this FDE's language-specific data area (LSDA), if it has
     /// any.
-    pub fn lsda(&self) -> Option<Pointer> {
-        self.augmentation.as_ref().and_then(|a| a.lsda)
-    }
+    pub fn lsda(&self) -> Option<Pointer> { unreachable!() 
+
+}
 
     /// Return true if this FDE's function is a trampoline for a signal handler.
     #[inline]
-    pub fn is_signal_trampoline(&self) -> bool {
-        self.cie().is_signal_trampoline()
-    }
+    pub fn is_signal_trampoline(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the address of the FDE's function's personality routine
     /// handler. The personality routine does language-specific clean up when
     /// unwinding the stack frames with the intent to not run them again.
     #[inline]
-    pub fn personality(&self) -> Option<Pointer> {
-        self.cie().personality()
-    }
+    pub fn personality(&self) -> Option<Pointer> { unreachable!() 
+
+}
 }
 
 /// Specification of what storage should be used for [`UnwindContext`].
@@ -1976,13 +1976,13 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("UnwindContext")
-            .field("stack", &self.stack)
-            .field("initial_rule", &self.initial_rule)
-            .field("is_initialized", &self.is_initialized)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, S> Default for UnwindContext<T, S>
@@ -1990,17 +1990,17 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn default() -> Self {
-        Self::new_in()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "read")]
 impl<T: ReaderOffset> UnwindContext<T> {
     /// Construct a new call frame unwinding context.
-    pub fn new() -> Self {
-        Self::new_in()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 /// # Signal Safe Methods
@@ -2013,15 +2013,15 @@ where
     S: UnwindContextStorage<T>,
 {
     /// Construct a new call frame unwinding context.
-    pub fn new_in() -> Self {
-        let mut ctx = UnwindContext {
-            stack: Default::default(),
-            initial_rule: None,
-            is_initialized: false,
-        };
-        ctx.reset();
-        ctx
-    }
+    pub fn new_in() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Run the CIE's initial instructions and initialize this `UnwindContext`.
     fn initialize<Section, R>(
@@ -2033,104 +2033,104 @@ where
     where
         R: Reader<Offset = T>,
         Section: UnwindSection<R>,
-    {
-        // Always reset because previous initialization failure may leave dirty state.
-        self.reset();
+    { unreachable!() 
 
-        let mut table = UnwindTable::new_for_cie(section, bases, self, cie);
-        while table.next_row()?.is_some() {}
 
-        self.save_initial_rules()?;
-        Ok(())
-    }
 
-    fn reset(&mut self) {
-        self.stack.clear();
-        self.stack.try_push(UnwindTableRow::default()).unwrap();
-        debug_assert!(self.stack[0].is_default());
-        self.initial_rule = None;
-        self.is_initialized = false;
-    }
 
-    fn row(&self) -> &UnwindTableRow<T, S> {
-        self.stack.last().unwrap()
-    }
 
-    fn row_mut(&mut self) -> &mut UnwindTableRow<T, S> {
-        self.stack.last_mut().unwrap()
-    }
 
-    fn save_initial_rules(&mut self) -> Result<()> {
-        debug_assert!(!self.is_initialized);
-        self.initial_rule = match *self.stack.last().unwrap().registers.rules {
-            // All rules are default (undefined). In this case just synthesize
-            // an undefined rule.
-            [] => Some((Register(0), RegisterRule::Undefined)),
-            [ref rule] => Some(rule.clone()),
-            _ => {
-                let rules = self.stack.last().unwrap().clone();
-                self.stack
-                    .try_insert(0, rules)
-                    .map_err(|_| Error::StackFull)?;
-                None
-            }
-        };
-        self.is_initialized = true;
-        Ok(())
-    }
 
-    fn start_address(&self) -> u64 {
-        self.row().start_address
-    }
 
-    fn set_start_address(&mut self, start_address: u64) {
-        let row = self.row_mut();
-        row.start_address = start_address;
-    }
+}
 
-    fn set_register_rule(&mut self, register: Register, rule: RegisterRule<T>) -> Result<()> {
-        let row = self.row_mut();
-        row.registers.set(register, rule)
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+}
+
+    fn row(&self) -> &UnwindTableRow<T, S> { unreachable!() 
+
+}
+
+    fn row_mut(&mut self) -> &mut UnwindTableRow<T, S> { unreachable!() 
+
+}
+
+    fn save_initial_rules(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn start_address(&self) -> u64 { unreachable!() 
+
+}
+
+    fn set_start_address(&mut self, start_address: u64) { unreachable!() 
+
+
+}
+
+    fn set_register_rule(&mut self, register: Register, rule: RegisterRule<T>) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Returns `None` if we have not completed evaluation of a CIE's initial
     /// instructions.
-    fn get_initial_rule(&self, register: Register) -> Option<RegisterRule<T>> {
-        if !self.is_initialized {
-            return None;
-        }
-        Some(match self.initial_rule {
-            None => self.stack[0].registers.get(register),
-            Some((r, ref rule)) if r == register => rule.clone(),
-            _ => RegisterRule::Undefined,
-        })
-    }
+    fn get_initial_rule(&self, register: Register) -> Option<RegisterRule<T>> { unreachable!() 
 
-    fn set_cfa(&mut self, cfa: CfaRule<T>) {
-        self.row_mut().cfa = cfa;
-    }
 
-    fn cfa_mut(&mut self) -> &mut CfaRule<T> {
-        &mut self.row_mut().cfa
-    }
 
-    fn push_row(&mut self) -> Result<()> {
-        let new_row = self.row().clone();
-        self.stack.try_push(new_row).map_err(|_| Error::StackFull)
-    }
 
-    fn pop_row(&mut self) -> Result<()> {
-        let min_size = if self.is_initialized && self.initial_rule.is_none() {
-            2
-        } else {
-            1
-        };
-        if self.stack.len() <= min_size {
-            return Err(Error::PopWithEmptyStack);
-        }
-        self.stack.pop().unwrap();
-        Ok(())
-    }
+
+
+
+
+}
+
+    fn set_cfa(&mut self, cfa: CfaRule<T>) { unreachable!() 
+
+}
+
+    fn cfa_mut(&mut self) -> &mut CfaRule<T> { unreachable!() 
+
+}
+
+    fn push_row(&mut self) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn pop_row(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The `UnwindTable` iteratively evaluates a `FrameDescriptionEntry`'s
@@ -2222,288 +2222,288 @@ where
         bases: &'a BaseAddresses,
         ctx: &'ctx mut UnwindContext<R::Offset, S>,
         fde: &FrameDescriptionEntry<R>,
-    ) -> Result<Self> {
-        ctx.initialize(section, bases, fde.cie())?;
-        Ok(Self::new_for_fde(section, bases, ctx, fde))
-    }
+    ) -> Result<Self> { unreachable!() 
+
+
+}
 
     fn new_for_fde<Section: UnwindSection<R>>(
         section: &'a Section,
         bases: &'a BaseAddresses,
         ctx: &'ctx mut UnwindContext<R::Offset, S>,
         fde: &FrameDescriptionEntry<R>,
-    ) -> Self {
-        assert!(!ctx.stack.is_empty());
-        UnwindTable {
-            code_alignment_factor: Wrapping(fde.cie().code_alignment_factor()),
-            data_alignment_factor: Wrapping(fde.cie().data_alignment_factor()),
-            address_size: fde.cie().address_size,
-            next_start_address: fde.initial_address(),
-            last_end_address: fde.end_address(),
-            returned_last_row: false,
-            current_row_valid: false,
-            instructions: fde.instructions(section, bases),
-            ctx,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn new_for_cie<Section: UnwindSection<R>>(
         section: &'a Section,
         bases: &'a BaseAddresses,
         ctx: &'ctx mut UnwindContext<R::Offset, S>,
         cie: &CommonInformationEntry<R>,
-    ) -> Self {
-        assert!(!ctx.stack.is_empty());
-        UnwindTable {
-            code_alignment_factor: Wrapping(cie.code_alignment_factor()),
-            data_alignment_factor: Wrapping(cie.data_alignment_factor()),
-            address_size: cie.address_size,
-            next_start_address: 0,
-            last_end_address: 0,
-            returned_last_row: false,
-            current_row_valid: false,
-            instructions: cie.instructions(section, bases),
-            ctx,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Evaluate call frame instructions until the next row of the table is
     /// completed, and return it.
     ///
     /// Unfortunately, this cannot be used with `FallibleIterator` because of
     /// the restricted lifetime of the yielded item.
-    pub fn next_row(&mut self) -> Result<Option<&UnwindTableRow<R::Offset, S>>> {
-        assert!(!self.ctx.stack.is_empty());
-        self.ctx.set_start_address(self.next_start_address);
-        self.current_row_valid = false;
+    pub fn next_row(&mut self) -> Result<Option<&UnwindTableRow<R::Offset, S>>> { unreachable!() 
 
-        loop {
-            match self.instructions.next() {
-                Err(e) => return Err(e),
 
-                Ok(None) => {
-                    if self.returned_last_row {
-                        return Ok(None);
-                    }
 
-                    let row = self.ctx.row_mut();
-                    row.end_address = self.last_end_address;
 
-                    self.returned_last_row = true;
-                    self.current_row_valid = true;
-                    return Ok(Some(row));
-                }
 
-                Ok(Some(instruction)) => {
-                    if self.evaluate(instruction)? {
-                        self.current_row_valid = true;
-                        return Ok(Some(self.ctx.row()));
-                    }
-                }
-            };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the current row with the lifetime of the context.
-    pub fn into_current_row(self) -> Option<&'ctx UnwindTableRow<R::Offset, S>> {
-        if self.current_row_valid {
-            Some(self.ctx.row())
-        } else {
-            None
-        }
-    }
+    pub fn into_current_row(self) -> Option<&'ctx UnwindTableRow<R::Offset, S>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Evaluate one call frame instruction. Return `Ok(true)` if the row is
     /// complete, `Ok(false)` otherwise.
-    fn evaluate(&mut self, instruction: CallFrameInstruction<R::Offset>) -> Result<bool> {
-        use crate::CallFrameInstruction::*;
+    fn evaluate(&mut self, instruction: CallFrameInstruction<R::Offset>) -> Result<bool> { unreachable!() 
 
-        match instruction {
-            // Instructions that complete the current row and advance the
-            // address for the next row.
-            SetLoc { address } => {
-                if address < self.ctx.start_address() {
-                    return Err(Error::InvalidAddressRange);
-                }
 
-                self.next_start_address = address;
-                self.ctx.row_mut().end_address = self.next_start_address;
-                return Ok(true);
-            }
-            AdvanceLoc { delta } => {
-                let delta = Wrapping(u64::from(delta)) * self.code_alignment_factor;
-                self.next_start_address = self
-                    .ctx
-                    .start_address()
-                    .add_sized(delta.0, self.address_size)?;
-                self.ctx.row_mut().end_address = self.next_start_address;
-                return Ok(true);
-            }
 
-            // Instructions that modify the CFA.
-            DefCfa { register, offset } => {
-                self.ctx.set_cfa(CfaRule::RegisterAndOffset {
-                    register,
-                    offset: offset as i64,
-                });
-            }
-            DefCfaSf {
-                register,
-                factored_offset,
-            } => {
-                let data_align = self.data_alignment_factor;
-                self.ctx.set_cfa(CfaRule::RegisterAndOffset {
-                    register,
-                    offset: (Wrapping(factored_offset) * data_align).0,
-                });
-            }
-            DefCfaRegister { register } => {
-                if let CfaRule::RegisterAndOffset {
-                    register: ref mut reg,
-                    ..
-                } = *self.ctx.cfa_mut()
-                {
-                    *reg = register;
-                } else {
-                    return Err(Error::CfiInstructionInInvalidContext);
-                }
-            }
-            DefCfaOffset { offset } => {
-                if let CfaRule::RegisterAndOffset {
-                    offset: ref mut off,
-                    ..
-                } = *self.ctx.cfa_mut()
-                {
-                    *off = offset as i64;
-                } else {
-                    return Err(Error::CfiInstructionInInvalidContext);
-                }
-            }
-            DefCfaOffsetSf { factored_offset } => {
-                if let CfaRule::RegisterAndOffset {
-                    offset: ref mut off,
-                    ..
-                } = *self.ctx.cfa_mut()
-                {
-                    let data_align = self.data_alignment_factor;
-                    *off = (Wrapping(factored_offset) * data_align).0;
-                } else {
-                    return Err(Error::CfiInstructionInInvalidContext);
-                }
-            }
-            DefCfaExpression { expression } => {
-                self.ctx.set_cfa(CfaRule::Expression(expression));
-            }
 
-            // Instructions that define register rules.
-            Undefined { register } => {
-                self.ctx
-                    .set_register_rule(register, RegisterRule::Undefined)?;
-            }
-            SameValue { register } => {
-                self.ctx
-                    .set_register_rule(register, RegisterRule::SameValue)?;
-            }
-            Offset {
-                register,
-                factored_offset,
-            } => {
-                let offset = Wrapping(factored_offset as i64) * self.data_alignment_factor;
-                self.ctx
-                    .set_register_rule(register, RegisterRule::Offset(offset.0))?;
-            }
-            OffsetExtendedSf {
-                register,
-                factored_offset,
-            } => {
-                let offset = Wrapping(factored_offset) * self.data_alignment_factor;
-                self.ctx
-                    .set_register_rule(register, RegisterRule::Offset(offset.0))?;
-            }
-            ValOffset {
-                register,
-                factored_offset,
-            } => {
-                let offset = Wrapping(factored_offset as i64) * self.data_alignment_factor;
-                self.ctx
-                    .set_register_rule(register, RegisterRule::ValOffset(offset.0))?;
-            }
-            ValOffsetSf {
-                register,
-                factored_offset,
-            } => {
-                let offset = Wrapping(factored_offset) * self.data_alignment_factor;
-                self.ctx
-                    .set_register_rule(register, RegisterRule::ValOffset(offset.0))?;
-            }
-            Register {
-                dest_register,
-                src_register,
-            } => {
-                self.ctx
-                    .set_register_rule(dest_register, RegisterRule::Register(src_register))?;
-            }
-            Expression {
-                register,
-                expression,
-            } => {
-                let expression = RegisterRule::Expression(expression);
-                self.ctx.set_register_rule(register, expression)?;
-            }
-            ValExpression {
-                register,
-                expression,
-            } => {
-                let expression = RegisterRule::ValExpression(expression);
-                self.ctx.set_register_rule(register, expression)?;
-            }
-            Restore { register } => {
-                let initial_rule = if let Some(rule) = self.ctx.get_initial_rule(register) {
-                    rule
-                } else {
-                    // Can't restore the initial rule when we are
-                    // evaluating the initial rules!
-                    return Err(Error::CfiInstructionInInvalidContext);
-                };
 
-                self.ctx.set_register_rule(register, initial_rule)?;
-            }
 
-            // Row push and pop instructions.
-            RememberState => {
-                self.ctx.push_row()?;
-            }
-            RestoreState => {
-                // Pop state while preserving current location.
-                let start_address = self.ctx.start_address();
-                self.ctx.pop_row()?;
-                self.ctx.set_start_address(start_address);
-            }
 
-            // GNU Extension. Save the size somewhere so the unwinder can use
-            // it when restoring IP
-            ArgsSize { size } => {
-                self.ctx.row_mut().saved_args_size = size;
-            }
 
-            // AArch64 extension.
-            NegateRaState => {
-                let register = crate::AArch64::RA_SIGN_STATE;
-                let value = match self.ctx.row().register(register) {
-                    RegisterRule::Undefined => 0,
-                    RegisterRule::Constant(value) => value,
-                    _ => return Err(Error::CfiInstructionInInvalidContext),
-                };
-                self.ctx
-                    .set_register_rule(register, RegisterRule::Constant(value ^ 1))?;
-            }
 
-            // No operation.
-            Nop => {}
-        };
 
-        Ok(false)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // We tend to have very few register rules: usually only a couple. Even if we
@@ -2540,11 +2540,11 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RegisterRuleMap")
-            .field("rules", &self.rules)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> Clone for RegisterRuleMap<T, S>
@@ -2552,11 +2552,11 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn clone(&self) -> Self {
-        Self {
-            rules: self.rules.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> Default for RegisterRuleMap<T, S>
@@ -2564,11 +2564,11 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn default() -> Self {
-        RegisterRuleMap {
-            rules: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// # Signal Safe Methods
@@ -2580,51 +2580,51 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn is_default(&self) -> bool {
-        self.rules.is_empty()
-    }
+    fn is_default(&self) -> bool { unreachable!() 
 
-    fn get(&self, register: Register) -> RegisterRule<T> {
-        self.rules
-            .iter()
-            .find(|rule| rule.0 == register)
-            .map(|r| {
-                debug_assert!(r.1.is_defined());
-                r.1.clone()
-            })
-            .unwrap_or(RegisterRule::Undefined)
-    }
+}
 
-    fn set(&mut self, register: Register, rule: RegisterRule<T>) -> Result<()> {
-        if !rule.is_defined() {
-            let idx = self
-                .rules
-                .iter()
-                .enumerate()
-                .find(|&(_, r)| r.0 == register)
-                .map(|(i, _)| i);
-            if let Some(idx) = idx {
-                self.rules.swap_remove(idx);
-            }
-            return Ok(());
-        }
+    fn get(&self, register: Register) -> RegisterRule<T> { unreachable!() 
 
-        for &mut (reg, ref mut old_rule) in &mut *self.rules {
-            debug_assert!(old_rule.is_defined());
-            if reg == register {
-                *old_rule = rule;
-                return Ok(());
-            }
-        }
 
-        self.rules
-            .try_push((register, rule))
-            .map_err(|_| Error::TooManyRegisterRules)
-    }
 
-    fn iter(&self) -> RegisterRuleIter<'_, T> {
-        RegisterRuleIter(self.rules.iter())
-    }
+
+
+
+
+
+}
+
+    fn set(&mut self, register: Register, rule: RegisterRule<T>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn iter(&self) -> RegisterRuleIter<'_, T> { unreachable!() 
+
+}
 }
 
 impl<'a, R, S> FromIterator<&'a (Register, RegisterRule<R>)> for RegisterRuleMap<R, S>
@@ -2635,17 +2635,17 @@ where
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = &'a (Register, RegisterRule<R>)>,
-    {
-        let iter = iter.into_iter();
-        let mut rules = RegisterRuleMap::default();
-        for &(reg, ref rule) in iter.filter(|r| r.1.is_defined()) {
-            rules.set(reg, rule.clone()).expect(
-                "This is only used in tests, impl isn't exposed publicly.
-                         If you trip this, fix your test",
-            );
-        }
-        rules
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> PartialEq for RegisterRuleMap<T, S>
@@ -2653,23 +2653,23 @@ where
     T: ReaderOffset + PartialEq,
     S: UnwindContextStorage<T>,
 {
-    fn eq(&self, rhs: &Self) -> bool {
-        for &(reg, ref rule) in &*self.rules {
-            debug_assert!(rule.is_defined());
-            if *rule != rhs.get(reg) {
-                return false;
-            }
-        }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
 
-        for &(reg, ref rhs_rule) in &*rhs.rules {
-            debug_assert!(rhs_rule.is_defined());
-            if *rhs_rule != self.get(reg) {
-                return false;
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> Eq for RegisterRuleMap<T, S>
@@ -2688,9 +2688,9 @@ where
 impl<'iter, T: ReaderOffset> Iterator for RegisterRuleIter<'iter, T> {
     type Item = &'iter (Register, RegisterRule<T>);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A row in the virtual unwind table that describes how to find the values of
@@ -2713,15 +2713,15 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("UnwindTableRow")
-            .field("start_address", &self.start_address)
-            .field("end_address", &self.end_address)
-            .field("saved_args_size", &self.saved_args_size)
-            .field("cfa", &self.cfa)
-            .field("registers", &self.registers)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> Clone for UnwindTableRow<T, S>
@@ -2729,15 +2729,15 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn clone(&self) -> Self {
-        Self {
-            start_address: self.start_address,
-            end_address: self.end_address,
-            saved_args_size: self.saved_args_size,
-            cfa: self.cfa.clone(),
-            registers: self.registers.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> Default for UnwindTableRow<T, S>
@@ -2745,15 +2745,15 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn default() -> Self {
-        UnwindTableRow {
-            start_address: 0,
-            end_address: 0,
-            saved_args_size: 0,
-            cfa: Default::default(),
-            registers: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> UnwindTableRow<T, S>
@@ -2761,17 +2761,17 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn is_default(&self) -> bool {
-        self.start_address == 0
-            && self.end_address == 0
-            && self.cfa.is_default()
-            && self.registers.is_default()
-    }
+    fn is_default(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Get the starting PC address that this row applies to.
-    pub fn start_address(&self) -> u64 {
-        self.start_address
-    }
+    pub fn start_address(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get the end PC address where this row's register rules become
     /// unapplicable.
@@ -2780,28 +2780,28 @@ where
     /// registers for all PCs where `row.start_address() <= PC <
     /// row.end_address()`. This row does NOT describe how to recover registers
     /// when `PC == row.end_address()`.
-    pub fn end_address(&self) -> u64 {
-        self.end_address
-    }
+    pub fn end_address(&self) -> u64 { unreachable!() 
+
+}
 
     /// Return `true` if the given `address` is within this row's address range,
     /// `false` otherwise.
-    pub fn contains(&self, address: u64) -> bool {
-        self.start_address <= address && address < self.end_address
-    }
+    pub fn contains(&self, address: u64) -> bool { unreachable!() 
+
+}
 
     /// Returns the amount of args currently on the stack.
     ///
     /// When unwinding, if the personality function requested a change in IP,
     /// the SP needs to be adjusted by saved_args_size.
-    pub fn saved_args_size(&self) -> u64 {
-        self.saved_args_size
-    }
+    pub fn saved_args_size(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get the canonical frame address (CFA) recovery rule for this row.
-    pub fn cfa(&self) -> &CfaRule<T> {
-        &self.cfa
-    }
+    pub fn cfa(&self) -> &CfaRule<T> { unreachable!() 
+
+}
 
     /// Get the register recovery rule for the given register number.
     ///
@@ -2847,9 +2847,9 @@ where
     /// >   <tr><td>Vector Mask Registers 0–7</td>        <td>118-125</td> <td>%k0–%k7</td></tr>
     /// >   <tr><td>Reserved</td>                         <td>126-129</td> <td></td></tr>
     /// > </table>
-    pub fn register(&self, register: Register) -> RegisterRule<T> {
-        self.registers.get(register)
-    }
+    pub fn register(&self, register: Register) -> RegisterRule<T> { unreachable!() 
+
+}
 
     /// Iterate over all defined register `(number, rule)` pairs.
     ///
@@ -2866,9 +2866,9 @@ where
     /// }
     /// # }
     /// ```
-    pub fn registers(&self) -> RegisterRuleIter<'_, T> {
-        self.registers.iter()
-    }
+    pub fn registers(&self) -> RegisterRuleIter<'_, T> { unreachable!() 
+
+}
 }
 
 /// The canonical frame address (CFA) recovery rules.
@@ -2886,23 +2886,23 @@ pub enum CfaRule<T: ReaderOffset> {
 }
 
 impl<T: ReaderOffset> Default for CfaRule<T> {
-    fn default() -> Self {
-        CfaRule::RegisterAndOffset {
-            register: Register(0),
-            offset: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ReaderOffset> CfaRule<T> {
-    fn is_default(&self) -> bool {
-        match *self {
-            CfaRule::RegisterAndOffset { register, offset } => {
-                register == Register(0) && offset == 0
-            }
-            _ => false,
-        }
-    }
+    fn is_default(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An entry in the abstract CFI table that describes how to find the value of a
@@ -2951,9 +2951,9 @@ pub enum RegisterRule<T: ReaderOffset> {
 }
 
 impl<T: ReaderOffset> RegisterRule<T> {
-    fn is_defined(&self) -> bool {
-        !matches!(*self, RegisterRule::Undefined)
-    }
+    fn is_defined(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A parsed call frame instruction.
@@ -3263,204 +3263,204 @@ impl<T: ReaderOffset> CallFrameInstruction<T> {
         address_encoding: Option<DwEhPe>,
         parameters: &PointerEncodingParameters<'_, R>,
         vendor: Vendor,
-    ) -> Result<CallFrameInstruction<T>> {
-        let instruction = input.read_u8()?;
-        let high_bits = instruction & CFI_INSTRUCTION_HIGH_BITS_MASK;
+    ) -> Result<CallFrameInstruction<T>> { unreachable!() 
 
-        if high_bits == constants::DW_CFA_advance_loc.0 {
-            let delta = instruction & CFI_INSTRUCTION_LOW_BITS_MASK;
-            return Ok(CallFrameInstruction::AdvanceLoc {
-                delta: u32::from(delta),
-            });
-        }
 
-        if high_bits == constants::DW_CFA_offset.0 {
-            let register = Register((instruction & CFI_INSTRUCTION_LOW_BITS_MASK).into());
-            let offset = input.read_uleb128()?;
-            return Ok(CallFrameInstruction::Offset {
-                register,
-                factored_offset: offset,
-            });
-        }
 
-        if high_bits == constants::DW_CFA_restore.0 {
-            let register = Register((instruction & CFI_INSTRUCTION_LOW_BITS_MASK).into());
-            return Ok(CallFrameInstruction::Restore { register });
-        }
 
-        debug_assert_eq!(high_bits, 0);
-        let instruction = constants::DwCfa(instruction);
 
-        match instruction {
-            constants::DW_CFA_nop => Ok(CallFrameInstruction::Nop),
 
-            constants::DW_CFA_set_loc => {
-                let address = if let Some(encoding) = address_encoding {
-                    parse_encoded_pointer(encoding, parameters, input)?.direct()?
-                } else {
-                    input.read_address(parameters.address_size)?
-                };
-                Ok(CallFrameInstruction::SetLoc { address })
-            }
 
-            constants::DW_CFA_advance_loc1 => {
-                let delta = input.read_u8()?;
-                Ok(CallFrameInstruction::AdvanceLoc {
-                    delta: u32::from(delta),
-                })
-            }
 
-            constants::DW_CFA_advance_loc2 => {
-                let delta = input.read_u16()?;
-                Ok(CallFrameInstruction::AdvanceLoc {
-                    delta: u32::from(delta),
-                })
-            }
 
-            constants::DW_CFA_advance_loc4 => {
-                let delta = input.read_u32()?;
-                Ok(CallFrameInstruction::AdvanceLoc { delta })
-            }
 
-            constants::DW_CFA_offset_extended => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_uleb128()?;
-                Ok(CallFrameInstruction::Offset {
-                    register,
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_restore_extended => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                Ok(CallFrameInstruction::Restore { register })
-            }
 
-            constants::DW_CFA_undefined => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                Ok(CallFrameInstruction::Undefined { register })
-            }
 
-            constants::DW_CFA_same_value => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                Ok(CallFrameInstruction::SameValue { register })
-            }
 
-            constants::DW_CFA_register => {
-                let dest = input.read_uleb128().and_then(Register::from_u64)?;
-                let src = input.read_uleb128().and_then(Register::from_u64)?;
-                Ok(CallFrameInstruction::Register {
-                    dest_register: dest,
-                    src_register: src,
-                })
-            }
 
-            constants::DW_CFA_remember_state => Ok(CallFrameInstruction::RememberState),
 
-            constants::DW_CFA_restore_state => Ok(CallFrameInstruction::RestoreState),
 
-            constants::DW_CFA_def_cfa => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_uleb128()?;
-                Ok(CallFrameInstruction::DefCfa { register, offset })
-            }
 
-            constants::DW_CFA_def_cfa_register => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                Ok(CallFrameInstruction::DefCfaRegister { register })
-            }
 
-            constants::DW_CFA_def_cfa_offset => {
-                let offset = input.read_uleb128()?;
-                Ok(CallFrameInstruction::DefCfaOffset { offset })
-            }
 
-            constants::DW_CFA_def_cfa_expression => {
-                let length = input.read_uleb128().and_then(R::Offset::from_u64)?;
-                let offset = input.offset_from(parameters.section);
-                input.skip(length)?;
-                Ok(CallFrameInstruction::DefCfaExpression {
-                    expression: UnwindExpression { offset, length },
-                })
-            }
 
-            constants::DW_CFA_expression => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let length = input.read_uleb128().and_then(R::Offset::from_u64)?;
-                let offset = input.offset_from(parameters.section);
-                input.skip(length)?;
-                Ok(CallFrameInstruction::Expression {
-                    register,
-                    expression: UnwindExpression { offset, length },
-                })
-            }
 
-            constants::DW_CFA_offset_extended_sf => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_sleb128()?;
-                Ok(CallFrameInstruction::OffsetExtendedSf {
-                    register,
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_def_cfa_sf => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_sleb128()?;
-                Ok(CallFrameInstruction::DefCfaSf {
-                    register,
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_def_cfa_offset_sf => {
-                let offset = input.read_sleb128()?;
-                Ok(CallFrameInstruction::DefCfaOffsetSf {
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_val_offset => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_uleb128()?;
-                Ok(CallFrameInstruction::ValOffset {
-                    register,
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_val_offset_sf => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let offset = input.read_sleb128()?;
-                Ok(CallFrameInstruction::ValOffsetSf {
-                    register,
-                    factored_offset: offset,
-                })
-            }
 
-            constants::DW_CFA_val_expression => {
-                let register = input.read_uleb128().and_then(Register::from_u64)?;
-                let length = input.read_uleb128().and_then(R::Offset::from_u64)?;
-                let offset = input.offset_from(parameters.section);
-                input.skip(length)?;
-                Ok(CallFrameInstruction::ValExpression {
-                    register,
-                    expression: UnwindExpression { offset, length },
-                })
-            }
 
-            constants::DW_CFA_GNU_args_size => {
-                let size = input.read_uleb128()?;
-                Ok(CallFrameInstruction::ArgsSize { size })
-            }
 
-            constants::DW_CFA_AARCH64_negate_ra_state if vendor == Vendor::AArch64 => {
-                Ok(CallFrameInstruction::NegateRaState)
-            }
 
-            otherwise => Err(Error::UnknownCallFrameInstruction(otherwise)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A lazy iterator parsing call frame instructions.
@@ -3477,24 +3477,24 @@ pub struct CallFrameInstructionIter<'a, R: Reader> {
 
 impl<'a, R: Reader> CallFrameInstructionIter<'a, R> {
     /// Parse the next call frame instruction.
-    pub fn next(&mut self) -> Result<Option<CallFrameInstruction<R::Offset>>> {
-        if self.input.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<CallFrameInstruction<R::Offset>>> { unreachable!() 
 
-        match CallFrameInstruction::parse(
-            &mut self.input,
-            self.address_encoding,
-            &self.parameters,
-            self.vendor,
-        ) {
-            Ok(instruction) => Ok(Some(instruction)),
-            Err(e) => {
-                self.input.empty();
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -3502,9 +3502,9 @@ impl<'a, R: Reader> fallible_iterator::FallibleIterator for CallFrameInstruction
     type Item = CallFrameInstruction<R::Offset>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        CallFrameInstructionIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// The location of a DWARF expression within an unwind section.
@@ -3550,26 +3550,26 @@ impl<T: ReaderOffset> UnwindExpression<T> {
     where
         R: Reader<Offset = T>,
         S: UnwindSection<R>,
-    {
-        let input = &mut section.section().clone();
-        input.skip(self.offset)?;
-        let data = input.split(self.length)?;
-        Ok(Expression(data))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Parse a `DW_EH_PE_*` pointer encoding.
 #[doc(hidden)]
 #[inline]
-fn parse_pointer_encoding<R: Reader>(input: &mut R) -> Result<constants::DwEhPe> {
-    let eh_pe = input.read_u8()?;
-    let eh_pe = constants::DwEhPe(eh_pe);
+fn parse_pointer_encoding<R: Reader>(input: &mut R) -> Result<constants::DwEhPe> { unreachable!() 
 
-    if eh_pe.is_valid_encoding() {
-        Ok(eh_pe)
-    } else {
-        Err(Error::UnknownPointerEncoding(eh_pe))
-    }
+
+
+
+
+
+
+
 }
 
 /// A decoded pointer.
@@ -3589,37 +3589,37 @@ pub enum Pointer {
 
 impl Default for Pointer {
     #[inline]
-    fn default() -> Self {
-        Pointer::Direct(0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Pointer {
     #[inline]
-    fn new(encoding: constants::DwEhPe, address: u64) -> Pointer {
-        if encoding.is_indirect() {
-            Pointer::Indirect(address)
-        } else {
-            Pointer::Direct(address)
-        }
-    }
+    fn new(encoding: constants::DwEhPe, address: u64) -> Pointer { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the direct pointer value.
     #[inline]
-    pub fn direct(self) -> Result<u64> {
-        match self {
-            Pointer::Direct(p) => Ok(p),
-            Pointer::Indirect(_) => Err(Error::UnsupportedPointerEncoding),
-        }
-    }
+    pub fn direct(self) -> Result<u64> { unreachable!() 
+
+
+
+
+}
 
     /// Return the pointer value, discarding indirectness information.
     #[inline]
-    pub fn pointer(self) -> u64 {
-        match self {
-            Pointer::Direct(p) | Pointer::Indirect(p) => p,
-        }
-    }
+    pub fn pointer(self) -> u64 { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -3634,84 +3634,84 @@ fn parse_encoded_pointer<R: Reader>(
     encoding: constants::DwEhPe,
     parameters: &PointerEncodingParameters<'_, R>,
     input: &mut R,
-) -> Result<Pointer> {
-    // TODO: check this once only in parse_pointer_encoding
-    if !encoding.is_valid_encoding() {
-        return Err(Error::UnknownPointerEncoding(encoding));
-    }
+) -> Result<Pointer> { unreachable!() 
 
-    if encoding == constants::DW_EH_PE_omit {
-        return Err(Error::CannotParseOmitPointerEncoding);
-    }
 
-    let base = match encoding.application() {
-        constants::DW_EH_PE_absptr => 0,
-        constants::DW_EH_PE_pcrel => {
-            if let Some(section_base) = parameters.bases.section {
-                let offset_from_section = input.offset_from(parameters.section);
-                section_base
-                    .wrapping_add_sized(offset_from_section.into_u64(), parameters.address_size)
-            } else {
-                return Err(Error::PcRelativePointerButSectionBaseIsUndefined);
-            }
-        }
-        constants::DW_EH_PE_textrel => {
-            if let Some(text) = parameters.bases.text {
-                text
-            } else {
-                return Err(Error::TextRelativePointerButTextBaseIsUndefined);
-            }
-        }
-        constants::DW_EH_PE_datarel => {
-            if let Some(data) = parameters.bases.data {
-                data
-            } else {
-                return Err(Error::DataRelativePointerButDataBaseIsUndefined);
-            }
-        }
-        constants::DW_EH_PE_funcrel => {
-            if let Some(func) = parameters.func_base {
-                func
-            } else {
-                return Err(Error::FuncRelativePointerInBadContext);
-            }
-        }
-        constants::DW_EH_PE_aligned => return Err(Error::UnsupportedPointerEncoding),
-        _ => unreachable!(),
-    };
 
-    let offset = parse_encoded_value(encoding, parameters, input)?;
-    Ok(Pointer::new(
-        encoding,
-        base.wrapping_add_sized(offset, parameters.address_size),
-    ))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn parse_encoded_value<R: Reader>(
     encoding: constants::DwEhPe,
     parameters: &PointerEncodingParameters<'_, R>,
     input: &mut R,
-) -> Result<u64> {
-    match encoding.format() {
-        // Unsigned variants.
-        constants::DW_EH_PE_absptr => input.read_address(parameters.address_size),
-        constants::DW_EH_PE_uleb128 => input.read_uleb128(),
-        constants::DW_EH_PE_udata2 => input.read_u16().map(u64::from),
-        constants::DW_EH_PE_udata4 => input.read_u32().map(u64::from),
-        constants::DW_EH_PE_udata8 => input.read_u64(),
+) -> Result<u64> { unreachable!() 
 
-        // Signed variants. Here we sign extend the values (happens by
-        // default when casting a signed integer to a larger range integer
-        // in Rust), return them as u64, and rely on wrapping addition to do
-        // the right thing when adding these offsets to their bases.
-        constants::DW_EH_PE_sleb128 => input.read_sleb128().map(|a| a as u64),
-        constants::DW_EH_PE_sdata2 => input.read_i16().map(|a| a as u64),
-        constants::DW_EH_PE_sdata4 => input.read_i32().map(|a| a as u64),
-        constants::DW_EH_PE_sdata8 => input.read_i64().map(|a| a as u64),
 
-        // That was all of the valid encoding formats.
-        _ => unreachable!(),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

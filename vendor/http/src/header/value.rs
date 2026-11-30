@@ -119,9 +119,9 @@ impl HeaderValue {
     /// assert_eq!(val, HeaderValue::from_bytes(b"accept").unwrap());
     /// ```
     #[inline]
-    pub fn from_name(name: HeaderName) -> HeaderValue {
-        name.into()
-    }
+    pub fn from_name(name: HeaderName) -> HeaderValue { unreachable!() 
+
+}
 
     /// Attempt to convert a byte slice to a `HeaderValue`.
     ///
@@ -486,9 +486,9 @@ impl FromStr for HeaderValue {
 
 impl<'a> From<&'a HeaderValue> for HeaderValue {
     #[inline]
-    fn from(t: &'a HeaderValue) -> Self {
-        t.clone()
-    }
+    fn from(t: &'a HeaderValue) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for HeaderValue {
@@ -503,9 +503,9 @@ impl<'a> TryFrom<&'a str> for HeaderValue {
 impl<'a> TryFrom<&'a String> for HeaderValue {
     type Error = InvalidHeaderValue;
     #[inline]
-    fn try_from(s: &'a String) -> Result<Self, Self::Error> {
-        Self::from_bytes(s.as_bytes())
-    }
+    fn try_from(s: &'a String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for HeaderValue {
@@ -530,9 +530,9 @@ impl TryFrom<Vec<u8>> for HeaderValue {
     type Error = InvalidHeaderValue;
 
     #[inline]
-    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> {
-        HeaderValue::from_shared(vec.into())
-    }
+    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -585,9 +585,9 @@ impl Error for ToStrError {}
 // ===== PartialEq / PartialOrd =====
 
 impl Hash for HeaderValue {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.inner.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialEq for HeaderValue {
@@ -601,16 +601,16 @@ impl Eq for HeaderValue {}
 
 impl PartialOrd for HeaderValue {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for HeaderValue {
     #[inline]
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.inner.cmp(&other.inner)
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for HeaderValue {
@@ -622,51 +622,51 @@ impl PartialEq<str> for HeaderValue {
 
 impl PartialEq<[u8]> for HeaderValue {
     #[inline]
-    fn eq(&self, other: &[u8]) -> bool {
-        self.inner == other
-    }
+    fn eq(&self, other: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<str> for HeaderValue {
     #[inline]
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        (*self.inner).partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<[u8]> for HeaderValue {
     #[inline]
-    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> {
-        (*self.inner).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<HeaderValue> for str {
     #[inline]
-    fn eq(&self, other: &HeaderValue) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderValue) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<HeaderValue> for [u8] {
     #[inline]
-    fn eq(&self, other: &HeaderValue) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderValue) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<HeaderValue> for str {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<HeaderValue> for [u8] {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        self.partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for HeaderValue {
@@ -678,23 +678,23 @@ impl PartialEq<String> for HeaderValue {
 
 impl PartialOrd<String> for HeaderValue {
     #[inline]
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        self.inner.partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<HeaderValue> for String {
     #[inline]
-    fn eq(&self, other: &HeaderValue) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderValue) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<HeaderValue> for String {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<HeaderValue> for &'a HeaderValue {
@@ -706,9 +706,9 @@ impl<'a> PartialEq<HeaderValue> for &'a HeaderValue {
 
 impl<'a> PartialOrd<HeaderValue> for &'a HeaderValue {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> PartialEq<&'a T> for HeaderValue
@@ -726,23 +726,23 @@ where
     HeaderValue: PartialOrd<T>,
 {
     #[inline]
-    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> {
-        self.partial_cmp(*other)
-    }
+    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<HeaderValue> for &'a str {
     #[inline]
-    fn eq(&self, other: &HeaderValue) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderValue) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialOrd<HeaderValue> for &'a str {
     #[inline]
-    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &HeaderValue) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[test]

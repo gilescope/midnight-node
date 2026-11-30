@@ -111,9 +111,9 @@ impl From<bool> for IsValidator {
 }
 
 impl From<Box<dyn Fn() -> bool + Send + Sync>> for IsValidator {
-	fn from(is_validator: Box<dyn Fn() -> bool + Send + Sync>) -> Self {
-		Self(Arc::new(is_validator))
-	}
+	fn from(is_validator: Box<dyn Fn() -> bool + Send + Sync>) -> Self { unreachable!() 
+
+}
 }
 
 /// Represents the result of `submit` or `submit_and_watch` operations.
@@ -208,17 +208,17 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 	}
 
 	/// Create a new transaction pool.
-	pub fn new(options: Options, is_validator: IsValidator, api: Arc<B>) -> Self {
-		let ban_time = options.ban_time;
-		let total_count = options.total_count();
-		Self::new_with_rotator(
-			options,
-			is_validator,
-			api,
-			PoolRotator::new_with_expected_size(ban_time, total_count),
-			None,
-		)
-	}
+	pub fn new(options: Options, is_validator: IsValidator, api: Arc<B>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create a new transaction pool with given event handler.
 	pub fn new_with_event_handler(
@@ -489,9 +489,9 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 	}
 
 	/// Provides a list of hashes for all watched transactions in the pool.
-	pub fn watched_transactions(&self) -> Vec<ExtrinsicHash<B>> {
-		self.event_dispatcher.read().watched_transactions().map(Clone::clone).collect()
-	}
+	pub fn watched_transactions(&self) -> Vec<ExtrinsicHash<B>> { unreachable!() 
+
+}
 
 	/// Resubmits revalidated transactions back to the pool.
 	///
@@ -813,9 +813,9 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 	}
 
 	/// Returns a Vec of hashes and extrinsics in the future pool.
-	pub fn futures(&self) -> Vec<(ExtrinsicHash<B>, ExtrinsicFor<B>)> {
-		self.pool.read().futures().map(|tx| (tx.hash, tx.data.clone())).collect()
-	}
+	pub fn futures(&self) -> Vec<(ExtrinsicHash<B>, ExtrinsicFor<B>)> { unreachable!() 
+
+}
 
 	/// Returns pool status.
 	pub fn status(&self) -> PoolStatus {

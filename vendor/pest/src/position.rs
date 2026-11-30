@@ -378,18 +378,18 @@ impl<'i> Position<'i> {
     pub(crate) fn match_char_by<F>(&mut self, f: F) -> bool
     where
         F: FnOnce(char) -> bool,
-    {
-        if let Some(c) = self.input[self.pos..].chars().next() {
-            if f(c) {
-                self.pos += c.len_utf8();
-                true
-            } else {
-                false
-            }
-        } else {
-            false
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Matches `string` from the `Position` and returns `true` if a match was made or `false`
     /// otherwise. If no match was made, `pos` will not be updated.
@@ -408,23 +408,23 @@ impl<'i> Position<'i> {
     /// Case-insensitively matches `string` from the `Position` and returns `true` if a match was
     /// made or `false` otherwise. If no match was made, `pos` will not be updated.
     #[inline]
-    pub(crate) fn match_insensitive(&mut self, string: &str) -> bool {
-        let matched = {
-            let slice = &self.input[self.pos..];
-            if let Some(slice) = slice.get(0..string.len()) {
-                slice.eq_ignore_ascii_case(string)
-            } else {
-                false
-            }
-        };
+    pub(crate) fn match_insensitive(&mut self, string: &str) -> bool { unreachable!() 
 
-        if matched {
-            self.pos += string.len();
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Matches `char` `range` from the `Position` and returns `true` if a match was made or `false`
     /// otherwise. If no match was made, `pos` will not be updated.
@@ -442,42 +442,42 @@ impl<'i> Position<'i> {
 }
 
 impl fmt::Debug for Position<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Position").field("pos", &self.pos).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'i> PartialEq for Position<'i> {
-    fn eq(&self, other: &Position<'i>) -> bool {
-        ptr::eq(self.input, other.input) && self.pos == other.pos
-    }
+    fn eq(&self, other: &Position<'i>) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Position<'_> {}
 
 #[allow(clippy::non_canonical_partial_ord_impl)]
 impl<'i> PartialOrd for Position<'i> {
-    fn partial_cmp(&self, other: &Position<'i>) -> Option<Ordering> {
-        if ptr::eq(self.input, other.input) {
-            self.pos.partial_cmp(&other.pos)
-        } else {
-            None
-        }
-    }
+    fn partial_cmp(&self, other: &Position<'i>) -> Option<Ordering> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'i> Ord for Position<'i> {
-    fn cmp(&self, other: &Position<'i>) -> Ordering {
-        self.partial_cmp(other)
-            .expect("cannot compare positions from different strs")
-    }
+    fn cmp(&self, other: &Position<'i>) -> Ordering { unreachable!() 
+
+
+}
 }
 
 impl Hash for Position<'_> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (self.input as *const str).hash(state);
-        self.pos.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

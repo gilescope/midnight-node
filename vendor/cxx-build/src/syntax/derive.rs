@@ -52,9 +52,9 @@ impl Derive {
 }
 
 impl PartialEq<Trait> for Derive {
-    fn eq(&self, other: &Trait) -> bool {
-        self.what == *other
-    }
+    fn eq(&self, other: &Trait) -> bool { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Trait {

@@ -84,9 +84,9 @@ impl LocalTime<well_known::Rfc3339> {
     /// [local time]: time::OffsetDateTime::now_local
     /// [RFC 3339]: https://datatracker.ietf.org/doc/html/rfc3339
     /// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601
-    pub fn rfc_3339() -> Self {
-        Self::new(well_known::Rfc3339)
-    }
+    pub fn rfc_3339() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "local-time")]
@@ -170,9 +170,9 @@ impl<F: Formattable> LocalTime<F> {
     /// [`format_description!`]: time::macros::format_description!
     /// [`time::format_description::parse`]: time::format_description::parse()
     /// [`time` book]: https://time-rs.github.io/book/api/format-description.html
-    pub fn new(format: F) -> Self {
-        Self { format }
-    }
+    pub fn new(format: F) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "local-time")]
@@ -180,10 +180,10 @@ impl<F> FormatTime for LocalTime<F>
 where
     F: Formattable,
 {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        let now = OffsetDateTime::now_local().map_err(|_| fmt::Error)?;
-        format_datetime(now, w, &self.format)
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "local-time")]
@@ -191,9 +191,9 @@ impl<F> Default for LocalTime<F>
 where
     F: Formattable + Default,
 {
-    fn default() -> Self {
-        Self::new(F::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // === impl UtcTime ===
@@ -215,9 +215,9 @@ impl UtcTime<well_known::Rfc3339> {
     /// [local time]: time::OffsetDateTime::now_utc
     /// [RFC 3339]: https://datatracker.ietf.org/doc/html/rfc3339
     /// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601
-    pub fn rfc_3339() -> Self {
-        Self::new(well_known::Rfc3339)
-    }
+    pub fn rfc_3339() -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Formattable> UtcTime<F> {
@@ -287,27 +287,27 @@ impl<F: Formattable> UtcTime<F> {
     /// [`format_description!`]: time::macros::format_description!
     /// [`time::format_description::parse`]: time::format_description::parse
     /// [`time` book]: https://time-rs.github.io/book/api/format-description.html
-    pub fn new(format: F) -> Self {
-        Self { format }
-    }
+    pub fn new(format: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> FormatTime for UtcTime<F>
 where
     F: Formattable,
 {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        format_datetime(OffsetDateTime::now_utc(), w, &self.format)
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F> Default for UtcTime<F>
 where
     F: Formattable + Default,
 {
-    fn default() -> Self {
-        Self::new(F::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // === impl OffsetTime ===
@@ -360,12 +360,12 @@ impl OffsetTime<well_known::Rfc3339> {
     /// [local time offset]: time::UtcOffset::current_local_offset
     /// [RFC 3339]: https://datatracker.ietf.org/doc/html/rfc3339
     /// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601
-    pub fn local_rfc_3339() -> Result<Self, time::error::IndeterminateOffset> {
-        Ok(Self::new(
-            UtcOffset::current_local_offset()?,
-            well_known::Rfc3339,
-        ))
-    }
+    pub fn local_rfc_3339() -> Result<Self, time::error::IndeterminateOffset> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: time::formatting::Formattable> OffsetTime<F> {
@@ -443,28 +443,28 @@ impl<F: time::formatting::Formattable> OffsetTime<F> {
     /// [`format_description!`]: time::macros::format_description
     /// [`time::format_description::parse`]: time::format_description::parse
     /// [`time` book]: https://time-rs.github.io/book/api/format-description.html
-    pub fn new(offset: time::UtcOffset, format: F) -> Self {
-        Self { offset, format }
-    }
+    pub fn new(offset: time::UtcOffset, format: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> FormatTime for OffsetTime<F>
 where
     F: time::formatting::Formattable,
 {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        let now = OffsetDateTime::now_utc().to_offset(self.offset);
-        format_datetime(now, w, &self.format)
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 fn format_datetime(
     now: OffsetDateTime,
     into: &mut Writer<'_>,
     fmt: &impl Formattable,
-) -> fmt::Result {
-    let mut into = WriteAdaptor::new(into);
-    now.format_into(&mut into, fmt)
-        .map_err(|_| fmt::Error)
-        .map(|_| ())
+) -> fmt::Result { unreachable!() 
+
+
+
+
 }

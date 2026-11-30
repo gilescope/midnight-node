@@ -364,61 +364,61 @@ mod convert {
     }
 
     impl fmt::Display for ConvertError {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> result::Result<(), fmt::Error> {
-            use self::ConvertError::*;
-            match *self {
-                Read(ref e) => e.fmt(f),
-                UnsupportedAttributeValue => {
-                    write!(f, "Writing of this attribute value is not implemented yet.")
-                }
-                InvalidAttributeValue => write!(
-                    f,
-                    "This attribute value is an invalid name/form combination."
-                ),
-                InvalidDebugInfoOffset => write!(
-                    f,
-                    "A `.debug_info` reference does not refer to a valid entry."
-                ),
-                InvalidAddress => write!(f, "An address could not be converted."),
-                UnsupportedLineInstruction => write!(
-                    f,
-                    "Writing this line number instruction is not implemented yet."
-                ),
-                UnsupportedLineStringForm => write!(
-                    f,
-                    "Writing this form of line string is not implemented yet."
-                ),
-                InvalidFileIndex => write!(f, "A `.debug_line` file index is invalid."),
-                InvalidDirectoryIndex => write!(f, "A `.debug_line` directory index is invalid."),
-                InvalidLineBase => write!(f, "A `.debug_line` line base is invalid."),
-                InvalidLineRef => write!(f, "A `.debug_line` reference is invalid."),
-                InvalidUnitRef => write!(f, "A `.debug_info` unit entry reference is invalid."),
-                InvalidDebugInfoRef => write!(f, "A `.debug_info` reference is invalid."),
-                InvalidRangeRelativeAddress => {
-                    write!(f, "Invalid relative address in a range list.")
-                }
-                UnsupportedCfiInstruction => {
-                    write!(f, "Writing this CFI instruction is not implemented yet.")
-                }
-                UnsupportedIndirectAddress => {
-                    write!(f, "Writing indirect pointers is not implemented yet.")
-                }
-                UnsupportedOperation => write!(
-                    f,
-                    "Writing this expression operation is not implemented yet."
-                ),
-                InvalidBranchTarget => write!(f, "Operation branch target is invalid."),
-                UnsupportedUnitType => write!(f, "Writing this unit type is not supported yet."),
-            }
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> result::Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl error::Error for ConvertError {}
 
     impl From<read::Error> for ConvertError {
-        fn from(e: read::Error) -> Self {
-            ConvertError::Read(e)
-        }
+        fn from(e: read::Error) -> Self { unreachable!() 
+
+}
     }
 
     /// The result of a conversion.

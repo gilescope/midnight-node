@@ -68,22 +68,22 @@ where
     S: Subscriber,
 {
     /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool {
-        self.downcast_ref::<T>().is_some()
-    }
+    pub fn is<T: Any>(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
     /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> {
-        unsafe {
-            let raw = self.downcast_raw(TypeId::of::<T>())?;
-            if raw.is_null() {
-                None
-            } else {
-                Some(&*(raw as *const T))
-            }
-        }
-    }
+    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<L, S> Subscriber for Layered<L, S>
@@ -244,142 +244,142 @@ where
     B: Layer<S>,
     S: Subscriber,
 {
-    fn on_register_dispatch(&self, subscriber: &Dispatch) {
-        self.layer.on_register_dispatch(subscriber);
-        self.inner.on_register_dispatch(subscriber);
-    }
+    fn on_register_dispatch(&self, subscriber: &Dispatch) { unreachable!() 
 
-    fn on_layer(&mut self, subscriber: &mut S) {
-        self.layer.on_layer(subscriber);
-        self.inner.on_layer(subscriber);
-    }
 
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.pick_interest(self.layer.register_callsite(metadata), || {
-            self.inner.register_callsite(metadata)
-        })
-    }
+}
 
-    fn enabled(&self, metadata: &Metadata<'_>, ctx: Context<'_, S>) -> bool {
-        if self.layer.enabled(metadata, ctx.clone()) {
-            // if the outer subscriber enables the callsite metadata, ask the inner layer.
-            self.inner.enabled(metadata, ctx)
-        } else {
-            // otherwise, the callsite is disabled by this layer
-            false
-        }
-    }
+    fn on_layer(&mut self, subscriber: &mut S) { unreachable!() 
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.pick_level_hint(
-            self.layer.max_level_hint(),
-            self.inner.max_level_hint(),
-            super::layer_is_none(&self.inner),
-        )
-    }
 
-    #[inline]
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) {
-        self.inner.on_new_span(attrs, id, ctx.clone());
-        self.layer.on_new_span(attrs, id, ctx);
-    }
+}
+
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+
+
+}
+
+    fn enabled(&self, metadata: &Metadata<'_>, ctx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) {
-        self.inner.on_record(span, values, ctx.clone());
-        self.layer.on_record(span, values, ctx);
-    }
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, ctx: Context<'_, S>) {
-        self.inner.on_follows_from(span, follows, ctx.clone());
-        self.layer.on_follows_from(span, follows, ctx);
-    }
+    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn event_enabled(&self, event: &Event<'_>, ctx: Context<'_, S>) -> bool {
-        if self.layer.event_enabled(event, ctx.clone()) {
-            // if the outer layer enables the event, ask the inner subscriber.
-            self.inner.event_enabled(event, ctx)
-        } else {
-            // otherwise, the event is disabled by this layer
-            false
-        }
-    }
+    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_event(&self, event: &Event<'_>, ctx: Context<'_, S>) {
-        self.inner.on_event(event, ctx.clone());
-        self.layer.on_event(event, ctx);
-    }
+    fn event_enabled(&self, event: &Event<'_>, ctx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) {
-        self.inner.on_enter(id, ctx.clone());
-        self.layer.on_enter(id, ctx);
-    }
+    fn on_event(&self, event: &Event<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) {
-        self.inner.on_exit(id, ctx.clone());
-        self.layer.on_exit(id, ctx);
-    }
+    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) {
-        self.inner.on_close(id.clone(), ctx.clone());
-        self.layer.on_close(id, ctx);
-    }
+    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_id_change(&self, old: &span::Id, new: &span::Id, ctx: Context<'_, S>) {
-        self.inner.on_id_change(old, new, ctx.clone());
-        self.layer.on_id_change(old, new, ctx);
-    }
+    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
+
+    #[inline]
+    fn on_id_change(&self, old: &span::Id, new: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[doc(hidden)]
-    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
-        match id {
-            // If downcasting to `Self`, return a pointer to `self`.
-            id if id == TypeId::of::<Self>() => Some(self as *const _ as *const ()),
+    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> { unreachable!() 
 
-            // Oh, we're looking for per-layer filters!
-            //
-            // This should only happen if we are inside of another `Layered`,
-            // and it's trying to determine how it should combine `Interest`s
-            // and max level hints.
-            //
-            // In that case, this `Layered` should be considered to be
-            // "per-layer filtered" if *both* the outer layer and the inner
-            // layer/subscriber have per-layer filters. Otherwise, this `Layered
-            // should *not* be considered per-layer filtered (even if one or the
-            // other has per layer filters). If only one `Layer` is per-layer
-            // filtered, *this* `Layered` will handle aggregating the `Interest`
-            // and level hints on behalf of its children, returning the
-            // aggregate (which is the value from the &non-per-layer-filtered*
-            // child).
-            //
-            // Yes, this rule *is* slightly counter-intuitive, but it's
-            // necessary due to a weird edge case that can occur when two
-            // `Layered`s where one side is per-layer filtered and the other
-            // isn't are `Layered` together to form a tree. If we didn't have
-            // this rule, we would actually end up *ignoring* `Interest`s from
-            // the non-per-layer-filtered layers, since both branches would
-            // claim to have PLF.
-            //
-            // If you don't understand this...that's fine, just don't mess with
-            // it. :)
-            id if filter::is_plf_downcast_marker(id) => {
-                self.layer.downcast_raw(id).and(self.inner.downcast_raw(id))
-            }
 
-            // Otherwise, try to downcast both branches normally...
-            _ => self
-                .layer
-                .downcast_raw(id)
-                .or_else(|| self.inner.downcast_raw(id)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, L, S> LookupSpan<'a> for Layered<L, S>
@@ -393,9 +393,9 @@ where
     }
 
     #[cfg(all(feature = "registry", feature = "std"))]
-    fn register_filter(&mut self) -> FilterId {
-        self.inner.register_filter()
-    }
+    fn register_filter(&mut self) -> FilterId { unreachable!() 
+
+}
 }
 
 impl<L, S> Layered<L, S>
@@ -530,25 +530,25 @@ where
     A: fmt::Debug,
     B: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        #[cfg(all(feature = "registry", feature = "std"))]
-        let alt = f.alternate();
-        let mut s = f.debug_struct("Layered");
-        // These additional fields are more verbose and usually only necessary
-        // for internal debugging purposes, so only print them if alternate mode
-        // is enabled.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(all(feature = "registry", feature = "std"))]
-        {
-            if alt {
-                s.field("inner_is_registry", &self.inner_is_registry)
-                    .field("has_layer_filter", &self.has_layer_filter)
-                    .field("inner_has_layer_filter", &self.inner_has_layer_filter);
-            }
-        }
 
-        s.field("layer", &self.layer)
-            .field("inner", &self.inner)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

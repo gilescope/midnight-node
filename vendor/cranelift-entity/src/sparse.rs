@@ -81,14 +81,14 @@ where
     }
 
     /// Returns the number of elements in the map.
-    pub fn len(&self) -> usize {
-        self.dense.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true is the map contains no elements.
-    pub fn is_empty(&self) -> bool {
-        self.dense.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Remove all elements from the mapping.
     pub fn clear(&mut self) {
@@ -96,16 +96,16 @@ where
     }
 
     /// Returns a reference to the value corresponding to the key.
-    pub fn get(&self, key: K) -> Option<&V> {
-        if let Some(idx) = self.sparse.get(key).cloned() {
-            if let Some(entry) = self.dense.get(idx as usize) {
-                if entry.key() == key {
-                    return Some(entry);
-                }
-            }
-        }
-        None
-    }
+    pub fn get(&self, key: K) -> Option<&V> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -123,22 +123,22 @@ where
     }
 
     /// Return the index into `dense` of the value corresponding to `key`.
-    fn index(&self, key: K) -> Option<usize> {
-        if let Some(idx) = self.sparse.get(key).cloned() {
-            let idx = idx as usize;
-            if let Some(entry) = self.dense.get(idx) {
-                if entry.key() == key {
-                    return Some(idx);
-                }
-            }
-        }
-        None
-    }
+    fn index(&self, key: K) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return `true` if the map contains a value corresponding to `key`.
-    pub fn contains_key(&self, key: K) -> bool {
-        self.get(key).is_some()
-    }
+    pub fn contains_key(&self, key: K) -> bool { unreachable!() 
+
+}
 
     /// Insert a value into the map.
     ///
@@ -164,39 +164,39 @@ where
     }
 
     /// Remove a value from the map and return it.
-    pub fn remove(&mut self, key: K) -> Option<V> {
-        if let Some(idx) = self.index(key) {
-            let back = self.dense.pop().unwrap();
+    pub fn remove(&mut self, key: K) -> Option<V> { unreachable!() 
 
-            // Are we popping the back of `dense`?
-            if idx == self.dense.len() {
-                return Some(back);
-            }
 
-            // We're removing an element from the middle of `dense`.
-            // Replace the element at `idx` with the back of `dense`.
-            // Repair `sparse` first.
-            self.sparse[back.key()] = idx as u32;
-            return Some(mem::replace(&mut self.dense[idx], back));
-        }
 
-        // Nothing to remove.
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the last value from the map.
-    pub fn pop(&mut self) -> Option<V> {
-        self.dense.pop()
-    }
+    pub fn pop(&mut self) -> Option<V> { unreachable!() 
+
+}
 
     /// Get an iterator over the values in the map.
     ///
     /// The iteration order is entirely determined by the preceding sequence of `insert` and
     /// `remove` operations. In particular, if no elements were removed, this is the insertion
     /// order.
-    pub fn values(&self) -> slice::Iter<'_, V> {
-        self.dense.iter()
-    }
+    pub fn values(&self) -> slice::Iter<'_, V> { unreachable!() 
+
+}
 
     /// Get the values as a slice.
     pub fn as_slice(&self) -> &[V] {
@@ -209,9 +209,9 @@ where
     K: EntityRef,
     V: SparseMapValue<K>,
 {
-    fn default() -> SparseMap<K, V> {
-        SparseMap::new()
-    }
+    fn default() -> SparseMap<K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V> fmt::Debug for SparseMap<K, V>
@@ -219,11 +219,11 @@ where
     K: EntityRef + fmt::Debug,
     V: SparseMapValue<K> + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_map()
-            .entries(self.values().map(|v| (v.key(), v)))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Iterating over the elements of a set.
@@ -235,9 +235,9 @@ where
     type Item = &'a V;
     type IntoIter = slice::Iter<'a, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.values()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Any `EntityRef` can be used as a sparse map value representing itself.

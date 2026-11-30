@@ -407,9 +407,9 @@ impl MachLabel {
 }
 
 impl Default for MachLabel {
-    fn default() -> Self {
-        UNKNOWN_LABEL
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Represents the beginning of an editable region in the [`MachBuffer`], while code emission is
@@ -430,9 +430,9 @@ pub struct PatchRegion {
 
 impl PatchRegion {
     /// Consume the patch region to yield a mutable slice of the [`MachBuffer`] data buffer.
-    pub fn patch<I: VCodeInst>(self, buffer: &mut MachBuffer<I>) -> &mut [u8] {
-        &mut buffer.data[self.range]
-    }
+    pub fn patch<I: VCodeInst>(self, buffer: &mut MachBuffer<I>) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl<I: VCodeInst> MachBuffer<I> {
@@ -547,22 +547,22 @@ impl<I: VCodeInst> MachBuffer<I> {
     /// you must not call [`MachBuffer::add_cond_branch`] or
     /// [`MachBuffer::add_uncond_branch`] between calls to this method and
     /// [`MachBuffer::end_patchable`].
-    pub fn start_patchable(&mut self) -> OpenPatchRegion {
-        assert!(!self.open_patchable, "Patchable regions may not be nested");
-        self.open_patchable = true;
-        OpenPatchRegion(usize::try_from(self.cur_offset()).unwrap())
-    }
+    pub fn start_patchable(&mut self) -> OpenPatchRegion { unreachable!() 
+
+
+
+}
 
     /// End a region of patchable code, yielding a [`PatchRegion`] value that
     /// can be consumed later to produce a one-off mutable slice to the
     /// associated region of the data buffer.
-    pub fn end_patchable(&mut self, open: OpenPatchRegion) -> PatchRegion {
-        // No need to assert the state of `open_patchable` here, as we take
-        // ownership of the only `OpenPatchable` value.
-        self.open_patchable = false;
-        let end = usize::try_from(self.cur_offset()).unwrap();
-        PatchRegion { range: open.0..end }
-    }
+    pub fn end_patchable(&mut self, open: OpenPatchRegion) -> PatchRegion { unreachable!() 
+
+
+
+
+
+}
 
     /// Allocate a `Label` to refer to some offset. May not be bound to a fixed
     /// offset yet.
@@ -1716,20 +1716,20 @@ impl<T: CompilePhase> MachBufferFinalized<T> {
     }
 
     /// Get the total required size for the code.
-    pub fn total_size(&self) -> CodeOffset {
-        self.data.len() as CodeOffset
-    }
+    pub fn total_size(&self) -> CodeOffset { unreachable!() 
+
+}
 
     /// Return the code in this mach buffer as a hex string for testing purposes.
-    pub fn stringify_code_bytes(&self) -> String {
-        // This is pretty lame, but whatever ..
-        use std::fmt::Write;
-        let mut s = String::with_capacity(self.data.len() * 2);
-        for b in &self.data {
-            write!(&mut s, "{b:02X}").unwrap();
-        }
-        s
-    }
+    pub fn stringify_code_bytes(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the code bytes.
     pub fn data(&self) -> &[u8] {
@@ -1763,9 +1763,9 @@ impl<T: CompilePhase> MachBufferFinalized<T> {
     }
 
     /// Take this buffer's user strack map metadata.
-    pub fn take_user_stack_maps(&mut self) -> SmallVec<[(CodeOffset, u32, ir::UserStackMap); 8]> {
-        mem::take(&mut self.user_stack_maps)
-    }
+    pub fn take_user_stack_maps(&mut self) -> SmallVec<[(CodeOffset, u32, ir::UserStackMap); 8]> { unreachable!() 
+
+}
 
     /// Get the list of call sites for this code, along with
     /// associated exception handlers.
@@ -1901,9 +1901,9 @@ impl<I: VCodeInst> MachLabelFixup<I> {
 }
 
 impl<I: VCodeInst> PartialEq for MachLabelFixup<I> {
-    fn eq(&self, other: &Self) -> bool {
-        self.deadline() == other.deadline()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<I: VCodeInst> Eq for MachLabelFixup<I> {}
@@ -1963,9 +1963,9 @@ impl From<ExternalName> for RelocTarget {
 }
 
 impl From<MachLabel> for RelocTarget {
-    fn from(label: MachLabel) -> Self {
-        Self::Label(label)
-    }
+    fn from(label: MachLabel) -> Self { unreachable!() 
+
+}
 }
 
 /// A Relocation target
@@ -1984,12 +1984,12 @@ pub enum FinalizedRelocTarget {
 impl FinalizedRelocTarget {
     /// Returns a display for the current [FinalizedRelocTarget], with extra context to prettify the
     /// output.
-    pub fn display<'a>(&'a self, params: Option<&'a FunctionParameters>) -> String {
-        match self {
-            FinalizedRelocTarget::ExternalName(name) => format!("{}", name.display(params)),
-            FinalizedRelocTarget::Func(offset) => format!("func+{offset}"),
-        }
-    }
+    pub fn display<'a>(&'a self, params: Option<&'a FunctionParameters>) -> String { unreachable!() 
+
+
+
+
+}
 }
 
 /// A trap record resulting from a compilation.

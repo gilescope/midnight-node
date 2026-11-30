@@ -99,41 +99,41 @@ where I: DoubleEndedIterator
 	}
 
 	#[inline]
-	fn nth(&mut self, n: usize) -> Option<Self::Item> {
-		(&mut self.nth)(&mut self.inner, n)
-	}
+	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn size_hint(&self) -> (usize, Option<usize>) {
-		self.inner.size_hint()
-	}
+	fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn count(self) -> usize {
-		self.inner.count()
-	}
+	fn count(self) -> usize { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn last(mut self) -> Option<Self::Item> {
-		self.next_back()
-	}
+	fn last(mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I> DoubleEndedIterator for Bidi<I>
 where I: DoubleEndedIterator
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		(&mut self.next_back)(&mut self.inner)
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
-	fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-		(&mut self.nth_back)(&mut self.inner, n)
-	}
+	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I> ExactSizeIterator for Bidi<I>
@@ -141,9 +141,9 @@ where I: DoubleEndedIterator + ExactSizeIterator
 {
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	fn len(&self) -> usize {
-		self.inner.len()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I> FusedIterator for Bidi<I> where I: DoubleEndedIterator + FusedIterator

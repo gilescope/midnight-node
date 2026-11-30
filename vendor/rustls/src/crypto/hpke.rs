@@ -79,9 +79,9 @@ pub trait Hpke: Debug + Send + Sync {
     fn generate_key_pair(&self) -> Result<(HpkePublicKey, HpkePrivateKey), Error>;
 
     /// Return whether the HPKE instance is FIPS compatible.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the [HpkeSuite] that this HPKE instance supports.
     fn suite(&self) -> HpkeSuite;
@@ -115,21 +115,21 @@ pub struct HpkePrivateKey(Vec<u8>);
 
 impl HpkePrivateKey {
     /// Return the private key bytes.
-    pub fn secret_bytes(&self) -> &[u8] {
-        self.0.as_slice()
-    }
+    pub fn secret_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for HpkePrivateKey {
-    fn from(bytes: Vec<u8>) -> Self {
-        Self(bytes)
-    }
+    fn from(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl Drop for HpkePrivateKey {
-    fn drop(&mut self) {
-        self.0.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// An HPKE key pair, made of a matching public and private key.

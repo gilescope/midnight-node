@@ -35,21 +35,21 @@ where
 {
     type Rejection = RawFormRejection;
 
-    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
-        if req.method() == Method::GET {
-            if let Some(query) = req.uri().query() {
-                return Ok(Self(Bytes::copy_from_slice(query.as_bytes())));
-            }
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
 
-            Ok(Self(Bytes::new()))
-        } else {
-            if !has_content_type(req.headers(), &mime::APPLICATION_WWW_FORM_URLENCODED) {
-                return Err(InvalidFormContentType.into());
-            }
 
-            Ok(Self(Bytes::from_request(req, state).await?))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

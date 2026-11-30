@@ -59,36 +59,36 @@ impl<T> PgHasArrayType for &T
 where
     T: PgHasArrayType,
 {
-    fn array_type_info() -> PgTypeInfo {
-        T::array_type_info()
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-    fn array_compatible(ty: &PgTypeInfo) -> bool {
-        T::array_compatible(ty)
-    }
+}
+
+    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PgHasArrayType for Option<T>
 where
     T: PgHasArrayType,
 {
-    fn array_type_info() -> PgTypeInfo {
-        T::array_type_info()
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-    fn array_compatible(ty: &PgTypeInfo) -> bool {
-        T::array_compatible(ty)
-    }
+}
+
+    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PgHasArrayType for Text<T> {
-    fn array_type_info() -> PgTypeInfo {
-        String::array_type_info()
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-    fn array_compatible(ty: &PgTypeInfo) -> bool {
-        String::array_compatible(ty)
-    }
+}
+
+    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Type<Postgres> for [T]
@@ -99,9 +99,9 @@ where
         T::array_type_info()
     }
 
-    fn compatible(ty: &PgTypeInfo) -> bool {
-        T::array_compatible(ty)
-    }
+    fn compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Type<Postgres> for Vec<T>
@@ -146,9 +146,9 @@ where
     for<'a> &'a [T]: Encode<'q, Postgres>,
     T: Encode<'q, Postgres>,
 {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.as_slice().encode_by_ref(buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl<'q, T> Encode<'q, Postgres> for &'_ [T]
@@ -196,13 +196,13 @@ impl<'r, T, const N: usize> Decode<'r, Postgres> for [T; N]
 where
     T: for<'a> Decode<'a, Postgres> + Type<Postgres>,
 {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        // This could be done more efficiently by refactoring the Vec decoding below so that it can
-        // be used for arrays and Vec.
-        let vec: Vec<T> = Decode::decode(value)?;
-        let array: [T; N] = vec.try_into().map_err(|_| "wrong number of elements")?;
-        Ok(array)
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'r, T> Decode<'r, Postgres> for Vec<T>

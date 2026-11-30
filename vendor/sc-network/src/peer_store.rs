@@ -175,9 +175,9 @@ impl Default for PeerInfo {
 }
 
 impl PartialEq for PeerInfo {
-	fn eq(&self, other: &Self) -> bool {
-		self.reputation == other.reputation
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for PeerInfo {}
@@ -190,9 +190,9 @@ impl Ord for PeerInfo {
 }
 
 impl PartialOrd for PeerInfo {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PeerInfo {

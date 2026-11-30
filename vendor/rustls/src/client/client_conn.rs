@@ -378,14 +378,14 @@ impl ClientConfig {
     pub fn builder_with_details(
         provider: Arc<CryptoProvider>,
         time_provider: Arc<dyn TimeProvider>,
-    ) -> ConfigBuilder<Self, WantsVersions> {
-        ConfigBuilder {
-            state: WantsVersions {},
-            provider,
-            time_provider,
-            side: PhantomData,
-        }
-    }
+    ) -> ConfigBuilder<Self, WantsVersions> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return true if connections made with this `ClientConfig` will
     /// operate in FIPS mode.
@@ -415,9 +415,9 @@ impl ClientConfig {
 
     /// Access configuration options whose use is dangerous and requires
     /// extra care.
-    pub fn dangerous(&mut self) -> danger::DangerousClientConfig<'_> {
-        danger::DangerousClientConfig { cfg: self }
-    }
+    pub fn dangerous(&mut self) -> danger::DangerousClientConfig<'_> { unreachable!() 
+
+}
 
     pub(super) fn needs_key_share(&self) -> bool {
         self.supports_version(ProtocolVersion::TLSv1_3, Protocol::Tcp)
@@ -437,12 +437,12 @@ impl ClientConfig {
     }
 
     #[cfg(feature = "std")]
-    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool {
-        self.provider
-            .cipher_suites
-            .iter()
-            .any(|cs| cs.usable_for_protocol(proto))
-    }
+    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub(super) fn find_cipher_suite(
         &self,
@@ -502,29 +502,29 @@ impl Resumption {
     /// Use a custom [`ClientSessionStore`] implementation to store sessions.
     ///
     /// By default, enables resuming a TLS 1.2 session with a session id or RFC 5077 ticket.
-    pub fn store(store: Arc<dyn ClientSessionStore>) -> Self {
-        Self {
-            store,
-            tls12_resumption: Tls12Resumption::SessionIdOrTickets,
-        }
-    }
+    pub fn store(store: Arc<dyn ClientSessionStore>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Disable all use of session resumption.
-    pub fn disabled() -> Self {
-        Self {
-            store: Arc::new(NoClientSessionStorage),
-            tls12_resumption: Tls12Resumption::Disabled,
-        }
-    }
+    pub fn disabled() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Configure whether TLS 1.2 sessions may be resumed, and by what mechanism.
     ///
     /// This is meaningless if you've disabled resumption entirely, which is the case in `no-std`
     /// contexts.
-    pub fn tls12_resumption(mut self, tls12: Tls12Resumption) -> Self {
-        self.tls12_resumption = tls12;
-        self
-    }
+    pub fn tls12_resumption(mut self, tls12: Tls12Resumption) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for Resumption {
@@ -572,9 +572,9 @@ pub(super) mod danger {
 
     impl DangerousClientConfig<'_> {
         /// Overrides the default `ServerCertVerifier` with something else.
-        pub fn set_certificate_verifier(&mut self, verifier: Arc<dyn ServerCertVerifier>) {
-            self.cfg.verifier = verifier;
-        }
+        pub fn set_certificate_verifier(&mut self, verifier: Arc<dyn ServerCertVerifier>) { unreachable!() 
+
+}
     }
 }
 
@@ -606,12 +606,12 @@ impl EarlyData {
     }
 
     #[cfg(feature = "std")]
-    fn is_accepted(&self) -> bool {
-        matches!(
-            self.state,
-            EarlyDataState::Accepted | EarlyDataState::AcceptedFinished
-        )
-    }
+    fn is_accepted(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub(super) fn enable(&mut self, max_data: usize) {
         assert_eq!(self.state, EarlyDataState::Disabled);
@@ -638,22 +638,22 @@ impl EarlyData {
         }
     }
 
-    fn check_write_opt(&mut self, sz: usize) -> Option<usize> {
-        match self.state {
-            EarlyDataState::Disabled => unreachable!(),
-            EarlyDataState::Ready | EarlyDataState::Accepted => {
-                let take = if self.left < sz {
-                    mem::replace(&mut self.left, 0)
-                } else {
-                    self.left -= sz;
-                    sz
-                };
+    fn check_write_opt(&mut self, sz: usize) -> Option<usize> { unreachable!() 
 
-                Some(take)
-            }
-            EarlyDataState::Rejected | EarlyDataState::AcceptedFinished => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -680,41 +680,41 @@ mod connection {
     }
 
     impl<'a> WriteEarlyData<'a> {
-        fn new(sess: &'a mut ClientConnection) -> Self {
-            WriteEarlyData { sess }
-        }
+        fn new(sess: &'a mut ClientConnection) -> Self { unreachable!() 
+
+}
 
         /// How many bytes you may send.  Writes will become short
         /// once this reaches zero.
-        pub fn bytes_left(&self) -> usize {
-            self.sess
-                .inner
-                .core
-                .data
-                .early_data
-                .bytes_left()
-        }
+        pub fn bytes_left(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl io::Write for WriteEarlyData<'_> {
-        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-            self.sess.write_early_data(buf)
-        }
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
+}
+
+        fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
     }
 
     impl super::EarlyData {
-        fn check_write(&mut self, sz: usize) -> io::Result<usize> {
-            self.check_write_opt(sz)
-                .ok_or_else(|| io::Error::from(io::ErrorKind::InvalidInput))
-        }
+        fn check_write(&mut self, sz: usize) -> io::Result<usize> { unreachable!() 
 
-        fn bytes_left(&self) -> usize {
-            self.left
-        }
+
+}
+
+        fn bytes_left(&self) -> usize { unreachable!() 
+
+}
     }
 
     /// This represents a single TLS client connection.
@@ -723,10 +723,10 @@ mod connection {
     }
 
     impl fmt::Debug for ClientConnection {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("ClientConnection")
-                .finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl ClientConnection {
@@ -770,65 +770,65 @@ mod connection {
         /// The server can choose not to accept any sent early data --
         /// in this case the data is lost but the connection continues.  You
         /// can tell this happened using `is_early_data_accepted`.
-        pub fn early_data(&mut self) -> Option<WriteEarlyData<'_>> {
-            if self
-                .inner
-                .core
-                .data
-                .early_data
-                .is_enabled()
-            {
-                Some(WriteEarlyData::new(self))
-            } else {
-                None
-            }
-        }
+        pub fn early_data(&mut self) -> Option<WriteEarlyData<'_>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Returns True if the server signalled it will process early data.
         ///
         /// If you sent early data and this returns false at the end of the
         /// handshake then the server will not process the data.  This
         /// is not an error, but you may wish to resend the data.
-        pub fn is_early_data_accepted(&self) -> bool {
-            self.inner.core.is_early_data_accepted()
-        }
+        pub fn is_early_data_accepted(&self) -> bool { unreachable!() 
+
+}
 
         /// Extract secrets, so they can be used when configuring kTLS, for example.
         /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-            self.inner.dangerous_extract_secrets()
-        }
+        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
 
         /// Return the connection's Encrypted Client Hello (ECH) status.
-        pub fn ech_status(&self) -> EchStatus {
-            self.inner.core.data.ech_status
-        }
+        pub fn ech_status(&self) -> EchStatus { unreachable!() 
+
+}
 
         /// Returns the number of TLS1.3 tickets that have been received.
-        pub fn tls13_tickets_received(&self) -> u32 {
-            self.inner.tls13_tickets_received
-        }
+        pub fn tls13_tickets_received(&self) -> u32 { unreachable!() 
+
+}
 
         /// Return true if the connection was made with a `ClientConfig` that is FIPS compatible.
         ///
         /// This is different from [`crate::crypto::CryptoProvider::fips()`]:
         /// it is concerned only with cryptography, whereas this _also_ covers TLS-level
         /// configuration that NIST recommends, as well as ECH HPKE suites if applicable.
-        pub fn fips(&self) -> bool {
-            self.inner.core.common_state.fips
-        }
+        pub fn fips(&self) -> bool { unreachable!() 
 
-        fn write_early_data(&mut self, data: &[u8]) -> io::Result<usize> {
-            self.inner
-                .core
-                .data
-                .early_data
-                .check_write(data.len())
-                .map(|sz| {
-                    self.inner
-                        .send_early_plaintext(&data[..sz])
-                })
-        }
+}
+
+        fn write_early_data(&mut self, data: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Deref for ClientConnection {
@@ -849,19 +849,19 @@ mod connection {
     impl<'a> TryFrom<&'a mut crate::Connection> for &'a mut ClientConnection {
         type Error = ();
 
-        fn try_from(value: &'a mut crate::Connection) -> Result<Self, Self::Error> {
-            use crate::Connection::*;
-            match value {
-                Client(conn) => Ok(conn),
-                Server(_) => Err(()),
-            }
-        }
+        fn try_from(value: &'a mut crate::Connection) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl From<ClientConnection> for crate::Connection {
-        fn from(conn: ClientConnection) -> Self {
-            Self::Client(conn)
-        }
+        fn from(conn: ClientConnection) -> Self { unreachable!() 
+
+}
     }
 }
 #[cfg(feature = "std")]
@@ -894,9 +894,9 @@ impl ConnectionCore<ClientConnectionData> {
     }
 
     #[cfg(feature = "std")]
-    pub(crate) fn is_early_data_accepted(&self) -> bool {
-        self.data.early_data.is_accepted()
-    }
+    pub(crate) fn is_early_data_accepted(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Unbuffered version of `ClientConnection`
@@ -909,49 +909,49 @@ pub struct UnbufferedClientConnection {
 impl UnbufferedClientConnection {
     /// Make a new ClientConnection. `config` controls how we behave in the TLS protocol, `name` is
     /// the name of the server we want to talk to.
-    pub fn new(config: Arc<ClientConfig>, name: ServerName<'static>) -> Result<Self, Error> {
-        Self::new_with_extensions(
-            config.clone(),
-            name,
-            ClientExtensionsInput::from_alpn(config.alpn_protocols.clone()),
-        )
-    }
+    pub fn new(config: Arc<ClientConfig>, name: ServerName<'static>) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Make a new UnbufferedClientConnection with custom ALPN protocols.
     pub fn new_with_alpn(
         config: Arc<ClientConfig>,
         name: ServerName<'static>,
         alpn_protocols: Vec<Vec<u8>>,
-    ) -> Result<Self, Error> {
-        Self::new_with_extensions(
-            config,
-            name,
-            ClientExtensionsInput::from_alpn(alpn_protocols),
-        )
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn new_with_extensions(
         config: Arc<ClientConfig>,
         name: ServerName<'static>,
         extensions: ClientExtensionsInput<'static>,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            inner: UnbufferedConnectionCommon::from(ConnectionCore::for_client(
-                config,
-                name,
-                extensions,
-                Protocol::Tcp,
-            )?),
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Extract secrets, so they can be used when configuring kTLS, for example.
     /// Should be used with care as it exposes secret key material.
     #[deprecated = "dangerous_extract_secrets() does not support session tickets or \
                     key updates, use dangerous_into_kernel_connection() instead"]
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-        self.inner.dangerous_extract_secrets()
-    }
+    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
 
     /// Extract secrets and a [`KernelConnection`] object.
     ///
@@ -964,30 +964,30 @@ impl UnbufferedClientConnection {
     /// for calling this method.
     pub fn dangerous_into_kernel_connection(
         self,
-    ) -> Result<(ExtractedSecrets, KernelConnection<ClientConnectionData>), Error> {
-        self.inner
-            .core
-            .dangerous_into_kernel_connection()
-    }
+    ) -> Result<(ExtractedSecrets, KernelConnection<ClientConnectionData>), Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the number of TLS1.3 tickets that have been received.
-    pub fn tls13_tickets_received(&self) -> u32 {
-        self.inner.tls13_tickets_received
-    }
+    pub fn tls13_tickets_received(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Deref for UnbufferedClientConnection {
     type Target = UnbufferedConnectionCommon<ClientConnectionData>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for UnbufferedClientConnection {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl TransmitTlsData<'_, ClientConnectionData> {
@@ -995,19 +995,19 @@ impl TransmitTlsData<'_, ClientConnectionData> {
     /// already encoded TLS data
     ///
     /// IF allowed by the protocol
-    pub fn may_encrypt_early_data(&mut self) -> Option<MayEncryptEarlyData<'_>> {
-        if self
-            .conn
-            .core
-            .data
-            .early_data
-            .is_enabled()
-        {
-            Some(MayEncryptEarlyData { conn: self.conn })
-        } else {
-            None
-        }
-    }
+    pub fn may_encrypt_early_data(&mut self) -> Option<MayEncryptEarlyData<'_>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Allows encrypting early (RTT-0) data
@@ -1024,23 +1024,23 @@ impl MayEncryptEarlyData<'_> {
         &mut self,
         early_data: &[u8],
         outgoing_tls: &mut [u8],
-    ) -> Result<usize, EarlyDataError> {
-        let Some(allowed) = self
-            .conn
-            .core
-            .data
-            .early_data
-            .check_write_opt(early_data.len())
-        else {
-            return Err(EarlyDataError::ExceededAllowedEarlyData);
-        };
+    ) -> Result<usize, EarlyDataError> { unreachable!() 
 
-        self.conn
-            .core
-            .common_state
-            .write_plaintext(early_data[..allowed].into(), outgoing_tls)
-            .map_err(|e| e.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Errors that may arise when encrypting early (RTT-0) data
@@ -1053,18 +1053,18 @@ pub enum EarlyDataError {
 }
 
 impl From<EncryptError> for EarlyDataError {
-    fn from(v: EncryptError) -> Self {
-        Self::Encrypt(v)
-    }
+    fn from(v: EncryptError) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EarlyDataError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::ExceededAllowedEarlyData => f.write_str("cannot send any more early data"),
-            Self::Encrypt(e) => fmt::Display::fmt(e, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

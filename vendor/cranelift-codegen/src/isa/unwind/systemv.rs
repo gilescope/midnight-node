@@ -67,30 +67,30 @@ pub(crate) enum CallFrameInstruction {
 }
 
 impl From<gimli::write::CallFrameInstruction> for CallFrameInstruction {
-    fn from(cfi: gimli::write::CallFrameInstruction) -> Self {
-        use gimli::write::CallFrameInstruction;
+    fn from(cfi: gimli::write::CallFrameInstruction) -> Self { unreachable!() 
 
-        match cfi {
-            CallFrameInstruction::Cfa(reg, offset) => Self::Cfa(reg.0, offset),
-            CallFrameInstruction::CfaRegister(reg) => Self::CfaRegister(reg.0),
-            CallFrameInstruction::CfaOffset(offset) => Self::CfaOffset(offset),
-            CallFrameInstruction::Restore(reg) => Self::Restore(reg.0),
-            CallFrameInstruction::Undefined(reg) => Self::Undefined(reg.0),
-            CallFrameInstruction::SameValue(reg) => Self::SameValue(reg.0),
-            CallFrameInstruction::Offset(reg, offset) => Self::Offset(reg.0, offset),
-            CallFrameInstruction::ValOffset(reg, offset) => Self::ValOffset(reg.0, offset),
-            CallFrameInstruction::Register(reg1, reg2) => Self::Register(reg1.0, reg2.0),
-            CallFrameInstruction::RememberState => Self::RememberState,
-            CallFrameInstruction::RestoreState => Self::RestoreState,
-            CallFrameInstruction::ArgsSize(size) => Self::ArgsSize(size),
-            _ => {
-                // Cranelift's unwind support does not generate `CallFrameInstruction`s with
-                // Expression at this moment, and it is not trivial to
-                // serialize such instructions.
-                panic!("CallFrameInstruction with Expression not supported");
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<CallFrameInstruction> for gimli::write::CallFrameInstruction {
@@ -135,9 +135,9 @@ pub(crate) trait RegisterMapper<Reg> {
     /// Maps Reg.
     fn map(&self, reg: Reg) -> Result<Register, RegisterMappingError>;
     /// Gets the frame pointer register, if any.
-    fn fp(&self) -> Option<Register> {
-        None
-    }
+    fn fp(&self) -> Option<Register> { unreachable!() 
+
+}
     /// Gets the link register, if any.
     fn lr(&self) -> Option<Register> {
         None

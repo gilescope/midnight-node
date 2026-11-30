@@ -64,12 +64,12 @@ impl Error {
     }
 
     /// Returns the error if the error is an io::Error
-    pub fn get_io(&self) -> Option<&io::Error> {
-        match self.kind {
-            Kind::Io(ref e) => Some(e),
-            _ => None,
-        }
-    }
+    pub fn get_io(&self) -> Option<&io::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the error if the error is an io::Error
     pub fn into_io(self) -> Option<io::Error> {
@@ -108,12 +108,12 @@ impl Error {
     /// Returns true if the error was created by `h2`.
     ///
     /// Such as noticing some protocol error and sending a GOAWAY or RST_STREAM.
-    pub fn is_library(&self) -> bool {
-        matches!(
-            self.kind,
-            Kind::GoAway(_, _, Initiator::Library) | Kind::Reset(_, _, Initiator::Library)
-        )
-    }
+    pub fn is_library(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<proto::Error> for Error {

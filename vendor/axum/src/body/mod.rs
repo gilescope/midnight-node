@@ -45,10 +45,10 @@ use http_body_util::{BodyExt, Limited};
 /// }
 /// # }
 /// ```
-pub async fn to_bytes(body: Body, limit: usize) -> Result<Bytes, axum_core::Error> {
-    Limited::new(body, limit)
-        .collect()
-        .await
-        .map(|col| col.to_bytes())
-        .map_err(axum_core::Error::new)
+pub async fn to_bytes(body: Body, limit: usize) -> Result<Bytes, axum_core::Error> { unreachable!() 
+
+
+
+
+
 }

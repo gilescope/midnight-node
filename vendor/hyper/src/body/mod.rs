@@ -41,10 +41,10 @@ mod incoming;
 ))]
 mod length;
 
-fn _assert_send_sync() {
-    fn _assert_send<T: Send>() {}
-    fn _assert_sync<T: Sync>() {}
+fn _assert_send_sync() { unreachable!() 
 
-    _assert_send::<Incoming>();
-    _assert_sync::<Incoming>();
+
+
+
+
 }

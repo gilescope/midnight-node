@@ -179,35 +179,35 @@ impl Error {
 
     /// Returns true if this was an HTTP parse error caused by a message that was too large.
     #[cfg(all(feature = "http1", feature = "server"))]
-    pub fn is_parse_too_large(&self) -> bool {
-        matches!(
-            self.inner.kind,
-            Kind::Parse(Parse::TooLarge) | Kind::Parse(Parse::UriTooLong)
-        )
-    }
+    pub fn is_parse_too_large(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if this was an HTTP parse error caused by an invalid response status code or
     /// reason phrase.
-    pub fn is_parse_status(&self) -> bool {
-        matches!(self.inner.kind, Kind::Parse(Parse::Status))
-    }
+    pub fn is_parse_status(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this was an HTTP parse error caused by HTTP2 preface sent over an HTTP1
     /// connection.
     #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-    pub fn is_parse_version_h2(&self) -> bool {
-        matches!(self.inner.kind, Kind::Parse(Parse::VersionH2))
-    }
+    pub fn is_parse_version_h2(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this error was caused by user code.
-    pub fn is_user(&self) -> bool {
-        matches!(self.inner.kind, Kind::User(_))
-    }
+    pub fn is_user(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this was about a `Request` that was canceled.
-    pub fn is_canceled(&self) -> bool {
-        matches!(self.inner.kind, Kind::Canceled)
-    }
+    pub fn is_canceled(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if a sender's channel is closed.
     pub fn is_closed(&self) -> bool {
@@ -241,46 +241,46 @@ impl Error {
     ///   consider enabling [`half_close`].
     ///
     /// [`half_close`]: crate::server::conn::http1::Builder::half_close()
-    pub fn is_incomplete_message(&self) -> bool {
-        #[cfg(not(all(any(feature = "client", feature = "server"), feature = "http1")))]
-        return false;
+    pub fn is_incomplete_message(&self) -> bool { unreachable!() 
 
-        #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-        matches!(self.inner.kind, Kind::IncompleteMessage)
-    }
+
+
+
+
+}
 
     /// Returns true if the body write was aborted.
-    pub fn is_body_write_aborted(&self) -> bool {
-        #[cfg(not(any(
-            all(feature = "http1", any(feature = "client", feature = "server")),
-            feature = "ffi"
-        )))]
-        return false;
+    pub fn is_body_write_aborted(&self) -> bool { unreachable!() 
 
-        #[cfg(any(
-            all(feature = "http1", any(feature = "client", feature = "server")),
-            feature = "ffi"
-        ))]
-        matches!(self.inner.kind, Kind::User(User::BodyWriteAborted))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the error was caused while calling `AsyncWrite::shutdown()`.
-    pub fn is_shutdown(&self) -> bool {
-        #[cfg(all(feature = "http1", any(feature = "client", feature = "server")))]
-        if matches!(self.inner.kind, Kind::Shutdown) {
-            return true;
-        }
-        false
-    }
+    pub fn is_shutdown(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the error was caused by a timeout.
-    pub fn is_timeout(&self) -> bool {
-        #[cfg(all(feature = "http1", feature = "server"))]
-        if matches!(self.inner.kind, Kind::HeaderTimeout) {
-            return true;
-        }
-        self.find_source::<TimedOut>().is_some()
-    }
+    pub fn is_timeout(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     pub(super) fn new(kind: Kind) -> Error {
         Error {
@@ -410,9 +410,9 @@ impl Error {
     }
 
     #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-    pub(super) fn new_user_manual_upgrade() -> Error {
-        Error::new_user(User::ManualUpgrade)
-    }
+    pub(super) fn new_user_manual_upgrade() -> Error { unreachable!() 
+
+}
 
     #[cfg(any(
         all(any(feature = "client", feature = "server"), feature = "http1"),
@@ -441,9 +441,9 @@ impl Error {
     }
 
     #[cfg(feature = "ffi")]
-    pub(super) fn new_user_aborted_by_callback() -> Error {
-        Error::new_user(User::AbortedByCallback)
-    }
+    pub(super) fn new_user_aborted_by_callback() -> Error { unreachable!() 
+
+}
 
     #[cfg(all(feature = "client", any(feature = "http1", feature = "http2")))]
     pub(super) fn new_user_dispatch_gone() -> Error {
@@ -645,9 +645,9 @@ impl From<http::uri::InvalidUri> for Parse {
 }
 
 impl From<http::uri::InvalidUriParts> for Parse {
-    fn from(_: http::uri::InvalidUriParts) -> Parse {
-        Parse::Uri
-    }
+    fn from(_: http::uri::InvalidUriParts) -> Parse { unreachable!() 
+
+}
 }
 
 // ===== impl TimedOut ====

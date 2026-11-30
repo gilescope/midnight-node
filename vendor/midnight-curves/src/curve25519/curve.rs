@@ -215,9 +215,9 @@ pub struct Curve25519Subgroup(pub(crate) EdwardsPoint);
 
 impl Curve25519Subgroup {
     /// Returns the underlying EdwardsPoint.
-    pub fn inner(&self) -> &EdwardsPoint {
-        &self.0
-    }
+    pub fn inner(&self) -> &EdwardsPoint { unreachable!() 
+
+}
 
     /// Returns Some(point) if the point is in the prime-order subgroup, None
     /// otherwise.
@@ -236,11 +236,11 @@ impl_edwards_curve_ops!(Curve25519Subgroup);
 impl Group for Curve25519Subgroup {
     type Scalar = Scalar;
 
-    fn random(mut rng: impl rand_core::RngCore) -> Self {
-        // Generate a random point and clear cofactor to ensure it's in subgroup.
-        let point = EdwardsPoint::random(&mut rng);
-        Curve25519Subgroup(point.mul_by_cofactor())
-    }
+    fn random(mut rng: impl rand_core::RngCore) -> Self { unreachable!() 
+
+
+
+}
 
     fn identity() -> Self {
         Curve25519Subgroup(EdwardsPoint::identity())
@@ -250,13 +250,13 @@ impl Group for Curve25519Subgroup {
         Curve25519Subgroup(curve25519_dalek::constants::ED25519_BASEPOINT_POINT)
     }
 
-    fn is_identity(&self) -> Choice {
-        self.0.is_identity()
-    }
+    fn is_identity(&self) -> Choice { unreachable!() 
 
-    fn double(&self) -> Self {
-        Curve25519Subgroup(self.0.double())
-    }
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Conversion from Curve25519Subgroup to Curve25519 (always valid).
@@ -268,9 +268,9 @@ impl From<Curve25519Subgroup> for Curve25519 {
 
 /// Reference conversion from Curve25519Subgroup to Curve25519.
 impl From<&Curve25519Subgroup> for Curve25519 {
-    fn from(p: &Curve25519Subgroup) -> Self {
-        Curve25519(p.0)
-    }
+    fn from(p: &Curve25519Subgroup) -> Self { unreachable!() 
+
+}
 }
 
 impl_edwards_curve_ops!(Curve25519);
@@ -278,94 +278,94 @@ impl_edwards_curve_ops!(Curve25519);
 // Operations with affine representation
 impl Add<Curve25519Affine> for Curve25519 {
     type Output = Curve25519;
-    fn add(self, rhs: Curve25519Affine) -> Curve25519 {
-        self + Curve25519::from(rhs)
-    }
+    fn add(self, rhs: Curve25519Affine) -> Curve25519 { unreachable!() 
+
+}
 }
 
 impl<'a> Add<&'a Curve25519Affine> for Curve25519 {
     type Output = Curve25519;
-    fn add(self, rhs: &'a Curve25519Affine) -> Curve25519 {
-        self + Curve25519::from(*rhs)
-    }
+    fn add(self, rhs: &'a Curve25519Affine) -> Curve25519 { unreachable!() 
+
+}
 }
 
 impl Sub<Curve25519Affine> for Curve25519 {
     type Output = Curve25519;
-    fn sub(self, rhs: Curve25519Affine) -> Curve25519 {
-        self - Curve25519::from(rhs)
-    }
+    fn sub(self, rhs: Curve25519Affine) -> Curve25519 { unreachable!() 
+
+}
 }
 
 impl<'a> Sub<&'a Curve25519Affine> for Curve25519 {
     type Output = Curve25519;
-    fn sub(self, rhs: &'a Curve25519Affine) -> Curve25519 {
-        self - Curve25519::from(*rhs)
-    }
+    fn sub(self, rhs: &'a Curve25519Affine) -> Curve25519 { unreachable!() 
+
+}
 }
 
 impl AddAssign<Curve25519Affine> for Curve25519 {
-    fn add_assign(&mut self, rhs: Curve25519Affine) {
-        *self += Curve25519::from(rhs);
-    }
+    fn add_assign(&mut self, rhs: Curve25519Affine) { unreachable!() 
+
+}
 }
 
 impl<'a> AddAssign<&'a Curve25519Affine> for Curve25519 {
-    fn add_assign(&mut self, rhs: &'a Curve25519Affine) {
-        *self += Curve25519::from(*rhs);
-    }
+    fn add_assign(&mut self, rhs: &'a Curve25519Affine) { unreachable!() 
+
+}
 }
 
 impl SubAssign<Curve25519Affine> for Curve25519 {
-    fn sub_assign(&mut self, rhs: Curve25519Affine) {
-        *self -= Curve25519::from(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Curve25519Affine) { unreachable!() 
+
+}
 }
 
 impl<'a> SubAssign<&'a Curve25519Affine> for Curve25519 {
-    fn sub_assign(&mut self, rhs: &'a Curve25519Affine) {
-        *self -= Curve25519::from(*rhs);
-    }
+    fn sub_assign(&mut self, rhs: &'a Curve25519Affine) { unreachable!() 
+
+}
 }
 
 // Implement group
 impl Group for Curve25519 {
     type Scalar = Scalar;
 
-    fn random(mut rng: impl rand_core::RngCore) -> Self {
-        Curve25519(EdwardsPoint::random(&mut rng))
-    }
+    fn random(mut rng: impl rand_core::RngCore) -> Self { unreachable!() 
 
-    fn identity() -> Self {
-        Curve25519(EdwardsPoint::identity())
-    }
+}
 
-    fn generator() -> Self {
-        Curve25519(curve25519_dalek::constants::ED25519_BASEPOINT_POINT)
-    }
+    fn identity() -> Self { unreachable!() 
 
-    fn is_identity(&self) -> Choice {
-        self.0.is_identity()
-    }
+}
 
-    fn double(&self) -> Self {
-        Curve25519(self.0.double())
-    }
+    fn generator() -> Self { unreachable!() 
+
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl group::Curve for Curve25519 {
     type AffineRepr = Curve25519Affine;
 
-    fn to_affine(&self) -> Self::AffineRepr {
-        Curve25519Affine::from_edwards(self.0)
-    }
+    fn to_affine(&self) -> Self::AffineRepr { unreachable!() 
 
-    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) {
-        assert_eq!(p.len(), q.len());
-        for (proj, affine) in p.iter().zip(q.iter_mut()) {
-            *affine = proj.to_affine();
-        }
-    }
+}
+
+    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) { unreachable!() 
+
+
+
+
+}
 }
 
 // Implement GroupEncoding
@@ -380,9 +380,9 @@ impl GroupEncoding for Curve25519 {
         }
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(bytes)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         self.0.compress().to_bytes()

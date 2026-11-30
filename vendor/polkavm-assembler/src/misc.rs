@@ -9,20 +9,20 @@ pub struct Label(NonZeroU32);
 
 impl Label {
     #[inline]
-    pub fn raw(self) -> u32 {
-        self.0.get() - 1
-    }
+    pub fn raw(self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    pub fn from_raw(value: u32) -> Self {
-        Label(NonZeroU32::new(value + 1).unwrap())
-    }
+    pub fn from_raw(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Label {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        fmt.write_fmt(core::format_args!("<{}>", self.0))
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone, Default)]
@@ -45,27 +45,27 @@ impl<T> InstructionOrBuffer<T>
 where
     T: InstructionT,
 {
-    pub fn encode(self, flags: EncodeFlags) -> InstBuf {
-        match self {
-            InstructionOrBuffer::Instruction(instruction) => instruction.encode(flags),
-            InstructionOrBuffer::Buffer(buffer) => buffer,
-        }
-    }
+    pub fn encode(self, flags: EncodeFlags) -> InstBuf { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<T> for InstructionOrBuffer<T>
 where
     T: InstructionT,
 {
-    fn from(instruction: T) -> Self {
-        Self::Instruction(instruction)
-    }
+    fn from(instruction: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<InstBuf> for InstructionOrBuffer<T> {
-    fn from(buffer: InstBuf) -> Self {
-        Self::Buffer(buffer)
-    }
+    fn from(buffer: InstBuf) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone)]
@@ -114,51 +114,51 @@ pub struct InstBuf {
 #[allow(clippy::new_without_default)]
 impl InstBuf {
     #[inline]
-    pub fn new() -> Self {
-        Self { out: 0, length: 0 }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    pub fn len(&self) -> usize {
-        (self.length >> 3) as usize
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    pub fn append(&mut self, byte: u8) {
-        self.out |= u128::from(byte).wrapping_shl(self.length);
-        self.length += 8;
-    }
+    pub fn append(&mut self, byte: u8) { unreachable!() 
+
+
+}
 
     #[inline]
-    pub fn append_packed_bytes(&mut self, value: u32, length: u32) {
-        self.out |= u128::from(value).wrapping_shl(self.length);
-        self.length += length;
-    }
+    pub fn append_packed_bytes(&mut self, value: u32, length: u32) { unreachable!() 
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline]
-    unsafe fn encode_into_raw(self, output: *mut u8) {
-        core::ptr::write_unaligned(output.cast::<u64>(), u64::from_le(self.out as u64));
-        core::ptr::write_unaligned(output.add(8).cast::<u64>(), u64::from_le((self.out >> 64) as u64));
-    }
+    unsafe fn encode_into_raw(self, output: *mut u8) { unreachable!() 
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[allow(clippy::debug_assert_with_mut_call)]
     #[inline]
-    pub unsafe fn encode_into_vec_unsafe(self, output: &mut Vec<u8>) {
-        debug_assert!(output.spare_capacity_mut().len() >= MAXIMUM_INSTRUCTION_SIZE);
+    pub unsafe fn encode_into_vec_unsafe(self, output: &mut Vec<u8>) { unreachable!() 
 
-        self.encode_into_raw(output.spare_capacity_mut().as_mut_ptr().cast());
-        let new_length = output.len() + (self.length as usize >> 3);
-        output.set_len(new_length);
-    }
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[cold]
     #[inline(never)]
-    fn reserve_impl(output: &mut Vec<u8>, length: usize) {
-        output.reserve(length);
-    }
+    fn reserve_impl(output: &mut Vec<u8>, length: usize) { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[inline(always)]
@@ -182,29 +182,29 @@ impl InstBuf {
     }
 
     #[inline]
-    pub fn from_array<const N: usize>(array: [u8; N]) -> Self {
-        if N > MAXIMUM_INSTRUCTION_SIZE {
-            panic!();
-        }
+    pub fn from_array<const N: usize>(array: [u8; N]) -> Self { unreachable!() 
 
-        let mut out = Self::new();
-        for value in array {
-            out.append(value);
-        }
-        out
-    }
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
-    pub fn to_vec(self) -> Vec<u8> {
-        let mut vec = Vec::with_capacity(MAXIMUM_INSTRUCTION_SIZE);
+    pub fn to_vec(self) -> Vec<u8> { unreachable!() 
 
-        // SAFETY: We've reserved space for at least one instruction.
-        unsafe {
-            self.encode_into_vec_unsafe(&mut vec);
-        }
 
-        vec
-    }
+
+
+
+
+
+
+}
 
     #[inline(always)]
     pub fn encode(self, _flags: EncodeFlags) -> Self {

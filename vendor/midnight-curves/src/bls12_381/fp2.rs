@@ -19,52 +19,52 @@ use crate::serde_traits::SerdeObject;
 pub struct Fp2(pub(crate) blst_fp2);
 
 impl fmt::Debug for Fp2 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Fp2").field("c0", &self.c0()).field("c1", &self.c1()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Fp2 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Fq2({:?} + {:?} * u)", self.c0(), self.c1())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Fp2 {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.0.fp[0].l.hash::<H>(state);
-        self.0.fp[1].l.hash::<H>(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl From<Fp> for Fp2 {
-    fn from(f: Fp) -> Fp2 {
-        Fp2::new(f, Fp::ZERO)
-    }
+    fn from(f: Fp) -> Fp2 { unreachable!() 
+
+}
 }
 
 impl From<blst_fp2> for Fp2 {
-    fn from(val: blst_fp2) -> Fp2 {
-        Fp2(val)
-    }
+    fn from(val: blst_fp2) -> Fp2 { unreachable!() 
+
+}
 }
 
 impl From<Fp2> for blst_fp2 {
-    fn from(val: Fp2) -> blst_fp2 {
-        val.0
-    }
+    fn from(val: Fp2) -> blst_fp2 { unreachable!() 
+
+}
 }
 
 impl From<u64> for Fp2 {
-    fn from(val: u64) -> Fp2 {
-        Fp2::new(Fp::from(val), Fp::ZERO)
-    }
+    fn from(val: u64) -> Fp2 { unreachable!() 
+
+}
 }
 
 impl Default for Fp2 {
-    fn default() -> Self {
-        Fp2::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// `Fq2` elements are ordered lexicographically.
@@ -90,9 +90,9 @@ impl Eq for Fp2 {}
 
 impl PartialEq for Fp2 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.0.fp == other.0.fp
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for Fp2 {
@@ -116,73 +116,73 @@ impl Neg for &Fp2 {
     type Output = Fp2;
 
     #[inline]
-    fn neg(self) -> Fp2 {
-        -*self
-    }
+    fn neg(self) -> Fp2 { unreachable!() 
+
+}
 }
 
 impl Neg for Fp2 {
     type Output = Fp2;
 
     #[inline]
-    fn neg(mut self) -> Fp2 {
-        unsafe { blst_fp2_cneg(&mut self.0, &self.0, true) };
-        self
-    }
+    fn neg(mut self) -> Fp2 { unreachable!() 
+
+
+}
 }
 
 impl Add<&Fp2> for &Fp2 {
     type Output = Fp2;
 
     #[inline]
-    fn add(self, rhs: &Fp2) -> Fp2 {
-        let mut out = *self;
-        out += rhs;
-        out
-    }
+    fn add(self, rhs: &Fp2) -> Fp2 { unreachable!() 
+
+
+
+}
 }
 
 impl Sub<&Fp2> for &Fp2 {
     type Output = Fp2;
 
     #[inline]
-    fn sub(self, rhs: &Fp2) -> Fp2 {
-        let mut out = *self;
-        out -= rhs;
-        out
-    }
+    fn sub(self, rhs: &Fp2) -> Fp2 { unreachable!() 
+
+
+
+}
 }
 
 impl Mul<&Fp2> for &Fp2 {
     type Output = Fp2;
 
     #[inline]
-    fn mul(self, rhs: &Fp2) -> Fp2 {
-        let mut out = *self;
-        out *= rhs;
-        out
-    }
+    fn mul(self, rhs: &Fp2) -> Fp2 { unreachable!() 
+
+
+
+}
 }
 
 impl AddAssign<&Fp2> for Fp2 {
     #[inline]
-    fn add_assign(&mut self, rhs: &Fp2) {
-        unsafe { blst_fp2_add(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn add_assign(&mut self, rhs: &Fp2) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Fp2> for Fp2 {
     #[inline]
-    fn sub_assign(&mut self, rhs: &Fp2) {
-        unsafe { blst_fp2_sub(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn sub_assign(&mut self, rhs: &Fp2) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fp2> for Fp2 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &Fp2) {
-        unsafe { blst_fp2_mul(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn mul_assign(&mut self, rhs: &Fp2) { unreachable!() 
+
+}
 }
 
 impl_add_sub!(Fp2);
@@ -199,25 +199,25 @@ impl Fp2 {
     }
 
     /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp2_mul_by_3(&mut out.0, &self.0) };
-        out
-    }
+    pub fn mul3(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Multiplies `self` with `8`, returning the result.
-    pub fn mul8(&self) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp2_mul_by_8(&mut out.0, &self.0) };
-        out
-    }
+    pub fn mul8(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp2_lshift(&mut out.0, &self.0, count) };
-        out
-    }
+    pub fn shl(&self, count: usize) -> Self { unreachable!() 
+
+
+
+}
 
     pub fn c0(&self) -> Fp {
         Fp(self.0.fp[0])
@@ -228,35 +228,35 @@ impl Fp2 {
     }
 
     /// Multiply this element by the cubic and quadratic nonresidue 1 + u.
-    pub fn mul_by_nonresidue(&mut self) {
-        let t0 = self.c0();
-        let c0 = self.c0() - self.c1();
-        let c1 = self.c1() + t0;
+    pub fn mul_by_nonresidue(&mut self) { unreachable!() 
 
-        self.0.fp[0] = c0.0;
-        self.0.fp[1] = c1.0;
-    }
+
+
+
+
+
+}
 
     /// Norm of Fq2 as extension field in i over Fq
-    pub fn norm(&self) -> Fp {
-        self.c0().square() + self.c1().square()
-    }
+    pub fn norm(&self) -> Fp { unreachable!() 
 
-    pub fn frobenius_map(&mut self, power: usize) {
-        let mut c1 = self.c1();
-        c1 *= &FROBENIUS_COEFF_FP2_C1[power % 2];
-        self.0.fp[1] = c1.0;
-    }
+}
 
-    pub fn is_quad_res(&self) -> bool {
-        self.sqrt().is_some().into()
-    }
+    pub fn frobenius_map(&mut self, power: usize) { unreachable!() 
+
+
+
+}
+
+    pub fn is_quad_res(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Field for Fp2 {
-    fn random(mut rng: impl RngCore) -> Self {
-        Fp2::new(Fp::random(&mut rng), Fp::random(&mut rng))
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
+
+}
 
     const ZERO: Self = Fp2(blst_fp2 {
         fp: [Fp::ZERO.0, Fp::ZERO.0],
@@ -266,49 +266,49 @@ impl Field for Fp2 {
         fp: [Fp::ONE.0, Fp::ZERO.0],
     });
 
-    fn is_zero(&self) -> Choice {
-        self.c0().is_zero() & self.c1().is_zero()
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
 
-    fn square(&self) -> Self {
-        let mut sq = *self;
-        unsafe { blst_fp2_sqr(&mut sq.0, &self.0) }
-        sq
-    }
+}
 
-    fn double(&self) -> Self {
-        let mut out = *self;
-        out += self;
-        out
-    }
+    fn square(&self) -> Self { unreachable!() 
 
-    fn invert(&self) -> CtOption<Self> {
-        let is_zero = self.is_zero();
-        let mut out = *self;
-        unsafe { blst_fp2_eucl_inverse(&mut out.0, &self.0) };
-        CtOption::new(out, !is_zero)
-    }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        let mut out = Self::default();
-        let is_quad_res = unsafe { blst_fp2_sqrt(&mut out.0, &self.0) };
-        CtOption::new(out, Choice::from(is_quad_res as u8))
-    }
 
-    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) {
-        // ff::helpers::sqrt_ratio_generic(num, div)
-        unimplemented!()
-    }
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+}
+
+    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) { unreachable!() 
+
+
+}
 }
 
 // Instead of implmenting [`SerdeObject`] for Fp2, we implement just
 // `write_raw`. This is all we need to implement [`SerdeObject`] for
 // [`G2Affine`].
 impl Fp2 {
-    pub fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        self.c0().write_raw(writer)?;
-        self.c1().write_raw(writer)
-    }
+    pub fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+}
 }
 
 impl ff::WithSmallOrderMulGroup<3> for Fp2 {
@@ -316,9 +316,9 @@ impl ff::WithSmallOrderMulGroup<3> for Fp2 {
 }
 
 impl crate::ff_ext::Legendre for Fp2 {
-    fn legendre(&self) -> i64 {
-        self.norm().legendre()
-    }
+    fn legendre(&self) -> i64 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

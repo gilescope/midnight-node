@@ -109,9 +109,9 @@ pub enum MemoryTypeData {
 }
 
 impl std::default::Default for MemoryTypeData {
-    fn default() -> Self {
-        Self::Empty
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for MemoryTypeData {
@@ -179,12 +179,12 @@ impl MemoryTypeData {
     ///
     /// (The size may not be known for dynamically-sized arrays or
     /// memories, when those memtype kinds are added.)
-    pub fn static_size(&self) -> Option<u64> {
-        match self {
-            Self::Struct { size, .. } => Some(*size),
-            Self::Memory { size } => Some(*size),
-            Self::DynamicMemory { .. } => None,
-            Self::Empty => Some(0),
-        }
-    }
+    pub fn static_size(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+
+
+}
 }

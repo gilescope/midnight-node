@@ -19,32 +19,32 @@ impl PgHasArrayType for NaiveTime {
 }
 
 impl Encode<'_, Postgres> for NaiveTime {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        // TIME is encoded as the microseconds since midnight
-        let micros = (*self - NaiveTime::default())
-            .num_microseconds()
-            .ok_or_else(|| format!("Time out of range for PostgreSQL: {self}"))?;
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Encode::<Postgres>::encode(micros, buf)
-    }
 
-    fn size_hint(&self) -> usize {
-        mem::size_of::<u64>()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for NaiveTime {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        Ok(match value.format() {
-            PgValueFormat::Binary => {
-                // TIME is encoded as the microseconds since midnight
-                let us: i64 = Decode::<Postgres>::decode(value)?;
-                NaiveTime::default() + Duration::microseconds(us)
-            }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
 
-            PgValueFormat::Text => NaiveTime::parse_from_str(value.as_str()?, "%H:%M:%S%.f")?,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

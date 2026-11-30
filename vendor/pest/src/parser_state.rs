@@ -101,8 +101,8 @@ static CALL_LIMIT: AtomicUsize = AtomicUsize::new(0);
 ///
 /// * `limit` - The maximum number of calls. If None,
 ///             the number of calls is unlimited.
-pub fn set_call_limit(limit: Option<NonZeroUsize>) {
-    CALL_LIMIT.store(limit.map(|f| f.get()).unwrap_or(0), Ordering::Relaxed);
+pub fn set_call_limit(limit: Option<NonZeroUsize>) { unreachable!() 
+
 }
 
 static ERROR_DETAIL: AtomicBool = AtomicBool::new(false);
@@ -117,8 +117,8 @@ static ERROR_DETAIL: AtomicBool = AtomicBool::new(false);
 ///
 /// * `enabled` - Whether to enable the collection for
 ///               more error details.
-pub fn set_error_detail(enabled: bool) {
-    ERROR_DETAIL.store(enabled, Ordering::Relaxed);
+pub fn set_error_detail(enabled: bool) { unreachable!() 
+
 }
 
 #[derive(Debug)]
@@ -170,12 +170,12 @@ pub enum ParseAttempt<R> {
 }
 
 impl<R> ParseAttempt<R> {
-    pub fn get_rule(&self) -> Option<&R> {
-        match self {
-            ParseAttempt::Rule(r) => Some(r),
-            ParseAttempt::Token => None,
-        }
-    }
+    pub fn get_rule(&self) -> Option<&R> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Rules call stack.
@@ -206,14 +206,14 @@ pub enum ParsingToken {
 }
 
 impl Display for ParsingToken {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        match self {
-            ParsingToken::Sensitive { token } => write!(f, "{token}"),
-            ParsingToken::Insensitive { token } => write!(f, "{}", token.to_uppercase()),
-            ParsingToken::Range { start, end } => write!(f, "{start}..{end}"),
-            ParsingToken::BuiltInRule => write!(f, "BUILTIN_RULE"),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 /// A helper that provides efficient string handling without unnecessary copying.
 /// We use `Arc<String>` instead of `Cow<'i, str>` to avoid copying strings when cloning the `Owned` variant, since
@@ -231,21 +231,21 @@ enum BorrowedOrArc<'i> {
 /// A holder for a literal string, for use in `push_literal`. This is typically a `&'static str`, but is an owned
 /// `Rc<String>` for the pest vm.
 impl<'i> BorrowedOrArc<'i> {
-    fn as_str<'a: 'i>(&'a self) -> &'a str {
-        match self {
-            BorrowedOrArc::Borrowed(s) => s,
-            BorrowedOrArc::Owned(s) => s.deref(),
-        }
-    }
+    fn as_str<'a: 'i>(&'a self) -> &'a str { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Cow<'static, str>> for BorrowedOrArc<'_> {
-    fn from(value: Cow<'static, str>) -> Self {
-        match value {
-            Cow::Borrowed(s) => Self::Borrowed(s),
-            Cow::Owned(s) => Self::Owned(Arc::new(s)),
-        }
-    }
+    fn from(value: Cow<'static, str>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -256,12 +256,12 @@ enum SpanOrLiteral<'i> {
 
 impl<'i> SpanOrLiteral<'i> {
     #[inline]
-    fn as_borrowed_or_rc(&self) -> BorrowedOrArc<'i> {
-        match self {
-            Self::Span(s) => BorrowedOrArc::Borrowed(s.as_str()),
-            Self::Literal(s) => s.clone(),
-        }
-    }
+    fn as_borrowed_or_rc(&self) -> BorrowedOrArc<'i> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Structure that tracks all the parsing attempts made on the max position.
@@ -304,33 +304,33 @@ impl<R: RuleType> ParseAttempts<R> {
         self.call_stacks.len()
     }
 
-    pub fn expected_tokens(&self) -> Vec<ParsingToken> {
-        self.expected_tokens
-            .iter()
-            .cloned()
-            .collect::<BTreeSet<_>>()
-            .into_iter()
-            .collect()
-    }
+    pub fn expected_tokens(&self) -> Vec<ParsingToken> { unreachable!() 
 
-    pub fn unexpected_tokens(&self) -> Vec<ParsingToken> {
-        self.unexpected_tokens
-            .iter()
-            .cloned()
-            .collect::<BTreeSet<_>>()
-            .into_iter()
-            .collect()
-    }
+
+
+
+
+
+}
+
+    pub fn unexpected_tokens(&self) -> Vec<ParsingToken> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Retrieve call stacks.
-    pub fn call_stacks(&self) -> Vec<RulesCallStack<R>> {
-        self.call_stacks
-            .iter()
-            .cloned()
-            .collect::<BTreeSet<_>>()
-            .into_iter()
-            .collect()
-    }
+    pub fn call_stacks(&self) -> Vec<RulesCallStack<R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// In case we've tried to parse a rule, which start position is bigger than previous
     /// `max_position` it means that we've advanced in our parsing and found better candidate.
@@ -438,9 +438,9 @@ impl<R: RuleType> ParseAttempts<R> {
 }
 
 impl<R: RuleType> Default for ParseAttempts<R> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// The complete state of a [`Parser`].
@@ -574,9 +574,9 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     }
 
     /// Get all parse attempts after process of parsing is finished.
-    pub fn get_parse_attempts(&self) -> &ParseAttempts<R> {
-        &self.parse_attempts
-    }
+    pub fn get_parse_attempts(&self) -> &ParseAttempts<R> { unreachable!() 
+
+}
 
     /// Returns a reference to the current `Position` of the `ParserState`.
     ///
@@ -815,12 +815,12 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(find[0].as_str(), "c")
     /// ```
     #[inline]
-    pub fn tag_node(mut self: Box<Self>, tag: &'i str) -> ParseResult<Box<Self>> {
-        if let Some(QueueableToken::End { tag: old, .. }) = self.queue.last_mut() {
-            *old = Some(tag)
-        }
-        Ok(self)
-    }
+    pub fn tag_node(mut self: Box<Self>, tag: &'i str) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Get number of allowed rules attempts + prohibited rules attempts.
     fn attempts_at(&self, pos: usize) -> usize {
@@ -1061,19 +1061,19 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     pub fn match_char_by<F>(mut self: Box<Self>, f: F) -> ParseResult<Box<Self>>
     where
         F: FnOnce(char) -> bool,
-    {
-        let start_position = self.position.pos();
-        let succeeded = self.position.match_char_by(f);
-        if self.parse_attempts.enabled {
-            let token = ParsingToken::BuiltInRule;
-            self.handle_token_parse_result(start_position, token, succeeded);
-        }
-        if succeeded {
-            Ok(self)
-        } else {
-            Err(self)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to match the given string. Returns `Ok` with the updated `Box<ParserState>` if
     /// successful, or `Err` with the updated `Box<ParserState>` otherwise.
@@ -1139,12 +1139,12 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     pub fn stack_push_literal(
         mut self: Box<Self>,
         string: impl Into<Cow<'static, str>>,
-    ) -> ParseResult<Box<Self>> {
-        // convert string into a Literal, and then into a BorrowedOrRc
-        self.stack
-            .push(SpanOrLiteral::Literal(string.into().into()));
-        Ok(self)
-    }
+    ) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to case-insensitively match the given string. Returns `Ok` with the updated
     /// `Box<ParserState>` if successful, or `Err` with the updated `Box<ParserState>` otherwise.
@@ -1169,21 +1169,21 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap_err().position().pos(), 0);
     /// ```
     #[inline]
-    pub fn match_insensitive(mut self: Box<Self>, string: &str) -> ParseResult<Box<Self>> {
-        let start_position: usize = self.position().pos();
-        let succeeded = self.position.match_insensitive(string);
-        if self.parse_attempts.enabled {
-            let token = ParsingToken::Insensitive {
-                token: String::from(string),
-            };
-            self.handle_token_parse_result(start_position, token, succeeded);
-        }
-        if succeeded {
-            Ok(self)
-        } else {
-            Err(self)
-        }
-    }
+    pub fn match_insensitive(mut self: Box<Self>, string: &str) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to match a single character from the given range. Returns `Ok` with the updated
     /// `Box<ParserState>` if successful, or `Err` with the updated `Box<ParserState>` otherwise.
@@ -1494,21 +1494,21 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     pub fn stack_push<F>(mut self: Box<Self>, f: F) -> ParseResult<Box<Self>>
     where
         F: FnOnce(Box<Self>) -> ParseResult<Box<Self>>,
-    {
-        self = self.inc_call_check_limit()?;
-        let start = self.position;
+    { unreachable!() 
 
-        let result = f(self);
 
-        match result {
-            Ok(mut state) => {
-                let end = state.position;
-                state.stack.push(SpanOrLiteral::Span(start.span(&end)));
-                Ok(state)
-            }
-            Err(state) => Err(state),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Peeks the top of the stack and attempts to match the string. Returns `Ok(Box<ParserState>)`
     /// if the string is matched successfully, or `Err(Box<ParserState>)` otherwise.
@@ -1530,14 +1530,14 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap().position().pos(), 2);
     /// ```
     #[inline]
-    pub fn stack_peek(self: Box<Self>) -> ParseResult<Box<Self>> {
-        let string = self
-            .stack
-            .peek()
-            .expect("peek was called on empty stack")
-            .as_borrowed_or_rc();
-        self.match_string(string.as_str())
-    }
+    pub fn stack_peek(self: Box<Self>) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Pops the top of the stack and attempts to match the string. Returns `Ok(Box<ParserState>)`
     /// if the string is matched successfully, or `Err(Box<ParserState>)` otherwise.
@@ -1559,14 +1559,14 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap().position().pos(), 2);
     /// ```
     #[inline]
-    pub fn stack_pop(mut self: Box<Self>) -> ParseResult<Box<Self>> {
-        let string = self
-            .stack
-            .pop()
-            .expect("pop was called on empty stack")
-            .as_borrowed_or_rc();
-        self.match_string(string.as_str())
-    }
+    pub fn stack_pop(mut self: Box<Self>) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Matches part of the state of the stack.
     ///
@@ -1598,33 +1598,33 @@ impl<'i, R: RuleType> ParserState<'i, R> {
         start: i32,
         end: Option<i32>,
         match_dir: MatchDir,
-    ) -> ParseResult<Box<Self>> {
-        let range = match constrain_idxs(start, end, self.stack.len()) {
-            Some(r) => r,
-            None => return Err(self),
-        };
-        // return true if an empty sequence is requested
-        if range.end <= range.start {
-            return Ok(self);
-        }
+    ) -> ParseResult<Box<Self>> { unreachable!() 
 
-        let mut position = self.position;
-        let result = {
-            let mut iter_b2t = self.stack[range].iter();
-            let matcher =
-                |span: &SpanOrLiteral<'_>| position.match_string(span.as_borrowed_or_rc().as_str());
-            match match_dir {
-                MatchDir::BottomToTop => iter_b2t.all(matcher),
-                MatchDir::TopToBottom => iter_b2t.rev().all(matcher),
-            }
-        };
-        if result {
-            self.position = position;
-            Ok(self)
-        } else {
-            Err(self)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Matches the full state of the stack.
     ///
@@ -1646,9 +1646,9 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap().position().pos(), 4);
     /// ```
     #[inline]
-    pub fn stack_match_peek(self: Box<Self>) -> ParseResult<Box<Self>> {
-        self.stack_match_peek_slice(0, None, MatchDir::TopToBottom)
-    }
+    pub fn stack_match_peek(self: Box<Self>) -> ParseResult<Box<Self>> { unreachable!() 
+
+}
 
     /// Matches the full state of the stack. This method will clear the stack as it evaluates.
     ///
@@ -1669,23 +1669,23 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap().position().pos(), 4);
     /// ```
     #[inline]
-    pub fn stack_match_pop(mut self: Box<Self>) -> ParseResult<Box<Self>> {
-        let mut position = self.position;
-        let mut result = true;
-        while let Some(span) = self.stack.pop() {
-            result = position.match_string(span.as_borrowed_or_rc().as_str());
-            if !result {
-                break;
-            }
-        }
+    pub fn stack_match_pop(mut self: Box<Self>) -> ParseResult<Box<Self>> { unreachable!() 
 
-        if result {
-            self.position = position;
-            Ok(self)
-        } else {
-            Err(self)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Drops the top of the stack. Returns `Ok(Box<ParserState>)` if there was a value to drop, or
     /// `Err(Box<ParserState>)` otherwise.
@@ -1707,12 +1707,12 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     /// assert_eq!(result.unwrap().position().pos(), 1);
     /// ```
     #[inline]
-    pub fn stack_drop(mut self: Box<Self>) -> ParseResult<Box<Self>> {
-        match self.stack.pop() {
-            Some(_) => Ok(self),
-            None => Err(self),
-        }
-    }
+    pub fn stack_drop(mut self: Box<Self>) -> ParseResult<Box<Self>> { unreachable!() 
+
+
+
+
+}
 
     /// Restores the original state of the `ParserState` when `f` returns an `Err`. Currently,
     /// this method only restores the stack.
@@ -1741,12 +1741,12 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     pub fn restore_on_err<F>(self: Box<Self>, f: F) -> ParseResult<Box<Self>>
     where
         F: FnOnce(Box<Self>) -> ParseResult<Box<Self>>,
-    {
-        match f(self.checkpoint()) {
-            Ok(state) => Ok(state.checkpoint_ok()),
-            Err(state) => Err(state.restore()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     // Mark the current state as a checkpoint and return the `Box`.
     #[inline]
@@ -1758,10 +1758,10 @@ impl<'i, R: RuleType> ParserState<'i, R> {
     // The checkpoint was cleared successfully
     // so remove it without touching other stack state.
     #[inline]
-    pub(crate) fn checkpoint_ok(mut self: Box<Self>) -> Box<Self> {
-        self.stack.clear_snapshot();
-        self
-    }
+    pub(crate) fn checkpoint_ok(mut self: Box<Self>) -> Box<Self> { unreachable!() 
+
+
+}
 
     // Restore the current state to the most recent checkpoint.
     #[inline]
@@ -1772,28 +1772,28 @@ impl<'i, R: RuleType> ParserState<'i, R> {
 }
 
 /// Helper function used only in case stack operations (PUSH/POP) are used in grammar.
-fn constrain_idxs(start: i32, end: Option<i32>, len: usize) -> Option<Range<usize>> {
-    let start_norm = normalize_index(start, len)?;
-    let end_norm = end.map_or(Some(len), |e| normalize_index(e, len))?;
-    Some(start_norm..end_norm)
+fn constrain_idxs(start: i32, end: Option<i32>, len: usize) -> Option<Range<usize>> { unreachable!() 
+
+
+
 }
 
 /// `constrain_idxs` helper function.
 /// Normalizes the index using its sequence’s length.
 /// Returns `None` if the normalized index is OOB.
-fn normalize_index(i: i32, len: usize) -> Option<usize> {
-    if i > len as i32 {
-        None
-    } else if i >= 0 {
-        Some(i as usize)
-    } else {
-        let real_i = len as i32 + i;
-        if real_i >= 0 {
-            Some(real_i as usize)
-        } else {
-            None
-        }
-    }
+fn normalize_index(i: i32, len: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

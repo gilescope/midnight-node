@@ -34,9 +34,9 @@ impl<F: Field> Argument<F> {
     }
 
     /// The name of this argument.
-    pub fn name(&self) -> &str {
-        &self.name
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// The selector of this trash argument.
     pub fn selector(&self) -> &Expression<F> {

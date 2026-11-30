@@ -92,105 +92,105 @@ impl TryFrom<&'_ PgNumeric> for BigDecimal {
 impl TryFrom<&'_ BigDecimal> for PgNumeric {
     type Error = BoxDynError;
 
-    fn try_from(decimal: &BigDecimal) -> Result<Self, BoxDynError> {
-        let base_10_to_10000 = |chunk: &[u8]| chunk.iter().fold(0i16, |a, &d| a * 10 + d as i16);
+    fn try_from(decimal: &BigDecimal) -> Result<Self, BoxDynError> { unreachable!() 
 
-        // NOTE: this unfortunately copies the BigInt internally
-        let (integer, exp) = decimal.as_bigint_and_exponent();
 
-        // this routine is specifically optimized for base-10
-        // FIXME: is there a way to iterate over the digits to avoid the Vec allocation
-        let (sign, base_10) = integer.to_radix_be(10);
 
-        let base_10_len = i64::try_from(base_10.len()).map_err(|_| {
-            format!(
-                "BigDecimal base-10 length out of range for PgNumeric: {}",
-                base_10.len()
-            )
-        })?;
 
-        // weight is positive power of 10000
-        // exp is the negative power of 10
-        let weight_10 = base_10_len - exp;
 
-        // scale is only nonzero when we have fractional digits
-        // since `exp` is the _negative_ decimal exponent, it tells us
-        // exactly what our scale should be
-        let scale: i16 = cmp::max(0, exp).try_into()?;
 
-        // there's an implicit +1 offset in the interpretation
-        let weight: i16 = if weight_10 <= 0 {
-            weight_10 / 4 - 1
-        } else {
-            // the `-1` is a fix for an off by 1 error (4 digits should still be 0 weight)
-            (weight_10 - 1) / 4
-        }
-        .try_into()?;
 
-        let digits_len = if base_10.len() % 4 != 0 {
-            base_10.len() / 4 + 1
-        } else {
-            base_10.len() / 4
-        };
 
-        // For efficiency, we want to process the base-10 digits in chunks of 4,
-        // but that means we need to deal with the non-divisible remainder first.
-        let offset = weight_10.rem_euclid(4);
 
-        // Do a checked conversion to the smallest integer,
-        // so we can widen arbitrarily without triggering lints.
-        let offset = u8::try_from(offset).unwrap_or_else(|_| {
-            panic!("BUG: `offset` should be in the range [0, 4) but is {offset}")
-        });
 
-        let mut digits = Vec::with_capacity(digits_len);
 
-        if let Some(first) = base_10.get(..offset as usize) {
-            if !first.is_empty() {
-                digits.push(base_10_to_10000(first));
-            }
-        } else if offset != 0 {
-            // If we didn't hit the `if let Some` branch,
-            // then `base_10.len()` must strictly be smaller
-            #[allow(clippy::cast_possible_truncation)]
-            let power = (offset as usize - base_10.len()) as u32;
 
-            digits.push(base_10_to_10000(&base_10) * 10i16.pow(power));
-        }
 
-        if let Some(rest) = base_10.get(offset as usize..) {
-            // `chunk.len()` is always between 1 and 4
-            #[allow(clippy::cast_possible_truncation)]
-            digits.extend(
-                rest.chunks(4)
-                    .map(|chunk| base_10_to_10000(chunk) * 10i16.pow(4 - chunk.len() as u32)),
-            );
-        }
 
-        while let Some(&0) = digits.last() {
-            digits.pop();
-        }
 
-        Ok(PgNumeric::Number {
-            sign: sign_to_pg(sign),
-            scale,
-            weight,
-            digits,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc=include_str!("bigdecimal-range.md")]
 impl Encode<'_, Postgres> for BigDecimal {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        PgNumeric::try_from(self)?.encode(buf)?;
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
 
-    fn size_hint(&self) -> usize {
-        PgNumeric::size_hint(self.digits())
-    }
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// ### Note: `NaN`
@@ -205,11 +205,11 @@ impl Decode<'_, Postgres> for BigDecimal {
     }
 }
 
-fn sign_to_pg(sign: Sign) -> PgNumericSign {
-    match sign {
-        Sign::Plus | Sign::NoSign => PgNumericSign::Positive,
-        Sign::Minus => PgNumericSign::Negative,
-    }
+fn sign_to_pg(sign: Sign) -> PgNumericSign { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

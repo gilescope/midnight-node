@@ -460,7 +460,7 @@ impl From<DiscoveryOut> for BehaviourOut {
 }
 
 impl From<void::Void> for BehaviourOut {
-	fn from(e: void::Void) -> Self {
-		void::unreachable(e)
-	}
+	fn from(e: void::Void) -> Self { unreachable!() 
+
+}
 }

@@ -59,43 +59,43 @@ impl<T: MetricVecBuilder> MetricVecCore<T> {
         self.get_or_create_metric(h, vals)
     }
 
-    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> {
-        let h = self.hash_labels(labels)?;
+    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> { unreachable!() 
 
-        if let Some(metric) = self.children.read().get(&h).cloned() {
-            return Ok(metric);
-        }
 
-        let vals = self.get_label_values(labels)?;
-        self.get_or_create_metric(h, &vals)
-    }
 
-    pub fn delete_label_values(&self, vals: &[&str]) -> Result<()> {
-        let h = self.hash_label_values(vals)?;
 
-        let mut children = self.children.write();
-        if children.remove(&h).is_none() {
-            return Err(Error::Msg(format!("missing label values {:?}", vals)));
-        }
 
-        Ok(())
-    }
 
-    pub fn delete(&self, labels: &HashMap<&str, &str>) -> Result<()> {
-        let h = self.hash_labels(labels)?;
 
-        let mut children = self.children.write();
-        if children.remove(&h).is_none() {
-            return Err(Error::Msg(format!("missing labels {:?}", labels)));
-        }
 
-        Ok(())
-    }
+}
+
+    pub fn delete_label_values(&self, vals: &[&str]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub fn delete(&self, labels: &HashMap<&str, &str>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// `reset` deletes all metrics in this vector.
-    pub fn reset(&self) {
-        self.children.write().clear();
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     pub(crate) fn hash_label_values(&self, vals: &[&str]) -> Result<u64> {
         if vals.len() != self.desc.variable_labels.len() {
@@ -113,45 +113,45 @@ impl<T: MetricVecBuilder> MetricVecCore<T> {
         Ok(h.finish())
     }
 
-    fn hash_labels(&self, labels: &HashMap<&str, &str>) -> Result<u64> {
-        if labels.len() != self.desc.variable_labels.len() {
-            return Err(Error::InconsistentCardinality {
-                expect: self.desc.variable_labels.len(),
-                got: labels.len(),
-            });
-        }
+    fn hash_labels(&self, labels: &HashMap<&str, &str>) -> Result<u64> { unreachable!() 
 
-        let mut h = FnvHasher::default();
-        for name in &self.desc.variable_labels {
-            match labels.get(&name.as_ref()) {
-                Some(val) => h.write(val.as_bytes()),
-                None => {
-                    return Err(Error::Msg(format!(
-                        "label name {} missing in label map",
-                        name
-                    )));
-                }
-            }
-        }
 
-        Ok(h.finish())
-    }
 
-    fn get_label_values<'a>(&self, labels: &'a HashMap<&str, &str>) -> Result<Vec<&'a str>> {
-        let mut values = Vec::new();
-        for name in &self.desc.variable_labels {
-            match labels.get(&name.as_ref()) {
-                Some(val) => values.push(*val),
-                None => {
-                    return Err(Error::Msg(format!(
-                        "label name {} missing in label map",
-                        name
-                    )));
-                }
-            }
-        }
-        Ok(values)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_label_values<'a>(&self, labels: &'a HashMap<&str, &str>) -> Result<Vec<&'a str>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn get_or_create_metric(&self, hash: u64, label_values: &[&str]) -> Result<T::M> {
         let mut children = self.children.write();
@@ -237,9 +237,9 @@ impl<T: MetricVecBuilder> MetricVec<T> {
     /// This method is used for the same purpose as
     /// `get_metric_with_label_values`. See there for pros and cons of the two
     /// methods.
-    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> {
-        self.v.get_metric_with(labels)
-    }
+    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> { unreachable!() 
+
+}
 
     /// `with_label_values` works as `get_metric_with_label_values`, but panics if an error
     /// occurs.
@@ -261,9 +261,9 @@ impl<T: MetricVecBuilder> MetricVec<T> {
     /// `with` works as `get_metric_with`, but panics if an error occurs. The method allows
     /// neat syntax like:
     ///     httpReqs.with(Labels{"status":"404", "method":"POST"}).inc()
-    pub fn with(&self, labels: &HashMap<&str, &str>) -> T::M {
-        self.get_metric_with(labels).unwrap()
-    }
+    pub fn with(&self, labels: &HashMap<&str, &str>) -> T::M { unreachable!() 
+
+}
 
     /// `remove_label_values` removes the metric where the variable labels are the same
     /// as those passed in as labels (same order as the VariableLabels in Desc). It
@@ -277,9 +277,9 @@ impl<T: MetricVecBuilder> MetricVec<T> {
     /// alternative to avoid that type of mistake. For higher label numbers, the
     /// latter has a much more readable (albeit more verbose) syntax, but it comes
     /// with a performance overhead (for creating and processing the Labels map).
-    pub fn remove_label_values(&self, vals: &[&str]) -> Result<()> {
-        self.v.delete_label_values(vals)
-    }
+    pub fn remove_label_values(&self, vals: &[&str]) -> Result<()> { unreachable!() 
+
+}
 
     /// `remove` removes the metric where the variable labels are the same as those
     /// passed in as labels. It returns true if a metric was deleted.
@@ -289,14 +289,14 @@ impl<T: MetricVecBuilder> MetricVec<T> {
     ///
     /// This method is used for the same purpose as `delete_label_values`. See
     /// there for pros and cons of the two methods.
-    pub fn remove(&self, labels: &HashMap<&str, &str>) -> Result<()> {
-        self.v.delete(labels)
-    }
+    pub fn remove(&self, labels: &HashMap<&str, &str>) -> Result<()> { unreachable!() 
+
+}
 
     /// `reset` deletes all metrics in this vector.
-    pub fn reset(&self) {
-        self.v.reset()
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 }
 
 impl<T: MetricVecBuilder> Collector for MetricVec<T> {

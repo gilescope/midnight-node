@@ -115,9 +115,9 @@ pub trait Writer {
         val: usize,
         _section: SectionId,
         size: u8,
-    ) -> Result<()> {
-        self.write_udata_at(offset, val as u64, size)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     /// Write a reference to a symbol.
     ///

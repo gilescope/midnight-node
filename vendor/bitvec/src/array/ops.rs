@@ -29,9 +29,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitand_assign(&mut self, rhs: BitArray<A, O>) {
-		*self &= rhs.as_bitslice()
-	}
+	fn bitand_assign(&mut self, rhs: BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -41,9 +41,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitand_assign(&mut self, rhs: &BitArray<A, O>) {
-		*self &= rhs.as_bitslice()
-	}
+	fn bitand_assign(&mut self, rhs: &BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 impl<A, O, Rhs> BitAnd<Rhs> for BitArray<A, O>
@@ -55,10 +55,10 @@ where
 	type Output = Self;
 
 	#[inline]
-	fn bitand(mut self, rhs: Rhs) -> Self::Output {
-		self &= rhs;
-		self
-	}
+	fn bitand(mut self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<A, O, Rhs> BitAndAssign<Rhs> for BitArray<A, O>
@@ -68,9 +68,9 @@ where
 	BitSlice<A::Store, O>: BitAndAssign<Rhs>,
 {
 	#[inline]
-	fn bitand_assign(&mut self, rhs: Rhs) {
-		*self.as_mut_bitslice() &= rhs;
-	}
+	fn bitand_assign(&mut self, rhs: Rhs) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -80,9 +80,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitor_assign(&mut self, rhs: BitArray<A, O>) {
-		*self |= rhs.as_bitslice()
-	}
+	fn bitor_assign(&mut self, rhs: BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -92,9 +92,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitor_assign(&mut self, rhs: &BitArray<A, O>) {
-		*self |= rhs.as_bitslice()
-	}
+	fn bitor_assign(&mut self, rhs: &BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 impl<A, O, Rhs> BitOr<Rhs> for BitArray<A, O>
@@ -106,10 +106,10 @@ where
 	type Output = Self;
 
 	#[inline]
-	fn bitor(mut self, rhs: Rhs) -> Self::Output {
-		self |= rhs;
-		self
-	}
+	fn bitor(mut self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<A, O, Rhs> BitOrAssign<Rhs> for BitArray<A, O>
@@ -119,9 +119,9 @@ where
 	BitSlice<A::Store, O>: BitOrAssign<Rhs>,
 {
 	#[inline]
-	fn bitor_assign(&mut self, rhs: Rhs) {
-		*self.as_mut_bitslice() |= rhs;
-	}
+	fn bitor_assign(&mut self, rhs: Rhs) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -131,9 +131,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitxor_assign(&mut self, rhs: BitArray<A, O>) {
-		*self ^= rhs.as_bitslice()
-	}
+	fn bitxor_assign(&mut self, rhs: BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -143,9 +143,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn bitxor_assign(&mut self, rhs: &BitArray<A, O>) {
-		*self ^= rhs.as_bitslice()
-	}
+	fn bitxor_assign(&mut self, rhs: &BitArray<A, O>) { unreachable!() 
+
+}
 }
 
 impl<A, O, Rhs> BitXor<Rhs> for BitArray<A, O>
@@ -157,10 +157,10 @@ where
 	type Output = Self;
 
 	#[inline]
-	fn bitxor(mut self, rhs: Rhs) -> Self::Output {
-		self ^= rhs;
-		self
-	}
+	fn bitxor(mut self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<A, O, Rhs> BitXorAssign<Rhs> for BitArray<A, O>
@@ -170,9 +170,9 @@ where
 	BitSlice<A::Store, O>: BitXorAssign<Rhs>,
 {
 	#[inline]
-	fn bitxor_assign(&mut self, rhs: Rhs) {
-		*self.as_mut_bitslice() ^= rhs;
-	}
+	fn bitxor_assign(&mut self, rhs: Rhs) { unreachable!() 
+
+}
 }
 
 impl<A, O> Deref for BitArray<A, O>
@@ -183,9 +183,9 @@ where
 	type Target = BitSlice<A::Store, O>;
 
 	#[inline]
-	fn deref(&self) -> &Self::Target {
-		self.as_bitslice()
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<A, O> DerefMut for BitArray<A, O>
@@ -208,9 +208,9 @@ where
 	type Output = <BitSlice<A::Store, O> as Index<Idx>>::Output;
 
 	#[inline]
-	fn index(&self, index: Idx) -> &Self::Output {
-		&self.as_bitslice()[index]
-	}
+	fn index(&self, index: Idx) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<A, O, Idx> IndexMut<Idx> for BitArray<A, O>
@@ -220,9 +220,9 @@ where
 	BitSlice<A::Store, O>: IndexMut<Idx>,
 {
 	#[inline]
-	fn index_mut(&mut self, index: Idx) -> &mut Self::Output {
-		&mut self.as_mut_bitslice()[index]
-	}
+	fn index_mut(&mut self, index: Idx) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 impl<A, O> Not for BitArray<A, O>
@@ -233,10 +233,10 @@ where
 	type Output = Self;
 
 	#[inline]
-	fn not(mut self) -> Self::Output {
-		for elem in self.as_raw_mut_slice() {
-			elem.store_value(!elem.load_value());
-		}
-		self
-	}
+	fn not(mut self) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }

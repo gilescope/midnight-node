@@ -184,9 +184,9 @@ impl ConstantTimeEq for FieldElementImpl {
 }
 
 impl Zeroize for FieldElementImpl {
-    fn zeroize(&mut self) {
-        self.value.zeroize();
-        self.magnitude.zeroize();
-        self.normalized.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+}
 }

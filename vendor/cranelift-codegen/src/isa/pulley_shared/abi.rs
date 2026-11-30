@@ -184,9 +184,9 @@ where
         Inst::gen_store(mem.into(), from_reg, ty, flags).into()
     }
 
-    fn gen_move(to_reg: Writable<Reg>, from_reg: Reg, ty: Type) -> Self::I {
-        Self::I::gen_move(to_reg, from_reg, ty)
-    }
+    fn gen_move(to_reg: Writable<Reg>, from_reg: Reg, ty: Type) -> Self::I { unreachable!() 
+
+}
 
     fn gen_extend(
         dst: Writable<Reg>,

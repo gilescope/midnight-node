@@ -93,10 +93,10 @@ where
     E: EntityRef,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let i = self.range.next_back()?;
-        Some(E::new(i))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 impl<E> FusedIterator for IterEntityRange<E>

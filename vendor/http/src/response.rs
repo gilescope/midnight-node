@@ -476,9 +476,9 @@ impl<T> Response<T> {
 
 impl<T: Default> Default for Response<T> {
     #[inline]
-    fn default() -> Response<T> {
-        Response::new(T::default())
-    }
+    fn default() -> Response<T> { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Response<T> {
@@ -507,15 +507,15 @@ impl Parts {
 }
 
 impl fmt::Debug for Parts {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Parts")
-            .field("status", &self.status)
-            .field("version", &self.version)
-            .field("headers", &self.headers)
-            // omits Extensions because not useful
-            // omits _priv because not useful
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Builder {
@@ -633,9 +633,9 @@ impl Builder {
     /// assert_eq!( headers["Accept"], "text/html" );
     /// assert_eq!( headers["X-Custom-Foo"], "bar" );
     /// ```
-    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> {
-        self.inner.as_ref().ok().map(|h| &h.headers)
-    }
+    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> { unreachable!() 
+
+}
 
     /// Get header on this response builder.
     /// when builder has error returns None
@@ -656,9 +656,9 @@ impl Builder {
     /// assert_eq!( headers["Accept"], "text/html" );
     /// assert_eq!( headers["X-Custom-Foo"], "bar" );
     /// ```
-    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> {
-        self.inner.as_mut().ok().map(|h| &mut h.headers)
-    }
+    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> { unreachable!() 
+
+}
 
     /// Adds an extension to this builder
     ///
@@ -678,12 +678,12 @@ impl Builder {
     pub fn extension<T>(self, extension: T) -> Builder
     where
         T: Clone + Any + Send + Sync + 'static,
-    {
-        self.and_then(move |mut head| {
-            head.extensions.insert(extension);
-            Ok(head)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Get a reference to the extensions for this response builder.
     ///
@@ -698,9 +698,9 @@ impl Builder {
     /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
     /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
     /// ```
-    pub fn extensions_ref(&self) -> Option<&Extensions> {
-        self.inner.as_ref().ok().map(|h| &h.extensions)
-    }
+    pub fn extensions_ref(&self) -> Option<&Extensions> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the extensions for this response builder.
     ///
@@ -716,9 +716,9 @@ impl Builder {
     /// extensions.insert(5u32);
     /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
     /// ```
-    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> {
-        self.inner.as_mut().ok().map(|h| &mut h.extensions)
-    }
+    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> { unreachable!() 
+
+}
 
     /// "Consumes" this builder, using the provided `body` to return a
     /// constructed `Response`.

@@ -91,13 +91,13 @@ impl<M: DataMarker + Sized> DataMarkerExt for M {
     fn bind<P>(provider: P) -> DataProviderWithMarker<Self, P>
     where
         P: DataProvider<Self>,
-    {
-        DataProviderWithMarker::new(provider)
-    }
+    { unreachable!() 
 
-    fn make_locale(locale: LocalePreferences) -> DataLocale {
-        M::INFO.make_locale(locale)
-    }
+}
+
+    fn make_locale(locale: LocalePreferences) -> DataLocale { unreachable!() 
+
+}
 }
 
 /// A [`DynamicDataMarker`] that never returns data.
@@ -310,13 +310,13 @@ impl<'a> zerovec::maps::ZeroMapKV<'a> for DataMarkerIdHash {
 impl AsULE for DataMarkerIdHash {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 // Safe since the ULE type is `self`.
@@ -335,30 +335,30 @@ pub struct DataMarkerId {
 
 impl PartialEq for DataMarkerId {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.hash == other.hash
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Ord for DataMarkerId {
     #[inline]
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.hash.cmp(&other.hash)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for DataMarkerId {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for DataMarkerId {
     #[inline]
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.hash.hash(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl DataMarkerId {
@@ -446,21 +446,21 @@ pub struct DataMarkerInfo {
 }
 
 impl PartialOrd for DataMarkerInfo {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for DataMarkerInfo {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.id.cmp(&other.id)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for DataMarkerInfo {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.id.hash(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl DataMarkerInfo {
@@ -514,22 +514,22 @@ impl DataMarkerInfo {
     ///     Some(DummyV1::INFO.id)
     /// );
     /// ```
-    pub fn match_marker(self, marker: Self) -> Result<(), DataError> {
-        if self == marker {
-            Ok(())
-        } else {
-            Err(DataErrorKind::MarkerNotFound.with_marker(marker))
-        }
-    }
+    pub fn match_marker(self, marker: Self) -> Result<(), DataError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Constructs a [`DataLocale`] for this [`DataMarkerInfo`].
-    pub fn make_locale(self, locale: LocalePreferences) -> DataLocale {
-        if self.fallback_config.priority == LocaleFallbackPriority::Region {
-            locale.to_data_locale_region_priority()
-        } else {
-            locale.to_data_locale_language_priority()
-        }
-    }
+    pub fn make_locale(self, locale: LocalePreferences) -> DataLocale { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Creates a data marker.
@@ -594,12 +594,12 @@ macro_rules! data_marker {
 }
 
 impl fmt::Debug for DataMarkerInfo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        #[cfg(any(feature = "export", debug_assertions))]
-        return f.write_str(self.id.debug);
-        #[cfg(not(any(feature = "export", debug_assertions)))]
-        return write!(f, "{:?}", self.id);
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A marker for the given `DataStruct`.

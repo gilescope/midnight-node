@@ -120,9 +120,9 @@ impl Encode for i128 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for XReg {

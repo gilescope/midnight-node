@@ -37,11 +37,11 @@ pub struct WnafBase<G: Group, W: WindowSize> {
 impl<G: Group, W: WindowSize> WnafBase<G, W> {
     /// Computes a window table for the given base with the specified window size `W`.
     #[inline]
-    pub fn new(base: &G) -> Self {
-        let mut ret = Self::default();
-        ret.init_from_base(base);
-        ret
-    }
+    pub fn new(base: &G) -> Self { unreachable!() 
+
+
+
+}
 
     /// Initialize an already allocated window table from the given base.
     #[inline]
@@ -78,9 +78,9 @@ where
 {
     type Output = G;
 
-    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output {
-        WnafBase::multiscalar_mul(iter::once((self, rhs)))
-    }
+    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<G, W> Mul<&WnafScalar<G::Scalar, W>> for WnafBase<G, W>
@@ -91,9 +91,9 @@ where
     type Output = G;
 
     #[inline]
-    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output {
-        &self * rhs
-    }
+    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<G, W> Mul<WnafScalar<G::Scalar, W>> for WnafBase<G, W>
@@ -104,7 +104,7 @@ where
     type Output = G;
 
     #[inline]
-    fn mul(self, rhs: WnafScalar<G::Scalar, W>) -> Self::Output {
-        &self * &rhs
-    }
+    fn mul(self, rhs: WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
+
+}
 }

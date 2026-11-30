@@ -305,22 +305,22 @@ where
     async fn from_request_parts(
         _parts: &mut Parts,
         state: &OuterState,
-    ) -> Result<Self, Self::Rejection> {
-        let inner_state = InnerState::from_ref(state);
-        Ok(Self(inner_state))
-    }
+    ) -> Result<Self, Self::Rejection> { unreachable!() 
+
+
+}
 }
 
 impl<S> Deref for State<S> {
     type Target = S;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<S> DerefMut for State<S> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }

@@ -169,12 +169,12 @@ impl<F: ErrorFormatter> Error<F> {
     ///     .map_err(|e| e.apply::<KindFormatter>())
     ///     .unwrap_or_else(|e| e.exit());
     /// ```
-    pub fn apply<EF: ErrorFormatter>(self) -> Error<EF> {
-        Error {
-            inner: self.inner,
-            phantom: Default::default(),
-        }
-    }
+    pub fn apply<EF: ErrorFormatter>(self) -> Error<EF> { unreachable!() 
+
+
+
+
+}
 
     /// Type of error for programmatic processing
     pub fn kind(&self) -> ErrorKind {
@@ -209,9 +209,9 @@ impl<F: ErrorFormatter> Error<F> {
     /// linear time.
     #[inline(never)]
     #[cfg(feature = "error-context")]
-    pub fn remove(&mut self, kind: ContextKind) -> Option<ContextValue> {
-        self.inner.context.remove(&kind)
-    }
+    pub fn remove(&mut self, kind: ContextKind) -> Option<ContextValue> { unreachable!() 
+
+}
 
     /// Should the message be written to `stdout` or not?
     #[inline]
@@ -297,9 +297,9 @@ impl<F: ErrorFormatter> Error<F> {
     ///     },
     /// };
     /// ```
-    pub fn render(&self) -> StyledStr {
-        self.formatted().into_owned()
-    }
+    pub fn render(&self) -> StyledStr { unreachable!() 
+
+}
 
     #[inline(never)]
     fn for_app(kind: ErrorKind, cmd: &Command, styled: StyledStr) -> Self {
@@ -816,15 +816,15 @@ impl<F: ErrorFormatter> Error<F> {
 }
 
 impl<F: ErrorFormatter> From<io::Error> for Error<F> {
-    fn from(e: io::Error) -> Self {
-        Error::raw(ErrorKind::Io, e)
-    }
+    fn from(e: io::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: ErrorFormatter> From<fmt::Error> for Error<F> {
-    fn from(e: fmt::Error) -> Self {
-        Error::raw(ErrorKind::Format, e)
-    }
+    fn from(e: fmt::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: ErrorFormatter> Debug for Error<F> {
@@ -909,17 +909,17 @@ struct Backtrace(backtrace::Backtrace);
 
 #[cfg(feature = "debug")]
 impl Backtrace {
-    fn new() -> Option<Self> {
-        Some(Self(backtrace::Backtrace::new()))
-    }
+    fn new() -> Option<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "debug")]
 impl Display for Backtrace {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        // `backtrace::Backtrace` uses `Debug` instead of `Display`
-        write!(f, "{:?}", self.0)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(not(feature = "debug"))]

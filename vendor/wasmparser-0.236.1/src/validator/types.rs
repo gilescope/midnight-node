@@ -126,9 +126,9 @@ impl TypeIdentifier for CoreTypeId {
         &types.core_types
     }
 
-    fn list_mut(types: &mut TypeList) -> &mut SnapshotList<Self::Data> {
-        &mut types.core_types
-    }
+    fn list_mut(types: &mut TypeList) -> &mut SnapshotList<Self::Data> { unreachable!() 
+
+}
 
     fn index(&self) -> usize {
         usize::try_from(self.index).unwrap()
@@ -160,10 +160,10 @@ define_type_id!(
 impl TypeData for Range<CoreTypeId> {
     type Id = RecGroupId;
     const IS_CORE_SUB_TYPE: bool = true;
-    fn type_info(&self, _types: &TypeList) -> TypeInfo {
-        let size = self.end.index() - self.start.index();
-        TypeInfo::core(u32::try_from(size).unwrap())
-    }
+    fn type_info(&self, _types: &TypeList) -> TypeInfo { unreachable!() 
+
+
+}
 }
 
 /// Metadata about a type and its transitive structure.
@@ -349,9 +349,9 @@ impl<'a> TypesRef<'a> {
     pub fn get<T>(&self, id: T) -> Option<&'a T::Data>
     where
         T: TypeIdentifier,
-    {
-        self.list.get(id)
-    }
+    { unreachable!() 
+
+}
 
     /// Get the id of the rec group that the given type id was defined within.
     pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId {
@@ -365,9 +365,9 @@ impl<'a> TypesRef<'a> {
     }
 
     /// Get the super type of the given type id, if any.
-    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> {
-        self.list.supertype_of(id)
-    }
+    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> { unreachable!() 
+
+}
 
     /// Gets a core WebAssembly type id from a type index.
     ///
@@ -404,181 +404,181 @@ impl<'a> TypesRef<'a> {
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn table_at(&self, index: u32) -> TableType {
-        let tables = match &self.kind {
-            TypesRefKind::Module(module) => &module.tables,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => &component.core_tables,
-        };
-        tables[index as usize]
-    }
+    pub fn table_at(&self, index: u32) -> TableType { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the number of tables defined so far.
-    pub fn table_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.tables.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_tables.len() as u32,
-        }
-    }
+    pub fn table_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of a memory at the given memory index.
     ///
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn memory_at(&self, index: u32) -> MemoryType {
-        let memories = match &self.kind {
-            TypesRefKind::Module(module) => &module.memories,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => &component.core_memories,
-        };
+    pub fn memory_at(&self, index: u32) -> MemoryType { unreachable!() 
 
-        memories[index as usize]
-    }
+
+
+
+
+
+
+}
 
     /// Returns the number of memories defined so far.
-    pub fn memory_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.memories.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_memories.len() as u32,
-        }
-    }
+    pub fn memory_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of a global at the given global index.
     ///
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn global_at(&self, index: u32) -> GlobalType {
-        let globals = match &self.kind {
-            TypesRefKind::Module(module) => &module.globals,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => &component.core_globals,
-        };
+    pub fn global_at(&self, index: u32) -> GlobalType { unreachable!() 
 
-        globals[index as usize]
-    }
+
+
+
+
+
+
+}
 
     /// Returns the number of globals defined so far.
-    pub fn global_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.globals.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_globals.len() as u32,
-        }
-    }
+    pub fn global_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of a tag at the given tag index.
     ///
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn tag_at(&self, index: u32) -> CoreTypeId {
-        let tags = match &self.kind {
-            TypesRefKind::Module(module) => &module.tags,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => &component.core_tags,
-        };
-        tags[index as usize]
-    }
+    pub fn tag_at(&self, index: u32) -> CoreTypeId { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the number of tags defined so far.
-    pub fn tag_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.tags.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_tags.len() as u32,
-        }
-    }
+    pub fn tag_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of a core function at the given function index.
     ///
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn core_function_at(&self, index: u32) -> CoreTypeId {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.types[module.functions[index as usize] as usize],
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_funcs[index as usize],
-        }
-    }
+    pub fn core_function_at(&self, index: u32) -> CoreTypeId { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the count of core functions defined so far.
     ///
     /// Note that this includes imported functions, defined functions, and for
     /// components lowered/aliased functions.
-    pub fn function_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.functions.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(component) => component.core_funcs.len() as u32,
-        }
-    }
+    pub fn function_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of an element segment at the given element segment index.
     ///
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn element_at(&self, index: u32) -> RefType {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.element_types[index as usize],
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => {
-                panic!("no elements on a component")
-            }
-        }
-    }
+    pub fn element_at(&self, index: u32) -> RefType { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the number of elements defined so far.
-    pub fn element_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.element_types.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => 0,
-        }
-    }
+    pub fn element_count(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the entity type for the given import.
-    pub fn entity_type_from_import(&self, import: &Import) -> Option<EntityType> {
-        match &self.kind {
-            TypesRefKind::Module(module) => Some(match import.ty {
-                TypeRef::Func(idx) => EntityType::Func(*module.types.get(idx as usize)?),
-                TypeRef::Table(ty) => EntityType::Table(ty),
-                TypeRef::Memory(ty) => EntityType::Memory(ty),
-                TypeRef::Global(ty) => EntityType::Global(ty),
-                TypeRef::Tag(ty) => EntityType::Tag(*module.types.get(ty.func_type_idx as usize)?),
-            }),
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => None,
-        }
-    }
+    pub fn entity_type_from_import(&self, import: &Import) -> Option<EntityType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the entity type from the given export.
-    pub fn entity_type_from_export(&self, export: &Export) -> Option<EntityType> {
-        match &self.kind {
-            TypesRefKind::Module(module) => Some(match export.kind {
-                ExternalKind::Func => EntityType::Func(
-                    module.types[*module.functions.get(export.index as usize)? as usize],
-                ),
-                ExternalKind::Table => {
-                    EntityType::Table(*module.tables.get(export.index as usize)?)
-                }
-                ExternalKind::Memory => {
-                    EntityType::Memory(*module.memories.get(export.index as usize)?)
-                }
-                ExternalKind::Global => {
-                    EntityType::Global(*module.globals.get(export.index as usize)?)
-                }
-                ExternalKind::Tag => EntityType::Tag(*module.tags.get(export.index as usize)?),
-            }),
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => None,
-        }
-    }
+    pub fn entity_type_from_export(&self, export: &Export) -> Option<EntityType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator over the core wasm imports found.
     ///
@@ -646,17 +646,17 @@ impl Types {
     }
 
     /// Return a [`TypesRef`] through which types can be inspected.
-    pub fn as_ref(&self) -> TypesRef<'_> {
-        TypesRef {
-            id: self.id,
-            list: &self.list,
-            kind: match &self.kind {
-                TypesKind::Module(module) => TypesRefKind::Module(module),
-                #[cfg(feature = "component-model")]
-                TypesKind::Component(component) => TypesRefKind::Component(component),
-            },
-        }
-    }
+    pub fn as_ref(&self) -> TypesRef<'_> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Index<T> for Types
@@ -665,9 +665,9 @@ where
 {
     type Output = T::Data;
 
-    fn index(&self, id: T) -> &Self::Output {
-        &self.list[id]
-    }
+    fn index(&self, id: T) -> &Self::Output { unreachable!() 
+
+}
 }
 
 /// This is a type which mirrors a subset of the `Vec<T>` API, but is intended
@@ -1027,9 +1027,9 @@ impl TypeList {
         rec_group: RecGroupId,
         index: PackedIndex,
         offset: usize,
-    ) -> Result<CoreTypeId> {
-        self.at_canonicalized_unpacked_index(rec_group, index.unpack(), offset)
-    }
+    ) -> Result<CoreTypeId> { unreachable!() 
+
+}
 
     /// Get the `CoreTypeId` for a canonicalized `UnpackedIndex`.
     ///

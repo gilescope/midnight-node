@@ -30,72 +30,72 @@ impl<E: Engine> Params for ParamsKZG<E> {
         self.g.len().ilog2()
     }
 
-    fn downsize(&mut self, new_k: u32) {
-        ParamsKZG::<E>::downsize(self, new_k)
-    }
+    fn downsize(&mut self, new_k: u32) { unreachable!() 
+
+}
 }
 
 impl<E: Engine + Debug> ParamsKZG<E> {
     /// Downsize the current parameters to match a smaller `k`.
-    pub fn downsize(&mut self, new_k: u32) {
-        if self.max_k() == new_k {
-            return;
-        }
+    pub fn downsize(&mut self, new_k: u32) { unreachable!() 
 
-        let n = 1 << new_k;
-        assert!(n < self.g_lagrange.len());
-        self.g.truncate(n);
-        self.g_lagrange = g_to_lagrange(&self.g, new_k);
-    }
+
+
+
+
+
+
+
+}
 
     /// Initializes parameters for the curve, draws toxic secret from given rng.
     /// MUST NOT be used in production.
-    pub fn unsafe_setup<R: RngCore>(k: u32, rng: R) -> Self {
-        // Largest root of unity exponent of the Engine is `2^E::Fr::S`, so we can
-        // only support FFTs of polynomials below degree `2^E::Fr::S`.
-        assert!(k <= E::Fr::S);
-        let n: u64 = 1 << k;
+    pub fn unsafe_setup<R: RngCore>(k: u32, rng: R) -> Self { unreachable!() 
 
-        // Calculate g = [G1, [s] G1, [s^2] G1, ..., [s^(n-1)] G1] in parallel.
-        let g1 = E::G1::generator();
-        let s = <E::Fr>::random(rng);
 
-        let mut g = vec![E::G1::identity(); n as usize];
-        parallelize(&mut g, |g, start| {
-            let mut current_g: E::G1 = g1;
-            current_g *= s.pow_vartime([start as u64]);
-            for g in g.iter_mut() {
-                *g = current_g;
-                current_g *= s;
-            }
-        });
 
-        let mut g_lagrange = vec![E::G1::identity(); n as usize];
-        let mut root = E::Fr::ROOT_OF_UNITY;
-        for _ in k..E::Fr::S {
-            root = root.square();
-        }
-        let n_inv = E::Fr::from(n).invert().expect("inversion should be ok for n = 1<<k");
-        let multiplier = (s.pow_vartime([n]) - E::Fr::ONE) * n_inv;
-        parallelize(&mut g_lagrange, |g, start| {
-            for (idx, g) in g.iter_mut().enumerate() {
-                let offset = start + idx;
-                let root_pow = root.pow_vartime([offset as u64]);
-                let scalar = multiplier * root_pow * (s - root_pow).invert().unwrap();
-                *g = g1 * scalar;
-            }
-        });
 
-        let g2 = E::G2::generator();
-        let s_g2 = g2 * s;
 
-        Self {
-            g,
-            g_lagrange,
-            g2,
-            s_g2,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initializes parameters for the curve through existing parameters
     /// k, g, g_lagrange (optional), g2, s_g2
@@ -105,50 +105,50 @@ impl<E: Engine + Debug> ParamsKZG<E> {
         g_lagrange: Option<Vec<E::G1>>,
         g2: E::G2,
         s_g2: E::G2,
-    ) -> Self {
-        Self {
-            g_lagrange: match g_lagrange {
-                Some(g_l) => g_l,
-                None => g_to_lagrange(&g, k),
-            },
-            g,
-            g2,
-            s_g2,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the committed lagrange polynomials of these KZG params.
-    pub fn g_lagrange(&self) -> &[E::G1] {
-        &self.g_lagrange
-    }
+    pub fn g_lagrange(&self) -> &[E::G1] { unreachable!() 
+
+}
 
     /// Returns generator on G2
-    pub fn g2(&self) -> E::G2 {
-        self.g2
-    }
+    pub fn g2(&self) -> E::G2 { unreachable!() 
+
+}
 
     /// Returns \[τ\]₂, a commitment to τ in G2.
-    pub fn s_g2(&self) -> E::G2 {
-        self.s_g2
-    }
+    pub fn s_g2(&self) -> E::G2 { unreachable!() 
+
+}
 
     /// Writes parameters to buffer
     pub fn write_custom<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()>
     where
         E::G1: Curve + ProcessedSerdeObject,
         E::G2: Curve + ProcessedSerdeObject,
-    {
-        writer.write_all(&self.g.len().ilog2().to_le_bytes())?;
-        for el in self.g.iter() {
-            el.write(writer, format)?;
-        }
-        for el in self.g_lagrange.iter() {
-            el.write(writer, format)?;
-        }
-        self.g2.write(writer, format)?;
-        self.s_g2.write(writer, format)?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads params from a buffer.
     pub fn read_custom<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self>
@@ -243,28 +243,28 @@ where
     E::G2: Curve + ProcessedSerdeObject,
 {
     /// Returns \[τ\]₂, a commitment to τ in G2.
-    pub fn s_g2(&self) -> E::G2 {
-        self.s_g2
-    }
+    pub fn s_g2(&self) -> E::G2 { unreachable!() 
+
+}
 
     /// Writes parameters to buffer
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> {
-        self.s_g2.write(writer, format)?;
-        Ok(())
-    }
+    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Reads params from a buffer.
-    pub fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> {
-        let s_g2 = E::G2::read(reader, format)?;
-        let s_g2_prepared = E::G2Prepared::from(s_g2.into());
-        let n_g2_prepared = E::G2Prepared::from(-E::G2Affine::generator());
+    pub fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> { unreachable!() 
 
-        Ok(Self {
-            s_g2,
-            n_g2_prepared,
-            s_g2_prepared,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<E: MultiMillerLoop + Debug> ParamsKZG<E> {

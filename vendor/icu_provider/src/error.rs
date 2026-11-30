@@ -90,19 +90,19 @@ pub struct DataError {
 }
 
 impl fmt::Display for DataError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ICU4X data error")?;
-        if self.kind != DataErrorKind::Custom {
-            write!(f, ": {}", self.kind)?;
-        }
-        if let Some(marker) = self.marker {
-            write!(f, " (marker: {marker:?})")?;
-        }
-        if let Some(str_context) = self.str_context {
-            write!(f, ": {str_context}")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DataErrorKind {
@@ -133,15 +133,15 @@ impl DataErrorKind {
 
     /// Creates a [`DataError`] with a type name context.
     #[inline]
-    pub fn with_type_context<T>(self) -> DataError {
-        self.into_error().with_type_context::<T>()
-    }
+    pub fn with_type_context<T>(self) -> DataError { unreachable!() 
+
+}
 
     /// Creates a [`DataError`] with a request context.
     #[inline]
-    pub fn with_req(self, marker: DataMarkerInfo, req: DataRequest) -> DataError {
-        self.into_error().with_req(marker, req)
-    }
+    pub fn with_req(self, marker: DataMarkerInfo, req: DataRequest) -> DataError { unreachable!() 
+
+}
 }
 
 impl DataError {
@@ -180,39 +180,39 @@ impl DataError {
 
     /// Sets the string context of a [`DataError`] to the given type name, returning a modified error.
     #[inline]
-    pub fn with_type_context<T>(self) -> Self {
-        if !self.silent {
-            log::warn!("{self}: Type context: {}", core::any::type_name::<T>());
-        }
-        self.with_str_context(core::any::type_name::<T>())
-    }
+    pub fn with_type_context<T>(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Logs the data error with the given request, returning an error containing the data marker.
     ///
     /// If the "logging" Cargo feature is enabled, this logs the whole request. Either way,
     /// it returns an error with the data marker portion of the request as context.
-    pub fn with_req(mut self, marker: DataMarkerInfo, req: DataRequest) -> Self {
-        if req.metadata.silent {
-            self.silent = true;
-        }
-        // Don't write out a log for MissingDataMarker since there is no context to add
-        if !self.silent && self.kind != DataErrorKind::MarkerNotFound {
-            log::warn!("{self} (marker: {marker:?}, request: {})", req.id);
-        }
-        self.with_marker(marker)
-    }
+    pub fn with_req(mut self, marker: DataMarkerInfo, req: DataRequest) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Logs the data error with the given context, then return self.
     ///
     /// This does not modify the error, but if the "logging" Cargo feature is enabled,
     /// it will print out the context.
     #[cfg(feature = "std")]
-    pub fn with_path_context(self, _path: &std::path::Path) -> Self {
-        if !self.silent {
-            log::warn!("{self} (path: {_path:?})");
-        }
-        self
-    }
+    pub fn with_path_context(self, _path: &std::path::Path) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Logs the data error with the given context, then return self.
     ///
@@ -220,12 +220,12 @@ impl DataError {
     /// it will print out the context.
     #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
     #[inline]
-    pub fn with_display_context<D: fmt::Display + ?Sized>(self, context: &D) -> Self {
-        if !self.silent {
-            log::warn!("{self}: {context}");
-        }
-        self
-    }
+    pub fn with_display_context<D: fmt::Display + ?Sized>(self, context: &D) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Logs the data error with the given context, then return self.
     ///
@@ -233,32 +233,32 @@ impl DataError {
     /// it will print out the context.
     #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
     #[inline]
-    pub fn with_debug_context<D: fmt::Debug + ?Sized>(self, context: &D) -> Self {
-        if !self.silent {
-            log::warn!("{self}: {context:?}");
-        }
-        self
-    }
+    pub fn with_debug_context<D: fmt::Debug + ?Sized>(self, context: &D) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn for_type<T>() -> DataError {
-        DataError {
-            kind: DataErrorKind::Downcast(core::any::type_name::<T>()),
-            marker: None,
-            str_context: None,
-            silent: false,
-        }
-    }
+    pub(crate) fn for_type<T>() -> DataError { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for DataError {}
 
 #[cfg(feature = "std")]
 impl From<std::io::Error> for DataError {
-    fn from(e: std::io::Error) -> Self {
-        log::warn!("I/O error: {e}");
-        DataErrorKind::Io(e.kind()).into_error()
-    }
+    fn from(e: std::io::Error) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Extension trait for `Result<T, DataError>`.
@@ -268,14 +268,14 @@ pub trait ResultDataError<T>: Sized {
 }
 
 impl<T> ResultDataError<T> for Result<T, DataError> {
-    fn allow_identifier_not_found(self) -> Result<Option<T>, DataError> {
-        match self {
-            Ok(t) => Ok(Some(t)),
-            Err(DataError {
-                kind: DataErrorKind::IdentifierNotFound,
-                ..
-            }) => Ok(None),
-            Err(e) => Err(e),
-        }
-    }
+    fn allow_identifier_not_found(self) -> Result<Option<T>, DataError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

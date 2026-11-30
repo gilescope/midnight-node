@@ -64,27 +64,27 @@ impl PartialEq for AnyValueId {
 impl Eq for AnyValueId {}
 
 impl PartialOrd for AnyValueId {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<std::any::TypeId> for AnyValueId {
-    fn eq(&self, other: &std::any::TypeId) -> bool {
-        self.type_id == *other
-    }
+    fn eq(&self, other: &std::any::TypeId) -> bool { unreachable!() 
+
+}
 }
 
 impl Ord for AnyValueId {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.type_id.cmp(&other.type_id)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl std::hash::Hash for AnyValueId {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.type_id.hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for AnyValueId {
@@ -101,9 +101,9 @@ impl std::fmt::Debug for AnyValueId {
 }
 
 impl<'a, A: ?Sized + 'static> From<&'a A> for AnyValueId {
-    fn from(_: &'a A) -> Self {
-        Self::of::<A>()
-    }
+    fn from(_: &'a A) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

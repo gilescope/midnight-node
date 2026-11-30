@@ -33,9 +33,9 @@ where
     /// # let read_debug_loc_section_somehow = || &buf;
     /// let debug_loc = DebugLoc::new(read_debug_loc_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugLoc<T> {
@@ -47,9 +47,9 @@ impl<T> DebugLoc<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLoc<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugLoc<R> {
@@ -93,9 +93,9 @@ where
     /// # let read_debug_loclists_section_somehow = || &buf;
     /// let debug_loclists = DebugLocLists::new(read_debug_loclists_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugLocLists<T> {
@@ -107,9 +107,9 @@ impl<T> DebugLocLists<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLocLists<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugLocLists<R> {
@@ -178,12 +178,12 @@ impl<T> LocationLists<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> LocationLists<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        LocationLists {
-            debug_loc: borrow(&self.debug_loc.section).into(),
-            debug_loclists: borrow(&self.debug_loclists.section).into(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: Reader> LocationLists<R> {
@@ -224,14 +224,14 @@ impl<R: Reader> LocationLists<R> {
         base_address: u64,
         debug_addr: &DebugAddr<R>,
         debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> Result<LocListIter<R>> {
-        Ok(LocListIter::new(
-            self.raw_locations_dwo(offset, unit_encoding)?,
-            base_address,
-            debug_addr.clone(),
-            debug_addr_base,
-        ))
-    }
+    ) -> Result<LocListIter<R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Iterate over the raw `LocationListEntry`s starting at the given offset.
     ///
@@ -264,22 +264,22 @@ impl<R: Reader> LocationLists<R> {
         &self,
         offset: LocationListsOffset<R::Offset>,
         unit_encoding: Encoding,
-    ) -> Result<RawLocListIter<R>> {
-        let mut input = if unit_encoding.version <= 4 {
-            // In the GNU split dwarf extension the locations are present in the
-            // .debug_loc section but are encoded with the DW_LLE values used
-            // for the DWARF 5 .debug_loclists section.
-            self.debug_loc.section.clone()
-        } else {
-            self.debug_loclists.section.clone()
-        };
-        input.skip(offset.0)?;
-        Ok(RawLocListIter::new(
-            input,
-            unit_encoding,
-            LocListsFormat::Lle,
-        ))
-    }
+    ) -> Result<RawLocListIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the `.debug_loclists` offset at the given `base` and `index`.
     ///
@@ -305,11 +305,11 @@ impl<R: Reader> LocationLists<R> {
     }
 
     /// Call `Reader::lookup_offset_id` for each section, and return the first match.
-    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> {
-        self.debug_loc
-            .lookup_offset_id(id)
-            .or_else(|| self.debug_loclists.lookup_offset_id(id))
-    }
+    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -522,9 +522,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for RawLocListIter<R> {
     type Item = RawLocListEntry<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        RawLocListIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// An iterator over a location list.
@@ -581,9 +581,9 @@ impl<R: Reader> LocListIter<R> {
     ///
     /// The raw location should be passed to `convert_raw`.
     #[doc(hidden)]
-    pub fn next_raw(&mut self) -> Result<Option<RawLocListEntry<R>>> {
-        self.raw.next()
-    }
+    pub fn next_raw(&mut self) -> Result<Option<RawLocListEntry<R>>> { unreachable!() 
+
+}
 
     /// Convert a raw location into a location, and update the state of the iterator.
     ///
@@ -669,9 +669,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for LocListIter<R> {
     type Item = LocationListEntry<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        LocListIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A location list entry from the `.debug_loc` or `.debug_loclists` sections.

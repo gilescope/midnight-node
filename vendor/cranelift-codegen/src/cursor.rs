@@ -130,10 +130,10 @@ pub trait Cursor {
     fn at_first_inst(mut self, block: ir::Block) -> Self
     where
         Self: Sized,
-    {
-        self.goto_first_inst(block);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Rebuild this cursor positioned at the last instruction in `block`.
     ///
@@ -151,10 +151,10 @@ pub trait Cursor {
     fn at_last_inst(mut self, block: ir::Block) -> Self
     where
         Self: Sized,
-    {
-        self.goto_last_inst(block);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Rebuild this cursor positioned after `inst`.
     ///
@@ -193,10 +193,10 @@ pub trait Cursor {
     fn at_top(mut self, block: ir::Block) -> Self
     where
         Self: Sized,
-    {
-        self.goto_top(block);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Rebuild this cursor positioned at the bottom of `block`.
     ///
@@ -273,24 +273,24 @@ pub trait Cursor {
     }
 
     /// Go to the first instruction in `block`.
-    fn goto_first_inst(&mut self, block: ir::Block) {
-        let inst = self.layout().first_inst(block).expect("Empty block");
-        self.goto_inst(inst);
-    }
+    fn goto_first_inst(&mut self, block: ir::Block) { unreachable!() 
+
+
+}
 
     /// Go to the last instruction in `block`.
-    fn goto_last_inst(&mut self, block: ir::Block) {
-        let inst = self.layout().last_inst(block).expect("Empty block");
-        self.goto_inst(inst);
-    }
+    fn goto_last_inst(&mut self, block: ir::Block) { unreachable!() 
+
+
+}
 
     /// Go to the top of `block` which must be inserted into the layout.
     /// At this position, instructions cannot be inserted, but `next_inst()` will move to the first
     /// instruction in `block`.
-    fn goto_top(&mut self, block: ir::Block) {
-        debug_assert!(self.layout().is_block_inserted(block));
-        self.set_position(CursorPosition::Before(block));
-    }
+    fn goto_top(&mut self, block: ir::Block) { unreachable!() 
+
+
+}
 
     /// Go to the bottom of `block` which must be inserted into the layout.
     /// At this position, inserted instructions will be appended to `block`.
@@ -556,21 +556,21 @@ pub trait Cursor {
     ///
     /// This means that it is always valid to call this method, and it always leaves the cursor in
     /// a state that will insert instructions into the new block.
-    fn insert_block(&mut self, new_block: ir::Block) {
-        use self::CursorPosition::*;
-        match self.position() {
-            At(inst) => {
-                self.layout_mut().split_block(new_block, inst);
-                // All other cases move to `After(block)`, but in this case we'll stay `At(inst)`.
-                return;
-            }
-            Nowhere => self.layout_mut().append_block(new_block),
-            Before(block) => self.layout_mut().insert_block(new_block, block),
-            After(block) => self.layout_mut().insert_block_after(new_block, block),
-        }
-        // For everything but `At(inst)` we end up appending to the new block.
-        self.set_position(After(new_block));
-    }
+    fn insert_block(&mut self, new_block: ir::Block) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Function cursor.

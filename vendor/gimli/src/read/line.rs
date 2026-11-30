@@ -90,9 +90,9 @@ impl<T> DebugLine<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLine<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.debug_line_section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugLine<R> {
@@ -147,12 +147,12 @@ where
     R: Reader<Offset = Offset>,
     Offset: ReaderOffset,
 {
-    fn header(&self) -> &LineProgramHeader<R, Offset> {
-        &self.header
-    }
-    fn add_file(&mut self, _: FileEntry<R, Offset>) {
-        // Nop. Our file table is already complete.
-    }
+    fn header(&self) -> &LineProgramHeader<R, Offset> { unreachable!() 
+
+}
+    fn add_file(&mut self, _: FileEntry<R, Offset>) { unreachable!() 
+
+}
 }
 
 /// Deprecated. `StateMachine` has been renamed to `LineRows`.
@@ -203,15 +203,15 @@ where
     fn resume<'program>(
         program: &'program CompleteLineProgram<R, Offset>,
         sequence: &LineSequence<R>,
-    ) -> ResumedLineRows<'program, R, Offset> {
-        let row = LineRow::new(program.header());
-        let instructions = sequence.instructions.clone();
-        LineRows {
-            program,
-            row,
-            instructions,
-        }
-    }
+    ) -> ResumedLineRows<'program, R, Offset> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get a reference to the header for this state machine's line number
     /// program.
@@ -531,12 +531,12 @@ pub struct LineInstructions<R: Reader> {
 }
 
 impl<R: Reader> LineInstructions<R> {
-    fn remove_trailing(&self, other: &LineInstructions<R>) -> Result<LineInstructions<R>> {
-        let offset = other.input.offset_from(&self.input);
-        let mut input = self.input.clone();
-        input.truncate(offset)?;
-        Ok(LineInstructions { input })
-    }
+    fn remove_trailing(&self, other: &LineInstructions<R>) -> Result<LineInstructions<R>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: Reader> LineInstructions<R> {
@@ -651,9 +651,9 @@ impl LineRow {
     pub fn file<'header, R: Reader>(
         &self,
         header: &'header LineProgramHeader<R>,
-    ) -> Option<&'header FileEntry<R>> {
-        header.file(self.file)
-    }
+    ) -> Option<&'header FileEntry<R>> { unreachable!() 
+
+}
 
     /// "An unsigned integer indicating a source line number. Lines are numbered
     /// beginning at 1. The compiler may emit the value 0 in cases where an
@@ -1058,14 +1058,14 @@ where
 
     /// Return the length of the line number program and header, not including
     /// the length of the encoded length itself.
-    pub fn unit_length(&self) -> R::Offset {
-        self.unit_length
-    }
+    pub fn unit_length(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Return the encoding parameters for this header's line program.
-    pub fn encoding(&self) -> Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Get the version of this header's line program.
     pub fn version(&self) -> u16 {
@@ -1074,9 +1074,9 @@ where
 
     /// Get the length of the encoded line number program header, not including
     /// the length of the encoded length itself.
-    pub fn header_length(&self) -> R::Offset {
-        self.header_length
-    }
+    pub fn header_length(&self) -> R::Offset { unreachable!() 
+
+}
 
     /// Get the size in bytes of a target machine address.
     pub fn address_size(&self) -> u8 {
@@ -1084,14 +1084,14 @@ where
     }
 
     /// Whether this line program is encoded in 64- or 32-bit DWARF.
-    pub fn format(&self) -> Format {
-        self.encoding.format
-    }
+    pub fn format(&self) -> Format { unreachable!() 
+
+}
 
     /// Get the line encoding parameters for this header's line program.
-    pub fn line_encoding(&self) -> LineEncoding {
-        self.line_encoding
-    }
+    pub fn line_encoding(&self) -> LineEncoding { unreachable!() 
+
+}
 
     /// Get the minimum instruction length any instruction in this header's line
     /// program may have.
@@ -1122,9 +1122,9 @@ where
     }
 
     /// Get opcode base for this header's line program.
-    pub fn opcode_base(&self) -> u8 {
-        self.opcode_base
-    }
+    pub fn opcode_base(&self) -> u8 { unreachable!() 
+
+}
 
     /// An array of `u8` that specifies the number of LEB128 operands for
     /// each of the standard opcodes.
@@ -1133,9 +1133,9 @@ where
     }
 
     /// Get the format of a directory entry.
-    pub fn directory_entry_format(&self) -> &[FileEntryFormat] {
-        &self.directory_entry_format[..]
-    }
+    pub fn directory_entry_format(&self) -> &[FileEntryFormat] { unreachable!() 
+
+}
 
     /// Get the set of include directories for this header's line program.
     ///
@@ -1162,47 +1162,47 @@ where
     }
 
     /// Get the format of a file name entry.
-    pub fn file_name_entry_format(&self) -> &[FileEntryFormat] {
-        &self.file_name_entry_format[..]
-    }
+    pub fn file_name_entry_format(&self) -> &[FileEntryFormat] { unreachable!() 
+
+}
 
     /// Return true if the file entries may have valid timestamps.
     ///
     /// Only returns false if we definitely know that all timestamp fields
     /// are invalid.
-    pub fn file_has_timestamp(&self) -> bool {
-        self.encoding.version <= 4
-            || self
-                .file_name_entry_format
-                .iter()
-                .any(|x| x.content_type == constants::DW_LNCT_timestamp)
-    }
+    pub fn file_has_timestamp(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Return true if the file entries may have valid sizes.
     ///
     /// Only returns false if we definitely know that all size fields
     /// are invalid.
-    pub fn file_has_size(&self) -> bool {
-        self.encoding.version <= 4
-            || self
-                .file_name_entry_format
-                .iter()
-                .any(|x| x.content_type == constants::DW_LNCT_size)
-    }
+    pub fn file_has_size(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Return true if the file name entry format contains an MD5 field.
-    pub fn file_has_md5(&self) -> bool {
-        self.file_name_entry_format
-            .iter()
-            .any(|x| x.content_type == constants::DW_LNCT_MD5)
-    }
+    pub fn file_has_md5(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Return true if the file name entry format contains a source field.
-    pub fn file_has_source(&self) -> bool {
-        self.file_name_entry_format
-            .iter()
-            .any(|x| x.content_type == constants::DW_LNCT_LLVM_source)
-    }
+    pub fn file_has_source(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Get the list of source files that appear in this header's line program.
     pub fn file_names(&self) -> &[FileEntry<R, Offset>] {
@@ -1245,17 +1245,17 @@ where
     /// println!("The length of the raw program in bytes is {}", raw_program.len());
     /// # }
     /// ```
-    pub fn raw_program_buf(&self) -> R {
-        self.program_buf.clone()
-    }
+    pub fn raw_program_buf(&self) -> R { unreachable!() 
+
+}
 
     /// Iterate over the instructions in this header's line number program, parsing
     /// them as we go.
-    pub fn instructions(&self) -> LineInstructions<R> {
-        LineInstructions {
-            input: self.program_buf.clone(),
-        }
-    }
+    pub fn instructions(&self) -> LineInstructions<R> { unreachable!() 
+
+
+
+}
 
     fn parse(
         input: &mut R,
@@ -1453,44 +1453,44 @@ where
     /// # }
     /// ```
     #[allow(clippy::type_complexity)]
-    pub fn sequences(self) -> Result<(CompleteLineProgram<R, Offset>, Vec<LineSequence<R>>)> {
-        let mut sequences = Vec::new();
-        let mut rows = self.rows();
-        let mut instructions = rows.instructions.clone();
-        let mut sequence_start_addr = None;
-        loop {
-            let sequence_end_addr;
-            if rows.next_row()?.is_none() {
-                break;
-            }
+    pub fn sequences(self) -> Result<(CompleteLineProgram<R, Offset>, Vec<LineSequence<R>>)> { unreachable!() 
 
-            let row = &rows.row;
-            if row.end_sequence() {
-                sequence_end_addr = row.address();
-            } else if sequence_start_addr.is_none() {
-                sequence_start_addr = Some(row.address());
-                continue;
-            } else {
-                continue;
-            }
 
-            // We just finished a sequence.
-            sequences.push(LineSequence {
-                // In theory one could have multiple DW_LNE_end_sequence instructions
-                // in a row.
-                start: sequence_start_addr.unwrap_or(0),
-                end: sequence_end_addr,
-                instructions: instructions.remove_trailing(&rows.instructions)?,
-            });
-            sequence_start_addr = None;
-            instructions = rows.instructions.clone();
-        }
 
-        let program = CompleteLineProgram {
-            header: rows.program.header,
-        };
-        Ok((program, sequences))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Deprecated. `CompleteLineNumberProgram` has been renamed to `CompleteLineProgram`.
@@ -1515,9 +1515,9 @@ where
     Offset: ReaderOffset,
 {
     /// Retrieve the `LineProgramHeader` for this program.
-    pub fn header(&self) -> &LineProgramHeader<R, Offset> {
-        &self.header
-    }
+    pub fn header(&self) -> &LineProgramHeader<R, Offset> { unreachable!() 
+
+}
 
     /// Construct a new `LineRows` for executing the subset of the line
     /// number program identified by 'sequence' and  generating the line information
@@ -1543,9 +1543,9 @@ where
     pub fn resume_from<'program>(
         &'program self,
         sequence: &LineSequence<R>,
-    ) -> ResumedLineRows<'program, R, Offset> {
-        ResumedLineRows::resume(self, sequence)
-    }
+    ) -> ResumedLineRows<'program, R, Offset> { unreachable!() 
+
+}
 }
 
 /// An entry in the `LineProgramHeader`'s `file_names` set.
@@ -1619,37 +1619,37 @@ where
 
     /// The implementation-defined time of last modification of the file,
     /// or 0 if not available.
-    pub fn timestamp(&self) -> u64 {
-        self.timestamp
-    }
+    pub fn timestamp(&self) -> u64 { unreachable!() 
+
+}
 
     /// "An unsigned LEB128 number representing the time of last modification of
     /// the file, or 0 if not available."
     // Terminology changed in DWARF version 5.
     #[doc(hidden)]
-    pub fn last_modification(&self) -> u64 {
-        self.timestamp
-    }
+    pub fn last_modification(&self) -> u64 { unreachable!() 
+
+}
 
     /// The size of the file in bytes, or 0 if not available.
-    pub fn size(&self) -> u64 {
-        self.size
-    }
+    pub fn size(&self) -> u64 { unreachable!() 
+
+}
 
     /// "An unsigned LEB128 number representing the length in bytes of the file,
     /// or 0 if not available."
     // Terminology changed in DWARF version 5.
     #[doc(hidden)]
-    pub fn length(&self) -> u64 {
-        self.size
-    }
+    pub fn length(&self) -> u64 { unreachable!() 
+
+}
 
     /// A 16-byte MD5 digest of the file contents.
     ///
     /// Only valid if `LineProgramHeader::file_has_md5` returns `true`.
-    pub fn md5(&self) -> &[u8; 16] {
-        &self.md5
-    }
+    pub fn md5(&self) -> &[u8; 16] { unreachable!() 
+
+}
 
     /// The source code of this file. (UTF-8 source text string with "\n" line
     /// endings).
@@ -1657,9 +1657,9 @@ where
     /// Note: For DWARF v5 files this may return an empty attribute that
     /// indicates that no source code is available, which this function
     /// represents as `Some(<zero-length attr>)`.
-    pub fn source(&self) -> Option<AttributeValue<R, Offset>> {
-        self.source.clone()
-    }
+    pub fn source(&self) -> Option<AttributeValue<R, Offset>> { unreachable!() 
+
+}
 }
 
 /// The format of a component of an include directory or file name entry.

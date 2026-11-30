@@ -17,11 +17,11 @@ impl PgHasArrayType for bool {
 }
 
 impl Encode<'_, Postgres> for bool {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.push(*self as u8);
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
+
+
+}
 }
 
 impl Decode<'_, Postgres> for bool {

@@ -338,32 +338,32 @@ impl<T, C> Slot<Option<T>, C>
 where
     C: cfg::Config,
 {
-    fn is_empty(&self) -> bool {
-        self.item.with(|item| unsafe { (*item).is_none() })
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Insert a value into a slot
     ///
     /// We first initialize the state and then insert the pased in value into the slot.
     #[inline]
-    pub(crate) fn insert(&self, value: &mut Option<T>) -> Option<Generation<C>> {
-        debug_assert!(self.is_empty(), "inserted into full slot");
-        debug_assert!(value.is_some(), "inserted twice");
+    pub(crate) fn insert(&self, value: &mut Option<T>) -> Option<Generation<C>> { unreachable!() 
 
-        let mut guard = self.init()?;
-        let gen = guard.generation();
-        unsafe {
-            // Safety: Accessing the value of an `InitGuard` is unsafe because
-            // it has a pointer to a slot which may dangle. Here, we know the
-            // pointed slot is alive because we have a reference to it in scope,
-            // and the `InitGuard` will be dropped when this function returns.
-            mem::swap(guard.value_mut(), value);
-            guard.release();
-        };
-        test_println!("-> inserted at {:?}", gen);
 
-        Some(gen)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to remove the value in the slot, returning `true` if the value was
     /// removed.
@@ -377,33 +377,33 @@ where
         gen: Generation<C>,
         offset: usize,
         free: &F,
-    ) -> bool {
-        let should_remove = match self.mark_release(gen) {
-            // If `mark_release` returns `Some`, a value exists at this
-            // generation. The bool inside this option indicates whether or not
-            // _we're_ allowed to remove the value.
-            Some(should_remove) => should_remove,
-            // Otherwise, the generation we tried to remove has already expired,
-            // and we did not mark anything for removal.
-            None => {
-                test_println!(
-                    "-> try_remove_value; nothing exists at generation={:?}",
-                    gen
-                );
-                return false;
-            }
-        };
+    ) -> bool { unreachable!() 
 
-        test_println!("-> try_remove_value; marked!");
 
-        if should_remove {
-            // We're allowed to remove the slot now!
-            test_println!("-> try_remove_value; can remove now");
-            self.remove_value(gen, offset, free);
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(super) fn remove_value<F: FreeList<C>>(
@@ -411,9 +411,9 @@ where
         gen: Generation<C>,
         offset: usize,
         free: &F,
-    ) -> Option<T> {
-        self.release_with(gen, offset, free, |item| item.and_then(Option::take))
-    }
+    ) -> Option<T> { unreachable!() 
+
+}
 }
 
 // These impls are specific to `Pool`
@@ -536,24 +536,24 @@ impl<T, C: cfg::Config> Slot<T, C> {
 }
 
 impl<T, C: cfg::Config> fmt::Debug for Slot<T, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let lifecycle = self.lifecycle.load(Ordering::Relaxed);
-        f.debug_struct("Slot")
-            .field("lifecycle", &format_args!("{:#x}", lifecycle))
-            .field("state", &Lifecycle::<C>::from_packed(lifecycle).state)
-            .field("gen", &LifecycleGen::<C>::from_packed(lifecycle).0)
-            .field("refs", &RefCount::<C>::from_packed(lifecycle))
-            .field("next", &self.next())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl Generation ===
 
 impl<C> fmt::Debug for Generation<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Generation").field(&self.value).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Generation<C> {
@@ -571,21 +571,21 @@ impl<C: cfg::Config> PartialEq for Generation<C> {
 impl<C: cfg::Config> Eq for Generation<C> {}
 
 impl<C: cfg::Config> PartialOrd for Generation<C> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.value.partial_cmp(&other.value)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Ord for Generation<C> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.value.cmp(&other.value)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Clone for Generation<C> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Copy for Generation<C> {}
@@ -677,9 +677,9 @@ impl<C> PartialEq for Lifecycle<C> {
 impl<C> Eq for Lifecycle<C> {}
 
 impl<C> fmt::Debug for Lifecycle<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Lifecycle").field(&self.state).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // === impl RefCount ===
@@ -727,29 +727,29 @@ impl<C> fmt::Debug for RefCount<C> {
 }
 
 impl<C: cfg::Config> PartialEq for RefCount<C> {
-    fn eq(&self, other: &Self) -> bool {
-        self.value == other.value
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Eq for RefCount<C> {}
 
 impl<C: cfg::Config> PartialOrd for RefCount<C> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.value.partial_cmp(&other.value)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Ord for RefCount<C> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.value.cmp(&other.value)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Clone for RefCount<C> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Copy for RefCount<C> {}
@@ -782,9 +782,9 @@ impl<T, C: cfg::Config> InitGuard<T, C> {
     /// for ensuring that the `InitGuard` does not outlive the slab that
     /// contains the pointed slot. Failure to do so means this pointer may
     /// dangle.
-    pub(crate) unsafe fn value(&self) -> &T {
-        self.slot.as_ref().item.with(|val| &*val)
-    }
+    pub(crate) unsafe fn value(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns a mutably borrowed reference to the slot's value.
     ///
@@ -821,10 +821,10 @@ impl<T, C: cfg::Config> InitGuard<T, C> {
     /// for ensuring that the `InitGuard` does not outlive the slab that
     /// contains the pointed slot. Failure to do so means this pointer may
     /// dangle.
-    pub(crate) unsafe fn downgrade(&mut self) -> Guard<T, C> {
-        let _ = self.release2(RefCount::<C>::from_usize(1).pack(0));
-        Guard { slot: self.slot }
-    }
+    pub(crate) unsafe fn downgrade(&mut self) -> Guard<T, C> { unreachable!() 
+
+
+}
 
     unsafe fn release2(&mut self, new_refs: usize) -> bool {
         test_println!(

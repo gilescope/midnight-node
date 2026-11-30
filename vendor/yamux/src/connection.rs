@@ -60,9 +60,9 @@ impl Id {
 }
 
 impl fmt::Debug for Id {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:08x}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Id {
@@ -268,15 +268,15 @@ enum ConnectionState<T> {
 }
 
 impl<T> fmt::Debug for ConnectionState<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ConnectionState::Active(_) => write!(f, "Active"),
-            ConnectionState::Closing(_) => write!(f, "Closing"),
-            ConnectionState::Cleanup(_) => write!(f, "Cleanup"),
-            ConnectionState::Closed => write!(f, "Closed"),
-            ConnectionState::Poisoned => write!(f, "Poisoned"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// The active state of [`Connection`].
@@ -326,14 +326,14 @@ pub(crate) enum Action {
 }
 
 impl<T> fmt::Debug for Active<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Connection")
-            .field("id", &self.id)
-            .field("mode", &self.mode)
-            .field("streams", &self.streams.len())
-            .field("next_id", &self.next_id)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for Active<T> {

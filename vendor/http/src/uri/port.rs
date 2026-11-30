@@ -55,9 +55,9 @@ where
     /// let port = authority.port().unwrap();
     /// assert_eq!(port.as_str(), "80");
     /// ```
-    pub fn as_str(&self) -> &str {
-        self.repr.as_ref()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for Port<T>
@@ -78,36 +78,36 @@ impl<T> fmt::Display for Port<T> {
 }
 
 impl<T> From<Port<T>> for u16 {
-    fn from(port: Port<T>) -> Self {
-        port.as_u16()
-    }
+    fn from(port: Port<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<str> for Port<T>
 where
     T: AsRef<str>,
 {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T, U> PartialEq<Port<U>> for Port<T> {
-    fn eq(&self, other: &Port<U>) -> bool {
-        self.port == other.port
-    }
+    fn eq(&self, other: &Port<U>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq<u16> for Port<T> {
-    fn eq(&self, other: &u16) -> bool {
-        self.port == *other
-    }
+    fn eq(&self, other: &u16) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq<Port<T>> for u16 {
-    fn eq(&self, other: &Port<T>) -> bool {
-        other.port == *self
-    }
+    fn eq(&self, other: &Port<T>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

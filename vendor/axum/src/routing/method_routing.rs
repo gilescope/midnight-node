@@ -371,8 +371,8 @@ where
     T::Response: IntoResponse + 'static,
     T::Future: Send + 'static,
     S: Clone,
-{
-    MethodRouter::new().on_service(filter, svc)
+{ unreachable!() 
+
 }
 
 /// Route requests to the given service regardless of its method.
@@ -430,10 +430,10 @@ where
     T::Response: IntoResponse + 'static,
     T::Future: Send + 'static,
     S: Clone,
-{
-    MethodRouter::new()
-        .fallback_service(svc)
-        .skip_allow_header()
+{ unreachable!() 
+
+
+
 }
 
 top_level_handler_fn!(connect, CONNECT);
@@ -468,8 +468,8 @@ where
     H: Handler<T, S>,
     T: 'static,
     S: Clone + Send + Sync + 'static,
-{
-    MethodRouter::new().on(filter, handler)
+{ unreachable!() 
+
 }
 
 /// Route requests with the given handler regardless of the method.
@@ -510,8 +510,8 @@ where
     H: Handler<T, S>,
     T: 'static,
     S: Clone + Send + Sync + 'static,
-{
-    MethodRouter::new().fallback(handler).skip_allow_header()
+{ unreachable!() 
+
 }
 
 /// A [`Service`] that accepts requests based on a [`MethodFilter`] and
@@ -569,37 +569,37 @@ enum AllowHeader {
 }
 
 impl AllowHeader {
-    fn merge(self, other: Self) -> Self {
-        match (self, other) {
-            (AllowHeader::Skip, _) | (_, AllowHeader::Skip) => AllowHeader::Skip,
-            (AllowHeader::None, AllowHeader::None) => AllowHeader::None,
-            (AllowHeader::None, AllowHeader::Bytes(pick)) => AllowHeader::Bytes(pick),
-            (AllowHeader::Bytes(pick), AllowHeader::None) => AllowHeader::Bytes(pick),
-            (AllowHeader::Bytes(mut a), AllowHeader::Bytes(b)) => {
-                a.extend_from_slice(b",");
-                a.extend_from_slice(&b);
-                AllowHeader::Bytes(a)
-            }
-        }
-    }
+    fn merge(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, E> fmt::Debug for MethodRouter<S, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MethodRouter")
-            .field("get", &self.get)
-            .field("head", &self.head)
-            .field("delete", &self.delete)
-            .field("options", &self.options)
-            .field("patch", &self.patch)
-            .field("post", &self.post)
-            .field("put", &self.put)
-            .field("trace", &self.trace)
-            .field("connect", &self.connect)
-            .field("fallback", &self.fallback)
-            .field("allow_header", &self.allow_header)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S> MethodRouter<S, Infallible>
@@ -633,12 +633,12 @@ where
         H: Handler<T, S>,
         T: 'static,
         S: Send + Sync + 'static,
-    {
-        self.on_endpoint(
-            filter,
-            MethodEndpoint::BoxedHandler(BoxedIntoRoute::from_handler(handler)),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     chained_handler_fn!(connect, CONNECT);
     chained_handler_fn!(delete, DELETE);
@@ -656,10 +656,10 @@ where
         H: Handler<T, S>,
         T: 'static,
         S: Send + Sync + 'static,
-    {
-        self.fallback = Fallback::BoxedHandler(BoxedIntoRoute::from_handler(handler));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Add a fallback [`Handler`] if no custom one has been provided.
     pub(crate) fn default_fallback<H, T>(self, handler: H) -> Self
@@ -667,12 +667,12 @@ where
         H: Handler<T, S>,
         T: 'static,
         S: Send + Sync + 'static,
-    {
-        match self.fallback {
-            Fallback::Default(_) => self.fallback(handler),
-            _ => self,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl MethodRouter<(), Infallible> {
@@ -704,9 +704,9 @@ impl MethodRouter<(), Infallible> {
     ///
     /// [`MakeService`]: tower::make::MakeService
     #[must_use]
-    pub fn into_make_service(self) -> IntoMakeService<Self> {
-        IntoMakeService::new(self.with_state(()))
-    }
+    pub fn into_make_service(self) -> IntoMakeService<Self> { unreachable!() 
+
+}
 
     /// Convert the router into a [`MakeService`] which stores information
     /// about the incoming connection.
@@ -738,9 +738,9 @@ impl MethodRouter<(), Infallible> {
     /// [`Router::into_make_service_with_connect_info`]: crate::routing::Router::into_make_service_with_connect_info
     #[cfg(feature = "tokio")]
     #[must_use]
-    pub fn into_make_service_with_connect_info<C>(self) -> IntoMakeServiceWithConnectInfo<Self, C> {
-        IntoMakeServiceWithConnectInfo::new(self.with_state(()))
-    }
+    pub fn into_make_service_with_connect_info<C>(self) -> IntoMakeServiceWithConnectInfo<Self, C> { unreachable!() 
+
+}
 }
 
 impl<S, E> MethodRouter<S, E>
@@ -749,42 +749,42 @@ where
 {
     /// Create a default `MethodRouter` that will respond with `405 Method Not Allowed` to all
     /// requests.
-    pub fn new() -> Self {
-        let fallback = Route::new(service_fn(|_: Request| async {
-            Ok(StatusCode::METHOD_NOT_ALLOWED)
-        }));
+    pub fn new() -> Self { unreachable!() 
 
-        Self {
-            get: MethodEndpoint::None,
-            head: MethodEndpoint::None,
-            delete: MethodEndpoint::None,
-            options: MethodEndpoint::None,
-            patch: MethodEndpoint::None,
-            post: MethodEndpoint::None,
-            put: MethodEndpoint::None,
-            trace: MethodEndpoint::None,
-            connect: MethodEndpoint::None,
-            allow_header: AllowHeader::None,
-            fallback: Fallback::Default(fallback),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Provide the state for the router.
-    pub fn with_state<S2>(self, state: S) -> MethodRouter<S2, E> {
-        MethodRouter {
-            get: self.get.with_state(&state),
-            head: self.head.with_state(&state),
-            delete: self.delete.with_state(&state),
-            options: self.options.with_state(&state),
-            patch: self.patch.with_state(&state),
-            post: self.post.with_state(&state),
-            put: self.put.with_state(&state),
-            trace: self.trace.with_state(&state),
-            connect: self.connect.with_state(&state),
-            allow_header: self.allow_header,
-            fallback: self.fallback.with_state(state),
-        }
-    }
+    pub fn with_state<S2>(self, state: S) -> MethodRouter<S2, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Chain an additional service that will accept requests matching the given
     /// `MethodFilter`.
@@ -815,132 +815,132 @@ where
         T: Service<Request, Error = E> + Clone + Send + Sync + 'static,
         T::Response: IntoResponse + 'static,
         T::Future: Send + 'static,
-    {
-        self.on_endpoint(filter, MethodEndpoint::Route(Route::new(svc)))
-    }
+    { unreachable!() 
+
+}
 
     #[track_caller]
-    fn on_endpoint(mut self, filter: MethodFilter, endpoint: MethodEndpoint<S, E>) -> Self {
-        // written as a separate function to generate less IR
-        #[track_caller]
-        fn set_endpoint<S, E>(
-            method_name: &str,
-            out: &mut MethodEndpoint<S, E>,
-            endpoint: &MethodEndpoint<S, E>,
-            endpoint_filter: MethodFilter,
-            filter: MethodFilter,
-            allow_header: &mut AllowHeader,
-            methods: &[&'static str],
-        ) where
-            MethodEndpoint<S, E>: Clone,
-            S: Clone,
-        {
-            if endpoint_filter.contains(filter) {
-                if out.is_some() {
-                    panic!(
-                        "Overlapping method route. Cannot add two method routes that both handle \
-                         `{method_name}`",
-                    )
-                }
-                *out = endpoint.clone();
-                for method in methods {
-                    append_allow_header(allow_header, method);
-                }
-            }
-        }
+    fn on_endpoint(mut self, filter: MethodFilter, endpoint: MethodEndpoint<S, E>) -> Self { unreachable!() 
 
-        set_endpoint(
-            "GET",
-            &mut self.get,
-            &endpoint,
-            filter,
-            MethodFilter::GET,
-            &mut self.allow_header,
-            &["GET", "HEAD"],
-        );
 
-        set_endpoint(
-            "HEAD",
-            &mut self.head,
-            &endpoint,
-            filter,
-            MethodFilter::HEAD,
-            &mut self.allow_header,
-            &["HEAD"],
-        );
 
-        set_endpoint(
-            "TRACE",
-            &mut self.trace,
-            &endpoint,
-            filter,
-            MethodFilter::TRACE,
-            &mut self.allow_header,
-            &["TRACE"],
-        );
 
-        set_endpoint(
-            "PUT",
-            &mut self.put,
-            &endpoint,
-            filter,
-            MethodFilter::PUT,
-            &mut self.allow_header,
-            &["PUT"],
-        );
 
-        set_endpoint(
-            "POST",
-            &mut self.post,
-            &endpoint,
-            filter,
-            MethodFilter::POST,
-            &mut self.allow_header,
-            &["POST"],
-        );
 
-        set_endpoint(
-            "PATCH",
-            &mut self.patch,
-            &endpoint,
-            filter,
-            MethodFilter::PATCH,
-            &mut self.allow_header,
-            &["PATCH"],
-        );
 
-        set_endpoint(
-            "OPTIONS",
-            &mut self.options,
-            &endpoint,
-            filter,
-            MethodFilter::OPTIONS,
-            &mut self.allow_header,
-            &["OPTIONS"],
-        );
 
-        set_endpoint(
-            "DELETE",
-            &mut self.delete,
-            &endpoint,
-            filter,
-            MethodFilter::DELETE,
-            &mut self.allow_header,
-            &["DELETE"],
-        );
 
-        set_endpoint(
-            "CONNECT",
-            &mut self.options,
-            &endpoint,
-            filter,
-            MethodFilter::CONNECT,
-            &mut self.allow_header,
-            &["CONNECT"],
-        );
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     chained_service_fn!(connect_service, CONNECT);
     chained_service_fn!(delete_service, DELETE);
@@ -958,10 +958,10 @@ where
         T: Service<Request, Error = E> + Clone + Send + Sync + 'static,
         T::Response: IntoResponse + 'static,
         T::Future: Send + 'static,
-    {
-        self.fallback = Fallback::Service(Route::new(svc));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     #[doc = include_str!("../docs/method_routing/layer.md")]
     pub fn layer<L, NewError>(self, layer: L) -> MethodRouter<S, NewError>
@@ -974,23 +974,23 @@ where
         E: 'static,
         S: 'static,
         NewError: 'static,
-    {
-        let layer_fn = move |route: Route<E>| route.layer(layer.clone());
+    { unreachable!() 
 
-        MethodRouter {
-            get: self.get.map(layer_fn.clone()),
-            head: self.head.map(layer_fn.clone()),
-            delete: self.delete.map(layer_fn.clone()),
-            options: self.options.map(layer_fn.clone()),
-            patch: self.patch.map(layer_fn.clone()),
-            post: self.post.map(layer_fn.clone()),
-            put: self.put.map(layer_fn.clone()),
-            trace: self.trace.map(layer_fn.clone()),
-            connect: self.connect.map(layer_fn.clone()),
-            fallback: self.fallback.map(layer_fn),
-            allow_header: self.allow_header,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc = include_str!("../docs/method_routing/route_layer.md")]
     #[track_caller]
@@ -1002,99 +1002,99 @@ where
         <L::Service as Service<Request>>::Future: Send + 'static,
         E: 'static,
         S: 'static,
-    {
-        if self.get.is_none()
-            && self.head.is_none()
-            && self.delete.is_none()
-            && self.options.is_none()
-            && self.patch.is_none()
-            && self.post.is_none()
-            && self.put.is_none()
-            && self.trace.is_none()
-            && self.connect.is_none()
-        {
-            panic!(
-                "Adding a route_layer before any routes is a no-op. \
-                 Add the routes you want the layer to apply to first."
-            );
-        }
+    { unreachable!() 
 
-        let layer_fn = move |svc| Route::new(layer.layer(svc));
 
-        self.get = self.get.map(layer_fn.clone());
-        self.head = self.head.map(layer_fn.clone());
-        self.delete = self.delete.map(layer_fn.clone());
-        self.options = self.options.map(layer_fn.clone());
-        self.patch = self.patch.map(layer_fn.clone());
-        self.post = self.post.map(layer_fn.clone());
-        self.put = self.put.map(layer_fn.clone());
-        self.trace = self.trace.map(layer_fn.clone());
-        self.connect = self.connect.map(layer_fn);
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn merge_for_path(
         mut self,
         path: Option<&str>,
         other: MethodRouter<S, E>,
-    ) -> Result<Self, Cow<'static, str>> {
-        // written using inner functions to generate less IR
-        fn merge_inner<S, E>(
-            path: Option<&str>,
-            name: &str,
-            first: MethodEndpoint<S, E>,
-            second: MethodEndpoint<S, E>,
-        ) -> Result<MethodEndpoint<S, E>, Cow<'static, str>> {
-            match (first, second) {
-                (MethodEndpoint::None, MethodEndpoint::None) => Ok(MethodEndpoint::None),
-                (pick, MethodEndpoint::None) | (MethodEndpoint::None, pick) => Ok(pick),
-                _ => {
-                    if let Some(path) = path {
-                        Err(format!(
-                            "Overlapping method route. Handler for `{name} {path}` already exists"
-                        )
-                        .into())
-                    } else {
-                        Err(format!(
-                            "Overlapping method route. Cannot merge two method routes that both \
-                             define `{name}`"
-                        )
-                        .into())
-                    }
-                }
-            }
-        }
+    ) -> Result<Self, Cow<'static, str>> { unreachable!() 
 
-        self.get = merge_inner(path, "GET", self.get, other.get)?;
-        self.head = merge_inner(path, "HEAD", self.head, other.head)?;
-        self.delete = merge_inner(path, "DELETE", self.delete, other.delete)?;
-        self.options = merge_inner(path, "OPTIONS", self.options, other.options)?;
-        self.patch = merge_inner(path, "PATCH", self.patch, other.patch)?;
-        self.post = merge_inner(path, "POST", self.post, other.post)?;
-        self.put = merge_inner(path, "PUT", self.put, other.put)?;
-        self.trace = merge_inner(path, "TRACE", self.trace, other.trace)?;
-        self.connect = merge_inner(path, "CONNECT", self.connect, other.connect)?;
 
-        self.fallback = self
-            .fallback
-            .merge(other.fallback)
-            .ok_or("Cannot merge two `MethodRouter`s that both have a fallback")?;
 
-        self.allow_header = self.allow_header.merge(other.allow_header);
 
-        Ok(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc = include_str!("../docs/method_routing/merge.md")]
     #[track_caller]
-    pub fn merge(self, other: MethodRouter<S, E>) -> Self {
-        match self.merge_for_path(None, other) {
-            Ok(t) => t,
-            // not using unwrap or unwrap_or_else to get a clean panic message + the right location
-            Err(e) => panic!("{e}"),
-        }
-    }
+    pub fn merge(self, other: MethodRouter<S, E>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Apply a [`HandleErrorLayer`].
     ///
@@ -1108,118 +1108,118 @@ where
         T: 'static,
         E: 'static,
         S: 'static,
-    {
-        self.layer(HandleErrorLayer::new(f))
-    }
+    { unreachable!() 
 
-    fn skip_allow_header(mut self) -> Self {
-        self.allow_header = AllowHeader::Skip;
-        self
-    }
-
-    pub(crate) fn call_with_state(&self, req: Request, state: S) -> RouteFuture<E> {
-        macro_rules! call {
-            (
-                $req:expr,
-                $method_variant:ident,
-                $svc:expr
-            ) => {
-                if *req.method() == Method::$method_variant {
-                    match $svc {
-                        MethodEndpoint::None => {}
-                        MethodEndpoint::Route(route) => {
-                            return route.clone().oneshot_inner_owned($req);
-                        }
-                        MethodEndpoint::BoxedHandler(handler) => {
-                            let route = handler.clone().into_route(state);
-                            return route.oneshot_inner_owned($req);
-                        }
-                    }
-                }
-            };
-        }
-
-        // written with a pattern match like this to ensure we call all routes
-        let Self {
-            get,
-            head,
-            delete,
-            options,
-            patch,
-            post,
-            put,
-            trace,
-            connect,
-            fallback,
-            allow_header,
-        } = self;
-
-        call!(req, HEAD, head);
-        call!(req, HEAD, get);
-        call!(req, GET, get);
-        call!(req, POST, post);
-        call!(req, OPTIONS, options);
-        call!(req, PATCH, patch);
-        call!(req, PUT, put);
-        call!(req, DELETE, delete);
-        call!(req, TRACE, trace);
-        call!(req, CONNECT, connect);
-
-        let future = fallback.clone().call_with_state(req, state);
-
-        match allow_header {
-            AllowHeader::None => future.allow_header(Bytes::new()),
-            AllowHeader::Skip => future,
-            AllowHeader::Bytes(allow_header) => future.allow_header(allow_header.clone().freeze()),
-        }
-    }
 }
 
-fn append_allow_header(allow_header: &mut AllowHeader, method: &'static str) {
-    match allow_header {
-        AllowHeader::None => {
-            *allow_header = AllowHeader::Bytes(BytesMut::from(method));
-        }
-        AllowHeader::Skip => {}
-        AllowHeader::Bytes(allow_header) => {
-            if let Ok(s) = std::str::from_utf8(allow_header) {
-                if !s.contains(method) {
-                    allow_header.extend_from_slice(b",");
-                    allow_header.extend_from_slice(method.as_bytes());
-                }
-            } else {
-                #[cfg(debug_assertions)]
-                panic!("`allow_header` contained invalid uft-8. This should never happen")
-            }
-        }
-    }
+    fn skip_allow_header(mut self) -> Self { unreachable!() 
+
+
+}
+
+    pub(crate) fn call_with_state(&self, req: Request, state: S) -> RouteFuture<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn append_allow_header(allow_header: &mut AllowHeader, method: &'static str) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<S, E> Clone for MethodRouter<S, E> {
-    fn clone(&self) -> Self {
-        Self {
-            get: self.get.clone(),
-            head: self.head.clone(),
-            delete: self.delete.clone(),
-            options: self.options.clone(),
-            patch: self.patch.clone(),
-            post: self.post.clone(),
-            put: self.put.clone(),
-            trace: self.trace.clone(),
-            connect: self.connect.clone(),
-            fallback: self.fallback.clone(),
-            allow_header: self.allow_header.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, E> Default for MethodRouter<S, E>
 where
     S: Clone,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 enum MethodEndpoint<S, E> {
@@ -1232,13 +1232,13 @@ impl<S, E> MethodEndpoint<S, E>
 where
     S: Clone,
 {
-    fn is_some(&self) -> bool {
-        matches!(self, Self::Route(_) | Self::BoxedHandler(_))
-    }
+    fn is_some(&self) -> bool { unreachable!() 
 
-    fn is_none(&self) -> bool {
-        matches!(self, Self::None)
-    }
+}
+
+    fn is_none(&self) -> bool { unreachable!() 
+
+}
 
     fn map<F, E2>(self, f: F) -> MethodEndpoint<S, E2>
     where
@@ -1246,43 +1246,43 @@ where
         E: 'static,
         F: FnOnce(Route<E>) -> Route<E2> + Clone + Send + Sync + 'static,
         E2: 'static,
-    {
-        match self {
-            Self::None => MethodEndpoint::None,
-            Self::Route(route) => MethodEndpoint::Route(f(route)),
-            Self::BoxedHandler(handler) => MethodEndpoint::BoxedHandler(handler.map(f)),
-        }
-    }
+    { unreachable!() 
 
-    fn with_state<S2>(self, state: &S) -> MethodEndpoint<S2, E> {
-        match self {
-            MethodEndpoint::None => MethodEndpoint::None,
-            MethodEndpoint::Route(route) => MethodEndpoint::Route(route),
-            MethodEndpoint::BoxedHandler(handler) => {
-                MethodEndpoint::Route(handler.into_route(state.clone()))
-            }
-        }
-    }
+
+
+
+
+}
+
+    fn with_state<S2>(self, state: &S) -> MethodEndpoint<S2, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S, E> Clone for MethodEndpoint<S, E> {
-    fn clone(&self) -> Self {
-        match self {
-            Self::None => Self::None,
-            Self::Route(inner) => Self::Route(inner.clone()),
-            Self::BoxedHandler(inner) => Self::BoxedHandler(inner.clone()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, E> fmt::Debug for MethodEndpoint<S, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::None => f.debug_tuple("None").finish(),
-            Self::Route(inner) => inner.fmt(f),
-            Self::BoxedHandler(_) => f.debug_tuple("BoxedHandler").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B, E> Service<Request<B>> for MethodRouter<(), E>
@@ -1295,15 +1295,15 @@ where
     type Future = RouteFuture<E>;
 
     #[inline]
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        let req = req.map(Body::new);
-        self.call_with_state(req, ())
-    }
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
+
+
+}
 }
 
 impl<S> Handler<(), S> for MethodRouter<S>
@@ -1312,9 +1312,9 @@ where
 {
     type Future = InfallibleRouteFuture;
 
-    fn call(self, req: Request, state: S) -> Self::Future {
-        InfallibleRouteFuture::new(self.call_with_state(req, state))
-    }
+    fn call(self, req: Request, state: S) -> Self::Future { unreachable!() 
+
+}
 }
 
 // for `axum::serve(listener, router)`
@@ -1330,13 +1330,13 @@ const _: () = {
         type Error = Infallible;
         type Future = std::future::Ready<Result<Self::Response, Self::Error>>;
 
-        fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        fn call(&mut self, _req: serve::IncomingStream<'_, L>) -> Self::Future {
-            std::future::ready(Ok(self.clone().with_state(())))
-        }
+}
+
+        fn call(&mut self, _req: serve::IncomingStream<'_, L>) -> Self::Future { unreachable!() 
+
+}
     }
 };
 

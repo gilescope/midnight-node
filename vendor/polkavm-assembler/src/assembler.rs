@@ -19,9 +19,9 @@ pub struct Assembler {
 
 #[allow(clippy::derivable_impls)]
 impl Default for Assembler {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -31,21 +31,21 @@ impl<'a> core::ops::Deref for AssembledCode<'a> {
     type Target = [u8];
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.0.code
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<AssembledCode<'a>> for Vec<u8> {
-    fn from(code: AssembledCode<'a>) -> Vec<u8> {
-        core::mem::take(&mut code.0.code)
-    }
+    fn from(code: AssembledCode<'a>) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<'a> Drop for AssembledCode<'a> {
-    fn drop(&mut self) {
-        self.0.clear();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// # Safety
@@ -100,53 +100,53 @@ impl<'a, R> ReservedAssembler<'a, R> {
     where
         R: NonZero,
         T: InstructionT,
-    {
-        // SAFETY: `R: NonZero`, so we still have space in the buffer.
-        unsafe {
-            self.0.push_unchecked(instruction);
-        }
+    { unreachable!() 
 
-        ReservedAssembler(self.0, core::marker::PhantomData)
-    }
+
+
+
+
+
+}
 
     #[cfg_attr(not(debug_assertions), inline(always))]
     pub fn push_if<T>(self, condition: bool, instruction: T) -> ReservedAssembler<'a, R::Next>
     where
         R: NonZero,
         T: InstructionT,
-    {
-        if condition {
-            // SAFETY: `R: NonZero`, so we still have space in the buffer.
-            unsafe {
-                self.0.push_unchecked(instruction);
-            }
-        }
+    { unreachable!() 
 
-        ReservedAssembler(self.0, core::marker::PhantomData)
-    }
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(not(debug_assertions), inline(always))]
     pub fn push_none(self) -> ReservedAssembler<'a, R::Next>
     where
         R: NonZero,
-    {
-        ReservedAssembler(self.0, core::marker::PhantomData)
-    }
+    { unreachable!() 
+
+}
 
     #[cfg_attr(not(debug_assertions), inline(always))]
-    pub fn get_label_origin_offset(&self, label: Label) -> Option<isize> {
-        self.0.get_label_origin_offset(label)
-    }
+    pub fn get_label_origin_offset(&self, label: Label) -> Option<isize> { unreachable!() 
+
+}
 
     #[cfg_attr(not(debug_assertions), inline(always))]
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg_attr(not(debug_assertions), inline(always))]
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Assembler {
@@ -160,72 +160,72 @@ impl Assembler {
         }
     }
 
-    pub fn origin(&self) -> u64 {
-        self.origin
-    }
+    pub fn origin(&self) -> u64 { unreachable!() 
 
-    pub fn set_origin(&mut self, origin: u64) {
-        self.origin = origin;
-    }
+}
 
-    pub fn current_address(&self) -> u64 {
-        self.origin + self.code.len() as u64
-    }
+    pub fn set_origin(&mut self, origin: u64) { unreachable!() 
 
-    pub fn forward_declare_label(&mut self) -> Label {
-        let label = self.labels.len() as u32;
-        self.labels.push(isize::MAX);
-        Label::from_raw(label)
-    }
+}
 
-    pub fn create_label(&mut self) -> Label {
-        let label = self.labels.len() as u32;
-        #[cfg(debug_assertions)]
-        log::trace!("{:08x}: {}:", self.origin + self.code.len() as u64, Label::from_raw(label));
+    pub fn current_address(&self) -> u64 { unreachable!() 
 
-        self.labels.push(self.code.len() as isize);
-        Label::from_raw(label)
-    }
+}
 
-    pub fn define_label(&mut self, label: Label) -> &mut Self {
-        #[cfg(debug_assertions)]
-        log::trace!("{:08x}: {}:", self.origin + self.code.len() as u64, label);
+    pub fn forward_declare_label(&mut self) -> Label { unreachable!() 
 
-        assert_eq!(
-            self.labels[label.raw() as usize],
-            isize::MAX,
-            "tried to redefine an already defined label"
-        );
-        self.labels[label.raw() as usize] = self.code.len() as isize;
-        self
-    }
+
+
+}
+
+    pub fn create_label(&mut self) -> Label { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn define_label(&mut self, label: Label) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn push_with_label<T>(&mut self, label: Label, instruction: T) -> &mut Self
     where
         T: InstructionT,
-    {
-        self.define_label(label);
-        self.push(instruction)
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
-    pub fn get_label_origin_offset(&self, label: Label) -> Option<isize> {
-        let offset = self.labels[label.raw() as usize];
-        if offset == isize::MAX {
-            None
-        } else {
-            Some(offset)
-        }
-    }
+    pub fn get_label_origin_offset(&self, label: Label) -> Option<isize> { unreachable!() 
 
-    pub fn get_label_origin_offset_or_panic(&self, label: Label) -> isize {
-        self.get_label_origin_offset(label)
-            .expect("tried to fetch a label offset for a label that was not defined")
-    }
 
-    pub fn set_label_origin_offset(&mut self, label: Label, offset: isize) {
-        self.labels[label.raw() as usize] = offset;
-    }
+
+
+
+
+}
+
+    pub fn get_label_origin_offset_or_panic(&self, label: Label) -> isize { unreachable!() 
+
+
+}
+
+    pub fn set_label_origin_offset(&mut self, label: Label, offset: isize) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn add_fixup(&mut self, instruction_offset: usize, instruction_length: usize, target_label: Label, kind: FixupKind) {
@@ -261,141 +261,141 @@ impl Assembler {
     pub fn push<T>(&mut self, instruction: T) -> &mut Self
     where
         T: InstructionT,
-    {
-        if self.guaranteed_capacity == 0 {
-            InstBuf::reserve_const::<1>(&mut self.code);
-            self.guaranteed_capacity = 1;
-        }
+    { unreachable!() 
 
-        // SAFETY: We've reserved space for at least one instruction.
-        unsafe { self.push_unchecked(instruction) }
-    }
+
+
+
+
+
+
+}
 
     // SAFETY: The buffer *must* have space for at least one instruction.
     #[cfg_attr(not(debug_assertions), inline(always))]
     unsafe fn push_unchecked<T>(&mut self, instruction: T) -> &mut Self
     where
         T: InstructionT,
-    {
-        #[cfg(debug_assertions)]
-        log::trace!("{:08x}: {}", self.origin + self.code.len() as u64, instruction);
+    { unreachable!() 
 
-        debug_assert!(self.guaranteed_capacity > 0);
-        let instruction_offset = self.code.len();
 
-        let bytes = instruction.encode(EncodeFlags::default());
-        let bytes_len = bytes.len();
 
-        // SAFETY: The caller reserved space for at least one instruction.
-        unsafe {
-            bytes.encode_into_vec_unsafe(&mut self.code);
-        }
-        self.guaranteed_capacity -= 1;
 
-        if let Some((label, fixup)) = instruction.fixup(EncodeFlags::default()) {
-            self.add_fixup(instruction_offset, bytes_len, label, fixup);
-        }
 
-        self
-    }
 
-    pub fn push_raw(&mut self, bytes: &[u8]) -> &mut Self {
-        #[cfg(debug_assertions)]
-        log::trace!("{:08x}: {:x?}", self.origin + self.code.len() as u64, bytes);
-        self.code.extend_from_slice(bytes);
-        self
-    }
 
-    pub fn finalize(&mut self) -> AssembledCode {
-        for fixup in self.fixups.drain(..) {
-            let origin = fixup.instruction_offset + fixup.instruction_length as usize;
-            let target_absolute = self.labels[fixup.target_label.raw() as usize];
-            if target_absolute == isize::MAX {
-                log::trace!("Undefined label found: {}", fixup.target_label);
-                continue;
-            }
 
-            let opcode = (fixup.kind.0 << 8) >> 8;
-            let fixup_offset = fixup.kind.offset();
-            let fixup_length = fixup.kind.length();
 
-            if fixup_offset >= 1 {
-                self.code[fixup.instruction_offset] = opcode as u8;
-                if fixup_offset >= 2 {
-                    self.code[fixup.instruction_offset + 1] = (opcode >> 8) as u8;
-                    if fixup_offset >= 3 {
-                        self.code[fixup.instruction_offset + 2] = (opcode >> 16) as u8;
-                    }
-                }
-            }
 
-            let offset = target_absolute - origin as isize;
-            let p = fixup.instruction_offset + fixup_offset as usize;
-            if fixup_length == 1 {
-                if offset > i8::MAX as isize || offset < i8::MIN as isize {
-                    panic!("out of range jump");
-                }
-                self.code[p] = offset as i8 as u8;
-            } else if fixup_length == 4 {
-                if offset > i32::MAX as isize || offset < i32::MIN as isize {
-                    panic!("out of range jump");
-                }
-                self.code[p..p + 4].copy_from_slice(&(offset as i32).to_le_bytes());
-            } else {
-                unreachable!()
-            }
-        }
 
-        AssembledCode(self)
-    }
 
-    pub fn is_empty(&self) -> bool {
-        self.code.is_empty()
-    }
 
-    pub fn len(&self) -> usize {
-        self.code.len()
-    }
 
-    pub fn code_mut(&mut self) -> &mut [u8] {
-        &mut self.code
-    }
 
-    pub fn truncate(&mut self, length: usize) {
-        self.code.truncate(length);
-        while let Some(fixup) = self.fixups.last() {
-            if fixup.instruction_offset >= length {
-                self.fixups.pop();
-            } else {
-                break;
-            }
-        }
-    }
 
-    pub fn spare_capacity(&self) -> usize {
-        self.code.capacity() - self.code.len()
-    }
 
-    pub fn resize(&mut self, size: usize, fill_with: u8) {
-        self.code.resize(size, fill_with)
-    }
 
-    pub fn reserve_code(&mut self, length: usize) {
-        self.code.reserve(length);
-    }
 
-    pub fn reserve_labels(&mut self, length: usize) {
-        self.labels.reserve(length);
-    }
 
-    pub fn reserve_fixups(&mut self, length: usize) {
-        self.fixups.reserve(length);
-    }
+}
 
-    pub fn clear(&mut self) {
-        self.origin = 0;
-        self.code.clear();
-        self.labels.clear();
-        self.fixups.clear();
-    }
+    pub fn push_raw(&mut self, bytes: &[u8]) -> &mut Self { unreachable!() 
+
+
+
+
+}
+
+    pub fn finalize(&mut self) -> AssembledCode { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+    pub fn code_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
+
+    pub fn truncate(&mut self, length: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub fn spare_capacity(&self) -> usize { unreachable!() 
+
+}
+
+    pub fn resize(&mut self, size: usize, fill_with: u8) { unreachable!() 
+
+}
+
+    pub fn reserve_code(&mut self, length: usize) { unreachable!() 
+
+}
+
+    pub fn reserve_labels(&mut self, length: usize) { unreachable!() 
+
+}
+
+    pub fn reserve_fixups(&mut self, length: usize) { unreachable!() 
+
+}
+
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+}
 }

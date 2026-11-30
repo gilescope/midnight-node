@@ -52,19 +52,19 @@ mod no_std_lock {
         where
             M: MakeMutex,
             T: Send + 'static,
-        {
-            Self {
-                inner: M::make_mutex(val),
-            }
-        }
+        { unreachable!() 
+
+
+
+}
 
         /// Acquires the mutex, blocking the current thread until it is able to do so.
         ///
         /// This will return `None` in the case the mutex is poisoned.
         #[inline]
-        pub fn lock(&self) -> Option<MutexGuard<'_, T>> {
-            self.inner.lock().ok()
-        }
+        pub fn lock(&self) -> Option<MutexGuard<'_, T>> { unreachable!() 
+
+}
     }
 
     /// A lock protecting shared data.

@@ -79,29 +79,29 @@ impl<T> Set<T> {
     where
         T: Ord,
         F: FnMut(&T) -> bool,
-    {
-        self.inner.retain(f)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the number of elements in the [`Set`].
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Set`] contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator that yields the items in the [`Set`].
     #[inline]
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Set<T>
@@ -162,9 +162,9 @@ where
     where
         T: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.remove(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the element in the [`Set`], if any, that is equal to
     /// the value.
@@ -177,55 +177,55 @@ where
     where
         T: Borrow<Q>,
         Q: ?Sized + Hash + Ord,
-    {
-        self.inner.take(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Adds a value to the [`Set`], replacing the existing value, if any, that is equal to the given
     /// one. Returns the replaced value.
     #[inline]
-    pub fn replace(&mut self, value: T) -> Option<T> {
-        self.inner.replace(value)
-    }
+    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
+
+}
 
     /// Returns `true` if `self` has no elements in common with `other`.
     /// This is equivalent to checking for an empty intersection.
     #[inline]
-    pub fn is_disjoint(&self, other: &Self) -> bool {
-        self.inner.is_disjoint(&other.inner)
-    }
+    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Set`] is a subset of another,
     /// i.e., `other` contains at least all the values in `self`.
     #[inline]
-    pub fn is_subset(&self, other: &Self) -> bool {
-        self.inner.is_subset(&other.inner)
-    }
+    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Set`] is a superset of another,
     /// i.e., `self` contains at least all the values in `other`.
     #[inline]
-    pub fn is_superset(&self, other: &Self) -> bool {
-        self.inner.is_superset(&other.inner)
-    }
+    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Visits the values representing the difference,
     /// i.e., the values that are in `self` but not in `other`.
     #[inline]
-    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, T> {
-        Difference {
-            inner: self.inner.difference(&other.inner),
-        }
-    }
+    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, T> { unreachable!() 
+
+
+
+}
 
     /// Visits the values representing the symmetric difference,
     /// i.e., the values that are in `self` or in `other` but not in both.
     #[inline]
-    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, T> {
-        SymmetricDifference {
-            inner: self.inner.symmetric_difference(&other.inner),
-        }
-    }
+    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, T> { unreachable!() 
+
+
+
+}
 
     /// Visits the values representing the intersection,
     /// i.e., the values that are both in `self` and `other`.
@@ -236,20 +236,20 @@ where
     /// are not compared by its `Eq` implementation, and may hold different
     /// value between the two equal copies of `T` in the two sets.
     #[inline]
-    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, T> {
-        Intersection {
-            inner: self.inner.intersection(&other.inner),
-        }
-    }
+    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, T> { unreachable!() 
+
+
+
+}
 
     /// Visits the values representing the union,
     /// i.e., all the values in `self` or `other`, without duplicates.
     #[inline]
-    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, T> {
-        Union {
-            inner: self.inner.union(&other.inner),
-        }
-    }
+    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> PartialEq for Set<T>
@@ -257,9 +257,9 @@ where
     T: Eq + Hash,
 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.inner == other.inner
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Eq for Set<T> where T: Eq + Hash {}
@@ -272,11 +272,11 @@ where
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        Self {
-            inner: <detail::SetImpl<T>>::from_iter(iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a Set<T> {
@@ -284,9 +284,9 @@ impl<'a, T> IntoIterator for &'a Set<T> {
     type IntoIter = Iter<'a, T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T> Extend<&'a T> for Set<T>
@@ -294,9 +294,9 @@ where
     T: Hash + Eq + Ord + Copy + 'a,
 {
     #[inline]
-    fn extend<Iter: IntoIterator<Item = &'a T>>(&mut self, iter: Iter) {
-        self.inner.extend(iter)
-    }
+    fn extend<Iter: IntoIterator<Item = &'a T>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 impl<T> Extend<T> for Set<T>
@@ -304,9 +304,9 @@ where
     T: Hash + Eq + Ord,
 {
     #[inline]
-    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) {
-        self.inner.extend(iter)
-    }
+    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 impl<'a, T> BitAnd<Self> for &'a Set<T>
@@ -316,11 +316,11 @@ where
     type Output = Set<T>;
 
     #[inline]
-    fn bitand(self, rhs: Self) -> Set<T> {
-        Set {
-            inner: BitAnd::bitand(&self.inner, &rhs.inner),
-        }
-    }
+    fn bitand(self, rhs: Self) -> Set<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> BitOr<Self> for &'a Set<T>
@@ -330,11 +330,11 @@ where
     type Output = Set<T>;
 
     #[inline]
-    fn bitor(self, rhs: Self) -> Set<T> {
-        Set {
-            inner: BitOr::bitor(&self.inner, &rhs.inner),
-        }
-    }
+    fn bitor(self, rhs: Self) -> Set<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> BitXor<Self> for &'a Set<T>
@@ -344,11 +344,11 @@ where
     type Output = Set<T>;
 
     #[inline]
-    fn bitxor(self, rhs: Self) -> Set<T> {
-        Set {
-            inner: BitXor::bitxor(&self.inner, &rhs.inner),
-        }
-    }
+    fn bitxor(self, rhs: Self) -> Set<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Sub<Self> for &'a Set<T>
@@ -358,11 +358,11 @@ where
     type Output = Set<T>;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Set<T> {
-        Set {
-            inner: Sub::sub(&self.inner, &rhs.inner),
-        }
-    }
+    fn sub(self, rhs: Self) -> Set<T> { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the items of a [`Set`].
@@ -375,21 +375,21 @@ impl<'a, T: 'a> Iterator for Iter<'a, T> {
     type Item = &'a T;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a> ExactSizeIterator for Iter<'a, T> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a> FusedIterator for Iter<'a, T> where detail::IterImpl<'a, T>: FusedIterator {}
@@ -399,11 +399,11 @@ impl<T> IntoIterator for Set<T> {
     type IntoIter = IntoIter<T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            inner: self.inner.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the owned items of an [`Set`].
@@ -416,21 +416,21 @@ impl<T> Iterator for IntoIter<T> {
     type Item = T;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for IntoIter<T> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IntoIter<T> where detail::IntoIterImpl<T>: FusedIterator {}
@@ -449,18 +449,18 @@ impl<T> Debug for Difference<'_, T>
 where
     T: Debug + Hash + Eq,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Difference<'_, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for Difference<'a, T>
@@ -470,14 +470,14 @@ where
     type Item = &'a T;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Difference<'a, T>
@@ -501,18 +501,18 @@ impl<T> Debug for Intersection<'_, T>
 where
     T: Debug + Hash + Eq,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Intersection<'_, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for Intersection<'a, T>
@@ -522,14 +522,14 @@ where
     type Item = &'a T;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Intersection<'a, T>
@@ -553,18 +553,18 @@ impl<T> Debug for SymmetricDifference<'_, T>
 where
     T: Debug + Hash + Eq,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for SymmetricDifference<'_, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for SymmetricDifference<'a, T>
@@ -574,14 +574,14 @@ where
     type Item = &'a T;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for SymmetricDifference<'a, T>
@@ -605,18 +605,18 @@ impl<T> Debug for Union<'_, T>
 where
     T: Debug + Hash + Eq,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Union<'_, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for Union<'a, T>
@@ -626,14 +626,14 @@ where
     type Item = &'a T;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Union<'a, T>
@@ -651,9 +651,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serde::Serialize::serialize(&self.inner, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -664,9 +664,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'a>,
-    {
-        Ok(Set {
-            inner: serde::Deserialize::deserialize(deserializer)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 }

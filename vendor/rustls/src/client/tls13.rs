@@ -970,9 +970,9 @@ impl State<ClientConnectionData> for ExpectCertificateRequest {
         })
     }
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        self
-    }
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+}
 }
 
 struct ExpectCompressedCertificate {
@@ -1075,9 +1075,9 @@ impl State<ClientConnectionData> for ExpectCompressedCertificate {
         .handle(cx, m)
     }
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        self
-    }
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+}
 }
 
 struct ExpectCertificate {

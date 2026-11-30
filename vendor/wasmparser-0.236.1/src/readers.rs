@@ -113,9 +113,9 @@ impl<'a, T> SectionLimited<'a, T> {
     }
 
     /// Returns whether the original byte offset of this section.
-    pub fn original_position(&self) -> usize {
-        self.reader.original_position()
-    }
+    pub fn original_position(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the range, as byte offsets, of this section within the original
     /// wasm binary.
@@ -146,12 +146,12 @@ impl<T> Clone for SectionLimited<'_, T> {
 }
 
 impl<T> fmt::Debug for SectionLimited<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SectionLimited")
-            .field("count", &self.count)
-            .field("range", &self.range())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T> IntoIterator for SectionLimited<'a, T>
@@ -182,9 +182,9 @@ pub struct SectionLimitedIntoIter<'a, T> {
 
 impl<T> SectionLimitedIntoIter<'_, T> {
     /// Returns the current byte offset of the section within this iterator.
-    pub fn original_position(&self) -> usize {
-        self.section.reader.original_position()
-    }
+    pub fn original_position(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T> Iterator for SectionLimitedIntoIter<'a, T>
@@ -213,10 +213,10 @@ where
         Some(result)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let remaining = self.remaining as usize;
-        (remaining, Some(remaining))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for SectionLimitedIntoIter<'a, T> where T: FromReader<'a> {}
@@ -237,9 +237,9 @@ where
         Some(self.iter.next()?.map(|item| (pos, item)))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for SectionLimitedIntoIterWithOffsets<'a, T> where T: FromReader<'a> {}
@@ -277,15 +277,15 @@ impl<'a, T> Subsections<'a, T> {
     }
 
     /// Returns whether the original byte offset of this section.
-    pub fn original_position(&self) -> usize {
-        self.reader.original_position()
-    }
+    pub fn original_position(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the range, as byte offsets, of this section within the original
     /// wasm binary.
-    pub fn range(&self) -> Range<usize> {
-        self.reader.range()
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     fn read(&mut self) -> Result<T>
     where
@@ -298,20 +298,20 @@ impl<'a, T> Subsections<'a, T> {
 }
 
 impl<T> Clone for Subsections<'_, T> {
-    fn clone(&self) -> Self {
-        Subsections {
-            reader: self.reader.clone(),
-            _marker: self._marker,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Subsections<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Subsections")
-            .field("range", &self.range())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for Subsections<'a, T>

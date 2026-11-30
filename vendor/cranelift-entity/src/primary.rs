@@ -125,18 +125,18 @@ where
     }
 
     /// Returns the last element that was inserted in the map.
-    pub fn last(&self) -> Option<(K, &V)> {
-        let len = self.elems.len();
-        let last = self.elems.last()?;
-        Some((K::new(len - 1), last))
-    }
+    pub fn last(&self) -> Option<(K, &V)> { unreachable!() 
+
+
+
+}
 
     /// Returns the last element that was inserted in the map.
-    pub fn last_mut(&mut self) -> Option<(K, &mut V)> {
-        let len = self.elems.len();
-        let last = self.elems.last_mut()?;
-        Some((K::new(len - 1), last))
-    }
+    pub fn last_mut(&mut self) -> Option<(K, &mut V)> { unreachable!() 
+
+
+
+}
 
     /// Reserves capacity for at least `additional` more elements to be inserted.
     pub fn reserve(&mut self, additional: usize) {
@@ -149,14 +149,14 @@ where
     }
 
     /// Shrinks the capacity of the `PrimaryMap` as much as possible.
-    pub fn shrink_to_fit(&mut self) {
-        self.elems.shrink_to_fit()
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Consumes this `PrimaryMap` and produces a `BoxedSlice`.
-    pub fn into_boxed_slice(self) -> BoxedSlice<K, V> {
-        unsafe { BoxedSlice::<K, V>::from_raw(Box::<[V]>::into_raw(self.elems.into_boxed_slice())) }
-    }
+    pub fn into_boxed_slice(self) -> BoxedSlice<K, V> { unreachable!() 
+
+}
 
     /// Returns mutable references to many elements at once.
     ///
@@ -199,16 +199,16 @@ where
     /// can be used to acquire a pointer and then subsequently acquire a second
     /// pointer later on without invalidating the first one. In other words
     /// this is only here to help borrow two elements simultaneously with miri.
-    pub fn get_raw_mut(&mut self, k: K) -> Option<*mut V> {
-        if k.index() < self.elems.len() {
-            // SAFETY: the `add` function requires that the index is in-bounds
-            // with respect to the allocation which is satisfied here due to
-            // the bounds-check above.
-            unsafe { Some(self.elems.as_mut_ptr().add(k.index())) }
-        } else {
-            None
-        }
-    }
+    pub fn get_raw_mut(&mut self, k: K) -> Option<*mut V> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Default for PrimaryMap<K, V>
@@ -316,13 +316,13 @@ where
 }
 
 impl<K: EntityRef + fmt::Debug, V: fmt::Debug> fmt::Debug for PrimaryMap<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut struct_ = f.debug_struct("PrimaryMap");
-        for (k, v) in self {
-            struct_.field(&alloc::format!("{k:?}"), v);
-        }
-        struct_.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -125,15 +125,15 @@ pub enum Message {
 impl Message {
     /// Creates an iterator of Message from a Read outputting a stream of JSON
     /// messages. For usage information, look at the top-level documentation.
-    pub fn parse_stream<R: Read>(input: R) -> MessageIter<R> {
-        MessageIter { input }
-    }
+    pub fn parse_stream<R: Read>(input: R) -> MessageIter<R> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for CompilerMessage {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.message)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An iterator of Messages.
@@ -143,24 +143,24 @@ pub struct MessageIter<R> {
 
 impl<R: BufRead> Iterator for MessageIter<R> {
     type Item = io::Result<Message>;
-    fn next(&mut self) -> Option<Self::Item> {
-        let mut line = String::new();
-        self.input
-            .read_line(&mut line)
-            .map(|n| {
-                if n == 0 {
-                    None
-                } else {
-                    if line.ends_with('\n') {
-                        line.truncate(line.len() - 1);
-                    }
-                    let mut deserializer = serde_json::Deserializer::from_str(&line);
-                    deserializer.disable_recursion_limit();
-                    Some(Message::deserialize(&mut deserializer).unwrap_or(Message::TextLine(line)))
-                }
-            })
-            .transpose()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator of Message.
@@ -170,6 +170,6 @@ type MessageIterator<R> =
 /// Creates an iterator of Message from a Read outputting a stream of JSON
 /// messages. For usage information, look at the top-level documentation.
 #[deprecated(note = "Use Message::parse_stream instead")]
-pub fn parse_messages<R: Read>(input: R) -> MessageIterator<R> {
-    serde_json::Deserializer::from_reader(input).into_iter::<Message>()
+pub fn parse_messages<R: Read>(input: R) -> MessageIterator<R> { unreachable!() 
+
 }

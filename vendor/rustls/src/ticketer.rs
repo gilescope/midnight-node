@@ -45,20 +45,20 @@ impl TicketSwitcher {
     pub fn new(
         lifetime: u32,
         generator: fn() -> Result<Box<dyn ProducesTickets>, rand::GetRandomFailed>,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            generator,
-            lifetime,
-            state: Mutex::new(TicketSwitcherState {
-                next: Some(generator()?),
-                current: generator()?,
-                previous: None,
-                next_switch_time: UnixTime::now()
-                    .as_secs()
-                    .saturating_add(u64::from(lifetime)),
-            }),
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `TicketSwitcher`, which rotates through sub-ticketers
     /// based on the passage of time.
@@ -72,23 +72,23 @@ impl TicketSwitcher {
         lifetime: u32,
         generator: fn() -> Result<Box<dyn ProducesTickets>, rand::GetRandomFailed>,
         time_provider: &'static dyn TimeProvider,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            generator,
-            lifetime,
-            state: Mutex::new::<M>(TicketSwitcherState {
-                next: Some(generator()?),
-                current: generator()?,
-                previous: None,
-                next_switch_time: time_provider
-                    .current_time()
-                    .unwrap()
-                    .as_secs()
-                    .saturating_add(u64::from(lifetime)),
-            }),
-            time_provider,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If it's time, demote the `current` ticketer to `previous` (so it
     /// does no new encryptions but can do decryption) and use next for a
@@ -99,135 +99,135 @@ impl TicketSwitcher {
     ///
     /// For efficiency, this is also responsible for locking the state mutex
     /// and returning the mutexguard.
-    pub(crate) fn maybe_roll(&self, now: UnixTime) -> Option<MutexGuard<'_, TicketSwitcherState>> {
-        // The code below aims to make switching as efficient as possible
-        // in the common case that the generator never fails. To achieve this
-        // we run the following steps:
-        //  1. If no switch is necessary, just return the mutexguard
-        //  2. Shift over all of the ticketers (so current becomes previous,
-        //     and next becomes current). After this, other threads can
-        //     start using the new current ticketer.
-        //  3. unlock mutex and generate new ticketer.
-        //  4. Place new ticketer in next and return current
-        //
-        // There are a few things to note here. First, we don't check whether
-        // a new switch might be needed in step 4, even though, due to locking
-        // and entropy collection, significant amounts of time may have passed.
-        // This is to guarantee that the thread doing the switch will eventually
-        // make progress.
-        //
-        // Second, because next may be None, step 2 can fail. In that case
-        // we enter a recovery mode where we generate 2 new ticketers, one for
-        // next and one for the current ticketer. We then take the mutex a
-        // second time and redo the time check to see if a switch is still
-        // necessary.
-        //
-        // This somewhat convoluted approach ensures good availability of the
-        // mutex, by ensuring that the state is usable and the mutex not held
-        // during generation. It also ensures that, so long as the inner
-        // ticketer never generates panics during encryption/decryption,
-        // we are guaranteed to never panic when holding the mutex.
+    pub(crate) fn maybe_roll(&self, now: UnixTime) -> Option<MutexGuard<'_, TicketSwitcherState>> { unreachable!() 
 
-        let now = now.as_secs();
-        let mut are_recovering = false; // Are we recovering from previous failure?
-        {
-            // Scope the mutex so we only take it for as long as needed
-            let mut state = self.state.lock()?;
 
-            // Fast path in case we do not need to switch to the next ticketer yet
-            if now <= state.next_switch_time {
-                return Some(state);
-            }
 
-            // Make the switch, or mark for recovery if not possible
-            match state.next.take() {
-                Some(next) => {
-                    state.previous = Some(mem::replace(&mut state.current, next));
-                    state.next_switch_time = now.saturating_add(u64::from(self.lifetime));
-                }
-                _ => are_recovering = true,
-            }
-        }
 
-        // We always need a next, so generate it now
-        let next = (self.generator)().ok()?;
-        if !are_recovering {
-            // Normal path, generate new next and place it in the state
-            let mut state = self.state.lock()?;
-            state.next = Some(next);
-            Some(state)
-        } else {
-            // Recovering, generate also a new current ticketer, and modify state
-            // as needed. (we need to redo the time check, otherwise this might
-            // result in very rapid switching of ticketers)
-            let new_current = (self.generator)().ok()?;
-            let mut state = self.state.lock()?;
-            state.next = Some(next);
-            if now > state.next_switch_time {
-                state.previous = Some(mem::replace(&mut state.current, new_current));
-                state.next_switch_time = now.saturating_add(u64::from(self.lifetime));
-            }
-            Some(state)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ProducesTickets for TicketSwitcher {
-    fn lifetime(&self) -> u32 {
-        self.lifetime * 2
-    }
+    fn lifetime(&self) -> u32 { unreachable!() 
 
-    fn enabled(&self) -> bool {
-        true
-    }
+}
 
-    fn encrypt(&self, message: &[u8]) -> Option<Vec<u8>> {
-        #[cfg(feature = "std")]
-        let now = UnixTime::now();
-        #[cfg(not(feature = "std"))]
-        let now = self
-            .time_provider
-            .current_time()
-            .unwrap();
+    fn enabled(&self) -> bool { unreachable!() 
 
-        self.maybe_roll(now)?
-            .current
-            .encrypt(message)
-    }
+}
 
-    fn decrypt(&self, ciphertext: &[u8]) -> Option<Vec<u8>> {
-        #[cfg(feature = "std")]
-        let now = UnixTime::now();
-        #[cfg(not(feature = "std"))]
-        let now = self
-            .time_provider
-            .current_time()
-            .unwrap();
+    fn encrypt(&self, message: &[u8]) -> Option<Vec<u8>> { unreachable!() 
 
-        let state = self.maybe_roll(now)?;
 
-        // Decrypt with the current key; if that fails, try with the previous.
-        state
-            .current
-            .decrypt(ciphertext)
-            .or_else(|| {
-                state
-                    .previous
-                    .as_ref()
-                    .and_then(|previous| previous.decrypt(ciphertext))
-            })
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn decrypt(&self, ciphertext: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "std"))]
 impl core::fmt::Debug for TicketSwitcher {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("TicketSwitcher")
-            .field("generator", &self.generator)
-            .field("lifetime", &self.lifetime)
-            .field("state", &**self.state.lock().unwrap())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -260,19 +260,19 @@ impl TicketRotator {
     pub fn new(
         lifetime: u32,
         generator: fn() -> Result<Box<dyn ProducesTickets>, rand::GetRandomFailed>,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            generator,
-            lifetime,
-            state: RwLock::new(TicketRotatorState {
-                current: generator()?,
-                previous: None,
-                next_switch_time: UnixTime::now()
-                    .as_secs()
-                    .saturating_add(u64::from(lifetime)),
-            }),
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If it's time, demote the `current` ticketer to `previous` (so it
     /// does no new encryptions but can do decryption) and replace it
@@ -286,80 +286,80 @@ impl TicketRotator {
     pub(crate) fn maybe_roll(
         &self,
         now: UnixTime,
-    ) -> Option<RwLockReadGuard<'_, TicketRotatorState>> {
-        let now = now.as_secs();
+    ) -> Option<RwLockReadGuard<'_, TicketRotatorState>> { unreachable!() 
 
-        // Fast, common, & read-only path in case we do not need to switch
-        // to the next ticketer yet
-        {
-            let read = self.state.read().ok()?;
 
-            if now <= read.next_switch_time {
-                return Some(read);
-            }
-        }
 
-        // We need to switch ticketers, and make a new one.
-        // Generate a potential "next" ticketer outside the lock.
-        let next = (self.generator)().ok()?;
 
-        let mut write = self.state.write().ok()?;
 
-        if now <= write.next_switch_time {
-            // Another thread beat us to it.  Nothing to do.
-            drop(write);
 
-            return self.state.read().ok();
-        }
 
-        // Now we have:
-        // - confirmed we need rotation
-        // - confirmed we are the thread that will do it
-        // - successfully made the replacement ticketer
-        write.previous = Some(mem::replace(&mut write.current, next));
-        write.next_switch_time = now.saturating_add(u64::from(self.lifetime));
-        drop(write);
 
-        self.state.read().ok()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl ProducesTickets for TicketRotator {
-    fn lifetime(&self) -> u32 {
-        self.lifetime * 2
-    }
+    fn lifetime(&self) -> u32 { unreachable!() 
 
-    fn enabled(&self) -> bool {
-        true
-    }
+}
 
-    fn encrypt(&self, message: &[u8]) -> Option<Vec<u8>> {
-        self.maybe_roll(UnixTime::now())?
-            .current
-            .encrypt(message)
-    }
+    fn enabled(&self) -> bool { unreachable!() 
 
-    fn decrypt(&self, ciphertext: &[u8]) -> Option<Vec<u8>> {
-        let state = self.maybe_roll(UnixTime::now())?;
+}
 
-        // Decrypt with the current key; if that fails, try with the previous.
-        state
-            .current
-            .decrypt(ciphertext)
-            .or_else(|| {
-                state
-                    .previous
-                    .as_ref()
-                    .and_then(|previous| previous.decrypt(ciphertext))
-            })
-    }
+    fn encrypt(&self, message: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+}
+
+    fn decrypt(&self, ciphertext: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl core::fmt::Debug for TicketRotator {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("TicketRotator")
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }

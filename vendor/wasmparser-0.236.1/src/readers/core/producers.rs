@@ -44,26 +44,26 @@ pub struct ProducersField<'a> {
 }
 
 impl<'a> FromReader<'a> for ProducersField<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let offset = reader.original_position();
-        let name = reader.read_string()?;
-        match name {
-            "language" | "sdk" | "processed-by" => {}
-            _ => bail!(offset, "invalid producers field name: `{name}`"),
-        }
-        let values = reader.skip(|reader| {
-            // FIXME(#188) ideally shouldn't need to skip here
-            for _ in 0..reader.read_var_u32()? {
-                reader.skip_string()?;
-                reader.skip_string()?;
-            }
-            Ok(())
-        })?;
-        Ok(ProducersField {
-            name,
-            values: SectionLimited::new(values)?,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a field value in the producers custom section.
@@ -76,9 +76,9 @@ pub struct ProducersFieldValue<'a> {
 }
 
 impl<'a> FromReader<'a> for ProducersFieldValue<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let name = reader.read_string()?;
-        let version = reader.read_string()?;
-        Ok(ProducersFieldValue { name, version })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }

@@ -66,10 +66,10 @@ impl ServerCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect. Neither the end entity certificate
     /// or any intermediates will have revocation status checked.
-    pub fn only_check_end_entity_revocation(mut self) -> Self {
-        self.revocation_check_depth = RevocationCheckDepth::EndEntity;
-        self
-    }
+    pub fn only_check_end_entity_revocation(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Allow unknown certificate revocation status when using CRLs.
     ///
@@ -79,10 +79,10 @@ impl ServerCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect as revocation status checks
     /// are not performed.
-    pub fn allow_unknown_revocation_status(mut self) -> Self {
-        self.unknown_revocation_policy = UnknownStatusPolicy::Allow;
-        self
-    }
+    pub fn allow_unknown_revocation_status(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Enforce the CRL nextUpdate field (i.e. expiration)
     ///
@@ -92,10 +92,10 @@ impl ServerCertVerifierBuilder {
     ///
     /// If no CRLs are provided then this setting has no effect as revocation status checks
     /// are not performed.
-    pub fn enforce_revocation_expiration(mut self) -> Self {
-        self.revocation_expiration_policy = ExpirationPolicy::Enforce;
-        self
-    }
+    pub fn enforce_revocation_expiration(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Build a server certificate verifier, allowing control over the root certificates to use as
     /// trust anchors, and to control how server certificate revocation checking is performed.

@@ -62,22 +62,22 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<N: Clone, E: Clone, Ty, Ix: Clone> Clone for Csr<N, E, Ty, Ix> {
-    fn clone(&self) -> Self {
-        Csr {
-            column: self.column.clone(),
-            edges: self.edges.clone(),
-            row: self.row.clone(),
-            node_weights: self.node_weights.clone(),
-            edge_count: self.edge_count,
-            ty: self.ty,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> Csr<N, E, Ty, Ix>
@@ -86,16 +86,16 @@ where
     Ix: IndexType,
 {
     /// Create an empty `Csr`.
-    pub fn new() -> Self {
-        Csr {
-            column: vec![],
-            edges: vec![],
-            row: vec![0; 1],
-            node_weights: vec![],
-            edge_count: 0,
-            ty: PhantomData,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `Csr` with `n` nodes. `N` must implement [`Default`] for the weight of each node.
     ///
@@ -116,16 +116,16 @@ where
     pub fn with_nodes(n: usize) -> Self
     where
         N: Default,
-    {
-        Csr {
-            column: Vec::new(),
-            edges: Vec::new(),
-            row: vec![0; n + 1],
-            node_weights: (0..n).map(|_| N::default()).collect(),
-            edge_count: 0,
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Csr creation error: edges were not in sorted order.
@@ -160,75 +160,75 @@ where
     where
         Edge: Clone + IntoWeightedEdge<E, NodeId = NodeIndex<Ix>>,
         N: Default,
-    {
-        let max_node_id = match edges
-            .iter()
-            .map(|edge| {
-                let (x, y, _) = edge.clone().into_weighted_edge();
-                max(x.index(), y.index())
-            })
-            .max()
-        {
-            None => return Ok(Self::with_nodes(0)),
-            Some(x) => x,
-        };
-        let mut self_ = Self::with_nodes(max_node_id + 1);
-        let mut iter = edges.iter().cloned().peekable();
-        {
-            let mut rows = self_.row.iter_mut();
+    { unreachable!() 
 
-            let mut rstart = 0;
-            let mut last_target;
-            'outer: for (node, r) in (&mut rows).enumerate() {
-                *r = rstart;
-                last_target = None;
-                'inner: loop {
-                    if let Some(edge) = iter.peek() {
-                        let (n, m, weight) = edge.clone().into_weighted_edge();
-                        // check that the edges are in increasing sequence
-                        if node > n.index() {
-                            return Err(EdgesNotSorted {
-                                first_error: (n.index(), m.index()),
-                            });
-                        }
-                        /*
-                        debug_assert!(node <= n.index(),
-                                      concat!("edges are not sorted, ",
-                                              "failed assertion source {:?} <= {:?} ",
-                                              "for edge {:?}"),
-                                      node, n, (n, m));
-                                      */
-                        if n.index() != node {
-                            break 'inner;
-                        }
-                        // check that the edges are in increasing sequence
-                        /*
-                        debug_assert!(last_target.map_or(true, |x| m > x),
-                                      "edges are not sorted, failed assertion {:?} < {:?}",
-                                      last_target, m);
-                                      */
-                        if !last_target.map_or(true, |x| m > x) {
-                            return Err(EdgesNotSorted {
-                                first_error: (n.index(), m.index()),
-                            });
-                        }
-                        last_target = Some(m);
-                        self_.column.push(m);
-                        self_.edges.push(weight);
-                        rstart += 1;
-                    } else {
-                        break 'outer;
-                    }
-                    iter.next();
-                }
-            }
-            for r in rows {
-                *r = rstart;
-            }
-        }
 
-        Ok(self_)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> Csr<N, E, Ty, Ix>
@@ -236,41 +236,41 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    pub fn node_count(&self) -> usize {
-        self.row.len() - 1
-    }
+    pub fn node_count(&self) -> usize { unreachable!() 
 
-    pub fn edge_count(&self) -> usize {
-        if self.is_directed() {
-            self.column.len()
-        } else {
-            self.edge_count
-        }
-    }
+}
 
-    pub fn is_directed(&self) -> bool {
-        Ty::is_directed()
-    }
+    pub fn edge_count(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn is_directed(&self) -> bool { unreachable!() 
+
+}
 
     /// Remove all edges
-    pub fn clear_edges(&mut self) {
-        self.column.clear();
-        self.edges.clear();
-        for r in &mut self.row {
-            *r = 0;
-        }
-        if !self.is_directed() {
-            self.edge_count = 0;
-        }
-    }
+    pub fn clear_edges(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Adds a new node with the given weight, returning the corresponding node index.
-    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> {
-        let i = self.row.len() - 1;
-        self.row.insert(i, self.column.len());
-        self.node_weights.insert(i, weight);
-        Ix::new(i)
-    }
+    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> { unreachable!() 
+
+
+
+
+}
 
     /// Return `true` if the edge was added
     ///
@@ -281,99 +281,99 @@ where
     pub fn add_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> bool
     where
         E: Clone,
-    {
-        let ret = self.add_edge_(a, b, weight.clone());
-        if ret && !self.is_directed() {
-            self.edge_count += 1;
-        }
-        if ret && !self.is_directed() && a != b {
-            let _ret2 = self.add_edge_(b, a, weight);
-            debug_assert_eq!(ret, _ret2);
-        }
-        ret
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // Return false if the edge already exists
-    fn add_edge_(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> bool {
-        assert!(a.index() < self.node_count() && b.index() < self.node_count());
-        // a x b is at (a, b) in the matrix
+    fn add_edge_(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> bool { unreachable!() 
 
-        // find current range of edges from a
-        let pos = match self.find_edge_pos(a, b) {
-            Ok(_) => return false, /* already exists */
-            Err(i) => i,
-        };
-        self.column.insert(pos, b);
-        self.edges.insert(pos, weight);
-        // update row vector
-        for r in &mut self.row[a.index() + 1..] {
-            *r += 1;
-        }
-        true
-    }
 
-    fn find_edge_pos(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Result<usize, usize> {
-        let (index, neighbors) = self.neighbors_of(a);
-        if neighbors.len() < BINARY_SEARCH_CUTOFF {
-            for (i, elt) in neighbors.iter().enumerate() {
-                match elt.cmp(&b) {
-                    Ordering::Equal => return Ok(i + index),
-                    Ordering::Greater => return Err(i + index),
-                    Ordering::Less => {}
-                }
-            }
-            Err(neighbors.len() + index)
-        } else {
-            match neighbors.binary_search(&b) {
-                Ok(i) => Ok(i + index),
-                Err(i) => Err(i + index),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn find_edge_pos(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Result<usize, usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes in **O(log |V|)** time.
     ///
     /// **Panics** if the node `a` does not exist.
-    pub fn contains_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool {
-        self.find_edge_pos(a, b).is_ok()
-    }
+    pub fn contains_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool { unreachable!() 
 
-    fn neighbors_range(&self, a: NodeIndex<Ix>) -> Range<usize> {
-        let index = self.row[a.index()];
-        let end = self
-            .row
-            .get(a.index() + 1)
-            .cloned()
-            .unwrap_or(self.column.len());
-        index..end
-    }
+}
 
-    fn neighbors_of(&self, a: NodeIndex<Ix>) -> (usize, &[Ix]) {
-        let r = self.neighbors_range(a);
-        (r.start, &self.column[r])
-    }
+    fn neighbors_range(&self, a: NodeIndex<Ix>) -> Range<usize> { unreachable!() 
 
-    /// Computes in **O(1)** time.
-    ///
-    /// **Panics** if the node `a` does not exist.
-    pub fn out_degree(&self, a: NodeIndex<Ix>) -> usize {
-        let r = self.neighbors_range(a);
-        r.end - r.start
-    }
+
+
+
+
+
+
+}
+
+    fn neighbors_of(&self, a: NodeIndex<Ix>) -> (usize, &[Ix]) { unreachable!() 
+
+
+}
 
     /// Computes in **O(1)** time.
     ///
     /// **Panics** if the node `a` does not exist.
-    pub fn neighbors_slice(&self, a: NodeIndex<Ix>) -> &[NodeIndex<Ix>] {
-        self.neighbors_of(a).1
-    }
+    pub fn out_degree(&self, a: NodeIndex<Ix>) -> usize { unreachable!() 
+
+
+}
 
     /// Computes in **O(1)** time.
     ///
     /// **Panics** if the node `a` does not exist.
-    pub fn edges_slice(&self, a: NodeIndex<Ix>) -> &[E] {
-        &self.edges[self.neighbors_range(a)]
-    }
+    pub fn neighbors_slice(&self, a: NodeIndex<Ix>) -> &[NodeIndex<Ix>] { unreachable!() 
+
+}
+
+    /// Computes in **O(1)** time.
+    ///
+    /// **Panics** if the node `a` does not exist.
+    pub fn edges_slice(&self, a: NodeIndex<Ix>) -> &[E] { unreachable!() 
+
+}
 
     /// Return an iterator of all edges of `a`.
     ///
@@ -382,15 +382,15 @@ where
     ///
     /// **Panics** if the node `a` does not exist.<br>
     /// Iterator element type is `EdgeReference<E, Ty, Ix>`.
-    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<E, Ty, Ix> {
-        let r = self.neighbors_range(a);
-        Edges {
-            index: r.start,
-            source: a,
-            iter: zip(&self.column[r.clone()], &self.edges[r]),
-            ty: self.ty,
-        }
-    }
+    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<E, Ty, Ix> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -411,9 +411,9 @@ pub struct EdgeReference<'a, E: 'a, Ty, Ix: 'a = DefaultIx> {
 }
 
 impl<'a, E, Ty, Ix: Copy> Clone for EdgeReference<'a, E, Ty, Ix> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, E, Ty, Ix: Copy> Copy for EdgeReference<'a, E, Ty, Ix> {}
@@ -426,9 +426,9 @@ where
     ///
     /// **NOTE** that this method offers a longer lifetime
     /// than the trait (unfortunately they don't match yet).
-    pub fn weight(&self) -> &'a E {
-        self.weight
-    }
+    pub fn weight(&self) -> &'a E { unreachable!() 
+
+}
 }
 
 impl<'a, E, Ty, Ix> EdgeRef for EdgeReference<'a, E, Ty, Ix>
@@ -440,18 +440,18 @@ where
     type EdgeId = EdgeIndex;
     type Weight = E;
 
-    fn source(&self) -> Self::NodeId {
-        self.source
-    }
-    fn target(&self) -> Self::NodeId {
-        self.target
-    }
-    fn weight(&self) -> &E {
-        self.weight
-    }
-    fn id(&self) -> Self::EdgeId {
-        self.index
-    }
+    fn source(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn target(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn weight(&self) -> &E { unreachable!() 
+
+}
+    fn id(&self) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<'a, E, Ty, Ix> Iterator for Edges<'a, E, Ty, Ix>
@@ -460,22 +460,22 @@ where
     Ix: IndexType,
 {
     type Item = EdgeReference<'a, E, Ty, Ix>;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(move |(&j, w)| {
-            let index = self.index;
-            self.index += 1;
-            EdgeReference {
-                index,
-                source: self.source,
-                target: j,
-                weight: w,
-                ty: PhantomData,
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> Data for Csr<N, E, Ty, Ix>
@@ -494,17 +494,17 @@ where
 {
     type EdgeRef = EdgeReference<'a, E, Ty, Ix>;
     type EdgeReferences = EdgeReferences<'a, E, Ty, Ix>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        EdgeReferences {
-            index: 0,
-            source_index: Ix::new(0),
-            edge_ranges: self.row.windows(2).enumerate(),
-            column: &self.column,
-            edges: &self.edges,
-            iter: zip(&[], &[]),
-            ty: self.ty,
-        }
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -524,29 +524,29 @@ where
     Ix: IndexType,
 {
     type Item = EdgeReference<'a, E, Ty, Ix>;
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if let Some((&j, w)) = self.iter.next() {
-                let index = self.index;
-                self.index += 1;
-                return Some(EdgeReference {
-                    index,
-                    source: self.source_index,
-                    target: j,
-                    weight: w,
-                    ty: PhantomData,
-                });
-            }
-            if let Some((i, w)) = self.edge_ranges.next() {
-                let a = w[0];
-                let b = w[1];
-                self.iter = zip(&self.column[a..b], &self.edges[a..b]);
-                self.source_index = Ix::new(i);
-            } else {
-                return None;
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> IntoEdges for &'a Csr<N, E, Ty, Ix>
@@ -555,9 +555,9 @@ where
     Ix: IndexType,
 {
     type Edges = Edges<'a, E, Ty, Ix>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        self.edges(a)
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> GraphBase for Csr<N, E, Ty, Ix>
@@ -577,13 +577,13 @@ where
     Ix: IndexType,
 {
     type Map = FixedBitSet;
-    fn visit_map(&self) -> FixedBitSet {
-        FixedBitSet::with_capacity(self.node_count())
-    }
-    fn reset_map(&self, map: &mut Self::Map) {
-        map.clear();
-        map.grow(self.node_count());
-    }
+    fn visit_map(&self) -> FixedBitSet { unreachable!() 
+
+}
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+
+}
 }
 
 use std::slice::Iter as SliceIter;
@@ -599,13 +599,13 @@ where
 {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().cloned()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> IntoNeighbors for &'a Csr<N, E, Ty, Ix>
@@ -622,11 +622,11 @@ where
     ///
     /// **Panics** if the node `a` does not exist.<br>
     /// Iterator element type is `NodeIndex<Ix>`.
-    fn neighbors(self, a: Self::NodeId) -> Self::Neighbors {
-        Neighbors {
-            iter: self.neighbors_slice(a).iter(),
-        }
-    }
+    fn neighbors(self, a: Self::NodeId) -> Self::Neighbors { unreachable!() 
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> NodeIndexable for Csr<N, E, Ty, Ix>
@@ -634,15 +634,15 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_bound(&self) -> usize {
-        self.node_count()
-    }
-    fn to_index(&self, a: Self::NodeId) -> usize {
-        a.index()
-    }
-    fn from_index(&self, ix: usize) -> Self::NodeId {
-        Ix::new(ix)
-    }
+    fn node_bound(&self) -> usize { unreachable!() 
+
+}
+    fn to_index(&self, a: Self::NodeId) -> usize { unreachable!() 
+
+}
+    fn from_index(&self, ix: usize) -> Self::NodeId { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> NodeCompactIndexable for Csr<N, E, Ty, Ix>
@@ -659,9 +659,9 @@ where
 {
     type Output = N;
 
-    fn index(&self, ix: NodeIndex<Ix>) -> &N {
-        &self.node_weights[ix.index()]
-    }
+    fn index(&self, ix: NodeIndex<Ix>) -> &N { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> IndexMut<NodeIndex<Ix>> for Csr<N, E, Ty, Ix>
@@ -669,9 +669,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn index_mut(&mut self, ix: NodeIndex<Ix>) -> &mut N {
-        &mut self.node_weights[ix.index()]
-    }
+    fn index_mut(&mut self, ix: NodeIndex<Ix>) -> &mut N { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -686,13 +686,13 @@ where
 {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.r.next().map(Ix::new)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.r.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> IntoNodeIdentifiers for &'a Csr<N, E, Ty, Ix>
@@ -701,12 +701,12 @@ where
     Ix: IndexType,
 {
     type NodeIdentifiers = NodeIdentifiers<Ix>;
-    fn node_identifiers(self) -> Self::NodeIdentifiers {
-        NodeIdentifiers {
-            r: 0..self.node_count(),
-            ty: PhantomData,
-        }
-    }
+    fn node_identifiers(self) -> Self::NodeIdentifiers { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> NodeCount for Csr<N, E, Ty, Ix>
@@ -714,9 +714,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_count(&self) -> usize {
-        (*self).node_count()
-    }
+    fn node_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> EdgeCount for Csr<N, E, Ty, Ix>
@@ -725,9 +725,9 @@ where
     Ix: IndexType,
 {
     #[inline]
-    fn edge_count(&self) -> usize {
-        self.edge_count()
-    }
+    fn edge_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> GraphProp for Csr<N, E, Ty, Ix>
@@ -745,12 +745,12 @@ where
 {
     type NodeRef = (NodeIndex<Ix>, &'a N);
     type NodeReferences = NodeReferences<'a, N, Ix>;
-    fn node_references(self) -> Self::NodeReferences {
-        NodeReferences {
-            iter: self.node_weights.iter().enumerate(),
-            ty: PhantomData,
-        }
-    }
+    fn node_references(self) -> Self::NodeReferences { unreachable!() 
+
+
+
+
+}
 }
 
 /// Iterator over all nodes of a graph.
@@ -766,24 +766,24 @@ where
 {
     type Item = (NodeIndex<Ix>, &'a N);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|(i, weight)| (Ix::new(i), weight))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, N, Ix> DoubleEndedIterator for NodeReferences<'a, N, Ix>
 where
     Ix: IndexType,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter
-            .next_back()
-            .map(|(i, weight)| (Ix::new(i), weight))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, N, Ix> ExactSizeIterator for NodeReferences<'a, N, Ix> where Ix: IndexType {}
@@ -797,24 +797,24 @@ where
 {
     type AdjMatrix = FixedBitSet;
 
-    fn adjacency_matrix(&self) -> FixedBitSet {
-        let n = self.node_count();
-        let mut matrix = FixedBitSet::with_capacity(n * n);
-        for edge in self.edge_references() {
-            let i = edge.source().index() * n + edge.target().index();
-            matrix.put(i);
+    fn adjacency_matrix(&self) -> FixedBitSet { unreachable!() 
 
-            let j = edge.source().index() + n * edge.target().index();
-            matrix.put(j);
-        }
-        matrix
-    }
 
-    fn is_adjacent(&self, matrix: &FixedBitSet, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool {
-        let n = self.edge_count();
-        let index = n * a.index() + b.index();
-        matrix.contains(index)
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn is_adjacent(&self, matrix: &FixedBitSet, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /*

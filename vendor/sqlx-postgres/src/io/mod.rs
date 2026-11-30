@@ -74,9 +74,9 @@ impl PortalId {
     /// If ID represents a named portal, return the next ID, wrapping on overflow.
     ///
     /// If this ID represents the unnamed portal, return the same.
-    pub fn next(&self) -> Self {
-        Self(self.0.next())
-    }
+    pub fn next(&self) -> Self { unreachable!() 
+
+}
 
     /// Calculate the number of bytes that will be written by [`Self::put_name_with_nul()`].
     pub fn name_len(&self) -> Saturating<usize> {

@@ -192,12 +192,12 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
     }
 
     /// Returns a constant polynomial in the Lagrange coefficient representation
-    pub fn constant_lagrange(&self, scalar: F) -> Polynomial<F, LagrangeCoeff> {
-        Polynomial {
-            values: vec![scalar; self.n as usize],
-            _marker: PhantomData,
-        }
-    }
+    pub fn constant_lagrange(&self, scalar: F) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
+
+
+
+
+}
 
     /// Returns an empty (zero) polynomial in the extended Lagrange coefficient
     /// representation
@@ -210,12 +210,12 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
 
     /// Returns a constant polynomial in the extended Lagrange coefficient
     /// representation
-    pub fn constant_extended(&self, scalar: F) -> Polynomial<F, ExtendedLagrangeCoeff> {
-        Polynomial {
-            values: vec![scalar; self.extended_len()],
-            _marker: PhantomData,
-        }
-    }
+    pub fn constant_extended(&self, scalar: F) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
+
+
+
+
+}
 
     /// This takes us from an n-length vector into the coefficient form.
     ///
@@ -235,16 +235,16 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
 
     /// This takes us from an n-length coefficient vector into the
     /// lagrange evaluation domain.
-    pub fn coeff_to_lagrange(&self, mut a: Polynomial<F, Coeff>) -> Polynomial<F, LagrangeCoeff> {
-        assert_eq!(a.values.len(), 1 << self.k);
+    pub fn coeff_to_lagrange(&self, mut a: Polynomial<F, Coeff>) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
 
-        best_fft(&mut a.values, self.omega, self.k);
 
-        Polynomial {
-            values: a.values,
-            _marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+}
 
     /// This takes us from an n-length coefficient vector into a coset of the
     /// extended evaluation domain, rotating by `rotation` if desired.
@@ -295,26 +295,26 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
     pub fn extended_to_lagrange(
         &self,
         mut a: Polynomial<F, ExtendedLagrangeCoeff>,
-    ) -> Polynomial<F, LagrangeCoeff> {
-        assert_eq!(a.values.len(), self.extended_len());
+    ) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
 
-        Self::ifft(
-            &mut a.values,
-            self.extended_omega_inv,
-            self.extended_k,
-            self.extended_ifft_divisor,
-        );
 
-        a.values.truncate(self.n as usize);
-        self.distribute_powers_zeta(&mut a.values, false);
 
-        best_fft(&mut a.values, self.omega, self.k);
 
-        Polynomial {
-            values: a.values,
-            _marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This divides the polynomial (in the extended domain) by the vanishing
     /// polynomial of the $2^k$ size domain.

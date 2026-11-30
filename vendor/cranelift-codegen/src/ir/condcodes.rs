@@ -93,33 +93,33 @@ impl CondCode for IntCC {
 
 impl IntCC {
     /// Returns a slice with all possible [IntCC] values.
-    pub fn all() -> &'static [IntCC] {
-        &[
-            IntCC::Equal,
-            IntCC::NotEqual,
-            IntCC::SignedLessThan,
-            IntCC::SignedGreaterThanOrEqual,
-            IntCC::SignedGreaterThan,
-            IntCC::SignedLessThanOrEqual,
-            IntCC::UnsignedLessThan,
-            IntCC::UnsignedGreaterThanOrEqual,
-            IntCC::UnsignedGreaterThan,
-            IntCC::UnsignedLessThanOrEqual,
-        ]
-    }
+    pub fn all() -> &'static [IntCC] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the corresponding IntCC with the equal component removed.
     /// For conditions without a zero component, this is a no-op.
-    pub fn without_equal(self) -> Self {
-        use self::IntCC::*;
-        match self {
-            SignedGreaterThan | SignedGreaterThanOrEqual => SignedGreaterThan,
-            SignedLessThan | SignedLessThanOrEqual => SignedLessThan,
-            UnsignedGreaterThan | UnsignedGreaterThanOrEqual => UnsignedGreaterThan,
-            UnsignedLessThan | UnsignedLessThanOrEqual => UnsignedLessThan,
-            _ => self,
-        }
-    }
+    pub fn without_equal(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the corresponding IntCC with the signed component removed.
     /// For conditions without a signed component, this is a no-op.
@@ -161,22 +161,22 @@ impl Display for IntCC {
 impl FromStr for IntCC {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        use self::IntCC::*;
-        match s {
-            "eq" => Ok(Equal),
-            "ne" => Ok(NotEqual),
-            "sge" => Ok(SignedGreaterThanOrEqual),
-            "sgt" => Ok(SignedGreaterThan),
-            "sle" => Ok(SignedLessThanOrEqual),
-            "slt" => Ok(SignedLessThan),
-            "uge" => Ok(UnsignedGreaterThanOrEqual),
-            "ugt" => Ok(UnsignedGreaterThan),
-            "ule" => Ok(UnsignedLessThanOrEqual),
-            "ult" => Ok(UnsignedLessThan),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Condition code for comparing floating point numbers.
@@ -233,24 +233,24 @@ pub enum FloatCC {
 
 impl FloatCC {
     /// Returns a slice with all possible [FloatCC] values.
-    pub fn all() -> &'static [FloatCC] {
-        &[
-            FloatCC::Ordered,
-            FloatCC::Unordered,
-            FloatCC::Equal,
-            FloatCC::NotEqual,
-            FloatCC::OrderedNotEqual,
-            FloatCC::UnorderedOrEqual,
-            FloatCC::LessThan,
-            FloatCC::LessThanOrEqual,
-            FloatCC::GreaterThan,
-            FloatCC::GreaterThanOrEqual,
-            FloatCC::UnorderedOrLessThan,
-            FloatCC::UnorderedOrLessThanOrEqual,
-            FloatCC::UnorderedOrGreaterThan,
-            FloatCC::UnorderedOrGreaterThanOrEqual,
-        ]
-    }
+    pub fn all() -> &'static [FloatCC] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CondCode for FloatCC {
@@ -273,25 +273,25 @@ impl CondCode for FloatCC {
             UnorderedOrGreaterThanOrEqual => LessThan,
         }
     }
-    fn swap_args(self) -> Self {
-        use self::FloatCC::*;
-        match self {
-            Ordered => Ordered,
-            Unordered => Unordered,
-            Equal => Equal,
-            NotEqual => NotEqual,
-            OrderedNotEqual => OrderedNotEqual,
-            UnorderedOrEqual => UnorderedOrEqual,
-            LessThan => GreaterThan,
-            LessThanOrEqual => GreaterThanOrEqual,
-            GreaterThan => LessThan,
-            GreaterThanOrEqual => LessThanOrEqual,
-            UnorderedOrLessThan => UnorderedOrGreaterThan,
-            UnorderedOrLessThanOrEqual => UnorderedOrGreaterThanOrEqual,
-            UnorderedOrGreaterThan => UnorderedOrLessThan,
-            UnorderedOrGreaterThanOrEqual => UnorderedOrLessThanOrEqual,
-        }
-    }
+    fn swap_args(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for FloatCC {
@@ -319,26 +319,26 @@ impl Display for FloatCC {
 impl FromStr for FloatCC {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        use self::FloatCC::*;
-        match s {
-            "ord" => Ok(Ordered),
-            "uno" => Ok(Unordered),
-            "eq" => Ok(Equal),
-            "ne" => Ok(NotEqual),
-            "one" => Ok(OrderedNotEqual),
-            "ueq" => Ok(UnorderedOrEqual),
-            "lt" => Ok(LessThan),
-            "le" => Ok(LessThanOrEqual),
-            "gt" => Ok(GreaterThan),
-            "ge" => Ok(GreaterThanOrEqual),
-            "ult" => Ok(UnorderedOrLessThan),
-            "ule" => Ok(UnorderedOrLessThanOrEqual),
-            "ugt" => Ok(UnorderedOrGreaterThan),
-            "uge" => Ok(UnorderedOrGreaterThanOrEqual),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -40,79 +40,79 @@ impl Type<Postgres> for PgCircle {
 }
 
 impl PgHasArrayType for PgCircle {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_circle")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgCircle {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgCircle::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgCircle::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgCircle {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("circle"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
+
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for PgCircle {
     type Err = BoxDynError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let sanitised = s.replace(['<', '>', '(', ')', ' '], "");
-        let mut parts = sanitised.split(',');
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let x = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get x from {}", ERROR, s))?;
 
-        let y = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get y from {}", ERROR, s))?;
 
-        let radius = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get radius from {}", ERROR, s))?;
 
-        if parts.next().is_some() {
-            return Err(format!("{}: too many numbers inputted in {}", ERROR, s).into());
-        }
 
-        if radius < 0. {
-            return Err(format!("{}: cannot have negative radius: {}", ERROR, s).into());
-        }
 
-        Ok(PgCircle { x, y, radius })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgCircle {
-    fn from_bytes(mut bytes: &[u8]) -> Result<PgCircle, Error> {
-        let x = bytes.get_f64();
-        let y = bytes.get_f64();
-        let r = bytes.get_f64();
-        Ok(PgCircle { x, y, radius: r })
-    }
+    fn from_bytes(mut bytes: &[u8]) -> Result<PgCircle, Error> { unreachable!() 
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), Error> {
-        buff.extend_from_slice(&self.x.to_be_bytes());
-        buff.extend_from_slice(&self.y.to_be_bytes());
-        buff.extend_from_slice(&self.radius.to_be_bytes());
-        Ok(())
-    }
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {

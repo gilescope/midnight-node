@@ -41,9 +41,9 @@ pub struct Stack<T: Clone> {
 }
 
 impl<T: Clone> Default for Stack<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Stack<T> {
@@ -58,40 +58,40 @@ impl<T: Clone> Stack<T> {
 
     /// Returns `true` if the stack is currently empty.
     #[allow(dead_code)]
-    pub fn is_empty(&self) -> bool {
-        self.cache.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the top-most `&T` in the `Stack`.
-    pub fn peek(&self) -> Option<&T> {
-        self.cache.last()
-    }
+    pub fn peek(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Pushes a `T` onto the `Stack`.
-    pub fn push(&mut self, elem: T) {
-        self.cache.push(elem);
-    }
+    pub fn push(&mut self, elem: T) { unreachable!() 
+
+}
 
     /// Pops the top-most `T` from the `Stack`.
-    pub fn pop(&mut self) -> Option<T> {
-        let len = self.cache.len();
-        let popped = self.cache.pop();
-        if let Some(popped) = &popped {
-            if let Some((_, remained_count)) = self.lengths.last_mut() {
-                // `len >= *unpopped_count`
-                if len == *remained_count {
-                    *remained_count -= 1;
-                    self.popped.push(popped.clone());
-                }
-            }
-        }
-        popped
-    }
+    pub fn pop(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the size of the stack
-    pub fn len(&self) -> usize {
-        self.cache.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Takes a snapshot of the current `Stack`.
     pub fn snapshot(&mut self) {
@@ -99,12 +99,12 @@ impl<T: Clone> Stack<T> {
     }
 
     /// The parsing after the last snapshot was successful so clearing it.
-    pub fn clear_snapshot(&mut self) {
-        if let Some((len, unpopped)) = self.lengths.pop() {
-            // Popped elements from previous state are no longer needed.
-            self.popped.truncate(self.popped.len() - (len - unpopped));
-        }
-    }
+    pub fn clear_snapshot(&mut self) { unreachable!() 
+
+
+
+
+}
 
     /// Rewinds the `Stack` to the most recent `snapshot()`. If no `snapshot()` has been taken, this
     /// function return the stack to its initial state.
@@ -137,9 +137,9 @@ impl<T: Clone> Stack<T> {
 impl<T: Clone> Index<Range<usize>> for Stack<T> {
     type Output = [T];
 
-    fn index(&self, range: Range<usize>) -> &[T] {
-        self.cache.index(range)
-    }
+    fn index(&self, range: Range<usize>) -> &[T] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -16,25 +16,25 @@ impl PercentDecodedStr {
     pub(crate) fn new<S>(s: S) -> Option<Self>
     where
         S: AsRef<str>,
-    {
-        percent_encoding::percent_decode(s.as_ref().as_bytes())
-            .decode_utf8()
-            .ok()
-            .map(|decoded| Self(decoded.as_ref().into()))
-    }
+    { unreachable!() 
 
-    pub(crate) fn as_str(&self) -> &str {
-        &self.0
-    }
+
+
+
+}
+
+    pub(crate) fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Deref for PercentDecodedStr {
     type Target = str;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        self.as_str()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -51,9 +51,9 @@ pub(crate) struct MapIntoResponse<S> {
 }
 
 impl<S> MapIntoResponse<S> {
-    pub(crate) fn new(inner: S) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<B, S> Service<http::Request<B>> for MapIntoResponse<S>
@@ -65,15 +65,15 @@ where
     type Error = S::Error;
     type Future = MapIntoResponseFuture<S::Future>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: http::Request<B>) -> Self::Future {
-        MapIntoResponseFuture {
-            inner: self.inner.call(req),
-        }
-    }
+}
+
+    fn call(&mut self, req: http::Request<B>) -> Self::Future { unreachable!() 
+
+
+
+}
 }
 
 pin_project! {
@@ -90,23 +90,23 @@ where
 {
     type Output = Result<Response, E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let res = ready!(self.project().inner.poll(cx)?);
-        Poll::Ready(Ok(res.into_response()))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 pub(crate) fn try_downcast<T, K>(k: K) -> Result<T, K>
 where
     T: 'static,
     K: Send + 'static,
-{
-    let mut k = Some(k);
-    if let Some(k) = <dyn std::any::Any>::downcast_mut::<Option<T>>(&mut k) {
-        Ok(k.take().unwrap())
-    } else {
-        Err(k.unwrap())
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[test]

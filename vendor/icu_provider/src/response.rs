@@ -36,12 +36,12 @@ pub struct DataResponseMetadata {
 
 impl DataResponseMetadata {
     /// Sets the checksum.
-    pub fn with_checksum(self, checksum: u64) -> Self {
-        Self {
-            checksum: Some(checksum),
-            ..self
-        }
-    }
+    pub fn with_checksum(self, checksum: u64) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A container for data payloads returned from a data provider.
@@ -186,9 +186,9 @@ unsafe impl CloneableCart for Cart {}
 #[cfg(feature = "alloc")]
 impl Deref for Cart {
     type Target = Box<[u8]>;
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 // Safety: both Rc and Arc are StableDeref, and our impl delegates.
 #[cfg(feature = "alloc")]
@@ -203,23 +203,23 @@ impl Cart {
     where
         for<'a> Y: Yokeable<'a>,
         F: FnOnce(&[u8]) -> Result<<Y as Yokeable>::Output, E>,
-    {
-        Yoke::try_attach_to_cart(SelectedRc::new(cart), |b| f(b))
-            // Safety: The cart is only wrapped, no data is leaked
-            .map(|yoke| unsafe { yoke.replace_cart(Cart) })
-            .map(Yoke::wrap_cart_in_option)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Helper function to convert `Yoke<Y, Option<Cart>>` to `Yoke<Y, Option<CartInner>>`.
     #[inline]
     pub(crate) fn unwrap_cart<Y>(yoke: Yoke<Y, Option<Cart>>) -> Yoke<Y, Option<CartInner>>
     where
         for<'a> Y: Yokeable<'a>,
-    {
-        // Safety: `Cart` has one field and we are removing it from the newtype,
-        // and we are preserving it in the new cart, unwrapping it from the newtype.
-        unsafe { yoke.replace_cart(|option_cart| option_cart.map(|cart| cart.0)) }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<M> Debug for DataPayload<M>
@@ -227,9 +227,9 @@ where
     M: DynamicDataMarker,
     for<'a> &'a <M::DataStruct as Yokeable<'a>>::Output: Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.get().fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M, O> Debug for DataPayloadOr<M, O>
@@ -238,11 +238,11 @@ where
     for<'a> &'a <M::DataStruct as Yokeable<'a>>::Output: Debug,
     O: Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.get()
-            .map(|v| Debug::fmt(&v, f))
-            .unwrap_or_else(|v| Debug::fmt(v, f))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Cloning a [`DataPayload`] is generally a cheap operation.
@@ -262,12 +262,12 @@ where
     M: DynamicDataMarker,
     for<'a> <M::DataStruct as Yokeable<'a>>::Output: Clone,
 {
-    fn clone(&self) -> Self {
-        Self(match &self.0 {
-            DataPayloadInner::Yoke(yoke) => DataPayloadInner::Yoke(yoke.clone()),
-            DataPayloadInner::StaticRef(r) => DataPayloadInner::StaticRef(*r),
-        })
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M, O> Clone for DataPayloadOr<M, O>
@@ -276,17 +276,17 @@ where
     for<'a> <M::DataStruct as Yokeable<'a>>::Output: Clone,
     O: Clone,
 {
-    fn clone(&self) -> Self {
-        Self(match &self.0 {
-            DataPayloadOrInner::Yoke(yoke) => DataPayloadOrInner::Yoke(yoke.clone()),
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::StaticRef(r)) => {
-                DataPayloadOrInner::Inner(DataPayloadOrInnerInner::StaticRef(*r))
-            }
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(o)) => {
-                DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(o.clone()))
-            }
-        })
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<M> PartialEq for DataPayload<M>
@@ -294,9 +294,9 @@ where
     M: DynamicDataMarker,
     for<'a> <M::DataStruct as Yokeable<'a>>::Output: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.get() == other.get()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<M, O> PartialEq for DataPayloadOr<M, O>
 where
@@ -304,13 +304,13 @@ where
     for<'a> <M::DataStruct as Yokeable<'a>>::Output: PartialEq,
     O: Eq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        match (self.get(), other.get()) {
-            (Ok(x), Ok(y)) => x == y,
-            (Err(x), Err(y)) => x == y,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<M> Eq for DataPayload<M>
@@ -379,11 +379,11 @@ where
     /// assert_eq!(payload.get(), &local_struct);
     /// ```
     #[inline]
-    pub fn from_owned(data: M::DataStruct) -> Self {
-        Self(DataPayloadInner::Yoke(
-            Yoke::new_owned(data).convert_cart_into_option_pointer(),
-        ))
-    }
+    pub fn from_owned(data: M::DataStruct) -> Self { unreachable!() 
+
+
+
+}
 
     /// Construct a [`DataPayload`] from a static reference.
     ///
@@ -430,18 +430,18 @@ where
     where
         F: 'static + for<'b> FnOnce(&'b mut <M::DataStruct as Yokeable<'a>>::Output),
         M::DataStruct: zerofrom::ZeroFrom<'static, M::DataStruct>,
-    {
-        if let DataPayloadInner::StaticRef(r) = self.0 {
-            self.0 = DataPayloadInner::Yoke(
-                Yoke::new_owned(zerofrom::ZeroFrom::zero_from(r))
-                    .convert_cart_into_option_pointer(),
-            );
-        }
-        match &mut self.0 {
-            DataPayloadInner::Yoke(yoke) => yoke.with_mut(f),
-            _ => unreachable!(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Borrows the underlying data.
     ///
@@ -459,24 +459,24 @@ where
     /// assert_eq!("Demo", payload.get().message);
     /// ```
     #[inline]
-    pub fn get<'a>(&'a self) -> &'a <M::DataStruct as Yokeable<'a>>::Output {
-        match &self.0 {
-            DataPayloadInner::Yoke(yoke) => yoke.get(),
-            DataPayloadInner::StaticRef(r) => Yokeable::transform(*r),
-        }
-    }
+    pub fn get<'a>(&'a self) -> &'a <M::DataStruct as Yokeable<'a>>::Output { unreachable!() 
+
+
+
+
+}
 
     /// Borrows the underlying data statically if possible.
     ///
     /// This will succeed if [`DataPayload`] is constructed with [`DataPayload::from_static_ref`], which is used by
     /// baked providers.
     #[inline]
-    pub fn get_static(&self) -> Option<&'static <M::DataStruct as Yokeable<'static>>::Output> {
-        match &self.0 {
-            DataPayloadInner::Yoke(_) => None,
-            DataPayloadInner::StaticRef(r) => Some(Yokeable::transform(*r)),
-        }
-    }
+    pub fn get_static(&self) -> Option<&'static <M::DataStruct as Yokeable<'static>>::Output> { unreachable!() 
+
+
+
+
+}
 
     /// Maps `DataPayload<M>` to `DataPayload<M2>` by projecting it with [`Yoke::map_project`].
     ///
@@ -527,16 +527,16 @@ where
             PhantomData<&'a ()>,
         ) -> <M2::DataStruct as Yokeable<'a>>::Output,
         M::DataStruct: zerofrom::ZeroFrom<'static, M::DataStruct>,
-    {
-        DataPayload(DataPayloadInner::Yoke(
-            match self.0 {
-                DataPayloadInner::Yoke(yoke) => yoke,
-                DataPayloadInner::StaticRef(r) => Yoke::new_owned(zerofrom::ZeroFrom::zero_from(r))
-                    .convert_cart_into_option_pointer(),
-            }
-            .map_project(f),
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Version of [`DataPayload::map_project()`] that borrows `self` instead of moving `self`.
     ///
@@ -573,20 +573,20 @@ where
             &'this <M::DataStruct as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> <M2::DataStruct as Yokeable<'a>>::Output,
-    {
-        DataPayload(DataPayloadInner::Yoke(match &self.0 {
-            DataPayloadInner::Yoke(yoke) => yoke.map_project_cloned(f),
-            DataPayloadInner::StaticRef(r) => {
-                let output: <M2::DataStruct as Yokeable<'static>>::Output =
-                    f(Yokeable::transform(*r), PhantomData);
-                // Safety: <M2::Yokeable as Yokeable<'static>>::Output is the same type as M2::Yokeable;
-                // we're going from 'static to 'static, however in a generic context it's not
-                // clear to the compiler that that is the case. We have to use the unsafe make API to do this.
-                let yokeable: M2::DataStruct = unsafe { M2::DataStruct::make(output) };
-                Yoke::new_owned(yokeable).convert_cart_into_option_pointer()
-            }
-        }))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Version of [`DataPayload::map_project()`] that bubbles up an error from `f`.
     ///
@@ -631,16 +631,16 @@ where
             PhantomData<&'a ()>,
         ) -> Result<<M2::DataStruct as Yokeable<'a>>::Output, E>,
         M::DataStruct: zerofrom::ZeroFrom<'static, M::DataStruct>,
-    {
-        Ok(DataPayload(DataPayloadInner::Yoke(
-            match self.0 {
-                DataPayloadInner::Yoke(yoke) => yoke,
-                DataPayloadInner::StaticRef(r) => Yoke::new_owned(zerofrom::ZeroFrom::zero_from(r))
-                    .convert_cart_into_option_pointer(),
-            }
-            .try_map_project(f)?,
-        )))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Version of [`DataPayload::map_project_cloned()`] that  bubbles up an error from `f`.
     ///
@@ -687,19 +687,19 @@ where
             &'this <M::DataStruct as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> Result<<M2::DataStruct as Yokeable<'a>>::Output, E>,
-    {
-        Ok(DataPayload(DataPayloadInner::Yoke(match &self.0 {
-            DataPayloadInner::Yoke(yoke) => yoke.try_map_project_cloned(f)?,
-            DataPayloadInner::StaticRef(r) => {
-                let output: <M2::DataStruct as Yokeable<'static>>::Output =
-                    f(Yokeable::transform(*r), PhantomData)?;
-                // Safety: <M2::Yokeable as Yokeable<'static>>::Output is the same type as M2::Yokeable,
-                // and `output` is `'static` so there are no lifetimes to manage for `make()`
-                Yoke::new_owned(unsafe { M2::DataStruct::make(output) })
-                    .convert_cart_into_option_pointer()
-            }
-        })))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert between two [`DynamicDataMarker`] types that are compatible with each other
     /// with compile-time type checking.
@@ -729,12 +729,12 @@ where
     pub fn cast<M2>(self) -> DataPayload<M2>
     where
         M2: DynamicDataMarker<DataStruct = M::DataStruct>,
-    {
-        DataPayload(match self.0 {
-            DataPayloadInner::Yoke(yoke) => DataPayloadInner::Yoke(yoke),
-            DataPayloadInner::StaticRef(r) => DataPayloadInner::StaticRef(r),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Convert between two [`DynamicDataMarker`] types that are compatible with each other
     /// with compile-time type checking.
@@ -747,10 +747,10 @@ where
     pub fn cast_ref<M2>(&self) -> &DataPayload<M2>
     where
         M2: DynamicDataMarker<DataStruct = M::DataStruct>,
-    {
-        // SAFETY: As seen in the implementation of `cast`, the struct is the same, it's just the generic that changes.
-        unsafe { &*(self as *const DataPayload<M> as *const DataPayload<M2>) }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Convert a [`DataPayload`] to one of the same type with runtime type checking.
     ///
@@ -817,18 +817,18 @@ where
     pub fn dynamic_cast<M2>(self) -> Result<DataPayload<M2>, DataError>
     where
         M2: DynamicDataMarker,
-    {
-        let mut option_self = Some(self);
-        let mut option_out = None::<DataPayload<M2>>;
-        if let Some(x) = (&mut option_out as &mut dyn core::any::Any).downcast_mut() {
-            core::mem::swap(&mut option_self, x);
-            debug_assert!(option_out.is_some());
-            if let Some(out) = option_out {
-                return Ok(out);
-            }
-        }
-        Err(DataError::for_type::<M2>().with_str_context(core::any::type_name::<M>()))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a mutable reference of a [`DataPayload`] to another mutable reference
     /// of the same type with runtime type checking.
@@ -885,14 +885,14 @@ where
     pub fn dynamic_cast_mut<M2>(&mut self) -> Result<&mut DataPayload<M2>, DataError>
     where
         M2: DynamicDataMarker,
-    {
-        let this: &mut dyn core::any::Any = self;
-        if let Some(this) = this.downcast_mut() {
-            Ok(this)
-        } else {
-            Err(DataError::for_type::<M2>().with_str_context(core::any::type_name::<M>()))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl DataPayload<BufferMarker> {
@@ -900,27 +900,27 @@ impl DataPayload<BufferMarker> {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn from_owned_buffer(buffer: Box<[u8]>) -> Self {
-        let yoke = Yoke::attach_to_cart(SelectedRc::new(buffer), |b| &**b)
-            .wrap_cart_in_option()
-            .convert_cart_into_option_pointer();
-        Self(DataPayloadInner::Yoke(yoke))
-    }
+    pub fn from_owned_buffer(buffer: Box<[u8]>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Converts a yoked byte buffer into a `DataPayload<BufferMarker>`.
-    pub fn from_yoked_buffer(yoke: Yoke<&'static [u8], Option<Cart>>) -> Self {
-        let yoke = Cart::unwrap_cart(yoke);
-        Self(DataPayloadInner::Yoke(
-            yoke.convert_cart_into_option_pointer(),
-        ))
-    }
+    pub fn from_yoked_buffer(yoke: Yoke<&'static [u8], Option<Cart>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Converts a static byte buffer into a `DataPayload<BufferMarker>`.
-    pub fn from_static_buffer(buffer: &'static [u8]) -> Self {
-        Self(DataPayloadInner::Yoke(
-            Yoke::new_owned(buffer).convert_cart_into_option_pointer(),
-        ))
-    }
+    pub fn from_static_buffer(buffer: &'static [u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<M> Default for DataPayload<M>
@@ -928,9 +928,9 @@ where
     M: DynamicDataMarker,
     M::DataStruct: Default,
 {
-    fn default() -> Self {
-        Self::from_owned(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<M, O> DataPayloadOr<M, O>
@@ -939,57 +939,57 @@ where
 {
     /// Creates a [`DataPayloadOr`] from a [`DataPayload`].
     #[inline]
-    pub fn from_payload(payload: DataPayload<M>) -> Self {
-        match payload.0 {
-            DataPayloadInner::Yoke(yoke) => Self(DataPayloadOrInner::Yoke(yoke)),
-            DataPayloadInner::StaticRef(r) => Self(DataPayloadOrInner::Inner(
-                DataPayloadOrInnerInner::StaticRef(r),
-            )),
-        }
-    }
+    pub fn from_payload(payload: DataPayload<M>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a [`DataPayloadOr`] from the other type `O`.
     #[inline]
-    pub fn from_other(other: O) -> Self {
-        Self(DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(
-            other,
-        )))
-    }
+    pub fn from_other(other: O) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns whether this object represents a [`DataPayload`].
     #[inline]
-    pub fn is_payload(&self) -> bool {
-        match &self.0 {
-            DataPayloadOrInner::Yoke(_) => true,
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::StaticRef(_)) => true,
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(_)) => false,
-        }
-    }
+    pub fn is_payload(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the value from this [`DataPayload`] as `Ok` or the other type as `Err`.
     #[inline]
-    pub fn get<'a>(&'a self) -> Result<&'a <M::DataStruct as Yokeable<'a>>::Output, &'a O> {
-        match &self.0 {
-            DataPayloadOrInner::Yoke(yoke) => Ok(yoke.get()),
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::StaticRef(r)) => {
-                Ok(Yokeable::transform(*r))
-            }
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(o)) => Err(o),
-        }
-    }
+    pub fn get<'a>(&'a self) -> Result<&'a <M::DataStruct as Yokeable<'a>>::Output, &'a O> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Consumes this [`DataPayloadOr`], returning either the wrapped
     /// [`DataPayload`] or the other type.
     #[inline]
-    pub fn into_inner(self) -> Result<DataPayload<M>, O> {
-        match self.0 {
-            DataPayloadOrInner::Yoke(yoke) => Ok(DataPayload(DataPayloadInner::Yoke(yoke))),
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::StaticRef(r)) => {
-                Ok(DataPayload(DataPayloadInner::StaticRef(r)))
-            }
-            DataPayloadOrInner::Inner(DataPayloadOrInnerInner::Other(o)) => Err(o),
-        }
-    }
+    pub fn into_inner(self) -> Result<DataPayload<M>, O> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<M> DataPayloadOr<M, ()>
@@ -998,15 +998,15 @@ where
 {
     /// Convenience function to return the other type with value `()`
     #[inline]
-    pub fn none() -> Self {
-        Self::from_other(())
-    }
+    pub fn none() -> Self { unreachable!() 
+
+}
 
     /// Convenience function to return `Some` or `None` for other type `()`
     #[inline]
-    pub fn get_option<'a>(&'a self) -> Option<&'a <M::DataStruct as Yokeable<'a>>::Output> {
-        self.get().ok()
-    }
+    pub fn get_option<'a>(&'a self) -> Option<&'a <M::DataStruct as Yokeable<'a>>::Output> { unreachable!() 
+
+}
 }
 
 /// A response object containing an object as payload and metadata about it.
@@ -1039,12 +1039,12 @@ where
     pub fn cast<M2>(self) -> DataResponse<M2>
     where
         M2: DynamicDataMarker<DataStruct = M::DataStruct>,
-    {
-        DataResponse {
-            metadata: self.metadata,
-            payload: self.payload.cast(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Convert a [`DataResponse`] to one of the same type with runtime type checking.
     ///
@@ -1057,12 +1057,12 @@ where
     pub fn dynamic_cast<M2>(self) -> Result<DataResponse<M2>, DataError>
     where
         M2: DynamicDataMarker,
-    {
-        Ok(DataResponse {
-            metadata: self.metadata,
-            payload: self.payload.dynamic_cast()?,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M> Debug for DataResponse<M>
@@ -1070,13 +1070,13 @@ where
     M: DynamicDataMarker,
     for<'a> &'a <M::DataStruct as Yokeable<'a>>::Output: Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(
-            f,
-            "DataResponse {{ metadata: {:?}, payload: {:?} }}",
-            self.metadata, self.payload
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Cloning a [`DataResponse`] is generally a cheap operation.
@@ -1096,12 +1096,12 @@ where
     M: DynamicDataMarker,
     for<'a> <M::DataStruct as Yokeable<'a>>::Output: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            metadata: self.metadata.clone(),
-            payload: self.payload.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[test]

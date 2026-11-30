@@ -146,9 +146,9 @@ impl Incoming {
     }
 
     #[cfg(feature = "ffi")]
-    pub(crate) fn ffi() -> Incoming {
-        Incoming::new(Kind::Ffi(crate::ffi::UserBody::new()))
-    }
+    pub(crate) fn ffi() -> Incoming { unreachable!() 
+
+}
 
     #[cfg(all(feature = "http2", any(feature = "client", feature = "server")))]
     pub(crate) fn h2(
@@ -171,19 +171,19 @@ impl Incoming {
     }
 
     #[cfg(feature = "ffi")]
-    pub(crate) fn as_ffi_mut(&mut self) -> &mut crate::ffi::UserBody {
-        match self.kind {
-            Kind::Ffi(ref mut body) => return body,
-            _ => {
-                self.kind = Kind::Ffi(crate::ffi::UserBody::new());
-            }
-        }
+    pub(crate) fn as_ffi_mut(&mut self) -> &mut crate::ffi::UserBody { unreachable!() 
 
-        match self.kind {
-            Kind::Ffi(ref mut body) => body,
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Body for Incoming {
@@ -384,13 +384,13 @@ impl Sender {
 
     /// Send trailers on trailers channel.
     #[allow(unused)]
-    pub(crate) async fn send_trailers(&mut self, trailers: HeaderMap) -> crate::Result<()> {
-        let tx = match self.trailers_tx.take() {
-            Some(tx) => tx,
-            None => return Err(crate::Error::new_closed()),
-        };
-        tx.send(trailers).map_err(|_| crate::Error::new_closed())
-    }
+    pub(crate) async fn send_trailers(&mut self, trailers: HeaderMap) -> crate::Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to send data on this channel.
     ///
@@ -440,20 +440,20 @@ impl Sender {
 
 #[cfg(all(feature = "http1", any(feature = "client", feature = "server")))]
 impl fmt::Debug for Sender {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        #[derive(Debug)]
-        struct Open;
-        #[derive(Debug)]
-        struct Closed;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        let mut builder = f.debug_tuple("Sender");
-        match self.want_rx.peek() {
-            watch::CLOSED => builder.field(&Closed),
-            _ => builder.field(&Open),
-        };
 
-        builder.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

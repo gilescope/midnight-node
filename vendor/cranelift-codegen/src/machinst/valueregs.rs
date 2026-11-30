@@ -57,14 +57,14 @@ impl InvalidSentinel for Reg {
     }
 }
 impl InvalidSentinel for VirtualReg {
-    fn invalid_sentinel() -> Self {
-        VirtualReg::from(VReg::invalid())
-    }
+    fn invalid_sentinel() -> Self { unreachable!() 
+
+}
 }
 impl InvalidSentinel for RealReg {
-    fn invalid_sentinel() -> Self {
-        RealReg::from(PReg::invalid())
-    }
+    fn invalid_sentinel() -> Self { unreachable!() 
+
+}
 }
 impl InvalidSentinel for Writable<Reg> {
     fn invalid_sentinel() -> Self {
@@ -104,10 +104,10 @@ impl<R: Clone + Copy + Debug + PartialEq + Eq + InvalidSentinel> ValueRegs<R> {
     }
 
     /// Return a mutable slice of the registers storing this value.
-    pub fn regs_mut(&mut self) -> &mut [R] {
-        let len = self.len();
-        &mut self.parts[0..len]
-    }
+    pub fn regs_mut(&mut self) -> &mut [R] { unreachable!() 
+
+
+}
 }
 
 impl<R: Clone + Copy + Debug + PartialEq + Eq + InvalidSentinel> ValueRegs<R> {

@@ -170,9 +170,9 @@ pub struct VirtualReg(VReg);
 
 impl VirtualReg {
     /// Get the class of this register.
-    pub fn class(self) -> RegClass {
-        self.0.class()
-    }
+    pub fn class(self) -> RegClass { unreachable!() 
+
+}
 
     pub fn index(self) -> usize {
         self.0.vreg()
@@ -180,9 +180,9 @@ impl VirtualReg {
 }
 
 impl std::fmt::Debug for VirtualReg {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        Reg::from(*self).fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A type wrapper that indicates a register type is writable. The
@@ -215,9 +215,9 @@ impl<T> Writable<T> {
     }
 
     /// Get a mutable borrow of the underlying register.
-    pub fn reg_mut(&mut self) -> &mut T {
-        &mut self.reg
-    }
+    pub fn reg_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Map the underlying register to another value or type.
     pub fn map<U>(self, f: impl Fn(T) -> U) -> Writable<U> {
@@ -235,9 +235,9 @@ impl<R: cranelift_assembler_x64::AsReg> cranelift_assembler_x64::AsReg for Writa
         self.reg.to_string(size)
     }
 
-    fn new(_: u8) -> Self {
-        panic!("disallow creation of new assembler registers")
-    }
+    fn new(_: u8) -> Self { unreachable!() 
+
+}
 }
 
 // Conversions between regalloc2 types (VReg, PReg) and our types
@@ -250,10 +250,10 @@ impl std::convert::From<regalloc2::VReg> for Reg {
 }
 
 impl std::convert::From<regalloc2::VReg> for VirtualReg {
-    fn from(vreg: regalloc2::VReg) -> VirtualReg {
-        debug_assert!(pinned_vreg_to_preg(vreg).is_none());
-        VirtualReg(vreg)
-    }
+    fn from(vreg: regalloc2::VReg) -> VirtualReg { unreachable!() 
+
+
+}
 }
 
 impl std::convert::From<Reg> for regalloc2::VReg {
@@ -309,9 +309,9 @@ impl std::convert::From<RealReg> for Reg {
 }
 
 impl std::convert::From<VirtualReg> for Reg {
-    fn from(reg: VirtualReg) -> Reg {
-        Reg(reg.0.bits() as u32)
-    }
+    fn from(reg: VirtualReg) -> Reg { unreachable!() 
+
+}
 }
 
 /// A spill slot.
@@ -559,7 +559,7 @@ impl<T: FnMut(&mut Reg, OperandConstraint, OperandKind, OperandPos)> OperandVisi
 pub trait PrettyPrint {
     fn pretty_print(&self, size_bytes: u8) -> String;
 
-    fn pretty_print_default(&self) -> String {
-        self.pretty_print(0)
-    }
+    fn pretty_print_default(&self) -> String { unreachable!() 
+
+}
 }

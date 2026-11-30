@@ -99,68 +99,68 @@ enum Value<F: Field> {
 }
 
 impl<F: Field> From<CellValue<F>> for Value<F> {
-    fn from(value: CellValue<F>) -> Self {
-        match value {
-            // Cells that haven't been explicitly assigned to, default to zero.
-            CellValue::Unassigned => Value::Real(F::ZERO),
-            CellValue::Assigned(v) => Value::Real(v),
-            CellValue::Poison(_) => Value::Poison,
-        }
-    }
+    fn from(value: CellValue<F>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Neg for Value<F> {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        match self {
-            Value::Real(a) => Value::Real(-a),
-            _ => Value::Poison,
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: Field> Add for Value<F> {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        match (self, rhs) {
-            (Value::Real(a), Value::Real(b)) => Value::Real(a + b),
-            _ => Value::Poison,
-        }
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: Field> Mul for Value<F> {
     type Output = Self;
 
-    fn mul(self, rhs: Self) -> Self::Output {
-        match (self, rhs) {
-            (Value::Real(a), Value::Real(b)) => Value::Real(a * b),
-            // If poison is multiplied by zero, then we treat the poison as unconstrained
-            // and we don't propagate it.
-            (Value::Real(x), Value::Poison) | (Value::Poison, Value::Real(x))
-                if x.is_zero_vartime() =>
-            {
-                Value::Real(F::ZERO)
-            }
-            _ => Value::Poison,
-        }
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Mul<F> for Value<F> {
     type Output = Self;
 
-    fn mul(self, rhs: F) -> Self::Output {
-        match self {
-            Value::Real(lhs) => Value::Real(lhs * rhs),
-            // If poison is multiplied by zero, then we treat the poison as unconstrained
-            // and we don't propagate it.
-            Value::Poison if rhs.is_zero_vartime() => Value::Real(F::ZERO),
-            _ => Value::Poison,
-        }
-    }
+    fn mul(self, rhs: F) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A test prover for debugging circuits.
@@ -320,18 +320,18 @@ pub enum InstanceValue<F: Field> {
 }
 
 impl<F: Field> InstanceValue<F> {
-    fn value(&self) -> F {
-        match self {
-            InstanceValue::Assigned(v) => *v,
-            InstanceValue::Padding => F::ZERO,
-        }
-    }
+    fn value(&self) -> F { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: Field> MockProver<F> {
-    fn in_phase<P: Phase>(&self, phase: P) -> bool {
-        self.current_phase == phase.to_sealed()
-    }
+    fn in_phase<P: Phase>(&self, phase: P) -> bool { unreachable!() 
+
+}
 }
 
 impl<F: Field> Assignment<F> for MockProver<F> {
@@ -339,96 +339,96 @@ impl<F: Field> Assignment<F> for MockProver<F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        if !self.in_phase(FirstPhase) {
-            return;
-        }
+    { unreachable!() 
 
-        assert!(self.current_region.is_none());
-        self.current_region = Some(Region {
-            name: name().into(),
-            columns: HashSet::default(),
-            rows: None,
-            annotations: HashMap::default(),
-            enabled_selectors: HashMap::default(),
-            cells: HashMap::default(),
-        });
-    }
 
-    fn exit_region(&mut self) {
-        if !self.in_phase(FirstPhase) {
-            return;
-        }
 
-        self.regions.push(self.current_region.take().unwrap());
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn exit_region(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     fn annotate_column<A, AR>(&mut self, annotation: A, column: Column<Any>)
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.in_phase(FirstPhase) {
-            return;
-        }
+    { unreachable!() 
 
-        if let Some(region) = self.current_region.as_mut() {
-            region.annotations.insert(ColumnMetadata::from(column), annotation().into());
-        }
-    }
+
+
+
+
+
+
+}
 
     fn enable_selector<A, AR>(&mut self, _: A, selector: &Selector, row: usize) -> Result<(), Error>
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.in_phase(FirstPhase) {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        assert!(
-            self.usable_rows.contains(&row),
-            "row={} not in usable_rows={:?}, k={}",
-            row,
-            self.usable_rows,
-            self.k,
-        );
 
-        // Track that this selector was enabled. We require that all selectors are
-        // enabled inside some region (i.e. no floating selectors).
-        self.current_region
-            .as_mut()
-            .unwrap()
-            .enabled_selectors
-            .entry(*selector)
-            .or_default()
-            .push(row);
 
-        self.selectors[selector.0][row] = true;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn query_instance(
         &self,
         column: Column<Instance>,
         row: usize,
-    ) -> Result<circuit::Value<F>, Error> {
-        assert!(
-            self.usable_rows.contains(&row),
-            "row={}, usable_rows={:?}, k={}",
-            row,
-            self.usable_rows,
-            self.k,
-        );
+    ) -> Result<circuit::Value<F>, Error> { unreachable!() 
 
-        Ok(self
-            .instance
-            .get(column.index())
-            .and_then(|column| column.get(row))
-            .map(|v| circuit::Value::known(v.value()))
-            .expect("bound failure"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_advice<V, VR, A, AR>(
         &mut self,
@@ -442,45 +442,45 @@ impl<F: Field> Assignment<F> for MockProver<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if self.in_phase(FirstPhase) {
-            assert!(
-                self.usable_rows.contains(&row),
-                "row={}, usable_rows={:?}, k={}",
-                row,
-                self.usable_rows,
-                self.k,
-            );
+    { unreachable!() 
 
-            if let Some(region) = self.current_region.as_mut() {
-                region.update_extent(column.into(), row);
-                region
-                    .cells
-                    .entry((column.into(), row))
-                    .and_modify(|count| *count += 1)
-                    .or_default();
-            }
-        }
 
-        match to().into_field().evaluate().assign() {
-            Ok(to) => {
-                let value = self
-                    .advice
-                    .get_mut(column.index())
-                    .and_then(|v| v.get_mut(row))
-                    .expect("bounds failure");
-                *value = CellValue::Assigned(to);
-            }
-            Err(err) => {
-                // Propagate `assign` error if the column is in current phase.
-                if self.in_phase(column.column_type().phase) {
-                    return Err(err);
-                }
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed<V, VR, A, AR>(
         &mut self,
@@ -494,36 +494,36 @@ impl<F: Field> Assignment<F> for MockProver<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.in_phase(FirstPhase) {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        assert!(
-            self.usable_rows.contains(&row),
-            "row={}, usable_rows={:?}, k={}",
-            row,
-            self.usable_rows,
-            self.k,
-        );
 
-        if let Some(region) = self.current_region.as_mut() {
-            region.update_extent(column.into(), row);
-            region
-                .cells
-                .entry((column.into(), row))
-                .and_modify(|count| *count += 1)
-                .or_default();
-        }
 
-        *self
-            .fixed
-            .get_mut(column.index())
-            .and_then(|v| v.get_mut(row))
-            .expect("bounds failure") = CellValue::Assigned(to().into_field().evaluate().assign()?);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn copy(
         &mut self,
@@ -531,67 +531,67 @@ impl<F: Field> Assignment<F> for MockProver<F> {
         left_row: usize,
         right_column: Column<Any>,
         right_row: usize,
-    ) -> Result<(), crate::plonk::Error> {
-        if !self.in_phase(FirstPhase) {
-            return Ok(());
-        }
+    ) -> Result<(), crate::plonk::Error> { unreachable!() 
 
-        assert!(
-            self.usable_rows.contains(&left_row) && self.usable_rows.contains(&right_row),
-            "left_row={}, right_row={}, usable_rows={:?}, k={}",
-            left_row,
-            right_row,
-            self.usable_rows,
-            self.k,
-        );
 
-        self.permutation.copy(left_column, left_row, right_column, right_row)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fill_from_row(
         &mut self,
         col: Column<Fixed>,
         from_row: usize,
         to: circuit::Value<Rational<F>>,
-    ) -> Result<(), Error> {
-        if !self.in_phase(FirstPhase) {
-            return Ok(());
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        assert!(
-            self.usable_rows.contains(&from_row),
-            "row={}, usable_rows={:?}, k={}",
-            from_row,
-            self.usable_rows,
-            self.k,
-        );
 
-        for row in self.usable_rows.clone().skip(from_row) {
-            self.assign_fixed(|| "", col, row, || to)?;
-        }
 
-        Ok(())
-    }
 
-    fn get_challenge(&self, challenge: Challenge) -> circuit::Value<F> {
-        if self.current_phase <= challenge.phase {
-            return circuit::Value::unknown();
-        }
 
-        circuit::Value::known(self.challenges[challenge.index()])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_challenge(&self, challenge: Challenge) -> circuit::Value<F> { unreachable!() 
+
+
+
+
+
+}
 
     fn push_namespace<NR, N>(&mut self, _: N)
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // TODO: Do something with namespaces :)
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, _: Option<String>) {
-        // TODO: Do something with namespaces :)
-    }
+}
+
+    fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
+
+}
 }
 
 impl<F: FromUniformBytes<64> + Ord> MockProver<F> {
@@ -601,133 +601,133 @@ impl<F: FromUniformBytes<64> + Ord> MockProver<F> {
         k: u32,
         circuit: &ConcreteCircuit,
         instance: Vec<Vec<F>>,
-    ) -> Result<Self, Error> {
-        let n = 1 << k;
+    ) -> Result<Self, Error> { unreachable!() 
 
-        let mut cs = ConstraintSystem::default();
-        #[cfg(feature = "circuit-params")]
-        let config = ConcreteCircuit::configure_with_params(&mut cs, circuit.params());
-        #[cfg(not(feature = "circuit-params"))]
-        let config = ConcreteCircuit::configure(&mut cs);
-        let cs = cs;
 
-        assert!(
-            n >= cs.minimum_rows(),
-            "n={}, minimum_rows={}, k={}",
-            n,
-            cs.minimum_rows(),
-            k,
-        );
 
-        assert_eq!(instance.len(), cs.num_instance_columns);
 
-        let instance = instance
-            .into_iter()
-            .map(|instance| {
-                assert!(
-                    instance.len() <= n - (cs.blinding_factors() + 1),
-                    "instance.len={}, n={}, cs.blinding_factors={}",
-                    instance.len(),
-                    n,
-                    cs.blinding_factors()
-                );
 
-                let mut instance_values = vec![InstanceValue::Padding; n];
-                for (idx, value) in instance.into_iter().enumerate() {
-                    instance_values[idx] = InstanceValue::Assigned(value);
-                }
 
-                instance_values
-            })
-            .collect::<Vec<_>>();
 
-        // Fixed columns contain no blinding factors.
-        let fixed = vec![vec![CellValue::Unassigned; n]; cs.num_fixed_columns];
-        let selectors = vec![vec![false; n]; cs.num_selectors];
-        // Advice columns contain blinding factors.
-        let blinding_factors = cs.blinding_factors();
-        let usable_rows = n - (blinding_factors + 1);
-        let advice = vec![
-            {
-                let mut column = vec![CellValue::Unassigned; n];
-                // Poison unusable rows.
-                for (i, cell) in column.iter_mut().enumerate().skip(usable_rows) {
-                    *cell = CellValue::Poison(i);
-                }
-                column
-            };
-            cs.num_advice_columns
-        ];
-        let permutation = permutation::keygen::Assembly::new(n, &cs.permutation);
-        let constants = cs.constants.clone();
 
-        // Use hash chain to derive deterministic challenges for testing
-        let challenges = {
-            let mut hash: [u8; 64] = blake2b(b"Halo2-MockProver").as_bytes().try_into().unwrap();
-            iter::repeat_with(|| {
-                hash = blake2b(&hash).as_bytes().try_into().unwrap();
-                F::from_uniform_bytes(&hash)
-            })
-            .take(cs.num_challenges)
-            .collect()
-        };
 
-        let mut prover = MockProver {
-            k,
-            n: n as u32,
-            cs,
-            regions: vec![],
-            current_region: None,
-            fixed,
-            advice,
-            instance,
-            selectors,
-            challenges,
-            permutation,
-            usable_rows: 0..usable_rows,
-            current_phase: FirstPhase.to_sealed(),
-        };
 
-        for current_phase in prover.cs.phases() {
-            prover.current_phase = current_phase;
-            ConcreteCircuit::FloorPlanner::synthesize(
-                &mut prover,
-                circuit,
-                config.clone(),
-                constants.clone(),
-            )?;
-        }
 
-        let (cs, selector_polys) =
-            prover.cs.directly_convert_selectors_to_fixed(prover.selectors.clone());
-        prover.cs = cs;
-        prover.fixed.extend(selector_polys.into_iter().map(|poly| {
-            let mut v = vec![CellValue::Unassigned; n];
-            for (v, p) in v.iter_mut().zip(&poly[..]) {
-                *v = CellValue::Assigned(*p);
-            }
-            v
-        }));
 
-        Ok(prover)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the content of an advice column as assigned by the circuit.
-    pub fn advice_values(&self, column: Column<Advice>) -> &[CellValue<F>] {
-        &self.advice[column.index()]
-    }
+    pub fn advice_values(&self, column: Column<Advice>) -> &[CellValue<F>] { unreachable!() 
+
+}
 
     /// Return the content of a fixed column as assigned by the circuit.
-    pub fn fixed_values(&self, column: Column<Fixed>) -> &[CellValue<F>] {
-        &self.fixed[column.index()]
-    }
+    pub fn fixed_values(&self, column: Column<Fixed>) -> &[CellValue<F>] { unreachable!() 
+
+}
 
     /// Returns `Ok(())` if this `MockProver` is satisfied, or a list of errors
     /// indicating the reasons that the circuit is not satisfied.
     /// Constraints and lookup are checked at `usable_rows`, parallelly.
-    pub fn verify(&self) -> Result<(), Vec<VerifyFailure>> {
-        self.verify_at_rows(self.usable_rows.clone(), self.usable_rows.clone())
-    }
+    pub fn verify(&self) -> Result<(), Vec<VerifyFailure>> { unreachable!() 
+
+}
 
     /// Returns `Ok(())` if this `MockProver` is satisfied, or a list of errors
     /// indicating the reasons that the circuit is not satisfied.
@@ -737,437 +737,437 @@ impl<F: FromUniformBytes<64> + Ord> MockProver<F> {
         &self,
         gate_row_ids: I,
         lookup_input_row_ids: I,
-    ) -> Result<(), Vec<VerifyFailure>> {
-        let n = self.n as i32;
+    ) -> Result<(), Vec<VerifyFailure>> { unreachable!() 
 
-        let gate_row_ids = gate_row_ids.collect::<Vec<_>>();
-        let lookup_input_row_ids = lookup_input_row_ids.collect::<Vec<_>>();
 
-        // check all the row ids are valid
-        gate_row_ids.par_iter().for_each(|row_id| {
-            if !self.usable_rows.contains(row_id) {
-                panic!("invalid gate row id {row_id}");
-            }
-        });
-        lookup_input_row_ids.par_iter().for_each(|row_id| {
-            if !self.usable_rows.contains(row_id) {
-                panic!("invalid gate row id {row_id}");
-            }
-        });
 
-        // Check that within each region, all cells used in instantiated gates have been
-        // assigned to.
-        let selector_errors = self.regions.iter().enumerate().flat_map(|(r_i, r)| {
-            r.enabled_selectors.iter().flat_map(move |(selector, at)| {
-                // Find the gates enabled by this selector
-                self.cs
-                    .gates
-                    .iter()
-                    // Assume that if a queried selector is enabled, the user wants to use the
-                    // corresponding gate in some way.
-                    //
-                    // TODO: This will trip up on the reverse case, where leaving a selector
-                    // un-enabled keeps a gate enabled. We could alternatively require that
-                    // every selector is explicitly enabled or disabled on every row? But that
-                    // seems messy and confusing.
-                    .enumerate()
-                    .filter(move |(_, g)| g.queried_selectors().contains(selector))
-                    .flat_map(move |(gate_index, gate)| {
-                        at.par_iter()
-                            .flat_map(move |selector_row| {
-                                // Selectors are queried with no rotation.
-                                let gate_row = *selector_row as i32;
 
-                                gate.queried_cells()
-                                    .iter()
-                                    .filter_map(move |cell| {
-                                        // Determine where this cell should have been assigned.
-                                        let cell_row =
-                                            ((gate_row + n + cell.rotation.0) % n) as usize;
 
-                                        match cell.column.column_type() {
-                                            Any::Instance => {
-                                                // Handle instance cells, which are not in the
-                                                // region.
-                                                let instance_value =
-                                                    &self.instance[cell.column.index()][cell_row];
-                                                match instance_value {
-                                                    InstanceValue::Assigned(_) => None,
-                                                    _ => Some(
-                                                        VerifyFailure::InstanceCellNotAssigned {
-                                                            gate: (gate_index, gate.name()).into(),
-                                                            region: (r_i, r.name.clone()).into(),
-                                                            gate_offset: *selector_row,
-                                                            column: cell.column.try_into().unwrap(),
-                                                            row: cell_row,
-                                                        },
-                                                    ),
-                                                }
-                                            }
-                                            _ => {
-                                                // Check that it was assigned!
-                                                if r.cells.contains_key(&(cell.column, cell_row))
-                                                    || gate.polynomials().par_iter().all(|expr| {
-                                                        self.cell_is_irrelevant(
-                                                            cell,
-                                                            expr,
-                                                            gate_row as usize,
-                                                        )
-                                                    })
-                                                {
-                                                    None
-                                                } else {
-                                                    Some(VerifyFailure::CellNotAssigned {
-                                                        gate: (gate_index, gate.name()).into(),
-                                                        region: (
-                                                            r_i,
-                                                            r.name.clone(),
-                                                            r.annotations.clone(),
-                                                        )
-                                                            .into(),
-                                                        gate_offset: *selector_row,
-                                                        column: cell.column,
-                                                        offset: cell_row as isize
-                                                            - r.rows.unwrap().0 as isize,
-                                                    })
-                                                }
-                                            }
-                                        }
-                                    })
-                                    .collect::<Vec<_>>()
-                            })
-                            .collect::<Vec<_>>()
-                    })
-            })
-        });
 
-        // Check that all gates are satisfied for all rows.
-        let gate_errors = self.cs.gates.iter().enumerate().flat_map(|(gate_index, gate)| {
-            let blinding_rows =
-                (self.n as usize - (self.cs.blinding_factors() + 1))..(self.n as usize);
-            (gate_row_ids.clone().into_par_iter().chain(blinding_rows.into_par_iter()))
-                .flat_map(move |row| {
-                    let row = row as i32 + n;
-                    gate.polynomials()
-                        .iter()
-                        .enumerate()
-                        .filter_map(move |(poly_index, poly)| {
-                            match poly.evaluate_lazy(
-                                &|scalar| Value::Real(scalar),
-                                &|_| panic!("virtual selectors are removed during optimization"),
-                                &util::load(n, row, &self.cs.fixed_queries, &self.fixed),
-                                &util::load(n, row, &self.cs.advice_queries, &self.advice),
-                                &util::load_instance(
-                                    n,
-                                    row,
-                                    &self.cs.instance_queries,
-                                    &self.instance,
-                                ),
-                                &|challenge| Value::Real(self.challenges[challenge.index()]),
-                                &|a| -a,
-                                &|a, b| a + b,
-                                &|a, b| a * b,
-                                &|a, scalar| a * scalar,
-                                &Value::Real(F::ZERO),
-                            ) {
-                                Value::Real(x) if x.is_zero_vartime() => None,
-                                Value::Real(_) => Some(VerifyFailure::ConstraintNotSatisfied {
-                                    constraint: (
-                                        (gate_index, gate.name()).into(),
-                                        poly_index,
-                                        gate.constraint_name(poly_index),
-                                    )
-                                        .into(),
-                                    location: FailureLocation::find_expressions(
-                                        &self.cs,
-                                        &self.regions,
-                                        (row - n) as usize,
-                                        Some(poly).into_iter(),
-                                    ),
-                                    cell_values: util::cell_values(
-                                        gate,
-                                        poly,
-                                        util::load(n, row, &self.cs.fixed_queries, &self.fixed),
-                                        util::load(n, row, &self.cs.advice_queries, &self.advice),
-                                        util::load_instance(
-                                            n,
-                                            row,
-                                            &self.cs.instance_queries,
-                                            &self.instance,
-                                        ),
-                                    ),
-                                }),
-                                Value::Poison => Some(VerifyFailure::ConstraintPoisoned {
-                                    constraint: (
-                                        (gate_index, gate.name()).into(),
-                                        poly_index,
-                                        gate.constraint_name(poly_index),
-                                    )
-                                        .into(),
-                                }),
-                            }
-                        })
-                        .collect::<Vec<_>>()
-                })
-                .collect::<Vec<_>>()
-        });
 
-        let load = |expression: &Expression<F>, row| {
-            expression.evaluate_lazy(
-                &|scalar| Value::Real(scalar),
-                &|_| panic!("virtual selectors are removed during optimization"),
-                &|query| {
-                    self.fixed[query.column_index]
-                        [(row as i32 + n + query.rotation.0) as usize % n as usize]
-                        .into()
-                },
-                &|query| {
-                    self.advice[query.column_index]
-                        [(row as i32 + n + query.rotation.0) as usize % n as usize]
-                        .into()
-                },
-                &|query| {
-                    Value::Real(
-                        self.instance[query.column_index]
-                            [(row as i32 + n + query.rotation.0) as usize % n as usize]
-                            .value(),
-                    )
-                },
-                &|challenge| Value::Real(self.challenges[challenge.index()]),
-                &|a| -a,
-                &|a, b| a + b,
-                &|a, b| a * b,
-                &|a, scalar| a * scalar,
-                &Value::Real(F::ZERO),
-            )
-        };
 
-        let mut cached_table = Vec::new();
-        let mut cached_table_identifier = Vec::new();
-        // Check that all lookups exist in their respective tables.
-        let lookup_errors =
-            self.cs.lookups.iter().enumerate().flat_map(|(lookup_index, lookup)| {
-                assert!(lookup.table_expressions.len() == lookup.input_expressions.len());
-                assert!(self.usable_rows.end > 0);
 
-                // We optimize on the basis that the table might have been filled so that the
-                // last usable row now has the fill contents (it doesn't
-                // matter if there was no filling). Note that this "fill
-                // row" necessarily exists in the table, and we use that fact to
-                // slightly simplify the optimization: we're only trying to check that all input
-                // rows are contained in the table, and so we can safely
-                // just drop input rows that match the fill row.
-                let fill_row: Vec<_> = lookup
-                    .table_expressions
-                    .iter()
-                    .map(move |c| load(c, self.usable_rows.end - 1))
-                    .collect();
 
-                let table_identifier =
-                    lookup.table_expressions.iter().map(Expression::identifier).collect::<Vec<_>>();
-                if table_identifier != cached_table_identifier {
-                    cached_table_identifier = table_identifier;
 
-                    // In the real prover, the lookup expressions are never enforced on
-                    // unusable rows, due to the (1 - (l_last(X) + l_blind(X))) term.
-                    cached_table = self
-                        .usable_rows
-                        .clone()
-                        .into_par_iter()
-                        .filter_map(|table_row| {
-                            let t = lookup
-                                .table_expressions
-                                .iter()
-                                .map(move |c| load(c, table_row))
-                                .collect();
 
-                            if t != fill_row {
-                                Some(t)
-                            } else {
-                                None
-                            }
-                        })
-                        .collect();
-                    cached_table.par_sort_unstable();
-                }
-                let table = &cached_table;
 
-                let mut inputs: Vec<(Vec<_>, usize)> = lookup_input_row_ids
-                    .clone()
-                    .into_par_iter()
-                    .filter_map(|input_row| {
-                        let t = lookup
-                            .input_expressions
-                            .iter()
-                            .map(move |c| load(c, input_row))
-                            .collect();
 
-                        if t != fill_row {
-                            // Also keep track of the original input row, since we're going to
-                            // sort.
-                            Some((t, input_row))
-                        } else {
-                            None
-                        }
-                    })
-                    .collect();
-                inputs.par_sort_unstable();
 
-                inputs
-                    .par_iter()
-                    .filter_map(move |(input, input_row)| {
-                        if table.binary_search(input).is_err() {
-                            Some(VerifyFailure::Lookup {
-                                name: lookup.name.clone(),
-                                lookup_index,
-                                location: FailureLocation::find_expressions(
-                                    &self.cs,
-                                    &self.regions,
-                                    *input_row,
-                                    lookup.input_expressions.iter(),
-                                ),
-                            })
-                        } else {
-                            None
-                        }
-                    })
-                    .collect::<Vec<_>>()
-            });
 
-        let mapping = self.permutation.mapping();
-        // Check that permutations preserve the original values of the cells.
-        let perm_errors = {
-            // Original values of columns involved in the permutation.
-            let original = |column, row| {
-                self.cs
-                    .permutation
-                    .get_columns()
-                    .get(column)
-                    .map(|c: &Column<Any>| match c.column_type() {
-                        Any::Advice(_) => self.advice[c.index()][row],
-                        Any::Fixed => self.fixed[c.index()][row],
-                        Any::Instance => {
-                            let cell: &InstanceValue<F> = &self.instance[c.index()][row];
-                            CellValue::Assigned(cell.value())
-                        }
-                    })
-                    .unwrap()
-            };
 
-            // Iterate over each column of the permutation
-            mapping.enumerate().flat_map(move |(column, values)| {
-                // Iterate over each row of the column to check that the cell's
-                // value is preserved by the mapping.
-                values
-                    .enumerate()
-                    .filter_map(move |(row, cell)| {
-                        let original_cell = original(column, row);
-                        let permuted_cell = original(cell.0, cell.1);
-                        if original_cell == permuted_cell {
-                            None
-                        } else {
-                            let columns = self.cs.permutation.get_columns();
-                            let column = columns.get(column).unwrap();
-                            Some(VerifyFailure::Permutation {
-                                column: (*column).into(),
-                                location: FailureLocation::find(
-                                    &self.regions,
-                                    row,
-                                    Some(column).into_iter().cloned().collect(),
-                                ),
-                            })
-                        }
-                    })
-                    .collect::<Vec<_>>()
-            })
-        };
 
-        let mut errors: Vec<_> = iter::empty()
-            .chain(selector_errors)
-            .chain(gate_errors)
-            .chain(lookup_errors)
-            .chain(perm_errors)
-            .collect();
-        if errors.is_empty() {
-            Ok(())
-        } else {
-            // Remove any duplicate `ConstraintPoisoned` errors (we check all unavailable
-            // rows in case the trigger is row-specific, but the error message only points
-            // at the constraint).
-            errors.dedup_by(|a, b| match (a, b) {
-                (
-                    a @ VerifyFailure::ConstraintPoisoned { .. },
-                    b @ VerifyFailure::ConstraintPoisoned { .. },
-                ) => a == b,
-                _ => false,
-            });
-            Err(errors)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Checks if the given expression is guaranteed to be constantly zero at the
     // given offset.
-    fn expr_is_constantly_zero(&self, expr: &Expression<F>, offset: usize) -> bool {
-        match expr {
-            Expression::Constant(constant) => constant.is_zero().into(),
-            Expression::Selector(selector) => !self.selectors[selector.0][offset],
-            Expression::Fixed(query) => match self.fixed[query.column_index][offset] {
-                CellValue::Assigned(value) => value.is_zero().into(),
-                _ => false,
-            },
-            Expression::Scaled(e, factor) => {
-                factor.is_zero().into() || self.expr_is_constantly_zero(e, offset)
-            }
-            Expression::Sum(e1, e2) => {
-                self.expr_is_constantly_zero(e1, offset) && self.expr_is_constantly_zero(e2, offset)
-            }
-            Expression::Product(e1, e2) => {
-                self.expr_is_constantly_zero(e1, offset) || self.expr_is_constantly_zero(e2, offset)
-            }
-            _ => false,
-        }
-    }
+    fn expr_is_constantly_zero(&self, expr: &Expression<F>, offset: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Verify that the value of the given cell within the given expression is
     // irrelevant to the evaluation of the expression. This may be because
     // the cell is always multiplied by an expression that evaluates to 0, or
     // because the cell is not being queried in the expression at all.
-    fn cell_is_irrelevant(&self, cell: &VirtualCell, expr: &Expression<F>, offset: usize) -> bool {
-        // Check if a given query (defined by its columnd and rotation, since we
-        // want this function to support different query types) is equal to `cell`.
-        let eq_query = |query_column: usize, query_rotation: Rotation, col_type: Any| {
-            cell.column.index() == query_column
-                && cell.column.column_type() == &col_type
-                && query_rotation == cell.rotation
-        };
-        match expr {
-            Expression::Constant(_) | Expression::Selector(_) => true,
-            Expression::Fixed(query) => !eq_query(query.column_index, query.rotation(), Any::Fixed),
-            Expression::Advice(query) => !eq_query(
-                query.column_index,
-                query.rotation(),
-                Any::Advice(Advice::new(query.phase)),
-            ),
-            Expression::Instance(query) => {
-                !eq_query(query.column_index, query.rotation(), Any::Instance)
-            }
-            Expression::Challenge(_) => true,
-            Expression::Negated(e) => self.cell_is_irrelevant(cell, e, offset),
-            Expression::Sum(e1, e2) => {
-                self.cell_is_irrelevant(cell, e1, offset)
-                    && self.cell_is_irrelevant(cell, e2, offset)
-            }
-            Expression::Product(e1, e2) => {
-                (self.expr_is_constantly_zero(e1, offset)
-                    || self.expr_is_constantly_zero(e2, offset))
-                    || (self.cell_is_irrelevant(cell, e1, offset)
-                        && self.cell_is_irrelevant(cell, e2, offset))
-            }
-            Expression::Scaled(e, factor) => {
-                factor.is_zero().into() || self.cell_is_irrelevant(cell, e, offset)
-            }
-        }
-    }
+    fn cell_is_irrelevant(&self, cell: &VirtualCell, expr: &Expression<F>, offset: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Panics if the circuit being checked by this `MockProver` is not
     /// satisfied.
@@ -1179,15 +1179,15 @@ impl<F: FromUniformBytes<64> + Ord> MockProver<F> {
     /// ```text
     /// assert_eq!(prover.verify(), Ok(()));
     /// ```
-    pub fn assert_satisfied(&self) {
-        if let Err(errs) = self.verify() {
-            for err in errs {
-                err.emit(self);
-                eprintln!();
-            }
-            panic!("circuit was not satisfied");
-        }
-    }
+    pub fn assert_satisfied(&self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Panics if the circuit being checked by this `MockProver` is not
     /// satisfied.
@@ -1206,55 +1206,55 @@ impl<F: FromUniformBytes<64> + Ord> MockProver<F> {
         &self,
         gate_row_ids: I,
         lookup_input_row_ids: I,
-    ) {
-        if let Err(errs) = self.verify_at_rows(gate_row_ids, lookup_input_row_ids) {
-            for err in errs {
-                err.emit(self);
-                eprintln!();
-            }
-            panic!("circuit was not satisfied");
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the constraint system
-    pub fn cs(&self) -> &ConstraintSystem<F> {
-        &self.cs
-    }
+    pub fn cs(&self) -> &ConstraintSystem<F> { unreachable!() 
+
+}
 
     /// Returns the usable rows
-    pub fn usable_rows(&self) -> &Range<usize> {
-        &self.usable_rows
-    }
+    pub fn usable_rows(&self) -> &Range<usize> { unreachable!() 
+
+}
 
     /// Returns the list of Advice Columns used within a MockProver instance and
     /// the associated values contained on each Cell.
-    pub fn advice(&self) -> &Vec<Vec<CellValue<F>>> {
-        &self.advice
-    }
+    pub fn advice(&self) -> &Vec<Vec<CellValue<F>>> { unreachable!() 
+
+}
 
     /// Returns the list of Fixed Columns used within a MockProver instance and
     /// the associated values contained on each Cell.
-    pub fn fixed(&self) -> &Vec<Vec<CellValue<F>>> {
-        &self.fixed
-    }
+    pub fn fixed(&self) -> &Vec<Vec<CellValue<F>>> { unreachable!() 
+
+}
 
     /// Returns the list of Selector Columns used within a MockProver instance
     /// and the associated values contained on each Cell.
-    pub fn selectors(&self) -> &Vec<Vec<bool>> {
-        &self.selectors
-    }
+    pub fn selectors(&self) -> &Vec<Vec<bool>> { unreachable!() 
+
+}
 
     /// Returns the list of Instance Columns used within a MockProver instance
     /// and the associated values contained on each Cell.
-    pub fn instance(&self) -> &Vec<Vec<InstanceValue<F>>> {
-        &self.instance
-    }
+    pub fn instance(&self) -> &Vec<Vec<InstanceValue<F>>> { unreachable!() 
+
+}
 
     /// Returns the permutation argument (`Assembly`) used within a MockProver
     /// instance.
-    pub fn permutation(&self) -> &Assembly {
-        &self.permutation
-    }
+    pub fn permutation(&self) -> &Assembly { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

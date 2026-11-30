@@ -17,18 +17,18 @@ impl ArgFlags {
         self.0 & setting.bit() != 0
     }
 
-    pub(crate) fn insert(&mut self, other: Self) {
-        self.0 |= other.0;
-    }
+    pub(crate) fn insert(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl std::ops::BitOr for ArgFlags {
     type Output = Self;
 
-    fn bitor(mut self, rhs: Self) -> Self::Output {
-        self.insert(rhs);
-        self
-    }
+    fn bitor(mut self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 /// Various settings that apply to arguments and may be set, unset, and checked via getter/setter

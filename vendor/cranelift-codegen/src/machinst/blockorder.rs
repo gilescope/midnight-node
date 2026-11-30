@@ -132,12 +132,12 @@ impl LoweredBlock {
     }
 
     /// The associated out-edge successor, if this is a critical edge.
-    pub fn out_edge(&self) -> Option<Block> {
-        match self {
-            &LoweredBlock::CriticalEdge { succ, .. } => Some(succ),
-            &LoweredBlock::Orig { .. } => None,
-        }
-    }
+    pub fn out_edge(&self) -> Option<Block> { unreachable!() 
+
+
+
+
+}
 }
 
 impl BlockLoweringOrder {

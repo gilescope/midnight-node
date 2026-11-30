@@ -58,9 +58,9 @@ pub struct ClientCertVerified(());
 
 impl ClientCertVerified {
     /// Make a `ClientCertVerified`
-    pub fn assertion() -> Self {
-        Self(())
-    }
+    pub fn assertion() -> Self { unreachable!() 
+
+}
 }
 
 /// Something that can verify a server certificate chain, and verify
@@ -160,16 +160,16 @@ pub trait ServerCertVerifier: Debug + Send + Sync {
 pub trait ClientCertVerifier: Debug + Send + Sync {
     /// Returns `true` to enable the server to request a client certificate and
     /// `false` to skip requesting a client certificate. Defaults to `true`.
-    fn offer_client_auth(&self) -> bool {
-        true
-    }
+    fn offer_client_auth(&self) -> bool { unreachable!() 
+
+}
 
     /// Return `true` to require a client certificate and `false` to make
     /// client authentication optional.
     /// Defaults to `self.offer_client_auth()`.
-    fn client_auth_mandatory(&self) -> bool {
-        self.offer_client_auth()
-    }
+    fn client_auth_mandatory(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the [`DistinguishedName`] [subjects] that the server will hint to clients to
     /// identify acceptable authentication trust anchors.
@@ -269,9 +269,9 @@ pub trait ClientCertVerifier: Debug + Send + Sync {
 
     /// Returns whether this verifier requires raw public keys as defined
     /// in [RFC 7250](https://tools.ietf.org/html/rfc7250).
-    fn requires_raw_public_keys(&self) -> bool {
-        false
-    }
+    fn requires_raw_public_keys(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Turns off client authentication.
@@ -288,40 +288,40 @@ impl ClientCertVerifier for NoClientAuth {
         false
     }
 
-    fn root_hint_subjects(&self) -> &[DistinguishedName] {
-        unimplemented!();
-    }
+    fn root_hint_subjects(&self) -> &[DistinguishedName] { unreachable!() 
+
+}
 
     fn verify_client_cert(
         &self,
         _end_entity: &CertificateDer<'_>,
         _intermediates: &[CertificateDer<'_>],
         _now: UnixTime,
-    ) -> Result<ClientCertVerified, Error> {
-        unimplemented!();
-    }
+    ) -> Result<ClientCertVerified, Error> { unreachable!() 
+
+}
 
     fn verify_tls12_signature(
         &self,
         _message: &[u8],
         _cert: &CertificateDer<'_>,
         _dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> {
-        unimplemented!();
-    }
+    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
+
+}
 
     fn verify_tls13_signature(
         &self,
         _message: &[u8],
         _cert: &CertificateDer<'_>,
         _dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> {
-        unimplemented!();
-    }
+    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
 
-    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
-        unimplemented!();
-    }
+}
+
+    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> { unreachable!() 
+
+}
 }
 
 /// This type combines a [`SignatureScheme`] and a signature payload produced with that scheme.

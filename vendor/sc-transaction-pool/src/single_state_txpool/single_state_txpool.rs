@@ -83,9 +83,9 @@ struct ReadyPoll<T, Block: BlockT> {
 }
 
 impl<T, Block: BlockT> Default for ReadyPoll<T, Block> {
-	fn default() -> Self {
-		Self { updated_at: NumberFor::<Block>::zero(), pollers: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, Block: BlockT> ReadyPoll<T, Block> {
@@ -151,33 +151,33 @@ where
 		best_block_hash: Block::Hash,
 		finalized_hash: Block::Hash,
 		options: graph::Options,
-	) -> (Self, Pin<Box<dyn Future<Output = ()> + Send>>) {
-		let pool = Arc::new(graph::Pool::new_with_staticly_sized_rotator(
-			options,
-			true.into(),
-			pool_api.clone(),
-		));
-		let (revalidation_queue, background_task) = revalidation::RevalidationQueue::new_background(
-			pool_api.clone(),
-			pool.clone(),
-			finalized_hash,
-		);
-		(
-			Self {
-				api: pool_api,
-				pool,
-				revalidation_queue: Arc::new(revalidation_queue),
-				revalidation_strategy: Arc::new(Mutex::new(RevalidationStrategy::Always)),
-				ready_poll: Default::default(),
-				metrics: Default::default(),
-				enactment_state: Arc::new(Mutex::new(EnactmentState::new(
-					best_block_hash,
-					finalized_hash,
-				))),
-			},
-			background_task,
-		)
-	}
+	) -> (Self, Pin<Box<dyn Future<Output = ()> + Send>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create new basic transaction pool with provided api and custom
 	/// revalidation type.
@@ -235,14 +235,14 @@ where
 	}
 
 	/// Gets shared reference to the underlying pool.
-	pub fn pool(&self) -> &Arc<graph::Pool<PoolApi, ()>> {
-		&self.pool
-	}
+	pub fn pool(&self) -> &Arc<graph::Pool<PoolApi, ()>> { unreachable!() 
+
+}
 
 	/// Get access to the underlying api
-	pub fn api(&self) -> &PoolApi {
-		&self.api
-	}
+	pub fn api(&self) -> &PoolApi { unreachable!() 
+
+}
 
 	async fn ready_at_with_timeout_internal(
 		&self,

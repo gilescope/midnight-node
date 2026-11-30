@@ -264,9 +264,9 @@ impl<F: Field> Region<'_, F> {
         A: Fn() -> AR,
         AR: Into<String>,
         T: Into<Column<Any>>,
-    {
-        self.region.name_column(&|| annotation().into(), column.into());
-    }
+    { unreachable!() 
+
+}
 
     /// Assign an advice column value (witness).
     ///
@@ -349,21 +349,21 @@ impl<F: Field> Region<'_, F> {
     where
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        let (cell, value) = self.region.assign_advice_from_instance(
-            &|| annotation().into(),
-            instance,
-            row,
-            advice,
-            offset,
-        )?;
+    { unreachable!() 
 
-        Ok(AssignedCell {
-            value,
-            cell,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value of the instance column's cell at absolute location
     /// `row`.
@@ -376,9 +376,9 @@ impl<F: Field> Region<'_, F> {
         &mut self,
         instance: Column<Instance>,
         row: usize,
-    ) -> Result<Value<F>, Error> {
-        self.region.instance_value(instance, row)
-    }
+    ) -> Result<Value<F>, Error> { unreachable!() 
+
+}
 
     /// Assign a fixed value.
     ///
@@ -583,9 +583,9 @@ impl<'a, F: Field, L: Layouter<F> + 'a> Layouter<F> for NamespacedLayouter<'a, F
         A: FnMut(Table<'_, F>) -> Result<(), Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        self.0.assign_table(name, assignment)
-    }
+    { unreachable!() 
+
+}
 
     fn constrain_instance(
         &mut self,
@@ -596,9 +596,9 @@ impl<'a, F: Field, L: Layouter<F> + 'a> Layouter<F> for NamespacedLayouter<'a, F
         self.0.constrain_instance(cell, column, row)
     }
 
-    fn get_challenge(&self, challenge: Challenge) -> Value<F> {
-        self.0.get_challenge(challenge)
-    }
+    fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
+
+}
 
     fn get_root(&mut self) -> &mut Self::Root {
         self.0.get_root()
@@ -608,11 +608,11 @@ impl<'a, F: Field, L: Layouter<F> + 'a> Layouter<F> for NamespacedLayouter<'a, F
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        panic!("Only the root's push_namespace should be called");
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, _gadget_name: Option<String>) {
-        panic!("Only the root's pop_namespace should be called");
-    }
+}
+
+    fn pop_namespace(&mut self, _gadget_name: Option<String>) { unreachable!() 
+
+}
 }

@@ -42,99 +42,99 @@ impl Type<Postgres> for PgBox {
 }
 
 impl PgHasArrayType for PgBox {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_box")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgBox {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgBox::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgBox::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgBox {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("box"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
+
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for PgBox {
     type Err = BoxDynError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let sanitised = s.replace(['(', ')', '[', ']', ' '], "");
-        let mut parts = sanitised.split(',');
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let upper_right_x = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get upper_right_x from {}", ERROR, s))?;
 
-        let upper_right_y = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get upper_right_y from {}", ERROR, s))?;
 
-        let lower_left_x = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get lower_left_x from {}", ERROR, s))?;
 
-        let lower_left_y = parts
-            .next()
-            .and_then(|s| s.parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get lower_left_y from {}", ERROR, s))?;
 
-        if parts.next().is_some() {
-            return Err(format!("{}: too many numbers inputted in {}", ERROR, s).into());
-        }
 
-        Ok(PgBox {
-            upper_right_x,
-            upper_right_y,
-            lower_left_x,
-            lower_left_y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgBox {
-    fn from_bytes(mut bytes: &[u8]) -> Result<PgBox, BoxDynError> {
-        let upper_right_x = bytes.get_f64();
-        let upper_right_y = bytes.get_f64();
-        let lower_left_x = bytes.get_f64();
-        let lower_left_y = bytes.get_f64();
+    fn from_bytes(mut bytes: &[u8]) -> Result<PgBox, BoxDynError> { unreachable!() 
 
-        Ok(PgBox {
-            upper_right_x,
-            upper_right_y,
-            lower_left_x,
-            lower_left_y,
-        })
-    }
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> {
-        let min_x = &self.upper_right_x.min(self.lower_left_x);
-        let min_y = &self.upper_right_y.min(self.lower_left_y);
-        let max_x = &self.upper_right_x.max(self.lower_left_x);
-        let max_y = &self.upper_right_y.max(self.lower_left_y);
 
-        buff.extend_from_slice(&max_x.to_be_bytes());
-        buff.extend_from_slice(&max_y.to_be_bytes());
-        buff.extend_from_slice(&min_x.to_be_bytes());
-        buff.extend_from_slice(&min_y.to_be_bytes());
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {

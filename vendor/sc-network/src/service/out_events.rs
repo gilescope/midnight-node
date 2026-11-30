@@ -100,9 +100,9 @@ pub struct Sender {
 }
 
 impl fmt::Debug for Sender {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_tuple("Sender").finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for Sender {
@@ -138,9 +138,9 @@ impl Stream for Receiver {
 }
 
 impl fmt::Debug for Receiver {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_tuple("Receiver").finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for Receiver {
@@ -228,11 +228,11 @@ impl OutChannels {
 }
 
 impl fmt::Debug for OutChannels {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_struct("OutChannels")
-			.field("num_channels", &self.event_streams.len())
-			.finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone)]

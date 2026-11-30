@@ -136,24 +136,24 @@ impl<'cmd, 'writer> HelpTemplate<'cmd, 'writer> {
     }
 
     #[cfg(feature = "unstable-v5")]
-    fn term_w(cmd: &'cmd Command) -> usize {
-        let term_w = match cmd.get_term_width() {
-            Some(0) => usize::MAX,
-            Some(w) => w,
-            None => {
-                let (current_width, _h) = dimensions();
-                current_width.unwrap_or(usize::MAX)
-            }
-        };
+    fn term_w(cmd: &'cmd Command) -> usize { unreachable!() 
 
-        let max_term_w = match cmd.get_max_term_width() {
-            Some(0) => usize::MAX,
-            Some(mw) => mw,
-            None => 100,
-        };
 
-        cmp::min(term_w, max_term_w)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write help to stream for the parser in the format defined by the template.
     ///

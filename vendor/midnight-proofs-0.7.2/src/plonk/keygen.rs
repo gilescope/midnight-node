@@ -35,18 +35,18 @@ pub(crate) fn create_domain<F, ConcreteCircuit>(
 where
     F: WithSmallOrderMulGroup<3>,
     ConcreteCircuit: Circuit<F>,
-{
-    let mut cs = ConstraintSystem::default();
-    #[cfg(feature = "circuit-params")]
-    let config = ConcreteCircuit::configure_with_params(&mut cs, params);
-    #[cfg(not(feature = "circuit-params"))]
-    let config = ConcreteCircuit::configure(&mut cs);
+{ unreachable!() 
 
-    let degree = cs.degree();
 
-    let domain = EvaluationDomain::new(degree as u32, k);
 
-    (domain, cs, config)
+
+
+
+
+
+
+
+
 }
 
 /// Assembly to be used in circuit synthesis.
@@ -66,36 +66,36 @@ impl<F: Field> Assignment<F> for Assembly<F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // Do nothing; we don't care about regions in this context.
-    }
+    { unreachable!() 
 
-    fn exit_region(&mut self) {
-        // Do nothing; we don't care about regions in this context.
-    }
+}
+
+    fn exit_region(&mut self) { unreachable!() 
+
+}
 
     fn enable_selector<A, AR>(&mut self, _: A, selector: &Selector, row: usize) -> Result<(), Error>
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.usable_rows.contains(&row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
+    { unreachable!() 
 
-        self.selectors[selector.0][row] = true;
 
-        Ok(())
-    }
 
-    fn query_instance(&self, _: Column<Instance>, row: usize) -> Result<Value<F>, Error> {
-        if !self.usable_rows.contains(&row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
 
-        // There is no instance in this context.
-        Ok(Value::unknown())
-    }
+
+
+
+}
+
+    fn query_instance(&self, _: Column<Instance>, row: usize) -> Result<Value<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn assign_advice<V, VR, A, AR>(
         &mut self,
@@ -109,10 +109,10 @@ impl<F: Field> Assignment<F> for Assembly<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // We only care about fixed columns here
-        Ok(())
-    }
+    { unreachable!() 
+
+
+}
 
     fn assign_fixed<V, VR, A, AR>(
         &mut self,
@@ -126,19 +126,19 @@ impl<F: Field> Assignment<F> for Assembly<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.usable_rows.contains(&row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
+    { unreachable!() 
 
-        *self
-            .fixed
-            .get_mut(column.index())
-            .and_then(|v| v.get_mut(row))
-            .ok_or(Error::BoundsFailure)? = to().into_field().assign()?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn copy(
         &mut self,
@@ -146,62 +146,62 @@ impl<F: Field> Assignment<F> for Assembly<F> {
         left_row: usize,
         right_column: Column<Any>,
         right_row: usize,
-    ) -> Result<(), Error> {
-        if !self.usable_rows.contains(&left_row) || !self.usable_rows.contains(&right_row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        self.permutation.copy(left_column, left_row, right_column, right_row)
-    }
+
+
+
+
+}
 
     fn fill_from_row(
         &mut self,
         column: Column<Fixed>,
         from_row: usize,
         to: Value<Rational<F>>,
-    ) -> Result<(), Error> {
-        if !self.usable_rows.contains(&from_row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        let col = self.fixed.get_mut(column.index()).ok_or(Error::BoundsFailure)?;
 
-        let filler = to.assign()?;
-        for row in self.usable_rows.clone().skip(from_row) {
-            col[row] = filler;
-        }
 
-        Ok(())
-    }
 
-    fn get_challenge(&self, _: Challenge) -> Value<F> {
-        Value::unknown()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn get_challenge(&self, _: Challenge) -> Value<F> { unreachable!() 
+
+}
 
     fn annotate_column<A, AR>(&mut self, _annotation: A, _column: Column<Any>)
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // Do nothing
-    }
+    { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, _: N)
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // Do nothing; we don't care about namespaces in this context.
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, _: Option<String>) {
-        // Do nothing; we don't care about namespaces in this context.
-    }
+}
+
+    fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
+
+}
 }
 
 /// Compute the minimal `k` to compute a circuit.
-pub fn k_from_circuit<F: Ord + Field + FromUniformBytes<64>, C: Circuit<F>>(circuit: &C) -> u32 {
-    cost_model_options(circuit).min_k as u32
+pub fn k_from_circuit<F: Ord + Field + FromUniformBytes<64>, C: Circuit<F>>(circuit: &C) -> u32 { unreachable!() 
+
 }
 
 /// Generates a `VerifyingKey` from a `Circuit` instance.
@@ -217,14 +217,14 @@ where
     F: WithSmallOrderMulGroup<3> + FromUniformBytes<64> + Ord,
     CS: PolynomialCommitmentScheme<F>,
     ConcreteCircuit: Circuit<F>,
-{
-    let k = k_from_circuit(circuit);
+{ unreachable!() 
 
-    if params.max_k() != k {
-        return Err(Error::SrsError(params.max_k() as usize, k as usize));
-    }
 
-    keygen_vk_with_k(params, circuit, k)
+
+
+
+
+
 }
 
 /// Generate a `VerifyingKey` from an instance of `Circuit`.
@@ -237,57 +237,57 @@ where
     F: WithSmallOrderMulGroup<3> + FromUniformBytes<64> + Ord,
     CS: PolynomialCommitmentScheme<F>,
     ConcreteCircuit: Circuit<F>,
-{
-    if params.max_k() < k {
-        return Err(Error::NotEnoughRowsAvailable {
-            current_k: params.max_k(),
-        });
-    }
+{ unreachable!() 
 
-    let (domain, cs, config) = create_domain::<F, ConcreteCircuit>(
-        k,
-        #[cfg(feature = "circuit-params")]
-        circuit.params(),
-    );
 
-    if (domain.n as usize) < cs.minimum_rows() {
-        return Err(Error::not_enough_rows_available(domain.k()));
-    }
 
-    let mut assembly: Assembly<F> = Assembly {
-        k: domain.k(),
-        fixed: vec![domain.empty_lagrange_rational(); cs.num_fixed_columns],
-        permutation: permutation::keygen::Assembly::new(domain.n as usize, &cs.permutation),
-        selectors: vec![vec![false; domain.n as usize]; cs.num_selectors],
-        usable_rows: 0..domain.n as usize - (cs.blinding_factors() + 1),
-        _marker: std::marker::PhantomData,
-    };
 
-    // Synthesize the circuit to obtain URS
-    ConcreteCircuit::FloorPlanner::synthesize(
-        &mut assembly,
-        circuit,
-        config,
-        cs.constants.clone(),
-    )?;
 
-    let mut fixed = batch_invert_rational(assembly.fixed);
-    // After this, the ConstraintSystem should not have any selectors: `verify` does
-    // not need them, and `keygen_pk` regenerates `cs` from scratch anyways.
-    let selectors = std::mem::take(&mut assembly.selectors);
-    let (cs, selector_polys) = cs.directly_convert_selectors_to_fixed(selectors);
-    fixed.extend(selector_polys.into_iter().map(|poly| domain.lagrange_from_vec(poly)));
 
-    let permutation_vk = assembly.permutation.build_vk(params, &domain, &cs.permutation);
 
-    let fixed_commitments = fixed.iter().map(|poly| CS::commit_lagrange(params, poly)).collect();
 
-    Ok(VerifyingKey::from_parts(
-        domain,
-        fixed_commitments,
-        permutation_vk,
-        cs,
-    ))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate a `ProvingKey` from a `VerifyingKey` and an instance of `Circuit`.
@@ -299,61 +299,61 @@ where
     F: WithSmallOrderMulGroup<3>,
     CS: PolynomialCommitmentScheme<F>,
     ConcreteCircuit: Circuit<F>,
-{
-    let mut cs = ConstraintSystem::default();
-    #[cfg(feature = "circuit-params")]
-    let config = ConcreteCircuit::configure_with_params(&mut cs, circuit.params());
-    #[cfg(not(feature = "circuit-params"))]
-    let config = ConcreteCircuit::configure(&mut cs);
+{ unreachable!() 
 
-    let cs = cs;
 
-    let n = vk.domain.n as usize;
-    let mut assembly: Assembly<F> = Assembly {
-        k: vk.domain.k(),
-        fixed: vec![vk.domain.empty_lagrange_rational(); cs.num_fixed_columns],
-        permutation: permutation::keygen::Assembly::new(n, &cs.permutation),
-        selectors: vec![vec![false; n]; cs.num_selectors],
-        usable_rows: 0..n - (cs.blinding_factors() + 1),
-        _marker: std::marker::PhantomData,
-    };
 
-    // Synthesize the circuit to obtain URS
-    ConcreteCircuit::FloorPlanner::synthesize(
-        &mut assembly,
-        circuit,
-        config,
-        cs.constants.clone(),
-    )?;
 
-    let mut fixed = batch_invert_rational(assembly.fixed);
-    let (cs, selector_polys) = cs.directly_convert_selectors_to_fixed(assembly.selectors);
-    fixed.extend(selector_polys.into_iter().map(|poly| vk.domain.lagrange_from_vec(poly)));
 
-    let fixed_polys: Vec<_> =
-        fixed.par_iter().map(|poly| vk.domain.lagrange_to_coeff(poly.clone())).collect();
 
-    let fixed_cosets = fixed_polys
-        .par_iter()
-        .map(|poly| vk.domain.coeff_to_extended(poly.clone()))
-        .collect();
 
-    let permutation_pk = assembly.permutation.build_pk::<F>(&vk.domain, &cs.permutation);
 
-    let [l0, l_last, l_active_row] = compute_lagrange_polys(&vk, &cs);
-    // Compute the optimized evaluation data structure
-    let ev = Evaluator::new(&vk.cs);
-    Ok(ProvingKey {
-        vk,
-        l0,
-        l_last,
-        l_active_row,
-        fixed_values: fixed,
-        fixed_polys,
-        fixed_cosets,
-        permutation: permutation_pk,
-        ev,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn compute_lagrange_polys<F, CS>(

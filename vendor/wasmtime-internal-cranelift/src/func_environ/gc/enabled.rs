@@ -67,13 +67,13 @@ fn unbarriered_load_gc_ref(
     ty: WasmHeapType,
     ptr_to_gc_ref: ir::Value,
     flags: ir::MemFlags,
-) -> WasmResult<ir::Value> {
-    debug_assert!(ty.is_vmgcref_type());
-    let gc_ref = builder.ins().load(ir::types::I32, flags, ptr_to_gc_ref, 0);
-    if ty != WasmHeapType::I31 {
-        builder.declare_value_needs_stack_map(gc_ref);
-    }
-    Ok(gc_ref)
+) -> WasmResult<ir::Value> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg_attr(
@@ -1413,72 +1413,72 @@ impl FuncEnvironment<'_> {
         builder: &mut FunctionBuilder,
         ty: WasmRefType,
         gc_ref: ir::Value,
-    ) -> ir::Value {
-        assert_eq!(builder.func.dfg.value_type(gc_ref), ir::types::I32);
-        assert!(ty.is_vmgcref_type_and_not_i31());
+    ) -> ir::Value { unreachable!() 
 
-        let might_be_i31 = match ty.heap_type {
-            // If we are definitely dealing with an i31, we shouldn't be
-            // emitting dynamic checks for it, and the caller shouldn't call
-            // this function. Should have been caught by the assertion at the
-            // start of the function.
-            WasmHeapType::I31 => unreachable!(),
 
-            // Could potentially be an i31.
-            WasmHeapType::Any | WasmHeapType::Eq => true,
 
-            // If it is definitely a struct, array, or uninhabited type, then it
-            // is definitely not an i31.
-            WasmHeapType::Array
-            | WasmHeapType::ConcreteArray(_)
-            | WasmHeapType::Struct
-            | WasmHeapType::ConcreteStruct(_)
-            | WasmHeapType::None => false,
 
-            // Despite being a different type hierarchy, this *could* be an
-            // `i31` if it is the result of
-            //
-            //     (extern.convert_any (ref.i31 ...))
-            WasmHeapType::Extern => true,
 
-            // Can only ever be `null`.
-            WasmHeapType::NoExtern => false,
 
-            WasmHeapType::Exn | WasmHeapType::ConcreteExn(_) | WasmHeapType::NoExn => false,
 
-            // Wrong type hierarchy, and also funcrefs are not GC-managed
-            // types. Should have been caught by the assertion at the start of
-            // the function.
-            WasmHeapType::Func | WasmHeapType::ConcreteFunc(_) | WasmHeapType::NoFunc => {
-                unreachable!()
-            }
-            WasmHeapType::Cont | WasmHeapType::ConcreteCont(_) | WasmHeapType::NoCont => {
-                unreachable!()
-            }
-        };
 
-        match (ty.nullable, might_be_i31) {
-            // This GC reference statically cannot be null nor an i31. (Let
-            // Cranelift's optimizer const-propagate this value and erase any
-            // unnecessary control flow resulting from branching on this value.)
-            (false, false) => builder.ins().iconst(ir::types::I32, 0),
 
-            // This GC reference is always non-null, but might be an i31.
-            (false, true) => builder.ins().band_imm(gc_ref, i64::from(I31_DISCRIMINANT)),
 
-            // This GC reference might be null, but can never be an i31.
-            (true, false) => builder.ins().icmp_imm(IntCC::Equal, gc_ref, 0),
 
-            // Fully general case: this GC reference could be either null or an
-            // i31.
-            (true, true) => {
-                let is_i31 = builder.ins().band_imm(gc_ref, i64::from(I31_DISCRIMINANT));
-                let is_null = builder.ins().icmp_imm(IntCC::Equal, gc_ref, 0);
-                let is_null = builder.ins().uextend(ir::types::I32, is_null);
-                builder.ins().bor(is_i31, is_null)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Emit code to check whether `a <: b` for two `VMSharedTypeIndex`es.
     pub(crate) fn is_subtype(

@@ -79,9 +79,9 @@ impl SigningKey {
     /// This value is key material. Please treat it with the care it deserves!
     /// </div>
     #[must_use]
-    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar {
-        &self.secret_key
-    }
+    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar { unreachable!() 
+
+}
 
     /// Compute Schnorr signature.
     ///
@@ -138,9 +138,9 @@ impl SigningKey {
 
     /// Deprecated: Generate a cryptographically random [`SigningKey`].
     #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        Self::generate_from_rng(rng)
-    }
+    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NonZeroScalar> for SigningKey {
@@ -169,15 +169,15 @@ impl From<NonZeroScalar> for SigningKey {
 
 impl From<SecretKey> for SigningKey {
     #[inline]
-    fn from(secret_key: SecretKey) -> SigningKey {
-        SigningKey::from(&secret_key)
-    }
+    fn from(secret_key: SecretKey) -> SigningKey { unreachable!() 
+
+}
 }
 
 impl From<&SecretKey> for SigningKey {
-    fn from(secret_key: &SecretKey) -> SigningKey {
-        secret_key.to_nonzero_scalar().into()
-    }
+    fn from(secret_key: &SecretKey) -> SigningKey { unreachable!() 
+
+}
 }
 
 impl Generate for SigningKey {
@@ -191,17 +191,17 @@ impl Generate for SigningKey {
 impl TryFrom<&[u8]> for SigningKey {
     type Error = Error;
 
-    fn try_from(bytes: &[u8]) -> Result<SigningKey> {
-        Self::from_slice(bytes)
-    }
+    fn try_from(bytes: &[u8]) -> Result<SigningKey> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for SigningKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SigningKey")
-            .field("verifying_key", &self.verifying_key)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 //
@@ -212,28 +212,28 @@ impl<D> DigestSigner<D, Signature> for SigningKey
 where
     D: Digest<OutputSize = U32> + Update,
 {
-    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature> {
-        let mut digest = D::new();
-        f(&mut digest)?;
-        self.sign_prehash(&digest.finalize())
-    }
+    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature> { unreachable!() 
+
+
+
+}
 }
 
 impl PrehashSigner<Signature> for SigningKey {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature> {
-        // Handle `k = 0` by retrying signature with different `aux_rand`. The chances of this
-        // occurring are infinitesimal and a single retry should be sufficient.
-        for i in 0..=u8::MAX {
-            let mut aux_rand = [0u8; AUX_RAND_BYTES];
-            aux_rand[0] = i;
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature> { unreachable!() 
 
-            if let Ok(sig) = self.sign_raw(prehash, &aux_rand) {
-                return Ok(sig);
-            }
-        }
 
-        Err(Error::new())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<D> RandomizedDigestSigner<D, Signature> for SigningKey
@@ -283,28 +283,28 @@ impl RandomizedPrehashSigner<Signature> for SigningKey {
         &self,
         rng: &mut R,
         prehash: &[u8],
-    ) -> Result<Signature> {
-        let mut aux_rand = [0u8; AUX_RAND_BYTES];
-        rng.try_fill_bytes(&mut aux_rand)
-            .map_err(|_| Error::new())?;
+    ) -> Result<Signature> { unreachable!() 
 
-        self.sign_raw(prehash, &aux_rand)
-    }
+
+
+
+
+}
 }
 
 impl Signer<Signature> for SigningKey {
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature> {
-        self.try_multipart_sign(&[msg])
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<Signature> { unreachable!() 
+
+}
 }
 
 impl MultipartSigner<Signature> for SigningKey {
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<Signature> {
-        self.try_sign_digest(|digest: &mut Sha256| {
-            msg.iter().for_each(|&slice| Update::update(digest, slice));
-            Ok(())
-        })
-    }
+    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<Signature> { unreachable!() 
+
+
+
+
+}
 }
 
 //
@@ -312,9 +312,9 @@ impl MultipartSigner<Signature> for SigningKey {
 //
 
 impl AsRef<VerifyingKey> for SigningKey {
-    fn as_ref(&self) -> &VerifyingKey {
-        &self.verifying_key
-    }
+    fn as_ref(&self) -> &VerifyingKey { unreachable!() 
+
+}
 }
 
 impl Drop for SigningKey {
@@ -334,9 +334,9 @@ impl Serialize for SigningKey {
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.secret_key.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -344,7 +344,7 @@ impl<'de> Deserialize<'de> for SigningKey {
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        Ok(SigningKey::from(NonZeroScalar::deserialize(deserializer)?))
-    }
+    { unreachable!() 
+
+}
 }

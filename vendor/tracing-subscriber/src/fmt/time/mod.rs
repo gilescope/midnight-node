@@ -64,8 +64,8 @@ pub trait FormatTime {
 /// tracing_subscriber::fmt::time::SystemTime::default()
 /// # }
 /// ```
-pub fn time() -> SystemTime {
-    SystemTime
+pub fn time() -> SystemTime { unreachable!() 
+
 }
 
 /// Returns a new `Uptime` timestamp provider.
@@ -82,8 +82,8 @@ pub fn time() -> SystemTime {
 /// tracing_subscriber::fmt::time::Uptime::default()
 /// # }
 /// ```
-pub fn uptime() -> Uptime {
-    Uptime::default()
+pub fn uptime() -> Uptime { unreachable!() 
+
 }
 
 impl<F> FormatTime for &F
@@ -102,9 +102,9 @@ impl FormatTime for () {
 }
 
 impl FormatTime for fn(&mut Writer<'_>) -> fmt::Result {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        (*self)(w)
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Retrieve and print the current wall-clock time.
@@ -120,17 +120,17 @@ pub struct Uptime {
 }
 
 impl Default for Uptime {
-    fn default() -> Self {
-        Uptime {
-            epoch: Instant::now(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<Instant> for Uptime {
-    fn from(epoch: Instant) -> Self {
-        Uptime { epoch }
-    }
+    fn from(epoch: Instant) -> Self { unreachable!() 
+
+}
 }
 
 impl FormatTime for SystemTime {
@@ -144,8 +144,8 @@ impl FormatTime for SystemTime {
 }
 
 impl FormatTime for Uptime {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        let e = self.epoch.elapsed();
-        write!(w, "{:4}.{:09}s", e.as_secs(), e.subsec_nanos())
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }

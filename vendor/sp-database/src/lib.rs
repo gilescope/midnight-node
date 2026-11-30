@@ -89,9 +89,9 @@ pub trait Database<H: Clone + AsRef<[u8]>>: Send + Sync {
 	fn get(&self, col: ColumnId, key: &[u8]) -> Option<Vec<u8>>;
 
 	/// Check if the value exists in the database without retrieving it.
-	fn contains(&self, col: ColumnId, key: &[u8]) -> bool {
-		self.get(col, key).is_some()
-	}
+	fn contains(&self, col: ColumnId, key: &[u8]) -> bool { unreachable!() 
+
+}
 
 	/// Check value size in the database possibly without retrieving it.
 	fn value_size(&self, col: ColumnId, key: &[u8]) -> Option<usize> {
@@ -127,9 +127,9 @@ pub trait Database<H: Clone + AsRef<[u8]>>: Send + Sync {
 }
 
 impl<H> std::fmt::Debug for dyn Database<H> {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		write!(f, "Database")
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Call `f` with the value previously stored against `key` and return the result, or `None` if
@@ -141,11 +141,11 @@ pub fn with_get<R, H: Clone + AsRef<[u8]>>(
 	col: ColumnId,
 	key: &[u8],
 	mut f: impl FnMut(&[u8]) -> R,
-) -> Option<R> {
-	let mut result: Option<R> = None;
-	let mut adapter = |k: &_| {
-		result = Some(f(k));
-	};
-	db.with_get(col, key, &mut adapter);
-	result
+) -> Option<R> { unreachable!() 
+
+
+
+
+
+
 }

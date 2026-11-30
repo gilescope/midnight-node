@@ -45,14 +45,14 @@ impl<T: Hash + Eq> LruHashSet<T> {
 	}
 
 	/// Check if the set contains the given element without modifying the set.
-	pub fn contains(&self, e: &T) -> bool {
-		self.set.contains(e)
-	}
+	pub fn contains(&self, e: &T) -> bool { unreachable!() 
+
+}
 
 	/// Remove all elements from the set.
-	pub fn clear(&mut self) {
-		self.set.clear();
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Insert element into the set.
 	///

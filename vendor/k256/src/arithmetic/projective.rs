@@ -132,48 +132,48 @@ impl ProjectivePoint {
 
     /// Returns `self + other`.
     #[inline]
-    fn add_mixed(&self, other: &AffinePoint) -> ProjectivePoint {
-        let mut ret = *self;
-        ret.add_assign_mixed(other);
-        ret
-    }
+    fn add_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+
+
+}
 
     /// Assign `self + other` to `self`.
-    fn add_assign_mixed(&mut self, other: &AffinePoint) {
-        // We implement the complete addition formula from Renes-Costello-Batina 2015
-        // (https://eprint.iacr.org/2015/1060 Algorithm 8).
+    fn add_assign_mixed(&mut self, other: &AffinePoint) { unreachable!() 
 
-        let xx = self.x * &other.x;
-        let yy = self.y * &other.y;
-        let xy_pairs = ((self.x + &self.y) * &(other.x + &other.y)) + &(xx + &yy).negate(2);
-        let yz_pairs = (other.y * &self.z) + &self.y;
-        let xz_pairs = (other.x * &self.z) + &self.x;
 
-        let bzz = &self.z.mul_single(CURVE_EQUATION_B_SINGLE);
-        let bzz3 = (bzz.double() + bzz).normalize_weak();
 
-        let yy_m_bzz3 = yy + &bzz3.negate(1);
-        let yy_p_bzz3 = yy + &bzz3;
 
-        let byz = &yz_pairs
-            .mul_single(CURVE_EQUATION_B_SINGLE)
-            .normalize_weak();
-        let byz3 = (byz.double() + byz).normalize_weak();
 
-        let xx3 = xx.double() + &xx;
-        let bxx9 = &(xx3.double() + &xx3)
-            .normalize_weak()
-            .mul_single(CURVE_EQUATION_B_SINGLE)
-            .normalize_weak();
 
-        let x = ((xy_pairs * &yy_m_bzz3) + &(byz3 * &xz_pairs).negate(1)).normalize_weak();
-        let y = ((yy_p_bzz3 * &yy_m_bzz3) + &(bxx9 * &xz_pairs)).normalize_weak();
-        let z = ((yz_pairs * &yy_p_bzz3) + &(xx3 * &xy_pairs)).normalize_weak();
 
-        self.x.conditional_assign(&x, !other.is_identity());
-        self.y.conditional_assign(&y, !other.is_identity());
-        self.z.conditional_assign(&z, !other.is_identity());
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Doubles this point.
     #[inline]
@@ -217,9 +217,9 @@ impl ProjectivePoint {
     }
 
     /// Returns `self - other`.
-    fn sub(&self, other: &ProjectivePoint) -> ProjectivePoint {
-        self.add(&other.neg())
-    }
+    fn sub(&self, other: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 
     /// Assign `self - other` to `self`.
     fn sub_assign(&mut self, other: &ProjectivePoint) {
@@ -227,14 +227,14 @@ impl ProjectivePoint {
     }
 
     /// Returns `self - other`.
-    fn sub_mixed(&self, other: &AffinePoint) -> ProjectivePoint {
-        self.add_mixed(&other.neg())
-    }
+    fn sub_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 
     /// Assign `self - other` to `self`.
-    fn sub_assign_mixed(&mut self, other: &AffinePoint) {
-        self.add_assign_mixed(&other.neg());
-    }
+    fn sub_assign_mixed(&mut self, other: &AffinePoint) { unreachable!() 
+
+}
 
     /// Calculates SECP256k1 endomorphism: `self * lambda`.
     #[must_use]
@@ -251,31 +251,31 @@ impl ProjectivePoint {
     /// This is a lot faster than first converting `self` to an `AffinePoint` and then doing the
     /// comparison. It is a little bit faster than converting `other` to a `ProjectivePoint` first.
     #[must_use]
-    pub fn eq_affine(&self, other: &AffinePoint) -> Choice {
-        // For understanding of this algorithm see Projective equality comment. It's the same except
-        // that we know z = 1 for rhs and we have to check identity as a separate case.
-        let both_identity = self.is_identity() & other.is_identity();
-        let rhs_identity = other.is_identity();
-        let rhs_x = &other.x * &self.z;
-        let x_eq = rhs_x.negate(1).add(&self.x).normalizes_to_zero();
+    pub fn eq_affine(&self, other: &AffinePoint) -> Choice { unreachable!() 
 
-        let rhs_y = &other.y * &self.z;
-        let y_eq = rhs_y.negate(1).add(&self.y).normalizes_to_zero();
 
-        both_identity | (!rhs_identity & x_eq & y_eq)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Double for ProjectivePoint {
     #[inline]
-    fn double(&self) -> Self {
-        self.double()
-    }
+    fn double(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn double_in_place(&mut self) {
-        self.double_in_place();
-    }
+    fn double_in_place(&mut self) { unreachable!() 
+
+}
 }
 
 impl From<AffinePoint> for ProjectivePoint {
@@ -292,53 +292,53 @@ impl From<AffinePoint> for ProjectivePoint {
 impl Generate for ProjectivePoint {
     fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> {
-        AffinePoint::try_generate_from_rng(rng).map(Into::into)
-    }
+    ) -> core::result::Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 impl<const N: usize> BatchNormalize<[ProjectivePoint; N]> for ProjectivePoint {
     type Output = [AffinePoint; N];
 
     #[inline]
-    fn batch_normalize(points: &[Self; N]) -> [AffinePoint; N] {
-        let mut zs = [FieldElement::ZERO; N];
-        let mut scratch = [FieldElement::ZERO; N];
-        let mut affine_points = [AffinePoint::IDENTITY; N];
-        batch_normalize(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize(points: &[Self; N]) -> [AffinePoint; N] { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn batch_normalize_vartime(points: &[Self; N]) -> [AffinePoint; N] {
-        let mut zs = [FieldElement::ZERO; N];
-        let mut scratch = [FieldElement::ZERO; N];
-        let mut affine_points = [AffinePoint::IDENTITY; N];
-        batch_normalize_vartime(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize_vartime(points: &[Self; N]) -> [AffinePoint; N] { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<U: ArraySize> BatchNormalize<Array<ProjectivePoint, U>> for ProjectivePoint {
     type Output = Array<AffinePoint, U>;
 
     #[inline]
-    fn batch_normalize(points: &Array<Self, U>) -> Array<AffinePoint, U> {
-        let mut zs = Array::<FieldElement, U>::default();
-        let mut scratch = Array::<FieldElement, U>::default();
-        let mut affine_points = Array::<AffinePoint, U>::default();
-        batch_normalize(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize(points: &Array<Self, U>) -> Array<AffinePoint, U> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn batch_normalize_vartime(points: &Array<Self, U>) -> Array<AffinePoint, U> {
-        let mut zs = Array::<FieldElement, U>::default();
-        let mut scratch = Array::<FieldElement, U>::default();
-        let mut affine_points = Array::<AffinePoint, U>::default();
-        batch_normalize_vartime(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize_vartime(points: &Array<Self, U>) -> Array<AffinePoint, U> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -346,22 +346,22 @@ impl BatchNormalize<[ProjectivePoint]> for ProjectivePoint {
     type Output = Vec<AffinePoint>;
 
     #[inline]
-    fn batch_normalize(points: &[Self]) -> Vec<AffinePoint> {
-        let mut zs = vec![FieldElement::ZERO; points.len()];
-        let mut scratch = vec![FieldElement::ZERO; points.len()];
-        let mut affine_points = vec![AffinePoint::IDENTITY; points.len()];
-        batch_normalize(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize(points: &[Self]) -> Vec<AffinePoint> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn batch_normalize_vartime(points: &[Self]) -> Vec<AffinePoint> {
-        let mut zs = vec![FieldElement::ZERO; points.len()];
-        let mut scratch = vec![FieldElement::ZERO; points.len()];
-        let mut affine_points = vec![AffinePoint::IDENTITY; points.len()];
-        batch_normalize_vartime(points, &mut zs, &mut scratch, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize_vartime(points: &[Self]) -> Vec<AffinePoint> { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn batch_normalize(
@@ -369,25 +369,25 @@ fn batch_normalize(
     zs: &mut [FieldElement],
     scratch: &mut [FieldElement],
     out: &mut [AffinePoint],
-) {
-    debug_assert_eq!(points.len(), zs.len());
-    debug_assert_eq!(points.len(), scratch.len());
-    debug_assert_eq!(points.len(), out.len());
+) { unreachable!() 
 
-    for (z, point) in zs.iter_mut().zip(points) {
-        *z = point.z;
-    }
 
-    // Zero `zs` (identity) are handled explicitly below, so the `Choice` here is informational only
-    let _ = FieldElement::batch_invert_in_place(zs, scratch);
 
-    for i in 0..out.len() {
-        out[i] = AffinePoint::conditional_select(
-            &points[i].to_affine_internal(zs[i]),
-            &AffinePoint::IDENTITY,
-            points[i].z.normalizes_to_zero(),
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn batch_normalize_vartime(
@@ -395,61 +395,61 @@ fn batch_normalize_vartime(
     zs: &mut [FieldElement],
     scratch: &mut [FieldElement],
     out: &mut [AffinePoint],
-) {
-    debug_assert_eq!(points.len(), zs.len());
-    debug_assert_eq!(points.len(), scratch.len());
-    debug_assert_eq!(points.len(), out.len());
+) { unreachable!() 
 
-    for (z, point) in zs.iter_mut().zip(points) {
-        *z = point.z;
-    }
 
-    // Zero `zs` (identity) are handled explicitly below, so the `Choice` here is informational only
-    let _ = FieldElement::batch_invert_in_place_vartime(zs, scratch);
 
-    for i in 0..out.len() {
-        out[i] = if bool::from(points[i].z.normalizes_to_zero()) {
-            AffinePoint::IDENTITY
-        } else {
-            points[i].to_affine_internal(zs[i])
-        };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl From<&AffinePoint> for ProjectivePoint {
-    fn from(p: &AffinePoint) -> Self {
-        Self::from(*p)
-    }
+    fn from(p: &AffinePoint) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NonIdentity<ProjectivePoint>> for ProjectivePoint {
-    fn from(p: NonIdentity<ProjectivePoint>) -> Self {
-        p.to_point()
-    }
+    fn from(p: NonIdentity<ProjectivePoint>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ProjectivePoint> for AffinePoint {
-    fn from(p: ProjectivePoint) -> AffinePoint {
-        p.to_affine()
-    }
+    fn from(p: ProjectivePoint) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl From<&ProjectivePoint> for AffinePoint {
-    fn from(p: &ProjectivePoint) -> AffinePoint {
-        p.to_affine()
-    }
+    fn from(p: &ProjectivePoint) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl FromSec1Point<Secp256k1> for ProjectivePoint {
-    fn from_sec1_point(p: &Sec1Point) -> ctutils::CtOption<Self> {
-        AffinePoint::from_sec1_point(p).map(ProjectivePoint::from)
-    }
+    fn from_sec1_point(p: &Sec1Point) -> ctutils::CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl ToSec1Point<Secp256k1> for ProjectivePoint {
-    fn to_sec1_point(&self, compress: bool) -> Sec1Point {
-        self.to_affine().to_sec1_point(compress)
-    }
+    fn to_sec1_point(&self, compress: bool) -> Sec1Point { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for ProjectivePoint {
@@ -463,42 +463,42 @@ impl ConditionallySelectable for ProjectivePoint {
 }
 
 impl ConstantTimeEq for ProjectivePoint {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        // If both points are not equal to infinity then they are in the form:
-        //
-        // lhs: (x₁z₁, y₁z₁, z₁), rhs: (x₂z₂, y₂z₂, z₂) where z₁ ≠ 0 and z₂ ≠ 0.
-        // we want to know if x₁ == x₂ and y₁ == y₂
-        // So we multiply the x and y by the opposing z to get:
-        // lhs: (x₁z₁z₂, y₁z₁z₂) rhs: (x₂z₁z₂, y₂z₁z₂)
-        // and check lhs == rhs which implies x₁ == x₂ and y₁ == y₂.
-        //
-        // If one point is infinity it is always in the form (0, y, 0). Note that the above
-        // algorithm still works here. If They are both infinity then they'll both evaluate to (0,0).
-        // If for example the first point is infinity then the above will evaluate to (z₂ * 0, z₂ *
-        // y₂) = (0, z₂y₂) for the first point and (0 * x₂z₂, 0 * y₂z₂) = (0, 0) for the second.
-        //
-        // Since z₂y₂ will never be 0 they will not be equal in this case either.
-        let lhs_x = self.x * &other.z;
-        let rhs_x = other.x * &self.z;
-        let x_eq = rhs_x.negate(1).add(&lhs_x).normalizes_to_zero();
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        let lhs_y = self.y * &other.z;
-        let rhs_y = other.y * &self.z;
-        let y_eq = rhs_y.negate(1).add(&lhs_y).normalizes_to_zero();
-        x_eq & y_eq
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ctutils::CtEq for ProjectivePoint {
-    fn ct_eq(&self, other: &Self) -> ctutils::Choice {
-        ConstantTimeEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl ctutils::CtSelect for ProjectivePoint {
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self {
-        ConditionallySelectable::conditional_select(self, other, choice.into())
-    }
+    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ProjectivePoint {
@@ -512,21 +512,21 @@ impl DefaultIsZeroes for ProjectivePoint {}
 impl Eq for ProjectivePoint {}
 
 impl PartialEq for ProjectivePoint {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<AffinePoint> for ProjectivePoint {
-    fn eq(&self, other: &AffinePoint) -> bool {
-        self.eq_affine(other).into()
-    }
+    fn eq(&self, other: &AffinePoint) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<ProjectivePoint> for AffinePoint {
-    fn eq(&self, other: &ProjectivePoint) -> bool {
-        other.eq_affine(self).into()
-    }
+    fn eq(&self, other: &ProjectivePoint) -> bool { unreachable!() 
+
+}
 }
 
 //
@@ -537,17 +537,17 @@ impl PartialEq<ProjectivePoint> for AffinePoint {
 impl CofactorGroup for ProjectivePoint {
     type Subgroup = Self;
 
-    fn clear_cofactor(&self) -> Self::Subgroup {
-        *self
-    }
+    fn clear_cofactor(&self) -> Self::Subgroup { unreachable!() 
 
-    fn into_subgroup(self) -> CtOption<Self::Subgroup> {
-        CtOption::new(self, Choice::from(1))
-    }
+}
 
-    fn is_torsion_free(&self) -> Choice {
-        Choice::from(1)
-    }
+    fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
+
+}
+
+    fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl CurveGroup for ProjectivePoint {
@@ -559,20 +559,20 @@ impl CurveGroup for ProjectivePoint {
 
     #[cfg(feature = "alloc")]
     #[inline]
-    fn batch_normalize(projective: &[Self], affine: &mut [Self::Affine]) {
-        assert_eq!(projective.len(), affine.len());
-        let mut zs = vec![FieldElement::ZERO; projective.len()];
-        let mut scratch = vec![FieldElement::ZERO; projective.len()];
-        batch_normalize(projective, &mut zs, &mut scratch, affine);
-    }
+    fn batch_normalize(projective: &[Self], affine: &mut [Self::Affine]) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Group for ProjectivePoint {
     type Scalar = Scalar;
 
-    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> core::result::Result<Self, R::Error> {
-        AffinePoint::try_random(rng).map(Self::from)
-    }
+    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> core::result::Result<Self, R::Error> { unreachable!() 
+
+}
 
     fn identity() -> Self {
         Self::IDENTITY
@@ -600,18 +600,18 @@ impl Group for ProjectivePoint {
 impl GroupEncoding for ProjectivePoint {
     type Repr = CompressedPoint;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        <AffinePoint as GroupEncoding>::from_bytes(bytes).map(Into::into)
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // No unchecked conversion possible for compressed points
-        Self::from_bytes(bytes)
-    }
+}
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.to_affine().to_bytes()
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 impl PrimeCurve for ProjectivePoint {}
@@ -625,9 +625,9 @@ impl Add<&ProjectivePoint> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: &ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::add(self, rhs)
-    }
+    fn add(self, rhs: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Add<ProjectivePoint> for ProjectivePoint {
@@ -643,9 +643,9 @@ impl Add<&ProjectivePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: &ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::add(&self, rhs)
-    }
+    fn add(self, rhs: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl AddAssign<ProjectivePoint> for ProjectivePoint {
@@ -666,82 +666,82 @@ impl Add<AffinePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::add_mixed(&self, &rhs)
-    }
+    fn add(self, rhs: AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Add<&AffinePoint> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: &AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::add_mixed(self, rhs)
-    }
+    fn add(self, rhs: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Add<&AffinePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: &AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::add_mixed(&self, rhs)
-    }
+    fn add(self, rhs: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl AddAssign<AffinePoint> for ProjectivePoint {
     #[inline]
-    fn add_assign(&mut self, rhs: AffinePoint) {
-        ProjectivePoint::add_assign_mixed(self, &rhs);
-    }
+    fn add_assign(&mut self, rhs: AffinePoint) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&AffinePoint> for ProjectivePoint {
     #[inline]
-    fn add_assign(&mut self, rhs: &AffinePoint) {
-        ProjectivePoint::add_assign_mixed(self, rhs);
-    }
+    fn add_assign(&mut self, rhs: &AffinePoint) { unreachable!() 
+
+}
 }
 
 impl Sum for ProjectivePoint {
     #[inline]
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(ProjectivePoint::IDENTITY, |a, b| a + b)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a ProjectivePoint> for ProjectivePoint {
     #[inline]
-    fn sum<I: Iterator<Item = &'a ProjectivePoint>>(iter: I) -> Self {
-        iter.cloned().sum()
-    }
+    fn sum<I: Iterator<Item = &'a ProjectivePoint>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<ProjectivePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::sub(&self, &rhs)
-    }
+    fn sub(self, rhs: ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Sub<&ProjectivePoint> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: &ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::sub(self, rhs)
-    }
+    fn sub(self, rhs: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Sub<&ProjectivePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: &ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::sub(&self, rhs)
-    }
+    fn sub(self, rhs: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl SubAssign<ProjectivePoint> for ProjectivePoint {
@@ -753,50 +753,50 @@ impl SubAssign<ProjectivePoint> for ProjectivePoint {
 
 impl SubAssign<&ProjectivePoint> for ProjectivePoint {
     #[inline]
-    fn sub_assign(&mut self, rhs: &ProjectivePoint) {
-        ProjectivePoint::sub_assign(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &ProjectivePoint) { unreachable!() 
+
+}
 }
 
 impl Sub<AffinePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::sub_mixed(&self, &rhs)
-    }
+    fn sub(self, rhs: AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Sub<&AffinePoint> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: &AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::sub_mixed(self, rhs)
-    }
+    fn sub(self, rhs: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Sub<&AffinePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn sub(self, rhs: &AffinePoint) -> ProjectivePoint {
-        ProjectivePoint::sub_mixed(&self, rhs)
-    }
+    fn sub(self, rhs: &AffinePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl SubAssign<AffinePoint> for ProjectivePoint {
     #[inline]
-    fn sub_assign(&mut self, rhs: AffinePoint) {
-        ProjectivePoint::sub_assign_mixed(self, &rhs);
-    }
+    fn sub_assign(&mut self, rhs: AffinePoint) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&AffinePoint> for ProjectivePoint {
     #[inline]
-    fn sub_assign(&mut self, rhs: &AffinePoint) {
-        ProjectivePoint::sub_assign_mixed(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &AffinePoint) { unreachable!() 
+
+}
 }
 
 impl Neg for ProjectivePoint {
@@ -812,46 +812,46 @@ impl Neg for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn neg(self) -> ProjectivePoint {
-        ProjectivePoint::neg(self)
-    }
+    fn neg(self) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl From<PublicKey> for ProjectivePoint {
-    fn from(public_key: PublicKey) -> ProjectivePoint {
-        AffinePoint::from(public_key).into()
-    }
+    fn from(public_key: PublicKey) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl From<&PublicKey> for ProjectivePoint {
-    fn from(public_key: &PublicKey) -> ProjectivePoint {
-        AffinePoint::from(public_key).into()
-    }
+    fn from(public_key: &PublicKey) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 /// The constant-time alternative is available at [`NonIdentity::new()`].
 impl TryFrom<ProjectivePoint> for NonIdentity<ProjectivePoint> {
     type Error = Error;
 
-    fn try_from(point: ProjectivePoint) -> Result<Self> {
-        NonIdentity::new(point).into_option().ok_or(Error)
-    }
+    fn try_from(point: ProjectivePoint) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<ProjectivePoint> for PublicKey {
     type Error = Error;
 
-    fn try_from(point: ProjectivePoint) -> Result<PublicKey> {
-        AffinePoint::from(point).try_into()
-    }
+    fn try_from(point: ProjectivePoint) -> Result<PublicKey> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&ProjectivePoint> for PublicKey {
     type Error = Error;
 
-    fn try_from(point: &ProjectivePoint) -> Result<PublicKey> {
-        AffinePoint::from(point).try_into()
-    }
+    fn try_from(point: &ProjectivePoint) -> Result<PublicKey> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

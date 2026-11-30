@@ -41,9 +41,9 @@ impl JumpTableData {
     }
 
     /// Mutable access to the default block of this jump table.
-    pub fn default_block_mut(&mut self) -> &mut BlockCall {
-        self.table.first_mut().unwrap()
-    }
+    pub fn default_block_mut(&mut self) -> &mut BlockCall { unreachable!() 
+
+}
 
     /// The jump table and default block as a single slice. The default block will always be first.
     pub fn all_branches(&self) -> &[BlockCall] {
@@ -62,21 +62,21 @@ impl JumpTableData {
     }
 
     /// Access the jump table as a mutable slice. This excludes the default block.
-    pub fn as_mut_slice(&mut self) -> &mut [BlockCall] {
-        &mut self.table.as_mut_slice()[1..]
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [BlockCall] { unreachable!() 
+
+}
 
     /// Returns an iterator to the jump table, excluding the default block.
     #[deprecated(since = "7.0.0", note = "please use `.as_slice()` instead")]
-    pub fn iter(&self) -> Iter<'_, BlockCall> {
-        self.as_slice().iter()
-    }
+    pub fn iter(&self) -> Iter<'_, BlockCall> { unreachable!() 
+
+}
 
     /// Returns an iterator that allows modifying each value, excluding the default block.
     #[deprecated(since = "7.0.0", note = "please use `.as_mut_slice()` instead")]
-    pub fn iter_mut(&mut self) -> IterMut<'_, BlockCall> {
-        self.as_mut_slice().iter_mut()
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, BlockCall> { unreachable!() 
+
+}
 
     /// Clears all entries in this jump table, except for the default block.
     pub fn clear(&mut self) {

@@ -44,34 +44,34 @@ impl<E: Engine> MSMKZG<E> {
     }
 
     /// Create an MSM from various MSMs
-    pub fn from_many(msms: Vec<Self>) -> Self {
-        let len = msms.iter().map(|m| m.scalars.len()).sum();
+    pub fn from_many(msms: Vec<Self>) -> Self { unreachable!() 
 
-        let mut scalars = Vec::with_capacity(len);
-        let mut bases = Vec::with_capacity(len);
-        let mut labels = Vec::with_capacity(len);
 
-        for mut msm in msms {
-            scalars.append(&mut msm.scalars);
-            bases.append(&mut msm.bases);
-            labels.append(&mut msm.labels);
-        }
 
-        Self {
-            scalars,
-            bases,
-            labels,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new MSM from a given base (with scalar of 1).
-    pub fn from_base(base: &E::G1) -> Self {
-        MSMKZG {
-            scalars: vec![E::Fr::ONE],
-            bases: vec![*base],
-            labels: vec![CommitmentLabel::NoLabel],
-        }
-    }
+    pub fn from_base(base: &E::G1) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E: Engine + Debug> MSMKZG<E>
@@ -91,19 +91,19 @@ where
     // not relevant for the `verifier_gadget` in `midnight-circuits` (at least for
     // now). Other types of labels may carry information that we do not want to lose
     // when "collapsing".
-    pub fn collapse(&mut self) {
-        debug_assert!(
-            self.labels
-                .iter()
-                .all(|l| matches!(l, CommitmentLabel::NoLabel | CommitmentLabel::Advice(_))),
-            "collapse: all labels must be NoLabel or Advice, found: {:?}",
-            self.labels,
-        );
-        let point = self.eval();
-        self.scalars = vec![E::Fr::ONE];
-        self.bases = vec![point];
-        self.labels = vec![CommitmentLabel::NoLabel];
-    }
+    pub fn collapse(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<E: Engine + Debug> MSM<E::G1Affine> for MSMKZG<E>
@@ -133,9 +133,9 @@ where
         })
     }
 
-    fn check(&self) -> bool {
-        bool::from(self.eval().is_identity())
-    }
+    fn check(&self) -> bool { unreachable!() 
+
+}
 
     fn eval(&self) -> E::G1 {
         if self.scalars == vec![E::Fr::ONE] {
@@ -215,9 +215,9 @@ impl<E: MultiMillerLoop + Debug> Default for DualMSM<E>
 where
     E::G1Affine: CurveAffine<ScalarExt = E::Fr, CurveExt = E::G1>,
 {
-    fn default() -> Self {
-        Self::init()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<E: MultiMillerLoop> Guard<E::Fr, KZGCommitmentScheme<E>> for DualMSM<E>
@@ -238,46 +238,46 @@ where
     E::G1Affine: CurveAffine<ScalarExt = E::Fr, CurveExt = E::G1>,
 {
     /// Create an empty two channel MSM accumulator instance
-    pub fn init() -> Self {
-        Self {
-            left: MSMKZG::init(),
-            right: MSMKZG::init(),
-        }
-    }
+    pub fn init() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new two channel MSM accumulator instance
-    pub fn new(left: MSMKZG<E>, right: MSMKZG<E>) -> Self {
-        Self { left, right }
-    }
+    pub fn new(left: MSMKZG<E>, right: MSMKZG<E>) -> Self { unreachable!() 
+
+}
 
     /// Split the [DualMSM] into `left` and `right`
-    pub fn split(&self) -> SplitDualMSM<'_, E> {
-        let left = izip!(
-            self.left.labels.iter(),
-            self.left.scalars.iter(),
-            self.left.bases.iter()
-        )
-        .collect();
-        let right = izip!(
-            self.right.labels.iter(),
-            self.right.scalars.iter(),
-            self.right.bases.iter(),
-        )
-        .collect();
-        (left, right)
-    }
+    pub fn split(&self) -> SplitDualMSM<'_, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Scale all scalars in the MSM by some scaling factor
-    pub fn scale(&mut self, e: E::Fr) {
-        self.left.scale(e);
-        self.right.scale(e);
-    }
+    pub fn scale(&mut self, e: E::Fr) { unreachable!() 
+
+
+}
 
     /// Add another multiexp into this one
-    pub fn add_msm(&mut self, other: Self) {
-        self.left.add_msm(&other.left);
-        self.right.add_msm(&other.right);
-    }
+    pub fn add_msm(&mut self, other: Self) { unreachable!() 
+
+
+}
 
     /// Performs final pairing check with given verifier params and two channel
     /// linear combination

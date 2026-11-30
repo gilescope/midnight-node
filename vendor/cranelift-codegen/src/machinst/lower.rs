@@ -146,9 +146,9 @@ pub trait LowerBackend {
     /// A bit of a hack: give a fixed register that always holds the result of a
     /// `get_pinned_reg` instruction, if known.  This allows elision of moves
     /// into the associated vreg, instead using the real reg directly.
-    fn maybe_pinned_reg(&self) -> Option<Reg> {
-        None
-    }
+    fn maybe_pinned_reg(&self) -> Option<Reg> { unreachable!() 
+
+}
 
     /// The type of state carried between `check_fact` invocations.
     type FactFlowState: Default + Clone + Debug;
@@ -535,9 +535,9 @@ impl<'func, I: VCodeInst> Lower<'func, I> {
         self.vcode.sigs_mut()
     }
 
-    pub fn vregs_mut(&mut self) -> &mut VRegAllocator<I> {
-        &mut self.vregs
-    }
+    pub fn vregs_mut(&mut self) -> &mut VRegAllocator<I> { unreachable!() 
+
+}
 
     fn gen_arg_setup(&mut self) {
         if let Some(entry_bb) = self.f.layout.entry_block() {
@@ -1581,9 +1581,9 @@ impl<'func, I: VCodeInst> Lower<'func, I> {
     }
 
     /// Increment the reference count for the Value, ensuring that it gets lowered.
-    pub fn increment_lowered_uses(&mut self, val: Value) {
-        self.value_lowered_uses[val] += 1
-    }
+    pub fn increment_lowered_uses(&mut self, val: Value) { unreachable!() 
+
+}
 
     /// Put the `idx`th input into register(s) and return the assigned register.
     pub fn put_input_in_regs(&mut self, ir_inst: Inst, idx: usize) -> ValueRegs<Reg> {
@@ -1611,15 +1611,15 @@ impl<'func, I: VCodeInst> Lower<'func, I> {
 
     /// Get the ValueRegs for the edge-defined values for special
     /// try-call-return block arguments.
-    pub fn try_call_return_defs(&mut self, ir_inst: Inst) -> &[ValueRegs<Writable<Reg>>] {
-        &self.try_call_rets.get(&ir_inst).unwrap()[..]
-    }
+    pub fn try_call_return_defs(&mut self, ir_inst: Inst) -> &[ValueRegs<Writable<Reg>>] { unreachable!() 
+
+}
 
     /// Get the Regs for the edge-defined values for special
     /// try-call-return exception payload arguments.
-    pub fn try_call_exception_defs(&mut self, ir_inst: Inst) -> &[Writable<Reg>] {
-        &self.try_call_payloads.get(&ir_inst).unwrap()[..]
-    }
+    pub fn try_call_exception_defs(&mut self, ir_inst: Inst) -> &[Writable<Reg>] { unreachable!() 
+
+}
 }
 
 /// Codegen primitives: allocate temps, emit instructions, set result registers,
@@ -1631,9 +1631,9 @@ impl<'func, I: VCodeInst> Lower<'func, I> {
     }
 
     /// Get the current root instruction that we are lowering.
-    pub fn cur_inst(&self) -> Inst {
-        self.cur_inst.unwrap()
-    }
+    pub fn cur_inst(&self) -> Inst { unreachable!() 
+
+}
 
     /// Emit a machine instruction.
     pub fn emit(&mut self, mach_inst: I) {
@@ -1683,15 +1683,15 @@ impl<'func, I: VCodeInst> Lower<'func, I> {
     /// Cause the value in `reg` to be in a virtual reg, by copying it into a
     /// new virtual reg if `reg` is a real reg. `ty` describes the type of the
     /// value in `reg`.
-    pub fn ensure_in_vreg(&mut self, reg: Reg, ty: Type) -> Reg {
-        if reg.to_virtual_reg().is_some() {
-            reg
-        } else {
-            let new_reg = self.alloc_tmp(ty).only_reg().unwrap();
-            self.emit(I::gen_move(new_reg, reg, ty));
-            new_reg.to_reg()
-        }
-    }
+    pub fn ensure_in_vreg(&mut self, reg: Reg, ty: Type) -> Reg { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add a range fact to a register, if no other fact is present.
     pub fn add_range_fact(&mut self, reg: Reg, bit_width: u16, min: u64, max: u64) {

@@ -84,9 +84,9 @@ impl<'a> From<&'a str> for Text<'a> {
 }
 
 impl Rewind for Text<'_> {
-    fn rewind_to(&mut self, marker: Self::Marker) {
-        self.current = &self.start[marker..];
-    }
+    fn rewind_to(&mut self, marker: Self::Marker) { unreachable!() 
+
+}
 }
 
 impl<'a> Input for Text<'a> {
@@ -117,9 +117,9 @@ impl<'a> Input for Text<'a> {
     /// Checks if the current slice of size `n` (if any) fulfills `cond`.
     fn peek_slice<F>(&mut self, n: usize, cond: F) -> bool
         where F: FnMut(&Self::Slice) -> bool
-    {
-        self.current.peek_slice(n, cond)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the current token fulfills `cond`. If so, the token is
     /// consumed and returned. Otherwise, returns `None`.

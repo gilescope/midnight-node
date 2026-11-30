@@ -106,9 +106,9 @@ where
 	/// assert_eq!(bits![], BitSlice::<u8, Msb0>::empty());
 	/// ```
 	#[inline]
-	pub fn empty<'a>() -> &'a Self {
-		unsafe { BitSpan::<Const, T, O>::EMPTY.into_bitslice_ref() }
-	}
+	pub fn empty<'a>() -> &'a Self { unreachable!() 
+
+}
 
 	/// Produces an empty bit-slice with an arbitrary lifetime.
 	///
@@ -159,13 +159,13 @@ where
 	/// [`BitView`]: crate::view::BitView
 	/// [`.view_bits::<O>()`]: crate::view::BitView::view_bits
 	#[inline]
-	pub fn from_element(elem: &T) -> &Self {
-		unsafe {
-			BitPtr::from_ref(elem)
-				.span_unchecked(mem::bits_of::<T::Mem>())
-				.into_bitslice_ref()
-		}
-	}
+	pub fn from_element(elem: &T) -> &Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Constructs an exclusive `&mut BitSlice` reference over an element.
 	///
@@ -243,9 +243,9 @@ where
 	/// [`BitView`]: crate::view::BitView
 	/// [`.view_bits::<O>()`]: crate::view::BitView::view_bits
 	#[inline]
-	pub fn from_slice(slice: &[T]) -> &Self {
-		Self::try_from_slice(slice).unwrap()
-	}
+	pub fn from_slice(slice: &[T]) -> &Self { unreachable!() 
+
+}
 
 	/// Attempts to construct a shared `&BitSlice` reference over a slice of
 	/// elements.
@@ -283,17 +283,17 @@ where
 	/// [`MAX_ELTS`]: Self::MAX_ELTS
 	/// [`.try_view_bits::<O>()`]: crate::view::BitView::try_view_bits
 	#[inline]
-	pub fn try_from_slice(slice: &[T]) -> Result<&Self, BitSpanError<T>> {
-		let elts = slice.len();
-		if elts >= Self::MAX_ELTS {
-			elts.saturating_mul(mem::bits_of::<T::Mem>())
-				.pipe(BitSpanError::TooLong)
-				.pipe(Err)
-		}
-		else {
-			Ok(unsafe { Self::from_slice_unchecked(slice) })
-		}
-	}
+	pub fn try_from_slice(slice: &[T]) -> Result<&Self, BitSpanError<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Constructs an exclusive `&mut BitSlice` reference over a slice of
 	/// elements.
@@ -331,9 +331,9 @@ where
 	/// [`BitView`]: crate::view::BitView
 	/// [`.view_bits_mut::<O>()`]: crate::view::BitView::view_bits_mut
 	#[inline]
-	pub fn from_slice_mut(slice: &mut [T]) -> &mut Self {
-		Self::try_from_slice_mut(slice).unwrap()
-	}
+	pub fn from_slice_mut(slice: &mut [T]) -> &mut Self { unreachable!() 
+
+}
 
 	/// Attempts to construct an exclusive `&mut BitSlice` reference over a
 	/// slice of elements.
@@ -372,17 +372,17 @@ where
 	#[inline]
 	pub fn try_from_slice_mut(
 		slice: &mut [T],
-	) -> Result<&mut Self, BitSpanError<T>> {
-		let elts = slice.len();
-		if elts >= Self::MAX_ELTS {
-			elts.saturating_mul(mem::bits_of::<T::Mem>())
-				.pipe(BitSpanError::TooLong)
-				.pipe(Err)
-		}
-		else {
-			Ok(unsafe { Self::from_slice_unchecked_mut(slice) })
-		}
-	}
+	) -> Result<&mut Self, BitSpanError<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Constructs a shared `&BitSlice` over an element slice, without checking
 	/// its length.
@@ -399,12 +399,12 @@ where
 	/// or behavior, and must conservatively assume that over-long slices cause
 	/// compiler UB.
 	#[inline]
-	pub unsafe fn from_slice_unchecked(slice: &[T]) -> &Self {
-		let bits = slice.len().wrapping_mul(mem::bits_of::<T::Mem>());
-		BitPtr::from_slice(slice)
-			.span_unchecked(bits)
-			.into_bitslice_ref()
-	}
+	pub unsafe fn from_slice_unchecked(slice: &[T]) -> &Self { unreachable!() 
+
+
+
+
+}
 
 	/// Constructs an exclusive `&mut BitSlice` over an element slice, without
 	/// checking its length.
@@ -421,12 +421,12 @@ where
 	/// or behavior, and must conservatively assume that over-long slices cause
 	/// compiler UB.
 	#[inline]
-	pub unsafe fn from_slice_unchecked_mut(slice: &mut [T]) -> &mut Self {
-		let bits = slice.len().wrapping_mul(mem::bits_of::<T::Mem>());
-		BitPtr::from_slice_mut(slice)
-			.span_unchecked(bits)
-			.into_bitslice_mut()
-	}
+	pub unsafe fn from_slice_unchecked_mut(slice: &mut [T]) -> &mut Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Alternates of standard APIs.
@@ -692,29 +692,29 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		assert_eq!(
-			self.len(),
-			other.len(),
-			"swapping between bit-slices requires equal lengths",
-		);
+	{ unreachable!() 
 
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T, Lsb0>(), other.coerce_mut::<T, Lsb0>())
-		{
-			return this.sp_swap_with_bitslice(that);
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T, Msb0>(), other.coerce_mut::<T, Msb0>())
-		{
-			return this.sp_swap_with_bitslice(that);
-		}
-		self.as_mut_bitptr_range()
-			.zip(other.as_mut_bitptr_range())
-			.for_each(|(a, b)| unsafe {
-				bv_ptr::swap(a, b);
-			});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extensions of standard APIs.
@@ -750,9 +750,9 @@ where
 	/// assert_eq!(bits, bits![1, 0]);
 	/// ```
 	#[inline]
-	pub fn set(&mut self, index: usize, value: bool) {
-		self.replace(index, value);
-	}
+	pub fn set(&mut self, index: usize, value: bool) { unreachable!() 
+
+}
 
 	/// Writes a new value into a single bit, without bounds checking.
 	///
@@ -784,9 +784,9 @@ where
 	/// assert_eq!(data, 8);
 	/// ```
 	#[inline]
-	pub unsafe fn set_unchecked(&mut self, index: usize, value: bool) {
-		self.replace_unchecked(index, value);
-	}
+	pub unsafe fn set_unchecked(&mut self, index: usize, value: bool) { unreachable!() 
+
+}
 
 	/// Writes a new value into a bit, and returns its previous value.
 	///
@@ -804,10 +804,10 @@ where
 	/// assert!(bits[0]);
 	/// ```
 	#[inline]
-	pub fn replace(&mut self, index: usize, value: bool) -> bool {
-		self.assert_in_bounds(index, 0 .. self.len());
-		unsafe { self.replace_unchecked(index, value) }
-	}
+	pub fn replace(&mut self, index: usize, value: bool) -> bool { unreachable!() 
+
+
+}
 
 	/// Writes a new value into a bit, returning the previous value, without
 	/// bounds checking.
@@ -834,9 +834,9 @@ where
 		&mut self,
 		index: usize,
 		value: bool,
-	) -> bool {
-		self.as_mut_bitptr().add(index).replace(value)
-	}
+	) -> bool { unreachable!() 
+
+}
 
 	/// Swaps two bits in a bit-slice, without bounds checking.
 	///
@@ -853,11 +853,11 @@ where
 	///
 	/// [`.swap()`]: Self::swap
 	#[inline]
-	pub unsafe fn swap_unchecked(&mut self, a: usize, b: usize) {
-		let a = self.as_mut_bitptr().add(a);
-		let b = self.as_mut_bitptr().add(b);
-		bv_ptr::swap(a, b);
-	}
+	pub unsafe fn swap_unchecked(&mut self, a: usize, b: usize) { unreachable!() 
+
+
+
+}
 
 	/// Splits a bit-slice at an index, without bounds checking.
 	///
@@ -973,13 +973,13 @@ where
 	#[doc(hidden)]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.iter_mut().enumerate()`"]
-	pub fn for_each(&mut self, mut func: impl FnMut(usize, bool) -> bool) {
-		for (idx, ptr) in self.as_mut_bitptr_range().enumerate() {
-			unsafe {
-				ptr.write(func(idx, ptr.read()));
-			}
-		}
-	}
+	pub fn for_each(&mut self, mut func: impl FnMut(usize, bool) -> bool) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Views of underlying memory.
@@ -996,9 +996,9 @@ where
 	/// included in the unaliased bit-slice.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn bit_domain(&self) -> BitDomain<Const, T, O> {
-		self.domain().into_bit_domain()
-	}
+	pub fn bit_domain(&self) -> BitDomain<Const, T, O> { unreachable!() 
+
+}
 
 	/// Partitions a mutable bit-slice into maybe-contended and
 	/// known-uncontended parts.
@@ -1009,9 +1009,9 @@ where
 	/// able to be included in the unaliased bit-slice.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn bit_domain_mut(&mut self) -> BitDomain<Mut, T, O> {
-		self.domain_mut().into_bit_domain()
-	}
+	pub fn bit_domain_mut(&mut self) -> BitDomain<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Views the underlying memory of a bit-slice, removing alias protections
 	/// where possible.
@@ -1059,20 +1059,20 @@ where
 	/// assert_eq!(bits![].count_ones(), 0);
 	/// ```
 	#[inline]
-	pub fn count_ones(&self) -> usize {
-		match self.domain() {
-			Domain::Enclave(elem) => elem.load_value().count_ones() as usize,
-			Domain::Region { head, body, tail } => {
-				head.map_or(0, |elem| elem.load_value().count_ones() as usize)
-					+ body
-						.iter()
-						.map(BitStore::load_value)
-						.map(|elem| elem.count_ones() as usize)
-						.sum::<usize>() + tail
-					.map_or(0, |elem| elem.load_value().count_ones() as usize)
-			},
-		}
-	}
+	pub fn count_ones(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Counts the number of bits cleared to `0` in the bit-slice contents.
 	///
@@ -1087,26 +1087,26 @@ where
 	/// assert_eq!(bits![].count_zeros(), 0);
 	/// ```
 	#[inline]
-	pub fn count_zeros(&self) -> usize {
-		match self.domain() {
-			Domain::Enclave(elem) => (elem.load_value()
-				| !elem.mask().into_inner())
-			.count_zeros() as usize,
-			Domain::Region { head, body, tail } => {
-				head.map_or(0, |elem| {
-					(elem.load_value() | !elem.mask().into_inner()).count_zeros()
-						as usize
-				}) + body
-					.iter()
-					.map(BitStore::load_value)
-					.map(|elem| elem.count_zeros() as usize)
-					.sum::<usize>() + tail.map_or(0, |elem| {
-					(elem.load_value() | !elem.mask().into_inner()).count_zeros()
-						as usize
-				})
-			},
-		}
-	}
+	pub fn count_zeros(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enumerates the index of each bit in a bit-slice set to `1`.
 	///
@@ -1143,9 +1143,9 @@ where
 	/// }
 	/// ```
 	#[inline]
-	pub fn iter_ones(&self) -> IterOnes<T, O> {
-		IterOnes::new(self)
-	}
+	pub fn iter_ones(&self) -> IterOnes<T, O> { unreachable!() 
+
+}
 
 	/// Enumerates the index of each bit in a bit-slice cleared to `0`.
 	///
@@ -1182,9 +1182,9 @@ where
 	/// }
 	/// ```
 	#[inline]
-	pub fn iter_zeros(&self) -> IterZeros<T, O> {
-		IterZeros::new(self)
-	}
+	pub fn iter_zeros(&self) -> IterZeros<T, O> { unreachable!() 
+
+}
 
 	/// Finds the index of the first bit in the bit-slice set to `1`.
 	///
@@ -1200,9 +1200,9 @@ where
 	/// assert_eq!(bits![0, 1].first_one(), Some(1));
 	/// ```
 	#[inline]
-	pub fn first_one(&self) -> Option<usize> {
-		self.iter_ones().next()
-	}
+	pub fn first_one(&self) -> Option<usize> { unreachable!() 
+
+}
 
 	/// Finds the index of the first bit in the bit-slice cleared to `0`.
 	///
@@ -1218,9 +1218,9 @@ where
 	/// assert_eq!(bits![1, 0].first_zero(), Some(1));
 	/// ```
 	#[inline]
-	pub fn first_zero(&self) -> Option<usize> {
-		self.iter_zeros().next()
-	}
+	pub fn first_zero(&self) -> Option<usize> { unreachable!() 
+
+}
 
 	/// Finds the index of the last bit in the bit-slice set to `1`.
 	///
@@ -1236,9 +1236,9 @@ where
 	/// assert_eq!(bits![1, 0].last_one(), Some(0));
 	/// ```
 	#[inline]
-	pub fn last_one(&self) -> Option<usize> {
-		self.iter_ones().next_back()
-	}
+	pub fn last_one(&self) -> Option<usize> { unreachable!() 
+
+}
 
 	/// Finds the index of the last bit in the bit-slice cleared to `0`.
 	///
@@ -1254,9 +1254,9 @@ where
 	/// assert_eq!(bits![0, 1].last_zero(), Some(0));
 	/// ```
 	#[inline]
-	pub fn last_zero(&self) -> Option<usize> {
-		self.iter_zeros().next_back()
-	}
+	pub fn last_zero(&self) -> Option<usize> { unreachable!() 
+
+}
 
 	/// Counts the number of bits from the start of the bit-slice to the first
 	/// bit set to `0`.
@@ -1273,9 +1273,9 @@ where
 	/// assert_eq!(bits![1, 0].leading_ones(), 1);
 	/// ```
 	#[inline]
-	pub fn leading_ones(&self) -> usize {
-		self.first_zero().unwrap_or_else(|| self.len())
-	}
+	pub fn leading_ones(&self) -> usize { unreachable!() 
+
+}
 
 	/// Counts the number of bits from the start of the bit-slice to the first
 	/// bit set to `1`.
@@ -1292,9 +1292,9 @@ where
 	/// assert_eq!(bits![0, 1].leading_zeros(), 1);
 	/// ```
 	#[inline]
-	pub fn leading_zeros(&self) -> usize {
-		self.first_one().unwrap_or_else(|| self.len())
-	}
+	pub fn leading_zeros(&self) -> usize { unreachable!() 
+
+}
 
 	/// Counts the number of bits from the end of the bit-slice to the last bit
 	/// set to `0`.
@@ -1311,10 +1311,10 @@ where
 	/// assert_eq!(bits![0, 1].trailing_ones(), 1);
 	/// ```
 	#[inline]
-	pub fn trailing_ones(&self) -> usize {
-		let len = self.len();
-		self.last_zero().map(|idx| len - 1 - idx).unwrap_or(len)
-	}
+	pub fn trailing_ones(&self) -> usize { unreachable!() 
+
+
+}
 
 	/// Counts the number of bits from the end of the bit-slice to the last bit
 	/// set to `1`.
@@ -1331,10 +1331,10 @@ where
 	/// assert_eq!(bits![1, 0].trailing_zeros(), 1);
 	/// ```
 	#[inline]
-	pub fn trailing_zeros(&self) -> usize {
-		let len = self.len();
-		self.last_one().map(|idx| len - 1 - idx).unwrap_or(len)
-	}
+	pub fn trailing_zeros(&self) -> usize { unreachable!() 
+
+
+}
 
 	/// Tests if there is at least one bit set to `1` in the bit-slice.
 	///
@@ -1350,9 +1350,9 @@ where
 	/// assert!(bits![0, 1].any());
 	/// ```
 	#[inline]
-	pub fn any(&self) -> bool {
-		self.count_ones() > 0
-	}
+	pub fn any(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tests if every bit is set to `1` in the bit-slice.
 	///
@@ -1368,9 +1368,9 @@ where
 	/// assert!( bits![1].all());
 	/// ```
 	#[inline]
-	pub fn all(&self) -> bool {
-		self.count_zeros() == 0
-	}
+	pub fn all(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tests if every bit is cleared to `0` in the bit-slice.
 	///
@@ -1386,9 +1386,9 @@ where
 	/// assert!( bits![0].not_any());
 	/// ```
 	#[inline]
-	pub fn not_any(&self) -> bool {
-		self.count_ones() == 0
-	}
+	pub fn not_any(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tests if at least one bit is cleared to `0` in the bit-slice.
 	///
@@ -1404,9 +1404,9 @@ where
 	/// assert!( bits![0].not_all());
 	/// ```
 	#[inline]
-	pub fn not_all(&self) -> bool {
-		self.count_zeros() > 0
-	}
+	pub fn not_all(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tests if at least one bit is set to `1`, and at least one bit is cleared
 	/// to `0`, in the bit-slice.
@@ -1424,9 +1424,9 @@ where
 	/// assert!( bits![0, 1].some());
 	/// ```
 	#[inline]
-	pub fn some(&self) -> bool {
-		self.any() && self.not_all()
-	}
+	pub fn some(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Buffer manipulation.
@@ -1580,15 +1580,15 @@ where
 	///
 	/// This panics if `bounds` is outside `index`.
 	pub(crate) fn assert_in_bounds<R>(&self, index: usize, bounds: R)
-	where R: RangeExt<usize> {
-		let bounds = bounds.normalize(0, self.len());
-		assert!(
-			bounds.contains(&index),
-			"index {} out of range: {:?}",
-			index,
-			bounds.end_bound()
-		);
-	}
+	where R: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Marks an exclusive bit-slice as covering an aliased memory region.
 	pub(crate) fn alias_mut(&mut self) -> &mut BitSlice<T::Alias, O> {
@@ -1671,12 +1671,12 @@ where
 	///
 	/// [`.set()`]: Self::set
 	#[inline]
-	pub fn set_aliased(&self, index: usize, value: bool) {
-		self.assert_in_bounds(index, 0 .. self.len());
-		unsafe {
-			self.set_aliased_unchecked(index, value);
-		}
-	}
+	pub fn set_aliased(&self, index: usize, value: bool) { unreachable!() 
+
+
+
+
+}
 
 	/// Writes a new value into a single bit, using alias-safe operations and
 	/// without bounds checking.
@@ -1712,9 +1712,9 @@ where
 	///
 	/// [`.set_unchecked()`]: Self::set_unchecked
 	#[inline]
-	pub unsafe fn set_aliased_unchecked(&self, index: usize, value: bool) {
-		self.as_bitptr().add(index).freeze().frozen_write_bit(value);
-	}
+	pub unsafe fn set_aliased_unchecked(&self, index: usize, value: bool) { unreachable!() 
+
+}
 }
 
 /// Miscellaneous information.
@@ -1780,16 +1780,16 @@ where
 	/// assert_eq!(bits, bv);
 	/// ```
 	#[inline]
-	pub fn to_bitvec(&self) -> BitVec<T::Unalias, O> {
-		self.domain()
-			.map(<T::Unalias as BitStore>::new)
-			.collect::<Vec<_>>()
-			.pipe(BitVec::from_vec)
-			.tap_mut(|bv| unsafe {
-				bv.set_head(self.as_bitspan().head());
-				bv.set_len(self.len());
-			})
-	}
+	pub fn to_bitvec(&self) -> BitVec<T::Unalias, O> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
@@ -1801,8 +1801,8 @@ pub unsafe fn from_raw_parts_unchecked<'a, T, O>(
 where
 	O: BitOrder,
 	T: 'a + BitStore,
-{
-	ptr.span_unchecked(len).into_bitslice_ref()
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -1814,6 +1814,6 @@ pub unsafe fn from_raw_parts_unchecked_mut<'a, T, O>(
 where
 	O: BitOrder,
 	T: 'a + BitStore,
-{
-	ptr.span_unchecked(len).into_bitslice_mut()
+{ unreachable!() 
+
 }

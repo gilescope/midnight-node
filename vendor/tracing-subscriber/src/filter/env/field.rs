@@ -114,9 +114,9 @@ impl Ord for ValueMatch {
 }
 
 impl PartialOrd for ValueMatch {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 /// Matches a field's `fmt::Debug` output against a regular expression pattern.
@@ -212,9 +212,9 @@ impl Ord for Match {
 }
 
 impl PartialOrd for Match {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 // === impl ValueMatch ===
@@ -298,9 +298,9 @@ impl fmt::Display for MatchPattern {
 
 impl AsRef<str> for MatchPattern {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.pattern.as_ref()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl MatchPattern {
@@ -332,9 +332,9 @@ impl Eq for MatchPattern {}
 
 impl PartialOrd for MatchPattern {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.pattern.cmp(&other.pattern))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for MatchPattern {
@@ -412,25 +412,25 @@ impl fmt::Display for MatchDebug {
 
 impl AsRef<str> for MatchDebug {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.pattern.as_ref()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq for MatchDebug {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.pattern == other.pattern
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for MatchDebug {}
 
 impl PartialOrd for MatchDebug {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.pattern.cmp(&other.pattern))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for MatchDebug {

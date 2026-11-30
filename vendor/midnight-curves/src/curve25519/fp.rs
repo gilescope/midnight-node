@@ -250,57 +250,57 @@ impl ConstantTimeEq for Fp {
 }
 
 impl ConditionallySelectable for Fp {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Fp(core::array::from_fn(|i| {
-            u64::conditional_select(&a.0[i], &b.0[i], choice)
-        }))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd for Fp {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Fp {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let left = self.to_repr();
-        let right = other.to_repr();
-        left.as_ref()
-            .iter()
-            .zip(right.as_ref().iter())
-            .rev()
-            .find_map(|(left_byte, right_byte)| match left_byte.cmp(right_byte) {
-                Ordering::Equal => None,
-                res => Some(res),
-            })
-            .unwrap_or(Ordering::Equal)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Borrow<Fp>> Sum<T> for Fp {
-    fn sum<I: Iterator<Item = T>>(iter: I) -> Self {
-        iter.fold(Self::zero(), |acc, item| acc + item.borrow())
-    }
+    fn sum<I: Iterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Borrow<Fp>> Product<T> for Fp {
-    fn product<I: Iterator<Item = T>>(iter: I) -> Self {
-        iter.fold(Self::one(), |acc, item| acc * item.borrow())
-    }
+    fn product<I: Iterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl EndianRepr for Fp {
     const ENDIAN: Endian = Endian::LE;
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-    fn from_bytes(bytes: &[u8]) -> CtOption<Self> {
-        Fp::from_bytes(bytes[..Fp::SIZE].try_into().unwrap())
-    }
+}
+
+    fn from_bytes(bytes: &[u8]) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl Fp {
@@ -388,31 +388,31 @@ impl Fp {
 
     /// Returns whether or not this element is strictly lexicographically
     /// larger than its negation.
-    pub fn lexicographically_largest(&self) -> Choice {
-        const HALF_MODULUS: [u64; 4] = [
-            0xfffffffffffffff6,
-            0xffffffffffffffff,
-            0xffffffffffffffff,
-            0x3fffffffffffffff,
-        ];
-        let tmp = self.from_mont();
-        let borrow = tmp
-            .iter()
-            .zip(HALF_MODULUS.iter())
-            .fold(0, |borrow, (t, m)| sbb(*t, *m, borrow).1);
-        !Choice::from((borrow as u8) & 1)
-    }
+    pub fn lexicographically_largest(&self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Field for Fp {
     const ZERO: Self = Self::zero();
     const ONE: Self = Self::one();
 
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut wide = [0u8; Self::SIZE * 2];
-        rng.fill_bytes(&mut wide);
-        <Fp as FromUniformBytes<64>>::from_uniform_bytes(&wide)
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
+
+
+
+}
 
     #[inline(always)]
     fn double(&self) -> Self {
@@ -455,21 +455,21 @@ impl Field for Fp {
         CtOption::new(x, !invalid)
     }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl From<Fp> for Repr<{ Fp::SIZE }> {
-    fn from(value: Fp) -> Repr<{ Fp::SIZE }> {
-        value.to_repr()
-    }
+    fn from(value: Fp) -> Repr<{ Fp::SIZE }> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Fp> for Repr<{ Fp::SIZE }> {
-    fn from(value: &'a Fp) -> Repr<{ Fp::SIZE }> {
-        value.to_repr()
-    }
+    fn from(value: &'a Fp) -> Repr<{ Fp::SIZE }> { unreachable!() 
+
+}
 }
 
 impl PrimeField for Fp {
@@ -495,9 +495,9 @@ impl PrimeField for Fp {
         "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed";
     type Repr = Repr<{ Fp::SIZE }>;
 
-    fn from_u128(v: u128) -> Self {
-        Self::R2 * Self([v as u64, (v >> 64) as u64, 0, 0])
-    }
+    fn from_u128(v: u128) -> Self { unreachable!() 
+
+}
 
     fn from_repr(repr: Self::Repr) -> CtOption<Self> {
         let mut el = Fp::default();
@@ -515,100 +515,100 @@ impl PrimeField for Fp {
         res.into()
     }
 
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.to_repr()[0] & 1)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl SerdeObject for Fp {
-    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self {
-        assert_eq!(bytes.len(), 32);
-        let inner = (0..4)
-            .map(|off| u64::from_le_bytes(bytes[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>();
-        Self(inner.try_into().unwrap())
-    }
+    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self { unreachable!() 
 
-    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() != 32 {
-            return None;
-        }
-        let elt = Self::from_raw_bytes_unchecked(bytes);
-        Self::is_less_than_modulus(&elt.0).then_some(elt)
-    }
 
-    fn to_raw_bytes(&self) -> Vec<u8> {
-        let mut res = Vec::with_capacity(Self::SIZE);
-        for limb in self.0.iter() {
-            res.extend_from_slice(&limb.to_le_bytes());
-        }
-        res
-    }
 
-    fn read_raw_unchecked<R: io::Read>(reader: &mut R) -> Self {
-        let inner = [(); 4].map(|_| {
-            let mut buf = [0; 8];
-            reader.read_exact(&mut buf).unwrap();
-            u64::from_le_bytes(buf)
-        });
-        Self(inner)
-    }
 
-    fn read_raw<R: io::Read>(reader: &mut R) -> io::Result<Self> {
-        let mut inner = [0u64; 4];
-        for limb in inner.iter_mut() {
-            let mut buf = [0; 8];
-            reader.read_exact(&mut buf)?;
-            *limb = u64::from_le_bytes(buf);
-        }
-        let elt = Self(inner);
-        Self::is_less_than_modulus(&elt.0).then_some(elt).ok_or_else(|| {
-            io::Error::new(
-                io::ErrorKind::InvalidData,
-                "input number is not less than field modulus",
-            )
-        })
-    }
 
-    fn write_raw<W: io::Write>(&self, writer: &mut W) -> io::Result<()> {
-        for limb in self.0.iter() {
-            writer.write_all(&limb.to_le_bytes())?;
-        }
-        Ok(())
-    }
+}
+
+    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
+
+    fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
+
+    fn read_raw_unchecked<R: io::Read>(reader: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn read_raw<R: io::Read>(reader: &mut R) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_raw<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Fp {
-    fn from_uniform_bytes_inner(bytes: &[u8]) -> Self {
-        let mut wide = [0u8; Self::SIZE * 2];
-        wide[..bytes.len()].copy_from_slice(bytes);
-        let (a0, a1) = wide.split_at(Self::SIZE);
-        let a0: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a0[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a0 = Fp(a0);
-        let a1: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a1[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a1 = Fp(a1);
-        a0.mul_const(&Self::R2) + a1.mul_const(&Self::R3)
-    }
+    fn from_uniform_bytes_inner(bytes: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromUniformBytes<48> for Fp {
-    fn from_uniform_bytes(bytes: &[u8; 48]) -> Self {
-        Self::from_uniform_bytes_inner(bytes)
-    }
+    fn from_uniform_bytes(bytes: &[u8; 48]) -> Self { unreachable!() 
+
+}
 }
 
 impl FromUniformBytes<64> for Fp {
-    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self {
-        Self::from_uniform_bytes_inner(bytes)
-    }
+    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self { unreachable!() 
+
+}
 }
 
 impl WithSmallOrderMulGroup<3> for Fp {

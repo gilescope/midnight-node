@@ -85,9 +85,9 @@ impl<T, U> Sender<T, U> {
     }
 
     #[cfg(feature = "http1")]
-    pub(crate) fn is_closed(&self) -> bool {
-        self.giver.is_canceled()
-    }
+    pub(crate) fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     #[cfg(feature = "http1")]
     fn can_send(&mut self) -> bool {
@@ -116,16 +116,16 @@ impl<T, U> Sender<T, U> {
     }
 
     #[cfg(feature = "http1")]
-    pub(crate) fn send(&mut self, val: T) -> Result<Promise<U>, T> {
-        if !self.can_send() {
-            return Err(val);
-        }
-        let (tx, rx) = oneshot::channel();
-        self.inner
-            .send(Envelope(Some((val, Callback::NoRetry(Some(tx))))))
-            .map(move |_| rx)
-            .map_err(|mut e| (e.0).0.take().expect("envelope not dropped").0)
-    }
+    pub(crate) fn send(&mut self, val: T) -> Result<Promise<U>, T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "http2")]
     pub(crate) fn unbound(self) -> UnboundedSender<T, U> {
@@ -154,13 +154,13 @@ impl<T, U> UnboundedSender<T, U> {
             .map_err(|mut e| (e.0).0.take().expect("envelope not dropped").0)
     }
 
-    pub(crate) fn send(&mut self, val: T) -> Result<Promise<U>, T> {
-        let (tx, rx) = oneshot::channel();
-        self.inner
-            .send(Envelope(Some((val, Callback::NoRetry(Some(tx))))))
-            .map(move |_| rx)
-            .map_err(|mut e| (e.0).0.take().expect("envelope not dropped").0)
-    }
+    pub(crate) fn send(&mut self, val: T) -> Result<Promise<U>, T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "http2")]
@@ -308,9 +308,9 @@ impl<T> TrySendError<T> {
     /// The message will not always have been recovered. If an error occurs
     /// after the message has been serialized onto the connection, it will not
     /// be available here.
-    pub fn message(&self) -> Option<&T> {
-        self.message.as_ref()
-    }
+    pub fn message(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Consumes this to return the inner error.
     pub fn into_error(self) -> crate::Error {
@@ -318,9 +318,9 @@ impl<T> TrySendError<T> {
     }
 
     /// Returns a reference to the inner error.
-    pub fn error(&self) -> &crate::Error {
-        &self.error
-    }
+    pub fn error(&self) -> &crate::Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "http2")]

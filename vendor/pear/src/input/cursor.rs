@@ -9,9 +9,9 @@ pub struct Cursor<T> {
 }
 
 impl<T: Copy> From<T> for Cursor<T> {
-    fn from(items: T) -> Self {
-        Cursor { start: items, items }
-    }
+    fn from(items: T) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Copy, Clone)]
@@ -22,35 +22,35 @@ pub struct Extent<T> {
 }
 
 impl<T: Length> From<T> for Extent<T> {
-    fn from(values: T) -> Self {
-        Extent { start: 0, end: values.len(), values }
-    }
+    fn from(values: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> std::ops::Deref for Extent<T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        &self.values
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq<T> for Extent<T> {
-    fn eq(&self, other: &T) -> bool {
-        &self.values == other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Extent<&str>> for &str {
-    fn eq(&self, other: &Extent<&str>) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Extent<&str>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq<Extent<&[T]>> for &[T] {
-    fn eq(&self, other: &Extent<&[T]>) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Extent<&[T]>) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! impl_for_slice_len {
@@ -69,25 +69,25 @@ impl_for_slice_len!(
 );
 
 impl<T> Length for Extent<T> {
-    fn len(&self) -> usize {
-        self.end - self.start
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T: Show> Show for Extent<T> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}..{} {}", self.start, self.end, &self.values as &dyn Show)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + ToOwned> Extent<&T> {
-    pub fn into_owned(self) -> Extent<T::Owned> {
-        Extent {
-            start: self.start,
-            end: self.end,
-            values: self.values.to_owned(),
-        }
-    }
+    pub fn into_owned(self) -> Extent<T::Owned> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub trait Indexable: Sized {
@@ -102,78 +102,78 @@ pub trait Indexable: Sized {
 
 use std::ops::{Bound, RangeBounds, Range};
 
-fn abs<R: RangeBounds<usize>>(range: R, start: usize, end: usize) -> Range<usize> {
-    let start = match range.start_bound() {
-        Bound::Unbounded => start,
-        Bound::Included(&n) => n,
-        Bound::Excluded(&n) => n.saturating_add(1),
-    };
+fn abs<R: RangeBounds<usize>>(range: R, start: usize, end: usize) -> Range<usize> { unreachable!() 
 
-    let end = match range.end_bound() {
-        Bound::Unbounded => end,
-        Bound::Included(&n) => n.saturating_add(1),
-        Bound::Excluded(&n) => n,
-    };
 
-    Range { start, end }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a> Indexable for &'a str {
     type One = char;
     type Iter = std::str::Chars<'a>;
 
-    fn head(&self) -> Option<Self::One> {
-        self.chars().next()
-    }
+    fn head(&self) -> Option<Self::One> { unreachable!() 
 
-    fn length_of(token: Self::One) -> usize {
-        token.len_utf8()
-    }
+}
 
-    fn slice<R: std::ops::RangeBounds<usize>>(&self, range: R) -> Option<Self> {
-        self.get(abs(range, 0, self.len()))
-    }
+    fn length_of(token: Self::One) -> usize { unreachable!() 
 
-    fn iter(&self) -> Self::Iter {
-        self.chars()
-    }
+}
+
+    fn slice<R: std::ops::RangeBounds<usize>>(&self, range: R) -> Option<Self> { unreachable!() 
+
+}
+
+    fn iter(&self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<'a, T: Clone> Indexable for &'a [T] {
     type One = T;
     type Iter = std::iter::Cloned<std::slice::Iter<'a, T>>;
 
-    fn head(&self) -> Option<Self::One> {
-        self.first().cloned()
-    }
+    fn head(&self) -> Option<Self::One> { unreachable!() 
 
-    fn length_of(_: Self::One) -> usize {
-        1
-    }
+}
 
-    fn slice<R: std::ops::RangeBounds<usize>>(&self, range: R) -> Option<Self> {
-        self.get(abs(range, 0, self.len()))
-    }
+    fn length_of(_: Self::One) -> usize { unreachable!() 
 
-    fn iter(&self) -> Self::Iter {
-        (*self as &[T]).iter().cloned()
-    }
+}
+
+    fn slice<R: std::ops::RangeBounds<usize>>(&self, range: R) -> Option<Self> { unreachable!() 
+
+}
+
+    fn iter(&self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<T: Length> Cursor<T> {
-    fn offset(&self) -> usize {
-        self.start.len() - self.items.len()
-    }
+    fn offset(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T: Indexable + Length> Cursor<T> {
     /// Returns an `Extent` that spans from `a` to `b` if `a..b` is in bounds.
-    pub fn span(&self, a: Extent<T>, b: Extent<T>) -> Option<Extent<T>> {
-        let start = std::cmp::min(a.start, b.start);
-        let end = std::cmp::max(a.end, b.end);
-        let values = self.start.slice(start..end)?;
-        Some(Extent { start, end, values })
-    }
+    pub fn span(&self, a: Extent<T>, b: Extent<T>) -> Option<Extent<T>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Indexable + Show + Length + PartialEq> Input for Cursor<T>
@@ -187,108 +187,108 @@ impl<T: Indexable + Show + Length + PartialEq> Input for Cursor<T>
     type Context = Extent<T>;
 
     /// Returns a copy of the current token, if there is one.
-    fn token(&mut self) -> Option<Self::Token> {
-        self.items.head()
-    }
+    fn token(&mut self) -> Option<Self::Token> { unreachable!() 
+
+}
 
     /// Returns a copy of the current slice of size `n`, if there is one.
-    fn slice(&mut self, n: usize) -> Option<Self::Slice> {
-        Some(Extent {
-            start: self.offset(),
-            end: self.offset() + n,
-            values: self.items.slice(..n)?
-        })
-    }
+    fn slice(&mut self, n: usize) -> Option<Self::Slice> { unreachable!() 
+
+
+
+
+
+}
 
     /// Checks if the current token fulfills `cond`.
     fn peek<F>(&mut self, mut cond: F) -> bool
         where F: FnMut(&Self::Token) -> bool
-    {
-        self.token().map(|t| cond(&t)).unwrap_or(false)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the current slice of size `n` (if any) fulfills `cond`.
     fn peek_slice<F>(&mut self, n: usize, mut cond: F) -> bool
         where F: FnMut(&Self::Slice) -> bool
-    {
-        self.slice(n).map(|s| cond(&s)).unwrap_or(false)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the current token fulfills `cond`. If so, the token is
     /// consumed and returned. Otherwise, returns `None`.
     fn eat<F>(&mut self, mut cond: F) -> Option<Self::Token>
         where F: FnMut(&Self::Token) -> bool
-    {
-        let token = self.token()?;
-        if cond(&token) {
-            self.items = self.items.slice(T::length_of(token.clone())..).unwrap();
-            Some(token)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Checks if the current slice of size `n` (if any) fulfills `cond`. If so,
     /// the slice is consumed and returned. Otherwise, returns `None`.
     fn eat_slice<F>(&mut self, n: usize, mut cond: F) -> Option<Self::Slice>
         where F: FnMut(&Self::Slice) -> bool
-    {
-        let slice = self.slice(n)?;
-        if cond(&slice) {
-            self.items = self.items.slice(n..).unwrap();
-            Some(slice)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Takes tokens while `cond` returns true, collecting them into a
     /// `Self::Many` and returning it.
     fn take<F>(&mut self, cond: F) -> Self::Many
         where F: FnMut(&Self::Token) -> bool
-    {
-        let start = self.offset();
-        let matches: usize = self.items.iter()
-            .take_while(cond)
-            .map(T::length_of)
-            .sum();
+    { unreachable!() 
 
-        let values = self.items.slice(..matches).unwrap();
-        self.items = self.items.slice(matches..).unwrap();
-        Extent { start, end: self.offset(), values }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Skips tokens while `cond` returns true. Returns the number of skipped
     /// tokens.
     fn skip<F>(&mut self, cond: F) -> usize
         where F: FnMut(&Self::Token) -> bool
-    {
-        self.take(cond).len()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if there are at least `n` tokens remaining.
-    fn has(&mut self, n: usize) -> bool {
-        self.items.len() >= n
-    }
+    fn has(&mut self, n: usize) -> bool { unreachable!() 
 
-    fn mark(&mut self, _: &ParserInfo) -> Self::Marker {
-        self.offset()
-    }
+}
+
+    fn mark(&mut self, _: &ParserInfo) -> Self::Marker { unreachable!() 
+
+}
 
     /// Optionally returns a context to identify the current input position. By
     /// default, this method returns `None`, indicating that no context could be
     /// resolved.
-    fn context(&mut self, mark: Self::Marker) -> Self::Context {
-        let end = self.offset();
-        let values = self.start.slice(mark..end).unwrap();
-        Extent { start: mark, end, values }
-    }
+    fn context(&mut self, mark: Self::Marker) -> Self::Context { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Indexable + Show + Length + PartialEq> Rewind for Cursor<T>
     where T::One: Show + PartialEq
 {
-    fn rewind_to(&mut self, marker: Self::Marker) {
-        self.items = self.start.slice(marker..).unwrap();
-    }
+    fn rewind_to(&mut self, marker: Self::Marker) { unreachable!() 
+
+}
 }

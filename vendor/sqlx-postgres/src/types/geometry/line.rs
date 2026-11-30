@@ -33,76 +33,76 @@ impl Type<Postgres> for PgLine {
 }
 
 impl PgHasArrayType for PgLine {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_line")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgLine {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgLine::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgLine::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgLine {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("line"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
+
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for PgLine {
     type Err = BoxDynError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut parts = s
-            .trim_matches(|c| c == '{' || c == '}' || c == ' ')
-            .split(',');
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let a = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get a from {}", ERROR, s))?;
 
-        let b = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get b from {}", ERROR, s))?;
 
-        let c = parts
-            .next()
-            .and_then(|s| s.trim().parse::<f64>().ok())
-            .ok_or_else(|| format!("{}: could not get c from {}", ERROR, s))?;
 
-        if parts.next().is_some() {
-            return Err(format!("{}: too many numbers inputted in {}", ERROR, s).into());
-        }
 
-        Ok(PgLine { a, b, c })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgLine {
-    fn from_bytes(mut bytes: &[u8]) -> Result<PgLine, BoxDynError> {
-        let a = bytes.get_f64();
-        let b = bytes.get_f64();
-        let c = bytes.get_f64();
-        Ok(PgLine { a, b, c })
-    }
+    fn from_bytes(mut bytes: &[u8]) -> Result<PgLine, BoxDynError> { unreachable!() 
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> {
-        buff.extend_from_slice(&self.a.to_be_bytes());
-        buff.extend_from_slice(&self.b.to_be_bytes());
-        buff.extend_from_slice(&self.c.to_be_bytes());
-        Ok(())
-    }
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), BoxDynError> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {

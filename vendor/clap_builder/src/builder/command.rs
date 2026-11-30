@@ -204,12 +204,12 @@ impl Command {
     /// ```
     /// [arguments]: Arg
     #[must_use]
-    pub fn args(mut self, args: impl IntoIterator<Item = impl Into<Arg>>) -> Self {
-        for arg in args {
-            self = self.arg(arg);
-        }
-        self
-    }
+    pub fn args(mut self, args: impl IntoIterator<Item = impl Into<Arg>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Allows one to mutate an [`Arg`] after it's been added to a [`Command`].
     ///
@@ -244,16 +244,16 @@ impl Command {
     pub fn mut_arg<F>(mut self, arg_id: impl AsRef<str>, f: F) -> Self
     where
         F: FnOnce(Arg) -> Arg,
-    {
-        let id = arg_id.as_ref();
-        let a = self
-            .args
-            .remove_by_name(id)
-            .unwrap_or_else(|| panic!("Argument `{id}` is undefined"));
+    { unreachable!() 
 
-        self.args.push(f(a));
-        self
-    }
+
+
+
+
+
+
+
+}
 
     /// Allows one to mutate all [`Arg`]s after they've been added to a [`Command`].
     ///
@@ -296,10 +296,10 @@ impl Command {
     pub fn mut_args<F>(mut self, f: F) -> Self
     where
         F: FnMut(Arg) -> Arg,
-    {
-        self.args.mut_args(f);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Allows one to mutate an [`ArgGroup`] after it's been added to a [`Command`].
     ///
@@ -328,18 +328,18 @@ impl Command {
     pub fn mut_group<F>(mut self, arg_id: impl AsRef<str>, f: F) -> Self
     where
         F: FnOnce(ArgGroup) -> ArgGroup,
-    {
-        let id = arg_id.as_ref();
-        let index = self
-            .groups
-            .iter()
-            .position(|g| g.get_id() == id)
-            .unwrap_or_else(|| panic!("Group `{id}` is undefined"));
-        let a = self.groups.remove(index);
+    { unreachable!() 
 
-        self.groups.push(f(a));
-        self
-    }
+
+
+
+
+
+
+
+
+
+}
     /// Allows one to mutate a [`Command`] after it's been added as a subcommand.
     ///
     /// This can be useful for modifying auto-generated arguments of nested subcommands with
@@ -372,19 +372,19 @@ impl Command {
     pub fn mut_subcommand<F>(mut self, name: impl AsRef<str>, f: F) -> Self
     where
         F: FnOnce(Self) -> Self,
-    {
-        let name = name.as_ref();
-        let pos = self.subcommands.iter().position(|s| s.name == name);
+    { unreachable!() 
 
-        let subcmd = if let Some(idx) = pos {
-            self.subcommands.remove(idx)
-        } else {
-            panic!("Command `{name}` is undefined")
-        };
 
-        self.subcommands.push(f(subcmd));
-        self
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Allows one to mutate all [`Command`]s after they've been added as subcommands.
     ///
@@ -426,10 +426,10 @@ impl Command {
     pub fn mut_subcommands<F>(mut self, f: F) -> Self
     where
         F: FnMut(Command) -> Command,
-    {
-        self.subcommands = self.subcommands.into_iter().map(f).collect();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Adds an [`ArgGroup`] to the application.
     ///
@@ -494,12 +494,12 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn groups(mut self, groups: impl IntoIterator<Item = impl Into<ArgGroup>>) -> Self {
-        for g in groups {
-            self = self.group(g.into());
-        }
-        self
-    }
+    pub fn groups(mut self, groups: impl IntoIterator<Item = impl Into<ArgGroup>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Adds a subcommand to the list of valid possibilities.
     ///
@@ -581,10 +581,10 @@ impl Command {
     ///     )
     /// # ;
     /// ```
-    pub fn defer(mut self, deferred: fn(Command) -> Command) -> Self {
-        self.deferred = Some(deferred);
-        self
-    }
+    pub fn defer(mut self, deferred: fn(Command) -> Command) -> Self { unreachable!() 
+
+
+}
 
     /// Catch problems earlier in the development cycle.
     ///
@@ -684,10 +684,10 @@ impl Command {
     /// ```
     /// [`env::args_os`]: std::env::args_os()
     /// [`Command::get_matches`]: Command::get_matches()
-    pub fn get_matches_mut(&mut self) -> ArgMatches {
-        self.try_get_matches_from_mut(env::args_os())
-            .unwrap_or_else(|e| e.exit())
-    }
+    pub fn get_matches_mut(&mut self) -> ArgMatches { unreachable!() 
+
+
+}
 
     /// Parse [`env::args_os`], returning a [`clap::Result`] on failure.
     ///
@@ -931,17 +931,17 @@ impl Command {
     /// cmd.print_help();
     /// ```
     /// [`io::stdout()`]: std::io::stdout()
-    pub fn print_help(&mut self) -> io::Result<()> {
-        self._build_self(false);
-        let color = self.color_help();
+    pub fn print_help(&mut self) -> io::Result<()> { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, false);
 
-        let c = Colorizer::new(Stream::Stdout, color).with_content(styled);
-        c.print()
-    }
+
+
+
+
+
+
+
+}
 
     /// Prints the long help message (`--help`) to [`io::stdout()`].
     ///
@@ -965,17 +965,17 @@ impl Command {
     /// [`BufWriter`]: std::io::BufWriter
     /// [`-h` (short)]: Arg::help()
     /// [`--help` (long)]: Arg::long_help()
-    pub fn print_long_help(&mut self) -> io::Result<()> {
-        self._build_self(false);
-        let color = self.color_help();
+    pub fn print_long_help(&mut self) -> io::Result<()> { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, true);
 
-        let c = Colorizer::new(Stream::Stdout, color).with_content(styled);
-        c.print()
-    }
+
+
+
+
+
+
+
+}
 
     /// Render the short help message (`-h`) to a [`StyledStr`]
     ///
@@ -1001,14 +1001,14 @@ impl Command {
     /// [`io::Write`]: std::io::Write
     /// [`-h` (short)]: Arg::help()
     /// [`--help` (long)]: Arg::long_help()
-    pub fn render_help(&mut self) -> StyledStr {
-        self._build_self(false);
+    pub fn render_help(&mut self) -> StyledStr { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, false);
-        styled
-    }
+
+
+
+
+
+}
 
     /// Render the long help message (`--help`) to a [`StyledStr`].
     ///
@@ -1034,44 +1034,44 @@ impl Command {
     /// [`io::Write`]: std::io::Write
     /// [`-h` (short)]: Arg::help()
     /// [`--help` (long)]: Arg::long_help()
-    pub fn render_long_help(&mut self) -> StyledStr {
-        self._build_self(false);
+    pub fn render_long_help(&mut self) -> StyledStr { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, true);
-        styled
-    }
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Command::render_help`")
     )]
-    pub fn write_help<W: io::Write>(&mut self, w: &mut W) -> io::Result<()> {
-        self._build_self(false);
+    pub fn write_help<W: io::Write>(&mut self, w: &mut W) -> io::Result<()> { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, false);
-        ok!(write!(w, "{styled}"));
-        w.flush()
-    }
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Command::render_long_help`")
     )]
-    pub fn write_long_help<W: io::Write>(&mut self, w: &mut W) -> io::Result<()> {
-        self._build_self(false);
+    pub fn write_long_help<W: io::Write>(&mut self, w: &mut W) -> io::Result<()> { unreachable!() 
 
-        let mut styled = StyledStr::new();
-        let usage = Usage::new(self);
-        write_help(&mut styled, self, &usage, true);
-        ok!(write!(w, "{styled}"));
-        w.flush()
-    }
+
+
+
+
+
+
+}
 
     /// Version message rendered as if the user ran `-V`.
     ///
@@ -1094,9 +1094,9 @@ impl Command {
     /// [`-V` (short)]: Command::version()
     /// [`--version` (long)]: Command::long_version()
     /// [ANSI escape codes]: https://en.wikipedia.org/wiki/ANSI_escape_code
-    pub fn render_version(&self) -> String {
-        self._render_version(false)
-    }
+    pub fn render_version(&self) -> String { unreachable!() 
+
+}
 
     /// Version message rendered as if the user ran `--version`.
     ///
@@ -1119,9 +1119,9 @@ impl Command {
     /// [`-V` (short)]: Command::version()
     /// [`--version` (long)]: Command::long_version()
     /// [ANSI escape codes]: https://en.wikipedia.org/wiki/ANSI_escape_code
-    pub fn render_long_version(&self) -> String {
-        self._render_version(true)
-    }
+    pub fn render_long_version(&self) -> String { unreachable!() 
+
+}
 
     /// Usage statement
     ///
@@ -1140,9 +1140,9 @@ impl Command {
     /// let mut cmd = Command::new("myprog");
     /// println!("{}", cmd.render_usage());
     /// ```
-    pub fn render_usage(&mut self) -> StyledStr {
-        self.render_usage_().unwrap_or_default()
-    }
+    pub fn render_usage(&mut self) -> StyledStr { unreachable!() 
+
+}
 
     pub(crate) fn render_usage_(&mut self) -> Option<StyledStr> {
         // If there are global arguments, or settings we need to propagate them down to subcommands
@@ -1155,10 +1155,10 @@ impl Command {
     /// Extend [`Command`] with [`CommandExt`] data
     #[cfg(feature = "unstable-ext")]
     #[allow(clippy::should_implement_trait)]
-    pub fn add<T: CommandExt + Extension>(mut self, tagged: T) -> Self {
-        self.ext.set(tagged);
-        self
-    }
+    pub fn add<T: CommandExt + Extension>(mut self, tagged: T) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Application-wide Settings
@@ -1186,13 +1186,13 @@ impl Command {
     /// ```
     /// [`try_get_matches_from_mut`]: crate::Command::try_get_matches_from_mut()
     #[inline]
-    pub fn no_binary_name(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::NoBinaryName)
-        } else {
-            self.unset_global_setting(AppSettings::NoBinaryName)
-        }
-    }
+    pub fn no_binary_name(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Try not to fail on parse errors, like missing option values.
     ///
@@ -1222,13 +1222,13 @@ impl Command {
     /// assert_eq!(m.get_one::<String>("stuff"), None);
     /// ```
     #[inline]
-    pub fn ignore_errors(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::IgnoreErrors)
-        } else {
-            self.unset_global_setting(AppSettings::IgnoreErrors)
-        }
-    }
+    pub fn ignore_errors(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Replace prior occurrences of arguments rather than error
     ///
@@ -1246,13 +1246,13 @@ impl Command {
     ///
     /// [`Arg::overrides_with("foo")`]: crate::Arg::overrides_with()
     #[inline]
-    pub fn args_override_self(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::AllArgsOverrideSelf)
-        } else {
-            self.unset_global_setting(AppSettings::AllArgsOverrideSelf)
-        }
-    }
+    pub fn args_override_self(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Disables the automatic [delimiting of values][Arg::value_delimiter] after `--` or when [`Arg::trailing_var_arg`]
     /// was used.
@@ -1283,13 +1283,13 @@ impl Command {
     ///
     /// [`Arg::value_delimiter(None)`]: crate::Arg::value_delimiter()
     #[inline]
-    pub fn dont_delimit_trailing_values(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::DontDelimitTrailingValues)
-        } else {
-            self.unset_global_setting(AppSettings::DontDelimitTrailingValues)
-        }
-    }
+    pub fn dont_delimit_trailing_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets when to color output.
     ///
@@ -1320,17 +1320,17 @@ impl Command {
     #[cfg(feature = "color")]
     #[inline]
     #[must_use]
-    pub fn color(self, color: ColorChoice) -> Self {
-        let cmd = self
-            .unset_global_setting(AppSettings::ColorAuto)
-            .unset_global_setting(AppSettings::ColorAlways)
-            .unset_global_setting(AppSettings::ColorNever);
-        match color {
-            ColorChoice::Auto => cmd.global_setting(AppSettings::ColorAuto),
-            ColorChoice::Always => cmd.global_setting(AppSettings::ColorAlways),
-            ColorChoice::Never => cmd.global_setting(AppSettings::ColorNever),
-        }
-    }
+    pub fn color(self, color: ColorChoice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the [`Styles`] for terminal output
     ///
@@ -1363,10 +1363,10 @@ impl Command {
     #[cfg(feature = "color")]
     #[inline]
     #[must_use]
-    pub fn styles(mut self, styles: Styles) -> Self {
-        self.app_ext.set(styles);
-        self
-    }
+    pub fn styles(mut self, styles: Styles) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the terminal width at which to wrap help messages.
     ///
@@ -1402,10 +1402,10 @@ impl Command {
     #[inline]
     #[must_use]
     #[cfg(any(not(feature = "unstable-v5"), feature = "wrap_help"))]
-    pub fn term_width(mut self, width: usize) -> Self {
-        self.app_ext.set(TermWidth(width));
-        self
-    }
+    pub fn term_width(mut self, width: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Limit the line length for wrapping help when using the current terminal's width.
     ///
@@ -1440,10 +1440,10 @@ impl Command {
     #[inline]
     #[must_use]
     #[cfg(any(not(feature = "unstable-v5"), feature = "wrap_help"))]
-    pub fn max_term_width(mut self, width: usize) -> Self {
-        self.app_ext.set(MaxTermWidth(width));
-        self
-    }
+    pub fn max_term_width(mut self, width: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Disables `-V` and `--version` flag.
     ///
@@ -1490,13 +1490,13 @@ impl Command {
     /// assert_eq!(res.unwrap_err().kind(), ErrorKind::DisplayVersion);
     /// ```
     #[inline]
-    pub fn disable_version_flag(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::DisableVersionFlag)
-        } else {
-            self.unset_global_setting(AppSettings::DisableVersionFlag)
-        }
-    }
+    pub fn disable_version_flag(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Specifies to use the version of the current command for all [`subcommands`].
     ///
@@ -1524,13 +1524,13 @@ impl Command {
     ///
     /// [`subcommands`]: crate::Command::subcommand()
     #[inline]
-    pub fn propagate_version(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::PropagateVersion)
-        } else {
-            self.unset_global_setting(AppSettings::PropagateVersion)
-        }
-    }
+    pub fn propagate_version(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Places the help string for all arguments and subcommands on the line after them.
     ///
@@ -1550,13 +1550,13 @@ impl Command {
     ///     .get_matches();
     /// ```
     #[inline]
-    pub fn next_line_help(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::NextLineHelp)
-        } else {
-            self.unset_global_setting(AppSettings::NextLineHelp)
-        }
-    }
+    pub fn next_line_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Disables `-h` and `--help` flag.
     ///
@@ -1609,13 +1609,13 @@ impl Command {
     /// assert_eq!(res.unwrap_err().kind(), ErrorKind::DisplayHelp);
     /// ```
     #[inline]
-    pub fn disable_help_flag(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::DisableHelpFlag)
-        } else {
-            self.unset_global_setting(AppSettings::DisableHelpFlag)
-        }
-    }
+    pub fn disable_help_flag(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Disables the `help` [`subcommand`].
     ///
@@ -1644,13 +1644,13 @@ impl Command {
     ///
     /// [`subcommand`]: crate::Command::subcommand()
     #[inline]
-    pub fn disable_help_subcommand(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::DisableHelpSubcommand)
-        } else {
-            self.unset_global_setting(AppSettings::DisableHelpSubcommand)
-        }
-    }
+    pub fn disable_help_subcommand(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Disables colorized help messages.
     ///
@@ -1670,13 +1670,13 @@ impl Command {
     ///     .get_matches();
     /// ```
     #[inline]
-    pub fn disable_colored_help(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::DisableColoredHelp)
-        } else {
-            self.unset_global_setting(AppSettings::DisableColoredHelp)
-        }
-    }
+    pub fn disable_colored_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Panic if help descriptions are omitted.
     ///
@@ -1724,22 +1724,22 @@ impl Command {
     /// #   .get_matches();
     ///```
     #[inline]
-    pub fn help_expected(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::HelpExpected)
-        } else {
-            self.unset_global_setting(AppSettings::HelpExpected)
-        }
-    }
+    pub fn help_expected(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "This is now the default")
     )]
-    pub fn dont_collapse_args_in_usage(self, _yes: bool) -> Self {
-        self
-    }
+    pub fn dont_collapse_args_in_usage(self, _yes: bool) -> Self { unreachable!() 
+
+}
 
     /// Tells `clap` *not* to print possible values when displaying help information.
     ///
@@ -1754,13 +1754,13 @@ impl Command {
     ///
     /// </div>
     #[inline]
-    pub fn hide_possible_values(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::HidePossibleValues)
-        } else {
-            self.unset_global_setting(AppSettings::HidePossibleValues)
-        }
-    }
+    pub fn hide_possible_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allow partial matches of long arguments or their [aliases].
     ///
@@ -1783,13 +1783,13 @@ impl Command {
     ///
     /// [aliases]: crate::Command::aliases()
     #[inline]
-    pub fn infer_long_args(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::InferLongArgs)
-        } else {
-            self.unset_global_setting(AppSettings::InferLongArgs)
-        }
-    }
+    pub fn infer_long_args(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allow partial matches of [subcommand] names and their [aliases].
     ///
@@ -1837,13 +1837,13 @@ impl Command {
     /// [positional/free arguments]: crate::Arg::index()
     /// [aliases]: crate::Command::aliases()
     #[inline]
-    pub fn infer_subcommands(self, yes: bool) -> Self {
-        if yes {
-            self.global_setting(AppSettings::InferSubcommands)
-        } else {
-            self.unset_global_setting(AppSettings::InferSubcommands)
-        }
-    }
+    pub fn infer_subcommands(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// # Command-specific Settings
@@ -1863,10 +1863,10 @@ impl Command {
     /// // continued logic goes here, such as `cmd.get_matches()` etc.
     /// ```
     #[must_use]
-    pub fn name(mut self, name: impl Into<Str>) -> Self {
-        self.name = name.into();
-        self
-    }
+    pub fn name(mut self, name: impl Into<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Overrides the runtime-determined name of the binary for help and error messages.
     ///
@@ -1898,10 +1898,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn bin_name(mut self, name: impl IntoResettable<String>) -> Self {
-        self.bin_name = name.into_resettable().into_option();
-        self
-    }
+    pub fn bin_name(mut self, name: impl IntoResettable<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Overrides the runtime-determined display name of the program for help and error messages.
     ///
@@ -1915,10 +1915,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn display_name(mut self, name: impl IntoResettable<String>) -> Self {
-        self.display_name = name.into_resettable().into_option();
-        self
-    }
+    pub fn display_name(mut self, name: impl IntoResettable<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the author(s) for the help message.
     ///
@@ -2046,10 +2046,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn after_long_help(mut self, help: impl IntoResettable<StyledStr>) -> Self {
-        self.after_long_help = help.into_resettable().into_option();
-        self
-    }
+    pub fn after_long_help(mut self, help: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Free-form help text for before auto-generated short help (`-h`).
     ///
@@ -2067,10 +2067,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn before_help(mut self, help: impl IntoResettable<StyledStr>) -> Self {
-        self.before_help = help.into_resettable().into_option();
-        self
-    }
+    pub fn before_help(mut self, help: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Free-form help text for before auto-generated long help (`--help`).
     ///
@@ -2089,10 +2089,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn before_long_help(mut self, help: impl IntoResettable<StyledStr>) -> Self {
-        self.before_long_help = help.into_resettable().into_option();
-        self
-    }
+    pub fn before_long_help(mut self, help: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the version for the short version (`-V`) and help messages.
     ///
@@ -2148,10 +2148,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn long_version(mut self, ver: impl IntoResettable<Str>) -> Self {
-        self.long_version = ver.into_resettable().into_option();
-        self
-    }
+    pub fn long_version(mut self, ver: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Overrides the `clap` generated usage string for help and error messages.
     ///
@@ -2199,10 +2199,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn override_usage(mut self, usage: impl IntoResettable<StyledStr>) -> Self {
-        self.usage_str = usage.into_resettable().into_option();
-        self
-    }
+    pub fn override_usage(mut self, usage: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Overrides the `clap` generated help message (both `-h` and `--help`).
     ///
@@ -2241,10 +2241,10 @@ impl Command {
     /// # ;
     /// ```
     #[must_use]
-    pub fn override_help(mut self, help: impl IntoResettable<StyledStr>) -> Self {
-        self.help_str = help.into_resettable().into_option();
-        self
-    }
+    pub fn override_help(mut self, help: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the help template to be used, overriding the default format.
     ///
@@ -2310,10 +2310,10 @@ impl Command {
     /// [`Command::before_long_help`]: Command::before_long_help()
     #[must_use]
     #[cfg(feature = "help")]
-    pub fn help_template(mut self, s: impl IntoResettable<StyledStr>) -> Self {
-        self.template = s.into_resettable().into_option();
-        self
-    }
+    pub fn help_template(mut self, s: impl IntoResettable<StyledStr>) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
     #[must_use]
@@ -2352,13 +2352,13 @@ impl Command {
     /// To see more information, a user can still pass `--help` to the individual subcommands.
     #[inline]
     #[must_use]
-    pub fn flatten_help(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::FlattenHelp)
-        } else {
-            self.unset_setting(AppSettings::FlattenHelp)
-        }
-    }
+    pub fn flatten_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the default section heading for future args.
     ///
@@ -2373,20 +2373,20 @@ impl Command {
     /// [`Arg::help_heading`]: crate::Arg::help_heading()
     #[inline]
     #[must_use]
-    pub fn next_help_heading(mut self, heading: impl IntoResettable<Str>) -> Self {
-        self.current_help_heading = heading.into_resettable().into_option();
-        self
-    }
+    pub fn next_help_heading(mut self, heading: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Change the starting value for assigning future display orders for args.
     ///
     /// This will be used for any arg that hasn't had [`Arg::display_order`] called.
     #[inline]
     #[must_use]
-    pub fn next_display_order(mut self, disp_ord: impl IntoResettable<usize>) -> Self {
-        self.current_disp_ord = disp_ord.into_resettable().into_option();
-        self
-    }
+    pub fn next_display_order(mut self, disp_ord: impl IntoResettable<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// Exit gracefully if no arguments are present (e.g. `$ myprog`).
     ///
@@ -2421,39 +2421,39 @@ impl Command {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::allow_hyphen_values`")
     )]
-    pub fn allow_hyphen_values(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::AllowHyphenValues)
-        } else {
-            self.unset_setting(AppSettings::AllowHyphenValues)
-        }
-    }
+    pub fn allow_hyphen_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::allow_negative_numbers`")
     )]
-    pub fn allow_negative_numbers(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::AllowNegativeNumbers)
-        } else {
-            self.unset_setting(AppSettings::AllowNegativeNumbers)
-        }
-    }
+    pub fn allow_negative_numbers(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::trailing_var_arg`")
     )]
-    pub fn trailing_var_arg(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::TrailingVarArg)
-        } else {
-            self.unset_setting(AppSettings::TrailingVarArg)
-        }
-    }
+    pub fn trailing_var_arg(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allows one to implement two styles of CLIs where positionals can be used out of order.
     ///
@@ -2567,13 +2567,13 @@ impl Command {
     ///
     /// [required]: crate::Arg::required()
     #[inline]
-    pub fn allow_missing_positional(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::AllowMissingPositional)
-        } else {
-            self.unset_setting(AppSettings::AllowMissingPositional)
-        }
-    }
+    pub fn allow_missing_positional(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// # Subcommand-specific Settings
@@ -2605,10 +2605,10 @@ impl Command {
     /// ```
     /// [`Arg::short`]: Arg::short()
     #[must_use]
-    pub fn short_flag(mut self, short: impl IntoResettable<char>) -> Self {
-        self.short_flag = short.into_resettable().into_option();
-        self
-    }
+    pub fn short_flag(mut self, short: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the long version of the subcommand flag without the preceding `--`.
     ///
@@ -2648,10 +2648,10 @@ impl Command {
     ///
     /// [`Arg::long`]: Arg::long()
     #[must_use]
-    pub fn long_flag(mut self, long: impl Into<Str>) -> Self {
-        self.long_flag = Some(long.into());
-        self
-    }
+    pub fn long_flag(mut self, long: impl Into<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets a hidden alias to this subcommand.
     ///
@@ -2688,14 +2688,14 @@ impl Command {
     /// ```
     /// [`Command::visible_alias`]: Command::visible_alias()
     #[must_use]
-    pub fn alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.aliases.push((name, false));
-        } else {
-            self.aliases.clear();
-        }
-        self
-    }
+    pub fn alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add an alias, which functions as  "hidden" short flag subcommand
     ///
@@ -2715,15 +2715,15 @@ impl Command {
     /// assert_eq!(m.subcommand_name(), Some("test"));
     /// ```
     #[must_use]
-    pub fn short_flag_alias(mut self, name: impl IntoResettable<char>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            debug_assert!(name != '-', "short alias name cannot be `-`");
-            self.short_flag_aliases.push((name, false));
-        } else {
-            self.short_flag_aliases.clear();
-        }
-        self
-    }
+    pub fn short_flag_alias(mut self, name: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add an alias, which functions as a "hidden" long flag subcommand.
     ///
@@ -2743,14 +2743,14 @@ impl Command {
     /// assert_eq!(m.subcommand_name(), Some("test"));
     /// ```
     #[must_use]
-    pub fn long_flag_alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.long_flag_aliases.push((name, false));
-        } else {
-            self.long_flag_aliases.clear();
-        }
-        self
-    }
+    pub fn long_flag_alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets multiple hidden aliases to this subcommand.
     ///
@@ -2790,11 +2790,11 @@ impl Command {
     /// ```
     /// [`Command::visible_aliases`]: Command::visible_aliases()
     #[must_use]
-    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        self.aliases
-            .extend(names.into_iter().map(|n| (n.into(), false)));
-        self
-    }
+    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Add aliases, which function as "hidden" short flag subcommands.
     ///
@@ -2817,13 +2817,13 @@ impl Command {
     /// assert_eq!(m.subcommand_name(), Some("test"));
     /// ```
     #[must_use]
-    pub fn short_flag_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self {
-        for s in names {
-            debug_assert!(s != '-', "short alias name cannot be `-`");
-            self.short_flag_aliases.push((s, false));
-        }
-        self
-    }
+    pub fn short_flag_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add aliases, which function as "hidden" long flag subcommands.
     ///
@@ -2846,12 +2846,12 @@ impl Command {
     /// assert_eq!(m.subcommand_name(), Some("test"));
     /// ```
     #[must_use]
-    pub fn long_flag_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        for s in names {
-            self = self.long_flag_alias(s);
-        }
-        self
-    }
+    pub fn long_flag_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets a visible alias to this subcommand.
     ///
@@ -2890,14 +2890,14 @@ impl Command {
     /// ```
     /// [`Command::alias`]: Command::alias()
     #[must_use]
-    pub fn visible_alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.aliases.push((name, true));
-        } else {
-            self.aliases.clear();
-        }
-        self
-    }
+    pub fn visible_alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add an alias, which functions as  "visible" short flag subcommand
     ///
@@ -2920,15 +2920,15 @@ impl Command {
     /// ```
     /// [`Command::short_flag_alias`]: Command::short_flag_alias()
     #[must_use]
-    pub fn visible_short_flag_alias(mut self, name: impl IntoResettable<char>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            debug_assert!(name != '-', "short alias name cannot be `-`");
-            self.short_flag_aliases.push((name, true));
-        } else {
-            self.short_flag_aliases.clear();
-        }
-        self
-    }
+    pub fn visible_short_flag_alias(mut self, name: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add an alias, which functions as a "visible" long flag subcommand.
     ///
@@ -2951,14 +2951,14 @@ impl Command {
     /// ```
     /// [`Command::long_flag_alias`]: Command::long_flag_alias()
     #[must_use]
-    pub fn visible_long_flag_alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.long_flag_aliases.push((name, true));
-        } else {
-            self.long_flag_aliases.clear();
-        }
-        self
-    }
+    pub fn visible_long_flag_alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets multiple visible aliases to this subcommand.
     ///
@@ -2997,11 +2997,11 @@ impl Command {
     /// ```
     /// [`Command::alias`]: Command::alias()
     #[must_use]
-    pub fn visible_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        self.aliases
-            .extend(names.into_iter().map(|n| (n.into(), true)));
-        self
-    }
+    pub fn visible_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Add aliases, which function as *visible* short flag subcommands.
     ///
@@ -3020,13 +3020,13 @@ impl Command {
     /// ```
     /// [`Command::short_flag_aliases`]: Command::short_flag_aliases()
     #[must_use]
-    pub fn visible_short_flag_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self {
-        for s in names {
-            debug_assert!(s != '-', "short alias name cannot be `-`");
-            self.short_flag_aliases.push((s, true));
-        }
-        self
-    }
+    pub fn visible_short_flag_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add aliases, which function as *visible* long flag subcommands.
     ///
@@ -3048,12 +3048,12 @@ impl Command {
     pub fn visible_long_flag_aliases(
         mut self,
         names: impl IntoIterator<Item = impl Into<Str>>,
-    ) -> Self {
-        for s in names {
-            self = self.visible_long_flag_alias(s);
-        }
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set the placement of this subcommand within the help.
     ///
@@ -3102,10 +3102,10 @@ impl Command {
     /// ```
     #[inline]
     #[must_use]
-    pub fn display_order(mut self, ord: impl IntoResettable<usize>) -> Self {
-        self.disp_ord = ord.into_resettable().into_option();
-        self
-    }
+    pub fn display_order(mut self, ord: impl IntoResettable<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// Specifies that this [`subcommand`] should be hidden from help messages
     ///
@@ -3206,13 +3206,13 @@ impl Command {
     /// [`subcommand`]: crate::Command::subcommand()
     /// [`ArgMatches`]: crate::ArgMatches
     /// [`ErrorKind::UnknownArgument`]: crate::error::ErrorKind::UnknownArgument
-    pub fn allow_external_subcommands(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::AllowExternalSubcommands)
-        } else {
-            self.unset_setting(AppSettings::AllowExternalSubcommands)
-        }
-    }
+    pub fn allow_external_subcommands(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Specifies how to parse external subcommand arguments.
     ///
@@ -3280,10 +3280,10 @@ impl Command {
     pub fn external_subcommand_value_parser(
         mut self,
         parser: impl IntoResettable<super::ValueParser>,
-    ) -> Self {
-        self.external_value_parser = parser.into_resettable().into_option();
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Specifies that use of an argument prevents the use of [`subcommands`].
     ///
@@ -3308,13 +3308,13 @@ impl Command {
     /// ```
     ///
     /// [`subcommands`]: crate::Command::subcommand()
-    pub fn args_conflicts_with_subcommands(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::ArgsNegateSubcommands)
-        } else {
-            self.unset_setting(AppSettings::ArgsNegateSubcommands)
-        }
-    }
+    pub fn args_conflicts_with_subcommands(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Prevent subcommands from being consumed as an arguments value.
     ///
@@ -3368,13 +3368,13 @@ impl Command {
     /// );
     /// assert!(matches.subcommand_matches("sub").is_some());
     /// ```
-    pub fn subcommand_precedence_over_arg(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::SubcommandPrecedenceOverArg)
-        } else {
-            self.unset_setting(AppSettings::SubcommandPrecedenceOverArg)
-        }
-    }
+    pub fn subcommand_precedence_over_arg(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allows [`subcommands`] to override all requirements of the parent command.
     ///
@@ -3427,13 +3427,13 @@ impl Command {
     ///
     /// [`Arg::required(true)`]: crate::Arg::required()
     /// [`subcommands`]: crate::Command::subcommand()
-    pub fn subcommand_negates_reqs(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::SubcommandsNegateReqs)
-        } else {
-            self.unset_setting(AppSettings::SubcommandsNegateReqs)
-        }
-    }
+    pub fn subcommand_negates_reqs(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Multiple-personality program dispatched on the binary name (`argv[0]`)
     ///
@@ -3565,13 +3565,13 @@ impl Command {
     /// [`Command::subcommand_value_name`]: crate::Command::subcommand_value_name
     /// [`Command::subcommand_help_heading`]: crate::Command::subcommand_help_heading
     #[inline]
-    pub fn multicall(self, yes: bool) -> Self {
-        if yes {
-            self.setting(AppSettings::Multicall)
-        } else {
-            self.unset_setting(AppSettings::Multicall)
-        }
-    }
+    pub fn multicall(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the value name used for subcommands when printing usage and help.
     ///
@@ -3634,10 +3634,10 @@ impl Command {
     ///     -V, --version    Print version
     /// ```
     #[must_use]
-    pub fn subcommand_value_name(mut self, value_name: impl IntoResettable<Str>) -> Self {
-        self.subcommand_value_name = value_name.into_resettable().into_option();
-        self
-    }
+    pub fn subcommand_value_name(mut self, value_name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the help heading used for subcommands when printing usage and help.
     ///
@@ -3700,10 +3700,10 @@ impl Command {
     ///     -V, --version    Print version
     /// ```
     #[must_use]
-    pub fn subcommand_help_heading(mut self, heading: impl IntoResettable<Str>) -> Self {
-        self.subcommand_heading = heading.into_resettable().into_option();
-        self
-    }
+    pub fn subcommand_help_heading(mut self, heading: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Reflection
@@ -3724,9 +3724,9 @@ impl Command {
     #[inline]
     #[cfg(not(feature = "usage"))]
     #[allow(dead_code)]
-    pub(crate) fn get_usage_name_fallback(&self) -> &str {
-        self.get_bin_name_fallback()
-    }
+    pub(crate) fn get_usage_name_fallback(&self) -> &str { unreachable!() 
+
+}
 
     /// Get the name of the binary.
     #[inline]
@@ -3747,9 +3747,9 @@ impl Command {
     }
 
     /// Set binary name. Uses `&mut self` instead of `self`.
-    pub fn set_bin_name(&mut self, name: impl Into<String>) {
-        self.bin_name = Some(name.into());
-    }
+    pub fn set_bin_name(&mut self, name: impl Into<String>) { unreachable!() 
+
+}
 
     /// Get the name of the cmd.
     #[inline]
@@ -3764,11 +3764,11 @@ impl Command {
     }
 
     /// Get all known names of the cmd (i.e. primary name and visible aliases).
-    pub fn get_name_and_visible_aliases(&self) -> Vec<&str> {
-        let mut names = vec![self.name.as_str()];
-        names.extend(self.get_visible_aliases());
-        names
-    }
+    pub fn get_name_and_visible_aliases(&self) -> Vec<&str> { unreachable!() 
+
+
+
+}
 
     /// Get the version of the cmd.
     #[inline]
@@ -3830,9 +3830,9 @@ impl Command {
 
     /// Get the custom section heading specified via [`Command::next_help_heading`].
     #[inline]
-    pub fn get_next_help_heading(&self) -> Option<&str> {
-        self.current_help_heading.as_deref()
-    }
+    pub fn get_next_help_heading(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Iterate through the *visible* aliases for this subcommand.
     #[inline]
@@ -3990,10 +3990,10 @@ impl Command {
     pub fn find_subcommand_mut(
         &mut self,
         name: impl AsRef<std::ffi::OsStr>,
-    ) -> Option<&mut Command> {
-        let name = name.as_ref();
-        self.get_subcommands_mut().find(|s| s.aliases_to(name))
-    }
+    ) -> Option<&mut Command> { unreachable!() 
+
+
+}
 
     /// Iterate through the set of groups.
     #[inline]
@@ -4029,29 +4029,29 @@ impl Command {
     /// If the given arg contains a conflict with an argument that is unknown to
     /// this `Command`.
     pub fn get_arg_conflicts_with(&self, arg: &Arg) -> Vec<&Arg> // FIXME: This could probably have been an iterator
-    {
-        if arg.is_global_set() {
-            self.get_global_arg_conflicts_with(arg)
-        } else {
-            let mut result = Vec::new();
-            for id in arg.blacklist.iter() {
-                if let Some(arg) = self.find(id) {
-                    result.push(arg);
-                } else if let Some(group) = self.find_group(id) {
-                    result.extend(
-                        self.unroll_args_in_group(&group.id)
-                            .iter()
-                            .map(|id| self.find(id).expect(INTERNAL_ERROR_MSG)),
-                    );
-                } else {
-                    panic!(
-                        "Command::get_arg_conflicts_with: The passed arg conflicts with an arg unknown to the cmd"
-                    );
-                }
-            }
-            result
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a unique list of all arguments of all commands and continuous subcommands the given argument conflicts with.
     ///
@@ -4063,25 +4063,25 @@ impl Command {
     /// If the given arg contains a conflict with an argument that is unknown to
     /// this `Command`.
     fn get_global_arg_conflicts_with(&self, arg: &Arg) -> Vec<&Arg> // FIXME: This could probably have been an iterator
-    {
-        arg.blacklist
-            .iter()
-            .map(|id| {
-                self.args
-                    .args()
-                    .chain(
-                        self.get_subcommands_containing(arg)
-                            .iter()
-                            .flat_map(|x| x.args.args()),
-                    )
-                    .find(|arg| arg.get_id() == id)
-                    .expect(
-                        "Command::get_arg_conflicts_with: \
-                    The passed arg conflicts with an arg unknown to the cmd",
-                    )
-            })
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a list of subcommands which contain the provided Argument
     ///
@@ -4101,20 +4101,20 @@ impl Command {
     /// ```
     ///
     /// </div>
-    fn get_subcommands_containing(&self, arg: &Arg) -> Vec<&Self> {
-        let mut vec = Vec::new();
-        for idx in 0..self.subcommands.len() {
-            if self.subcommands[idx]
-                .args
-                .args()
-                .any(|ar| ar.get_id() == arg.get_id())
-            {
-                vec.push(&self.subcommands[idx]);
-                vec.append(&mut self.subcommands[idx].get_subcommands_containing(arg));
-            }
-        }
-        vec
-    }
+    fn get_subcommands_containing(&self, arg: &Arg) -> Vec<&Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Report whether [`Command::no_binary_name`] is set
     pub fn is_no_binary_name_set(&self) -> bool {
@@ -4173,9 +4173,9 @@ impl Command {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "This is now the default")
     )]
-    pub fn is_dont_collapse_args_in_usage_set(&self) -> bool {
-        true
-    }
+    pub fn is_dont_collapse_args_in_usage_set(&self) -> bool { unreachable!() 
+
+}
 
     /// Report whether [`Command::infer_long_args`] is set
     pub(crate) fn is_infer_long_args_set(&self) -> bool {
@@ -4292,15 +4292,15 @@ impl Command {
 
     /// Access an [`CommandExt`]
     #[cfg(feature = "unstable-ext")]
-    pub fn get<T: CommandExt + Extension>(&self) -> Option<&T> {
-        self.ext.get::<T>()
-    }
+    pub fn get<T: CommandExt + Extension>(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Remove an [`CommandExt`]
     #[cfg(feature = "unstable-ext")]
-    pub fn remove<T: CommandExt + Extension>(mut self) -> Option<T> {
-        self.ext.remove::<T>()
-    }
+    pub fn remove<T: CommandExt + Extension>(mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 // Internally used only
@@ -4731,9 +4731,9 @@ impl Command {
     fn two_groups_of<F>(&self, condition: F) -> Option<(&ArgGroup, &ArgGroup)>
     where
         F: Fn(&ArgGroup) -> bool,
-    {
-        two_elements_of(self.groups.iter().filter(|a| condition(a)))
-    }
+    { unreachable!() 
+
+}
 
     /// Propagate global args
     pub(crate) fn _propagate_global_args(&mut self) {
@@ -5243,15 +5243,15 @@ impl Index<&'_ Id> for Command {
 }
 
 impl From<&'_ Command> for Command {
-    fn from(cmd: &'_ Command) -> Self {
-        cmd.clone()
-    }
+    fn from(cmd: &'_ Command) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Command {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.name)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// User-provided data that can be attached to an [`Arg`]

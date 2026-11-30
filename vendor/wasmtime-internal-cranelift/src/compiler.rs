@@ -534,9 +534,9 @@ impl wasmtime_environ::Compiler for Compiler {
     }
 
     #[cfg(feature = "component-model")]
-    fn component_compiler(&self) -> &dyn wasmtime_environ::component::ComponentCompiler {
-        self
-    }
+    fn component_compiler(&self) -> &dyn wasmtime_environ::component::ComponentCompiler { unreachable!() 
+
+}
 
     fn append_dwarf<'a>(
         &self,
@@ -830,37 +830,37 @@ mod incremental_cache {
     struct CraneliftCacheStore(Arc<dyn CacheStore>);
 
     impl cranelift_codegen::incremental_cache::CacheKvStore for CraneliftCacheStore {
-        fn get(&self, key: &[u8]) -> Option<std::borrow::Cow<'_, [u8]>> {
-            self.0.get(key)
-        }
-        fn insert(&mut self, key: &[u8], val: Vec<u8>) {
-            self.0.insert(key, val);
-        }
+        fn get(&self, key: &[u8]) -> Option<std::borrow::Cow<'_, [u8]>> { unreachable!() 
+
+}
+        fn insert(&mut self, key: &[u8], val: Vec<u8>) { unreachable!() 
+
+}
     }
 
     pub(super) fn compile_maybe_cached<'a>(
         context: &'a mut Context,
         isa: &dyn TargetIsa,
         cache_ctx: Option<&mut IncrementalCacheContext>,
-    ) -> Result<CompiledCode, CompileError> {
-        let cache_ctx = match cache_ctx {
-            Some(ctx) => ctx,
-            None => return compile_uncached(context, isa),
-        };
+    ) -> Result<CompiledCode, CompileError> { unreachable!() 
 
-        let mut cache_store = CraneliftCacheStore(cache_ctx.cache_store.clone());
-        let (_compiled_code, from_cache) = context
-            .compile_with_cache(isa, &mut cache_store, &mut Default::default())
-            .map_err(|error| CompileError::Codegen(pretty_error(&error.func, error.inner)))?;
 
-        if from_cache {
-            cache_ctx.num_hits += 1;
-        } else {
-            cache_ctx.num_cached += 1;
-        }
 
-        Ok(context.take_compiled_code().unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "incremental-cache")]

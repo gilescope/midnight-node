@@ -645,9 +645,9 @@ pub struct PrioQueueComparator<'a> {
 }
 impl<'a> ContainerComparator for PrioQueueComparator<'a> {
     type Ix = LiveBundleIndex;
-    fn compare(&self, a: Self::Ix, b: Self::Ix) -> core::cmp::Ordering {
-        self.prios[a.index()].cmp(&self.prios[b.index()])
-    }
+    fn compare(&self, a: Self::Ix, b: Self::Ix) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PrioQueue {

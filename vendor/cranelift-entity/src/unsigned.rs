@@ -56,16 +56,16 @@ impl Unsigned for i128 {
     type Unsigned = u128;
 
     #[inline]
-    fn unsigned(self) -> u128 {
-        self as u128
-    }
+    fn unsigned(self) -> u128 { unreachable!() 
+
+}
 }
 
 impl Unsigned for isize {
     type Unsigned = usize;
 
     #[inline]
-    fn unsigned(self) -> usize {
-        self as usize
-    }
+    fn unsigned(self) -> usize { unreachable!() 
+
+}
 }

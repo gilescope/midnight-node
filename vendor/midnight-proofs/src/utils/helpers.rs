@@ -44,11 +44,11 @@ pub trait ProcessedSerdeObject: GroupEncoding {
 }
 
 /// Byte length of an affine curve element according to `format`.
-pub fn byte_length<T: ProcessedSerdeObject>(format: SerdeFormat) -> usize {
-    match format {
-        SerdeFormat::Processed => <T as GroupEncoding>::Repr::default().as_ref().len(),
-        _ => <T as GroupEncoding>::Repr::default().as_ref().len() * 2,
-    }
+pub fn byte_length<T: ProcessedSerdeObject>(format: SerdeFormat) -> usize { unreachable!() 
+
+
+
+
 }
 
 /// Helper function to read a field element with a serde format. There is no way
@@ -112,20 +112,20 @@ where
 /// Convert a slice of `bool` into a `u8`.
 ///
 /// Panics if the slice has length greater than 8.
-pub fn pack(bits: &[bool]) -> u8 {
-    let mut value = 0u8;
-    assert!(bits.len() <= 8);
-    for (bit_index, bit) in bits.iter().enumerate() {
-        value |= (*bit as u8) << bit_index;
-    }
-    value
+pub fn pack(bits: &[bool]) -> u8 { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Writes the first `bits.len()` bits of a `u8` into `bits`.
-pub fn unpack(byte: u8, bits: &mut [bool]) {
-    for (bit_index, bit) in bits.iter_mut().enumerate() {
-        *bit = (byte >> bit_index) & 1 == 1;
-    }
+pub fn unpack(byte: u8, bits: &mut [bool]) { unreachable!() 
+
+
+
 }
 
 /// Reads a vector of polynomials from buffer
@@ -156,7 +156,7 @@ pub(crate) fn write_polynomial_slice<W: io::Write, F: PrimeField + SerdeObject, 
 
 /// Gets the total number of bytes of a slice of polynomials, assuming all
 /// polynomials are the same length
-pub(crate) fn polynomial_slice_byte_length<F: PrimeField, B>(slice: &[Polynomial<F, B>]) -> usize {
-    let field_len = F::default().to_repr().as_ref().len();
-    4 + slice.len() * (4 + field_len * slice.first().map(|poly| poly.len()).unwrap_or(0))
+pub(crate) fn polynomial_slice_byte_length<F: PrimeField, B>(slice: &[Polynomial<F, B>]) -> usize { unreachable!() 
+
+
 }

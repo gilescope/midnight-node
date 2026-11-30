@@ -42,27 +42,27 @@ impl<'s> StrippedStr<'s> {
     /// Create a [`String`] of the printable content
     #[inline]
     #[allow(clippy::inherent_to_string_shadow_display)] // Single-allocation implementation
-    pub fn to_string(&self) -> String {
-        use std::fmt::Write as _;
-        let mut stripped = String::with_capacity(self.bytes.len());
-        let _ = write!(&mut stripped, "{self}");
-        stripped
-    }
+    pub fn to_string(&self) -> String { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::fmt::Display for StrippedStr<'_> {
     /// **Note:** this does *not* exhaust the [`Iterator`]
     #[inline]
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let iter = Self {
-            bytes: self.bytes,
-            state: self.state,
-        };
-        for printable in iter {
-            printable.fmt(f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s> Iterator for StrippedStr<'s> {
@@ -82,17 +82,17 @@ pub struct StripStr {
 
 impl StripStr {
     /// Initial state
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Strip the next segment of data
-    pub fn strip_next<'s>(&'s mut self, data: &'s str) -> StripStrIter<'s> {
-        StripStrIter {
-            bytes: data.as_bytes(),
-            state: &mut self.state,
-        }
-    }
+    pub fn strip_next<'s>(&'s mut self, data: &'s str) -> StripStrIter<'s> { unreachable!() 
+
+
+
+
+}
 }
 
 /// See [`StripStr`]
@@ -106,9 +106,9 @@ impl<'s> Iterator for StripStrIter<'s> {
     type Item = &'s str;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        next_str(&mut self.bytes, self.state)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 #[inline]
@@ -175,8 +175,8 @@ fn is_utf8_continuation(b: u8) -> bool {
 /// assert_eq!(plain_str.as_slice(), &b"foo bar"[..]);
 /// ```
 #[inline]
-pub fn strip_bytes(data: &[u8]) -> StrippedBytes<'_> {
-    StrippedBytes::new(data)
+pub fn strip_bytes(data: &[u8]) -> StrippedBytes<'_> { unreachable!() 
+
 }
 
 /// See [`strip_bytes`]
@@ -190,13 +190,13 @@ pub struct StrippedBytes<'s> {
 impl<'s> StrippedBytes<'s> {
     /// See [`strip_bytes`]
     #[inline]
-    pub fn new(bytes: &'s [u8]) -> Self {
-        Self {
-            bytes,
-            state: State::Ground,
-            utf8parser: Default::default(),
-        }
-    }
+    pub fn new(bytes: &'s [u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Strip the next slice of bytes
     ///
@@ -206,38 +206,38 @@ impl<'s> StrippedBytes<'s> {
     ///
     /// May panic if it is not exhausted / empty
     #[inline]
-    pub fn extend(&mut self, bytes: &'s [u8]) {
-        debug_assert!(
-            self.is_empty(),
-            "current bytes must be processed to ensure we end at the right state"
-        );
-        self.bytes = bytes;
-    }
+    pub fn extend(&mut self, bytes: &'s [u8]) { unreachable!() 
+
+
+
+
+
+}
 
     /// Report the bytes has been exhausted
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.bytes.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Create a [`Vec`] of the printable content
     #[inline]
-    pub fn into_vec(self) -> Vec<u8> {
-        let mut stripped = Vec::with_capacity(self.bytes.len());
-        for printable in self {
-            stripped.extend(printable);
-        }
-        stripped
-    }
+    pub fn into_vec(self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'s> Iterator for StrippedBytes<'s> {
     type Item = &'s [u8];
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        next_bytes(&mut self.bytes, &mut self.state, &mut self.utf8parser)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// Incrementally strip non-contiguous data
@@ -249,9 +249,9 @@ pub struct StripBytes {
 
 impl StripBytes {
     /// Initial state
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Strip the next segment of data
     pub fn strip_next<'s>(&'s mut self, bytes: &'s [u8]) -> StripBytesIter<'s> {

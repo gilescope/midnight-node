@@ -106,205 +106,205 @@ impl CircuitGates {
     /// Collects the gates from within the circuit.
     pub fn collect<F: PrimeField, C: Circuit<F>>(
         #[cfg(feature = "circuit-params")] params: C::Params,
-    ) -> Self {
-        // Collect the graph details.
-        let mut cs = ConstraintSystem::default();
-        #[cfg(feature = "circuit-params")]
-        let _ = C::configure_with_params(&mut cs, params);
-        #[cfg(not(feature = "circuit-params"))]
-        let _ = C::configure(&mut cs);
+    ) -> Self { unreachable!() 
 
-        let gates = cs
-            .gates
-            .iter()
-            .map(|gate| Gate {
-                name: gate.name().to_string(),
-                constraints: gate
-                    .polynomials()
-                    .iter()
-                    .enumerate()
-                    .map(|(i, constraint)| Constraint {
-                        name: gate.constraint_name(i).to_string(),
-                        expression: constraint.evaluate(
-                            &util::format_value,
-                            &|selector| format!("S{}", selector.0),
-                            &|query| format!("F{}@{}", query.column_index, query.rotation.0),
-                            &|query| {
-                                if query.phase == FirstPhase.to_sealed() {
-                                    format!("A{}@{}", query.column_index, query.rotation.0)
-                                } else {
-                                    format!(
-                                        "A{}({})@{}",
-                                        query.column_index,
-                                        query.phase(),
-                                        query.rotation.0
-                                    )
-                                }
-                            },
-                            &|query| format!("I{}@{}", query.column_index, query.rotation.0),
-                            &|challenge| format!("C{}({})", challenge.index(), challenge.phase()),
-                            &|a| {
-                                if a.contains(' ') {
-                                    format!("-({a})")
-                                } else {
-                                    format!("-{a}")
-                                }
-                            },
-                            &|a, b| {
-                                if let Some(b) = b.strip_prefix('-') {
-                                    format!("{a} - {b}")
-                                } else {
-                                    format!("{a} + {b}")
-                                }
-                            },
-                            &|a, b| match (a.contains(' '), b.contains(' ')) {
-                                (false, false) => format!("{a} * {b}"),
-                                (false, true) => format!("{a} * ({b})"),
-                                (true, false) => format!("({a}) * {b}"),
-                                (true, true) => format!("({a}) * ({b})"),
-                            },
-                            &|a, s| {
-                                if a.contains(' ') {
-                                    format!("({}) * {}", a, util::format_value(s))
-                                } else {
-                                    format!("{} * {}", a, util::format_value(s))
-                                }
-                            },
-                        ),
-                        queries: constraint.evaluate(
-                            &|_| BTreeSet::default(),
-                            &|selector| vec![format!("S{}", selector.0)].into_iter().collect(),
-                            &|query| {
-                                vec![format!("F{}@{}", query.column_index, query.rotation.0)]
-                                    .into_iter()
-                                    .collect()
-                            },
-                            &|query| {
-                                let query = if query.phase == FirstPhase.to_sealed() {
-                                    format!("A{}@{}", query.column_index, query.rotation.0)
-                                } else {
-                                    format!(
-                                        "A{}({})@{}",
-                                        query.column_index,
-                                        query.phase(),
-                                        query.rotation.0
-                                    )
-                                };
-                                vec![query].into_iter().collect()
-                            },
-                            &|query| {
-                                vec![format!("I{}@{}", query.column_index, query.rotation.0)]
-                                    .into_iter()
-                                    .collect()
-                            },
-                            &|challenge| {
-                                vec![format!("C{}({})", challenge.index(), challenge.phase())]
-                                    .into_iter()
-                                    .collect()
-                            },
-                            &|a| a,
-                            &|mut a, mut b| {
-                                a.append(&mut b);
-                                a
-                            },
-                            &|mut a, mut b| {
-                                a.append(&mut b);
-                                a
-                            },
-                            &|a, _| a,
-                        ),
-                    })
-                    .collect(),
-            })
-            .collect();
 
-        let (total_negations, total_additions, total_multiplications) = cs
-            .gates
-            .iter()
-            .flat_map(|gate| {
-                gate.polynomials().iter().map(|poly| {
-                    poly.evaluate(
-                        &|_| (0, 0, 0),
-                        &|_| (0, 0, 0),
-                        &|_| (0, 0, 0),
-                        &|_| (0, 0, 0),
-                        &|_| (0, 0, 0),
-                        &|_| (0, 0, 0),
-                        &|(a_n, a_a, a_m)| (a_n + 1, a_a, a_m),
-                        &|(a_n, a_a, a_m), (b_n, b_a, b_m)| (a_n + b_n, a_a + b_a + 1, a_m + b_m),
-                        &|(a_n, a_a, a_m), (b_n, b_a, b_m)| (a_n + b_n, a_a + b_a, a_m + b_m + 1),
-                        &|(a_n, a_a, a_m), _| (a_n, a_a, a_m + 1),
-                    )
-                })
-            })
-            .fold((0, 0, 0), |(acc_n, acc_a, acc_m), (n, a, m)| {
-                (acc_n + n, acc_a + a, acc_m + m)
-            });
 
-        CircuitGates {
-            gates,
-            total_negations,
-            total_additions,
-            total_multiplications,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Prints the queries in this circuit to a CSV grid.
-    pub fn queries_to_csv(&self) -> String {
-        let mut queries = BTreeSet::new();
-        for gate in &self.gates {
-            for constraint in &gate.constraints {
-                for query in &constraint.queries {
-                    queries.insert(query);
-                }
-            }
-        }
+    pub fn queries_to_csv(&self) -> String { unreachable!() 
 
-        let mut ret = String::new();
-        let w = &mut ret;
-        for query in &queries {
-            write!(w, "{query},").unwrap();
-        }
-        writeln!(w, "Name").unwrap();
 
-        for gate in &self.gates {
-            for constraint in &gate.constraints {
-                for query in &queries {
-                    if constraint.queries.contains(*query) {
-                        write!(w, "1").unwrap();
-                    } else {
-                        write!(w, "0").unwrap();
-                    }
-                    write!(w, ",").unwrap();
-                }
-                writeln!(w, "{}/{}", gate.name, constraint.name).unwrap();
-            }
-        }
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for CircuitGates {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        for gate in &self.gates {
-            writeln!(f, "{}:", gate.name)?;
-            for constraint in &gate.constraints {
-                if constraint.name.is_empty() {
-                    writeln!(f, "- {}", constraint.expression)?;
-                } else {
-                    writeln!(f, "- {}:", constraint.name)?;
-                    writeln!(f, "  {}", constraint.expression)?;
-                }
-            }
-        }
-        writeln!(f, "Total gates: {}", self.gates.len())?;
-        writeln!(
-            f,
-            "Total custom constraint polynomials: {}",
-            self.gates.iter().map(|gate| gate.constraints.len()).sum::<usize>()
-        )?;
-        writeln!(f, "Total negations: {}", self.total_negations)?;
-        writeln!(f, "Total additions: {}", self.total_additions)?;
-        writeln!(f, "Total multiplications: {}", self.total_multiplications)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

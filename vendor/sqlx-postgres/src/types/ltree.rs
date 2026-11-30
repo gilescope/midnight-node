@@ -28,40 +28,40 @@ impl PgLTreeLabel {
     pub fn new<S>(label: S) -> Result<Self, PgLTreeParseError>
     where
         S: Into<String>,
-    {
-        let label = label.into();
-        if label.len() <= 256
-            && label
-                .bytes()
-                .all(|c| c.is_ascii_alphabetic() || c.is_ascii_digit() || c == b'_')
-        {
-            Ok(Self(label))
-        } else {
-            Err(PgLTreeParseError::InvalidLtreeLabel)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for PgLTreeLabel {
     type Target = str;
 
-    fn deref(&self) -> &Self::Target {
-        self.0.as_str()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl FromStr for PgLTreeLabel {
     type Err = PgLTreeParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        PgLTreeLabel::new(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl Display for PgLTreeLabel {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Container for a Label Tree (`ltree`) in Postgres.
@@ -91,14 +91,14 @@ pub struct PgLTree {
 
 impl PgLTree {
     /// creates default/empty ltree
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// creates ltree from a [`Vec<PgLTreeLabel>`]
-    pub fn from(labels: Vec<PgLTreeLabel>) -> Self {
-        Self { labels }
-    }
+    pub fn from(labels: Vec<PgLTreeLabel>) -> Self { unreachable!() 
+
+}
 
     /// creates ltree from an iterator with checking labels
     // TODO: this should just be removed but I didn't want to bury it in a massive diff
@@ -108,13 +108,13 @@ impl PgLTree {
     where
         String: From<S>,
         I: IntoIterator<Item = S>,
-    {
-        let mut ltree = Self::default();
-        for label in labels {
-            ltree.push(PgLTreeLabel::new(label)?);
-        }
-        Ok(ltree)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Create an `LTREE` from an iterator of label strings.
     ///
@@ -123,70 +123,70 @@ impl PgLTree {
     where
         S: Into<String>,
         I: IntoIterator<Item = S>,
-    {
-        labels.into_iter().map(PgLTreeLabel::new).collect()
-    }
+    { unreachable!() 
+
+}
 
     /// push a label to ltree
-    pub fn push(&mut self, label: PgLTreeLabel) {
-        self.labels.push(label);
-    }
+    pub fn push(&mut self, label: PgLTreeLabel) { unreachable!() 
+
+}
 
     /// pop a label from ltree
-    pub fn pop(&mut self) -> Option<PgLTreeLabel> {
-        self.labels.pop()
-    }
+    pub fn pop(&mut self) -> Option<PgLTreeLabel> { unreachable!() 
+
+}
 }
 
 impl FromIterator<PgLTreeLabel> for PgLTree {
-    fn from_iter<T: IntoIterator<Item = PgLTreeLabel>>(iter: T) -> Self {
-        Self {
-            labels: iter.into_iter().collect(),
-        }
-    }
+    fn from_iter<T: IntoIterator<Item = PgLTreeLabel>>(iter: T) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl IntoIterator for PgLTree {
     type Item = PgLTreeLabel;
     type IntoIter = std::vec::IntoIter<Self::Item>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.labels.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl FromStr for PgLTree {
     type Err = PgLTreeParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(Self {
-            labels: s
-                .split('.')
-                .map(PgLTreeLabel::new)
-                .collect::<Result<Vec<_>, Self::Err>>()?,
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Display for PgLTree {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let mut iter = self.labels.iter();
-        if let Some(label) = iter.next() {
-            write!(f, "{label}")?;
-            for label in iter {
-                write!(f, ".{label}")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for PgLTree {
     type Target = [PgLTreeLabel];
 
-    fn deref(&self) -> &Self::Target {
-        &self.labels
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl Type<Postgres> for PgLTree {
@@ -197,32 +197,32 @@ impl Type<Postgres> for PgLTree {
 }
 
 impl PgHasArrayType for PgLTree {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_ltree")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for PgLTree {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.extend(1i8.to_le_bytes());
-        write!(buf, "{self}")?;
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
+
+
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgLTree {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        match value.format() {
-            PgValueFormat::Binary => {
-                let bytes = value.as_bytes()?;
-                let version = i8::from_le_bytes([bytes[0]; 1]);
-                if version != 1 {
-                    return Err(Box::new(PgLTreeParseError::InvalidLtreeVersion));
-                }
-                Ok(Self::from_str(std::str::from_utf8(&bytes[1..])?)?)
-            }
-            PgValueFormat::Text => Ok(Self::from_str(value.as_str()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

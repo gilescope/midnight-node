@@ -51,45 +51,45 @@ mod connection {
         /// Read TLS content from `rd`.
         ///
         /// See [`ConnectionCommon::read_tls()`] for more information.
-        pub fn read_tls(&mut self, rd: &mut dyn Read) -> Result<usize, io::Error> {
-            match self {
-                Self::Client(conn) => conn.read_tls(rd),
-                Self::Server(conn) => conn.read_tls(rd),
-            }
-        }
+        pub fn read_tls(&mut self, rd: &mut dyn Read) -> Result<usize, io::Error> { unreachable!() 
+
+
+
+
+}
 
         /// Writes TLS messages to `wr`.
         ///
         /// See [`ConnectionCommon::write_tls()`] for more information.
-        pub fn write_tls(&mut self, wr: &mut dyn io::Write) -> Result<usize, io::Error> {
-            self.sendable_tls.write_to(wr)
-        }
+        pub fn write_tls(&mut self, wr: &mut dyn io::Write) -> Result<usize, io::Error> { unreachable!() 
+
+}
 
         /// Returns an object that allows reading plaintext.
-        pub fn reader(&mut self) -> Reader<'_> {
-            match self {
-                Self::Client(conn) => conn.reader(),
-                Self::Server(conn) => conn.reader(),
-            }
-        }
+        pub fn reader(&mut self) -> Reader<'_> { unreachable!() 
+
+
+
+
+}
 
         /// Returns an object that allows writing plaintext.
-        pub fn writer(&mut self) -> Writer<'_> {
-            match self {
-                Self::Client(conn) => Writer::new(&mut **conn),
-                Self::Server(conn) => Writer::new(&mut **conn),
-            }
-        }
+        pub fn writer(&mut self) -> Writer<'_> { unreachable!() 
+
+
+
+
+}
 
         /// Processes any new packets read by a previous call to [`Connection::read_tls`].
         ///
         /// See [`ConnectionCommon::process_new_packets()`] for more information.
-        pub fn process_new_packets(&mut self) -> Result<IoState, Error> {
-            match self {
-                Self::Client(conn) => conn.process_new_packets(),
-                Self::Server(conn) => conn.process_new_packets(),
-            }
-        }
+        pub fn process_new_packets(&mut self) -> Result<IoState, Error> { unreachable!() 
+
+
+
+
+}
 
         /// Derives key material from the agreed connection secrets.
         ///
@@ -99,12 +99,12 @@ mod connection {
             output: T,
             label: &[u8],
             context: Option<&[u8]>,
-        ) -> Result<T, Error> {
-            match self {
-                Self::Client(conn) => conn.export_keying_material(output, label, context),
-                Self::Server(conn) => conn.export_keying_material(output, label, context),
-            }
-        }
+        ) -> Result<T, Error> { unreachable!() 
+
+
+
+
+}
 
         /// This function uses `io` to complete any outstanding IO for this connection.
         ///
@@ -113,61 +113,61 @@ mod connection {
         where
             Self: Sized,
             T: Read + io::Write,
-        {
-            match self {
-                Self::Client(conn) => conn.complete_io(io),
-                Self::Server(conn) => conn.complete_io(io),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         /// Extract secrets, so they can be used when configuring kTLS, for example.
         /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-            match self {
-                Self::Client(client) => client.dangerous_extract_secrets(),
-                Self::Server(server) => server.dangerous_extract_secrets(),
-            }
-        }
+        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+
+
+
+}
 
         /// Sets a limit on the internal buffers
         ///
         /// See [`ConnectionCommon::set_buffer_limit()`] for more information.
-        pub fn set_buffer_limit(&mut self, limit: Option<usize>) {
-            match self {
-                Self::Client(client) => client.set_buffer_limit(limit),
-                Self::Server(server) => server.set_buffer_limit(limit),
-            }
-        }
+        pub fn set_buffer_limit(&mut self, limit: Option<usize>) { unreachable!() 
+
+
+
+
+}
 
         /// Sends a TLS1.3 `key_update` message to refresh a connection's keys
         ///
         /// See [`ConnectionCommon::refresh_traffic_keys()`] for more information.
-        pub fn refresh_traffic_keys(&mut self) -> Result<(), Error> {
-            match self {
-                Self::Client(client) => client.refresh_traffic_keys(),
-                Self::Server(server) => server.refresh_traffic_keys(),
-            }
-        }
+        pub fn refresh_traffic_keys(&mut self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
     }
 
     impl Deref for Connection {
         type Target = CommonState;
 
-        fn deref(&self) -> &Self::Target {
-            match self {
-                Self::Client(conn) => &conn.core.common_state,
-                Self::Server(conn) => &conn.core.common_state,
-            }
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+}
     }
 
     impl DerefMut for Connection {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            match self {
-                Self::Client(conn) => &mut conn.core.common_state,
-                Self::Server(conn) => &mut conn.core.common_state,
-            }
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+}
     }
 
     /// A structure that implements [`std::io::Read`] for reading plaintext.
@@ -262,17 +262,17 @@ mod connection {
         /// You may learn the number of bytes available at any time by inspecting
         /// the return of [`Connection::process_new_packets`].
         #[cfg(read_buf)]
-        fn read_buf(&mut self, mut cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> {
-            let before = cursor.written();
-            self.received_plaintext
-                .read_buf(cursor.reborrow())?;
-            let len = cursor.written() - before;
-            if len > 0 || cursor.capacity() == 0 {
-                return Ok(());
-            }
+        fn read_buf(&mut self, mut cursor: core::io::BorrowedCursor<'_, u8>) -> io::Result<()> { unreachable!() 
 
-            self.check_no_bytes_state()
-        }
+
+
+
+
+
+
+
+
+}
     }
 
     impl BufRead for Reader<'_> {
@@ -284,14 +284,14 @@ mod connection {
         ///
         /// See [`Reader::into_first_chunk()`] for a version of this function that returns a
         /// buffer with a longer lifetime.
-        fn fill_buf(&mut self) -> io::Result<&[u8]> {
-            Reader {
-                // reborrow
-                received_plaintext: self.received_plaintext,
-                ..*self
-            }
-            .into_first_chunk()
-        }
+        fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
+
+
+
+
+
+
+}
 
         fn consume(&mut self, amt: usize) {
             self.received_plaintext
@@ -486,16 +486,16 @@ impl<Data> ConnectionCommon<Data> {
         output: T,
         label: &[u8],
         context: Option<&[u8]>,
-    ) -> Result<T, Error> {
-        self.core
-            .export_keying_material(output, label, context)
-    }
+    ) -> Result<T, Error> { unreachable!() 
+
+
+}
 
     /// Extract secrets, so they can be used when configuring kTLS, for example.
     /// Should be used with care as it exposes secret key material.
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-        self.core.dangerous_extract_secrets()
-    }
+    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
 
     /// Sets a limit on the internal buffers used to buffer
     /// unsent plaintext (prior to completing the TLS handshake)
@@ -540,10 +540,10 @@ impl<Data> ConnectionCommon<Data> {
     /// [`Connection::writer`]: crate::Connection::writer
     /// [`Connection::write_tls`]: crate::Connection::write_tls
     /// [`Connection::process_new_packets`]: crate::Connection::process_new_packets
-    pub fn set_buffer_limit(&mut self, limit: Option<usize>) {
-        self.sendable_plaintext.set_limit(limit);
-        self.sendable_tls.set_limit(limit);
-    }
+    pub fn set_buffer_limit(&mut self, limit: Option<usize>) { unreachable!() 
+
+
+}
 
     /// Sends a TLS1.3 `key_update` message to refresh a connection's keys.
     ///
@@ -571,9 +571,9 @@ impl<Data> ConnectionCommon<Data> {
     ///
     /// The main reason to call this manually is to roll keys when it is known
     /// a connection will be idle for a long period.
-    pub fn refresh_traffic_keys(&mut self) -> Result<(), Error> {
-        self.core.refresh_traffic_keys()
-    }
+    pub fn refresh_traffic_keys(&mut self) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -732,32 +732,32 @@ impl<Data> ConnectionCommon<Data> {
     ///
     /// This is a shortcut to the `process_new_packets()` -> `process_msg()` ->
     /// `process_handshake_messages()` path, specialized for the first handshake message.
-    pub(crate) fn first_handshake_message(&mut self) -> Result<Option<Message<'static>>, Error> {
-        let mut buffer_progress = self.core.hs_deframer.progress();
+    pub(crate) fn first_handshake_message(&mut self) -> Result<Option<Message<'static>>, Error> { unreachable!() 
 
-        let res = self
-            .core
-            .deframe(
-                None,
-                self.deframer_buffer.filled_mut(),
-                &mut buffer_progress,
-            )
-            .map(|opt| opt.map(|pm| Message::try_from(pm).map(|m| m.into_owned())));
 
-        match res? {
-            Some(Ok(msg)) => {
-                self.deframer_buffer
-                    .discard(buffer_progress.take_discard());
-                Ok(Some(msg))
-            }
-            Some(Err(err)) => Err(self.send_fatal_alert(AlertDescription::DecodeError, err)),
-            None => Ok(None),
-        }
-    }
 
-    pub(crate) fn replace_state(&mut self, new: Box<dyn State<Data>>) {
-        self.core.state = Ok(new);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn replace_state(&mut self, new: Box<dyn State<Data>>) { unreachable!() 
+
+}
 
     /// Read TLS content from `rd` into the internal buffer.
     ///
@@ -815,13 +815,13 @@ impl<Data> ConnectionCommon<Data> {
 }
 
 impl<'a, Data> From<&'a mut ConnectionCommon<Data>> for Context<'a, Data> {
-    fn from(conn: &'a mut ConnectionCommon<Data>) -> Self {
-        Self {
-            common: &mut conn.core.common_state,
-            data: &mut conn.core.data,
-            sendable_plaintext: Some(&mut conn.sendable_plaintext),
-        }
-    }
+    fn from(conn: &'a mut ConnectionCommon<Data>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Deref for ConnectionCommon<T> {
@@ -856,29 +856,29 @@ pub struct UnbufferedConnectionCommon<Data> {
 }
 
 impl<Data> From<ConnectionCore<Data>> for UnbufferedConnectionCommon<Data> {
-    fn from(core: ConnectionCore<Data>) -> Self {
-        Self {
-            core,
-            wants_write: false,
-            emitted_peer_closed_state: false,
-        }
-    }
+    fn from(core: ConnectionCore<Data>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Data> UnbufferedConnectionCommon<Data> {
     /// Extract secrets, so they can be used when configuring kTLS, for example.
     /// Should be used with care as it exposes secret key material.
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-        self.core.dangerous_extract_secrets()
-    }
+    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+}
 }
 
 impl<T> Deref for UnbufferedConnectionCommon<T> {
     type Target = CommonState;
 
-    fn deref(&self) -> &Self::Target {
-        &self.core.common_state
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 pub(crate) struct ConnectionCore<Data> {
@@ -1216,71 +1216,71 @@ impl<Data> ConnectionCore<Data> {
             .process_main_protocol(msg, state, &mut self.data, sendable_plaintext)
     }
 
-    pub(crate) fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> {
-        Ok(self
-            .dangerous_into_kernel_connection()?
-            .0)
-    }
+    pub(crate) fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+
+
+
+}
 
     pub(crate) fn dangerous_into_kernel_connection(
         self,
-    ) -> Result<(ExtractedSecrets, KernelConnection<Data>), Error> {
-        if !self
-            .common_state
-            .enable_secret_extraction
-        {
-            return Err(Error::General("Secret extraction is disabled".into()));
-        }
+    ) -> Result<(ExtractedSecrets, KernelConnection<Data>), Error> { unreachable!() 
 
-        if self.common_state.is_handshaking() {
-            return Err(Error::HandshakeNotComplete);
-        }
 
-        if !self
-            .common_state
-            .sendable_tls
-            .is_empty()
-        {
-            return Err(Error::General(
-                "cannot convert into an KernelConnection while there are still buffered TLS records to send"
-                    .into()
-            ));
-        }
 
-        let state = self.state?;
 
-        let record_layer = &self.common_state.record_layer;
-        let secrets = state.extract_secrets()?;
-        let secrets = ExtractedSecrets {
-            tx: (record_layer.write_seq(), secrets.tx),
-            rx: (record_layer.read_seq(), secrets.rx),
-        };
 
-        let state = state.into_external_state()?;
-        let external = KernelConnection::new(state, self.common_state)?;
 
-        Ok((secrets, external))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn export_keying_material<T: AsMut<[u8]>>(
         &self,
         mut output: T,
         label: &[u8],
         context: Option<&[u8]>,
-    ) -> Result<T, Error> {
-        if output.as_mut().is_empty() {
-            return Err(Error::General(
-                "export_keying_material with zero-length output".into(),
-            ));
-        }
+    ) -> Result<T, Error> { unreachable!() 
 
-        match self.state.as_ref() {
-            Ok(st) => st
-                .export_keying_material(output.as_mut(), label, context)
-                .map(|_| output),
-            Err(e) => Err(e.clone()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Trigger a `refresh_traffic_keys` if required by `CommonState`.
     ///

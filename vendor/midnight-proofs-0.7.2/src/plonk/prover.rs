@@ -40,12 +40,12 @@ pub fn commit_to_instances<F, CS: PolynomialCommitmentScheme<F>>(
 ) -> CS::Commitment
 where
     F: WithSmallOrderMulGroup<3> + Ord + FromUniformBytes<64>,
-{
-    let mut poly = domain.empty_lagrange();
-    for (poly_eval, value) in poly.iter_mut().zip(instances.iter()) {
-        *poly_eval = *value;
-    }
-    CS::commit_lagrange(params, &poly)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// This computes a proof trace for the provided `circuits` when given the
@@ -905,13 +905,13 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
         Ok(())
     }
 
-    fn get_challenge(&self, challenge: Challenge) -> Value<F> {
-        self.challenges
-            .get(&challenge.index())
-            .cloned()
-            .map(Value::known)
-            .unwrap_or_else(Value::unknown)
-    }
+    fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
+
+
+
+
+
+}
 
     fn push_namespace<NR, N>(&mut self, _: N)
     where
@@ -921,9 +921,9 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
         // Do nothing; we don't care about namespaces in this context.
     }
 
-    fn pop_namespace(&mut self, _: Option<String>) {
-        // Do nothing; we don't care about namespaces in this context.
-    }
+    fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
+
+}
 }
 
 #[test]

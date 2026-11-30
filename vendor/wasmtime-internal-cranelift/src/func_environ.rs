@@ -584,45 +584,45 @@ impl<'module_environment> FuncEnvironment<'module_environment> {
     }
 
     #[cfg(feature = "wmemcheck")]
-    fn hook_malloc_exit(&mut self, builder: &mut FunctionBuilder, retvals: &[ir::Value]) {
-        let check_malloc = self.builtin_functions.check_malloc(builder.func);
-        let vmctx = self.vmctx_val(&mut builder.cursor());
-        let func_args = builder
-            .func
-            .dfg
-            .block_params(builder.func.layout.entry_block().unwrap());
-        let len = if func_args.len() < 3 {
-            return;
-        } else {
-            // If a function named `malloc` has at least one argument, we assume the
-            // first argument is the requested allocation size.
-            func_args[2]
-        };
-        let retval = if retvals.len() < 1 {
-            return;
-        } else {
-            retvals[0]
-        };
-        builder.ins().call(check_malloc, &[vmctx, retval, len]);
-    }
+    fn hook_malloc_exit(&mut self, builder: &mut FunctionBuilder, retvals: &[ir::Value]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "wmemcheck")]
-    fn hook_free_exit(&mut self, builder: &mut FunctionBuilder) {
-        let check_free = self.builtin_functions.check_free(builder.func);
-        let vmctx = self.vmctx_val(&mut builder.cursor());
-        let func_args = builder
-            .func
-            .dfg
-            .block_params(builder.func.layout.entry_block().unwrap());
-        let ptr = if func_args.len() < 3 {
-            return;
-        } else {
-            // If a function named `free` has at least one argument, we assume the
-            // first argument is a pointer to memory.
-            func_args[2]
-        };
-        builder.ins().call(check_free, &[vmctx, ptr]);
-    }
+    fn hook_free_exit(&mut self, builder: &mut FunctionBuilder) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn epoch_ptr(&mut self, builder: &mut FunctionBuilder<'_>) -> ir::Value {
         let vmctx = self.vmctx(builder.func);
@@ -868,34 +868,34 @@ impl<'module_environment> FuncEnvironment<'module_environment> {
     }
 
     #[cfg(feature = "wmemcheck")]
-    fn check_malloc_start(&mut self, builder: &mut FunctionBuilder) {
-        let malloc_start = self.builtin_functions.malloc_start(builder.func);
-        let vmctx = self.vmctx_val(&mut builder.cursor());
-        builder.ins().call(malloc_start, &[vmctx]);
-    }
+    fn check_malloc_start(&mut self, builder: &mut FunctionBuilder) { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "wmemcheck")]
-    fn check_free_start(&mut self, builder: &mut FunctionBuilder) {
-        let free_start = self.builtin_functions.free_start(builder.func);
-        let vmctx = self.vmctx_val(&mut builder.cursor());
-        builder.ins().call(free_start, &[vmctx]);
-    }
+    fn check_free_start(&mut self, builder: &mut FunctionBuilder) { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "wmemcheck")]
-    fn current_func_name(&self, builder: &mut FunctionBuilder) -> Option<&str> {
-        let func_index = match &builder.func.name {
-            ir::UserFuncName::User(user) => FuncIndex::from_u32(user.index),
-            _ => {
-                panic!("function name not a UserFuncName::User as expected")
-            }
-        };
-        self.translation
-            .debuginfo
-            .name_section
-            .func_names
-            .get(&func_index)
-            .copied()
-    }
+    fn current_func_name(&self, builder: &mut FunctionBuilder) -> Option<&str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Proof-carrying code: create a memtype describing an empty
     /// runtime struct (to be updated later).
@@ -2089,12 +2089,12 @@ impl TypeConvert for FuncEnvironment<'_> {
         .lookup_heap_type(ty)
     }
 
-    fn lookup_type_index(&self, index: wasmparser::UnpackedIndex) -> EngineOrModuleTypeIndex {
-        wasmtime_environ::WasmparserTypeConverter::new(self.types, |idx| {
-            self.module.types[idx].unwrap_module_type_index()
-        })
-        .lookup_type_index(index)
-    }
+    fn lookup_type_index(&self, index: wasmparser::UnpackedIndex) -> EngineOrModuleTypeIndex { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'module_environment> TargetEnvironment for FuncEnvironment<'module_environment> {
@@ -3967,8 +3967,8 @@ fn index_type_to_ir_type(index_type: IndexType) -> ir::Type {
     dead_code,
     reason = "Dummy function to suppress more dead code warnings"
 )]
-pub fn use_stack_switching_libcalls() {
-    let _ = BuiltinFunctions::cont_new;
-    let _ = BuiltinFunctions::table_grow_cont_obj;
-    let _ = BuiltinFunctions::table_fill_cont_obj;
+pub fn use_stack_switching_libcalls() { unreachable!() 
+
+
+
 }

@@ -74,8 +74,8 @@ pub(crate) fn display_width(text: &str) -> usize {
 }
 
 #[cfg(feature = "unicode")]
-fn ch_width(ch: char) -> usize {
-    unicode_width::UnicodeWidthChar::width(ch).unwrap_or(0)
+fn ch_width(ch: char) -> usize { unreachable!() 
+
 }
 
 #[cfg(not(feature = "unicode"))]

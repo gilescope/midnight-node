@@ -52,50 +52,50 @@ mod connection {
         /// Return the TLS-encoded transport parameters for the session's peer.
         ///
         /// See [`ConnectionCommon::quic_transport_parameters()`] for more details.
-        pub fn quic_transport_parameters(&self) -> Option<&[u8]> {
-            match self {
-                Self::Client(conn) => conn.quic_transport_parameters(),
-                Self::Server(conn) => conn.quic_transport_parameters(),
-            }
-        }
+        pub fn quic_transport_parameters(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+}
 
         /// Compute the keys for encrypting/decrypting 0-RTT packets, if available
-        pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> {
-            match self {
-                Self::Client(conn) => conn.zero_rtt_keys(),
-                Self::Server(conn) => conn.zero_rtt_keys(),
-            }
-        }
+        pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> { unreachable!() 
+
+
+
+
+}
 
         /// Consume unencrypted TLS handshake data.
         ///
         /// Handshake data obtained from separate encryption levels should be supplied in separate calls.
-        pub fn read_hs(&mut self, plaintext: &[u8]) -> Result<(), Error> {
-            match self {
-                Self::Client(conn) => conn.read_hs(plaintext),
-                Self::Server(conn) => conn.read_hs(plaintext),
-            }
-        }
+        pub fn read_hs(&mut self, plaintext: &[u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
         /// Emit unencrypted TLS handshake data.
         ///
         /// When this returns `Some(_)`, the new keys must be used for future handshake data.
-        pub fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> {
-            match self {
-                Self::Client(conn) => conn.write_hs(buf),
-                Self::Server(conn) => conn.write_hs(buf),
-            }
-        }
+        pub fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> { unreachable!() 
+
+
+
+
+}
 
         /// Emit the TLS description code of a fatal alert, if one has arisen.
         ///
         /// Check after `read_hs` returns `Err(_)`.
-        pub fn alert(&self) -> Option<AlertDescription> {
-            match self {
-                Self::Client(conn) => conn.alert(),
-                Self::Server(conn) => conn.alert(),
-            }
-        }
+        pub fn alert(&self) -> Option<AlertDescription> { unreachable!() 
+
+
+
+
+}
 
         /// Derives key material from the agreed connection secrets.
         ///
@@ -118,36 +118,36 @@ mod connection {
             output: T,
             label: &[u8],
             context: Option<&[u8]>,
-        ) -> Result<T, Error> {
-            match self {
-                Self::Client(conn) => conn
-                    .core
-                    .export_keying_material(output, label, context),
-                Self::Server(conn) => conn
-                    .core
-                    .export_keying_material(output, label, context),
-            }
-        }
+        ) -> Result<T, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     impl Deref for Connection {
         type Target = CommonState;
 
-        fn deref(&self) -> &Self::Target {
-            match self {
-                Self::Client(conn) => &conn.core.common_state,
-                Self::Server(conn) => &conn.core.common_state,
-            }
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+}
     }
 
     impl DerefMut for Connection {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            match self {
-                Self::Client(conn) => &mut conn.core.common_state,
-                Self::Server(conn) => &mut conn.core.common_state,
-            }
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+}
     }
 
     /// A QUIC client connection.
@@ -165,15 +165,15 @@ mod connection {
             quic_version: Version,
             name: ServerName<'static>,
             params: Vec<u8>,
-        ) -> Result<Self, Error> {
-            Self::new_with_alpn(
-                config.clone(),
-                quic_version,
-                name,
-                params,
-                config.alpn_protocols.clone(),
-            )
-        }
+        ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
         /// Make a new QUIC ClientConnection with custom ALPN protocols.
         pub fn new_with_alpn(
@@ -182,75 +182,75 @@ mod connection {
             name: ServerName<'static>,
             params: Vec<u8>,
             alpn_protocols: Vec<Vec<u8>>,
-        ) -> Result<Self, Error> {
-            if !config.supports_version(ProtocolVersion::TLSv1_3, Protocol::Quic) {
-                return Err(Error::General(
-                    "TLS 1.3 support is required for QUIC".into(),
-                ));
-            }
+        ) -> Result<Self, Error> { unreachable!() 
 
-            if !config.supports_protocol(Protocol::Quic) {
-                return Err(Error::General(
-                    "at least one ciphersuite must support QUIC".into(),
-                ));
-            }
 
-            let exts = ClientExtensionsInput {
-                transport_parameters: Some(match quic_version {
-                    Version::V1Draft => TransportParameters::QuicDraft(Payload::new(params)),
-                    Version::V1 | Version::V2 => TransportParameters::Quic(Payload::new(params)),
-                }),
 
-                ..ClientExtensionsInput::from_alpn(alpn_protocols)
-            };
 
-            let mut inner = ConnectionCore::for_client(config, name, exts, Protocol::Quic)?;
-            inner.common_state.quic.version = quic_version;
-            Ok(Self {
-                inner: inner.into(),
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Returns True if the server signalled it will process early data.
         ///
         /// If you sent early data and this returns false at the end of the
         /// handshake then the server will not process the data.  This
         /// is not an error, but you may wish to resend the data.
-        pub fn is_early_data_accepted(&self) -> bool {
-            self.inner.core.is_early_data_accepted()
-        }
+        pub fn is_early_data_accepted(&self) -> bool { unreachable!() 
+
+}
 
         /// Returns the number of TLS1.3 tickets that have been received.
-        pub fn tls13_tickets_received(&self) -> u32 {
-            self.inner.tls13_tickets_received
-        }
+        pub fn tls13_tickets_received(&self) -> u32 { unreachable!() 
+
+}
     }
 
     impl Deref for ClientConnection {
         type Target = ConnectionCommon<ClientConnectionData>;
 
-        fn deref(&self) -> &Self::Target {
-            &self.inner
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl DerefMut for ClientConnection {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.inner
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 
     impl Debug for ClientConnection {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("quic::ClientConnection")
-                .finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl From<ClientConnection> for Connection {
-        fn from(c: ClientConnection) -> Self {
-            Self::Client(c)
-        }
+        fn from(c: ClientConnection) -> Self { unreachable!() 
+
+}
     }
 
     /// A QUIC server connection.
@@ -267,46 +267,46 @@ mod connection {
             config: Arc<ServerConfig>,
             quic_version: Version,
             params: Vec<u8>,
-        ) -> Result<Self, Error> {
-            if !config.supports_version(ProtocolVersion::TLSv1_3, Protocol::Quic) {
-                return Err(Error::General(
-                    "TLS 1.3 support is required for QUIC".into(),
-                ));
-            }
+        ) -> Result<Self, Error> { unreachable!() 
 
-            if !config.supports_protocol(Protocol::Quic) {
-                return Err(Error::General(
-                    "at least one ciphersuite must support QUIC".into(),
-                ));
-            }
 
-            if config.max_early_data_size != 0 && config.max_early_data_size != 0xffff_ffff {
-                return Err(Error::General(
-                    "QUIC sessions must set a max early data of 0 or 2^32-1".into(),
-                ));
-            }
 
-            let exts = ServerExtensionsInput {
-                transport_parameters: Some(match quic_version {
-                    Version::V1Draft => TransportParameters::QuicDraft(Payload::new(params)),
-                    Version::V1 | Version::V2 => TransportParameters::Quic(Payload::new(params)),
-                }),
-            };
 
-            let mut core = ConnectionCore::for_server(config, exts)?;
-            core.common_state.protocol = Protocol::Quic;
-            core.common_state.quic.version = quic_version;
-            Ok(Self { inner: core.into() })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Explicitly discard early data, notifying the client
         ///
         /// Useful if invariants encoded in `received_resumption_data()` cannot be respected.
         ///
         /// Must be called while `is_handshaking` is true.
-        pub fn reject_early_data(&mut self) {
-            self.inner.core.reject_early_data()
-        }
+        pub fn reject_early_data(&mut self) { unreachable!() 
+
+}
 
         /// Retrieves the server name, if any, used to select the certificate and
         /// private key.
@@ -323,36 +323,36 @@ mod connection {
         /// when the client provides the SNI extension.
         ///
         /// The server name is also used to match sessions during session resumption.
-        pub fn server_name(&self) -> Option<&str> {
-            self.inner.core.get_sni_str()
-        }
+        pub fn server_name(&self) -> Option<&str> { unreachable!() 
+
+}
     }
 
     impl Deref for ServerConnection {
         type Target = ConnectionCommon<ServerConnectionData>;
 
-        fn deref(&self) -> &Self::Target {
-            &self.inner
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl DerefMut for ServerConnection {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.inner
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 
     impl Debug for ServerConnection {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("quic::ServerConnection")
-                .finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl From<ServerConnection> for Connection {
-        fn from(c: ServerConnection) -> Self {
-            Self::Server(c)
-        }
+        fn from(c: ServerConnection) -> Self { unreachable!() 
+
+}
     }
 
     /// A shared interface for QUIC connections.
@@ -370,100 +370,100 @@ mod connection {
         /// handshake completes, and reliance on them should be minimized.
         /// However, any tampering with the parameters will cause the handshake
         /// to fail.
-        pub fn quic_transport_parameters(&self) -> Option<&[u8]> {
-            self.core
-                .common_state
-                .quic
-                .params
-                .as_ref()
-                .map(|v| v.as_ref())
-        }
+        pub fn quic_transport_parameters(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Compute the keys for encrypting/decrypting 0-RTT packets, if available
-        pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> {
-            let suite = self
-                .core
-                .common_state
-                .suite
-                .and_then(|suite| suite.tls13())?;
-            Some(DirectionalKeys::new(
-                suite,
-                suite.quic?,
-                self.core
-                    .common_state
-                    .quic
-                    .early_secret
-                    .as_ref()?,
-                self.core.common_state.quic.version,
-            ))
-        }
+        pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Consume unencrypted TLS handshake data.
         ///
         /// Handshake data obtained from separate encryption levels should be supplied in separate calls.
-        pub fn read_hs(&mut self, plaintext: &[u8]) -> Result<(), Error> {
-            let range = self.deframer_buffer.extend(plaintext);
+        pub fn read_hs(&mut self, plaintext: &[u8]) -> Result<(), Error> { unreachable!() 
 
-            self.core.hs_deframer.input_message(
-                InboundPlainMessage {
-                    typ: ContentType::Handshake,
-                    version: ProtocolVersion::TLSv1_3,
-                    payload: &self.deframer_buffer.filled()[range.clone()],
-                },
-                &Locator::new(self.deframer_buffer.filled()),
-                range.end,
-            );
 
-            self.core
-                .hs_deframer
-                .coalesce(self.deframer_buffer.filled_mut())?;
 
-            self.core
-                .process_new_packets(&mut self.deframer_buffer, &mut self.sendable_plaintext)?;
 
-            Ok(())
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Emit unencrypted TLS handshake data.
         ///
         /// When this returns `Some(_)`, the new keys must be used for future handshake data.
-        pub fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> {
-            self.core
-                .common_state
-                .quic
-                .write_hs(buf)
-        }
+        pub fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> { unreachable!() 
+
+
+
+
+}
 
         /// Emit the TLS description code of a fatal alert, if one has arisen.
         ///
         /// Check after `read_hs` returns `Err(_)`.
-        pub fn alert(&self) -> Option<AlertDescription> {
-            self.core.common_state.quic.alert
-        }
+        pub fn alert(&self) -> Option<AlertDescription> { unreachable!() 
+
+}
     }
 
     impl<Data> Deref for ConnectionCommon<Data> {
         type Target = CommonState;
 
-        fn deref(&self) -> &Self::Target {
-            &self.core.common_state
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl<Data> DerefMut for ConnectionCommon<Data> {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.core.common_state
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 
     impl<Data> From<ConnectionCore<Data>> for ConnectionCommon<Data> {
-        fn from(core: ConnectionCore<Data>) -> Self {
-            Self {
-                core,
-                deframer_buffer: DeframerVecBuffer::default(),
-                sendable_plaintext: ChunkVecBuffer::new(Some(DEFAULT_BUFFER_LIMIT)),
-            }
-        }
+        fn from(core: ConnectionCore<Data>) -> Self { unreachable!() 
+
+
+
+
+
+}
     }
 }
 
@@ -487,37 +487,37 @@ pub(crate) struct Quic {
 
 #[cfg(feature = "std")]
 impl Quic {
-    pub(crate) fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> {
-        while let Some((_, msg)) = self.hs_queue.pop_front() {
-            buf.extend_from_slice(&msg);
-            if let Some(&(true, _)) = self.hs_queue.front() {
-                if self.hs_secrets.is_some() {
-                    // Allow the caller to switch keys before proceeding.
-                    break;
-                }
-            }
-        }
+    pub(crate) fn write_hs(&mut self, buf: &mut Vec<u8>) -> Option<KeyChange> { unreachable!() 
 
-        if let Some(secrets) = self.hs_secrets.take() {
-            return Some(KeyChange::Handshake {
-                keys: Keys::new(&secrets),
-            });
-        }
 
-        if let Some(mut secrets) = self.traffic_secrets.take() {
-            if !self.returned_traffic_keys {
-                self.returned_traffic_keys = true;
-                let keys = Keys::new(&secrets);
-                secrets.update();
-                return Some(KeyChange::OneRtt {
-                    keys,
-                    next: secrets,
-                });
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Secrets used to encrypt/decrypt traffic
@@ -554,37 +554,37 @@ impl Secrets {
     }
 
     /// Derive the next set of packet keys
-    pub fn next_packet_keys(&mut self) -> PacketKeySet {
-        let keys = PacketKeySet::new(self);
-        self.update();
-        keys
-    }
+    pub fn next_packet_keys(&mut self) -> PacketKeySet { unreachable!() 
 
-    pub(crate) fn update(&mut self) {
-        self.client = hkdf_expand_label_block(
-            self.suite
-                .hkdf_provider
-                .expander_for_okm(&self.client)
-                .as_ref(),
-            self.version.key_update_label(),
-            &[],
-        );
-        self.server = hkdf_expand_label_block(
-            self.suite
-                .hkdf_provider
-                .expander_for_okm(&self.server)
-                .as_ref(),
-            self.version.key_update_label(),
-            &[],
-        );
-    }
 
-    fn local_remote(&self) -> (&OkmBlock, &OkmBlock) {
-        match self.side {
-            Side::Client => (&self.client, &self.server),
-            Side::Server => (&self.server, &self.client),
-        }
-    }
+
+}
+
+    pub(crate) fn update(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn local_remote(&self) -> (&OkmBlock, &OkmBlock) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Keys used to communicate in a single direction
@@ -601,13 +601,13 @@ impl DirectionalKeys {
         quic: &'static dyn Algorithm,
         secret: &OkmBlock,
         version: Version,
-    ) -> Self {
-        let builder = KeyBuilder::new(secret, version, quic, suite.hkdf_provider);
-        Self {
-            header: builder.header_protection_key(),
-            packet: builder.packet_key(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// All AEADs we support have 16-byte tags.
@@ -625,9 +625,9 @@ impl From<&[u8]> for Tag {
 }
 
 impl AsRef<[u8]> for Tag {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// How a `Tls13CipherSuite` generates `PacketKey`s and `HeaderProtectionKey`s.
@@ -649,9 +649,9 @@ pub trait Algorithm: Send + Sync {
     fn aead_key_len(&self) -> usize;
 
     /// Whether this algorithm is FIPS-approved.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A QUIC header protection key
@@ -746,9 +746,9 @@ pub trait PacketKey: Send + Sync {
         _packet_number: u64,
         _header: &[u8],
         _payload: &mut [u8],
-    ) -> Result<Tag, Error> {
-        Err(Error::EncryptError)
-    }
+    ) -> Result<Tag, Error> { unreachable!() 
+
+}
 
     /// Decrypt a QUIC packet
     ///
@@ -780,9 +780,9 @@ pub trait PacketKey: Send + Sync {
         _packet_number: u64,
         _header: &[u8],
         _payload: &'a mut [u8],
-    ) -> Result<&'a [u8], Error> {
-        Err(Error::DecryptError)
-    }
+    ) -> Result<&'a [u8], Error> { unreachable!() 
+
+}
 
     /// Tag length for the underlying AEAD algorithm
     fn tag_len(&self) -> usize;
@@ -819,14 +819,14 @@ pub struct PacketKeySet {
 }
 
 impl PacketKeySet {
-    fn new(secrets: &Secrets) -> Self {
-        let (local, remote) = secrets.local_remote();
-        let (version, alg, hkdf) = (secrets.version, secrets.quic, secrets.suite.hkdf_provider);
-        Self {
-            local: KeyBuilder::new(local, version, alg, hkdf).packet_key(),
-            remote: KeyBuilder::new(remote, version, alg, hkdf).packet_key(),
-        }
-    }
+    fn new(secrets: &Secrets) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct KeyBuilder<'a> {
@@ -841,41 +841,41 @@ impl<'a> KeyBuilder<'a> {
         version: Version,
         alg: &'a dyn Algorithm,
         hkdf: &'a dyn Hkdf,
-    ) -> Self {
-        Self {
-            expander: hkdf.expander_for_okm(secret),
-            version,
-            alg,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Derive packet keys
-    pub(crate) fn packet_key(&self) -> Box<dyn PacketKey> {
-        let aead_key_len = self.alg.aead_key_len();
-        let packet_key = hkdf_expand_label_aead_key(
-            self.expander.as_ref(),
-            aead_key_len,
-            self.version.packet_key_label(),
-            &[],
-        );
+    pub(crate) fn packet_key(&self) -> Box<dyn PacketKey> { unreachable!() 
 
-        let packet_iv =
-            hkdf_expand_label(self.expander.as_ref(), self.version.packet_iv_label(), &[]);
-        self.alg
-            .packet_key(packet_key, packet_iv)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Derive header protection keys
-    pub(crate) fn header_protection_key(&self) -> Box<dyn HeaderProtectionKey> {
-        let header_key = hkdf_expand_label_aead_key(
-            self.expander.as_ref(),
-            self.alg.aead_key_len(),
-            self.version.header_key_label(),
-            &[],
-        );
-        self.alg
-            .header_protection_key(header_key)
-    }
+    pub(crate) fn header_protection_key(&self) -> Box<dyn HeaderProtectionKey> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Produces QUIC initial keys from a TLS 1.3 ciphersuite and a QUIC key generation algorithm.
@@ -889,15 +889,15 @@ pub struct Suite {
 
 impl Suite {
     /// Produce a set of initial keys given the connection ID, side and version
-    pub fn keys(&self, client_dst_connection_id: &[u8], side: Side, version: Version) -> Keys {
-        Keys::initial(
-            version,
-            self.suite,
-            self.quic,
-            client_dst_connection_id,
-            side,
-        )
-    }
+    pub fn keys(&self, client_dst_connection_id: &[u8], side: Side, version: Version) -> Keys { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Complete set of keys used to communicate with the peer
@@ -916,32 +916,32 @@ impl Keys {
         quic: &'static dyn Algorithm,
         client_dst_connection_id: &[u8],
         side: Side,
-    ) -> Self {
-        const CLIENT_LABEL: &[u8] = b"client in";
-        const SERVER_LABEL: &[u8] = b"server in";
-        let salt = version.initial_salt();
-        let hs_secret = suite
-            .hkdf_provider
-            .extract_from_secret(Some(salt), client_dst_connection_id);
+    ) -> Self { unreachable!() 
 
-        let secrets = Secrets {
-            version,
-            client: hkdf_expand_label_block(hs_secret.as_ref(), CLIENT_LABEL, &[]),
-            server: hkdf_expand_label_block(hs_secret.as_ref(), SERVER_LABEL, &[]),
-            suite,
-            quic,
-            side,
-        };
-        Self::new(&secrets)
-    }
 
-    fn new(secrets: &Secrets) -> Self {
-        let (local, remote) = secrets.local_remote();
-        Self {
-            local: DirectionalKeys::new(secrets.suite, secrets.quic, local, secrets.version),
-            remote: DirectionalKeys::new(secrets.suite, secrets.quic, remote, secrets.version),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn new(secrets: &Secrets) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Key material for use in QUIC packet spaces
@@ -988,56 +988,56 @@ pub enum Version {
 }
 
 impl Version {
-    fn initial_salt(self) -> &'static [u8; 20] {
-        match self {
-            Self::V1Draft => &[
-                // https://datatracker.ietf.org/doc/html/draft-ietf-quic-tls-32#section-5.2
-                0xaf, 0xbf, 0xec, 0x28, 0x99, 0x93, 0xd2, 0x4c, 0x9e, 0x97, 0x86, 0xf1, 0x9c, 0x61,
-                0x11, 0xe0, 0x43, 0x90, 0xa8, 0x99,
-            ],
-            Self::V1 => &[
-                // https://www.rfc-editor.org/rfc/rfc9001.html#name-initial-secrets
-                0x38, 0x76, 0x2c, 0xf7, 0xf5, 0x59, 0x34, 0xb3, 0x4d, 0x17, 0x9a, 0xe6, 0xa4, 0xc8,
-                0x0c, 0xad, 0xcc, 0xbb, 0x7f, 0x0a,
-            ],
-            Self::V2 => &[
-                // https://www.ietf.org/archive/id/draft-ietf-quic-v2-10.html#name-initial-salt-2
-                0x0d, 0xed, 0xe3, 0xde, 0xf7, 0x00, 0xa6, 0xdb, 0x81, 0x93, 0x81, 0xbe, 0x6e, 0x26,
-                0x9d, 0xcb, 0xf9, 0xbd, 0x2e, 0xd9,
-            ],
-        }
-    }
+    fn initial_salt(self) -> &'static [u8; 20] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Key derivation label for packet keys.
-    pub(crate) fn packet_key_label(&self) -> &'static [u8] {
-        match self {
-            Self::V1Draft | Self::V1 => b"quic key",
-            Self::V2 => b"quicv2 key",
-        }
-    }
+    pub(crate) fn packet_key_label(&self) -> &'static [u8] { unreachable!() 
+
+
+
+
+}
 
     /// Key derivation label for packet "IV"s.
-    pub(crate) fn packet_iv_label(&self) -> &'static [u8] {
-        match self {
-            Self::V1Draft | Self::V1 => b"quic iv",
-            Self::V2 => b"quicv2 iv",
-        }
-    }
+    pub(crate) fn packet_iv_label(&self) -> &'static [u8] { unreachable!() 
+
+
+
+
+}
 
     /// Key derivation for header keys.
-    pub(crate) fn header_key_label(&self) -> &'static [u8] {
-        match self {
-            Self::V1Draft | Self::V1 => b"quic hp",
-            Self::V2 => b"quicv2 hp",
-        }
-    }
+    pub(crate) fn header_key_label(&self) -> &'static [u8] { unreachable!() 
 
-    fn key_update_label(&self) -> &'static [u8] {
-        match self {
-            Self::V1Draft | Self::V1 => b"quic ku",
-            Self::V2 => b"quicv2 ku",
-        }
-    }
+
+
+
+}
+
+    fn key_update_label(&self) -> &'static [u8] { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

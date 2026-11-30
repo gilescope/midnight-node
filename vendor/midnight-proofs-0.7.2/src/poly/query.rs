@@ -30,9 +30,9 @@ where
     F: PrimeField,
 {
     /// Create a new prover query based on a polynomial
-    pub fn new(point: F, poly: &'com Polynomial<F, Coeff>) -> Self {
-        ProverQuery { point, poly }
-    }
+    pub fn new(point: F, poly: &'com Polynomial<F, Coeff>) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

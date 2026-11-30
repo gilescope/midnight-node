@@ -74,16 +74,16 @@ where
 
 	/// Explicitly converts a `Range<BitPtr>` into a `BitPtrRange`.
 	#[inline]
-	pub fn from_range(Range { start, end }: Range<BitPtr<M, T, O>>) -> Self {
-		Self { start, end }
-	}
+	pub fn from_range(Range { start, end }: Range<BitPtr<M, T, O>>) -> Self { unreachable!() 
+
+}
 
 	/// Explicitly converts a `BitPtrRange` into a `Range<BitPtr>`.
 	#[inline]
-	pub fn into_range(self) -> Range<BitPtr<M, T, O>> {
-		let Self { start, end } = self;
-		start .. end
-	}
+	pub fn into_range(self) -> Range<BitPtr<M, T, O>> { unreachable!() 
+
+
+}
 
 	/// Tests if the range is empty (the distance between bit-pointers is `0`).
 	///
@@ -157,11 +157,11 @@ where
 	where
 		M2: Mutability,
 		T2: BitStore,
-	{
-		dvl::match_store::<T::Mem, T2::Mem>()
-			&& self.start <= *pointer
-			&& *pointer < self.end
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	/// Converts the range into a span descriptor over all live bits.
 	///
@@ -173,9 +173,9 @@ where
 	/// provenance region. `BitSpan` draws its provenance from the `.start`
 	/// element pointer, and incorrectly extending it beyond the source
 	/// provenance is undefined behavior.
-	pub(crate) unsafe fn into_bitspan(self) -> BitSpan<M, T, O> {
-		self.start.span_unchecked(self.len())
-	}
+	pub(crate) unsafe fn into_bitspan(self) -> BitSpan<M, T, O> { unreachable!() 
+
+}
 
 	/// Snapshots `.start`, then increments it.
 	///
@@ -208,9 +208,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		Self { ..*self }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Eq for BitPtrRange<M, T, O>
@@ -231,12 +231,12 @@ where
 	T2: BitStore,
 {
 	#[inline]
-	fn eq(&self, other: &BitPtrRange<M2, T2, O>) -> bool {
-		//  Pointers over different element types are never equal
-		dvl::match_store::<T1::Mem, T2::Mem>()
-			&& self.start == other.start
-			&& self.end == other.end
-	}
+	fn eq(&self, other: &BitPtrRange<M2, T2, O>) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -247,9 +247,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		Self::EMPTY
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -260,9 +260,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(range: Range<BitPtr<M, T, O>>) -> Self {
-		Self::from_range(range)
-	}
+	fn from(range: Range<BitPtr<M, T, O>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -273,9 +273,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(range: BitPtrRange<M, T, O>) -> Self {
-		range.into_range()
-	}
+	fn from(range: BitPtrRange<M, T, O>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -286,12 +286,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		let Range { start, end } = self.clone().into_range();
-		Debug::fmt(&start, fmt)?;
-		write!(fmt, "{0}..{0}", if fmt.alternate() { " " } else { "" })?;
-		Debug::fmt(&end, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -303,10 +303,10 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, state: &mut H)
-	where H: Hasher {
-		self.start.hash(state);
-		self.end.hash(state);
-	}
+	where H: Hasher { unreachable!() 
+
+
+}
 }
 
 impl<M, T, O> Iterator for BitPtrRange<M, T, O>
@@ -328,14 +328,14 @@ where
 	}
 
 	#[inline]
-	fn nth(&mut self, n: usize) -> Option<Self::Item> {
-		if n >= self.len() {
-			self.start = self.end;
-			return None;
-		}
-		self.start = unsafe { self.start.add(n) };
-		Some(self.take_front())
-	}
+	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<M, T, O> DoubleEndedIterator for BitPtrRange<M, T, O>
@@ -353,15 +353,15 @@ where
 	}
 
 	#[inline]
-	fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-		if n >= self.len() {
-			self.end = self.start;
-			return None;
-		}
-		let out = unsafe { self.end.sub(n.wrapping_add(1)) };
-		self.end = out;
-		Some(out)
-	}
+	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<M, T, O> ExactSizeIterator for BitPtrRange<M, T, O>
@@ -392,12 +392,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn start_bound(&self) -> Bound<&BitPtr<M, T, O>> {
-		Bound::Included(&self.start)
-	}
+	fn start_bound(&self) -> Bound<&BitPtr<M, T, O>> { unreachable!() 
+
+}
 
 	#[inline]
-	fn end_bound(&self) -> Bound<&BitPtr<M, T, O>> {
-		Bound::Excluded(&self.end)
-	}
+	fn end_bound(&self) -> Bound<&BitPtr<M, T, O>> { unreachable!() 
+
+}
 }

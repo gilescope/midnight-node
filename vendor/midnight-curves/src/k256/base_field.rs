@@ -45,27 +45,27 @@ impl Fp {
 
     /// Returns the inner k256::FieldElement.
     #[inline]
-    pub fn inner(&self) -> &k256::FieldElement {
-        &self.0
-    }
+    pub fn inner(&self) -> &k256::FieldElement { unreachable!() 
+
+}
 
     /// Consumes the wrapper and returns the inner k256::FieldElement.
     #[inline]
-    pub fn into_inner(self) -> k256::FieldElement {
-        self.0
-    }
+    pub fn into_inner(self) -> k256::FieldElement { unreachable!() 
+
+}
 
     /// Normalizes the field element to canonical form.
     #[inline]
-    pub fn normalize(&self) -> Self {
-        Self(self.0.normalize())
-    }
+    pub fn normalize(&self) -> Self { unreachable!() 
+
+}
 
     /// Normalizes in place.
     #[inline]
-    pub fn normalize_mut(&mut self) {
-        self.0 = self.0.normalize();
-    }
+    pub fn normalize_mut(&mut self) { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -76,23 +76,23 @@ impl Fp {
     /// Returns true if this element is zero.
     /// Normalizes before checking to ensure correct result.
     #[inline]
-    pub fn is_zero(&self) -> Choice {
-        self.0.normalize().is_zero()
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns true if this element is odd.
     /// Normalizes before checking to ensure correct result.
     #[inline]
-    pub fn is_odd(&self) -> Choice {
-        self.0.normalize().is_odd()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns true if this element is even.
     /// Normalizes before checking to ensure correct result.
     #[inline]
-    pub fn is_even(&self) -> Choice {
-        self.0.normalize().is_even()
-    }
+    pub fn is_even(&self) -> Choice { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -117,9 +117,9 @@ impl ConstantTimeEq for Fp {
 
 impl ConditionallySelectable for Fp {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(k256::FieldElement::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -151,9 +151,9 @@ impl AddAssign for Fp {
 
 impl AddAssign<&Fp> for Fp {
     #[inline]
-    fn add_assign(&mut self, rhs: &Fp) {
-        self.0 = (self.0 + rhs.0).normalize();
-    }
+    fn add_assign(&mut self, rhs: &Fp) { unreachable!() 
+
+}
 }
 
 impl Sub for Fp {
@@ -167,23 +167,23 @@ impl Sub for Fp {
 impl Sub<&Fp> for Fp {
     type Output = Self;
     #[inline]
-    fn sub(self, rhs: &Fp) -> Self {
-        Self((self.0 - rhs.0).normalize())
-    }
+    fn sub(self, rhs: &Fp) -> Self { unreachable!() 
+
+}
 }
 
 impl SubAssign for Fp {
     #[inline]
-    fn sub_assign(&mut self, rhs: Self) {
-        self.0 = (self.0 - rhs.0).normalize();
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Fp> for Fp {
     #[inline]
-    fn sub_assign(&mut self, rhs: &Fp) {
-        self.0 = (self.0 - rhs.0).normalize();
-    }
+    fn sub_assign(&mut self, rhs: &Fp) { unreachable!() 
+
+}
 }
 
 impl Mul for Fp {
@@ -197,23 +197,23 @@ impl Mul for Fp {
 impl Mul<&Fp> for Fp {
     type Output = Self;
     #[inline]
-    fn mul(self, rhs: &Fp) -> Self {
-        Self((self.0 * rhs.0).normalize())
-    }
+    fn mul(self, rhs: &Fp) -> Self { unreachable!() 
+
+}
 }
 
 impl MulAssign for Fp {
     #[inline]
-    fn mul_assign(&mut self, rhs: Self) {
-        self.0 = (self.0 * rhs.0).normalize();
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fp> for Fp {
     #[inline]
-    fn mul_assign(&mut self, rhs: &Fp) {
-        self.0 = (self.0 * rhs.0).normalize();
-    }
+    fn mul_assign(&mut self, rhs: &Fp) { unreachable!() 
+
+}
 }
 
 impl Neg for Fp {
@@ -237,27 +237,27 @@ impl Neg for &Fp {
 // ============================================================================
 
 impl Sum for Fp {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(Self::ZERO, |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a Fp> for Fp {
-    fn sum<I: Iterator<Item = &'a Fp>>(iter: I) -> Self {
-        iter.fold(Self::ZERO, |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = &'a Fp>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Product for Fp {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(Self::ONE, |acc, x| acc * x)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a Fp> for Fp {
-    fn product<I: Iterator<Item = &'a Fp>>(iter: I) -> Self {
-        iter.fold(Self::ONE, |acc, x| acc * x)
-    }
+    fn product<I: Iterator<Item = &'a Fp>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -268,13 +268,13 @@ impl Field for Fp {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn random(rng: impl rand_core::RngCore) -> Self {
-        Self(k256::FieldElement::random(rng))
-    }
+    fn random(rng: impl rand_core::RngCore) -> Self { unreachable!() 
 
-    fn square(&self) -> Self {
-        Self(self.0.square().normalize())
-    }
+}
+
+    fn square(&self) -> Self { unreachable!() 
+
+}
 
     fn double(&self) -> Self {
         Self(self.0.double().normalize())
@@ -284,14 +284,14 @@ impl Field for Fp {
         self.0.invert().map(Self)
     }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        self.0.sqrt().map(Self)
-    }
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        let (choice, result) = k256::FieldElement::sqrt_ratio(&num.0, &div.0);
-        (choice, Self(result))
-    }
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+
+}
 }
 
 // ============================================================================
@@ -321,10 +321,10 @@ impl PrimeField for Fp {
         self.0.to_repr()
     }
 
-    fn is_odd(&self) -> Choice {
-        // Use our safe normalized version.
-        Fp::is_odd(self)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+
+}
 }
 
 // ============================================================================
@@ -333,16 +333,16 @@ impl PrimeField for Fp {
 
 impl From<k256::FieldElement> for Fp {
     #[inline]
-    fn from(fe: k256::FieldElement) -> Self {
-        Self(fe)
-    }
+    fn from(fe: k256::FieldElement) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Fp> for k256::FieldElement {
     #[inline]
-    fn from(fp: Fp) -> Self {
-        fp.0
-    }
+    fn from(fp: Fp) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Fp {

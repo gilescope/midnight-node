@@ -23,53 +23,53 @@ pub(crate) struct AnyQuery {
 }
 
 impl From<FixedQuery> for AnyQuery {
-    fn from(query: FixedQuery) -> Self {
-        Self {
-            index: query.index,
-            column_type: Any::Fixed,
-            column_index: query.column_index,
-            rotation: query.rotation,
-        }
-    }
+    fn from(query: FixedQuery) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<AdviceQuery> for AnyQuery {
-    fn from(query: AdviceQuery) -> Self {
-        Self {
-            index: query.index,
-            column_type: Any::Advice(Advice { phase: query.phase }),
-            column_index: query.column_index,
-            rotation: query.rotation,
-        }
-    }
+    fn from(query: AdviceQuery) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<InstanceQuery> for AnyQuery {
-    fn from(query: InstanceQuery) -> Self {
-        Self {
-            index: query.index,
-            column_type: Any::Instance,
-            column_index: query.column_index,
-            rotation: query.rotation,
-        }
-    }
+    fn from(query: InstanceQuery) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-pub(super) fn format_value<F: Field>(v: F) -> String {
-    if v.is_zero_vartime() {
-        "0".into()
-    } else if v == F::ONE {
-        "1".into()
-    } else if v == -F::ONE {
-        "-1".into()
-    } else {
-        // Format value as hex.
-        let s = format!("{v:?}");
-        // Remove leading zeroes.
-        let s = s.split_once("0x").unwrap().1.split(')').next().unwrap();
-        let s = s.trim_start_matches('0');
-        format!("0x{s}")
-    }
+pub(super) fn format_value<F: Field>(v: F) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(super) fn load<'a, F: Field, T: ColumnType, Q: Into<AnyQuery> + Copy>(
@@ -138,25 +138,25 @@ pub(super) fn cell_values<'a, F: Field>(
     load_fixed: impl Fn(FixedQuery) -> Value<F> + 'a,
     load_advice: impl Fn(AdviceQuery) -> Value<F> + 'a,
     load_instance: impl Fn(InstanceQuery) -> Value<F> + 'a,
-) -> Vec<(metadata::VirtualCell, String)> {
-    let virtual_cells = gate.queried_cells();
-    let cell_values = poly.evaluate(
-        &|_| BTreeMap::default(),
-        &|_| panic!("virtual selectors are removed during optimization"),
-        &cell_value(virtual_cells, load_fixed),
-        &cell_value(virtual_cells, load_advice),
-        &cell_value(virtual_cells, load_instance),
-        &|_| BTreeMap::default(),
-        &|a| a,
-        &|mut a, mut b| {
-            a.append(&mut b);
-            a
-        },
-        &|mut a, mut b| {
-            a.append(&mut b);
-            a
-        },
-        &|a, _| a,
-    );
-    cell_values.into_iter().collect()
+) -> Vec<(metadata::VirtualCell, String)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -13,9 +13,9 @@ where
     K: fmt::Debug,
     V: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_map().entries((self.0)()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Avoid "pretty" debug
@@ -25,9 +25,9 @@ impl<T> fmt::Debug for NoPretty<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Format all iterator elements lazily, separated by `sep`.
@@ -48,12 +48,12 @@ pub trait IterFormatExt: Iterator {
     fn format(self, separator: &str) -> Format<Self>
     where
         Self: Sized,
-    {
-        Format {
-            sep: separator,
-            inner: RefCell::new(Some(self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I> IterFormatExt for I where I: Iterator {}
@@ -65,23 +65,23 @@ where
     fn format<F>(&self, f: &mut fmt::Formatter, mut cb: F) -> fmt::Result
     where
         F: FnMut(&I::Item, &mut fmt::Formatter) -> fmt::Result,
-    {
-        let mut iter = match self.inner.borrow_mut().take() {
-            Some(t) => t,
-            None => panic!("Format: was already formatted once"),
-        };
+    { unreachable!() 
 
-        if let Some(fst) = iter.next() {
-            cb(&fst, f)?;
-            for elt in iter {
-                if !self.sep.is_empty() {
-                    f.write_str(self.sep)?;
-                }
-                cb(&elt, f)?;
-            }
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_format {

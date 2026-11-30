@@ -87,24 +87,24 @@ impl DecodedLength {
 }
 
 impl fmt::Debug for DecodedLength {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            DecodedLength::CLOSE_DELIMITED => f.write_str("CLOSE_DELIMITED"),
-            DecodedLength::CHUNKED => f.write_str("CHUNKED"),
-            DecodedLength(n) => f.debug_tuple("DecodedLength").field(&n).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for DecodedLength {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            DecodedLength::CLOSE_DELIMITED => f.write_str("close-delimited"),
-            DecodedLength::CHUNKED => f.write_str("chunked encoding"),
-            DecodedLength::ZERO => f.write_str("empty"),
-            DecodedLength(n) => write!(f, "content-length ({} bytes)", n),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

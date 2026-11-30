@@ -41,27 +41,27 @@ where
 {
 	#[inline]
 	#[doc = include_str!("../../doc/slice/bitop_assign.md")]
-	fn bitand_assign(&mut self, rhs: &BitSlice<T2, O2>) {
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Lsb0>(), rhs.coerce::<T1, Lsb0>())
-		{
-			return this.sp_bitop_assign(that, BitAnd::bitand, BitAnd::bitand);
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Msb0>(), rhs.coerce::<T1, Msb0>())
-		{
-			return this.sp_bitop_assign(that, BitAnd::bitand, BitAnd::bitand);
-		}
-		for (this, that) in self.as_mut_bitptr_range().zip(rhs.as_bitptr_range())
-		{
-			unsafe {
-				this.write(this.read() & that.read());
-			}
-		}
-		if let Some(rem) = self.get_mut(rhs.len() ..) {
-			rem.fill(false);
-		}
-	}
+	fn bitand_assign(&mut self, rhs: &BitSlice<T2, O2>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T1, T2, O1, O2> BitOrAssign<&BitSlice<T2, O2>> for BitSlice<T1, O1>
@@ -73,24 +73,24 @@ where
 {
 	#[inline]
 	#[doc = include_str!("../../doc/slice/bitop_assign.md")]
-	fn bitor_assign(&mut self, rhs: &BitSlice<T2, O2>) {
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Lsb0>(), rhs.coerce::<T1, Lsb0>())
-		{
-			return this.sp_bitop_assign(that, BitOr::bitor, BitOr::bitor);
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Msb0>(), rhs.coerce::<T1, Msb0>())
-		{
-			return this.sp_bitop_assign(that, BitOr::bitor, BitOr::bitor);
-		}
-		for (this, that) in self.as_mut_bitptr_range().zip(rhs.as_bitptr_range())
-		{
-			unsafe {
-				this.write(this.read() | that.read());
-			}
-		}
-	}
+	fn bitor_assign(&mut self, rhs: &BitSlice<T2, O2>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T1, T2, O1, O2> BitXorAssign<&BitSlice<T2, O2>> for BitSlice<T1, O1>
@@ -102,24 +102,24 @@ where
 {
 	#[inline]
 	#[doc = include_str!("../../doc/slice/bitop_assign.md")]
-	fn bitxor_assign(&mut self, rhs: &BitSlice<T2, O2>) {
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Lsb0>(), rhs.coerce::<T1, Lsb0>())
-		{
-			return this.sp_bitop_assign(that, BitXor::bitxor, BitXor::bitxor);
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T1, Msb0>(), rhs.coerce::<T1, Msb0>())
-		{
-			return this.sp_bitop_assign(that, BitXor::bitxor, BitXor::bitxor);
-		}
-		for (this, that) in self.as_mut_bitptr_range().zip(rhs.as_bitptr_range())
-		{
-			unsafe {
-				this.write(this.read() ^ that.read());
-			}
-		}
-	}
+	fn bitxor_assign(&mut self, rhs: &BitSlice<T2, O2>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> Index<usize> for BitSlice<T, O>
@@ -155,12 +155,12 @@ where
 	/// bits[1]; // --------^
 	/// ```
 	#[inline]
-	fn index(&self, index: usize) -> &Self::Output {
-		match *index.index(self) {
-			true => &true,
-			false => &false,
-		}
-	}
+	fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implements `Index` and `IndexMut` with the given type.
@@ -217,23 +217,23 @@ where
 	type Output = Self;
 
 	#[inline]
-	fn not(self) -> Self::Output {
-		match self.domain_mut() {
-			Domain::Enclave(mut elem) => {
-				elem.invert();
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(mut elem) = head {
-					elem.invert();
-				}
-				for elem in body {
-					elem.store_value(!elem.load_value());
-				}
-				if let Some(mut elem) = tail {
-					elem.invert();
-				}
-			},
-		}
-		self
-	}
+	fn not(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

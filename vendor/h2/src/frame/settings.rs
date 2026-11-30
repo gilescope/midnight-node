@@ -357,9 +357,9 @@ impl Setting {
 // ===== impl SettingsFlags =====
 
 impl SettingsFlags {
-    pub fn empty() -> SettingsFlags {
-        SettingsFlags(0)
-    }
+    pub fn empty() -> SettingsFlags { unreachable!() 
+
+}
 
     pub fn load(bits: u8) -> SettingsFlags {
         SettingsFlags(bits & ALL)

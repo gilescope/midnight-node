@@ -29,9 +29,9 @@ pub struct Dwarf {
 impl Dwarf {
     /// Create a new `Dwarf` instance.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Write the DWARF information to the given sections.
     pub fn write<W: Writer>(&mut self, sections: &mut Sections<W>) -> Result<()> {
@@ -50,9 +50,9 @@ impl Dwarf {
     }
 
     /// Get a reference to the data for a line string.
-    pub fn get_line_string<'a>(&'a self, string: &'a LineString) -> &'a [u8] {
-        string.get(&self.strings, &self.line_strings)
-    }
+    pub fn get_line_string<'a>(&'a self, string: &'a LineString) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 /// Writable DWARF information for a single unit.
@@ -75,43 +75,43 @@ impl DwarfUnit {
     /// Note: you should set `self.unit.line_program` after creation.
     /// This cannot be done earlier because it may need to reference
     /// `self.line_strings`.
-    pub fn new(encoding: Encoding) -> Self {
-        let unit = Unit::new(encoding, LineProgram::none());
-        DwarfUnit {
-            unit,
-            line_strings: LineStringTable::default(),
-            strings: StringTable::default(),
-        }
-    }
+    pub fn new(encoding: Encoding) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Write the DWARf information to the given sections.
-    pub fn write<W: Writer>(&mut self, sections: &mut Sections<W>) -> Result<()> {
-        let line_strings = self.line_strings.write(&mut sections.debug_line_str)?;
-        let strings = self.strings.write(&mut sections.debug_str)?;
+    pub fn write<W: Writer>(&mut self, sections: &mut Sections<W>) -> Result<()> { unreachable!() 
 
-        let abbrev_offset = sections.debug_abbrev.offset();
-        let mut abbrevs = AbbreviationTable::default();
 
-        self.unit.write(
-            sections,
-            abbrev_offset,
-            &mut abbrevs,
-            &line_strings,
-            &strings,
-        )?;
-        // None should exist because we didn't give out any UnitId.
-        assert!(sections.debug_info_refs.is_empty());
-        assert!(sections.debug_loc_refs.is_empty());
-        assert!(sections.debug_loclists_refs.is_empty());
 
-        abbrevs.write(&mut sections.debug_abbrev)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a reference to the data for a line string.
-    pub fn get_line_string<'a>(&'a self, string: &'a LineString) -> &'a [u8] {
-        string.get(&self.strings, &self.line_strings)
-    }
+    pub fn get_line_string<'a>(&'a self, string: &'a LineString) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "read")]
@@ -131,18 +131,18 @@ pub(crate) mod convert {
         pub fn from<R: Reader<Offset = usize>>(
             dwarf: &read::Dwarf<R>,
             convert_address: &dyn Fn(u64) -> Option<Address>,
-        ) -> ConvertResult<Dwarf> {
-            let mut line_strings = LineStringTable::default();
-            let mut strings = StringTable::default();
-            let units = UnitTable::from(dwarf, &mut line_strings, &mut strings, convert_address)?;
-            // TODO: convert the line programs that were not referenced by a unit.
-            let line_programs = Vec::new();
-            Ok(Dwarf {
-                units,
-                line_programs,
-                line_strings,
-                strings,
-            })
-        }
+        ) -> ConvertResult<Dwarf> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }

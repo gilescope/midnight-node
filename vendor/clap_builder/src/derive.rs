@@ -86,28 +86,28 @@ pub trait Parser: FromArgMatches + CommandFactory + Sized {
     where
         I: IntoIterator<Item = T>,
         T: Into<OsString> + Clone,
-    {
-        let mut matches = <Self as CommandFactory>::command_for_update().get_matches_from(itr);
-        let res = <Self as FromArgMatches>::update_from_arg_matches_mut(self, &mut matches)
-            .map_err(format_error::<Self>);
-        if let Err(e) = res {
-            // Since this is more of a development-time error, we aren't doing as fancy of a quit
-            // as `get_matches_from`
-            e.exit()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Update from iterator, return Err on error.
     fn try_update_from<I, T>(&mut self, itr: I) -> Result<(), Error>
     where
         I: IntoIterator<Item = T>,
         T: Into<OsString> + Clone,
-    {
-        let mut matches =
-            ok!(<Self as CommandFactory>::command_for_update().try_get_matches_from(itr));
-        <Self as FromArgMatches>::update_from_arg_matches_mut(self, &mut matches)
-            .map_err(format_error::<Self>)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Create a [`Command`] relevant for a user-defined container.
@@ -198,17 +198,17 @@ pub trait FromArgMatches: Sized {
     /// }
     /// # }
     /// ```
-    fn from_arg_matches_mut(matches: &mut ArgMatches) -> Result<Self, Error> {
-        Self::from_arg_matches(matches)
-    }
+    fn from_arg_matches_mut(matches: &mut ArgMatches) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Assign values from `ArgMatches` to `self`.
     fn update_from_arg_matches(&mut self, matches: &ArgMatches) -> Result<(), Error>;
 
     /// Assign values from `ArgMatches` to `self`.
-    fn update_from_arg_matches_mut(&mut self, matches: &mut ArgMatches) -> Result<(), Error> {
-        self.update_from_arg_matches(matches)
-    }
+    fn update_from_arg_matches_mut(&mut self, matches: &mut ArgMatches) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// Parse a set of arguments into a user-defined container.
@@ -226,9 +226,9 @@ pub trait FromArgMatches: Sized {
 /// </div>
 pub trait Args: FromArgMatches + Sized {
     /// Report the [`ArgGroup::id`][crate::ArgGroup::id] for this set of arguments
-    fn group_id() -> Option<crate::Id> {
-        None
-    }
+    fn group_id() -> Option<crate::Id> { unreachable!() 
+
+}
     /// Append to [`Command`] so it can instantiate `Self` via
     /// [`FromArgMatches::from_arg_matches_mut`]
     ///
@@ -295,17 +295,17 @@ pub trait ValueEnum: Sized + Clone {
     fn value_variants<'a>() -> &'a [Self];
 
     /// Parse an argument into `Self`.
-    fn from_str(input: &str, ignore_case: bool) -> Result<Self, String> {
-        Self::value_variants()
-            .iter()
-            .find(|v| {
-                v.to_possible_value()
-                    .expect("ValueEnum::value_variants contains only values with a corresponding ValueEnum::to_possible_value")
-                    .matches(input, ignore_case)
-            })
-            .cloned()
-            .ok_or_else(|| format!("invalid variant: {input}"))
-    }
+    fn from_str(input: &str, ignore_case: bool) -> Result<Self, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// The canonical argument value.
     ///
@@ -314,74 +314,74 @@ pub trait ValueEnum: Sized + Clone {
 }
 
 impl<T: Parser> Parser for Box<T> {
-    fn parse() -> Self {
-        Box::new(<T as Parser>::parse())
-    }
+    fn parse() -> Self { unreachable!() 
 
-    fn try_parse() -> Result<Self, Error> {
-        <T as Parser>::try_parse().map(Box::new)
-    }
+}
+
+    fn try_parse() -> Result<Self, Error> { unreachable!() 
+
+}
 
     fn parse_from<I, It>(itr: I) -> Self
     where
         I: IntoIterator<Item = It>,
         It: Into<OsString> + Clone,
-    {
-        Box::new(<T as Parser>::parse_from(itr))
-    }
+    { unreachable!() 
+
+}
 
     fn try_parse_from<I, It>(itr: I) -> Result<Self, Error>
     where
         I: IntoIterator<Item = It>,
         It: Into<OsString> + Clone,
-    {
-        <T as Parser>::try_parse_from(itr).map(Box::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: CommandFactory> CommandFactory for Box<T> {
-    fn command() -> Command {
-        <T as CommandFactory>::command()
-    }
-    fn command_for_update() -> Command {
-        <T as CommandFactory>::command_for_update()
-    }
+    fn command() -> Command { unreachable!() 
+
+}
+    fn command_for_update() -> Command { unreachable!() 
+
+}
 }
 
 impl<T: FromArgMatches> FromArgMatches for Box<T> {
-    fn from_arg_matches(matches: &ArgMatches) -> Result<Self, Error> {
-        <T as FromArgMatches>::from_arg_matches(matches).map(Box::new)
-    }
-    fn from_arg_matches_mut(matches: &mut ArgMatches) -> Result<Self, Error> {
-        <T as FromArgMatches>::from_arg_matches_mut(matches).map(Box::new)
-    }
-    fn update_from_arg_matches(&mut self, matches: &ArgMatches) -> Result<(), Error> {
-        <T as FromArgMatches>::update_from_arg_matches(self, matches)
-    }
-    fn update_from_arg_matches_mut(&mut self, matches: &mut ArgMatches) -> Result<(), Error> {
-        <T as FromArgMatches>::update_from_arg_matches_mut(self, matches)
-    }
+    fn from_arg_matches(matches: &ArgMatches) -> Result<Self, Error> { unreachable!() 
+
+}
+    fn from_arg_matches_mut(matches: &mut ArgMatches) -> Result<Self, Error> { unreachable!() 
+
+}
+    fn update_from_arg_matches(&mut self, matches: &ArgMatches) -> Result<(), Error> { unreachable!() 
+
+}
+    fn update_from_arg_matches_mut(&mut self, matches: &mut ArgMatches) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T: Args> Args for Box<T> {
-    fn augment_args(cmd: Command) -> Command {
-        <T as Args>::augment_args(cmd)
-    }
-    fn augment_args_for_update(cmd: Command) -> Command {
-        <T as Args>::augment_args_for_update(cmd)
-    }
+    fn augment_args(cmd: Command) -> Command { unreachable!() 
+
+}
+    fn augment_args_for_update(cmd: Command) -> Command { unreachable!() 
+
+}
 }
 
 impl<T: Subcommand> Subcommand for Box<T> {
-    fn augment_subcommands(cmd: Command) -> Command {
-        <T as Subcommand>::augment_subcommands(cmd)
-    }
-    fn augment_subcommands_for_update(cmd: Command) -> Command {
-        <T as Subcommand>::augment_subcommands_for_update(cmd)
-    }
-    fn has_subcommand(name: &str) -> bool {
-        <T as Subcommand>::has_subcommand(name)
-    }
+    fn augment_subcommands(cmd: Command) -> Command { unreachable!() 
+
+}
+    fn augment_subcommands_for_update(cmd: Command) -> Command { unreachable!() 
+
+}
+    fn has_subcommand(name: &str) -> bool { unreachable!() 
+
+}
 }
 
 fn format_error<I: CommandFactory>(err: Error) -> Error {
@@ -390,64 +390,64 @@ fn format_error<I: CommandFactory>(err: Error) -> Error {
 }
 
 impl FromArgMatches for () {
-    fn from_arg_matches(_matches: &ArgMatches) -> Result<Self, Error> {
-        Ok(())
-    }
+    fn from_arg_matches(_matches: &ArgMatches) -> Result<Self, Error> { unreachable!() 
 
-    fn update_from_arg_matches(&mut self, _matches: &ArgMatches) -> Result<(), Error> {
-        Ok(())
-    }
+}
+
+    fn update_from_arg_matches(&mut self, _matches: &ArgMatches) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl Args for () {
-    fn augment_args(cmd: Command) -> Command {
-        cmd
-    }
+    fn augment_args(cmd: Command) -> Command { unreachable!() 
 
-    fn augment_args_for_update(cmd: Command) -> Command {
-        cmd
-    }
+}
+
+    fn augment_args_for_update(cmd: Command) -> Command { unreachable!() 
+
+}
 }
 
 impl Subcommand for () {
-    fn augment_subcommands(cmd: Command) -> Command {
-        cmd
-    }
+    fn augment_subcommands(cmd: Command) -> Command { unreachable!() 
 
-    fn augment_subcommands_for_update(cmd: Command) -> Command {
-        cmd
-    }
+}
 
-    fn has_subcommand(_name: &str) -> bool {
-        false
-    }
+    fn augment_subcommands_for_update(cmd: Command) -> Command { unreachable!() 
+
+}
+
+    fn has_subcommand(_name: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl FromArgMatches for Infallible {
-    fn from_arg_matches(_matches: &ArgMatches) -> Result<Self, Error> {
-        Err(Error::raw(
-            crate::error::ErrorKind::MissingSubcommand,
-            "a subcommand is required but one was not provided",
-        ))
-    }
+    fn from_arg_matches(_matches: &ArgMatches) -> Result<Self, Error> { unreachable!() 
 
-    fn update_from_arg_matches(&mut self, _matches: &ArgMatches) -> Result<(), Error> {
-        unreachable!(
-            "there will never be an instance of Infallible and thus &mut self can never be called"
-        );
-    }
+
+
+
+}
+
+    fn update_from_arg_matches(&mut self, _matches: &ArgMatches) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl Subcommand for Infallible {
-    fn augment_subcommands(cmd: Command) -> Command {
-        cmd
-    }
+    fn augment_subcommands(cmd: Command) -> Command { unreachable!() 
 
-    fn augment_subcommands_for_update(cmd: Command) -> Command {
-        cmd
-    }
+}
 
-    fn has_subcommand(_name: &str) -> bool {
-        false
-    }
+    fn augment_subcommands_for_update(cmd: Command) -> Command { unreachable!() 
+
+}
+
+    fn has_subcommand(_name: &str) -> bool { unreachable!() 
+
+}
 }

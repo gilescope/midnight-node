@@ -65,9 +65,9 @@ impl<T> DebugStr<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugStr<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.debug_str_section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugStr<R> {
@@ -133,9 +133,9 @@ impl<T> DebugStrOffsets<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugStrOffsets<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugStrOffsets<R> {
@@ -203,9 +203,9 @@ where
     /// # let read_debug_line_str_section_somehow = || &buf;
     /// let debug_str = DebugLineStr::new(read_debug_line_str_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_line_str_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_line_str_section, endian))
-    }
+    pub fn new(debug_line_str_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugLineStr<R> {
@@ -226,9 +226,9 @@ impl<T> DebugLineStr<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLineStr<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugLineStr<R> {

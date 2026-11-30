@@ -28,9 +28,9 @@ where
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` or `.as_raw_slice()` instead"]
-	pub fn as_slice(&self) -> &BitSlice<A::Store, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &BitSlice<A::Store, O> { unreachable!() 
+
+}
 
 	/// Returns a mutable bit-slice containing the entire bit-array. Equivalent
 	/// to `&mut a[..]`.
@@ -49,7 +49,7 @@ where
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_mut_bitslice()` or `.as_raw_mut_slice()` instead"]
-	pub fn as_mut_slice(&mut self) -> &mut BitSlice<A::Store, O> {
-		self.as_mut_bitslice()
-	}
+	pub fn as_mut_slice(&mut self) -> &mut BitSlice<A::Store, O> { unreachable!() 
+
+}
 }

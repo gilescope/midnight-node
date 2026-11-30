@@ -114,10 +114,10 @@ impl PossibleValue {
     /// [`Arg::hide_possible_values(true)`]: crate::Arg::hide_possible_values()
     #[inline]
     #[must_use]
-    pub fn hide(mut self, yes: bool) -> Self {
-        self.hide = yes;
-        self
-    }
+    pub fn hide(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Sets a *hidden* alias for this argument value.
     ///
@@ -152,10 +152,10 @@ impl PossibleValue {
     /// # ;
     /// ```
     #[must_use]
-    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        self.aliases.extend(names.into_iter().map(|a| a.into()));
-        self
-    }
+    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Reflection
@@ -229,7 +229,7 @@ impl PossibleValue {
 }
 
 impl<S: Into<Str>> From<S> for PossibleValue {
-    fn from(s: S) -> Self {
-        Self::new(s)
-    }
+    fn from(s: S) -> Self { unreachable!() 
+
+}
 }

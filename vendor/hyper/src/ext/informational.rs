@@ -20,16 +20,16 @@ pub(crate) struct OnInformational(Arc<dyn OnInformationalCallback + Send + Sync>
 pub fn on_informational<B, F>(req: &mut http::Request<B>, callback: F)
 where
     F: Fn(Response<'_>) + Send + Sync + 'static,
-{
-    on_informational_raw(req, OnInformationalClosure(callback));
+{ unreachable!() 
+
 }
 
 pub(crate) fn on_informational_raw<B, C>(req: &mut http::Request<B>, callback: C)
 where
     C: OnInformationalCallback + Send + Sync + 'static,
-{
-    req.extensions_mut()
-        .insert(OnInformational(Arc::new(callback)));
+{ unreachable!() 
+
+
 }
 
 // Sealed, not actually nameable bounds
@@ -49,10 +49,10 @@ impl<F> OnInformationalCallback for OnInformationalClosure<F>
 where
     F: Fn(Response<'_>) + Send + Sync + 'static,
 {
-    fn on_informational(&self, res: http::Response<()>) {
-        let res = Response(&res);
-        (self.0)(res);
-    }
+    fn on_informational(&self, res: http::Response<()>) { unreachable!() 
+
+
+}
 }
 
 // A facade over http::Response.
@@ -70,17 +70,17 @@ pub struct Response<'a>(&'a http::Response<()>);
 
 impl Response<'_> {
     #[inline]
-    pub fn status(&self) -> http::StatusCode {
-        self.0.status()
-    }
+    pub fn status(&self) -> http::StatusCode { unreachable!() 
+
+}
 
     #[inline]
-    pub fn version(&self) -> http::Version {
-        self.0.version()
-    }
+    pub fn version(&self) -> http::Version { unreachable!() 
+
+}
 
     #[inline]
-    pub fn headers(&self) -> &http::HeaderMap {
-        self.0.headers()
-    }
+    pub fn headers(&self) -> &http::HeaderMap { unreachable!() 
+
+}
 }

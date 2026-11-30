@@ -77,9 +77,9 @@ pub struct PgConnectionInner {
 
 impl PgConnection {
     /// the version number of the server in `libpq` format
-    pub fn server_version_num(&self) -> Option<u32> {
-        self.inner.stream.server_version_num
-    }
+    pub fn server_version_num(&self) -> Option<u32> { unreachable!() 
+
+}
 
     // will return when the connection is ready for another query
     pub(crate) async fn wait_until_ready(&mut self) -> Result<(), Error> {
@@ -140,9 +140,9 @@ impl PgConnection {
 }
 
 impl Debug for PgConnection {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PgConnection").finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Connection for PgConnection {
@@ -198,52 +198,52 @@ impl Connection for PgConnection {
     ) -> BoxFuture<'_, Result<Transaction<'_, Self::Database>, Error>>
     where
         Self: Sized,
-    {
-        Transaction::begin(self, Some(statement.into()))
-    }
+    { unreachable!() 
 
-    fn cached_statements_size(&self) -> usize {
-        self.inner.cache_statement.len()
-    }
+}
 
-    fn clear_cached_statements(&mut self) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move {
-            self.inner.cache_type_oid.clear();
+    fn cached_statements_size(&self) -> usize { unreachable!() 
 
-            let mut cleared = 0_usize;
+}
 
-            self.wait_until_ready().await?;
+    fn clear_cached_statements(&mut self) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
 
-            while let Some((id, _)) = self.inner.cache_statement.remove_lru() {
-                self.inner.stream.write_msg(Close::Statement(id))?;
-                cleared += 1;
-            }
 
-            if cleared > 0 {
-                self.write_sync();
-                self.inner.stream.flush().await?;
 
-                self.wait_for_close_complete(cleared).await?;
-                self.recv_ready_for_query().await?;
-            }
 
-            Ok(())
-        })
-    }
 
-    fn shrink_buffers(&mut self) {
-        self.inner.stream.shrink_buffers();
-    }
 
-    #[doc(hidden)]
-    fn flush(&mut self) -> BoxFuture<'_, Result<(), Error>> {
-        self.wait_until_ready().boxed()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn shrink_buffers(&mut self) { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    fn should_flush(&self) -> bool {
-        !self.inner.stream.write_buffer().is_empty()
-    }
+    fn flush(&mut self) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+}
+
+    #[doc(hidden)]
+    fn should_flush(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Implement `AsMut<Self>` so that `PgConnection` can be wrapped in
@@ -251,7 +251,7 @@ impl Connection for PgConnection {
 //
 // See: https://github.com/launchbadge/sqlx/issues/2520
 impl AsMut<PgConnection> for PgConnection {
-    fn as_mut(&mut self) -> &mut PgConnection {
-        self
-    }
+    fn as_mut(&mut self) -> &mut PgConnection { unreachable!() 
+
+}
 }

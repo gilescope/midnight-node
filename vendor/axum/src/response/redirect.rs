@@ -34,9 +34,9 @@ impl Redirect {
     /// [`Redirect::temporary`] should be used instead.
     ///
     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303
-    pub fn to(uri: &str) -> Self {
-        Self::with_status_code(StatusCode::SEE_OTHER, uri)
-    }
+    pub fn to(uri: &str) -> Self { unreachable!() 
+
+}
 
     /// Create a new [`Redirect`] that uses a [`307 Temporary Redirect`][mdn] status code.
     ///
@@ -44,53 +44,53 @@ impl Redirect {
     /// method and body.
     ///
     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307
-    pub fn temporary(uri: &str) -> Self {
-        Self::with_status_code(StatusCode::TEMPORARY_REDIRECT, uri)
-    }
+    pub fn temporary(uri: &str) -> Self { unreachable!() 
+
+}
 
     /// Create a new [`Redirect`] that uses a [`308 Permanent Redirect`][mdn] status code.
     ///
     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308
-    pub fn permanent(uri: &str) -> Self {
-        Self::with_status_code(StatusCode::PERMANENT_REDIRECT, uri)
-    }
+    pub fn permanent(uri: &str) -> Self { unreachable!() 
+
+}
 
     /// Returns the HTTP status code of the `Redirect`.
     #[must_use]
-    pub fn status_code(&self) -> StatusCode {
-        self.status_code
-    }
+    pub fn status_code(&self) -> StatusCode { unreachable!() 
+
+}
 
     /// Returns the `Redirect`'s URI.
     #[must_use]
-    pub fn location(&self) -> &str {
-        &self.location
-    }
+    pub fn location(&self) -> &str { unreachable!() 
+
+}
 
     // This is intentionally not public since other kinds of redirects might not
     // use the `Location` header, namely `304 Not Modified`.
     //
     // We're open to adding more constructors upon request, if they make sense :)
-    fn with_status_code(status_code: StatusCode, uri: &str) -> Self {
-        assert!(
-            status_code.is_redirection(),
-            "not a redirection status code"
-        );
+    fn with_status_code(status_code: StatusCode, uri: &str) -> Self { unreachable!() 
 
-        Self {
-            status_code,
-            location: uri.to_owned(),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl IntoResponse for Redirect {
-    fn into_response(self) -> Response {
-        match HeaderValue::try_from(self.location) {
-            Ok(location) => (self.status_code, [(LOCATION, location)]).into_response(),
-            Err(error) => (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()).into_response(),
-        }
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -36,14 +36,14 @@ impl<'a> FunctionBody<'a> {
         self.reader.clone()
     }
 
-    fn skip_locals(reader: &mut BinaryReader) -> Result<()> {
-        let count = reader.read_var_u32()?;
-        for _ in 0..count {
-            reader.read_var_u32()?;
-            reader.read::<ValType>()?;
-        }
-        Ok(())
-    }
+    fn skip_locals(reader: &mut BinaryReader) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Gets the locals reader for this function body.
     pub fn get_locals_reader(&self) -> Result<LocalsReader<'a>> {
@@ -57,19 +57,19 @@ impl<'a> FunctionBody<'a> {
     }
 
     /// Gets a binary reader for this function body, after skipping locals.
-    pub fn get_binary_reader_for_operators(&self) -> Result<BinaryReader<'a>> {
-        let mut reader = self.reader.clone();
-        Self::skip_locals(&mut reader)?;
-        Ok(reader)
-    }
+    pub fn get_binary_reader_for_operators(&self) -> Result<BinaryReader<'a>> { unreachable!() 
+
+
+
+}
 
     /// Uses [`FunctionBody::get_binary_reader_for_operators`] and then converts
     /// that to an [`OperatorsReader`].
-    pub fn get_operators_reader(&self) -> Result<OperatorsReader<'a>> {
-        Ok(OperatorsReader::new(
-            self.get_binary_reader_for_operators()?,
-        ))
-    }
+    pub fn get_operators_reader(&self) -> Result<OperatorsReader<'a>> { unreachable!() 
+
+
+
+}
 
     /// Gets the range of the function body.
     pub fn range(&self) -> Range<usize> {
@@ -79,16 +79,16 @@ impl<'a> FunctionBody<'a> {
     /// Returns the body of this function as a list of bytes.
     ///
     /// Note that the returned bytes start with the function locals declaration.
-    pub fn as_bytes(&self) -> &'a [u8] {
-        self.reader.remaining_buffer()
-    }
+    pub fn as_bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<'a> FromReader<'a> for FunctionBody<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let reader = reader.read_reader()?;
-        Ok(FunctionBody::new(reader))
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+}
 }
 
 /// A reader for a function body's locals.
@@ -100,14 +100,14 @@ pub struct LocalsReader<'a> {
 
 impl<'a> LocalsReader<'a> {
     /// Gets the count of locals declarations in the function body.
-    pub fn get_count(&self) -> u32 {
-        self.declaration_count
-    }
+    pub fn get_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the original position of the reader.
-    pub fn original_position(&self) -> usize {
-        self.reader.original_position()
-    }
+    pub fn original_position(&self) -> usize { unreachable!() 
+
+}
 
     /// Reads an item from the reader.
     pub fn read(&mut self) -> Result<(u32, ValType)> {
@@ -121,9 +121,9 @@ impl<'a> LocalsReader<'a> {
     }
 
     /// Gets the binary reader from this LocalsReader
-    pub fn get_binary_reader(self) -> BinaryReader<'a> {
-        self.reader
-    }
+    pub fn get_binary_reader(self) -> BinaryReader<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for LocalsReader<'a> {
@@ -157,21 +157,21 @@ impl<'a> Iterator for LocalsIterator<'a> {
         self.left -= 1;
         Some(result)
     }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let count = self.reader.get_count() as usize;
-        (count, Some(count))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a> LocalsIterator<'a> {
     /// After reading the locals, the BinaryReader is ready to read the operators.
-    pub fn into_binary_reader_for_operators(self) -> BinaryReader<'a> {
-        debug_assert!(self.err || self.left == 0);
-        self.reader.get_binary_reader()
-    }
+    pub fn into_binary_reader_for_operators(self) -> BinaryReader<'a> { unreachable!() 
+
+
+}
 
     /// After reading the locals, the BinaryReader is ready to read the operators.
-    pub fn into_operators_reader(self) -> OperatorsReader<'a> {
-        OperatorsReader::new(self.reader.get_binary_reader())
-    }
+    pub fn into_operators_reader(self) -> OperatorsReader<'a> { unreachable!() 
+
+}
 }

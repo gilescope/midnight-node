@@ -43,12 +43,12 @@ where
     R: Reader,
     Parser: LookupParser<R>,
 {
-    fn from(input_buffer: R) -> Self {
-        DebugLookup {
-            input_buffer,
-            phantom: PhantomData,
-        }
-    }
+    fn from(input_buffer: R) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R, Parser> DebugLookup<R, Parser>
@@ -56,16 +56,16 @@ where
     R: Reader,
     Parser: LookupParser<R>,
 {
-    pub fn items(&self) -> LookupEntryIter<R, Parser> {
-        LookupEntryIter {
-            current_set: None,
-            remaining_input: self.input_buffer.clone(),
-        }
-    }
+    pub fn items(&self) -> LookupEntryIter<R, Parser> { unreachable!() 
 
-    pub fn reader(&self) -> &R {
-        &self.input_buffer
-    }
+
+
+
+}
+
+    pub fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -92,37 +92,37 @@ where
     /// `Ok(None)`.
     ///
     /// Can be [used with `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    pub fn next(&mut self) -> Result<Option<Parser::Entry>> {
-        loop {
-            if let Some((ref mut input, ref header)) = self.current_set {
-                if !input.is_empty() {
-                    match Parser::parse_entry(input, header) {
-                        Ok(Some(entry)) => return Ok(Some(entry)),
-                        Ok(None) => {}
-                        Err(e) => {
-                            input.empty();
-                            self.remaining_input.empty();
-                            return Err(e);
-                        }
-                    }
-                }
-            }
-            if self.remaining_input.is_empty() {
-                self.current_set = None;
-                return Ok(None);
-            }
-            match Parser::parse_header(&mut self.remaining_input) {
-                Ok(set) => {
-                    self.current_set = Some(set);
-                }
-                Err(e) => {
-                    self.current_set = None;
-                    self.remaining_input.empty();
-                    return Err(e);
-                }
-            }
-        }
-    }
+    pub fn next(&mut self) -> Result<Option<Parser::Entry>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -162,41 +162,41 @@ where
 
     /// Parse an pubthings set header. Returns a tuple of the
     /// pubthings to be parsed for this set, and the newly created PubThingHeader struct.
-    fn parse_header(input: &mut R) -> Result<(R, Self::Header)> {
-        let (length, format) = input.read_initial_length()?;
-        let mut rest = input.split(length)?;
+    fn parse_header(input: &mut R) -> Result<(R, Self::Header)> { unreachable!() 
 
-        let version = rest.read_u16()?;
-        if version != 2 {
-            return Err(Error::UnknownVersion(u64::from(version)));
-        }
 
-        let unit_offset = parse_debug_info_offset(&mut rest, format)?;
-        let unit_length = rest.read_length(format)?;
 
-        let header = PubStuffHeader {
-            format,
-            length,
-            version,
-            unit_offset,
-            unit_length,
-        };
-        Ok((rest, header))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse a single pubthing. Return `None` for the null pubthing, `Some` for an actual pubthing.
-    fn parse_entry(input: &mut R, header: &Self::Header) -> Result<Option<Self::Entry>> {
-        let offset = input.read_offset(header.format)?;
-        if offset.into_u64() == 0 {
-            input.empty();
-            Ok(None)
-        } else {
-            let name = input.read_null_terminated_slice()?;
-            Ok(Some(Self::Entry::new(
-                UnitOffset(offset),
-                name,
-                header.unit_offset,
-            )))
-        }
-    }
+    fn parse_entry(input: &mut R, header: &Self::Header) -> Result<Option<Self::Entry>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -145,21 +145,21 @@ impl Method {
     ///
     /// See [the spec](https://tools.ietf.org/html/rfc7231#section-4.2.1)
     /// for more words.
-    pub fn is_safe(&self) -> bool {
-        matches!(self.0, Get | Head | Options | Trace)
-    }
+    pub fn is_safe(&self) -> bool { unreachable!() 
+
+}
 
     /// Whether a method is considered "idempotent", meaning the request has
     /// the same result if executed multiple times.
     ///
     /// See [the spec](https://tools.ietf.org/html/rfc7231#section-4.2.2) for
     /// more words.
-    pub fn is_idempotent(&self) -> bool {
-        match self.0 {
-            Put | Delete => true,
-            _ => self.is_safe(),
-        }
-    }
+    pub fn is_idempotent(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return a &str representation of the HTTP method
     #[inline]
@@ -189,9 +189,9 @@ impl AsRef<str> for Method {
 
 impl<'a> PartialEq<&'a Method> for Method {
     #[inline]
-    fn eq(&self, other: &&'a Method) -> bool {
-        self == *other
-    }
+    fn eq(&self, other: &&'a Method) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<Method> for &'a Method {
@@ -203,30 +203,30 @@ impl<'a> PartialEq<Method> for &'a Method {
 
 impl PartialEq<str> for Method {
     #[inline]
-    fn eq(&self, other: &str) -> bool {
-        self.as_ref() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Method> for str {
     #[inline]
-    fn eq(&self, other: &Method) -> bool {
-        self == other.as_ref()
-    }
+    fn eq(&self, other: &Method) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for Method {
     #[inline]
-    fn eq(&self, other: &&'a str) -> bool {
-        self.as_ref() == *other
-    }
+    fn eq(&self, other: &&'a str) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<Method> for &'a str {
     #[inline]
-    fn eq(&self, other: &Method) -> bool {
-        *self == other.as_ref()
-    }
+    fn eq(&self, other: &Method) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Method {
@@ -250,9 +250,9 @@ impl Default for Method {
 
 impl<'a> From<&'a Method> for Method {
     #[inline]
-    fn from(t: &'a Method) -> Self {
-        t.clone()
-    }
+    fn from(t: &'a Method) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for Method {
@@ -277,9 +277,9 @@ impl FromStr for Method {
     type Err = InvalidMethod;
 
     #[inline]
-    fn from_str(t: &str) -> Result<Self, Self::Err> {
-        TryFrom::try_from(t)
-    }
+    fn from_str(t: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl InvalidMethod {

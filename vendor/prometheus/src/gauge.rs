@@ -72,9 +72,9 @@ impl<P: Atomic> GenericGauge<P> {
     /// Add the given value to the gauge. (The value can be
     /// negative, resulting in a decrement of the gauge.)
     #[inline]
-    pub fn add(&self, v: P::T) {
-        self.v.inc_by(v);
-    }
+    pub fn add(&self, v: P::T) { unreachable!() 
+
+}
 
     /// Subtract the given value from the gauge. (The value can be
     /// negative, resulting in an increment of the gauge.)
@@ -120,9 +120,9 @@ impl<P: Atomic> GaugeVecBuilder<P> {
 }
 
 impl<P: Atomic> Clone for GaugeVecBuilder<P> {
-    fn clone(&self) -> Self {
-        Self::new()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> MetricVecBuilder for GaugeVecBuilder<P> {

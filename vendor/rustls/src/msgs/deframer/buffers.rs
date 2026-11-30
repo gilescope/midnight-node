@@ -254,17 +254,17 @@ impl DeframerVecBuffer {
     /// Append `bytes` to the end of this buffer.
     ///
     /// Return a `Range` saying where it went.
-    pub(crate) fn extend(&mut self, bytes: &[u8]) -> Range<usize> {
-        let len = bytes.len();
-        let start = self.used;
-        let end = start + len;
-        if self.buf.len() < end {
-            self.buf.resize(end, 0);
-        }
-        self.buf[start..end].copy_from_slice(bytes);
-        self.used += len;
-        Range { start, end }
-    }
+    pub(crate) fn extend(&mut self, bytes: &[u8]) -> Range<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A borrowed version of [`DeframerVecBuffer`] that tracks discard operations
@@ -277,20 +277,20 @@ pub(crate) struct DeframerSliceBuffer<'a> {
 }
 
 impl<'a> DeframerSliceBuffer<'a> {
-    pub(crate) fn new(buf: &'a mut [u8]) -> Self {
-        Self { buf, discard: 0 }
-    }
+    pub(crate) fn new(buf: &'a mut [u8]) -> Self { unreachable!() 
+
+}
 
     /// Tracks a pending discard operation of `num_bytes`
-    pub(crate) fn queue_discard(&mut self, num_bytes: usize) {
-        self.discard += num_bytes;
-    }
+    pub(crate) fn queue_discard(&mut self, num_bytes: usize) { unreachable!() 
 
-    pub(crate) fn pending_discard(&self) -> usize {
-        self.discard
-    }
+}
 
-    pub(crate) fn filled_mut(&mut self) -> &mut [u8] {
-        &mut self.buf[self.discard..]
-    }
+    pub(crate) fn pending_discard(&self) -> usize { unreachable!() 
+
+}
+
+    pub(crate) fn filled_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }

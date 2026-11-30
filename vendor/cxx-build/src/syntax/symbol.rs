@@ -16,9 +16,9 @@ impl Display for Symbol {
 }
 
 impl ToTokens for Symbol {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        ToTokens::to_tokens(&self.0, tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl Symbol {
@@ -83,10 +83,10 @@ impl Segment for Namespace {
 }
 
 impl Segment for Pair {
-    fn write(&self, symbol: &mut Symbol) {
-        self.namespace.write(symbol);
-        self.cxx.write(symbol);
-    }
+    fn write(&self, symbol: &mut Symbol) { unreachable!() 
+
+
+}
 }
 
 impl Segment for ForeignName {

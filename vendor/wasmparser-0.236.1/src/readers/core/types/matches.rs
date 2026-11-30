@@ -60,9 +60,9 @@ impl<T> core::ops::Deref for WithRecGroup<T> {
 
 impl<T> core::ops::DerefMut for WithRecGroup<T> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl WithRecGroup<CoreTypeId> {

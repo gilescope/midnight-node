@@ -102,9 +102,9 @@ impl From<TimedTransactionSource> for TransactionSource {
 impl TimedTransactionSource {
 	/// Creates a new instance with an internal `TransactionSource::InBlock` source and an optional
 	/// timestamp.
-	pub fn new_in_block(with_timestamp: bool) -> Self {
-		Self { source: TransactionSource::InBlock, timestamp: with_timestamp.then(Instant::now) }
-	}
+	pub fn new_in_block(with_timestamp: bool) -> Self { unreachable!() 
+
+}
 	/// Creates a new instance with an internal `TransactionSource::External` source and an optional
 	/// timestamp.
 	pub fn new_external(with_timestamp: bool) -> Self {
@@ -145,9 +145,9 @@ pub struct Transaction<Hash, Extrinsic> {
 }
 
 impl<Hash, Extrinsic> AsRef<Extrinsic> for Transaction<Hash, Extrinsic> {
-	fn as_ref(&self) -> &Extrinsic {
-		&self.data
-	}
+	fn as_ref(&self) -> &Extrinsic { unreachable!() 
+
+}
 }
 
 impl<Hash, Extrinsic> InPoolTransaction for Transaction<Hash, Extrinsic> {
@@ -162,17 +162,17 @@ impl<Hash, Extrinsic> InPoolTransaction for Transaction<Hash, Extrinsic> {
 		&self.hash
 	}
 
-	fn priority(&self) -> &Priority {
-		&self.priority
-	}
+	fn priority(&self) -> &Priority { unreachable!() 
 
-	fn longevity(&self) -> &Longevity {
-		&self.valid_till
-	}
+}
 
-	fn requires(&self) -> &[Tag] {
-		&self.requires
-	}
+	fn longevity(&self) -> &Longevity { unreachable!() 
+
+}
+
+	fn requires(&self) -> &[Tag] { unreachable!() 
+
+}
 
 	fn provides(&self) -> &[Tag] {
 		&self.provides
@@ -259,9 +259,9 @@ pub struct BasePool<Hash: hash::Hash + Eq, Ex> {
 }
 
 impl<Hash: hash::Hash + Member + Serialize, Ex: std::fmt::Debug> Default for BasePool<Hash, Ex> {
-	fn default() -> Self {
-		Self::new(false)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Hash: hash::Hash + Member + Serialize, Ex: std::fmt::Debug> BasePool<Hash, Ex> {

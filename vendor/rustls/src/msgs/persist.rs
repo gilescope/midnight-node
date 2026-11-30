@@ -120,15 +120,15 @@ impl Tls13ClientSessionValue {
 
     #[doc(hidden)]
     /// Test only: rewind epoch by `delta` seconds.
-    pub fn rewind_epoch(&mut self, delta: u32) {
-        self.common.epoch -= delta as u64;
-    }
+    pub fn rewind_epoch(&mut self, delta: u32) { unreachable!() 
+
+}
 
     #[doc(hidden)]
     /// Test only: replace `max_early_data_size` with `new`
-    pub fn _private_set_max_early_data_size(&mut self, new: u32) {
-        self.max_early_data_size = new;
-    }
+    pub fn _private_set_max_early_data_size(&mut self, new: u32) { unreachable!() 
+
+}
 
     pub fn set_quic_params(&mut self, quic_params: &[u8]) {
         self.quic_params = PayloadU16::new(quic_params.to_vec());
@@ -148,23 +148,23 @@ impl core::ops::Deref for Tls13ClientSessionValue {
 }
 
 impl fmt::Debug for Tls13ClientSessionValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let Self {
-            suite,
-            age_add,
-            max_early_data_size,
-            common,
-            quic_params,
-        } = self;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Tls13ClientSessionValue")
-            .field("suite", suite)
-            .field("age_add", age_add)
-            .field("max_early_data_size", max_early_data_size)
-            .field("common", common)
-            .field("quic_params", quic_params)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -224,9 +224,9 @@ impl Tls12ClientSessionValue {
 
     #[doc(hidden)]
     /// Test only: rewind epoch by `delta` seconds.
-    pub fn rewind_epoch(&mut self, delta: u32) {
-        self.common.epoch -= delta as u64;
-    }
+    pub fn rewind_epoch(&mut self, delta: u32) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "tls12")]
@@ -310,25 +310,25 @@ impl ClientSessionCommon {
 }
 
 impl fmt::Debug for ClientSessionCommon {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let Self {
-            ticket,
-            secret: _,
-            epoch,
-            lifetime_secs,
-            server_cert_chain,
-            server_cert_verifier,
-            client_creds,
-        } = self;
-        f.debug_struct("ClientSessionCommon")
-            .field("ticket", ticket)
-            .field("epoch", epoch)
-            .field("lifetime_secs", lifetime_secs)
-            .field("server_cert_chain", server_cert_chain)
-            .field("server_cert_verifier", server_cert_verifier)
-            .field("client_creds", client_creds)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 static MAX_TICKET_LIFETIME: u32 = 7 * 24 * 60 * 60;
@@ -355,33 +355,33 @@ pub struct ServerSessionValue {
 }
 
 impl fmt::Debug for ServerSessionValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let Self {
-            sni,
-            version,
-            cipher_suite,
-            master_secret: _,
-            extended_ms,
-            client_cert_chain,
-            alpn,
-            application_data,
-            creation_time_sec,
-            age_obfuscation_offset,
-            freshness,
-        } = self;
-        f.debug_struct("ServerSessionValue")
-            .field("sni", sni)
-            .field("version", version)
-            .field("cipher_suite", cipher_suite)
-            .field("extended_ms", extended_ms)
-            .field("client_cert_chain", client_cert_chain)
-            .field("alpn", alpn)
-            .field("application_data", application_data)
-            .field("creation_time_sec", creation_time_sec)
-            .field("age_obfuscation_offset", age_obfuscation_offset)
-            .field("freshness", freshness)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Codec<'_> for ServerSessionValue {

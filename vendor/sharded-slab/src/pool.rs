@@ -616,20 +616,20 @@ where
     /// [`RefMut`]: crate::pool::RefMut
     /// [`OwnedRefMut`]: crate::pool::OwnedRefMut
     /// [downgraded]: crate::pool::OwnedRefMut::downgrade
-    pub fn create_owned(self: Arc<Self>) -> Option<OwnedRefMut<T, C>> {
-        let (tid, shard) = self.shards.current();
-        test_println!("pool: create_owned {:?}", tid);
-        let (inner, key) = shard.init_with(|idx, slot| {
-            let inner = slot.init()?;
-            let gen = inner.generation();
-            Some((inner, tid.pack(gen.pack(idx))))
-        })?;
-        Some(OwnedRefMut {
-            inner,
-            pool: self,
-            key,
-        })
-    }
+    pub fn create_owned(self: Arc<Self>) -> Option<OwnedRefMut<T, C>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new object in the pool with the provided initializer,
     /// returning a key that may be used to access the new object.
@@ -763,18 +763,18 @@ where
     /// [`get`]: Pool::get
     /// [`OwnedRef`]: crate::pool::OwnedRef
     /// [`Ref`]: crate::pool::Ref
-    pub fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedRef<T, C>> {
-        let tid = C::unpack_tid(key);
+    pub fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedRef<T, C>> { unreachable!() 
 
-        test_println!("pool: get{:?}; current={:?}", tid, Tid::<C>::current());
-        let shard = self.shards.get(tid.as_usize())?;
-        let inner = shard.with_slot(key, |slot| slot.get(C::unpack_gen(key)))?;
-        Some(OwnedRef {
-            inner,
-            pool: self.clone(),
-            key,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the value using the storage associated with the given key from the pool, returning
     /// `true` if the value was removed.
@@ -850,9 +850,9 @@ impl<T> Default for Pool<T>
 where
     T: Clear + Default,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, C> fmt::Debug for Pool<T, C>
@@ -860,12 +860,12 @@ where
     T: fmt::Debug + Clear + Default,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Pool")
-            .field("shards", &self.shards)
-            .field("config", &C::debug())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl Ref ===
@@ -932,9 +932,9 @@ where
     T: fmt::Debug + Clear + Default,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, C> PartialEq<T> for Ref<'a, T, C>
@@ -942,9 +942,9 @@ where
     T: PartialEq<T> + Clear + Default,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        *self.value() == *other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 // === impl GuardMut ===
@@ -994,24 +994,24 @@ where
     /// // We can still access the value immutably through the downgraded guard.
     /// assert_eq!(guard, String::from("Hello"));
     /// ```
-    pub fn downgrade(mut self) -> Ref<'a, T, C> {
-        let inner = unsafe { self.inner.downgrade() };
-        Ref {
-            inner,
-            shard: self.shard,
-            key: self.key,
-        }
-    }
+    pub fn downgrade(mut self) -> Ref<'a, T, C> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn value(&self) -> &T {
-        unsafe {
-            // Safety: we are holding a reference to the shard which keeps the
-            // pointed slot alive. The returned reference will not outlive
-            // `self`.
-            self.inner.value()
-        }
-    }
+    fn value(&self) -> &T { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, C: cfg::Config> std::ops::Deref for RefMut<'a, T, C>
@@ -1021,9 +1021,9 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        self.value()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a, T, C> std::ops::DerefMut for RefMut<'a, T, C>
@@ -1063,9 +1063,9 @@ where
     T: fmt::Debug + Clear + Default,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, C> PartialEq<T> for RefMut<'a, T, C>
@@ -1073,9 +1073,9 @@ where
     T: PartialEq<T> + Clear + Default,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        self.value().eq(other)
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 // === impl OwnedRef ===
@@ -1086,21 +1086,21 @@ where
     C: cfg::Config,
 {
     /// Returns the key used to access this guard
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn value(&self) -> &T {
-        unsafe {
-            // Safety: calling `slot::Guard::value` is unsafe, since the `Guard`
-            // value contains a pointer to the slot that may outlive the slab
-            // containing that slot. Here, the `Ref` has a borrowed reference to
-            // the shard containing that slot, which ensures that the slot will
-            // not be dropped while this `Guard` exists.
-            self.inner.value()
-        }
-    }
+    fn value(&self) -> &T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> std::ops::Deref for OwnedRef<T, C>
@@ -1110,9 +1110,9 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        self.value()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, C> Drop for OwnedRef<T, C>
@@ -1120,27 +1120,27 @@ where
     T: Clear + Default,
     C: cfg::Config,
 {
-    fn drop(&mut self) {
-        test_println!("drop OwnedRef: try clearing data");
-        let should_clear = unsafe {
-            // Safety: calling `slot::Guard::release` is unsafe, since the
-            // `Guard` value contains a pointer to the slot that may outlive the
-            // slab containing that slot. Here, the `OwnedRef` owns an `Arc`
-            // clone of the pool, which keeps it alive as long as the `OwnedRef`
-            // exists.
-            self.inner.release()
-        };
-        if should_clear {
-            let shard_idx = Tid::<C>::from_packed(self.key);
-            test_println!("-> shard={:?}", shard_idx);
-            if let Some(shard) = self.pool.shards.get(shard_idx.as_usize()) {
-                shard.clear_after_release(self.key);
-            } else {
-                test_println!("-> shard={:?} does not exist! THIS IS A BUG", shard_idx);
-                debug_assert!(std::thread::panicking(), "[internal error] tried to drop an `OwnedRef` to a slot on a shard that never existed!");
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> fmt::Debug for OwnedRef<T, C>
@@ -1148,9 +1148,9 @@ where
     T: fmt::Debug + Clear + Default,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, C> PartialEq<T> for OwnedRef<T, C>
@@ -1158,9 +1158,9 @@ where
     T: PartialEq<T> + Clear + Default,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        *self.value() == *other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl<T, C> Sync for OwnedRef<T, C>
@@ -1185,9 +1185,9 @@ where
     C: cfg::Config,
 {
     /// Returns the key used to access this guard
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 
     /// Downgrades the owned mutable guard to an owned immutable guard, allowing
     /// access to the pooled value from other threads.
@@ -1224,32 +1224,32 @@ where
     /// // We can still access the value immutably through the downgraded guard.
     /// assert_eq!(guard, String::from("Hello"));
     /// ```
-    pub fn downgrade(mut self) -> OwnedRef<T, C> {
-        let inner = unsafe { self.inner.downgrade() };
-        OwnedRef {
-            inner,
-            pool: self.pool.clone(),
-            key: self.key,
-        }
-    }
+    pub fn downgrade(mut self) -> OwnedRef<T, C> { unreachable!() 
 
-    fn shard(&self) -> Option<&Shard<T, C>> {
-        let shard_idx = Tid::<C>::from_packed(self.key);
-        test_println!("-> shard={:?}", shard_idx);
-        self.pool.shards.get(shard_idx.as_usize())
-    }
+
+
+
+
+
+}
+
+    fn shard(&self) -> Option<&Shard<T, C>> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn value(&self) -> &T {
-        unsafe {
-            // Safety: calling `slot::InitGuard::value` is unsafe, since the `Guard`
-            // value contains a pointer to the slot that may outlive the slab
-            // containing that slot. Here, the `OwnedRefMut` has an `Arc` clone of
-            // the shard containing that slot, which ensures that the slot will
-            // not be dropped while this `Guard` exists.
-            self.inner.value()
-        }
-    }
+    fn value(&self) -> &T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> std::ops::Deref for OwnedRefMut<T, C>
@@ -1259,9 +1259,9 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        self.value()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, C> std::ops::DerefMut for OwnedRefMut<T, C>
@@ -1269,16 +1269,16 @@ where
     T: Clear + Default,
     C: cfg::Config,
 {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        unsafe {
-            // Safety: calling `slot::InitGuard::value_mut` is unsafe, since the
-            // `Guard`  value contains a pointer to the slot that may outlive
-            // the slab   containing that slot. Here, the `OwnedRefMut` has an
-            // `Arc` clone of the shard containing that slot, which ensures that
-            // the slot will not be dropped while this `Guard` exists.
-            self.inner.value_mut()
-        }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> Drop for OwnedRefMut<T, C>
@@ -1286,25 +1286,25 @@ where
     T: Clear + Default,
     C: cfg::Config,
 {
-    fn drop(&mut self) {
-        test_println!("drop OwnedRefMut: try clearing data");
-        let should_clear = unsafe {
-            // Safety: calling `slot::Guard::release` is unsafe, since the
-            // `Guard` value contains a pointer to the slot that may outlive the
-            // slab containing that slot. Here, the `OwnedRefMut` owns an `Arc`
-            // clone of the pool, which keeps it alive as long as the
-            // `OwnedRefMut` exists.
-            self.inner.release()
-        };
-        if should_clear {
-            if let Some(shard) = self.shard() {
-                shard.clear_after_release(self.key);
-            } else {
-                test_println!("-> shard does not exist! THIS IS A BUG");
-                debug_assert!(std::thread::panicking(), "[internal error] tried to drop an `OwnedRefMut` to a slot on a shard that never existed!");
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> fmt::Debug for OwnedRefMut<T, C>
@@ -1312,9 +1312,9 @@ where
     T: fmt::Debug + Clear + Default,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, C> PartialEq<T> for OwnedRefMut<T, C>
@@ -1322,9 +1322,9 @@ where
     T: PartialEq<T> + Clear + Default,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        *self.value() == *other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl<T, C> Sync for OwnedRefMut<T, C>

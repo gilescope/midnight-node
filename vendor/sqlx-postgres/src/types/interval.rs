@@ -30,66 +30,66 @@ impl PgHasArrayType for PgInterval {
 }
 
 impl<'de> Decode<'de, Postgres> for PgInterval {
-    fn decode(value: PgValueRef<'de>) -> Result<Self, BoxDynError> {
-        match value.format() {
-            PgValueFormat::Binary => {
-                let mut buf = value.as_bytes()?;
-                let microseconds = buf.read_i64::<NetworkEndian>()?;
-                let days = buf.read_i32::<NetworkEndian>()?;
-                let months = buf.read_i32::<NetworkEndian>()?;
+    fn decode(value: PgValueRef<'de>) -> Result<Self, BoxDynError> { unreachable!() 
 
-                Ok(PgInterval {
-                    months,
-                    days,
-                    microseconds,
-                })
-            }
 
-            // TODO: Implement parsing of text mode
-            PgValueFormat::Text => {
-                Err("not implemented: decode `INTERVAL` in text mode (unprepared queries)".into())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode<'_, Postgres> for PgInterval {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.extend(&self.microseconds.to_be_bytes());
-        buf.extend(&self.days.to_be_bytes());
-        buf.extend(&self.months.to_be_bytes());
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
 
-    fn size_hint(&self) -> usize {
-        2 * mem::size_of::<i64>()
-    }
+
+
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 // We then implement Encode + Type for std Duration, chrono Duration, and time Duration
 // This is to enable ease-of-use for encoding when its simple
 
 impl Type<Postgres> for std::time::Duration {
-    fn type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL
-    }
+    fn type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl PgHasArrayType for std::time::Duration {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL_ARRAY
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for std::time::Duration {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        PgInterval::try_from(*self)?.encode_by_ref(buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-    fn size_hint(&self) -> usize {
-        2 * mem::size_of::<i64>()
-    }
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl TryFrom<std::time::Duration> for PgInterval {
@@ -99,43 +99,43 @@ impl TryFrom<std::time::Duration> for PgInterval {
     ///
     /// This returns an error if there is a loss of precision using nanoseconds or if there is a
     /// microsecond overflow.
-    fn try_from(value: std::time::Duration) -> Result<Self, BoxDynError> {
-        if value.as_nanos() % 1000 != 0 {
-            return Err("PostgreSQL `INTERVAL` does not support nanoseconds precision".into());
-        }
+    fn try_from(value: std::time::Duration) -> Result<Self, BoxDynError> { unreachable!() 
 
-        Ok(Self {
-            months: 0,
-            days: 0,
-            microseconds: value.as_micros().try_into()?,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "chrono")]
 impl Type<Postgres> for chrono::Duration {
-    fn type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL
-    }
+    fn type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "chrono")]
 impl PgHasArrayType for chrono::Duration {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL_ARRAY
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "chrono")]
 impl Encode<'_, Postgres> for chrono::Duration {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        let pg_interval = PgInterval::try_from(*self)?;
-        pg_interval.encode_by_ref(buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-    fn size_hint(&self) -> usize {
-        2 * mem::size_of::<i64>()
-    }
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "chrono")]
@@ -146,58 +146,58 @@ impl TryFrom<chrono::Duration> for PgInterval {
     ///
     /// This returns an error if there is a loss of precision using nanoseconds or if there is a
     /// nanosecond overflow.
-    fn try_from(value: chrono::Duration) -> Result<Self, BoxDynError> {
-        value
-            .num_nanoseconds()
-            .map_or::<Result<_, Self::Error>, _>(
-                Err("Overflow has occurred for PostgreSQL `INTERVAL`".into()),
-                |nanoseconds| {
-                    if nanoseconds % 1000 != 0 {
-                        return Err(
-                            "PostgreSQL `INTERVAL` does not support nanoseconds precision".into(),
-                        );
-                    }
-                    Ok(())
-                },
-            )?;
+    fn try_from(value: chrono::Duration) -> Result<Self, BoxDynError> { unreachable!() 
 
-        value.num_microseconds().map_or(
-            Err("Overflow has occurred for PostgreSQL `INTERVAL`".into()),
-            |microseconds| {
-                Ok(Self {
-                    months: 0,
-                    days: 0,
-                    microseconds,
-                })
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "time")]
 impl Type<Postgres> for time::Duration {
-    fn type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL
-    }
+    fn type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl PgHasArrayType for time::Duration {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::INTERVAL_ARRAY
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl Encode<'_, Postgres> for time::Duration {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        let pg_interval = PgInterval::try_from(*self)?;
-        pg_interval.encode_by_ref(buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-    fn size_hint(&self) -> usize {
-        2 * mem::size_of::<i64>()
-    }
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
@@ -208,17 +208,17 @@ impl TryFrom<time::Duration> for PgInterval {
     ///
     /// This returns an error if there is a loss of precision using nanoseconds or if there is a
     /// microsecond overflow.
-    fn try_from(value: time::Duration) -> Result<Self, BoxDynError> {
-        if value.whole_nanoseconds() % 1000 != 0 {
-            return Err("PostgreSQL `INTERVAL` does not support nanoseconds precision".into());
-        }
+    fn try_from(value: time::Duration) -> Result<Self, BoxDynError> { unreachable!() 
 
-        Ok(Self {
-            months: 0,
-            days: 0,
-            microseconds: value.whole_microseconds().try_into()?,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

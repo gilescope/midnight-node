@@ -386,9 +386,9 @@ impl Uri {
     /// assert!(parts.authority.is_none());
     /// ```
     #[inline]
-    pub fn into_parts(self) -> Parts {
-        self.into()
-    }
+    pub fn into_parts(self) -> Parts { unreachable!() 
+
+}
 
     /// Returns the path & query components of the Uri
     #[inline]
@@ -718,9 +718,9 @@ impl<'a> TryFrom<&'a str> for Uri {
     type Error = InvalidUri;
 
     #[inline]
-    fn try_from(t: &'a str) -> Result<Self, Self::Error> {
-        t.parse()
-    }
+    fn try_from(t: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a String> for Uri {
@@ -745,9 +745,9 @@ impl TryFrom<Vec<u8>> for Uri {
     type Error = InvalidUri;
 
     #[inline]
-    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> {
-        Uri::from_shared(Bytes::from(vec))
-    }
+    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Parts> for Uri {
@@ -763,31 +763,31 @@ impl<'a> TryFrom<&'a Uri> for Uri {
     type Error = crate::Error;
 
     #[inline]
-    fn try_from(src: &'a Uri) -> Result<Self, Self::Error> {
-        Ok(src.clone())
-    }
+    fn try_from(src: &'a Uri) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Convert an `Authority` into a `Uri`.
 impl From<Authority> for Uri {
-    fn from(authority: Authority) -> Self {
-        Self {
-            scheme: Scheme::empty(),
-            authority,
-            path_and_query: PathAndQuery::empty(),
-        }
-    }
+    fn from(authority: Authority) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Convert a `PathAndQuery` into a `Uri`.
 impl From<PathAndQuery> for Uri {
-    fn from(path_and_query: PathAndQuery) -> Self {
-        Self {
-            scheme: Scheme::empty(),
-            authority: Authority::empty(),
-            path_and_query,
-        }
-    }
+    fn from(path_and_query: PathAndQuery) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Convert a `Uri` into `Parts`
@@ -889,25 +889,25 @@ impl FromStr for Uri {
 }
 
 impl PartialEq for Uri {
-    fn eq(&self, other: &Uri) -> bool {
-        if self.scheme() != other.scheme() {
-            return false;
-        }
+    fn eq(&self, other: &Uri) -> bool { unreachable!() 
 
-        if self.authority() != other.authority() {
-            return false;
-        }
 
-        if self.path() != other.path() {
-            return false;
-        }
 
-        if self.query() != other.query() {
-            return false;
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq<str> for Uri {
@@ -990,9 +990,9 @@ impl PartialEq<str> for Uri {
 }
 
 impl PartialEq<Uri> for str {
-    fn eq(&self, uri: &Uri) -> bool {
-        uri == self
-    }
+    fn eq(&self, uri: &Uri) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for Uri {
@@ -1002,9 +1002,9 @@ impl<'a> PartialEq<&'a str> for Uri {
 }
 
 impl<'a> PartialEq<Uri> for &'a str {
-    fn eq(&self, uri: &Uri) -> bool {
-        uri == *self
-    }
+    fn eq(&self, uri: &Uri) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Uri {}
@@ -1097,21 +1097,21 @@ impl Hash for Uri {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        if !self.scheme.inner.is_none() {
-            self.scheme.hash(state);
-            state.write_u8(0xff);
-        }
+    { unreachable!() 
 
-        if let Some(auth) = self.authority() {
-            auth.hash(state);
-        }
 
-        Hash::hash_slice(self.path().as_bytes(), state);
 
-        if let Some(query) = self.query() {
-            b'?'.hash(state);
-            Hash::hash_slice(query.as_bytes(), state);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -62,9 +62,9 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for &'_ S {
     type Future = S::Future;
 
     #[inline]
-    fn call(&self, req: Request) -> Self::Future {
-        (**self).call(req)
-    }
+    fn call(&self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<Request, S: Service<Request> + ?Sized> Service<Request> for &'_ mut S {
@@ -73,9 +73,9 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for &'_ mut S {
     type Future = S::Future;
 
     #[inline]
-    fn call(&self, req: Request) -> Self::Future {
-        (**self).call(req)
-    }
+    fn call(&self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<Request, S: Service<Request> + ?Sized> Service<Request> for Box<S> {
@@ -84,9 +84,9 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for Box<S> {
     type Future = S::Future;
 
     #[inline]
-    fn call(&self, req: Request) -> Self::Future {
-        (**self).call(req)
-    }
+    fn call(&self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::rc::Rc<S> {
@@ -95,9 +95,9 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::rc::Rc<S> 
     type Future = S::Future;
 
     #[inline]
-    fn call(&self, req: Request) -> Self::Future {
-        (**self).call(req)
-    }
+    fn call(&self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::sync::Arc<S> {
@@ -106,7 +106,7 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::sync::Arc<
     type Future = S::Future;
 
     #[inline]
-    fn call(&self, req: Request) -> Self::Future {
-        (**self).call(req)
-    }
+    fn call(&self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }

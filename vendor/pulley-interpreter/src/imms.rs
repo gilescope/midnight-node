@@ -10,12 +10,12 @@ pub struct PcRelOffset(i32);
 
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for PcRelOffset {
-    fn arbitrary(_u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        // We can't possibly choose valid offsets for jumping to, so just use
-        // zero as the least dangerous option. It is up to whoever is generating
-        // arbitrary ops to clean this up.
-        Ok(Self(0))
-    }
+    fn arbitrary(_u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<i32> for PcRelOffset {
@@ -49,10 +49,10 @@ impl U6 {
 
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for U6 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        let byte = u.arbitrary::<u8>()?;
-        Ok(U6(byte << 2 >> 2))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
+
+
+}
 }
 
 impl From<U6> for u8 {

@@ -40,29 +40,29 @@ where T: BitStore
 		rhs: &Self,
 		word_op: fn(usize, usize) -> usize,
 		bool_op: fn(bool, bool) -> bool,
-	) {
-		let (mut this, mut that) = (self, rhs);
-		while this.len() >= WORD_BITS && that.len() >= WORD_BITS {
-			unsafe {
-				let (l, left) = this.split_at_unchecked_mut_noalias(WORD_BITS);
-				let (r, right) = that.split_at_unchecked(WORD_BITS);
-				this = left;
-				that = right;
-				let (a, b) = (l.load_le::<usize>(), r.load_le::<usize>());
-				l.store_le(word_op(a, b));
-			}
-		}
-		//  Note: it might actually be possible to do a partial-word load/store
-		//  to exhaust the shorter bit-slice. Investigate further.
-		for (l, r) in this
-			.as_mut_bitptr_range()
-			.zip(that.iter().by_vals().chain(iter::repeat(false)))
-		{
-			unsafe {
-				l.write(bool_op(l.read(), r));
-			}
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Accelerates copies between disjoint bit-slices with batch loads.
 	pub(crate) fn sp_copy_from_bitslice(&mut self, src: &Self) {
@@ -106,205 +106,205 @@ where T: BitStore
 	}
 
 	/// Accelerates equality checking with batch loads.
-	pub(crate) fn sp_eq(&self, other: &Self) -> bool {
-		self.len() == other.len()
-			&& self
-				.chunks(WORD_BITS)
-				.zip(other.chunks(WORD_BITS))
-				.all(|(a, b)| a.load_le::<usize>() == b.load_le::<usize>())
-	}
+	pub(crate) fn sp_eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Seeks the index of the first `1` bit in the bit-slice.
-	pub(crate) fn sp_first_one(&self) -> Option<usize> {
-		let mut accum = 0;
+	pub(crate) fn sp_first_one(&self) -> Option<usize> { unreachable!() 
 
-		match self.domain() {
-			Domain::Enclave(elem) => {
-				let val = elem.load_value();
-				if has_one(val, elem.mask().into_inner()) {
-					accum += val.trailing_zeros() as usize
-						- elem.head().into_inner() as usize;
-					return Some(accum);
-				}
-				None
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = head {
-					let val = elem.load_value();
-					accum += val.trailing_zeros() as usize
-						- elem.head().into_inner() as usize;
-					if has_one(val, elem.mask().into_inner()) {
-						return Some(accum);
-					}
-				}
 
-				for val in body.iter().map(BitStore::load_value) {
-					accum += val.trailing_zeros() as usize;
-					if has_one(val, !<T::Mem as Integral>::ZERO) {
-						return Some(accum);
-					}
-				}
 
-				if let Some(elem) = tail {
-					let val = elem.load_value();
-					if has_one(val, elem.mask().into_inner()) {
-						accum += val.trailing_zeros() as usize;
-						return Some(accum);
-					}
-				}
 
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Seeks the index of the last `1` bit in the bit-slice.
-	pub(crate) fn sp_last_one(&self) -> Option<usize> {
-		let mut out = self.len();
+	pub(crate) fn sp_last_one(&self) -> Option<usize> { unreachable!() 
 
-		match self.domain() {
-			Domain::Enclave(elem) => {
-				let val = elem.load_value();
-				let dead_bits =
-					bits_of::<T::Mem>() - elem.tail().into_inner() as usize;
-				if has_one(val, elem.mask().into_inner()) {
-					out -= val.leading_zeros() as usize - dead_bits as usize;
-					return Some(out - 1);
-				}
-				None
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = tail {
-					let val = elem.load_value();
-					let dead_bits =
-						bits_of::<T::Mem>() - elem.tail().into_inner() as usize;
-					out -= val.leading_zeros() as usize - dead_bits;
-					if has_one(val, elem.mask().into_inner()) {
-						return Some(out - 1);
-					}
-				}
 
-				for val in body.iter().map(BitStore::load_value).rev() {
-					out -= val.leading_zeros() as usize;
-					if has_one(val, !<T::Mem as Integral>::ZERO) {
-						return Some(out - 1);
-					}
-				}
 
-				if let Some(elem) = head {
-					let val = elem.load_value();
-					if has_one(val, elem.mask().into_inner()) {
-						out -= val.leading_zeros() as usize;
-						return Some(out - 1);
-					}
-				}
 
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Seeks the index of the first `0` bit in the bit-slice.
-	pub(crate) fn sp_first_zero(&self) -> Option<usize> {
-		let mut accum = 0;
+	pub(crate) fn sp_first_zero(&self) -> Option<usize> { unreachable!() 
 
-		match self.domain() {
-			Domain::Enclave(elem) => {
-				let val = elem.load_value() | !elem.mask().into_inner();
-				accum += val.trailing_ones() as usize
-					- elem.head().into_inner() as usize;
-				if has_zero(val, elem.mask().into_inner()) {
-					return Some(accum);
-				}
-				None
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = head {
-					let val = elem.load_value() | !elem.mask().into_inner();
 
-					accum += val.trailing_ones() as usize
-						- elem.head().into_inner() as usize;
-					if has_zero(val, elem.mask().into_inner()) {
-						return Some(accum);
-					}
-				}
 
-				for val in body.iter().map(BitStore::load_value) {
-					accum += val.trailing_ones() as usize;
-					if has_zero(val, !<T::Mem as Integral>::ZERO) {
-						return Some(accum);
-					}
-				}
 
-				if let Some(elem) = tail {
-					let val = elem.load_value() | !elem.mask().into_inner();
-					accum += val.trailing_ones() as usize;
-					if has_zero(val, elem.mask().into_inner()) {
-						return Some(accum);
-					}
-				}
 
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Seeks the index of the last `0` bit in the bit-slice.
-	pub(crate) fn sp_last_zero(&self) -> Option<usize> {
-		let mut out = self.len();
+	pub(crate) fn sp_last_zero(&self) -> Option<usize> { unreachable!() 
 
-		match self.domain() {
-			Domain::Enclave(elem) => {
-				let val = elem.load_value() | !elem.mask().into_inner();
-				let dead_bits =
-					bits_of::<T::Mem>() - elem.tail().into_inner() as usize;
-				if has_zero(val, elem.mask().into_inner()) {
-					out -= val.leading_ones() as usize - dead_bits as usize;
-					return Some(out - 1);
-				}
-				None
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = tail {
-					let val = elem.load_value() | !elem.mask().into_inner();
-					let dead_bits =
-						bits_of::<T::Mem>() - elem.tail().into_inner() as usize;
-					out -= val.leading_ones() as usize - dead_bits;
-					if has_zero(val, elem.mask().into_inner()) {
-						return Some(out - 1);
-					}
-				}
 
-				for val in body.iter().map(BitStore::load_value).rev() {
-					out -= val.leading_ones() as usize;
-					if has_zero(val, !<T::Mem as Integral>::ZERO) {
-						return Some(out - 1);
-					}
-				}
 
-				if let Some(elem) = head {
-					let val = elem.load_value() | !elem.mask().into_inner();
-					if has_zero(val, elem.mask().into_inner()) {
-						out -= val.leading_ones() as usize;
-						return Some(out - 1);
-					}
-				}
 
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Accelerates swapping memory.
-	pub(crate) fn sp_swap_with_bitslice(&mut self, other: &mut Self) {
-		for (this, that) in unsafe {
-			self.chunks_mut(WORD_BITS)
-				.remove_alias()
-				.zip(other.chunks_mut(WORD_BITS).remove_alias())
-		} {
-			let (a, b) = (this.load_le::<usize>(), that.load_le::<usize>());
-			this.store_le(b);
-			that.store_le(a);
-		}
-	}
+	pub(crate) fn sp_swap_with_bitslice(&mut self, other: &mut Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

@@ -102,12 +102,12 @@ impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
     pub(crate) fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()>
     where
         CS::Commitment: ProcessedSerdeObject,
-    {
-        for commitment in &self.commitments {
-            commitment.write(writer, format)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn read<R: io::Read>(
         reader: &mut R,
@@ -126,9 +126,9 @@ impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
     pub(crate) fn bytes_length(&self, format: SerdeFormat) -> usize
     where
         CS::Commitment: ProcessedSerdeObject,
-    {
-        self.commitments.len() * byte_length::<CS::Commitment>(format)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The proving key for a single permutation argument.
@@ -159,17 +159,17 @@ impl<F: WithSmallOrderMulGroup<3> + SerdeObject> ProvingKey<F> {
 
     /// Writes proving key for a single permutation argument to buffer using
     /// `Polynomial::write`.
-    pub(super) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> {
-        write_polynomial_slice(&self.permutations, writer)?;
-        Ok(())
-    }
+    pub(super) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 impl<F: PrimeField> ProvingKey<F> {
     /// Gets the total number of bytes in the serialization of `self`
-    pub(super) fn bytes_length(&self) -> usize {
-        polynomial_slice_byte_length(&self.permutations)
-            + polynomial_slice_byte_length(&self.polys)
-            + polynomial_slice_byte_length(&self.cosets)
-    }
+    pub(super) fn bytes_length(&self) -> usize { unreachable!() 
+
+
+
+}
 }

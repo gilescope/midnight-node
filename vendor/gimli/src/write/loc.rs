@@ -49,10 +49,10 @@ impl LocationListTable {
     ///
     /// Panics if `id` is invalid.
     #[inline]
-    pub fn get(&self, id: LocationListId) -> &LocationList {
-        debug_assert_eq!(self.base_id, id.base_id);
-        &self.locations[id.index]
-    }
+    pub fn get(&self, id: LocationListId) -> &LocationList { unreachable!() 
+
+
+}
 
     /// Write the location list table to the appropriate section for the given DWARF version.
     pub(crate) fn write<W: Writer>(
@@ -317,119 +317,119 @@ mod convert {
         pub(crate) fn from<R: Reader<Offset = usize>>(
             mut from: read::RawLocListIter<R>,
             context: &ConvertUnitContext<'_, R>,
-        ) -> ConvertResult<Self> {
-            let mut have_base_address = context.base_address != Address::Constant(0);
-            let convert_address =
-                |x| (context.convert_address)(x).ok_or(ConvertError::InvalidAddress);
-            let convert_expression = |x| {
-                Expression::from(
-                    x,
-                    context.unit.encoding(),
-                    Some(context.dwarf),
-                    Some(context.unit),
-                    Some(context.entry_ids),
-                    context.convert_address,
-                )
-            };
-            let mut loc_list = Vec::new();
-            while let Some(from_loc) = from.next()? {
-                let loc = match from_loc {
-                    read::RawLocListEntry::AddressOrOffsetPair { begin, end, data } => {
-                        // These were parsed as addresses, even if they are offsets.
-                        let begin = convert_address(begin)?;
-                        let end = convert_address(end)?;
-                        let data = convert_expression(data)?;
-                        match (begin, end) {
-                            (Address::Constant(begin_offset), Address::Constant(end_offset)) => {
-                                if have_base_address {
-                                    Location::OffsetPair {
-                                        begin: begin_offset,
-                                        end: end_offset,
-                                        data,
-                                    }
-                                } else {
-                                    Location::StartEnd { begin, end, data }
-                                }
-                            }
-                            _ => {
-                                if have_base_address {
-                                    // At least one of begin/end is an address, but we also have
-                                    // a base address. Adding addresses is undefined.
-                                    return Err(ConvertError::InvalidRangeRelativeAddress);
-                                }
-                                Location::StartEnd { begin, end, data }
-                            }
-                        }
-                    }
-                    read::RawLocListEntry::BaseAddress { addr } => {
-                        have_base_address = true;
-                        let address = convert_address(addr)?;
-                        Location::BaseAddress { address }
-                    }
-                    read::RawLocListEntry::BaseAddressx { addr } => {
-                        have_base_address = true;
-                        let address = convert_address(context.dwarf.address(context.unit, addr)?)?;
-                        Location::BaseAddress { address }
-                    }
-                    read::RawLocListEntry::StartxEndx { begin, end, data } => {
-                        let begin = convert_address(context.dwarf.address(context.unit, begin)?)?;
-                        let end = convert_address(context.dwarf.address(context.unit, end)?)?;
-                        let data = convert_expression(data)?;
-                        Location::StartEnd { begin, end, data }
-                    }
-                    read::RawLocListEntry::StartxLength {
-                        begin,
-                        length,
-                        data,
-                    } => {
-                        let begin = convert_address(context.dwarf.address(context.unit, begin)?)?;
-                        let data = convert_expression(data)?;
-                        Location::StartLength {
-                            begin,
-                            length,
-                            data,
-                        }
-                    }
-                    read::RawLocListEntry::OffsetPair { begin, end, data } => {
-                        let data = convert_expression(data)?;
-                        Location::OffsetPair { begin, end, data }
-                    }
-                    read::RawLocListEntry::StartEnd { begin, end, data } => {
-                        let begin = convert_address(begin)?;
-                        let end = convert_address(end)?;
-                        let data = convert_expression(data)?;
-                        Location::StartEnd { begin, end, data }
-                    }
-                    read::RawLocListEntry::StartLength {
-                        begin,
-                        length,
-                        data,
-                    } => {
-                        let begin = convert_address(begin)?;
-                        let data = convert_expression(data)?;
-                        Location::StartLength {
-                            begin,
-                            length,
-                            data,
-                        }
-                    }
-                    read::RawLocListEntry::DefaultLocation { data } => {
-                        let data = convert_expression(data)?;
-                        Location::DefaultLocation { data }
-                    }
-                };
-                // In some cases, existing data may contain begin == end, filtering
-                // these out.
-                match loc {
-                    Location::StartLength { length: 0, .. } => continue,
-                    Location::StartEnd { begin, end, .. } if begin == end => continue,
-                    Location::OffsetPair { begin, end, .. } if begin == end => continue,
-                    _ => (),
-                }
-                loc_list.push(loc);
-            }
-            Ok(LocationList(loc_list))
-        }
+        ) -> ConvertResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

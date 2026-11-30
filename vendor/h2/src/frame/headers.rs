@@ -250,9 +250,9 @@ impl Headers {
     }
 
     #[cfg(feature = "unstable")]
-    pub fn pseudo_mut(&mut self) -> &mut Pseudo {
-        &mut self.header_block.pseudo
-    }
+    pub fn pseudo_mut(&mut self) -> &mut Pseudo { unreachable!() 
+
+}
 
     pub(crate) fn pseudo(&self) -> &Pseudo {
         &self.header_block.pseudo
@@ -357,19 +357,19 @@ impl PushPromise {
         promised_id: StreamId,
         pseudo: Pseudo,
         fields: HeaderMap,
-    ) -> Self {
-        PushPromise {
-            flags: PushPromiseFlag::default(),
-            header_block: HeaderBlock {
-                field_size: calculate_headermap_size(&fields),
-                fields,
-                is_over_size: false,
-                pseudo,
-            },
-            promised_id,
-            stream_id,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn validate_request(req: &Request<()>) -> Result<(), PushPromiseHeaderError> {
         use PushPromiseHeaderError::*;
@@ -399,14 +399,14 @@ impl PushPromise {
         method == Method::GET || method == Method::HEAD
     }
 
-    pub fn fields(&self) -> &HeaderMap {
-        &self.header_block.fields
-    }
+    pub fn fields(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     #[cfg(feature = "unstable")]
-    pub fn into_fields(self) -> HeaderMap {
-        self.header_block.fields
-    }
+    pub fn into_fields(self) -> HeaderMap { unreachable!() 
+
+}
 
     /// Loads the push promise frame but doesn't actually do HPACK decoding.
     ///
@@ -612,9 +612,9 @@ impl Pseudo {
     }
 
     #[cfg(feature = "unstable")]
-    pub fn set_status(&mut self, value: StatusCode) {
-        self.status = Some(value);
-    }
+    pub fn set_status(&mut self, value: StatusCode) { unreachable!() 
+
+}
 
     pub fn set_scheme(&mut self, scheme: uri::Scheme) {
         let bytes_str = match scheme.as_str() {
@@ -626,9 +626,9 @@ impl Pseudo {
     }
 
     #[cfg(feature = "unstable")]
-    pub fn set_protocol(&mut self, protocol: Protocol) {
-        self.protocol = Some(protocol);
-    }
+    pub fn set_protocol(&mut self, protocol: Protocol) { unreachable!() 
+
+}
 
     pub fn set_authority(&mut self, authority: BytesStr) {
         self.authority = Some(authority);
@@ -738,13 +738,13 @@ impl Iterator for Iter {
 // ===== impl HeadersFlag =====
 
 impl HeadersFlag {
-    pub fn empty() -> HeadersFlag {
-        HeadersFlag(0)
-    }
+    pub fn empty() -> HeadersFlag { unreachable!() 
 
-    pub fn load(bits: u8) -> HeadersFlag {
-        HeadersFlag(bits & ALL)
-    }
+}
+
+    pub fn load(bits: u8) -> HeadersFlag { unreachable!() 
+
+}
 
     pub fn is_end_stream(&self) -> bool {
         self.0 & END_STREAM == END_STREAM
@@ -798,13 +798,13 @@ impl fmt::Debug for HeadersFlag {
 // ===== impl PushPromiseFlag =====
 
 impl PushPromiseFlag {
-    pub fn empty() -> PushPromiseFlag {
-        PushPromiseFlag(0)
-    }
+    pub fn empty() -> PushPromiseFlag { unreachable!() 
 
-    pub fn load(bits: u8) -> PushPromiseFlag {
-        PushPromiseFlag(bits & ALL)
-    }
+}
+
+    pub fn load(bits: u8) -> PushPromiseFlag { unreachable!() 
+
+}
 
     pub fn is_end_headers(&self) -> bool {
         self.0 & END_HEADERS == END_HEADERS
@@ -821,9 +821,9 @@ impl PushPromiseFlag {
 
 impl Default for PushPromiseFlag {
     /// Returns a `PushPromiseFlag` value with `END_HEADERS` set.
-    fn default() -> Self {
-        PushPromiseFlag(END_HEADERS)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<PushPromiseFlag> for u8 {

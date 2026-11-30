@@ -75,9 +75,9 @@ impl<T> Extension<T>
 where
     T: Clone + Send + Sync + 'static,
 {
-    fn from_extensions(extensions: &Extensions) -> Option<Self> {
-        extensions.get::<T>().cloned().map(Extension)
-    }
+    fn from_extensions(extensions: &Extensions) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T, S> FromRequestParts<S> for Extension<T>
@@ -87,14 +87,14 @@ where
 {
     type Rejection = ExtensionRejection;
 
-    async fn from_request_parts(req: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
-        Ok(Self::from_extensions(&req.extensions).ok_or_else(|| {
-            MissingExtension::from_err(format!(
-                "Extension of type `{}` was not found. Perhaps you forgot to add it? See `axum::Extension`.",
-                std::any::type_name::<T>()
-            ))
-        })?)
-    }
+    async fn from_request_parts(req: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, S> OptionalFromRequestParts<S> for Extension<T>
@@ -107,9 +107,9 @@ where
     async fn from_request_parts(
         req: &mut Parts,
         _state: &S,
-    ) -> Result<Option<Self>, Self::Rejection> {
-        Ok(Self::from_extensions(&req.extensions))
-    }
+    ) -> Result<Option<Self>, Self::Rejection> { unreachable!() 
+
+}
 }
 
 axum_core::__impl_deref!(Extension);
@@ -120,21 +120,21 @@ where
 {
     type Error = Infallible;
 
-    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        res.extensions_mut().insert(self.0);
-        Ok(res)
-    }
+    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl<T> IntoResponse for Extension<T>
 where
     T: Clone + Send + Sync + 'static,
 {
-    fn into_response(self) -> Response {
-        let mut res = ().into_response();
-        res.extensions_mut().insert(self.0);
-        res
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+}
 }
 
 impl<S, T> tower_layer::Layer<S> for Extension<T>
@@ -143,12 +143,12 @@ where
 {
     type Service = AddExtension<S, T>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        AddExtension {
-            inner,
-            value: self.0.clone(),
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }
 
 /// Middleware for adding some shareable value to [request extensions].
@@ -176,14 +176,14 @@ where
     type Future = S::Future;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, mut req: Request<ResBody>) -> Self::Future {
-        req.extensions_mut().insert(self.value.clone());
-        self.inner.call(req)
-    }
+}
+
+    fn call(&mut self, mut req: Request<ResBody>) -> Self::Future { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

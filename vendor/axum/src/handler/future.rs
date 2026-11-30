@@ -34,9 +34,9 @@ where
 {
     pub(super) fn new(
         inner: Map<Oneshot<S, Request>, fn(Result<S::Response, S::Error>) -> Response>,
-    ) -> Self {
-        Self { inner }
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Future for LayeredFuture<S>
@@ -46,7 +46,7 @@ where
     type Output = Response;
 
     #[inline]
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> std::task::Poll<Self::Output> {
-        self.project().inner.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> std::task::Poll<Self::Output> { unreachable!() 
+
+}
 }

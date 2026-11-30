@@ -165,40 +165,40 @@ impl<ChainApi> std::fmt::Debug for TransactionStatusUpdate<ChainApi>
 where
 	ChainApi: graph::ChainApi,
 {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			Self::Invalidated(h) => {
-				write!(f, "Invalidated({h})")
-			},
-			Self::Finalized(h, b, i) => {
-				write!(f, "Finalized({h},{b},{i})")
-			},
-			Self::Broadcasted(h, _) => {
-				write!(f, "Broadcasted({h})")
-			},
-			Self::Dropped(h, r) => {
-				write!(f, "Dropped({h},{r:?})")
-			},
-			Self::FinalityTimeout(h, b) => {
-				write!(f, "FinalityTimeout({h},{b:?})")
-			},
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<ChainApi> std::fmt::Debug for ControllerCommand<ChainApi>
 where
 	ChainApi: graph::ChainApi,
 {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			ControllerCommand::AddViewStream(h, _) => write!(f, "AddView({h})"),
-			ControllerCommand::RemoveViewStream(h) => write!(f, "RemoveView({h})"),
-			ControllerCommand::TransactionStatusRequest(c) => {
-				write!(f, "TransactionStatusRequest({c:?})")
-			},
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<ChainApi> ControllerCommand<ChainApi>

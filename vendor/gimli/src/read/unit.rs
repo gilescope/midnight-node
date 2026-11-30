@@ -25,14 +25,14 @@ impl<T: ReaderOffset> DebugTypesOffset<T> {
     pub fn to_unit_offset<R>(&self, unit: &UnitHeader<R>) -> Option<UnitOffset<T>>
     where
         R: Reader<Offset = T>,
-    {
-        let unit_offset = unit.offset().as_debug_types_offset()?;
-        let offset = UnitOffset(self.0.checked_sub(unit_offset.0)?);
-        if !unit.is_valid_offset(offset) {
-            return None;
-        }
-        Some(offset)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: ReaderOffset> DebugInfoOffset<T> {
@@ -70,10 +70,10 @@ impl<T: ReaderOffset> UnitOffset<T> {
     pub fn to_debug_types_offset<R>(&self, unit: &UnitHeader<R>) -> Option<DebugTypesOffset<T>>
     where
         R: Reader<Offset = T>,
-    {
-        let unit_offset = unit.offset().as_debug_types_offset()?;
-        Some(DebugTypesOffset(unit_offset.0 + self.0))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// The `DebugInfo` struct represents the DWARF debugging information found in
@@ -134,11 +134,11 @@ impl<R: Reader> DebugInfo<R> {
     /// Get the UnitHeader located at offset from this .debug_info section.
     ///
     ///
-    pub fn header_from_offset(&self, offset: DebugInfoOffset<R::Offset>) -> Result<UnitHeader<R>> {
-        let input = &mut self.debug_info_section.clone();
-        input.skip(offset.0)?;
-        parse_unit_header(input, offset.into())
-    }
+    pub fn header_from_offset(&self, offset: DebugInfoOffset<R::Offset>) -> Result<UnitHeader<R>> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> DebugInfo<T> {
@@ -150,9 +150,9 @@ impl<T> DebugInfo<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugInfo<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.debug_info_section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugInfo<R> {
@@ -207,9 +207,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for DebugInfoUnitHeadersIter
     type Item = UnitHeader<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        DebugInfoUnitHeadersIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Parse the unit type from the unit header.
@@ -230,8 +230,8 @@ fn parse_debug_abbrev_offset<R: Reader>(
 pub(crate) fn parse_debug_info_offset<R: Reader>(
     input: &mut R,
     format: Format,
-) -> Result<DebugInfoOffset<R::Offset>> {
-    input.read_offset(format).map(DebugInfoOffset)
+) -> Result<DebugInfoOffset<R::Offset>> { unreachable!() 
+
 }
 
 /// This enum specifies the type of the unit and any type
@@ -285,16 +285,16 @@ where
     // TODO: This will be used by the DWARF writing code once it
     // supports unit types other than simple compilation units.
     #[allow(unused)]
-    pub(crate) fn dw_ut(&self) -> constants::DwUt {
-        match self {
-            UnitType::Compilation => constants::DW_UT_compile,
-            UnitType::Type { .. } => constants::DW_UT_type,
-            UnitType::Partial => constants::DW_UT_partial,
-            UnitType::Skeleton(_) => constants::DW_UT_skeleton,
-            UnitType::SplitCompilation(_) => constants::DW_UT_split_compile,
-            UnitType::SplitType { .. } => constants::DW_UT_split_type,
-        }
-    }
+    pub(crate) fn dw_ut(&self) -> constants::DwUt { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The common fields for the headers of compilation units and
@@ -352,35 +352,35 @@ where
 
     /// Return the serialized size of the common unit header for the given
     /// DWARF format.
-    pub fn size_of_header(&self) -> usize {
-        let unit_length_size = self.encoding.format.initial_length_size() as usize;
-        let version_size = 2;
-        let debug_abbrev_offset_size = self.encoding.format.word_size() as usize;
-        let address_size_size = 1;
-        let unit_type_size = if self.encoding.version == 5 { 1 } else { 0 };
-        let type_specific_size = match self.unit_type {
-            UnitType::Compilation | UnitType::Partial => 0,
-            UnitType::Type { .. } | UnitType::SplitType { .. } => {
-                let type_signature_size = 8;
-                let type_offset_size = self.encoding.format.word_size() as usize;
-                type_signature_size + type_offset_size
-            }
-            UnitType::Skeleton(_) | UnitType::SplitCompilation(_) => 8,
-        };
+    pub fn size_of_header(&self) -> usize { unreachable!() 
 
-        unit_length_size
-            + version_size
-            + debug_abbrev_offset_size
-            + address_size_size
-            + unit_type_size
-            + type_specific_size
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the length of the debugging info for this compilation unit, not
     /// including the byte length of the encoded length itself.
-    pub fn unit_length(&self) -> Offset {
-        self.unit_length
-    }
+    pub fn unit_length(&self) -> Offset { unreachable!() 
+
+}
 
     /// Get the length of the debugging info for this compilation unit,
     /// including the byte length of the encoded length itself.
@@ -435,22 +435,22 @@ where
     }
 
     /// Get the underlying bytes for the supplied range.
-    pub fn range(&self, idx: Range<UnitOffset<Offset>>) -> Result<R> {
-        if !self.is_valid_offset(idx.start) {
-            return Err(Error::OffsetOutOfBounds);
-        }
-        if !self.is_valid_offset(idx.end) {
-            return Err(Error::OffsetOutOfBounds);
-        }
-        assert!(idx.start <= idx.end);
-        let size_of_header = self.header_size();
-        let start = idx.start.0 - size_of_header;
-        let end = idx.end.0 - size_of_header;
-        let mut input = self.entries_buf.clone();
-        input.skip(start)?;
-        input.truncate(end - start)?;
-        Ok(input)
-    }
+    pub fn range(&self, idx: Range<UnitOffset<Offset>>) -> Result<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the underlying bytes for the supplied range.
     pub fn range_from(&self, idx: RangeFrom<UnitOffset<Offset>>) -> Result<R> {
@@ -464,15 +464,15 @@ where
     }
 
     /// Get the underlying bytes for the supplied range.
-    pub fn range_to(&self, idx: RangeTo<UnitOffset<Offset>>) -> Result<R> {
-        if !self.is_valid_offset(idx.end) {
-            return Err(Error::OffsetOutOfBounds);
-        }
-        let end = idx.end.0 - self.header_size();
-        let mut input = self.entries_buf.clone();
-        input.truncate(end)?;
-        Ok(input)
-    }
+    pub fn range_to(&self, idx: RangeTo<UnitOffset<Offset>>) -> Result<R> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Read the `DebuggingInformationEntry` at the given offset.
     pub fn entry<'me, 'abbrev>(
@@ -505,16 +505,16 @@ where
         &'me self,
         abbreviations: &'abbrev Abbreviations,
         offset: UnitOffset<Offset>,
-    ) -> Result<EntriesCursor<'abbrev, 'me, R>> {
-        let input = self.range_from(offset..)?;
-        Ok(EntriesCursor {
-            unit: self,
-            input,
-            abbreviations,
-            cached_current: None,
-            delta_depth: 0,
-        })
-    }
+    ) -> Result<EntriesCursor<'abbrev, 'me, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Navigate this unit's `DebuggingInformationEntry`s as a tree
     /// starting at the given offset.
@@ -549,9 +549,9 @@ where
     }
 
     /// Parse this unit's abbreviations.
-    pub fn abbreviations(&self, debug_abbrev: &DebugAbbrev<R>) -> Result<Abbreviations> {
-        debug_abbrev.abbreviations(self.debug_abbrev_offset())
-    }
+    pub fn abbreviations(&self, debug_abbrev: &DebugAbbrev<R>) -> Result<Abbreviations> { unreachable!() 
+
+}
 }
 
 /// Parse a unit header.
@@ -667,20 +667,20 @@ where
         attrs_slice: R,
         abbrev: &'abbrev Abbreviation,
         unit: &'unit UnitHeader<R, Offset>,
-    ) -> Self {
-        DebuggingInformationEntry {
-            offset,
-            attrs_slice,
-            attrs_len: Cell::new(None),
-            abbrev,
-            unit,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get this entry's code.
-    pub fn code(&self) -> u64 {
-        self.abbrev.code()
-    }
+    pub fn code(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get this entry's offset.
     pub fn offset(&self) -> UnitOffset<Offset> {
@@ -859,10 +859,10 @@ where
 
     /// Find the first attribute in this entry which has the given name,
     /// and return its raw value. Returns `Ok(None)` if no attribute is found.
-    pub fn attr_value_raw(&self, name: constants::DwAt) -> Result<Option<AttributeValue<R>>> {
-        self.attr(name)
-            .map(|attr| attr.map(|attr| attr.raw_value()))
-    }
+    pub fn attr_value_raw(&self, name: constants::DwAt) -> Result<Option<AttributeValue<R>>> { unreachable!() 
+
+
+}
 
     /// Find the first attribute in this entry which has the given name,
     /// and return its normalized value.  Returns `Ok(None)` if no
@@ -1120,9 +1120,9 @@ impl<R: Reader> Attribute<R> {
     }
 
     /// Get this attribute's raw value.
-    pub fn raw_value(&self) -> AttributeValue<R> {
-        self.value.clone()
-    }
+    pub fn raw_value(&self) -> AttributeValue<R> { unreachable!() 
+
+}
 
     /// Get this attribute's normalized value.
     ///
@@ -1741,9 +1741,9 @@ impl<R: Reader> Attribute<R> {
 
     /// Try to convert this attribute's value to a signed integer.
     #[inline]
-    pub fn sdata_value(&self) -> Option<i64> {
-        self.value.sdata_value()
-    }
+    pub fn sdata_value(&self) -> Option<i64> { unreachable!() 
+
+}
 
     /// Try to convert this attribute's value to an offset.
     #[inline]
@@ -1771,9 +1771,9 @@ impl<R: Reader> Attribute<R> {
     /// Warning: this function does not handle all possible string forms.
     /// Use `Dwarf::attr_string` instead.
     #[inline]
-    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> {
-        self.value.string_value(debug_str)
-    }
+    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> { unreachable!() 
+
+}
 
     /// Try to return this attribute's value as a string slice.
     ///
@@ -1790,9 +1790,9 @@ impl<R: Reader> Attribute<R> {
         &self,
         debug_str: &DebugStr<R>,
         debug_str_sup: Option<&DebugStr<R>>,
-    ) -> Option<R> {
-        self.value.string_value_sup(debug_str, debug_str_sup)
-    }
+    ) -> Option<R> { unreachable!() 
+
+}
 }
 
 impl<R, Offset> AttributeValue<R, Offset>
@@ -1840,23 +1840,23 @@ where
     }
 
     /// Try to convert this attribute's value to a signed integer.
-    pub fn sdata_value(&self) -> Option<i64> {
-        Some(match *self {
-            AttributeValue::Data1(data) => i64::from(data as i8),
-            AttributeValue::Data2(data) => i64::from(data as i16),
-            AttributeValue::Data4(data) => i64::from(data as i32),
-            AttributeValue::Data8(data) => data as i64,
-            AttributeValue::Sdata(data) => data,
-            AttributeValue::Udata(data) => {
-                if data > i64::MAX as u64 {
-                    // Maybe we should emit a warning here
-                    return None;
-                }
-                data as i64
-            }
-            _ => return None,
-        })
-    }
+    pub fn sdata_value(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to convert this attribute's value to an offset.
     pub fn offset_value(&self) -> Option<R::Offset> {
@@ -1891,13 +1891,13 @@ where
     ///
     /// Warning: this function does not handle all possible string forms.
     /// Use `Dwarf::attr_string` instead.
-    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> {
-        match *self {
-            AttributeValue::String(ref string) => Some(string.clone()),
-            AttributeValue::DebugStrRef(offset) => debug_str.get_str(offset).ok(),
-            _ => None,
-        }
-    }
+    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> { unreachable!() 
+
+
+
+
+
+}
 
     /// Try to return this attribute's value as a string slice.
     ///
@@ -1913,16 +1913,16 @@ where
         &self,
         debug_str: &DebugStr<R>,
         debug_str_sup: Option<&DebugStr<R>>,
-    ) -> Option<R> {
-        match *self {
-            AttributeValue::String(ref string) => Some(string.clone()),
-            AttributeValue::DebugStrRef(offset) => debug_str.get_str(offset).ok(),
-            AttributeValue::DebugStrRefSup(offset) => {
-                debug_str_sup.and_then(|s| s.get_str(offset).ok())
-            }
-            _ => None,
-        }
-    }
+    ) -> Option<R> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 fn length_u8_value<R: Reader>(input: &mut R) -> Result<R> {
@@ -2321,9 +2321,9 @@ impl<'abbrev, 'entry, 'unit, R: Reader> fallible_iterator::FallibleIterator
     type Item = Attribute<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        AttrsIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A raw reader of the data that defines the Debugging Information Entries.
@@ -2760,47 +2760,47 @@ impl<'abbrev, 'unit, R: Reader> EntriesCursor<'abbrev, 'unit, R> {
     /// ```
     pub fn next_sibling(
         &mut self,
-    ) -> Result<Option<&DebuggingInformationEntry<'abbrev, 'unit, R>>> {
-        if self.current().is_none() {
-            // We're already at the null for the end of the sibling list.
-            return Ok(None);
-        }
+    ) -> Result<Option<&DebuggingInformationEntry<'abbrev, 'unit, R>>> { unreachable!() 
 
-        // Loop until we find an entry at the current level.
-        let mut depth = 0;
-        loop {
-            // Use is_some() and unwrap() to keep borrow checker happy.
-            if self.current().is_some() && self.current().unwrap().has_children() {
-                if let Some(sibling_input) = self.current().unwrap().sibling() {
-                    // Fast path: this entry has a DW_AT_sibling
-                    // attribute pointing to its sibling, so jump
-                    // to it (which keeps us at the same depth).
-                    self.input = sibling_input;
-                    self.cached_current = None;
-                } else {
-                    // This entry has children, so the next entry is
-                    // down one level.
-                    depth += 1;
-                }
-            }
 
-            if self.next_entry()?.is_none() {
-                // End of input.
-                return Ok(None);
-            }
 
-            if depth == 0 {
-                // Found an entry at the current level.
-                return Ok(self.current());
-            }
 
-            if self.current().is_none() {
-                // A null entry means the end of a child list, so we're
-                // back up a level.
-                depth -= 1;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The state information for a tree view of the Debugging Information Entries.
@@ -3080,9 +3080,9 @@ where
     /// # let read_debug_types_section_somehow = || &buf;
     /// let debug_types = DebugTypes::new(read_debug_types_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_types_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_types_section, endian))
-    }
+    pub fn new(debug_types_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugTypes<T> {
@@ -3094,9 +3094,9 @@ impl<T> DebugTypes<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugTypes<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.debug_types_section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugTypes<R> {
@@ -3135,12 +3135,12 @@ impl<R: Reader> DebugTypes<R> {
     ///
     /// Can be [used with
     /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    pub fn units(&self) -> DebugTypesUnitHeadersIter<R> {
-        DebugTypesUnitHeadersIter {
-            input: self.debug_types_section.clone(),
-            offset: DebugTypesOffset(R::Offset::from_u8(0)),
-        }
-    }
+    pub fn units(&self) -> DebugTypesUnitHeadersIter<R> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over the type-units of this `.debug_types` section.
@@ -3156,23 +3156,23 @@ pub struct DebugTypesUnitHeadersIter<R: Reader> {
 
 impl<R: Reader> DebugTypesUnitHeadersIter<R> {
     /// Advance the iterator to the next type unit header.
-    pub fn next(&mut self) -> Result<Option<UnitHeader<R>>> {
-        if self.input.is_empty() {
-            Ok(None)
-        } else {
-            let len = self.input.len();
-            match parse_unit_header(&mut self.input, self.offset.into()) {
-                Ok(header) => {
-                    self.offset.0 += len - self.input.len();
-                    Ok(Some(header))
-                }
-                Err(e) => {
-                    self.input.empty();
-                    Err(e)
-                }
-            }
-        }
-    }
+    pub fn next(&mut self) -> Result<Option<UnitHeader<R>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -3180,9 +3180,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for DebugTypesUnitHeadersIte
     type Item = UnitHeader<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        DebugTypesUnitHeadersIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

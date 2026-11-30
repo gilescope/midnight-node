@@ -316,24 +316,24 @@ pub static mut CFG: Cfg = Cfg {
 };
 
 impl<'a> Debug for Cfg<'a> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let Self {
-            include_prefix,
-            exported_header_dirs,
-            exported_header_prefixes,
-            exported_header_links,
-            doxygen,
-            marker: _,
-        } = self;
-        formatter
-            .debug_struct("Cfg")
-            .field("include_prefix", include_prefix)
-            .field("exported_header_dirs", exported_header_dirs)
-            .field("exported_header_prefixes", exported_header_prefixes)
-            .field("exported_header_links", exported_header_links)
-            .field("doxygen", doxygen)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(doc))]
@@ -432,13 +432,13 @@ mod r#impl {
     }
 
     impl<'a> Debug for Cfg<'a> {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            if let Cfg::Mut(cfg) = self {
-                Debug::fmt(cfg, formatter)
-            } else {
-                Debug::fmt(&Cfg::current(), formatter)
-            }
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<'a> Deref for Cfg<'a> {

@@ -57,11 +57,11 @@ where
 	/// [`::into_raw()`]: Self::into_raw
 	/// [`::leak()`]: Self::leak
 	#[inline]
-	pub unsafe fn from_raw(raw: *mut BitSlice<T, O>) -> Self {
-		Self {
-			bitspan: BitSpan::from_bitslice_ptr_mut(raw),
-		}
-	}
+	pub unsafe fn from_raw(raw: *mut BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Consumes the bit-box, returning a raw bit-slice pointer.
 	///
@@ -90,9 +90,9 @@ where
 	///
 	/// [`::from_raw()`]: Self::from_raw
 	#[inline]
-	pub fn into_raw(this: Self) -> *mut BitSlice<T, O> {
-		Self::leak(this)
-	}
+	pub fn into_raw(this: Self) -> *mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Deliberately leaks the allocated memory, returning an
 	/// `&'static mut BitSlice` reference.
@@ -125,15 +125,15 @@ where
 	/// [`::into_raw()`]: Self::into_raw
 	#[inline]
 	pub fn leak<'a>(this: Self) -> &'a mut BitSlice<T, O>
-	where T: 'a {
-		unsafe { this.bitspan.into_bitslice_mut() }.tap(|_| mem::forget(this))
-	}
+	where T: 'a { unreachable!() 
+
+}
 
 	#[inline]
 	#[doc(hidden)]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.into_bitvec()` instead"]
-	pub fn into_vec(self) -> BitVec<T, O> {
-		self.into_bitvec()
-	}
+	pub fn into_vec(self) -> BitVec<T, O> { unreachable!() 
+
+}
 }

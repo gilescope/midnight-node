@@ -128,9 +128,9 @@ impl<T> IntoIterator for DirectiveSet<T> {
     #[cfg(not(feature = "smallvec"))]
     type IntoIter = vec::IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.directives.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 // === impl Statics ===
@@ -145,12 +145,12 @@ impl DirectiveSet<StaticDirective> {
     }
 
     /// Same as `enabled` above, but skips `Directive`'s with fields.
-    pub(crate) fn target_enabled(&self, target: &str, level: &Level) -> bool {
-        match self.directives_for_target(target).next() {
-            Some(d) => d.level >= *level,
-            None => false,
-        }
-    }
+    pub(crate) fn target_enabled(&self, target: &str, level: &Level) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn directives_for_target<'a>(
         &'a self,
@@ -176,21 +176,21 @@ impl StaticDirective {
         }
     }
 
-    pub(in crate::filter) fn cares_about_target(&self, to_check: &str) -> bool {
-        // Does this directive have a target filter, and does it match the
-        // metadata's target?
-        if let Some(ref target) = self.target {
-            if !to_check.starts_with(&target[..]) {
-                return false;
-            }
-        }
+    pub(in crate::filter) fn cares_about_target(&self, to_check: &str) -> bool { unreachable!() 
 
-        if !self.field_names.is_empty() {
-            return false;
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Ord for StaticDirective {
@@ -238,9 +238,9 @@ impl Ord for StaticDirective {
 }
 
 impl PartialOrd for StaticDirective {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Match for StaticDirective {
@@ -271,13 +271,13 @@ impl Match for StaticDirective {
 }
 
 impl Default for StaticDirective {
-    fn default() -> Self {
-        StaticDirective {
-            target: None,
-            field_names: Vec::new(),
-            level: LevelFilter::ERROR,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for StaticDirective {
@@ -315,84 +315,84 @@ impl fmt::Display for StaticDirective {
 impl FromStr for StaticDirective {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        // This method parses a filtering directive in one of the following
-        // forms:
-        //
-        // * `foo=trace` (TARGET=LEVEL)
-        // * `foo[{bar,baz}]=info` (TARGET[{FIELD,+}]=LEVEL)
-        // * `trace` (bare LEVEL)
-        // * `foo` (bare TARGET)
-        let mut split = s.split('=');
-        let part0 = split
-            .next()
-            .ok_or_else(|| ParseError::msg("string must not be empty"))?;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        // Directive includes an `=`:
-        // * `foo=trace`
-        // * `foo[{bar}]=trace`
-        // * `foo[{bar,baz}]=trace`
-        if let Some(part1) = split.next() {
-            if split.next().is_some() {
-                return Err(ParseError::msg(
-                    "too many '=' in filter directive, expected 0 or 1",
-                ));
-            }
 
-            let mut split = part0.split("[{");
-            let target = split.next().map(String::from);
-            let mut field_names = Vec::new();
-            // Directive includes fields:
-            // * `foo[{bar}]=trace`
-            // * `foo[{bar,baz}]=trace`
-            if let Some(maybe_fields) = split.next() {
-                if split.next().is_some() {
-                    return Err(ParseError::msg(
-                        "too many '[{' in filter directive, expected 0 or 1",
-                    ));
-                }
 
-                if !maybe_fields.ends_with("}]") {
-                    return Err(ParseError::msg("expected fields list to end with '}]'"));
-                }
 
-                let fields = maybe_fields
-                    .trim_end_matches("}]")
-                    .split(',')
-                    .filter_map(|s| {
-                        if s.is_empty() {
-                            None
-                        } else {
-                            Some(String::from(s))
-                        }
-                    });
-                field_names.extend(fields);
-            };
-            let level = part1.parse()?;
-            return Ok(Self {
-                level,
-                field_names,
-                target,
-            });
-        }
 
-        // Okay, the part after the `=` was empty, the directive is either a
-        // bare level or a bare target.
-        // * `foo`
-        // * `info`
-        Ok(match part0.parse::<LevelFilter>() {
-            Ok(level) => Self {
-                level,
-                target: None,
-                field_names: Vec::new(),
-            },
-            Err(_) => Self {
-                target: Some(String::from(part0)),
-                level: LevelFilter::TRACE,
-                field_names: Vec::new(),
-            },
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl ParseError ===
@@ -405,11 +405,11 @@ impl ParseError {
         }
     }
 
-    pub(crate) fn msg(s: &'static str) -> Self {
-        ParseError {
-            kind: ParseErrorKind::Other(Some(s)),
-        }
-    }
+    pub(crate) fn msg(s: &'static str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for ParseError {
@@ -449,9 +449,9 @@ impl From<Box<dyn std::error::Error + Send + Sync>> for ParseError {
 }
 
 impl From<level::ParseError> for ParseError {
-    fn from(l: level::ParseError) -> Self {
-        Self {
-            kind: ParseErrorKind::Level(l),
-        }
-    }
+    fn from(l: level::ParseError) -> Self { unreachable!() 
+
+
+
+}
 }

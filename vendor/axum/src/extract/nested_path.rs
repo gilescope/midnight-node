@@ -42,9 +42,9 @@ pub struct NestedPath(Arc<str>);
 impl NestedPath {
     /// Returns a `str` representation of the path.
     #[must_use]
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<S> FromRequestParts<S> for NestedPath
@@ -53,12 +53,12 @@ where
 {
     type Rejection = NestedPathRejection;
 
-    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
-        match parts.extensions.get::<Self>() {
-            Some(nested_path) => Ok(nested_path.clone()),
-            None => Err(NestedPathRejection),
-        }
-    }
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -86,25 +86,25 @@ where
     type Future = S::Future;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, mut req: Request<B>) -> Self::Future {
-        if let Some(prev) = req.extensions_mut().get_mut::<NestedPath>() {
-            let new_path = if prev.as_str() == "/" {
-                Arc::clone(&self.path)
-            } else {
-                format!("{}{}", prev.as_str().trim_end_matches('/'), self.path).into()
-            };
-            prev.0 = new_path;
-        } else {
-            req.extensions_mut()
-                .insert(NestedPath(Arc::clone(&self.path)));
-        };
+}
 
-        self.inner.call(req)
-    }
+    fn call(&mut self, mut req: Request<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

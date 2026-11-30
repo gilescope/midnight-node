@@ -77,9 +77,9 @@ pub trait Timer {
     /// Return an `Instant` representing the current time.
     ///
     /// The default implementation returns [`Instant::now()`].
-    fn now(&self) -> Instant {
-        Instant::now()
-    }
+    fn now(&self) -> Instant { unreachable!() 
+
+}
 
     /// Reset a future to resolve at `new_deadline` instead.
     fn reset(&self, sleep: &mut Pin<Box<dyn Sleep>>, new_deadline: Instant) {

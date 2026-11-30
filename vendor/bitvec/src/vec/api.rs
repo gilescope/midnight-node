@@ -61,9 +61,9 @@ where
 	/// [`.push()`]: Self::push
 	/// [`.reserve()`]: Self::reserve
 	#[inline]
-	pub fn new() -> Self {
-		Self::EMPTY
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Allocates a new, empty, bit-vector with space for at least `capacity`
 	/// bits before reallocating.
@@ -100,16 +100,16 @@ where
 	///
 	/// [`BitSlice::MAX_BITS`]: crate::slice::BitSlice::MAX_BITS
 	#[inline]
-	pub fn with_capacity(capacity: usize) -> Self {
-		Self::assert_len_encodable(capacity);
-		let mut vec = capacity
-			.pipe(crate::mem::elts::<T>)
-			.pipe(Vec::<T>::with_capacity)
-			.pipe(ManuallyDrop::new);
-		let (addr, capacity) = (vec.as_mut_ptr(), vec.capacity());
-		let bitspan = BitSpan::uninhabited(unsafe { addr.into_address() });
-		Self { bitspan, capacity }
-	}
+	pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Constructs a bit-vector handle from its constituent fields.
 	///
@@ -147,15 +147,15 @@ where
 		bitptr: BitPtr<Mut, T, O>,
 		length: usize,
 		capacity: usize,
-	) -> Self {
-		let bitspan = bitptr.span_unchecked(length);
-		Self {
-			bitspan,
-			capacity: mem::elts::<T>(
-				capacity.saturating_add(bitspan.head().into_inner() as usize),
-			),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Decomposes a bit-vector into its constituent member fields.
 	///
@@ -174,14 +174,14 @@ where
 	///
 	/// [`::from_raw_parts()`]: Self::from_raw_parts
 	#[inline]
-	pub fn into_raw_parts(self) -> (BitPtr<Mut, T, O>, usize, usize) {
-		let this = ManuallyDrop::new(self);
-		(
-			this.bitspan.to_bitptr(),
-			this.bitspan.len(),
-			this.capacity(),
-		)
-	}
+	pub fn into_raw_parts(self) -> (BitPtr<Mut, T, O>, usize, usize) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Gets the allocation capacity, measured in bits.
 	///
@@ -205,12 +205,12 @@ where
 	///
 	/// [`.force_align()`]: Self::force_align
 	#[inline]
-	pub fn capacity(&self) -> usize {
-		self.capacity
-			.checked_mul(mem::bits_of::<T>())
-			.expect("bit-vector capacity exceeded")
-			.saturating_sub(self.bitspan.head().into_inner() as usize)
-	}
+	pub fn capacity(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
 	/// Ensures that the bit-vector has allocation capacity for *at least*
 	/// `additional` more bits to be appended to it.
@@ -243,10 +243,10 @@ where
 	/// assert!(bv.capacity() >= 800);
 	/// ```
 	#[inline]
-	pub fn reserve(&mut self, additional: usize) {
-		Self::assert_len_encodable(self.len() + additional);
-		self.do_reservation(additional, Vec::<T>::reserve);
-	}
+	pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+}
 
 	/// Ensures that the bit-vector has allocation capacity for *at least*
 	/// `additional` more bits to be appended to it.
@@ -281,9 +281,9 @@ where
 	///
 	/// [`.reserve()`]: Self::reserve
 	#[inline]
-	pub fn reserve_exact(&mut self, additional: usize) {
-		self.do_reservation(additional, Vec::<T>::reserve_exact);
-	}
+	pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
 	/// Releases excess capacity back to the allocator.
 	///
@@ -306,17 +306,17 @@ where
 	///
 	/// [`.reserve_exact()`]: Self::reserve_exact
 	#[inline]
-	pub fn shrink_to_fit(&mut self) {
-		self.with_vec(|vec| vec.shrink_to_fit());
-	}
+	pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "prefer `.into_boxed_bitslice() instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn into_boxed_slice(self) -> BitBox<T, O> {
-		self.into_boxed_bitslice()
-	}
+	pub fn into_boxed_slice(self) -> BitBox<T, O> { unreachable!() 
+
+}
 
 	/// Shortens the bit-vector, keeping the first `new_len` bits and discarding
 	/// the rest.
@@ -356,45 +356,45 @@ where
 	/// [`.as_bitslice()`]: Self::as_bitslice
 	/// [`.drain()`]: Self::drain
 	#[inline]
-	pub fn truncate(&mut self, new_len: usize) {
-		if new_len < self.len() {
-			unsafe {
-				self.set_len_unchecked(new_len);
-			}
-		}
-	}
+	pub fn truncate(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_slice(&self) -> &BitSlice<T, O> {
-		self.as_bitslice()
-	}
+	pub fn as_slice(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_mut_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_mut_slice(&mut self) -> &mut BitSlice<T, O> {
-		self.as_mut_bitslice()
-	}
+	pub fn as_mut_slice(&mut self) -> &mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitptr()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_ptr(&self) -> BitPtr<Const, T, O> {
-		self.as_bitptr()
-	}
+	pub fn as_ptr(&self) -> BitPtr<Const, T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_mut_bitptr()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_mut_ptr(&mut self) -> BitPtr<Mut, T, O> {
-		self.as_mut_bitptr()
-	}
+	pub fn as_mut_ptr(&mut self) -> BitPtr<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Resizes a bit-vector to a new length.
 	///
@@ -442,16 +442,16 @@ where
 	/// [`.push()`]: Self::push
 	/// [`.capacity()`]: Self::capacity
 	#[inline]
-	pub unsafe fn set_len(&mut self, new_len: usize) {
-		let capa = self.capacity();
-		assert!(
-			new_len <= capa,
-			"bit-vector capacity exceeded: {} > {}",
-			new_len,
-			capa,
-		);
-		self.set_len_unchecked(new_len);
-	}
+	pub unsafe fn set_len(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Takes a bit out of the bit-vector.
 	///
@@ -476,15 +476,15 @@ where
 	/// assert_eq!(bv, bits![0, 1, 1, 0]);
 	/// ```
 	#[inline]
-	pub fn swap_remove(&mut self, index: usize) -> bool {
-		self.assert_in_bounds(index, 0 .. self.len());
-		let last = self.len() - 1;
-		unsafe {
-			self.swap_unchecked(index, last);
-			self.set_len(last);
-			*self.get_unchecked(last)
-		}
-	}
+	pub fn swap_remove(&mut self, index: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Inserts a bit at a given position, shifting all bits after it one spot
 	/// to the right.
@@ -500,11 +500,11 @@ where
 	///
 	/// This panics if `index` is out of bounds (including `self.len()`).
 	#[inline]
-	pub fn insert(&mut self, index: usize, value: bool) {
-		self.assert_in_bounds(index, 0 ..= self.len());
-		self.push(value);
-		unsafe { self.get_unchecked_mut(index ..) }.rotate_right(1);
-	}
+	pub fn insert(&mut self, index: usize, value: bool) { unreachable!() 
+
+
+
+}
 
 	/// Removes a bit at a given position, shifting all bits after it one spot
 	/// to the left.
@@ -519,16 +519,16 @@ where
 	///
 	/// This panics if `index` is out of bounds (excluding `self.len()`).
 	#[inline]
-	pub fn remove(&mut self, index: usize) -> bool {
-		self.assert_in_bounds(index, 0 .. self.len());
-		let last = self.len() - 1;
-		unsafe {
-			self.get_unchecked_mut(index ..).rotate_left(1);
-			let out = *self.get_unchecked(last);
-			self.set_len(last);
-			out
-		}
-	}
+	pub fn remove(&mut self, index: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Retains only the bits that the predicate allows.
 	///
@@ -556,42 +556,42 @@ where
 	/// ```
 	#[inline]
 	pub fn retain<F>(&mut self, mut func: F)
-	where F: FnMut(usize, &bool) -> bool {
-		let mut len = self.len();
-		let mut hole_ptr = self.as_mut_bitptr();
-		let mut reader = self.as_bitptr_range().enumerate();
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
 
-		//  Advance until the *first* hole is created. This avoids writing into
-		//  the bit-slice when no change takes place.
-		for (idx, bitptr) in reader.by_ref() {
-			let bit = unsafe { bitptr.read() };
-			if func(idx, &bit) {
-				hole_ptr = unsafe { hole_ptr.add(1) };
-			}
-			else {
-				len -= 1;
-				break;
-			}
-		}
-		//  Now that a hole exists, switch to a loop that always writes into the
-		//  hole pointer.
-		for (idx, bitptr) in reader {
-			let bit = unsafe { bitptr.read() };
-			if func(idx, &bit) {
-				hole_ptr = unsafe {
-					hole_ptr.write(bit);
-					hole_ptr.add(1)
-				};
-			}
-			else {
-				len -= 1;
-			}
-		}
-		//  Discard the bits that did not survive the predicate.
-		unsafe {
-			self.set_len_unchecked(len);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Appends a single bit to the vector.
 	///
@@ -614,20 +614,20 @@ where
 	/// assert_eq!(bv.as_bitslice(), bits![0, 0, 1]);
 	/// ```
 	#[inline]
-	pub fn push(&mut self, value: bool) {
-		let len = self.len();
-		let new_len = len + 1;
-		Self::assert_len_encodable(new_len);
-		//  Push a new `T` into the underlying buffer if needed.
-		if len == 0 || self.bitspan.tail() == BitEnd::MAX {
-			self.with_vec(|vec| vec.push(T::ZERO));
-		}
-		//  Write `value` into the now-safely-allocated `len` slot.
-		unsafe {
-			self.set_len_unchecked(new_len);
-			self.set_unchecked(len, value);
-		}
-	}
+	pub fn push(&mut self, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Attempts to remove the trailing bit from the bit-vector.
 	///
@@ -648,17 +648,17 @@ where
 	/// assert!(bv.pop().is_none());
 	/// ```
 	#[inline]
-	pub fn pop(&mut self) -> Option<bool> {
-		match self.len() {
-			0 => None,
-			n => unsafe {
-				let new_len = n - 1;
-				let out = Some(*self.get_unchecked(new_len));
-				self.set_len_unchecked(new_len);
-				out
-			},
-		}
-	}
+	pub fn pop(&mut self) -> Option<bool> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Moves all the bits out of `other` into the back of `self`.
 	///
@@ -697,10 +697,10 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.extend_from_bitslice(other);
-		other.clear();
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Iterates over a portion of the bit-vector, *removing* all yielded bits
 	/// from it.
@@ -734,9 +734,9 @@ where
 	/// ```
 	#[inline]
 	pub fn drain<R>(&mut self, range: R) -> Drain<T, O>
-	where R: RangeBounds<usize> {
-		Drain::new(self, range)
-	}
+	where R: RangeBounds<usize> { unreachable!() 
+
+}
 
 	/// Empties the bit-vector.
 	///
@@ -756,9 +756,9 @@ where
 	/// assert!(bv.is_empty());
 	/// ```
 	#[inline]
-	pub fn clear(&mut self) {
-		self.truncate(0);
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Gets the length of the bit-vector.
 	///
@@ -771,9 +771,9 @@ where
 	/// [`Vec::len`](alloc::vec::Vec::len)
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn len(&self) -> usize {
-		self.bitspan.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Tests if the bit-vector is empty.
 	///
@@ -786,9 +786,9 @@ where
 	/// [`Vec::is_empty`](alloc::vec::Vec::is_empty)
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn is_empty(&self) -> bool {
-		self.bitspan.len() == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Splits the bit-vector in half at an index, moving `self[at ..]` out into
 	/// a new bit-vector.
@@ -807,17 +807,17 @@ where
 	/// assert_eq!((&*bv, &*bv2), (bits![0, 1], bits![0, 0, 1]));
 	/// ```
 	#[inline]
-	pub fn split_off(&mut self, at: usize) -> Self {
-		let len = self.len();
-		self.assert_in_bounds(at, 0 ..= len);
-		let (this, that) = unsafe {
-			self.bitspan
-				.into_bitslice_mut()
-				.split_at_unchecked_mut_noalias(at)
-		};
-		self.bitspan = this.as_mut_bitspan();
-		Self::from_bitslice(that)
-	}
+	pub fn split_off(&mut self, at: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Resizes the bit-vector to a new length, using a function to produce each
 	/// inserted bit.
@@ -845,20 +845,20 @@ where
 	/// ```
 	#[inline]
 	pub fn resize_with<F>(&mut self, new_len: usize, mut func: F)
-	where F: FnMut(usize) -> bool {
-		let old_len = self.len();
-		self.resize(new_len, false);
-		if new_len > old_len {
-			for (bitptr, idx) in unsafe { self.get_unchecked_mut(old_len ..) }
-				.as_mut_bitptr_range()
-				.zip(old_len ..)
-			{
-				unsafe {
-					bitptr.write(func(idx));
-				}
-			}
-		}
-	}
+	where F: FnMut(usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Destroys the `BitVec` handle without destroying the bit-vector
 	/// allocation. The allocation is returned as an `&mut BitSlice` that lasts
@@ -892,9 +892,9 @@ where
 	/// [`BitBox::leak`]: crate::boxed::BitBox::leak
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn leak<'a>(self) -> &'a mut BitSlice<T, O> {
-		self.into_boxed_bitslice().pipe(BitBox::leak)
-	}
+	pub fn leak<'a>(self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Resizes the bit-vector to a new length. New bits are initialized to
 	/// `value`.
@@ -913,19 +913,19 @@ where
 	/// assert_eq!(bv, bits![0, 0, 1, 1, 1]);
 	/// ```
 	#[inline]
-	pub fn resize(&mut self, new_len: usize, value: bool) {
-		let len = self.len();
-		if new_len > len {
-			self.reserve(new_len - len);
-			unsafe {
-				self.set_len(new_len);
-				self.get_unchecked_mut(len .. new_len).fill(value);
-			}
-		}
-		else {
-			self.truncate(new_len);
-		}
-	}
+	pub fn resize(&mut self, new_len: usize, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
@@ -936,9 +936,9 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.extend_from_bitslice(other);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Extends `self` by copying an internal range of its bit-slice as the
 	/// region to append.
@@ -962,15 +962,15 @@ where
 	/// ```
 	#[inline]
 	pub fn extend_from_within<R>(&mut self, src: R)
-	where R: RangeExt<usize> {
-		let old_len = self.len();
-		let src = src.normalize(0, old_len);
-		self.assert_in_bounds(src.end, 0 .. old_len);
-		self.resize(old_len + src.len(), false);
-		unsafe {
-			self.copy_within_unchecked(src, old_len);
-		}
-	}
+	where R: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Modifies [`self.drain()`] so that the removed bit-slice is instead
 	/// replaced with the contents of another bit-stream.
@@ -1025,7 +1025,7 @@ where
 	where
 		R: RangeBounds<usize>,
 		I: IntoIterator<Item = bool>,
-	{
-		Splice::new(self.drain(range), replace_with)
-	}
+	{ unreachable!() 
+
+}
 }

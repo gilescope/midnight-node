@@ -36,29 +36,29 @@ impl From<&'_ Id> for Id {
 }
 
 impl From<Str> for Id {
-    fn from(name: Str) -> Self {
-        Self(name)
-    }
+    fn from(name: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ Str> for Id {
-    fn from(name: &'_ Str) -> Self {
-        Self(name.into())
-    }
+    fn from(name: &'_ Str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
 impl From<String> for Id {
-    fn from(name: String) -> Self {
-        Self(name.into())
-    }
+    fn from(name: String) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
 impl From<&'_ String> for Id {
-    fn from(name: &'_ String) -> Self {
-        Self(name.into())
-    }
+    fn from(name: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for Id {
@@ -74,22 +74,22 @@ impl From<&'_ &'static str> for Id {
 }
 
 impl From<Id> for Str {
-    fn from(name: Id) -> Self {
-        name.0
-    }
+    fn from(name: Id) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
 impl From<Cow<'static, str>> for Id {
-    fn from(name: Cow<'static, str>) -> Self {
-        Self(name.into())
-    }
+    fn from(name: Cow<'static, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Id> for String {
-    fn from(name: Id) -> Self {
-        Str::from(name).into()
-    }
+    fn from(name: Id) -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Id {
@@ -108,9 +108,9 @@ impl std::fmt::Debug for Id {
 
 impl AsRef<str> for Id {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl std::borrow::Borrow<str> for Id {
@@ -128,9 +128,9 @@ impl PartialEq<str> for Id {
 }
 impl PartialEq<Id> for str {
     #[inline]
-    fn eq(&self, other: &Id) -> bool {
-        PartialEq::eq(self, other.as_str())
-    }
+    fn eq(&self, other: &Id) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&'_ str> for Id {
@@ -141,35 +141,35 @@ impl PartialEq<&'_ str> for Id {
 }
 impl PartialEq<Id> for &'_ str {
     #[inline]
-    fn eq(&self, other: &Id) -> bool {
-        PartialEq::eq(*self, other.as_str())
-    }
+    fn eq(&self, other: &Id) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Str> for Id {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(self.as_str(), other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 impl PartialEq<Id> for Str {
     #[inline]
-    fn eq(&self, other: &Id) -> bool {
-        PartialEq::eq(self.as_str(), other.as_str())
-    }
+    fn eq(&self, other: &Id) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Id {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        PartialEq::eq(self.as_str(), other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 impl PartialEq<Id> for String {
     #[inline]
-    fn eq(&self, other: &Id) -> bool {
-        PartialEq::eq(other, self)
-    }
+    fn eq(&self, other: &Id) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

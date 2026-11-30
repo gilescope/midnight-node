@@ -103,9 +103,9 @@ where
 	/// assert!(!bits![0; 10].is_empty());
 	/// ```
 	#[inline]
-	pub fn is_empty(&self) -> bool {
-		self.len() == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Gets a reference to the first bit of the bit-slice, or `None` if it is
 	/// empty.
@@ -130,9 +130,9 @@ where
 	/// assert!(bits![].first().is_none());
 	/// ```
 	#[inline]
-	pub fn first(&self) -> Option<BitRef<Const, T, O>> {
-		self.get(0)
-	}
+	pub fn first(&self) -> Option<BitRef<Const, T, O>> { unreachable!() 
+
+}
 
 	/// Gets a mutable reference to the first bit of the bit-slice, or `None` if
 	/// it is empty.
@@ -161,9 +161,9 @@ where
 	/// assert!(bits![mut].first_mut().is_none());
 	/// ```
 	#[inline]
-	pub fn first_mut(&mut self) -> Option<BitRef<Mut, T, O>> {
-		self.get_mut(0)
-	}
+	pub fn first_mut(&mut self) -> Option<BitRef<Mut, T, O>> { unreachable!() 
+
+}
 
 	/// Splits the bit-slice into a reference to its first bit, and the rest of
 	/// the bit-slice. Returns `None` when empty.
@@ -188,15 +188,15 @@ where
 	/// assert_eq!(rest, bits![0; 2]);
 	/// ```
 	#[inline]
-	pub fn split_first(&self) -> Option<(BitRef<Const, T, O>, &Self)> {
-		match self.len() {
-			0 => None,
-			_ => unsafe {
-				let (head, rest) = self.split_at_unchecked(1);
-				Some((head.get_unchecked(0), rest))
-			},
-		}
-	}
+	pub fn split_first(&self) -> Option<(BitRef<Const, T, O>, &Self)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Splits the bit-slice into mutable references of its first bit, and the
 	/// rest of the bit-slice. Returns `None` when empty.
@@ -226,15 +226,15 @@ where
 	#[inline]
 	pub fn split_first_mut(
 		&mut self,
-	) -> Option<(BitRef<Mut, T::Alias, O>, &mut BitSlice<T::Alias, O>)> {
-		match self.len() {
-			0 => None,
-			_ => unsafe {
-				let (head, rest) = self.split_at_unchecked_mut(1);
-				Some((head.get_unchecked_mut(0), rest))
-			},
-		}
-	}
+	) -> Option<(BitRef<Mut, T::Alias, O>, &mut BitSlice<T::Alias, O>)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Splits the bit-slice into a reference to its last bit, and the rest of
 	/// the bit-slice. Returns `None` when empty.
@@ -259,15 +259,15 @@ where
 	/// assert_eq!(rest, bits![0; 2]);
 	/// ```
 	#[inline]
-	pub fn split_last(&self) -> Option<(BitRef<Const, T, O>, &Self)> {
-		match self.len() {
-			0 => None,
-			n => unsafe {
-				let (rest, tail) = self.split_at_unchecked(n - 1);
-				Some((tail.get_unchecked(0), rest))
-			},
-		}
-	}
+	pub fn split_last(&self) -> Option<(BitRef<Const, T, O>, &Self)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Splits the bit-slice into mutable references to its last bit, and the
 	/// rest of the bit-slice. Returns `None` when empty.
@@ -297,15 +297,15 @@ where
 	#[inline]
 	pub fn split_last_mut(
 		&mut self,
-	) -> Option<(BitRef<Mut, T::Alias, O>, &mut BitSlice<T::Alias, O>)> {
-		match self.len() {
-			0 => None,
-			n => unsafe {
-				let (rest, tail) = self.split_at_unchecked_mut(n - 1);
-				Some((tail.get_unchecked_mut(0), rest))
-			},
-		}
-	}
+	) -> Option<(BitRef<Mut, T::Alias, O>, &mut BitSlice<T::Alias, O>)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Gets a reference to the last bit of the bit-slice, or `None` if it is
 	/// empty.
@@ -330,12 +330,12 @@ where
 	/// assert!(bits![].last().is_none());
 	/// ```
 	#[inline]
-	pub fn last(&self) -> Option<BitRef<Const, T, O>> {
-		match self.len() {
-			0 => None,
-			n => Some(unsafe { self.get_unchecked(n - 1) }),
-		}
-	}
+	pub fn last(&self) -> Option<BitRef<Const, T, O>> { unreachable!() 
+
+
+
+
+}
 
 	/// Gets a mutable reference to the last bit of the bit-slice, or `None` if
 	/// it is empty.
@@ -364,12 +364,12 @@ where
 	/// assert!(bits![mut].last_mut().is_none());
 	/// ```
 	#[inline]
-	pub fn last_mut(&mut self) -> Option<BitRef<Mut, T, O>> {
-		match self.len() {
-			0 => None,
-			n => Some(unsafe { self.get_unchecked_mut(n - 1) }),
-		}
-	}
+	pub fn last_mut(&mut self) -> Option<BitRef<Mut, T, O>> { unreachable!() 
+
+
+
+
+}
 
 	/// Gets a reference to a single bit or a subsection of the bit-slice,
 	/// depending on the type of `index`.
@@ -402,9 +402,9 @@ where
 	/// ```
 	#[inline]
 	pub fn get<'a, I>(&'a self, index: I) -> Option<I::Immut>
-	where I: BitSliceIndex<'a, T, O> {
-		index.get(self)
-	}
+	where I: BitSliceIndex<'a, T, O> { unreachable!() 
+
+}
 
 	/// Gets a mutable reference to a single bit or a subsection of the
 	/// bit-slice, depending on the type of `index`.
@@ -437,9 +437,9 @@ where
 	/// ```
 	#[inline]
 	pub fn get_mut<'a, I>(&'a mut self, index: I) -> Option<I::Mut>
-	where I: BitSliceIndex<'a, T, O> {
-		index.get_mut(self)
-	}
+	where I: BitSliceIndex<'a, T, O> { unreachable!() 
+
+}
 
 	/// Gets a reference to a single bit or to a subsection of the bit-slice,
 	/// without bounds checking.
@@ -528,17 +528,17 @@ where
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_bitptr()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_ptr(&self) -> BitPtr<Const, T, O> {
-		self.as_bitptr()
-	}
+	pub fn as_ptr(&self) -> BitPtr<Const, T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.as_mut_bitptr()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn as_mut_ptr(&mut self) -> BitPtr<Mut, T, O> {
-		self.as_mut_bitptr()
-	}
+	pub fn as_mut_ptr(&mut self) -> BitPtr<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Produces a range of bit-pointers to each bit in the bit-slice.
 	///
@@ -554,9 +554,9 @@ where
 	/// [`.as_bitptr_range()`]: Self::as_bitptr_range
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn as_ptr_range(&self) -> Range<BitPtr<Const, T, O>> {
-		self.as_bitptr_range().into_range()
-	}
+	pub fn as_ptr_range(&self) -> Range<BitPtr<Const, T, O>> { unreachable!() 
+
+}
 
 	/// Produces a range of mutable bit-pointers to each bit in the bit-slice.
 	///
@@ -572,9 +572,9 @@ where
 	/// [`.as_mut_bitptr_range()`]: Self::as_mut_bitptr_range
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn as_mut_ptr_range(&mut self) -> Range<BitPtr<Mut, T, O>> {
-		self.as_mut_bitptr_range().into_range()
-	}
+	pub fn as_mut_ptr_range(&mut self) -> Range<BitPtr<Mut, T, O>> { unreachable!() 
+
+}
 
 	/// Exchanges the bit values at two indices.
 	///
@@ -596,14 +596,14 @@ where
 	/// assert_eq!(bits, bits![1, 0]);
 	/// ```
 	#[inline]
-	pub fn swap(&mut self, a: usize, b: usize) {
-		let bounds = 0 .. self.len();
-		self.assert_in_bounds(a, bounds.clone());
-		self.assert_in_bounds(b, bounds);
-		unsafe {
-			self.swap_unchecked(a, b);
-		}
-	}
+	pub fn swap(&mut self, a: usize, b: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Reverses the order of bits in a bit-slice.
 	///
@@ -621,14 +621,14 @@ where
 	/// assert_eq!(bits, bits![1, 0, 0, 1, 1, 0, 1, 0, 0]);
 	/// ```
 	#[inline]
-	pub fn reverse(&mut self) {
-		let mut iter = self.as_mut_bitptr_range();
-		while let (Some(a), Some(b)) = (iter.next(), iter.next_back()) {
-			unsafe {
-				crate::ptr::swap(a, b);
-			}
-		}
-	}
+	pub fn reverse(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Produces an iterator over each bit in the bit-slice.
 	///
@@ -703,9 +703,9 @@ where
 	///
 	/// [`.remove_alias()`]: crate::slice::IterMut::remove_alias
 	#[inline]
-	pub fn iter_mut(&mut self) -> IterMut<T, O> {
-		IterMut::new(self)
-	}
+	pub fn iter_mut(&mut self) -> IterMut<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over consecutive windowing subslices in a bit-slice.
 	///
@@ -735,9 +735,9 @@ where
 	/// assert!(iter.next().is_none());
 	/// ```
 	#[inline]
-	pub fn windows(&self, size: usize) -> Windows<T, O> {
-		Windows::new(self, size)
-	}
+	pub fn windows(&self, size: usize) -> Windows<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping subslices of a bit-slice.
 	///
@@ -877,9 +877,9 @@ where
 	/// [`.rchunks_exact()`]: Self::rchunks_exact
 	/// [`.remainder()`]: crate::slice::ChunksExact::remainder
 	#[inline]
-	pub fn chunks_exact(&self, chunk_size: usize) -> ChunksExact<T, O> {
-		ChunksExact::new(self, chunk_size)
-	}
+	pub fn chunks_exact(&self, chunk_size: usize) -> ChunksExact<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping mutable subslices of a bit-slice.
 	///
@@ -938,9 +938,9 @@ where
 	pub fn chunks_exact_mut(
 		&mut self,
 		chunk_size: usize,
-	) -> ChunksExactMut<T, O> {
-		ChunksExactMut::new(self, chunk_size)
-	}
+	) -> ChunksExactMut<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping subslices of a bit-slice, from the back
 	/// edge.
@@ -984,9 +984,9 @@ where
 	/// [`.rchunks_exact()`]: Self::rchunks_exact
 	/// [`.rchunks_mut()`]: Self::rchunks_mut
 	#[inline]
-	pub fn rchunks(&self, chunk_size: usize) -> RChunks<T, O> {
-		RChunks::new(self, chunk_size)
-	}
+	pub fn rchunks(&self, chunk_size: usize) -> RChunks<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping mutable subslices of a bit-slice, from the
 	/// back edge.
@@ -1035,9 +1035,9 @@ where
 	/// [`.rchunks_exact_mut()`]: Self::rchunks_exact_mut
 	/// [`.remove_alias()`]: crate::slice::RChunksMut::remove_alias
 	#[inline]
-	pub fn rchunks_mut(&mut self, chunk_size: usize) -> RChunksMut<T, O> {
-		RChunksMut::new(self, chunk_size)
-	}
+	pub fn rchunks_mut(&mut self, chunk_size: usize) -> RChunksMut<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping subslices of a bit-slice, from the back
 	/// edge.
@@ -1082,9 +1082,9 @@ where
 	/// [`.rchunks_exact_mut()`]: Self::rchunks_exact_mut
 	/// [`.remainder()`]: crate::slice::RChunksExact::remainder
 	#[inline]
-	pub fn rchunks_exact(&self, chunk_size: usize) -> RChunksExact<T, O> {
-		RChunksExact::new(self, chunk_size)
-	}
+	pub fn rchunks_exact(&self, chunk_size: usize) -> RChunksExact<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping mutable subslices of a bit-slice, from the
 	/// back edge.
@@ -1140,9 +1140,9 @@ where
 	pub fn rchunks_exact_mut(
 		&mut self,
 		chunk_size: usize,
-	) -> RChunksExactMut<T, O> {
-		RChunksExactMut::new(self, chunk_size)
-	}
+	) -> RChunksExactMut<T, O> { unreachable!() 
+
+}
 
 	/// Splits a bit-slice in two parts at an index.
 	///
@@ -1185,10 +1185,10 @@ where
 	/// assert_eq!(b, bits![1; 3]);
 	/// ```
 	#[inline]
-	pub fn split_at(&self, mid: usize) -> (&Self, &Self) {
-		self.assert_in_bounds(mid, 0 ..= self.len());
-		unsafe { self.split_at_unchecked(mid) }
-	}
+	pub fn split_at(&self, mid: usize) -> (&Self, &Self) { unreachable!() 
+
+
+}
 
 	/// Splits a mutable bit-slice in two parts at an index.
 	///
@@ -1244,10 +1244,10 @@ where
 	pub fn split_at_mut(
 		&mut self,
 		mid: usize,
-	) -> (&mut BitSlice<T::Alias, O>, &mut BitSlice<T::Alias, O>) {
-		self.assert_in_bounds(mid, 0 ..= self.len());
-		unsafe { self.split_at_unchecked_mut(mid) }
-	}
+	) -> (&mut BitSlice<T::Alias, O>, &mut BitSlice<T::Alias, O>) { unreachable!() 
+
+
+}
 
 	/// Iterates over subslices separated by bits that match a predicate. The
 	/// matched bit is *not* contained in the yielded bit-slices.
@@ -1325,9 +1325,9 @@ where
 	/// [`.split_mut()`]: Self::split_mut
 	#[inline]
 	pub fn split<F>(&self, pred: F) -> Split<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		Split::new(self, pred)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate. The matched bit is *not* contained in the yielded bit-slices.
@@ -1379,9 +1379,9 @@ where
 	/// [`.splitn_mut()`]: Self::splitn_mut
 	#[inline]
 	pub fn split_mut<F>(&mut self, pred: F) -> SplitMut<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		SplitMut::new(self.alias_mut(), pred)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over subslices separated by bits that match a predicate. Unlike
 	/// `.split()`, this *does* include the matching bit as the last bit in the
@@ -1422,9 +1422,9 @@ where
 	/// [`.split_inclusive_mut()`]: Self::split_inclusive_mut
 	#[inline]
 	pub fn split_inclusive<F>(&self, pred: F) -> SplitInclusive<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		SplitInclusive::new(self, pred)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate. Unlike `.split_mut()`, this *does* include the matching bit
@@ -1477,9 +1477,9 @@ where
 	) -> SplitInclusiveMut<T, O, F>
 	where
 		F: FnMut(usize, &bool) -> bool,
-	{
-		SplitInclusiveMut::new(self.alias_mut(), pred)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Iterates over subslices separated by bits that match a predicate, from
 	/// the back edge. The matched bit is *not* contained in the yielded
@@ -1555,9 +1555,9 @@ where
 	/// [`.split()`]: Self::split
 	#[inline]
 	pub fn rsplit<F>(&self, pred: F) -> RSplit<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		RSplit::new(self, pred)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate, from the back. The matched bit is *not* contained in the
@@ -1607,9 +1607,9 @@ where
 	/// [`.split_mut()`]: Self::split_mut
 	#[inline]
 	pub fn rsplit_mut<F>(&mut self, pred: F) -> RSplitMut<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		RSplitMut::new(self.alias_mut(), pred)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over subslices separated by bits that match a predicate, giving
 	/// up after yielding `n` times. The `n`th yield contains the rest of the
@@ -1652,9 +1652,9 @@ where
 	/// [`.splitn_mut()`]: Self::splitn_mut
 	#[inline]
 	pub fn splitn<F>(&self, n: usize, pred: F) -> SplitN<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		SplitN::new(self, pred, n)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate, giving up after yielding `n` times. The `n`th yield contains
@@ -1704,9 +1704,9 @@ where
 	/// [`.splitn()`]: Self::splitn
 	#[inline]
 	pub fn splitn_mut<F>(&mut self, n: usize, pred: F) -> SplitNMut<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		SplitNMut::new(self.alias_mut(), pred, n)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate from the back edge, giving up after yielding `n` times. The
@@ -1750,9 +1750,9 @@ where
 	/// [`.splitn()`]: Self::splitn
 	#[inline]
 	pub fn rsplitn<F>(&self, n: usize, pred: F) -> RSplitN<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		RSplitN::new(self, pred, n)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Iterates over mutable subslices separated by bits that match a
 	/// predicate from the back edge, giving up after yielding `n` times. The
@@ -1803,9 +1803,9 @@ where
 	/// [`.splitn_mut()`]: Self::splitn_mut
 	#[inline]
 	pub fn rsplitn_mut<F>(&mut self, n: usize, pred: F) -> RSplitNMut<T, O, F>
-	where F: FnMut(usize, &bool) -> bool {
-		RSplitNMut::new(self.alias_mut(), pred, n)
-	}
+	where F: FnMut(usize, &bool) -> bool { unreachable!() 
+
+}
 
 	/// Tests if the bit-slice contains the given sequence anywhere within it.
 	///
@@ -1832,10 +1832,10 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.len() >= other.len()
-			&& self.windows(other.len()).any(|window| window == other)
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Tests if the bit-slice begins with the given sequence.
 	///
@@ -1872,11 +1872,11 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.get(.. needle.len())
-			.map(|slice| slice == needle)
-			.unwrap_or(false)
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	/// Tests if the bit-slice ends with the given sequence.
 	///
@@ -1913,11 +1913,11 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.get(self.len() - needle.len() ..)
-			.map(|slice| slice == needle)
-			.unwrap_or(false)
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	/// Removes a prefix bit-slice, if present.
 	///
@@ -1955,14 +1955,14 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		if self.starts_with(prefix) {
-			self.get(prefix.len() ..)
-		}
-		else {
-			None
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Removes a suffix bit-slice, if present.
 	///
@@ -2000,14 +2000,14 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		if self.ends_with(suffix) {
-			self.get(.. self.len() - suffix.len())
-		}
-		else {
-			None
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Rotates the contents of a bit-slice to the left (towards the zero
 	/// index).
@@ -2082,29 +2082,29 @@ where
 	/// assert_eq!(bits, bits![1, 0, 0, 0, 1, 1]);
 	/// ```
 	#[inline]
-	pub fn rotate_right(&mut self, mut by: usize) {
-		let len = self.len();
-		assert!(
-			by <= len,
-			"bit-slices cannot be rotated by more than their length",
-		);
-		if by == 0 || by == len {
-			return;
-		}
-		let mut tmp = BitArray::<usize, O>::ZERO;
-		while by > 0 {
-			let shamt = cmp::min(mem::bits_of::<usize>(), by);
-			let mid = len - shamt;
-			unsafe {
-				let tmp_bits = tmp.get_unchecked_mut(.. shamt);
-				tmp_bits.clone_from_bitslice(self.get_unchecked(mid ..));
-				self.copy_within_unchecked(.. mid, shamt);
-				self.get_unchecked_mut(.. shamt)
-					.clone_from_bitslice(tmp_bits);
-			}
-			by -= shamt;
-		}
-	}
+	pub fn rotate_right(&mut self, mut by: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Fills the bit-slice with a given bit.
 	///
@@ -2168,13 +2168,13 @@ where
 	/// ```
 	#[inline]
 	pub fn fill_with<F>(&mut self, mut func: F)
-	where F: FnMut(usize) -> bool {
-		for (idx, ptr) in self.as_mut_bitptr_range().enumerate() {
-			unsafe {
-				ptr.write(func(idx));
-			}
-		}
-	}
+	where F: FnMut(usize) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
@@ -2184,17 +2184,17 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.clone_from_bitslice(src);
-	}
+	{ unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	#[deprecated = "use `.copy_from_bitslice()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn copy_from_slice(&mut self, src: &Self) {
-		self.copy_from_bitslice(src)
-	}
+	pub fn copy_from_slice(&mut self, src: &Self) { unreachable!() 
+
+}
 
 	/// Copies a span of bits to another location in the bit-slice.
 	///
@@ -2226,17 +2226,17 @@ where
 	/// ```
 	#[inline]
 	pub fn copy_within<R>(&mut self, src: R, dest: usize)
-	where R: RangeExt<usize> {
-		let len = self.len();
-		let src = src.normalize(0, len);
-		self.assert_in_bounds(src.start, 0 .. len);
-		self.assert_in_bounds(src.end, 0 ..= len);
-		self.assert_in_bounds(dest, 0 .. len);
-		self.assert_in_bounds(dest + src.len(), 0 ..= len);
-		unsafe {
-			self.copy_within_unchecked(src, dest);
-		}
-	}
+	where R: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[deprecated = "use `.swap_with_bitslice()` instead"]
@@ -2245,9 +2245,9 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.swap_with_bitslice(other);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Produces bit-slice view(s) with different underlying storage types.
 	///
@@ -2292,14 +2292,14 @@ where
 	/// [layout]: https://bitvecto-rs.github.io/bitvec/memory-layout.html
 	#[inline]
 	pub unsafe fn align_to<U>(&self) -> (&Self, &BitSlice<U, O>, &Self)
-	where U: BitStore {
-		let (l, c, r) = self.as_bitspan().align_to::<U>();
-		(
-			l.into_bitslice_ref(),
-			c.into_bitslice_ref(),
-			r.into_bitslice_ref(),
-		)
-	}
+	where U: BitStore { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Produces bit-slice view(s) with different underlying storage types.
 	///
@@ -2346,14 +2346,14 @@ where
 	pub unsafe fn align_to_mut<U>(
 		&mut self,
 	) -> (&mut Self, &mut BitSlice<U, O>, &mut Self)
-	where U: BitStore {
-		let (l, c, r) = self.as_mut_bitspan().align_to::<U>();
-		(
-			l.into_bitslice_mut(),
-			c.into_bitslice_mut(),
-			r.into_bitslice_mut(),
-		)
-	}
+	where U: BitStore { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -2365,9 +2365,9 @@ where
 	#[inline]
 	#[deprecated = "use `.to_bitvec()` instead"]
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub fn to_vec(&self) -> BitVec<T::Unalias, O> {
-		self.to_bitvec()
-	}
+	pub fn to_vec(&self) -> BitVec<T::Unalias, O> { unreachable!() 
+
+}
 
 	/// Creates a bit-vector by repeating a bit-slice `n` times.
 	///
@@ -2395,19 +2395,19 @@ where
 	/// bits![0, 1].repeat(BitSlice::<usize, Lsb0>::MAX_BITS);
 	/// ```
 	#[inline]
-	pub fn repeat(&self, n: usize) -> BitVec<T::Unalias, O> {
-		let len = self.len();
-		let total = len.checked_mul(n).expect("capacity overflow");
+	pub fn repeat(&self, n: usize) -> BitVec<T::Unalias, O> { unreachable!() 
 
-		let mut out = BitVec::repeat(false, total);
 
-		let iter = unsafe { out.chunks_exact_mut(len).remove_alias() };
-		for chunk in iter {
-			chunk.clone_from_bitslice(self);
-		}
 
-		out
-	}
+
+
+
+
+
+
+
+
+}
 
 	/* As of 1.56, the `concat` and `join` methods use still-unstable traits
 	 * to govern the collection of multiple subslices into one vector. These
@@ -2423,8 +2423,8 @@ pub fn from_ref<T, O>(elem: &T) -> &BitSlice<T, O>
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	BitSlice::from_element(elem)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -2434,8 +2434,8 @@ pub fn from_mut<T, O>(elem: &mut T) -> &mut BitSlice<T, O>
 where
 	T: BitStore,
 	O: BitOrder,
-{
-	BitSlice::from_element_mut(elem)
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -2447,8 +2447,8 @@ pub unsafe fn from_raw_parts<'a, T, O>(
 where
 	O: BitOrder,
 	T: 'a + BitStore,
-{
-	data.span(len).map(|bp| bp.into_bitslice_ref())
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -2460,8 +2460,8 @@ pub unsafe fn from_raw_parts_mut<'a, T, O>(
 where
 	O: BitOrder,
 	T: 'a + BitStore,
-{
-	data.span(len).map(|bp| bp.into_bitslice_mut())
+{ unreachable!() 
+
 }
 
 #[doc = include_str!("../../doc/slice/BitSliceIndex.md")]
@@ -2556,51 +2556,51 @@ where
 	type Mut = BitRef<'a, Mut, T, O>;
 
 	#[inline]
-	fn get(self, bits: &'a BitSlice<T, O>) -> Option<Self::Immut> {
-		if self < bits.len() {
-			Some(unsafe { self.get_unchecked(bits) })
-		}
-		else {
-			None
-		}
-	}
+	fn get(self, bits: &'a BitSlice<T, O>) -> Option<Self::Immut> { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[inline]
-	fn get_mut(self, bits: &'a mut BitSlice<T, O>) -> Option<Self::Mut> {
-		if self < bits.len() {
-			Some(unsafe { self.get_unchecked_mut(bits) })
-		}
-		else {
-			None
-		}
-	}
+	fn get_mut(self, bits: &'a mut BitSlice<T, O>) -> Option<Self::Mut> { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[inline]
-	unsafe fn get_unchecked(self, bits: &'a BitSlice<T, O>) -> Self::Immut {
-		bits.as_bitptr().add(self).as_ref().unwrap()
-	}
+	unsafe fn get_unchecked(self, bits: &'a BitSlice<T, O>) -> Self::Immut { unreachable!() 
+
+}
 
 	#[inline]
 	unsafe fn get_unchecked_mut(
 		self,
 		bits: &'a mut BitSlice<T, O>,
-	) -> Self::Mut {
-		bits.as_mut_bitptr().add(self).as_mut().unwrap()
-	}
+	) -> Self::Mut { unreachable!() 
+
+}
 
 	#[inline]
-	fn index(self, bits: &'a BitSlice<T, O>) -> Self::Immut {
-		self.get(bits).unwrap_or_else(|| {
-			panic!("index {} out of bounds: {}", self, bits.len())
-		})
-	}
+	fn index(self, bits: &'a BitSlice<T, O>) -> Self::Immut { unreachable!() 
+
+
+
+}
 
 	#[inline]
-	fn index_mut(self, bits: &'a mut BitSlice<T, O>) -> Self::Mut {
-		let len = bits.len();
-		self.get_mut(bits)
-			.unwrap_or_else(|| panic!("index {} out of bounds: {}", self, len))
-	}
+	fn index_mut(self, bits: &'a mut BitSlice<T, O>) -> Self::Mut { unreachable!() 
+
+
+
+}
 }
 
 /// Implements indexing on bit-slices by various range types.
@@ -2747,32 +2747,32 @@ where
 	type Mut = &'a mut BitSlice<T, O>;
 
 	#[inline]
-	fn get(self, bits: Self::Immut) -> Option<Self::Immut> {
-		Some(bits)
-	}
+	fn get(self, bits: Self::Immut) -> Option<Self::Immut> { unreachable!() 
+
+}
 
 	#[inline]
-	fn get_mut(self, bits: Self::Mut) -> Option<Self::Mut> {
-		Some(bits)
-	}
+	fn get_mut(self, bits: Self::Mut) -> Option<Self::Mut> { unreachable!() 
+
+}
 
 	#[inline]
-	unsafe fn get_unchecked(self, bits: Self::Immut) -> Self::Immut {
-		bits
-	}
+	unsafe fn get_unchecked(self, bits: Self::Immut) -> Self::Immut { unreachable!() 
+
+}
 
 	#[inline]
-	unsafe fn get_unchecked_mut(self, bits: Self::Mut) -> Self::Mut {
-		bits
-	}
+	unsafe fn get_unchecked_mut(self, bits: Self::Mut) -> Self::Mut { unreachable!() 
+
+}
 
 	#[inline]
-	fn index(self, bits: Self::Immut) -> Self::Immut {
-		bits
-	}
+	fn index(self, bits: Self::Immut) -> Self::Immut { unreachable!() 
+
+}
 
 	#[inline]
-	fn index_mut(self, bits: Self::Mut) -> Self::Mut {
-		bits
-	}
+	fn index_mut(self, bits: Self::Mut) -> Self::Mut { unreachable!() 
+
+}
 }

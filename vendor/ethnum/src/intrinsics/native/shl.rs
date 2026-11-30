@@ -4,18 +4,18 @@ use crate::uint::U256;
 use core::mem::MaybeUninit;
 
 #[inline]
-pub fn shl2(r: &mut U256, a: u32) {
-    debug_assert!(a < 256, "shl intrinsic called with overflowing shift");
+pub fn shl2(r: &mut U256, a: u32) { unreachable!() 
 
-    let (hi, lo) = if a == 0 {
-        return;
-    } else if a < 128 {
-        ((r.high() << a) | (r.low() >> (128 - a)), r.low() << a)
-    } else {
-        (r.low() << (a & 0x7f), 0)
-    };
 
-    *r = U256::from_words(hi, lo);
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]

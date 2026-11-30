@@ -42,16 +42,16 @@ pub trait AstNode {
     fn clone_for_update(&self) -> Self
     where
         Self: Sized,
-    {
-        Self::cast(self.syntax().clone_for_update()).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     fn clone_subtree(&self) -> Self
     where
         Self: Sized,
-    {
-        Self::cast(self.syntax().clone_subtree()).unwrap()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A "pointer" to a [`SyntaxNode`], via location in the source code.
@@ -70,16 +70,16 @@ impl<L: Language> SyntaxNodePtr<L> {
     /// Returns a [`SyntaxNodePtr`] for the node.
     ///
     /// Panics if the provided node is mutable
-    pub fn new(node: &SyntaxNode<L>) -> Self {
-        assert!(!node.is_mutable(), "tree is mutable");
-        Self { kind: node.kind(), range: node.text_range() }
-    }
+    pub fn new(node: &SyntaxNode<L>) -> Self { unreachable!() 
+
+
+}
 
     /// Like [`Self::try_to_node`] but panics instead of returning `None` on
     /// failure.
-    pub fn to_node(&self, root: &SyntaxNode<L>) -> SyntaxNode<L> {
-        self.try_to_node(root).unwrap_or_else(|| panic!("can't resolve {self:?} with {root:?}"))
-    }
+    pub fn to_node(&self, root: &SyntaxNode<L>) -> SyntaxNode<L> { unreachable!() 
+
+}
 
     /// "Dereferences" the pointer to get the [`SyntaxNode`] it points to.
     ///
@@ -95,32 +95,32 @@ impl<L: Language> SyntaxNodePtr<L> {
     /// The complexity is linear in the depth of the tree and logarithmic in
     /// tree width. As most trees are shallow, thinking about this as
     /// `O(log(N))` in the size of the tree is not too wrong!
-    pub fn try_to_node(&self, root: &SyntaxNode<L>) -> Option<SyntaxNode<L>> {
-        assert!(!root.is_mutable(), "tree is mutable");
-        if root.parent().is_some() {
-            return None;
-        }
-        successors(Some(root.clone()), |node| node.child_or_token_at_range(self.range)?.into_node())
-            .find(|it| it.text_range() == self.range && it.kind() == self.kind)
-    }
+    pub fn try_to_node(&self, root: &SyntaxNode<L>) -> Option<SyntaxNode<L>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Casts this to an [`AstPtr`] to the given node type if possible.
-    pub fn cast<N: AstNode<Language = L>>(self) -> Option<AstPtr<N>> {
-        if !N::can_cast(self.kind) {
-            return None;
-        }
-        Some(AstPtr { raw: self })
-    }
+    pub fn cast<N: AstNode<Language = L>>(self) -> Option<AstPtr<N>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the kind of the syntax node this points to.
-    pub fn kind(&self) -> L::Kind {
-        self.kind
-    }
+    pub fn kind(&self) -> L::Kind { unreachable!() 
+
+}
 
     /// Returns the range of the syntax node this points to.
-    pub fn text_range(&self) -> TextRange {
-        self.range
-    }
+    pub fn text_range(&self) -> TextRange { unreachable!() 
+
+}
 }
 
 /// Like [`SyntaxNodePtr`], but remembers the type of node.
@@ -137,67 +137,67 @@ impl<N: AstNode> AstPtr<N> {
     /// Returns an [`AstPtr`] for the node.
     ///
     /// Panics if the provided node is mutable
-    pub fn new(node: &N) -> Self {
-        // The above mentioned panic is handled by SyntaxNodePtr
-        Self { raw: SyntaxNodePtr::new(node.syntax()) }
-    }
+    pub fn new(node: &N) -> Self { unreachable!() 
+
+
+}
 
     /// Like `Self::try_to_node` but panics on failure.
-    pub fn to_node(&self, root: &SyntaxNode<N::Language>) -> N {
-        self.try_to_node(root).unwrap_or_else(|| panic!("can't resolve {self:?} with {root:?}"))
-    }
+    pub fn to_node(&self, root: &SyntaxNode<N::Language>) -> N { unreachable!() 
+
+}
 
     /// Given the root node containing the node `n` that `self` is a pointer to,
     /// returns `n` if possible. Panics if `root` is mutable. See [`SyntaxNodePtr::try_to_node`].
-    pub fn try_to_node(&self, root: &SyntaxNode<N::Language>) -> Option<N> {
-        // The above mentioned panic is handled by SyntaxNodePtr
-        N::cast(self.raw.try_to_node(root)?)
-    }
+    pub fn try_to_node(&self, root: &SyntaxNode<N::Language>) -> Option<N> { unreachable!() 
+
+
+}
 
     /// Returns the underlying [`SyntaxNodePtr`].
-    pub fn syntax_node_ptr(&self) -> SyntaxNodePtr<N::Language> {
-        self.raw.clone()
-    }
+    pub fn syntax_node_ptr(&self) -> SyntaxNodePtr<N::Language> { unreachable!() 
+
+}
 
     /// Casts this to an [`AstPtr`] to the given node type if possible.
-    pub fn cast<U: AstNode<Language = N::Language>>(self) -> Option<AstPtr<U>> {
-        if !U::can_cast(self.raw.kind) {
-            return None;
-        }
-        Some(AstPtr { raw: self.raw })
-    }
+    pub fn cast<U: AstNode<Language = N::Language>>(self) -> Option<AstPtr<U>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N: AstNode> fmt::Debug for AstPtr<N> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AstPtr").field("raw", &self.raw).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<N: AstNode> Clone for AstPtr<N> {
-    fn clone(&self) -> Self {
-        Self { raw: self.raw.clone() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<N: AstNode> PartialEq for AstPtr<N> {
-    fn eq(&self, other: &AstPtr<N>) -> bool {
-        self.raw == other.raw
-    }
+    fn eq(&self, other: &AstPtr<N>) -> bool { unreachable!() 
+
+}
 }
 
 impl<N: AstNode> Eq for AstPtr<N> {}
 
 impl<N: AstNode> Hash for AstPtr<N> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.raw.hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<N: AstNode> From<AstPtr<N>> for SyntaxNodePtr<N::Language> {
-    fn from(ptr: AstPtr<N>) -> SyntaxNodePtr<N::Language> {
-        ptr.raw
-    }
+    fn from(ptr: AstPtr<N>) -> SyntaxNodePtr<N::Language> { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -207,33 +207,33 @@ pub struct AstChildren<N: AstNode> {
 }
 
 impl<N: AstNode> AstChildren<N> {
-    fn new(parent: &SyntaxNode<N::Language>) -> Self {
-        AstChildren { inner: parent.children(), ph: PhantomData }
-    }
+    fn new(parent: &SyntaxNode<N::Language>) -> Self { unreachable!() 
+
+}
 }
 
 impl<N: AstNode> Iterator for AstChildren<N> {
     type Item = N;
-    fn next(&mut self) -> Option<N> {
-        self.inner.find_map(N::cast)
-    }
+    fn next(&mut self) -> Option<N> { unreachable!() 
+
+}
 }
 
 pub mod support {
     use super::{AstChildren, AstNode};
     use crate::{Language, SyntaxNode, SyntaxToken};
 
-    pub fn child<N: AstNode>(parent: &SyntaxNode<N::Language>) -> Option<N> {
-        parent.children().find_map(N::cast)
-    }
+    pub fn child<N: AstNode>(parent: &SyntaxNode<N::Language>) -> Option<N> { unreachable!() 
 
-    pub fn children<N: AstNode>(parent: &SyntaxNode<N::Language>) -> AstChildren<N> {
-        AstChildren::new(parent)
-    }
+}
 
-    pub fn token<L: Language>(parent: &SyntaxNode<L>, kind: L::Kind) -> Option<SyntaxToken<L>> {
-        parent.children_with_tokens().filter_map(|it| it.into_token()).find(|it| it.kind() == kind)
-    }
+    pub fn children<N: AstNode>(parent: &SyntaxNode<N::Language>) -> AstChildren<N> { unreachable!() 
+
+}
+
+    pub fn token<L: Language>(parent: &SyntaxNode<L>, kind: L::Kind) -> Option<SyntaxToken<L>> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

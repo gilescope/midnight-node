@@ -405,10 +405,10 @@ pub trait SupportedKxGroup: Send + Sync + Debug {
     ///
     /// `rustls::ffdhe_groups` contains suitable values to return from this,
     /// for example [`rustls::ffdhe_groups::FFDHE2048`][crate::ffdhe_groups::FFDHE2048].
-    fn ffdhe_group(&self) -> Option<FfdheGroup<'static>> {
-        #[allow(deprecated)]
-        FfdheGroup::from_named_group(self.name())
-    }
+    fn ffdhe_group(&self) -> Option<FfdheGroup<'static>> { unreachable!() 
+
+
+}
 
     /// Named group the SupportedKxGroup operates in.
     ///
@@ -417,9 +417,9 @@ pub trait SupportedKxGroup: Send + Sync + Debug {
     fn name(&self) -> NamedGroup;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 
     /// Return `true` if this should be offered/selected with the given version.
     ///
@@ -588,10 +588,10 @@ pub trait ActiveKeyExchange: Send + Sync {
     ///
     /// `rustls::ffdhe_groups` contains suitable values to return from this,
     /// for example [`rustls::ffdhe_groups::FFDHE2048`][crate::ffdhe_groups::FFDHE2048].
-    fn ffdhe_group(&self) -> Option<FfdheGroup<'static>> {
-        #[allow(deprecated)]
-        FfdheGroup::from_named_group(self.group())
-    }
+    fn ffdhe_group(&self) -> Option<FfdheGroup<'static>> { unreachable!() 
+
+
+}
 
     /// Return the group being used.
     fn group(&self) -> NamedGroup;
@@ -652,9 +652,9 @@ impl From<&[u8]> for SharedSecret {
 }
 
 impl From<Vec<u8>> for SharedSecret {
-    fn from(buf: Vec<u8>) -> Self {
-        Self { buf, offset: 0 }
-    }
+    fn from(buf: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 /// This function returns a [`CryptoProvider`] that uses
@@ -692,8 +692,8 @@ impl From<Vec<u8>> for SharedSecret {
 /// ```
 #[cfg(all(feature = "aws_lc_rs", any(feature = "fips", rustls_docsrs)))]
 #[cfg_attr(rustls_docsrs, doc(cfg(feature = "fips")))]
-pub fn default_fips_provider() -> CryptoProvider {
-    aws_lc_rs::default_provider()
+pub fn default_fips_provider() -> CryptoProvider { unreachable!() 
+
 }
 
 mod static_default {
@@ -718,11 +718,11 @@ mod static_default {
     #[cfg(not(feature = "std"))]
     pub(crate) fn install_default(
         default_provider: CryptoProvider,
-    ) -> Result<(), Arc<CryptoProvider>> {
-        PROCESS_DEFAULT_PROVIDER
-            .set(Box::new(Arc::new(default_provider)))
-            .map_err(|e| *e)
-    }
+    ) -> Result<(), Arc<CryptoProvider>> { unreachable!() 
+
+
+
+}
 
     pub(crate) fn get_default() -> Option<&'static Arc<CryptoProvider>> {
         PROCESS_DEFAULT_PROVIDER.get()

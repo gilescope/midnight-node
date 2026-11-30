@@ -450,9 +450,9 @@ impl ConstantTimeEq for FieldElement5x52 {
 }
 
 impl Zeroize for FieldElement5x52 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

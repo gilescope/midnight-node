@@ -165,12 +165,12 @@ pub enum ABIArgSlot {
 
 impl ABIArgSlot {
     /// The type of the value that will be stored in this slot.
-    pub fn get_type(&self) -> ir::Type {
-        match self {
-            ABIArgSlot::Reg { ty, .. } => *ty,
-            ABIArgSlot::Stack { ty, .. } => *ty,
-        }
-    }
+    pub fn get_type(&self) -> ir::Type { unreachable!() 
+
+
+
+
+}
 }
 
 /// A vector of `ABIArgSlot`s. Inline capacity for one element because basically
@@ -247,16 +247,16 @@ impl ABIArg {
         ty: ir::Type,
         extension: ir::ArgumentExtension,
         purpose: ir::ArgumentPurpose,
-    ) -> ABIArg {
-        ABIArg::Slots {
-            slots: smallvec![ABIArgSlot::Stack {
-                offset,
-                ty,
-                extension,
-            }],
-            purpose,
-        }
-    }
+    ) -> ABIArg { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Are we computing information about arguments or return values? Much of the
@@ -601,9 +601,9 @@ pub trait ABIMachineSpec {
 
     /// Get the exception payload registers, if any, for a calling
     /// convention.
-    fn exception_payload_regs(_call_conv: isa::CallConv) -> &'static [Reg] {
-        &[]
-    }
+    fn exception_payload_regs(_call_conv: isa::CallConv) -> &'static [Reg] { unreachable!() 
+
+}
 }
 
 /// Out-of-line data for calls, to keep the size of `Inst` down.
@@ -742,14 +742,14 @@ impl SigData {
     }
 
     /// Get calling convention used.
-    pub fn call_conv(&self) -> isa::CallConv {
-        self.call_conv
-    }
+    pub fn call_conv(&self) -> isa::CallConv { unreachable!() 
+
+}
 
     /// The index of the stack-return-value-area argument, if any.
-    pub fn stack_ret_arg(&self) -> Option<u16> {
-        self.stack_ret_arg
-    }
+    pub fn stack_ret_arg(&self) -> Option<u16> { unreachable!() 
+
+}
 }
 
 /// A (mostly) deduplicated set of ABI signatures.
@@ -978,9 +978,9 @@ impl SigSet {
     }
 
     /// Get information specifying how to pass one argument.
-    pub fn get_arg(&self, sig: Sig, idx: usize) -> ABIArg {
-        self.args(sig)[idx].clone()
-    }
+    pub fn get_arg(&self, sig: Sig, idx: usize) -> ABIArg { unreachable!() 
+
+}
 
     /// Get this signature's ABI returns.
     pub fn rets(&self, sig: Sig) -> &[ABIArg] {
@@ -992,9 +992,9 @@ impl SigSet {
     }
 
     /// Get information specifying how to pass one return value.
-    pub fn get_ret(&self, sig: Sig, idx: usize) -> ABIArg {
-        self.rets(sig)[idx].clone()
-    }
+    pub fn get_ret(&self, sig: Sig, idx: usize) -> ABIArg { unreachable!() 
+
+}
 
     /// Get the number of arguments expected.
     pub fn num_args(&self, sig: Sig) -> usize {
@@ -1086,14 +1086,14 @@ impl FrameLayout {
     ///
     /// This method does not currently support vector-class callee-save
     /// registers because no current backend has them.
-    pub fn clobbered_callee_saves_by_class(&self) -> (&[Writable<RealReg>], &[Writable<RealReg>]) {
-        let (ints, floats) = self.clobbered_callee_saves.split_at(
-            self.clobbered_callee_saves
-                .partition_point(|r| r.to_reg().class() == RegClass::Int),
-        );
-        debug_assert!(floats.iter().all(|r| r.to_reg().class() == RegClass::Float));
-        (ints, floats)
-    }
+    pub fn clobbered_callee_saves_by_class(&self) -> (&[Writable<RealReg>], &[Writable<RealReg>]) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The size of FP to SP while the frame is active (not during prologue
     /// setup or epilogue tear down).
@@ -1487,9 +1487,9 @@ impl<M: ABIMachineSpec> Callee<M> {
     }
 
     /// Get the return area pointer register, if any.
-    pub fn ret_area_ptr(&self) -> Option<Reg> {
-        self.ret_area_ptr
-    }
+    pub fn ret_area_ptr(&self) -> Option<Reg> { unreachable!() 
+
+}
 
     /// Accumulate outgoing arguments.
     ///
@@ -1517,9 +1517,9 @@ impl<M: ABIMachineSpec> Callee<M> {
     }
 
     /// Get the calling convention implemented by this ABI object.
-    pub fn call_conv(&self) -> isa::CallConv {
-        self.call_conv
-    }
+    pub fn call_conv(&self) -> isa::CallConv { unreachable!() 
+
+}
 
     /// Get the ABI-dependent MachineEnv for managing register allocation.
     pub fn machine_env(&self) -> &MachineEnv {
@@ -2136,10 +2136,10 @@ impl<M: ABIMachineSpec> Callee<M> {
     }
 
     /// Produce an instruction that computes a dynamic stackslot address.
-    pub fn dynamic_stackslot_addr(&self, slot: DynamicStackSlot, into_reg: Writable<Reg>) -> M::I {
-        let stack_off = self.dynamic_stackslots[slot] as i64;
-        M::gen_get_stack_addr(StackAMode::Slot(stack_off), into_reg)
-    }
+    pub fn dynamic_stackslot_addr(&self, slot: DynamicStackSlot, into_reg: Writable<Reg>) -> M::I { unreachable!() 
+
+
+}
 
     /// Get an `args` pseudo-inst, if any, that should appear at the
     /// very top of the function body prior to regalloc.

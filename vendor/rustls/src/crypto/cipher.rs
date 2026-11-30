@@ -35,9 +35,9 @@ pub trait Tls13AeadAlgorithm: Send + Sync {
     ) -> Result<ConnectionTrafficSecrets, UnsupportedOperationError>;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Factory trait for building `MessageEncrypter` and `MessageDecrypter` for a TLS1.2 cipher suite.
@@ -81,9 +81,9 @@ pub trait Tls12AeadAlgorithm: Send + Sync + 'static {
     ) -> Result<ConnectionTrafficSecrets, UnsupportedOperationError>;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// An error indicating that the AEAD algorithm does not support the requested operation.
@@ -199,9 +199,9 @@ impl From<[u8; NONCE_LEN]> for Iv {
 }
 
 impl AsRef<[u8]> for Iv {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// A nonce.  This is unique for all messages on a connection.

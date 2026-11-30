@@ -153,9 +153,9 @@ where
         self.inserter.data_flow_graph()
     }
 
-    fn data_flow_graph_mut(&mut self) -> &mut DataFlowGraph {
-        self.inserter.data_flow_graph_mut()
-    }
+    fn data_flow_graph_mut(&mut self) -> &mut DataFlowGraph { unreachable!() 
+
+}
 
     fn build(mut self, data: InstructionData, ctrl_typevar: Type) -> (Inst, &'f mut DataFlowGraph) {
         let inst;

@@ -374,18 +374,18 @@ where
 
 impl<T> Slab<T> {
     /// Returns a new slab with the default configuration parameters.
-    pub fn new() -> Self {
-        Self::new_with_config()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Returns a new slab with the provided configuration parameters.
-    pub fn new_with_config<C: cfg::Config>() -> Slab<T, C> {
-        C::validate();
-        Slab {
-            shards: shard::Array::new(),
-            _cfg: PhantomData,
-        }
-    }
+    pub fn new_with_config<C: cfg::Config>() -> Slab<T, C> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, C: cfg::Config> Slab<T, C> {
@@ -417,17 +417,17 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// let key = slab.insert("hello world").unwrap();
     /// assert_eq!(slab.get(key).unwrap(), "hello world");
     /// ```
-    pub fn insert(&self, value: T) -> Option<usize> {
-        let (tid, shard) = self.shards.current();
-        test_println!("insert {:?}", tid);
-        let mut value = Some(value);
-        shard
-            .init_with(|idx, slot| {
-                let gen = slot.insert(&mut value)?;
-                Some(gen.pack(idx))
-            })
-            .map(|idx| tid.pack(idx))
-    }
+    pub fn insert(&self, value: T) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a handle to a vacant entry allowing for further manipulation.
     ///
@@ -452,19 +452,19 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// assert_eq!(hello, slab.get(hello).unwrap().0);
     /// assert_eq!("hello", slab.get(hello).unwrap().1);
     /// ```
-    pub fn vacant_entry(&self) -> Option<VacantEntry<'_, T, C>> {
-        let (tid, shard) = self.shards.current();
-        test_println!("vacant_entry {:?}", tid);
-        shard.init_with(|idx, slot| {
-            let inner = slot.init()?;
-            let key = inner.generation().pack(tid.pack(idx));
-            Some(VacantEntry {
-                inner,
-                key,
-                _lt: PhantomData,
-            })
-        })
-    }
+    pub fn vacant_entry(&self) -> Option<VacantEntry<'_, T, C>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the value at the given index in the slab, returning `true` if a
     /// value was removed.
@@ -509,20 +509,20 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// assert!(!slab.contains(key));
     /// ```
     /// [`take`]: Slab::take
-    pub fn remove(&self, idx: usize) -> bool {
-        // The `Drop` impl for `Entry` calls `remove_local` or `remove_remote` based
-        // on where the guard was dropped from. If the dropped guard was the last one, this will
-        // call `Slot::remove_value` which actually clears storage.
-        let tid = C::unpack_tid(idx);
+    pub fn remove(&self, idx: usize) -> bool { unreachable!() 
 
-        test_println!("rm_deferred {:?}", tid);
-        let shard = self.shards.get(tid.as_usize());
-        if tid.is_current() {
-            shard.map(|shard| shard.remove_local(idx)).unwrap_or(false)
-        } else {
-            shard.map(|shard| shard.remove_remote(idx)).unwrap_or(false)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the value associated with the given key from the slab, returning
     /// it.
@@ -578,17 +578,17 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// assert!(!slab.contains(key));
     /// ```
     /// [`remove`]: Slab::remove
-    pub fn take(&self, idx: usize) -> Option<T> {
-        let tid = C::unpack_tid(idx);
+    pub fn take(&self, idx: usize) -> Option<T> { unreachable!() 
 
-        test_println!("rm {:?}", tid);
-        let shard = self.shards.get(tid.as_usize())?;
-        if tid.is_current() {
-            shard.take_local(idx)
-        } else {
-            shard.take_remote(idx)
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Return a reference to the value associated with the given key.
     ///
@@ -605,22 +605,22 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// assert_eq!(slab.get(key).unwrap(), "hello world");
     /// assert!(slab.get(12345).is_none());
     /// ```
-    pub fn get(&self, key: usize) -> Option<Entry<'_, T, C>> {
-        let tid = C::unpack_tid(key);
+    pub fn get(&self, key: usize) -> Option<Entry<'_, T, C>> { unreachable!() 
 
-        test_println!("get {:?}; current={:?}", tid, Tid::<C>::current());
-        let shard = self.shards.get(tid.as_usize())?;
-        shard.with_slot(key, |slot| {
-            let inner = slot.get(C::unpack_gen(key))?;
-            let value = ptr::NonNull::from(slot.value().as_ref().unwrap());
-            Some(Entry {
-                inner,
-                value,
-                shard,
-                key,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an owned reference to the value at the given index.
     ///
@@ -703,22 +703,22 @@ impl<T, C: cfg::Config> Slab<T, C> {
     ///
     /// [`get`]: Slab::get
     /// [`Arc`]: std::sync::Arc
-    pub fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedEntry<T, C>> {
-        let tid = C::unpack_tid(key);
+    pub fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedEntry<T, C>> { unreachable!() 
 
-        test_println!("get_owned {:?}; current={:?}", tid, Tid::<C>::current());
-        let shard = self.shards.get(tid.as_usize())?;
-        shard.with_slot(key, |slot| {
-            let inner = slot.get(C::unpack_gen(key))?;
-            let value = ptr::NonNull::from(slot.value().as_ref().unwrap());
-            Some(OwnedEntry {
-                inner,
-                value,
-                slab: self.clone(),
-                key,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the slab contains a value for the given key.
     ///
@@ -733,48 +733,48 @@ impl<T, C: cfg::Config> Slab<T, C> {
     /// slab.take(key).unwrap();
     /// assert!(!slab.contains(key));
     /// ```
-    pub fn contains(&self, key: usize) -> bool {
-        self.get(key).is_some()
-    }
+    pub fn contains(&self, key: usize) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over all the items in the slab.
     ///
     /// Because this iterator exclusively borrows the slab (i.e. it holds an
     /// `&mut Slab<T>`), elements will not be added or removed while the
     /// iteration is in progress.
-    pub fn unique_iter(&mut self) -> iter::UniqueIter<'_, T, C> {
-        let mut shards = self.shards.iter_mut();
+    pub fn unique_iter(&mut self) -> iter::UniqueIter<'_, T, C> { unreachable!() 
 
-        let (pages, slots) = match shards.next() {
-            Some(shard) => {
-                let mut pages = shard.iter();
-                let slots = pages.next().and_then(page::Shared::iter);
-                (pages, slots)
-            }
-            None => ([].iter(), None),
-        };
 
-        iter::UniqueIter {
-            shards,
-            pages,
-            slots,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Default for Slab<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug, C: cfg::Config> fmt::Debug for Slab<T, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Slab")
-            .field("shards", &self.shards)
-            .field("config", &C::debug())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 unsafe impl<T: Send, C: cfg::Config> Send for Slab<T, C> {}
@@ -784,9 +784,9 @@ unsafe impl<T: Sync, C: cfg::Config> Sync for Slab<T, C> {}
 
 impl<'a, T, C: cfg::Config> Entry<'a, T, C> {
     /// Returns the key used to access the guard.
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 
     #[inline(always)]
     fn value(&self) -> &T {
@@ -802,26 +802,26 @@ impl<'a, T, C: cfg::Config> Entry<'a, T, C> {
 impl<'a, T, C: cfg::Config> std::ops::Deref for Entry<'a, T, C> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        self.value()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a, T, C: cfg::Config> Drop for Entry<'a, T, C> {
-    fn drop(&mut self) {
-        let should_remove = unsafe {
-            // Safety: calling `slot::Guard::release` is unsafe, since the
-            // `Guard` value contains a pointer to the slot that may outlive the
-            // slab containing that slot. Here, the `Entry` guard owns a
-            // borrowed reference to the shard containing that slot, which
-            // ensures that the slot will not be dropped while this `Guard`
-            // exists.
-            self.inner.release()
-        };
-        if should_remove {
-            self.shard.clear_after_release(self.key)
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, C> fmt::Debug for Entry<'a, T, C>
@@ -829,9 +829,9 @@ where
     T: fmt::Debug,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, C> PartialEq<T> for Entry<'a, T, C>
@@ -839,9 +839,9 @@ where
     T: PartialEq<T>,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        self.value().eq(other)
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 // === impl VacantEntry ===
@@ -871,28 +871,28 @@ impl<'a, T, C: cfg::Config> VacantEntry<'a, T, C> {
     /// ```
     ///
     /// [`key`]: VacantEntry::key
-    pub fn insert(mut self, val: T) {
-        let value = unsafe {
-            // Safety: this `VacantEntry` only lives as long as the `Slab` it was
-            // borrowed from, so it cannot outlive the entry's slot.
-            self.inner.value_mut()
-        };
-        debug_assert!(
-            value.is_none(),
-            "tried to insert to a slot that already had a value!"
-        );
-        *value = Some(val);
-        let _released = unsafe {
-            // Safety: again, this `VacantEntry` only lives as long as the
-            // `Slab` it was borrowed from, so it cannot outlive the entry's
-            // slot.
-            self.inner.release()
-        };
-        debug_assert!(
-            !_released,
-            "removing a value before it was inserted should be a no-op"
-        )
-    }
+    pub fn insert(mut self, val: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the integer index at which this entry will be inserted.
     ///
@@ -915,9 +915,9 @@ impl<'a, T, C: cfg::Config> VacantEntry<'a, T, C> {
     /// assert_eq!(hello, slab.get(hello).unwrap().0);
     /// assert_eq!("hello", slab.get(hello).unwrap().1);
     /// ```
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 }
 // === impl OwnedEntry ===
 
@@ -926,9 +926,9 @@ where
     C: cfg::Config,
 {
     /// Returns the key used to access this guard
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 
     #[inline(always)]
     fn value(&self) -> &T {
@@ -947,36 +947,36 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        self.value()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, C> Drop for OwnedEntry<T, C>
 where
     C: cfg::Config,
 {
-    fn drop(&mut self) {
-        test_println!("drop OwnedEntry: try clearing data");
-        let should_clear = unsafe {
-            // Safety: calling `slot::Guard::release` is unsafe, since the
-            // `Guard` value contains a pointer to the slot that may outlive the
-            // slab containing that slot. Here, the `OwnedEntry` owns an `Arc`
-            // clone of the pool, which keeps it alive as long as the `OwnedEntry`
-            // exists.
-            self.inner.release()
-        };
-        if should_clear {
-            let shard_idx = Tid::<C>::from_packed(self.key);
-            test_println!("-> shard={:?}", shard_idx);
-            if let Some(shard) = self.slab.shards.get(shard_idx.as_usize()) {
-                shard.clear_after_release(self.key)
-            } else {
-                test_println!("-> shard={:?} does not exist! THIS IS A BUG", shard_idx);
-                debug_assert!(std::thread::panicking(), "[internal error] tried to drop an `OwnedEntry` to a slot on a shard that never existed!");
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, C> fmt::Debug for OwnedEntry<T, C>
@@ -984,9 +984,9 @@ where
     T: fmt::Debug,
     C: cfg::Config,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.value(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, C> PartialEq<T> for OwnedEntry<T, C>
@@ -994,9 +994,9 @@ where
     T: PartialEq<T>,
     C: cfg::Config,
 {
-    fn eq(&self, other: &T) -> bool {
-        *self.value() == *other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl<T, C> Sync for OwnedEntry<T, C>
@@ -1083,20 +1083,20 @@ impl<C: cfg::Config> Pack<C> for () {
 
     type Prev = ();
 
-    fn as_usize(&self) -> usize {
-        unreachable!()
-    }
-    fn from_usize(_val: usize) -> Self {
-        unreachable!()
-    }
+    fn as_usize(&self) -> usize { unreachable!() 
 
-    fn pack(&self, _to: usize) -> usize {
-        unreachable!()
-    }
+}
+    fn from_usize(_val: usize) -> Self { unreachable!() 
 
-    fn from_packed(_from: usize) -> Self {
-        unreachable!()
-    }
+}
+
+    fn pack(&self, _to: usize) -> usize { unreachable!() 
+
+}
+
+    fn from_packed(_from: usize) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

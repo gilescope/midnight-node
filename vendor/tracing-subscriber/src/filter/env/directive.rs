@@ -270,9 +270,9 @@ impl Default for Directive {
 }
 
 impl PartialOrd for Directive {
-    fn partial_cmp(&self, other: &Directive) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Directive) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Directive {
@@ -373,9 +373,9 @@ impl From<LevelFilter> for Directive {
 }
 
 impl From<Level> for Directive {
-    fn from(level: Level) -> Self {
-        LevelFilter::from_level(level).into()
-    }
+    fn from(level: Level) -> Self { unreachable!() 
+
+}
 }
 
 // === impl Dynamics ===

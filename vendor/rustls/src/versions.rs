@@ -15,9 +15,9 @@ pub struct SupportedProtocolVersion {
 }
 
 impl fmt::Debug for SupportedProtocolVersion {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.version.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// TLS1.2
@@ -53,17 +53,17 @@ pub(crate) struct EnabledVersions {
 }
 
 impl fmt::Debug for EnabledVersions {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut list = &mut f.debug_list();
-        #[cfg(feature = "tls12")]
-        if let Some(v) = self.tls12 {
-            list = list.entry(v);
-        }
-        if let Some(v) = self.tls13 {
-            list = list.entry(v);
-        }
-        list.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EnabledVersions {

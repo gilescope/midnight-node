@@ -39,68 +39,68 @@ use std::str::FromStr;
 pub struct PgCiText(pub String);
 
 impl Type<Postgres> for PgCiText {
-    fn type_info() -> PgTypeInfo {
-        // Since `citext` is enabled by an extension, it does not have a stable OID.
-        PgTypeInfo::with_name("citext")
-    }
+    fn type_info() -> PgTypeInfo { unreachable!() 
 
-    fn compatible(ty: &PgTypeInfo) -> bool {
-        <&str as Type<Postgres>>::compatible(ty)
-    }
+
+}
+
+    fn compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl Deref for PgCiText {
     type Target = str;
 
-    fn deref(&self) -> &Self::Target {
-        self.0.as_str()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl From<String> for PgCiText {
-    fn from(value: String) -> Self {
-        Self(value)
-    }
+    fn from(value: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PgCiText> for String {
-    fn from(value: PgCiText) -> Self {
-        value.0
-    }
+    fn from(value: PgCiText) -> Self { unreachable!() 
+
+}
 }
 
 impl FromStr for PgCiText {
     type Err = core::convert::Infallible;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(PgCiText(s.parse()?))
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl Display for PgCiText {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PgHasArrayType for PgCiText {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_citext")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-    fn array_compatible(ty: &PgTypeInfo) -> bool {
-        array_compatible::<&str>(ty)
-    }
+}
+
+    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for PgCiText {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        <&str as Encode<Postgres>>::encode(&**self, buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl Decode<'_, Postgres> for PgCiText {
-    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> {
-        Ok(PgCiText(value.as_str()?.to_owned()))
-    }
+    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 
+
+}
 }

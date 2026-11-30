@@ -86,10 +86,10 @@ where
     where
         T: Borrow<Q>,
         Q: Hash + Eq + Ord + ?Sized,
-    {
-        let (index, _, _) = self.inner.get_full(value)?;
-        Some(index)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Adds `value` to the [`IndexSet`].
     ///
@@ -132,13 +132,13 @@ where
 
     /// Returns `true` if `self` has no elements in common with `other`.
     /// This is equivalent to checking for an empty intersection.
-    pub fn is_disjoint(&self, other: &Self) -> bool {
-        if self.len() <= other.len() {
-            self.iter().all(move |value| !other.contains(value))
-        } else {
-            other.iter().all(move |value| !self.contains(value))
-        }
-    }
+    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the [`IndexSet`] is a subset of another,
     /// i.e., `other` contains at least all the values in `self`.
@@ -149,9 +149,9 @@ where
     /// Returns `true` if the [`IndexSet`] is a superset of another,
     /// i.e., `self` contains at least all the values in `other`.
     #[inline]
-    pub fn is_superset(&self, other: &Self) -> bool {
-        other.is_subset(self)
-    }
+    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Index<usize> for IndexSet<T>
@@ -224,9 +224,9 @@ impl<'a, T> Iterator for Iter<'a, T> {
 
 impl<'a, T> ExactSizeIterator for Iter<'a, T> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Iter<'a, T> {}
@@ -253,9 +253,9 @@ impl<T> Iterator for IntoIter<T> {
     type Item = T;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
@@ -265,9 +265,9 @@ impl<T> Iterator for IntoIter<T> {
 
 impl<T> ExactSizeIterator for IntoIter<T> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IntoIter<T> {}
@@ -280,9 +280,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serde::Serialize::serialize(&self.inner, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -293,24 +293,24 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'a>,
-    {
-        Ok(IndexSet {
-            inner: serde::Deserialize::deserialize(deserializer)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> PartialEq for IndexSet<T>
 where
     T: PartialEq + Hash + Ord,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.inner == other.inner
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-    fn ne(&self, other: &Self) -> bool {
-        self.inner != other.inner
-    }
+}
+
+    fn ne(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Eq for IndexSet<T> where T: Eq + Hash + Ord {}

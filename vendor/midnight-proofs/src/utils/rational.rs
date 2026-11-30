@@ -18,9 +18,9 @@ pub enum Rational<F> {
 }
 
 impl<F: Field> From<&Rational<F>> for Rational<F> {
-    fn from(val: &Rational<F>) -> Self {
-        *val
-    }
+    fn from(val: &Rational<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> From<&F> for Rational<F> {
@@ -36,244 +36,244 @@ impl<F: Field> From<F> for Rational<F> {
 }
 
 impl<F: Field> From<(F, F)> for Rational<F> {
-    fn from((numerator, denominator): (F, F)) -> Self {
-        Rational::Rational(numerator, denominator)
-    }
+    fn from((numerator, denominator): (F, F)) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> PartialEq for Rational<F> {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            // At least one side is directly zero.
-            (Self::Zero, Self::Zero) => true,
-            (Self::Zero, x) | (x, Self::Zero) => x.is_zero_vartime(),
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-            // One side is x/0 which maps to zero.
-            (Self::Rational(_, denominator), x) | (x, Self::Rational(_, denominator))
-                if denominator.is_zero_vartime() =>
-            {
-                x.is_zero_vartime()
-            }
 
-            // Okay, we need to do some actual math...
-            (Self::Trivial(lhs), Self::Trivial(rhs)) => lhs == rhs,
-            (Self::Trivial(x), Self::Rational(numerator, denominator))
-            | (Self::Rational(numerator, denominator), Self::Trivial(x)) => {
-                &(*x * denominator) == numerator
-            }
-            (
-                Self::Rational(lhs_numerator, lhs_denominator),
-                Self::Rational(rhs_numerator, rhs_denominator),
-            ) => *lhs_numerator * rhs_denominator == *lhs_denominator * rhs_numerator,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Eq for Rational<F> {}
 
 impl<F: Field> Neg for Rational<F> {
     type Output = Rational<F>;
-    fn neg(self) -> Self::Output {
-        match self {
-            Self::Zero => Self::Zero,
-            Self::Trivial(numerator) => Self::Trivial(-numerator),
-            Self::Rational(numerator, denominator) => Self::Rational(-numerator, denominator),
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F: Field> Neg for &Rational<F> {
     type Output = Rational<F>;
-    fn neg(self) -> Self::Output {
-        -*self
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add for Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: Rational<F>) -> Rational<F> {
-        match (self, rhs) {
-            // One side is directly zero.
-            (Self::Zero, _) => rhs,
-            (_, Self::Zero) => self,
+    fn add(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
 
-            // One side is x/0 which maps to zero.
-            (Self::Rational(_, denominator), other) | (other, Self::Rational(_, denominator))
-                if denominator.is_zero_vartime() =>
-            {
-                other
-            }
 
-            // Okay, we need to do some actual math...
-            (Self::Trivial(lhs), Self::Trivial(rhs)) => Self::Trivial(lhs + rhs),
-            (Self::Rational(numerator, denominator), Self::Trivial(other))
-            | (Self::Trivial(other), Self::Rational(numerator, denominator)) => {
-                Self::Rational(numerator + denominator * other, denominator)
-            }
-            (
-                Self::Rational(lhs_numerator, lhs_denominator),
-                Self::Rational(rhs_numerator, rhs_denominator),
-            ) => Self::Rational(
-                lhs_numerator * rhs_denominator + lhs_denominator * rhs_numerator,
-                lhs_denominator * rhs_denominator,
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Add<F> for Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: F) -> Rational<F> {
-        self + Self::Trivial(rhs)
-    }
+    fn add(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add<F> for &Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: F) -> Rational<F> {
-        *self + rhs
-    }
+    fn add(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add<&Rational<F>> for Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: &Self) -> Rational<F> {
-        self + *rhs
-    }
+    fn add(self, rhs: &Self) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add<Rational<F>> for &Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: Rational<F>) -> Rational<F> {
-        *self + rhs
-    }
+    fn add(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add<&Rational<F>> for &Rational<F> {
     type Output = Rational<F>;
-    fn add(self, rhs: &Rational<F>) -> Rational<F> {
-        *self + *rhs
-    }
+    fn add(self, rhs: &Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> AddAssign for Rational<F> {
-    fn add_assign(&mut self, rhs: Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> AddAssign<&Rational<F>> for Rational<F> {
-    fn add_assign(&mut self, rhs: &Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub for Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: Rational<F>) -> Rational<F> {
-        self + (-rhs)
-    }
+    fn sub(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<F> for Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: F) -> Rational<F> {
-        self + (-rhs)
-    }
+    fn sub(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<F> for &Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: F) -> Rational<F> {
-        *self - rhs
-    }
+    fn sub(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<&Rational<F>> for Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: &Self) -> Rational<F> {
-        self - *rhs
-    }
+    fn sub(self, rhs: &Self) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<Rational<F>> for &Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: Rational<F>) -> Rational<F> {
-        *self - rhs
-    }
+    fn sub(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<&Rational<F>> for &Rational<F> {
     type Output = Rational<F>;
-    fn sub(self, rhs: &Rational<F>) -> Rational<F> {
-        *self - *rhs
-    }
+    fn sub(self, rhs: &Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> SubAssign for Rational<F> {
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> SubAssign<&Rational<F>> for Rational<F> {
-    fn sub_assign(&mut self, rhs: &Self) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> Mul for Rational<F> {
     type Output = Rational<F>;
-    fn mul(self, rhs: Rational<F>) -> Rational<F> {
-        match (self, rhs) {
-            (Self::Zero, _) | (_, Self::Zero) => Self::Zero,
-            (Self::Trivial(lhs), Self::Trivial(rhs)) => Self::Trivial(lhs * rhs),
-            (Self::Rational(numerator, denominator), Self::Trivial(other))
-            | (Self::Trivial(other), Self::Rational(numerator, denominator)) => {
-                Self::Rational(numerator * other, denominator)
-            }
-            (
-                Self::Rational(lhs_numerator, lhs_denominator),
-                Self::Rational(rhs_numerator, rhs_denominator),
-            ) => Self::Rational(
-                lhs_numerator * rhs_numerator,
-                lhs_denominator * rhs_denominator,
-            ),
-        }
-    }
+    fn mul(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Mul<F> for Rational<F> {
     type Output = Rational<F>;
-    fn mul(self, rhs: F) -> Rational<F> {
-        self * Self::Trivial(rhs)
-    }
+    fn mul(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Mul<F> for &Rational<F> {
     type Output = Rational<F>;
-    fn mul(self, rhs: F) -> Rational<F> {
-        *self * rhs
-    }
+    fn mul(self, rhs: F) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Mul<&Rational<F>> for Rational<F> {
     type Output = Rational<F>;
-    fn mul(self, rhs: &Rational<F>) -> Rational<F> {
-        self * *rhs
-    }
+    fn mul(self, rhs: &Rational<F>) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> MulAssign for Rational<F> {
-    fn mul_assign(&mut self, rhs: Self) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> MulAssign<&Rational<F>> for Rational<F> {
-    fn mul_assign(&mut self, rhs: &Self) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl<F: Field> Rational<F> {
@@ -296,55 +296,55 @@ impl<F: Field> Rational<F> {
     }
 
     /// Returns true iff this element is zero.
-    pub fn is_zero_vartime(&self) -> bool {
-        match self {
-            Self::Zero => true,
-            Self::Trivial(x) => x.is_zero_vartime(),
-            // Assigned maps x/0 -> 0.
-            Self::Rational(numerator, denominator) => {
-                numerator.is_zero_vartime() || denominator.is_zero_vartime()
-            }
-        }
-    }
+    pub fn is_zero_vartime(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Doubles this element.
     #[must_use]
-    pub fn double(&self) -> Self {
-        match self {
-            Self::Zero => Self::Zero,
-            Self::Trivial(x) => Self::Trivial(x.double()),
-            Self::Rational(numerator, denominator) => {
-                Self::Rational(numerator.double(), *denominator)
-            }
-        }
-    }
+    pub fn double(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Squares this element.
     #[must_use]
-    pub fn square(&self) -> Self {
-        match self {
-            Self::Zero => Self::Zero,
-            Self::Trivial(x) => Self::Trivial(x.square()),
-            Self::Rational(numerator, denominator) => {
-                Self::Rational(numerator.square(), denominator.square())
-            }
-        }
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Cubes this element.
     #[must_use]
-    pub fn cube(&self) -> Self {
-        self.square() * self
-    }
+    pub fn cube(&self) -> Self { unreachable!() 
+
+}
 
     /// Inverts this assigned value (taking the inverse of zero to be zero).
-    pub fn invert(&self) -> Self {
-        match self {
-            Self::Zero => Self::Zero,
-            Self::Trivial(x) => Self::Rational(F::ONE, *x),
-            Self::Rational(numerator, denominator) => Self::Rational(*denominator, *numerator),
-        }
-    }
+    pub fn invert(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Evaluates this assigned value directly, performing an unbatched
     /// inversion if necessary.

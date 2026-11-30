@@ -115,33 +115,33 @@ impl Value {
     }
 
     /// Builds a string from the current value
-    pub fn value_string(&self) -> String {
-        match self.kind() {
-            SettingKind::Enum => self.as_enum().map(|b| b.to_string()),
-            SettingKind::Num => self.as_num().map(|b| b.to_string()),
-            SettingKind::Bool => self.as_bool().map(|b| b.to_string()),
-            SettingKind::Preset => unreachable!(),
-        }
-        .unwrap()
-    }
+    pub fn value_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Value {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if let Some(enum_variant) = self.as_enum() {
-            write!(f, "{}={}", self.name, enum_variant)
-        } else if let Some(num) = self.as_num() {
-            write!(f, "{}={}", self.name, num)
-        } else if let Some(b) = self.as_bool() {
-            if b {
-                write!(f, "{}=1", self.name)
-            } else {
-                write!(f, "{}=0", self.name)
-            }
-        } else {
-            unreachable!()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Collect settings values based on a template.
@@ -460,9 +460,9 @@ pub struct FlagsOrIsa<'a> {
 }
 
 impl<'a> From<&'a Flags> for FlagsOrIsa<'a> {
-    fn from(flags: &'a Flags) -> FlagsOrIsa<'a> {
-        FlagsOrIsa { flags, isa: None }
-    }
+    fn from(flags: &'a Flags) -> FlagsOrIsa<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a dyn TargetIsa> for FlagsOrIsa<'a> {

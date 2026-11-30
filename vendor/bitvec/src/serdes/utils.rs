@@ -48,37 +48,37 @@ pub(super) struct TypeName<T>(PhantomData<T>);
 
 impl<T> TypeName<T> {
 	/// Creates a type-name ghost for any type.
-	fn new() -> Self {
-		TypeName(PhantomData)
-	}
+	fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserialize<'de> for TypeName<T> {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_str(Self::new())
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+}
 }
 
 impl<'de, T> Visitor<'de> for TypeName<T> {
 	type Value = Self;
 
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "the string {:?}", any::type_name::<T>())
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 
 	fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-	where E: serde::de::Error {
-		if value == any::type_name::<T>() {
-			Ok(self)
-		}
-		else {
-			Err(serde::de::Error::invalid_value(
-				Unexpected::Str(value),
-				&self,
-			))
-		}
-	}
+	where E: serde::de::Error { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Fields used in the `BitIdx` transport format.
@@ -97,26 +97,26 @@ struct FieldVisitor;
 
 impl<'de> Deserialize<'de> for Field {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_identifier(FieldVisitor)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+}
 }
 
 impl<'de> Visitor<'de> for FieldVisitor {
 	type Value = Field;
 
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.write_str("field identifier")
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 
 	fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-	where E: serde::de::Error {
-		match value {
-			"width" => Ok(Field::Width),
-			"index" => Ok(Field::Index),
-			_ => Err(serde::de::Error::unknown_field(value, FIELDS)),
-		}
-	}
+	where E: serde::de::Error { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R> Serialize for BitIdx<R>
@@ -124,16 +124,16 @@ where R: BitRegister
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		let mut state = serializer.serialize_struct("BitIdx", FIELDS.len())?;
+	where S: Serializer { unreachable!() 
 
-		//  Emit the bit-width of the `R` type.
-		state.serialize_field(FIELDS[0], &(bits_of::<R>() as u8))?;
-		//  Emit the actual head-bit index.
-		state.serialize_field(FIELDS[1], &self.into_inner())?;
 
-		state.end()
-	}
+
+
+
+
+
+
+}
 }
 
 impl<'de, R> Deserialize<'de> for BitIdx<R>
@@ -141,13 +141,13 @@ where R: BitRegister
 {
 	#[inline]
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_struct(
-			"BitIdx",
-			FIELDS,
-			BitIdxVisitor::<R>::THIS,
-		)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, O> Serialize for Domain<'_, Const, T, O>
@@ -158,14 +158,14 @@ where
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		//  Domain<T> is functionally equivalent to `[T::Mem]`.
-		let mut state = serializer.serialize_seq(Some(self.len()))?;
-		for elem in *self {
-			state.serialize_element(&elem)?;
-		}
-		state.end()
-	}
+	where S: Serializer { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /** `serde` only provides implementations for `[T; 0 ..= 32]`. This wrapper
@@ -189,9 +189,9 @@ where T: BitStore
 	///
 	/// `Array` is `#[repr(transparent)]`, so this address transformation is
 	/// always sound.
-	pub(super) fn from_ref(arr: &[T; N]) -> &Self {
-		unsafe { &*(arr as *const [T; N] as *const Self) }
-	}
+	pub(super) fn from_ref(arr: &[T; N]) -> &Self { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> Serialize for Array<T, N>
@@ -201,15 +201,15 @@ where
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		//  `serde` serializes arrays as a tuple, so that transport formats can
-		//  safely choose to keep or discard the length counter.
-		let mut state = serializer.serialize_tuple(N)?;
-		for elem in self.inner.as_raw_slice().iter().map(BitStore::load_value) {
-			state.serialize_element(&elem)?
-		}
-		state.end()
-	}
+	where S: Serializer { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, T, const N: usize> Deserialize<'de> for Array<T, N>
@@ -219,9 +219,9 @@ where
 {
 	#[inline]
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_tuple(N, ArrayVisitor::<T, N>::THIS)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+}
 }
 
 /// Assists in deserialization of a static `[T; N]` for any `N`.
@@ -247,26 +247,26 @@ where
 	type Value = Array<T, N>;
 
 	#[inline]
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "a [{}; {}]", any::type_name::<T>(), N)
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 
 	#[inline]
 	fn visit_seq<V>(self, mut seq: V) -> Result<Self::Value, V::Error>
-	where V: SeqAccess<'de> {
-		let mut uninit = [MaybeUninit::<T::Mem>::uninit(); N];
-		for (idx, slot) in uninit.iter_mut().enumerate() {
-			slot.write(
-				seq.next_element::<T::Mem>()?
-					.ok_or_else(|| <V::Error>::invalid_length(idx, &self))?,
-			);
-		}
-		Ok(Array {
-			inner: uninit
-				.map(|elem| unsafe { MaybeUninit::assume_init(elem) })
-				.map(BitStore::new),
-		})
-	}
+	where V: SeqAccess<'de> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Assists in deserialization of a `BitIdx` value.
@@ -286,20 +286,20 @@ where R: BitRegister
 	/// Attempts to assemble deserialized components into an output value.
 	#[inline]
 	fn assemble<E>(self, width: u8, index: u8) -> Result<BitIdx<R>, E>
-	where E: Error {
-		//  Fail if the transported type width does not match the destination.
-		if width != bits_of::<R>() as u8 {
-			return Err(E::invalid_type(
-				Unexpected::Unsigned(width as u64),
-				&self,
-			));
-		}
+	where E: Error { unreachable!() 
 
-		//  Capture an invalid index value and route it to the error handler.
-		BitIdx::<R>::new(index).map_err(|_| {
-			E::invalid_value(Unexpected::Unsigned(index as u64), &self)
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, R> Visitor<'de> for BitIdxVisitor<R>
@@ -308,49 +308,49 @@ where R: BitRegister
 	type Value = BitIdx<R>;
 
 	#[inline]
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "a valid `BitIdx<u{}>`", bits_of::<R>())
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 
 	#[inline]
 	fn visit_seq<V>(self, mut seq: V) -> Result<Self::Value, V::Error>
-	where V: SeqAccess<'de> {
-		let width = seq
-			.next_element::<u8>()?
-			.ok_or_else(|| <V::Error>::invalid_length(0, &self))?;
-		let index = seq
-			.next_element::<u8>()?
-			.ok_or_else(|| <V::Error>::invalid_length(1, &self))?;
+	where V: SeqAccess<'de> { unreachable!() 
 
-		self.assemble(width, index)
-	}
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	fn visit_map<V>(self, mut map: V) -> Result<Self::Value, V::Error>
-	where V: MapAccess<'de> {
-		let mut width = None;
-		let mut index = None;
+	where V: MapAccess<'de> { unreachable!() 
 
-		while let Some(key) = map.next_key()? {
-			match key {
-				Field::Width => {
-					if width.replace(map.next_value::<u8>()?).is_some() {
-						return Err(<V::Error>::duplicate_field("width"));
-					}
-				},
-				Field::Index => {
-					if index.replace(map.next_value::<u8>()?).is_some() {
-						return Err(<V::Error>::duplicate_field("index"));
-					}
-				},
-			}
-		}
 
-		let width = width.ok_or_else(|| <V::Error>::missing_field("width"))?;
-		let index = index.ok_or_else(|| <V::Error>::missing_field("index"))?;
 
-		self.assemble(width, index)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

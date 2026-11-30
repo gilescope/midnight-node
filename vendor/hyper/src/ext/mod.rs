@@ -97,9 +97,9 @@ impl Protocol {
     }
 
     /// Returns a str representation of the header.
-    pub fn as_str(&self) -> &str {
-        self.inner.as_str()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     #[cfg(feature = "server")]
     pub(crate) fn from_inner(inner: h2::ext::Protocol) -> Self {
@@ -114,25 +114,25 @@ impl Protocol {
 
 #[cfg(feature = "http2")]
 impl<'a> From<&'a str> for Protocol {
-    fn from(value: &'a str) -> Self {
-        Self {
-            inner: h2::ext::Protocol::from(value),
-        }
-    }
+    fn from(value: &'a str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "http2")]
 impl AsRef<[u8]> for Protocol {
-    fn as_ref(&self) -> &[u8] {
-        self.inner.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "http2")]
 impl fmt::Debug for Protocol {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A map from header names to their original casing as received in an HTTP message.
@@ -215,39 +215,39 @@ pub(crate) struct OriginalHeaderOrder {
 
 #[cfg(all(feature = "http1", feature = "ffi"))]
 impl OriginalHeaderOrder {
-    pub(crate) fn default() -> Self {
-        OriginalHeaderOrder {
-            num_entries: HashMap::new(),
-            entry_order: Vec::new(),
-        }
-    }
+    pub(crate) fn default() -> Self { unreachable!() 
 
-    pub(crate) fn insert(&mut self, name: HeaderName) {
-        if !self.num_entries.contains_key(&name) {
-            let idx = 0;
-            self.num_entries.insert(name.clone(), 1);
-            self.entry_order.push((name, idx));
-        }
-        // Replacing an already existing element does not
-        // change ordering, so we only care if its the first
-        // header name encountered
-    }
+
+
+
+}
+
+    pub(crate) fn insert(&mut self, name: HeaderName) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn append<N>(&mut self, name: N)
     where
         N: IntoHeaderName + Into<HeaderName> + Clone,
-    {
-        let name: HeaderName = name.into();
-        let idx;
-        if self.num_entries.contains_key(&name) {
-            idx = self.num_entries[&name];
-            *self.num_entries.get_mut(&name).unwrap() += 1;
-        } else {
-            idx = 0;
-            self.num_entries.insert(name.clone(), 1);
-        }
-        self.entry_order.push((name, idx));
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     // No doc test is run here because `RUSTFLAGS='--cfg hyper_unstable_ffi'`
     // is needed to compile. Once ffi is stabilized `no_run` should be removed

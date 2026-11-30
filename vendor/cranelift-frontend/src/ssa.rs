@@ -412,15 +412,15 @@ impl SSABuilder {
     /// translation, but for frontends where this is impractical to do, this
     /// function can be used at the end of translating all blocks to ensure
     /// that everything is sealed.
-    pub fn seal_all_blocks(&mut self, func: &mut Function) -> SideEffects {
-        // Seal all `Block`s currently in the function. This can entail splitting
-        // and creation of new blocks, however such new blocks are sealed on
-        // the fly, so we don't need to account for them here.
-        for block in self.ssa_blocks.keys() {
-            self.seal_one_block(block, func);
-        }
-        mem::take(&mut self.side_effects)
-    }
+    pub fn seal_all_blocks(&mut self, func: &mut Function) -> SideEffects { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Helper function for `seal_block` and `seal_all_blocks`.
     fn seal_one_block(&mut self, block: Block, func: &mut Function) {

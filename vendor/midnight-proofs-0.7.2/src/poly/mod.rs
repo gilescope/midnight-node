@@ -83,56 +83,56 @@ pub trait PolynomialRepresentation: Copy + Debug + Send + Sync {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Coeff;
 impl PolynomialRepresentation for Coeff {
-    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize {
-        evaluation_domain.n as usize
-    }
+    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize { unreachable!() 
 
-    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F {
-        evaluation_domain.get_omega()
-    }
+}
 
-    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 {
-        evaluation_domain.k()
-    }
+    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
+
+    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 { unreachable!() 
+
+}
 
     fn coeff_to_self<F: WithSmallOrderMulGroup<3>>(
         _evaluation_domain: &EvaluationDomain<F>,
         poly: Polynomial<F, Coeff>,
-    ) -> Polynomial<F, Self> {
-        poly
-    }
+    ) -> Polynomial<F, Self> { unreachable!() 
 
-    fn g_coset<F: WithSmallOrderMulGroup<3>>(_evaluation_domain: &EvaluationDomain<F>) -> F {
-        F::ONE
-    }
+}
+
+    fn g_coset<F: WithSmallOrderMulGroup<3>>(_evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
 }
 
 /// The polynomial is defined as coefficients of Lagrange basis polynomials
 #[derive(Clone, Copy, Debug)]
 pub struct LagrangeCoeff;
 impl PolynomialRepresentation for LagrangeCoeff {
-    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize {
-        evaluation_domain.n as usize
-    }
+    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize { unreachable!() 
 
-    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F {
-        evaluation_domain.get_omega()
-    }
+}
 
-    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 {
-        evaluation_domain.k()
-    }
+    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
+
+    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 { unreachable!() 
+
+}
 
     fn coeff_to_self<F: WithSmallOrderMulGroup<3>>(
         evaluation_domain: &EvaluationDomain<F>,
         poly: Polynomial<F, Coeff>,
-    ) -> Polynomial<F, Self> {
-        evaluation_domain.coeff_to_lagrange(poly)
-    }
+    ) -> Polynomial<F, Self> { unreachable!() 
 
-    fn g_coset<F: WithSmallOrderMulGroup<3>>(_evaluation_domain: &EvaluationDomain<F>) -> F {
-        F::ONE
-    }
+}
+
+    fn g_coset<F: WithSmallOrderMulGroup<3>>(_evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
 }
 
 /// The polynomial is defined as coefficients of Lagrange basis polynomials in
@@ -174,12 +174,12 @@ pub struct Polynomial<F, B> {
 
 impl<F: PrimeField, B> Polynomial<F, B> {
     /// Creates a zero polynomial of the given size.
-    pub fn init(num_coeffs: usize) -> Self {
-        Polynomial {
-            values: vec![F::ZERO; num_coeffs],
-            _marker: PhantomData,
-        }
-    }
+    pub fn init(num_coeffs: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, B> Index<usize> for Polynomial<F, B> {
@@ -253,9 +253,9 @@ impl<F, B> Polynomial<F, B> {
 
     /// Gets the size of this polynomial in terms of the number of
     /// coefficients used to describe it.
-    pub fn num_coeffs(&self) -> usize {
-        self.values.len()
-    }
+    pub fn num_coeffs(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField + SerdeObject, B> Polynomial<F, B> {
@@ -275,13 +275,13 @@ impl<F: PrimeField + SerdeObject, B> Polynomial<F, B> {
     }
 
     /// Writes polynomial to buffer using `SerdePrimeField::write`.
-    pub(crate) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> {
-        writer.write_all(&(self.values.len() as u32).to_be_bytes())?;
-        for value in self.values.iter() {
-            value.write_raw(writer)?;
-        }
-        Ok(())
-    }
+    pub(crate) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) fn batch_invert_rational<F: Field>(
@@ -365,31 +365,31 @@ impl<F: Field, B: PolynomialRepresentation> Add<Polynomial<F, B>> for Polynomial
 impl<'a, F: Field, B: PolynomialRepresentation> Sub<&'a Polynomial<F, B>> for Polynomial<F, B> {
     type Output = Polynomial<F, B>;
 
-    fn sub(mut self, rhs: &'a Polynomial<F, B>) -> Polynomial<F, B> {
-        parallelize(&mut self.values, |lhs, start| {
-            for (lhs, rhs) in lhs.iter_mut().zip(rhs.values[start..].iter()) {
-                *lhs -= *rhs;
-            }
-        });
+    fn sub(mut self, rhs: &'a Polynomial<F, B>) -> Polynomial<F, B> { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> Polynomial<F, LagrangeCoeff> {
     /// Rotates the values in a `LagrangeCoeff` polynomial by `Rotation`
-    pub fn rotate(&self, rotation: Rotation) -> Polynomial<F, LagrangeCoeff> {
-        let mut values = self.values.clone();
-        if rotation.0 < 0 {
-            values.rotate_right((-rotation.0) as usize);
-        } else {
-            values.rotate_left(rotation.0 as usize);
-        }
-        Polynomial {
-            values,
-            _marker: PhantomData,
-        }
-    }
+    pub fn rotate(&self, rotation: Rotation) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field, B: PolynomialRepresentation> Mul<F> for Polynomial<F, B> {

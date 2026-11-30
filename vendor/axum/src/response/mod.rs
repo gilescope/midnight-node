@@ -39,22 +39,22 @@ impl<T> IntoResponse for Html<T>
 where
     T: IntoResponse,
 {
-    fn into_response(self) -> Response {
-        (
-            [(
-                header::CONTENT_TYPE,
-                HeaderValue::from_static(mime::TEXT_HTML_UTF_8.as_ref()),
-            )],
-            self.0,
-        )
-            .into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<T> for Html<T> {
-    fn from(inner: T) -> Self {
-        Self(inner)
-    }
+    fn from(inner: T) -> Self { unreachable!() 
+
+}
 }
 
 /// An empty response with 204 No Content status.
@@ -77,9 +77,9 @@ impl<T> From<T> for Html<T> {
 pub struct NoContent;
 
 impl IntoResponse for NoContent {
-    fn into_response(self) -> Response {
-        StatusCode::NO_CONTENT.into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -41,8 +41,8 @@ pub fn register(registry: &Registry, sources: MetricSources) -> Result<Metrics, 
 }
 
 // Register `sc-network` metrics without bandwidth/connected peer sources.
-pub fn register_without_sources(registry: &Registry) -> Result<Metrics, PrometheusError> {
-	Metrics::register(registry)
+pub fn register_without_sources(registry: &Registry) -> Result<Metrics, PrometheusError> { unreachable!() 
+
 }
 
 /// Predefined metric sources that are fed directly into prometheus.
@@ -56,10 +56,10 @@ impl MetricSources {
 		registry: &Registry,
 		bandwidth: Arc<dyn BandwidthSink>,
 		connected_peers: Arc<AtomicUsize>,
-	) -> Result<(), PrometheusError> {
-		BandwidthCounters::register(registry, bandwidth)?;
-		NumConnectedGauge::register(registry, connected_peers)
-	}
+	) -> Result<(), PrometheusError> { unreachable!() 
+
+
+}
 }
 
 /// Dedicated metrics.
@@ -376,35 +376,35 @@ impl NotificationMetrics {
 		out_non_reserved: usize,
 		num_disconnected: usize,
 		num_backoff: usize,
-	) {
-		if let Some(metrics) = &self.metrics {
-			metrics
-				.peerset_num_connected
-				.with_label_values(&["in", "reserved", protocol])
-				.set(in_reserved as u64);
-			metrics
-				.peerset_num_connected
-				.with_label_values(&["in", "non-reserved", protocol])
-				.set(in_non_reserved as u64);
-			metrics
-				.peerset_num_connected
-				.with_label_values(&["out", "reserved", protocol])
-				.set(out_reserved as u64);
-			metrics
-				.peerset_num_connected
-				.with_label_values(&["out", "non-reserved", protocol])
-				.set(out_non_reserved as u64);
+	) { unreachable!() 
 
-			metrics
-				.peerset_num_state
-				.with_label_values(&["disconnected", protocol])
-				.set(num_disconnected as u64);
-			metrics
-				.peerset_num_state
-				.with_label_values(&["backoff", protocol])
-				.set(num_backoff as u64);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Notification metrics.

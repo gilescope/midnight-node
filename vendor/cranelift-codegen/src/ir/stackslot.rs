@@ -34,14 +34,14 @@ pub enum StackSlotKind {
 impl FromStr for StackSlotKind {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, ()> {
-        use self::StackSlotKind::*;
-        match s {
-            "explicit_slot" => Ok(ExplicitSlot),
-            "explicit_dynamic_slot" => Ok(ExplicitDynamicSlot),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for StackSlotKind {
@@ -111,16 +111,16 @@ pub struct DynamicStackSlotData {
 
 impl DynamicStackSlotData {
     /// Create a stack slot with the specified byte size.
-    pub fn new(kind: StackSlotKind, dyn_ty: DynamicType) -> Self {
-        assert!(kind == StackSlotKind::ExplicitDynamicSlot);
-        Self { kind, dyn_ty }
-    }
+    pub fn new(kind: StackSlotKind, dyn_ty: DynamicType) -> Self { unreachable!() 
+
+
+}
 
     /// Get the alignment in bytes of this stack slot given the stack pointer alignment.
-    pub fn alignment(&self, max_align: StackSize) -> StackSize {
-        debug_assert!(max_align.is_power_of_two());
-        max_align
-    }
+    pub fn alignment(&self, max_align: StackSize) -> StackSize { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for DynamicStackSlotData {

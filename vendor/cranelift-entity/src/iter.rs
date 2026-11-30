@@ -39,9 +39,9 @@ impl<'a, K: EntityRef, V> Iterator for Iter<'a, K, V> {
 }
 
 impl<'a, K: EntityRef, V> DoubleEndedIterator for Iter<'a, K, V> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.enumerate.next_back().map(|(i, v)| (K::new(i), v))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K: EntityRef, V> ExactSizeIterator for Iter<'a, K, V> {}
@@ -73,15 +73,15 @@ impl<'a, K: EntityRef, V> Iterator for IterMut<'a, K, V> {
         self.enumerate.next().map(|(i, v)| (K::new(i), v))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.enumerate.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K: EntityRef, V> DoubleEndedIterator for IterMut<'a, K, V> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.enumerate.next_back().map(|(i, v)| (K::new(i), v))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K: EntityRef, V> ExactSizeIterator for IterMut<'a, K, V> {}
@@ -116,9 +116,9 @@ impl<K: EntityRef, V> Iterator for IntoIter<K, V> {
 }
 
 impl<K: EntityRef, V> DoubleEndedIterator for IntoIter<K, V> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.enumerate.next_back().map(|(i, v)| (K::new(i), v))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K: EntityRef, V> ExactSizeIterator for IntoIter<K, V> {}

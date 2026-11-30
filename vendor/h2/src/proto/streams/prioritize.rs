@@ -935,11 +935,11 @@ where
 }
 
 impl<B: Buf> fmt::Debug for Prioritized<B> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("Prioritized")
-            .field("remaining", &self.inner.get_ref().remaining())
-            .field("end_of_stream", &self.end_of_stream)
-            .field("stream", &self.stream)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

@@ -65,15 +65,15 @@ impl<T> Data<T> {
 
     /// Returns whether the `PADDED` flag is set on this frame.
     #[cfg(feature = "unstable")]
-    pub fn is_padded(&self) -> bool {
-        self.flags.is_padded()
-    }
+    pub fn is_padded(&self) -> bool { unreachable!() 
+
+}
 
     /// Sets the value for the `PADDED` flag on this frame.
     #[cfg(feature = "unstable")]
-    pub fn set_padded(&mut self) {
-        self.flags.set_padded();
-    }
+    pub fn set_padded(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to this frame's payload.
     ///
@@ -220,9 +220,9 @@ impl DataFlags {
     }
 
     #[cfg(feature = "unstable")]
-    fn set_padded(&mut self) {
-        self.0 |= PADDED
-    }
+    fn set_padded(&mut self) { unreachable!() 
+
+}
 }
 
 impl From<DataFlags> for u8 {

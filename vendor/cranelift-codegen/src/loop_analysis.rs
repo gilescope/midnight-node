@@ -44,9 +44,9 @@ impl LoopLevel {
         Self(0)
     }
     /// Get the loop level.
-    pub fn level(self) -> usize {
-        self.0 as usize
-    }
+    pub fn level(self) -> usize { unreachable!() 
+
+}
     /// Invalid loop level.
     pub fn invalid() -> Self {
         Self(Self::INVALID)
@@ -60,18 +60,18 @@ impl LoopLevel {
         }
     }
     /// A clamped loop level from a larger-width (usize) depth.
-    pub fn clamped(level: usize) -> Self {
-        Self(
-            u8::try_from(std::cmp::min(level, (Self::INVALID as usize) - 1))
-                .expect("Clamped value must always convert"),
-        )
-    }
+    pub fn clamped(level: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::default::Default for LoopLevel {
-    fn default() -> Self {
-        LoopLevel::invalid()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl LoopData {
@@ -153,10 +153,10 @@ impl LoopAnalysis {
     }
 
     /// Returns the loop-nest level of a given block.
-    pub fn loop_level(&self, block: Block) -> LoopLevel {
-        self.innermost_loop(block)
-            .map_or(LoopLevel(0), |lp| self.loops[lp].level)
-    }
+    pub fn loop_level(&self, block: Block) -> LoopLevel { unreachable!() 
+
+
+}
 }
 
 impl LoopAnalysis {
@@ -177,9 +177,9 @@ impl LoopAnalysis {
     /// Note that this doesn't perform any kind of validity checks. It simply checks if the
     /// `compute()` method has been called since the last `clear()`. It does not check that the
     /// loop analysis is consistent with the CFG.
-    pub fn is_valid(&self) -> bool {
-        self.valid
-    }
+    pub fn is_valid(&self) -> bool { unreachable!() 
+
+}
 
     /// Clear all the data structures contained in the loop analysis. This will leave the
     /// analysis in a similar state to a context returned by `new()` except that allocated

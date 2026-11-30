@@ -70,11 +70,11 @@ impl PgMoney {
     ///
     /// [`BigDecimal`]: bigdecimal::BigDecimal
     #[cfg(feature = "bigdecimal")]
-    pub fn to_bigdecimal(self, locale_frac_digits: i64) -> bigdecimal::BigDecimal {
-        let digits = num_bigint::BigInt::from(self.0);
+    pub fn to_bigdecimal(self, locale_frac_digits: i64) -> bigdecimal::BigDecimal { unreachable!() 
 
-        bigdecimal::BigDecimal::new(digits, locale_frac_digits)
-    }
+
+
+}
 
     /// Convert the money value into a [`Decimal`] using `locale_frac_digits`.
     ///
@@ -82,9 +82,9 @@ impl PgMoney {
     ///
     /// [`Decimal`]: rust_decimal::Decimal
     #[cfg(feature = "rust_decimal")]
-    pub fn to_decimal(self, locale_frac_digits: u32) -> rust_decimal::Decimal {
-        rust_decimal::Decimal::new(self.0, locale_frac_digits)
-    }
+    pub fn to_decimal(self, locale_frac_digits: u32) -> rust_decimal::Decimal { unreachable!() 
+
+}
 
     /// Convert a [`Decimal`] value into money using `locale_frac_digits`.
     ///
@@ -95,26 +95,26 @@ impl PgMoney {
     ///
     /// [`Decimal`]: rust_decimal::Decimal
     #[cfg(feature = "rust_decimal")]
-    pub fn from_decimal(mut decimal: rust_decimal::Decimal, locale_frac_digits: u32) -> Self {
-        // this is all we need to convert to our expected locale's `frac_digits`
-        decimal.rescale(locale_frac_digits);
+    pub fn from_decimal(mut decimal: rust_decimal::Decimal, locale_frac_digits: u32) -> Self { unreachable!() 
 
-        /// a mask to bitwise-AND with an `i64` to zero the sign bit
-        const SIGN_MASK: i64 = i64::MAX;
 
-        let is_negative = decimal.is_sign_negative();
-        let serialized = decimal.serialize();
 
-        // interpret bytes `4..12` as an i64, ignoring the sign bit
-        // this is where truncation occurs
-        let value = i64::from_le_bytes(
-            *<&[u8; 8]>::try_from(&serialized[4..12])
-                .expect("BUG: slice of serialized should be 8 bytes"),
-        ) & SIGN_MASK; // zero out the sign bit
 
-        // negate if necessary
-        Self(if is_negative { -value } else { value })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a [`BigDecimal`](bigdecimal::BigDecimal) value into money using the correct precision
     /// defined in the PostgreSQL settings. The default precision is two.
@@ -122,25 +122,25 @@ impl PgMoney {
     pub fn from_bigdecimal(
         decimal: bigdecimal::BigDecimal,
         locale_frac_digits: u32,
-    ) -> Result<Self, BoxDynError> {
-        use bigdecimal::ToPrimitive;
+    ) -> Result<Self, BoxDynError> { unreachable!() 
 
-        let multiplier = bigdecimal::BigDecimal::new(
-            num_bigint::BigInt::from(10i128.pow(locale_frac_digits)),
-            0,
-        );
 
-        let cents = decimal * multiplier;
 
-        let money = cents.to_i64().ok_or_else(|| {
-            io::Error::new(
-                io::ErrorKind::InvalidData,
-                "Provided BigDecimal could not convert to i64: overflow.",
-            )
-        })?;
 
-        Ok(Self(money))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Type<Postgres> for PgMoney {
@@ -159,9 +159,9 @@ impl<T> From<T> for PgMoney
 where
     T: Into<i64>,
 {
-    fn from(num: T) -> Self {
-        Self(num.into())
-    }
+    fn from(num: T) -> Self { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for PgMoney {
@@ -173,23 +173,23 @@ impl Encode<'_, Postgres> for PgMoney {
 }
 
 impl Decode<'_, Postgres> for PgMoney {
-    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> {
-        match value.format() {
-            PgValueFormat::Binary => {
-                let cents = BigEndian::read_i64(value.as_bytes()?);
+    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 
 
-                Ok(PgMoney(cents))
-            }
-            PgValueFormat::Text => {
-                let error = io::Error::new(
-                    io::ErrorKind::InvalidData,
-                    "Reading a `MONEY` value in text format is not supported.",
-                );
 
-                Err(Box::new(error))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Add<PgMoney> for PgMoney {
@@ -199,12 +199,12 @@ impl Add<PgMoney> for PgMoney {
     ///
     /// # Panics
     /// Panics if overflowing the `i64::MAX`.
-    fn add(self, rhs: PgMoney) -> Self::Output {
-        self.0
-            .checked_add(rhs.0)
-            .map(PgMoney)
-            .expect("overflow adding money amounts")
-    }
+    fn add(self, rhs: PgMoney) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl AddAssign<PgMoney> for PgMoney {
@@ -212,12 +212,12 @@ impl AddAssign<PgMoney> for PgMoney {
     ///
     /// # Panics
     /// Panics if overflowing the `i64::MAX`.
-    fn add_assign(&mut self, rhs: PgMoney) {
-        self.0 = self
-            .0
-            .checked_add(rhs.0)
-            .expect("overflow adding money amounts")
-    }
+    fn add_assign(&mut self, rhs: PgMoney) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Sub<PgMoney> for PgMoney {
@@ -227,12 +227,12 @@ impl Sub<PgMoney> for PgMoney {
     ///
     /// # Panics
     /// Panics if underflowing the `i64::MIN`.
-    fn sub(self, rhs: PgMoney) -> Self::Output {
-        self.0
-            .checked_sub(rhs.0)
-            .map(PgMoney)
-            .expect("overflow subtracting money amounts")
-    }
+    fn sub(self, rhs: PgMoney) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl SubAssign<PgMoney> for PgMoney {
@@ -240,12 +240,12 @@ impl SubAssign<PgMoney> for PgMoney {
     ///
     /// # Panics
     /// Panics if underflowing the `i64::MIN`.
-    fn sub_assign(&mut self, rhs: PgMoney) {
-        self.0 = self
-            .0
-            .checked_sub(rhs.0)
-            .expect("overflow subtracting money amounts")
-    }
+    fn sub_assign(&mut self, rhs: PgMoney) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

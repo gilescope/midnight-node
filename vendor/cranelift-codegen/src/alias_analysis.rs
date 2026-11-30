@@ -376,21 +376,21 @@ impl<'a> AliasAnalysis<'a> {
     /// tracking because resolving some aliases may expose others
     /// (e.g. in cases of double-indirection with two separate chains
     /// of loads).
-    pub fn compute_and_update_aliases(&mut self, func: &mut Function) {
-        let mut pos = FuncCursor::new(func);
+    pub fn compute_and_update_aliases(&mut self, func: &mut Function) { unreachable!() 
 
-        while let Some(block) = pos.next_block() {
-            let mut state = self.block_starting_state(block);
-            while let Some(inst) = pos.next_inst() {
-                if let Some(replaced_result) = self.process_inst(pos.func, &mut state, inst) {
-                    let result = pos.func.dfg.inst_results(inst)[0];
-                    pos.func.dfg.clear_results(inst);
-                    pos.func.dfg.change_to_alias(result, replaced_result);
-                    pos.remove_inst_and_step_back();
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn get_ext_opcode(op: Opcode) -> Option<Opcode> {

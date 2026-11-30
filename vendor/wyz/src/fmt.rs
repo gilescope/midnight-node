@@ -276,11 +276,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: Binary,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtBinary))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Debug for FmtList<T>
@@ -288,9 +288,9 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: Debug,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list().entries((&self.0).into_iter()).finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Display for FmtList<T>
@@ -298,11 +298,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: Display,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtDisplay))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> LowerExp for FmtList<T>
@@ -310,11 +310,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: LowerExp,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtLowerExp))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> LowerHex for FmtList<T>
@@ -322,11 +322,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: LowerHex,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtLowerHex))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Octal for FmtList<T>
@@ -334,11 +334,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: Octal,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtOctal))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> UpperExp for FmtList<T>
@@ -346,11 +346,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: UpperExp,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtUpperExp))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> UpperHex for FmtList<T>
@@ -358,11 +358,11 @@ where
 	for<'a> &'a T: IntoIterator,
 	for<'a> <&'a T as IntoIterator>::Item: UpperHex,
 {
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries((&self.0).into_iter().map(FmtUpperHex))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]

@@ -134,9 +134,9 @@ mod enabled {
     /// Set the profiler for the current thread.
     ///
     /// Returns the old profiler.
-    pub fn set_thread_profiler(new_profiler: Box<dyn Profiler>) -> Box<dyn Profiler> {
-        PROFILER.with(|profiler| std::mem::replace(&mut *profiler.borrow_mut(), new_profiler))
-    }
+    pub fn set_thread_profiler(new_profiler: Box<dyn Profiler>) -> Box<dyn Profiler> { unreachable!() 
+
+}
 
     /// Start timing `pass` as a child of the currently running pass, if any.
     ///
@@ -162,12 +162,12 @@ mod enabled {
 
     impl PassTimes {
         /// Add `other` to the timings of this `PassTimes`.
-        pub fn add(&mut self, other: &Self) {
-            for (a, b) in self.pass.iter_mut().zip(&other.pass[..]) {
-                a.total += b.total;
-                a.child += b.child;
-            }
-        }
+        pub fn add(&mut self, other: &Self) { unreachable!() 
+
+
+
+
+}
 
         /// Returns the total amount of time taken by all the passes measured.
         pub fn total(&self) -> Duration {
@@ -313,14 +313,14 @@ mod disabled {
     use core::any::Any;
 
     impl Profiler for DefaultProfiler {
-        fn start_pass(&self, _pass: Pass) -> Box<dyn Any> {
-            Box::new(())
-        }
+        fn start_pass(&self, _pass: Pass) -> Box<dyn Any> { unreachable!() 
+
+}
     }
 
-    pub(crate) fn start_pass(_pass: Pass) -> Box<dyn Any> {
-        Box::new(())
-    }
+    pub(crate) fn start_pass(_pass: Pass) -> Box<dyn Any> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

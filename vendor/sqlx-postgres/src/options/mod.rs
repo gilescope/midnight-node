@@ -33,9 +33,9 @@ pub struct PgConnectOptions {
 }
 
 impl Default for PgConnectOptions {
-    fn default() -> Self {
-        Self::new_without_pgpass().apply_pgpass()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PgConnectOptions {
@@ -44,9 +44,9 @@ impl PgConnectOptions {
     /// This behaves as if parsed from the connection string `postgres://`
     ///
     /// See the type-level documentation for details.
-    pub fn new() -> Self {
-        Self::new_without_pgpass().apply_pgpass()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Create a default set of connection options _without_ reading from `passfile`.
     ///
@@ -273,10 +273,10 @@ impl PgConnectOptions {
     ///     .ssl_mode(PgSslMode::VerifyCa)
     ///     .ssl_client_cert_from_pem(CERT);
     /// ```
-    pub fn ssl_client_cert_from_pem(mut self, cert: impl AsRef<[u8]>) -> Self {
-        self.ssl_client_cert = Some(CertificateInput::Inline(cert.as_ref().to_vec()));
-        self
-    }
+    pub fn ssl_client_cert_from_pem(mut self, cert: impl AsRef<[u8]>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the name of a file containing SSL client key.
     ///
@@ -315,10 +315,10 @@ impl PgConnectOptions {
     ///     .ssl_mode(PgSslMode::VerifyCa)
     ///     .ssl_client_key_from_pem(KEY);
     /// ```
-    pub fn ssl_client_key_from_pem(mut self, key: impl AsRef<[u8]>) -> Self {
-        self.ssl_client_key = Some(CertificateInput::Inline(key.as_ref().to_vec()));
-        self
-    }
+    pub fn ssl_client_key_from_pem(mut self, key: impl AsRef<[u8]>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets PEM encoded trusted SSL Certificate Authorities (CA).
     ///
@@ -331,10 +331,10 @@ impl PgConnectOptions {
     ///     .ssl_mode(PgSslMode::VerifyCa)
     ///     .ssl_root_cert_from_pem(vec![]);
     /// ```
-    pub fn ssl_root_cert_from_pem(mut self, pem_certificate: Vec<u8>) -> Self {
-        self.ssl_root_cert = Some(CertificateInput::Inline(pem_certificate));
-        self
-    }
+    pub fn ssl_root_cert_from_pem(mut self, pem_certificate: Vec<u8>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the capacity of the connection's statement cache in a number of stored
     /// distinct statements. Caching is handled using LRU, meaning when the
@@ -409,10 +409,10 @@ impl PgConnectOptions {
     ///     // don't send the option at all (Postgres 9 and older)
     ///     .extra_float_digits(None);
     /// ```
-    pub fn extra_float_digits(mut self, extra_float_digits: impl Into<Option<i8>>) -> Self {
-        self.extra_float_digits = extra_float_digits.into().map(|it| it.to_string().into());
-        self
-    }
+    pub fn extra_float_digits(mut self, extra_float_digits: impl Into<Option<i8>>) -> Self { unreachable!() 
+
+
+}
 
     /// Set additional startup options for the connection as a list of key-value pairs.
     ///
@@ -497,9 +497,9 @@ impl PgConnectOptions {
     ///     .socket("/tmp");
     /// assert!(options.get_socket().is_some());
     /// ```
-    pub fn get_socket(&self) -> Option<&PathBuf> {
-        self.socket.as_ref()
-    }
+    pub fn get_socket(&self) -> Option<&PathBuf> { unreachable!() 
+
+}
 
     /// Get the server's port.
     ///
@@ -511,9 +511,9 @@ impl PgConnectOptions {
     ///     .username("foo");
     /// assert_eq!(options.get_username(), "foo");
     /// ```
-    pub fn get_username(&self) -> &str {
-        &self.username
-    }
+    pub fn get_username(&self) -> &str { unreachable!() 
+
+}
 
     /// Get the current database name.
     ///
@@ -538,9 +538,9 @@ impl PgConnectOptions {
     /// let options = PgConnectOptions::new();
     /// assert!(matches!(options.get_ssl_mode(), PgSslMode::Prefer));
     /// ```
-    pub fn get_ssl_mode(&self) -> PgSslMode {
-        self.ssl_mode
-    }
+    pub fn get_ssl_mode(&self) -> PgSslMode { unreachable!() 
+
+}
 
     /// Get the application name.
     ///
@@ -552,9 +552,9 @@ impl PgConnectOptions {
     ///     .application_name("service");
     /// assert!(options.get_application_name().is_some());
     /// ```
-    pub fn get_application_name(&self) -> Option<&str> {
-        self.application_name.as_deref()
-    }
+    pub fn get_application_name(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Get the options.
     ///
@@ -566,9 +566,9 @@ impl PgConnectOptions {
     ///     .options([("foo", "bar")]);
     /// assert!(options.get_options().is_some());
     /// ```
-    pub fn get_options(&self) -> Option<&str> {
-        self.options.as_deref()
-    }
+    pub fn get_options(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 fn default_host(port: u16) -> String {

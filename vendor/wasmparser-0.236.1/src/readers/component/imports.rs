@@ -50,16 +50,16 @@ pub enum ComponentTypeRef {
 
 impl ComponentTypeRef {
     /// Returns the corresponding [`ComponentExternalKind`] for this reference.
-    pub fn kind(&self) -> ComponentExternalKind {
-        match self {
-            ComponentTypeRef::Module(_) => ComponentExternalKind::Module,
-            ComponentTypeRef::Func(_) => ComponentExternalKind::Func,
-            ComponentTypeRef::Value(_) => ComponentExternalKind::Value,
-            ComponentTypeRef::Type(..) => ComponentExternalKind::Type,
-            ComponentTypeRef::Instance(_) => ComponentExternalKind::Instance,
-            ComponentTypeRef::Component(_) => ComponentExternalKind::Component,
-        }
-    }
+    pub fn kind(&self) -> ComponentExternalKind { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> FromReader<'a> for ComponentTypeRef {

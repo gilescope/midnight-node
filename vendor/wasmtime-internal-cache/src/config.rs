@@ -115,48 +115,48 @@ impl Default for CacheConfig {
 
 /// Creates a new configuration file at specified path, or default path if None is passed.
 /// Fails if file already exists.
-pub fn create_new_config<P: AsRef<Path> + Debug>(config_file: Option<P>) -> Result<PathBuf> {
-    trace!("Creating new config file, path: {config_file:?}");
+pub fn create_new_config<P: AsRef<Path> + Debug>(config_file: Option<P>) -> Result<PathBuf> { unreachable!() 
 
-    let config_file = match config_file {
-        Some(path) => path.as_ref().to_path_buf(),
-        None => default_config_path()?,
-    };
 
-    if config_file.exists() {
-        bail!(
-            "Configuration file '{}' already exists.",
-            config_file.display()
-        );
-    }
 
-    let parent_dir = config_file
-        .parent()
-        .ok_or_else(|| anyhow!("Invalid cache config path: {}", config_file.display()))?;
 
-    fs::create_dir_all(parent_dir).with_context(|| {
-        format!(
-            "Failed to create config directory, config path: {}",
-            config_file.display(),
-        )
-    })?;
 
-    let content = "\
-# Comment out certain settings to use default values.
-# For more settings, please refer to the documentation:
-# https://bytecodealliance.github.io/wasmtime/cli-cache.html
 
-[cache]
-";
 
-    fs::write(&config_file, content).with_context(|| {
-        format!(
-            "Failed to flush config to the disk, path: {}",
-            config_file.display(),
-        )
-    })?;
 
-    Ok(config_file.to_path_buf())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // permitted levels from: https://docs.rs/zstd/0.4.28+zstd.1.4.3/zstd/stream/write/struct.Encoder.html
@@ -224,11 +224,11 @@ fn project_dirs() -> Option<ProjectDirs> {
     ProjectDirs::from("", "BytecodeAlliance", "wasmtime")
 }
 
-fn default_config_path() -> Result<PathBuf> {
-    match project_dirs() {
-        Some(dirs) => Ok(dirs.config_dir().join("config.toml")),
-        None => bail!("config file not specified and failed to get the default"),
-    }
+fn default_config_path() -> Result<PathBuf> { unreachable!() 
+
+
+
+
 }
 
 // Deserializers of our custom formats
@@ -337,36 +337,36 @@ impl CacheConfig {
     /// pointed to by `path` and attempting to load the cache configuration.
     ///
     /// [docs]: https://bytecodealliance.github.io/wasmtime/cli-cache.html
-    pub fn from_file(config_file: Option<&Path>) -> Result<Self> {
-        let mut config = Self::load_and_parse_file(config_file)?;
-        config.validate()?;
-        Ok(config)
-    }
+    pub fn from_file(config_file: Option<&Path>) -> Result<Self> { unreachable!() 
 
-    fn load_and_parse_file(config_file: Option<&Path>) -> Result<Self> {
-        // get config file path
-        let (config_file, user_custom_file) = match config_file {
-            Some(path) => (path.to_path_buf(), true),
-            None => (default_config_path()?, false),
-        };
 
-        // read config, or use default one
-        let entity_exists = config_file.exists();
-        match (entity_exists, user_custom_file) {
-            (false, false) => Ok(Self::new()),
-            _ => {
-                let contents = fs::read_to_string(&config_file).context(format!(
-                    "failed to read config file: {}",
-                    config_file.display()
-                ))?;
-                let config = toml::from_str::<Config>(&contents).context(format!(
-                    "failed to parse config file: {}",
-                    config_file.display()
-                ))?;
-                Ok(config.cache)
-            }
-        }
-    }
+
+}
+
+    fn load_and_parse_file(config_file: Option<&Path>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     generate_setting_getter!(worker_event_queue_size: u64);
     generate_setting_getter!(baseline_compression_level: i32);
@@ -393,51 +393,51 @@ impl CacheConfig {
 
     /// Size of cache worker event queue. If the queue is full, incoming cache usage events will be
     /// dropped.
-    pub fn with_worker_event_queue_size(&mut self, size: u64) -> &mut Self {
-        self.worker_event_queue_size = size;
-        self
-    }
+    pub fn with_worker_event_queue_size(&mut self, size: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Compression level used when a new cache file is being written by the cache system. Wasmtime
     /// uses zstd compression.
-    pub fn with_baseline_compression_level(&mut self, level: i32) -> &mut Self {
-        self.baseline_compression_level = level;
-        self
-    }
+    pub fn with_baseline_compression_level(&mut self, level: i32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Compression level used when the cache worker decides to recompress a cache file. Wasmtime
     /// uses zstd compression.
-    pub fn with_optimized_compression_level(&mut self, level: i32) -> &mut Self {
-        self.optimized_compression_level = level;
-        self
-    }
+    pub fn with_optimized_compression_level(&mut self, level: i32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// One of the conditions for the cache worker to recompress a cache file is to have usage
     /// count of the file exceeding this threshold.
     pub fn with_optimized_compression_usage_counter_threshold(
         &mut self,
         threshold: u64,
-    ) -> &mut Self {
-        self.optimized_compression_usage_counter_threshold = threshold;
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// When the cache worker is notified about a cache file being updated by the cache system and
     /// this interval has already passed since last cleaning up, the worker will attempt a new
     /// cleanup.
-    pub fn with_cleanup_interval(&mut self, interval: Duration) -> &mut Self {
-        self.cleanup_interval = interval;
-        self
-    }
+    pub fn with_cleanup_interval(&mut self, interval: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// When the cache worker decides to recompress a cache file, it makes sure that no other
     /// worker has started the task for this file within the last
     /// optimizing-compression-task-timeout interval. If some worker has started working on it,
     /// other workers are skipping this task.
-    pub fn with_optimizing_compression_task_timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.optimizing_compression_task_timeout = timeout;
-        self
-    }
+    pub fn with_optimizing_compression_task_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ### Locks
     ///
@@ -456,19 +456,19 @@ impl CacheConfig {
     /// limits are not reached, the cache files will not be deleted. Otherwise, they will be
     /// treated as the oldest files, so they might survive. If the user actually uses the cache
     /// file, the modification time will be updated.
-    pub fn with_allowed_clock_drift_for_files_from_future(&mut self, drift: Duration) -> &mut Self {
-        self.allowed_clock_drift_for_files_from_future = drift;
-        self
-    }
+    pub fn with_allowed_clock_drift_for_files_from_future(&mut self, drift: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Soft limit for the file count in the cache directory.
     ///
     /// This doesn't include files with metadata. To learn more, please refer to the cache system
     /// section.
-    pub fn with_file_count_soft_limit(&mut self, limit: u64) -> &mut Self {
-        self.file_count_soft_limit = limit;
-        self
-    }
+    pub fn with_file_count_soft_limit(&mut self, limit: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Soft limit for the total size* of files in the cache directory.
     ///
@@ -476,10 +476,10 @@ impl CacheConfig {
     /// section.
     ///
     /// *this is the file size, not the space physically occupied on the disk.
-    pub fn with_files_total_size_soft_limit(&mut self, limit: u64) -> &mut Self {
-        self.files_total_size_soft_limit = limit;
-        self
-    }
+    pub fn with_files_total_size_soft_limit(&mut self, limit: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// If file-count-soft-limit is exceeded and the cache worker performs the cleanup task, then
     /// the worker will delete some cache files, so after the task, the file count should not
@@ -487,10 +487,10 @@ impl CacheConfig {
     ///
     /// This doesn't include files with metadata. To learn more, please refer to the cache system
     /// section.
-    pub fn with_file_count_limit_percent_if_deleting(&mut self, percent: u8) -> &mut Self {
-        self.file_count_limit_percent_if_deleting = percent;
-        self
-    }
+    pub fn with_file_count_limit_percent_if_deleting(&mut self, percent: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// If files-total-size-soft-limit is exceeded and cache worker performs the cleanup task, then
     /// the worker will delete some cache files, so after the task, the files total size should not
@@ -498,10 +498,10 @@ impl CacheConfig {
     ///
     /// This doesn't include files with metadata. To learn more, please refer to the cache system
     /// section.
-    pub fn with_files_total_size_limit_percent_if_deleting(&mut self, percent: u8) -> &mut Self {
-        self.files_total_size_limit_percent_if_deleting = percent;
-        self
-    }
+    pub fn with_files_total_size_limit_percent_if_deleting(&mut self, percent: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// validate values and fill in defaults
     pub(crate) fn validate(&mut self) -> Result<()> {

@@ -115,9 +115,9 @@ where
         = &'b [()]
     where
         Self: 'b;
-    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> {
-        None
-    }
+    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -148,9 +148,9 @@ where
         = &'b [()]
     where
         Self: 'b;
-    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> {
-        None
-    }
+    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> MaybeAsVarULE for [T; N] {
@@ -163,9 +163,9 @@ impl<T, const N: usize> MaybeEncodeAsVarULE for [T; N] {
         = &'a [()]
     where
         Self: 'a;
-    fn maybe_as_encodeable<'a>(&'a self) -> Option<Self::EncodeableStruct<'a>> {
-        None
-    }
+    fn maybe_as_encodeable<'a>(&'a self) -> Option<Self::EncodeableStruct<'a>> { unreachable!() 
+
+}
 }
 
 impl MaybeAsVarULE for u16 {
@@ -178,9 +178,9 @@ impl MaybeEncodeAsVarULE for u16 {
         = &'a [()]
     where
         Self: 'a;
-    fn maybe_as_encodeable<'a>(&'a self) -> Option<Self::EncodeableStruct<'a>> {
-        None
-    }
+    fn maybe_as_encodeable<'a>(&'a self) -> Option<Self::EncodeableStruct<'a>> { unreachable!() 
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized> MaybeAsVarULE for zerovec::VarZeroCow<'a, V> {
@@ -193,7 +193,7 @@ impl<'a, V: VarULE + ?Sized> MaybeEncodeAsVarULE for zerovec::VarZeroCow<'a, V> 
         = &'b V
     where
         Self: 'b;
-    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> {
-        Some(&**self)
-    }
+    fn maybe_as_encodeable<'b>(&'b self) -> Option<Self::EncodeableStruct<'b>> { unreachable!() 
+
+}
 }

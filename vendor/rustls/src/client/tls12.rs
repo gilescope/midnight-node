@@ -419,20 +419,20 @@ impl State<ClientConnectionData> for ExpectCertificateStatus<'_> {
         }))
     }
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        Box::new(ExpectCertificateStatus {
-            config: self.config,
-            resuming_session: self.resuming_session,
-            session_id: self.session_id,
-            server_name: self.server_name,
-            randoms: self.randoms,
-            using_ems: self.using_ems,
-            transcript: self.transcript,
-            suite: self.suite,
-            server_cert_chain: self.server_cert_chain.into_owned(),
-            must_issue_new_ticket: self.must_issue_new_ticket,
-        })
-    }
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ExpectServerKx<'a> {
@@ -793,21 +793,21 @@ impl State<ClientConnectionData> for ExpectCertificateRequest<'_> {
         }))
     }
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        Box::new(ExpectCertificateRequest {
-            config: self.config,
-            resuming_session: self.resuming_session,
-            session_id: self.session_id,
-            server_name: self.server_name,
-            randoms: self.randoms,
-            using_ems: self.using_ems,
-            transcript: self.transcript,
-            suite: self.suite,
-            server_cert: self.server_cert.into_owned(),
-            server_kx: self.server_kx,
-            must_issue_new_ticket: self.must_issue_new_ticket,
-        })
-    }
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ExpectServerDone<'a> {

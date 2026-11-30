@@ -338,9 +338,9 @@ where
 	}
 
 	/// Returns the pool status for every active view.
-	pub(super) fn status(&self) -> HashMap<Block::Hash, PoolStatus> {
-		self.active_views.read().iter().map(|(h, v)| (*h, v.status())).collect()
-	}
+	pub(super) fn status(&self) -> HashMap<Block::Hash, PoolStatus> { unreachable!() 
+
+}
 
 	/// Returns true if there are no active views.
 	pub(super) fn is_empty(&self) -> bool {

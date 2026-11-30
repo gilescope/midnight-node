@@ -25,16 +25,16 @@ pub enum CommitmentLabel {
 }
 
 impl fmt::Display for CommitmentLabel {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Advice(i) => write!(f, "advice_{i}"),
-            Self::Instance(i) => write!(f, "instance_{i}"),
-            Self::Fixed(i) => write!(f, "fixed_{i}"),
-            Self::Permutation(i) => write!(f, "vk_perm_{i}"),
-            Self::Custom(s) => f.write_str(s),
-            Self::NoLabel => f.write_str("-"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait Query<F>: Debug + Sized + Clone + Send + Sync {
@@ -61,9 +61,9 @@ where
     F: PrimeField,
 {
     /// Create a new prover query based on a polynomial
-    pub fn new(point: F, poly: &'com Polynomial<F, Coeff>) -> Self {
-        ProverQuery { point, poly }
-    }
+    pub fn new(point: F, poly: &'com Polynomial<F, Coeff>) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

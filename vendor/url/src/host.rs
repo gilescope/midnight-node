@@ -83,9 +83,9 @@ impl Host<String> {
     }
 
     /// <https://url.spec.whatwg.org/#concept-opaque-host-parser>
-    pub fn parse_opaque(input: &str) -> Result<Self, ParseError> {
-        Host::<Cow<str>>::parse_opaque_cow(input.into()).map(|i| i.into_owned())
-    }
+    pub fn parse_opaque(input: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 }
 
 impl<'a> Host<Cow<'a, str>> {

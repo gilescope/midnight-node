@@ -11,85 +11,85 @@ use crate::version::TLS13;
 pub struct HkdfExpanderUsingHmac(Box<dyn hmac::Key>);
 
 impl HkdfExpanderUsingHmac {
-    fn expand_unchecked(&self, info: &[&[u8]], output: &mut [u8]) {
-        let mut term = hmac::Tag::new(b"");
+    fn expand_unchecked(&self, info: &[&[u8]], output: &mut [u8]) { unreachable!() 
 
-        for (n, chunk) in output
-            .chunks_mut(self.0.tag_len())
-            .enumerate()
-        {
-            term = self
-                .0
-                .sign_concat(term.as_ref(), info, &[(n + 1) as u8]);
-            chunk.copy_from_slice(&term.as_ref()[..chunk.len()]);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl HkdfExpander for HkdfExpanderUsingHmac {
-    fn expand_slice(&self, info: &[&[u8]], output: &mut [u8]) -> Result<(), OutputLengthError> {
-        if output.len() > 255 * self.0.tag_len() {
-            return Err(OutputLengthError);
-        }
+    fn expand_slice(&self, info: &[&[u8]], output: &mut [u8]) -> Result<(), OutputLengthError> { unreachable!() 
 
-        self.expand_unchecked(info, output);
-        Ok(())
-    }
 
-    fn expand_block(&self, info: &[&[u8]]) -> OkmBlock {
-        let mut tag = [0u8; hmac::Tag::MAX_LEN];
-        let reduced_tag = &mut tag[..self.0.tag_len()];
-        self.expand_unchecked(info, reduced_tag);
-        OkmBlock::new(reduced_tag)
-    }
 
-    fn hash_len(&self) -> usize {
-        self.0.tag_len()
-    }
+
+
+
+}
+
+    fn expand_block(&self, info: &[&[u8]]) -> OkmBlock { unreachable!() 
+
+
+
+
+}
+
+    fn hash_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Implementation of `Hkdf` (and thence `HkdfExpander`) via `hmac::Hmac`.
 pub struct HkdfUsingHmac<'a>(pub &'a dyn hmac::Hmac);
 
 impl Hkdf for HkdfUsingHmac<'_> {
-    fn extract_from_zero_ikm(&self, salt: Option<&[u8]>) -> Box<dyn HkdfExpander> {
-        let zeroes = [0u8; hmac::Tag::MAX_LEN];
-        Box::new(HkdfExpanderUsingHmac(self.0.with_key(
-            &self.extract_prk_from_secret(salt, &zeroes[..self.0.hash_output_len()]),
-        )))
-    }
+    fn extract_from_zero_ikm(&self, salt: Option<&[u8]>) -> Box<dyn HkdfExpander> { unreachable!() 
 
-    fn extract_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Box<dyn HkdfExpander> {
-        Box::new(HkdfExpanderUsingHmac(
-            self.0
-                .with_key(&self.extract_prk_from_secret(salt, secret)),
-        ))
-    }
 
-    fn expander_for_okm(&self, okm: &OkmBlock) -> Box<dyn HkdfExpander> {
-        Box::new(HkdfExpanderUsingHmac(self.0.with_key(okm.as_ref())))
-    }
 
-    fn hmac_sign(&self, key: &OkmBlock, message: &[u8]) -> hmac::Tag {
-        self.0
-            .with_key(key.as_ref())
-            .sign(&[message])
-    }
+
+}
+
+    fn extract_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Box<dyn HkdfExpander> { unreachable!() 
+
+
+
+
+}
+
+    fn expander_for_okm(&self, okm: &OkmBlock) -> Box<dyn HkdfExpander> { unreachable!() 
+
+}
+
+    fn hmac_sign(&self, key: &OkmBlock, message: &[u8]) -> hmac::Tag { unreachable!() 
+
+
+
+}
 }
 
 impl HkdfPrkExtract for HkdfUsingHmac<'_> {
-    fn extract_prk_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Vec<u8> {
-        let zeroes = [0u8; hmac::Tag::MAX_LEN];
-        let salt = match salt {
-            Some(salt) => salt,
-            None => &zeroes[..self.0.hash_output_len()],
-        };
-        self.0
-            .with_key(salt)
-            .sign(&[secret])
-            .as_ref()
-            .to_vec()
-    }
+    fn extract_prk_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of `HKDF-Expand` with an implicitly stored and immutable `PRK`.
@@ -177,9 +177,9 @@ pub trait Hkdf: Send + Sync {
     fn hmac_sign(&self, key: &OkmBlock, message: &[u8]) -> hmac::Tag;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// An extended HKDF implementation that supports directly extracting a pseudo-random key (PRK).

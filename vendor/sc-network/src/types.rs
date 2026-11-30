@@ -42,9 +42,9 @@ impl From<&'static str> for ProtocolName {
 }
 
 impl From<Arc<str>> for ProtocolName {
-	fn from(name: Arc<str>) -> Self {
-		Self::OnHeap(name)
-	}
+	fn from(name: Arc<str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for ProtocolName {

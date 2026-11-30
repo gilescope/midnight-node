@@ -417,19 +417,19 @@ impl Parser {
     ///
     /// This will inspect the first 8 bytes of `bytes` and return `true` if it
     /// starts with the standard core WebAssembly header.
-    pub fn is_core_wasm(bytes: &[u8]) -> bool {
-        const HEADER: [u8; 8] = [
-            WASM_MAGIC_NUMBER[0],
-            WASM_MAGIC_NUMBER[1],
-            WASM_MAGIC_NUMBER[2],
-            WASM_MAGIC_NUMBER[3],
-            WASM_MODULE_VERSION.to_le_bytes()[0],
-            WASM_MODULE_VERSION.to_le_bytes()[1],
-            KIND_MODULE.to_le_bytes()[0],
-            KIND_MODULE.to_le_bytes()[1],
-        ];
-        bytes.starts_with(&HEADER)
-    }
+    pub fn is_core_wasm(bytes: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tests whether `bytes` looks like a WebAssembly component.
     ///
@@ -456,9 +456,9 @@ impl Parser {
     ///
     /// For more information see [`BinaryReader::new`].
     #[cfg(feature = "features")]
-    pub fn features(&self) -> WasmFeatures {
-        self.features
-    }
+    pub fn features(&self) -> WasmFeatures { unreachable!() 
+
+}
 
     /// Sets the wasm features active while parsing to the `features` specified.
     ///
@@ -471,9 +471,9 @@ impl Parser {
     }
 
     /// Returns the original offset that this parser is currently at.
-    pub fn offset(&self) -> u64 {
-        self.offset
-    }
+    pub fn offset(&self) -> u64 { unreachable!() 
+
+}
 
     /// Attempts to parse a chunk of data.
     ///
@@ -1164,15 +1164,15 @@ impl Parser {
     ///     println!("{:>40}: {:#010x} - {:#010x}", section, range.start, range.end);
     /// }
     /// ```
-    pub fn skip_section(&mut self) {
-        let skip = match self.state {
-            State::FunctionBody { remaining: _, len } => len,
-            _ => panic!("wrong state to call `skip_section`"),
-        };
-        self.offset += u64::from(skip);
-        self.max_size -= u64::from(skip);
-        self.state = State::SectionStart;
-    }
+    pub fn skip_section(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn check_function_code_counts(&self, pos: usize) -> Result<()> {
         match (self.counts.function_entries, self.counts.code_entries) {
@@ -1280,9 +1280,9 @@ fn delimited<'a, T>(
 }
 
 impl Default for Parser {
-    fn default() -> Parser {
-        Parser::new(0)
-    }
+    fn default() -> Parser { unreachable!() 
+
+}
 }
 
 impl Payload<'_> {
@@ -1300,62 +1300,62 @@ impl Payload<'_> {
     /// The purpose of this method is to enable tools to easily iterate over
     /// entire sections if necessary and handle sections uniformly, for example
     /// dropping custom sections while preserving all other sections.
-    pub fn as_section(&self) -> Option<(u8, Range<usize>)> {
-        use Payload::*;
+    pub fn as_section(&self) -> Option<(u8, Range<usize>)> { unreachable!() 
 
-        match self {
-            Version { .. } => None,
-            TypeSection(s) => Some((TYPE_SECTION, s.range())),
-            ImportSection(s) => Some((IMPORT_SECTION, s.range())),
-            FunctionSection(s) => Some((FUNCTION_SECTION, s.range())),
-            TableSection(s) => Some((TABLE_SECTION, s.range())),
-            MemorySection(s) => Some((MEMORY_SECTION, s.range())),
-            TagSection(s) => Some((TAG_SECTION, s.range())),
-            GlobalSection(s) => Some((GLOBAL_SECTION, s.range())),
-            ExportSection(s) => Some((EXPORT_SECTION, s.range())),
-            ElementSection(s) => Some((ELEMENT_SECTION, s.range())),
-            DataSection(s) => Some((DATA_SECTION, s.range())),
-            StartSection { range, .. } => Some((START_SECTION, range.clone())),
-            DataCountSection { range, .. } => Some((DATA_COUNT_SECTION, range.clone())),
-            CodeSectionStart { range, .. } => Some((CODE_SECTION, range.clone())),
-            CodeSectionEntry(_) => None,
 
-            #[cfg(feature = "component-model")]
-            ModuleSection {
-                unchecked_range: range,
-                ..
-            } => Some((COMPONENT_MODULE_SECTION, range.clone())),
-            #[cfg(feature = "component-model")]
-            InstanceSection(s) => Some((COMPONENT_CORE_INSTANCE_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            CoreTypeSection(s) => Some((COMPONENT_CORE_TYPE_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentSection {
-                unchecked_range: range,
-                ..
-            } => Some((COMPONENT_SECTION, range.clone())),
-            #[cfg(feature = "component-model")]
-            ComponentInstanceSection(s) => Some((COMPONENT_INSTANCE_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentAliasSection(s) => Some((COMPONENT_ALIAS_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentTypeSection(s) => Some((COMPONENT_TYPE_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentCanonicalSection(s) => Some((COMPONENT_CANONICAL_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentStartSection { range, .. } => Some((COMPONENT_START_SECTION, range.clone())),
-            #[cfg(feature = "component-model")]
-            ComponentImportSection(s) => Some((COMPONENT_IMPORT_SECTION, s.range())),
-            #[cfg(feature = "component-model")]
-            ComponentExportSection(s) => Some((COMPONENT_EXPORT_SECTION, s.range())),
 
-            CustomSection(c) => Some((CUSTOM_SECTION, c.range())),
 
-            UnknownSection { id, range, .. } => Some((*id, range.clone())),
 
-            End(_) => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Payload<'_> {

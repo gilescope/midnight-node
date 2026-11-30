@@ -162,9 +162,9 @@ impl ToTokens for Array {
 }
 
 impl ToTokens for Atom {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        Ident::new(self.as_ref(), Span::call_site()).to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for Derive {
@@ -290,10 +290,10 @@ impl ToTokens for Signature {
 }
 
 impl ToTokens for EnumRepr {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let EnumRepr { atom, repr_type: _ } = self;
-        atom.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+}
 }
 
 impl ToTokens for NamedType {

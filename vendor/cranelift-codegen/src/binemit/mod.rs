@@ -129,37 +129,37 @@ pub enum Reloc {
 impl fmt::Display for Reloc {
     /// Display trait implementation drops the arch, since its used in contexts where the arch is
     /// already unambiguous, e.g. clif syntax with isa specified. In other contexts, use Debug.
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Abs4 => write!(f, "Abs4"),
-            Self::Abs8 => write!(f, "Abs8"),
-            Self::S390xPCRel32Dbl => write!(f, "PCRel32Dbl"),
-            Self::S390xPLTRel32Dbl => write!(f, "PLTRel32Dbl"),
-            Self::X86PCRel4 => write!(f, "PCRel4"),
-            Self::X86CallPCRel4 => write!(f, "CallPCRel4"),
-            Self::X86CallPLTRel4 => write!(f, "CallPLTRel4"),
-            Self::X86GOTPCRel4 => write!(f, "GOTPCRel4"),
-            Self::X86SecRel => write!(f, "SecRel"),
-            Self::Arm32Call | Self::Arm64Call => write!(f, "Call"),
-            Self::RiscvCallPlt => write!(f, "RiscvCallPlt"),
-            Self::RiscvTlsGdHi20 => write!(f, "RiscvTlsGdHi20"),
-            Self::RiscvGotHi20 => write!(f, "RiscvGotHi20"),
-            Self::RiscvPCRelLo12I => write!(f, "RiscvPCRelLo12I"),
-            Self::ElfX86_64TlsGd => write!(f, "ElfX86_64TlsGd"),
-            Self::MachOX86_64Tlv => write!(f, "MachOX86_64Tlv"),
-            Self::MachOAarch64TlsAdrPage21 => write!(f, "MachOAarch64TlsAdrPage21"),
-            Self::MachOAarch64TlsAdrPageOff12 => write!(f, "MachOAarch64TlsAdrPageOff12"),
-            Self::Aarch64TlsDescAdrPage21 => write!(f, "Aarch64TlsDescAdrPage21"),
-            Self::Aarch64TlsDescLd64Lo12 => write!(f, "Aarch64TlsDescLd64Lo12"),
-            Self::Aarch64TlsDescAddLo12 => write!(f, "Aarch64TlsDescAddLo12"),
-            Self::Aarch64TlsDescCall => write!(f, "Aarch64TlsDescCall"),
-            Self::Aarch64AdrGotPage21 => write!(f, "Aarch64AdrGotPage21"),
-            Self::Aarch64Ld64GotLo12Nc => write!(f, "Aarch64AdrGotLo12Nc"),
-            Self::S390xTlsGd64 => write!(f, "TlsGd64"),
-            Self::S390xTlsGdCall => write!(f, "TlsGdCall"),
-            Self::PulleyCallIndirectHost => write!(f, "PulleyCallIndirectHost"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Container for information about a vector of compiled code and its supporting read-only data.

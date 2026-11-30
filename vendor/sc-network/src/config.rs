@@ -112,9 +112,9 @@ impl AsRef<str> for ProtocolId {
 }
 
 impl fmt::Debug for ProtocolId {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		fmt::Debug::fmt(self.as_ref(), f)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Parses a string address and splits it into Multiaddress and PeerId, if
@@ -258,9 +258,9 @@ impl NotificationHandshake {
 	}
 
 	/// Create new `NotificationHandshake` from raw bytes
-	pub fn from_bytes(bytes: Vec<u8>) -> Self {
-		Self(bytes)
-	}
+	pub fn from_bytes(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for NotificationHandshake {
@@ -302,13 +302,13 @@ pub enum NonReservedPeerMode {
 
 impl NonReservedPeerMode {
 	/// Attempt to parse the peer mode from a string.
-	pub fn parse(s: &str) -> Option<Self> {
-		match s {
-			"accept" => Some(Self::Accept),
-			"deny" => Some(Self::Deny),
-			_ => None,
-		}
-	}
+	pub fn parse(s: &str) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
 	/// If we are in "reserved-only" peer mode.
 	pub fn is_reserved_only(&self) -> bool {
@@ -350,13 +350,13 @@ pub enum Secret<K> {
 }
 
 impl<K> fmt::Debug for Secret<K> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			Self::Input(_) => f.debug_tuple("Secret::Input").finish(),
-			Self::File(path) => f.debug_tuple("Secret::File").field(path).finish(),
-			Self::New => f.debug_tuple("Secret::New").finish(),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl NodeKeyConfig {
@@ -582,23 +582,23 @@ impl NonDefaultSetConfig {
 	}
 
 	/// Modifies the configuration to allow non-reserved nodes.
-	pub fn allow_non_reserved(&mut self, in_peers: u32, out_peers: u32) {
-		self.set_config.in_peers = in_peers;
-		self.set_config.out_peers = out_peers;
-		self.set_config.non_reserved_mode = NonReservedPeerMode::Accept;
-	}
+	pub fn allow_non_reserved(&mut self, in_peers: u32, out_peers: u32) { unreachable!() 
+
+
+
+}
 
 	/// Add a node to the list of reserved nodes.
-	pub fn add_reserved(&mut self, peer: MultiaddrWithPeerId) {
-		self.set_config.reserved_nodes.push(peer);
-	}
+	pub fn add_reserved(&mut self, peer: MultiaddrWithPeerId) { unreachable!() 
+
+}
 
 	/// Add a list of protocol names used for backward compatibility.
 	///
 	/// See the explanations in [`NonDefaultSetConfig::fallback_names`].
-	pub fn add_fallback_names(&mut self, fallback_names: Vec<ProtocolName>) {
-		self.fallback_names.extend(fallback_names);
-	}
+	pub fn add_fallback_names(&mut self, fallback_names: Vec<ProtocolName>) { unreachable!() 
+
+}
 }
 
 impl NotificationConfig for NonDefaultSetConfig {
@@ -735,33 +735,33 @@ impl NetworkConfiguration {
 
 	/// Create new default configuration for localhost-only connection with random port (useful for
 	/// testing)
-	pub fn new_local() -> NetworkConfiguration {
-		let mut config =
-			NetworkConfiguration::new("test-node", "test-client", Default::default(), None);
+	pub fn new_local() -> NetworkConfiguration { unreachable!() 
 
-		config.listen_addresses =
-			vec![iter::once(multiaddr::Protocol::Ip4(Ipv4Addr::new(127, 0, 0, 1)))
-				.chain(iter::once(multiaddr::Protocol::Tcp(0)))
-				.collect()];
 
-		config.allow_non_globals_in_dht = true;
-		config
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Create new default configuration for localhost-only connection with random port (useful for
 	/// testing)
-	pub fn new_memory() -> NetworkConfiguration {
-		let mut config =
-			NetworkConfiguration::new("test-node", "test-client", Default::default(), None);
+	pub fn new_memory() -> NetworkConfiguration { unreachable!() 
 
-		config.listen_addresses =
-			vec![iter::once(multiaddr::Protocol::Ip4(Ipv4Addr::new(127, 0, 0, 1)))
-				.chain(iter::once(multiaddr::Protocol::Tcp(0)))
-				.collect()];
 
-		config.allow_non_globals_in_dht = true;
-		config
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Validate this node's `webrtc-direct` addresses and append its WebRTC `/certhash` to the
 	/// public ones.
@@ -838,9 +838,9 @@ impl IpfsConfig {
 	pub fn new(
 		block_provider: Box<dyn crate::IpfsBlockProvider>,
 		bootnodes: Vec<MultiaddrWithPeerId>,
-	) -> Self {
-		Self { block_provider, bootnodes }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// Network initialization parameters.
@@ -949,88 +949,88 @@ impl<B: BlockT + 'static, H: ExHashT, N: NetworkBackend<B, H>> FullNetworkConfig
 	}
 
 	/// Verify addresses are consistent with enabled transports.
-	pub fn sanity_check_addresses(&self) -> Result<(), crate::error::Error> {
-		ensure_addresses_consistent_with_transport(
-			self.network_config.listen_addresses.iter(),
-			&self.network_config.transport,
-		)?;
-		ensure_addresses_consistent_with_transport(
-			self.network_config.boot_nodes.iter().map(|x| &x.multiaddr),
-			&self.network_config.transport,
-		)?;
-		ensure_addresses_consistent_with_transport(
-			self.network_config
-				.default_peers_set
-				.reserved_nodes
-				.iter()
-				.map(|x| &x.multiaddr),
-			&self.network_config.transport,
-		)?;
+	pub fn sanity_check_addresses(&self) -> Result<(), crate::error::Error> { unreachable!() 
 
-		for notification_protocol in &self.notification_protocols {
-			ensure_addresses_consistent_with_transport(
-				notification_protocol.set_config().reserved_nodes.iter().map(|x| &x.multiaddr),
-				&self.network_config.transport,
-			)?;
-		}
-		ensure_addresses_consistent_with_transport(
-			self.network_config.public_addresses.iter(),
-			&self.network_config.transport,
-		)?;
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Check for duplicate bootnodes.
-	pub fn sanity_check_bootnodes(&self) -> Result<(), crate::error::Error> {
-		self.network_config.boot_nodes.iter().try_for_each(|bootnode| {
-			if let Some(other) = self
-				.network_config
-				.boot_nodes
-				.iter()
-				.filter(|o| o.multiaddr == bootnode.multiaddr)
-				.find(|o| o.peer_id != bootnode.peer_id)
-			{
-				Err(crate::error::Error::DuplicateBootnode {
-					address: bootnode.multiaddr.clone().into(),
-					first_id: bootnode.peer_id.into(),
-					second_id: other.peer_id.into(),
-				})
-			} else {
-				Ok(())
-			}
-		})
-	}
+	pub fn sanity_check_bootnodes(&self) -> Result<(), crate::error::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Collect all reserved nodes and bootnodes addresses.
-	pub fn known_addresses(&self) -> Vec<(PeerId, Multiaddr)> {
-		let mut addresses: Vec<_> = self
-			.network_config
-			.default_peers_set
-			.reserved_nodes
-			.iter()
-			.map(|reserved| (reserved.peer_id, reserved.multiaddr.clone()))
-			.chain(self.notification_protocols.iter().flat_map(|protocol| {
-				protocol
-					.set_config()
-					.reserved_nodes
-					.iter()
-					.map(|reserved| (reserved.peer_id, reserved.multiaddr.clone()))
-			}))
-			.chain(
-				self.network_config
-					.boot_nodes
-					.iter()
-					.map(|bootnode| (bootnode.peer_id, bootnode.multiaddr.clone())),
-			)
-			.collect();
+	pub fn known_addresses(&self) -> Vec<(PeerId, Multiaddr)> { unreachable!() 
 
-		// Remove possible duplicates.
-		addresses.sort();
-		addresses.dedup();
 
-		addresses
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Network backend type.

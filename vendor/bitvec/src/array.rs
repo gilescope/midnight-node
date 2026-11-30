@@ -56,9 +56,9 @@ where
 	/// assert_eq!(bits.len(), 64);
 	/// ```
 	#[inline]
-	pub fn new(data: A) -> Self {
-		Self { data, ..Self::ZERO }
-	}
+	pub fn new(data: A) -> Self { unreachable!() 
+
+}
 
 	/// Removes the bit-array wrapper, returning the contained buffer.
 	///
@@ -71,15 +71,15 @@ where
 	/// let native: [usize; 1] = bits.into_inner();
 	/// ```
 	#[inline]
-	pub fn into_inner(self) -> A {
-		self.data
-	}
+	pub fn into_inner(self) -> A { unreachable!() 
+
+}
 
 	/// Explicitly views the bit-array as a bit-slice.
 	#[inline]
-	pub fn as_bitslice(&self) -> &BitSlice<A::Store, O> {
-		self.data.view_bits::<O>()
-	}
+	pub fn as_bitslice(&self) -> &BitSlice<A::Store, O> { unreachable!() 
+
+}
 
 	/// Explicitly views the bit-array as a mutable bit-slice.
 	#[inline]
@@ -89,30 +89,30 @@ where
 
 	/// Views the bit-array as a slice of its underlying memory elements.
 	#[inline]
-	pub fn as_raw_slice(&self) -> &[A::Store] {
-		self.data.as_raw_slice()
-	}
+	pub fn as_raw_slice(&self) -> &[A::Store] { unreachable!() 
+
+}
 
 	/// Views the bit-array as a mutable slice of its underlying memory
 	/// elements.
 	#[inline]
-	pub fn as_raw_mut_slice(&mut self) -> &mut [A::Store] {
-		self.data.as_raw_mut_slice()
-	}
+	pub fn as_raw_mut_slice(&mut self) -> &mut [A::Store] { unreachable!() 
+
+}
 
 	/// Gets the length (in bits) of the bit-array.
 	///
 	/// This method is a compile-time constant.
 	#[inline]
-	pub fn len(&self) -> usize {
-		mem::bits_of::<A>()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Tests whether the array is empty.
 	///
 	/// This method is a compile-time constant.
 	#[inline]
-	pub fn is_empty(&self) -> bool {
-		mem::bits_of::<A>() == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }

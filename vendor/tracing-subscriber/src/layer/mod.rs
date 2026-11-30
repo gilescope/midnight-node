@@ -751,9 +751,9 @@ where
     /// [`WeakDispatch`]: tracing_core::dispatcher::WeakDispatch
     /// [upgraded]: tracing_core::dispatcher::WeakDispatch::upgrade
     /// [`Subscriber`]: tracing_core::Subscriber
-    fn on_register_dispatch(&self, subscriber: &Dispatch) {
-        let _ = subscriber;
-    }
+    fn on_register_dispatch(&self, subscriber: &Dispatch) { unreachable!() 
+
+}
 
     /// Performs late initialization when attaching a `Layer` to a
     /// [`Subscriber`].
@@ -873,9 +873,9 @@ where
 
     /// Notifies this layer that a new span was constructed with the given
     /// `Attributes` and `Id`.
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) {
-        let _ = (attrs, id, ctx);
-    }
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+}
 
     // TODO(eliza): do we want this to be a public API? If we end up moving
     // filtering layers to a separate trait, we may no longer want `Layer`s to
@@ -1041,10 +1041,10 @@ where
     where
         L: Layer<S>,
         Self: Sized,
-    {
-        let inner_has_layer_filter = filter::layer_has_plf(&self);
-        Layered::new(layer, self, inner_has_layer_filter)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Composes this `Layer` with the given [`Subscriber`], returning a
     /// `Layered` struct that implements [`Subscriber`].
@@ -1112,9 +1112,9 @@ where
     where
         Self: Sized,
         F: Filter<S>,
-    {
-        filter::Filtered::new(self, filter)
-    }
+    { unreachable!() 
+
+}
 
     /// Erases the type of this [`Layer`], returning a [`Box`]ed `dyn
     /// Layer` trait object.
@@ -1237,9 +1237,9 @@ where
         Self: Sized,
         Self: Layer<S> + Send + Sync + 'static,
         S: Subscriber,
-    {
-        Box::new(self)
-    }
+    { unreachable!() 
+
+}
 
     #[doc(hidden)]
     unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
@@ -1562,115 +1562,115 @@ where
     L: Layer<S>,
     S: Subscriber,
 {
-    fn on_layer(&mut self, subscriber: &mut S) {
-        if let Some(ref mut layer) = self {
-            layer.on_layer(subscriber)
-        }
-    }
+    fn on_layer(&mut self, subscriber: &mut S) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_new_span(attrs, id, ctx)
-        }
-    }
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        match self {
-            Some(ref inner) => inner.register_callsite(metadata),
-            None => Interest::always(),
-        }
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn enabled(&self, metadata: &Metadata<'_>, ctx: Context<'_, S>) -> bool {
-        match self {
-            Some(ref inner) => inner.enabled(metadata, ctx),
-            None => true,
-        }
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, ctx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        match self {
-            Some(ref inner) => inner.max_level_hint(),
-            None => {
-                // There is no inner layer, so this layer will
-                // never enable anything.
-                Some(LevelFilter::OFF)
-            }
-        }
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_record(span, values, ctx);
-        }
-    }
+    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_follows_from(span, follows, ctx);
-        }
-    }
+    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn event_enabled(&self, event: &Event<'_>, ctx: Context<'_, S>) -> bool {
-        match self {
-            Some(ref inner) => inner.event_enabled(event, ctx),
-            None => true,
-        }
-    }
+    fn event_enabled(&self, event: &Event<'_>, ctx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn on_event(&self, event: &Event<'_>, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_event(event, ctx);
-        }
-    }
+    fn on_event(&self, event: &Event<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_enter(id, ctx);
-        }
-    }
+    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_exit(id, ctx);
-        }
-    }
+    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_close(id, ctx);
-        }
-    }
+    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_id_change(&self, old: &span::Id, new: &span::Id, ctx: Context<'_, S>) {
-        if let Some(ref inner) = self {
-            inner.on_id_change(old, new, ctx)
-        }
-    }
+    fn on_id_change(&self, old: &span::Id, new: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[doc(hidden)]
     #[inline]
-    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
-        if id == TypeId::of::<Self>() {
-            Some(self as *const _ as *const ())
-        } else if id == TypeId::of::<NoneLayerMarker>() && self.is_none() {
-            Some(&NONE_LAYER_MARKER as *const _ as *const ())
-        } else {
-            self.as_ref().and_then(|inner| inner.downcast_raw(id))
-        }
-    }
+    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 feature! {
@@ -1904,7 +1904,7 @@ impl<S: Subscriber> Layer<S> for Identity {}
 
 impl Identity {
     /// Returns a new `Identity` layer.
-    pub fn new() -> Self {
-        Self { _p: () }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }

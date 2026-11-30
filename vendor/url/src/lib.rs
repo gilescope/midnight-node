@@ -270,10 +270,10 @@ impl<'a> ParseOptions<'a> {
 
     /// Override the character encoding of query strings.
     /// This is a legacy concept only relevant for HTML.
-    pub fn encoding_override(mut self, new: EncodingOverride<'a>) -> Self {
-        self.encoding_override = new;
-        self
-    }
+    pub fn encoding_override(mut self, new: EncodingOverride<'a>) -> Self { unreachable!() 
+
+
+}
 
     /// Call the provided function or closure for a non-fatal `SyntaxViolation`
     /// when it occurs during parsing. Note that since the provided function is
@@ -297,10 +297,10 @@ impl<'a> ParseOptions<'a> {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn syntax_violation_callback(mut self, new: Option<&'a dyn Fn(SyntaxViolation)>) -> Self {
-        self.violation_fn = new;
-        self
-    }
+    pub fn syntax_violation_callback(mut self, new: Option<&'a dyn Fn(SyntaxViolation)>) -> Self { unreachable!() 
+
+
+}
 
     /// Parse an URL string with the configuration so far.
     pub fn parse(self, input: &str) -> Result<Url, crate::ParseError> {
@@ -374,15 +374,15 @@ impl Url {
         I::Item: Borrow<(K, V)>,
         K: AsRef<str>,
         V: AsRef<str>,
-    {
-        let mut url = Self::options().parse(input);
+    { unreachable!() 
 
-        if let Ok(ref mut url) = url {
-            url.query_pairs_mut().extend_pairs(iter);
-        }
 
-        url
-    }
+
+
+
+
+
+}
 
     /// https://url.spec.whatwg.org/#potentially-strip-trailing-spaces-from-an-opaque-path
     fn strip_trailing_spaces_from_opaque_path(&mut self) {
@@ -513,96 +513,96 @@ impl Url {
     /// This is for example the case if the scheme, host or port are not the same.
     ///
     /// [`join`]: #method.join
-    pub fn make_relative(&self, url: &Self) -> Option<String> {
-        if self.cannot_be_a_base() {
-            return None;
-        }
+    pub fn make_relative(&self, url: &Self) -> Option<String> { unreachable!() 
 
-        // Scheme, host and port need to be the same
-        if self.scheme() != url.scheme() || self.host() != url.host() || self.port() != url.port() {
-            return None;
-        }
 
-        // We ignore username/password at this point
 
-        // The path has to be transformed
-        let mut relative = String::new();
 
-        // Extract the filename of both URIs, these need to be handled separately
-        fn extract_path_filename(s: &str) -> (&str, &str) {
-            let last_slash_idx = s.rfind('/').unwrap_or(0);
-            let (path, filename) = s.split_at(last_slash_idx);
-            if filename.is_empty() {
-                (path, "")
-            } else {
-                (path, &filename[1..])
-            }
-        }
 
-        let (base_path, base_filename) = extract_path_filename(self.path());
-        let (url_path, url_filename) = extract_path_filename(url.path());
 
-        let mut base_path = base_path.split('/').peekable();
-        let mut url_path = url_path.split('/').peekable();
 
-        // Skip over the common prefix
-        while base_path.peek().is_some() && base_path.peek() == url_path.peek() {
-            base_path.next();
-            url_path.next();
-        }
 
-        // Add `..` segments for the remainder of the base path
-        for base_path_segment in base_path {
-            // Skip empty last segments
-            if base_path_segment.is_empty() {
-                break;
-            }
 
-            if !relative.is_empty() {
-                relative.push('/');
-            }
 
-            relative.push_str("..");
-        }
 
-        // Append the remainder of the other URI
-        for url_path_segment in url_path {
-            if !relative.is_empty() {
-                relative.push('/');
-            }
 
-            relative.push_str(url_path_segment);
-        }
 
-        // Add the filename if they are not the same
-        if !relative.is_empty() || base_filename != url_filename {
-            // If the URIs filename is empty this means that it was a directory
-            // so we'll have to append a '/'.
-            //
-            // Otherwise append it directly as the new filename.
-            if url_filename.is_empty() {
-                relative.push('/');
-            } else {
-                if !relative.is_empty() {
-                    relative.push('/');
-                }
-                relative.push_str(url_filename);
-            }
-        }
 
-        // Query and fragment are only taken from the other URI
-        if let Some(query) = url.query() {
-            relative.push('?');
-            relative.push_str(query);
-        }
 
-        if let Some(fragment) = url.fragment() {
-            relative.push('#');
-            relative.push_str(fragment);
-        }
 
-        Some(relative)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a default `ParseOptions` that can fully configure the URL parser.
     ///
@@ -674,9 +674,9 @@ impl Url {
     /// ```
     #[inline]
     #[deprecated(since = "2.3.0", note = "use Into<String>")]
-    pub fn into_string(self) -> String {
-        self.into()
-    }
+    pub fn into_string(self) -> String { unreachable!() 
+
+}
 
     /// For internal testing, not part of the public API.
     ///
@@ -684,129 +684,129 @@ impl Url {
     /// This checks each of these invariants and panic if one is not met.
     /// This is for testing rust-url itself.
     #[doc(hidden)]
-    pub fn check_invariants(&self) -> Result<(), String> {
-        macro_rules! assert {
-            ($x: expr) => {
-                if !$x {
-                    return Err(format!(
-                        "!( {} ) for URL {:?}",
-                        stringify!($x),
-                        self.serialization
-                    ));
-                }
-            };
-        }
+    pub fn check_invariants(&self) -> Result<(), String> { unreachable!() 
 
-        macro_rules! assert_eq {
-            ($a: expr, $b: expr) => {
-                {
-                    let a = $a;
-                    let b = $b;
-                    if a != b {
-                        return Err(format!("{:?} != {:?} ({} != {}) for URL {:?}",
-                                           a, b, stringify!($a), stringify!($b),
-                                           self.serialization))
-                    }
-                }
-            }
-        }
 
-        assert!(self.scheme_end >= 1);
-        assert!(self.byte_at(0).is_ascii_alphabetic());
-        assert!(self
-            .slice(1..self.scheme_end)
-            .chars()
-            .all(|c| matches!(c, 'a'..='z' | 'A'..='Z' | '0'..='9' | '+' | '-' | '.')));
-        assert_eq!(self.byte_at(self.scheme_end), b':');
 
-        if self.slice(self.scheme_end + 1..).starts_with("//") {
-            // URL with authority
-            if self.username_end != self.serialization.len() as u32 {
-                match self.byte_at(self.username_end) {
-                    b':' => {
-                        assert!(self.host_start >= self.username_end + 2);
-                        assert_eq!(self.byte_at(self.host_start - 1), b'@');
-                    }
-                    b'@' => assert!(self.host_start == self.username_end + 1),
-                    _ => assert_eq!(self.username_end, self.scheme_end + 3),
-                }
-            }
-            assert!(self.host_start >= self.username_end);
-            assert!(self.host_end >= self.host_start);
-            let host_str = self.slice(self.host_start..self.host_end);
-            match self.host {
-                HostInternal::None => assert_eq!(host_str, ""),
-                HostInternal::Ipv4(address) => assert_eq!(host_str, address.to_string()),
-                HostInternal::Ipv6(address) => {
-                    let h: Host<String> = Host::Ipv6(address);
-                    assert_eq!(host_str, h.to_string())
-                }
-                HostInternal::Domain => {
-                    if SchemeType::from(self.scheme()).is_special() {
-                        assert!(!host_str.is_empty())
-                    }
-                }
-            }
-            if self.path_start == self.host_end {
-                assert_eq!(self.port, None);
-            } else {
-                assert_eq!(self.byte_at(self.host_end), b':');
-                let port_str = self.slice(self.host_end + 1..self.path_start);
-                assert_eq!(
-                    self.port,
-                    Some(port_str.parse::<u16>().expect("Couldn't parse port?"))
-                );
-            }
-            assert!(
-                self.path_start as usize == self.serialization.len()
-                    || matches!(self.byte_at(self.path_start), b'/' | b'#' | b'?')
-            );
-        } else {
-            // Anarchist URL (no authority)
-            assert_eq!(self.username_end, self.scheme_end + 1);
-            assert_eq!(self.host_start, self.scheme_end + 1);
-            assert_eq!(self.host_end, self.scheme_end + 1);
-            assert_eq!(self.host, HostInternal::None);
-            assert_eq!(self.port, None);
-            if self.path().starts_with("//") {
-                // special case when first path segment is empty
-                assert_eq!(self.byte_at(self.scheme_end + 1), b'/');
-                assert_eq!(self.byte_at(self.scheme_end + 2), b'.');
-                assert_eq!(self.path_start, self.scheme_end + 3);
-            } else {
-                assert_eq!(self.path_start, self.scheme_end + 1);
-            }
-        }
-        if let Some(start) = self.query_start {
-            assert!(start >= self.path_start);
-            assert_eq!(self.byte_at(start), b'?');
-        }
-        if let Some(start) = self.fragment_start {
-            assert!(start >= self.path_start);
-            assert_eq!(self.byte_at(start), b'#');
-        }
-        if let (Some(query_start), Some(fragment_start)) = (self.query_start, self.fragment_start) {
-            assert!(fragment_start > query_start);
-        }
 
-        let other = Self::parse(self.as_str()).expect("Failed to parse myself?");
-        assert_eq!(&self.serialization, &other.serialization);
-        assert_eq!(self.scheme_end, other.scheme_end);
-        assert_eq!(self.username_end, other.username_end);
-        assert_eq!(self.host_start, other.host_start);
-        assert_eq!(self.host_end, other.host_end);
-        assert!(
-            self.host == other.host ||
-                // XXX No host round-trips to empty host.
-                // See https://github.com/whatwg/url/issues/79
-                (self.host_str(), other.host_str()) == (None, Some(""))
-        );
-        assert_eq!(self.port, other.port);
-        assert_eq!(self.path_start, other.path_start);
-        assert_eq!(self.query_start, other.query_start);
-        assert_eq!(self.fragment_start, other.fragment_start);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the origin of this URL (<https://url.spec.whatwg.org/#origin>)
     ///
@@ -880,9 +880,9 @@ impl Url {
     /// # run().unwrap();
     /// ```
     #[inline]
-    pub fn origin(&self) -> Origin {
-        origin::url_origin(self)
-    }
+    pub fn origin(&self) -> Origin { unreachable!() 
+
+}
 
     /// Return the scheme of this URL, lower-cased, as an ASCII string without the ':' delimiter.
     ///
@@ -920,10 +920,10 @@ impl Url {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn is_special(&self) -> bool {
-        let scheme_type = SchemeType::from(self.scheme());
-        scheme_type.is_special()
-    }
+    pub fn is_special(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Return whether the URL has an 'authority',
     /// which can contain a username, password, host, and port number.
@@ -990,14 +990,14 @@ impl Url {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn authority(&self) -> &str {
-        let scheme_separator_len = "://".len() as u32;
-        if self.has_authority() && self.path_start > self.scheme_end + scheme_separator_len {
-            self.slice(self.scheme_end + scheme_separator_len..self.path_start)
-        } else {
-            ""
-        }
-    }
+    pub fn authority(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return whether this URL is a cannot-be-a-base URL,
     /// meaning that parsing a relative URL string with this URL as the base will return an error.
@@ -1234,12 +1234,12 @@ impl Url {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn domain(&self) -> Option<&str> {
-        match self.host {
-            HostInternal::Domain => Some(self.slice(self.host_start..self.host_end)),
-            _ => None,
-        }
-    }
+    pub fn domain(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Return the port number for this URL, if any.
     ///
@@ -1698,36 +1698,36 @@ impl Url {
     /// not `url.set_query(None)`.
     ///
     /// The state of `Url` is unspecified if this return value is leaked without being dropped.
-    pub fn query_pairs_mut(&mut self) -> form_urlencoded::Serializer<'_, UrlQuery<'_>> {
-        let fragment = self.take_fragment();
+    pub fn query_pairs_mut(&mut self) -> form_urlencoded::Serializer<'_, UrlQuery<'_>> { unreachable!() 
 
-        let query_start;
-        if let Some(start) = self.query_start {
-            debug_assert!(self.byte_at(start) == b'?');
-            query_start = start as usize;
-        } else {
-            query_start = self.serialization.len();
-            self.query_start = Some(to_u32(query_start).unwrap());
-            self.serialization.push('?');
-        }
 
-        let query = UrlQuery {
-            url: Some(self),
-            fragment,
-        };
-        form_urlencoded::Serializer::for_suffix(query, query_start + "?".len())
-    }
 
-    fn take_after_path(&mut self) -> String {
-        match (self.query_start, self.fragment_start) {
-            (Some(i), _) | (None, Some(i)) => {
-                let after_path = self.slice(i..).to_owned();
-                self.serialization.truncate(i as usize);
-                after_path
-            }
-            (None, None) => String::new(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn take_after_path(&mut self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Change this URL’s path.
     ///
@@ -1764,57 +1764,57 @@ impl Url {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn set_path(&mut self, mut path: &str) {
-        let after_path = self.take_after_path();
-        let old_after_path_pos = to_u32(self.serialization.len()).unwrap();
-        let cannot_be_a_base = self.cannot_be_a_base();
-        let scheme_type = SchemeType::from(self.scheme());
-        self.serialization.truncate(self.path_start as usize);
-        self.mutate(|parser| {
-            if cannot_be_a_base {
-                if path.starts_with('/') {
-                    parser.serialization.push_str("%2F");
-                    path = &path[1..];
-                }
-                parser.parse_cannot_be_a_base_path(parser::Input::new_no_trim(path));
-            } else {
-                let mut has_host = true; // FIXME
-                parser.parse_path_start(
-                    scheme_type,
-                    &mut has_host,
-                    parser::Input::new_no_trim(path),
-                );
-            }
-        });
-        self.restore_after_path(old_after_path_pos, &after_path);
-    }
+    pub fn set_path(&mut self, mut path: &str) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an object with methods to manipulate this URL’s path segments.
     ///
     /// Return `Err(())` if this URL is cannot-be-a-base.
     #[allow(clippy::result_unit_err)]
-    pub fn path_segments_mut(&mut self) -> Result<PathSegmentsMut<'_>, ()> {
-        if self.cannot_be_a_base() {
-            Err(())
-        } else {
-            Ok(path_segments::new(self))
-        }
-    }
+    pub fn path_segments_mut(&mut self) -> Result<PathSegmentsMut<'_>, ()> { unreachable!() 
 
-    fn restore_after_path(&mut self, old_after_path_position: u32, after_path: &str) {
-        let new_after_path_position = to_u32(self.serialization.len()).unwrap();
-        let adjust = |index: &mut u32| {
-            *index -= old_after_path_position;
-            *index += new_after_path_position;
-        };
-        if let Some(ref mut index) = self.query_start {
-            adjust(index)
-        }
-        if let Some(ref mut index) = self.fragment_start {
-            adjust(index)
-        }
-        self.serialization.push_str(after_path)
-    }
+
+
+
+
+}
+
+    fn restore_after_path(&mut self, old_after_path_position: u32, after_path: &str) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Change this URL’s port number.
     ///
@@ -1885,56 +1885,56 @@ impl Url {
     /// # run().unwrap();
     /// ```
     #[allow(clippy::result_unit_err)]
-    pub fn set_port(&mut self, mut port: Option<u16>) -> Result<(), ()> {
-        // has_host implies !cannot_be_a_base
-        if !self.has_host() || self.host() == Some(Host::Domain("")) || self.scheme() == "file" {
-            return Err(());
-        }
-        if port.is_some() && port == parser::default_port(self.scheme()) {
-            port = None
-        }
-        self.set_port_internal(port);
-        Ok(())
-    }
+    pub fn set_port(&mut self, mut port: Option<u16>) -> Result<(), ()> { unreachable!() 
 
-    fn set_port_internal(&mut self, port: Option<u16>) {
-        match (self.port, port) {
-            (None, None) => {}
-            (Some(_), None) => {
-                self.serialization
-                    .drain(self.host_end as usize..self.path_start as usize);
-                let offset = self.path_start - self.host_end;
-                self.path_start = self.host_end;
-                if let Some(ref mut index) = self.query_start {
-                    *index -= offset
-                }
-                if let Some(ref mut index) = self.fragment_start {
-                    *index -= offset
-                }
-            }
-            (Some(old), Some(new)) if old == new => {}
-            (_, Some(new)) => {
-                let path_and_after = self.slice(self.path_start..).to_owned();
-                self.serialization.truncate(self.host_end as usize);
-                write!(&mut self.serialization, ":{new}").unwrap();
-                let old_path_start = self.path_start;
-                let new_path_start = to_u32(self.serialization.len()).unwrap();
-                self.path_start = new_path_start;
-                let adjust = |index: &mut u32| {
-                    *index -= old_path_start;
-                    *index += new_path_start;
-                };
-                if let Some(ref mut index) = self.query_start {
-                    adjust(index)
-                }
-                if let Some(ref mut index) = self.fragment_start {
-                    adjust(index)
-                }
-                self.serialization.push_str(&path_and_after);
-            }
-        }
-        self.port = port;
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn set_port_internal(&mut self, port: Option<u16>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Change this URL’s host.
     ///
@@ -2018,112 +2018,112 @@ impl Url {
     /// a [`ParseError`] variant will be returned.
     ///
     /// [`ParseError`]: enum.ParseError.html
-    pub fn set_host(&mut self, host: Option<&str>) -> Result<(), ParseError> {
-        if self.cannot_be_a_base() {
-            return Err(ParseError::SetHostOnCannotBeABaseUrl);
-        }
+    pub fn set_host(&mut self, host: Option<&str>) -> Result<(), ParseError> { unreachable!() 
 
-        let scheme_type = SchemeType::from(self.scheme());
 
-        if let Some(host) = host {
-            if host.is_empty() && scheme_type.is_special() && !scheme_type.is_file() {
-                return Err(ParseError::EmptyHost);
-            }
-            let mut host_substr = host;
-            // Otherwise, if c is U+003A (:) and the [] flag is unset, then
-            if !host.starts_with('[') || !host.ends_with(']') {
-                match host.find(':') {
-                    Some(0) => {
-                        // If buffer is the empty string, validation error, return failure.
-                        return Err(ParseError::InvalidDomainCharacter);
-                    }
-                    // Let host be the result of host parsing buffer
-                    Some(colon_index) => {
-                        host_substr = &host[..colon_index];
-                    }
-                    None => {}
-                }
-            }
-            if SchemeType::from(self.scheme()).is_special() {
-                self.set_host_internal(Host::parse_cow(host_substr.into())?, None);
-            } else {
-                self.set_host_internal(Host::parse_opaque_cow(host_substr.into())?, None);
-            }
-        } else if self.has_host() {
-            if scheme_type.is_special() && !scheme_type.is_file() {
-                return Err(ParseError::EmptyHost);
-            } else if self.serialization.len() == self.path_start as usize {
-                self.serialization.push('/');
-            }
-            debug_assert!(self.byte_at(self.scheme_end) == b':');
-            debug_assert!(self.byte_at(self.path_start) == b'/');
 
-            let new_path_start = if scheme_type.is_file() {
-                self.scheme_end + 3
-            } else {
-                self.scheme_end + 1
-            };
 
-            self.serialization
-                .drain(new_path_start as usize..self.path_start as usize);
-            let offset = self.path_start - new_path_start;
-            self.path_start = new_path_start;
-            self.username_end = new_path_start;
-            self.host_start = new_path_start;
-            self.host_end = new_path_start;
-            self.port = None;
-            if let Some(ref mut index) = self.query_start {
-                *index -= offset
-            }
-            if let Some(ref mut index) = self.fragment_start {
-                *index -= offset
-            }
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// opt_new_port: None means leave unchanged, Some(None) means remove any port number.
-    fn set_host_internal(&mut self, host: Host<Cow<'_, str>>, opt_new_port: Option<Option<u16>>) {
-        let old_suffix_pos = if opt_new_port.is_some() {
-            self.path_start
-        } else {
-            self.host_end
-        };
-        let suffix = self.slice(old_suffix_pos..).to_owned();
-        self.serialization.truncate(self.host_start as usize);
-        if !self.has_authority() {
-            debug_assert!(self.slice(self.scheme_end..self.host_start) == ":");
-            debug_assert!(self.username_end == self.host_start);
-            self.serialization.push('/');
-            self.serialization.push('/');
-            self.username_end += 2;
-            self.host_start += 2;
-        }
-        write!(&mut self.serialization, "{host}").unwrap();
-        self.host_end = to_u32(self.serialization.len()).unwrap();
-        self.host = host.into();
+    fn set_host_internal(&mut self, host: Host<Cow<'_, str>>, opt_new_port: Option<Option<u16>>) { unreachable!() 
 
-        if let Some(new_port) = opt_new_port {
-            self.port = new_port;
-            if let Some(port) = new_port {
-                write!(&mut self.serialization, ":{port}").unwrap();
-            }
-        }
-        let new_suffix_pos = to_u32(self.serialization.len()).unwrap();
-        self.serialization.push_str(&suffix);
 
-        let adjust = |index: &mut u32| {
-            *index -= old_suffix_pos;
-            *index += new_suffix_pos;
-        };
-        adjust(&mut self.path_start);
-        if let Some(ref mut index) = self.query_start {
-            adjust(index)
-        }
-        if let Some(ref mut index) = self.fragment_start {
-            adjust(index)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Change this URL’s host to the given IP address.
     ///
@@ -2163,18 +2163,18 @@ impl Url {
     /// ```
     ///
     #[allow(clippy::result_unit_err)]
-    pub fn set_ip_host(&mut self, address: IpAddr) -> Result<(), ()> {
-        if self.cannot_be_a_base() {
-            return Err(());
-        }
+    pub fn set_ip_host(&mut self, address: IpAddr) -> Result<(), ()> { unreachable!() 
 
-        let address = match address {
-            IpAddr::V4(address) => Host::Ipv4(address),
-            IpAddr::V6(address) => Host::Ipv6(address),
-        };
-        self.set_host_internal(address, None);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Change this URL’s password.
     ///
@@ -2459,56 +2459,56 @@ impl Url {
     /// # run().unwrap();
     /// ```
     #[allow(clippy::result_unit_err, clippy::suspicious_operation_groupings)]
-    pub fn set_scheme(&mut self, scheme: &str) -> Result<(), ()> {
-        let mut parser = Parser::for_setter(String::new());
-        let remaining = parser.parse_scheme(parser::Input::new_no_trim(scheme))?;
-        let new_scheme_type = SchemeType::from(&parser.serialization);
-        let old_scheme_type = SchemeType::from(self.scheme());
-        // If url’s scheme is a special scheme and buffer is not a special scheme, then return.
-        if (new_scheme_type.is_special() && !old_scheme_type.is_special()) ||
-            // If url’s scheme is not a special scheme and buffer is a special scheme, then return.
-            (!new_scheme_type.is_special() && old_scheme_type.is_special()) ||
-            // If url includes credentials or has a non-null port, and buffer is "file", then return.
-            // If url’s scheme is "file" and its host is an empty host or null, then return.
-            (new_scheme_type.is_file() && self.has_authority())
-        {
-            return Err(());
-        }
+    pub fn set_scheme(&mut self, scheme: &str) -> Result<(), ()> { unreachable!() 
 
-        if !remaining.is_empty() || (!self.has_host() && new_scheme_type.is_special()) {
-            return Err(());
-        }
-        let old_scheme_end = self.scheme_end;
-        let new_scheme_end = to_u32(parser.serialization.len()).unwrap();
-        let adjust = |index: &mut u32| {
-            *index -= old_scheme_end;
-            *index += new_scheme_end;
-        };
 
-        self.scheme_end = new_scheme_end;
-        adjust(&mut self.username_end);
-        adjust(&mut self.host_start);
-        adjust(&mut self.host_end);
-        adjust(&mut self.path_start);
-        if let Some(ref mut index) = self.query_start {
-            adjust(index)
-        }
-        if let Some(ref mut index) = self.fragment_start {
-            adjust(index)
-        }
 
-        parser.serialization.push_str(self.slice(old_scheme_end..));
-        self.serialization = parser.serialization;
 
-        // Update the port so it can be removed
-        // If it is the scheme's default
-        // we don't mind it silently failing
-        // if there was no port in the first place
-        let previous_port = self.port();
-        let _ = self.set_port(previous_port);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a file name as `std::path::Path` into an URL in the `file` scheme.
     ///
@@ -2617,36 +2617,36 @@ impl Url {
     pub fn serialize_internal<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        use serde::Serialize;
-        // Destructuring first lets us ensure that adding or removing fields forces this method
-        // to be updated
-        let Url {
-            ref serialization,
-            ref scheme_end,
-            ref username_end,
-            ref host_start,
-            ref host_end,
-            ref host,
-            ref port,
-            ref path_start,
-            ref query_start,
-            ref fragment_start,
-        } = *self;
-        (
-            serialization,
-            scheme_end,
-            username_end,
-            host_start,
-            host_end,
-            host,
-            port,
-            path_start,
-            query_start,
-            fragment_start,
-        )
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize with Serde using the internal representation of the `Url` struct.
     ///
@@ -2659,37 +2659,37 @@ impl Url {
     pub fn deserialize_internal<'de, D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        use serde::de::{Deserialize, Error};
-        let (
-            serialization,
-            scheme_end,
-            username_end,
-            host_start,
-            host_end,
-            host,
-            port,
-            path_start,
-            query_start,
-            fragment_start,
-        ) = Deserialize::deserialize(deserializer)?;
-        let url = Url {
-            serialization,
-            scheme_end,
-            username_end,
-            host_start,
-            host_end,
-            host,
-            port,
-            path_start,
-            query_start,
-            fragment_start,
-        };
-        if cfg!(debug_assertions) {
-            url.check_invariants().map_err(Error::custom)?
-        }
-        Ok(url)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assuming the URL is in the `file` scheme or similar,
     /// convert its path to an absolute `std::path::Path`.
@@ -2786,9 +2786,9 @@ impl str::FromStr for Url {
 impl<'a> TryFrom<&'a str> for Url {
     type Error = ParseError;
 
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        Self::parse(s)
-    }
+    fn try_from(s: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Display the serialization of this URL.
@@ -2831,25 +2831,25 @@ impl Eq for Url {}
 /// URLs compare like their serialization.
 impl PartialEq for Url {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.serialization == other.serialization
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// URLs compare like their serialization.
 impl Ord for Url {
     #[inline]
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.serialization.cmp(&other.serialization)
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 /// URLs compare like their serialization.
 impl PartialOrd for Url {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /// URLs hash like their serialization.
@@ -2858,17 +2858,17 @@ impl hash::Hash for Url {
     fn hash<H>(&self, state: &mut H)
     where
         H: hash::Hasher,
-    {
-        hash::Hash::hash(&self.serialization, state)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Return the serialization of this URL.
 impl AsRef<str> for Url {
     #[inline]
-    fn as_ref(&self) -> &str {
-        &self.serialization
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 trait RangeArg {
@@ -2904,9 +2904,9 @@ impl serde::Serialize for Url {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(self.as_str())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Deserializes this URL from a `serde` stream.
@@ -2917,28 +2917,28 @@ impl<'de> serde::Deserialize<'de> for Url {
     fn deserialize<D>(deserializer: D) -> Result<Url, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        use serde::de::{Error, Visitor};
+    { unreachable!() 
 
-        struct UrlVisitor;
 
-        impl Visitor<'_> for UrlVisitor {
-            type Value = Url;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a string representing an URL")
-            }
 
-            fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
-            where
-                E: Error,
-            {
-                Url::parse(s).map_err(|err| Error::custom(format!("{err}: {s:?}")))
-            }
-        }
 
-        deserializer.deserialize_str(UrlVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(
@@ -2996,65 +2996,65 @@ fn path_to_file_url_segments(
 fn path_to_file_url_segments_windows(
     path: &Path,
     serialization: &mut String,
-) -> Result<(u32, HostInternal), ()> {
-    use crate::parser::PATH_SEGMENT;
-    use percent_encoding::percent_encode;
-    use std::path::{Component, Prefix};
-    if !path.is_absolute() {
-        return Err(());
-    }
-    let mut components = path.components();
+) -> Result<(u32, HostInternal), ()> { unreachable!() 
 
-    let host_start = serialization.len() + 1;
-    let host_end;
-    let host_internal;
 
-    match components.next() {
-        Some(Component::Prefix(ref p)) => match p.kind() {
-            Prefix::Disk(letter) | Prefix::VerbatimDisk(letter) => {
-                host_end = to_u32(serialization.len()).unwrap();
-                host_internal = HostInternal::None;
-                serialization.push('/');
-                serialization.push(letter as char);
-                serialization.push(':');
-            }
-            Prefix::UNC(server, share) | Prefix::VerbatimUNC(server, share) => {
-                let host = Host::parse_cow(server.to_str().ok_or(())?.into()).map_err(|_| ())?;
-                write!(serialization, "{host}").unwrap();
-                host_end = to_u32(serialization.len()).unwrap();
-                host_internal = host.into();
-                serialization.push('/');
-                let share = share.to_str().ok_or(())?;
-                serialization.extend(percent_encode(share.as_bytes(), PATH_SEGMENT));
-            }
-            _ => return Err(()),
-        },
-        _ => return Err(()),
-    }
 
-    let mut path_only_has_prefix = true;
-    for component in components {
-        if component == Component::RootDir {
-            continue;
-        }
 
-        path_only_has_prefix = false;
-        // FIXME: somehow work with non-unicode?
-        let component = component.as_os_str().to_str().ok_or(())?;
 
-        serialization.push('/');
-        serialization.extend(percent_encode(component.as_bytes(), PATH_SEGMENT));
-    }
 
-    // A windows drive letter must end with a slash.
-    if serialization.len() > host_start
-        && parser::is_windows_drive_letter(&serialization[host_start..])
-        && path_only_has_prefix
-    {
-        serialization.push('/');
-    }
 
-    Ok((host_end, host_internal))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(
@@ -3129,66 +3129,66 @@ fn file_url_segments_to_pathbuf_windows(
     estimated_capacity: usize,
     host: Option<&str>,
     mut segments: str::Split<'_, char>,
-) -> Result<PathBuf, ()> {
-    use percent_encoding::percent_decode_str;
-    let mut string = String::new();
-    string.try_reserve(estimated_capacity).map_err(|_| ())?;
-    if let Some(host) = host {
-        string.push_str(r"\\");
-        string.push_str(host);
-    } else {
-        let first = segments.next().ok_or(())?;
+) -> Result<PathBuf, ()> { unreachable!() 
 
-        match first.len() {
-            2 => {
-                if !first.starts_with(parser::ascii_alpha) || first.as_bytes()[1] != b':' {
-                    return Err(());
-                }
 
-                string.push_str(first);
-            }
 
-            4 => {
-                if !first.starts_with(parser::ascii_alpha) {
-                    return Err(());
-                }
-                let bytes = first.as_bytes();
-                if bytes[1] != b'%' || bytes[2] != b'3' || (bytes[3] != b'a' && bytes[3] != b'A') {
-                    return Err(());
-                }
 
-                string.push_str(&first[0..1]);
-                string.push(':');
-            }
 
-            _ => return Err(()),
-        }
-    };
 
-    for segment in segments {
-        string.push('\\');
 
-        // Currently non-unicode windows paths cannot be represented
-        match percent_decode_str(segment).decode_utf8() {
-            Ok(s) => string.push_str(&s),
-            Err(..) => return Err(()),
-        }
-    }
-    // ensure our estimated capacity was good
-    if cfg!(test) {
-        debug_assert!(
-            string.len() <= estimated_capacity,
-            "len: {}, capacity: {}",
-            string.len(),
-            estimated_capacity
-        );
-    }
-    let path = PathBuf::from(string);
-    debug_assert!(
-        path.is_absolute(),
-        "to_file_path() failed to produce an absolute Path"
-    );
-    Ok(path)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Implementation detail of `Url::query_pairs_mut`. Typically not used directly.
@@ -3209,23 +3209,23 @@ pub struct UrlQuery<'a> {
 // * `Serializer` keeps its target in a private field
 // * Unlike in other `Target` impls, `UrlQuery::finished` does not return `Self`.
 impl<'a> form_urlencoded::Target for UrlQuery<'a> {
-    fn as_mut_string(&mut self) -> &mut String {
-        &mut self.url.as_mut().unwrap().serialization
-    }
+    fn as_mut_string(&mut self) -> &mut String { unreachable!() 
 
-    fn finish(mut self) -> &'a mut Url {
-        let url = self.url.take().unwrap();
-        url.restore_already_parsed_fragment(self.fragment.take());
-        url
-    }
+}
+
+    fn finish(mut self) -> &'a mut Url { unreachable!() 
+
+
+
+}
 
     type Finished = &'a mut Url;
 }
 
 impl Drop for UrlQuery<'_> {
-    fn drop(&mut self) {
-        if let Some(url) = self.url.take() {
-            url.restore_already_parsed_fragment(self.fragment.take())
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }

@@ -21,9 +21,9 @@ pub struct Value<V> {
 }
 
 impl<V> Default for Value<V> {
-    fn default() -> Self {
-        Self::unknown()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<V> Value<V> {
@@ -60,16 +60,16 @@ impl<V> Value<V> {
     }
 
     /// Converts from `&mut Value<V>` to `Value<&mut V>`.
-    pub fn as_mut(&mut self) -> Value<&mut V> {
-        Value {
-            inner: self.inner.as_mut(),
-        }
-    }
+    pub fn as_mut(&mut self) -> Value<&mut V> { unreachable!() 
+
+
+
+}
 
     /// ONLY FOR INTERNAL CRATE USAGE; DO NOT EXPOSE!
-    pub(crate) fn into_option(self) -> Option<V> {
-        self.inner
-    }
+    pub(crate) fn into_option(self) -> Option<V> { unreachable!() 
+
+}
 
     /// Enforces an assertion on the contained value, if known.
     ///
@@ -79,11 +79,11 @@ impl<V> Value<V> {
     /// # Panics
     ///
     /// Panics if `f` returns `false`.
-    pub fn assert_if_known<F: FnOnce(&V) -> bool>(&self, f: F) {
-        if let Some(value) = self.inner.as_ref() {
-            assert!(f(value));
-        }
-    }
+    pub fn assert_if_known<F: FnOnce(&V) -> bool>(&self, f: F) { unreachable!() 
+
+
+
+}
 
     /// Checks the contained value for an error condition, if known.
     ///
@@ -109,21 +109,21 @@ impl<V> Value<V> {
     pub fn map_with_result<W, Error, F: FnOnce(V) -> Result<W, Error>>(
         self,
         f: F,
-    ) -> Result<Value<W>, Error> {
-        match self.inner {
-            Some(v) => f(v).map(|y| Value::known(y)),
-            None => Ok(Value::unknown()),
-        }
-    }
+    ) -> Result<Value<W>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns [`Value::unknown()`] if the value is [`Value::unknown()`],
     /// otherwise calls `f` with the wrapped value and returns the result.
-    pub fn and_then<W, F: FnOnce(V) -> Value<W>>(self, f: F) -> Value<W> {
-        match self.inner {
-            Some(v) => f(v),
-            None => Value::unknown(),
-        }
-    }
+    pub fn and_then<W, F: FnOnce(V) -> Value<W>>(self, f: F) -> Value<W> { unreachable!() 
+
+
+
+
+}
 
     /// Zips `self` with another `Value`.
     ///
@@ -182,11 +182,11 @@ impl<V> Value<&mut V> {
     pub fn copied(self) -> Value<V>
     where
         V: Copy,
-    {
-        Value {
-            inner: self.inner.copied(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Maps a `Value<&mut V>` to a `Value<V>` by cloning the contents of the
     /// value.
@@ -194,11 +194,11 @@ impl<V> Value<&mut V> {
     pub fn cloned(self) -> Value<V>
     where
         V: Clone,
-    {
-        Value {
-            inner: self.inner.cloned(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<V: Copy, const LEN: usize> Value<[V; LEN]> {
@@ -264,11 +264,11 @@ impl<A, V: FromIterator<A>> FromIterator<Value<A>> for Value<V> {
 impl<V: Neg> Neg for Value<V> {
     type Output = Value<V::Output>;
 
-    fn neg(self) -> Self::Output {
-        Value {
-            inner: self.inner.map(|v| -v),
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 //
@@ -294,11 +294,11 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.as_ref().zip(rhs.inner.as_ref()).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Add<Value<&V>> for Value<V>
@@ -307,11 +307,11 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: Value<&V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Value<&V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Add<Value<V>> for Value<&V>
@@ -320,11 +320,11 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: Value<V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Add<&Value<V>> for Value<V>
@@ -333,9 +333,9 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: &Self) -> Self::Output {
-        self + rhs.as_ref()
-    }
+    fn add(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, O> Add<Value<V>> for &Value<V>
@@ -344,9 +344,9 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: Value<V>) -> Self::Output {
-        self.as_ref() + rhs
-    }
+    fn add(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+}
 }
 
 //
@@ -372,11 +372,11 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.as_ref().zip(rhs.inner.as_ref()).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Sub<Value<&V>> for Value<V>
@@ -385,11 +385,11 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: Value<&V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Value<&V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Sub<Value<V>> for Value<&V>
@@ -398,11 +398,11 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: Value<V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Sub<&Value<V>> for Value<V>
@@ -411,9 +411,9 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: &Self) -> Self::Output {
-        self - rhs.as_ref()
-    }
+    fn sub(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, O> Sub<Value<V>> for &Value<V>
@@ -422,9 +422,9 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: Value<V>) -> Self::Output {
-        self.as_ref() - rhs
-    }
+    fn sub(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+}
 }
 
 //
@@ -450,11 +450,11 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.as_ref().zip(rhs.inner.as_ref()).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Mul<Value<&V>> for Value<V>
@@ -463,11 +463,11 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: Value<&V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Value<&V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Mul<Value<V>> for Value<&V>
@@ -476,11 +476,11 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: Value<V>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Mul<&Value<V>> for Value<V>
@@ -489,9 +489,9 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: &Self) -> Self::Output {
-        self * rhs.as_ref()
-    }
+    fn mul(self, rhs: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, O> Mul<Value<V>> for &Value<V>
@@ -500,9 +500,9 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: Value<V>) -> Self::Output {
-        self.as_ref() * rhs
-    }
+    fn mul(self, rhs: Value<V>) -> Self::Output { unreachable!() 
+
+}
 }
 
 //
@@ -510,119 +510,119 @@ where
 //
 
 impl<F: Field> From<Value<F>> for Value<Rational<F>> {
-    fn from(value: Value<F>) -> Self {
-        Self {
-            inner: value.inner.map(Rational::from),
-        }
-    }
+    fn from(value: Value<F>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Add<Value<F>> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn add(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Add<F> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn add(self, rhs: F) -> Self::Output {
-        self + Value::known(rhs)
-    }
+    fn add(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add<Value<F>> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn add(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Add<F> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn add(self, rhs: F) -> Self::Output {
-        self + Value::known(rhs)
-    }
+    fn add(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<Value<F>> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn sub(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Sub<F> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn sub(self, rhs: F) -> Self::Output {
-        self - Value::known(rhs)
-    }
+    fn sub(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sub<Value<F>> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn sub(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Sub<F> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn sub(self, rhs: F) -> Self::Output {
-        self - Value::known(rhs)
-    }
+    fn sub(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Mul<Value<F>> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn mul(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Mul<F> for Value<Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn mul(self, rhs: F) -> Self::Output {
-        self * Value::known(rhs)
-    }
+    fn mul(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Mul<Value<F>> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn mul(self, rhs: Value<F>) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Value<F>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Mul<F> for Value<&Rational<F>> {
     type Output = Value<Rational<F>>;
 
-    fn mul(self, rhs: F) -> Self::Output {
-        self * Value::known(rhs)
-    }
+    fn mul(self, rhs: F) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V> Value<V> {
@@ -663,41 +663,41 @@ impl<V> Value<V> {
     pub fn double<F: Field>(&self) -> Value<Rational<F>>
     where
         V: Borrow<Rational<F>>,
-    {
-        Value {
-            inner: self.inner.as_ref().map(|v| v.borrow().double()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Squares this field element.
     pub fn square<F: Field>(&self) -> Value<Rational<F>>
     where
         V: Borrow<Rational<F>>,
-    {
-        Value {
-            inner: self.inner.as_ref().map(|v| v.borrow().square()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Cubes this field element.
     pub fn cube<F: Field>(&self) -> Value<Rational<F>>
     where
         V: Borrow<Rational<F>>,
-    {
-        Value {
-            inner: self.inner.as_ref().map(|v| v.borrow().cube()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Inverts this assigned value (taking the inverse of zero to be zero).
     pub fn invert<F: Field>(&self) -> Value<Rational<F>>
     where
         V: Borrow<Rational<F>>,
-    {
-        Value {
-            inner: self.inner.as_ref().map(|v| v.borrow().invert()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<F: Field> Value<Rational<F>> {
@@ -705,9 +705,9 @@ impl<F: Field> Value<Rational<F>> {
     /// necessary.
     ///
     /// If the denominator is zero, the returned value is zero.
-    pub fn evaluate(self) -> Value<F> {
-        Value {
-            inner: self.inner.map(|v| v.evaluate()),
-        }
-    }
+    pub fn evaluate(self) -> Value<F> { unreachable!() 
+
+
+
+}
 }

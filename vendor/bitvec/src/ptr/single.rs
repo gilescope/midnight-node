@@ -178,15 +178,15 @@ where
 
 	/// Gets the address of the base storage element.
 	#[inline]
-	pub fn address(self) -> Address<M, T> {
-		self.get_addr()
-	}
+	pub fn address(self) -> Address<M, T> { unreachable!() 
+
+}
 
 	/// Gets the `BitIdx` that selects the bit within the memory element.
 	#[inline]
-	pub fn bit(self) -> BitIdx<T::Mem> {
-		self.bit
-	}
+	pub fn bit(self) -> BitIdx<T::Mem> { unreachable!() 
+
+}
 
 	/// Decomposes a bit-pointer into its element address and bit index.
 	///
@@ -200,9 +200,9 @@ where
 	/// - `.1`: The index of the referent bit in `*.0` according to the `O` type
 	///   parameter.
 	#[inline]
-	pub fn raw_parts(self) -> (Address<M, T>, BitIdx<T::Mem>) {
-		(self.address(), self.bit())
-	}
+	pub fn raw_parts(self) -> (Address<M, T>, BitIdx<T::Mem>) { unreachable!() 
+
+}
 
 	/// Converts a bit-pointer into a span descriptor by attaching a length
 	/// counter (in bits).
@@ -257,24 +257,24 @@ where
 	///
 	/// It is unsound to *even construct* a pointer that departs the provenance
 	/// region, even if that pointer is never dereferenced!
-	pub(crate) unsafe fn range(self, count: usize) -> BitPtrRange<M, T, O> {
-		(self .. self.add(count)).into()
-	}
+	pub(crate) unsafe fn range(self, count: usize) -> BitPtrRange<M, T, O> { unreachable!() 
+
+}
 
 	/// Removes write permissions from a bit-pointer.
 	#[inline]
-	pub fn to_const(self) -> BitPtr<Const, T, O> {
-		let Self {
-			ptr: addr,
-			bit: head,
-			..
-		} = self;
-		BitPtr {
-			ptr: addr.immut(),
-			bit: head,
-			..BitPtr::DANGLING
-		}
-	}
+	pub fn to_const(self) -> BitPtr<Const, T, O> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Adds write permissions to a bit-pointer.
 	///
@@ -282,18 +282,18 @@ where
 	///
 	/// This pointer must have been derived from a `*mut` pointer.
 	#[inline]
-	pub unsafe fn to_mut(self) -> BitPtr<Mut, T, O> {
-		let Self {
-			ptr: addr,
-			bit: head,
-			..
-		} = self;
-		BitPtr {
-			ptr: addr.assert_mut(),
-			bit: head,
-			..BitPtr::DANGLING
-		}
-	}
+	pub unsafe fn to_mut(self) -> BitPtr<Mut, T, O> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Freezes a bit-pointer, forbidding direct mutation.
 	///
@@ -321,9 +321,9 @@ where
 {
 	/// Constructs a `BitPtr` to the zeroth bit in a single element.
 	#[inline]
-	pub fn from_ref(elem: &T) -> Self {
-		unsafe { Self::new_unchecked(elem.into(), BitIdx::MIN) }
-	}
+	pub fn from_ref(elem: &T) -> Self { unreachable!() 
+
+}
 
 	/// Constructs a `BitPtr` to the zeroth bit in the zeroth element of a
 	/// slice.
@@ -333,18 +333,18 @@ where
 	/// slice. Indexing within a slice narrows the provenance range, and makes
 	/// departure from the subslice, *even within the original slice*, illegal.
 	#[inline]
-	pub fn from_slice(slice: &[T]) -> Self {
-		unsafe {
-			Self::new_unchecked(slice.as_ptr().into_address(), BitIdx::MIN)
-		}
-	}
+	pub fn from_slice(slice: &[T]) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Gets a raw pointer to the memory element containing the selected bit.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn pointer(&self) -> *const T {
-		self.get_addr().to_const()
-	}
+	pub fn pointer(&self) -> *const T { unreachable!() 
+
+}
 }
 
 impl<T, O> BitPtr<Mut, T, O>
@@ -380,18 +380,18 @@ where
 	/// slice. Indexing within a slice narrows the provenance range, and makes
 	/// departure from the subslice, *even within the original slice*, illegal.
 	#[inline]
-	pub fn from_slice_mut(slice: &mut [T]) -> Self {
-		unsafe {
-			Self::new_unchecked(slice.as_mut_ptr().into_address(), BitIdx::MIN)
-		}
-	}
+	pub fn from_slice_mut(slice: &mut [T]) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Gets a raw pointer to the memory location containing the selected bit.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn pointer(&self) -> *mut T {
-		self.get_addr().to_mut()
-	}
+	pub fn pointer(&self) -> *mut T { unreachable!() 
+
+}
 }
 
 /// Port of the `*bool` inherent API.
@@ -411,9 +411,9 @@ where
 	/// [`pointer::is_null`](https://doc.rust-lang.org/std/primitive.pointer.html#method.is_null)
 	#[inline]
 	#[deprecated = "`BitPtr` is never null"]
-	pub fn is_null(self) -> bool {
-		false
-	}
+	pub fn is_null(self) -> bool { unreachable!() 
+
+}
 
 	/// Casts to a `BitPtr` with a different storage parameter.
 	///
@@ -429,11 +429,11 @@ where
 	/// [`pointer::cast`](https://doc.rust-lang.org/std/primitive.pointer.html#method.cast)
 	#[inline]
 	pub fn cast<U>(self) -> BitPtr<M, U, O>
-	where U: BitStore {
-		let (addr, head, _) =
-			unsafe { self.span_unchecked(1) }.cast::<U>().raw_parts();
-		unsafe { BitPtr::new_unchecked(addr, head) }
-	}
+	where U: BitStore { unreachable!() 
+
+
+
+}
 
 	/// Decomposes a bit-pointer into its address and head-index components.
 	///
@@ -450,9 +450,9 @@ where
 	/// [`.raw_parts()`]: Self::raw_parts
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn to_raw_parts(self) -> (Address<M, T>, BitIdx<T::Mem>) {
-		self.raw_parts()
-	}
+	pub fn to_raw_parts(self) -> (Address<M, T>, BitIdx<T::Mem>) { unreachable!() 
+
+}
 
 	/// Produces a proxy reference to the referent bit.
 	///
@@ -493,9 +493,9 @@ where
 	/// assert!(*val);
 	/// ```
 	#[inline]
-	pub unsafe fn as_ref<'a>(self) -> Option<BitRef<'a, Const, T, O>> {
-		Some(BitRef::from_bitptr(self.to_const()))
-	}
+	pub unsafe fn as_ref<'a>(self) -> Option<BitRef<'a, Const, T, O>> { unreachable!() 
+
+}
 
 	/// Creates a new bit-pointer at a specified offset from the original.
 	///
@@ -721,9 +721,9 @@ where
 	/// See [`.offset()`](Self::offset).
 	#[inline]
 	#[must_use = "returns a new bit-pointer rather than modifying its argument"]
-	pub unsafe fn sub(self, count: usize) -> Self {
-		self.offset((count as isize).wrapping_neg())
-	}
+	pub unsafe fn sub(self, count: usize) -> Self { unreachable!() 
+
+}
 
 	/// Adjusts a bit-pointer upwards in memory, using wrapping semantics. This
 	/// is equivalent to `.wrapping_offset(count as isize)`.
@@ -792,9 +792,9 @@ where
 	///
 	/// [0]: https://docs.rs/voladdress/later/voladdress
 	#[inline]
-	pub unsafe fn read_volatile(self) -> bool {
-		self.ptr.to_const().read_volatile().get_bit::<O>(self.bit)
-	}
+	pub unsafe fn read_volatile(self) -> bool { unreachable!() 
+
+}
 
 	/// Reads the bit from `*self` using an unaligned memory access.
 	///
@@ -812,9 +812,9 @@ where
 	/// See [`ptr::read_unaligned`](crate::ptr::read_unaligned)
 	#[inline]
 	#[deprecated = "`BitPtr` does not have unaligned addresses"]
-	pub unsafe fn read_unaligned(self) -> bool {
-		self.ptr.to_const().read_unaligned().get_bit::<O>(self.bit)
-	}
+	pub unsafe fn read_unaligned(self) -> bool { unreachable!() 
+
+}
 
 	/// Copies `count` bits from `self` to `dest`. The source and destination
 	/// may overlap.
@@ -836,9 +836,9 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		super::copy(self.to_const(), dest, count);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Copies `count` bits from `self` to `dest`. The source and destination
 	/// may *not* overlap.
@@ -859,9 +859,9 @@ where
 	) where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		super::copy_nonoverlapping(self.to_const(), dest, count);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Computes the offset (in bits) that needs to be applied to the
 	/// bit-pointer in order to make it aligned to the given *byte* alignment.
@@ -921,18 +921,18 @@ where
 	/// [`.add()`]: Self::add
 	/// [`.wrapping_add()`]: Self::wrapping_add
 	#[inline]
-	pub fn align_offset(self, align: usize) -> usize {
-		let width = mem::bits_of::<T::Mem>();
-		match (
-			self.ptr.to_const().align_offset(align),
-			self.bit.into_inner() as usize,
-		) {
-			(0, 0) => 0,
-			(0, head) => align * mem::bits_of::<u8>() - head,
-			(usize::MAX, _) => usize::MAX,
-			(elts, head) => elts.wrapping_mul(width).wrapping_sub(head),
-		}
-	}
+	pub fn align_offset(self, align: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Port of the `*mut bool` inherent API.
@@ -988,9 +988,9 @@ where
 	///
 	/// [`.commit()`]: crate::ptr::BitRef::commit
 	#[inline]
-	pub unsafe fn as_mut<'a>(self) -> Option<BitRef<'a, Mut, T, O>> {
-		Some(BitRef::from_bitptr(self))
-	}
+	pub unsafe fn as_mut<'a>(self) -> Option<BitRef<'a, Mut, T, O>> { unreachable!() 
+
+}
 
 	/// Copies `count` bits from the region starting at `src` to the region
 	/// starting at `self`.
@@ -1019,9 +1019,9 @@ where
 	) where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		src.copy_to(self, count);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Copies `count` bits from the region starting at `src` to the region
 	/// starting at `self`.
@@ -1051,9 +1051,9 @@ where
 	) where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		src.copy_to_nonoverlapping(self, count);
-	}
+	{ unreachable!() 
+
+}
 
 	/// Runs the destructor of the referent value.
 	///
@@ -1118,12 +1118,12 @@ where
 	/// [`voladdr`]: https://docs.rs/voladdr/latest/voladdr
 	#[inline]
 	#[allow(clippy::needless_borrow)] // Clippy is wrong.
-	pub unsafe fn write_volatile(self, value: bool) {
-		let ptr = self.ptr.to_mut();
-		let mut tmp = ptr.read_volatile();
-		Self::new_unchecked((&mut tmp).into(), self.bit).write(value);
-		ptr.write_volatile(tmp);
-	}
+	pub unsafe fn write_volatile(self, value: bool) { unreachable!() 
+
+
+
+
+}
 
 	/// Writes a bit into memory, tolerating unaligned addresses.
 	///
@@ -1143,12 +1143,12 @@ where
 	#[inline]
 	#[allow(clippy::needless_borrow)] // Clippy is wrong.
 	#[deprecated = "`BitPtr` does not have unaligned addresses"]
-	pub unsafe fn write_unaligned(self, value: bool) {
-		let ptr = self.ptr.to_mut();
-		let mut tmp = ptr.read_unaligned();
-		Self::new_unchecked((&mut tmp).into(), self.bit).write(value);
-		ptr.write_unaligned(tmp);
-	}
+	pub unsafe fn write_unaligned(self, value: bool) { unreachable!() 
+
+
+
+
+}
 
 	/// Replaces the bit at `*self` with a new value, returning the previous
 	/// value.
@@ -1183,9 +1183,9 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		self.write(with.replace(self.read()));
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<M, T, O> BitPtr<Frozen<M>, T, O>
@@ -1213,12 +1213,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		Self {
-			ptr: self.get_addr(),
-			..*self
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M, T, O> Eq for BitPtr<M, T, O>
@@ -1236,11 +1236,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn cmp(&self, other: &Self) -> cmp::Ordering {
-		self.partial_cmp(other).expect(
-			"BitPtr has a total ordering when type parameters are identical",
-		)
-	}
+	fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl<M1, M2, T1, T2, O> PartialEq<BitPtr<M2, T2, O>> for BitPtr<M1, T1, O>
@@ -1293,9 +1293,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(elem: &T) -> Self {
-		Self::from_ref(elem)
-	}
+	fn from(elem: &T) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -1305,9 +1305,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(elem: &mut T) -> Self {
-		Self::from_mut(elem)
-	}
+	fn from(elem: &mut T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, O> TryFrom<*const T> for BitPtr<Const, T, O>
@@ -1318,11 +1318,11 @@ where
 	type Error = BitPtrError<T>;
 
 	#[inline]
-	fn try_from(elem: *const T) -> Result<Self, Self::Error> {
-		elem.try_conv::<Address<Const, T>>()?
-			.pipe(|ptr| Self::new(ptr, BitIdx::MIN))?
-			.pipe(Ok)
-	}
+	fn try_from(elem: *const T) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> TryFrom<*mut T> for BitPtr<Mut, T, O>
@@ -1333,11 +1333,11 @@ where
 	type Error = BitPtrError<T>;
 
 	#[inline]
-	fn try_from(elem: *mut T) -> Result<Self, Self::Error> {
-		elem.try_conv::<Address<Mut, T>>()?
-			.pipe(|ptr| Self::new(ptr, BitIdx::MIN))?
-			.pipe(Ok)
-	}
+	fn try_from(elem: *mut T) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<M, T, O> Debug for BitPtr<M, T, O>
@@ -1347,16 +1347,16 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"{} Bit<{}, {}>",
-			M::RENDER,
-			any::type_name::<T>(),
-			any::type_name::<O>(),
-		)?;
-		Pointer::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<M, T, O> Pointer for BitPtr<M, T, O>
@@ -1366,12 +1366,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("")
-			.field(&self.get_addr().fmt_pointer())
-			.field(&self.bit.fmt_binary())
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -1383,10 +1383,10 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, state: &mut H)
-	where H: Hasher {
-		self.get_addr().hash(state);
-		self.bit.hash(state);
-	}
+	where H: Hasher { unreachable!() 
+
+
+}
 }
 
 impl<M, T, O> Copy for BitPtr<M, T, O>
@@ -1414,9 +1414,9 @@ impl<T> From<MisalignError<T>> for BitPtrError<T>
 where T: BitStore
 {
 	#[inline]
-	fn from(err: MisalignError<T>) -> Self {
-		Self::Misaligned(err)
-	}
+	fn from(err: MisalignError<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -1424,9 +1424,9 @@ impl<T> From<NullPtrError> for BitPtrError<T>
 where T: BitStore
 {
 	#[inline]
-	fn from(err: NullPtrError) -> Self {
-		Self::Null(err)
-	}
+	fn from(err: NullPtrError) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -1434,12 +1434,12 @@ impl<T> Display for BitPtrError<T>
 where T: BitStore
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		match self {
-			Self::Null(err) => Display::fmt(err, fmt),
-			Self::Misaligned(err) => Display::fmt(err, fmt),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

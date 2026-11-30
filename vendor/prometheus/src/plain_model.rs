@@ -13,17 +13,17 @@ pub struct LabelPair {
 
 impl LabelPair {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> LabelPair {
-        Default::default()
-    }
+    pub fn new() -> LabelPair { unreachable!() 
+
+}
 
     #[deprecated(
         note = "This method is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn clear_name(&mut self) {
-        self.name.clear();
-    }
+    pub fn clear_name(&mut self) { unreachable!() 
+
+}
 
     pub fn set_name(&mut self, v: String) {
         self.name = v;
@@ -49,9 +49,9 @@ pub struct Gauge {
 
 impl Gauge {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Gauge {
-        Default::default()
-    }
+    pub fn new() -> Gauge { unreachable!() 
+
+}
 
     pub fn set_value(&mut self, v: f64) {
         self.value = v;
@@ -69,9 +69,9 @@ pub struct Counter {
 
 impl Counter {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Counter {
-        Default::default()
-    }
+    pub fn new() -> Counter { unreachable!() 
+
+}
 
     // Param is passed by value, moved
     pub fn set_value(&mut self, v: f64) {
@@ -91,21 +91,21 @@ pub struct Quantile {
 
 impl Quantile {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Quantile {
-        Default::default()
-    }
+    pub fn new() -> Quantile { unreachable!() 
 
-    pub fn set_quantile(&mut self, v: f64) {
-        self.quantile = v;
-    }
+}
+
+    pub fn set_quantile(&mut self, v: f64) { unreachable!() 
+
+}
 
     pub fn get_quantile(&self) -> f64 {
         self.quantile
     }
 
-    pub fn set_value(&mut self, v: f64) {
-        self.value = v;
-    }
+    pub fn set_value(&mut self, v: f64) { unreachable!() 
+
+}
 
     pub fn get_value(&self) -> f64 {
         self.value
@@ -121,29 +121,29 @@ pub struct Summary {
 
 impl Summary {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Summary {
-        Default::default()
-    }
+    pub fn new() -> Summary { unreachable!() 
 
-    pub fn set_sample_count(&mut self, v: u64) {
-        self.sample_count = v;
-    }
+}
+
+    pub fn set_sample_count(&mut self, v: u64) { unreachable!() 
+
+}
 
     pub fn get_sample_count(&self) -> u64 {
         self.sample_count
     }
 
-    pub fn set_sample_sum(&mut self, v: f64) {
-        self.sample_sum = v;
-    }
+    pub fn set_sample_sum(&mut self, v: f64) { unreachable!() 
+
+}
 
     pub fn get_sample_sum(&self) -> f64 {
         self.sample_sum
     }
 
-    pub fn set_quantile(&mut self, v: Vec<Quantile>) {
-        self.quantile = v;
-    }
+    pub fn set_quantile(&mut self, v: Vec<Quantile>) { unreachable!() 
+
+}
 
     pub fn get_quantile(&self) -> &[Quantile] {
         &self.quantile
@@ -157,25 +157,25 @@ pub struct Untyped {
 
 impl Untyped {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Untyped {
-        Default::default()
-    }
+    pub fn new() -> Untyped { unreachable!() 
+
+}
 
     #[deprecated(
         note = "Untyped struct is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn set_value(&mut self, v: f64) {
-        self.value = v;
-    }
+    pub fn set_value(&mut self, v: f64) { unreachable!() 
+
+}
 
     #[deprecated(
         note = "Untyped struct is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn get_value(&self) -> f64 {
-        self.value
-    }
+    pub fn get_value(&self) -> f64 { unreachable!() 
+
+}
 }
 
 #[derive(PartialEq, Clone, Default, Debug)]
@@ -187,9 +187,9 @@ pub struct Histogram {
 
 impl Histogram {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Histogram {
-        Default::default()
-    }
+    pub fn new() -> Histogram { unreachable!() 
+
+}
 
     pub fn set_sample_count(&mut self, v: u64) {
         self.sample_count = v;
@@ -224,9 +224,9 @@ pub struct Bucket {
 
 impl Bucket {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Bucket {
-        Default::default()
-    }
+    pub fn new() -> Bucket { unreachable!() 
+
+}
 
     pub fn set_cumulative_count(&mut self, v: u64) {
         self.cumulative_count = v;
@@ -259,17 +259,17 @@ pub struct Metric {
 
 impl Metric {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> Metric {
-        Default::default()
-    }
+    pub fn new() -> Metric { unreachable!() 
+
+}
 
     pub fn set_label(&mut self, v: Vec<LabelPair>) {
         self.label = v;
     }
 
-    pub fn mut_label(&mut self) -> &mut [LabelPair] {
-        &mut self.label
-    }
+    pub fn mut_label(&mut self) -> &mut [LabelPair] { unreachable!() 
+
+}
 
     pub fn take_label(&mut self) -> Vec<LabelPair> {
         ::std::mem::replace(&mut self.label, Vec::new())
@@ -295,9 +295,9 @@ impl Metric {
         &self.counter
     }
 
-    pub fn set_summary(&mut self, v: Summary) {
-        self.summary = v;
-    }
+    pub fn set_summary(&mut self, v: Summary) { unreachable!() 
+
+}
 
     pub fn get_summary(&self) -> &Summary {
         &self.summary
@@ -307,17 +307,17 @@ impl Metric {
         note = "This method is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn set_untyped(&mut self, v: Untyped) {
-        self.untyped = v;
-    }
+    pub fn set_untyped(&mut self, v: Untyped) { unreachable!() 
+
+}
 
     #[deprecated(
         note = "This method is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn get_untyped(&self) -> &Untyped {
-        &self.untyped
-    }
+    pub fn get_untyped(&self) -> &Untyped { unreachable!() 
+
+}
 
     pub fn set_histogram(&mut self, v: Histogram) {
         self.histogram = v;
@@ -327,9 +327,9 @@ impl Metric {
         &self.histogram
     }
 
-    pub fn set_timestamp_ms(&mut self, v: i64) {
-        self.timestamp_ms = v;
-    }
+    pub fn set_timestamp_ms(&mut self, v: i64) { unreachable!() 
+
+}
 
     pub fn get_timestamp_ms(&self) -> i64 {
         self.timestamp_ms
@@ -361,13 +361,13 @@ pub struct MetricFamily {
 
 impl MetricFamily {
     #[deprecated(note = "Use default()", since = "0.5.1")]
-    pub fn new() -> MetricFamily {
-        Default::default()
-    }
+    pub fn new() -> MetricFamily { unreachable!() 
 
-    pub fn clear_name(&mut self) {
-        self.name.clear();
-    }
+}
+
+    pub fn clear_name(&mut self) { unreachable!() 
+
+}
 
     pub fn set_name(&mut self, v: String) {
         self.name = v;
@@ -397,9 +397,9 @@ impl MetricFamily {
         note = "This method is protobuf specific and will be removed in a future version",
         since = "0.5.1"
     )]
-    pub fn clear_metric(&mut self) {
-        self.metric.clear();
-    }
+    pub fn clear_metric(&mut self) { unreachable!() 
+
+}
 
     pub fn set_metric(&mut self, v: Vec<Metric>) {
         self.metric = v;

@@ -300,9 +300,9 @@ pub struct SendPushedResponse<B: Buf> {
 
 // Manual implementation necessary because of rust-lang/rust#26925
 impl<B: Buf + fmt::Debug> fmt::Debug for SendPushedResponse<B> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "SendPushedResponse {{ {:?} }}", self.inner)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Stages of an in-progress handshake.
@@ -365,8 +365,8 @@ const PREFACE: [u8; 24] = *b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
 pub fn handshake<T>(io: T) -> Handshake<T, Bytes>
 where
     T: AsyncRead + AsyncWrite + Unpin,
-{
-    Builder::new().handshake(io)
+{ unreachable!() 
+
 }
 
 // ===== impl Connection =====
@@ -412,9 +412,9 @@ where
     /// Accept the next incoming request on this connection.
     pub async fn accept(
         &mut self,
-    ) -> Option<Result<(Request<RecvStream>, SendResponse<B>), crate::Error>> {
-        crate::poll_fn(move |cx| self.poll_accept(cx)).await
-    }
+    ) -> Option<Result<(Request<RecvStream>, SendResponse<B>), crate::Error>> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub fn poll_accept(
@@ -492,10 +492,10 @@ where
     ///
     /// Returns an error if a previous call is still pending acknowledgement
     /// from the remote endpoint.
-    pub fn enable_connect_protocol(&mut self) -> Result<(), crate::Error> {
-        self.connection.set_enable_connect_protocol()?;
-        Ok(())
-    }
+    pub fn enable_connect_protocol(&mut self) -> Result<(), crate::Error> { unreachable!() 
+
+
+}
 
     /// Returns `Ready` when the underlying connection has closed.
     ///
@@ -554,9 +554,9 @@ where
     }
 
     /// Checks if there are any streams
-    pub fn has_streams(&self) -> bool {
-        self.connection.has_streams()
-    }
+    pub fn has_streams(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the maximum number of concurrent streams that may be initiated
     /// by the server on this connection.
@@ -567,9 +567,9 @@ where
     /// remote.
     ///
     /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    pub fn max_concurrent_send_streams(&self) -> usize {
-        self.connection.max_send_streams()
-    }
+    pub fn max_concurrent_send_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the maximum number of concurrent streams that may be initiated
     /// by the client on this connection.
@@ -582,16 +582,16 @@ where
     ///
     /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
     /// [2]: ../struct.Builder.html#method.max_concurrent_streams
-    pub fn max_concurrent_recv_streams(&self) -> usize {
-        self.connection.max_recv_streams()
-    }
+    pub fn max_concurrent_recv_streams(&self) -> usize { unreachable!() 
+
+}
 
     // Could disappear at anytime.
     #[doc(hidden)]
     #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize {
-        self.connection.num_wired_streams()
-    }
+    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stream")]
@@ -602,9 +602,9 @@ where
 {
     type Item = Result<(Request<RecvStream>, SendResponse<B>), crate::Error>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.poll_accept(cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<T, B> fmt::Debug for Connection<T, B>
@@ -612,11 +612,11 @@ where
     T: fmt::Debug,
     B: fmt::Debug + Buf,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("Connection")
-            .field("connection", &self.connection)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 // ===== impl Builder =====
@@ -889,10 +889,10 @@ impl Builder {
     /// #
     /// # pub fn main() {}
     /// ```
-    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self {
-        self.reset_stream_max = max;
-        self
-    }
+    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum number of local resets due to protocol errors made by the remote end.
     ///
@@ -1015,10 +1015,10 @@ impl Builder {
     /// #
     /// # pub fn main() {}
     /// ```
-    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self {
-        self.reset_stream_duration = dur;
-        self
-    }
+    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Enables the [extended CONNECT protocol].
     ///
@@ -1147,63 +1147,63 @@ impl<B: Buf> SendResponse<B> {
     /// - The response status code is not in the 1xx range
     /// - The final response has already been sent
     /// - There is a connection-level error
-    pub fn send_informational(&mut self, response: Response<()>) -> Result<(), crate::Error> {
-        let stream_id = self.inner.stream_id();
-        let status = response.status();
+    pub fn send_informational(&mut self, response: Response<()>) -> Result<(), crate::Error> { unreachable!() 
 
-        tracing::trace!(
-            "send_informational called with status: {} on stream: {:?}",
-            status,
-            stream_id
-        );
 
-        // Validate that this is an informational response (1xx status code)
-        if !response.status().is_informational() {
-            tracing::trace!(
-                "invalid informational status code: {} on stream: {:?}",
-                status,
-                stream_id
-            );
-            return Err(crate::Error::from(
-                UserError::InvalidInformationalStatusCode,
-            ));
-        }
 
-        tracing::trace!(
-            "converting informational response to HEADERS frame without END_STREAM flag for stream: {:?}",
-            stream_id
-        );
 
-        let frame = Peer::convert_send_message(
-            stream_id, response, false, // NOT end_of_stream for informational responses
-        );
 
-        tracing::trace!(
-            "sending interim informational headers frame for stream: {:?}",
-            stream_id
-        );
 
-        // Use the proper H2 streams API for sending interim informational headers
-        // This bypasses the normal response flow and allows multiple informational responses
-        let result = self
-            .inner
-            .send_informational_headers(frame)
-            .map_err(Into::into);
 
-        match &result {
-            Ok(()) => tracing::trace!(
-                "Successfully sent informational headers for stream: {:?}",
-                stream_id
-            ),
-            Err(e) => tracing::trace!(
-                "Failed to send informational headers for stream: {:?}: {:?}",
-                stream_id,
-                e
-            ),
-        }
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Send a response to a client request.
     ///
@@ -1240,14 +1240,14 @@ impl<B: Buf> SendResponse<B> {
     pub fn push_request(
         &mut self,
         request: Request<()>,
-    ) -> Result<SendPushedResponse<B>, crate::Error> {
-        self.inner
-            .send_push_promise(request)
-            .map(|inner| SendPushedResponse {
-                inner: SendResponse { inner },
-            })
-            .map_err(Into::into)
-    }
+    ) -> Result<SendPushedResponse<B>, crate::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Send a stream reset to the peer.
     ///
@@ -1289,9 +1289,9 @@ impl<B: Buf> SendResponse<B> {
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId {
-        crate::StreamId::from_internal(self.inner.stream_id())
-    }
+    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
+
+}
 }
 
 // ===== impl SendPushedResponse =====
@@ -1317,9 +1317,9 @@ impl<B: Buf> SendPushedResponse<B> {
         &mut self,
         response: Response<()>,
         end_of_stream: bool,
-    ) -> Result<SendStream<B>, crate::Error> {
-        self.inner.send_response(response, end_of_stream)
-    }
+    ) -> Result<SendStream<B>, crate::Error> { unreachable!() 
+
+}
 
     /// Send a stream reset to the peer.
     ///
@@ -1336,9 +1336,9 @@ impl<B: Buf> SendPushedResponse<B> {
     ///
     /// [`send_response`]: #method.send_response
     /// [`SendStream`]: ../struct.SendStream.html
-    pub fn send_reset(&mut self, reason: Reason) {
-        self.inner.send_reset(reason)
-    }
+    pub fn send_reset(&mut self, reason: Reason) { unreachable!() 
+
+}
 
     /// Polls to be notified when the client resets this stream.
     ///
@@ -1352,18 +1352,18 @@ impl<B: Buf> SendPushedResponse<B> {
     ///
     /// Calling this method after having called `send_response` will return
     /// a user error.
-    pub fn poll_reset(&mut self, cx: &mut Context) -> Poll<Result<Reason, crate::Error>> {
-        self.inner.poll_reset(cx)
-    }
+    pub fn poll_reset(&mut self, cx: &mut Context) -> Poll<Result<Reason, crate::Error>> { unreachable!() 
+
+}
 
     /// Returns the stream ID of the response stream.
     ///
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId {
-        self.inner.stream_id()
-    }
+    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
+
+}
 }
 
 // ===== impl Flush =====
@@ -1517,9 +1517,9 @@ where
     T: AsyncRead + AsyncWrite + fmt::Debug,
     B: fmt::Debug + Buf,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "server::Handshake")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Peer {
@@ -1556,46 +1556,46 @@ impl Peer {
         stream_id: StreamId,
         promised_id: StreamId,
         request: Request<()>,
-    ) -> Result<frame::PushPromise, UserError> {
-        use http::request::Parts;
+    ) -> Result<frame::PushPromise, UserError> { unreachable!() 
 
-        if let Err(e) = frame::PushPromise::validate_request(&request) {
-            use PushPromiseHeaderError::*;
-            match e {
-                NotSafeAndCacheable => tracing::debug!(
-                    ?promised_id,
-                    "convert_push_message: method {} is not safe and cacheable",
-                    request.method(),
-                ),
-                InvalidContentLength(e) => tracing::debug!(
-                    ?promised_id,
-                    "convert_push_message; promised request has invalid content-length {:?}",
-                    e,
-                ),
-            }
-            return Err(UserError::MalformedHeaders);
-        }
 
-        // Extract the components of the HTTP request
-        let (
-            Parts {
-                method,
-                uri,
-                headers,
-                ..
-            },
-            _,
-        ) = request.into_parts();
 
-        let pseudo = Pseudo::request(method, uri, None);
 
-        Ok(frame::PushPromise::new(
-            stream_id,
-            promised_id,
-            pseudo,
-            headers,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl proto::Peer for Peer {

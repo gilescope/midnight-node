@@ -41,25 +41,25 @@ impl<T: PartialEq + Eq> FlatSet<T> {
     pub(crate) fn retain<F>(&mut self, f: F)
     where
         F: FnMut(&T) -> bool,
-    {
-        self.inner.retain(f);
-    }
+    { unreachable!() 
+
+}
 
     pub(crate) fn is_empty(&self) -> bool {
         self.inner.is_empty()
     }
 
-    pub(crate) fn iter(&self) -> std::slice::Iter<'_, T> {
-        self.inner.iter()
-    }
+    pub(crate) fn iter(&self) -> std::slice::Iter<'_, T> { unreachable!() 
+
+}
 
     pub(crate) fn sort_by_key<K, F>(&mut self, f: F)
     where
         F: FnMut(&T) -> K,
         K: Ord,
-    {
-        self.inner.sort_by_key(f);
-    }
+    { unreachable!() 
+
+}
 
     pub(crate) fn into_vec(self) -> Vec<T> {
         self.inner
@@ -87,9 +87,9 @@ impl<'s, T: PartialEq + Eq> IntoIterator for &'s FlatSet<T> {
     type Item = &'s T;
     type IntoIter = std::slice::Iter<'s, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.inner.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq + Eq> Extend<T> for FlatSet<T> {

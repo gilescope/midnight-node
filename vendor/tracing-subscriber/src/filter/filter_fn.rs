@@ -104,8 +104,8 @@ pub struct DynFilterFn<
 pub fn filter_fn<F>(f: F) -> FilterFn<F>
 where
     F: Fn(&Metadata<'_>) -> bool,
-{
-    FilterFn::new(f)
+{ unreachable!() 
+
 }
 
 /// Constructs a [`DynFilterFn`] from a function or closure that returns `true`
@@ -175,8 +175,8 @@ where
 pub fn dynamic_filter_fn<S, F>(f: F) -> DynFilterFn<S, F>
 where
     F: Fn(&Metadata<'_>, &Context<'_, S>) -> bool,
-{
-    DynFilterFn::new(f)
+{ unreachable!() 
+
 }
 
 impl<F> FilterFn<F>
@@ -222,12 +222,12 @@ where
     /// // This event will be enabled.
     /// tracing::debug!(target: "interesting_things", "an interesting minor detail...");
     /// ```
-    pub fn new(enabled: F) -> Self {
-        Self {
-            enabled,
-            max_level_hint: None,
-        }
-    }
+    pub fn new(enabled: F) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the highest verbosity [`Level`] the filter function will enable.
     ///
@@ -266,59 +266,59 @@ where
     ///
     /// [`Level`]: tracing_core::Level
     /// [`Filter::max_level_hint`]: crate::layer::Filter::max_level_hint
-    pub fn with_max_level_hint(self, max_level_hint: impl Into<LevelFilter>) -> Self {
-        Self {
-            max_level_hint: Some(max_level_hint.into()),
-            ..self
-        }
-    }
+    pub fn with_max_level_hint(self, max_level_hint: impl Into<LevelFilter>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(in crate::filter) fn is_enabled(&self, metadata: &Metadata<'_>) -> bool {
-        let enabled = (self.enabled)(metadata);
-        debug_assert!(
-            !enabled || self.is_below_max_level(metadata),
-            "FilterFn<{}> claimed it would only enable {:?} and below, \
-            but it enabled metadata with the {:?} level\nmetadata={:#?}",
-            type_name::<F>(),
-            self.max_level_hint.unwrap(),
-            metadata.level(),
-            metadata,
-        );
+    pub(in crate::filter) fn is_enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
 
-        enabled
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(in crate::filter) fn is_callsite_enabled(
         &self,
         metadata: &'static Metadata<'static>,
-    ) -> Interest {
-        // Because `self.enabled` takes a `Metadata` only (and no `Context`
-        // parameter), we can reasonably assume its results are cacheable, and
-        // just return `Interest::always`/`Interest::never`.
-        if (self.enabled)(metadata) {
-            debug_assert!(
-                self.is_below_max_level(metadata),
-                "FilterFn<{}> claimed it was only interested in {:?} and below, \
-                but it enabled metadata with the {:?} level\nmetadata={:#?}",
-                type_name::<F>(),
-                self.max_level_hint.unwrap(),
-                metadata.level(),
-                metadata,
-            );
-            return Interest::always();
-        }
+    ) -> Interest { unreachable!() 
 
-        Interest::never()
-    }
 
-    fn is_below_max_level(&self, metadata: &Metadata<'_>) -> bool {
-        self.max_level_hint
-            .as_ref()
-            .map(|hint| metadata.level() <= hint)
-            .unwrap_or(true)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_below_max_level(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, F> Layer<S> for FilterFn<F>
@@ -326,35 +326,35 @@ where
     F: Fn(&Metadata<'_>) -> bool + 'static,
     S: Subscriber,
 {
-    fn enabled(&self, metadata: &Metadata<'_>, _: Context<'_, S>) -> bool {
-        self.is_enabled(metadata)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, _: Context<'_, S>) -> bool { unreachable!() 
 
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.is_callsite_enabled(metadata)
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.max_level_hint
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 impl<F> From<F> for FilterFn<F>
 where
     F: Fn(&Metadata<'_>) -> bool,
 {
-    fn from(enabled: F) -> Self {
-        Self::new(enabled)
-    }
+    fn from(enabled: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Debug for FilterFn<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FilterFn")
-            .field("enabled", &format_args!("{}", type_name::<F>()))
-            .field("max_level_hint", &self.max_level_hint)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl DynFilterFn ==
@@ -421,14 +421,14 @@ where
     ///     tracing::debug!("something else happened");
     /// });
     /// ```
-    pub fn new(enabled: F) -> Self {
-        Self {
-            enabled,
-            register_callsite: None,
-            max_level_hint: None,
-            _s: PhantomData,
-        }
-    }
+    pub fn new(enabled: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<S, F, R> DynFilterFn<S, F, R>
@@ -486,12 +486,12 @@ where
     ///
     /// [`Level`]: tracing_core::Level
     /// [`Filter::max_level_hint`]: crate::layer::Filter::max_level_hint
-    pub fn with_max_level_hint(self, max_level_hint: impl Into<LevelFilter>) -> Self {
-        Self {
-            max_level_hint: Some(max_level_hint.into()),
-            ..self
-        }
-    }
+    pub fn with_max_level_hint(self, max_level_hint: impl Into<LevelFilter>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Adds a function for filtering callsites to this filter.
     ///
@@ -558,43 +558,43 @@ where
     pub fn with_callsite_filter<R2>(self, callsite_enabled: R2) -> DynFilterFn<S, F, R2>
     where
         R2: Fn(&'static Metadata<'static>) -> Interest,
-    {
-        let register_callsite = Some(callsite_enabled);
-        let DynFilterFn {
-            enabled,
-            max_level_hint,
-            _s,
-            ..
-        } = self;
-        DynFilterFn {
-            enabled,
-            register_callsite,
-            max_level_hint,
-            _s,
-        }
-    }
+    { unreachable!() 
 
-    fn default_callsite_enabled(&self, metadata: &Metadata<'_>) -> Interest {
-        // If it's below the configured max level, assume that `enabled` will
-        // never enable it...
-        if !is_below_max_level(&self.max_level_hint, metadata) {
-            debug_assert!(
-                !(self.enabled)(metadata, &Context::none()),
-                "DynFilterFn<{}> claimed it would only enable {:?} and below, \
-                but it enabled metadata with the {:?} level\nmetadata={:#?}",
-                type_name::<F>(),
-                self.max_level_hint.unwrap(),
-                metadata.level(),
-                metadata,
-            );
-            return Interest::never();
-        }
 
-        // Otherwise, since this `enabled` function is dynamic and depends on
-        // the current context, we don't know whether this span or event will be
-        // enabled or not. Ask again every time it's recorded!
-        Interest::sometimes()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn default_callsite_enabled(&self, metadata: &Metadata<'_>) -> Interest { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, F, R> DynFilterFn<S, F, R>
@@ -603,41 +603,41 @@ where
     R: Fn(&'static Metadata<'static>) -> Interest,
 {
     #[inline]
-    fn is_enabled(&self, metadata: &Metadata<'_>, cx: &Context<'_, S>) -> bool {
-        let enabled = (self.enabled)(metadata, cx);
-        debug_assert!(
-            !enabled || is_below_max_level(&self.max_level_hint, metadata),
-            "DynFilterFn<{}> claimed it would only enable {:?} and below, \
-            but it enabled metadata with the {:?} level\nmetadata={:#?}",
-            type_name::<F>(),
-            self.max_level_hint.unwrap(),
-            metadata.level(),
-            metadata,
-        );
+    fn is_enabled(&self, metadata: &Metadata<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
 
-        enabled
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest {
-        let interest = self
-            .register_callsite
-            .as_ref()
-            .map(|callsite_enabled| callsite_enabled(metadata))
-            .unwrap_or_else(|| self.default_callsite_enabled(metadata));
-        debug_assert!(
-            interest.is_never() || is_below_max_level(&self.max_level_hint, metadata),
-            "DynFilterFn<{}, {}> claimed it was only interested in {:?} and below, \
-            but it enabled metadata with the {:?} level\nmetadata={:#?}",
-            type_name::<F>(),
-            type_name::<R>(),
-            self.max_level_hint.unwrap(),
-            metadata.level(),
-            metadata,
-        );
+    fn is_callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-        interest
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, F, R> Layer<S> for DynFilterFn<S, F, R>
@@ -646,34 +646,34 @@ where
     R: Fn(&'static Metadata<'static>) -> Interest + 'static,
     S: Subscriber,
 {
-    fn enabled(&self, metadata: &Metadata<'_>, cx: Context<'_, S>) -> bool {
-        self.is_enabled(metadata, &cx)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, cx: Context<'_, S>) -> bool { unreachable!() 
 
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.is_callsite_enabled(metadata)
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.max_level_hint
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 impl<S, F, R> fmt::Debug for DynFilterFn<S, F, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut s = f.debug_struct("DynFilterFn");
-        s.field("enabled", &format_args!("{}", type_name::<F>()));
-        if self.register_callsite.is_some() {
-            s.field(
-                "register_callsite",
-                &format_args!("Some({})", type_name::<R>()),
-            );
-        } else {
-            s.field("register_callsite", &format_args!("None"));
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        s.field("max_level_hint", &self.max_level_hint).finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, F, R> Clone for DynFilterFn<S, F, R>
@@ -681,23 +681,23 @@ where
     F: Clone,
     R: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            enabled: self.enabled.clone(),
-            register_callsite: self.register_callsite.clone(),
-            max_level_hint: self.max_level_hint,
-            _s: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F, S> From<F> for DynFilterFn<S, F>
 where
     F: Fn(&Metadata<'_>, &Context<'_, S>) -> bool,
 {
-    fn from(f: F) -> Self {
-        Self::new(f)
-    }
+    fn from(f: F) -> Self { unreachable!() 
+
+}
 }
 
 // === PLF impls ===
@@ -742,8 +742,8 @@ feature! {
     }
 }
 
-fn is_below_max_level(hint: &Option<LevelFilter>, metadata: &Metadata<'_>) -> bool {
-    hint.as_ref()
-        .map(|hint| metadata.level() <= hint)
-        .unwrap_or(true)
+fn is_below_max_level(hint: &Option<LevelFilter>, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+
+
 }

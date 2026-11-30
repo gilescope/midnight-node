@@ -82,17 +82,17 @@ impl<'a> Iterator for DeframerIter<'a> {
     }
 }
 
-pub fn fuzz_deframer(data: &[u8]) {
-    let mut buf = data.to_vec();
-    let mut iter = DeframerIter::new(&mut buf);
+pub fn fuzz_deframer(data: &[u8]) { unreachable!() 
 
-    for message in iter.by_ref() {
-        if message.is_err() {
-            break;
-        }
-    }
 
-    assert!(iter.bytes_consumed() <= buf.len());
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]

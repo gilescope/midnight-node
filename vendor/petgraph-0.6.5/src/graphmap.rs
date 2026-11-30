@@ -76,9 +76,9 @@ where
 impl<N: Eq + Hash + fmt::Debug, E: fmt::Debug, Ty: EdgeType, S: BuildHasher> fmt::Debug
     for GraphMap<N, E, Ty, S>
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.nodes.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A trait group for `GraphMap`'s node identifier.
@@ -95,36 +95,36 @@ enum CompactDirection {
 impl CompactDirection {
     /// Return the opposite `CompactDirection`.
     #[inline]
-    pub fn opposite(self) -> CompactDirection {
-        match self {
-            CompactDirection::Outgoing => CompactDirection::Incoming,
-            CompactDirection::Incoming => CompactDirection::Outgoing,
-        }
-    }
+    pub fn opposite(self) -> CompactDirection { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Direction> for CompactDirection {
-    fn from(d: Direction) -> Self {
-        match d {
-            Outgoing => CompactDirection::Outgoing,
-            Incoming => CompactDirection::Incoming,
-        }
-    }
+    fn from(d: Direction) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<CompactDirection> for Direction {
-    fn from(d: CompactDirection) -> Self {
-        match d {
-            CompactDirection::Outgoing => Outgoing,
-            CompactDirection::Incoming => Incoming,
-        }
-    }
+    fn from(d: CompactDirection) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<Direction> for CompactDirection {
-    fn eq(&self, rhs: &Direction) -> bool {
-        (*self as usize) == (*rhs as usize)
-    }
+    fn eq(&self, rhs: &Direction) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-1")]
@@ -143,11 +143,11 @@ where
     fn serialize<Ser>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error>
     where
         Ser: serde::Serializer,
-    {
-        let cloned_graph: GraphMap<N, E, Ty, S> = GraphMap::clone(self);
-        let equivalent_graph: Graph<N, E, Ty, u32> = cloned_graph.into_graph();
-        equivalent_graph.serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde-1")]
@@ -168,10 +168,10 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let equivalent_graph: Graph<N, E, Ty, u32> = Graph::deserialize(deserializer)?;
-        Ok(GraphMap::from_graph(equivalent_graph))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<N, E, Ty, S> GraphMap<N, E, Ty, S>
@@ -184,53 +184,53 @@ where
     pub fn new() -> Self
     where
         S: Default,
-    {
-        Self::default()
-    }
+    { unreachable!() 
+
+}
 
     /// Create a new `GraphMap` with estimated capacity.
     pub fn with_capacity(nodes: usize, edges: usize) -> Self
     where
         S: Default,
-    {
-        Self {
-            nodes: IndexMap::with_capacity_and_hasher(nodes, S::default()),
-            edges: IndexMap::with_capacity_and_hasher(edges, S::default()),
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Create a new `GraphMap` with estimated capacity, and specified hasher.
     pub fn with_capacity_and_hasher(nodes: usize, edges: usize, hasher: S) -> Self
     where
         S: Clone,
-    {
-        Self {
-            nodes: IndexMap::with_capacity_and_hasher(nodes, hasher.clone()),
-            edges: IndexMap::with_capacity_and_hasher(edges, hasher),
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the current node and edge capacity of the graph.
-    pub fn capacity(&self) -> (usize, usize) {
-        (self.nodes.capacity(), self.edges.capacity())
-    }
+    pub fn capacity(&self) -> (usize, usize) { unreachable!() 
+
+}
 
     /// Use their natural order to map the node pair (a, b) to a canonical edge id.
     #[inline]
-    fn edge_key(a: N, b: N) -> (N, N) {
-        if Ty::is_directed() || a <= b {
-            (a, b)
-        } else {
-            (b, a)
-        }
-    }
+    fn edge_key(a: N, b: N) -> (N, N) { unreachable!() 
+
+
+
+
+
+}
 
     /// Whether the graph has directed edges.
-    pub fn is_directed(&self) -> bool {
-        Ty::is_directed()
-    }
+    pub fn is_directed(&self) -> bool { unreachable!() 
+
+}
 
     /// Create a new `GraphMap` from an iterable of edges.
     ///
@@ -256,58 +256,58 @@ where
         I: IntoIterator,
         I::Item: IntoWeightedEdge<E, NodeId = N>,
         S: Default,
-    {
-        Self::from_iter(iterable)
-    }
+    { unreachable!() 
+
+}
 
     /// Return the number of nodes in the graph.
-    pub fn node_count(&self) -> usize {
-        self.nodes.len()
-    }
+    pub fn node_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of edges in the graph.
-    pub fn edge_count(&self) -> usize {
-        self.edges.len()
-    }
+    pub fn edge_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Remove all nodes and edges
-    pub fn clear(&mut self) {
-        self.nodes.clear();
-        self.edges.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+}
 
     /// Add node `n` to the graph.
-    pub fn add_node(&mut self, n: N) -> N {
-        self.nodes.entry(n).or_default();
-        n
-    }
+    pub fn add_node(&mut self, n: N) -> N { unreachable!() 
+
+
+}
 
     /// Return `true` if node `n` was removed.
     ///
     /// Computes in **O(V)** time, due to the removal of edges with other nodes.
-    pub fn remove_node(&mut self, n: N) -> bool {
-        let links = match self.nodes.swap_remove(&n) {
-            None => return false,
-            Some(sus) => sus,
-        };
-        for (succ, dir) in links {
-            let edge = if dir == CompactDirection::Outgoing {
-                Self::edge_key(n, succ)
-            } else {
-                Self::edge_key(succ, n)
-            };
-            // remove all successor links
-            self.remove_single_edge(&succ, &n, dir.opposite());
-            // Remove all edge values
-            self.edges.swap_remove(&edge);
-        }
-        true
-    }
+    pub fn remove_node(&mut self, n: N) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return `true` if the node is contained in the graph.
-    pub fn contains_node(&self, n: N) -> bool {
-        self.nodes.contains_key(&n)
-    }
+    pub fn contains_node(&self, n: N) -> bool { unreachable!() 
+
+}
 
     /// Add an edge connecting `a` and `b` to the graph, with associated
     /// data `weight`. For a directed graph, the edge is directed from `a`
@@ -330,53 +330,53 @@ where
     /// assert!(g.contains_edge("x", "y"));
     /// assert!(!g.contains_edge("y", "x"));
     /// ```
-    pub fn add_edge(&mut self, a: N, b: N, weight: E) -> Option<E> {
-        if let old @ Some(_) = self.edges.insert(Self::edge_key(a, b), weight) {
-            old
-        } else {
-            // insert in the adjacency list if it's a new edge
-            self.nodes
-                .entry(a)
-                .or_insert_with(|| Vec::with_capacity(1))
-                .push((b, CompactDirection::Outgoing));
-            if a != b {
-                // self loops don't have the Incoming entry
-                self.nodes
-                    .entry(b)
-                    .or_insert_with(|| Vec::with_capacity(1))
-                    .push((a, CompactDirection::Incoming));
-            }
-            None
-        }
-    }
+    pub fn add_edge(&mut self, a: N, b: N, weight: E) -> Option<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove edge relation from a to b
     ///
     /// Return `true` if it did exist.
-    fn remove_single_edge(&mut self, a: &N, b: &N, dir: CompactDirection) -> bool {
-        match self.nodes.get_mut(a) {
-            None => false,
-            Some(sus) => {
-                if Ty::is_directed() {
-                    match sus.iter().position(|elt| elt == &(*b, dir)) {
-                        Some(index) => {
-                            sus.swap_remove(index);
-                            true
-                        }
-                        None => false,
-                    }
-                } else {
-                    match sus.iter().position(|elt| &elt.0 == b) {
-                        Some(index) => {
-                            sus.swap_remove(index);
-                            true
-                        }
-                        None => false,
-                    }
-                }
-            }
-        }
-    }
+    fn remove_single_edge(&mut self, a: &N, b: &N, dir: CompactDirection) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove edge from `a` to `b` from the graph and return the edge weight.
     ///
@@ -393,31 +393,31 @@ where
     /// assert_eq!(edge_data, Some(-1));
     /// assert_eq!(g.edge_count(), 0);
     /// ```
-    pub fn remove_edge(&mut self, a: N, b: N) -> Option<E> {
-        let exist1 = self.remove_single_edge(&a, &b, CompactDirection::Outgoing);
-        let exist2 = if a != b {
-            self.remove_single_edge(&b, &a, CompactDirection::Incoming)
-        } else {
-            exist1
-        };
-        let weight = self.edges.swap_remove(&Self::edge_key(a, b));
-        debug_assert!(exist1 == exist2 && exist1 == weight.is_some());
-        weight
-    }
+    pub fn remove_edge(&mut self, a: N, b: N) -> Option<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return `true` if the edge connecting `a` with `b` is contained in the graph.
-    pub fn contains_edge(&self, a: N, b: N) -> bool {
-        self.edges.contains_key(&Self::edge_key(a, b))
-    }
+    pub fn contains_edge(&self, a: N, b: N) -> bool { unreachable!() 
+
+}
 
     /// Return an iterator over the nodes of the graph.
     ///
     /// Iterator element type is `N`.
-    pub fn nodes(&self) -> Nodes<'_, N> {
-        Nodes {
-            iter: self.nodes.keys().copied(),
-        }
-    }
+    pub fn nodes(&self) -> Nodes<'_, N> { unreachable!() 
+
+
+
+}
 
     /// Return a parallel iterator over the nodes of the graph.
     ///
@@ -426,11 +426,11 @@ where
     pub fn par_nodes(&self) -> ParNodes<'_, N>
     where
         N: Send + Sync,
-    {
-        ParNodes {
-            iter: self.nodes.par_keys(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return an iterator of all nodes with an edge starting from `a`.
     ///
@@ -439,15 +439,15 @@ where
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `N`.
-    pub fn neighbors(&self, a: N) -> Neighbors<N, Ty> {
-        Neighbors {
-            iter: match self.nodes.get(&a) {
-                Some(neigh) => neigh.iter(),
-                None => [].iter(),
-            },
-            ty: self.ty,
-        }
-    }
+    pub fn neighbors(&self, a: N) -> Neighbors<N, Ty> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of all neighbors that have an edge between them and
     /// `a`, in the specified direction.
@@ -459,17 +459,17 @@ where
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `N`.
-    pub fn neighbors_directed(&self, a: N, dir: Direction) -> NeighborsDirected<N, Ty> {
-        NeighborsDirected {
-            iter: match self.nodes.get(&a) {
-                Some(neigh) => neigh.iter(),
-                None => [].iter(),
-            },
-            start_node: a,
-            dir,
-            ty: self.ty,
-        }
-    }
+    pub fn neighbors_directed(&self, a: N, dir: Direction) -> NeighborsDirected<N, Ty> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of target nodes with an edge starting from `a`,
     /// paired with their respective edge weights.
@@ -479,13 +479,13 @@ where
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `(N, N, &E)`.
-    pub fn edges(&self, a: N) -> Edges<N, E, Ty, S> {
-        Edges {
-            from: a,
-            iter: self.neighbors(a),
-            edges: &self.edges,
-        }
-    }
+    pub fn edges(&self, a: N) -> Edges<N, E, Ty, S> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return an iterator of target nodes with an edge starting from `a`,
     /// paired with their respective edge weights.
@@ -499,47 +499,47 @@ where
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `(N, N, &E)`.
-    pub fn edges_directed(&self, a: N, dir: Direction) -> EdgesDirected<N, E, Ty, S> {
-        EdgesDirected {
-            from: a,
-            iter: self.neighbors_directed(a, dir),
-            dir,
-            edges: &self.edges,
-        }
-    }
+    pub fn edges_directed(&self, a: N, dir: Direction) -> EdgesDirected<N, E, Ty, S> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return a reference to the edge weight connecting `a` with `b`, or
     /// `None` if the edge does not exist in the graph.
-    pub fn edge_weight(&self, a: N, b: N) -> Option<&E> {
-        self.edges.get(&Self::edge_key(a, b))
-    }
+    pub fn edge_weight(&self, a: N, b: N) -> Option<&E> { unreachable!() 
+
+}
 
     /// Return a mutable reference to the edge weight connecting `a` with `b`, or
     /// `None` if the edge does not exist in the graph.
-    pub fn edge_weight_mut(&mut self, a: N, b: N) -> Option<&mut E> {
-        self.edges.get_mut(&Self::edge_key(a, b))
-    }
+    pub fn edge_weight_mut(&mut self, a: N, b: N) -> Option<&mut E> { unreachable!() 
+
+}
 
     /// Return an iterator over all edges of the graph with their weight in arbitrary order.
     ///
     /// Iterator element type is `(N, N, &E)`
-    pub fn all_edges(&self) -> AllEdges<N, E, Ty> {
-        AllEdges {
-            inner: self.edges.iter(),
-            ty: self.ty,
-        }
-    }
+    pub fn all_edges(&self) -> AllEdges<N, E, Ty> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator over all edges of the graph in arbitrary order, with a mutable reference
     /// to their weight.
     ///
     /// Iterator element type is `(N, N, &mut E)`
-    pub fn all_edges_mut(&mut self) -> AllEdgesMut<N, E, Ty> {
-        AllEdgesMut {
-            inner: self.edges.iter_mut(),
-            ty: self.ty,
-        }
-    }
+    pub fn all_edges_mut(&mut self) -> AllEdgesMut<N, E, Ty> { unreachable!() 
+
+
+
+
+}
 
     /// Return a parallel iterator over all edges of the graph with their weight in arbitrary
     /// order.
@@ -550,12 +550,12 @@ where
     where
         N: Send + Sync,
         E: Sync,
-    {
-        ParAllEdges {
-            inner: self.edges.par_iter(),
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return a parallel iterator over all edges of the graph in arbitrary order, with a mutable
     /// reference to their weight.
@@ -566,12 +566,12 @@ where
     where
         N: Send + Sync,
         E: Send,
-    {
-        ParAllEdgesMut {
-            inner: self.edges.par_iter_mut(),
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return a `Graph` that corresponds to this `GraphMap`.
     ///
@@ -587,19 +587,19 @@ where
     pub fn into_graph<Ix>(self) -> Graph<N, E, Ty, Ix>
     where
         Ix: crate::graph::IndexType,
-    {
-        // assuming two successive iterations of the same hashmap produce the same order
-        let mut gr = Graph::with_capacity(self.node_count(), self.edge_count());
-        for (&node, _) in &self.nodes {
-            gr.add_node(node);
-        }
-        for ((a, b), edge_weight) in self.edges {
-            let ai = self.nodes.get_index_of(&a).unwrap();
-            let bi = self.nodes.get_index_of(&b).unwrap();
-            gr.add_edge(node_index(ai), node_index(bi), edge_weight);
-        }
-        gr
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a `GraphMap` that corresponds to the given `Graph`.
     ///
@@ -613,25 +613,25 @@ where
         Ix: crate::graph::IndexType,
         E: Clone,
         S: Default,
-    {
-        let mut new_graph: GraphMap<N, E, Ty, S> =
-            GraphMap::with_capacity(graph.node_count(), graph.edge_count());
+    { unreachable!() 
 
-        for node in graph.raw_nodes() {
-            new_graph.add_node(node.weight);
-        }
 
-        for edge in graph.edge_indices() {
-            let (a, b) = graph.edge_endpoints(edge).unwrap();
-            new_graph.add_edge(
-                *graph.node_weight(a).unwrap(),
-                *graph.node_weight(b).unwrap(),
-                graph.edge_weight(edge).unwrap().clone(),
-            );
-        }
 
-        new_graph
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a new `GraphMap` from an iterable of edges.
@@ -645,13 +645,13 @@ where
     fn from_iter<I>(iterable: I) -> Self
     where
         I: IntoIterator<Item = Item>,
-    {
-        let iter = iterable.into_iter();
-        let (low, _) = iter.size_hint();
-        let mut g = Self::with_capacity(0, low);
-        g.extend(iter);
-        g
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Extend the graph from an iterable of edges.
@@ -667,16 +667,16 @@ where
     fn extend<I>(&mut self, iterable: I)
     where
         I: IntoIterator<Item = Item>,
-    {
-        let iter = iterable.into_iter();
-        let (low, _) = iter.size_hint();
-        self.edges.reserve(low);
+    { unreachable!() 
 
-        for elt in iter {
-            let (source, target, weight) = elt.into_weighted_edge();
-            self.add_edge(source, target, weight);
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 iterator_wrap! {
@@ -703,23 +703,23 @@ where
     Ty: EdgeType,
 {
     type Item = N;
-    fn next(&mut self) -> Option<N> {
-        if Ty::is_directed() {
-            (&mut self.iter)
-                .filter_map(|&(n, dir)| if dir == Outgoing { Some(n) } else { None })
-                .next()
-        } else {
-            self.iter.next().map(|&(n, _)| n)
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, upper) = self.iter.size_hint();
-        if Ty::is_directed() {
-            (0, upper)
-        } else {
-            (lower, upper)
-        }
-    }
+    fn next(&mut self) -> Option<N> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -740,31 +740,31 @@ where
     Ty: EdgeType,
 {
     type Item = N;
-    fn next(&mut self) -> Option<N> {
-        if Ty::is_directed() {
-            let self_dir = self.dir;
-            let start_node = self.start_node;
-            (&mut self.iter)
-                .filter_map(move |&(n, dir)| {
-                    if dir == self_dir || n == start_node {
-                        Some(n)
-                    } else {
-                        None
-                    }
-                })
-                .next()
-        } else {
-            self.iter.next().map(|&(n, _)| n)
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, upper) = self.iter.size_hint();
-        if Ty::is_directed() {
-            (0, upper)
-        } else {
-            (lower, upper)
-        }
-    }
+    fn next(&mut self) -> Option<N> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -787,18 +787,18 @@ where
     S: BuildHasher,
 {
     type Item = (N, N, &'a E);
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|b| {
-            let a = self.from;
-            match self.edges.get(&GraphMap::<N, E, Ty>::edge_key(a, b)) {
-                None => unreachable!(),
-                Some(edge) => (a, b, edge),
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -822,21 +822,21 @@ where
     S: BuildHasher,
 {
     type Item = (N, N, &'a E);
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|mut b| {
-            let mut a = self.from;
-            if self.dir == Direction::Incoming {
-                mem::swap(&mut a, &mut b);
-            }
-            match self.edges.get(&GraphMap::<N, E, Ty>::edge_key(a, b)) {
-                None => unreachable!(),
-                Some(edge) => (a, b, edge),
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -855,29 +855,29 @@ where
     Ty: EdgeType,
 {
     type Item = (N, N, &'a E);
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(&(a, b), v)| (a, b, v))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
 
-    fn count(self) -> usize {
-        self.inner.count()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        self.inner
-            .nth(n)
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+}
 
-    fn last(self) -> Option<Self::Item> {
-        self.inner
-            .last()
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, N, E, Ty> DoubleEndedIterator for AllEdges<'a, N, E, Ty>
@@ -886,11 +886,11 @@ where
     E: 'a,
     Ty: EdgeType,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next_back()
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 pub struct AllEdgesMut<'a, N, E: 'a, Ty>
@@ -908,31 +908,31 @@ where
     Ty: EdgeType,
 {
     type Item = (N, N, &'a mut E);
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next()
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
 
-    fn count(self) -> usize {
-        self.inner.count()
-    }
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        self.inner
-            .nth(n)
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+}
 
-    fn last(self) -> Option<Self::Item> {
-        self.inner
-            .last()
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, N, E, Ty> DoubleEndedIterator for AllEdgesMut<'a, N, E, Ty>
@@ -941,11 +941,11 @@ where
     E: 'a,
     Ty: EdgeType,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next_back()
-            .map(|(&(n1, n2), weight)| (n1, n2, weight))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 /// Index `GraphMap` by node pairs to access edge weights.
@@ -956,11 +956,11 @@ where
     S: BuildHasher,
 {
     type Output = E;
-    fn index(&self, index: (N, N)) -> &E {
-        let index = Self::edge_key(index.0, index.1);
-        self.edge_weight(index.0, index.1)
-            .expect("GraphMap::index: no such edge")
-    }
+    fn index(&self, index: (N, N)) -> &E { unreachable!() 
+
+
+
+}
 }
 
 /// Index `GraphMap` by node pairs to access edge weights.
@@ -970,11 +970,11 @@ where
     Ty: EdgeType,
     S: BuildHasher,
 {
-    fn index_mut(&mut self, index: (N, N)) -> &mut E {
-        let index = Self::edge_key(index.0, index.1);
-        self.edge_weight_mut(index.0, index.1)
-            .expect("GraphMap::index: no such edge")
-    }
+    fn index_mut(&mut self, index: (N, N)) -> &mut E { unreachable!() 
+
+
+
+}
 }
 
 /// Create a new empty `GraphMap`.
@@ -984,9 +984,9 @@ where
     Ty: EdgeType,
     S: BuildHasher + Default,
 {
-    fn default() -> Self {
-        GraphMap::with_capacity(0, 0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A reference that is hashed and compared by its pointer value.
@@ -999,57 +999,57 @@ pub struct Ptr<'b, T: 'b>(pub &'b T);
 
 impl<'b, T> Copy for Ptr<'b, T> {}
 impl<'b, T> Clone for Ptr<'b, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
-fn ptr_eq<T>(a: *const T, b: *const T) -> bool {
-    a == b
+fn ptr_eq<T>(a: *const T, b: *const T) -> bool { unreachable!() 
+
 }
 
 impl<'b, T> PartialEq for Ptr<'b, T> {
     /// Ptr compares by pointer equality, i.e if they point to the same value
-    fn eq(&self, other: &Ptr<'b, T>) -> bool {
-        ptr_eq(self.0, other.0)
-    }
+    fn eq(&self, other: &Ptr<'b, T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'b, T> PartialOrd for Ptr<'b, T> {
-    fn partial_cmp(&self, other: &Ptr<'b, T>) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Ptr<'b, T>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<'b, T> Ord for Ptr<'b, T> {
     /// Ptr is ordered by pointer value, i.e. an arbitrary but stable and total order.
-    fn cmp(&self, other: &Ptr<'b, T>) -> Ordering {
-        let a: *const T = self.0;
-        let b: *const T = other.0;
-        a.cmp(&b)
-    }
+    fn cmp(&self, other: &Ptr<'b, T>) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl<'b, T> Deref for Ptr<'b, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        self.0
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<'b, T> Eq for Ptr<'b, T> {}
 
 impl<'b, T> Hash for Ptr<'b, T> {
-    fn hash<H: hash::Hasher>(&self, st: &mut H) {
-        let ptr = (self.0) as *const T;
-        ptr.hash(st)
-    }
+    fn hash<H: hash::Hasher>(&self, st: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl<'b, T: fmt::Debug> fmt::Debug for Ptr<'b, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -1069,12 +1069,12 @@ where
     Ty: EdgeType,
 {
     type Item = N;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|(&n, _)| n)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -1094,12 +1094,12 @@ where
     Ty: EdgeType,
 {
     type Item = (N, &'a N);
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|(n, _)| (*n, n))
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, S> visit::GraphBase for GraphMap<N, E, Ty, S>
@@ -1128,12 +1128,12 @@ where
     S: BuildHasher,
 {
     type Map = HashSet<N>;
-    fn visit_map(&self) -> HashSet<N> {
-        HashSet::with_capacity(self.node_count())
-    }
-    fn reset_map(&self, map: &mut Self::Map) {
-        map.clear();
-    }
+    fn visit_map(&self) -> HashSet<N> { unreachable!() 
+
+}
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, S> visit::GraphProp for GraphMap<N, E, Ty, S>
@@ -1153,13 +1153,13 @@ where
 {
     type NodeRef = (N, &'a N);
     type NodeReferences = NodeReferences<'a, N, E, Ty>;
-    fn node_references(self) -> Self::NodeReferences {
-        NodeReferences {
-            iter: self.nodes.iter(),
-            ty: self.ty,
-            edge_ty: PhantomData,
-        }
-    }
+    fn node_references(self) -> Self::NodeReferences { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, N, E: 'a, Ty, S> visit::IntoNodeIdentifiers for &'a GraphMap<N, E, Ty, S>
@@ -1170,13 +1170,13 @@ where
 {
     type NodeIdentifiers = NodeIdentifiers<'a, N, E, Ty>;
 
-    fn node_identifiers(self) -> Self::NodeIdentifiers {
-        NodeIdentifiers {
-            iter: self.nodes.iter(),
-            ty: self.ty,
-            edge_ty: PhantomData,
-        }
-    }
+    fn node_identifiers(self) -> Self::NodeIdentifiers { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<N, E, Ty, S> visit::NodeCount for GraphMap<N, E, Ty, S>
@@ -1185,9 +1185,9 @@ where
     Ty: EdgeType,
     S: BuildHasher,
 {
-    fn node_count(&self) -> usize {
-        (*self).node_count()
-    }
+    fn node_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, S> visit::NodeIndexable for GraphMap<N, E, Ty, S>
@@ -1196,21 +1196,21 @@ where
     Ty: EdgeType,
     S: BuildHasher,
 {
-    fn node_bound(&self) -> usize {
-        self.node_count()
-    }
-    fn to_index(&self, ix: Self::NodeId) -> usize {
-        self.nodes.get_index_of(&ix).unwrap()
-    }
-    fn from_index(&self, ix: usize) -> Self::NodeId {
-        assert!(
-            ix < self.nodes.len(),
-            "The requested index {} is out-of-bounds.",
-            ix
-        );
-        let (&key, _) = self.nodes.get_index(ix).unwrap();
-        key
-    }
+    fn node_bound(&self) -> usize { unreachable!() 
+
+}
+    fn to_index(&self, ix: Self::NodeId) -> usize { unreachable!() 
+
+}
+    fn from_index(&self, ix: usize) -> Self::NodeId { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E, Ty, S> visit::NodeCompactIndexable for GraphMap<N, E, Ty, S>
@@ -1228,9 +1228,9 @@ where
     S: BuildHasher,
 {
     type Neighbors = Neighbors<'a, N, Ty>;
-    fn neighbors(self, n: Self::NodeId) -> Self::Neighbors {
-        self.neighbors(n)
-    }
+    fn neighbors(self, n: Self::NodeId) -> Self::Neighbors { unreachable!() 
+
+}
 }
 
 impl<'a, N: 'a, E, Ty, S> visit::IntoNeighborsDirected for &'a GraphMap<N, E, Ty, S>
@@ -1240,9 +1240,9 @@ where
     S: BuildHasher,
 {
     type NeighborsDirected = NeighborsDirected<'a, N, Ty>;
-    fn neighbors_directed(self, n: N, dir: Direction) -> Self::NeighborsDirected {
-        self.neighbors_directed(n, dir)
-    }
+    fn neighbors_directed(self, n: N, dir: Direction) -> Self::NeighborsDirected { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, S> visit::EdgeIndexable for GraphMap<N, E, Ty, S>
@@ -1251,23 +1251,23 @@ where
     Ty: EdgeType,
     S: BuildHasher,
 {
-    fn edge_bound(&self) -> usize {
-        self.edge_count()
-    }
+    fn edge_bound(&self) -> usize { unreachable!() 
 
-    fn to_index(&self, ix: Self::EdgeId) -> usize {
-        self.edges.get_index_of(&ix).unwrap()
-    }
+}
 
-    fn from_index(&self, ix: usize) -> Self::EdgeId {
-        assert!(
-            ix < self.edges.len(),
-            "The requested index {} is out-of-bounds.",
-            ix
-        );
-        let (&key, _) = self.edges.get_index(ix).unwrap();
-        key
-    }
+    fn to_index(&self, ix: Self::EdgeId) -> usize { unreachable!() 
+
+}
+
+    fn from_index(&self, ix: usize) -> Self::EdgeId { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, N: 'a, E: 'a, Ty, S> visit::IntoEdges for &'a GraphMap<N, E, Ty, S>
@@ -1277,9 +1277,9 @@ where
     S: BuildHasher,
 {
     type Edges = Edges<'a, N, E, Ty, S>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        self.edges(a)
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+}
 }
 
 impl<'a, N: 'a, E: 'a, Ty, S> visit::IntoEdgesDirected for &'a GraphMap<N, E, Ty, S>
@@ -1289,9 +1289,9 @@ where
     S: BuildHasher,
 {
     type EdgesDirected = EdgesDirected<'a, N, E, Ty, S>;
-    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected {
-        self.edges_directed(a, dir)
-    }
+    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected { unreachable!() 
+
+}
 }
 
 impl<'a, N: 'a, E: 'a, Ty, S> visit::IntoEdgeReferences for &'a GraphMap<N, E, Ty, S>
@@ -1302,9 +1302,9 @@ where
 {
     type EdgeRef = (N, N, &'a E);
     type EdgeReferences = AllEdges<'a, N, E, Ty>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        self.all_edges()
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, S> visit::EdgeCount for GraphMap<N, E, Ty, S>
@@ -1314,9 +1314,9 @@ where
     S: BuildHasher,
 {
     #[inline]
-    fn edge_count(&self) -> usize {
-        self.edge_count()
-    }
+    fn edge_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// The `GraphMap` keeps an adjacency matrix internally.
@@ -1330,9 +1330,9 @@ where
     #[inline]
     fn adjacency_matrix(&self) {}
     #[inline]
-    fn is_adjacent(&self, _: &(), a: N, b: N) -> bool {
-        self.contains_edge(a, b)
-    }
+    fn is_adjacent(&self, _: &(), a: N, b: N) -> bool { unreachable!() 
+
+}
 }
 
 /// A [ParallelIterator] over this graph's nodes.
@@ -1354,13 +1354,13 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: rayon::iter::plumbing::UnindexedConsumer<Self::Item>,
-    {
-        self.iter.copied().drive_unindexed(consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        self.iter.opt_len()
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rayon")]
@@ -1371,20 +1371,20 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: rayon::iter::plumbing::Consumer<Self::Item>,
-    {
-        self.iter.copied().drive(consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: rayon::iter::plumbing::ProducerCallback<Self::Item>,
-    {
-        self.iter.copied().with_producer(callback)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A [ParallelIterator] over this graph's edges.
@@ -1409,13 +1409,13 @@ where
     fn drive_unindexed<C>(self, c: C) -> C::Result
     where
         C: rayon::iter::plumbing::UnindexedConsumer<Self::Item>,
-    {
-        self.inner.map(|(&(a, b), v)| (a, b, v)).drive_unindexed(c)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        self.inner.opt_len()
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rayon")]
@@ -1427,22 +1427,22 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: rayon::iter::plumbing::Consumer<Self::Item>,
-    {
-        self.inner.map(|(&(a, b), v)| (a, b, v)).drive(consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: rayon::iter::plumbing::ProducerCallback<Self::Item>,
-    {
-        self.inner
-            .map(|(&(a, b), v)| (a, b, v))
-            .with_producer(callback)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// A [ParallelIterator] over this graph's edges by mutable reference.
@@ -1467,13 +1467,13 @@ where
     fn drive_unindexed<C>(self, c: C) -> C::Result
     where
         C: rayon::iter::plumbing::UnindexedConsumer<Self::Item>,
-    {
-        self.inner.map(|(&(a, b), v)| (a, b, v)).drive_unindexed(c)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        self.inner.opt_len()
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rayon")]
@@ -1485,20 +1485,20 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: rayon::iter::plumbing::Consumer<Self::Item>,
-    {
-        self.inner.map(|(&(a, b), v)| (a, b, v)).drive(consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: rayon::iter::plumbing::ProducerCallback<Self::Item>,
-    {
-        self.inner
-            .map(|(&(a, b), v)| (a, b, v))
-            .with_producer(callback)
-    }
+    { unreachable!() 
+
+
+
+}
 }

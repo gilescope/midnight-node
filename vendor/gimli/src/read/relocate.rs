@@ -32,14 +32,14 @@ where
     T: Relocate<R::Offset>,
 {
     /// Create a new `RelocateReader` which applies relocations to the given section reader.
-    pub fn new(section: R, relocate: T) -> Self {
-        let reader = section.clone();
-        Self {
-            section,
-            reader,
-            relocate,
-        }
-    }
+    pub fn new(section: R, relocate: T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R, T> Reader for RelocateReader<R, T>
@@ -50,104 +50,104 @@ where
     type Endian = R::Endian;
     type Offset = R::Offset;
 
-    fn read_address(&mut self, address_size: u8) -> Result<u64> {
-        let offset = self.reader.offset_from(&self.section);
-        let value = self.reader.read_address(address_size)?;
-        self.relocate.relocate_address(offset, value)
-    }
+    fn read_address(&mut self, address_size: u8) -> Result<u64> { unreachable!() 
 
-    fn read_offset(&mut self, format: Format) -> Result<R::Offset> {
-        let offset = self.reader.offset_from(&self.section);
-        let value = self.reader.read_offset(format)?;
-        self.relocate.relocate_offset(offset, value)
-    }
 
-    fn read_sized_offset(&mut self, size: u8) -> Result<R::Offset> {
-        let offset = self.reader.offset_from(&self.section);
-        let value = self.reader.read_sized_offset(size)?;
-        self.relocate.relocate_offset(offset, value)
-    }
+
+}
+
+    fn read_offset(&mut self, format: Format) -> Result<R::Offset> { unreachable!() 
+
+
+
+}
+
+    fn read_sized_offset(&mut self, size: u8) -> Result<R::Offset> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn split(&mut self, len: Self::Offset) -> Result<Self> {
-        let mut other = self.clone();
-        other.reader.truncate(len)?;
-        self.reader.skip(len)?;
-        Ok(other)
-    }
+    fn split(&mut self, len: Self::Offset) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     // All remaining methods simply delegate to `self.reader`.
 
     #[inline]
-    fn endian(&self) -> Self::Endian {
-        self.reader.endian()
-    }
+    fn endian(&self) -> Self::Endian { unreachable!() 
+
+}
 
     #[inline]
-    fn len(&self) -> Self::Offset {
-        self.reader.len()
-    }
+    fn len(&self) -> Self::Offset { unreachable!() 
+
+}
 
     #[inline]
-    fn empty(&mut self) {
-        self.reader.empty()
-    }
+    fn empty(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    fn truncate(&mut self, len: Self::Offset) -> Result<()> {
-        self.reader.truncate(len)
-    }
+    fn truncate(&mut self, len: Self::Offset) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_from(&self, base: &Self) -> Self::Offset {
-        self.reader.offset_from(&base.reader)
-    }
+    fn offset_from(&self, base: &Self) -> Self::Offset { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_id(&self) -> ReaderOffsetId {
-        self.reader.offset_id()
-    }
+    fn offset_id(&self) -> ReaderOffsetId { unreachable!() 
+
+}
 
     #[inline]
-    fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<Self::Offset> {
-        self.reader.lookup_offset_id(id)
-    }
+    fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<Self::Offset> { unreachable!() 
+
+}
 
     #[inline]
-    fn find(&self, byte: u8) -> Result<Self::Offset> {
-        self.reader.find(byte)
-    }
+    fn find(&self, byte: u8) -> Result<Self::Offset> { unreachable!() 
+
+}
 
     #[inline]
-    fn skip(&mut self, len: Self::Offset) -> Result<()> {
-        self.reader.skip(len)
-    }
+    fn skip(&mut self, len: Self::Offset) -> Result<()> { unreachable!() 
+
+}
 
     #[cfg(not(feature = "read"))]
-    fn cannot_implement() -> super::reader::seal_if_no_alloc::Sealed {
-        super::reader::seal_if_no_alloc::Sealed
-    }
+    fn cannot_implement() -> super::reader::seal_if_no_alloc::Sealed { unreachable!() 
+
+}
 
     #[cfg(feature = "read")]
     #[inline]
-    fn to_slice(&self) -> Result<Cow<'_, [u8]>> {
-        self.reader.to_slice()
-    }
+    fn to_slice(&self) -> Result<Cow<'_, [u8]>> { unreachable!() 
+
+}
 
     #[cfg(feature = "read")]
     #[inline]
-    fn to_string(&self) -> Result<Cow<'_, str>> {
-        self.reader.to_string()
-    }
+    fn to_string(&self) -> Result<Cow<'_, str>> { unreachable!() 
+
+}
 
     #[cfg(feature = "read")]
     #[inline]
-    fn to_string_lossy(&self) -> Result<Cow<'_, str>> {
-        self.reader.to_string_lossy()
-    }
+    fn to_string_lossy(&self) -> Result<Cow<'_, str>> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_slice(&mut self, buf: &mut [u8]) -> Result<()> {
-        self.reader.read_slice(buf)
-    }
+    fn read_slice(&mut self, buf: &mut [u8]) -> Result<()> { unreachable!() 
+
+}
 }

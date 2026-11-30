@@ -63,15 +63,15 @@ impl<Hash, Ex> Ord for TransactionRef<Hash, Ex> {
 }
 
 impl<Hash, Ex> PartialOrd for TransactionRef<Hash, Ex> {
-	fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<Hash, Ex> PartialEq for TransactionRef<Hash, Ex> {
-	fn eq(&self, other: &Self) -> bool {
-		self.cmp(other) == cmp::Ordering::Equal
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<Hash, Ex> Eq for TransactionRef<Hash, Ex> {}
 

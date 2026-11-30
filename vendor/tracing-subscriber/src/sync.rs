@@ -45,9 +45,9 @@ mod parking_lot_impl {
 
         #[inline]
         #[allow(dead_code)] // may be used later;
-        pub(crate) fn try_read(&self) -> TryLockResult<RwLockReadGuard<'_, T>> {
-            self.inner.try_read().ok_or(TryLockError::WouldBlock)
-        }
+        pub(crate) fn try_read(&self) -> TryLockResult<RwLockReadGuard<'_, T>> { unreachable!() 
+
+}
 
         #[inline]
         pub(crate) fn write(&self) -> LockResult<RwLockWriteGuard<'_, T>> {

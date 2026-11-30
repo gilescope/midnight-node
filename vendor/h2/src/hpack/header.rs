@@ -210,20 +210,20 @@ impl Header {
 
 // Mostly for tests
 impl From<Header> for Header<Option<HeaderName>> {
-    fn from(src: Header) -> Self {
-        match src {
-            Header::Field { name, value } => Header::Field {
-                name: Some(name),
-                value,
-            },
-            Header::Authority(v) => Header::Authority(v),
-            Header::Method(v) => Header::Method(v),
-            Header::Scheme(v) => Header::Scheme(v),
-            Header::Path(v) => Header::Path(v),
-            Header::Protocol(v) => Header::Protocol(v),
-            Header::Status(v) => Header::Status(v),
-        }
-    }
+    fn from(src: Header) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Name<'a> {

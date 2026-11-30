@@ -46,10 +46,10 @@ impl RangeListTable {
     ///
     /// Panics if `id` is invalid.
     #[inline]
-    pub fn get(&self, id: RangeListId) -> &RangeList {
-        debug_assert_eq!(self.base_id, id.base_id);
-        &self.ranges[id.index]
-    }
+    pub fn get(&self, id: RangeListId) -> &RangeList { unreachable!() 
+
+
+}
 
     /// Write the range list table to the appropriate section for the given DWARF version.
     pub(crate) fn write<W: Writer>(
@@ -233,81 +233,81 @@ mod convert {
         pub(crate) fn from<R: Reader<Offset = usize>>(
             mut from: read::RawRngListIter<R>,
             context: &ConvertUnitContext<'_, R>,
-        ) -> ConvertResult<Self> {
-            let mut have_base_address = context.base_address != Address::Constant(0);
-            let convert_address =
-                |x| (context.convert_address)(x).ok_or(ConvertError::InvalidAddress);
-            let mut ranges = Vec::new();
-            while let Some(from_range) = from.next()? {
-                let range = match from_range {
-                    read::RawRngListEntry::AddressOrOffsetPair { begin, end } => {
-                        // These were parsed as addresses, even if they are offsets.
-                        let begin = convert_address(begin)?;
-                        let end = convert_address(end)?;
-                        match (begin, end) {
-                            (Address::Constant(begin_offset), Address::Constant(end_offset)) => {
-                                if have_base_address {
-                                    Range::OffsetPair {
-                                        begin: begin_offset,
-                                        end: end_offset,
-                                    }
-                                } else {
-                                    Range::StartEnd { begin, end }
-                                }
-                            }
-                            _ => {
-                                if have_base_address {
-                                    // At least one of begin/end is an address, but we also have
-                                    // a base address. Adding addresses is undefined.
-                                    return Err(ConvertError::InvalidRangeRelativeAddress);
-                                }
-                                Range::StartEnd { begin, end }
-                            }
-                        }
-                    }
-                    read::RawRngListEntry::BaseAddress { addr } => {
-                        have_base_address = true;
-                        let address = convert_address(addr)?;
-                        Range::BaseAddress { address }
-                    }
-                    read::RawRngListEntry::BaseAddressx { addr } => {
-                        have_base_address = true;
-                        let address = convert_address(context.dwarf.address(context.unit, addr)?)?;
-                        Range::BaseAddress { address }
-                    }
-                    read::RawRngListEntry::StartxEndx { begin, end } => {
-                        let begin = convert_address(context.dwarf.address(context.unit, begin)?)?;
-                        let end = convert_address(context.dwarf.address(context.unit, end)?)?;
-                        Range::StartEnd { begin, end }
-                    }
-                    read::RawRngListEntry::StartxLength { begin, length } => {
-                        let begin = convert_address(context.dwarf.address(context.unit, begin)?)?;
-                        Range::StartLength { begin, length }
-                    }
-                    read::RawRngListEntry::OffsetPair { begin, end } => {
-                        Range::OffsetPair { begin, end }
-                    }
-                    read::RawRngListEntry::StartEnd { begin, end } => {
-                        let begin = convert_address(begin)?;
-                        let end = convert_address(end)?;
-                        Range::StartEnd { begin, end }
-                    }
-                    read::RawRngListEntry::StartLength { begin, length } => {
-                        let begin = convert_address(begin)?;
-                        Range::StartLength { begin, length }
-                    }
-                };
-                // Filtering empty ranges out.
-                match range {
-                    Range::StartLength { length: 0, .. } => continue,
-                    Range::StartEnd { begin, end, .. } if begin == end => continue,
-                    Range::OffsetPair { begin, end, .. } if begin == end => continue,
-                    _ => (),
-                }
-                ranges.push(range);
-            }
-            Ok(RangeList(ranges))
-        }
+        ) -> ConvertResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

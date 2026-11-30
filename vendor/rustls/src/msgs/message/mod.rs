@@ -79,19 +79,19 @@ impl<'a> MessagePayload<'a> {
         }
     }
 
-    pub(crate) fn into_owned(self) -> MessagePayload<'static> {
-        use MessagePayload::*;
-        match self {
-            Alert(x) => Alert(x),
-            Handshake { parsed, encoded } => Handshake {
-                parsed: parsed.into_owned(),
-                encoded: encoded.into_owned(),
-            },
-            HandshakeFlight(x) => HandshakeFlight(x.into_owned()),
-            ChangeCipherSpec(x) => ChangeCipherSpec(x),
-            ApplicationData(x) => ApplicationData(x.into_owned()),
-        }
-    }
+    pub(crate) fn into_owned(self) -> MessagePayload<'static> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Message<'_>> for PlainMessage {
@@ -126,21 +126,21 @@ pub struct PlainMessage {
 }
 
 impl PlainMessage {
-    pub fn into_unencrypted_opaque(self) -> OutboundOpaqueMessage {
-        OutboundOpaqueMessage {
-            version: self.version,
-            typ: self.typ,
-            payload: PrefixedPayload::from(self.payload.bytes()),
-        }
-    }
+    pub fn into_unencrypted_opaque(self) -> OutboundOpaqueMessage { unreachable!() 
 
-    pub fn borrow_inbound(&self) -> InboundPlainMessage<'_> {
-        InboundPlainMessage {
-            version: self.version,
-            typ: self.typ,
-            payload: self.payload.bytes(),
-        }
-    }
+
+
+
+
+}
+
+    pub fn borrow_inbound(&self) -> InboundPlainMessage<'_> { unreachable!() 
+
+
+
+
+
+}
 
     pub fn borrow_outbound(&self) -> OutboundPlainMessage<'_> {
         OutboundPlainMessage {
@@ -197,13 +197,13 @@ impl Message<'_> {
     }
 
     #[cfg(feature = "std")]
-    pub(crate) fn into_owned(self) -> Message<'static> {
-        let Self { version, payload } = self;
-        Message {
-            version,
-            payload: payload.into_owned(),
-        }
-    }
+    pub(crate) fn into_owned(self) -> Message<'static> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(test)]
     pub(crate) fn into_wire_bytes(self) -> Vec<u8> {
@@ -216,13 +216,13 @@ impl Message<'_> {
 impl TryFrom<PlainMessage> for Message<'static> {
     type Error = InvalidMessage;
 
-    fn try_from(plain: PlainMessage) -> Result<Self, Self::Error> {
-        Ok(Self {
-            version: plain.version,
-            payload: MessagePayload::new(plain.typ, plain.version, plain.payload.bytes())?
-                .into_owned(),
-        })
-    }
+    fn try_from(plain: PlainMessage) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parses a plaintext message into a well-typed [`Message`].

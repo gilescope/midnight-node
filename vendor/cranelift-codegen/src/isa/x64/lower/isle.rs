@@ -181,22 +181,22 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
         self.put_in_reg_mem(val).into()
     }
 
-    fn put_in_xmm_mem_imm(&mut self, val: Value) -> XmmMemImm {
-        if let Some(imm) = self.i64_from_iconst(val) {
-            if let Ok(imm) = i32::try_from(imm) {
-                return XmmMemImm::unwrap_new(RegMemImm::Imm {
-                    simm32: imm.unsigned(),
-                });
-            }
-        }
+    fn put_in_xmm_mem_imm(&mut self, val: Value) -> XmmMemImm { unreachable!() 
 
-        let res = match self.put_in_xmm_mem(val).to_reg_mem() {
-            RegMem::Reg { reg } => RegMemImm::Reg { reg },
-            RegMem::Mem { addr } => RegMemImm::Mem { addr },
-        };
 
-        XmmMemImm::unwrap_new(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn put_in_xmm_mem(&mut self, val: Value) -> XmmMem {
         let inputs = self.lower_ctx.get_value_as_source_or_const(val);
@@ -462,9 +462,9 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
     }
 
     #[inline]
-    fn writable_reg_to_xmm(&mut self, r: WritableReg) -> WritableXmm {
-        Writable::from_reg(Xmm::unwrap_new(r.to_reg()))
-    }
+    fn writable_reg_to_xmm(&mut self, r: WritableReg) -> WritableXmm { unreachable!() 
+
+}
 
     #[inline]
     fn writable_xmm_to_xmm(&mut self, r: WritableXmm) -> Xmm {
@@ -492,9 +492,9 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
     }
 
     #[inline]
-    fn xmm_mem_to_xmm_mem_imm(&mut self, r: &XmmMem) -> XmmMemImm {
-        XmmMemImm::unwrap_new(r.clone().to_reg_mem().into())
-    }
+    fn xmm_mem_to_xmm_mem_imm(&mut self, r: &XmmMem) -> XmmMemImm { unreachable!() 
+
+}
 
     #[inline]
     fn temp_writable_gpr(&mut self) -> WritableGpr {
@@ -537,9 +537,9 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
     }
 
     #[inline]
-    fn gpr_mem_to_reg_mem(&mut self, gm: &GprMem) -> RegMem {
-        gm.clone().into()
-    }
+    fn gpr_mem_to_reg_mem(&mut self, gm: &GprMem) -> RegMem { unreachable!() 
+
+}
 
     #[inline]
     fn xmm_new(&mut self, r: Reg) -> Xmm {
@@ -585,12 +585,12 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
     }
 
     #[inline]
-    fn ty_int_bool_or_ref(&mut self, ty: Type) -> Option<()> {
-        match ty {
-            types::I8 | types::I16 | types::I32 | types::I64 => Some(()),
-            _ => None,
-        }
-    }
+    fn ty_int_bool_or_ref(&mut self, ty: Type) -> Option<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn intcc_to_cc(&mut self, intcc: &IntCC) -> CC {
@@ -617,21 +617,21 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
         extend_from_ty: Type,
         constant_value: Imm64,
         offset: Offset32,
-    ) -> Option<u32> {
-        let offset: i64 = offset.into();
-        let constant_value: u64 = constant_value.bits() as u64;
-        // If necessary, zero extend `constant_value` up to 64 bits.
-        let shift = 64 - extend_from_ty.bits();
-        let zero_extended_constant_value = (constant_value << shift) >> shift;
-        // Sum up the two operands.
-        let sum = offset.wrapping_add(zero_extended_constant_value as i64);
-        // Check that the sum will fit in 32-bits.
-        if sum == ((sum << 32) >> 32) {
-            Some(sum as u32)
-        } else {
-            None
-        }
-    }
+    ) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn amode_offset(&mut self, addr: &Amode, offset: i32) -> Amode {
@@ -782,15 +782,15 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
         }
     }
 
-    fn xmm_mem_imm_to_xmm_mem_aligned_imm(&mut self, arg: &XmmMemImm) -> XmmMemAlignedImm {
-        match XmmMemAlignedImm::new(arg.clone().into()) {
-            Some(aligned) => aligned,
-            None => match arg.clone().into() {
-                RegMemImm::Mem { addr } => self.load_xmm_unaligned(addr).into(),
-                _ => unreachable!(),
-            },
-        }
-    }
+    fn xmm_mem_imm_to_xmm_mem_aligned_imm(&mut self, arg: &XmmMemImm) -> XmmMemAlignedImm { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn pshufd_lhs_imm(&mut self, imm: Immediate) -> Option<u8> {
         let (a, b, c, d) = self.shuffle32_from_imm(imm)?;
@@ -960,10 +960,10 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
         self.emit_u128_le_const(mask ^ (0xff << (hole_idx * 8)))
     }
 
-    fn writable_invalid_gpr(&mut self) -> WritableGpr {
-        let reg = Gpr::new(self.invalid_reg()).unwrap();
-        WritableGpr::from_reg(reg)
-    }
+    fn writable_invalid_gpr(&mut self) -> WritableGpr { unreachable!() 
+
+
+}
 
     fn box_synthetic_amode(&mut self, amode: &SyntheticAmode) -> BoxSyntheticAmode {
         Box::new(amode.clone())
@@ -1001,12 +1001,12 @@ impl Context for IsleContext<'_, '_, MInst, X64Backend> {
         }
     }
 
-    fn is_simm16(&mut self, src: &GprMemImm) -> Option<i16> {
-        match src.clone().to_reg_mem_imm() {
-            RegMemImm::Imm { simm32 } => Some(i16::try_from(simm32.signed()).ok()?),
-            _ => None,
-        }
-    }
+    fn is_simm16(&mut self, src: &GprMemImm) -> Option<i16> { unreachable!() 
+
+
+
+
+}
 
     fn is_imm32(&mut self, src: &GprMemImm) -> Option<u32> {
         match src.clone().to_reg_mem_imm() {
@@ -1169,12 +1169,12 @@ impl IsleContext<'_, '_, MInst, X64Backend> {
     fn convert_xmm_mem_to_assembler_write_xmm_mem_aligned(
         &self,
         write: &XmmMemAligned,
-    ) -> asm::XmmMem<Writable<Xmm>, Gpr> {
-        match write.clone().into() {
-            RegMem::Reg { reg } => asm::XmmMem::Xmm(Writable::from_reg(Xmm::new(reg).unwrap())),
-            RegMem::Mem { addr } => asm::XmmMem::Mem(addr.into()),
-        }
-    }
+    ) -> asm::XmmMem<Writable<Xmm>, Gpr> { unreachable!() 
+
+
+
+
+}
 
     /// Helper used by code generated by the `cranelift-assembler-x64` crate.
     fn convert_gpr_mem_to_assembler_read_write_gpr_mem(

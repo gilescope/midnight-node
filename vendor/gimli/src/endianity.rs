@@ -10,9 +10,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
 
     /// Return true for little endian byte order.
     #[inline]
-    fn is_little_endian(self) -> bool {
-        !self.is_big_endian()
-    }
+    fn is_little_endian(self) -> bool { unreachable!() 
+
+}
 
     /// Reads an unsigned 16 bit integer from `buf`.
     ///
@@ -111,9 +111,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 8`.
     #[inline]
-    fn read_f32(self, buf: &[u8]) -> f32 {
-        f32::from_bits(self.read_u32(buf))
-    }
+    fn read_f32(self, buf: &[u8]) -> f32 { unreachable!() 
+
+}
 
     /// Reads a 32 bit floating point number from `buf`.
     ///
@@ -121,9 +121,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 8`.
     #[inline]
-    fn read_f64(self, buf: &[u8]) -> f64 {
-        f64::from_bits(self.read_u64(buf))
-    }
+    fn read_f64(self, buf: &[u8]) -> f64 { unreachable!() 
+
+}
 
     /// Writes an unsigned 16 bit integer `n` to `buf`.
     ///
@@ -183,15 +183,15 @@ pub enum RunTimeEndian {
 impl Default for RunTimeEndian {
     #[cfg(target_endian = "little")]
     #[inline]
-    fn default() -> RunTimeEndian {
-        RunTimeEndian::Little
-    }
+    fn default() -> RunTimeEndian { unreachable!() 
+
+}
 
     #[cfg(target_endian = "big")]
     #[inline]
-    fn default() -> RunTimeEndian {
-        RunTimeEndian::Big
-    }
+    fn default() -> RunTimeEndian { unreachable!() 
+
+}
 }
 
 impl Endianity for RunTimeEndian {
@@ -225,16 +225,16 @@ pub struct BigEndian;
 
 impl Default for BigEndian {
     #[inline]
-    fn default() -> BigEndian {
-        BigEndian
-    }
+    fn default() -> BigEndian { unreachable!() 
+
+}
 }
 
 impl Endianity for BigEndian {
     #[inline]
-    fn is_big_endian(self) -> bool {
-        true
-    }
+    fn is_big_endian(self) -> bool { unreachable!() 
+
+}
 }
 
 /// The native endianity for the target platform.

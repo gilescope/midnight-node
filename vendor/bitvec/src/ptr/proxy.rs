@@ -81,14 +81,14 @@ where
 	/// must be well-constructed, refer to a live memory location in the program
 	/// context, and not be aliased beyond its typing indicators.
 	#[inline]
-	pub unsafe fn from_bitptr(bitptr: BitPtr<M, T, O>) -> Self {
-		let data = bitptr.read();
-		Self {
-			bitptr,
-			data,
-			_ref: PhantomData,
-		}
-	}
+	pub unsafe fn from_bitptr(bitptr: BitPtr<M, T, O>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Decays the bit-reference to an ordinary bit-pointer.
 	///
@@ -97,9 +97,9 @@ where
 	/// The syntax `&val as *T`.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_bitptr(self) -> BitPtr<M, T, O> {
-		self.bitptr
-	}
+	pub fn into_bitptr(self) -> BitPtr<M, T, O> { unreachable!() 
+
+}
 
 	/// Removes a layer of `::Alias` marking from a bit-reference.
 	///
@@ -108,13 +108,13 @@ where
 	/// The caller must ensure that no element-level aliasing *by `bitvec`*
 	/// occurs in the scope for which the produced de-aliased proxy is alive.
 	#[cfg(not(tarpaulin_include))]
-	pub(crate) unsafe fn remove_alias(this: BitRef<M, T::Alias, O>) -> Self {
-		Self {
-			bitptr: this.bitptr.cast::<T>(),
-			data:   this.data,
-			_ref:   PhantomData,
-		}
-	}
+	pub(crate) unsafe fn remove_alias(this: BitRef<M, T::Alias, O>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, O> BitRef<'_, Mut, T, O>
@@ -128,9 +128,9 @@ where
 	///
 	/// [`mem::replace`](core::mem::replace)
 	#[inline]
-	pub fn replace(&mut self, src: bool) -> bool {
-		mem::replace(&mut self.data, src)
-	}
+	pub fn replace(&mut self, src: bool) -> bool { unreachable!() 
+
+}
 
 	/// Swaps the bit values of two proxies.
 	///
@@ -142,9 +142,9 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		mem::swap(&mut self.data, &mut other.data)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Commits a bit into the proxied location.
 	///
@@ -152,21 +152,21 @@ where
 	/// bypassing the cache and destroying the proxy. This eliminates the second
 	/// write done in the destructor, and allows code to be slightly faster.
 	#[inline]
-	pub fn commit(self, value: bool) {
-		unsafe {
-			self.bitptr.write(value);
-		}
-		mem::forget(self);
-	}
+	pub fn commit(self, value: bool) { unreachable!() 
+
+
+
+
+}
 
 	/// Writes `value` into the proxy.
 	///
 	/// This does not write into the proxied location; that is deferred until
 	/// the proxy destructor runs.
 	#[inline]
-	pub fn set(&mut self, value: bool) {
-		self.data = value;
-	}
+	pub fn set(&mut self, value: bool) { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -176,9 +176,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		Self { ..*self }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Eq for BitRef<'_, M, T, O>
@@ -197,9 +197,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn cmp(&self, other: &Self) -> cmp::Ordering {
-		self.data.cmp(&other.data)
-	}
+	fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -240,9 +240,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn eq(&self, other: &BitRef<'_, M, T, O>) -> bool {
-		other == self
-	}
+	fn eq(&self, other: &BitRef<'_, M, T, O>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -266,9 +266,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn eq(&self, other: &BitRef<'_, M, T, O>) -> bool {
-		other == *self
-	}
+	fn eq(&self, other: &BitRef<'_, M, T, O>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -286,9 +286,9 @@ where
 	fn partial_cmp(
 		&self,
 		other: &BitRef<'_, M2, T2, O2>,
-	) -> Option<cmp::Ordering> {
-		self.data.partial_cmp(&other.data)
-	}
+	) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -299,9 +299,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, other: &bool) -> Option<cmp::Ordering> {
-		self.data.partial_cmp(other)
-	}
+	fn partial_cmp(&self, other: &bool) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -312,9 +312,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, other: &&bool) -> Option<cmp::Ordering> {
-		self.data.partial_cmp(*other)
-	}
+	fn partial_cmp(&self, other: &&bool) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -325,9 +325,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &bool {
-		&self.data
-	}
+	fn as_ref(&self) -> &bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -337,9 +337,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_mut(&mut self) -> &mut bool {
-		&mut self.data
-	}
+	fn as_mut(&mut self) -> &mut bool { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Debug for BitRef<'_, M, T, O>
@@ -349,10 +349,10 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		unsafe { self.bitptr.span_unchecked(1) }
-			.render(fmt, "Ref", &[("bit", &self.data as &dyn Debug)])
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -363,9 +363,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Display::fmt(&self.data, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -376,9 +376,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Pointer::fmt(&self.bitptr, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -390,9 +390,9 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, state: &mut H)
-	where H: Hasher {
-		self.bitptr.hash(state);
-	}
+	where H: Hasher { unreachable!() 
+
+}
 }
 
 // #[allow(clippy::non_send_fields_in_send_ty)] // I know what I’m doing
@@ -426,9 +426,9 @@ where
 	type Target = bool;
 
 	#[inline]
-	fn deref(&self) -> &Self::Target {
-		&self.data
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, O> DerefMut for BitRef<'_, Mut, T, O>
@@ -437,9 +437,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn deref_mut(&mut self) -> &mut Self::Target {
-		&mut self.data
-	}
+	fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Drop for BitRef<'_, M, T, O>
@@ -449,15 +449,15 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn drop(&mut self) {
-		//  `Drop` cannot specialize on type parameters, but only mutable
-		//  proxies can commit to memory.
-		if M::CONTAINS_MUTABILITY {
-			unsafe {
-				self.bitptr.to_mut().write(self.data);
-			}
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<M, T, O> Not for BitRef<'_, M, T, O>
@@ -469,7 +469,7 @@ where
 	type Output = bool;
 
 	#[inline]
-	fn not(self) -> Self::Output {
-		!self.data
-	}
+	fn not(self) -> Self::Output { unreachable!() 
+
+}
 }

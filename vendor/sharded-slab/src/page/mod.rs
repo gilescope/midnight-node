@@ -50,9 +50,9 @@ impl<C: cfg::Config> Pack<C> for Addr<C> {
 
     type Prev = ();
 
-    fn as_usize(&self) -> usize {
-        self.addr
-    }
+    fn as_usize(&self) -> usize { unreachable!() 
+
+}
 
     fn from_usize(addr: usize) -> Self {
         debug_assert!(addr <= Self::BITS);
@@ -208,51 +208,51 @@ where
     ) -> Option<T>
     where
         F: FreeList<C>,
-    {
-        let offset = addr.offset() - self.prev_sz;
+    { unreachable!() 
 
-        test_println!("-> take: offset {:?}", offset);
 
-        self.slab.with(|slab| {
-            let slab = unsafe { &*slab }.as_ref()?;
-            let slot = slab.get(offset)?;
-            slot.remove_value(gen, offset, free_list)
-        })
-    }
+
+
+
+
+
+
+
+}
 
     pub(crate) fn remove<F: FreeList<C>>(
         &self,
         addr: Addr<C>,
         gen: slot::Generation<C>,
         free_list: &F,
-    ) -> bool {
-        let offset = addr.offset() - self.prev_sz;
+    ) -> bool { unreachable!() 
 
-        test_println!("-> offset {:?}", offset);
 
-        self.slab.with(|slab| {
-            let slab = unsafe { &*slab }.as_ref();
-            if let Some(slot) = slab.and_then(|slab| slab.get(offset)) {
-                slot.try_remove_value(gen, offset, free_list)
-            } else {
-                false
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     // Need this function separately, as we need to pass a function pointer to `filter_map` and
     // `Slot::value` just returns a `&T`, specifically a `&Option<T>` for this impl.
-    fn make_ref(slot: &'a Slot<Option<T>, C>) -> Option<&'a T> {
-        slot.value().as_ref()
-    }
+    fn make_ref(slot: &'a Slot<Option<T>, C>) -> Option<&'a T> { unreachable!() 
 
-    pub(crate) fn iter(&self) -> Option<Iter<'a, T, C>> {
-        let slab = self.slab.with(|slab| unsafe { (*slab).as_ref() });
-        slab.map(|slab| {
-            slab.iter()
-                .filter_map(Shared::make_ref as fn(&'a Slot<Option<T>, C>) -> Option<&'a T>)
-        })
-    }
+}
+
+    pub(crate) fn iter(&self) -> Option<Iter<'a, T, C>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, C> Shared<T, C>
@@ -349,61 +349,61 @@ where
 }
 
 impl fmt::Debug for Local {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.head.with(|head| {
-            let head = unsafe { *head };
-            f.debug_struct("Local")
-                .field("head", &format_args!("{:#0x}", head))
-                .finish()
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<C, T> fmt::Debug for Shared<C, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Shared")
-            .field("remote", &self.remote)
-            .field("prev_sz", &self.prev_sz)
-            .field("size", &self.size)
-            // .field("slab", &self.slab)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<C: cfg::Config> fmt::Debug for Addr<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Addr")
-            .field("addr", &format_args!("{:#0x}", &self.addr))
-            .field("index", &self.index())
-            .field("offset", &self.offset())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C: cfg::Config> PartialEq for Addr<C> {
-    fn eq(&self, other: &Self) -> bool {
-        self.addr == other.addr
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Eq for Addr<C> {}
 
 impl<C: cfg::Config> PartialOrd for Addr<C> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.addr.partial_cmp(&other.addr)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Ord for Addr<C> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.addr.cmp(&other.addr)
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Clone for Addr<C> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Copy for Addr<C> {}

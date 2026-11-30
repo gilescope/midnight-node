@@ -8,39 +8,39 @@ pub struct Buffer(Vec<u8>);
 
 impl Buffer {
     #[inline]
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self(Vec::with_capacity(capacity))
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.0
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Buffer {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl std::io::Write for Buffer {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.0.extend(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(all(windows, feature = "wincon"))]

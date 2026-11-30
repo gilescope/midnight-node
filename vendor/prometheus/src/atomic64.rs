@@ -19,14 +19,14 @@ pub trait Number:
 
 impl Number for i64 {
     #[inline]
-    fn from_i64(v: i64) -> Self {
-        v
-    }
+    fn from_i64(v: i64) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn into_f64(self) -> f64 {
-        self as f64
-    }
+    fn into_f64(self) -> f64 { unreachable!() 
+
+}
 }
 
 impl Number for u64 {
@@ -96,9 +96,9 @@ impl Atomic for AtomicF64 {
     }
 
     #[inline]
-    fn set(&self, val: Self::T) {
-        self.inner.store(f64_to_u64(val), Ordering::Relaxed);
-    }
+    fn set(&self, val: Self::T) { unreachable!() 
+
+}
 
     #[inline]
     fn get(&self) -> Self::T {
@@ -123,9 +123,9 @@ impl Atomic for AtomicF64 {
     }
 
     #[inline]
-    fn dec_by(&self, delta: Self::T) {
-        self.inc_by(-delta);
-    }
+    fn dec_by(&self, delta: Self::T) { unreachable!() 
+
+}
 }
 
 impl AtomicF64 {
@@ -144,31 +144,31 @@ pub struct AtomicI64 {
 impl Atomic for AtomicI64 {
     type T = i64;
 
-    fn new(val: Self::T) -> AtomicI64 {
-        AtomicI64 {
-            inner: StdAtomicI64::new(val),
-        }
-    }
+    fn new(val: Self::T) -> AtomicI64 { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn set(&self, val: Self::T) {
-        self.inner.store(val, Ordering::Relaxed);
-    }
+    fn set(&self, val: Self::T) { unreachable!() 
+
+}
 
     #[inline]
-    fn get(&self) -> Self::T {
-        self.inner.load(Ordering::Relaxed)
-    }
+    fn get(&self) -> Self::T { unreachable!() 
+
+}
 
     #[inline]
-    fn inc_by(&self, delta: Self::T) {
-        self.inner.fetch_add(delta, Ordering::Relaxed);
-    }
+    fn inc_by(&self, delta: Self::T) { unreachable!() 
+
+}
 
     #[inline]
-    fn dec_by(&self, delta: Self::T) {
-        self.inner.fetch_sub(delta, Ordering::Relaxed);
-    }
+    fn dec_by(&self, delta: Self::T) { unreachable!() 
+
+}
 }
 
 /// A atomic unsigned integer.

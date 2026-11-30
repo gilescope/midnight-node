@@ -598,21 +598,21 @@ struct InstNode {
 }
 
 impl PartialEq for InstNode {
-    fn eq(&self, other: &Self) -> bool {
-        // Ignore the sequence number as it is an optimization used by pp_cmp and may be different
-        // even for equivalent layouts.
-        self.block == other.block && self.prev == other.prev && self.next == other.next
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl core::hash::Hash for InstNode {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        // Ignore the sequence number as it is an optimization used by pp_cmp and may be different
-        // even for equivalent layouts.
-        self.block.hash(state);
-        self.prev.hash(state);
-        self.next.hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterate over instructions in a block in layout order. See `Layout::block_insts()`.
@@ -679,34 +679,34 @@ mod serde {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: Serializer,
-        {
-            let size = self.blocks().count() * 3
-                + self
-                    .blocks()
-                    .map(|block| self.block_insts(block).count())
-                    .sum::<usize>();
-            let mut seq = serializer.serialize_seq(Some(size))?;
-            for block in self.blocks() {
-                seq.serialize_element(&block)?;
-                seq.serialize_element(&self.blocks[block].cold)?;
-                seq.serialize_element(&u32::try_from(self.block_insts(block).count()).unwrap())?;
-                for inst in self.block_insts(block) {
-                    seq.serialize_element(&inst)?;
-                }
-            }
-            seq.end()
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<'de> Deserialize<'de> for Layout {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_seq(LayoutVisitor {
-                marker: PhantomData,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
     }
 
     struct LayoutVisitor {
@@ -716,38 +716,38 @@ mod serde {
     impl<'de> Visitor<'de> for LayoutVisitor {
         type Value = Layout;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            write!(formatter, "a `cranelift_codegen::ir::Layout`")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<M>(self, mut access: M) -> Result<Self::Value, M::Error>
         where
             M: SeqAccess<'de>,
-        {
-            let mut layout = Layout::new();
+        { unreachable!() 
 
-            while let Some(block) = access.next_element::<Block>()? {
-                layout.append_block(block);
 
-                let cold = access
-                    .next_element::<bool>()?
-                    .ok_or_else(|| Error::missing_field("cold"))?;
-                layout.blocks[block].cold = cold;
 
-                let count = access
-                    .next_element::<u32>()?
-                    .ok_or_else(|| Error::missing_field("count"))?;
 
-                for _ in 0..count {
-                    let inst = access
-                        .next_element::<Inst>()?
-                        .ok_or_else(|| Error::missing_field("inst"))?;
-                    layout.append_inst(inst, block);
-                }
-            }
 
-            Ok(layout)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

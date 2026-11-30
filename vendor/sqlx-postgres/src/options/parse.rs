@@ -113,61 +113,61 @@ impl PgConnectOptions {
         Ok(options)
     }
 
-    pub(crate) fn build_url(&self) -> Url {
-        let host = match &self.socket {
-            Some(socket) => {
-                utf8_percent_encode(&socket.to_string_lossy(), NON_ALPHANUMERIC).to_string()
-            }
-            None => self.host.to_owned(),
-        };
+    pub(crate) fn build_url(&self) -> Url { unreachable!() 
 
-        let mut url = Url::parse(&format!(
-            "postgres://{}@{}:{}",
-            self.username, host, self.port
-        ))
-        .expect("BUG: generated un-parseable URL");
 
-        if let Some(password) = &self.password {
-            let password = utf8_percent_encode(password, NON_ALPHANUMERIC).to_string();
-            let _ = url.set_password(Some(&password));
-        }
 
-        if let Some(database) = &self.database {
-            url.set_path(database);
-        }
 
-        let ssl_mode = match self.ssl_mode {
-            PgSslMode::Allow => "allow",
-            PgSslMode::Disable => "disable",
-            PgSslMode::Prefer => "prefer",
-            PgSslMode::Require => "require",
-            PgSslMode::VerifyCa => "verify-ca",
-            PgSslMode::VerifyFull => "verify-full",
-        };
-        url.query_pairs_mut().append_pair("sslmode", ssl_mode);
 
-        if let Some(ssl_root_cert) = &self.ssl_root_cert {
-            url.query_pairs_mut()
-                .append_pair("sslrootcert", &ssl_root_cert.to_string());
-        }
 
-        if let Some(ssl_client_cert) = &self.ssl_client_cert {
-            url.query_pairs_mut()
-                .append_pair("sslcert", &ssl_client_cert.to_string());
-        }
 
-        if let Some(ssl_client_key) = &self.ssl_client_key {
-            url.query_pairs_mut()
-                .append_pair("sslkey", &ssl_client_key.to_string());
-        }
 
-        url.query_pairs_mut().append_pair(
-            "statement-cache-capacity",
-            &self.statement_cache_capacity.to_string(),
-        );
 
-        url
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for PgConnectOptions {

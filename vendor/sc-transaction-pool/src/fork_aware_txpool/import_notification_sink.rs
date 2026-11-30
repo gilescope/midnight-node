@@ -64,11 +64,11 @@ enum Command<K, I: Send + Sync> {
 }
 
 impl<K, I: Send + Sync> Debug for Command<K, I> {
-	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-		match self {
-			Command::AddView(..) => write!(f, "AddView"),
-		}
-	}
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A context used to unfold the single stream of items aggregated from the multiple
@@ -249,9 +249,9 @@ where
 	/// Lenght of the `already_notified_items` set.
 	///
 	/// Exposed for testing only.
-	pub fn notified_items_len(&self) -> usize {
-		self.already_notified_items.read().len()
-	}
+	pub fn notified_items_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

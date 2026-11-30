@@ -45,9 +45,9 @@ pub(crate) struct IsleContext<'a, 'b, 'c> {
 
 impl IsleContext<'_, '_, '_> {
     #[allow(dead_code, reason = "dead code, only on nightly rust at this time")]
-    pub(crate) fn dfg(&self) -> &crate::ir::DataFlowGraph {
-        &self.ctx.func.dfg
-    }
+    pub(crate) fn dfg(&self) -> &crate::ir::DataFlowGraph { unreachable!() 
+
+}
 }
 
 pub(crate) struct InstDataEtorIter<'a, 'b, 'c> {
@@ -214,14 +214,14 @@ impl<'a, 'b, 'c> generated_code::Context for IsleContext<'a, 'b, 'c> {
         value
     }
 
-    fn make_skeleton_inst_ctor(&mut self, data: &InstructionData) -> Inst {
-        let inst = self.ctx.func.dfg.make_inst(*data);
-        self.ctx
-            .func
-            .dfg
-            .make_inst_results(inst, Default::default());
-        inst
-    }
+    fn make_skeleton_inst_ctor(&mut self, data: &InstructionData) -> Inst { unreachable!() 
+
+
+
+
+
+
+}
 
     fn inst_data_etor(&mut self, inst: Inst) -> Option<InstructionData> {
         Some(self.ctx.func.dfg.insts[inst])
@@ -277,9 +277,9 @@ impl<'a, 'b, 'c> generated_code::Context for IsleContext<'a, 'b, 'c> {
     }
 
     type sextend_maybe_etor_returns = MaybeUnaryEtorIter<'a, 'b, 'c>;
-    fn sextend_maybe_etor(&mut self, value: Value, returns: &mut Self::sextend_maybe_etor_returns) {
-        *returns = MaybeUnaryEtorIter::new(Opcode::Sextend, value);
-    }
+    fn sextend_maybe_etor(&mut self, value: Value, returns: &mut Self::sextend_maybe_etor_returns) { unreachable!() 
+
+}
 
     type uextend_maybe_etor_returns = MaybeUnaryEtorIter<'a, 'b, 'c>;
     fn uextend_maybe_etor(&mut self, value: Value, returns: &mut Self::uextend_maybe_etor_returns) {

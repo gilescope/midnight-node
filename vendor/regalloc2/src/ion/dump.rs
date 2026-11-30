@@ -8,51 +8,51 @@ use super::Env;
 use crate::{Block, Function, ProgPoint};
 
 impl<'a, F: Function> Env<'a, F> {
-    pub fn dump_state(&self) {
-        trace!("Bundles:");
-        for (i, b) in self.bundles.iter().enumerate() {
-            trace!(
-                "bundle{}: spillset={:?} alloc={:?}",
-                i,
-                b.spillset,
-                b.allocation
-            );
-            for entry in &b.ranges {
-                trace!(
-                    " * range {:?} -- {:?}: range{}",
-                    entry.range.from,
-                    entry.range.to,
-                    entry.index.index()
-                );
-            }
-        }
-        trace!("VRegs:");
-        for (i, v) in self.vregs.iter().enumerate() {
-            trace!("vreg{}:", i);
-            for entry in &v.ranges {
-                trace!(
-                    " * range {:?} -- {:?}: range{}",
-                    entry.range.from,
-                    entry.range.to,
-                    entry.index.index()
-                );
-            }
-        }
-        trace!("Ranges:");
-        for (i, r) in self.ranges.iter().enumerate() {
-            trace!(
-                "range{}: range={:?} vreg={:?} bundle={:?} weight={:?}",
-                i,
-                r.range,
-                r.vreg,
-                r.bundle,
-                r.uses_spill_weight(),
-            );
-            for u in &r.uses {
-                trace!(" * use at {:?} (slot {}): {:?}", u.pos, u.slot, u.operand);
-            }
-        }
-    }
+    pub fn dump_state(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn annotate(&mut self, progpoint: ProgPoint, s: String) {
         if self.annotations_enabled {

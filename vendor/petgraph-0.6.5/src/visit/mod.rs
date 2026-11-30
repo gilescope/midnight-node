@@ -240,18 +240,18 @@ where
     type EdgeId = (N, N);
     type Weight = E;
 
-    fn source(&self) -> N {
-        self.0
-    }
-    fn target(&self) -> N {
-        self.1
-    }
-    fn weight(&self) -> &E {
-        self.2
-    }
-    fn id(&self) -> (N, N) {
-        (self.0, self.1)
-    }
+    fn source(&self) -> N { unreachable!() 
+
+}
+    fn target(&self) -> N { unreachable!() 
+
+}
+    fn weight(&self) -> &E { unreachable!() 
+
+}
+    fn id(&self) -> (N, N) { unreachable!() 
+
+}
 }
 
 /// A node reference.
@@ -281,13 +281,13 @@ where
 {
     type NodeId = Id;
     type Weight = ();
-    fn id(&self) -> Self::NodeId {
-        self.0
-    }
-    fn weight(&self) -> &Self::Weight {
-        static DUMMY: () = ();
-        &DUMMY
-    }
+    fn id(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn weight(&self) -> &Self::Weight { unreachable!() 
+
+
+}
 }
 
 impl<'a, Id, W> NodeRef for (Id, &'a W)
@@ -296,12 +296,12 @@ where
 {
     type NodeId = Id;
     type Weight = W;
-    fn id(&self) -> Self::NodeId {
-        self.0
-    }
-    fn weight(&self) -> &Self::Weight {
-        self.1
-    }
+    fn id(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn weight(&self) -> &Self::Weight { unreachable!() 
+
+}
 }
 
 trait_template! {
@@ -417,12 +417,12 @@ where
     N: Hash + Eq,
     S: BuildHasher,
 {
-    fn visit(&mut self, x: N) -> bool {
-        self.insert(x)
-    }
-    fn is_visited(&self, x: &N) -> bool {
-        self.contains(x)
-    }
+    fn visit(&mut self, x: N) -> bool { unreachable!() 
+
+}
+    fn is_visited(&self, x: &N) -> bool { unreachable!() 
+
+}
 }
 
 trait_template! {

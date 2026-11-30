@@ -75,53 +75,53 @@ impl<'r> Decode<'r, Postgres> for NaiveDateTime {
 }
 
 impl<Tz: TimeZone> Encode<'_, Postgres> for DateTime<Tz> {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        Encode::<Postgres>::encode(self.naive_utc(), buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-    fn size_hint(&self) -> usize {
-        mem::size_of::<i64>()
-    }
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for DateTime<Local> {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        let fixed = <DateTime<FixedOffset> as Decode<Postgres>>::decode(value)?;
-        Ok(Local.from_utc_datetime(&fixed.naive_utc()))
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for DateTime<Utc> {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        let fixed = <DateTime<FixedOffset> as Decode<Postgres>>::decode(value)?;
-        Ok(Utc.from_utc_datetime(&fixed.naive_utc()))
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for DateTime<FixedOffset> {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        Ok(match value.format() {
-            PgValueFormat::Binary => {
-                let naive = <NaiveDateTime as Decode<Postgres>>::decode(value)?;
-                Utc.fix().from_utc_datetime(&naive)
-            }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
 
-            PgValueFormat::Text => {
-                let s = value.as_str()?;
-                DateTime::parse_from_str(
-                    s,
-                    if s.contains('+') || s.contains('-') {
-                        // Contains a time-zone specifier
-                        // This is given for timestamptz for some reason
-                        // Postgres already guarantees this to always be UTC
-                        "%Y-%m-%d %H:%M:%S%.f%#z"
-                    } else {
-                        "%Y-%m-%d %H:%M:%S%.f"
-                    },
-                )?
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]

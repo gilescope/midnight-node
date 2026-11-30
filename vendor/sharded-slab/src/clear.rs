@@ -27,9 +27,9 @@ pub trait Clear {
 }
 
 impl<T> Clear for Option<T> {
-    fn clear(&mut self) {
-        let _ = self.take();
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T> Clear for Box<T>
@@ -37,16 +37,16 @@ where
     T: Clear,
 {
     #[inline]
-    fn clear(&mut self) {
-        self.deref_mut().clear()
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T> Clear for Vec<T> {
     #[inline]
-    fn clear(&mut self) {
-        Vec::clear(self)
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Clear for collections::HashMap<K, V, S>
@@ -55,9 +55,9 @@ where
     S: hash::BuildHasher,
 {
     #[inline]
-    fn clear(&mut self) {
-        collections::HashMap::clear(self)
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T, S> Clear for collections::HashSet<T, S>
@@ -66,30 +66,30 @@ where
     S: hash::BuildHasher,
 {
     #[inline]
-    fn clear(&mut self) {
-        collections::HashSet::clear(self)
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl Clear for String {
     #[inline]
-    fn clear(&mut self) {
-        String::clear(self)
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Clear> Clear for sync::Mutex<T> {
     #[inline]
-    fn clear(&mut self) {
-        self.get_mut().unwrap().clear();
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Clear> Clear for sync::RwLock<T> {
     #[inline]
-    fn clear(&mut self) {
-        self.write().unwrap().clear();
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(all(loom, test))]

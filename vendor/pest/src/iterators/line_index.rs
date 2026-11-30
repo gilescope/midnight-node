@@ -33,16 +33,16 @@ impl LineIndex {
     /// Returns (line, col) of pos.
     ///
     /// The pos is a byte offset, start from 0, e.g. "ab" is 2, "你好" is 6
-    pub fn line_col(&self, input: &str, pos: usize) -> (usize, usize) {
-        let line = self.line_offsets.partition_point(|&it| it <= pos) - 1;
-        let first_offset = self.line_offsets[line];
+    pub fn line_col(&self, input: &str, pos: usize) -> (usize, usize) { unreachable!() 
 
-        // Get line str from original input, then we can get column offset
-        let line_str = &input[first_offset..pos];
-        let col = line_str.chars().count();
 
-        (line + 1, col + 1)
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

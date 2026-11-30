@@ -152,15 +152,15 @@ impl TargetIsa for X64Backend {
     }
 
     #[cfg(feature = "disas")]
-    fn to_capstone(&self) -> Result<capstone::Capstone, capstone::Error> {
-        use capstone::prelude::*;
-        Capstone::new()
-            .x86()
-            .mode(arch::x86::ArchMode::Mode64)
-            .syntax(arch::x86::ArchSyntax::Att)
-            .detail(true)
-            .build()
-    }
+    fn to_capstone(&self) -> Result<capstone::Capstone, capstone::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn pretty_print_reg(&self, reg: Reg, size: u8) -> String {
         inst::regs::pretty_print_reg(reg, size)

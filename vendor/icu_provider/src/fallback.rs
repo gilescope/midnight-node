@@ -38,9 +38,9 @@ impl LocaleFallbackPriority {
 }
 
 impl Default for LocaleFallbackPriority {
-    fn default() -> Self {
-        Self::default()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Configuration settings for a particular fallback operation.
@@ -119,7 +119,7 @@ impl LocaleFallbackConfig {
 }
 
 impl Default for LocaleFallbackConfig {
-    fn default() -> Self {
-        Self::default()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

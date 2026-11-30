@@ -18,21 +18,21 @@
 use super::*;
 
 impl Interpreter<'_> {
-    pub fn run(self) -> Done {
-        let mut decoder = Decoder::new();
-        let mut visitor = debug::Debug(self);
-        loop {
-            // Here `decode_one` will call the appropriate `OpVisitor` method on
-            // `self` via the trait implementation in the module above this.
-            // That'll return whether we should keep going or exit the loop,
-            // which is then done here with a conditional `break`.
-            //
-            // This will then continue indefinitely until the bytecode says it's
-            // done. Note that only trusted bytecode is interpreted here.
-            match decoder.decode_one(&mut visitor) {
-                Ok(ControlFlow::Continue(())) => {}
-                Ok(ControlFlow::Break(done)) => break done,
-            }
-        }
-    }
+    pub fn run(self) -> Done { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

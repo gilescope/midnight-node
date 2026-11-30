@@ -94,42 +94,42 @@ pub struct PgHstore(pub BTreeMap<String, Option<String>>);
 impl Deref for PgHstore {
     type Target = BTreeMap<String, Option<String>>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for PgHstore {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl FromIterator<(String, String)> for PgHstore {
-    fn from_iter<T: IntoIterator<Item = (String, String)>>(iter: T) -> Self {
-        iter.into_iter().map(|(k, v)| (k, Some(v))).collect()
-    }
+    fn from_iter<T: IntoIterator<Item = (String, String)>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<(String, Option<String>)> for PgHstore {
-    fn from_iter<T: IntoIterator<Item = (String, Option<String>)>>(iter: T) -> Self {
-        let mut result = Self::default();
+    fn from_iter<T: IntoIterator<Item = (String, Option<String>)>>(iter: T) -> Self { unreachable!() 
 
-        for (key, value) in iter {
-            result.0.insert(key, value);
-        }
 
-        result
-    }
+
+
+
+
+
+}
 }
 
 impl IntoIterator for PgHstore {
     type Item = (String, Option<String>);
     type IntoIter = btree_map::IntoIter<String, Option<String>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl Type<Postgres> for PgHstore {
@@ -145,113 +145,113 @@ impl PgHasArrayType for PgHstore {
 }
 
 impl<'r> Decode<'r, Postgres> for PgHstore {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        let mut buf = <&[u8] as Decode<Postgres>>::decode(value)?;
-        let len = read_length(&mut buf)?;
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
 
-        let len =
-            usize::try_from(len).map_err(|_| format!("PgHstore: length out of range: {len}"))?;
 
-        let mut result = Self::default();
 
-        for i in 0..len {
-            let key = read_string(&mut buf)
-                .map_err(|e| format!("PgHstore: error reading {i}th key: {e}"))?
-                .ok_or_else(|| format!("PgHstore: expected {i}th key, got nothing"))?;
 
-            let value = read_string(&mut buf)
-                .map_err(|e| format!("PgHstore: error reading value for key {key:?}: {e}"))?;
 
-            result.insert(key, value);
-        }
 
-        if !buf.is_empty() {
-            tracing::warn!("{} unread bytes at the end of HSTORE value", buf.len());
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode<'_, Postgres> for PgHstore {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.extend_from_slice(&i32::to_be_bytes(
-            self.0
-                .len()
-                .try_into()
-                .map_err(|_| format!("PgHstore length out of range: {}", self.0.len()))?,
-        ));
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        for (i, (key, val)) in self.0.iter().enumerate() {
-            let key_bytes = key.as_bytes();
 
-            let key_len = i32::try_from(key_bytes.len()).map_err(|_| {
-                // Doesn't make sense to print the key itself: it's more than 2 GiB long!
-                format!(
-                    "PgHstore: length of {i}th key out of range: {} bytes",
-                    key_bytes.len()
-                )
-            })?;
 
-            buf.extend_from_slice(&i32::to_be_bytes(key_len));
-            buf.extend_from_slice(key_bytes);
 
-            match val {
-                Some(val) => {
-                    let val_bytes = val.as_bytes();
 
-                    let val_len = i32::try_from(val_bytes.len()).map_err(|_| {
-                        format!(
-                            "PgHstore: value length for key {key:?} out of range: {} bytes",
-                            val_bytes.len()
-                        )
-                    })?;
-                    buf.extend_from_slice(&i32::to_be_bytes(val_len));
-                    buf.extend_from_slice(val_bytes);
-                }
-                None => {
-                    buf.extend_from_slice(&i32::to_be_bytes(-1));
-                }
-            }
-        }
 
-        Ok(IsNull::No)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn read_length(buf: &mut &[u8]) -> Result<i32, String> {
-    if buf.len() < mem::size_of::<i32>() {
-        return Err(format!(
-            "expected {} bytes, got {}",
-            mem::size_of::<i32>(),
-            buf.len()
-        ));
-    }
+fn read_length(buf: &mut &[u8]) -> Result<i32, String> { unreachable!() 
 
-    Ok(buf.get_i32())
+
+
+
+
+
+
+
+
 }
 
-fn read_string(buf: &mut &[u8]) -> Result<Option<String>, String> {
-    let len = read_length(buf)?;
+fn read_string(buf: &mut &[u8]) -> Result<Option<String>, String> { unreachable!() 
 
-    match len {
-        -1 => Ok(None),
-        len => {
-            let len =
-                usize::try_from(len).map_err(|_| format!("string length out of range: {len}"))?;
 
-            if buf.len() < len {
-                return Err(format!("expected {len} bytes, got {}", buf.len()));
-            }
 
-            let (val, rest) = buf.split_at(len);
-            *buf = rest;
 
-            Ok(Some(
-                str::from_utf8(val).map_err(|e| e.to_string())?.to_string(),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

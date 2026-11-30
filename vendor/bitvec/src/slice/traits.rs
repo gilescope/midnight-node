@@ -47,9 +47,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &Self {
-		self
-	}
+	fn as_ref(&self) -> &Self { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/std/primitive.slice.html#impl-AsMut%3C%5BT%5D%3E)
@@ -59,9 +59,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_mut(&mut self) -> &mut Self {
-		self
-	}
+	fn as_mut(&mut self) -> &mut Self { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/std/primitive.slice.html#impl-Eq)
@@ -79,10 +79,10 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn cmp(&self, rhs: &Self) -> cmp::Ordering {
-		self.partial_cmp(rhs)
-			.expect("BitSlice has a total ordering")
-	}
+	fn cmp(&self, rhs: &Self) -> cmp::Ordering { unreachable!() 
+
+
+}
 }
 
 /** Tests if two `BitSlice`s are semantically — not representationally — equal.
@@ -102,26 +102,26 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool {
-		if let (Some(this), Some(that)) =
-			(self.coerce::<T1, Lsb0>(), rhs.coerce::<T1, Lsb0>())
-		{
-			this.sp_eq(that)
-		}
-		else if let (Some(this), Some(that)) =
-			(self.coerce::<T1, Msb0>(), rhs.coerce::<T1, Msb0>())
-		{
-			this.sp_eq(that)
-		}
-		else {
-			self.len() == rhs.len()
-				&& self
-					.iter()
-					.by_vals()
-					.zip(rhs.iter().by_vals())
-					.all(|(l, r)| l == r)
-		}
-	}
+	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 //  ref-to-val equality
@@ -134,9 +134,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool {
-		**self == rhs
-	}
+	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T1, T2, O1, O2> PartialEq<BitSlice<T2, O2>> for &mut BitSlice<T1, O1>
@@ -147,9 +147,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool {
-		**self == rhs
-	}
+	fn eq(&self, rhs: &BitSlice<T2, O2>) -> bool { unreachable!() 
+
+}
 }
 
 //  val-to-ref equality
@@ -162,9 +162,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn eq(&self, rhs: &&BitSlice<T2, O2>) -> bool {
-		*self == **rhs
-	}
+	fn eq(&self, rhs: &&BitSlice<T2, O2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T1, T2, O1, O2> PartialEq<&mut BitSlice<T2, O2>> for BitSlice<T1, O1>
@@ -175,9 +175,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn eq(&self, rhs: &&mut BitSlice<T2, O2>) -> bool {
-		*self == **rhs
-	}
+	fn eq(&self, rhs: &&mut BitSlice<T2, O2>) -> bool { unreachable!() 
+
+}
 }
 
 /** Compares two `BitSlice`s by semantic — not representational — ordering.
@@ -197,16 +197,16 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		for (l, r) in self.iter().by_vals().zip(rhs.iter().by_vals()) {
-			match (l, r) {
-				(true, false) => return Some(cmp::Ordering::Greater),
-				(false, true) => return Some(cmp::Ordering::Less),
-				_ => continue,
-			}
-		}
-		self.len().partial_cmp(&rhs.len())
-	}
+	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 //  ref-to-val ordering
@@ -219,9 +219,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(*self).partial_cmp(rhs)
-	}
+	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T1, T2, O1, O2> PartialOrd<BitSlice<T2, O2>> for &mut BitSlice<T1, O1>
@@ -232,9 +232,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(**self).partial_cmp(rhs)
-	}
+	fn partial_cmp(&self, rhs: &BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 //  val-to-ref ordering
@@ -247,9 +247,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &&BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(*self).partial_cmp(&**rhs)
-	}
+	fn partial_cmp(&self, rhs: &&BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T1, T2, O1, O2> PartialOrd<&mut BitSlice<T2, O2>> for BitSlice<T1, O1>
@@ -260,9 +260,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &&mut BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(*self).partial_cmp(&**rhs)
-	}
+	fn partial_cmp(&self, rhs: &&mut BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 //  &mut-to-& ordering
@@ -275,9 +275,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &&mut BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(**self).partial_cmp(&**rhs)
-	}
+	fn partial_cmp(&self, rhs: &&mut BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T1, T2, O1, O2> PartialOrd<&BitSlice<T2, O2>> for &mut BitSlice<T1, O1>
@@ -288,9 +288,9 @@ where
 	O2: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, rhs: &&BitSlice<T2, O2>) -> Option<cmp::Ordering> {
-		(**self).partial_cmp(&**rhs)
-	}
+	fn partial_cmp(&self, rhs: &&BitSlice<T2, O2>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /** Calls [`BitSlice::try_from_slice`], but returns the original Rust slice on
@@ -308,9 +308,9 @@ where
 	type Error = &'a [T];
 
 	#[inline]
-	fn try_from(slice: &'a [T]) -> Result<Self, Self::Error> {
-		BitSlice::try_from_slice(slice).map_err(|_| slice)
-	}
+	fn try_from(slice: &'a [T]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /** Calls [`BitSlice::try_from_slice_mut`], but returns the original Rust slice
@@ -328,11 +328,11 @@ where
 	type Error = &'a mut [T];
 
 	#[inline]
-	fn try_from(slice: &'a mut [T]) -> Result<Self, Self::Error> {
-		let slice_ptr = slice as *mut [T];
-		BitSlice::try_from_slice_mut(slice)
-			.map_err(|_| unsafe { &mut *slice_ptr })
-	}
+	fn try_from(slice: &'a mut [T]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/std/primitive.slice.html#impl-Default-1)
@@ -342,9 +342,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		BitSlice::empty()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/std/primitive.slice.html#impl-Default)
@@ -366,11 +366,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		self.as_bitspan().render(fmt, "Slice", None)?;
-		fmt.write_str(" ")?;
-		Display::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> Display for BitSlice<T, O>
@@ -379,11 +379,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_list()
-			.entries(self.iter().by_vals().map(|b| if b { 1 } else { 0 }))
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, O> Pointer for BitSlice<T, O>
@@ -392,9 +392,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Pointer::fmt(&self.as_bitspan(), fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Encodes a short bit-slice into an ASCII b36 value.
@@ -536,9 +536,9 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, hasher: &mut H)
-	where H: Hasher {
-		self.iter().by_vals().for_each(|bit| bit.hash(hasher));
-	}
+	where H: Hasher { unreachable!() 
+
+}
 }
 
 #[doc = include_str!("../../doc/slice/threadsafe.md")]
@@ -576,7 +576,7 @@ where
 	type Owned = BitVec<T, O>;
 
 	#[inline]
-	fn to_owned(&self) -> Self::Owned {
-		BitVec::from_bitslice(self)
-	}
+	fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }

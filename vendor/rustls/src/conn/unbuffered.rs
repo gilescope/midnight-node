@@ -18,9 +18,9 @@ impl UnbufferedConnectionCommon<ClientConnectionData> {
     pub fn process_tls_records<'c, 'i>(
         &'c mut self,
         incoming_tls: &'i mut [u8],
-    ) -> UnbufferedStatus<'c, 'i, ClientConnectionData> {
-        self.process_tls_records_common(incoming_tls, |_| false, |_, _| unreachable!())
-    }
+    ) -> UnbufferedStatus<'c, 'i, ClientConnectionData> { unreachable!() 
+
+}
 }
 
 impl UnbufferedConnectionCommon<ServerConnectionData> {
@@ -29,13 +29,13 @@ impl UnbufferedConnectionCommon<ServerConnectionData> {
     pub fn process_tls_records<'c, 'i>(
         &'c mut self,
         incoming_tls: &'i mut [u8],
-    ) -> UnbufferedStatus<'c, 'i, ServerConnectionData> {
-        self.process_tls_records_common(
-            incoming_tls,
-            |conn| conn.peek_early_data().is_some(),
-            |conn, incoming_tls| ReadEarlyData::new(conn, incoming_tls).into(),
-        )
-    }
+    ) -> UnbufferedStatus<'c, 'i, ServerConnectionData> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Data> UnbufferedConnectionCommon<Data> {
@@ -44,136 +44,136 @@ impl<Data> UnbufferedConnectionCommon<Data> {
         incoming_tls: &'i mut [u8],
         mut early_data_available: impl FnMut(&mut Self) -> bool,
         early_data_state: impl FnOnce(&'c mut Self, &'i mut [u8]) -> ConnectionState<'c, 'i, Data>,
-    ) -> UnbufferedStatus<'c, 'i, Data> {
-        let mut buffer = DeframerSliceBuffer::new(incoming_tls);
-        let mut buffer_progress = self.core.hs_deframer.progress();
+    ) -> UnbufferedStatus<'c, 'i, Data> { unreachable!() 
 
-        let (discard, state) = loop {
-            if early_data_available(self) {
-                break (
-                    buffer.pending_discard(),
-                    early_data_state(self, incoming_tls),
-                );
-            }
 
-            if !self
-                .core
-                .common_state
-                .received_plaintext
-                .is_empty()
-            {
-                break (
-                    buffer.pending_discard(),
-                    ReadTraffic::new(self, incoming_tls).into(),
-                );
-            }
 
-            if let Some(chunk) = self
-                .core
-                .common_state
-                .sendable_tls
-                .pop()
-            {
-                break (
-                    buffer.pending_discard(),
-                    EncodeTlsData::new(self, chunk).into(),
-                );
-            }
 
-            let deframer_output = if self
-                .core
-                .common_state
-                .has_received_close_notify
-            {
-                None
-            } else {
-                match self
-                    .core
-                    .deframe(None, buffer.filled_mut(), &mut buffer_progress)
-                {
-                    Err(err) => {
-                        buffer.queue_discard(buffer_progress.take_discard());
-                        return UnbufferedStatus {
-                            discard: buffer.pending_discard(),
-                            state: Err(err),
-                        };
-                    }
-                    Ok(r) => r,
-                }
-            };
 
-            if let Some(msg) = deframer_output {
-                let mut state =
-                    match mem::replace(&mut self.core.state, Err(Error::HandshakeNotComplete)) {
-                        Ok(state) => state,
-                        Err(e) => {
-                            buffer.queue_discard(buffer_progress.take_discard());
-                            self.core.state = Err(e.clone());
-                            return UnbufferedStatus {
-                                discard: buffer.pending_discard(),
-                                state: Err(e),
-                            };
-                        }
-                    };
 
-                match self.core.process_msg(msg, state, None) {
-                    Ok(new) => state = new,
 
-                    Err(e) => {
-                        buffer.queue_discard(buffer_progress.take_discard());
-                        self.core.state = Err(e.clone());
-                        return UnbufferedStatus {
-                            discard: buffer.pending_discard(),
-                            state: Err(e),
-                        };
-                    }
-                }
 
-                buffer.queue_discard(buffer_progress.take_discard());
 
-                self.core.state = Ok(state);
-            } else if self.wants_write {
-                break (
-                    buffer.pending_discard(),
-                    TransmitTlsData { conn: self }.into(),
-                );
-            } else if self
-                .core
-                .common_state
-                .has_received_close_notify
-                && !self.emitted_peer_closed_state
-            {
-                self.emitted_peer_closed_state = true;
-                break (buffer.pending_discard(), ConnectionState::PeerClosed);
-            } else if self
-                .core
-                .common_state
-                .has_received_close_notify
-                && self
-                    .core
-                    .common_state
-                    .has_sent_close_notify
-            {
-                break (buffer.pending_discard(), ConnectionState::Closed);
-            } else if self
-                .core
-                .common_state
-                .may_send_application_data
-            {
-                break (
-                    buffer.pending_discard(),
-                    ConnectionState::WriteTraffic(WriteTraffic { conn: self }),
-                );
-            } else {
-                break (buffer.pending_discard(), ConnectionState::BlockedHandshake);
-            }
-        };
 
-        UnbufferedStatus {
-            discard,
-            state: Ok(state),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The current status of the `UnbufferedConnection*`
@@ -275,53 +275,53 @@ pub enum ConnectionState<'c, 'i, Data> {
 }
 
 impl<'c, 'i, Data> From<ReadTraffic<'c, 'i, Data>> for ConnectionState<'c, 'i, Data> {
-    fn from(v: ReadTraffic<'c, 'i, Data>) -> Self {
-        Self::ReadTraffic(v)
-    }
+    fn from(v: ReadTraffic<'c, 'i, Data>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'c, 'i, Data> From<ReadEarlyData<'c, 'i, Data>> for ConnectionState<'c, 'i, Data> {
-    fn from(v: ReadEarlyData<'c, 'i, Data>) -> Self {
-        Self::ReadEarlyData(v)
-    }
+    fn from(v: ReadEarlyData<'c, 'i, Data>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'c, Data> From<EncodeTlsData<'c, Data>> for ConnectionState<'c, '_, Data> {
-    fn from(v: EncodeTlsData<'c, Data>) -> Self {
-        Self::EncodeTlsData(v)
-    }
+    fn from(v: EncodeTlsData<'c, Data>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'c, Data> From<TransmitTlsData<'c, Data>> for ConnectionState<'c, '_, Data> {
-    fn from(v: TransmitTlsData<'c, Data>) -> Self {
-        Self::TransmitTlsData(v)
-    }
+    fn from(v: TransmitTlsData<'c, Data>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Data> fmt::Debug for ConnectionState<'_, '_, Data> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::ReadTraffic(..) => f.debug_tuple("ReadTraffic").finish(),
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            Self::PeerClosed => write!(f, "PeerClosed"),
 
-            Self::Closed => write!(f, "Closed"),
 
-            Self::ReadEarlyData(..) => f.debug_tuple("ReadEarlyData").finish(),
 
-            Self::EncodeTlsData(..) => f.debug_tuple("EncodeTlsData").finish(),
 
-            Self::TransmitTlsData(..) => f
-                .debug_tuple("TransmitTlsData")
-                .finish(),
 
-            Self::BlockedHandshake => f
-                .debug_tuple("BlockedHandshake")
-                .finish(),
 
-            Self::WriteTraffic(..) => f.debug_tuple("WriteTraffic").finish(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Application data is available
@@ -336,42 +336,42 @@ pub struct ReadTraffic<'c, 'i, Data> {
 }
 
 impl<'c, 'i, Data> ReadTraffic<'c, 'i, Data> {
-    fn new(conn: &'c mut UnbufferedConnectionCommon<Data>, _incoming_tls: &'i mut [u8]) -> Self {
-        Self {
-            conn,
-            _incoming_tls,
-            chunk: None,
-        }
-    }
+    fn new(conn: &'c mut UnbufferedConnectionCommon<Data>, _incoming_tls: &'i mut [u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Decrypts and returns the next available app-data record
     // TODO deprecate in favor of `Iterator` implementation, which requires in-place decryption
-    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> {
-        self.chunk = self
-            .conn
-            .core
-            .common_state
-            .received_plaintext
-            .pop();
-        self.chunk.as_ref().map(|chunk| {
-            Ok(AppDataRecord {
-                discard: 0,
-                payload: chunk,
-            })
-        })
-    }
+    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the payload size of the next app-data record *without* decrypting it
     ///
     /// Returns `None` if there are no more app-data records
-    pub fn peek_len(&self) -> Option<NonZeroUsize> {
-        self.conn
-            .core
-            .common_state
-            .received_plaintext
-            .peek()
-            .and_then(|ch| NonZeroUsize::new(ch.len()))
-    }
+    pub fn peek_len(&self) -> Option<NonZeroUsize> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Early application-data is available.
@@ -390,34 +390,34 @@ impl<'c, 'i> ReadEarlyData<'c, 'i, ServerConnectionData> {
     fn new(
         conn: &'c mut UnbufferedConnectionCommon<ServerConnectionData>,
         _incoming_tls: &'i mut [u8],
-    ) -> Self {
-        Self {
-            conn,
-            _incoming_tls,
-            chunk: None,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// decrypts and returns the next available app-data record
     // TODO deprecate in favor of `Iterator` implementation, which requires in-place decryption
-    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> {
-        self.chunk = self.conn.pop_early_data();
-        self.chunk.as_ref().map(|chunk| {
-            Ok(AppDataRecord {
-                discard: 0,
-                payload: chunk,
-            })
-        })
-    }
+    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// returns the payload size of the next app-data record *without* decrypting it
     ///
     /// returns `None` if there are no more app-data records
-    pub fn peek_len(&self) -> Option<NonZeroUsize> {
-        self.conn
-            .peek_early_data()
-            .and_then(|ch| NonZeroUsize::new(ch.len()))
-    }
+    pub fn peek_len(&self) -> Option<NonZeroUsize> { unreachable!() 
+
+
+
+}
 }
 
 /// A decrypted application-data record
@@ -446,30 +446,30 @@ impl<Data> WriteTraffic<'_, Data> {
         &mut self,
         application_data: &[u8],
         outgoing_tls: &mut [u8],
-    ) -> Result<usize, EncryptError> {
-        self.conn
-            .core
-            .common_state
-            .request_key_update_for(application_data.into());
-        self.conn
-            .core
-            .maybe_refresh_traffic_keys();
-        self.conn
-            .core
-            .common_state
-            .write_plaintext(application_data.into(), outgoing_tls)
-    }
+    ) -> Result<usize, EncryptError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Encrypts a close_notify warning alert in `outgoing_tls`
     ///
     /// Returns the number of bytes that were written into `outgoing_tls`, or an error if
     /// the provided buffer is too small. In the error case, `outgoing_tls` is not modified
-    pub fn queue_close_notify(&mut self, outgoing_tls: &mut [u8]) -> Result<usize, EncryptError> {
-        self.conn
-            .core
-            .common_state
-            .eager_send_close_notify(outgoing_tls)
-    }
+    pub fn queue_close_notify(&mut self, outgoing_tls: &mut [u8]) -> Result<usize, EncryptError> { unreachable!() 
+
+
+
+
+}
 
     /// Arranges for a TLS1.3 `key_update` to be sent.
     ///
@@ -482,9 +482,9 @@ impl<Data> WriteTraffic<'_, Data> {
     /// including why you might call this and in what circumstances it will fail.
     ///
     /// [`ConnectionCommon::refresh_traffic_keys()`]: crate::ConnectionCommon::refresh_traffic_keys
-    pub fn refresh_traffic_keys(self) -> Result<(), Error> {
-        self.conn.core.refresh_traffic_keys()
-    }
+    pub fn refresh_traffic_keys(self) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// A handshake record must be encoded
@@ -494,36 +494,36 @@ pub struct EncodeTlsData<'c, Data> {
 }
 
 impl<'c, Data> EncodeTlsData<'c, Data> {
-    fn new(conn: &'c mut UnbufferedConnectionCommon<Data>, chunk: Vec<u8>) -> Self {
-        Self {
-            conn,
-            chunk: Some(chunk),
-        }
-    }
+    fn new(conn: &'c mut UnbufferedConnectionCommon<Data>, chunk: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Encodes a handshake record into the `outgoing_tls` buffer
     ///
     /// Returns the number of bytes that were written into `outgoing_tls`, or an error if
     /// the provided buffer is too small. In the error case, `outgoing_tls` is not modified
-    pub fn encode(&mut self, outgoing_tls: &mut [u8]) -> Result<usize, EncodeError> {
-        let Some(chunk) = self.chunk.take() else {
-            return Err(EncodeError::AlreadyEncoded);
-        };
+    pub fn encode(&mut self, outgoing_tls: &mut [u8]) -> Result<usize, EncodeError> { unreachable!() 
 
-        let required_size = chunk.len();
 
-        if required_size > outgoing_tls.len() {
-            self.chunk = Some(chunk);
-            Err(InsufficientSizeError { required_size }.into())
-        } else {
-            let written = chunk.len();
-            outgoing_tls[..written].copy_from_slice(&chunk);
 
-            self.conn.wants_write = true;
 
-            Ok(written)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Previously encoded TLS data must be transmitted
@@ -533,25 +533,25 @@ pub struct TransmitTlsData<'c, Data> {
 
 impl<Data> TransmitTlsData<'_, Data> {
     /// Signals that the previously encoded TLS data has been transmitted
-    pub fn done(self) {
-        self.conn.wants_write = false;
-    }
+    pub fn done(self) { unreachable!() 
+
+}
 
     /// Returns an adapter that allows encrypting application data
     ///
     /// If allowed at this stage of the handshake process
-    pub fn may_encrypt_app_data(&mut self) -> Option<WriteTraffic<'_, Data>> {
-        if self
-            .conn
-            .core
-            .common_state
-            .may_send_application_data
-        {
-            Some(WriteTraffic { conn: self.conn })
-        } else {
-            None
-        }
-    }
+    pub fn may_encrypt_app_data(&mut self) -> Option<WriteTraffic<'_, Data>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Errors that may arise when encoding a handshake record
@@ -565,21 +565,21 @@ pub enum EncodeError {
 }
 
 impl From<InsufficientSizeError> for EncodeError {
-    fn from(v: InsufficientSizeError) -> Self {
-        Self::InsufficientSize(v)
-    }
+    fn from(v: InsufficientSizeError) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EncodeError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InsufficientSize(InsufficientSizeError { required_size }) => write!(
-                f,
-                "cannot encode due to insufficient size, {required_size} bytes are required"
-            ),
-            Self::AlreadyEncoded => "cannot encode, data has already been encoded".fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -596,21 +596,21 @@ pub enum EncryptError {
 }
 
 impl From<InsufficientSizeError> for EncryptError {
-    fn from(v: InsufficientSizeError) -> Self {
-        Self::InsufficientSize(v)
-    }
+    fn from(v: InsufficientSizeError) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EncryptError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InsufficientSize(InsufficientSizeError { required_size }) => write!(
-                f,
-                "cannot encrypt due to insufficient size, {required_size} bytes are required"
-            ),
-            Self::EncryptExhausted => f.write_str("encrypter has been exhausted"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -43,9 +43,9 @@ pub enum ValueSource {
 }
 
 impl Default for ValueSource {
-    fn default() -> Self {
-        ValueSource::Constant(0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ValueSource {

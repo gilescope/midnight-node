@@ -54,9 +54,9 @@ for_each_op!(define_op);
 
 impl From<ExtendedOp> for Op {
     #[inline]
-    fn from(op: ExtendedOp) -> Self {
-        Op::ExtendedOp(op)
-    }
+    fn from(op: ExtendedOp) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! define_extended_op {
@@ -225,9 +225,9 @@ pub struct MaterializeOpsVisitor<B> {
 #[cfg(feature = "decode")]
 impl<B> MaterializeOpsVisitor<B> {
     /// Create a new op-materializing visitor for the given bytecode.
-    pub fn new(bytecode: B) -> Self {
-        Self { bytecode }
-    }
+    pub fn new(bytecode: B) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! define_materialize_op_visitor {

@@ -17,16 +17,16 @@ impl FfdheGroup<'static> {
         since = "0.23.13",
         note = "This function is linker-unfriendly.  Use `SupportedKxGroup::ffdhe_group()` instead"
     )]
-    pub fn from_named_group(named_group: NamedGroup) -> Option<Self> {
-        match named_group {
-            NamedGroup::FFDHE2048 => Some(FFDHE2048),
-            NamedGroup::FFDHE3072 => Some(FFDHE3072),
-            NamedGroup::FFDHE4096 => Some(FFDHE4096),
-            NamedGroup::FFDHE6144 => Some(FFDHE6144),
-            NamedGroup::FFDHE8192 => Some(FFDHE8192),
-            _ => None,
-        }
-    }
+    pub fn from_named_group(named_group: NamedGroup) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> FfdheGroup<'a> {
@@ -35,16 +35,16 @@ impl<'a> FfdheGroup<'a> {
         since = "0.23.13",
         note = "This function is linker-unfriendly.  Use `SupportedKxGroup::name()` instead"
     )]
-    pub fn named_group(&self) -> Option<NamedGroup> {
-        match *self {
-            FFDHE2048 => Some(NamedGroup::FFDHE2048),
-            FFDHE3072 => Some(NamedGroup::FFDHE3072),
-            FFDHE4096 => Some(NamedGroup::FFDHE4096),
-            FFDHE6144 => Some(NamedGroup::FFDHE6144),
-            FFDHE8192 => Some(NamedGroup::FFDHE8192),
-            _ => None,
-        }
-    }
+    pub fn named_group(&self) -> Option<NamedGroup> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Construct an `FfdheGroup` from the given `p` and `g`, trimming any potential leading zeros.
     pub fn from_params_trimming_leading_zeros(p: &'a [u8], g: &'a [u8]) -> Self {

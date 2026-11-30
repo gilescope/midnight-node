@@ -100,9 +100,9 @@ impl Chunk {
     }
 
     /// Consume `self` and return the inner vector.
-    pub(crate) fn into_vec(self) -> Vec<u8> {
-        self.cursor.into_inner()
-    }
+    pub(crate) fn into_vec(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Chunk {

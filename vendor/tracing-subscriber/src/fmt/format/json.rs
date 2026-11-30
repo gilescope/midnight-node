@@ -95,20 +95,20 @@ pub struct Json {
 
 impl Json {
     /// If set to `true` event metadata will be flattened into the root object.
-    pub fn flatten_event(&mut self, flatten_event: bool) {
-        self.flatten_event = flatten_event;
-    }
+    pub fn flatten_event(&mut self, flatten_event: bool) { unreachable!() 
+
+}
 
     /// If set to `false`, formatted events won't contain a field for the current span.
-    pub fn with_current_span(&mut self, display_current_span: bool) {
-        self.display_current_span = display_current_span;
-    }
+    pub fn with_current_span(&mut self, display_current_span: bool) { unreachable!() 
+
+}
 
     /// If set to `false`, formatted events won't contain a list of all currently
     /// entered spans. Spans are logged in a list from root to leaf.
-    pub fn with_span_list(&mut self, display_span_list: bool) {
-        self.display_span_list = display_span_list;
-    }
+    pub fn with_span_list(&mut self, display_span_list: bool) { unreachable!() 
+
+}
 }
 
 struct SerializableContext<'a, 'b, Span, N>(
@@ -357,9 +357,9 @@ impl JsonFields {
 }
 
 impl Default for JsonFields {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> FormatFields<'a> for JsonFields {
@@ -427,9 +427,9 @@ pub struct JsonVisitor<'a> {
 }
 
 impl fmt::Debug for JsonVisitor<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_fmt(format_args!("JsonVisitor {{ values: {:?} }}", self.values))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> JsonVisitor<'a> {
@@ -448,9 +448,9 @@ impl<'a> JsonVisitor<'a> {
 }
 
 impl crate::field::VisitFmt for JsonVisitor<'_> {
-    fn writer(&mut self) -> &mut dyn fmt::Write {
-        self.writer
-    }
+    fn writer(&mut self) -> &mut dyn fmt::Write { unreachable!() 
+
+}
 }
 
 impl crate::field::VisitOutput<fmt::Result> for JsonVisitor<'_> {
@@ -476,24 +476,24 @@ impl crate::field::VisitOutput<fmt::Result> for JsonVisitor<'_> {
 
 impl field::Visit for JsonVisitor<'_> {
     #[cfg(all(tracing_unstable, feature = "valuable"))]
-    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) {
-        let value = match serde_json::to_value(valuable_serde::Serializable::new(value)) {
-            Ok(value) => value,
-            Err(_e) => {
-                #[cfg(debug_assertions)]
-                unreachable!(
-                    "`valuable::Valuable` implementations should always serialize \
-                    successfully, but an error occurred: {}",
-                    _e,
-                );
+    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) { unreachable!() 
 
-                #[cfg(not(debug_assertions))]
-                return;
-            }
-        };
 
-        self.values.insert(field.name(), value);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Visit a double precision floating point value.
     fn record_f64(&mut self, field: &Field, value: f64) {

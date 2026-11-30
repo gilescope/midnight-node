@@ -123,32 +123,32 @@ impl Config {
     /// Despite the difficulty of the attack one should choose a reasonable
     /// `max_connection_receive_window` to protect against this attack, especially since an attacker
     /// might use more than one stream per connection.
-    pub fn set_max_connection_receive_window(&mut self, n: Option<usize>) -> &mut Self {
-        self.max_connection_receive_window = n;
+    pub fn set_max_connection_receive_window(&mut self, n: Option<usize>) -> &mut Self { unreachable!() 
 
-        assert!(
-            self.max_connection_receive_window.unwrap_or(usize::MAX)
-                >= self.max_num_streams * DEFAULT_CREDIT as usize,
-            "`max_connection_receive_window` must be `>= 256 KiB * max_num_streams` to allow each
-            stream at least the Yamux default window size"
-        );
 
-        self
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Set the max. number of streams per connection.
-    pub fn set_max_num_streams(&mut self, n: usize) -> &mut Self {
-        self.max_num_streams = n;
+    pub fn set_max_num_streams(&mut self, n: usize) -> &mut Self { unreachable!() 
 
-        assert!(
-            self.max_connection_receive_window.unwrap_or(usize::MAX)
-                >= self.max_num_streams * DEFAULT_CREDIT as usize,
-            "`max_connection_receive_window` must be `>= 256 KiB * max_num_streams` to allow each
-            stream at least the Yamux default window size"
-        );
 
-        self
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Allow or disallow streams to read from buffered data after
     /// the connection has been closed.
@@ -159,10 +159,10 @@ impl Config {
 
     /// Set the max. payload size used when sending data frames. Payloads larger
     /// than the configured max. will be split.
-    pub fn set_split_send_size(&mut self, n: usize) -> &mut Self {
-        self.split_send_size = n;
-        self
-    }
+    pub fn set_split_send_size(&mut self, n: usize) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 // Check that we can safely cast a `usize` to a `u64`.

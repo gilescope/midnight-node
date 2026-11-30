@@ -146,9 +146,9 @@ impl Config for DefaultConfig {
 }
 
 impl fmt::Debug for DefaultConfig {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Self::debug().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C: Config> fmt::Debug for DebugConfig<C> {

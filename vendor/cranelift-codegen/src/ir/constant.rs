@@ -87,9 +87,9 @@ impl ConstantData {
     }
 
     /// Convert the data to a vector.
-    pub fn into_vec(self) -> Vec<u8> {
-        self.0
-    }
+    pub fn into_vec(self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Iterate over the constant's bytes.
     pub fn iter(&self) -> Iter<'_, u8> {
@@ -97,21 +97,21 @@ impl ConstantData {
     }
 
     /// Add new bytes to the constant data.
-    pub fn append(mut self, bytes: impl IntoBytes) -> Self {
-        let mut to_add = bytes.into_bytes();
-        self.0.append(&mut to_add);
-        self
-    }
+    pub fn append(mut self, bytes: impl IntoBytes) -> Self { unreachable!() 
+
+
+
+}
 
     /// Expand the size of the constant data to `expected_size` number of bytes by adding zeroes
     /// in the high-order byte slots.
-    pub fn expand_to(mut self, expected_size: usize) -> Self {
-        if self.len() > expected_size {
-            panic!("The constant data is already expanded beyond {expected_size} bytes")
-        }
-        self.0.resize(expected_size, 0);
-        self
-    }
+    pub fn expand_to(mut self, expected_size: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ConstantData {
@@ -145,37 +145,37 @@ impl FromStr for ConstantData {
     /// let c: ConstantData = "0x000102".parse().unwrap();
     /// assert_eq!(c.into_vec(), [2, 1, 0]);
     /// ```
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        if s.len() <= 2 || &s[0..2] != "0x" {
-            return Err("Expected a hexadecimal string, e.g. 0x1234");
-        }
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
 
-        // clean and check the string
-        let cleaned: Vec<u8> = s[2..]
-            .as_bytes()
-            .iter()
-            .filter(|&&b| b as char != '_')
-            .cloned()
-            .collect(); // remove 0x prefix and any intervening _ characters
 
-        if cleaned.is_empty() {
-            Err("Hexadecimal string must have some digits")
-        } else if cleaned.len() % 2 != 0 {
-            Err("Hexadecimal string must have an even number of digits")
-        } else if cleaned.len() > 32 {
-            Err("Hexadecimal string has too many digits to fit in a 128-bit vector")
-        } else {
-            let mut buffer = Vec::with_capacity((s.len() - 2) / 2);
-            for i in (0..cleaned.len()).step_by(2) {
-                let pair = from_utf8(&cleaned[i..i + 2])
-                    .or_else(|_| Err("Unable to parse hexadecimal pair as UTF-8"))?;
-                let byte = u8::from_str_radix(pair, 16)
-                    .or_else(|_| Err("Unable to parse as hexadecimal"))?;
-                buffer.insert(0, byte);
-            }
-            Ok(Self(buffer))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Maintains the mapping between a constant handle (i.e.  [`Constant`]) and
@@ -264,9 +264,9 @@ impl ConstantPool {
     }
 
     /// Return the combined size of all of the constant values in the pool.
-    pub fn byte_size(&self) -> usize {
-        self.handles_to_values.values().map(|c| c.len()).sum()
-    }
+    pub fn byte_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

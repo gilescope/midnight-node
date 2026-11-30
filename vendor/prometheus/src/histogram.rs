@@ -92,28 +92,28 @@ impl HistogramOpts {
     }
 
     /// `namespace` sets the namespace.
-    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self {
-        self.common_opts.namespace = namespace.into();
-        self
-    }
+    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self { unreachable!() 
+
+
+}
 
     /// `subsystem` sets the sub system.
-    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self {
-        self.common_opts.subsystem = subsystem.into();
-        self
-    }
+    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self { unreachable!() 
+
+
+}
 
     /// `const_labels` sets the const labels.
-    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self {
-        self.common_opts = self.common_opts.const_labels(const_labels);
-        self
-    }
+    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self { unreachable!() 
+
+
+}
 
     /// `const_label` adds a const label.
-    pub fn const_label<S1: Into<String>, S2: Into<String>>(mut self, name: S1, value: S2) -> Self {
-        self.common_opts = self.common_opts.const_label(name, value);
-        self
-    }
+    pub fn const_label<S1: Into<String>, S2: Into<String>>(mut self, name: S1, value: S2) -> Self { unreachable!() 
+
+
+}
 
     /// `variable_labels` sets the variable labels.
     pub fn variable_labels(mut self, variable_labels: Vec<String>) -> Self {
@@ -122,15 +122,15 @@ impl HistogramOpts {
     }
 
     /// `variable_label` adds a variable label.
-    pub fn variable_label<S: Into<String>>(mut self, name: S) -> Self {
-        self.common_opts = self.common_opts.variable_label(name);
-        self
-    }
+    pub fn variable_label<S: Into<String>>(mut self, name: S) -> Self { unreachable!() 
+
+
+}
 
     /// `fq_name` returns the fq_name.
-    pub fn fq_name(&self) -> String {
-        self.common_opts.fq_name()
-    }
+    pub fn fq_name(&self) -> String { unreachable!() 
+
+}
 
     /// `buckets` set the buckets.
     pub fn buckets(mut self, buckets: Vec<f64>) -> Self {
@@ -146,12 +146,12 @@ impl Describer for HistogramOpts {
 }
 
 impl From<Opts> for HistogramOpts {
-    fn from(opts: Opts) -> HistogramOpts {
-        HistogramOpts {
-            common_opts: opts,
-            buckets: Vec::from(DEFAULT_BUCKETS as &'static [f64]),
-        }
-    }
+    fn from(opts: Opts) -> HistogramOpts { unreachable!() 
+
+
+
+
+}
 }
 
 /// Representation of a hot or cold shard.
@@ -597,39 +597,39 @@ impl HistogramTimer {
     }
 
     #[cfg(feature = "nightly")]
-    fn new_coarse(histogram: Histogram) -> Self {
-        HistogramTimer {
-            histogram,
-            observed: false,
-            start: Instant::now_coarse(),
-        }
-    }
+    fn new_coarse(histogram: Histogram) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Observe and record timer duration (in seconds).
     ///
     /// It observes the floating-point number of seconds elapsed since the timer
     /// started, and it records that value to the attached histogram.
-    pub fn observe_duration(self) {
-        self.stop_and_record();
-    }
+    pub fn observe_duration(self) { unreachable!() 
+
+}
 
     /// Observe, record and return timer duration (in seconds).
     ///
     /// It observes and returns a floating-point number for seconds elapsed since
     /// the timer started, recording that value to the attached histogram.
-    pub fn stop_and_record(self) -> f64 {
-        let mut timer = self;
-        timer.observe(true)
-    }
+    pub fn stop_and_record(self) -> f64 { unreachable!() 
+
+
+}
 
     /// Observe and return timer duration (in seconds).
     ///
     /// It returns a floating-point number of seconds elapsed since the timer started,
     /// without recording to any histogram.
-    pub fn stop_and_discard(self) -> f64 {
-        let mut timer = self;
-        timer.observe(false)
-    }
+    pub fn stop_and_discard(self) -> f64 { unreachable!() 
+
+
+}
 
     fn observe(&mut self, record: bool) -> f64 {
         let v = self.start.elapsed_sec();
@@ -703,39 +703,39 @@ impl Histogram {
     /// Return a [`HistogramTimer`] to track a duration.
     /// It is faster but less precise.
     #[cfg(feature = "nightly")]
-    pub fn start_coarse_timer(&self) -> HistogramTimer {
-        HistogramTimer::new_coarse(self.clone())
-    }
+    pub fn start_coarse_timer(&self) -> HistogramTimer { unreachable!() 
+
+}
 
     /// Observe execution time of a closure, in second.
     pub fn observe_closure_duration<F, T>(&self, f: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        let instant = Instant::now();
-        let res = f();
-        let elapsed = instant.elapsed_sec();
-        self.observe(elapsed);
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Observe execution time of a closure, in second.
     #[cfg(feature = "nightly")]
     pub fn observe_closure_duration_coarse<F, T>(&self, f: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        let instant = Instant::now_coarse();
-        let res = f();
-        let elapsed = instant.elapsed_sec();
-        self.observe(elapsed);
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Return a [`LocalHistogram`] for single thread usage.
-    pub fn local(&self) -> LocalHistogram {
-        LocalHistogram::new(self.clone())
-    }
+    pub fn local(&self) -> LocalHistogram { unreachable!() 
+
+}
 
     /// Return accumulated sum of all samples.
     pub fn get_sample_sum(&self) -> f64 {
@@ -808,10 +808,10 @@ impl HistogramVec {
     }
 
     /// Return a `LocalHistogramVec` for single thread usage.
-    pub fn local(&self) -> LocalHistogramVec {
-        let vec = self.clone();
-        LocalHistogramVec::new(vec)
-    }
+    pub fn local(&self) -> LocalHistogramVec { unreachable!() 
+
+
+}
 }
 
 /// Create `count` buckets, each `width` wide, where the lowest
@@ -904,12 +904,12 @@ pub struct LocalHistogram {
 }
 
 impl Clone for LocalHistogram {
-    fn clone(&self) -> LocalHistogram {
-        let core = self.core.clone();
-        let lh = LocalHistogram { core };
-        lh.clear();
-        lh
-    }
+    fn clone(&self) -> LocalHistogram { unreachable!() 
+
+
+
+
+}
 }
 
 /// An unsync [`HistogramTimer`].
@@ -925,232 +925,232 @@ pub struct LocalHistogramTimer {
 }
 
 impl LocalHistogramTimer {
-    fn new(histogram: LocalHistogram) -> Self {
-        Self {
-            local: histogram,
-            observed: false,
-            start: Instant::now(),
-        }
-    }
+    fn new(histogram: LocalHistogram) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "nightly")]
-    fn new_coarse(histogram: LocalHistogram) -> Self {
-        Self {
-            local: histogram,
-            observed: false,
-            start: Instant::now_coarse(),
-        }
-    }
+    fn new_coarse(histogram: LocalHistogram) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Observe and record timer duration (in seconds).
     ///
     /// It observes the floating-point number of seconds elapsed since the timer
     /// started, and it records that value to the attached histogram.
-    pub fn observe_duration(self) {
-        self.stop_and_record();
-    }
+    pub fn observe_duration(self) { unreachable!() 
+
+}
 
     /// Observe, record and return timer duration (in seconds).
     ///
     /// It observes and returns a floating-point number for seconds elapsed since
     /// the timer started, recording that value to the attached histogram.
-    pub fn stop_and_record(self) -> f64 {
-        let mut timer = self;
-        timer.observe(true)
-    }
+    pub fn stop_and_record(self) -> f64 { unreachable!() 
+
+
+}
 
     /// Observe and return timer duration (in seconds).
     ///
     /// It returns a floating-point number of seconds elapsed since the timer started,
     /// without recording to any histogram.
-    pub fn stop_and_discard(self) -> f64 {
-        let mut timer = self;
-        timer.observe(false)
-    }
+    pub fn stop_and_discard(self) -> f64 { unreachable!() 
 
-    fn observe(&mut self, record: bool) -> f64 {
-        let v = self.start.elapsed_sec();
-        self.observed = true;
-        if record {
-            self.local.observe(v);
-        }
-        v
-    }
+
+}
+
+    fn observe(&mut self, record: bool) -> f64 { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Drop for LocalHistogramTimer {
-    fn drop(&mut self) {
-        if !self.observed {
-            self.observe(true);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl LocalHistogramCore {
-    fn new(histogram: Histogram) -> LocalHistogramCore {
-        let counts = vec![0; histogram.core.upper_bounds.len()];
+    fn new(histogram: Histogram) -> LocalHistogramCore { unreachable!() 
 
-        LocalHistogramCore {
-            histogram,
-            counts,
-            count: 0,
-            sum: 0.0,
-        }
-    }
 
-    pub fn observe(&mut self, v: f64) {
-        // Try find the bucket.
-        let mut iter = self
-            .histogram
-            .core
-            .upper_bounds
-            .iter()
-            .enumerate()
-            .filter(|&(_, f)| v <= *f);
-        if let Some((i, _)) = iter.next() {
-            self.counts[i] += 1;
-        }
 
-        self.count += 1;
-        self.sum += v;
-    }
 
-    pub fn clear(&mut self) {
-        for v in &mut self.counts {
-            *v = 0
-        }
 
-        self.count = 0;
-        self.sum = 0.0;
-    }
 
-    pub fn flush(&mut self) {
-        // No cached metric, return.
-        if self.count == 0 {
-            return;
-        }
 
-        {
-            // The collect code path uses `self.shard_and_count` and
-            // `self.shards[x].count` to ensure not to collect data from a shard
-            // while observe calls are still operating on it.
-            //
-            // To ensure the above, this `inc` needs to use `Acquire` ordering
-            // to force anything below this line to stay below it.
-            let (shard_index, _count) = self
-                .histogram
-                .core
-                .shard_and_count
-                .inc_by(self.count, Ordering::Acquire);
-            let shard = &self.histogram.core.shards[shard_index as usize];
 
-            for (i, v) in self.counts.iter().enumerate() {
-                if *v > 0 {
-                    shard.buckets[i].inc_by(*v);
-                }
-            }
+}
 
-            shard.sum.inc_by(self.sum);
-            // Use `Release` ordering to ensure all operations above stay above.
-            shard
-                .count
-                .inc_by_with_ordering(self.count, Ordering::Release);
-        }
+    pub fn observe(&mut self, v: f64) { unreachable!() 
 
-        self.clear()
-    }
 
-    fn sample_sum(&self) -> f64 {
-        self.sum
-    }
 
-    fn sample_count(&self) -> u64 {
-        self.count
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn flush(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn sample_sum(&self) -> f64 { unreachable!() 
+
+}
+
+    fn sample_count(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl LocalHistogram {
-    fn new(histogram: Histogram) -> LocalHistogram {
-        let core = LocalHistogramCore::new(histogram);
-        LocalHistogram {
-            core: RefCell::new(core),
-        }
-    }
+    fn new(histogram: Histogram) -> LocalHistogram { unreachable!() 
+
+
+
+
+}
 
     /// Add a single observation to the [`Histogram`].
-    pub fn observe(&self, v: f64) {
-        self.core.borrow_mut().observe(v);
-    }
+    pub fn observe(&self, v: f64) { unreachable!() 
+
+}
 
     /// Return a `LocalHistogramTimer` to track a duration.
-    pub fn start_timer(&self) -> LocalHistogramTimer {
-        LocalHistogramTimer::new(self.clone())
-    }
+    pub fn start_timer(&self) -> LocalHistogramTimer { unreachable!() 
+
+}
 
     /// Return a `LocalHistogramTimer` to track a duration.
     /// It is faster but less precise.
     #[cfg(feature = "nightly")]
-    pub fn start_coarse_timer(&self) -> LocalHistogramTimer {
-        LocalHistogramTimer::new_coarse(self.clone())
-    }
+    pub fn start_coarse_timer(&self) -> LocalHistogramTimer { unreachable!() 
+
+}
 
     /// Observe execution time of a closure, in second.
     pub fn observe_closure_duration<F, T>(&self, f: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        let instant = Instant::now();
-        let res = f();
-        let elapsed = instant.elapsed_sec();
-        self.observe(elapsed);
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Observe execution time of a closure, in second.
     #[cfg(feature = "nightly")]
     pub fn observe_closure_duration_coarse<F, T>(&self, f: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        let instant = Instant::now_coarse();
-        let res = f();
-        let elapsed = instant.elapsed_sec();
-        self.observe(elapsed);
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Clear the local metric.
-    pub fn clear(&self) {
-        self.core.borrow_mut().clear();
-    }
+    pub fn clear(&self) { unreachable!() 
+
+}
 
     /// Flush the local metrics to the [`Histogram`] metric.
-    pub fn flush(&self) {
-        self.core.borrow_mut().flush();
-    }
+    pub fn flush(&self) { unreachable!() 
+
+}
 
     /// Return accumulated sum of local samples.
-    pub fn get_sample_sum(&self) -> f64 {
-        self.core.borrow().sample_sum()
-    }
+    pub fn get_sample_sum(&self) -> f64 { unreachable!() 
+
+}
 
     /// Return count of local samples.
-    pub fn get_sample_count(&self) -> u64 {
-        self.core.borrow().sample_count()
-    }
+    pub fn get_sample_count(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl LocalMetric for LocalHistogram {
     /// Flush the local metrics to the [`Histogram`] metric.
-    fn flush(&self) {
-        LocalHistogram::flush(self);
-    }
+    fn flush(&self) { unreachable!() 
+
+}
 }
 
 impl Drop for LocalHistogram {
-    fn drop(&mut self) {
-        self.flush()
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// An unsync [`HistogramVec`].
@@ -1161,48 +1161,48 @@ pub struct LocalHistogramVec {
 }
 
 impl LocalHistogramVec {
-    fn new(vec: HistogramVec) -> LocalHistogramVec {
-        let local = HashMap::with_capacity(vec.v.children.read().len());
-        LocalHistogramVec { vec, local }
-    }
+    fn new(vec: HistogramVec) -> LocalHistogramVec { unreachable!() 
+
+
+}
 
     /// Get a [`LocalHistogram`] by label values.
     /// See more [`MetricVec::with_label_values`].
-    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a LocalHistogram {
-        let hash = self.vec.v.hash_label_values(vals).unwrap();
-        let vec = &self.vec;
-        self.local
-            .entry(hash)
-            .or_insert_with(|| vec.with_label_values(vals).local())
-    }
+    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a LocalHistogram { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove a [`LocalHistogram`] by label values.
     /// See more [`MetricVec::remove_label_values`].
-    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> {
-        let hash = self.vec.v.hash_label_values(vals)?;
-        self.local.remove(&hash);
-        self.vec.v.delete_label_values(vals)
-    }
+    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Flush the local metrics to the [`HistogramVec`] metric.
-    pub fn flush(&self) {
-        for h in self.local.values() {
-            h.flush();
-        }
-    }
+    pub fn flush(&self) { unreachable!() 
+
+
+
+}
 }
 
 impl LocalMetric for LocalHistogramVec {
     /// Flush the local metrics to the [`HistogramVec`] metric.
-    fn flush(&self) {
-        LocalHistogramVec::flush(self)
-    }
+    fn flush(&self) { unreachable!() 
+
+}
 }
 
 impl Clone for LocalHistogramVec {
-    fn clone(&self) -> LocalHistogramVec {
-        LocalHistogramVec::new(self.vec.clone())
-    }
+    fn clone(&self) -> LocalHistogramVec { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

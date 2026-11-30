@@ -83,24 +83,24 @@ impl Lru {
     }
 
     /// Gets the least recently used physical register.
-    pub fn pop(&mut self) -> PReg {
-        trace!(
-            "Before popping: {:?} LRU. head: {:?}, Actual data: {:?}",
-            self.regclass,
-            self.head,
-            self.data
-        );
-        trace!("Popping {:?} LRU", self.regclass);
-        if self.is_empty() {
-            panic!("LRU is empty");
-        }
-        let oldest = self.data[self.head as usize].prev;
-        trace!("Popped p{oldest} in {:?} LRU", self.regclass);
-        if cfg!(debug_assertions) {
-            self.validate_lru();
-        }
-        PReg::new(oldest as usize, self.regclass)
-    }
+    pub fn pop(&mut self) -> PReg { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the last PReg in the LRU from the set `from`.
     pub fn last(&self, from: PRegSet) -> Option<PReg> {
@@ -237,34 +237,34 @@ impl Lru {
 }
 
 impl fmt::Debug for Lru {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use alloc::format;
-        let data_str = if self.head == u8::MAX {
-            format!("<empty>")
-        } else {
-            let mut data_str = format!("p{}", self.head);
-            let mut node = self.data[self.head as usize].next;
-            let mut seen = FxHashSet::default();
-            while node != self.head {
-                if seen.contains(&node) {
-                    panic!(
-                        "The {:?} LRU is messed up: 
-                       head: {:?}, {:?} -> p{node}, actual data: {:?}",
-                        self.regclass, self.head, data_str, self.data
-                    );
-                }
-                seen.insert(node);
-                data_str += &format!(" -> p{}", node);
-                node = self.data[node as usize].next;
-            }
-            data_str
-        };
-        f.debug_struct("Lru")
-            .field("head", if self.is_empty() { &"none" } else { &self.head })
-            .field("class", &self.regclass)
-            .field("data", &data_str)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -304,21 +304,21 @@ impl Lrus {
 use core::fmt::{Debug, Display};
 
 impl<T: Display> Display for PartedByRegClass<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "{{ int: {}, float: {}, vector: {} }}",
-            self.items[0], self.items[1], self.items[2]
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Debug> Debug for PartedByRegClass<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "{{ int: {:?}, float: {:?}, vector: {:?} }}",
-            self.items[0], self.items[1], self.items[2]
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

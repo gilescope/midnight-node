@@ -12,31 +12,31 @@ lazy_static! {
 
 /// Convert a duration to millisecond.
 #[inline]
-pub fn duration_to_millis(dur: Duration) -> u64 {
-    dur.as_secs() * 1000 + dur.subsec_millis() as u64
+pub fn duration_to_millis(dur: Duration) -> u64 { unreachable!() 
+
 }
 
 /// Returns milliseconds since ANCHOR.
 ///
 /// ANCHOR is some fixed point in history.
-pub fn now_millis() -> u64 {
-    let res = Instant::now();
-    let t = duration_to_millis(res.saturating_duration_since(*ANCHOR));
-    let mut recent = RECENT.load(Ordering::Relaxed);
-    loop {
-        if recent > t {
-            return recent;
-        }
-        match RECENT.compare_exchange_weak(recent, t, Ordering::Relaxed, Ordering::Relaxed) {
-            Ok(_) => return t,
-            Err(r) => recent = r,
-        }
-    }
+pub fn now_millis() -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns recent returned value by `now_millis`.
-pub fn recent_millis() -> u64 {
-    RECENT.load(Ordering::Relaxed)
+pub fn recent_millis() -> u64 { unreachable!() 
+
 }
 
 lazy_static! {
@@ -46,19 +46,19 @@ lazy_static! {
 const CHECK_UPDATE_INTERVAL: Duration = Duration::from_millis(200);
 
 /// Ensures background updater is running, which will call `now_millis` periodically.
-pub fn ensure_updater() {
-    if UPDATER_IS_RUNNING
-        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
-        .is_ok()
-    {
-        std::thread::Builder::new()
-            .name("time updater".to_owned())
-            .spawn(|| loop {
-                thread::sleep(CHECK_UPDATE_INTERVAL);
-                now_millis();
-            })
-            .unwrap();
-    }
+pub fn ensure_updater() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

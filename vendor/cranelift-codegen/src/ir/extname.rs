@@ -33,22 +33,22 @@ pub enum UserFuncName {
 impl UserFuncName {
     /// Creates a new external name from a sequence of bytes. Caller is expected
     /// to guarantee bytes are only ascii alphanumeric or `_`.
-    pub fn testcase<T: AsRef<[u8]>>(v: T) -> Self {
-        Self::Testcase(TestcaseName::new(v))
-    }
+    pub fn testcase<T: AsRef<[u8]>>(v: T) -> Self { unreachable!() 
+
+}
 
     /// Create a new external name from a user-defined external function reference.
-    pub fn user(namespace: u32, index: u32) -> Self {
-        Self::User(UserExternalName::new(namespace, index))
-    }
+    pub fn user(namespace: u32, index: u32) -> Self { unreachable!() 
+
+}
 
     /// Get a `UserExternalName` if this is a user-defined name.
-    pub fn get_user(&self) -> Option<&UserExternalName> {
-        match self {
-            UserFuncName::User(user) => Some(user),
-            UserFuncName::Testcase(_) => None,
-        }
-    }
+    pub fn get_user(&self) -> Option<&UserExternalName> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for UserFuncName {
@@ -80,9 +80,9 @@ pub struct UserExternalName {
 
 impl UserExternalName {
     /// Creates a new [UserExternalName].
-    pub fn new(namespace: u32, index: u32) -> Self {
-        Self { namespace, index }
-    }
+    pub fn new(namespace: u32, index: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for UserExternalName {
@@ -110,14 +110,14 @@ impl fmt::Debug for TestcaseName {
 }
 
 impl TestcaseName {
-    pub(crate) fn new<T: AsRef<[u8]>>(v: T) -> Self {
-        Self(v.as_ref().into())
-    }
+    pub(crate) fn new<T: AsRef<[u8]>>(v: T) -> Self { unreachable!() 
+
+}
 
     /// Get the raw test case name as bytes.
-    pub fn raw(&self) -> &[u8] {
-        &self.0
-    }
+    pub fn raw(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// The name of an external is either a reference to a user-defined symbol
@@ -146,9 +146,9 @@ pub enum ExternalName {
 }
 
 impl Default for ExternalName {
-    fn default() -> Self {
-        Self::User(UserExternalNameRef::new(0))
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ExternalName {
@@ -163,9 +163,9 @@ impl ExternalName {
     /// let name = ExternalName::testcase("hello");
     /// assert_eq!(name.display(None).to_string(), "%hello");
     /// ```
-    pub fn testcase<T: AsRef<[u8]>>(v: T) -> Self {
-        Self::TestCase(TestcaseName::new(v))
-    }
+    pub fn testcase<T: AsRef<[u8]>>(v: T) -> Self { unreachable!() 
+
+}
 
     /// Create a new external name from a user-defined external function reference.
     ///
@@ -176,9 +176,9 @@ impl ExternalName {
     /// let name = ExternalName::user(user_func_ref);
     /// assert_eq!(name.display(None).to_string(), "userextname0");
     /// ```
-    pub fn user(func_ref: UserExternalNameRef) -> Self {
-        Self::User(func_ref)
-    }
+    pub fn user(func_ref: UserExternalNameRef) -> Self { unreachable!() 
+
+}
 
     /// Returns a display for the current `ExternalName`, with extra context to prettify the
     /// output.
@@ -218,20 +218,20 @@ impl<'a> fmt::Display for DisplayableExternalName<'a> {
 impl FromStr for ExternalName {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        // Try to parse as a known symbol
-        if let Ok(ks) = s.parse() {
-            return Ok(Self::KnownSymbol(ks));
-        }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        // Try to parse as a libcall name
-        if let Ok(lc) = s.parse() {
-            return Ok(Self::LibCall(lc));
-        }
 
-        // Otherwise its a test case name
-        Ok(Self::testcase(s.as_bytes()))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

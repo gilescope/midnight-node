@@ -70,9 +70,9 @@ impl<T> DebugAbbrev<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAbbrev<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.debug_abbrev_section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugAbbrev<R> {
@@ -131,44 +131,44 @@ impl AbbreviationsCache {
         strategy: AbbreviationsCacheStrategy,
         debug_abbrev: &DebugAbbrev<R>,
         mut units: DebugInfoUnitHeadersIter<R>,
-    ) {
-        let mut offsets = Vec::new();
-        match strategy {
-            AbbreviationsCacheStrategy::Duplicates => {
-                while let Ok(Some(unit)) = units.next() {
-                    offsets.push(unit.debug_abbrev_offset());
-                }
-                offsets.sort_unstable_by_key(|offset| offset.0);
-                let mut prev_offset = R::Offset::from_u8(0);
-                let mut count = 0;
-                offsets.retain(|offset| {
-                    if count == 0 || prev_offset != offset.0 {
-                        prev_offset = offset.0;
-                        count = 1;
-                    } else {
-                        count += 1;
-                    }
-                    count == 2
-                });
-            }
-            AbbreviationsCacheStrategy::All => {
-                while let Ok(Some(unit)) = units.next() {
-                    offsets.push(unit.debug_abbrev_offset());
-                }
-                offsets.sort_unstable_by_key(|offset| offset.0);
-                offsets.dedup();
-            }
-        }
-        self.abbreviations = offsets
-            .into_iter()
-            .map(|offset| {
-                (
-                    offset.0.into_u64(),
-                    debug_abbrev.abbreviations(offset).map(Arc::new),
-                )
-            })
-            .collect();
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set an entry in the abbreviations cache.
     ///
@@ -177,10 +177,10 @@ impl AbbreviationsCache {
         &mut self,
         offset: DebugAbbrevOffset<R::Offset>,
         abbreviations: Arc<Abbreviations>,
-    ) {
-        self.abbreviations
-            .insert(offset.0.into_u64(), Ok(abbreviations));
-    }
+    ) { unreachable!() 
+
+
+}
 
     /// Parse the abbreviations at the given offset.
     ///
@@ -309,9 +309,9 @@ impl Abbreviation {
 
     /// Get this abbreviation's code.
     #[inline]
-    pub fn code(&self) -> u64 {
-        self.code
-    }
+    pub fn code(&self) -> u64 { unreachable!() 
+
+}
 
     /// Get this abbreviation's tag.
     #[inline]
@@ -431,15 +431,15 @@ impl Attributes {
 }
 
 impl Debug for Attributes {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialEq for Attributes {
-    fn eq(&self, other: &Attributes) -> bool {
-        **self == **other
-    }
+    fn eq(&self, other: &Attributes) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Attributes {}
@@ -458,19 +458,19 @@ impl FromIterator<AttributeSpecification> for Attributes {
     fn from_iter<I>(iter: I) -> Attributes
     where
         I: IntoIterator<Item = AttributeSpecification>,
-    {
-        let mut list = Attributes::new();
-        for item in iter {
-            list.push(item);
-        }
-        list
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Vec<AttributeSpecification>> for Attributes {
-    fn from(list: Vec<AttributeSpecification>) -> Attributes {
-        Attributes::Heap(list)
-    }
+    fn from(list: Vec<AttributeSpecification>) -> Attributes { unreachable!() 
+
+}
 }
 
 /// The description of an attribute in an abbreviated type. It is a pair of name
@@ -528,9 +528,9 @@ impl AttributeSpecification {
     ///
     /// Note that because some attributes are variably sized, the size cannot
     /// always be known without parsing, in which case we return `None`.
-    pub fn size<R: Reader>(&self, header: &UnitHeader<R>) -> Option<usize> {
-        get_attribute_size(self.form, header.encoding()).map(usize::from)
-    }
+    pub fn size<R: Reader>(&self, header: &UnitHeader<R>) -> Option<usize> { unreachable!() 
+
+}
 
     /// Parse an attribute's form.
     fn parse_form<R: Reader>(input: &mut R) -> Result<constants::DwForm> {

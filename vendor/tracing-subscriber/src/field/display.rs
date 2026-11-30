@@ -19,9 +19,9 @@ impl<V> Messages<V> {
     /// that any strings named `message` are formatted using `fmt::Display`.
     ///
     /// [`MakeVisitor`]: super::MakeVisitor
-    pub fn new(inner: V) -> Self {
-        Messages(inner)
-    }
+    pub fn new(inner: V) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, V> MakeVisitor<T> for Messages<V>
@@ -31,9 +31,9 @@ where
     type Visitor = Messages<V::Visitor>;
 
     #[inline]
-    fn make_visitor(&self, target: T) -> Self::Visitor {
-        Messages(self.0.make_visitor(target))
-    }
+    fn make_visitor(&self, target: T) -> Self::Visitor { unreachable!() 
+
+}
 }
 
 impl<V> Visit for Messages<V>
@@ -41,33 +41,33 @@ where
     V: Visit,
 {
     #[inline]
-    fn record_f64(&mut self, field: &Field, value: f64) {
-        self.0.record_f64(field, value)
-    }
+    fn record_f64(&mut self, field: &Field, value: f64) { unreachable!() 
+
+}
 
     #[inline]
-    fn record_i64(&mut self, field: &Field, value: i64) {
-        self.0.record_i64(field, value)
-    }
+    fn record_i64(&mut self, field: &Field, value: i64) { unreachable!() 
+
+}
 
     #[inline]
-    fn record_u64(&mut self, field: &Field, value: u64) {
-        self.0.record_u64(field, value)
-    }
+    fn record_u64(&mut self, field: &Field, value: u64) { unreachable!() 
+
+}
 
     #[inline]
-    fn record_bool(&mut self, field: &Field, value: bool) {
-        self.0.record_bool(field, value)
-    }
+    fn record_bool(&mut self, field: &Field, value: bool) { unreachable!() 
+
+}
 
     /// Visit a string value.
-    fn record_str(&mut self, field: &Field, value: &str) {
-        if field.name() == "message" {
-            self.0.record_debug(field, &format_args!("{}", value))
-        } else {
-            self.0.record_str(field, value)
-        }
-    }
+    fn record_str(&mut self, field: &Field, value: &str) { unreachable!() 
+
+
+
+
+
+}
 
     // TODO(eliza): add RecordError when stable
     // fn record_error(&mut self, field: &Field, value: &(dyn std::error::Error + 'static)) {
@@ -75,9 +75,9 @@ where
     // }
 
     #[inline]
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        self.0.record_debug(field, value)
-    }
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+}
 }
 
 impl<V, O> VisitOutput<O> for Messages<V>
@@ -85,9 +85,9 @@ where
     V: VisitOutput<O>,
 {
     #[inline]
-    fn finish(self) -> O {
-        self.0.finish()
-    }
+    fn finish(self) -> O { unreachable!() 
+
+}
 }
 
 feature! {
@@ -111,7 +111,7 @@ where
     V: VisitFmt,
 {
     #[inline]
-    fn writer(&mut self) -> &mut dyn fmt::Write {
-        self.0.writer()
-    }
+    fn writer(&mut self) -> &mut dyn fmt::Write { unreachable!() 
+
+}
 }

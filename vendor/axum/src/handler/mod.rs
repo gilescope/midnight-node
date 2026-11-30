@@ -212,9 +212,9 @@ where
 {
     type Future = Pin<Box<dyn Future<Output = Response> + Send>>;
 
-    fn call(self, _req: Request, _state: S) -> Self::Future {
-        Box::pin(async move { self().await.into_response() })
-    }
+    fn call(self, _req: Request, _state: S) -> Self::Future { unreachable!() 
+
+}
 }
 
 macro_rules! impl_handler {
@@ -271,9 +271,9 @@ where
 {
     type Future = std::future::Ready<Response>;
 
-    fn call(self, _req: Request, _state: S) -> Self::Future {
-        std::future::ready(self.into_response())
-    }
+    fn call(self, _req: Request, _state: S) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// A [`Service`] created from a [`Handler`] by applying a Tower middleware.
@@ -289,11 +289,11 @@ impl<L, H, T, S> fmt::Debug for Layered<L, H, T, S>
 where
     L: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Layered")
-            .field("layer", &self.layer)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<L, H, T, S> Clone for Layered<L, H, T, S>
@@ -301,13 +301,13 @@ where
     L: Clone,
     H: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            layer: self.layer.clone(),
-            handler: self.handler.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H, S, T, L> Handler<T, S> for Layered<L, H, T, S>
@@ -322,27 +322,27 @@ where
 {
     type Future = future::LayeredFuture<L::Service>;
 
-    fn call(self, req: Request, state: S) -> Self::Future {
-        use futures_util::future::{FutureExt, Map};
+    fn call(self, req: Request, state: S) -> Self::Future { unreachable!() 
 
-        let svc = self.handler.with_state(state);
-        let svc = self.layer.layer(svc);
 
-        let future: Map<
-            _,
-            fn(
-                Result<
-                    <L::Service as Service<Request>>::Response,
-                    <L::Service as Service<Request>>::Error,
-                >,
-            ) -> _,
-        > = svc.oneshot(req).map(|result| match result {
-            Ok(res) => res.into_response(),
-            Err(err) => match err {},
-        });
 
-        future::LayeredFuture::new(future)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extension trait for [`Handler`]s that don't have state.
@@ -377,20 +377,20 @@ impl<H, T> HandlerWithoutStateExt<T> for H
 where
     H: Handler<T, ()>,
 {
-    fn into_service(self) -> HandlerService<Self, T, ()> {
-        self.with_state(())
-    }
+    fn into_service(self) -> HandlerService<Self, T, ()> { unreachable!() 
 
-    fn into_make_service(self) -> IntoMakeService<HandlerService<Self, T, ()>> {
-        self.into_service().into_make_service()
-    }
+}
+
+    fn into_make_service(self) -> IntoMakeService<HandlerService<Self, T, ()>> { unreachable!() 
+
+}
 
     #[cfg(feature = "tokio")]
     fn into_make_service_with_connect_info<C>(
         self,
-    ) -> IntoMakeServiceWithConnectInfo<HandlerService<Self, T, ()>, C> {
-        self.into_service().into_make_service_with_connect_info()
-    }
+    ) -> IntoMakeServiceWithConnectInfo<HandlerService<Self, T, ()>, C> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

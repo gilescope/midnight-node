@@ -59,17 +59,17 @@ where
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		let head = self.as_bitspan().head();
-		let mut state = serializer.serialize_struct("BitSeq", FIELDS.len())?;
+	where S: Serializer { unreachable!() 
 
-		state.serialize_field("order", &any::type_name::<O>())?;
-		state.serialize_field("head", &head)?;
-		state.serialize_field("bits", &(self.len() as u64))?;
-		state.serialize_field("data", &self.domain())?;
 
-		state.end()
-	}
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -81,9 +81,9 @@ where
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		self.as_bitslice().serialize(serializer)
-	}
+	where S: Serializer { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -95,9 +95,9 @@ where
 {
 	#[inline]
 	fn serialize<S>(&self, serializer: S) -> super::Result<S>
-	where S: Serializer {
-		self.as_bitslice().serialize(serializer)
-	}
+	where S: Serializer { unreachable!() 
+
+}
 }
 
 impl<'de, O> Deserialize<'de> for &'de BitSlice<u8, O>
@@ -105,18 +105,18 @@ where O: BitOrder
 {
 	#[inline]
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_struct(
-			"BitSeq",
-			FIELDS,
-			BitSeqVisitor::<u8, O, &'de [u8], Self, _>::new(
-				|data, head, bits| unsafe {
-					BitSpan::new(data.as_ptr().into_address(), head, bits)
-						.map(|span| BitSpan::into_bitslice_ref(span))
-				},
-			),
-		)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -128,10 +128,10 @@ where
 {
 	#[inline]
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		<BitVec<T, O> as Deserialize<'de>>::deserialize(deserializer)
-			.map(BitVec::into_boxed_bitslice)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -143,24 +143,24 @@ where
 {
 	#[inline]
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_struct(
-			"BitSeq",
-			FIELDS,
-			BitSeqVisitor::<T, O, Vec<T>, Self, _>::new(
-				|vec, head, bits| unsafe {
-					let addr = vec.as_ptr().into_address();
-					let mut bv = BitVec::try_from_vec(vec).map_err(|_| {
-						BitSpan::<Const, T, O>::new(addr, head, bits)
-							.unwrap_err()
-					})?;
-					bv.set_head(head);
-					bv.set_len(bits);
-					Ok(bv)
-				},
-			),
-		)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Assists in deserialization of a dynamic `BitSeq`.
@@ -194,28 +194,28 @@ where
 {
 	/// Creates a new visitor with a given transform functor.
 	#[inline]
-	fn new(func: Func) -> Self {
-		Self {
-			out: PhantomData,
-			order: None,
-			head: None,
-			bits: None,
-			data: None,
-			func,
-		}
-	}
+	fn new(func: Func) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Attempts to assemble deserialized components into an output value.
 	#[inline]
 	fn assemble<E>(mut self) -> Result<Out, E>
-	where E: Error {
-		self.order.take().ok_or_else(|| E::missing_field("order"))?;
-		let head = self.head.take().ok_or_else(|| E::missing_field("head"))?;
-		let bits = self.bits.take().ok_or_else(|| E::missing_field("bits"))?;
-		let data = self.data.take().ok_or_else(|| E::missing_field("data"))?;
+	where E: Error { unreachable!() 
 
-		(self.func)(data, head, bits as usize).map_err(|_| todo!())
-	}
+
+
+
+
+
+}
 }
 
 impl<'de, T, O, In, Out, Func> Visitor<'de>
@@ -229,68 +229,68 @@ where
 	type Value = Out;
 
 	#[inline]
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"a `BitSlice<u{}, {}>`",
-			bits_of::<T::Mem>(),
-			any::type_name::<O>(),
-		)
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[inline]
 	fn visit_seq<V>(mut self, mut seq: V) -> Result<Self::Value, V::Error>
-	where V: SeqAccess<'de> {
-		self.order = Some(
-			seq.next_element()?
-				.ok_or_else(|| <V::Error>::invalid_length(0, &self))?,
-		);
-		self.head = Some(
-			seq.next_element()?
-				.ok_or_else(|| <V::Error>::invalid_length(1, &self))?,
-		);
-		self.bits = Some(
-			seq.next_element()?
-				.ok_or_else(|| <V::Error>::invalid_length(2, &self))?,
-		);
-		self.data = Some(
-			seq.next_element()?
-				.ok_or_else(|| <V::Error>::invalid_length(3, &self))?,
-		);
+	where V: SeqAccess<'de> { unreachable!() 
 
-		self.assemble()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	fn visit_map<V>(mut self, mut map: V) -> Result<Self::Value, V::Error>
-	where V: MapAccess<'de> {
-		while let Some(key) = map.next_key()? {
-			match key {
-				Field::Order => {
-					if self.order.replace(map.next_value()?).is_some() {
-						return Err(<V::Error>::duplicate_field("order"));
-					}
-				},
-				Field::Head => {
-					if self.head.replace(map.next_value()?).is_some() {
-						return Err(<V::Error>::duplicate_field("head"));
-					}
-				},
-				Field::Bits => {
-					if self.bits.replace(map.next_value()?).is_some() {
-						return Err(<V::Error>::duplicate_field("bits"));
-					}
-				},
-				Field::Data => {
-					if self.data.replace(map.next_value()?).is_some() {
-						return Err(<V::Error>::duplicate_field("data"));
-					}
-				},
-			}
-		}
+	where V: MapAccess<'de> { unreachable!() 
 
-		self.assemble()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

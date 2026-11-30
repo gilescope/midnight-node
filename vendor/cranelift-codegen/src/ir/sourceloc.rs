@@ -58,9 +58,9 @@ pub struct RelSourceLoc(u32);
 
 impl RelSourceLoc {
     /// Create a new relative source location with the given bits.
-    pub fn new(bits: u32) -> Self {
-        Self(bits)
-    }
+    pub fn new(bits: u32) -> Self { unreachable!() 
+
+}
 
     /// Creates a new `RelSourceLoc` based on the given base and offset.
     pub fn from_base_offset(base: SourceLoc, offset: SourceLoc) -> Self {

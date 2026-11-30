@@ -38,9 +38,9 @@ impl Serialize for VersionMarker {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        crate::VERSION.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "enable-serde")]
@@ -48,17 +48,17 @@ impl<'de> Deserialize<'de> for VersionMarker {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let version = String::deserialize(deserializer)?;
-        if version != crate::VERSION {
-            return Err(D::Error::custom(&format!(
-                "Expected a clif ir function for version {}, found one for version {}",
-                crate::VERSION,
-                version,
-            )));
-        }
-        Ok(VersionMarker)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Function parameters used when creating this function, and that will become applied after
@@ -124,13 +124,13 @@ impl FunctionParameters {
     }
 
     /// Resets an already existing user function name to a new value.
-    pub fn reset_user_func_name(&mut self, index: UserExternalNameRef, name: UserExternalName) {
-        if let Some(prev_name) = self.user_named_funcs.get_mut(index) {
-            self.user_ext_name_to_ref.remove(prev_name);
-            *prev_name = name.clone();
-            self.user_ext_name_to_ref.insert(name, index);
-        }
-    }
+    pub fn reset_user_func_name(&mut self, index: UserExternalNameRef, name: UserExternalName) { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the internal mapping of `UserExternalNameRef` to `UserExternalName`.
     pub fn user_named_funcs(&self) -> &PrimaryMap<UserExternalNameRef, UserExternalName> {
@@ -225,9 +225,9 @@ impl FunctionStencil {
 
     /// Creates a dynamic stack slot in the function, to be used by `dynamic_stack_load`,
     /// `dynamic_stack_store` and `dynamic_stack_addr` instructions.
-    pub fn create_dynamic_stack_slot(&mut self, data: DynamicStackSlotData) -> DynamicStackSlot {
-        self.dynamic_stack_slots.push(data)
-    }
+    pub fn create_dynamic_stack_slot(&mut self, data: DynamicStackSlotData) -> DynamicStackSlot { unreachable!() 
+
+}
 
     /// Adds a signature which can later be used to declare an external function import.
     pub fn import_signature(&mut self, signature: Signature) -> SigRef {
@@ -245,15 +245,15 @@ impl FunctionStencil {
     }
 
     /// Find the global dyn_scale value associated with given DynamicType.
-    pub fn get_dyn_scale(&self, ty: DynamicType) -> GlobalValue {
-        self.dfg.dynamic_types.get(ty).unwrap().dynamic_scale
-    }
+    pub fn get_dyn_scale(&self, ty: DynamicType) -> GlobalValue { unreachable!() 
+
+}
 
     /// Find the global dyn_scale for the given stack slot.
-    pub fn get_dynamic_slot_scale(&self, dss: DynamicStackSlot) -> GlobalValue {
-        let dyn_ty = self.dynamic_stack_slots.get(dss).unwrap().dyn_ty;
-        self.get_dyn_scale(dyn_ty)
-    }
+    pub fn get_dynamic_slot_scale(&self, dss: DynamicStackSlot) -> GlobalValue { unreachable!() 
+
+
+}
 
     /// Get a concrete `Type` from a user defined `DynamicType`.
     pub fn get_concrete_dynamic_ty(&self, ty: DynamicType) -> Option<Type> {
@@ -281,15 +281,15 @@ impl FunctionStencil {
 
     /// Rewrite the branch destination to `new_dest` if the destination matches `old_dest`.
     /// Does nothing if called with a non-jump or non-branch instruction.
-    pub fn rewrite_branch_destination(&mut self, inst: Inst, old_dest: Block, new_dest: Block) {
-        for dest in self.dfg.insts[inst]
-            .branch_destination_mut(&mut self.dfg.jump_tables, &mut self.dfg.exception_tables)
-        {
-            if dest.block(&self.dfg.value_lists) == old_dest {
-                dest.set_block(new_dest, &mut self.dfg.value_lists)
-            }
-        }
-    }
+    pub fn rewrite_branch_destination(&mut self, inst: Inst, old_dest: Block, new_dest: Block) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Checks that the specified block can be encoded as a basic block.
     ///
@@ -346,29 +346,29 @@ impl FunctionStencil {
     ///
     /// `src` and `dst` must have the same number of resulting values, and
     /// `src`'s i^th value must have the same type as `dst`'s i^th value.
-    pub fn transplant_inst(&mut self, dst: Inst, src: Inst) {
-        debug_assert_eq!(
-            self.dfg.inst_results(dst).len(),
-            self.dfg.inst_results(src).len()
-        );
-        debug_assert!(
-            self.dfg
-                .inst_results(dst)
-                .iter()
-                .zip(self.dfg.inst_results(src))
-                .all(|(a, b)| self.dfg.value_type(*a) == self.dfg.value_type(*b))
-        );
+    pub fn transplant_inst(&mut self, dst: Inst, src: Inst) { unreachable!() 
 
-        self.dfg.insts[dst] = self.dfg.insts[src];
-        self.layout.remove_inst(src);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Size occupied by all stack slots associated with this function.
     ///
     /// Does not include any padding necessary due to offsets
-    pub fn fixed_stack_size(&self) -> u32 {
-        self.sized_stack_slots.values().map(|ss| ss.size).sum()
-    }
+    pub fn fixed_stack_size(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the list of relative source locations for this function.
     pub(crate) fn rel_srclocs(&self) -> &SecondaryMap<Inst, RelSourceLoc> {
@@ -512,7 +512,7 @@ impl<'a> fmt::Display for DisplayFunctionSpec<'a> {
 }
 
 impl<'a> fmt::Debug for DisplayFunctionSpec<'a> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write_function_spec(fmt, self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

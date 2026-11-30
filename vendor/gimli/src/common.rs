@@ -195,9 +195,9 @@ pub struct DebugFrameOffset<T = usize>(pub T);
 
 impl<T> From<T> for DebugFrameOffset<T> {
     #[inline]
-    fn from(o: T) -> Self {
-        DebugFrameOffset(o)
-    }
+    fn from(o: T) -> Self { unreachable!() 
+
+}
 }
 
 /// An offset into the `.eh_frame` section.
@@ -206,9 +206,9 @@ pub struct EhFrameOffset<T = usize>(pub T);
 
 impl<T> From<T> for EhFrameOffset<T> {
     #[inline]
-    fn from(o: T) -> Self {
-        EhFrameOffset(o)
-    }
+    fn from(o: T) -> Self { unreachable!() 
+
+}
 }
 
 /// An offset into the `.debug_info` or `.debug_types` sections.
@@ -244,12 +244,12 @@ where
         }
     }
     /// Returns the `DebugTypesOffset` inside, or `None` otherwise.
-    pub fn as_debug_types_offset(&self) -> Option<DebugTypesOffset<T>> {
-        match self {
-            UnitSectionOffset::DebugInfoOffset(_) => None,
-            UnitSectionOffset::DebugTypesOffset(offset) => Some(offset.clone()),
-        }
-    }
+    pub fn as_debug_types_offset(&self) -> Option<DebugTypesOffset<T>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An identifier for a DWARF section.
@@ -353,29 +353,29 @@ impl SectionId {
     }
 
     /// Returns the XCOFF section name for this kind.
-    pub fn xcoff_name(self) -> Option<&'static str> {
-        Some(match self {
-            SectionId::DebugAbbrev => ".dwabrev",
-            SectionId::DebugAranges => ".dwarnge",
-            SectionId::DebugFrame => ".dwframe",
-            SectionId::DebugInfo => ".dwinfo",
-            SectionId::DebugLine => ".dwline",
-            SectionId::DebugLoc => ".dwloc",
-            SectionId::DebugMacinfo => ".dwmac",
-            SectionId::DebugPubNames => ".dwpbnms",
-            SectionId::DebugPubTypes => ".dwpbtyp",
-            SectionId::DebugRanges => ".dwrnges",
-            SectionId::DebugStr => ".dwstr",
-            _ => return None,
-        })
-    }
+    pub fn xcoff_name(self) -> Option<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if this is a mergeable string section.
     ///
     /// This is useful for determining the correct section flags.
-    pub fn is_string(self) -> bool {
-        matches!(self, SectionId::DebugStr | SectionId::DebugLineStr)
-    }
+    pub fn is_string(self) -> bool { unreachable!() 
+
+}
 }
 
 /// An optionally-provided implementation-defined compilation unit ID to enable

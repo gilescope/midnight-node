@@ -93,23 +93,23 @@ impl<C> Tid<C> {
     }
 
     /// Returns true if the local thread ID was accessed while unwinding.
-    pub(crate) fn is_poisoned(&self) -> bool {
-        self.id == std::usize::MAX
-    }
+    pub(crate) fn is_poisoned(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> fmt::Debug for Tid<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.is_poisoned() {
-            f.debug_tuple("Tid")
-                .field(&format_args!("<poisoned>"))
-                .finish()
-        } else {
-            f.debug_tuple("Tid")
-                .field(&format_args!("{}", self.id))
-                .finish()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> PartialEq for Tid<C> {
@@ -121,9 +121,9 @@ impl<C> PartialEq for Tid<C> {
 impl<C> Eq for Tid<C> {}
 
 impl<C: cfg::Config> Clone for Tid<C> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C: cfg::Config> Copy for Tid<C> {}

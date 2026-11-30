@@ -18,9 +18,9 @@ type AnyMap = HashMap<TypeId, Box<dyn Any + Send + Sync>, BuildHasherDefault<IdH
 struct IdHasher(u64);
 
 impl Hasher for IdHasher {
-    fn write(&mut self, _: &[u8]) {
-        unreachable!("TypeId calls write_u64");
-    }
+    fn write(&mut self, _: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(&mut self, id: u64) {
@@ -188,12 +188,12 @@ impl ExtensionsInner {
 }
 
 impl fmt::Debug for ExtensionsInner {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Extensions")
-            .field("len", &self.map.len())
-            .field("capacity", &self.map.capacity())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

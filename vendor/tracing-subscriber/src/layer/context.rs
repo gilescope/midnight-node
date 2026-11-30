@@ -63,25 +63,25 @@ where
 
     /// Returns the wrapped subscriber's view of the current span.
     #[inline]
-    pub fn current_span(&self) -> span::Current {
-        self.subscriber
-            .map(Subscriber::current_span)
-            // TODO: this would be more correct as "unknown", so perhaps
-            // `tracing-core` should make `Current::unknown()` public?
-            .unwrap_or_else(span::Current::none)
-    }
+    pub fn current_span(&self) -> span::Current { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns whether the wrapped subscriber would enable the current span.
     #[inline]
-    pub fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-        self.subscriber
-            .map(|subscriber| subscriber.enabled(metadata))
-            // If this context is `None`, we are registering a callsite, so
-            // return `true` so that the layer does not incorrectly assume that
-            // the inner subscriber has disabled this metadata.
-            // TODO(eliza): would it be more correct for this to return an `Option`?
-            .unwrap_or(true)
-    }
+    pub fn enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Records the provided `event` with the wrapped subscriber.
     ///
@@ -103,11 +103,11 @@ where
     /// [`enabled`]: tracing_core::subscriber::Subscriber::enabled()
     /// [`Context::enabled`]: Context::enabled()
     #[inline]
-    pub fn event(&self, event: &Event<'_>) {
-        if let Some(subscriber) = self.subscriber {
-            subscriber.event(event);
-        }
-    }
+    pub fn event(&self, event: &Event<'_>) { unreachable!() 
+
+
+
+}
 
     /// Returns a [`SpanRef`] for the parent span of the given [`Event`], if
     /// it has a parent.
@@ -188,10 +188,10 @@ where
     pub fn metadata(&self, id: &span::Id) -> Option<&'static Metadata<'static>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        let span = self.span(id)?;
-        Some(span.metadata())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns [stored data] for the span with the given `id`, if it exists.
     ///
@@ -234,9 +234,9 @@ where
     pub fn exists(&self, id: &span::Id) -> bool
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.subscriber.as_ref().and_then(|s| s.span(id)).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns [stored data] for the span that the wrapped subscriber considers
     /// to be the current.
@@ -336,9 +336,9 @@ where
     pub fn span_scope(&self, id: &span::Id) -> Option<registry::Scope<'_, S>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        Some(self.span(id)?.scope())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns an iterator over the [stored data] for all the spans in the
     /// current context, starting with the parent span of the specified event,
@@ -368,44 +368,44 @@ where
     }
 
     #[cfg(all(feature = "registry", feature = "std"))]
-    pub(crate) fn with_filter(self, filter: FilterId) -> Self {
-        // If we already have our own `FilterId`, combine it with the provided
-        // one. That way, the new `FilterId` will consider a span to be disabled
-        // if it was disabled by the given `FilterId` *or* any `FilterId`s for
-        // layers "above" us in the stack.
-        //
-        // See the doc comment for `FilterId::and` for details.
-        let filter = self.filter.and(filter);
-        Self { filter, ..self }
-    }
+    pub(crate) fn with_filter(self, filter: FilterId) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(all(feature = "registry", feature = "std"))]
     pub(crate) fn is_enabled_for(&self, span: &span::Id, filter: FilterId) -> bool
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.is_enabled_inner(span, filter).unwrap_or(false)
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(all(feature = "registry", feature = "std"))]
     pub(crate) fn if_enabled_for(self, span: &span::Id, filter: FilterId) -> Option<Self>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        if self.is_enabled_inner(span, filter)? {
-            Some(self.with_filter(filter))
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(all(feature = "registry", feature = "std"))]
     fn is_enabled_inner(&self, span: &span::Id, filter: FilterId) -> Option<bool>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        Some(self.span(span)?.is_enabled_for(filter))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<S> Context<'_, S> {
@@ -421,13 +421,13 @@ impl<S> Context<'_, S> {
 
 impl<S> Clone for Context<'_, S> {
     #[inline]
-    fn clone(&self) -> Self {
-        let subscriber = self.subscriber.as_ref().copied();
-        Context {
-            subscriber,
+    fn clone(&self) -> Self { unreachable!() 
 
-            #[cfg(all(feature = "registry", feature = "std"))]
-            filter: self.filter,
-        }
-    }
+
+
+
+
+
+
+}
 }

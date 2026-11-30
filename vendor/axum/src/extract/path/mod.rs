@@ -161,32 +161,32 @@ where
 {
     type Rejection = PathRejection;
 
-    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
-        // Extracted into separate fn so it's only compiled once for all T.
-        fn get_params(parts: &Parts) -> Result<&[(Arc<str>, PercentDecodedStr)], PathRejection> {
-            match parts.extensions.get::<UrlParams>() {
-                Some(UrlParams::Params(params)) => Ok(params),
-                Some(UrlParams::InvalidUtf8InPathParam { key }) => {
-                    let err = PathDeserializationError {
-                        kind: ErrorKind::InvalidUtf8InPathParam {
-                            key: key.to_string(),
-                        },
-                    };
-                    Err(FailedToDeserializePathParams(err).into())
-                }
-                None => Err(MissingPathParams.into()),
-            }
-        }
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
 
-        fn failed_to_deserialize_path_params(err: PathDeserializationError) -> PathRejection {
-            PathRejection::FailedToDeserializePathParams(FailedToDeserializePathParams(err))
-        }
 
-        match T::deserialize(de::PathDeserializer::new(get_params(parts)?)) {
-            Ok(val) => Ok(Path(val)),
-            Err(e) => Err(failed_to_deserialize_path_params(e)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> OptionalFromRequestParts<S> for Path<T>
@@ -199,17 +199,17 @@ where
     async fn from_request_parts(
         parts: &mut Parts,
         _state: &S,
-    ) -> Result<Option<Self>, Self::Rejection> {
-        match parts.extract::<Self>().await {
-            Ok(Self(params)) => Ok(Some(Self(params))),
-            Err(PathRejection::FailedToDeserializePathParams(e))
-                if matches!(e.kind(), ErrorKind::WrongNumberOfParameters { got: 0, .. }) =>
-            {
-                Ok(None)
-            }
-            Err(e) => Err(e),
-        }
-    }
+    ) -> Result<Option<Self>, Self::Rejection> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // this wrapper type is used as the deserializer error to hide the `serde::de::Error` impl which
@@ -220,18 +220,18 @@ pub(crate) struct PathDeserializationError {
 }
 
 impl PathDeserializationError {
-    pub(super) fn new(kind: ErrorKind) -> Self {
-        Self { kind }
-    }
+    pub(super) fn new(kind: ErrorKind) -> Self { unreachable!() 
 
-    pub(super) fn wrong_number_of_parameters() -> WrongNumberOfParameters<()> {
-        WrongNumberOfParameters { got: () }
-    }
+}
+
+    pub(super) fn wrong_number_of_parameters() -> WrongNumberOfParameters<()> { unreachable!() 
+
+}
 
     #[track_caller]
-    pub(super) fn unsupported_type(name: &'static str) -> Self {
-        Self::new(ErrorKind::UnsupportedType { name })
-    }
+    pub(super) fn unsupported_type(name: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 pub(super) struct WrongNumberOfParameters<G> {
@@ -240,18 +240,18 @@ pub(super) struct WrongNumberOfParameters<G> {
 
 impl<G> WrongNumberOfParameters<G> {
     #[allow(clippy::unused_self)]
-    pub(super) fn got<G2>(self, got: G2) -> WrongNumberOfParameters<G2> {
-        WrongNumberOfParameters { got }
-    }
+    pub(super) fn got<G2>(self, got: G2) -> WrongNumberOfParameters<G2> { unreachable!() 
+
+}
 }
 
 impl WrongNumberOfParameters<usize> {
-    pub(super) fn expected(self, expected: usize) -> PathDeserializationError {
-        PathDeserializationError::new(ErrorKind::WrongNumberOfParameters {
-            got: self.got,
-            expected,
-        })
-    }
+    pub(super) fn expected(self, expected: usize) -> PathDeserializationError { unreachable!() 
+
+
+
+
+}
 }
 
 impl serde_core::de::Error for PathDeserializationError {
@@ -259,17 +259,17 @@ impl serde_core::de::Error for PathDeserializationError {
     fn custom<T>(msg: T) -> Self
     where
         T: fmt::Display,
-    {
-        Self {
-            kind: ErrorKind::Message(msg.to_string()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for PathDeserializationError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.kind.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for PathDeserializationError {}
@@ -355,50 +355,50 @@ pub enum ErrorKind {
 }
 
 impl fmt::Display for ErrorKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ErrorKind::Message(error) => error.fmt(f),
-            ErrorKind::InvalidUtf8InPathParam { key } => write!(f, "Invalid UTF-8 in `{key}`"),
-            ErrorKind::WrongNumberOfParameters { got, expected } => {
-                write!(
-                    f,
-                    "Wrong number of path arguments for `Path`. Expected {expected} but got {got}"
-                )?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                if *expected == 1 {
-                    write!(f, ". Note that multiple parameters must be extracted with a tuple `Path<(_, _)>` or a struct `Path<YourParams>`")?;
-                }
 
-                Ok(())
-            }
-            ErrorKind::UnsupportedType { name } => write!(f, "Unsupported type `{name}`"),
-            ErrorKind::ParseErrorAtKey {
-                key,
-                value,
-                expected_type,
-            } => write!(
-                f,
-                "Cannot parse `{key}` with value `{value}` to a `{expected_type}`"
-            ),
-            ErrorKind::ParseError {
-                value,
-                expected_type,
-            } => write!(f, "Cannot parse `{value}` to a `{expected_type}`"),
-            ErrorKind::ParseErrorAtIndex {
-                index,
-                value,
-                expected_type,
-            } => write!(
-                f,
-                "Cannot parse value at index {index} with value `{value}` to a `{expected_type}`"
-            ),
-            ErrorKind::DeserializeError {
-                key,
-                value,
-                message,
-            } => write!(f, "Cannot parse `{key}` with value `{value}`: {message}"),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Rejection type for [`Path`] if the captured routes params couldn't be deserialized
@@ -408,64 +408,64 @@ pub struct FailedToDeserializePathParams(PathDeserializationError);
 
 impl FailedToDeserializePathParams {
     /// Get a reference to the underlying error kind.
-    pub fn kind(&self) -> &ErrorKind {
-        &self.0.kind
-    }
+    pub fn kind(&self) -> &ErrorKind { unreachable!() 
+
+}
 
     /// Convert this error into the underlying error kind.
-    pub fn into_kind(self) -> ErrorKind {
-        self.0.kind
-    }
+    pub fn into_kind(self) -> ErrorKind { unreachable!() 
+
+}
 
     /// Get the response body text used for this rejection.
     #[must_use]
-    pub fn body_text(&self) -> String {
-        match self.0.kind {
-            ErrorKind::Message(_)
-            | ErrorKind::DeserializeError { .. }
-            | ErrorKind::InvalidUtf8InPathParam { .. }
-            | ErrorKind::ParseError { .. }
-            | ErrorKind::ParseErrorAtIndex { .. }
-            | ErrorKind::ParseErrorAtKey { .. } => format!("Invalid URL: {}", self.0.kind),
-            ErrorKind::WrongNumberOfParameters { .. } | ErrorKind::UnsupportedType { .. } => {
-                self.0.kind.to_string()
-            }
-        }
-    }
+    pub fn body_text(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the status code used for this rejection.
     #[must_use]
-    pub fn status(&self) -> StatusCode {
-        match self.0.kind {
-            ErrorKind::Message(_)
-            | ErrorKind::DeserializeError { .. }
-            | ErrorKind::InvalidUtf8InPathParam { .. }
-            | ErrorKind::ParseError { .. }
-            | ErrorKind::ParseErrorAtIndex { .. }
-            | ErrorKind::ParseErrorAtKey { .. } => StatusCode::BAD_REQUEST,
-            ErrorKind::WrongNumberOfParameters { .. } | ErrorKind::UnsupportedType { .. } => {
-                StatusCode::INTERNAL_SERVER_ERROR
-            }
-        }
-    }
+    pub fn status(&self) -> StatusCode { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl IntoResponse for FailedToDeserializePathParams {
-    fn into_response(self) -> Response {
-        let body = self.body_text();
-        axum_core::__log_rejection!(
-            rejection_type = Self,
-            body_text = body,
-            status = self.status(),
-        );
-        (self.status(), body).into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for FailedToDeserializePathParams {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for FailedToDeserializePathParams {}
@@ -506,39 +506,39 @@ where
 {
     type Rejection = RawPathParamsRejection;
 
-    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
-        let params = match parts.extensions.get::<UrlParams>() {
-            Some(UrlParams::Params(params)) => params,
-            Some(UrlParams::InvalidUtf8InPathParam { key }) => {
-                return Err(InvalidUtf8InPathParam {
-                    key: Arc::clone(key),
-                }
-                .into());
-            }
-            None => {
-                return Err(MissingPathParams.into());
-            }
-        };
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
 
-        Ok(Self(params.clone()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RawPathParams {
     /// Get an iterator over the path parameters.
     #[must_use]
-    pub fn iter(&self) -> RawPathParamsIter<'_> {
-        self.into_iter()
-    }
+    pub fn iter(&self) -> RawPathParamsIter<'_> { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a RawPathParams {
     type Item = (&'a str, &'a str);
     type IntoIter = RawPathParamsIter<'a>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        RawPathParamsIter(self.0.iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over raw path parameters.
@@ -550,10 +550,10 @@ pub struct RawPathParamsIter<'a>(std::slice::Iter<'a, (Arc<str>, PercentDecodedS
 impl<'a> Iterator for RawPathParamsIter<'a> {
     type Item = (&'a str, &'a str);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let (key, value) = self.0.next()?;
-        Some((&**key, value.as_str()))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 /// Rejection used by [`RawPathParams`] if a parameter contained text that, once percent decoded,
@@ -566,35 +566,35 @@ pub struct InvalidUtf8InPathParam {
 impl InvalidUtf8InPathParam {
     /// Get the response body text used for this rejection.
     #[must_use]
-    pub fn body_text(&self) -> String {
-        self.to_string()
-    }
+    pub fn body_text(&self) -> String { unreachable!() 
+
+}
 
     /// Get the status code used for this rejection.
     #[must_use]
-    pub fn status(&self) -> StatusCode {
-        StatusCode::BAD_REQUEST
-    }
+    pub fn status(&self) -> StatusCode { unreachable!() 
+
+}
 }
 
 impl fmt::Display for InvalidUtf8InPathParam {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Invalid UTF-8 in `{}`", self.key)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for InvalidUtf8InPathParam {}
 
 impl IntoResponse for InvalidUtf8InPathParam {
-    fn into_response(self) -> Response {
-        let body = self.body_text();
-        axum_core::__log_rejection!(
-            rejection_type = Self,
-            body_text = body,
-            status = self.status(),
-        );
-        (self.status(), body).into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -18,13 +18,13 @@ pub fn iadd2(r: &mut I256, a: &I256) {
 }
 
 #[inline]
-pub fn iadd3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) {
-    super::add3(cast!(uninit: r), cast!(ref: a), cast!(ref: b));
+pub fn iadd3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) { unreachable!() 
+
 }
 
 #[inline]
-pub fn isub2(r: &mut I256, a: &I256) {
-    super::sub2(cast!(mut: r), cast!(ref: a));
+pub fn isub2(r: &mut I256, a: &I256) { unreachable!() 
+
 }
 
 #[inline]
@@ -33,43 +33,43 @@ pub fn isub3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) {
 }
 
 #[inline]
-pub fn imul2(r: &mut I256, a: &I256) {
-    super::mul2(cast!(mut: r), cast!(ref: a));
+pub fn imul2(r: &mut I256, a: &I256) { unreachable!() 
+
 }
 
 #[inline]
-pub fn imul3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) {
-    super::mul3(cast!(uninit: r), cast!(ref: a), cast!(ref: b));
+pub fn imul3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) { unreachable!() 
+
 }
 
 #[inline]
-pub fn ishl2(r: &mut I256, a: u32) {
-    super::shl2(cast!(mut: r), a);
+pub fn ishl2(r: &mut I256, a: u32) { unreachable!() 
+
 }
 
 #[inline]
-pub fn ishl3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) {
-    super::shl3(cast!(uninit: r), cast!(ref: a), b);
+pub fn ishl3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) { unreachable!() 
+
 }
 
 #[inline]
-pub fn irol3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) {
-    super::rol3(cast!(uninit: r), cast!(ref: a), b);
+pub fn irol3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) { unreachable!() 
+
 }
 
 #[inline]
-pub fn iror3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) {
-    super::ror3(cast!(uninit: r), cast!(ref: a), b);
+pub fn iror3(r: &mut MaybeUninit<I256>, a: &I256, b: u32) { unreachable!() 
+
 }
 
 #[inline]
-pub fn ictlz(a: &I256) -> u32 {
-    super::ctlz(cast!(ref: a))
+pub fn ictlz(a: &I256) -> u32 { unreachable!() 
+
 }
 
 #[inline]
-pub fn icttz(a: &I256) -> u32 {
-    super::cttz(cast!(ref: a))
+pub fn icttz(a: &I256) -> u32 { unreachable!() 
+
 }
 
 #[cfg(test)]

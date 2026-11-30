@@ -76,9 +76,9 @@ impl<T, B> Codec<T, B> {
     /// frames will be rejected.
     #[cfg(feature = "unstable")]
     #[inline]
-    pub fn max_recv_frame_size(&self) -> usize {
-        self.inner.max_frame_size()
-    }
+    pub fn max_recv_frame_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the max frame size that can be sent to the peer.
     pub fn max_send_frame_size(&self) -> usize {
@@ -107,9 +107,9 @@ impl<T, B> Codec<T, B> {
 
     /// Get a reference to the inner stream.
     #[cfg(feature = "unstable")]
-    pub fn get_ref(&self) -> &T {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner stream.
     pub fn get_mut(&mut self) -> &mut T {
@@ -175,24 +175,24 @@ where
 {
     type Error = SendError;
 
-    fn start_send(mut self: Pin<&mut Self>, item: Frame<B>) -> Result<(), Self::Error> {
-        Codec::buffer(&mut self, item)?;
-        Ok(())
-    }
+    fn start_send(mut self: Pin<&mut Self>, item: Frame<B>) -> Result<(), Self::Error> { unreachable!() 
+
+
+}
     /// Returns `Ready` when the codec can buffer a frame
-    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.framed_write().poll_ready(cx).map_err(Into::into)
-    }
+    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     /// Flush buffered data to the wire
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.framed_write().flush(cx).map_err(Into::into)
-    }
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.shutdown(cx))?;
-        Poll::Ready(Ok(()))
-    }
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 }
 
 // TODO: remove (or improve) this
@@ -200,7 +200,7 @@ impl<T> From<T> for Codec<T, bytes::Bytes>
 where
     T: AsyncRead + AsyncWrite + Unpin,
 {
-    fn from(src: T) -> Self {
-        Self::new(src)
-    }
+    fn from(src: T) -> Self { unreachable!() 
+
+}
 }

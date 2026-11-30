@@ -63,25 +63,25 @@ impl MatchedArg {
         }
     }
 
-    pub(crate) fn indices(&self) -> Cloned<Iter<'_, usize>> {
-        self.indices.iter().cloned()
-    }
+    pub(crate) fn indices(&self) -> Cloned<Iter<'_, usize>> { unreachable!() 
 
-    pub(crate) fn get_index(&self, index: usize) -> Option<usize> {
-        self.indices.get(index).cloned()
-    }
+}
+
+    pub(crate) fn get_index(&self, index: usize) -> Option<usize> { unreachable!() 
+
+}
 
     pub(crate) fn push_index(&mut self, index: usize) {
         self.indices.push(index);
     }
 
-    pub(crate) fn vals(&self) -> Iter<'_, Vec<AnyValue>> {
-        self.vals.iter()
-    }
+    pub(crate) fn vals(&self) -> Iter<'_, Vec<AnyValue>> { unreachable!() 
 
-    pub(crate) fn into_vals(self) -> Vec<Vec<AnyValue>> {
-        self.vals
-    }
+}
+
+    pub(crate) fn into_vals(self) -> Vec<Vec<AnyValue>> { unreachable!() 
+
+}
 
     pub(crate) fn vals_flatten(&self) -> Flatten<Iter<'_, Vec<AnyValue>>> {
         self.vals.iter().flatten()
@@ -91,9 +91,9 @@ impl MatchedArg {
         self.vals.into_iter().flatten()
     }
 
-    pub(crate) fn raw_vals(&self) -> Iter<'_, Vec<OsString>> {
-        self.raw_vals.iter()
-    }
+    pub(crate) fn raw_vals(&self) -> Iter<'_, Vec<OsString>> { unreachable!() 
+
+}
 
     pub(crate) fn raw_vals_flatten(&self) -> Flatten<Iter<'_, Vec<OsString>>> {
         self.raw_vals.iter().flatten()
@@ -128,9 +128,9 @@ impl MatchedArg {
 
     // Will be used later
     #[allow(dead_code)]
-    pub(crate) fn num_vals_last_group(&self) -> usize {
-        self.vals.last().map(|x| x.len()).unwrap_or(0)
-    }
+    pub(crate) fn num_vals_last_group(&self) -> usize { unreachable!() 
+
+}
 
     pub(crate) fn check_explicit(&self, predicate: &ArgPredicate) -> bool {
         if self.source.map(|s| !s.is_explicit()).unwrap_or(false) {
@@ -178,29 +178,29 @@ impl MatchedArg {
 }
 
 impl PartialEq for MatchedArg {
-    fn eq(&self, other: &MatchedArg) -> bool {
-        let MatchedArg {
-            source: self_source,
-            indices: self_indices,
-            type_id: self_type_id,
-            vals: _,
-            raw_vals: self_raw_vals,
-            ignore_case: self_ignore_case,
-        } = self;
-        let MatchedArg {
-            source: other_source,
-            indices: other_indices,
-            type_id: other_type_id,
-            vals: _,
-            raw_vals: other_raw_vals,
-            ignore_case: other_ignore_case,
-        } = other;
-        self_source == other_source
-            && self_indices == other_indices
-            && self_type_id == other_type_id
-            && self_raw_vals == other_raw_vals
-            && self_ignore_case == other_ignore_case
-    }
+    fn eq(&self, other: &MatchedArg) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Eq for MatchedArg {}

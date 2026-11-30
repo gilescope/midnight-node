@@ -17,9 +17,9 @@ impl PgHasArrayType for &'_ [u8] {
 }
 
 impl PgHasArrayType for Box<[u8]> {
-    fn array_type_info() -> PgTypeInfo {
-        <[&[u8]] as Type<Postgres>>::type_info()
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl PgHasArrayType for Vec<u8> {
@@ -29,9 +29,9 @@ impl PgHasArrayType for Vec<u8> {
 }
 
 impl<const N: usize> PgHasArrayType for [u8; N] {
-    fn array_type_info() -> PgTypeInfo {
-        <[&[u8]] as Type<Postgres>>::type_info()
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for &'_ [u8] {
@@ -43,9 +43,9 @@ impl Encode<'_, Postgres> for &'_ [u8] {
 }
 
 impl Encode<'_, Postgres> for Box<[u8]> {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        <&[u8] as Encode<Postgres>>::encode(self.as_ref(), buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl Encode<'_, Postgres> for Vec<u8> {
@@ -61,14 +61,14 @@ impl<const N: usize> Encode<'_, Postgres> for [u8; N] {
 }
 
 impl<'r> Decode<'r, Postgres> for &'r [u8] {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        match value.format() {
-            PgValueFormat::Binary => value.as_bytes(),
-            PgValueFormat::Text => {
-                Err("unsupported decode to `&[u8]` of BYTEA in a simple query; use a prepared query or decode to `Vec<u8>`".into())
-            }
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 fn text_hex_decode_input(value: PgValueRef<'_>) -> Result<&[u8], BoxDynError> {
@@ -81,12 +81,12 @@ fn text_hex_decode_input(value: PgValueRef<'_>) -> Result<&[u8], BoxDynError> {
 }
 
 impl Decode<'_, Postgres> for Box<[u8]> {
-    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> {
-        Ok(match value.format() {
-            PgValueFormat::Binary => Box::from(value.as_bytes()?),
-            PgValueFormat::Text => Box::from(hex::decode(text_hex_decode_input(value)?)?),
-        })
-    }
+    fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Decode<'_, Postgres> for Vec<u8> {

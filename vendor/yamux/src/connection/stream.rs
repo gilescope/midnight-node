@@ -101,12 +101,12 @@ pub struct Stream {
 }
 
 impl fmt::Debug for Stream {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Stream")
-            .field("id", &self.id.val())
-            .field("connection", &self.conn)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Stream {
@@ -166,22 +166,22 @@ impl Stream {
     }
 
     /// Get this stream's identifier.
-    pub fn id(&self) -> StreamId {
-        self.id
-    }
+    pub fn id(&self) -> StreamId { unreachable!() 
 
-    pub fn is_write_closed(&self) -> bool {
-        matches!(self.shared().state(), State::SendClosed)
-    }
+}
+
+    pub fn is_write_closed(&self) -> bool { unreachable!() 
+
+}
 
     pub fn is_closed(&self) -> bool {
         matches!(self.shared().state(), State::Closed)
     }
 
     /// Whether we are still waiting for the remote to acknowledge this stream.
-    pub fn is_pending_ack(&self) -> bool {
-        self.shared().is_pending_ack()
-    }
+    pub fn is_pending_ack(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn shared(&self) -> MutexGuard<'_, Shared> {
         self.shared.lock()
@@ -243,58 +243,58 @@ impl Stream {
 pub struct Packet(Vec<u8>);
 
 impl AsRef<[u8]> for Packet {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl futures::stream::Stream for Stream {
     type Item = io::Result<Packet>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> {
-        if !self.config.read_after_close && self.sender.is_closed() {
-            return Poll::Ready(None);
-        }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        match self.send_window_update(cx) {
-            Poll::Ready(Ok(())) => {}
-            Poll::Ready(Err(e)) => return Poll::Ready(Some(Err(e))),
-            // Continue reading buffered data even though sending a window update blocked.
-            Poll::Pending => {}
-        }
 
-        let mut shared = self.shared();
 
-        if let Some(bytes) = shared.buffer.pop() {
-            let off = bytes.offset();
-            let mut vec = bytes.into_vec();
-            if off != 0 {
-                // This should generally not happen when the stream is used only as
-                // a `futures::stream::Stream` since the whole point of this impl is
-                // to consume chunks atomically. It may perhaps happen when mixing
-                // this impl and the `AsyncRead` one.
-                log::debug!(
-                    "{}/{}: chunk has been partially consumed",
-                    self.conn,
-                    self.id
-                );
-                vec = vec.split_off(off)
-            }
-            return Poll::Ready(Some(Ok(Packet(vec))));
-        }
 
-        // Buffer is empty, let's check if we can expect to read more data.
-        if !shared.state().can_read() {
-            log::debug!("{}/{}: eof", self.conn, self.id);
-            return Poll::Ready(None); // stream has been reset
-        }
 
-        // Since we have no more data at this point, we want to be woken up
-        // by the connection when more becomes available for us.
-        shared.reader = Some(cx.waker().clone());
 
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Like the `futures::stream::Stream` impl above, but copies bytes into the

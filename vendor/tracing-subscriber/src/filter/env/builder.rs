@@ -124,12 +124,12 @@ impl Builder {
     /// [`from_env`]: Self::from_env
     /// [`from_env_lossy`]: Self::from_env_lossy
     /// [`try_from_env`]: Self::try_from_env
-    pub fn with_env_var(self, var: impl ToString) -> Self {
-        Self {
-            env: Some(var.to_string()),
-            ..self
-        }
-    }
+    pub fn with_env_var(self, var: impl ToString) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns a new [`EnvFilter`] from the directives in the given string,
     /// *ignoring* any that are invalid.
@@ -174,10 +174,10 @@ impl Builder {
     /// environment variable. If the environment variable is unset, no directive is added.
     ///
     /// An error is returned if the environment contains invalid directives.
-    pub fn from_env(&self) -> Result<EnvFilter, FromEnvError> {
-        let var = env::var(self.env_var_name()).unwrap_or_default();
-        self.parse(var).map_err(Into::into)
-    }
+    pub fn from_env(&self) -> Result<EnvFilter, FromEnvError> { unreachable!() 
+
+
+}
 
     /// Returns a new [`EnvFilter`] from the directives in the configured
     /// environment variable, or an error if the environment variable is not set

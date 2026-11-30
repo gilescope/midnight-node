@@ -204,9 +204,9 @@ impl Deref for PgStream {
     type Target = BufferedSocket<Box<dyn Socket>>;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for PgStream {

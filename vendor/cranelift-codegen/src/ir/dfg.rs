@@ -334,9 +334,9 @@ impl<'a> Iterator for Values<'a> {
             .map(|kv| kv.0)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl ExactSizeIterator for Values<'_> {
@@ -572,39 +572,39 @@ impl DataFlowGraph {
     /// After calling this instruction, `dest_inst` will have had its results
     /// cleared, so it likely needs to be removed from the graph.
     ///
-    pub fn replace_with_aliases(&mut self, dest_inst: Inst, original_inst: Inst) {
-        debug_assert_ne!(
-            dest_inst, original_inst,
-            "Replacing {dest_inst} with itself would create a loop"
-        );
+    pub fn replace_with_aliases(&mut self, dest_inst: Inst, original_inst: Inst) { unreachable!() 
 
-        let dest_results = self.results[dest_inst].as_slice(&self.value_lists);
-        let original_results = self.results[original_inst].as_slice(&self.value_lists);
 
-        debug_assert_eq!(
-            dest_results.len(),
-            original_results.len(),
-            "Replacing {dest_inst} with {original_inst} would produce a different number of results."
-        );
 
-        for (&dest, &original) in dest_results.iter().zip(original_results) {
-            let ty = self.value_type(original);
-            debug_assert_eq!(
-                self.value_type(dest),
-                ty,
-                "Aliasing {} to {} would change its type {} to {}",
-                dest,
-                original,
-                self.value_type(dest),
-                ty
-            );
-            debug_assert_ne!(ty, types::INVALID);
 
-            self.values[dest] = ValueData::Alias { ty, original }.into();
-        }
 
-        self.clear_results(dest_inst);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the stack map entries associated with the given instruction.
     pub fn user_stack_map_entries(&self, inst: Inst) -> Option<&[UserStackMapEntry]> {
@@ -673,23 +673,23 @@ impl ValueDef {
     }
 
     /// Unwrap the block there the parameter is defined, or panic.
-    pub fn unwrap_block(&self) -> Block {
-        match *self {
-            Self::Param(block, _) => block,
-            _ => panic!("Value is not a block parameter"),
-        }
-    }
+    pub fn unwrap_block(&self) -> Block { unreachable!() 
+
+
+
+
+}
 
     /// Get the number component of this definition.
     ///
     /// When multiple values are defined at the same program point, this indicates the index of
     /// this value.
-    pub fn num(self) -> usize {
-        match self {
-            Self::Result(_, n) | Self::Param(_, n) => n,
-            Self::Union(_, _) => 0,
-        }
-    }
+    pub fn num(self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 /// Internal table storage for extended values.
@@ -841,9 +841,9 @@ impl DataFlowGraph {
     }
 
     /// Declares a dynamic vector type
-    pub fn make_dynamic_ty(&mut self, data: DynamicTypeData) -> DynamicType {
-        self.dynamic_types.push(data)
-    }
+    pub fn make_dynamic_ty(&mut self, data: DynamicTypeData) -> DynamicType { unreachable!() 
+
+}
 
     /// Returns an object that displays `inst`.
     pub fn display_inst<'a>(&'a self, inst: Inst) -> DisplayInst<'a> {
@@ -854,13 +854,13 @@ impl DataFlowGraph {
     ///
     /// Panics if the value is not defined by an instruction (i.e. it is a basic
     /// block argument).
-    pub fn display_value_inst(&self, value: Value) -> DisplayInst<'_> {
-        match self.value_def(value) {
-            ir::ValueDef::Result(inst, _) => self.display_inst(inst),
-            ir::ValueDef::Param(_, _) => panic!("value is not defined by an instruction"),
-            ir::ValueDef::Union(_, _) => panic!("value is a union of two other values"),
-        }
-    }
+    pub fn display_value_inst(&self, value: Value) -> DisplayInst<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct a read-only visitor context for the values of this instruction.
     pub fn inst_values<'dfg>(
@@ -922,9 +922,9 @@ impl DataFlowGraph {
     }
 
     /// Get all value arguments on `inst` as a mutable slice.
-    pub fn inst_args_mut(&mut self, inst: Inst) -> &mut [Value] {
-        self.insts[inst].arguments_mut(&mut self.value_lists)
-    }
+    pub fn inst_args_mut(&mut self, inst: Inst) -> &mut [Value] { unreachable!() 
+
+}
 
     /// Get the fixed value arguments on `inst` as a slice.
     pub fn inst_fixed_args(&self, inst: Inst) -> &[Value] {
@@ -936,31 +936,31 @@ impl DataFlowGraph {
     }
 
     /// Get the fixed value arguments on `inst` as a mutable slice.
-    pub fn inst_fixed_args_mut(&mut self, inst: Inst) -> &mut [Value] {
-        let num_fixed_args = self.insts[inst]
-            .opcode()
-            .constraints()
-            .num_fixed_value_arguments();
-        &mut self.inst_args_mut(inst)[..num_fixed_args]
-    }
+    pub fn inst_fixed_args_mut(&mut self, inst: Inst) -> &mut [Value] { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the variable value arguments on `inst` as a slice.
-    pub fn inst_variable_args(&self, inst: Inst) -> &[Value] {
-        let num_fixed_args = self.insts[inst]
-            .opcode()
-            .constraints()
-            .num_fixed_value_arguments();
-        &self.inst_args(inst)[num_fixed_args..]
-    }
+    pub fn inst_variable_args(&self, inst: Inst) -> &[Value] { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the variable value arguments on `inst` as a mutable slice.
-    pub fn inst_variable_args_mut(&mut self, inst: Inst) -> &mut [Value] {
-        let num_fixed_args = self.insts[inst]
-            .opcode()
-            .constraints()
-            .num_fixed_value_arguments();
-        &mut self.inst_args_mut(inst)[num_fixed_args..]
-    }
+    pub fn inst_variable_args_mut(&mut self, inst: Inst) -> &mut [Value] { unreachable!() 
+
+
+
+
+
+}
 
     /// Create result values for an instruction that produces multiple results.
     ///
@@ -1105,9 +1105,9 @@ impl DataFlowGraph {
     }
 
     /// Return all the results of an instruction as ValueList.
-    pub fn inst_results_list(&self, inst: Inst) -> ValueList {
-        self.results[inst]
-    }
+    pub fn inst_results_list(&self, inst: Inst) -> ValueList { unreachable!() 
+
+}
 
     /// Create a union of two values.
     pub fn union(&mut self, x: Value, y: Value) -> Value {
@@ -1292,31 +1292,31 @@ impl DataFlowGraph {
     /// `block` for which you have to change the branch argument order if necessary.
     ///
     /// Panics if `val` is not a block parameter.
-    pub fn swap_remove_block_param(&mut self, val: Value) -> usize {
-        let (block, num) =
-            if let ValueData::Param { num, block, .. } = ValueData::from(self.values[val]) {
-                (block, num)
-            } else {
-                panic!("{val} must be a block parameter");
-            };
-        self.blocks[block]
-            .params
-            .swap_remove(num as usize, &mut self.value_lists);
-        if let Some(last_arg_val) = self.blocks[block]
-            .params
-            .get(num as usize, &self.value_lists)
-        {
-            // We update the position of the old last arg.
-            let mut last_arg_data = ValueData::from(self.values[last_arg_val]);
-            if let ValueData::Param { num: old_num, .. } = &mut last_arg_data {
-                *old_num = num;
-                self.values[last_arg_val] = last_arg_data.into();
-            } else {
-                panic!("{last_arg_val} should be a Block parameter");
-            }
-        }
-        num as usize
-    }
+    pub fn swap_remove_block_param(&mut self, val: Value) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes `val` from `block`'s parameters by a standard linear time list removal which
     /// preserves ordering. Also updates the values' data.
@@ -1357,18 +1357,18 @@ impl DataFlowGraph {
     /// The appended value can't already be attached to something else.
     ///
     /// In almost all cases, you should be using `append_block_param()` instead of this method.
-    pub fn attach_block_param(&mut self, block: Block, param: Value) {
-        debug_assert!(!self.value_is_attached(param));
-        let num = self.blocks[block].params.push(param, &mut self.value_lists);
-        debug_assert!(num <= u16::MAX as usize, "Too many parameters on block");
-        let ty = self.value_type(param);
-        self.values[param] = ValueData::Param {
-            ty,
-            num: num as u16,
-            block,
-        }
-        .into();
-    }
+    pub fn attach_block_param(&mut self, block: Block, param: Value) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Replace a block parameter with a new value of type `ty`.
     ///
@@ -1379,34 +1379,34 @@ impl DataFlowGraph {
     /// The old value is left detached, so it should probably be changed into something else.
     ///
     /// Returns the new value.
-    pub fn replace_block_param(&mut self, old_value: Value, new_type: Type) -> Value {
-        // Create new value identical to the old one except for the type.
-        let (block, num) =
-            if let ValueData::Param { num, block, .. } = ValueData::from(self.values[old_value]) {
-                (block, num)
-            } else {
-                panic!("{old_value} must be a block parameter");
-            };
-        let new_arg = self.make_value(ValueData::Param {
-            ty: new_type,
-            num,
-            block,
-        });
+    pub fn replace_block_param(&mut self, old_value: Value, new_type: Type) -> Value { unreachable!() 
 
-        self.blocks[block]
-            .params
-            .as_mut_slice(&mut self.value_lists)[num as usize] = new_arg;
-        new_arg
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Detach all the parameters from `block` and return them as a `ValueList`.
     ///
     /// This is a quite low-level operation. Sensible things to do with the detached block parameters
     /// is to put them back on the same block with `attach_block_param()` or change them into aliases
     /// with `change_to_alias()`.
-    pub fn detach_block_params(&mut self, block: Block) -> ValueList {
-        self.blocks[block].params.take()
-    }
+    pub fn detach_block_params(&mut self, block: Block) -> ValueList { unreachable!() 
+
+}
 
     /// Detach all of an instruction's result values.
     ///
@@ -1506,28 +1506,28 @@ impl DataFlowGraph {
     /// Set the type of a value. This is only for use in the parser, which needs
     /// to create invalid values for index padding which may be reassigned later.
     #[cold]
-    fn set_value_type_for_parser(&mut self, v: Value, t: Type) {
-        assert_eq!(
-            self.value_type(v),
-            types::INVALID,
-            "this function is only for assigning types to previously invalid values"
-        );
-        self.values[v].set_type(t);
-    }
+    fn set_value_type_for_parser(&mut self, v: Value, t: Type) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Check that the given concrete `Type` has been defined in the function.
-    pub fn check_dynamic_type(&mut self, ty: Type) -> Option<Type> {
-        debug_assert!(ty.is_dynamic_vector());
-        if self
-            .dynamic_types
-            .values()
-            .any(|dyn_ty_data| dyn_ty_data.concrete().unwrap() == ty)
-        {
-            Some(ty)
-        } else {
-            None
-        }
-    }
+    pub fn check_dynamic_type(&mut self, ty: Type) -> Option<Type> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create result values for `inst`, reusing the provided detached values.
     /// This is similar to `make_inst_results_reusing` except it's only for use
@@ -1538,54 +1538,54 @@ impl DataFlowGraph {
         inst: Inst,
         ctrl_typevar: Type,
         reuse: &[Value],
-    ) -> usize {
-        let mut reuse_iter = reuse.iter().copied();
-        let result_tys: SmallVec<[_; 16]> = self.inst_result_types(inst, ctrl_typevar).collect();
-        for ty in result_tys {
-            if ty.is_dynamic_vector() {
-                self.check_dynamic_type(ty)
-                    .unwrap_or_else(|| panic!("Use of undeclared dynamic type: {ty}"));
-            }
-            if let Some(v) = reuse_iter.next() {
-                self.set_value_type_for_parser(v, ty);
-            }
-        }
+    ) -> usize { unreachable!() 
 
-        self.make_inst_results_reusing(inst, ctrl_typevar, reuse.iter().map(|x| Some(*x)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Similar to `append_block_param`, append a parameter with type `ty` to
     /// `block`, but using value `val`. This is only for use by the parser to
     /// create parameters with specific values.
     #[cold]
-    pub fn append_block_param_for_parser(&mut self, block: Block, ty: Type, val: Value) {
-        let num = self.blocks[block].params.push(val, &mut self.value_lists);
-        assert!(num <= u16::MAX as usize, "Too many parameters on block");
-        self.values[val] = ValueData::Param {
-            ty,
-            num: num as u16,
-            block,
-        }
-        .into();
-    }
+    pub fn append_block_param_for_parser(&mut self, block: Block, ty: Type, val: Value) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new value alias. This is only for use by the parser to create
     /// aliases with specific values, and the printer for testing.
     #[cold]
-    pub fn make_value_alias_for_serialization(&mut self, src: Value, dest: Value) {
-        assert_ne!(src, Value::reserved_value());
-        assert_ne!(dest, Value::reserved_value());
+    pub fn make_value_alias_for_serialization(&mut self, src: Value, dest: Value) { unreachable!() 
 
-        let ty = if self.values.is_valid(src) {
-            self.value_type(src)
-        } else {
-            // As a special case, if we can't resolve the aliasee yet, use INVALID
-            // temporarily. It will be resolved later in parsing.
-            types::INVALID
-        };
-        let data = ValueData::Alias { ty, original: src };
-        self.values[dest] = data.into();
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If `v` is already defined as an alias, return its destination value.
     /// Otherwise return None. This allows the parser to coalesce identical
@@ -1602,45 +1602,45 @@ impl DataFlowGraph {
     /// Compute the type of an alias. This is only for use in the parser.
     /// Returns false if an alias cycle was encountered.
     #[cold]
-    pub fn set_alias_type_for_parser(&mut self, v: Value) -> bool {
-        if let Some(resolved) = maybe_resolve_aliases(&self.values, v) {
-            let old_ty = self.value_type(v);
-            let new_ty = self.value_type(resolved);
-            if old_ty == types::INVALID {
-                self.set_value_type_for_parser(v, new_ty);
-            } else {
-                assert_eq!(old_ty, new_ty);
-            }
-            true
-        } else {
-            false
-        }
-    }
+    pub fn set_alias_type_for_parser(&mut self, v: Value) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create an invalid value, to pad the index space. This is only for use by
     /// the parser to pad out the value index space.
     #[cold]
-    pub fn make_invalid_value_for_parser(&mut self) {
-        let data = ValueData::Alias {
-            ty: types::INVALID,
-            original: Value::reserved_value(),
-        };
-        self.make_value(data);
-    }
+    pub fn make_invalid_value_for_parser(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Check if a value reference is valid, while being aware of aliases which
     /// may be unresolved while parsing.
     #[cold]
-    pub fn value_is_valid_for_parser(&self, v: Value) -> bool {
-        if !self.value_is_valid(v) {
-            return false;
-        }
-        if let ValueData::Alias { ty, .. } = ValueData::from(self.values[v]) {
-            ty != types::INVALID
-        } else {
-            true
-        }
-    }
+    pub fn value_is_valid_for_parser(&self, v: Value) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

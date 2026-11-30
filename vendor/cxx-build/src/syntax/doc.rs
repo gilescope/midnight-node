@@ -36,11 +36,11 @@ impl Doc {
 }
 
 impl ToTokens for Doc {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let fragments = &self.fragments;
-        tokens.extend(quote! { #(#[doc = #fragments])* });
-        if self.hidden {
-            tokens.extend(quote! { #[doc(hidden)] });
-        }
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+
+}
 }

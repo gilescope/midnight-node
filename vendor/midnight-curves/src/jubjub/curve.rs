@@ -68,9 +68,9 @@ pub struct JubjubAffine {
 }
 
 impl fmt::Display for JubjubAffine {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Neg for JubjubAffine {
@@ -79,24 +79,24 @@ impl Neg for JubjubAffine {
     /// This computes the negation of a point `P = (u, v)`
     /// as `-P = (-u, v)`.
     #[inline]
-    fn neg(self) -> JubjubAffine {
-        JubjubAffine {
-            u: -self.u,
-            v: self.v,
-        }
-    }
+    fn neg(self) -> JubjubAffine { unreachable!() 
+
+
+
+
+}
 }
 
 impl ConstantTimeEq for JubjubAffine {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.u.ct_eq(&other.u) & self.v.ct_eq(&other.v)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl PartialEq for JubjubAffine {
-    fn eq(&self, other: &Self) -> bool {
-        bool::from(self.ct_eq(other))
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for JubjubAffine {
@@ -129,9 +129,9 @@ pub struct JubjubExtended {
 }
 
 impl fmt::Display for JubjubExtended {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for JubjubExtended {
@@ -171,9 +171,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Self::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Neg for JubjubExtended {
@@ -227,9 +227,9 @@ impl<'a> From<&'a JubjubExtended> for JubjubAffine {
 }
 
 impl From<JubjubExtended> for JubjubAffine {
-    fn from(extended: JubjubExtended) -> JubjubAffine {
-        JubjubAffine::from(&extended)
-    }
+    fn from(extended: JubjubExtended) -> JubjubAffine { unreachable!() 
+
+}
 }
 
 /// This is a pre-processed version of an affine point `(u, v)`
@@ -253,56 +253,56 @@ impl JubjubAffineNiels {
     }
 
     #[inline]
-    fn multiply(&self, by: &[u8; 32]) -> JubjubExtended {
-        let zero = JubjubAffineNiels::identity();
+    fn multiply(&self, by: &[u8; 32]) -> JubjubExtended { unreachable!() 
 
-        let mut acc = JubjubExtended::identity();
 
-        // This is a simple double-and-add implementation of point
-        // multiplication, moving from most significant to least
-        // significant bit of the scalar.
-        //
-        // We skip the leading four bits because they're always
-        // unset for Fr.
-        for bit in by
-            .as_bits::<Lsb0>()
-            .iter()
-            .rev()
-            .skip(4)
-            .map(|bit| Choice::from(if *bit { 1 } else { 0 }))
-        {
-            acc = acc.double();
-            acc += JubjubAffineNiels::conditional_select(&zero, self, bit);
-        }
 
-        acc
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiplies this point by the specific little-endian bit pattern in the
     /// given byte array, ignoring the highest four bits.
-    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended {
-        self.multiply(by)
-    }
+    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl<'b> Mul<&'b Fr> for &JubjubAffineNiels {
     type Output = JubjubExtended;
 
-    fn mul(self, other: &'b Fr) -> JubjubExtended {
-        self.multiply(&other.to_bytes())
-    }
+    fn mul(self, other: &'b Fr) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_multiplicative_mixed!(JubjubAffineNiels, Fr, JubjubExtended);
 
 impl ConditionallySelectable for JubjubAffineNiels {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        JubjubAffineNiels {
-            v_plus_u: Base::conditional_select(&a.v_plus_u, &b.v_plus_u, choice),
-            v_minus_u: Base::conditional_select(&a.v_minus_u, &b.v_minus_u, choice),
-            t2d: Base::conditional_select(&a.t2d, &b.t2d, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// This is a pre-processed version of an extended point `(U, V, Z, T1, T2)`
@@ -364,17 +364,17 @@ impl ExtendedNielsPoint {
 
     /// Multiplies this point by the specific little-endian bit pattern in the
     /// given byte array, ignoring the highest four bits.
-    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended {
-        self.multiply(by)
-    }
+    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl<'b> Mul<&'b Fr> for &ExtendedNielsPoint {
     type Output = JubjubExtended;
 
-    fn mul(self, other: &'b Fr) -> JubjubExtended {
-        self.multiply(&other.to_bytes())
-    }
+    fn mul(self, other: &'b Fr) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_multiplicative_mixed!(ExtendedNielsPoint, Fr, JubjubExtended);
@@ -406,35 +406,35 @@ impl JubjubAffine {
     }
 
     /// Determines if this point is the identity.
-    pub fn is_identity(&self) -> Choice {
-        JubjubExtended::from(*self).is_identity()
-    }
+    pub fn is_identity(&self) -> Choice { unreachable!() 
+
+}
 
     /// Multiplies this point by the cofactor, producing an
     /// `ExtendedPoint`
-    pub fn mul_by_cofactor(&self) -> JubjubExtended {
-        JubjubExtended::from(*self).mul_by_cofactor()
-    }
+    pub fn mul_by_cofactor(&self) -> JubjubExtended { unreachable!() 
+
+}
 
     /// Determines if this point is of small order.
-    pub fn is_small_order(&self) -> Choice {
-        JubjubExtended::from(*self).is_small_order()
-    }
+    pub fn is_small_order(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determines if this point is torsion free and so is
     /// in the prime order subgroup.
-    pub fn is_torsion_free(&self) -> Choice {
-        JubjubExtended::from(*self).is_torsion_free()
-    }
+    pub fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determines if this point is prime order, or in other words that
     /// the smallest scalar multiplied by this point that produces the
     /// identity is `r`. This is equivalent to checking that the point
     /// is both torsion free and not the identity.
-    pub fn is_prime_order(&self) -> Choice {
-        let extended = JubjubExtended::from(*self);
-        extended.is_torsion_free() & (!extended.is_identity())
-    }
+    pub fn is_prime_order(&self) -> Choice { unreachable!() 
+
+
+}
 
     /// Converts this element into its byte representation.
     pub fn to_bytes(&self) -> [u8; 32] {
@@ -471,9 +471,9 @@ impl JubjubAffine {
     ///
     /// See [ZIP 216](https://zips.z.cash/zip-0216) for a more detailed description of the
     /// bug, as well as its fix.
-    pub fn from_bytes_pre_zip216_compatibility(b: [u8; 32]) -> CtOption<Self> {
-        Self::from_bytes_inner(b, 0.into())
-    }
+    pub fn from_bytes_pre_zip216_compatibility(b: [u8; 32]) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn from_bytes_inner(mut b: [u8; 32], zip_216_enabled: Choice) -> CtOption<Self> {
         // Grab the sign bit from the representation
@@ -523,93 +523,93 @@ impl JubjubAffine {
     ///
     /// Returns None for each element if it is not on the curve, or is
     /// non-canonical according to ZIP 216.
-    pub fn batch_from_bytes(items: impl Iterator<Item = [u8; 32]>) -> Vec<CtOption<Self>> {
-        use ff::BatchInvert;
+    pub fn batch_from_bytes(items: impl Iterator<Item = [u8; 32]>) -> Vec<CtOption<Self>> { unreachable!() 
 
-        #[derive(Clone, Copy, Default)]
-        struct Item {
-            sign: u8,
-            v: Base,
-            numerator: Base,
-            denominator: Base,
-        }
 
-        impl ConditionallySelectable for Item {
-            fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-                Item {
-                    sign: u8::conditional_select(&a.sign, &b.sign, choice),
-                    v: Base::conditional_select(&a.v, &b.v, choice),
-                    numerator: Base::conditional_select(&a.numerator, &b.numerator, choice),
-                    denominator: Base::conditional_select(&a.denominator, &b.denominator, choice),
-                }
-            }
-        }
 
-        let items: Vec<_> = items
-            .map(|mut b| {
-                // Grab the sign bit from the representation
-                let sign = b[31] >> 7;
 
-                // Mask away the sign bit
-                b[31] &= 0b0111_1111;
 
-                // Interpret what remains as the v-coordinate
-                Base::from_bytes_le(&b).map(|v| {
-                    // -u^2 + v^2 = 1 + d.u^2.v^2
-                    // -u^2 = 1 + d.u^2.v^2 - v^2    (rearrange)
-                    // -u^2 - d.u^2.v^2 = 1 - v^2    (rearrange)
-                    // u^2 + d.u^2.v^2 = v^2 - 1     (flip signs)
-                    // u^2 (1 + d.v^2) = v^2 - 1     (factor)
-                    // u^2 = (v^2 - 1) / (1 + d.v^2) (isolate u^2)
-                    // We know that (1 + d.v^2) is nonzero for all v:
-                    //   (1 + d.v^2) = 0
-                    //   d.v^2 = -1
-                    //   v^2 = -(1 / d)   No solutions, as -(1 / d) is not a square
 
-                    let v2 = v.square();
 
-                    Item {
-                        v,
-                        sign,
-                        numerator: (v2 - Base::ONE),
-                        denominator: Base::ONE + EDWARDS_D * v2,
-                    }
-                })
-            })
-            .collect();
 
-        let mut denominators: Vec<_> = items
-            .iter()
-            .map(|item| item.map(|item| item.denominator).unwrap_or(Base::ZERO))
-            .collect();
-        denominators.iter_mut().batch_invert();
 
-        items
-            .into_iter()
-            .zip(denominators)
-            .map(|(item, inv_denominator)| {
-                item.and_then(
-                    |Item {
-                         v, sign, numerator, ..
-                     }| {
-                        (numerator * inv_denominator).sqrt().and_then(|u| {
-                            // Fix the sign of `u` if necessary
-                            let flip_sign = Choice::from((u.to_bytes_le()[0] ^ sign) & 1);
-                            let u_negated = -u;
-                            let final_u = Base::conditional_select(&u, &u_negated, flip_sign);
 
-                            // If u == 0, flip_sign == sign_bit. We therefore want to reject the
-                            // encoding as non-canonical if all of the following occur:
-                            // - u == 0
-                            // - flip_sign == true
-                            let u_is_zero = u.ct_eq(&Base::ZERO);
-                            CtOption::new(JubjubAffine { u: final_u, v }, !(u_is_zero & flip_sign))
-                        })
-                    },
-                )
-            })
-            .collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the `u`-coordinate of this point.
     pub fn get_u(&self) -> Base {
@@ -634,19 +634,19 @@ impl JubjubAffine {
 
     /// Performs a pre-processing step that produces an `AffineNielsPoint`
     /// for use in multiple additions.
-    pub fn to_niels(&self) -> JubjubAffineNiels {
-        JubjubAffineNiels {
-            v_plus_u: Base::add(self.v, &self.u),
-            v_minus_u: Base::sub(self.v, &self.u),
-            t2d: Base::mul(Base::mul(self.u, &self.v), &EDWARDS_D2),
-        }
-    }
+    pub fn to_niels(&self) -> JubjubAffineNiels { unreachable!() 
+
+
+
+
+
+}
 
     /// Constructs an AffinePoint given `u` and `v` without checking
     /// that the point is on the curve.
-    pub fn from_raw_unchecked(u: Base, v: Base) -> JubjubAffine {
-        JubjubAffine { u, v }
-    }
+    pub fn from_raw_unchecked(u: Base, v: Base) -> JubjubAffine { unreachable!() 
+
+}
 
     /// This is only for debugging purposes and not
     /// exposed in the public API. Checks that this
@@ -681,13 +681,13 @@ impl JubjubExtended {
     }
 
     /// Determines if this point is of small order.
-    pub fn is_small_order(&self) -> Choice {
-        // We only need to perform two doublings, since the 2-torsion
-        // points are (0, 1) and (0, -1), and so we only need to check
-        // that the u-coordinate of the result is zero to see if the
-        // point is small order.
-        self.double().double().u.ct_eq(&Base::ZERO)
-    }
+    pub fn is_small_order(&self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 
     /// Determines if this point is torsion free and so is contained
     /// in the prime order subgroup.
@@ -699,9 +699,9 @@ impl JubjubExtended {
     /// the smallest scalar multiplied by this point that produces the
     /// identity is `r`. This is equivalent to checking that the point
     /// is both torsion free and not the identity.
-    pub fn is_prime_order(&self) -> Choice {
-        self.is_torsion_free() & (!self.is_identity())
-    }
+    pub fn is_prime_order(&self) -> Choice { unreachable!() 
+
+}
 
     /// Multiplies this element by the cofactor `8`.
     pub fn mul_by_cofactor(&self) -> JubjubExtended {
@@ -822,25 +822,25 @@ impl JubjubExtended {
     /// This function will panic if `p.len() != q.len()`.
     ///
     /// This costs 5 multiplications per element, and a field inversion.
-    fn batch_normalize(p: &[Self], q: &mut [JubjubAffine]) {
-        assert_eq!(p.len(), q.len());
+    fn batch_normalize(p: &[Self], q: &mut [JubjubAffine]) { unreachable!() 
 
-        for (p, q) in p.iter().zip(q.iter_mut()) {
-            // We use the `u` field of `AffinePoint` to store the z-coordinate being
-            // inverted, and the `v` field for scratch space.
-            q.u = p.z;
-        }
 
-        BatchInverter::invert_with_internal_scratch(q, |q| &mut q.u, |q| &mut q.v);
 
-        for (p, q) in p.iter().zip(q.iter_mut()).rev() {
-            let tmp = q.u;
 
-            // Set the coordinates to the correct value
-            q.u = p.u * tmp; // Multiply by 1/z
-            q.v = p.v * tmp; // Multiply by 1/z
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is only for debugging purposes and not
     /// exposed in the public API. Checks that this
@@ -868,9 +868,9 @@ impl JubjubExtended {
 impl<'b> Mul<&'b Fr> for &JubjubExtended {
     type Output = JubjubExtended;
 
-    fn mul(self, other: &'b Fr) -> JubjubExtended {
-        self.multiply(&other.to_bytes())
-    }
+    fn mul(self, other: &'b Fr) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_multiplicative!(JubjubExtended, Fr);
@@ -940,46 +940,46 @@ impl<'b> Add<&'b JubjubAffineNiels> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[allow(clippy::suspicious_arithmetic_impl)]
-    fn add(self, other: &'b JubjubAffineNiels) -> JubjubExtended {
-        // This is identical to the addition formula for `ExtendedNielsPoint`,
-        // except we can assume that `other.z` is one, so that we perform
-        // 7 multiplications.
+    fn add(self, other: &'b JubjubAffineNiels) -> JubjubExtended { unreachable!() 
 
-        let a = (self.v - self.u) * other.v_minus_u;
-        let b = (self.v + self.u) * other.v_plus_u;
-        let c = self.t1 * self.t2 * other.t2d;
-        let d = self.z.double();
 
-        // The remaining arithmetic is exactly the process of converting
-        // from a completed point to an extended point.
-        CompletedPoint {
-            u: b - a,
-            v: b + a,
-            z: d + c,
-            t: d - c,
-        }
-        .into_extended()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b> Sub<&'b JubjubAffineNiels> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[allow(clippy::suspicious_arithmetic_impl)]
-    fn sub(self, other: &'b JubjubAffineNiels) -> JubjubExtended {
-        let a = (self.v - self.u) * other.v_plus_u;
-        let b = (self.v + self.u) * other.v_minus_u;
-        let c = self.t1 * self.t2 * other.t2d;
-        let d = self.z.double();
+    fn sub(self, other: &'b JubjubAffineNiels) -> JubjubExtended { unreachable!() 
 
-        CompletedPoint {
-            u: b - a,
-            v: b + a,
-            z: d - c,
-            t: d + c,
-        }
-        .into_extended()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_binops_additive!(JubjubExtended, JubjubAffineNiels);
@@ -1008,18 +1008,18 @@ impl<'b> Add<&'b JubjubAffine> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[inline]
-    fn add(self, other: &'b JubjubAffine) -> JubjubExtended {
-        self + other.to_niels()
-    }
+    fn add(self, other: &'b JubjubAffine) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl<'b> Sub<&'b JubjubAffine> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[inline]
-    fn sub(self, other: &'b JubjubAffine) -> JubjubExtended {
-        self - other.to_niels()
-    }
+    fn sub(self, other: &'b JubjubAffine) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_additive!(JubjubExtended, JubjubAffine);
@@ -1028,18 +1028,18 @@ impl<'b> Add<&'b JubjubAffine> for &JubjubAffine {
     type Output = JubjubExtended;
 
     #[inline]
-    fn add(self, other: &'b JubjubAffine) -> JubjubExtended {
-        JubjubExtended::from(*other) + self
-    }
+    fn add(self, other: &'b JubjubAffine) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl<'b> Sub<&'b JubjubAffine> for &JubjubAffine {
     type Output = JubjubExtended;
 
     #[inline]
-    fn sub(self, other: &'b JubjubAffine) -> JubjubExtended {
-        -JubjubExtended::from(*other) + self
-    }
+    fn sub(self, other: &'b JubjubAffine) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_additive_specify_output!(JubjubAffine, JubjubAffine, JubjubExtended);
@@ -1124,9 +1124,9 @@ pub fn batch_normalize(v: &mut [JubjubExtended]) -> impl Iterator<Item = JubjubA
 impl<'b> Mul<&'b Fr> for &JubjubAffine {
     type Output = JubjubExtended;
 
-    fn mul(self, other: &'b Fr) -> JubjubExtended {
-        self.to_niels().multiply(&other.to_bytes())
-    }
+    fn mul(self, other: &'b Fr) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_multiplicative_mixed!(JubjubAffine, Fr, JubjubExtended);
@@ -1143,15 +1143,15 @@ impl From<JubjubSubgroup> for JubjubExtended {
 }
 
 impl<'a> From<&'a JubjubSubgroup> for &'a JubjubExtended {
-    fn from(val: &'a JubjubSubgroup) -> &'a JubjubExtended {
-        &val.0
-    }
+    fn from(val: &'a JubjubSubgroup) -> &'a JubjubExtended { unreachable!() 
+
+}
 }
 
 impl fmt::Display for JubjubSubgroup {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for JubjubSubgroup {
@@ -1169,9 +1169,9 @@ impl JubjubSubgroup {
     /// instead.
     ///
     /// [`JubjubSubgroup::from_bytes`]: JubjubSubgroup#impl-GroupEncoding
-    pub fn from_raw_unchecked(u: Base, v: Base) -> Self {
-        JubjubSubgroup(JubjubAffine::from_raw_unchecked(u, v).to_extended())
-    }
+    pub fn from_raw_unchecked(u: Base, v: Base) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Sum<T> for JubjubSubgroup
@@ -1181,9 +1181,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Self::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Neg for JubjubSubgroup {
@@ -1208,18 +1208,18 @@ impl<'b> Add<&'b JubjubSubgroup> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[inline]
-    fn add(self, other: &'b JubjubSubgroup) -> JubjubExtended {
-        self + other.0
-    }
+    fn add(self, other: &'b JubjubSubgroup) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl<'b> Sub<&'b JubjubSubgroup> for &JubjubExtended {
     type Output = JubjubExtended;
 
     #[inline]
-    fn sub(self, other: &'b JubjubSubgroup) -> JubjubExtended {
-        self - other.0
-    }
+    fn sub(self, other: &'b JubjubSubgroup) -> JubjubExtended { unreachable!() 
+
+}
 }
 
 impl_binops_additive!(JubjubExtended, JubjubSubgroup);
@@ -1257,60 +1257,60 @@ impl_binops_multiplicative!(JubjubSubgroup, Fr);
 impl Group for JubjubExtended {
     type Scalar = Fr;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        loop {
-            let v = Base::random(&mut rng);
-            let flip_sign = !rng.next_u32().is_multiple_of(2);
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-            // See AffinePoint::from_bytes for details.
-            let v2 = v.square();
-            let p = ((v2 - Base::ONE)
-                * ((Base::ONE + EDWARDS_D * v2).invert().unwrap_or(Base::ZERO)))
-            .sqrt()
-            .map(|u| JubjubAffine {
-                u: if flip_sign { -u } else { u },
-                v,
-            });
 
-            if p.is_some().into() {
-                let p = p.unwrap().to_curve();
 
-                if bool::from(!p.is_identity()) {
-                    return p;
-                }
-            }
-        }
-    }
 
-    fn identity() -> Self {
-        Self::identity()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn identity() -> Self { unreachable!() 
+
+}
 
     fn generator() -> Self {
         JubjubAffine::generator().into()
     }
 
-    fn is_identity(&self) -> Choice {
-        self.is_identity()
-    }
+    fn is_identity(&self) -> Choice { unreachable!() 
 
-    fn double(&self) -> Self {
-        self.double()
-    }
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Group for JubjubSubgroup {
     type Scalar = Fr;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        loop {
-            let p = JubjubExtended::random(&mut rng).clear_cofactor();
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-            if bool::from(!p.is_identity()) {
-                return p;
-            }
-        }
-    }
+
+
+
+
+
+
+}
 
     fn identity() -> Self {
         JubjubSubgroup(JubjubExtended::identity())
@@ -1324,9 +1324,9 @@ impl Group for JubjubSubgroup {
         self.0.is_identity()
     }
 
-    fn double(&self) -> Self {
-        JubjubSubgroup(self.0.double())
-    }
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl PrimeGroup for JubjubSubgroup {}
@@ -1342,17 +1342,17 @@ impl CofactorGroup for JubjubExtended {
         CtOption::new(JubjubSubgroup(self), self.is_torsion_free())
     }
 
-    fn is_torsion_free(&self) -> Choice {
-        self.is_torsion_free()
-    }
+    fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Curve for JubjubExtended {
     type AffineRepr = JubjubAffine;
 
-    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) {
-        Self::batch_normalize(p, q);
-    }
+    fn batch_normalize(p: &[Self], q: &mut [Self::AffineRepr]) { unreachable!() 
+
+}
 
     fn to_affine(&self) -> Self::AffineRepr {
         self.into()
@@ -1366,9 +1366,9 @@ impl CofactorCurveAffine for JubjubAffine {
     type Scalar = Fr;
     type Curve = JubjubExtended;
 
-    fn identity() -> Self {
-        Self::identity()
-    }
+    fn identity() -> Self { unreachable!() 
+
+}
 
     fn generator() -> Self {
         // The point with the lowest positive v-coordinate and positive u-coordinate.
@@ -1389,13 +1389,13 @@ impl CofactorCurveAffine for JubjubAffine {
         }
     }
 
-    fn is_identity(&self) -> Choice {
-        self.is_identity()
-    }
+    fn is_identity(&self) -> Choice { unreachable!() 
 
-    fn to_curve(&self) -> Self::Curve {
-        (*self).into()
-    }
+}
+
+    fn to_curve(&self) -> Self::Curve { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for JubjubExtended {
@@ -1405,10 +1405,10 @@ impl GroupEncoding for JubjubExtended {
         JubjubAffine::from_bytes(*bytes).map(Self::from)
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // We can't avoid curve checks when parsing a compressed encoding.
-        JubjubAffine::from_bytes(*bytes).map(Self::from)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         JubjubAffine::from(self).to_bytes()
@@ -1422,9 +1422,9 @@ impl GroupEncoding for JubjubSubgroup {
         JubjubExtended::from_bytes(bytes).and_then(|p| p.into_subgroup())
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        JubjubExtended::from_bytes_unchecked(bytes).map(JubjubSubgroup)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         self.0.to_bytes()
@@ -1434,17 +1434,17 @@ impl GroupEncoding for JubjubSubgroup {
 impl GroupEncoding for JubjubAffine {
     type Repr = [u8; 32];
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(*bytes)
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(*bytes)
-    }
+}
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.to_bytes()
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 #[test]

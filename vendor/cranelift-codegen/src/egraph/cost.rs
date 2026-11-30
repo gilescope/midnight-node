@@ -170,9 +170,9 @@ impl std::iter::Sum<Cost> for Cost {
 }
 
 impl std::default::Default for Cost {
-    fn default() -> Cost {
-        Cost::zero()
-    }
+    fn default() -> Cost { unreachable!() 
+
+}
 }
 
 impl std::ops::Add<Cost> for Cost {

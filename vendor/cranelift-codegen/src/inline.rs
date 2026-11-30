@@ -93,9 +93,9 @@ where
         opcode: ir::Opcode,
         callee: ir::FuncRef,
         args: &[ir::Value],
-    ) -> InlineCommand<'_> {
-        (*self).inline(caller, inst, opcode, callee, args)
-    }
+    ) -> InlineCommand<'_> { unreachable!() 
+
+}
 }
 
 /// Walk the given function, invoke the `Inline` implementation for each call

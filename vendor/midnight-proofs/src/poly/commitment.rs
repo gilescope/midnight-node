@@ -82,13 +82,13 @@ pub trait Guard<F: PrimeField, CS: PolynomialCommitmentScheme<F>>: Sized {
         I: ExactSizeIterator<Item = Self>,
         J: ExactSizeIterator<Item = &'a CS::VerifierParameters>,
         CS::VerifierParameters: 'a,
-    {
-        assert_eq!(guards.len(), params.len());
-        guards
-            .into_iter()
-            .zip(params)
-            .try_for_each(|(guard, params)| guard.verify(params))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Interface for PCS params
@@ -108,8 +108,8 @@ pub trait Params {
     >(
         &mut self,
         circuit: &ConcreCircuit,
-    ) {
-        let k = k_from_circuit(circuit);
-        self.downsize(k);
-    }
+    ) { unreachable!() 
+
+
+}
 }

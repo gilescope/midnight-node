@@ -467,9 +467,9 @@ pub struct EventsMetricsCollector<ChainApi: graph::ChainApi> {
 }
 
 impl<ChainApi: graph::ChainApi> Default for EventsMetricsCollector<ChainApi> {
-	fn default() -> Self {
-		Self { metrics_message_sink: None }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<ChainApi: graph::ChainApi> Clone for EventsMetricsCollector<ChainApi> {

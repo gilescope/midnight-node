@@ -112,13 +112,13 @@ where
     pub(crate) fn poll_without_shutdown(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<crate::Result<()>> {
-        Pin::new(self).poll_catch(cx, false).map_ok(|ds| {
-            if let Dispatched::Upgrade(pending) = ds {
-                pending.manual();
-            }
-        })
-    }
+    ) -> Poll<crate::Result<()>> { unreachable!() 
+
+
+
+
+
+}
 
     fn poll_catch(
         &mut self,

@@ -296,13 +296,13 @@ impl NodeData {
     }
 
     #[inline]
-    fn key(&self) -> (ptr::NonNull<()>, TextSize) {
-        let ptr = match &self.green {
-            Green::Node { ptr } => ptr.get().cast(),
-            Green::Token { ptr } => ptr.cast(),
-        };
-        (ptr, self.offset())
-    }
+    fn key(&self) -> (ptr::NonNull<()>, TextSize) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn parent_node(&self) -> Option<SyntaxNode> {
@@ -388,34 +388,34 @@ impl NodeData {
         })
     }
 
-    fn next_sibling_by_kind(&self, matcher: &impl Fn(SyntaxKind) -> bool) -> Option<SyntaxNode> {
-        let siblings = self.green_siblings().enumerate();
-        let index = self.index() as usize;
+    fn next_sibling_by_kind(&self, matcher: &impl Fn(SyntaxKind) -> bool) -> Option<SyntaxNode> { unreachable!() 
 
-        siblings.skip(index + 1).find_map(|(index, child)| {
-            if !matcher(child.as_ref().kind()) {
-                return None;
-            }
-            child.as_ref().into_node().and_then(|green| {
-                let parent = self.parent_node()?;
-                let offset = parent.offset() + child.rel_offset();
-                Some(SyntaxNode::new_child(green, parent, index as u32, offset))
-            })
-        })
-    }
 
-    fn prev_sibling(&self) -> Option<SyntaxNode> {
-        let rev_siblings = self.green_siblings().enumerate().rev();
-        let index = rev_siblings.len().checked_sub(self.index() as usize)?;
 
-        rev_siblings.skip(index).find_map(|(index, child)| {
-            child.as_ref().into_node().and_then(|green| {
-                let parent = self.parent_node()?;
-                let offset = parent.offset() + child.rel_offset();
-                Some(SyntaxNode::new_child(green, parent, index as u32, offset))
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn prev_sibling(&self) -> Option<SyntaxNode> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_sibling_or_token(&self) -> Option<SyntaxElement> {
         let mut siblings = self.green_siblings().enumerate();
@@ -431,122 +431,122 @@ impl NodeData {
     fn next_sibling_or_token_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxElement> {
-        let siblings = self.green_siblings().enumerate();
-        let index = self.index() as usize;
+    ) -> Option<SyntaxElement> { unreachable!() 
 
-        siblings.skip(index + 1).find_map(|(index, child)| {
-            if !matcher(child.as_ref().kind()) {
-                return None;
-            }
-            let parent = self.parent_node()?;
-            let offset = parent.offset() + child.rel_offset();
-            Some(SyntaxElement::new(child.as_ref(), parent, index as u32, offset))
-        })
-    }
 
-    fn prev_sibling_or_token(&self) -> Option<SyntaxElement> {
-        let mut siblings = self.green_siblings().enumerate();
-        let index = self.index().checked_sub(1)? as usize;
 
-        siblings.nth(index).and_then(|(index, child)| {
-            let parent = self.parent_node()?;
-            let offset = parent.offset() + child.rel_offset();
-            Some(SyntaxElement::new(child.as_ref(), parent, index as u32, offset))
-        })
-    }
 
-    fn detach(&self) {
-        assert!(self.mutable);
-        assert!(self.rc.get() > 0);
-        let parent_ptr = match self.parent.take() {
-            Some(parent) => parent,
-            None => return,
-        };
 
-        sll::adjust(self, self.index() + 1, Delta::Sub(1));
-        let parent = unsafe { parent_ptr.as_ref() };
-        sll::unlink(&parent.first, self);
 
-        // Add strong ref to green
-        match self.green().to_owned() {
-            NodeOrToken::Node(it) => {
-                GreenNode::into_raw(it);
-            }
-            NodeOrToken::Token(it) => {
-                GreenToken::into_raw(it);
-            }
-        }
 
-        match parent.green() {
-            NodeOrToken::Node(green) => {
-                let green = green.remove_child(self.index() as usize);
-                unsafe { parent.respine(green) }
-            }
-            NodeOrToken::Token(_) => unreachable!(),
-        }
 
-        if parent.dec_rc() {
-            unsafe { free(parent_ptr) }
-        }
-    }
-    fn attach_child(&self, index: usize, child: &NodeData) {
-        assert!(self.mutable && child.mutable && child.parent().is_none());
-        assert!(self.rc.get() > 0 && child.rc.get() > 0);
 
-        child.index.set(index as u32);
-        child.parent.set(Some(self.into()));
-        self.inc_rc();
 
-        if !self.first.get().is_null() {
-            sll::adjust(unsafe { &*self.first.get() }, index as u32, Delta::Add(1));
-        }
 
-        match sll::link(&self.first, child) {
-            sll::AddToSllResult::AlreadyInSll(_) => {
-                panic!("Child already in sorted linked list")
-            }
-            it => it.add_to_sll(child),
-        }
+}
 
-        match self.green() {
-            NodeOrToken::Node(green) => {
-                // Child is root, so it owns the green node. Steal it!
-                let child_green = match &child.green {
-                    Green::Node { ptr } => unsafe { GreenNode::from_raw(ptr.get()).into() },
-                    Green::Token { ptr } => unsafe { GreenToken::from_raw(*ptr).into() },
-                };
+    fn prev_sibling_or_token(&self) -> Option<SyntaxElement> { unreachable!() 
 
-                let green = green.insert_child(index, child_green);
-                unsafe { self.respine(green) };
-            }
-            NodeOrToken::Token(_) => unreachable!(),
-        }
-    }
-    unsafe fn respine(&self, mut new_green: GreenNode) {
-        let mut node = self;
-        loop {
-            let old_green = match &node.green {
-                Green::Node { ptr } => ptr.replace(ptr::NonNull::from(&*new_green)),
-                Green::Token { .. } => unreachable!(),
-            };
-            match node.parent() {
-                Some(parent) => match parent.green() {
-                    NodeOrToken::Node(parent_green) => {
-                        new_green =
-                            parent_green.replace_child(node.index() as usize, new_green.into());
-                        node = parent;
-                    }
-                    _ => unreachable!(),
-                },
-                None => {
-                    mem::forget(new_green);
-                    let _ = GreenNode::from_raw(old_green);
-                    break;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn detach(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn attach_child(&self, index: usize, child: &NodeData) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    unsafe fn respine(&self, mut new_green: GreenNode) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SyntaxNode {
@@ -556,11 +556,11 @@ impl SyntaxNode {
         SyntaxNode { ptr: NodeData::new(None, 0, 0.into(), green, false) }
     }
 
-    pub fn new_root_mut(green: GreenNode) -> SyntaxNode {
-        let green = GreenNode::into_raw(green);
-        let green = Green::Node { ptr: Cell::new(green) };
-        SyntaxNode { ptr: NodeData::new(None, 0, 0.into(), green, true) }
-    }
+    pub fn new_root_mut(green: GreenNode) -> SyntaxNode { unreachable!() 
+
+
+
+}
 
     fn new_child(
         green: &GreenNodeData,
@@ -573,24 +573,24 @@ impl SyntaxNode {
         SyntaxNode { ptr: NodeData::new(Some(parent), index, offset, green, mutable) }
     }
 
-    pub fn is_mutable(&self) -> bool {
-        self.data().mutable
-    }
+    pub fn is_mutable(&self) -> bool { unreachable!() 
 
-    pub fn clone_for_update(&self) -> SyntaxNode {
-        assert!(!self.data().mutable);
-        match self.parent() {
-            Some(parent) => {
-                let parent = parent.clone_for_update();
-                SyntaxNode::new_child(self.green_ref(), parent, self.data().index(), self.offset())
-            }
-            None => SyntaxNode::new_root_mut(self.green_ref().to_owned()),
-        }
-    }
+}
 
-    pub fn clone_subtree(&self) -> SyntaxNode {
-        SyntaxNode::new_root(self.green().into())
-    }
+    pub fn clone_for_update(&self) -> SyntaxNode { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub fn clone_subtree(&self) -> SyntaxNode { unreachable!() 
+
+}
 
     #[inline]
     fn data(&self) -> &NodeData {
@@ -611,18 +611,18 @@ impl SyntaxNode {
         ret
     }
 
-    pub fn replace_with(&self, replacement: GreenNode) -> GreenNode {
-        assert_eq!(self.kind(), replacement.kind());
-        match &self.parent() {
-            None => replacement,
-            Some(parent) => {
-                let new_parent = parent
-                    .green_ref()
-                    .replace_child(self.data().index() as usize, replacement.into());
-                parent.replace_with(new_parent)
-            }
-        }
-    }
+    pub fn replace_with(&self, replacement: GreenNode) -> GreenNode { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn kind(&self) -> SyntaxKind {
@@ -640,14 +640,14 @@ impl SyntaxNode {
     }
 
     #[inline]
-    pub fn index(&self) -> usize {
-        self.data().index() as usize
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    pub fn text(&self) -> SyntaxText {
-        SyntaxText::new(self.clone())
-    }
+    pub fn text(&self) -> SyntaxText { unreachable!() 
+
+}
 
     #[inline]
     pub fn green(&self) -> Cow<'_, GreenNodeData> {
@@ -663,9 +663,9 @@ impl SyntaxNode {
     }
 
     #[inline]
-    pub fn parent(&self) -> Option<SyntaxNode> {
-        self.data().parent_node()
-    }
+    pub fn parent(&self) -> Option<SyntaxNode> { unreachable!() 
+
+}
 
     #[inline]
     pub fn ancestors(&self) -> impl Iterator<Item = SyntaxNode> {
@@ -695,34 +695,34 @@ impl SyntaxNode {
         })
     }
 
-    pub fn first_child_by_kind(&self, matcher: &impl Fn(SyntaxKind) -> bool) -> Option<SyntaxNode> {
-        self.green_ref().children().raw.enumerate().find_map(|(index, child)| {
-            if !matcher(child.as_ref().kind()) {
-                return None;
-            }
-            child.as_ref().into_node().map(|green| {
-                SyntaxNode::new_child(
-                    green,
-                    self.clone(),
-                    index as u32,
-                    self.offset() + child.rel_offset(),
-                )
-            })
-        })
-    }
+    pub fn first_child_by_kind(&self, matcher: &impl Fn(SyntaxKind) -> bool) -> Option<SyntaxNode> { unreachable!() 
 
-    pub fn last_child(&self) -> Option<SyntaxNode> {
-        self.green_ref().children().raw.enumerate().rev().find_map(|(index, child)| {
-            child.as_ref().into_node().map(|green| {
-                SyntaxNode::new_child(
-                    green,
-                    self.clone(),
-                    index as u32,
-                    self.offset() + child.rel_offset(),
-                )
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn last_child(&self) -> Option<SyntaxNode> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn first_child_or_token(&self) -> Option<SyntaxElement> {
         self.green_ref().children().raw.next().map(|child| {
@@ -733,30 +733,30 @@ impl SyntaxNode {
     pub fn first_child_or_token_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxElement> {
-        self.green_ref().children().raw.enumerate().find_map(|(index, child)| {
-            if !matcher(child.as_ref().kind()) {
-                return None;
-            }
-            Some(SyntaxElement::new(
-                child.as_ref(),
-                self.clone(),
-                index as u32,
-                self.offset() + child.rel_offset(),
-            ))
-        })
-    }
+    ) -> Option<SyntaxElement> { unreachable!() 
 
-    pub fn last_child_or_token(&self) -> Option<SyntaxElement> {
-        self.green_ref().children().raw.enumerate().next_back().map(|(index, child)| {
-            SyntaxElement::new(
-                child.as_ref(),
-                self.clone(),
-                index as u32,
-                self.offset() + child.rel_offset(),
-            )
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn last_child_or_token(&self) -> Option<SyntaxElement> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     // if possible (i.e. unshared), consume self and advance it to point to the next sibling
     // this way, we can reuse the previously allocated buffer
@@ -803,13 +803,13 @@ impl SyntaxNode {
     pub fn next_sibling_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxNode> {
-        self.data().next_sibling_by_kind(matcher)
-    }
+    ) -> Option<SyntaxNode> { unreachable!() 
 
-    pub fn prev_sibling(&self) -> Option<SyntaxNode> {
-        self.data().prev_sibling()
-    }
+}
+
+    pub fn prev_sibling(&self) -> Option<SyntaxNode> { unreachable!() 
+
+}
 
     pub fn next_sibling_or_token(&self) -> Option<SyntaxElement> {
         self.data().next_sibling_or_token()
@@ -818,20 +818,20 @@ impl SyntaxNode {
     pub fn next_sibling_or_token_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxElement> {
-        self.data().next_sibling_or_token_by_kind(matcher)
-    }
+    ) -> Option<SyntaxElement> { unreachable!() 
 
-    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> {
-        self.data().prev_sibling_or_token()
-    }
+}
+
+    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> { unreachable!() 
+
+}
 
     pub fn first_token(&self) -> Option<SyntaxToken> {
         self.first_child_or_token()?.first_token()
     }
-    pub fn last_token(&self) -> Option<SyntaxToken> {
-        self.last_child_or_token()?.last_token()
-    }
+    pub fn last_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 
     #[inline]
     pub fn siblings(&self, direction: Direction) -> impl Iterator<Item = SyntaxNode> {
@@ -870,110 +870,110 @@ impl SyntaxNode {
     }
 
     #[inline]
-    pub fn preorder(&self) -> Preorder {
-        Preorder::new(self.clone())
-    }
+    pub fn preorder(&self) -> Preorder { unreachable!() 
+
+}
 
     #[inline]
-    pub fn preorder_with_tokens(&self) -> PreorderWithTokens {
-        PreorderWithTokens::new(self.clone())
-    }
+    pub fn preorder_with_tokens(&self) -> PreorderWithTokens { unreachable!() 
 
-    pub fn token_at_offset(&self, offset: TextSize) -> TokenAtOffset<SyntaxToken> {
-        // TODO: this could be faster if we first drill-down to node, and only
-        // then switch to token search. We should also replace explicit
-        // recursion with a loop.
-        let range = self.text_range();
-        assert!(
-            range.start() <= offset && offset <= range.end(),
-            "Bad offset: range {:?} offset {:?}",
-            range,
-            offset
-        );
-        if range.is_empty() {
-            return TokenAtOffset::None;
-        }
+}
 
-        let mut children = self.children_with_tokens().filter(|child| {
-            let child_range = child.text_range();
-            !child_range.is_empty()
-                && (child_range.start() <= offset && offset <= child_range.end())
-        });
+    pub fn token_at_offset(&self, offset: TextSize) -> TokenAtOffset<SyntaxToken> { unreachable!() 
 
-        let left = children.next().unwrap();
-        let right = children.next();
-        assert!(children.next().is_none());
 
-        if let Some(right) = right {
-            match (left.token_at_offset(offset), right.token_at_offset(offset)) {
-                (TokenAtOffset::Single(left), TokenAtOffset::Single(right)) => {
-                    TokenAtOffset::Between(left, right)
-                }
-                _ => unreachable!(),
-            }
-        } else {
-            left.token_at_offset(offset)
-        }
-    }
 
-    pub fn covering_element(&self, range: TextRange) -> SyntaxElement {
-        let mut res: SyntaxElement = self.clone().into();
-        loop {
-            assert!(
-                res.text_range().contains_range(range),
-                "Bad range: node range {:?}, range {:?}",
-                res.text_range(),
-                range,
-            );
-            res = match &res {
-                NodeOrToken::Token(_) => return res,
-                NodeOrToken::Node(node) => match node.child_or_token_at_range(range) {
-                    Some(it) => it,
-                    None => return res,
-                },
-            };
-        }
-    }
 
-    pub fn child_or_token_at_range(&self, range: TextRange) -> Option<SyntaxElement> {
-        let rel_range = range - self.offset();
-        self.green_ref().child_at_range(rel_range).map(|(index, rel_offset, green)| {
-            SyntaxElement::new(green, self.clone(), index as u32, self.offset() + rel_offset)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn covering_element(&self, range: TextRange) -> SyntaxElement { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn child_or_token_at_range(&self, range: TextRange) -> Option<SyntaxElement> { unreachable!() 
+
+
+
+
+}
 
     pub fn splice_children<I: IntoIterator<Item = SyntaxElement>>(
         &self,
         to_delete: Range<usize>,
         to_insert: I,
-    ) {
-        assert!(self.data().mutable, "immutable tree: {}", self);
-        for (i, child) in self.children_with_tokens().enumerate() {
-            if to_delete.contains(&i) {
-                child.detach();
-            }
-        }
-        let mut index = to_delete.start;
-        for child in to_insert {
-            self.attach_child(index, child);
-            index += 1;
-        }
-    }
+    ) { unreachable!() 
 
-    pub fn detach(&self) {
-        assert!(self.data().mutable, "immutable tree: {}", self);
-        self.data().detach()
-    }
 
-    fn attach_child(&self, index: usize, child: SyntaxElement) {
-        assert!(self.data().mutable, "immutable tree: {}", self);
-        child.detach();
-        let data = match &child {
-            NodeOrToken::Node(it) => it.data(),
-            NodeOrToken::Token(it) => it.data(),
-        };
-        self.data().attach_child(index, data)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn detach(&self) { unreachable!() 
+
+
+}
+
+    fn attach_child(&self, index: usize, child: SyntaxElement) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl SyntaxToken {
@@ -1007,14 +1007,14 @@ impl SyntaxToken {
         ret
     }
 
-    pub fn replace_with(&self, replacement: GreenToken) -> GreenNode {
-        assert_eq!(self.kind(), replacement.kind());
-        let parent = self.parent().unwrap();
-        let me: u32 = self.data().index();
+    pub fn replace_with(&self, replacement: GreenToken) -> GreenNode { unreachable!() 
 
-        let new_parent = parent.green_ref().replace_child(me as usize, replacement.into());
-        parent.replace_with(new_parent)
-    }
+
+
+
+
+
+}
 
     #[inline]
     pub fn kind(&self) -> SyntaxKind {
@@ -1022,14 +1022,14 @@ impl SyntaxToken {
     }
 
     #[inline]
-    pub fn text_range(&self) -> TextRange {
-        self.data().text_range()
-    }
+    pub fn text_range(&self) -> TextRange { unreachable!() 
+
+}
 
     #[inline]
-    pub fn index(&self) -> usize {
-        self.data().index() as usize
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
     pub fn text(&self) -> &str {
@@ -1047,14 +1047,14 @@ impl SyntaxToken {
     }
 
     #[inline]
-    pub fn green(&self) -> &GreenTokenData {
-        self.data().green().into_token().unwrap()
-    }
+    pub fn green(&self) -> &GreenTokenData { unreachable!() 
+
+}
 
     #[inline]
-    pub fn parent(&self) -> Option<SyntaxNode> {
-        self.data().parent_node()
-    }
+    pub fn parent(&self) -> Option<SyntaxNode> { unreachable!() 
+
+}
 
     #[inline]
     pub fn ancestors(&self) -> impl Iterator<Item = SyntaxNode> {
@@ -1068,13 +1068,13 @@ impl SyntaxToken {
     pub fn next_sibling_or_token_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxElement> {
-        self.data().next_sibling_or_token_by_kind(matcher)
-    }
+    ) -> Option<SyntaxElement> { unreachable!() 
 
-    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> {
-        self.data().prev_sibling_or_token()
-    }
+}
+
+    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> { unreachable!() 
+
+}
 
     #[inline]
     pub fn siblings_with_tokens(
@@ -1088,29 +1088,29 @@ impl SyntaxToken {
         })
     }
 
-    pub fn next_token(&self) -> Option<SyntaxToken> {
-        match self.next_sibling_or_token() {
-            Some(element) => element.first_token(),
-            None => self
-                .ancestors()
-                .find_map(|it| it.next_sibling_or_token())
-                .and_then(|element| element.first_token()),
-        }
-    }
-    pub fn prev_token(&self) -> Option<SyntaxToken> {
-        match self.prev_sibling_or_token() {
-            Some(element) => element.last_token(),
-            None => self
-                .ancestors()
-                .find_map(|it| it.prev_sibling_or_token())
-                .and_then(|element| element.last_token()),
-        }
-    }
+    pub fn next_token(&self) -> Option<SyntaxToken> { unreachable!() 
 
-    pub fn detach(&self) {
-        assert!(self.data().mutable, "immutable tree: {}", self);
-        self.data().detach()
-    }
+
+
+
+
+
+
+}
+    pub fn prev_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn detach(&self) { unreachable!() 
+
+
+}
 }
 
 impl SyntaxElement {
@@ -1131,36 +1131,36 @@ impl SyntaxElement {
     }
 
     #[inline]
-    pub fn text_range(&self) -> TextRange {
-        match self {
-            NodeOrToken::Node(it) => it.text_range(),
-            NodeOrToken::Token(it) => it.text_range(),
-        }
-    }
+    pub fn text_range(&self) -> TextRange { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn index(&self) -> usize {
-        match self {
-            NodeOrToken::Node(it) => it.index(),
-            NodeOrToken::Token(it) => it.index(),
-        }
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn kind(&self) -> SyntaxKind {
-        match self {
-            NodeOrToken::Node(it) => it.kind(),
-            NodeOrToken::Token(it) => it.kind(),
-        }
-    }
+    pub fn kind(&self) -> SyntaxKind { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn parent(&self) -> Option<SyntaxNode> {
-        match self {
-            NodeOrToken::Node(it) => it.parent(),
-            NodeOrToken::Token(it) => it.parent(),
-        }
-    }
+    pub fn parent(&self) -> Option<SyntaxNode> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn ancestors(&self) -> impl Iterator<Item = SyntaxNode> {
@@ -1177,12 +1177,12 @@ impl SyntaxElement {
             NodeOrToken::Token(it) => Some(it.clone()),
         }
     }
-    pub fn last_token(&self) -> Option<SyntaxToken> {
-        match self {
-            NodeOrToken::Node(it) => it.last_token(),
-            NodeOrToken::Token(it) => Some(it.clone()),
-        }
-    }
+    pub fn last_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+
+
+
+}
 
     pub fn next_sibling_or_token(&self) -> Option<SyntaxElement> {
         match self {
@@ -1248,34 +1248,34 @@ impl SyntaxElement {
     pub fn next_sibling_or_token_by_kind(
         &self,
         matcher: &impl Fn(SyntaxKind) -> bool,
-    ) -> Option<SyntaxElement> {
-        match self {
-            NodeOrToken::Node(it) => it.next_sibling_or_token_by_kind(matcher),
-            NodeOrToken::Token(it) => it.next_sibling_or_token_by_kind(matcher),
-        }
-    }
+    ) -> Option<SyntaxElement> { unreachable!() 
 
-    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> {
-        match self {
-            NodeOrToken::Node(it) => it.prev_sibling_or_token(),
-            NodeOrToken::Token(it) => it.prev_sibling_or_token(),
-        }
-    }
 
-    fn token_at_offset(&self, offset: TextSize) -> TokenAtOffset<SyntaxToken> {
-        assert!(self.text_range().start() <= offset && offset <= self.text_range().end());
-        match self {
-            NodeOrToken::Token(token) => TokenAtOffset::Single(token.clone()),
-            NodeOrToken::Node(node) => node.token_at_offset(offset),
-        }
-    }
 
-    pub fn detach(&self) {
-        match self {
-            NodeOrToken::Node(it) => it.detach(),
-            NodeOrToken::Token(it) => it.detach(),
-        }
-    }
+
+}
+
+    pub fn prev_sibling_or_token(&self) -> Option<SyntaxElement> { unreachable!() 
+
+
+
+
+}
+
+    fn token_at_offset(&self, offset: TextSize) -> TokenAtOffset<SyntaxToken> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn detach(&self) { unreachable!() 
+
+
+
+
+}
 }
 
 // region: impls
@@ -1283,61 +1283,61 @@ impl SyntaxElement {
 // Identity semantics for hash & eq
 impl PartialEq for SyntaxNode {
     #[inline]
-    fn eq(&self, other: &SyntaxNode) -> bool {
-        self.data().key() == other.data().key()
-    }
+    fn eq(&self, other: &SyntaxNode) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for SyntaxNode {}
 
 impl Hash for SyntaxNode {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.data().key().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for SyntaxNode {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SyntaxNode")
-            .field("kind", &self.kind())
-            .field("text_range", &self.text_range())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for SyntaxNode {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.preorder_with_tokens()
-            .filter_map(|event| match event {
-                WalkEvent::Enter(NodeOrToken::Token(token)) => Some(token),
-                _ => None,
-            })
-            .try_for_each(|it| fmt::Display::fmt(&it, f))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Identity semantics for hash & eq
 impl PartialEq for SyntaxToken {
     #[inline]
-    fn eq(&self, other: &SyntaxToken) -> bool {
-        self.data().key() == other.data().key()
-    }
+    fn eq(&self, other: &SyntaxToken) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for SyntaxToken {}
 
 impl Hash for SyntaxToken {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.data().key().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl fmt::Display for SyntaxToken {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self.text(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<SyntaxNode> for SyntaxElement {
@@ -1370,22 +1370,22 @@ impl SyntaxNodeChildren {
         SyntaxNodeChildren { parent, next: None, next_initialized: false }
     }
 
-    pub fn by_kind<F: Fn(SyntaxKind) -> bool>(self, matcher: F) -> SyntaxNodeChildrenByKind<F> {
-        if !self.next_initialized {
-            SyntaxNodeChildrenByKind { next: self.parent.first_child_by_kind(&matcher), matcher }
-        } else {
-            SyntaxNodeChildrenByKind {
-                next: self.next.and_then(|node| {
-                    if matcher(node.kind()) {
-                        Some(node)
-                    } else {
-                        node.next_sibling_by_kind(&matcher)
-                    }
-                }),
-                matcher,
-            }
-        }
-    }
+    pub fn by_kind<F: Fn(SyntaxKind) -> bool>(self, matcher: F) -> SyntaxNodeChildrenByKind<F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for SyntaxNodeChildren {
@@ -1410,12 +1410,12 @@ pub struct SyntaxNodeChildrenByKind<F: Fn(SyntaxKind) -> bool> {
 
 impl<F: Fn(SyntaxKind) -> bool> Iterator for SyntaxNodeChildrenByKind<F> {
     type Item = SyntaxNode;
-    fn next(&mut self) -> Option<SyntaxNode> {
-        self.next.take().map(|next| {
-            self.next = next.next_sibling_by_kind(&self.matcher);
-            next
-        })
-    }
+    fn next(&mut self) -> Option<SyntaxNode> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -1430,25 +1430,25 @@ impl SyntaxElementChildren {
         SyntaxElementChildren { parent, next: None, next_initialized: false }
     }
 
-    pub fn by_kind<F: Fn(SyntaxKind) -> bool>(self, matcher: F) -> SyntaxElementChildrenByKind<F> {
-        if !self.next_initialized {
-            SyntaxElementChildrenByKind {
-                next: self.parent.first_child_or_token_by_kind(&matcher),
-                matcher,
-            }
-        } else {
-            SyntaxElementChildrenByKind {
-                next: self.next.and_then(|node| {
-                    if matcher(node.kind()) {
-                        Some(node)
-                    } else {
-                        node.next_sibling_or_token_by_kind(&matcher)
-                    }
-                }),
-                matcher,
-            }
-        }
-    }
+    pub fn by_kind<F: Fn(SyntaxKind) -> bool>(self, matcher: F) -> SyntaxElementChildrenByKind<F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for SyntaxElementChildren {
@@ -1473,12 +1473,12 @@ pub struct SyntaxElementChildrenByKind<F: Fn(SyntaxKind) -> bool> {
 
 impl<F: Fn(SyntaxKind) -> bool> Iterator for SyntaxElementChildrenByKind<F> {
     type Item = SyntaxElement;
-    fn next(&mut self) -> Option<SyntaxElement> {
-        self.next.take().map(|next| {
-            self.next = next.next_sibling_or_token_by_kind(&self.matcher);
-            next
-        })
-    }
+    fn next(&mut self) -> Option<SyntaxElement> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct Preorder {
@@ -1488,52 +1488,52 @@ pub struct Preorder {
 }
 
 impl Preorder {
-    fn new(start: SyntaxNode) -> Preorder {
-        let next = Some(WalkEvent::Enter(start.clone()));
-        Preorder { start, next, skip_subtree: false }
-    }
+    fn new(start: SyntaxNode) -> Preorder { unreachable!() 
 
-    pub fn skip_subtree(&mut self) {
-        self.skip_subtree = true;
-    }
+
+}
+
+    pub fn skip_subtree(&mut self) { unreachable!() 
+
+}
 
     #[cold]
-    fn do_skip(&mut self) {
-        self.next = self.next.take().map(|next| match next {
-            WalkEvent::Enter(first_child) => WalkEvent::Leave(first_child.parent().unwrap()),
-            WalkEvent::Leave(parent) => WalkEvent::Leave(parent),
-        })
-    }
+    fn do_skip(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Iterator for Preorder {
     type Item = WalkEvent<SyntaxNode>;
 
-    fn next(&mut self) -> Option<WalkEvent<SyntaxNode>> {
-        if self.skip_subtree {
-            self.do_skip();
-            self.skip_subtree = false;
-        }
-        let next = self.next.take();
-        self.next = next.as_ref().and_then(|next| {
-            Some(match next {
-                WalkEvent::Enter(node) => match node.first_child() {
-                    Some(child) => WalkEvent::Enter(child),
-                    None => WalkEvent::Leave(node.clone()),
-                },
-                WalkEvent::Leave(node) => {
-                    if node == &self.start {
-                        return None;
-                    }
-                    match node.next_sibling() {
-                        Some(sibling) => WalkEvent::Enter(sibling),
-                        None => WalkEvent::Leave(node.parent()?),
-                    }
-                }
-            })
-        });
-        next
-    }
+    fn next(&mut self) -> Option<WalkEvent<SyntaxNode>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct PreorderWithTokens {
@@ -1543,50 +1543,50 @@ pub struct PreorderWithTokens {
 }
 
 impl PreorderWithTokens {
-    fn new(start: SyntaxNode) -> PreorderWithTokens {
-        let next = Some(WalkEvent::Enter(start.clone().into()));
-        PreorderWithTokens { start: start.into(), next, skip_subtree: false }
-    }
+    fn new(start: SyntaxNode) -> PreorderWithTokens { unreachable!() 
 
-    pub fn skip_subtree(&mut self) {
-        self.skip_subtree = true;
-    }
+
+}
+
+    pub fn skip_subtree(&mut self) { unreachable!() 
+
+}
 
     #[cold]
-    fn do_skip(&mut self) {
-        self.next = self.next.take().map(|next| match next {
-            WalkEvent::Enter(first_child) => WalkEvent::Leave(first_child.parent().unwrap().into()),
-            WalkEvent::Leave(parent) => WalkEvent::Leave(parent),
-        })
-    }
+    fn do_skip(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Iterator for PreorderWithTokens {
     type Item = WalkEvent<SyntaxElement>;
 
-    fn next(&mut self) -> Option<WalkEvent<SyntaxElement>> {
-        if self.skip_subtree {
-            self.do_skip();
-            self.skip_subtree = false;
-        }
-        let next = self.next.take();
-        self.next = next.as_ref().and_then(|next| {
-            Some(match next {
-                WalkEvent::Enter(el) => match el {
-                    NodeOrToken::Node(node) => match node.first_child_or_token() {
-                        Some(child) => WalkEvent::Enter(child),
-                        None => WalkEvent::Leave(node.clone().into()),
-                    },
-                    NodeOrToken::Token(token) => WalkEvent::Leave(token.clone().into()),
-                },
-                WalkEvent::Leave(el) if el == &self.start => return None,
-                WalkEvent::Leave(el) => match el.next_sibling_or_token() {
-                    Some(sibling) => WalkEvent::Enter(sibling),
-                    None => WalkEvent::Leave(el.parent()?.into()),
-                },
-            })
-        });
-        next
-    }
+    fn next(&mut self) -> Option<WalkEvent<SyntaxElement>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 // endregion

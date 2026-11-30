@@ -113,75 +113,75 @@ impl<T: WasmModuleResources> FuncValidator<T> {
     ///
     /// You may not end up using this in final implementations because you'll
     /// often want to interleave validation with parsing.
-    pub fn validate(&mut self, body: &FunctionBody<'_>) -> Result<()> {
-        let mut reader = body.get_binary_reader();
-        self.read_locals(&mut reader)?;
-        #[cfg(feature = "features")]
-        {
-            reader.set_features(self.validator.features);
-        }
-        while !reader.eof() {
-            // In a debug build, verify that the validator's pops and pushes to and from
-            // the operand stack match the operator's arity.
-            #[cfg(debug_assertions)]
-            let (ops_before, arity) = {
-                let op = reader.peek_operator(&self.visitor(reader.original_position()))?;
-                let arity = op.operator_arity(&self.visitor(reader.original_position()));
-                (reader.clone(), arity)
-            };
+    pub fn validate(&mut self, body: &FunctionBody<'_>) -> Result<()> { unreachable!() 
 
-            reader.visit_operator(&mut self.visitor(reader.original_position()))??;
 
-            #[cfg(debug_assertions)]
-            {
-                let (params, results) = arity.ok_or(format_err!(
-                    reader.original_position(),
-                    "could not calculate operator arity"
-                ))?;
 
-                // Analyze the log to determine the actual, externally visible
-                // pop/push count. This allows us to hide the fact that we might
-                // push and then pop a temporary while validating an
-                // instruction, which shouldn't be visible from the outside.
-                let mut pop_count = 0;
-                let mut push_count = 0;
-                for op in self.validator.pop_push_log.drain(..) {
-                    match op {
-                        true => push_count += 1,
-                        false if push_count > 0 => push_count -= 1,
-                        false => pop_count += 1,
-                    }
-                }
 
-                if pop_count != params || push_count != results {
-                    panic!(
-                        "\
-arity mismatch in validation
-    operator: {:?}
-    expected: {params} -> {results}
-    got       {pop_count} -> {push_count}",
-                        ops_before.peek_operator(&self.visitor(ops_before.original_position()))?,
-                    );
-                }
-            }
-        }
-        reader.finish_expression(&self.visitor(reader.original_position()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads the local definitions from the given `BinaryReader`, often sourced
     /// from a `FunctionBody`.
     ///
     /// This function will automatically advance the `BinaryReader` forward,
     /// leaving reading operators up to the caller afterwards.
-    pub fn read_locals(&mut self, reader: &mut BinaryReader<'_>) -> Result<()> {
-        for _ in 0..reader.read_var_u32()? {
-            let offset = reader.original_position();
-            let cnt = reader.read()?;
-            let ty = reader.read()?;
-            self.define_locals(offset, cnt, ty)?;
-        }
-        Ok(())
-    }
+    pub fn read_locals(&mut self, reader: &mut BinaryReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Defines locals into this validator.
     ///
@@ -251,27 +251,27 @@ arity mismatch in validation
 
     /// The index of the function within the module's function index space that
     /// is being validated.
-    pub fn index(&self) -> u32 {
-        self.index
-    }
+    pub fn index(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the number of defined local variables in the function.
-    pub fn len_locals(&self) -> u32 {
-        self.validator.locals.len_locals()
-    }
+    pub fn len_locals(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the type of the local variable at the given `index` if any.
-    pub fn get_local_type(&self, index: u32) -> Option<ValType> {
-        self.validator.locals.get(index)
-    }
+    pub fn get_local_type(&self, index: u32) -> Option<ValType> { unreachable!() 
+
+}
 
     /// Get the current height of the operand stack.
     ///
     /// This returns the height of the whole operand stack for this function,
     /// not just for the current control frame.
-    pub fn operand_stack_height(&self) -> u32 {
-        self.validator.operand_stack_height() as u32
-    }
+    pub fn operand_stack_height(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the optional value type of the value operand at the given
     /// `depth` from the top of the operand stack.
@@ -291,9 +291,9 @@ arity mismatch in validation
     ///
     /// This returns the height of the whole control stack for this function,
     /// not just for the current control frame.
-    pub fn control_stack_height(&self) -> u32 {
-        self.validator.control_stack_height() as u32
-    }
+    pub fn control_stack_height(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns a shared reference to the control flow [`Frame`] of the
     /// control flow stack at the given `depth` if any.
@@ -303,9 +303,9 @@ arity mismatch in validation
     /// # Note
     ///
     /// A `depth` of 0 will refer to the last frame on the stack.
-    pub fn get_control_frame(&self, depth: usize) -> Option<&Frame> {
-        self.validator.get_frame(depth)
-    }
+    pub fn get_control_frame(&self, depth: usize) -> Option<&Frame> { unreachable!() 
+
+}
 
     /// Consumes this validator and returns the underlying allocations that
     /// were used during the validation process.
@@ -313,9 +313,9 @@ arity mismatch in validation
     /// The returned value here can be paired with
     /// [`FuncToValidate::into_validator`] to reuse the allocations already
     /// created by this validator.
-    pub fn into_allocations(self) -> FuncValidatorAllocations {
-        FuncValidatorAllocations(self.validator.into_allocations())
-    }
+    pub fn into_allocations(self) -> FuncValidatorAllocations { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

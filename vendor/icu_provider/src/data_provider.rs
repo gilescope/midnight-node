@@ -28,9 +28,9 @@ where
     P: DataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (*self).load(req)
-    }
+    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -40,9 +40,9 @@ where
     P: DataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (**self).load(req)
-    }
+    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -52,9 +52,9 @@ where
     P: DataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (**self).load(req)
-    }
+    fn load(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -89,9 +89,9 @@ where
     P: DryDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> {
-        (*self).dry_load(req)
-    }
+    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -101,9 +101,9 @@ where
     P: DryDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> {
-        (**self).dry_load(req)
-    }
+    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -113,9 +113,9 @@ where
     P: DryDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> {
-        (**self).dry_load(req)
-    }
+    fn dry_load(&self, req: DataRequest) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -171,9 +171,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponse<M>, DataError> {
-        (*self).load_data(marker, req)
-    }
+    ) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -187,9 +187,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponse<M>, DataError> {
-        (**self).load_data(marker, req)
-    }
+    ) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -203,9 +203,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponse<M>, DataError> {
-        (**self).load_data(marker, req)
-    }
+    ) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -252,9 +252,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponseMetadata, DataError> {
-        (*self).dry_load_data(marker, req)
-    }
+    ) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -268,9 +268,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponseMetadata, DataError> {
-        (**self).dry_load_data(marker, req)
-    }
+    ) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -284,9 +284,9 @@ where
         &self,
         marker: DataMarkerInfo,
         req: DataRequest,
-    ) -> Result<DataResponseMetadata, DataError> {
-        (**self).dry_load_data(marker, req)
-    }
+    ) -> Result<DataResponseMetadata, DataError> { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -330,9 +330,9 @@ where
     fn iter_ids_for_marker(
         &self,
         marker: DataMarkerInfo,
-    ) -> Result<alloc::collections::BTreeSet<DataIdentifierCow<'_>>, DataError> {
-        (**self).iter_ids_for_marker(marker)
-    }
+    ) -> Result<alloc::collections::BTreeSet<DataIdentifierCow<'_>>, DataError> { unreachable!() 
+
+}
 }
 
 /// A data provider that loads data for a specific data type.
@@ -362,13 +362,13 @@ where
     P: BoundDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (*self).load_bound(req)
-    }
+    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
     #[inline]
-    fn bound_marker(&self) -> DataMarkerInfo {
-        (*self).bound_marker()
-    }
+    fn bound_marker(&self) -> DataMarkerInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -378,13 +378,13 @@ where
     P: BoundDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (**self).load_bound(req)
-    }
+    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
     #[inline]
-    fn bound_marker(&self) -> DataMarkerInfo {
-        (**self).bound_marker()
-    }
+    fn bound_marker(&self) -> DataMarkerInfo { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -394,13 +394,13 @@ where
     P: BoundDataProvider<M> + ?Sized,
 {
     #[inline]
-    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> {
-        (**self).load_bound(req)
-    }
+    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M>, DataError> { unreachable!() 
+
+}
     #[inline]
-    fn bound_marker(&self) -> DataMarkerInfo {
-        (**self).bound_marker()
-    }
+    fn bound_marker(&self) -> DataMarkerInfo { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -451,13 +451,13 @@ where
     P: DataProvider<M>,
 {
     #[inline]
-    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M0>, DataError> {
-        self.inner.load(req).map(DataResponse::cast)
-    }
+    fn load_bound(&self, req: DataRequest) -> Result<DataResponse<M0>, DataError> { unreachable!() 
+
+}
     #[inline]
-    fn bound_marker(&self) -> DataMarkerInfo {
-        M::INFO
-    }
+    fn bound_marker(&self) -> DataMarkerInfo { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

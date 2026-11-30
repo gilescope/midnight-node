@@ -84,20 +84,20 @@ where
     /// Use [`poll_fn`](https://docs.rs/futures/0.1.25/futures/future/fn.poll_fn.html)
     /// and [`try_ready!`](https://docs.rs/futures/0.1.25/futures/macro.try_ready.html)
     /// to work with this function; or use the `without_shutdown` wrapper.
-    pub fn poll_without_shutdown(&mut self, cx: &mut Context<'_>) -> Poll<crate::Result<()>> {
-        self.inner.poll_without_shutdown(cx)
-    }
+    pub fn poll_without_shutdown(&mut self, cx: &mut Context<'_>) -> Poll<crate::Result<()>> { unreachable!() 
+
+}
 
     /// Prevent shutdown of the underlying IO object at the end of service the request,
     /// instead run `into_parts`. This is a convenience wrapper over `poll_without_shutdown`.
-    pub async fn without_shutdown(self) -> crate::Result<Parts<T>> {
-        let mut conn = Some(self);
-        crate::common::future::poll_fn(move |cx| -> Poll<crate::Result<Parts<T>>> {
-            ready!(conn.as_mut().unwrap().poll_without_shutdown(cx))?;
-            Poll::Ready(Ok(conn.take().unwrap().into_parts()))
-        })
-        .await
-    }
+    pub async fn without_shutdown(self) -> crate::Result<Parts<T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A builder to configure an HTTP connection.
@@ -130,8 +130,8 @@ where
     B: Body + 'static,
     B::Data: Send,
     B::Error: Into<Box<dyn StdError + Send + Sync>>,
-{
-    Builder::new().handshake(io).await
+{ unreachable!() 
+
 }
 
 // ===== impl SendRequest
@@ -163,9 +163,9 @@ impl<B> SendRequest<B> {
     }
 
     /// Checks if the connection side has been closed.
-    pub fn is_closed(&self) -> bool {
-        self.dispatch.is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<B> SendRequest<B>
@@ -245,9 +245,9 @@ where
 }
 
 impl<B> fmt::Debug for SendRequest<B> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SendRequest").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl Connection
@@ -271,9 +271,9 @@ where
     T: Read + Write + fmt::Debug,
     B: Body + 'static,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Connection").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, B> Future for Connection<T, B>
@@ -285,19 +285,19 @@ where
 {
     type Output = crate::Result<()>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match ready!(Pin::new(&mut self.inner).poll(cx))? {
-            proto::Dispatched::Shutdown => Poll::Ready(Ok(())),
-            proto::Dispatched::Upgrade(pending) => {
-                // With no `Send` bound on `I`, we can't try to do
-                // upgrades here. In case a user was trying to use
-                // `upgrade` with this API, send a special
-                // error letting them know about that.
-                pending.manual();
-                Poll::Ready(Ok(()))
-            }
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Builder
@@ -414,10 +414,10 @@ impl Builder {
     ///
     /// Default is `auto`. In this mode hyper will try to guess which
     /// mode to use
-    pub fn writev(&mut self, enabled: bool) -> &mut Builder {
-        self.h1_writev = Some(enabled);
-        self
-    }
+    pub fn writev(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/1 connections will write header names as title case at
     /// the socket level.
@@ -439,10 +439,10 @@ impl Builder {
     /// to forward the cases in a proxy-like fashion.
     ///
     /// Default is false.
-    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Builder {
-        self.h1_preserve_header_case = enabled;
-        self
-    }
+    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
+
+
+}
 
     /// Set the maximum number of headers.
     ///
@@ -457,10 +457,10 @@ impl Builder {
     /// allocation will occur for each response, and there will be a performance drop of about 5%.
     ///
     /// Default is 100.
-    pub fn max_headers(&mut self, val: usize) -> &mut Self {
-        self.h1_max_headers = Some(val);
-        self
-    }
+    pub fn max_headers(&mut self, val: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether to support preserving original header order.
     ///
@@ -470,21 +470,21 @@ impl Builder {
     ///
     /// Default is false.
     #[cfg(feature = "ffi")]
-    pub fn preserve_header_order(&mut self, enabled: bool) -> &mut Builder {
-        self.h1_preserve_header_order = enabled;
-        self
-    }
+    pub fn preserve_header_order(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
+
+
+}
 
     /// Sets the exact size of the read buffer to *always* use.
     ///
     /// Note that setting this option unsets the `max_buf_size` option.
     ///
     /// Default is an adaptive read buffer.
-    pub fn read_buf_exact_size(&mut self, sz: Option<usize>) -> &mut Builder {
-        self.h1_read_buf_exact_size = sz;
-        self.h1_max_buf_size = None;
-        self
-    }
+    pub fn read_buf_exact_size(&mut self, sz: Option<usize>) -> &mut Builder { unreachable!() 
+
+
+
+}
 
     /// Set the maximum buffer size for the connection.
     ///
@@ -495,16 +495,16 @@ impl Builder {
     /// # Panics
     ///
     /// The minimum value allowed is 8192. This method panics if the passed `max` is less than the minimum.
-    pub fn max_buf_size(&mut self, max: usize) -> &mut Self {
-        assert!(
-            max >= proto::h1::MINIMUM_MAX_BUFFER_SIZE,
-            "the max_buf_size cannot be smaller than the minimum that h1 specifies."
-        );
+    pub fn max_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
 
-        self.h1_max_buf_size = Some(max);
-        self.h1_read_buf_exact_size = None;
-        self
-    }
+
+
+
+
+
+
+
+}
 
     /// Constructs a connection with the configured options and IO.
     /// See [`client::conn`](crate::client::conn) for more.

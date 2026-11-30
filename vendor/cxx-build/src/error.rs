@@ -92,7 +92,7 @@ impl StdError for Error {
 }
 
 impl From<fs::Error> for Error {
-    fn from(err: fs::Error) -> Self {
-        Error::Fs(err)
-    }
+    fn from(err: fs::Error) -> Self { unreachable!() 
+
+}
 }

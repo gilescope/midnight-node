@@ -642,9 +642,9 @@ where
 	}
 
 	/// Returns the local `PeerId`.
-	pub fn local_peer_id(&self) -> &PeerId {
-		Swarm::<Behaviour<B>>::local_peer_id(&self.network_service)
-	}
+	pub fn local_peer_id(&self) -> &PeerId { unreachable!() 
+
+}
 
 	/// Returns the list of addresses we are listening on.
 	///
@@ -766,14 +766,14 @@ where
 	}
 
 	/// Removes a `PeerId` from the list of reserved peers.
-	pub fn remove_reserved_peer(&self, peer: PeerId) {
-		self.service.remove_reserved_peer(peer.into());
-	}
+	pub fn remove_reserved_peer(&self, peer: PeerId) { unreachable!() 
+
+}
 
 	/// Adds a `PeerId` and its `Multiaddr` as reserved.
-	pub fn add_reserved_peer(&self, peer: MultiaddrWithPeerId) -> Result<(), String> {
-		self.service.add_reserved_peer(peer)
-	}
+	pub fn add_reserved_peer(&self, peer: MultiaddrWithPeerId) -> Result<(), String> { unreachable!() 
+
+}
 }
 
 impl<B: BlockT + 'static, H: ExHashT> NetworkService<B, H> {
@@ -783,19 +783,19 @@ impl<B: BlockT + 'static, H: ExHashT> NetworkService<B, H> {
 	/// everywhere about this. Please don't use this function to retrieve actual information.
 	///
 	/// Returns an error if the `NetworkWorker` is no longer running.
-	pub async fn network_state(&self) -> Result<NetworkState, ()> {
-		let (tx, rx) = oneshot::channel();
+	pub async fn network_state(&self) -> Result<NetworkState, ()> { unreachable!() 
 
-		let _ = self
-			.to_worker
-			.unbounded_send(ServiceToWorkerMsg::NetworkState { pending_response: tx });
 
-		match rx.await {
-			Ok(v) => v.map_err(|_| ()),
-			// The channel can only be closed if the network worker no longer exists.
-			Err(_) => Err(()),
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Utility function to extract `PeerId` from each `Multiaddr` for peer set updates.
 	///
@@ -1275,24 +1275,24 @@ pub struct NotificationSenderReady<'a> {
 }
 
 impl<'a> NotificationSenderReadyT for NotificationSenderReady<'a> {
-	fn send(&mut self, notification: Vec<u8>) -> Result<(), NotificationSenderError> {
-		if let Some(notification_size_metric) = &self.notification_size_metric {
-			notification_size_metric.observe(notification.len() as f64);
-		}
+	fn send(&mut self, notification: Vec<u8>) -> Result<(), NotificationSenderError> { unreachable!() 
 
-		trace!(
-			target: LOG_TARGET,
-			"External API => Notification({:?}, {}, {} bytes)",
-			self.peer_id, self.protocol_name, notification.len(),
-		);
-		trace!(target: LOG_TARGET, "Handler({:?}) <= Async notification", self.peer_id);
 
-		self.ready
-			.take()
-			.ok_or(NotificationSenderError::Closed)?
-			.send(notification)
-			.map_err(|()| NotificationSenderError::Closed)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Messages sent from the `NetworkService` to the `NetworkWorker`.

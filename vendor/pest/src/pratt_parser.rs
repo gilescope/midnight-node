@@ -49,22 +49,22 @@ enum Affix {
 
 impl<R: RuleType> Op<R> {
     /// Defines `rule` as a prefix unary operator.
-    pub fn prefix(rule: R) -> Self {
-        Self {
-            rule,
-            affix: Affix::Prefix,
-            next: None,
-        }
-    }
+    pub fn prefix(rule: R) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Defines `rule` as a postfix unary operator.
-    pub fn postfix(rule: R) -> Self {
-        Self {
-            rule,
-            affix: Affix::Postfix,
-            next: None,
-        }
-    }
+    pub fn postfix(rule: R) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Defines `rule` as an infix binary operator with associativity `assoc`.
     pub fn infix(rule: R, assoc: Assoc) -> Self {
@@ -79,18 +79,18 @@ impl<R: RuleType> Op<R> {
 impl<R: RuleType> BitOr for Op<R> {
     type Output = Self;
 
-    fn bitor(mut self, rhs: Self) -> Self {
-        fn assign_next<R: RuleType>(op: &mut Op<R>, next: Op<R>) {
-            if let Some(ref mut child) = op.next {
-                assign_next(child, next);
-            } else {
-                op.next = Some(Box::new(next));
-            }
-        }
+    fn bitor(mut self, rhs: Self) -> Self { unreachable!() 
 
-        assign_next(&mut self, rhs);
-        self
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Struct containing operators and precedences, which can perform [Pratt parsing][1] on
@@ -201,9 +201,9 @@ pub struct PrattParser<R: RuleType> {
 }
 
 impl<R: RuleType> Default for PrattParser<R> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<R: RuleType> PrattParser<R> {
@@ -285,19 +285,19 @@ where
     pub fn map_prefix<X>(mut self, prefix: X) -> Self
     where
         X: FnMut(Pair<'i, R>, T) -> T + 'a,
-    {
-        self.prefix = Some(Box::new(prefix));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Maps postfix operators with closure `postfix`.
     pub fn map_postfix<X>(mut self, postfix: X) -> Self
     where
         X: FnMut(T, Pair<'i, R>) -> T + 'a,
-    {
-        self.postfix = Some(Box::new(postfix));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Maps infix operators with a closure `infix`.
     pub fn map_infix<X>(mut self, infix: X) -> Self

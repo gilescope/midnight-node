@@ -218,9 +218,9 @@ impl PgTypeInfo {
     /// version of PostgreSQL.
     ///
     /// [pg_type]: https://github.com/postgres/postgres/blob/master/src/include/catalog/pg_type.dat
-    pub fn oid(&self) -> Option<Oid> {
-        self.0.try_oid()
-    }
+    pub fn oid(&self) -> Option<Oid> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub fn __type_feature_gate(&self) -> Option<&'static str> {
@@ -340,9 +340,9 @@ impl PgTypeInfo {
     /// Returns `true` if `self` can be compared exactly to `other`.
     ///
     /// Unlike `==`, this will return false if
-    pub fn type_eq(&self, other: &Self) -> bool {
-        self.eq_impl(other, false)
-    }
+    pub fn type_eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 // DEVELOPER PRO TIP: find builtin type OIDs easily by grepping this file
@@ -1059,9 +1059,9 @@ impl TypeInfo for PgTypeInfo {
 }
 
 impl PartialEq<PgCustomType> for PgCustomType {
-    fn eq(&self, other: &PgCustomType) -> bool {
-        other.oid == self.oid
-    }
+    fn eq(&self, other: &PgCustomType) -> bool { unreachable!() 
+
+}
 }
 
 impl PgTypeInfo {

@@ -345,9 +345,9 @@ where
     Offset: ReaderOffset,
 {
     /// Return true if the piece is empty.
-    pub fn is_empty(&self) -> bool {
-        matches!(*self, Location::Empty)
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The description of a single piece of the result of a DWARF
@@ -378,16 +378,16 @@ where
 }
 
 // A helper function to handle branch offsets.
-fn compute_pc<R: Reader>(pc: &R, bytecode: &R, offset: i16) -> Result<R> {
-    let pc_offset = pc.offset_from(bytecode);
-    let new_pc_offset = pc_offset.wrapping_add(R::Offset::from_i16(offset));
-    if new_pc_offset > bytecode.len() {
-        Err(Error::BadBranchTarget(new_pc_offset.into_u64()))
-    } else {
-        let mut new_pc = bytecode.clone();
-        new_pc.skip(new_pc_offset)?;
-        Ok(new_pc)
-    }
+fn compute_pc<R: Reader>(pc: &R, bytecode: &R, offset: i16) -> Result<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 fn generic_type<O: ReaderOffset>() -> UnitOffset<O> {
@@ -944,17 +944,17 @@ impl<R: Reader> Expression<R> {
     /// ```
     #[cfg(feature = "read")]
     #[inline]
-    pub fn evaluation(self, encoding: Encoding) -> Evaluation<R> {
-        Evaluation::new(self.0, encoding)
-    }
+    pub fn evaluation(self, encoding: Encoding) -> Evaluation<R> { unreachable!() 
+
+}
 
     /// Return an iterator for the operations in the expression.
-    pub fn operations(self, encoding: Encoding) -> OperationIter<R> {
-        OperationIter {
-            input: self.0,
-            encoding,
-        }
-    }
+    pub fn operations(self, encoding: Encoding) -> OperationIter<R> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator for the operations in an expression.
@@ -966,23 +966,23 @@ pub struct OperationIter<R: Reader> {
 
 impl<R: Reader> OperationIter<R> {
     /// Read the next operation in an expression.
-    pub fn next(&mut self) -> Result<Option<Operation<R>>> {
-        if self.input.is_empty() {
-            return Ok(None);
-        }
-        match Operation::parse(&mut self.input, self.encoding) {
-            Ok(op) => Ok(Some(op)),
-            Err(e) => {
-                self.input.empty();
-                Err(e)
-            }
-        }
-    }
+    pub fn next(&mut self) -> Result<Option<Operation<R>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the current byte offset of the iterator.
-    pub fn offset_from(&self, expression: &Expression<R>) -> R::Offset {
-        self.input.offset_from(&expression.0)
-    }
+    pub fn offset_from(&self, expression: &Expression<R>) -> R::Offset { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -990,9 +990,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for OperationIter<R> {
     type Item = Operation<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        OperationIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Specification of what storage should be used for [`Evaluation`].
@@ -1136,22 +1136,22 @@ impl<R: Reader> Evaluation<R> {
     ///
     /// The new evaluator is created without an initial value, without
     /// an object address, and without a maximum number of iterations.
-    pub fn new(bytecode: R, encoding: Encoding) -> Self {
-        Self::new_in(bytecode, encoding)
-    }
+    pub fn new(bytecode: R, encoding: Encoding) -> Self { unreachable!() 
+
+}
 
     /// Get the result of this `Evaluation`.
     ///
     /// # Panics
     /// Panics if this `Evaluation` has not been driven to completion.
-    pub fn result(self) -> Vec<Piece<R>> {
-        match self.state {
-            EvaluationState::Complete => self.result.into_vec(),
-            _ => {
-                panic!("Called `Evaluation::result` on an `Evaluation` that has not been completed")
-            }
-        }
-    }
+    pub fn result(self) -> Vec<Piece<R>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
@@ -1159,27 +1159,27 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// The new evaluator is created without an initial value, without
     /// an object address, and without a maximum number of iterations.
-    pub fn new_in(bytecode: R, encoding: Encoding) -> Self {
-        let pc = bytecode.clone();
-        Evaluation {
-            bytecode,
-            encoding,
-            object_address: None,
-            max_iterations: None,
-            iteration: 0,
-            state: EvaluationState::Start(None),
-            addr_mask: if encoding.address_size == 8 {
-                !0u64
-            } else {
-                (1 << (8 * u64::from(encoding.address_size))) - 1
-            },
-            stack: Default::default(),
-            expression_stack: Default::default(),
-            pc,
-            value_result: None,
-            result: Default::default(),
-        }
-    }
+    pub fn new_in(bytecode: R, encoding: Encoding) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set an initial value to be pushed on the DWARF expression
     /// evaluator's stack.  This can be used in cases like
@@ -1191,24 +1191,24 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     /// # Panics
     /// Panics if `set_initial_value()` has already been called, or if
     /// `evaluate()` has already been called.
-    pub fn set_initial_value(&mut self, value: u64) {
-        match self.state {
-            EvaluationState::Start(None) => {
-                self.state = EvaluationState::Start(Some(value));
-            }
-            _ => panic!(
-                "`Evaluation::set_initial_value` was called twice, or after evaluation began."
-            ),
-        };
-    }
+    pub fn set_initial_value(&mut self, value: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Set the enclosing object's address, as used by
     /// `DW_OP_push_object_address`.  If no object address is set, and
     /// the expression uses an opcode requiring the object address,
     /// then evaluation will fail with an error.
-    pub fn set_object_address(&mut self, value: u64) {
-        self.object_address = Some(value);
-    }
+    pub fn set_object_address(&mut self, value: u64) { unreachable!() 
+
+}
 
     /// Set the maximum number of iterations to be allowed by the
     /// expression evaluator.
@@ -1219,391 +1219,391 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     /// The default is not to have a maximum; once set, it's not
     /// possible to go back to this default state.  This value can be
     /// set to avoid denial of service attacks by bad DWARF bytecode.
-    pub fn set_max_iterations(&mut self, value: u32) {
-        self.max_iterations = Some(value);
-    }
+    pub fn set_max_iterations(&mut self, value: u32) { unreachable!() 
 
-    fn pop(&mut self) -> Result<Value> {
-        match self.stack.pop() {
-            Some(value) => Ok(value),
-            None => Err(Error::NotEnoughStackItems),
-        }
-    }
+}
 
-    fn push(&mut self, value: Value) -> Result<()> {
-        self.stack.try_push(value).map_err(|_| Error::StackFull)
-    }
+    fn pop(&mut self) -> Result<Value> { unreachable!() 
 
-    fn evaluate_one_operation(&mut self) -> Result<OperationEvaluationResult<R>> {
-        let operation = Operation::parse(&mut self.pc, self.encoding)?;
 
-        match operation {
-            Operation::Deref {
-                base_type,
-                size,
-                space,
-            } => {
-                if size > self.encoding.address_size {
-                    return Err(Error::InvalidDerefSize(size));
-                }
-                let entry = self.pop()?;
-                let addr = entry.to_u64(self.addr_mask)?;
-                let addr_space = if space {
-                    let entry = self.pop()?;
-                    let value = entry.to_u64(self.addr_mask)?;
-                    Some(value)
-                } else {
-                    None
-                };
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Memory,
-                    EvaluationResult::RequiresMemory {
-                        address: addr,
-                        size,
-                        space: addr_space,
-                        base_type,
-                    },
-                ));
-            }
 
-            Operation::Drop => {
-                self.pop()?;
-            }
-            Operation::Pick { index } => {
-                let len = self.stack.len();
-                let index = index as usize;
-                if index >= len {
-                    return Err(Error::NotEnoughStackItems);
-                }
-                let value = self.stack[len - index - 1];
-                self.push(value)?;
-            }
-            Operation::Swap => {
-                let top = self.pop()?;
-                let next = self.pop()?;
-                self.push(top)?;
-                self.push(next)?;
-            }
-            Operation::Rot => {
-                let one = self.pop()?;
-                let two = self.pop()?;
-                let three = self.pop()?;
-                self.push(one)?;
-                self.push(three)?;
-                self.push(two)?;
-            }
 
-            Operation::Abs => {
-                let value = self.pop()?;
-                let result = value.abs(self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::And => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.and(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Div => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.div(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Minus => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.sub(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Mod => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.rem(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Mul => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.mul(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Neg => {
-                let v = self.pop()?;
-                let result = v.neg(self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Not => {
-                let value = self.pop()?;
-                let result = value.not(self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Or => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.or(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Plus => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.add(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::PlusConstant { value } => {
-                let lhs = self.pop()?;
-                let rhs = Value::from_u64(lhs.value_type(), value)?;
-                let result = lhs.add(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Shl => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.shl(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Shr => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.shr(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Shra => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.shra(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Xor => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.xor(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
+}
 
-            Operation::Bra { target } => {
-                let entry = self.pop()?;
-                let v = entry.to_u64(self.addr_mask)?;
-                if v != 0 {
-                    self.pc = compute_pc(&self.pc, &self.bytecode, target)?;
-                }
-            }
+    fn push(&mut self, value: Value) -> Result<()> { unreachable!() 
 
-            Operation::Eq => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.eq(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Ge => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.ge(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Gt => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.gt(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Le => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.le(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Lt => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.lt(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
-            Operation::Ne => {
-                let rhs = self.pop()?;
-                let lhs = self.pop()?;
-                let result = lhs.ne(rhs, self.addr_mask)?;
-                self.push(result)?;
-            }
+}
 
-            Operation::Skip { target } => {
-                self.pc = compute_pc(&self.pc, &self.bytecode, target)?;
-            }
+    fn evaluate_one_operation(&mut self) -> Result<OperationEvaluationResult<R>> { unreachable!() 
 
-            Operation::UnsignedConstant { value } => {
-                self.push(Value::Generic(value))?;
-            }
 
-            Operation::SignedConstant { value } => {
-                self.push(Value::Generic(value as u64))?;
-            }
 
-            Operation::RegisterOffset {
-                register,
-                offset,
-                base_type,
-            } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Register { offset },
-                    EvaluationResult::RequiresRegister {
-                        register,
-                        base_type,
-                    },
-                ));
-            }
 
-            Operation::FrameOffset { offset } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::FrameBase { offset },
-                    EvaluationResult::RequiresFrameBase,
-                ));
-            }
 
-            Operation::Nop => {}
 
-            Operation::PushObjectAddress => {
-                if let Some(value) = self.object_address {
-                    self.push(Value::Generic(value))?;
-                } else {
-                    return Err(Error::InvalidPushObjectAddress);
-                }
-            }
 
-            Operation::Call { offset } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::AtLocation,
-                    EvaluationResult::RequiresAtLocation(offset),
-                ));
-            }
 
-            Operation::TLS => {
-                let entry = self.pop()?;
-                let index = entry.to_u64(self.addr_mask)?;
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Tls,
-                    EvaluationResult::RequiresTls(index),
-                ));
-            }
 
-            Operation::CallFrameCFA => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Cfa,
-                    EvaluationResult::RequiresCallFrameCfa,
-                ));
-            }
 
-            Operation::Register { register } => {
-                let location = Location::Register { register };
-                return Ok(OperationEvaluationResult::Complete { location });
-            }
 
-            Operation::ImplicitValue { ref data } => {
-                let location = Location::Bytes {
-                    value: data.clone(),
-                };
-                return Ok(OperationEvaluationResult::Complete { location });
-            }
 
-            Operation::StackValue => {
-                let value = self.pop()?;
-                let location = Location::Value { value };
-                return Ok(OperationEvaluationResult::Complete { location });
-            }
 
-            Operation::ImplicitPointer { value, byte_offset } => {
-                let location = Location::ImplicitPointer { value, byte_offset };
-                return Ok(OperationEvaluationResult::Complete { location });
-            }
 
-            Operation::EntryValue { ref expression } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::EntryValue,
-                    EvaluationResult::RequiresEntryValue(Expression(expression.clone())),
-                ));
-            }
 
-            Operation::ParameterRef { offset } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::ParameterRef,
-                    EvaluationResult::RequiresParameterRef(offset),
-                ));
-            }
 
-            Operation::Address { address } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::RelocatedAddress,
-                    EvaluationResult::RequiresRelocatedAddress(address),
-                ));
-            }
 
-            Operation::AddressIndex { index } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::IndexedAddress,
-                    EvaluationResult::RequiresIndexedAddress {
-                        index,
-                        relocate: true,
-                    },
-                ));
-            }
 
-            Operation::ConstantIndex { index } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::IndexedAddress,
-                    EvaluationResult::RequiresIndexedAddress {
-                        index,
-                        relocate: false,
-                    },
-                ));
-            }
 
-            Operation::Piece {
-                size_in_bits,
-                bit_offset,
-            } => {
-                let location = if self.stack.is_empty() {
-                    Location::Empty
-                } else {
-                    let entry = self.pop()?;
-                    let address = entry.to_u64(self.addr_mask)?;
-                    Location::Address { address }
-                };
-                self.result
-                    .try_push(Piece {
-                        size_in_bits: Some(size_in_bits),
-                        bit_offset,
-                        location,
-                    })
-                    .map_err(|_| Error::StackFull)?;
-                return Ok(OperationEvaluationResult::Piece);
-            }
 
-            Operation::TypedLiteral { base_type, value } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::TypedLiteral { value },
-                    EvaluationResult::RequiresBaseType(base_type),
-                ));
-            }
-            Operation::Convert { base_type } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Convert,
-                    EvaluationResult::RequiresBaseType(base_type),
-                ));
-            }
-            Operation::Reinterpret { base_type } => {
-                return Ok(OperationEvaluationResult::Waiting(
-                    EvaluationWaiting::Reinterpret,
-                    EvaluationResult::RequiresBaseType(base_type),
-                ));
-            }
-            Operation::WasmLocal { .. }
-            | Operation::WasmGlobal { .. }
-            | Operation::WasmStack { .. } => {
-                return Err(Error::UnsupportedEvaluation);
-            }
-        }
 
-        Ok(OperationEvaluationResult::Incomplete)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the result if this is an evaluation for a value.
     ///
@@ -1612,57 +1612,57 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` has not been driven to completion.
-    pub fn value_result(&self) -> Option<Value> {
-        match self.state {
-            EvaluationState::Complete => self.value_result,
-            _ => {
-                panic!("Called `Evaluation::value_result` on an `Evaluation` that has not been completed")
-            }
-        }
-    }
+    pub fn value_result(&self) -> Option<Value> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the result of this `Evaluation`.
     ///
     /// # Panics
     /// Panics if this `Evaluation` has not been driven to completion.
-    pub fn as_result(&self) -> &[Piece<R>] {
-        match self.state {
-            EvaluationState::Complete => &self.result,
-            _ => {
-                panic!(
-                    "Called `Evaluation::as_result` on an `Evaluation` that has not been completed"
-                )
-            }
-        }
-    }
+    pub fn as_result(&self) -> &[Piece<R>] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Evaluate a DWARF expression.  This method should only ever be called
     /// once.  If the returned `EvaluationResult` is not
     /// `EvaluationResult::Complete`, the caller should provide the required
     /// value and resume the evaluation by calling the appropriate resume_with
     /// method on `Evaluation`.
-    pub fn evaluate(&mut self) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Start(initial_value) => {
-                if let Some(value) = initial_value {
-                    self.push(Value::Generic(value))?;
-                }
-                self.state = EvaluationState::Ready;
-            }
-            EvaluationState::Ready => {}
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Complete => return Ok(EvaluationResult::Complete),
-            EvaluationState::Waiting(_) => panic!(),
-        };
+    pub fn evaluate(&mut self) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        match self.evaluate_internal() {
-            Ok(r) => Ok(r),
-            Err(e) => {
-                self.state = EvaluationState::Error(e);
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided memory `value`.  This will apply
     /// the provided memory value to the evaluation and continue evaluating
@@ -1671,19 +1671,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresMemory`.
-    pub fn resume_with_memory(&mut self, value: Value) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::Memory) => {
-                self.push(value)?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_memory` without a preceding `EvaluationResult::RequiresMemory`"
-            ),
-        };
+    pub fn resume_with_memory(&mut self, value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `register` value.  This will apply
     /// the provided register value to the evaluation and continue evaluating
@@ -1692,21 +1692,21 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresRegister`.
-    pub fn resume_with_register(&mut self, value: Value) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::Register { offset }) => {
-                let offset = Value::from_u64(value.value_type(), offset as u64)?;
-                let value = value.add(offset, self.addr_mask)?;
-                self.push(value)?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_register` without a preceding `EvaluationResult::RequiresRegister`"
-            ),
-        };
+    pub fn resume_with_register(&mut self, value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `frame_base`.  This will
     /// apply the provided frame base value to the evaluation and continue
@@ -1715,19 +1715,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresFrameBase`.
-    pub fn resume_with_frame_base(&mut self, frame_base: u64) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::FrameBase { offset }) => {
-                self.push(Value::Generic(frame_base.wrapping_add(offset as u64)))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_frame_base` without a preceding `EvaluationResult::RequiresFrameBase`"
-            ),
-        };
+    pub fn resume_with_frame_base(&mut self, frame_base: u64) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `value`.  This will apply
     /// the provided TLS value to the evaluation and continue evaluating
@@ -1736,19 +1736,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresTls`.
-    pub fn resume_with_tls(&mut self, value: u64) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::Tls) => {
-                self.push(Value::Generic(value))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_tls` without a preceding `EvaluationResult::RequiresTls`"
-            ),
-        };
+    pub fn resume_with_tls(&mut self, value: u64) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `cfa`.  This will
     /// apply the provided CFA value to the evaluation and continue evaluating
@@ -1757,19 +1757,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresCallFrameCfa`.
-    pub fn resume_with_call_frame_cfa(&mut self, cfa: u64) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::Cfa) => {
-                self.push(Value::Generic(cfa))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_call_frame_cfa` without a preceding `EvaluationResult::RequiresCallFrameCfa`"
-            ),
-        };
+    pub fn resume_with_call_frame_cfa(&mut self, cfa: u64) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `bytes`.  This will
     /// continue processing the evaluation with the new expression provided
@@ -1778,24 +1778,24 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresAtLocation`.
-    pub fn resume_with_at_location(&mut self, mut bytes: R) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::AtLocation) => {
-                if !bytes.is_empty() {
-                    let mut pc = bytes.clone();
-                    mem::swap(&mut pc, &mut self.pc);
-                    mem::swap(&mut bytes, &mut self.bytecode);
-                    self.expression_stack.try_push((pc, bytes)).map_err(|_| Error::StackFull)?;
-                }
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_at_location` without a precedeing `EvaluationResult::RequiresAtLocation`"
-            ),
-        };
+    pub fn resume_with_at_location(&mut self, mut bytes: R) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `entry_value`.  This will
     /// apply the provided entry value to the evaluation and continue evaluating
@@ -1804,19 +1804,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresEntryValue`.
-    pub fn resume_with_entry_value(&mut self, entry_value: Value) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::EntryValue) => {
-                self.push(entry_value)?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_entry_value` without a preceding `EvaluationResult::RequiresEntryValue`"
-            ),
-        };
+    pub fn resume_with_entry_value(&mut self, entry_value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `parameter_value`.  This will
     /// apply the provided parameter value to the evaluation and continue evaluating
@@ -1828,19 +1828,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     pub fn resume_with_parameter_ref(
         &mut self,
         parameter_value: u64,
-    ) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::ParameterRef) => {
-                self.push(Value::Generic(parameter_value))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_parameter_ref` without a preceding `EvaluationResult::RequiresParameterRef`"
-            ),
-        };
+    ) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided relocated `address`.  This will use the
     /// provided relocated address for the operation that required it, and continue evaluating
@@ -1850,19 +1850,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with
     /// `EvaluationResult::RequiresRelocatedAddress`.
-    pub fn resume_with_relocated_address(&mut self, address: u64) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::RelocatedAddress) => {
-                self.push(Value::Generic(address))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_relocated_address` without a preceding `EvaluationResult::RequiresRelocatedAddress`"
-            ),
-        };
+    pub fn resume_with_relocated_address(&mut self, address: u64) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided indexed `address`.  This will use the
     /// provided indexed address for the operation that required it, and continue evaluating
@@ -1872,19 +1872,19 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with
     /// `EvaluationResult::RequiresIndexedAddress`.
-    pub fn resume_with_indexed_address(&mut self, address: u64) -> Result<EvaluationResult<R>> {
-        match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::IndexedAddress) => {
-                self.push(Value::Generic(address))?;
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_indexed_address` without a preceding `EvaluationResult::RequiresIndexedAddress`"
-            ),
-        };
+    pub fn resume_with_indexed_address(&mut self, address: u64) -> Result<EvaluationResult<R>> { unreachable!() 
 
-        self.evaluate_internal()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume the `Evaluation` with the provided `base_type`.  This will use the
     /// provided base type for the operation that required it, and continue evaluating
@@ -1893,125 +1893,125 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
     ///
     /// # Panics
     /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresBaseType`.
-    pub fn resume_with_base_type(&mut self, base_type: ValueType) -> Result<EvaluationResult<R>> {
-        let value = match self.state {
-            EvaluationState::Error(err) => return Err(err),
-            EvaluationState::Waiting(EvaluationWaiting::TypedLiteral { ref value }) => {
-                Value::parse(base_type, value.clone())?
-            }
-            EvaluationState::Waiting(EvaluationWaiting::Convert) => {
-                let entry = self.pop()?;
-                entry.convert(base_type, self.addr_mask)?
-            }
-            EvaluationState::Waiting(EvaluationWaiting::Reinterpret) => {
-                let entry = self.pop()?;
-                entry.reinterpret(base_type, self.addr_mask)?
-            }
-            _ => panic!(
-                "Called `Evaluation::resume_with_base_type` without a preceding `EvaluationResult::RequiresBaseType`"
-            ),
-        };
-        self.push(value)?;
-        self.evaluate_internal()
-    }
+    pub fn resume_with_base_type(&mut self, base_type: ValueType) -> Result<EvaluationResult<R>> { unreachable!() 
 
-    fn end_of_expression(&mut self) -> bool {
-        while self.pc.is_empty() {
-            match self.expression_stack.pop() {
-                Some((newpc, newbytes)) => {
-                    self.pc = newpc;
-                    self.bytecode = newbytes;
-                }
-                None => return true,
-            }
-        }
-        false
-    }
 
-    fn evaluate_internal(&mut self) -> Result<EvaluationResult<R>> {
-        while !self.end_of_expression() {
-            self.iteration += 1;
-            if let Some(max_iterations) = self.max_iterations {
-                if self.iteration > max_iterations {
-                    return Err(Error::TooManyIterations);
-                }
-            }
 
-            let op_result = self.evaluate_one_operation()?;
-            match op_result {
-                OperationEvaluationResult::Piece => {}
-                OperationEvaluationResult::Incomplete => {
-                    if self.end_of_expression() && !self.result.is_empty() {
-                        // We saw a piece earlier and then some
-                        // unterminated piece.  It's not clear this is
-                        // well-defined.
-                        return Err(Error::InvalidPiece);
-                    }
-                }
-                OperationEvaluationResult::Complete { location } => {
-                    if self.end_of_expression() {
-                        if !self.result.is_empty() {
-                            // We saw a piece earlier and then some
-                            // unterminated piece.  It's not clear this is
-                            // well-defined.
-                            return Err(Error::InvalidPiece);
-                        }
-                        self.result
-                            .try_push(Piece {
-                                size_in_bits: None,
-                                bit_offset: None,
-                                location,
-                            })
-                            .map_err(|_| Error::StackFull)?;
-                    } else {
-                        // If there are more operations, then the next operation must
-                        // be a Piece.
-                        match Operation::parse(&mut self.pc, self.encoding)? {
-                            Operation::Piece {
-                                size_in_bits,
-                                bit_offset,
-                            } => {
-                                self.result
-                                    .try_push(Piece {
-                                        size_in_bits: Some(size_in_bits),
-                                        bit_offset,
-                                        location,
-                                    })
-                                    .map_err(|_| Error::StackFull)?;
-                            }
-                            _ => {
-                                let value =
-                                    self.bytecode.len().into_u64() - self.pc.len().into_u64() - 1;
-                                return Err(Error::InvalidExpressionTerminator(value));
-                            }
-                        }
-                    }
-                }
-                OperationEvaluationResult::Waiting(waiting, result) => {
-                    self.state = EvaluationState::Waiting(waiting);
-                    return Ok(result);
-                }
-            }
-        }
 
-        // If no pieces have been seen, use the stack top as the
-        // result.
-        if self.result.is_empty() {
-            let entry = self.pop()?;
-            self.value_result = Some(entry);
-            let addr = entry.to_u64(self.addr_mask)?;
-            self.result
-                .try_push(Piece {
-                    size_in_bits: None,
-                    bit_offset: None,
-                    location: Location::Address { address: addr },
-                })
-                .map_err(|_| Error::StackFull)?;
-        }
 
-        self.state = EvaluationState::Complete;
-        Ok(EvaluationResult::Complete)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end_of_expression(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn evaluate_internal(&mut self) -> Result<EvaluationResult<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

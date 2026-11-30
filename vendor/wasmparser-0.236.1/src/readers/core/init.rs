@@ -23,18 +23,18 @@ pub struct ConstExpr<'a> {
 }
 
 impl PartialEq for ConstExpr<'_> {
-    fn eq(&self, other: &Self) -> bool {
-        self.reader.remaining_buffer() == other.reader.remaining_buffer()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for ConstExpr<'_> {}
 
 impl<'a> ConstExpr<'a> {
     /// Constructs a new `ConstExpr` from the given data and offset.
-    pub fn new(reader: BinaryReader<'a>) -> ConstExpr<'a> {
-        ConstExpr { reader }
-    }
+    pub fn new(reader: BinaryReader<'a>) -> ConstExpr<'a> { unreachable!() 
+
+}
 
     /// Gets a binary reader for the initialization expression.
     pub fn get_binary_reader(&self) -> BinaryReader<'a> {
@@ -61,10 +61,10 @@ impl<'a> FromReader<'a> for ConstExpr<'a> {
 }
 
 impl fmt::Debug for ConstExpr<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ConstExpr")
-            .field("offset", &self.reader.original_position())
-            .field("data", &self.reader.remaining_buffer())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }

@@ -14,9 +14,9 @@ pub struct IntoMakeService<S> {
 }
 
 impl<S> IntoMakeService<S> {
-    pub(crate) fn new(svc: S) -> Self {
-        Self { svc }
-    }
+    pub(crate) fn new(svc: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, T> Service<T> for IntoMakeService<S>
@@ -28,13 +28,13 @@ where
     type Future = IntoMakeServiceFuture<S>;
 
     #[inline]
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, _target: T) -> Self::Future {
-        IntoMakeServiceFuture::new(ready(Ok(self.svc.clone())))
-    }
+}
+
+    fn call(&mut self, _target: T) -> Self::Future { unreachable!() 
+
+}
 }
 
 opaque_future! {

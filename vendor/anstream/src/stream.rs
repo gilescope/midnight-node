@@ -41,23 +41,23 @@ pub trait IsTerminal: private::Sealed {
 
 impl<T: IsTerminal + ?Sized> IsTerminal for &T {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        (**self).is_terminal()
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: IsTerminal + ?Sized> IsTerminal for &mut T {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        (**self).is_terminal()
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: IsTerminal + ?Sized> IsTerminal for Box<T> {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        (**self).is_terminal()
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for std::io::Stdout {
@@ -90,23 +90,23 @@ impl IsTerminal for std::io::StderrLock<'_> {
 
 impl IsTerminal for dyn std::io::Write {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        false
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for dyn std::io::Write + Send {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        false
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for dyn std::io::Write + Send + Sync {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        false
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for Vec<u8> {
@@ -118,17 +118,17 @@ impl IsTerminal for Vec<u8> {
 
 impl IsTerminal for std::fs::File {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        is_terminal_polyfill::IsTerminal::is_terminal(self)
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[allow(deprecated)]
 impl IsTerminal for crate::Buffer {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        false
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Lock a stream
@@ -149,9 +149,9 @@ impl<T: AsLockedWrite + ?Sized> AsLockedWrite for &mut T {
         Self: 'w;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        (**self).as_locked_write()
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl<T: AsLockedWrite + ?Sized> AsLockedWrite for Box<T> {
@@ -161,18 +161,18 @@ impl<T: AsLockedWrite + ?Sized> AsLockedWrite for Box<T> {
         Self: 'w;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        (**self).as_locked_write()
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for std::io::Stdout {
     type Write<'w> = std::io::StdoutLock<'w>;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self.lock()
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for std::io::StdoutLock<'static> {
@@ -206,27 +206,27 @@ impl AsLockedWrite for dyn std::io::Write {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for dyn std::io::Write + Send {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for dyn std::io::Write + Send + Sync {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for Vec<u8> {
@@ -242,9 +242,9 @@ impl AsLockedWrite for std::fs::File {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 #[allow(deprecated)]
@@ -252,9 +252,9 @@ impl AsLockedWrite for crate::Buffer {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 mod private {

@@ -58,16 +58,16 @@ pub enum Control<B> {
 }
 
 impl<B> Control<B> {
-    pub fn breaking() -> Control<()> {
-        Control::Break(())
-    }
+    pub fn breaking() -> Control<()> { unreachable!() 
+
+}
     /// Get the value in `Control::Break(_)`, if present.
-    pub fn break_value(self) -> Option<B> {
-        match self {
-            Control::Continue | Control::Prune => None,
-            Control::Break(b) => Some(b),
-        }
-    }
+    pub fn break_value(self) -> Option<B> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Control flow for callbacks.
@@ -82,59 +82,59 @@ pub trait ControlFlow {
 impl ControlFlow for () {
     fn continuing() {}
     #[inline]
-    fn should_break(&self) -> bool {
-        false
-    }
+    fn should_break(&self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn should_prune(&self) -> bool {
-        false
-    }
+    fn should_prune(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<B> ControlFlow for Control<B> {
-    fn continuing() -> Self {
-        Control::Continue
-    }
-    fn should_break(&self) -> bool {
-        if let Control::Break(_) = *self {
-            true
-        } else {
-            false
-        }
-    }
-    fn should_prune(&self) -> bool {
-        match *self {
-            Control::Prune => true,
-            Control::Continue | Control::Break(_) => false,
-        }
-    }
+    fn continuing() -> Self { unreachable!() 
+
+}
+    fn should_break(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
+    fn should_prune(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C: ControlFlow, E> ControlFlow for Result<C, E> {
-    fn continuing() -> Self {
-        Ok(C::continuing())
-    }
-    fn should_break(&self) -> bool {
-        if let Ok(ref c) = *self {
-            c.should_break()
-        } else {
-            true
-        }
-    }
-    fn should_prune(&self) -> bool {
-        if let Ok(ref c) = *self {
-            c.should_prune()
-        } else {
-            false
-        }
-    }
+    fn continuing() -> Self { unreachable!() 
+
+}
+    fn should_break(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
+    fn should_prune(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The default is `Continue`.
 impl<B> Default for Control<B> {
-    fn default() -> Self {
-        Control::Continue
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A recursive depth first search.
@@ -250,18 +250,18 @@ where
     I: IntoIterator<Item = G::NodeId>,
     F: FnMut(DfsEvent<G::NodeId>) -> C,
     C: ControlFlow,
-{
-    let time = &mut Time(0);
-    let discovered = &mut graph.visit_map();
-    let finished = &mut graph.visit_map();
+{ unreachable!() 
 
-    for start in starts {
-        try_control!(
-            dfs_visitor(graph, start, &mut visitor, discovered, finished, time),
-            unreachable!()
-        );
-    }
-    C::continuing()
+
+
+
+
+
+
+
+
+
+
 }
 
 fn dfs_visitor<G, F, C>(
@@ -276,39 +276,39 @@ where
     G: IntoNeighbors + Visitable,
     F: FnMut(DfsEvent<G::NodeId>) -> C,
     C: ControlFlow,
-{
-    if !discovered.visit(u) {
-        return C::continuing();
-    }
+{ unreachable!() 
 
-    try_control!(
-        visitor(DfsEvent::Discover(u, time_post_inc(time))),
-        {},
-        for v in graph.neighbors(u) {
-            if !discovered.is_visited(&v) {
-                try_control!(visitor(DfsEvent::TreeEdge(u, v)), continue);
-                try_control!(
-                    dfs_visitor(graph, v, visitor, discovered, finished, time),
-                    unreachable!()
-                );
-            } else if !finished.is_visited(&v) {
-                try_control!(visitor(DfsEvent::BackEdge(u, v)), continue);
-            } else {
-                try_control!(visitor(DfsEvent::CrossForwardEdge(u, v)), continue);
-            }
-        }
-    );
-    let first_finish = finished.visit(u);
-    debug_assert!(first_finish);
-    try_control!(
-        visitor(DfsEvent::Finish(u, time_post_inc(time))),
-        panic!("Pruning on the `DfsEvent::Finish` is not supported!")
-    );
-    C::continuing()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn time_post_inc(x: &mut Time) -> Time {
-    let v = *x;
-    x.0 += 1;
-    v
+fn time_post_inc(x: &mut Time) -> Time { unreachable!() 
+
+
+
 }

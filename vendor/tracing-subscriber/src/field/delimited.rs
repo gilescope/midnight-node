@@ -31,10 +31,10 @@ where
     V::Visitor: VisitFmt,
 {
     type Visitor = VisitDelimited<D, V::Visitor>;
-    fn make_visitor(&self, target: T) -> Self::Visitor {
-        let inner = self.inner.make_visitor(target);
-        VisitDelimited::new(self.delimiter.clone(), inner)
-    }
+    fn make_visitor(&self, target: T) -> Self::Visitor { unreachable!() 
+
+
+}
 }
 
 impl<D, V> Delimited<D, V> {
@@ -42,9 +42,9 @@ impl<D, V> Delimited<D, V> {
     /// it will format each visited field separated by the provided `delimiter`.
     ///
     /// [`MakeVisitor`]: super::MakeVisitor
-    pub fn new(delimiter: D, inner: V) -> Self {
-        Self { delimiter, inner }
-    }
+    pub fn new(delimiter: D, inner: V) -> Self { unreachable!() 
+
+}
 }
 
 // === impl VisitDelimited ===
@@ -54,30 +54,30 @@ impl<D, V> VisitDelimited<D, V> {
     /// each formatted field is separated by the provided `delimiter`.
     ///
     /// [`Visit`]: tracing_core::field::Visit
-    pub fn new(delimiter: D, inner: V) -> Self {
-        Self {
-            delimiter,
-            inner,
-            seen: false,
-            err: Ok(()),
-        }
-    }
+    pub fn new(delimiter: D, inner: V) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     fn delimit(&mut self)
     where
         V: VisitFmt,
         D: AsRef<str>,
-    {
-        if self.err.is_err() {
-            return;
-        }
+    { unreachable!() 
 
-        if self.seen {
-            self.err = self.inner.writer().write_str(self.delimiter.as_ref());
-        }
 
-        self.seen = true;
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<D, V> Visit for VisitDelimited<D, V>
@@ -85,30 +85,30 @@ where
     V: VisitFmt,
     D: AsRef<str>,
 {
-    fn record_i64(&mut self, field: &Field, value: i64) {
-        self.delimit();
-        self.inner.record_i64(field, value);
-    }
+    fn record_i64(&mut self, field: &Field, value: i64) { unreachable!() 
 
-    fn record_u64(&mut self, field: &Field, value: u64) {
-        self.delimit();
-        self.inner.record_u64(field, value);
-    }
 
-    fn record_bool(&mut self, field: &Field, value: bool) {
-        self.delimit();
-        self.inner.record_bool(field, value);
-    }
+}
 
-    fn record_str(&mut self, field: &Field, value: &str) {
-        self.delimit();
-        self.inner.record_str(field, value);
-    }
+    fn record_u64(&mut self, field: &Field, value: u64) { unreachable!() 
 
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        self.delimit();
-        self.inner.record_debug(field, value);
-    }
+
+}
+
+    fn record_bool(&mut self, field: &Field, value: bool) { unreachable!() 
+
+
+}
+
+    fn record_str(&mut self, field: &Field, value: &str) { unreachable!() 
+
+
+}
+
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+
+}
 }
 
 impl<D, V> VisitOutput<fmt::Result> for VisitDelimited<D, V>
@@ -116,10 +116,10 @@ where
     V: VisitFmt,
     D: AsRef<str>,
 {
-    fn finish(self) -> fmt::Result {
-        self.err?;
-        self.inner.finish()
-    }
+    fn finish(self) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<D, V> VisitFmt for VisitDelimited<D, V>
@@ -127,9 +127,9 @@ where
     V: VisitFmt,
     D: AsRef<str>,
 {
-    fn writer(&mut self) -> &mut dyn fmt::Write {
-        self.inner.writer()
-    }
+    fn writer(&mut self) -> &mut dyn fmt::Write { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

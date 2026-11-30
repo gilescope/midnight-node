@@ -193,33 +193,33 @@ where
     }
 
     /// Writes a verifying key to a vector of bytes using [`Self::write`].
-    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> {
-        let mut bytes = Vec::<u8>::with_capacity(self.bytes_length(format));
-        Self::write(self, &mut bytes, format).expect("Writing to vector should not fail");
-        bytes
-    }
+    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     /// Reads a verification key from a slice of bytes using [`Self::read`].
     pub fn from_bytes<ConcreteCircuit: Circuit<F>>(
         mut bytes: &[u8],
         format: SerdeFormat,
         #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> {
-        Self::read::<_, ConcreteCircuit>(
-            &mut bytes,
-            format,
-            #[cfg(feature = "circuit-params")]
-            params,
-        )
-    }
+    ) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
     /// Return the bytes_length of a VerifyingKey
-    pub fn bytes_length(&self, format: SerdeFormat) -> usize {
-        10 + (self.fixed_commitments.len() * byte_length::<CS::Commitment>(format))
-            + self.permutation.bytes_length(format)
-    }
+    pub fn bytes_length(&self, format: SerdeFormat) -> usize { unreachable!() 
+
+
+}
 
     fn from_parts(
         domain: EvaluationDomain<F>,
@@ -292,24 +292,24 @@ impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> VerifyingK
 
     /// Obtains a pinned representation of this verification key that contains
     /// the minimal information necessary to reconstruct the verification key.
-    pub fn pinned(&self) -> PinnedVerificationKey<'_, F, CS> {
-        PinnedVerificationKey {
-            domain: self.domain.pinned(),
-            fixed_commitments: &self.fixed_commitments,
-            permutation: &self.permutation,
-            cs: self.cs.pinned(),
-        }
-    }
+    pub fn pinned(&self) -> PinnedVerificationKey<'_, F, CS> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns commitments of fixed polynomials
-    pub fn fixed_commitments(&self) -> &Vec<CS::Commitment> {
-        &self.fixed_commitments
-    }
+    pub fn fixed_commitments(&self) -> &Vec<CS::Commitment> { unreachable!() 
+
+}
 
     /// Returns `VerifyingKey` of permutation
-    pub fn permutation(&self) -> &permutation::VerifyingKey<F, CS> {
-        &self.permutation
-    }
+    pub fn permutation(&self) -> &permutation::VerifyingKey<F, CS> { unreachable!() 
+
+}
 
     /// Returns `ConstraintSystem`
     pub fn cs(&self) -> &ConstraintSystem<F> {
@@ -317,9 +317,9 @@ impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> VerifyingK
     }
 
     /// Returns representative of this `VerifyingKey` in transcripts
-    pub fn transcript_repr(&self) -> F {
-        self.transcript_repr
-    }
+    pub fn transcript_repr(&self) -> F { unreachable!() 
+
+}
 }
 
 /// Minimal representation of a verification key that can be used to identify
@@ -357,12 +357,12 @@ where
     }
 
     /// Gets the total number of bytes in the serialization of `self`
-    pub fn bytes_length(&self, format: SerdeFormat) -> usize {
-        self.vk.bytes_length(format)
-            + 12 // bytes used for encoding the length(u32) of "l0", "l_last" & "l_active_row" polys
-            + polynomial_slice_byte_length(&self.fixed_values)
-            + self.permutation.bytes_length()
-    }
+    pub fn bytes_length(&self, format: SerdeFormat) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> ProvingKey<F, CS>
@@ -440,25 +440,25 @@ where
     }
 
     /// Writes a proving key to a vector of bytes using [`Self::write`].
-    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> {
-        let mut bytes = Vec::<u8>::with_capacity(self.bytes_length(format));
-        Self::write(self, &mut bytes, format).expect("Writing to vector should not fail");
-        bytes
-    }
+    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     /// Reads a proving key from a slice of bytes using [`Self::read`].
     pub fn from_bytes<ConcreteCircuit: Circuit<F>>(
         mut bytes: &[u8],
         format: SerdeFormat,
         #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> {
-        Self::read::<_, ConcreteCircuit>(
-            &mut bytes,
-            format,
-            #[cfg(feature = "circuit-params")]
-            params,
-        )
-    }
+    ) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {

@@ -42,9 +42,9 @@ impl ChunkVecBuffer {
     /// data is not an error.
     ///
     /// A [`None`] limit is interpreted as no limit.
-    pub(crate) fn set_limit(&mut self, new_limit: Option<usize>) {
-        self.limit = new_limit;
-    }
+    pub(crate) fn set_limit(&mut self, new_limit: Option<usize>) { unreachable!() 
+
+}
 
     /// If we're empty
     pub(crate) fn is_empty(&self) -> bool {
@@ -106,23 +106,23 @@ impl ChunkVecBuffer {
     pub(crate) fn read_buf(
         &mut self,
         mut cursor: core::io::BorrowedCursor<'_, u8>,
-    ) -> io::Result<()> {
-        while !self.is_empty() && cursor.capacity() > 0 {
-            let chunk = &self.chunks[0][self.prefix_used..];
-            let used = cmp::min(chunk.len(), cursor.capacity());
-            cursor.append(&chunk[..used]);
-            self.consume(used);
-        }
+    ) -> io::Result<()> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Inspect the first chunk from this object.
-    pub(crate) fn peek(&self) -> Option<&[u8]> {
-        self.chunks
-            .front()
-            .map(|ch| ch.as_slice())
-    }
+    pub(crate) fn peek(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

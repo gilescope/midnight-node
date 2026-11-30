@@ -80,9 +80,9 @@ pub trait Mutability: 'static + Copy + Sized + self::seal::Sealed {
 
 	/// Thaw a previously-frozen type, removing its `Frozen` marker and
 	/// restoring it to `Self`.
-	fn thaw(Frozen { inner }: Frozen<Self>) -> Self {
-		inner
-	}
+	fn thaw(Frozen { inner }: Frozen<Self>) -> Self { unreachable!() 
+
+}
 }
 
 impl Mutability for Const {
@@ -421,19 +421,19 @@ where
 	M2: Mutability,
 {
 	#[inline]
-	fn eq(&self, other: &Address<M2, T2>) -> bool {
-		self.inner.as_ptr() as usize == other.inner.as_ptr() as usize
-	}
+	fn eq(&self, other: &Address<M2, T2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<M, T> Ord for Address<M, T>
 where M: Mutability
 {
 	#[inline]
-	fn cmp(&self, other: &Self) -> cmp::Ordering {
-		self.partial_cmp(other)
-			.expect("Addresses have a total ordering")
-	}
+	fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+
+}
 }
 
 impl<M1, M2, T1, T2> PartialOrd<Address<M2, T2>> for Address<M1, T1>
@@ -442,10 +442,10 @@ where
 	M2: Mutability,
 {
 	#[inline]
-	fn partial_cmp(&self, other: &Address<M2, T2>) -> Option<cmp::Ordering> {
-		(self.inner.as_ptr() as usize)
-			.partial_cmp(&(other.inner.as_ptr() as usize))
-	}
+	fn partial_cmp(&self, other: &Address<M2, T2>) -> Option<cmp::Ordering> { unreachable!() 
+
+
+}
 }
 
 impl<M, T> Debug for Address<M, T>
@@ -519,13 +519,13 @@ where T: 'a + ?Sized
 {
 	type Ref = &'a T;
 
-	unsafe fn to_ref(self) -> Self::Ref {
-		self.inner.as_ref()
-	}
+	unsafe fn to_ref(self) -> Self::Ref { unreachable!() 
 
-	fn from_ref(this: Self::Ref) -> Self {
-		this.into()
-	}
+}
+
+	fn from_ref(this: Self::Ref) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Referential<'a> for Address<Mut, T>
@@ -533,13 +533,13 @@ where T: 'a + ?Sized
 {
 	type Ref = &'a mut T;
 
-	unsafe fn to_ref(mut self) -> Self::Ref {
-		self.inner.as_mut()
-	}
+	unsafe fn to_ref(mut self) -> Self::Ref { unreachable!() 
 
-	fn from_ref(this: Self::Ref) -> Self {
-		this.into()
-	}
+}
+
+	fn from_ref(this: Self::Ref) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, M, T> Referential<'a> for Address<Frozen<M>, T>
@@ -549,13 +549,13 @@ where
 {
 	type Ref = &'a T;
 
-	unsafe fn to_ref(self) -> Self::Ref {
-		self.inner.as_ref()
-	}
+	unsafe fn to_ref(self) -> Self::Ref { unreachable!() 
 
-	fn from_ref(this: Self::Ref) -> Self {
-		Self::new(NonNull::from(this))
-	}
+}
+
+	fn from_ref(this: Self::Ref) -> Self { unreachable!() 
+
+}
 }
 
 /// A generically-mutable reference.
@@ -597,9 +597,9 @@ where
 {
 	type ElementAddr = Address<Frozen<M>, T>;
 
-	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref {
-		slice::from_raw_parts(ptr.to_const(), len)
-	}
+	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref { unreachable!() 
+
+}
 }
 
 impl<'a, T> SliceReferential<'a> for Address<Mut, [T]>

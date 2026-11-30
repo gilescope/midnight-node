@@ -20,9 +20,9 @@ pub trait Hash: Send + Sync {
     fn algorithm(&self) -> HashAlgorithm;
 
     /// Return `true` if this is backed by a FIPS-approved implementation.
-    fn fips(&self) -> bool {
-        false
-    }
+    fn fips(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A hash output, stored as a value.

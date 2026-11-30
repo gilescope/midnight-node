@@ -38,10 +38,10 @@ impl<'a, F: Function> Env<'a, F> {
         let block = self.ctx.cfginfo.insn_block[pos.inst().index()];
         pos == self.ctx.cfginfo.block_entry[block.index()]
     }
-    pub fn is_end_of_block(&self, pos: ProgPoint) -> bool {
-        let block = self.ctx.cfginfo.insn_block[pos.inst().index()];
-        pos == self.ctx.cfginfo.block_exit[block.index()]
-    }
+    pub fn is_end_of_block(&self, pos: ProgPoint) -> bool { unreachable!() 
+
+
+}
 
     pub fn get_alloc(&self, inst: Inst, slot: usize) -> Allocation {
         let inst_allocs =

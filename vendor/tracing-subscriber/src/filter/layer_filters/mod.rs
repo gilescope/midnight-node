@@ -226,9 +226,9 @@ pub trait FilterExt<S>: layer::Filter<S> {
     where
         Self: Sized,
         B: layer::Filter<S>,
-    {
-        combinator::And::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Combines two [`Filter`]s so that spans and events are enabled if *either* filter
     /// returns `true`.
@@ -308,9 +308,9 @@ pub trait FilterExt<S>: layer::Filter<S> {
     where
         Self: Sized,
         B: layer::Filter<S>,
-    {
-        combinator::Or::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Inverts `self`, returning a filter that enables spans and events only if
     /// `self` would *not* enable them.
@@ -374,9 +374,9 @@ pub trait FilterExt<S>: layer::Filter<S> {
     fn not(self) -> combinator::Not<Self, S>
     where
         Self: Sized,
-    {
-        combinator::Not::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// [Boxes] `self`, erasing its concrete type.
     ///
@@ -451,9 +451,9 @@ pub trait FilterExt<S>: layer::Filter<S> {
     fn boxed(self) -> Box<dyn layer::Filter<S> + Send + Sync + 'static>
     where
         Self: Sized + Send + Sync + 'static,
-    {
-        Box::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // === impl Filter ===
@@ -461,21 +461,21 @@ pub trait FilterExt<S>: layer::Filter<S> {
 #[cfg(feature = "registry")]
 #[cfg_attr(docsrs, doc(cfg(feature = "registry")))]
 impl<S> layer::Filter<S> for LevelFilter {
-    fn enabled(&self, meta: &Metadata<'_>, _: &Context<'_, S>) -> bool {
-        meta.level() <= self
-    }
+    fn enabled(&self, meta: &Metadata<'_>, _: &Context<'_, S>) -> bool { unreachable!() 
 
-    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest {
-        if meta.level() <= self {
-            Interest::always()
-        } else {
-            Interest::never()
-        }
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        Some(*self)
-    }
+    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+
+
+
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 macro_rules! filter_impl_body {
@@ -547,65 +547,65 @@ where
     F: layer::Filter<S>,
 {
     #[inline]
-    fn enabled(&self, meta: &Metadata<'_>, ctx: &Context<'_, S>) -> bool {
-        self.as_ref()
-            .map(|inner| inner.enabled(meta, ctx))
-            .unwrap_or(true)
-    }
+    fn enabled(&self, meta: &Metadata<'_>, ctx: &Context<'_, S>) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest {
-        self.as_ref()
-            .map(|inner| inner.callsite_enabled(meta))
-            .unwrap_or_else(Interest::always)
-    }
+    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.as_ref().and_then(|inner| inner.max_level_hint())
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 
     #[inline]
-    fn event_enabled(&self, event: &Event<'_>, ctx: &Context<'_, S>) -> bool {
-        self.as_ref()
-            .map(|inner| inner.event_enabled(event, ctx))
-            .unwrap_or(true)
-    }
+    fn event_enabled(&self, event: &Event<'_>, ctx: &Context<'_, S>) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(inner) = self {
-            inner.on_new_span(attrs, id, ctx)
-        }
-    }
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_record(&self, id: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) {
-        if let Some(inner) = self {
-            inner.on_record(id, values, ctx)
-        }
-    }
+    fn on_record(&self, id: &span::Id, values: &span::Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(inner) = self {
-            inner.on_enter(id, ctx)
-        }
-    }
+    fn on_enter(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) {
-        if let Some(inner) = self {
-            inner.on_exit(id, ctx)
-        }
-    }
+    fn on_exit(&self, id: &span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) {
-        if let Some(inner) = self {
-            inner.on_close(id, ctx)
-        }
-    }
+    fn on_close(&self, id: span::Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 }
 
 // === impl Filtered ===
@@ -620,14 +620,14 @@ impl<L, F, S> Filtered<L, F, S> {
     ///
     /// [`Filter`]: crate::layer::Filter
     /// [plf]: crate::layer#per-layer-filtering
-    pub fn new(layer: L, filter: F) -> Self {
-        Self {
-            layer,
-            filter,
-            id: MagicPlfDowncastMarker(FilterId::disabled()),
-            _s: PhantomData,
-        }
-    }
+    pub fn new(layer: L, filter: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn id(&self) -> FilterId {
@@ -639,14 +639,14 @@ impl<L, F, S> Filtered<L, F, S> {
         self.id.0
     }
 
-    fn did_enable(&self, f: impl FnOnce()) {
-        FILTERING.with(|filtering| filtering.did_enable(self.id(), f))
-    }
+    fn did_enable(&self, f: impl FnOnce()) { unreachable!() 
+
+}
 
     /// Borrows the [`Filter`](crate::layer::Filter) used by this layer.
-    pub fn filter(&self) -> &F {
-        &self.filter
-    }
+    pub fn filter(&self) -> &F { unreachable!() 
+
+}
 
     /// Mutably borrows the [`Filter`](crate::layer::Filter) used by this layer.
     ///
@@ -673,14 +673,14 @@ impl<L, F, S> Filtered<L, F, S> {
     /// info!("This will be logged");
     /// # }
     /// ```
-    pub fn filter_mut(&mut self) -> &mut F {
-        &mut self.filter
-    }
+    pub fn filter_mut(&mut self) -> &mut F { unreachable!() 
+
+}
 
     /// Borrows the inner [`Layer`] wrapped by this `Filtered` layer.
-    pub fn inner(&self) -> &L {
-        &self.layer
-    }
+    pub fn inner(&self) -> &L { unreachable!() 
+
+}
 
     /// Mutably borrows the inner [`Layer`] wrapped by this `Filtered` layer.
     ///
@@ -711,9 +711,9 @@ impl<L, F, S> Filtered<L, F, S> {
     /// ```
     ///
     /// [`Layer`]: crate::layer::Layer
-    pub fn inner_mut(&mut self) -> &mut L {
-        &mut self.layer
-    }
+    pub fn inner_mut(&mut self) -> &mut L { unreachable!() 
+
+}
 }
 
 impl<S, L, F> Layer<S> for Filtered<L, F, S>
@@ -722,14 +722,14 @@ where
     F: layer::Filter<S> + 'static,
     L: Layer<S>,
 {
-    fn on_register_dispatch(&self, subscriber: &Dispatch) {
-        self.layer.on_register_dispatch(subscriber);
-    }
+    fn on_register_dispatch(&self, subscriber: &Dispatch) { unreachable!() 
 
-    fn on_layer(&mut self, subscriber: &mut S) {
-        self.id = MagicPlfDowncastMarker(subscriber.register_filter());
-        self.layer.on_layer(subscriber);
-    }
+}
+
+    fn on_layer(&mut self, subscriber: &mut S) { unreachable!() 
+
+
+}
 
     // TODO(eliza): can we figure out a nice way to make the `Filtered` layer
     // not call `is_enabled_for` in hooks that the inner layer doesn't actually
@@ -739,149 +739,149 @@ where
     // if a trait impl has the default impl of a trait method or not, but that's
     // almost certainly impossible...right?
 
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        let interest = self.filter.callsite_enabled(metadata);
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-        // If the filter didn't disable the callsite, allow the inner layer to
-        // register it — since `register_callsite` is also used for purposes
-        // such as reserving/caching per-callsite data, we want the inner layer
-        // to be able to perform any other registration steps. However, we'll
-        // ignore its `Interest`.
-        if !interest.is_never() {
-            self.layer.register_callsite(metadata);
-        }
 
-        // Add our `Interest` to the current sum of per-layer filter `Interest`s
-        // for this callsite.
-        FILTERING.with(|filtering| filtering.add_interest(interest));
 
-        // don't short circuit! if the stack consists entirely of `Layer`s with
-        // per-layer filters, the `Registry` will return the actual `Interest`
-        // value that's the sum of all the `register_callsite` calls to those
-        // per-layer filters. if we returned an actual `never` interest here, a
-        // `Layered` layer would short-circuit and not allow any `Filtered`
-        // layers below us if _they_ are interested in the callsite.
-        Interest::always()
-    }
 
-    fn enabled(&self, metadata: &Metadata<'_>, cx: Context<'_, S>) -> bool {
-        let cx = cx.with_filter(self.id());
-        let enabled = self.filter.enabled(metadata, &cx);
-        FILTERING.with(|filtering| filtering.set(self.id(), enabled));
 
-        if enabled {
-            // If the filter enabled this metadata, ask the wrapped layer if
-            // _it_ wants it --- it might have a global filter.
-            self.layer.enabled(metadata, cx)
-        } else {
-            // Otherwise, return `true`. The _per-layer_ filter disabled this
-            // metadata, but returning `false` in `Layer::enabled` will
-            // short-circuit and globally disable the span or event. This is
-            // *not* what we want for per-layer filters, as other layers may
-            // still want this event. Returning `true` here means we'll continue
-            // asking the next layer in the stack.
-            //
-            // Once all per-layer filters have been evaluated, the `Registry`
-            // at the root of the stack will return `false` from its `enabled`
-            // method if *every* per-layer  filter disabled this metadata.
-            // Otherwise, the individual per-layer filters will skip the next
-            // `new_span` or `on_event` call for their layer if *they* disabled
-            // the span or event, but it was not globally disabled.
-            true
-        }
-    }
 
-    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, cx: Context<'_, S>) {
-        self.did_enable(|| {
-            let cx = cx.with_filter(self.id());
-            self.filter.on_new_span(attrs, id, cx.clone());
-            self.layer.on_new_span(attrs, id, cx);
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn enabled(&self, metadata: &Metadata<'_>, cx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn on_new_span(&self, attrs: &span::Attributes<'_>, id: &span::Id, cx: Context<'_, S>) { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.filter.max_level_hint()
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
 
-    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, cx: Context<'_, S>) {
-        if let Some(cx) = cx.if_enabled_for(span, self.id()) {
-            self.filter.on_record(span, values, cx.clone());
-            self.layer.on_record(span, values, cx)
-        }
-    }
+}
 
-    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, cx: Context<'_, S>) {
-        // only call `on_follows_from` if both spans are enabled by us
-        if cx.is_enabled_for(span, self.id()) && cx.is_enabled_for(follows, self.id()) {
-            self.layer
-                .on_follows_from(span, follows, cx.with_filter(self.id()))
-        }
-    }
+    fn on_record(&self, span: &span::Id, values: &span::Record<'_>, cx: Context<'_, S>) { unreachable!() 
 
-    fn event_enabled(&self, event: &Event<'_>, cx: Context<'_, S>) -> bool {
-        let cx = cx.with_filter(self.id());
-        let enabled = FILTERING
-            .with(|filtering| filtering.and(self.id(), || self.filter.event_enabled(event, &cx)));
 
-        if enabled {
-            // If the filter enabled this event, ask the wrapped subscriber if
-            // _it_ wants it --- it might have a global filter.
-            self.layer.event_enabled(event, cx)
-        } else {
-            // Otherwise, return `true`. See the comment in `enabled` for why this
-            // is necessary.
-            true
-        }
-    }
 
-    fn on_event(&self, event: &Event<'_>, cx: Context<'_, S>) {
-        self.did_enable(|| {
-            self.layer.on_event(event, cx.with_filter(self.id()));
-        })
-    }
 
-    fn on_enter(&self, id: &span::Id, cx: Context<'_, S>) {
-        if let Some(cx) = cx.if_enabled_for(id, self.id()) {
-            self.filter.on_enter(id, cx.clone());
-            self.layer.on_enter(id, cx);
-        }
-    }
+}
 
-    fn on_exit(&self, id: &span::Id, cx: Context<'_, S>) {
-        if let Some(cx) = cx.if_enabled_for(id, self.id()) {
-            self.filter.on_exit(id, cx.clone());
-            self.layer.on_exit(id, cx);
-        }
-    }
+    fn on_follows_from(&self, span: &span::Id, follows: &span::Id, cx: Context<'_, S>) { unreachable!() 
 
-    fn on_close(&self, id: span::Id, cx: Context<'_, S>) {
-        if let Some(cx) = cx.if_enabled_for(&id, self.id()) {
-            self.filter.on_close(id.clone(), cx.clone());
-            self.layer.on_close(id, cx);
-        }
-    }
+
+
+
+
+}
+
+    fn event_enabled(&self, event: &Event<'_>, cx: Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn on_event(&self, event: &Event<'_>, cx: Context<'_, S>) { unreachable!() 
+
+
+
+}
+
+    fn on_enter(&self, id: &span::Id, cx: Context<'_, S>) { unreachable!() 
+
+
+
+
+}
+
+    fn on_exit(&self, id: &span::Id, cx: Context<'_, S>) { unreachable!() 
+
+
+
+
+}
+
+    fn on_close(&self, id: span::Id, cx: Context<'_, S>) { unreachable!() 
+
+
+
+
+}
 
     // XXX(eliza): the existence of this method still makes me sad...
-    fn on_id_change(&self, old: &span::Id, new: &span::Id, cx: Context<'_, S>) {
-        if let Some(cx) = cx.if_enabled_for(old, self.id()) {
-            self.layer.on_id_change(old, new, cx)
-        }
-    }
+    fn on_id_change(&self, old: &span::Id, new: &span::Id, cx: Context<'_, S>) { unreachable!() 
+
+
+
+}
 
     #[doc(hidden)]
     #[inline]
-    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
-        match id {
-            id if id == TypeId::of::<Self>() => Some(self as *const _ as *const ()),
-            id if id == TypeId::of::<L>() => Some(&self.layer as *const _ as *const ()),
-            id if id == TypeId::of::<F>() => Some(&self.filter as *const _ as *const ()),
-            id if id == TypeId::of::<MagicPlfDowncastMarker>() => {
-                Some(&self.id as *const _ as *const ())
-            }
-            _ => self.layer.downcast_raw(id),
-        }
-    }
+    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, L, S> fmt::Debug for Filtered<F, L, S>
@@ -889,13 +889,13 @@ where
     F: fmt::Debug,
     L: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Filtered")
-            .field("filter", &self.filter)
-            .field("layer", &self.layer)
-            .field("id", &self.id)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 // === impl FilterId ===
@@ -910,10 +910,10 @@ impl FilterId {
         Self(0)
     }
 
-    pub(crate) fn new(id: u8) -> Self {
-        assert!(id < 64, "filter IDs may not be greater than 64");
-        Self(1 << id as usize)
-    }
+    pub(crate) fn new(id: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Combines two `FilterId`s, returning a new `FilterId` that will match a
     /// [`FilterMap`] where the span was disabled by _either_ this `FilterId`
@@ -993,48 +993,48 @@ impl FilterId {
     /// ```
     ///
     /// [`Context`]: crate::layer::Context
-    pub(crate) fn and(self, FilterId(other): Self) -> Self {
-        // If this mask is disabled, just return the other --- otherwise, we
-        // would always see that every span is disabled.
-        if self.0 == Self::disabled().0 {
-            return Self(other);
-        }
+    pub(crate) fn and(self, FilterId(other): Self) -> Self { unreachable!() 
 
-        Self(self.0 | other)
-    }
 
-    fn is_disabled(self) -> bool {
-        self.0 == Self::disabled().0
-    }
+
+
+
+
+
+}
+
+    fn is_disabled(self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for FilterId {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // don't print a giant set of the numbers 0..63 if the filter ID is disabled.
-        if self.0 == Self::disabled().0 {
-            return f
-                .debug_tuple("FilterId")
-                .field(&format_args!("DISABLED"))
-                .finish();
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if f.alternate() {
-            f.debug_struct("FilterId")
-                .field("ids", &format_args!("{:?}", FmtBitset(self.0)))
-                .field("bits", &format_args!("{:b}", self.0))
-                .finish()
-        } else {
-            f.debug_tuple("FilterId").field(&FmtBitset(self.0)).finish()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Binary for FilterId {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("FilterId")
-            .field(&format_args!("{:b}", self.0))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 // === impl FilterExt ===
@@ -1044,21 +1044,21 @@ impl<F, S> FilterExt<S> for F where F: layer::Filter<S> {}
 // === impl FilterMap ===
 
 impl FilterMap {
-    pub(crate) fn set(self, FilterId(mask): FilterId, enabled: bool) -> Self {
-        if mask == u64::MAX {
-            return self;
-        }
+    pub(crate) fn set(self, FilterId(mask): FilterId, enabled: bool) -> Self { unreachable!() 
 
-        if enabled {
-            Self {
-                bits: self.bits & (!mask),
-            }
-        } else {
-            Self {
-                bits: self.bits | mask,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn is_enabled(self, FilterId(mask): FilterId) -> bool {
@@ -1086,11 +1086,11 @@ impl fmt::Debug for FilterMap {
 }
 
 impl fmt::Binary for FilterMap {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FilterMap")
-            .field("bits", &format_args!("{:b}", self.bits))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 // === impl FilterState ===
@@ -1106,48 +1106,48 @@ impl FilterState {
         }
     }
 
-    fn set(&self, filter: FilterId, enabled: bool) {
-        #[cfg(debug_assertions)]
-        {
-            let in_current_pass = self.counters.in_filter_pass.get();
-            if in_current_pass == 0 {
-                debug_assert_eq!(self.enabled.get(), FilterMap::new());
-            }
-            self.counters.in_filter_pass.set(in_current_pass + 1);
-            debug_assert_eq!(
-                self.counters.in_interest_pass.get(),
-                0,
-                "if we are in or starting a filter pass, we must not be in an interest pass."
-            )
-        }
+    fn set(&self, filter: FilterId, enabled: bool) { unreachable!() 
 
-        self.enabled.set(self.enabled.get().set(filter, enabled))
-    }
 
-    fn add_interest(&self, interest: Interest) {
-        let mut curr_interest = self.interest.borrow_mut();
 
-        #[cfg(debug_assertions)]
-        {
-            let in_current_pass = self.counters.in_interest_pass.get();
-            if in_current_pass == 0 {
-                debug_assert!(curr_interest.is_none());
-            }
-            self.counters.in_interest_pass.set(in_current_pass + 1);
-        }
 
-        if let Some(curr_interest) = curr_interest.as_mut() {
-            if (curr_interest.is_always() && !interest.is_always())
-                || (curr_interest.is_never() && !interest.is_never())
-            {
-                *curr_interest = Interest::sometimes();
-            }
-            // If the two interests are the same, do nothing. If the current
-            // interest is `sometimes`, stay sometimes.
-        } else {
-            *curr_interest = Some(interest);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_interest(&self, interest: Interest) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn event_enabled() -> bool {
         FILTERING
@@ -1175,44 +1175,44 @@ impl FilterState {
     ///
     /// This is used to implement the `on_event` and `new_span` methods for
     /// `Filtered`.
-    fn did_enable(&self, filter: FilterId, f: impl FnOnce()) {
-        let map = self.enabled.get();
-        if map.is_enabled(filter) {
-            // If the filter didn't disable the current span/event, run the
-            // callback.
-            f();
-        } else {
-            // Otherwise, if this filter _did_ disable the span or event
-            // currently being processed, clear its bit from this thread's
-            // `FilterState`. The bit has already been "consumed" by skipping
-            // this callback, and we need to ensure that the `FilterMap` for
-            // this thread is reset when the *next* `enabled` call occurs.
-            self.enabled.set(map.set(filter, true));
-        }
-        #[cfg(debug_assertions)]
-        {
-            let in_current_pass = self.counters.in_filter_pass.get();
-            if in_current_pass <= 1 {
-                debug_assert_eq!(self.enabled.get(), FilterMap::new());
-            }
-            self.counters
-                .in_filter_pass
-                .set(in_current_pass.saturating_sub(1));
-            debug_assert_eq!(
-                self.counters.in_interest_pass.get(),
-                0,
-                "if we are in a filter pass, we must not be in an interest pass."
-            )
-        }
-    }
+    fn did_enable(&self, filter: FilterId, f: impl FnOnce()) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Run a second filtering pass, e.g. for Layer::event_enabled.
-    fn and(&self, filter: FilterId, f: impl FnOnce() -> bool) -> bool {
-        let map = self.enabled.get();
-        let enabled = map.is_enabled(filter) && f();
-        self.enabled.set(map.set(filter, enabled));
-        enabled
-    }
+    fn and(&self, filter: FilterId, f: impl FnOnce() -> bool) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Clears the current in-progress filter state.
     ///
@@ -1281,16 +1281,16 @@ impl FilterState {
 #[repr(transparent)]
 struct MagicPlfDowncastMarker(FilterId);
 impl fmt::Debug for MagicPlfDowncastMarker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Just pretend that `MagicPlfDowncastMarker` doesn't exist for
-        // `fmt::Debug` purposes...if no one *sees* it in their `Debug` output,
-        // they don't have to know I thought this code would be a good idea.
-        fmt::Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
-pub(crate) fn is_plf_downcast_marker(type_id: TypeId) -> bool {
-    type_id == TypeId::of::<MagicPlfDowncastMarker>()
+pub(crate) fn is_plf_downcast_marker(type_id: TypeId) -> bool { unreachable!() 
+
 }
 
 /// Does a type implementing `Subscriber` contain any per-layer filters?

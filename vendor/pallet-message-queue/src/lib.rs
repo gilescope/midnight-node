@@ -276,148 +276,148 @@ where
 	ItemHeader<Size>: ConstEncodedLen,
 {
 	/// Create a [`Page`] from one unprocessed message.
-	fn from_message<T: Config>(message: BoundedSlice<u8, MaxMessageLenOf<T>>) -> Self {
-		let payload_len = message.len();
-		let data_len = ItemHeader::<Size>::max_encoded_len().saturating_add(payload_len);
-		let payload_len = payload_len.saturated_into();
-		let header = ItemHeader::<Size> { payload_len, is_processed: false };
+	fn from_message<T: Config>(message: BoundedSlice<u8, MaxMessageLenOf<T>>) -> Self { unreachable!() 
 
-		let mut heap = Vec::with_capacity(data_len);
-		header.using_encoded(|h| heap.extend_from_slice(h));
-		heap.extend_from_slice(message.deref());
 
-		Page {
-			remaining: One::one(),
-			remaining_size: payload_len,
-			first_index: Zero::zero(),
-			first: Zero::zero(),
-			last: Zero::zero(),
-			heap: BoundedVec::defensive_truncate_from(heap),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The heap position where a new message can be appended to the current page.
-	fn heap_pos(&self) -> usize {
-		// The heap is actually a `Vec`, so the place where we can append data
-		// is the end of the `Vec`.
-		self.heap.len()
-	}
+	fn heap_pos(&self) -> usize { unreachable!() 
+
+
+
+}
 
 	/// Check if a message can be appended to the current page at the provided heap position.
 	///
 	/// On success, returns the resulting position in the page where a new payload can be
 	/// appended.
-	fn can_append_message_at(pos: usize, message_len: usize) -> Result<usize, ()> {
-		let header_size = ItemHeader::<Size>::max_encoded_len();
-		let data_len = header_size.saturating_add(message_len);
-		let heap_size = HeapSize::get().into() as usize;
-		let new_pos = pos.saturating_add(data_len);
-		if new_pos <= heap_size {
-			Ok(new_pos)
-		} else {
-			Err(())
-		}
-	}
+	fn can_append_message_at(pos: usize, message_len: usize) -> Result<usize, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try to append one message to a page.
 	fn try_append_message<T: Config>(
 		&mut self,
 		message: BoundedSlice<u8, MaxMessageLenOf<T>>,
-	) -> Result<(), ()> {
-		let pos = self.heap_pos();
-		Self::can_append_message_at(pos, message.len())?;
-		let payload_len = message.len().saturated_into();
-		let header = ItemHeader::<Size> { payload_len, is_processed: false };
+	) -> Result<(), ()> { unreachable!() 
 
-		let mut heap = core::mem::take(&mut self.heap).into_inner();
-		header.using_encoded(|h| heap.extend_from_slice(h));
-		heap.extend_from_slice(message.deref());
-		self.heap = BoundedVec::defensive_truncate_from(heap);
-		self.last = pos.saturated_into();
-		self.remaining.saturating_inc();
-		self.remaining_size.saturating_accrue(payload_len);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the first message in the page without removing it.
 	///
 	/// SAFETY: Does not panic even on corrupted storage.
-	fn peek_first(&self) -> Option<BoundedSlice<'_, u8, IntoU32<HeapSize, Size>>> {
-		if self.first > self.last {
-			return None;
-		}
-		let f = (self.first.into() as usize).min(self.heap.len());
-		let mut item_slice = &self.heap[f..];
-		if let Ok(h) = ItemHeader::<Size>::decode(&mut item_slice) {
-			let payload_len = h.payload_len.into() as usize;
-			if payload_len <= item_slice.len() {
-				// impossible to truncate since is sliced up from `self.heap: BoundedVec<u8,
-				// HeapSize>`
-				return Some(BoundedSlice::defensive_truncate_from(&item_slice[..payload_len]));
-			}
-		}
-		defensive!("message-queue: heap corruption");
-		None
-	}
+	fn peek_first(&self) -> Option<BoundedSlice<'_, u8, IntoU32<HeapSize, Size>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Point `first` at the next message, marking the first as processed if `is_processed` is true.
-	fn skip_first(&mut self, is_processed: bool) {
-		let f = (self.first.into() as usize).min(self.heap.len());
-		if let Ok(mut h) = ItemHeader::decode(&mut &self.heap[f..]) {
-			if is_processed && !h.is_processed {
-				h.is_processed = true;
-				h.using_encoded(|d| self.heap[f..f + d.len()].copy_from_slice(d));
-				self.remaining.saturating_dec();
-				self.remaining_size.saturating_reduce(h.payload_len);
-			}
-			self.first
-				.saturating_accrue(ItemHeader::<Size>::max_encoded_len().saturated_into());
-			self.first.saturating_accrue(h.payload_len);
-			self.first_index.saturating_inc();
-		}
-	}
+	fn skip_first(&mut self, is_processed: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the message with index `index` in the form of `(position, processed, message)`.
-	fn peek_index(&self, index: usize) -> Option<(usize, bool, &[u8])> {
-		let mut pos = 0;
-		let mut item_slice = &self.heap[..];
-		let header_len: usize = ItemHeader::<Size>::max_encoded_len().saturated_into();
-		for _ in 0..index {
-			let h = ItemHeader::<Size>::decode(&mut item_slice).ok()?;
-			let item_len = h.payload_len.into() as usize;
-			if item_slice.len() < item_len {
-				return None;
-			}
-			item_slice = &item_slice[item_len..];
-			pos.saturating_accrue(header_len.saturating_add(item_len));
-		}
-		let h = ItemHeader::<Size>::decode(&mut item_slice).ok()?;
-		if item_slice.len() < h.payload_len.into() as usize {
-			return None;
-		}
-		item_slice = &item_slice[..h.payload_len.into() as usize];
-		Some((pos, h.is_processed, item_slice))
-	}
+	fn peek_index(&self, index: usize) -> Option<(usize, bool, &[u8])> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Set the `is_processed` flag for the item at `pos` to be `true` if not already and decrement
 	/// the `remaining` counter of the page.
 	///
 	/// Does nothing if no [`ItemHeader`] could be decoded at the given position.
-	fn note_processed_at_pos(&mut self, pos: usize) {
-		if let Ok(mut h) = ItemHeader::<Size>::decode(&mut &self.heap[pos..]) {
-			if !h.is_processed {
-				h.is_processed = true;
-				h.using_encoded(|d| self.heap[pos..pos + d.len()].copy_from_slice(d));
-				self.remaining.saturating_dec();
-				self.remaining_size.saturating_reduce(h.payload_len);
-			}
-		}
-	}
+	fn note_processed_at_pos(&mut self, pos: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns whether the page is *complete* which means that no messages remain.
-	fn is_complete(&self) -> bool {
-		self.remaining.is_zero()
-	}
+	fn is_complete(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A single link in the double-linked Ready Ring list.
@@ -456,19 +456,19 @@ pub struct BookState<MessageOrigin> {
 }
 
 impl<MessageOrigin> Default for BookState<MessageOrigin> {
-	fn default() -> Self {
-		Self { begin: 0, end: 0, count: 0, ready_neighbours: None, message_count: 0, size: 0 }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<MessageOrigin> From<BookState<MessageOrigin>> for QueueFootprint {
-	fn from(book: BookState<MessageOrigin>) -> Self {
-		QueueFootprint {
-			pages: book.count,
-			ready_pages: book.end.defensive_saturating_sub(book.begin),
-			storage: Footprint { count: book.message_count, size: book.size },
-		}
-	}
+	fn from(book: BookState<MessageOrigin>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Handler code for when the items in a queue change.
@@ -828,126 +828,126 @@ impl<T: Config> Pallet<T> {
 	/// Knit `origin` into the ready ring right at the end.
 	///
 	/// Return the two ready ring neighbours of `origin`.
-	fn ready_ring_knit(origin: &MessageOriginOf<T>) -> Result<Neighbours<MessageOriginOf<T>>, ()> {
-		if let Some(head) = ServiceHead::<T>::get() {
-			let mut head_book_state = BookStateFor::<T>::get(&head);
-			let mut head_neighbours = head_book_state.ready_neighbours.take().ok_or(())?;
-			let tail = head_neighbours.prev;
-			head_neighbours.prev = origin.clone();
-			head_book_state.ready_neighbours = Some(head_neighbours);
-			BookStateFor::<T>::insert(&head, head_book_state);
+	fn ready_ring_knit(origin: &MessageOriginOf<T>) -> Result<Neighbours<MessageOriginOf<T>>, ()> { unreachable!() 
 
-			let mut tail_book_state = BookStateFor::<T>::get(&tail);
-			let mut tail_neighbours = tail_book_state.ready_neighbours.take().ok_or(())?;
-			tail_neighbours.next = origin.clone();
-			tail_book_state.ready_neighbours = Some(tail_neighbours);
-			BookStateFor::<T>::insert(&tail, tail_book_state);
 
-			Ok(Neighbours { next: head, prev: tail })
-		} else {
-			ServiceHead::<T>::put(origin);
-			Ok(Neighbours { next: origin.clone(), prev: origin.clone() })
-		}
-	}
 
-	fn ready_ring_unknit(origin: &MessageOriginOf<T>, neighbours: Neighbours<MessageOriginOf<T>>) {
-		if origin == &neighbours.next {
-			debug_assert!(
-				origin == &neighbours.prev,
-				"unknitting from single item ring; outgoing must be only item"
-			);
-			// Service queue empty.
-			ServiceHead::<T>::kill();
-		} else {
-			BookStateFor::<T>::mutate(&neighbours.next, |book_state| {
-				if let Some(ref mut n) = book_state.ready_neighbours {
-					n.prev = neighbours.prev.clone()
-				}
-			});
-			BookStateFor::<T>::mutate(&neighbours.prev, |book_state| {
-				if let Some(ref mut n) = book_state.ready_neighbours {
-					n.next = neighbours.next.clone()
-				}
-			});
-			if let Some(head) = ServiceHead::<T>::get() {
-				if &head == origin {
-					ServiceHead::<T>::put(neighbours.next);
-				}
-			} else {
-				defensive!("`ServiceHead` must be some if there was a ready queue");
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn ready_ring_unknit(origin: &MessageOriginOf<T>, neighbours: Neighbours<MessageOriginOf<T>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Tries to bump the current `ServiceHead` to the next ready queue.
 	///
 	/// Returns the current head if it got be bumped and `None` otherwise.
-	fn bump_service_head(weight: &mut WeightMeter) -> Option<MessageOriginOf<T>> {
-		if weight.try_consume(T::WeightInfo::bump_service_head()).is_err() {
-			return None;
-		}
+	fn bump_service_head(weight: &mut WeightMeter) -> Option<MessageOriginOf<T>> { unreachable!() 
 
-		if let Some(head) = ServiceHead::<T>::get() {
-			let mut head_book_state = BookStateFor::<T>::get(&head);
-			if let Some(head_neighbours) = head_book_state.ready_neighbours.take() {
-				ServiceHead::<T>::put(&head_neighbours.next);
-				Some(head)
-			} else {
-				defensive!("The head must point to a queue in the ready ring");
-				None
-			}
-		} else {
-			None
-		}
-	}
 
-	fn set_service_head(weight: &mut WeightMeter, queue: &MessageOriginOf<T>) -> Result<bool, ()> {
-		if weight.try_consume(T::WeightInfo::set_service_head()).is_err() {
-			return Err(());
-		}
 
-		// Ensure that we never set the head to an un-ready queue.
-		if BookStateFor::<T>::get(queue).ready_neighbours.is_some() {
-			ServiceHead::<T>::put(queue);
-			Ok(true)
-		} else {
-			Ok(false)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn set_service_head(weight: &mut WeightMeter, queue: &MessageOriginOf<T>) -> Result<bool, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The maximal weight that a single message ever can consume.
 	///
 	/// Any message using more than this will be marked as permanently overweight and not
 	/// automatically re-attempted. Returns `None` if the servicing of a message cannot begin.
 	/// `Some(0)` means that only messages with no weight may be served.
-	fn max_message_weight(limit: Weight) -> Option<Weight> {
-		let service_weight = T::ServiceWeight::get().unwrap_or_default();
-		let on_idle_weight = T::IdleMaxServiceWeight::get().unwrap_or_default();
+	fn max_message_weight(limit: Weight) -> Option<Weight> { unreachable!() 
 
-		// Whatever weight is set, the one with the biggest one is used as the maximum weight. If a
-		// message is tried in one context and fails, it will be retried in the other context later.
-		let max_message_weight =
-			if service_weight.any_gt(on_idle_weight) { service_weight } else { on_idle_weight };
 
-		if max_message_weight.is_zero() {
-			// If no service weight is set, we need to use the given limit as max message weight.
-			limit.checked_sub(&Self::single_msg_overhead())
-		} else {
-			max_message_weight.checked_sub(&Self::single_msg_overhead())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The overhead of servicing a single message.
-	fn single_msg_overhead() -> Weight {
-		T::WeightInfo::bump_service_head()
-			.saturating_add(T::WeightInfo::service_queue_base())
-			.saturating_add(
-				T::WeightInfo::service_page_base_completion()
-					.max(T::WeightInfo::service_page_base_no_completion()),
-			)
-			.saturating_add(T::WeightInfo::service_page_item())
-			.saturating_add(T::WeightInfo::ready_ring_unknit())
-	}
+	fn single_msg_overhead() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Checks invariants of the pallet config.
 	///
@@ -999,65 +999,65 @@ impl<T: Config> Pallet<T> {
 	fn do_enqueue_messages<'a>(
 		origin: &MessageOriginOf<T>,
 		messages: impl Iterator<Item = BoundedSlice<'a, u8, MaxMessageLenOf<T>>>,
-	) {
-		let mut book_state = BookStateFor::<T>::get(origin);
+	) { unreachable!() 
 
-		let mut maybe_page = None;
-		// Check if we already have a page in progress.
-		if book_state.end > book_state.begin {
-			debug_assert!(book_state.ready_neighbours.is_some(), "Must be in ready ring if ready");
-			maybe_page = Pages::<T>::get(origin, book_state.end - 1).or_else(|| {
-				defensive!("Corruption: referenced page doesn't exist.");
-				None
-			});
-		}
 
-		for message in messages {
-			// Try to append the message to the current page if possible.
-			if let Some(mut page) = maybe_page {
-				maybe_page = match page.try_append_message::<T>(message) {
-					Ok(_) => Some(page),
-					Err(_) => {
-						// Not enough space on the current page.
-						// Let's save it, since we'll move to a new one.
-						Pages::<T>::insert(origin, book_state.end - 1, page);
-						None
-					},
-				}
-			}
-			// If not, add it to a new page.
-			if maybe_page.is_none() {
-				book_state.end.saturating_inc();
-				book_state.count.saturating_inc();
-				maybe_page = Some(Page::from_message::<T>(message));
-			}
 
-			// Account for the message that we just added.
-			book_state.message_count.saturating_inc();
-			book_state
-				.size
-				// This should be payload size, but here the payload *is* the message.
-				.saturating_accrue(message.len() as u64);
-		}
 
-		// Save the last page that we created.
-		if let Some(page) = maybe_page {
-			Pages::<T>::insert(origin, book_state.end - 1, page);
-		}
 
-		// Insert book state for current origin into the ready queue.
-		if book_state.ready_neighbours.is_none() {
-			match Self::ready_ring_knit(origin) {
-				Ok(neighbours) => book_state.ready_neighbours = Some(neighbours),
-				Err(()) => {
-					defensive!("Ring state invalid when knitting");
-				},
-			}
-		}
 
-		// NOTE: `T::QueueChangeHandler` is called by the caller.
-		BookStateFor::<T>::insert(origin, book_state);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try to execute a single message that was marked as overweight.
 	///
@@ -1068,14 +1068,14 @@ impl<T: Config> Pallet<T> {
 		page_index: PageIndex,
 		index: T::Size,
 		weight_limit: Weight,
-	) -> Result<Weight, Error<T>> {
-		match with_service_mutex(|| {
-			Self::do_execute_overweight_inner(origin, page_index, index, weight_limit)
-		}) {
-			Err(()) => Err(Error::<T>::RecursiveDisallowed),
-			Ok(x) => x,
-		}
-	}
+	) -> Result<Weight, Error<T>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Same as `do_execute_overweight` but must be called while holding the `service_mutex`.
 	fn do_execute_overweight_inner(
@@ -1083,134 +1083,134 @@ impl<T: Config> Pallet<T> {
 		page_index: PageIndex,
 		index: T::Size,
 		weight_limit: Weight,
-	) -> Result<Weight, Error<T>> {
-		let mut book_state = BookStateFor::<T>::get(&origin);
-		ensure!(!T::QueuePausedQuery::is_paused(&origin), Error::<T>::QueuePaused);
+	) -> Result<Weight, Error<T>> { unreachable!() 
 
-		let mut page = Pages::<T>::get(&origin, page_index).ok_or(Error::<T>::NoPage)?;
-		let (pos, is_processed, payload) =
-			page.peek_index(index.into() as usize).ok_or(Error::<T>::NoMessage)?;
-		let payload_len = payload.len() as u64;
-		ensure!(
-			page_index < book_state.begin ||
-				(page_index == book_state.begin && pos < page.first.into() as usize),
-			Error::<T>::Queued
-		);
-		ensure!(!is_processed, Error::<T>::AlreadyProcessed);
-		use MessageExecutionStatus::*;
-		let mut weight_counter = WeightMeter::with_limit(weight_limit);
-		match Self::process_message_payload(
-			origin.clone(),
-			page_index,
-			index,
-			payload,
-			&mut weight_counter,
-			Weight::MAX,
-			// ^^^ We never recognise it as permanently overweight, since that would result in an
-			// additional overweight event being deposited.
-		) {
-			Overweight | InsufficientWeight => Err(Error::<T>::InsufficientWeight),
-			StackLimitReached | Unprocessable { permanent: false } => {
-				Err(Error::<T>::TemporarilyUnprocessable)
-			},
-			Unprocessable { permanent: true } | Processed => {
-				page.note_processed_at_pos(pos);
-				book_state.message_count.saturating_dec();
-				book_state.size.saturating_reduce(payload_len);
-				let page_weight = if page.remaining.is_zero() {
-					debug_assert!(
-						page.remaining_size.is_zero(),
-						"no messages remaining; no space taken; qed"
-					);
-					Pages::<T>::remove(&origin, page_index);
-					debug_assert!(book_state.count >= 1, "page exists, so book must have pages");
-					book_state.count.saturating_dec();
-					T::WeightInfo::execute_overweight_page_removed()
-				// no need to consider .first or ready ring since processing an overweight page
-				// would not alter that state.
-				} else {
-					Pages::<T>::insert(&origin, page_index, page);
-					T::WeightInfo::execute_overweight_page_updated()
-				};
-				BookStateFor::<T>::insert(&origin, &book_state);
-				T::QueueChangeHandler::on_queue_changed(origin, book_state.into());
-				Ok(weight_counter.consumed().saturating_add(page_weight))
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove a stale page or one which has no more messages remaining to be processed.
-	fn do_reap_page(origin: &MessageOriginOf<T>, page_index: PageIndex) -> DispatchResult {
-		match with_service_mutex(|| Self::do_reap_page_inner(origin, page_index)) {
-			Err(()) => Err(Error::<T>::RecursiveDisallowed.into()),
-			Ok(x) => x,
-		}
-	}
+	fn do_reap_page(origin: &MessageOriginOf<T>, page_index: PageIndex) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 
 	/// Same as `do_reap_page` but must be called while holding the `service_mutex`.
-	fn do_reap_page_inner(origin: &MessageOriginOf<T>, page_index: PageIndex) -> DispatchResult {
-		let mut book_state = BookStateFor::<T>::get(origin);
-		// definitely not reapable if the page's index is no less than the `begin`ning of ready
-		// pages.
-		ensure!(page_index < book_state.begin, Error::<T>::NotReapable);
+	fn do_reap_page_inner(origin: &MessageOriginOf<T>, page_index: PageIndex) -> DispatchResult { unreachable!() 
 
-		let page = Pages::<T>::get(origin, page_index).ok_or(Error::<T>::NoPage)?;
 
-		// definitely reapable if the page has no messages in it.
-		let reapable = page.remaining.is_zero();
 
-		// also reapable if the page index has dropped below our watermark.
-		let cullable = || {
-			let total_pages = book_state.count;
-			let ready_pages = book_state.end.saturating_sub(book_state.begin).min(total_pages);
 
-			// The number of stale pages - i.e. pages which contain unprocessed overweight messages.
-			// We would prefer to keep these around but will restrict how far into history they can
-			// extend if we notice that there's too many of them.
-			//
-			// We don't know *where* in history these pages are so we use a dynamic formula which
-			// reduces the historical time horizon as the stale pages pile up and increases it as
-			// they reduce.
-			let stale_pages = total_pages - ready_pages;
 
-			// The maximum number of stale pages (i.e. of overweight messages) allowed before
-			// culling can happen at all. Once there are more stale pages than this, then historical
-			// pages may be dropped, even if they contain unprocessed overweight messages.
-			let max_stale = T::MaxStale::get();
 
-			// The amount beyond the maximum which are being used. If it's not beyond the maximum
-			// then we exit now since no culling is needed.
-			let overflow = match stale_pages.checked_sub(max_stale + 1) {
-				Some(x) => x + 1,
-				None => return false,
-			};
 
-			// The special formula which tells us how deep into index-history we will pages. As
-			// the overflow is greater (and thus the need to drop items from storage is more urgent)
-			// this is reduced, allowing a greater range of pages to be culled.
-			// With a minimum `overflow` (`1`), this returns `max_stale ** 2`, indicating we only
-			// cull beyond that number of indices deep into history.
-			// At this overflow increases, our depth reduces down to a limit of `max_stale`. We
-			// never want to reduce below this since this will certainly allow enough pages to be
-			// culled in order to bring `overflow` back to zero.
-			let backlog = (max_stale * max_stale / overflow).max(max_stale);
 
-			let watermark = book_state.begin.saturating_sub(backlog);
-			page_index < watermark
-		};
-		ensure!(reapable || cullable(), Error::<T>::NotReapable);
 
-		Pages::<T>::remove(origin, page_index);
-		debug_assert!(book_state.count > 0, "reaping a page implies there are pages");
-		book_state.count.saturating_dec();
-		book_state.message_count.saturating_reduce(page.remaining.into() as u64);
-		book_state.size.saturating_reduce(page.remaining_size.into() as u64);
-		BookStateFor::<T>::insert(origin, &book_state);
-		T::QueueChangeHandler::on_queue_changed(origin.clone(), book_state.into());
-		Self::deposit_event(Event::PageReaped { origin: origin.clone(), index: page_index });
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Execute any messages remaining to be processed in the queue of `origin`, using up to
 	/// `weight_limit` to do so. Any messages which would take more than `overweight_limit` to
@@ -1219,52 +1219,52 @@ impl<T: Config> Pallet<T> {
 		origin: MessageOriginOf<T>,
 		weight: &mut WeightMeter,
 		overweight_limit: Weight,
-	) -> (bool, Option<MessageOriginOf<T>>) {
-		use PageExecutionStatus::*;
-		if weight
-			.try_consume(
-				T::WeightInfo::service_queue_base()
-					.saturating_add(T::WeightInfo::ready_ring_unknit()),
-			)
-			.is_err()
-		{
-			return (false, None);
-		}
+	) -> (bool, Option<MessageOriginOf<T>>) { unreachable!() 
 
-		let mut book_state = BookStateFor::<T>::get(&origin);
-		let mut total_processed = 0;
-		if T::QueuePausedQuery::is_paused(&origin) {
-			let next_ready = book_state.ready_neighbours.as_ref().map(|x| x.next.clone());
-			return (false, next_ready);
-		}
 
-		while book_state.end > book_state.begin {
-			let (processed, status) =
-				Self::service_page(&origin, &mut book_state, weight, overweight_limit);
-			total_processed.saturating_accrue(processed);
-			match status {
-				// Store the page progress and do not go to the next one.
-				Bailed | NoProgress => break,
-				// Go to the next page if this one is at the end.
-				NoMore => (),
-			};
-			book_state.begin.saturating_inc();
-		}
-		let next_ready = book_state.ready_neighbours.as_ref().map(|x| x.next.clone());
-		if book_state.begin >= book_state.end {
-			// No longer ready - unknit.
-			if let Some(neighbours) = book_state.ready_neighbours.take() {
-				Self::ready_ring_unknit(&origin, neighbours);
-			} else if total_processed > 0 {
-				defensive!("Freshly processed queue must have been ready");
-			}
-		}
-		BookStateFor::<T>::insert(&origin, &book_state);
-		if total_processed > 0 {
-			T::QueueChangeHandler::on_queue_changed(origin, book_state.into());
-		}
-		(total_processed > 0, next_ready)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Service as many messages of a page as possible.
 	///
@@ -1274,59 +1274,59 @@ impl<T: Config> Pallet<T> {
 		book_state: &mut BookStateOf<T>,
 		weight: &mut WeightMeter,
 		overweight_limit: Weight,
-	) -> (u32, PageExecutionStatus) {
-		use PageExecutionStatus::*;
-		if weight
-			.try_consume(
-				T::WeightInfo::service_page_base_completion()
-					.max(T::WeightInfo::service_page_base_no_completion()),
-			)
-			.is_err()
-		{
-			return (0, Bailed);
-		}
+	) -> (u32, PageExecutionStatus) { unreachable!() 
 
-		let page_index = book_state.begin;
-		let mut page = match Pages::<T>::get(origin, page_index) {
-			Some(p) => p,
-			None => {
-				defensive!("message-queue: referenced page not found");
-				return (0, NoMore);
-			},
-		};
 
-		let mut total_processed = 0;
 
-		// Execute as many messages as possible.
-		let status = loop {
-			use ItemExecutionStatus::*;
-			match Self::service_page_item(
-				origin,
-				page_index,
-				book_state,
-				&mut page,
-				weight,
-				overweight_limit,
-			) {
-				Bailed => break PageExecutionStatus::Bailed,
-				NoItem => break PageExecutionStatus::NoMore,
-				NoProgress => break PageExecutionStatus::NoProgress,
-				// Keep going as long as we make progress...
-				Executed(true) => total_processed.saturating_inc(),
-				Executed(false) => (),
-			}
-		};
 
-		if page.is_complete() {
-			debug_assert!(status != Bailed, "we never bail if a page became complete");
-			Pages::<T>::remove(origin, page_index);
-			debug_assert!(book_state.count > 0, "completing a page implies there are pages");
-			book_state.count.saturating_dec();
-		} else {
-			Pages::<T>::insert(origin, page_index, page);
-		}
-		(total_processed, status)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Execute the next message of a page.
 	pub(crate) fn service_page_item(
@@ -1336,59 +1336,59 @@ impl<T: Config> Pallet<T> {
 		page: &mut PageOf<T>,
 		weight: &mut WeightMeter,
 		overweight_limit: Weight,
-	) -> ItemExecutionStatus {
-		use MessageExecutionStatus::*;
-		// This ugly pre-checking is needed for the invariant
-		// "we never bail if a page became complete".
-		if page.is_complete() {
-			return ItemExecutionStatus::NoItem;
-		}
-		if weight.try_consume(T::WeightInfo::service_page_item()).is_err() {
-			return ItemExecutionStatus::Bailed;
-		}
+	) -> ItemExecutionStatus { unreachable!() 
 
-		let payload = &match page.peek_first() {
-			Some(m) => m,
-			None => return ItemExecutionStatus::NoItem,
-		}[..];
-		let payload_len = payload.len() as u64;
 
-		// Store these for the case that `process_message_payload` is recursive.
-		Pages::<T>::insert(origin, page_index, &*page);
-		BookStateFor::<T>::insert(origin, &*book_state);
 
-		let res = Self::process_message_payload(
-			origin.clone(),
-			page_index,
-			page.first_index,
-			payload,
-			weight,
-			overweight_limit,
-		);
 
-		// And restore them afterwards to see the changes of a recursive call.
-		*book_state = BookStateFor::<T>::get(origin);
-		if let Some(new_page) = Pages::<T>::get(origin, page_index) {
-			*page = new_page;
-		} else {
-			defensive!("page must exist since we just inserted it and recursive calls are not allowed to remove anything");
-			return ItemExecutionStatus::NoItem;
-		};
 
-		let is_processed = match res {
-			InsufficientWeight => return ItemExecutionStatus::Bailed,
-			Unprocessable { permanent: false } => return ItemExecutionStatus::NoProgress,
-			Processed | Unprocessable { permanent: true } | StackLimitReached => true,
-			Overweight => false,
-		};
 
-		if is_processed {
-			book_state.message_count.saturating_dec();
-			book_state.size.saturating_reduce(payload_len as u64);
-		}
-		page.skip_first(is_processed);
-		ItemExecutionStatus::Executed(is_processed)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Ensure the correctness of state of this pallet.
 	///
@@ -1513,39 +1513,39 @@ impl<T: Config> Pallet<T> {
 	///   page 5: ["\0bigbig 3", ]
 	/// ```
 	#[cfg(feature = "std")]
-	pub fn debug_info() -> String {
-		let mut info = String::new();
-		for (origin, book_state) in BookStateFor::<T>::iter() {
-			let mut queue = format!("queue {:?}:\n", &origin);
-			let mut pages = Pages::<T>::iter_prefix(&origin).collect::<Vec<_>>();
-			pages.sort_by(|(a, _), (b, _)| a.cmp(b));
-			for (page_index, mut page) in pages.into_iter() {
-				let page_info = if book_state.begin == page_index { ">" } else { " " };
-				let mut page_info = format!(
-					"{} page {} ({:?} first, {:?} last, {:?} remain): [ ",
-					page_info, page_index, page.first, page.last, page.remaining
-				);
-				for i in 0..u32::MAX {
-					if let Some((_, processed, message)) =
-						page.peek_index(i.try_into().expect("std-only code"))
-					{
-						let msg = String::from_utf8_lossy(message);
-						if processed {
-							page_info.push('*');
-						}
-						page_info.push_str(&format!("{:?}, ", msg));
-						page.skip_first(true);
-					} else {
-						break;
-					}
-				}
-				page_info.push_str("]\n");
-				queue.push_str(&page_info);
-			}
-			info.push_str(&queue);
-		}
-		info
-	}
+	pub fn debug_info() -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process a single message.
 	///
@@ -1561,156 +1561,156 @@ impl<T: Config> Pallet<T> {
 		message: &[u8],
 		meter: &mut WeightMeter,
 		overweight_limit: Weight,
-	) -> MessageExecutionStatus {
-		let mut id = sp_io::hashing::blake2_256(message);
-		use ProcessMessageError::*;
-		let prev_consumed = meter.consumed();
+	) -> MessageExecutionStatus { unreachable!() 
 
-		let transaction =
-			storage::with_transaction(|| -> TransactionOutcome<Result<_, DispatchError>> {
-				let res =
-					T::MessageProcessor::process_message(message, origin.clone(), meter, &mut id);
-				match &res {
-					Ok(_) => TransactionOutcome::Commit(Ok(res)),
-					Err(_) => TransactionOutcome::Rollback(Ok(res)),
-				}
-			});
 
-		let transaction = match transaction {
-			Ok(result) => result,
-			_ => {
-				defensive!(
-					"Error occurred processing message, storage changes will be rolled back"
-				);
-				return MessageExecutionStatus::Unprocessable { permanent: true };
-			},
-		};
 
-		match transaction {
-			Err(Overweight(w)) if w.any_gt(overweight_limit) => {
-				// Permanently overweight.
-				Self::deposit_event(Event::<T>::OverweightEnqueued {
-					id,
-					origin,
-					page_index,
-					message_index,
-				});
-				MessageExecutionStatus::Overweight
-			},
-			Err(Overweight(_)) => {
-				// Temporarily overweight - save progress and stop processing this
-				// queue.
-				MessageExecutionStatus::InsufficientWeight
-			},
-			Err(Yield) => {
-				// Processing should be reattempted later.
-				MessageExecutionStatus::Unprocessable { permanent: false }
-			},
-			Err(error @ BadFormat | error @ Corrupt | error @ Unsupported) => {
-				// Permanent error - drop
-				Self::deposit_event(Event::<T>::ProcessingFailed { id: id.into(), origin, error });
-				MessageExecutionStatus::Unprocessable { permanent: true }
-			},
-			Err(error @ StackLimitReached) => {
-				Self::deposit_event(Event::<T>::ProcessingFailed { id: id.into(), origin, error });
-				MessageExecutionStatus::StackLimitReached
-			},
-			Ok(success) => {
-				// Success
-				let weight_used = meter.consumed().saturating_sub(prev_consumed);
-				Self::deposit_event(Event::<T>::Processed {
-					id: id.into(),
-					origin,
-					weight_used,
-					success,
-				});
-				MessageExecutionStatus::Processed
-			},
-		}
-	}
 
-	fn service_queues_impl(weight_limit: Weight, context: ServiceQueuesContext) -> Weight {
-		let mut weight = WeightMeter::with_limit(weight_limit);
 
-		// Get the maximum weight that processing a single message may take:
-		let overweight_limit = Self::max_message_weight(weight_limit).unwrap_or_else(|| {
-			if matches!(context, ServiceQueuesContext::OnInitialize) {
-				defensive!("Not enough weight to service a single message.");
-			}
-			Weight::zero()
-		});
 
-		match with_service_mutex(|| {
-			let mut next = match Self::bump_service_head(&mut weight) {
-				Some(h) => h,
-				None => return weight.consumed(),
-			};
-			// The last queue that did not make any progress.
-			// The loop aborts as soon as it arrives at this queue again without making any progress
-			// on other queues in between.
-			let mut last_no_progress = None;
 
-			loop {
-				let (progressed, n) =
-					Self::service_queue(next.clone(), &mut weight, overweight_limit);
-				next = match n {
-					Some(n) => {
-						if !progressed {
-							if last_no_progress == Some(n.clone()) {
-								break;
-							}
-							if last_no_progress.is_none() {
-								last_no_progress = Some(next.clone())
-							}
-							n
-						} else {
-							last_no_progress = None;
-							n
-						}
-					},
-					None => break,
-				}
-			}
-			weight.consumed()
-		}) {
-			Err(()) => weight.consumed(),
-			Ok(w) => w,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn service_queues_impl(weight_limit: Weight, context: ServiceQueuesContext) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> ForceSetHead<MessageOriginOf<T>> for Pallet<T> {
-	fn force_set_head(weight: &mut WeightMeter, origin: &MessageOriginOf<T>) -> Result<bool, ()> {
-		Pallet::<T>::set_service_head(weight, origin)
-	}
+	fn force_set_head(weight: &mut WeightMeter, origin: &MessageOriginOf<T>) -> Result<bool, ()> { unreachable!() 
+
+}
 }
 
 /// Run a closure that errors on re-entrance. Meant to be used by anything that services queues.
-pub(crate) fn with_service_mutex<F: FnOnce() -> R, R>(f: F) -> Result<R, ()> {
-	// Holds the singleton token instance.
-	environmental::environmental!(token: Option<()>);
+pub(crate) fn with_service_mutex<F: FnOnce() -> R, R>(f: F) -> Result<R, ()> { unreachable!() 
 
-	token::using_once(&mut Some(()), || {
-		// The first `ok_or` should always be `Ok` since we are inside a `using_once`.
-		let hold = token::with(|t| t.take()).ok_or(()).defensive()?.ok_or(())?;
 
-		// Put the token back when we're done.
-		defer! {
-			token::with(|t| {
-				*t = Some(hold);
-			});
-		}
 
-		Ok(f())
-	})
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Provides a [`sp_core::Get`] to access the `MEL` of a [`codec::MaxEncodedLen`] type.
 pub struct MaxEncodedLenOf<T>(core::marker::PhantomData<T>);
 impl<T: MaxEncodedLen> Get<u32> for MaxEncodedLenOf<T> {
-	fn get() -> u32 {
-		T::max_encoded_len() as u32
-	}
+	fn get() -> u32 { unreachable!() 
+
+}
 }
 
 /// Calculates the maximum message length and exposed it through the [`codec::MaxEncodedLen`] trait.
@@ -1720,9 +1720,9 @@ pub struct MaxMessageLen<Origin, Size, HeapSize>(
 impl<Origin: MaxEncodedLen, Size: MaxEncodedLen + Into<u32>, HeapSize: Get<Size>> Get<u32>
 	for MaxMessageLen<Origin, Size, HeapSize>
 {
-	fn get() -> u32 {
-		(HeapSize::get().into()).saturating_sub(ItemHeader::<Size>::max_encoded_len() as u32)
-	}
+	fn get() -> u32 { unreachable!() 
+
+}
 }
 
 /// The maximal message length.
@@ -1743,17 +1743,17 @@ pub type BookStateOf<T> = BookState<MessageOriginOf<T>>;
 /// which returns an `u32`.
 pub struct IntoU32<T, O>(core::marker::PhantomData<(T, O)>);
 impl<T: Get<O>, O: Into<u32>> Get<u32> for IntoU32<T, O> {
-	fn get() -> u32 {
-		T::get().into()
-	}
+	fn get() -> u32 { unreachable!() 
+
+}
 }
 
 impl<T: Config> ServiceQueues for Pallet<T> {
 	type OverweightMessageAddress = (MessageOriginOf<T>, PageIndex, T::Size);
 
-	fn service_queues(weight_limit: Weight) -> Weight {
-		Self::service_queues_impl(weight_limit, ServiceQueuesContext::ServiceQueues)
-	}
+	fn service_queues(weight_limit: Weight) -> Weight { unreachable!() 
+
+}
 
 	/// Execute a single overweight message.
 	///
@@ -1761,31 +1761,31 @@ impl<T: Config> ServiceQueues for Pallet<T> {
 	fn execute_overweight(
 		weight_limit: Weight,
 		(message_origin, page, index): Self::OverweightMessageAddress,
-	) -> Result<Weight, ExecuteOverweightError> {
-		let mut weight = WeightMeter::with_limit(weight_limit);
-		if weight
-			.try_consume(
-				T::WeightInfo::execute_overweight_page_removed()
-					.max(T::WeightInfo::execute_overweight_page_updated()),
-			)
-			.is_err()
-		{
-			return Err(ExecuteOverweightError::InsufficientWeight);
-		}
+	) -> Result<Weight, ExecuteOverweightError> { unreachable!() 
 
-		Pallet::<T>::do_execute_overweight(message_origin, page, index, weight.remaining()).map_err(
-			|e| match e {
-				Error::<T>::InsufficientWeight => ExecuteOverweightError::InsufficientWeight,
-				Error::<T>::AlreadyProcessed => ExecuteOverweightError::AlreadyProcessed,
-				Error::<T>::QueuePaused => ExecuteOverweightError::QueuePaused,
-				Error::<T>::NoPage | Error::<T>::NoMessage | Error::<T>::Queued => {
-					ExecuteOverweightError::NotFound
-				},
-				Error::<T>::RecursiveDisallowed => ExecuteOverweightError::RecursiveDisallowed,
-				_ => ExecuteOverweightError::Other,
-			},
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> EnqueueMessage<MessageOriginOf<T>> for Pallet<T> {
@@ -1795,32 +1795,32 @@ impl<T: Config> EnqueueMessage<MessageOriginOf<T>> for Pallet<T> {
 	fn enqueue_message(
 		message: BoundedSlice<u8, Self::MaxMessageLen>,
 		origin: <T::MessageProcessor as ProcessMessage>::Origin,
-	) {
-		Self::do_enqueue_messages(&origin, [message].into_iter());
-		let book_state = BookStateFor::<T>::get(&origin);
-		T::QueueChangeHandler::on_queue_changed(origin, book_state.into());
-	}
+	) { unreachable!() 
+
+
+
+}
 
 	fn enqueue_messages<'a>(
 		messages: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
 		origin: <T::MessageProcessor as ProcessMessage>::Origin,
-	) {
-		Self::do_enqueue_messages(&origin, messages);
-		let book_state = BookStateFor::<T>::get(&origin);
-		T::QueueChangeHandler::on_queue_changed(origin, book_state.into());
-	}
+	) { unreachable!() 
 
-	fn sweep_queue(origin: MessageOriginOf<T>) {
-		if !BookStateFor::<T>::contains_key(&origin) {
-			return;
-		}
-		let mut book_state = BookStateFor::<T>::get(&origin);
-		book_state.begin = book_state.end;
-		if let Some(neighbours) = book_state.ready_neighbours.take() {
-			Self::ready_ring_unknit(&origin, neighbours);
-		}
-		BookStateFor::<T>::insert(&origin, &book_state);
-	}
+
+
+}
+
+	fn sweep_queue(origin: MessageOriginOf<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> QueueFootprintQuery<MessageOriginOf<T>> for Pallet<T> {
@@ -1831,49 +1831,49 @@ impl<T: Config> QueueFootprintQuery<MessageOriginOf<T>> for Pallet<T> {
 		origin: MessageOriginOf<T>,
 		msgs: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
 		total_pages_limit: u32,
-	) -> BatchesFootprints {
-		let mut batches_footprints = BatchesFootprints::default();
+	) -> BatchesFootprints { unreachable!() 
 
-		let mut new_page = false;
-		let mut total_pages_count = 0;
-		let mut current_page_pos: usize = T::HeapSize::get().into() as usize;
 
-		let book = BookStateFor::<T>::get(&origin);
-		if book.end > book.begin {
-			total_pages_count = book.end - book.begin;
-			if let Some(page) = Pages::<T>::get(origin, book.end - 1) {
-				current_page_pos = page.heap_pos();
-				batches_footprints.first_page_pos = current_page_pos;
-			}
-		}
 
-		let mut msgs = msgs.peekable();
-		while let Some(msg) = msgs.peek() {
-			if total_pages_count > total_pages_limit {
-				return batches_footprints;
-			}
 
-			match Page::<T::Size, T::HeapSize>::can_append_message_at(current_page_pos, msg.len()) {
-				Ok(new_pos) => {
-					current_page_pos = new_pos;
-					batches_footprints.push(msg, new_page);
-					new_page = false;
-					msgs.next();
-				},
-				Err(_) => {
-					// Would not fit into the current page.
-					// We start a new one and try again in the next iteration.
-					new_page = true;
-					total_pages_count += 1;
-					current_page_pos = 0;
-				},
-			}
-		}
 
-		batches_footprints
-	}
 
-	fn footprint(origin: MessageOriginOf<T>) -> QueueFootprint {
-		BookStateFor::<T>::get(&origin).into()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn footprint(origin: MessageOriginOf<T>) -> QueueFootprint { unreachable!() 
+
+}
 }

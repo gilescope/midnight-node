@@ -78,9 +78,9 @@ pub struct Layer<
 
 impl<S> Layer<S> {
     /// Returns a new [`Layer`][self::Layer] with the default configuration.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 // This needs to be a seperate impl block because they place different bounds on the type parameters.
@@ -145,17 +145,17 @@ where
     pub fn map_event_format<E2>(self, f: impl FnOnce(E) -> E2) -> Layer<S, N, E2, W>
     where
         E2: FormatEvent<S, N> + 'static,
-    {
-        Layer {
-            fmt_fields: self.fmt_fields,
-            fmt_event: f(self.fmt_event),
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // This needs to be a seperate impl block because they place different bounds on the type parameters.
@@ -194,9 +194,9 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     /// Borrows the [writer] for this [`Layer`].
     ///
     /// [writer]: MakeWriter
-    pub fn writer(&self) -> &W {
-        &self.make_writer
-    }
+    pub fn writer(&self) -> &W { unreachable!() 
+
+}
 
     /// Mutably borrows the [writer] for this [`Layer`].
     ///
@@ -225,9 +225,9 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     /// ```
     ///
     /// [writer]: MakeWriter
-    pub fn writer_mut(&mut self) -> &mut W {
-        &mut self.make_writer
-    }
+    pub fn writer_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Sets whether this layer should use ANSI terminal formatting
     /// escape codes (such as colors).
@@ -237,9 +237,9 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     /// the writer.
     #[cfg(feature = "ansi")]
     #[cfg_attr(docsrs, doc(cfg(feature = "ansi")))]
-    pub fn set_ansi(&mut self, ansi: bool) {
-        self.is_ansi = ansi;
-    }
+    pub fn set_ansi(&mut self, ansi: bool) { unreachable!() 
+
+}
 
     /// Modifies how synthesized events are emitted at points in the [span
     /// lifecycle][lifecycle].
@@ -255,12 +255,12 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     /// exit event for currently entered events not to be formatted
     ///
     /// [lifecycle]: mod@tracing::span#the-span-lifecycle
-    pub fn set_span_events(&mut self, kind: FmtSpan) {
-        self.fmt_span = format::FmtSpanConfig {
-            kind,
-            fmt_timing: self.fmt_span.fmt_timing,
-        }
-    }
+    pub fn set_span_events(&mut self, kind: FmtSpan) { unreachable!() 
+
+
+
+
+}
 
     /// Configures the layer to support [`libtest`'s output capturing][capturing] when used in
     /// unit tests.
@@ -284,17 +284,17 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     /// [capturing]:
     /// https://doc.rust-lang.org/book/ch11-02-running-tests.html#showing-function-output
     /// [`TestWriter`]: super::writer::TestWriter
-    pub fn with_test_writer(self) -> Layer<S, N, E, TestWriter> {
-        Layer {
-            fmt_fields: self.fmt_fields,
-            fmt_event: self.fmt_event,
-            fmt_span: self.fmt_span,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            make_writer: TestWriter::default(),
-            _inner: self._inner,
-        }
-    }
+    pub fn with_test_writer(self) -> Layer<S, N, E, TestWriter> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets whether or not the formatter emits ANSI terminal escape codes
     /// for colors and other text formatting.
@@ -323,22 +323,22 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     ///
     /// [`with_ansi`]: Subscriber::with_ansi
     /// [`set_ansi`]: Subscriber::set_ansi
-    pub fn with_ansi(self, ansi: bool) -> Self {
-        #[cfg(not(feature = "ansi"))]
-        if ansi {
-            const ERROR: &str =
-                "tracing-subscriber: the `ansi` crate feature is required to enable ANSI terminal colors";
-            #[cfg(debug_assertions)]
-            panic!("{}", ERROR);
-            #[cfg(not(debug_assertions))]
-            eprintln!("{}", ERROR);
-        }
+    pub fn with_ansi(self, ansi: bool) -> Self { unreachable!() 
 
-        Self {
-            is_ansi: ansi,
-            ..self
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets whether to write errors from [`FormatEvent`] to the writer.
     /// Defaults to true.
@@ -380,17 +380,17 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     pub fn map_writer<W2>(self, f: impl FnOnce(W) -> W2) -> Layer<S, N, E, W2>
     where
         W2: for<'writer> MakeWriter<'writer> + 'static,
-    {
-        Layer {
-            fmt_fields: self.fmt_fields,
-            fmt_event: self.fmt_event,
-            fmt_span: self.fmt_span,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            make_writer: f(self.make_writer),
-            _inner: self._inner,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, N, L, T, W> Layer<S, N, format::Format<L, T>, W>
@@ -411,17 +411,17 @@ where
     /// [`UtcTime`]: super::time::UtcTime
     /// [`LocalTime`]: super::time::LocalTime
     /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> Layer<S, N, format::Format<L, T2>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_timer(timer),
-            fmt_fields: self.fmt_fields,
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    pub fn with_timer<T2>(self, timer: T2) -> Layer<S, N, format::Format<L, T2>, W> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Do not emit timestamps with spans and event.
     pub fn without_time(self) -> Layer<S, N, format::Format<L, ()>, W> {
@@ -528,12 +528,12 @@ where
     /// when formatting events.
     ///
     /// [thread ID]: std::thread::ThreadId
-    pub fn with_thread_ids(self, display_thread_ids: bool) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_thread_ids(display_thread_ids),
-            ..self
-        }
-    }
+    pub fn with_thread_ids(self, display_thread_ids: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [name] of the current thread is displayed
     /// when formatting events.
@@ -542,43 +542,43 @@ where
     pub fn with_thread_names(
         self,
         display_thread_names: bool,
-    ) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_thread_names(display_thread_names),
-            ..self
-        }
-    }
+    ) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the layer being built to use a [less verbose formatter][super::format::Compact].
     pub fn compact(self) -> Layer<S, N, format::Format<format::Compact, T>, W>
     where
         N: for<'writer> FormatFields<'writer> + 'static,
-    {
-        Layer {
-            fmt_event: self.fmt_event.compact(),
-            fmt_fields: self.fmt_fields,
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the layer being built to use an [excessively pretty, human-readable formatter](crate::fmt::format::Pretty).
     #[cfg(feature = "ansi")]
     #[cfg_attr(docsrs, doc(cfg(feature = "ansi")))]
-    pub fn pretty(self) -> Layer<S, format::Pretty, format::Format<format::Pretty, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.pretty(),
-            fmt_fields: format::Pretty::default(),
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    pub fn pretty(self) -> Layer<S, format::Pretty, format::Format<format::Pretty, T>, W> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the layer being built to use a [JSON formatter][super::format::Json].
     ///
@@ -621,13 +621,13 @@ impl<S, T, W> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
     pub fn flatten_event(
         self,
         flatten_event: bool,
-    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.flatten_event(flatten_event),
-            fmt_fields: format::JsonFields::new(),
-            ..self
-        }
-    }
+    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets whether or not the formatter will include the current span in
     /// formatted events.
@@ -636,13 +636,13 @@ impl<S, T, W> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
     pub fn with_current_span(
         self,
         display_current_span: bool,
-    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_current_span(display_current_span),
-            fmt_fields: format::JsonFields::new(),
-            ..self
-        }
-    }
+    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets whether or not the formatter will include a list (from root to leaf)
     /// of all currently entered spans in formatted events.
@@ -651,13 +651,13 @@ impl<S, T, W> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
     pub fn with_span_list(
         self,
         display_span_list: bool,
-    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_span_list(display_span_list),
-            fmt_fields: format::JsonFields::new(),
-            ..self
-        }
-    }
+    ) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, N, E, W> Layer<S, N, E, W> {
@@ -666,17 +666,17 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     pub fn fmt_fields<N2>(self, fmt_fields: N2) -> Layer<S, N2, E, W>
     where
         N2: for<'writer> FormatFields<'writer> + 'static,
-    {
-        Layer {
-            fmt_event: self.fmt_event,
-            fmt_fields,
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Updates the field formatter by applying a function to the existing field formatter.
     ///
@@ -697,17 +697,17 @@ impl<S, N, E, W> Layer<S, N, E, W> {
     pub fn map_fmt_fields<N2>(self, f: impl FnOnce(N) -> N2) -> Layer<S, N2, E, W>
     where
         N2: for<'writer> FormatFields<'writer> + 'static,
-    {
-        Layer {
-            fmt_event: self.fmt_event,
-            fmt_fields: f(self.fmt_fields),
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S> Default for Layer<S> {
@@ -1036,9 +1036,9 @@ pub struct FmtContext<'a, S, N> {
 }
 
 impl<S, N> fmt::Debug for FmtContext<'_, S, N> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FmtContext").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'writer, S, N> FormatFields<'writer> for FmtContext<'_, S, N>
@@ -1068,15 +1068,15 @@ where
     pub fn visit_spans<E, F>(&self, mut f: F) -> Result<(), E>
     where
         F: FnMut(&SpanRef<'_, S>) -> Result<(), E>,
-    {
-        // visit all the current spans
-        if let Some(scope) = self.event_scope() {
-            for span in scope.from_root() {
-                f(&span)?;
-            }
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns metadata for the span with the given `id`, if it exists.
     ///
@@ -1086,9 +1086,9 @@ where
     pub fn metadata(&self, id: &Id) -> Option<&'static Metadata<'static>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.ctx.metadata(id)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns [stored data] for the span with the given `id`, if it exists.
     ///
@@ -1109,9 +1109,9 @@ where
     pub fn exists(&self, id: &Id) -> bool
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.ctx.exists(id)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns [stored data] for the span that the wrapped subscriber considers
     /// to be the current.
@@ -1128,9 +1128,9 @@ where
     }
 
     /// Returns the current span for this formatter.
-    pub fn current_span(&self) -> Current {
-        self.ctx.current_span()
-    }
+    pub fn current_span(&self) -> Current { unreachable!() 
+
+}
 
     /// Returns [stored data] for the parent span of the event currently being
     /// formatted.
@@ -1140,9 +1140,9 @@ where
     /// the event does not have a parent span, this will return `None`.
     ///
     /// [stored data]: SpanRef
-    pub fn parent_span(&self) -> Option<SpanRef<'_, S>> {
-        self.ctx.event_span(self.event)
-    }
+    pub fn parent_span(&self) -> Option<SpanRef<'_, S>> { unreachable!() 
+
+}
 
     /// Returns an iterator over the [stored data] for all the spans in the
     /// current context, starting with the specified span and ending with the
@@ -1173,9 +1173,9 @@ where
     pub fn span_scope(&self, id: &Id) -> Option<registry::Scope<'_, S>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.ctx.span_scope(id)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns an iterator over the [stored data] for all the spans in the
     /// event's span context, starting with its parent span and ending with the
@@ -1215,9 +1215,9 @@ where
     /// fields of any events it records.
     ///
     /// [field formatter]: FormatFields
-    pub fn field_format(&self) -> &N {
-        self.fmt_fields
-    }
+    pub fn field_format(&self) -> &N { unreachable!() 
+
+}
 }
 
 struct Timings {

@@ -128,28 +128,28 @@ impl BlockCall {
     }
 
     /// Remove the argument at ix from the argument list.
-    pub fn remove(&mut self, ix: usize, pool: &mut ValueListPool) {
-        self.values.remove(1 + ix, pool)
-    }
+    pub fn remove(&mut self, ix: usize, pool: &mut ValueListPool) { unreachable!() 
+
+}
 
     /// Clear out the arguments list.
-    pub fn clear(&mut self, pool: &mut ValueListPool) {
-        self.values.truncate(1, pool)
-    }
+    pub fn clear(&mut self, pool: &mut ValueListPool) { unreachable!() 
+
+}
 
     /// Appends multiple elements to the arguments.
     pub fn extend<I, T>(&mut self, elements: I, pool: &mut ValueListPool)
     where
         I: IntoIterator<Item = T>,
         T: Into<BlockArg>,
-    {
-        self.values.extend(
-            elements
-                .into_iter()
-                .map(|elem| elem.into().encode_as_value()),
-            pool,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return a value that can display this block call.
     pub fn display<'a>(&self, pool: &'a ValueListPool) -> DisplayBlockCall<'a> {
@@ -329,26 +329,26 @@ impl FromStr for Opcode {
     type Err = &'static str;
 
     /// Parse an Opcode name from a string.
-    fn from_str(s: &str) -> Result<Self, &'static str> {
-        use crate::constant_hash::{probe, simple_hash};
+    fn from_str(s: &str) -> Result<Self, &'static str> { unreachable!() 
 
-        match probe::<&str, [Option<Self>]>(&OPCODE_HASH_TABLE, s, simple_hash(s)) {
-            Err(_) => Err("Unknown opcode"),
-            // We unwrap here because probe() should have ensured that the entry
-            // at this index is not None.
-            Ok(i) => Ok(OPCODE_HASH_TABLE[i].unwrap()),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Table<&'a str> for [Option<Opcode>] {
-    fn len(&self) -> usize {
-        self.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn key(&self, idx: usize) -> Option<&'a str> {
-        self[idx].map(opcode_name)
-    }
+}
+
+    fn key(&self, idx: usize) -> Option<&'a str> { unreachable!() 
+
+}
 }
 
 /// A variable list of `Value` operands used for function call arguments and passing arguments to
@@ -358,61 +358,61 @@ pub struct VariableArgs(Vec<Value>);
 
 impl VariableArgs {
     /// Create an empty argument list.
-    pub fn new() -> Self {
-        Self(Vec::new())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add an argument to the end.
-    pub fn push(&mut self, v: Value) {
-        self.0.push(v)
-    }
+    pub fn push(&mut self, v: Value) { unreachable!() 
+
+}
 
     /// Check if the list is empty.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Convert this to a value list in `pool` with `fixed` prepended.
-    pub fn into_value_list(self, fixed: &[Value], pool: &mut ValueListPool) -> ValueList {
-        let mut vlist = ValueList::default();
-        vlist.extend(fixed.iter().cloned(), pool);
-        vlist.extend(self.0, pool);
-        vlist
-    }
+    pub fn into_value_list(self, fixed: &[Value], pool: &mut ValueListPool) -> ValueList { unreachable!() 
+
+
+
+
+}
 }
 
 // Coerce `VariableArgs` into a `&[Value]` slice.
 impl Deref for VariableArgs {
     type Target = [Value];
 
-    fn deref(&self) -> &[Value] {
-        &self.0
-    }
+    fn deref(&self) -> &[Value] { unreachable!() 
+
+}
 }
 
 impl DerefMut for VariableArgs {
-    fn deref_mut(&mut self) -> &mut [Value] {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut [Value] { unreachable!() 
+
+}
 }
 
 impl Display for VariableArgs {
-    fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-        for (i, val) in self.0.iter().enumerate() {
-            if i == 0 {
-                write!(fmt, "{val}")?;
-            } else {
-                write!(fmt, ", {val}")?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for VariableArgs {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Analyzing an instruction.
@@ -498,63 +498,63 @@ impl InstructionData {
 
     /// If this is a trapping instruction, get its trap code. Otherwise, return
     /// `None`.
-    pub fn trap_code(&self) -> Option<TrapCode> {
-        match *self {
-            Self::CondTrap { code, .. }
-            | Self::IntAddTrap { code, .. }
-            | Self::Trap { code, .. } => Some(code),
-            _ => None,
-        }
-    }
+    pub fn trap_code(&self) -> Option<TrapCode> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// If this is a control-flow instruction depending on an integer condition, gets its
     /// condition.  Otherwise, return `None`.
-    pub fn cond_code(&self) -> Option<IntCC> {
-        match self {
-            &InstructionData::IntCompare { cond, .. }
-            | &InstructionData::IntCompareImm { cond, .. } => Some(cond),
-            _ => None,
-        }
-    }
+    pub fn cond_code(&self) -> Option<IntCC> { unreachable!() 
+
+
+
+
+
+}
 
     /// If this is a control-flow instruction depending on a floating-point condition, gets its
     /// condition.  Otherwise, return `None`.
-    pub fn fp_cond_code(&self) -> Option<FloatCC> {
-        match self {
-            &InstructionData::FloatCompare { cond, .. } => Some(cond),
-            _ => None,
-        }
-    }
+    pub fn fp_cond_code(&self) -> Option<FloatCC> { unreachable!() 
+
+
+
+
+}
 
     /// If this is a trapping instruction, get an exclusive reference to its
     /// trap code. Otherwise, return `None`.
-    pub fn trap_code_mut(&mut self) -> Option<&mut TrapCode> {
-        match self {
-            Self::CondTrap { code, .. }
-            | Self::IntAddTrap { code, .. }
-            | Self::Trap { code, .. } => Some(code),
-            _ => None,
-        }
-    }
+    pub fn trap_code_mut(&mut self) -> Option<&mut TrapCode> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// If this is an atomic read/modify/write instruction, return its subopcode.
-    pub fn atomic_rmw_op(&self) -> Option<ir::AtomicRmwOp> {
-        match self {
-            &InstructionData::AtomicRmw { op, .. } => Some(op),
-            _ => None,
-        }
-    }
+    pub fn atomic_rmw_op(&self) -> Option<ir::AtomicRmwOp> { unreachable!() 
+
+
+
+
+}
 
     /// If this is a load/store instruction, returns its immediate offset.
-    pub fn load_store_offset(&self) -> Option<i32> {
-        match self {
-            &InstructionData::Load { offset, .. }
-            | &InstructionData::StackLoad { offset, .. }
-            | &InstructionData::Store { offset, .. }
-            | &InstructionData::StackStore { offset, .. } => Some(offset.into()),
-            _ => None,
-        }
-    }
+    pub fn load_store_offset(&self) -> Option<i32> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// If this is a load/store instruction, return its memory flags.
     pub fn memflags(&self) -> Option<MemFlags> {
@@ -570,13 +570,13 @@ impl InstructionData {
     }
 
     /// If this instruction references a stack slot, return it
-    pub fn stack_slot(&self) -> Option<StackSlot> {
-        match self {
-            &InstructionData::StackStore { stack_slot, .. }
-            | &InstructionData::StackLoad { stack_slot, .. } => Some(stack_slot),
-            _ => None,
-        }
-    }
+    pub fn stack_slot(&self) -> Option<StackSlot> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return information about a call instruction.
     ///
@@ -858,16 +858,16 @@ impl ValueTypeSet {
     /// Get an example member of this type set.
     ///
     /// This is used for error messages to avoid suggesting invalid types.
-    pub fn example(self) -> Type {
-        let t = if self.ints.max().unwrap_or(0) > 5 {
-            types::I32
-        } else if self.floats.max().unwrap_or(0) > 5 {
-            types::F32
-        } else {
-            types::I8
-        };
-        t.by(1 << self.lanes.min().unwrap()).unwrap()
-    }
+    pub fn example(self) -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Operand constraints. This describes the value type constraints on a single `Value` operand.
@@ -1087,56 +1087,56 @@ impl<'a, T> InstructionMapper for &'a mut T
 where
     T: InstructionMapper,
 {
-    fn map_value(&mut self, value: Value) -> Value {
-        (**self).map_value(value)
-    }
+    fn map_value(&mut self, value: Value) -> Value { unreachable!() 
 
-    fn map_value_list(&mut self, value_list: ValueList) -> ValueList {
-        (**self).map_value_list(value_list)
-    }
+}
 
-    fn map_global_value(&mut self, global_value: ir::GlobalValue) -> ir::GlobalValue {
-        (**self).map_global_value(global_value)
-    }
+    fn map_value_list(&mut self, value_list: ValueList) -> ValueList { unreachable!() 
 
-    fn map_jump_table(&mut self, jump_table: ir::JumpTable) -> ir::JumpTable {
-        (**self).map_jump_table(jump_table)
-    }
+}
 
-    fn map_exception_table(&mut self, exception_table: ExceptionTable) -> ExceptionTable {
-        (**self).map_exception_table(exception_table)
-    }
+    fn map_global_value(&mut self, global_value: ir::GlobalValue) -> ir::GlobalValue { unreachable!() 
 
-    fn map_block_call(&mut self, block_call: BlockCall) -> BlockCall {
-        (**self).map_block_call(block_call)
-    }
+}
 
-    fn map_func_ref(&mut self, func_ref: FuncRef) -> FuncRef {
-        (**self).map_func_ref(func_ref)
-    }
+    fn map_jump_table(&mut self, jump_table: ir::JumpTable) -> ir::JumpTable { unreachable!() 
 
-    fn map_sig_ref(&mut self, sig_ref: SigRef) -> SigRef {
-        (**self).map_sig_ref(sig_ref)
-    }
+}
 
-    fn map_stack_slot(&mut self, stack_slot: StackSlot) -> StackSlot {
-        (**self).map_stack_slot(stack_slot)
-    }
+    fn map_exception_table(&mut self, exception_table: ExceptionTable) -> ExceptionTable { unreachable!() 
+
+}
+
+    fn map_block_call(&mut self, block_call: BlockCall) -> BlockCall { unreachable!() 
+
+}
+
+    fn map_func_ref(&mut self, func_ref: FuncRef) -> FuncRef { unreachable!() 
+
+}
+
+    fn map_sig_ref(&mut self, sig_ref: SigRef) -> SigRef { unreachable!() 
+
+}
+
+    fn map_stack_slot(&mut self, stack_slot: StackSlot) -> StackSlot { unreachable!() 
+
+}
 
     fn map_dynamic_stack_slot(
         &mut self,
         dynamic_stack_slot: ir::DynamicStackSlot,
-    ) -> ir::DynamicStackSlot {
-        (**self).map_dynamic_stack_slot(dynamic_stack_slot)
-    }
+    ) -> ir::DynamicStackSlot { unreachable!() 
 
-    fn map_constant(&mut self, constant: ir::Constant) -> ir::Constant {
-        (**self).map_constant(constant)
-    }
+}
 
-    fn map_immediate(&mut self, immediate: ir::Immediate) -> ir::Immediate {
-        (**self).map_immediate(immediate)
-    }
+    fn map_constant(&mut self, constant: ir::Constant) -> ir::Constant { unreachable!() 
+
+}
+
+    fn map_immediate(&mut self, immediate: ir::Immediate) -> ir::Immediate { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

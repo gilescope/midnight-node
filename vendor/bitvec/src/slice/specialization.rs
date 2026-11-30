@@ -18,14 +18,14 @@ const WORD_BITS: usize = mem::bits_of::<usize>();
 
 /// Tests whether the masked portion of an integer has a `0` bit in it.
 fn has_zero<T>(val: T, mask: T) -> bool
-where T: Integral {
-	val | !mask != !T::ZERO
+where T: Integral { unreachable!() 
+
 }
 
 /// Tests whether the masked portion of an integer has a `1` bit in it.
 fn has_one<T>(val: T, mask: T) -> bool
-where T: Integral {
-	val & mask != T::ZERO
+where T: Integral { unreachable!() 
+
 }
 
 impl<T, O> BitSlice<T, O>

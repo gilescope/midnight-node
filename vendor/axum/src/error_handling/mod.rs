@@ -27,32 +27,32 @@ pub struct HandleErrorLayer<F, T> {
 
 impl<F, T> HandleErrorLayer<F, T> {
     /// Create a new `HandleErrorLayer`.
-    pub fn new(f: F) -> Self {
-        Self {
-            f,
-            _extractor: PhantomData,
-        }
-    }
+    pub fn new(f: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, T> Clone for HandleErrorLayer<F, T>
 where
     F: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            _extractor: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, E> fmt::Debug for HandleErrorLayer<F, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("HandleErrorLayer")
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<S, F, T> Layer<S> for HandleErrorLayer<F, T>
@@ -61,9 +61,9 @@ where
 {
     type Service = HandleError<S, F, T>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        HandleError::new(inner, self.f.clone())
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 /// A [`Service`] adapter that handles errors by converting them into responses.
@@ -77,13 +77,13 @@ pub struct HandleError<S, F, T> {
 
 impl<S, F, T> HandleError<S, F, T> {
     /// Create a new `HandleError`.
-    pub fn new(inner: S, f: F) -> Self {
-        Self {
-            inner,
-            f,
-            _extractor: PhantomData,
-        }
-    }
+    pub fn new(inner: S, f: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, F, T> Clone for HandleError<S, F, T>
@@ -91,25 +91,25 @@ where
     S: Clone,
     F: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-            f: self.f.clone(),
-            _extractor: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, F, E> fmt::Debug for HandleError<S, F, E>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("HandleError")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, F, B, Fut, Res> Service<Request<B>> for HandleError<S, F, ()>
@@ -127,25 +127,25 @@ where
     type Error = Infallible;
     type Future = future::HandleErrorFuture;
 
-    fn poll_ready(&mut self, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        let f = self.f.clone();
+}
 
-        let clone = self.inner.clone();
-        let inner = std::mem::replace(&mut self.inner, clone);
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
 
-        let future = Box::pin(async move {
-            match inner.oneshot(req).await {
-                Ok(res) => Ok(res.into_response()),
-                Err(err) => Ok(f(err).await.into_response()),
-            }
-        });
 
-        future::HandleErrorFuture { future }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(unused_macros)]
@@ -247,9 +247,9 @@ pub mod future {
     impl Future for HandleErrorFuture {
         type Output = Result<Response, Infallible>;
 
-        fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-            self.project().future.poll(cx)
-        }
+        fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
     }
 }
 

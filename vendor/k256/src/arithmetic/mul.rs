@@ -71,41 +71,41 @@ impl<const N: usize> LinearCombination<[(ProjectivePoint, Scalar); N]> for Proje
         lincomb(points_and_scalars, &mut tables, &mut digits)
     }
 
-    fn lincomb_vartime(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self {
-        let decomposed: [_; N] = array::from_fn(|i| {
-            let (x, k) = &points_and_scalars[i];
-            glv::decompose_wnaf(x, k)
-        });
+    fn lincomb_vartime(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self { unreachable!() 
 
-        lincomb_vartime_glv_wnaf(&decomposed)
-    }
+
+
+
+
+
+}
 }
 
 impl LinearCombination<[(ProjectivePoint, Scalar)]> for ProjectivePoint {
     #[cfg(feature = "alloc")]
-    fn lincomb(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self {
-        let mut tables =
-            vec![(LookupTable::default(), LookupTable::default()); points_and_scalars.len()];
-        let mut digits = vec![
-            (
-                Radix16Decomposition::<U33>::default(),
-                Radix16Decomposition::<U33>::default(),
-            );
-            points_and_scalars.len()
-        ];
+    fn lincomb(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self { unreachable!() 
 
-        lincomb(points_and_scalars, &mut tables, &mut digits)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
-    fn lincomb_vartime(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self {
-        let decomposed: Vec<_> = points_and_scalars
-            .iter()
-            .map(|(x, k)| glv::decompose_wnaf(x, k))
-            .collect();
+    fn lincomb_vartime(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self { unreachable!() 
 
-        lincomb_vartime_glv_wnaf(&decomposed)
-    }
+
+
+
+
+
+}
 }
 
 /// Linear combination (a.k.a. multiscalar multiplication) implemented in constant-time.
@@ -204,32 +204,32 @@ impl ProjectivePoint {
 
     /// Calculates `k * G` in variable-time, where `G` is the generator.
     #[must_use]
-    pub fn mul_by_generator_vartime(k: &Scalar) -> ProjectivePoint {
-        #[cfg(feature = "precomputed-tables")]
-        {
-            let digits = Radix16Decomposition::<U65>::new(k);
-            let table = *BASEPOINT_TABLE;
-            let mut acc = table[32].select_vartime(digits[64]);
-            let mut acc2 = ProjectivePoint::IDENTITY;
-            for i in (0..32).rev() {
-                acc2 += &table[i].select_vartime(digits[i * 2 + 1]);
-                acc += &table[i].select_vartime(digits[i * 2]);
-            }
+    pub fn mul_by_generator_vartime(k: &Scalar) -> ProjectivePoint { unreachable!() 
 
-            // This is the price of halving the precomputed table size (from 60kb to 30kb)
-            // The performance hit is minor, about 3%.
-            for _ in 0..4 {
-                acc2.double_in_place();
-            }
 
-            acc + acc2
-        }
 
-        #[cfg(not(feature = "precomputed-tables"))]
-        {
-            ProjectivePoint::GENERATOR.mul_vartime(k)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
@@ -239,29 +239,29 @@ fn mul(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint {
 
 /// Variable-time `k * self` using width-5 wNAF + GLV endomorphism.
 #[inline]
-fn mul_vartime(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint {
-    let mut bases = [WnafBase::default(), WnafBase::default()];
-    let mut scalars = [WnafScalar::default(), WnafScalar::default()];
-    glv::decompose_wnaf_into(x, k, &mut bases, &mut scalars);
-    WnafBase::multiscalar_mul([(&bases[0], &scalars[0]), (&bases[1], &scalars[1])].into_iter())
+fn mul_vartime(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint { unreachable!() 
+
+
+
+
 }
 
 impl Mul<Scalar> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn mul(self, other: Scalar) -> ProjectivePoint {
-        mul(&self, &other)
-    }
+    fn mul(self, other: Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn mul(self, other: &Scalar) -> ProjectivePoint {
-        mul(self, other)
-    }
+    fn mul(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for ProjectivePoint {
@@ -275,30 +275,30 @@ impl Mul<&Scalar> for ProjectivePoint {
 
 impl MulVartime<Scalar> for ProjectivePoint {
     #[inline]
-    fn mul_vartime(self, other: Scalar) -> ProjectivePoint {
-        mul_vartime(&self, &other)
-    }
+    fn mul_vartime(self, other: Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl MulVartime<&Scalar> for &ProjectivePoint {
     #[inline]
-    fn mul_vartime(self, other: &Scalar) -> ProjectivePoint {
-        mul_vartime(self, other)
-    }
+    fn mul_vartime(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl MulVartime<&Scalar> for ProjectivePoint {
     #[inline]
-    fn mul_vartime(self, other: &Scalar) -> ProjectivePoint {
-        mul_vartime(&self, other)
-    }
+    fn mul_vartime(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl MulByGeneratorVartime for ProjectivePoint {
     #[inline]
-    fn mul_by_generator_vartime(k: &Scalar) -> ProjectivePoint {
-        Self::mul_by_generator_vartime(k)
-    }
+    fn mul_by_generator_vartime(k: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 
     fn mul_by_generator_and_mul_add_vartime(a: &Self::Scalar, b: &Self::Scalar, p: &Self) -> Self {
         let decomposed = [
@@ -311,15 +311,15 @@ impl MulByGeneratorVartime for ProjectivePoint {
 }
 
 impl MulAssign<Scalar> for ProjectivePoint {
-    fn mul_assign(&mut self, rhs: Scalar) {
-        *self = mul(self, &rhs);
-    }
+    fn mul_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Scalar> for ProjectivePoint {
-    fn mul_assign(&mut self, rhs: &Scalar) {
-        *self = mul(self, rhs);
-    }
+    fn mul_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

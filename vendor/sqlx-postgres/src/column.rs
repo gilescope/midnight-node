@@ -22,9 +22,9 @@ impl PgColumn {
     ///
     /// Corresponds to column `attrelid` of the `pg_catalog.pg_attribute` table:
     /// <https://www.postgresql.org/docs/current/catalog-pg-attribute.html>
-    pub fn relation_id(&self) -> Option<crate::types::Oid> {
-        self.relation_id
-    }
+    pub fn relation_id(&self) -> Option<crate::types::Oid> { unreachable!() 
+
+}
 
     /// Returns the 1-based index of this column in its parent table, if applicable.
     ///
@@ -32,17 +32,17 @@ impl PgColumn {
     ///
     /// Corresponds to column `attnum` of the `pg_catalog.pg_attribute` table:
     /// <https://www.postgresql.org/docs/current/catalog-pg-attribute.html>
-    pub fn relation_attribute_no(&self) -> Option<i16> {
-        self.relation_attribute_no
-    }
+    pub fn relation_attribute_no(&self) -> Option<i16> { unreachable!() 
+
+}
 }
 
 impl Column for PgColumn {
     type Database = Postgres;
 
-    fn ordinal(&self) -> usize {
-        self.ordinal
-    }
+    fn ordinal(&self) -> usize { unreachable!() 
+
+}
 
     fn name(&self) -> &str {
         &self.name

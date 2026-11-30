@@ -227,9 +227,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::GET).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a PUT method and the given URI.
     ///
@@ -249,9 +249,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::PUT).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a POST method and the given URI.
     ///
@@ -293,9 +293,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::DELETE).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with an OPTIONS method and the given URI.
     ///
@@ -316,9 +316,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::OPTIONS).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a HEAD method and the given URI.
     ///
@@ -338,9 +338,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::HEAD).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a CONNECT method and the given URI.
     ///
@@ -360,9 +360,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::CONNECT).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a PATCH method and the given URI.
     ///
@@ -382,9 +382,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::PATCH).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a TRACE method and the given URI.
     ///
@@ -404,9 +404,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::TRACE).uri(uri)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Request<T> {
@@ -621,9 +621,9 @@ impl<T> Request<T> {
     /// assert!(!request.body().is_empty());
     /// ```
     #[inline]
-    pub fn body_mut(&mut self) -> &mut T {
-        &mut self.body
-    }
+    pub fn body_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consumes the request, returning just the body.
     ///
@@ -636,9 +636,9 @@ impl<T> Request<T> {
     /// assert_eq!(body, 10);
     /// ```
     #[inline]
-    pub fn into_body(self) -> T {
-        self.body
-    }
+    pub fn into_body(self) -> T { unreachable!() 
+
+}
 
     /// Consumes the request returning the head and body parts.
     ///
@@ -682,9 +682,9 @@ impl<T> Request<T> {
 }
 
 impl<T: Default> Default for Request<T> {
-    fn default() -> Request<T> {
-        Request::new(T::default())
-    }
+    fn default() -> Request<T> { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Request<T> {
@@ -715,16 +715,16 @@ impl Parts {
 }
 
 impl fmt::Debug for Parts {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Parts")
-            .field("method", &self.method)
-            .field("uri", &self.uri)
-            .field("version", &self.version)
-            .field("headers", &self.headers)
-            // omits Extensions because not useful
-            // omits _priv because not useful
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Builder {
@@ -786,9 +786,9 @@ impl Builder {
     /// req = req.method("POST");
     /// assert_eq!(req.method_ref(),Some(&Method::POST));
     /// ```
-    pub fn method_ref(&self) -> Option<&Method> {
-        self.inner.as_ref().ok().map(|h| &h.method)
-    }
+    pub fn method_ref(&self) -> Option<&Method> { unreachable!() 
+
+}
 
     /// Set the URI for this request.
     ///
@@ -830,9 +830,9 @@ impl Builder {
     /// req = req.uri("https://www.rust-lang.org/");
     /// assert_eq!(req.uri_ref().unwrap(), "https://www.rust-lang.org/" );
     /// ```
-    pub fn uri_ref(&self) -> Option<&Uri> {
-        self.inner.as_ref().ok().map(|h| &h.uri)
-    }
+    pub fn uri_ref(&self) -> Option<&Uri> { unreachable!() 
+
+}
 
     /// Set the HTTP version for this request.
     ///
@@ -870,9 +870,9 @@ impl Builder {
     /// req = req.version(Version::HTTP_2);
     /// assert_eq!(req.version_ref().unwrap(), &Version::HTTP_2 );
     /// ```
-    pub fn version_ref(&self) -> Option<&Version> {
-        self.inner.as_ref().ok().map(|h| &h.version)
-    }
+    pub fn version_ref(&self) -> Option<&Version> { unreachable!() 
+
+}
 
     /// Appends a header to this request builder.
     ///
@@ -921,9 +921,9 @@ impl Builder {
     /// assert_eq!( headers["Accept"], "text/html" );
     /// assert_eq!( headers["X-Custom-Foo"], "bar" );
     /// ```
-    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> {
-        self.inner.as_ref().ok().map(|h| &h.headers)
-    }
+    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> { unreachable!() 
+
+}
 
     /// Get headers on this request builder.
     ///
@@ -985,9 +985,9 @@ impl Builder {
     /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
     /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
     /// ```
-    pub fn extensions_ref(&self) -> Option<&Extensions> {
-        self.inner.as_ref().ok().map(|h| &h.extensions)
-    }
+    pub fn extensions_ref(&self) -> Option<&Extensions> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the extensions for this request builder.
     ///
@@ -1003,9 +1003,9 @@ impl Builder {
     /// extensions.insert(5u32);
     /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
     /// ```
-    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> {
-        self.inner.as_mut().ok().map(|h| &mut h.extensions)
-    }
+    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> { unreachable!() 
+
+}
 
     /// "Consumes" this builder, using the provided `body` to return a
     /// constructed `Request`.

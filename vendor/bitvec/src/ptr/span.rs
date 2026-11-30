@@ -142,12 +142,12 @@ where
 	///
 	/// A zero-length `BitSpan` based at `addr`.
 	#[cfg(feature = "alloc")]
-	pub(crate) fn uninhabited(addr: Address<M, T>) -> Self {
-		Self {
-			ptr: addr.into_inner().cast::<()>(),
-			..Self::EMPTY
-		}
-	}
+	pub(crate) fn uninhabited(addr: Address<M, T>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Creates a new bit-span from its logical components.
 	///
@@ -309,17 +309,17 @@ where
 	/// `head` is written into the `.head` logical field, without affecting
 	/// `.addr` or `.bits`.
 	#[cfg(feature = "alloc")]
-	pub(crate) unsafe fn set_head(&mut self, head: BitIdx<T::Mem>) {
-		let head = head.into_inner() as usize;
-		let mut ptr = self.ptr.as_ptr() as usize;
+	pub(crate) unsafe fn set_head(&mut self, head: BitIdx<T::Mem>) { unreachable!() 
 
-		ptr &= Self::PTR_ADDR_MASK;
-		ptr |= head >> Self::LEN_HEAD_BITS;
-		self.ptr = NonNull::new_unchecked(ptr as *mut ());
 
-		self.len &= !Self::LEN_HEAD_MASK;
-		self.len |= head & Self::LEN_HEAD_MASK;
-	}
+
+
+
+
+
+
+
+}
 
 	/// Gets the number of live bits in the described region.
 	///
@@ -454,45 +454,45 @@ where
 	/// `U` must have the same type family as `T`. It is illegal to use this
 	/// method to cast away alias safeties such as an atomic or `Cell` wrapper.
 	pub(crate) unsafe fn align_to<U>(self) -> (Self, BitSpan<M, U, O>, Self)
-	where U: BitStore {
-		/* This function body implements the algorithm locally, rather than
-		 * delegating to the standard library’s `<[T]>::align_to::<U>`
-		 * function, because that requires use of memory references, and
-		 * `BitSpan` does not require that its values be valid for
-		 * dereference.
-		 */
-		let this = self.to_bitptr();
-		//  Counter for how many bits remain in the span.
-		let mut rem = self.len();
-		//  The *byte* alignment of `U`.
-		let align = mem::align_of::<U>();
-		//  1. Get the number of bits between `self.head()` and the start of a
-		//     `[U]` region.
-		let step = this.align_offset(align);
-		//  If this count is more than the available bits, quit.
-		if step > rem {
-			return (self, BitSpan::EMPTY, Self::EMPTY);
-		}
-		let left = this.span_unchecked(step);
-		rem -= step;
+	where U: BitStore { unreachable!() 
 
-		let mid_base =
-			this.add(step).address().cast::<U>().pipe(|addr| {
-				BitPtr::<M, U, O>::new_unchecked(addr, BitIdx::MIN)
-			});
-		let mid_elts = rem >> <U::Mem as BitRegister>::INDX;
-		let excess = rem & <U::Mem as BitRegister>::MASK as usize;
-		let step = rem - excess;
-		let mid = mid_base.span_unchecked(step);
 
-		let right_base =
-			mid_base.address().add(mid_elts).cast::<T>().pipe(|addr| {
-				BitPtr::<M, T, O>::new_unchecked(addr, BitIdx::MIN)
-			});
-		let right = right_base.span_unchecked(excess);
 
-		(left, mid, right)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Casts a mutable bit-slice pointer into its structural representation.
 	pub(crate) fn from_bitslice_ptr_mut(raw: *mut BitSlice<T, O>) -> Self {
@@ -546,19 +546,19 @@ where
 	/// Converts the span descriptor into an `Address<>` generic pointer.
 	///
 	/// This is a noöp.
-	pub(crate) fn to_bitslice_addr(self) -> Address<M, BitSlice<T, O>> {
-		(self.into_bitslice_ptr() as *mut BitSlice<T, O>)
-			.pipe(|ptr| unsafe { NonNull::new_unchecked(ptr) })
-			.pipe(Address::new)
-	}
+	pub(crate) fn to_bitslice_addr(self) -> Address<M, BitSlice<T, O>> { unreachable!() 
+
+
+
+}
 
 	/// Converts the span descriptor into a `Reference<>` generic handle.
 	///
 	/// This is a noöp.
 	pub(crate) fn to_bitslice<'a>(self) -> Reference<'a, M, BitSlice<T, O>>
-	where Address<M, BitSlice<T, O>>: Referential<'a> {
-		unsafe { self.to_bitslice_addr().to_ref() }
-	}
+	where Address<M, BitSlice<T, O>>: Referential<'a> { unreachable!() 
+
+}
 }
 
 /// Conversions.
@@ -620,9 +620,9 @@ where
 	///
 	/// This is `len <= Self::REGION_MAX_BITS`.
 	#[cfg(feature = "alloc")]
-	pub(crate) fn len_encodable(len: usize) -> bool {
-		len <= Self::REGION_MAX_BITS
-	}
+	pub(crate) fn len_encodable(len: usize) -> bool { unreachable!() 
+
+}
 
 	/// Renders the pointer structure into a formatter for use during
 	/// higher-level type [`Debug`] implementations.
@@ -658,24 +658,24 @@ where
 		fmt: &'a mut Formatter,
 		name: &'a str,
 		fields: impl IntoIterator<Item = &'a (&'a str, &'a dyn Debug)>,
-	) -> fmt::Result {
-		write!(
-			fmt,
-			"Bit{}<{}, {}>",
-			name,
-			any::type_name::<T::Mem>(),
-			any::type_name::<O>(),
-		)?;
-		let mut builder = fmt.debug_struct("");
-		builder
-			.field("addr", &self.address().fmt_pointer())
-			.field("head", &self.head().fmt_binary())
-			.field("bits", &self.len());
-		for (name, value) in fields {
-			builder.field(name, value);
-		}
-		builder.finish()
-	}
+	) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -686,9 +686,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		*self
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<M1, M2, O, T1, T2> PartialEq<BitSpan<M2, T2, O>> for BitSpan<M1, T1, O>
@@ -740,9 +740,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		Self::EMPTY
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Debug for BitSpan<M, T, O>
@@ -752,9 +752,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		self.render(fmt, "Span", None)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M, T, O> Pointer for BitSpan<M, T, O>
@@ -764,14 +764,14 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Pointer::fmt(&self.address(), fmt)?;
-		fmt.write_str("(")?;
-		Binary::fmt(&self.head(), fmt)?;
-		fmt.write_str(")[")?;
-		Display::fmt(&self.len(), fmt)?;
-		fmt.write_str("]")
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<M, T, O> Copy for BitSpan<M, T, O>
@@ -802,12 +802,12 @@ impl<T> From<BitPtrError<T>> for BitSpanError<T>
 where T: BitStore
 {
 	#[inline]
-	fn from(err: BitPtrError<T>) -> Self {
-		match err {
-			BitPtrError::Null(err) => Self::Null(err),
-			BitPtrError::Misaligned(err) => Self::Misaligned(err),
-		}
-	}
+	fn from(err: BitPtrError<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -845,25 +845,25 @@ impl<T> Display for BitSpanError<T>
 where T: BitStore
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		match self {
-			Self::Null(err) => Display::fmt(err, fmt),
-			Self::Misaligned(err) => Display::fmt(err, fmt),
-			Self::TooLong(len) => write!(
-				fmt,
-				"Length {} is too long to encode in a bit-slice, which can \
-				 only accept {} bits",
-				len,
-				BitSpan::<Const, T, Lsb0>::REGION_MAX_BITS,
-			),
-			Self::TooHigh(addr) => write!(
-				fmt,
-				"Address {:p} is too high, and produces a span that wraps \
-				 around to the zero address.",
-				addr,
-			),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for BitSpanError<T> where T: BitStore {}

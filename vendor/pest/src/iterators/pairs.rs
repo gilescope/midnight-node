@@ -113,16 +113,16 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     /// assert_eq!(pairs.as_str(), "a b");
     /// ```
     #[inline]
-    pub fn as_str(&self) -> &'i str {
-        if self.start < self.end {
-            let start = self.pos(self.start);
-            let end = self.pos(self.end - 1);
-            // Generated positions always come from Positions and are UTF-8 borders.
-            &self.input[start..end]
-        } else {
-            ""
-        }
-    }
+    pub fn as_str(&self) -> &'i str { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the input string of `Pairs`.
     ///
@@ -154,9 +154,9 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     /// assert_eq!(pairs.as_str(), "a b");
     /// assert_eq!(input, pairs.get_input());
     /// ```
-    pub fn get_input(&self) -> &'i str {
-        self.input
-    }
+    pub fn get_input(&self) -> &'i str { unreachable!() 
+
+}
 
     /// Captures inner token `Pair`s and concatenates resulting `&str`s. This does not capture
     /// the input between token `Pair`s.
@@ -183,10 +183,10 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     /// assert_eq!(pairs.concat(), "ab");
     /// ```
     #[inline]
-    pub fn concat(&self) -> String {
-        self.clone()
-            .fold(String::new(), |string, pair| string + pair.as_str())
-    }
+    pub fn concat(&self) -> String { unreachable!() 
+
+
+}
 
     /// Flattens the `Pairs`.
     ///
@@ -271,9 +271,9 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     /// assert_eq!(pairs.find_first_tagged("mul"), None);
     /// ```
     #[inline]
-    pub fn find_first_tagged(&self, tag: &'i str) -> Option<Pair<'i, R>> {
-        self.clone().find_tagged(tag).next()
-    }
+    pub fn find_first_tagged(&self, tag: &'i str) -> Option<Pair<'i, R>> { unreachable!() 
+
+}
 
     /// Returns the iterator over pairs that have their node or branch tagged
     /// with the provided label. The iterator is built from a flattened [`Pairs`] iterator.
@@ -355,9 +355,9 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     /// assert_eq!(tokens.len(), 2);
     /// ```
     #[inline]
-    pub fn tokens(self) -> Tokens<'i, R> {
-        tokens::new(self.queue, self.input, self.start, self.end)
-    }
+    pub fn tokens(self) -> Tokens<'i, R> { unreachable!() 
+
+}
 
     /// Peek at the first inner `Pair` without changing the position of this iterator.
     #[inline]
@@ -375,16 +375,16 @@ impl<'i, R: RuleType> Pairs<'i, R> {
     }
 
     /// Returns `true` if the iterator contains no `Pair`s.
-    pub fn is_empty(&self) -> bool {
-        self.pairs_count == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Generates a string that stores the lexical information of `self` in
     /// a pretty-printed JSON format.
     #[cfg(feature = "pretty-print")]
-    pub fn to_json(&self) -> String {
-        ::serde_json::to_string_pretty(self).expect("Failed to pretty-print Pairs to json.")
-    }
+    pub fn to_json(&self) -> String { unreachable!() 
+
+}
 
     fn pair(&self) -> usize {
         match self.queue[self.start] {
@@ -404,13 +404,13 @@ impl<'i, R: RuleType> Pairs<'i, R> {
         }
     }
 
-    fn pos(&self, index: usize) -> usize {
-        match self.queue[index] {
-            QueueableToken::Start { input_pos, .. } | QueueableToken::End { input_pos, .. } => {
-                input_pos
-            }
-        }
-    }
+    fn pos(&self, index: usize) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> ExactSizeIterator for Pairs<'_, R> {
@@ -458,46 +458,46 @@ impl<R: RuleType> DoubleEndedIterator for Pairs<'_, R> {
 }
 
 impl<R: RuleType> fmt::Debug for Pairs<'_, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R: RuleType> fmt::Display for Pairs<'_, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let inner = self
-            .clone()
-            .map(|pair| {
-                if f.alternate() {
-                    format!("{pair:#}")
-                } else {
-                    format!("{pair}")
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(", ");
-        write!(f, "[{inner}]")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'i, R: PartialEq> PartialEq for Pairs<'i, R> {
-    fn eq(&self, other: &Pairs<'i, R>) -> bool {
-        Rc::ptr_eq(&self.queue, &other.queue)
-            && ptr::eq(self.input, other.input)
-            && self.start == other.start
-            && self.end == other.end
-    }
+    fn eq(&self, other: &Pairs<'i, R>) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: Eq> Eq for Pairs<'_, R> {}
 
 impl<'i, R: Hash> Hash for Pairs<'i, R> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (&*self.queue as *const Vec<QueueableToken<'i, R>>).hash(state);
-        (self.input as *const str).hash(state);
-        self.start.hash(state);
-        self.end.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "pretty-print")]
@@ -505,16 +505,16 @@ impl<R: RuleType> ::serde::Serialize for Pairs<'_, R> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ::serde::Serializer,
-    {
-        let start = self.pos(self.start);
-        let end = self.pos(self.end - 1);
-        let pairs = self.clone().collect::<Vec<_>>();
+    { unreachable!() 
 
-        let mut ser = serializer.serialize_struct("Pairs", 2)?;
-        ser.serialize_field("pos", &(start, end))?;
-        ser.serialize_field("pairs", &pairs)?;
-        ser.end()
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

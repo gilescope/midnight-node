@@ -196,9 +196,9 @@ where
     fn writable_vreg_to_vreg(&mut self, arg0: WritableVReg) -> VReg {
         arg0.to_reg()
     }
-    fn writable_vreg_to_writable_reg(&mut self, arg0: WritableVReg) -> WritableReg {
-        arg0.map(|vr| vr.to_reg())
-    }
+    fn writable_vreg_to_writable_reg(&mut self, arg0: WritableVReg) -> WritableReg { unreachable!() 
+
+}
     fn vreg_to_reg(&mut self, arg0: VReg) -> Reg {
         *arg0
     }
@@ -226,9 +226,9 @@ where
     fn writable_freg_to_freg(&mut self, arg0: WritableFReg) -> FReg {
         arg0.to_reg()
     }
-    fn writable_freg_to_writable_reg(&mut self, arg0: WritableFReg) -> WritableReg {
-        arg0.map(|fr| fr.to_reg())
-    }
+    fn writable_freg_to_writable_reg(&mut self, arg0: WritableFReg) -> WritableReg { unreachable!() 
+
+}
     fn freg_to_reg(&mut self, arg0: FReg) -> Reg {
         *arg0
     }

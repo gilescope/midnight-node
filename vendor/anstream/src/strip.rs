@@ -33,9 +33,9 @@ where
 
     /// Get the wrapped [`std::io::Write`]
     #[inline]
-    pub fn as_inner(&self) -> &S {
-        &self.raw
-    }
+    pub fn as_inner(&self) -> &S { unreachable!() 
+
+}
 }
 
 impl<S> StripStream<S>
@@ -45,9 +45,9 @@ where
 {
     /// Returns `true` if the descriptor/handle refers to a terminal/tty.
     #[inline]
-    pub fn is_terminal(&self) -> bool {
-        self.raw.is_terminal()
-    }
+    pub fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl StripStream<std::io::Stdout> {

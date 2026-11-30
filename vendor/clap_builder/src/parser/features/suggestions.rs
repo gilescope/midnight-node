@@ -41,8 +41,8 @@ pub(crate) fn did_you_mean<T, I>(_: &str, _: I) -> Vec<String>
 where
     T: AsRef<str>,
     I: IntoIterator<Item = T>,
-{
-    Vec::new()
+{ unreachable!() 
+
 }
 
 /// Returns a suffix that can be empty, or is the standard 'did you mean' phrase

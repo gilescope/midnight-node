@@ -27,37 +27,37 @@ pub(crate) struct PgStatementMetadata {
 impl<'q> Statement<'q> for PgStatement<'q> {
     type Database = Postgres;
 
-    fn to_owned(&self) -> PgStatement<'static> {
-        PgStatement::<'static> {
-            sql: Cow::Owned(self.sql.clone().into_owned()),
-            metadata: self.metadata.clone(),
-        }
-    }
+    fn to_owned(&self) -> PgStatement<'static> { unreachable!() 
+
+
+
+
+}
 
     fn sql(&self) -> &str {
         &self.sql
     }
 
-    fn parameters(&self) -> Option<Either<&[PgTypeInfo], usize>> {
-        Some(Either::Left(&self.metadata.parameters))
-    }
+    fn parameters(&self) -> Option<Either<&[PgTypeInfo], usize>> { unreachable!() 
 
-    fn columns(&self) -> &[PgColumn] {
-        &self.metadata.columns
-    }
+}
+
+    fn columns(&self) -> &[PgColumn] { unreachable!() 
+
+}
 
     impl_statement_query!(PgArguments);
 }
 
 impl ColumnIndex<PgStatement<'_>> for &'_ str {
-    fn index(&self, statement: &PgStatement<'_>) -> Result<usize, Error> {
-        statement
-            .metadata
-            .column_names
-            .get(*self)
-            .ok_or_else(|| Error::ColumnNotFound((*self).into()))
-            .copied()
-    }
+    fn index(&self, statement: &PgStatement<'_>) -> Result<usize, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // #[cfg(feature = "any")]

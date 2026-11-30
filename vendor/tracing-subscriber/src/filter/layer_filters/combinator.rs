@@ -98,13 +98,13 @@ where
     /// ```
     ///
     /// [`Filter`]: crate::layer::Filter
-    pub(crate) fn new(a: A, b: B) -> Self {
-        Self {
-            a,
-            b,
-            _s: PhantomData,
-        }
-    }
+    pub(crate) fn new(a: A, b: B) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A, B, S> Filter<S> for And<A, B, S>
@@ -113,64 +113,64 @@ where
     B: Filter<S>,
 {
     #[inline]
-    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool {
-        self.a.enabled(meta, cx) && self.b.enabled(meta, cx)
-    }
+    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
 
-    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest {
-        let a = self.a.callsite_enabled(meta);
-        if a.is_never() {
-            return a;
-        }
+}
 
-        let b = self.b.callsite_enabled(meta);
+    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-        if !b.is_always() {
-            return b;
-        }
 
-        a
-    }
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        // If either hint is `None`, return `None`. Otherwise, return the most restrictive.
-        cmp::min(self.a.max_level_hint(), self.b.max_level_hint())
-    }
 
-    #[inline]
-    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool {
-        self.a.event_enabled(event, cx) && self.b.event_enabled(event, cx)
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_new_span(attrs, id, ctx.clone());
-        self.b.on_new_span(attrs, id, ctx)
-    }
+    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) {
-        self.a.on_record(id, values, ctx.clone());
-        self.b.on_record(id, values, ctx);
-    }
+    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_enter(id, ctx.clone());
-        self.b.on_enter(id, ctx);
-    }
+    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_exit(id, ctx.clone());
-        self.b.on_exit(id, ctx);
-    }
+    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_close(&self, id: Id, ctx: Context<'_, S>) {
-        self.a.on_close(id.clone(), ctx.clone());
-        self.b.on_close(id, ctx);
-    }
+    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
+
+    #[inline]
+    fn on_close(&self, id: Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 }
 
 impl<A, B, S> Clone for And<A, B, S>
@@ -178,13 +178,13 @@ where
     A: Clone,
     B: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            a: self.a.clone(),
-            b: self.b.clone(),
-            _s: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A, B, S> fmt::Debug for And<A, B, S>
@@ -192,12 +192,12 @@ where
     A: fmt::Debug,
     B: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("And")
-            .field("a", &self.a)
-            .field("b", &self.b)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl Or ===
@@ -281,13 +281,13 @@ where
     /// ```
     ///
     /// [`Filter`]: crate::layer::Filter
-    pub(crate) fn new(a: A, b: B) -> Self {
-        Self {
-            a,
-            b,
-            _s: PhantomData,
-        }
-    }
+    pub(crate) fn new(a: A, b: B) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A, B, S> Filter<S> for Or<A, B, S>
@@ -296,73 +296,73 @@ where
     B: Filter<S>,
 {
     #[inline]
-    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool {
-        self.a.enabled(meta, cx) || self.b.enabled(meta, cx)
-    }
+    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
 
-    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest {
-        let a = self.a.callsite_enabled(meta);
-        let b = self.b.callsite_enabled(meta);
+}
 
-        // If either filter will always enable the span or event, return `always`.
-        if a.is_always() || b.is_always() {
-            return Interest::always();
-        }
+    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-        // Okay, if either filter will sometimes enable the span or event,
-        // return `sometimes`.
-        if a.is_sometimes() || b.is_sometimes() {
-            return Interest::sometimes();
-        }
 
-        debug_assert!(
-            a.is_never() && b.is_never(),
-            "if neither filter was `always` or `sometimes`, both must be `never` (a={:?}; b={:?})",
-            a,
-            b,
-        );
-        Interest::never()
-    }
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        // If either hint is `None`, return `None`. Otherwise, return the less restrictive.
-        Some(cmp::max(self.a.max_level_hint()?, self.b.max_level_hint()?))
-    }
 
-    #[inline]
-    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool {
-        self.a.event_enabled(event, cx) || self.b.event_enabled(event, cx)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_new_span(attrs, id, ctx.clone());
-        self.b.on_new_span(attrs, id, ctx)
-    }
+    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) {
-        self.a.on_record(id, values, ctx.clone());
-        self.b.on_record(id, values, ctx);
-    }
+    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_enter(id, ctx.clone());
-        self.b.on_enter(id, ctx);
-    }
+    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_exit(id, ctx.clone());
-        self.b.on_exit(id, ctx);
-    }
+    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_close(&self, id: Id, ctx: Context<'_, S>) {
-        self.a.on_close(id.clone(), ctx.clone());
-        self.b.on_close(id, ctx);
-    }
+    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
+
+    #[inline]
+    fn on_close(&self, id: Id, ctx: Context<'_, S>) { unreachable!() 
+
+
+}
 }
 
 impl<A, B, S> Clone for Or<A, B, S>
@@ -370,13 +370,13 @@ where
     A: Clone,
     B: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            a: self.a.clone(),
-            b: self.b.clone(),
-            _s: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A, B, S> fmt::Debug for Or<A, B, S>
@@ -384,12 +384,12 @@ where
     A: fmt::Debug,
     B: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Or")
-            .field("a", &self.a)
-            .field("b", &self.b)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // === impl Not ===
@@ -459,9 +459,9 @@ where
     /// [`enabled`]: crate::layer::Filter::enabled
     /// [`event_enabled`]: crate::layer::Filter::event_enabled
     /// [`callsite_enabled`]: crate::layer::Filter::callsite_enabled
-    pub(crate) fn new(a: A) -> Self {
-        Self { a, _s: PhantomData }
-    }
+    pub(crate) fn new(a: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<A, S> Filter<S> for Not<A, S>
@@ -469,74 +469,74 @@ where
     A: Filter<S>,
 {
     #[inline]
-    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool {
-        !self.a.enabled(meta, cx)
-    }
+    fn enabled(&self, meta: &Metadata<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
 
-    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest {
-        match self.a.callsite_enabled(meta) {
-            i if i.is_always() => Interest::never(),
-            i if i.is_never() => Interest::always(),
-            _ => Interest::sometimes(),
-        }
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        // TODO(eliza): figure this out???
-        None
-    }
+    fn callsite_enabled(&self, meta: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-    #[inline]
-    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool {
-        // Never disable based on event_enabled; we "disabled" it in `enabled`,
-        // so the `not` has already been applied and filtered this not out.
-        let _ = (event, cx);
-        true
-    }
+
+
+
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_new_span(attrs, id, ctx);
-    }
+    fn event_enabled(&self, event: &tracing_core::Event<'_>, cx: &Context<'_, S>) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) {
-        self.a.on_record(id, values, ctx.clone());
-    }
+    fn on_new_span(&self, attrs: &Attributes<'_>, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_enter(id, ctx);
-    }
+    fn on_record(&self, id: &Id, values: &Record<'_>, ctx: Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) {
-        self.a.on_exit(id, ctx);
-    }
+    fn on_enter(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+}
 
     #[inline]
-    fn on_close(&self, id: Id, ctx: Context<'_, S>) {
-        self.a.on_close(id, ctx);
-    }
+    fn on_exit(&self, id: &Id, ctx: Context<'_, S>) { unreachable!() 
+
+}
+
+    #[inline]
+    fn on_close(&self, id: Id, ctx: Context<'_, S>) { unreachable!() 
+
+}
 }
 
 impl<A, S> Clone for Not<A, S>
 where
     A: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            a: self.a.clone(),
-            _s: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, S> fmt::Debug for Not<A, S>
 where
     A: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Not").field(&self.a).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

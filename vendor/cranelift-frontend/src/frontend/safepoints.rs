@@ -55,9 +55,9 @@ where
 
 impl<T> Index<SlotSize> for SlotSizeMap<T> {
     type Output = T;
-    fn index(&self, index: SlotSize) -> &Self::Output {
-        self.get(index)
-    }
+    fn index(&self, index: SlotSize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T> IndexMut<SlotSize> for SlotSizeMap<T> {
@@ -87,10 +87,10 @@ impl<T> SlotSizeMap<T> {
         *self = Self::new();
     }
 
-    fn get(&self, size: SlotSize) -> &T {
-        let index = size as u8 as usize;
-        &self.0[index]
-    }
+    fn get(&self, size: SlotSize) -> &T { unreachable!() 
+
+
+}
 
     fn get_mut(&mut self, size: SlotSize) -> &mut T {
         let index = size as u8 as usize;

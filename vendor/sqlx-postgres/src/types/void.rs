@@ -15,7 +15,7 @@ impl Type<Postgres> for () {
 }
 
 impl<'r> Decode<'r, Postgres> for () {
-    fn decode(_value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
-        Ok(())
-    }
+    fn decode(_value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+}
 }

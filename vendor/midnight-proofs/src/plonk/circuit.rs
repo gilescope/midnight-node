@@ -54,29 +54,29 @@ impl<C: ColumnType> Column<C> {
     }
 
     /// Return expression from column at a relative position
-    pub fn query_cell<F: Field>(&self, at: Rotation) -> Expression<F> {
-        self.column_type.query_cell(self.index, at)
-    }
+    pub fn query_cell<F: Field>(&self, at: Rotation) -> Expression<F> { unreachable!() 
+
+}
 
     /// Return expression from column at the current row
-    pub fn cur<F: Field>(&self) -> Expression<F> {
-        self.query_cell(Rotation::cur())
-    }
+    pub fn cur<F: Field>(&self) -> Expression<F> { unreachable!() 
+
+}
 
     /// Return expression from column at the next row
-    pub fn next<F: Field>(&self) -> Expression<F> {
-        self.query_cell(Rotation::next())
-    }
+    pub fn next<F: Field>(&self) -> Expression<F> { unreachable!() 
+
+}
 
     /// Return expression from column at the previous row
-    pub fn prev<F: Field>(&self) -> Expression<F> {
-        self.query_cell(Rotation::prev())
-    }
+    pub fn prev<F: Field>(&self) -> Expression<F> { unreachable!() 
+
+}
 
     /// Return expression from column at the specified rotation
-    pub fn rot<F: Field>(&self, rotation: i32) -> Expression<F> {
-        self.query_cell(Rotation(rotation))
-    }
+    pub fn rot<F: Field>(&self, rotation: i32) -> Expression<F> { unreachable!() 
+
+}
 }
 
 impl<C: ColumnType> Ord for Column<C> {
@@ -92,9 +92,9 @@ impl<C: ColumnType> Ord for Column<C> {
 }
 
 impl<C: ColumnType> PartialOrd for Column<C> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 pub(crate) mod sealed {
@@ -109,9 +109,9 @@ pub(crate) mod sealed {
     }
 
     impl SealedPhase for Phase {
-        fn to_sealed(self) -> Phase {
-            self
-        }
+        fn to_sealed(self) -> Phase { unreachable!() 
+
+}
     }
 
     /// Sealed trait to help keep `Phase` private.
@@ -140,9 +140,9 @@ impl SealedPhase for super::FirstPhase {
 pub struct SecondPhase;
 
 impl SealedPhase for super::SecondPhase {
-    fn to_sealed(self) -> sealed::Phase {
-        sealed::Phase(1)
-    }
+    fn to_sealed(self) -> sealed::Phase { unreachable!() 
+
+}
 }
 
 /// Third phase
@@ -150,9 +150,9 @@ impl SealedPhase for super::SecondPhase {
 pub struct ThirdPhase;
 
 impl SealedPhase for super::ThirdPhase {
-    fn to_sealed(self) -> sealed::Phase {
-        sealed::Phase(2)
-    }
+    fn to_sealed(self) -> sealed::Phase { unreachable!() 
+
+}
 }
 
 /// An advice column
@@ -162,25 +162,25 @@ pub struct Advice {
 }
 
 impl Default for Advice {
-    fn default() -> Advice {
-        Advice {
-            phase: FirstPhase.to_sealed(),
-        }
-    }
+    fn default() -> Advice { unreachable!() 
+
+
+
+}
 }
 
 impl Advice {
     /// Returns `Advice` in given `Phase`
-    pub fn new<P: Phase>(phase: P) -> Advice {
-        Advice {
-            phase: phase.to_sealed(),
-        }
-    }
+    pub fn new<P: Phase>(phase: P) -> Advice { unreachable!() 
+
+
+
+}
 
     /// Phase of this column
-    pub fn phase(&self) -> u8 {
-        self.phase.0
-    }
+    pub fn phase(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for Advice {
@@ -215,14 +215,14 @@ pub enum Any {
 
 impl Any {
     /// Returns Advice variant in `FirstPhase`
-    pub fn advice() -> Any {
-        Any::Advice(Advice::default())
-    }
+    pub fn advice() -> Any { unreachable!() 
+
+}
 
     /// Returns Advice variant in given `Phase`
-    pub fn advice_in<P: Phase>(phase: P) -> Any {
-        Any::Advice(Advice::new(phase))
-    }
+    pub fn advice_in<P: Phase>(phase: P) -> Any { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for Any {
@@ -261,66 +261,66 @@ impl Ord for Any {
 }
 
 impl PartialOrd for Any {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl ColumnType for Advice {
-    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> {
-        Expression::Advice(AdviceQuery {
-            index: None,
-            column_index: index,
-            rotation: at,
-            phase: self.phase,
-        })
-    }
+    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl ColumnType for Fixed {
-    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> {
-        Expression::Fixed(FixedQuery {
-            index: None,
-            column_index: index,
-            rotation: at,
-        })
-    }
+    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+}
 }
 impl ColumnType for Instance {
-    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> {
-        Expression::Instance(InstanceQuery {
-            index: None,
-            column_index: index,
-            rotation: at,
-        })
-    }
+    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+}
 }
 impl ColumnType for Any {
-    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> {
-        match self {
-            Any::Advice(Advice { phase }) => Expression::Advice(AdviceQuery {
-                index: None,
-                column_index: index,
-                rotation: at,
-                phase: *phase,
-            }),
-            Any::Fixed => Expression::Fixed(FixedQuery {
-                index: None,
-                column_index: index,
-                rotation: at,
-            }),
-            Any::Instance => Expression::Instance(InstanceQuery {
-                index: None,
-                column_index: index,
-                rotation: at,
-            }),
-        }
-    }
+    fn query_cell<F: Field>(&self, index: usize, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Advice> for Any {
-    fn from(advice: Advice) -> Any {
-        Any::Advice(advice)
-    }
+    fn from(advice: Advice) -> Any { unreachable!() 
+
+}
 }
 
 impl From<Fixed> for Any {
@@ -330,9 +330,9 @@ impl From<Fixed> for Any {
 }
 
 impl From<Instance> for Any {
-    fn from(_: Instance) -> Any {
-        Any::Instance
-    }
+    fn from(_: Instance) -> Any { unreachable!() 
+
+}
 }
 
 impl From<Column<Advice>> for Column<Any> {
@@ -476,14 +476,14 @@ impl Selector {
     }
 
     /// Returns index of this selector
-    pub fn index(&self) -> usize {
-        self.0
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// Return expression from selector
-    pub fn expr<F: Field>(&self) -> Expression<F> {
-        Expression::Selector(*self)
-    }
+    pub fn expr<F: Field>(&self) -> Expression<F> { unreachable!() 
+
+}
 }
 
 /// Query of fixed column at a certain relative location
@@ -499,18 +499,18 @@ pub struct FixedQuery {
 
 impl FixedQuery {
     /// Return the query index
-    pub fn index(&self) -> Option<usize> {
-        self.index
-    }
+    pub fn index(&self) -> Option<usize> { unreachable!() 
+
+}
     /// Column index
     pub fn column_index(&self) -> usize {
         self.column_index
     }
 
     /// Rotation of this query
-    pub fn rotation(&self) -> Rotation {
-        self.rotation
-    }
+    pub fn rotation(&self) -> Rotation { unreachable!() 
+
+}
 }
 
 /// Query of advice column at a certain relative location
@@ -528,19 +528,19 @@ pub struct AdviceQuery {
 
 impl AdviceQuery {
     /// Column index
-    pub fn column_index(&self) -> usize {
-        self.column_index
-    }
+    pub fn column_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Rotation of this query
-    pub fn rotation(&self) -> Rotation {
-        self.rotation
-    }
+    pub fn rotation(&self) -> Rotation { unreachable!() 
+
+}
 
     /// Phase of this advice column
-    pub fn phase(&self) -> u8 {
-        self.phase.0
-    }
+    pub fn phase(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Query of instance column at a certain relative location
@@ -556,14 +556,14 @@ pub struct InstanceQuery {
 
 impl InstanceQuery {
     /// Column index
-    pub fn column_index(&self) -> usize {
-        self.column_index
-    }
+    pub fn column_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Rotation of this query
-    pub fn rotation(&self) -> Rotation {
-        self.rotation
-    }
+    pub fn rotation(&self) -> Rotation { unreachable!() 
+
+}
 }
 
 /// A fixed column of a lookup table.
@@ -611,14 +611,14 @@ impl Challenge {
     }
 
     /// Phase of this challenge.
-    pub fn phase(&self) -> u8 {
-        self.phase.0
-    }
+    pub fn phase(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return Expression
-    pub fn expr<F: Field>(&self) -> Expression<F> {
-        Expression::Challenge(*self)
-    }
+    pub fn expr<F: Field>(&self) -> Expression<F> { unreachable!() 
+
+}
 }
 
 /// This trait allows a [`Circuit`] to direct some backend to assign a witness
@@ -792,9 +792,9 @@ pub trait Circuit<F: Field> {
     /// Returns a reference to the parameters that should be used to configure
     /// the circuit. Requires the `circuit-params` feature.
     #[cfg(feature = "circuit-params")]
-    fn params(&self) -> Self::Params {
-        Self::Params::default()
-    }
+    fn params(&self) -> Self::Params { unreachable!() 
+
+}
 
     /// The circuit is given an opportunity to describe the exact gate
     /// arrangement, column arrangement, etc.  Takes a runtime parameter.  The
@@ -805,9 +805,9 @@ pub trait Circuit<F: Field> {
     fn configure_with_params(
         meta: &mut ConstraintSystem<F>,
         _params: Self::Params,
-    ) -> Self::Config {
-        Self::configure(meta)
-    }
+    ) -> Self::Config { unreachable!() 
+
+}
 
     /// The circuit is given an opportunity to describe the exact gate
     /// arrangement, column arrangement, etc.
@@ -1027,180 +1027,180 @@ impl<F: Field> Expression<F> {
         product: &impl Fn(T, T) -> T,
         scaled: &impl Fn(T, F) -> T,
         zero: &T,
-    ) -> T {
-        match self {
-            Expression::Constant(scalar) => constant(*scalar),
-            Expression::Selector(selector) => selector_column(*selector),
-            Expression::Fixed(query) => fixed_column(*query),
-            Expression::Advice(query) => advice_column(*query),
-            Expression::Instance(query) => instance_column(*query),
-            Expression::Challenge(value) => challenge(*value),
-            Expression::Negated(a) => {
-                let a = a.evaluate_lazy(
-                    constant,
-                    selector_column,
-                    fixed_column,
-                    advice_column,
-                    instance_column,
-                    challenge,
-                    negated,
-                    sum,
-                    product,
-                    scaled,
-                    zero,
-                );
-                negated(a)
-            }
-            Expression::Sum(a, b) => {
-                let a = a.evaluate_lazy(
-                    constant,
-                    selector_column,
-                    fixed_column,
-                    advice_column,
-                    instance_column,
-                    challenge,
-                    negated,
-                    sum,
-                    product,
-                    scaled,
-                    zero,
-                );
-                let b = b.evaluate_lazy(
-                    constant,
-                    selector_column,
-                    fixed_column,
-                    advice_column,
-                    instance_column,
-                    challenge,
-                    negated,
-                    sum,
-                    product,
-                    scaled,
-                    zero,
-                );
-                sum(a, b)
-            }
-            Expression::Product(a, b) => {
-                let (a, b) = if a.complexity() <= b.complexity() {
-                    (a, b)
-                } else {
-                    (b, a)
-                };
-                let a = a.evaluate_lazy(
-                    constant,
-                    selector_column,
-                    fixed_column,
-                    advice_column,
-                    instance_column,
-                    challenge,
-                    negated,
-                    sum,
-                    product,
-                    scaled,
-                    zero,
-                );
+    ) -> T { unreachable!() 
 
-                if a == *zero {
-                    a
-                } else {
-                    let b = b.evaluate_lazy(
-                        constant,
-                        selector_column,
-                        fixed_column,
-                        advice_column,
-                        instance_column,
-                        challenge,
-                        negated,
-                        sum,
-                        product,
-                        scaled,
-                        zero,
-                    );
-                    product(a, b)
-                }
-            }
-            Expression::Scaled(a, f) => {
-                let a = a.evaluate_lazy(
-                    constant,
-                    selector_column,
-                    fixed_column,
-                    advice_column,
-                    instance_column,
-                    challenge,
-                    negated,
-                    sum,
-                    product,
-                    scaled,
-                    zero,
-                );
-                scaled(a, *f)
-            }
-        }
-    }
 
-    fn write_identifier<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        match self {
-            Expression::Constant(scalar) => write!(writer, "{scalar:?}"),
-            Expression::Selector(selector) => write!(writer, "selector[{}]", selector.0),
-            Expression::Fixed(query) => {
-                write!(
-                    writer,
-                    "fixed[{}][{}]",
-                    query.column_index, query.rotation.0
-                )
-            }
-            Expression::Advice(query) => {
-                write!(
-                    writer,
-                    "advice[{}][{}]",
-                    query.column_index, query.rotation.0
-                )
-            }
-            Expression::Instance(query) => {
-                write!(
-                    writer,
-                    "instance[{}][{}]",
-                    query.column_index, query.rotation.0
-                )
-            }
-            Expression::Challenge(challenge) => {
-                write!(writer, "challenge[{}]", challenge.index())
-            }
-            Expression::Negated(a) => {
-                writer.write_all(b"(-")?;
-                a.write_identifier(writer)?;
-                writer.write_all(b")")
-            }
-            Expression::Sum(a, b) => {
-                writer.write_all(b"(")?;
-                a.write_identifier(writer)?;
-                writer.write_all(b"+")?;
-                b.write_identifier(writer)?;
-                writer.write_all(b")")
-            }
-            Expression::Product(a, b) => {
-                writer.write_all(b"(")?;
-                a.write_identifier(writer)?;
-                writer.write_all(b"*")?;
-                b.write_identifier(writer)?;
-                writer.write_all(b")")
-            }
-            Expression::Scaled(a, f) => {
-                a.write_identifier(writer)?;
-                write!(writer, "*{f:?}")
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_identifier<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Identifier for this expression. Expressions with identical identifiers
     /// do the same calculation (but the expressions don't need to be exactly
     /// equal in how they are composed e.g. `1 + 2` and `2 + 1` can have the
     /// same identifier).
-    pub fn identifier(&self) -> String {
-        let mut cursor = std::io::Cursor::new(Vec::new());
-        self.write_identifier(&mut cursor).unwrap();
-        String::from_utf8(cursor.into_inner()).unwrap()
-    }
+    pub fn identifier(&self) -> String { unreachable!() 
+
+
+
+}
 
     /// Compute the degree of this polynomial
     pub fn degree(&self) -> usize {
@@ -1219,20 +1219,20 @@ impl<F: Field> Expression<F> {
     }
 
     /// Approximate the computational complexity of this expression.
-    pub fn complexity(&self) -> usize {
-        match self {
-            Expression::Constant(_) => 0,
-            Expression::Selector(_) => 1,
-            Expression::Fixed(_) => 1,
-            Expression::Advice(_) => 1,
-            Expression::Instance(_) => 1,
-            Expression::Challenge(_) => 0,
-            Expression::Negated(poly) => poly.complexity() + 5,
-            Expression::Sum(a, b) => a.complexity() + b.complexity() + 15,
-            Expression::Product(a, b) => a.complexity() + b.complexity() + 30,
-            Expression::Scaled(poly, _) => poly.complexity() + 30,
-        }
-    }
+    pub fn complexity(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Square this expression.
     pub fn square(self) -> Self {
@@ -1328,9 +1328,9 @@ impl<F: Field> Neg for Expression<F> {
 
 impl<F: Field> Neg for &Expression<F> {
     type Output = Expression<F>;
-    fn neg(self) -> Self::Output {
-        -self.clone()
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<F: Field> Add for Expression<F> {
@@ -1456,21 +1456,21 @@ impl<F: Field> Mul<F> for Expression<F> {
 
 impl<F: Field> Mul<F> for &Expression<F> {
     type Output = Expression<F>;
-    fn mul(self, rhs: F) -> Expression<F> {
-        self.clone() * rhs
-    }
+    fn mul(self, rhs: F) -> Expression<F> { unreachable!() 
+
+}
 }
 
 impl<F: Field> Sum<Self> for Expression<F> {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(|acc, x| acc + x).unwrap_or(Expression::Constant(F::ZERO))
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> Product<Self> for Expression<F> {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(|acc, x| acc * x).unwrap_or(Expression::Constant(F::ONE))
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 /// A "virtual cell" is a PLONK cell that has been queried at a particular
@@ -1519,12 +1519,12 @@ impl<F: Field, S: AsRef<str>> From<(S, Expression<F>)> for Constraint<F> {
 }
 
 impl<F: Field> From<Expression<F>> for Vec<Constraint<F>> {
-    fn from(poly: Expression<F>) -> Self {
-        vec![Constraint {
-            name: "".to_string(),
-            poly,
-        }]
-    }
+    fn from(poly: Expression<F>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -1628,27 +1628,27 @@ pub struct Gate<F: Field> {
 
 impl<F: Field> Gate<F> {
     /// Returns the gate name.
-    pub fn name(&self) -> &str {
-        self.name.as_str()
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the name of the constraint at index `constraint_index`.
-    pub fn constraint_name(&self, constraint_index: usize) -> &str {
-        self.constraint_names[constraint_index].as_str()
-    }
+    pub fn constraint_name(&self, constraint_index: usize) -> &str { unreachable!() 
+
+}
 
     /// Returns constraints of this gate
     pub fn polynomials(&self) -> &[Expression<F>] {
         &self.polys
     }
 
-    pub(crate) fn queried_selectors(&self) -> &[Selector] {
-        &self.queried_selectors
-    }
+    pub(crate) fn queried_selectors(&self) -> &[Selector] { unreachable!() 
 
-    pub(crate) fn queried_cells(&self) -> &[VirtualCell] {
-        &self.queried_cells
-    }
+}
+
+    pub(crate) fn queried_cells(&self) -> &[VirtualCell] { unreachable!() 
+
+}
 }
 
 /// This is a description of the circuit environment, such as the gate, column
@@ -2018,9 +2018,9 @@ impl<F: Field> ConstraintSystem<F> {
     /// Sets the minimum degree required by the circuit, which can be set to a
     /// larger amount than actually needed. This can be used, for example, to
     /// force the permutation argument to involve more columns in the same set.
-    pub fn set_minimum_degree(&mut self, degree: usize) {
-        self.minimum_degree = Some(degree);
-    }
+    pub fn set_minimum_degree(&mut self, degree: usize) { unreachable!() 
+
+}
 
     /// Creates a new gate.
     ///
@@ -2174,14 +2174,14 @@ impl<F: Field> ConstraintSystem<F> {
     where
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        // We don't care if the table has already an annotation. If it's the case we
-        // keep the new one.
-        self.general_column_annotations.insert(
-            metadata::Column::from((Any::Fixed, column.inner().index)),
-            annotation().into(),
-        );
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Annotate an Instance column.
     pub fn annotate_lookup_any_column<A, AR, T>(&mut self, column: T, annotation: A)
@@ -2189,15 +2189,15 @@ impl<F: Field> ConstraintSystem<F> {
         A: Fn() -> AR,
         AR: Into<String>,
         T: Into<Column<Any>>,
-    {
-        let col_any = column.into();
-        // We don't care if the table has already an annotation. If it's the case we
-        // keep the new one.
-        self.general_column_annotations.insert(
-            metadata::Column::from((col_any.column_type, col_any.index)),
-            annotation().into(),
-        );
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Allocate a new fixed column
     pub fn fixed_column(&mut self) -> Column<Fixed> {
@@ -2210,9 +2210,9 @@ impl<F: Field> ConstraintSystem<F> {
     }
 
     /// Allocate a new unblinded advice column at `FirstPhase`
-    pub fn unblinded_advice_column(&mut self) -> Column<Advice> {
-        self.unblinded_advice_column_in(FirstPhase)
-    }
+    pub fn unblinded_advice_column(&mut self) -> Column<Advice> { unreachable!() 
+
+}
 
     /// Allocate a new advice column at `FirstPhase`
     pub fn advice_column(&mut self) -> Column<Advice> {
@@ -2224,25 +2224,25 @@ impl<F: Field> ConstraintSystem<F> {
     /// which can be used to split large circuits into smaller ones, whose
     /// proofs can then be "joined" together by their common witness
     /// commitments.
-    pub fn unblinded_advice_column_in<P: Phase>(&mut self, phase: P) -> Column<Advice> {
-        let phase = phase.to_sealed();
-        if let Some(previous_phase) = phase.prev() {
-            self.assert_phase_exists(
-                previous_phase,
-                format!("Column<Advice> in later phase {phase:?}").as_str(),
-            );
-        }
+    pub fn unblinded_advice_column_in<P: Phase>(&mut self, phase: P) -> Column<Advice> { unreachable!() 
 
-        let tmp = Column {
-            index: self.num_advice_columns,
-            column_type: Advice { phase },
-        };
-        self.unblinded_advice_columns.push(tmp.index);
-        self.num_advice_columns += 1;
-        self.num_advice_queries.push(0);
-        self.advice_column_phase.push(phase);
-        tmp
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Allocate a new advice column in given phase
     ///
@@ -2283,21 +2283,21 @@ impl<F: Field> ConstraintSystem<F> {
     /// # Panics
     ///
     /// If the given phase does not have advice column allocated.
-    pub fn challenge_usable_after<P: Phase>(&mut self, phase: P) -> Challenge {
-        let phase = phase.to_sealed();
-        self.assert_phase_exists(
-            phase,
-            format!("Challenge usable after phase {phase:?}").as_str(),
-        );
+    pub fn challenge_usable_after<P: Phase>(&mut self, phase: P) -> Challenge { unreachable!() 
 
-        let tmp = Challenge {
-            index: self.num_challenges,
-            phase,
-        };
-        self.num_challenges += 1;
-        self.challenge_phase.push(phase);
-        tmp
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Helper funciotn to assert phase exists, to make sure phase-aware
     /// resources are allocated in order, and to avoid any phase to be
@@ -2404,34 +2404,34 @@ impl<F: Field> ConstraintSystem<F> {
     }
 
     /// Returns number of selectors
-    pub fn num_selectors(&self) -> usize {
-        self.num_selectors
-    }
+    pub fn num_selectors(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns number of challenges
-    pub fn num_challenges(&self) -> usize {
-        self.num_challenges
-    }
+    pub fn num_challenges(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns phase of advice columns
-    pub fn advice_column_phase(&self) -> Vec<u8> {
-        self.advice_column_phase.iter().map(|phase| phase.0).collect()
-    }
+    pub fn advice_column_phase(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Returns phase of challenges
-    pub fn challenge_phase(&self) -> Vec<u8> {
-        self.challenge_phase.iter().map(|phase| phase.0).collect()
-    }
+    pub fn challenge_phase(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Returns gates
-    pub fn gates(&self) -> &Vec<Gate<F>> {
-        &self.gates
-    }
+    pub fn gates(&self) -> &Vec<Gate<F>> { unreachable!() 
+
+}
 
     /// Returns general column annotations
-    pub fn general_column_annotations(&self) -> &HashMap<metadata::Column, String> {
-        &self.general_column_annotations
-    }
+    pub fn general_column_annotations(&self) -> &HashMap<metadata::Column, String> { unreachable!() 
+
+}
 
     /// Returns advice queries
     pub fn advice_queries(&self) -> &Vec<(Column<Advice>, Rotation)> {
@@ -2459,14 +2459,14 @@ impl<F: Field> ConstraintSystem<F> {
     }
 
     /// Returns trash arguments
-    pub fn trashcans(&self) -> &Vec<trash::Argument<F>> {
-        &self.trashcans
-    }
+    pub fn trashcans(&self) -> &Vec<trash::Argument<F>> { unreachable!() 
+
+}
 
     /// Returns constants
-    pub fn constants(&self) -> &Vec<Column<Fixed>> {
-        &self.constants
-    }
+    pub fn constants(&self) -> &Vec<Column<Fixed>> { unreachable!() 
+
+}
 }
 
 /// Exposes the "virtual cells" that can be queried while creating a custom gate
@@ -2515,29 +2515,29 @@ impl<'a, F: Field> VirtualCells<'a, F> {
     }
 
     /// Query an instance column at a relative position
-    pub fn query_instance(&mut self, column: Column<Instance>, at: Rotation) -> Expression<F> {
-        self.queried_cells.push((column, at).into());
-        Expression::Instance(InstanceQuery {
-            index: Some(self.meta.query_instance_index(column, at)),
-            column_index: column.index,
-            rotation: at,
-        })
-    }
+    pub fn query_instance(&mut self, column: Column<Instance>, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Query an Any column at a relative position
-    pub fn query_any<C: Into<Column<Any>>>(&mut self, column: C, at: Rotation) -> Expression<F> {
-        let column = column.into();
-        match column.column_type() {
-            Any::Advice(_) => self.query_advice(Column::<Advice>::try_from(column).unwrap(), at),
-            Any::Fixed => self.query_fixed(Column::<Fixed>::try_from(column).unwrap(), at),
-            Any::Instance => self.query_instance(Column::<Instance>::try_from(column).unwrap(), at),
-        }
-    }
+    pub fn query_any<C: Into<Column<Any>>>(&mut self, column: C, at: Rotation) -> Expression<F> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Query a challenge
-    pub fn query_challenge(&mut self, challenge: Challenge) -> Expression<F> {
-        Expression::Challenge(challenge)
-    }
+    pub fn query_challenge(&mut self, challenge: Challenge) -> Expression<F> { unreachable!() 
+
+}
 
     fn apply_selector_to_constraints(&mut self, c: Constraints<F>) -> Vec<Constraint<F>> {
         match c.selector {

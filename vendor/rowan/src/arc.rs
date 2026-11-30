@@ -80,9 +80,9 @@ impl<T: ?Sized> Arc<T> {
     /// Test pointer equality between the two Arcs, i.e. they must be the _same_
     /// allocation
     #[inline]
-    pub(crate) fn ptr_eq(this: &Self, other: &Self) -> bool {
-        std::ptr::addr_eq(this.ptr(), other.ptr())
-    }
+    pub(crate) fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn ptr(&self) -> *mut ArcInner<T> {
         self.p.as_ptr()
@@ -192,49 +192,49 @@ impl<T: ?Sized> Drop for Arc<T> {
 }
 
 impl<T: ?Sized + PartialEq> PartialEq for Arc<T> {
-    fn eq(&self, other: &Arc<T>) -> bool {
-        Self::ptr_eq(self, other) || *(*self) == *(*other)
-    }
+    fn eq(&self, other: &Arc<T>) -> bool { unreachable!() 
 
-    fn ne(&self, other: &Arc<T>) -> bool {
-        !Self::ptr_eq(self, other) && *(*self) != *(*other)
-    }
+}
+
+    fn ne(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + PartialOrd> PartialOrd for Arc<T> {
-    fn partial_cmp(&self, other: &Arc<T>) -> Option<Ordering> {
-        (**self).partial_cmp(&**other)
-    }
+    fn partial_cmp(&self, other: &Arc<T>) -> Option<Ordering> { unreachable!() 
 
-    fn lt(&self, other: &Arc<T>) -> bool {
-        *(*self) < *(*other)
-    }
+}
 
-    fn le(&self, other: &Arc<T>) -> bool {
-        *(*self) <= *(*other)
-    }
+    fn lt(&self, other: &Arc<T>) -> bool { unreachable!() 
 
-    fn gt(&self, other: &Arc<T>) -> bool {
-        *(*self) > *(*other)
-    }
+}
 
-    fn ge(&self, other: &Arc<T>) -> bool {
-        *(*self) >= *(*other)
-    }
+    fn le(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
+
+    fn gt(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
+
+    fn ge(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Ord> Ord for Arc<T> {
-    fn cmp(&self, other: &Arc<T>) -> Ordering {
-        (**self).cmp(&**other)
-    }
+    fn cmp(&self, other: &Arc<T>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Eq> Eq for Arc<T> {}
 
 impl<T: ?Sized + Hash> Hash for Arc<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (**self).hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Eq, PartialEq, Hash, PartialOrd)]
@@ -444,15 +444,15 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 
 impl<H: PartialEq, T: PartialEq> PartialEq for ThinArc<H, T> {
     #[inline]
-    fn eq(&self, other: &ThinArc<H, T>) -> bool {
-        **self == **other
-    }
+    fn eq(&self, other: &ThinArc<H, T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Eq, T: Eq> Eq for ThinArc<H, T> {}
 
 impl<H: Hash, T: Hash> Hash for ThinArc<H, T> {
-    fn hash<HSR: Hasher>(&self, state: &mut HSR) {
-        (**self).hash(state)
-    }
+    fn hash<HSR: Hasher>(&self, state: &mut HSR) { unreachable!() 
+
+}
 }

@@ -43,9 +43,9 @@ impl<T> Rewind<T> {
         self.pre = Some(bs);
     }
 
-    pub(crate) fn into_inner(self) -> (T, Bytes) {
-        (self.inner, self.pre.unwrap_or_default())
-    }
+    pub(crate) fn into_inner(self) -> (T, Bytes) { unreachable!() 
+
+}
 
     // pub(crate) fn get_mut(&mut self) -> &mut T {
     //     &mut self.inner
@@ -96,9 +96,9 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        Pin::new(&mut self.inner).poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         Pin::new(&mut self.inner).poll_flush(cx)
@@ -108,9 +108,9 @@ where
         Pin::new(&mut self.inner).poll_shutdown(cx)
     }
 
-    fn is_write_vectored(&self) -> bool {
-        self.inner.is_write_vectored()
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(all(

@@ -34,21 +34,21 @@ pub enum AtomicRmwOp {
 
 impl AtomicRmwOp {
     /// Returns a slice with all supported [AtomicRmwOp]'s.
-    pub fn all() -> &'static [AtomicRmwOp] {
-        &[
-            AtomicRmwOp::Add,
-            AtomicRmwOp::Sub,
-            AtomicRmwOp::And,
-            AtomicRmwOp::Nand,
-            AtomicRmwOp::Or,
-            AtomicRmwOp::Xor,
-            AtomicRmwOp::Xchg,
-            AtomicRmwOp::Umin,
-            AtomicRmwOp::Umax,
-            AtomicRmwOp::Smin,
-            AtomicRmwOp::Smax,
-        ]
-    }
+    pub fn all() -> &'static [AtomicRmwOp] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for AtomicRmwOp {
@@ -72,22 +72,22 @@ impl Display for AtomicRmwOp {
 
 impl FromStr for AtomicRmwOp {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "add" => Ok(AtomicRmwOp::Add),
-            "sub" => Ok(AtomicRmwOp::Sub),
-            "and" => Ok(AtomicRmwOp::And),
-            "nand" => Ok(AtomicRmwOp::Nand),
-            "or" => Ok(AtomicRmwOp::Or),
-            "xor" => Ok(AtomicRmwOp::Xor),
-            "xchg" => Ok(AtomicRmwOp::Xchg),
-            "umin" => Ok(AtomicRmwOp::Umin),
-            "umax" => Ok(AtomicRmwOp::Umax),
-            "smin" => Ok(AtomicRmwOp::Smin),
-            "smax" => Ok(AtomicRmwOp::Smax),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

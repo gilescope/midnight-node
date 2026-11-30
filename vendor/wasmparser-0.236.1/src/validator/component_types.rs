@@ -101,9 +101,9 @@ impl LoweredTypes {
 }
 
 impl fmt::Debug for LoweredTypes {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_slice().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Represents a component function type's in-progress lowering into a core
@@ -460,12 +460,12 @@ define_transitive_conversions! {
 impl AnyTypeId {
     /// Peel off one layer of aliasing from this type and return the aliased
     /// inner type, or `None` if this type is not aliasing anything.
-    pub fn peel_alias(&self, types: &Types) -> Option<Self> {
-        match *self {
-            Self::Core(id) => id.peel_alias(types).map(Self::Core),
-            Self::Component(id) => types.peel_alias(id).map(Self::Component),
-        }
-    }
+    pub fn peel_alias(&self, types: &Types) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 define_wrapper_id! {
@@ -485,12 +485,12 @@ define_wrapper_id! {
 impl ComponentCoreTypeId {
     /// Peel off one layer of aliasing from this type and return the aliased
     /// inner type, or `None` if this type is not aliasing anything.
-    pub fn peel_alias(&self, types: &Types) -> Option<Self> {
-        match *self {
-            Self::Sub(_) => None,
-            Self::Module(id) => types.peel_alias(id).map(Self::Module),
-        }
-    }
+    pub fn peel_alias(&self, types: &Types) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An aliasable resource identifier.
@@ -513,12 +513,12 @@ impl Aliasable for AliasableResourceId {
 impl AliasableResourceId {
     /// Create a new instance with the specified resource ID and `self`'s alias
     /// ID.
-    pub fn with_resource_id(&self, id: ResourceId) -> Self {
-        Self {
-            id,
-            alias_id: self.alias_id,
-        }
-    }
+    pub fn with_resource_id(&self, id: ResourceId) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the underlying resource.
     pub fn resource(&self) -> ResourceId {
@@ -766,60 +766,60 @@ trait ModuleImportKey {
 }
 
 impl<'a> Borrow<dyn ModuleImportKey + 'a> for (String, String) {
-    fn borrow(&self) -> &(dyn ModuleImportKey + 'a) {
-        self
-    }
+    fn borrow(&self) -> &(dyn ModuleImportKey + 'a) { unreachable!() 
+
+}
 }
 
 impl Hash for dyn ModuleImportKey + '_ {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.module().hash(state);
-        self.name().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for dyn ModuleImportKey + '_ {
-    fn eq(&self, other: &Self) -> bool {
-        self.module() == other.module() && self.name() == other.name()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for dyn ModuleImportKey + '_ {}
 
 impl Ord for dyn ModuleImportKey + '_ {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        match self.module().cmp(other.module()) {
-            core::cmp::Ordering::Equal => (),
-            order => return order,
-        };
-        self.name().cmp(other.name())
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for dyn ModuleImportKey + '_ {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl ModuleImportKey for (String, String) {
-    fn module(&self) -> &str {
-        &self.0
-    }
+    fn module(&self) -> &str { unreachable!() 
 
-    fn name(&self) -> &str {
-        &self.1
-    }
+}
+
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl ModuleImportKey for (&str, &str) {
-    fn module(&self) -> &str {
-        self.0
-    }
+    fn module(&self) -> &str { unreachable!() 
 
-    fn name(&self) -> &str {
-        self.1
-    }
+}
+
+    fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Represents a core module type.
@@ -845,9 +845,9 @@ impl ModuleType {
     /// Looks up an import by its module and name.
     ///
     /// Returns `None` if the import was not found.
-    pub fn lookup_import(&self, module: &str, name: &str) -> Option<&EntityType> {
-        self.imports.get(&(module, name) as &dyn ModuleImportKey)
-    }
+    pub fn lookup_import(&self, module: &str, name: &str) -> Option<&EntityType> { unreachable!() 
+
+}
 }
 
 /// Represents the kind of module instance type.
@@ -872,16 +872,16 @@ pub struct InstanceType {
 impl TypeData for InstanceType {
     type Id = ComponentCoreInstanceTypeId;
     const IS_CORE_SUB_TYPE: bool = false;
-    fn type_info(&self, _types: &TypeList) -> TypeInfo {
-        self.info
-    }
+    fn type_info(&self, _types: &TypeList) -> TypeInfo { unreachable!() 
+
+}
 }
 
 impl InstanceType {
     /// Gets the exports of the instance type.
-    pub fn exports<'a>(&'a self, types: TypesRef<'a>) -> &'a IndexMap<String, EntityType> {
-        self.internal_exports(types.list)
-    }
+    pub fn exports<'a>(&'a self, types: TypesRef<'a>) -> &'a IndexMap<String, EntityType> { unreachable!() 
+
+}
 
     pub(crate) fn internal_exports<'a>(
         &'a self,
@@ -929,12 +929,12 @@ impl ComponentEntityType {
     ///
     /// Panics if the two given `TypesRef`s are not associated with the same
     /// `Validator`.
-    pub fn is_subtype_of(a: &Self, at: TypesRef<'_>, b: &Self, bt: TypesRef<'_>) -> bool {
-        assert_eq!(at.id(), bt.id());
-        SubtypeCx::new(at.list, bt.list)
-            .component_entity_type(a, b, 0)
-            .is_ok()
-    }
+    pub fn is_subtype_of(a: &Self, at: TypesRef<'_>, b: &Self, bt: TypesRef<'_>) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn desc(&self) -> &'static str {
         match self {
@@ -1803,23 +1803,23 @@ impl<'a> TypesRef<'a> {
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn core_type_at_in_component(&self, index: u32) -> ComponentCoreTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("use `component_type_at_in_module` instead"),
-            TypesRefKind::Component(component) => component.core_types[index as usize],
-        }
-    }
+    pub fn core_type_at_in_component(&self, index: u32) -> ComponentCoreTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of core types defined so far within a component.
     ///
     /// This should only be used for components. For modules see
     /// [`TypesRef::core_type_count_in_module`].
-    pub fn core_type_count_in_component(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_) => 0,
-            TypesRefKind::Component(component) => component.core_types.len() as u32,
-        }
-    }
+    pub fn core_type_count_in_component(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets a type id from a type index.
     ///
@@ -1827,12 +1827,12 @@ impl<'a> TypesRef<'a> {
     ///
     /// Panics if `index` is not a valid type index or if this type information
     /// represents a core module.
-    pub fn component_any_type_at(&self, index: u32) -> ComponentAnyTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.types[index as usize],
-        }
-    }
+    pub fn component_any_type_at(&self, index: u32) -> ComponentAnyTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Gets a component type id from a type index.
     ///
@@ -1840,12 +1840,12 @@ impl<'a> TypesRef<'a> {
     ///
     /// Panics if `index` is not a valid component type index or if this type
     /// information represents a core module.
-    pub fn component_type_at(&self, index: u32) -> ComponentTypeId {
-        match self.component_any_type_at(index) {
-            ComponentAnyTypeId::Component(id) => id,
-            _ => panic!("not a component type"),
-        }
-    }
+    pub fn component_type_at(&self, index: u32) -> ComponentTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Gets a type id from a type index.
     ///
@@ -1853,20 +1853,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// Panics if `index` is not a valid function index or if this type
     /// information represents a core module.
-    pub fn component_defined_type_at(&self, index: u32) -> ComponentDefinedTypeId {
-        match self.component_any_type_at(index) {
-            ComponentAnyTypeId::Defined(id) => id,
-            _ => panic!("not a defined type"),
-        }
-    }
+    pub fn component_defined_type_at(&self, index: u32) -> ComponentDefinedTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of component types defined so far.
-    pub fn component_type_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.types.len() as u32,
-        }
-    }
+    pub fn component_type_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a component function at the given function index.
     ///
@@ -1874,20 +1874,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_function_at(&self, index: u32) -> ComponentFuncTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.funcs[index as usize],
-        }
-    }
+    pub fn component_function_at(&self, index: u32) -> ComponentFuncTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of component functions defined so far.
-    pub fn component_function_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.funcs.len() as u32,
-        }
-    }
+    pub fn component_function_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a module at the given module index.
     ///
@@ -1895,20 +1895,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn module_at(&self, index: u32) -> ComponentCoreModuleTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.core_modules[index as usize],
-        }
-    }
+    pub fn module_at(&self, index: u32) -> ComponentCoreModuleTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of core wasm modules defined so far.
-    pub fn module_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.core_modules.len() as u32,
-        }
-    }
+    pub fn module_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a module instance at the given module instance index.
     ///
@@ -1916,20 +1916,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn core_instance_at(&self, index: u32) -> ComponentCoreInstanceTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.core_instances[index as usize],
-        }
-    }
+    pub fn core_instance_at(&self, index: u32) -> ComponentCoreInstanceTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of core wasm instances defined so far.
-    pub fn core_instance_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.core_instances.len() as u32,
-        }
-    }
+    pub fn core_instance_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a component at the given component index.
     ///
@@ -1937,20 +1937,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_at(&self, index: u32) -> ComponentTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.components[index as usize],
-        }
-    }
+    pub fn component_at(&self, index: u32) -> ComponentTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of components defined so far.
-    pub fn component_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.components.len() as u32,
-        }
-    }
+    pub fn component_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of an component instance at the given component instance index.
     ///
@@ -1958,20 +1958,20 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_instance_at(&self, index: u32) -> ComponentInstanceTypeId {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.instances[index as usize],
-        }
-    }
+    pub fn component_instance_at(&self, index: u32) -> ComponentInstanceTypeId { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of component instances defined so far.
-    pub fn component_instance_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.instances.len() as u32,
-        }
-    }
+    pub fn component_instance_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a value at the given value index.
     ///
@@ -1979,36 +1979,36 @@ impl<'a> TypesRef<'a> {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn value_at(&self, index: u32) -> ComponentValType {
-        match &self.kind {
-            TypesRefKind::Module(_) => panic!("not a component"),
-            TypesRefKind::Component(component) => component.values[index as usize].0,
-        }
-    }
+    pub fn value_at(&self, index: u32) -> ComponentValType { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of component values defined so far.
-    pub fn value_count(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(_module) => 0,
-            TypesRefKind::Component(component) => component.values.len() as u32,
-        }
-    }
+    pub fn value_count(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Gets the component entity type for the given component import.
-    pub fn component_entity_type_of_import(&self, name: &str) -> Option<ComponentEntityType> {
-        match &self.kind {
-            TypesRefKind::Module(_) => None,
-            TypesRefKind::Component(component) => Some(*component.imports.get(name)?),
-        }
-    }
+    pub fn component_entity_type_of_import(&self, name: &str) -> Option<ComponentEntityType> { unreachable!() 
+
+
+
+
+}
 
     /// Gets the component entity type for the given component export.
-    pub fn component_entity_type_of_export(&self, name: &str) -> Option<ComponentEntityType> {
-        match &self.kind {
-            TypesRefKind::Module(_) => None,
-            TypesRefKind::Component(component) => Some(*component.exports.get(name)?),
-        }
-    }
+    pub fn component_entity_type_of_export(&self, name: &str) -> Option<ComponentEntityType> { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to lookup the type id that `ty` is an alias of.
     ///
@@ -2016,9 +2016,9 @@ impl<'a> TypesRef<'a> {
     pub fn peel_alias<T>(&self, ty: T) -> Option<T>
     where
         T: Aliasable,
-    {
-        self.list.peel_alias(ty)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Types {
@@ -2030,18 +2030,18 @@ impl Types {
     /// # Panics
     ///
     /// Panics if `index` is not a valid type index.
-    pub fn component_any_type_at(&self, index: u32) -> ComponentAnyTypeId {
-        self.as_ref().component_any_type_at(index)
-    }
+    pub fn component_any_type_at(&self, index: u32) -> ComponentAnyTypeId { unreachable!() 
+
+}
 
     /// Gets a component type at the given type index.
     ///
     /// # Panics
     ///
     /// Panics if `index` is not a valid component type index.
-    pub fn component_type_at(&self, index: u32) -> ComponentTypeId {
-        self.as_ref().component_type_at(index)
-    }
+    pub fn component_type_at(&self, index: u32) -> ComponentTypeId { unreachable!() 
+
+}
 
     /// Gets a component type from the given component type index.
     ///
@@ -2049,9 +2049,9 @@ impl Types {
     ///
     /// Panics if `index` is not a valid defined type index or if this type
     /// information represents a core module.
-    pub fn component_defined_type_at(&self, index: u32) -> ComponentDefinedTypeId {
-        self.as_ref().component_defined_type_at(index)
-    }
+    pub fn component_defined_type_at(&self, index: u32) -> ComponentDefinedTypeId { unreachable!() 
+
+}
 
     /// Gets the type of a component function at the given function index.
     ///
@@ -2059,14 +2059,14 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_function_at(&self, index: u32) -> ComponentFuncTypeId {
-        self.as_ref().component_function_at(index)
-    }
+    pub fn component_function_at(&self, index: u32) -> ComponentFuncTypeId { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased component functions.
-    pub fn component_function_count(&self) -> u32 {
-        self.as_ref().component_function_count()
-    }
+    pub fn component_function_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the type of a module at the given module index.
     ///
@@ -2074,17 +2074,17 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn module_at(&self, index: u32) -> ComponentCoreModuleTypeId {
-        self.as_ref().module_at(index)
-    }
+    pub fn module_at(&self, index: u32) -> ComponentCoreModuleTypeId { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased modules.
-    pub fn module_count(&self) -> usize {
-        match &self.kind {
-            TypesKind::Module(_) => 0,
-            TypesKind::Component(component) => component.core_modules.len(),
-        }
-    }
+    pub fn module_count(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a module instance at the given module instance index.
     ///
@@ -2092,17 +2092,17 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn core_instance_at(&self, index: u32) -> ComponentCoreInstanceTypeId {
-        self.as_ref().core_instance_at(index)
-    }
+    pub fn core_instance_at(&self, index: u32) -> ComponentCoreInstanceTypeId { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased core module instances.
-    pub fn core_instance_count(&self) -> usize {
-        match &self.kind {
-            TypesKind::Module(_) => 0,
-            TypesKind::Component(component) => component.core_instances.len(),
-        }
-    }
+    pub fn core_instance_count(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a component at the given component index.
     ///
@@ -2110,17 +2110,17 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_at(&self, index: u32) -> ComponentTypeId {
-        self.as_ref().component_at(index)
-    }
+    pub fn component_at(&self, index: u32) -> ComponentTypeId { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased components.
-    pub fn component_count(&self) -> usize {
-        match &self.kind {
-            TypesKind::Module(_) => 0,
-            TypesKind::Component(component) => component.components.len(),
-        }
-    }
+    pub fn component_count(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of an component instance at the given component instance index.
     ///
@@ -2128,17 +2128,17 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn component_instance_at(&self, index: u32) -> ComponentInstanceTypeId {
-        self.as_ref().component_instance_at(index)
-    }
+    pub fn component_instance_at(&self, index: u32) -> ComponentInstanceTypeId { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased component instances.
-    pub fn component_instance_count(&self) -> usize {
-        match &self.kind {
-            TypesKind::Module(_) => 0,
-            TypesKind::Component(component) => component.instances.len(),
-        }
-    }
+    pub fn component_instance_count(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Gets the type of a value at the given value index.
     ///
@@ -2146,27 +2146,27 @@ impl Types {
     ///
     /// This will panic if the `index` provided is out of bounds or if this type
     /// information represents a core module.
-    pub fn value_at(&self, index: u32) -> ComponentValType {
-        self.as_ref().value_at(index)
-    }
+    pub fn value_at(&self, index: u32) -> ComponentValType { unreachable!() 
+
+}
 
     /// Gets the count of imported, exported, or aliased values.
-    pub fn value_count(&self) -> usize {
-        match &self.kind {
-            TypesKind::Module(_) => 0,
-            TypesKind::Component(component) => component.values.len(),
-        }
-    }
+    pub fn value_count(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Gets the component entity type for the given component import name.
-    pub fn component_entity_type_of_import(&self, name: &str) -> Option<ComponentEntityType> {
-        self.as_ref().component_entity_type_of_import(name)
-    }
+    pub fn component_entity_type_of_import(&self, name: &str) -> Option<ComponentEntityType> { unreachable!() 
+
+}
 
     /// Gets the component entity type for the given component export name.
-    pub fn component_entity_type_of_export(&self, name: &str) -> Option<ComponentEntityType> {
-        self.as_ref().component_entity_type_of_export(name)
-    }
+    pub fn component_entity_type_of_export(&self, name: &str) -> Option<ComponentEntityType> { unreachable!() 
+
+}
 
     /// Attempts to lookup the type id that `ty` is an alias of.
     ///
@@ -2174,9 +2174,9 @@ impl Types {
     pub fn peel_alias<T>(&self, ty: T) -> Option<T>
     where
         T: Aliasable,
-    {
-        self.list.peel_alias(ty)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A snapshot list of types.
@@ -2337,33 +2337,33 @@ impl TypeList {
     pub fn peel_alias<T>(&self, mut ty: T) -> Option<T>
     where
         T: Aliasable,
-    {
-        let alias_id = ty.alias_id();
+    { unreachable!() 
 
-        // The unique counter in each snapshot is the unique counter at the
-        // time of the snapshot so it's guaranteed to never be used, meaning
-        // that `Ok` should never show up here. With an `Err` it's where the
-        // index would be placed meaning that the index in question is the
-        // smallest value over the unique id's value, meaning that slot has the
-        // mapping we're interested in.
-        let i = match self
-            .component
-            .alias_snapshots
-            .binary_search_by_key(&alias_id, |snapshot| snapshot.alias_counter)
-        {
-            Ok(_) => unreachable!(),
-            Err(i) => i,
-        };
 
-        // If the `i` index is beyond the snapshot array then lookup in the
-        // current mappings instead since it may refer to a type not snapshot
-        // yet.
-        ty.set_alias_id(match self.component.alias_snapshots.get(i) {
-            Some(snapshot) => *snapshot.alias_mappings.get(&alias_id)?,
-            None => *self.component.alias_mappings.get(&alias_id)?,
-        });
-        Some(ty)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ComponentTypeList {
@@ -2967,14 +2967,14 @@ impl Remap for TypeAlloc {
 
 impl Remapping {
     /// Add a mapping from the specified old resource ID to the new resource ID
-    pub fn add(&mut self, old: ResourceId, new: ResourceId) {
-        self.resources.insert(old, new);
-    }
+    pub fn add(&mut self, old: ResourceId, new: ResourceId) { unreachable!() 
+
+}
 
     /// Clear the type cache while leaving the resource mappings intact.
-    pub fn reset_type_cache(&mut self) {
-        self.types.clear()
-    }
+    pub fn reset_type_cache(&mut self) { unreachable!() 
+
+}
 
     fn remap_id<T>(&self, id: &mut T) -> Option<bool>
     where
@@ -3039,10 +3039,10 @@ impl<'a> SubtypeCx<'a> {
     ///
     /// Panics if the two given `TypesRef`s are not associated with the same
     /// `Validator`.
-    pub fn new_with_refs(a: TypesRef<'a>, b: TypesRef<'a>) -> SubtypeCx<'a> {
-        assert_eq!(a.id(), b.id());
-        Self::new(a.list, b.list)
-    }
+    pub fn new_with_refs(a: TypesRef<'a>, b: TypesRef<'a>) -> SubtypeCx<'a> { unreachable!() 
+
+
+}
 
     pub(crate) fn new(a: &'a TypeList, b: &'a TypeList) -> SubtypeCx<'a> {
         SubtypeCx {

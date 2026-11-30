@@ -164,20 +164,20 @@ impl From<Selector> for RegionColumn {
 }
 
 impl Ord for RegionColumn {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        match (self, other) {
-            (Self::Column(ref a), Self::Column(ref b)) => a.cmp(b),
-            (Self::Selector(ref a), Self::Selector(ref b)) => a.0.cmp(&b.0),
-            (Self::Column(_), Self::Selector(_)) => cmp::Ordering::Less,
-            (Self::Selector(_), Self::Column(_)) => cmp::Ordering::Greater,
-        }
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for RegionColumn {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl RegionShape {
@@ -191,19 +191,19 @@ impl RegionShape {
     }
 
     /// Get the `region_index` of a `RegionShape`.
-    pub fn region_index(&self) -> RegionIndex {
-        self.region_index
-    }
+    pub fn region_index(&self) -> RegionIndex { unreachable!() 
+
+}
 
     /// Get a reference to the set of `columns` used in a `RegionShape`.
-    pub fn columns(&self) -> &HashSet<RegionColumn> {
-        &self.columns
-    }
+    pub fn columns(&self) -> &HashSet<RegionColumn> { unreachable!() 
+
+}
 
     /// Get the `row_count` of a `RegionShape`.
-    pub fn row_count(&self) -> usize {
-        self.row_count
-    }
+    pub fn row_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<F: Field> RegionLayouter<F> for RegionShape {

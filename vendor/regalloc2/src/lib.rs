@@ -295,11 +295,11 @@ impl core::ops::BitAnd<PRegSet> for PRegSet {
 impl core::ops::BitOr<PRegSet> for PRegSet {
     type Output = PRegSet;
 
-    fn bitor(self, rhs: PRegSet) -> Self::Output {
-        let mut out = self;
-        out.union_from(rhs);
-        out
-    }
+    fn bitor(self, rhs: PRegSet) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl IntoIterator for PRegSet {
@@ -365,13 +365,13 @@ impl FromIterator<PReg> for PRegSet {
 }
 
 impl core::fmt::Display for PRegSet {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{{")?;
-        for preg in self.into_iter() {
-            write!(f, "{preg}, ")?;
-        }
-        write!(f, "}}")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A virtual register. Contains a virtual register number and a
@@ -1220,9 +1220,9 @@ pub trait Function {
     /// the instruction.
     ///
     /// Precondition: we require this slice to be sorted by vreg.
-    fn debug_value_labels(&self) -> &[(VReg, Inst, Inst, u32)] {
-        &[]
-    }
+    fn debug_value_labels(&self) -> &[(VReg, Inst, Inst, u32)] { unreachable!() 
+
+}
 
     // --------------
     // Spills/reloads
@@ -1259,9 +1259,9 @@ pub trait Function {
     /// pinned vregs. It is optional functionality because a strict mode
     /// (at most one def per vreg) is also useful for finding bugs in
     /// other applications.
-    fn allow_multiple_vreg_defs(&self) -> bool {
-        false
-    }
+    fn allow_multiple_vreg_defs(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A position before or after an instruction at which we can make an
@@ -1583,9 +1583,9 @@ pub enum RegAllocError {
 }
 
 impl core::fmt::Display for RegAllocError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1705,9 +1705,9 @@ unsafe impl allocator_api2::alloc::Allocator for Bump {
     fn allocate_zeroed(
         &self,
         layout: core::alloc::Layout,
-    ) -> Result<core::ptr::NonNull<[u8]>, allocator_api2::alloc::AllocError> {
-        self.0.deref().allocate_zeroed(layout)
-    }
+    ) -> Result<core::ptr::NonNull<[u8]>, allocator_api2::alloc::AllocError> { unreachable!() 
+
+}
 
     unsafe fn grow(
         &self,
@@ -1723,9 +1723,9 @@ unsafe impl allocator_api2::alloc::Allocator for Bump {
         ptr: core::ptr::NonNull<u8>,
         old_layout: core::alloc::Layout,
         new_layout: core::alloc::Layout,
-    ) -> Result<core::ptr::NonNull<[u8]>, allocator_api2::alloc::AllocError> {
-        self.0.deref().grow_zeroed(ptr, old_layout, new_layout)
-    }
+    ) -> Result<core::ptr::NonNull<[u8]>, allocator_api2::alloc::AllocError> { unreachable!() 
+
+}
 
     unsafe fn shrink(
         &self,

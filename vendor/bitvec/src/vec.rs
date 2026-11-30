@@ -85,16 +85,16 @@ where
 	/// let ones = BitVec::<u16, Lsb0>::repeat(true, 50);
 	/// ```
 	#[inline]
-	pub fn repeat(bit: bool, len: usize) -> Self {
-		let mut out = Self::with_capacity(len);
-		unsafe {
-			out.set_len(len);
-			out.as_raw_mut_slice().fill_with(|| {
-				BitStore::new(if bit { !<T::Mem>::ZERO } else { <T::Mem>::ZERO })
-			});
-		}
-		out
-	}
+	pub fn repeat(bit: bool, len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Copies the contents of a bit-slice into a new heap allocation.
 	///
@@ -118,25 +118,25 @@ where
 	///
 	/// [`.force_align()`]: Self::force_align
 	#[inline]
-	pub fn from_bitslice(slice: &BitSlice<T, O>) -> Self {
-		let bitspan = slice.as_bitspan();
+	pub fn from_bitslice(slice: &BitSlice<T, O>) -> Self { unreachable!() 
 
-		let mut vec = bitspan
-			.elements()
-			.pipe(Vec::with_capacity)
-			.pipe(ManuallyDrop::new);
-		vec.extend(slice.domain());
 
-		let bitspan = unsafe {
-			BitSpan::new_unchecked(
-				vec.as_mut_ptr().cast::<T>().into_address(),
-				bitspan.head(),
-				bitspan.len(),
-			)
-		};
-		let capacity = vec.capacity();
-		Self { bitspan, capacity }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Constructs a new bit-vector from a single element.
 	///
@@ -152,9 +152,9 @@ where
 	/// assert!(bv[7]);
 	/// ```
 	#[inline]
-	pub fn from_element(elem: T) -> Self {
-		Self::from_vec(vec![elem])
-	}
+	pub fn from_element(elem: T) -> Self { unreachable!() 
+
+}
 
 	/// Constructs a new bit-vector from a slice of memory elements.
 	///
@@ -175,9 +175,9 @@ where
 	/// assert_eq!(bv.len(), 32);
 	/// ```
 	#[inline]
-	pub fn from_slice(slice: &[T]) -> Self {
-		Self::try_from_slice(slice).unwrap()
-	}
+	pub fn from_slice(slice: &[T]) -> Self { unreachable!() 
+
+}
 
 	/// Fallibly constructs a new bit-vector from a slice of memory elements.
 	///
@@ -195,9 +195,9 @@ where
 	/// assert_eq!(bv.len(), 32);
 	/// ```
 	#[inline]
-	pub fn try_from_slice(slice: &[T]) -> Result<Self, BitSpanError<T>> {
-		BitSlice::<T, O>::try_from_slice(slice).map(Self::from_bitslice)
-	}
+	pub fn try_from_slice(slice: &[T]) -> Result<Self, BitSpanError<T>> { unreachable!() 
+
+}
 
 	/// Converts a regular vector in-place into a bit-vector.
 	///
@@ -283,12 +283,12 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		let len = self.len();
-		let olen = other.len();
-		self.resize(len + olen, false);
-		unsafe { self.get_unchecked_mut(len ..) }.clone_from_bitslice(other);
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Appends a slice of `T` elements to a bit-vector.
 	///
@@ -299,9 +299,9 @@ where
 	///
 	/// [`Vec::extend_from_slice`](alloc::vec::Vec::extend_from_slice)
 	#[inline]
-	pub fn extend_from_raw_slice(&mut self, slice: &[T]) {
-		self.extend_from_bitslice(slice.view_bits::<O>());
-	}
+	pub fn extend_from_raw_slice(&mut self, slice: &[T]) { unreachable!() 
+
+}
 }
 
 /// Converters.
@@ -312,9 +312,9 @@ where
 {
 	/// Explicitly views the bit-vector as a bit-slice.
 	#[inline]
-	pub fn as_bitslice(&self) -> &BitSlice<T, O> {
-		unsafe { self.bitspan.into_bitslice_ref() }
-	}
+	pub fn as_bitslice(&self) -> &BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Explicitly views the bit-vector as a mutable bit-slice.
 	#[inline]
@@ -324,20 +324,20 @@ where
 
 	/// Views the bit-vector as a slice of its underlying memory elements.
 	#[inline]
-	pub fn as_raw_slice(&self) -> &[T] {
-		let (data, len) =
-			(self.bitspan.address().to_const(), self.bitspan.elements());
-		unsafe { slice::from_raw_parts(data, len) }
-	}
+	pub fn as_raw_slice(&self) -> &[T] { unreachable!() 
+
+
+
+}
 
 	/// Views the bit-vector as a mutable slice of its underlying memory
 	/// elements.
 	#[inline]
-	pub fn as_raw_mut_slice(&mut self) -> &mut [T] {
-		let (data, len) =
-			(self.bitspan.address().to_mut(), self.bitspan.elements());
-		unsafe { slice::from_raw_parts_mut(data, len) }
-	}
+	pub fn as_raw_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+
+
+}
 
 	/// Creates an unsafe shared bit-pointer to the start of the buffer.
 	///
@@ -351,9 +351,9 @@ where
 	/// accessing memory through this pointer. See the `BitPtr` documentation
 	/// for more details.
 	#[inline]
-	pub fn as_bitptr(&self) -> BitPtr<Const, T, O> {
-		self.bitspan.to_bitptr().to_const()
-	}
+	pub fn as_bitptr(&self) -> BitPtr<Const, T, O> { unreachable!() 
+
+}
 
 	/// Creates an unsafe writable bit-pointer to the start of the buffer.
 	///
@@ -367,9 +367,9 @@ where
 	/// accessing memory through this pointer. See the `BitPtr` documentation
 	/// for more details.
 	#[inline]
-	pub fn as_mut_bitptr(&mut self) -> BitPtr<Mut, T, O> {
-		self.bitspan.to_bitptr()
-	}
+	pub fn as_mut_bitptr(&mut self) -> BitPtr<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Converts a bit-vector into a boxed bit-slice.
 	///
@@ -388,15 +388,15 @@ where
 	/// let bb = bv.into_boxed_bitslice();
 	/// ```
 	#[inline]
-	pub fn into_boxed_bitslice(self) -> BitBox<T, O> {
-		let mut bitspan = self.bitspan;
-		let mut boxed =
-			self.into_vec().into_boxed_slice().pipe(ManuallyDrop::new);
-		unsafe {
-			bitspan.set_address(boxed.as_mut_ptr().into_address());
-			BitBox::from_raw(bitspan.into_bitslice_ptr_mut())
-		}
-	}
+	pub fn into_boxed_bitslice(self) -> BitBox<T, O> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Converts a bit-vector into a `Vec` of its underlying storage.
 	///
@@ -471,11 +471,11 @@ where
 	/// [`.as_raw_mut_slice()`]: Self::as_raw_mut_slice
 	/// [`.as_raw_slice()`]: Self::as_raw_slice
 	#[inline]
-	pub fn set_elements(&mut self, element: T::Mem) {
-		self.as_raw_mut_slice()
-			.iter_mut()
-			.for_each(|elt| elt.store_value(element));
-	}
+	pub fn set_elements(&mut self, element: T::Mem) { unreachable!() 
+
+
+
+}
 
 	/// Sets the uninitialized bits of a bit-vector to a known value.
 	///
@@ -509,15 +509,15 @@ where
 	/// [`.as_bitslice()`]: Self::as_bitslice
 	/// [`.as_raw_slice()`]: Self::as_raw_slice
 	#[inline]
-	pub fn set_uninitialized(&mut self, value: bool) {
-		let head = self.bitspan.head().into_inner() as usize;
-		let last = head + self.len();
-		let all = self.as_raw_mut_slice().view_bits_mut::<O>();
-		unsafe {
-			all.get_unchecked_mut(.. head).fill(value);
-			all.get_unchecked_mut(last ..).fill(value);
-		}
-	}
+	pub fn set_uninitialized(&mut self, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Ensures that the live region of the bit-vector’s contents begin at the
 	/// front edge of the buffer.
@@ -546,25 +546,25 @@ where
 	/// assert_eq!(bv.as_raw_slice()[0] & 0xF0, 0xF0);
 	/// ```
 	#[inline]
-	pub fn force_align(&mut self) {
-		let mut bitspan = self.bitspan;
-		let len = bitspan.len();
-		let head = self.bitspan.head();
-		if head == BitIdx::MIN {
-			return;
-		}
-		let head = head.into_inner() as usize;
-		let last = head + len;
-		unsafe {
-			bitspan.set_head(BitIdx::MIN);
-			bitspan.set_len(last);
-			bitspan
-				.into_bitslice_mut()
-				.copy_within_unchecked(head .., 0);
-			bitspan.set_len(len);
-		}
-		self.bitspan = bitspan;
-	}
+	pub fn force_align(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Sets the starting-bit index of the span descriptor.
 	///
@@ -572,9 +572,9 @@ where
 	///
 	/// The new `head` value must not cause the final bits of the bit-vector to
 	/// depart allocated memory.
-	pub(crate) unsafe fn set_head(&mut self, new_head: BitIdx<T::Mem>) {
-		self.bitspan.set_head(new_head);
-	}
+	pub(crate) unsafe fn set_head(&mut self, new_head: BitIdx<T::Mem>) { unreachable!() 
+
+}
 
 	/// Sets a bit-vector’s length without checking that it fits in the
 	/// allocated capacity.
@@ -582,9 +582,9 @@ where
 	/// ## Safety
 	///
 	/// `new_len` must not exceed `self.capacity()`.
-	pub(crate) unsafe fn set_len_unchecked(&mut self, new_len: usize) {
-		self.bitspan.set_len(new_len);
-	}
+	pub(crate) unsafe fn set_len_unchecked(&mut self, new_len: usize) { unreachable!() 
+
+}
 
 	/// Asserts that a length can be encoded into the bit-vector handle.
 	///
@@ -592,14 +592,14 @@ where
 	///
 	/// This panics if `len` is too large to encode into a `BitSpan`.
 	#[inline]
-	fn assert_len_encodable(len: usize) {
-		assert!(
-			BitSpan::<Const, T, O>::len_encodable(len),
-			"bit-vector capacity exceeded: {} > {}",
-			len,
-			BitSlice::<T, O>::MAX_BITS,
-		);
-	}
+	fn assert_len_encodable(len: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Reserves some memory through the underlying vector.
 	///
@@ -622,22 +622,22 @@ where
 		&mut self,
 		additional: usize,
 		func: impl FnOnce(&mut Vec<T>, usize),
-	) {
-		let len = self.len();
-		let new_len = len.saturating_add(additional);
-		Self::assert_len_encodable(new_len);
+	) { unreachable!() 
 
-		let (head, elts) = (self.bitspan.head(), self.bitspan.elements());
-		let new_elts =
-			crate::mem::elts::<T>(head.into_inner() as usize + new_len);
 
-		let extra_elts = new_elts - elts;
-		self.with_vec(|vec| {
-			func(&mut **vec, extra_elts);
-			//  Ensure that any new elements are initialized.
-			vec.resize_with(new_elts, || <T as BitStore>::ZERO);
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Briefly constructs an ordinary `Vec` controlling the buffer, allowing
 	/// operations to be applied to the memory allocation.

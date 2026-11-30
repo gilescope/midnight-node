@@ -39,21 +39,21 @@ pub trait ServiceExt<R>: Service<R> + Sized {
     ///
     /// [`HandleError`]: crate::error_handling::HandleError
     /// ["error handling model"]: crate::error_handling#axums-error-handling-model
-    fn handle_error<F, T>(self, f: F) -> HandleError<Self, F, T> {
-        HandleError::new(self, f)
-    }
+    fn handle_error<F, T>(self, f: F) -> HandleError<Self, F, T> { unreachable!() 
+
+}
 }
 
 impl<S, R> ServiceExt<R> for S
 where
     S: Service<R> + Sized,
 {
-    fn into_make_service(self) -> IntoMakeService<Self> {
-        IntoMakeService::new(self)
-    }
+    fn into_make_service(self) -> IntoMakeService<Self> { unreachable!() 
+
+}
 
     #[cfg(feature = "tokio")]
-    fn into_make_service_with_connect_info<C>(self) -> IntoMakeServiceWithConnectInfo<Self, C> {
-        IntoMakeServiceWithConnectInfo::new(self)
-    }
+    fn into_make_service_with_connect_info<C>(self) -> IntoMakeServiceWithConnectInfo<Self, C> { unreachable!() 
+
+}
 }

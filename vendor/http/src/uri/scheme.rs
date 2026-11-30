@@ -119,9 +119,9 @@ impl fmt::Display for Scheme {
 
 impl AsRef<str> for Scheme {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq for Scheme {
@@ -151,16 +151,16 @@ impl Eq for Scheme {}
 /// assert_eq!(scheme, *"http");
 /// ```
 impl PartialEq<str> for Scheme {
-    fn eq(&self, other: &str) -> bool {
-        self.as_str().eq_ignore_ascii_case(other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 /// Case-insensitive equality
 impl PartialEq<Scheme> for str {
-    fn eq(&self, other: &Scheme) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Scheme) -> bool { unreachable!() 
+
+}
 }
 
 /// Case-insensitive hashing

@@ -192,126 +192,126 @@ impl UnwindInfo {
 
 pub(crate) fn create_unwind_info_from_insts(
     insts: &[(CodeOffset, UnwindInst)],
-) -> CodegenResult<UnwindInfo> {
-    let mut unwind_codes = vec![];
-    let mut last_stackalloc = None;
-    let mut last_clobber_offset = None;
-    for &(_, ref inst) in insts {
-        match inst {
-            &UnwindInst::PushFrameRegs { .. } => {
-                unwind_codes.push(UnwindCode::SaveFpLrPair { stack_offset: 16 });
-                unwind_codes.push(UnwindCode::SetFp);
-            }
-            &UnwindInst::DefineNewFrame {
-                offset_downward_to_clobbers,
-                ..
-            } => {
-                assert!(last_clobber_offset.is_none(), "More than one frame defined");
-                last_clobber_offset = Some(offset_downward_to_clobbers);
+) -> CodegenResult<UnwindInfo> { unreachable!() 
 
-                // If we've seen a stackalloc, then we were adjusting the stack
-                // to make space for additional arguments, so encode that now.
-                if let &Some(last_stackalloc) = &last_stackalloc {
-                    assert!(last_stackalloc < (1u32 << 8) * 8);
-                    unwind_codes.push(UnwindCode::AddFp {
-                        offset: u16::try_from(last_stackalloc).unwrap(),
-                    });
-                    unwind_codes.push(UnwindCode::SaveFpLrPair { stack_offset: 0 });
-                    unwind_codes.push(UnwindCode::SetFp);
-                }
-            }
-            &UnwindInst::StackAlloc { size } => {
-                last_stackalloc = Some(size);
-                assert!(size % 16 == 0, "Size must be a multiple of 16");
-                const SMALL_STACK_ALLOC_MAX: u32 = (1 << 5) * 16 - 1;
-                const MEDIUM_STACK_ALLOC_MIN: u32 = SMALL_STACK_ALLOC_MAX + 1;
-                const MEDIUM_STACK_ALLOC_MAX: u32 = (1 << 11) * 16 - 1;
-                const LARGE_STACK_ALLOC_MIN: u32 = MEDIUM_STACK_ALLOC_MAX + 1;
-                const LARGE_STACK_ALLOC_MAX: u32 = (1 << 24) * 16 - 1;
-                match size {
-                    0..=SMALL_STACK_ALLOC_MAX => unwind_codes.push(UnwindCode::AllocS {
-                        size: size.try_into().unwrap(),
-                    }),
-                    MEDIUM_STACK_ALLOC_MIN..=MEDIUM_STACK_ALLOC_MAX => {
-                        unwind_codes.push(UnwindCode::AllocM {
-                            size: size.try_into().unwrap(),
-                        })
-                    }
-                    LARGE_STACK_ALLOC_MIN..=LARGE_STACK_ALLOC_MAX => {
-                        unwind_codes.push(UnwindCode::AllocL { size })
-                    }
-                    _ => panic!("Stack allocation size too large"),
-                }
-            }
-            &UnwindInst::SaveReg {
-                clobber_offset,
-                reg,
-            } => {
-                // We're given the clobber offset, but we need to encode how far
-                // the stack was adjusted, so calculate that based on the last
-                // clobber offset we saw.
-                let last_clobber_offset = last_clobber_offset.as_mut().expect("No frame defined");
-                if *last_clobber_offset > clobber_offset {
-                    let stack_offset = *last_clobber_offset - clobber_offset;
-                    *last_clobber_offset = clobber_offset;
 
-                    assert!(stack_offset % 8 == 0, "Offset must be a multiple of 8");
-                    match reg.class() {
-                        regalloc2::RegClass::Int => {
-                            let reg = reg.hw_enc();
-                            if reg < 19 {
-                                panic!("Can't save registers before X19");
-                            }
-                            unwind_codes.push(UnwindCode::SaveReg {
-                                reg,
-                                stack_offset: stack_offset.try_into().unwrap(),
-                                is_pair: false,
-                            });
-                        }
-                        regalloc2::RegClass::Float => {
-                            let reg = reg.hw_enc();
-                            if reg < 8 {
-                                panic!("Can't save registers before D8");
-                            }
-                            unwind_codes.push(UnwindCode::SaveFReg {
-                                reg,
-                                stack_offset: stack_offset.try_into().unwrap(),
-                                is_pair: false,
-                            });
-                        }
-                        regalloc2::RegClass::Vector => unreachable!(),
-                    }
-                } else {
-                    // If we see a clobber offset within the last offset amount,
-                    // then we're actually saving a pair of registers.
-                    let last_unwind_code = unwind_codes.last_mut().unwrap();
-                    match last_unwind_code {
-                        UnwindCode::SaveReg { is_pair, .. } => {
-                            assert_eq!(reg.class(), regalloc2::RegClass::Int);
-                            assert!(!*is_pair);
-                            *is_pair = true;
-                        }
-                        UnwindCode::SaveFReg { is_pair, .. } => {
-                            assert_eq!(reg.class(), regalloc2::RegClass::Float);
-                            assert!(!*is_pair);
-                            *is_pair = true;
-                        }
-                        _ => unreachable!("Previous code should have been a register save"),
-                    }
-                }
-            }
-            &UnwindInst::RegStackOffset { .. } => {
-                unreachable!("only supported with DWARF");
-            }
-            &UnwindInst::Aarch64SetPointerAuth { return_addresses } => {
-                assert!(
-                    return_addresses,
-                    "Windows doesn't support explicitly disabling return address signing"
-                );
-                unwind_codes.push(UnwindCode::PacSignLr);
-            }
-        }
-    }
 
-    Ok(UnwindInfo { unwind_codes })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

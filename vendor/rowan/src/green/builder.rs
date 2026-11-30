@@ -36,13 +36,13 @@ impl GreenNodeBuilder<'_> {
 
     /// Reusing `NodeCache` between different `GreenNodeBuilder`s saves memory.
     /// It allows to structurally share underlying trees.
-    pub fn with_cache(cache: &mut NodeCache) -> GreenNodeBuilder<'_> {
-        GreenNodeBuilder {
-            cache: CowMut::Borrowed(cache),
-            parents: Vec::new(),
-            children: Vec::new(),
-        }
-    }
+    pub fn with_cache(cache: &mut NodeCache) -> GreenNodeBuilder<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Adds new token to the current branch.
     #[inline]

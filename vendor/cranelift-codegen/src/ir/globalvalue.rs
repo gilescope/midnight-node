@@ -85,12 +85,12 @@ pub enum GlobalValueData {
 
 impl GlobalValueData {
     /// Assume that `self` is an `GlobalValueData::Symbol` and return its name.
-    pub fn symbol_name(&self) -> &ExternalName {
-        match *self {
-            Self::Symbol { ref name, .. } => name,
-            _ => panic!("only symbols have names"),
-        }
-    }
+    pub fn symbol_name(&self) -> &ExternalName { unreachable!() 
+
+
+
+
+}
 
     /// Return the type of this global.
     pub fn global_type(&self, isa: &dyn TargetIsa) -> Type {

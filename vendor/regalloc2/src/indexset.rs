@@ -233,10 +233,10 @@ impl IndexSet {
         }
     }
 
-    pub fn assign(&mut self, other: &Self) {
-        self.elems = other.elems.clone();
-        self.cache = other.cache.clone();
-    }
+    pub fn assign(&mut self, other: &Self) { unreachable!() 
+
+
+}
 
     #[inline(always)]
     pub fn get(&self, idx: usize) -> bool {
@@ -271,12 +271,12 @@ impl IndexSet {
 
     /// Is the adaptive data structure in "small" mode? This is meant
     /// for testing assertions only.
-    pub(crate) fn is_small(&self) -> bool {
-        match &self.elems {
-            &AdaptiveMap::Small { .. } => true,
-            _ => false,
-        }
-    }
+    pub(crate) fn is_small(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Is the set empty?
     pub(crate) fn is_empty(&self) -> bool {
@@ -303,10 +303,10 @@ impl Iterator for SetBitsIter {
 }
 
 impl core::fmt::Debug for IndexSet {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let vals = self.iter().collect::<Vec<_>>();
-        write!(f, "{:?}", vals)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

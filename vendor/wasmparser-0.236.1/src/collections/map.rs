@@ -69,9 +69,9 @@ impl<K, V> Default for Map<K, V> {
 impl<K, V> Map<K, V> {
     /// Creates a new empty [`Map`].
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Clears the [`Map`], removing all elements.
     #[inline]
@@ -87,71 +87,71 @@ impl<K, V> Map<K, V> {
 
     /// Returns `true` if the [`Map`] contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator that yields the items in the [`Map`].
     #[inline]
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns a mutable iterator that yields the items in the [`Map`].
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut {
-            inner: self.inner.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator that yields the keys in the [`Map`].
     #[inline]
-    pub fn keys(&self) -> Keys<'_, K, V> {
-        Keys {
-            inner: self.inner.keys(),
-        }
-    }
+    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Creates a consuming iterator visiting all the keys in arbitrary order.
     ///
     /// The [`Map`] cannot be used after calling this.
     /// The iterator element type is `K`.
     #[inline]
-    pub fn into_keys(self) -> IntoKeys<K, V> {
-        IntoKeys {
-            inner: self.inner.into_keys(),
-        }
-    }
+    pub fn into_keys(self) -> IntoKeys<K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator that yields the values in the [`Map`].
     #[inline]
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values {
-            inner: self.inner.values(),
-        }
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Creates a consuming iterator visiting all the values in arbitrary order.
     ///
     /// The [`Map`] cannot be used after calling this.
     /// The iterator element type is `V`.
     #[inline]
-    pub fn into_values(self) -> IntoValues<K, V> {
-        IntoValues {
-            inner: self.inner.into_values(),
-        }
-    }
+    pub fn into_values(self) -> IntoValues<K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns a mutable iterator that yields the values in the [`Map`].
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> {
-        ValuesMut {
-            inner: self.inner.values_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V> Map<K, V>
@@ -160,18 +160,18 @@ where
 {
     /// Reserves capacity for at least `additional` more elements to be inserted in the [`Map`].
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        #[cfg(all(
-            feature = "hash-collections",
-            not(feature = "prefer-btree-collections")
-        ))]
-        self.inner.reserve(additional);
-        #[cfg(any(
-            not(feature = "hash-collections"),
-            feature = "prefer-btree-collections"
-        ))]
-        let _ = additional;
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if `key` is contains in the [`Map`].
     #[inline]
@@ -179,9 +179,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the `key`.
     #[inline]
@@ -202,9 +202,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key.
     #[inline]
@@ -212,9 +212,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the [`Map`].
     ///
@@ -234,9 +234,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes a key from the [`Map`], returning the stored key and value if the key
     /// was previously in the map.
@@ -248,9 +248,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Ord,
-    {
-        self.inner.remove_entry(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the given key's corresponding entry in the [`Map`] for in-place manipulation.
     #[inline]
@@ -269,9 +269,9 @@ where
     pub fn retain<F>(&mut self, f: F)
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        self.inner.retain(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K, V> PartialEq for Map<K, V>
@@ -280,9 +280,9 @@ where
     V: Eq,
 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.inner == other.inner
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<K, V> Eq for Map<K, V>
@@ -300,9 +300,9 @@ where
     type Output = V;
 
     #[inline]
-    fn index(&self, key: &Q) -> &V {
-        &self.inner[key]
-    }
+    fn index(&self, key: &Q) -> &V { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Extend<(&'a K, &'a V)> for Map<K, V>
@@ -311,9 +311,9 @@ where
     V: Copy,
 {
     #[inline]
-    fn extend<Iter: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: Iter) {
-        self.inner.extend(iter)
-    }
+    fn extend<Iter: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 impl<K, V> Extend<(K, V)> for Map<K, V>
@@ -321,9 +321,9 @@ where
     K: Eq + Hash + Ord,
 {
     #[inline]
-    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) {
-        self.inner.extend(iter)
-    }
+    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 /// A view into a single entry in a [`Map`], which may either be vacant or occupied.
@@ -344,22 +344,22 @@ where
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry.
     #[inline]
-    pub fn or_insert(self, default: V) -> &'a mut V {
-        match self {
-            Self::Occupied(entry) => entry.into_mut(),
-            Self::Vacant(entry) => entry.insert(default),
-        }
-    }
+    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the [`Entry`] by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
     #[inline]
-    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V {
-        match self {
-            Self::Occupied(entry) => entry.into_mut(),
-            Self::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the [`Entry`] by inserting, if empty, the result of the default function.
     /// This method allows for generating key-derived values for insertion by providing the default
@@ -368,24 +368,24 @@ where
     /// The reference to the moved key is provided so that cloning or copying the key is
     /// unnecessary, unlike with `.or_insert_with(|| ... )`.
     #[inline]
-    pub fn or_insert_with_key<F: FnOnce(&K) -> V>(self, default: F) -> &'a mut V {
-        match self {
-            Self::Occupied(entry) => entry.into_mut(),
-            Self::Vacant(entry) => {
-                let value = default(entry.key());
-                entry.insert(value)
-            }
-        }
-    }
+    pub fn or_insert_with_key<F: FnOnce(&K) -> V>(self, default: F) -> &'a mut V { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to this [`Entry`]'s key.
     #[inline]
-    pub fn key(&self) -> &K {
-        match *self {
-            Self::Occupied(ref entry) => entry.key(),
-            Self::Vacant(ref entry) => entry.key(),
-        }
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied [`Entry`] before any
     /// potential inserts into the map.
@@ -393,15 +393,15 @@ where
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
-    {
-        match self {
-            Self::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Self::Occupied(entry)
-            }
-            Self::Vacant(entry) => Self::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> Entry<'a, K, V>
@@ -412,12 +412,12 @@ where
     /// Ensures a value is in the [`Entry`] by inserting the default value if empty,
     /// and returns a mutable reference to the value in the entry.
     #[inline]
-    pub fn or_default(self) -> &'a mut V {
-        match self {
-            Self::Occupied(entry) => entry.into_mut(),
-            Self::Vacant(entry) => entry.insert(Default::default()),
-        }
-    }
+    pub fn or_default(self) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a [`Map`].
@@ -432,9 +432,9 @@ where
     K: Debug + Ord + 'a,
     V: Debug + 'a,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> OccupiedEntry<'a, K, V>
@@ -444,9 +444,9 @@ where
 {
     /// Gets a reference to the key in the entry.
     #[inline]
-    pub fn key(&self) -> &K {
-        self.inner.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     #[inline]
@@ -456,34 +456,34 @@ where
 
     /// Gets a mutable reference to the value in the entry.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut V {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the [`OccupiedEntry`]'s key, and returns the entry's old value.
     #[inline]
-    pub fn insert(&mut self, value: V) -> V {
-        self.inner.insert(value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+}
 
     /// Converts the [`OccupiedEntry`] into a mutable reference to the value in the entry
     /// with a lifetime bound to the map itself.
     #[inline]
-    pub fn into_mut(self) -> &'a mut V {
-        self.inner.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     /// Take ownership of the key and value from the [`Map`].
     #[inline]
-    pub fn remove_entry(self) -> (K, V) {
-        self.inner.remove_entry()
-    }
+    pub fn remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the [`Map`], and returns it.
     #[inline]
-    pub fn remove(self) -> V {
-        self.inner.remove()
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+}
 }
 
 /// A view into a vacant entry in a [`Map`].
@@ -498,9 +498,9 @@ where
     K: Debug + Ord + 'a,
     V: Debug + 'a,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> VacantEntry<'a, K, V>
@@ -516,9 +516,9 @@ where
 
     /// Take ownership of the key.
     #[inline]
-    pub fn into_key(self) -> K {
-        self.inner.into_key()
-    }
+    pub fn into_key(self) -> K { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the [`VacantEntry`]'s key, and returns a mutable reference to it.
     #[inline]
@@ -538,11 +538,11 @@ where
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (K, V)>,
-    {
-        Self {
-            inner: <detail::MapImpl<K, V>>::from_iter(iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V> IntoIterator for &'a Map<K, V> {
@@ -550,9 +550,9 @@ impl<'a, K, V> IntoIterator for &'a Map<K, V> {
     type IntoIter = Iter<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of a [`Map`].
@@ -565,21 +565,21 @@ impl<'a, K: 'a, V: 'a> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V: 'a> ExactSizeIterator for Iter<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V: 'a> FusedIterator for Iter<'a, K, V> where
@@ -592,9 +592,9 @@ impl<'a, K: 'a, V: 'a> IntoIterator for &'a mut Map<K, V> {
     type IntoIter = IterMut<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over the mutable items of a [`Map`].
@@ -607,21 +607,21 @@ impl<'a, K: 'a, V: 'a> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V: 'a> ExactSizeIterator for IterMut<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V: 'a> FusedIterator for IterMut<'a, K, V> where
@@ -634,11 +634,11 @@ impl<K, V> IntoIterator for Map<K, V> {
     type IntoIter = IntoIter<K, V>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            inner: self.inner.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the owned items of an [`Map`].
@@ -651,21 +651,21 @@ impl<K, V> Iterator for IntoIter<K, V> {
     type Item = (K, V);
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoIter<K, V> where detail::IntoIterImpl<K, V>: FusedIterator {}
@@ -680,21 +680,21 @@ impl<'a, K: 'a, V> Iterator for Keys<'a, K, V> {
     type Item = &'a K;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V> ExactSizeIterator for Keys<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V> FusedIterator for Keys<'a, K, V> where detail::KeysImpl<'a, K, V>: FusedIterator {}
@@ -709,21 +709,21 @@ impl<'a, K, V: 'a> Iterator for Values<'a, K, V> {
     type Item = &'a V;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V: 'a> ExactSizeIterator for Values<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V: 'a> FusedIterator for Values<'a, K, V> where
@@ -741,21 +741,21 @@ impl<'a, K, V: 'a> Iterator for ValuesMut<'a, K, V> {
     type Item = &'a mut V;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V: 'a> ExactSizeIterator for ValuesMut<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V: 'a> FusedIterator for ValuesMut<'a, K, V> where
@@ -773,21 +773,21 @@ impl<K, V> Iterator for IntoKeys<K, V> {
     type Item = K;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoKeys<K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoKeys<K, V> where detail::IntoKeysImpl<K, V>: FusedIterator {}
@@ -802,21 +802,21 @@ impl<K, V> Iterator for IntoValues<K, V> {
     type Item = V;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoValues<K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoValues<K, V> where detail::IntoValuesImpl<K, V>: FusedIterator {}
@@ -830,9 +830,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serde::Serialize::serialize(&self.inner, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -844,9 +844,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::de::Deserializer<'a>,
-    {
-        Ok(Map {
-            inner: serde::Deserialize::deserialize(deserializer)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 }

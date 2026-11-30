@@ -48,9 +48,9 @@ impl<T> StatFormatter for T
 where
 	T: Display + sealed::HasDefaultStatFormatter,
 {
-	fn format_stat(value: f64) -> String {
-		format!("{value:.2}")
-	}
+	fn format_stat(value: f64) -> String { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

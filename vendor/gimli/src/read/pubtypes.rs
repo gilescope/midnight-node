@@ -13,21 +13,21 @@ pub struct PubTypesEntry<R: Reader> {
 
 impl<R: Reader> PubTypesEntry<R> {
     /// Returns the name of the type this entry refers to.
-    pub fn name(&self) -> &R {
-        &self.name
-    }
+    pub fn name(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns the offset into the .debug_info section for the header of the compilation unit
     /// which contains the type with this name.
-    pub fn unit_header_offset(&self) -> DebugInfoOffset<R::Offset> {
-        self.unit_header_offset
-    }
+    pub fn unit_header_offset(&self) -> DebugInfoOffset<R::Offset> { unreachable!() 
+
+}
 
     /// Returns the offset into the compilation unit for the debugging information entry which
     /// the type with this name.
-    pub fn die_offset(&self) -> UnitOffset<R::Offset> {
-        self.die_offset
-    }
+    pub fn die_offset(&self) -> UnitOffset<R::Offset> { unreachable!() 
+
+}
 }
 
 impl<R: Reader> PubStuffEntry<R> for PubTypesEntry<R> {
@@ -35,13 +35,13 @@ impl<R: Reader> PubStuffEntry<R> for PubTypesEntry<R> {
         die_offset: UnitOffset<R::Offset>,
         name: R,
         unit_header_offset: DebugInfoOffset<R::Offset>,
-    ) -> Self {
-        PubTypesEntry {
-            unit_header_offset,
-            die_offset,
-            name,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The `DebugPubTypes` struct represents the DWARF public types information
@@ -68,9 +68,9 @@ where
     /// let debug_pubtypes =
     ///     DebugPubTypes::new(read_debug_pubtypes_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_pubtypes_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_pubtypes_section, endian))
-    }
+    pub fn new(debug_pubtypes_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugPubTypes<R> {
@@ -89,25 +89,25 @@ impl<R: Reader> DebugPubTypes<R> {
     ///   println!("pubtype {} found!", pubtype.name().to_string_lossy());
     /// }
     /// ```
-    pub fn items(&self) -> PubTypesEntryIter<R> {
-        PubTypesEntryIter(self.0.items())
-    }
+    pub fn items(&self) -> PubTypesEntryIter<R> { unreachable!() 
+
+}
 }
 
 impl<R: Reader> Section<R> for DebugPubTypes<R> {
-    fn id() -> SectionId {
-        SectionId::DebugPubTypes
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        self.0.reader()
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R: Reader> From<R> for DebugPubTypes<R> {
-    fn from(debug_pubtypes_section: R) -> Self {
-        DebugPubTypes(DebugLookup::from(debug_pubtypes_section))
-    }
+    fn from(debug_pubtypes_section: R) -> Self { unreachable!() 
+
+}
 }
 
 /// An iterator over the pubtypes from a `.debug_pubtypes` section.
@@ -125,9 +125,9 @@ impl<R: Reader> PubTypesEntryIter<R> {
     /// parsed and yielded. If an error occurs while parsing the next pubtype,
     /// then this error is returned as `Err(e)`, and all subsequent calls return
     /// `Ok(None)`.
-    pub fn next(&mut self) -> Result<Option<PubTypesEntry<R>>> {
-        self.0.next()
-    }
+    pub fn next(&mut self) -> Result<Option<PubTypesEntry<R>>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -135,7 +135,7 @@ impl<R: Reader> fallible_iterator::FallibleIterator for PubTypesEntryIter<R> {
     type Item = PubTypesEntry<R>;
     type Error = crate::read::Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        self.0.next()
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }

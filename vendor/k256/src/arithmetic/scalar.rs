@@ -87,9 +87,9 @@ impl Scalar {
 
     /// Checks if the scalar is zero.
     #[must_use]
-    pub fn is_zero(&self) -> Choice {
-        self.0.is_zero().into()
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns the SEC1 encoding of this scalar.
     #[must_use]
@@ -123,17 +123,17 @@ impl Scalar {
 
     /// Modulo squares the scalar.
     #[must_use]
-    pub fn square(&self) -> Self {
-        self.mul(self)
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+}
 
     /// Right shifts the scalar.
     ///
     /// Note: not constant-time with respect to the `shift` parameter.
     #[must_use]
-    pub fn shr_vartime(&self, shift: u32) -> Scalar {
-        Self(self.0.unbounded_shr_vartime(shift))
-    }
+    pub fn shr_vartime(&self, shift: u32) -> Scalar { unreachable!() 
+
+}
 
     /// Returns the multiplicative inverse of self, if self is non-zero.
     pub fn invert(&self) -> CtOption<Self> {
@@ -158,10 +158,10 @@ impl Scalar {
     }
 
     /// Returns a (nearly) uniformly-random scalar, generated in constant time.
-    pub fn generate_biased_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        let Ok(scalar) = Self::try_generate_biased_from_rng(rng);
-        scalar
-    }
+    pub fn generate_biased_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Returns a (nearly) uniformly-random scalar, generated in constant time.
     ///
@@ -169,13 +169,13 @@ impl Scalar {
     /// Propagates `R::Error` on RNG failure.
     pub fn try_generate_biased_from_rng<R: TryCryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> Result<Self, R::Error> {
-        // We reduce a random 512-bit value into a 256-bit field, which results in a
-        // negligible bias from the uniform distribution, but the process is constant-time.
-        let mut buf = [0u8; 64];
-        rng.try_fill_bytes(&mut buf)?;
-        Ok(WideScalar::from_bytes(&buf).reduce())
-    }
+    ) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempts to parse the given byte array as a scalar.
     /// Does not check the result for being in the correct range.
@@ -185,9 +185,9 @@ impl Scalar {
 }
 
 impl AsRef<Scalar> for Scalar {
-    fn as_ref(&self) -> &Scalar {
-        self
-    }
+    fn as_ref(&self) -> &Scalar { unreachable!() 
+
+}
 }
 
 impl DefaultIsZeroes for Scalar {}
@@ -217,13 +217,13 @@ impl Field for Scalar {
         }
     }
 
-    fn square(&self) -> Self {
-        Scalar::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
 
-    fn double(&self) -> Self {
-        self.add(self)
-    }
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 
     fn invert(&self) -> CtOption<Self> {
         Scalar::invert(self)
@@ -232,48 +232,48 @@ impl Field for Scalar {
     /// Tonelli-Shank's algorithm for q mod 16 = 1
     /// <https://eprint.iacr.org/2012/685.pdf> (page 12, algorithm 5)
     #[allow(clippy::many_single_char_names)]
-    fn sqrt(&self) -> CtOption<Self> {
-        // Note: `pow_vartime` is constant-time with respect to `self`
-        let w = self.pow_vartime([
-            0x777fa4bd19a06c82,
-            0xfd755db9cd5e9140,
-            0xffffffffffffffff,
-            0x1ffffffffffffff,
-        ]);
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        let mut v = Self::S;
-        let mut x = *self * w;
-        let mut b = x * w;
-        let mut z = Self::ROOT_OF_UNITY;
 
-        for max_v in (1..=Self::S).rev() {
-            let mut k = 1;
-            let mut tmp = b.square();
-            let mut j_less_than_v = Choice::from(1);
 
-            for j in 2..max_v {
-                let tmp_is_one = tmp.ct_eq(&Self::ONE);
-                let squared = Self::conditional_select(&tmp, &z, tmp_is_one).square();
-                tmp = Self::conditional_select(&squared, &tmp, tmp_is_one);
-                let new_z = Self::conditional_select(&z, &squared, tmp_is_one);
-                j_less_than_v &= !ConstantTimeEq::ct_eq(&j, &v);
-                k = u32::conditional_select(&j, &k, tmp_is_one);
-                z = Self::conditional_select(&z, &new_z, j_less_than_v);
-            }
 
-            let result = x * z;
-            x = Self::conditional_select(&result, &x, b.ct_eq(&Self::ONE));
-            z = z.square();
-            b *= z;
-            v = k;
-        }
 
-        CtOption::new(x, x.square().ct_eq(self))
-    }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl Generate for Scalar {
@@ -319,48 +319,48 @@ impl PrimeField for Scalar {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        self.0.is_odd().into()
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl FieldExt for Scalar {}
 impl PrimeFieldExt for Scalar {}
 
 impl From<u32> for Scalar {
-    fn from(k: u32) -> Self {
-        Self(k.into())
-    }
+    fn from(k: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Scalar {
-    fn from(k: u64) -> Self {
-        Self(k.into())
-    }
+    fn from(k: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for Scalar {
-    fn from(k: u128) -> Self {
-        Self(k.into())
-    }
+    fn from(k: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl FromUniformBytes<64> for Scalar {
-    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self {
-        WideScalar::from_bytes(bytes).reduce()
-    }
+    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NonZeroScalar> for Scalar {
-    fn from(scalar: NonZeroScalar) -> Self {
-        *scalar.as_ref()
-    }
+    fn from(scalar: NonZeroScalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&NonZeroScalar> for Scalar {
-    fn from(scalar: &NonZeroScalar) -> Self {
-        *scalar.as_ref()
-    }
+    fn from(scalar: &NonZeroScalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ScalarValue<Secp256k1>> for Scalar {
@@ -370,9 +370,9 @@ impl From<ScalarValue<Secp256k1>> for Scalar {
 }
 
 impl From<&ScalarValue<Secp256k1>> for Scalar {
-    fn from(scalar: &ScalarValue<Secp256k1>) -> Scalar {
-        Scalar(*scalar.as_uint())
-    }
+    fn from(scalar: &ScalarValue<Secp256k1>) -> Scalar { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for ScalarValue<Secp256k1> {
@@ -391,9 +391,9 @@ impl From<&Scalar> for ScalarValue<Secp256k1> {
 impl TryFrom<Scalar> for NonZeroScalar {
     type Error = Error;
 
-    fn try_from(scalar: Scalar) -> Result<Self, Error> {
-        NonZeroScalar::new(scalar).into_option().ok_or(Error)
-    }
+    fn try_from(scalar: Scalar) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl FromUintUnchecked for Scalar {
@@ -425,25 +425,25 @@ impl IsHigh for Scalar {
 impl Shr<usize> for Scalar {
     type Output = Self;
 
-    fn shr(self, rhs: usize) -> Self::Output {
-        #[allow(clippy::cast_possible_truncation)]
-        self.shr_vartime(rhs as u32)
-    }
+    fn shr(self, rhs: usize) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Shr<usize> for &Scalar {
     type Output = Scalar;
 
-    fn shr(self, rhs: usize) -> Self::Output {
-        #[allow(clippy::cast_possible_truncation)]
-        self.shr_vartime(rhs as u32)
-    }
+    fn shr(self, rhs: usize) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl ShrAssign<usize> for Scalar {
-    fn shr_assign(&mut self, rhs: usize) {
-        *self = *self >> rhs;
-    }
+    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for Scalar {
@@ -459,15 +459,15 @@ impl ConstantTimeEq for Scalar {
 }
 
 impl ctutils::CtEq for Scalar {
-    fn ct_eq(&self, other: &Self) -> ctutils::Choice {
-        ConstantTimeEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl ctutils::CtSelect for Scalar {
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self {
-        ConditionallySelectable::conditional_select(self, other, choice.into())
-    }
+    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for Scalar {
@@ -489,9 +489,9 @@ impl Neg for Scalar {
 impl Neg for &Scalar {
     type Output = Scalar;
 
-    fn neg(self) -> Scalar {
-        self.negate()
-    }
+    fn neg(self) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Add<Scalar> for Scalar {
@@ -505,9 +505,9 @@ impl Add<Scalar> for Scalar {
 impl Add<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn add(self, other: &Scalar) -> Scalar {
-        Scalar::add(self, other)
-    }
+    fn add(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Add<Scalar> for &Scalar {
@@ -521,58 +521,58 @@ impl Add<Scalar> for &Scalar {
 impl Add<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn add(self, other: &Scalar) -> Scalar {
-        Scalar::add(&self, other)
-    }
+    fn add(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl AddAssign<Scalar> for Scalar {
     #[inline]
-    fn add_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::add(self, &rhs);
-    }
+    fn add_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Scalar> for Scalar {
-    fn add_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::add(self, rhs);
-    }
+    fn add_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Sub<Scalar> for Scalar {
     type Output = Scalar;
 
-    fn sub(self, other: Scalar) -> Scalar {
-        Scalar::sub(&self, &other)
-    }
+    fn sub(self, other: Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Sub<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn sub(self, other: &Scalar) -> Scalar {
-        Scalar::sub(self, other)
-    }
+    fn sub(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Sub<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn sub(self, other: &Scalar) -> Scalar {
-        Scalar::sub(&self, other)
-    }
+    fn sub(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl SubAssign<Scalar> for Scalar {
-    fn sub_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::sub(self, &rhs);
-    }
+    fn sub_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Scalar> for Scalar {
-    fn sub_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::sub(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Mul<Scalar> for Scalar {
@@ -586,9 +586,9 @@ impl Mul<Scalar> for Scalar {
 impl Mul<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn mul(self, other: &Scalar) -> Scalar {
-        Scalar::mul(self, other)
-    }
+    fn mul(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for Scalar {
@@ -604,15 +604,15 @@ elliptic_curve::scalar_mul_impls!(Secp256k1, Scalar);
 wnaf::impl_wnaf_size_for_scalar!(Scalar);
 
 impl MulAssign<Scalar> for Scalar {
-    fn mul_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::mul(self, &rhs);
-    }
+    fn mul_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Scalar> for Scalar {
-    fn mul_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::mul(self, rhs);
-    }
+    fn mul_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Reduce<U256> for Scalar {
@@ -631,44 +631,44 @@ impl Reduce<FieldBytes> for Scalar {
 }
 
 impl Reduce<U512> for Scalar {
-    fn reduce(w: &U512) -> Self {
-        WideScalar(*w).reduce()
-    }
+    fn reduce(w: &U512) -> Self { unreachable!() 
+
+}
 }
 
 impl Reduce<WideBytes> for Scalar {
-    fn reduce(bytes: &WideBytes) -> Self {
-        Self::reduce(&U512::from_be_byte_array(*bytes))
-    }
+    fn reduce(bytes: &WideBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl ReduceNonZero<U256> for Scalar {
-    fn reduce_nonzero(w: &U256) -> Self {
-        const ORDER_MINUS_ONE: U256 = ORDER.as_ref().wrapping_sub(&U256::ONE);
-        let (r, underflow) = w.borrowing_sub(&ORDER_MINUS_ONE, Limb::ZERO);
-        let underflow = Choice::from((underflow.0 >> (Limb::BITS - 1)) as u8);
-        Self(U256::conditional_select(w, &r, !underflow).wrapping_add(&U256::ONE))
-    }
+    fn reduce_nonzero(w: &U256) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl ReduceNonZero<FieldBytes> for Scalar {
     #[inline]
-    fn reduce_nonzero(bytes: &FieldBytes) -> Self {
-        Self::reduce_nonzero(&U256::from_be_byte_array(*bytes))
-    }
+    fn reduce_nonzero(bytes: &FieldBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl ReduceNonZero<U512> for Scalar {
-    fn reduce_nonzero(w: &U512) -> Self {
-        WideScalar(*w).reduce_nonzero()
-    }
+    fn reduce_nonzero(w: &U512) -> Self { unreachable!() 
+
+}
 }
 
 impl ReduceNonZero<WideBytes> for Scalar {
     #[inline]
-    fn reduce_nonzero(bytes: &WideBytes) -> Self {
-        Self::reduce_nonzero(&U512::from_be_byte_array(*bytes))
-    }
+    fn reduce_nonzero(bytes: &WideBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl Retrieve for Scalar {
@@ -680,27 +680,27 @@ impl Retrieve for Scalar {
 }
 
 impl Sum for Scalar {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Add::add).unwrap_or(Self::ZERO)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a Scalar> for Scalar {
-    fn sum<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self {
-        iter.copied().sum()
-    }
+    fn sum<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Product for Scalar {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Mul::mul).unwrap_or(Self::ONE)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a Scalar> for Scalar {
-    fn product<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self {
-        iter.copied().product()
-    }
+    fn product<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for FieldBytes {
@@ -710,21 +710,21 @@ impl From<Scalar> for FieldBytes {
 }
 
 impl From<&Scalar> for FieldBytes {
-    fn from(scalar: &Scalar) -> Self {
-        scalar.to_bytes()
-    }
+    fn from(scalar: &Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for U256 {
-    fn from(scalar: Scalar) -> Self {
-        scalar.0
-    }
+    fn from(scalar: Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for U256 {
-    fn from(scalar: &Scalar) -> Self {
-        scalar.0
-    }
+    fn from(scalar: &Scalar) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -732,9 +732,9 @@ impl Serialize for Scalar {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        ScalarValue::from(self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -742,9 +742,9 @@ impl<'de> Deserialize<'de> for Scalar {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        Ok(ScalarValue::deserialize(deserializer)?.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

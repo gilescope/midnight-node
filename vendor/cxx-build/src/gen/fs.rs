@@ -44,13 +44,13 @@ macro_rules! err {
     }
 }
 
-pub(crate) fn copy(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<u64> {
-    let from = from.as_ref();
-    let to = to.as_ref();
-    match std::fs::copy(from, to) {
-        Ok(n) => Ok(n),
-        Err(e) => err!(e, "Failed to copy `{}` -> `{}`", from, to),
-    }
+pub(crate) fn copy(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
 }
 
 pub(crate) fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
@@ -61,11 +61,11 @@ pub(crate) fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
     }
 }
 
-pub(crate) fn current_dir() -> Result<PathBuf> {
-    match std::env::current_dir() {
-        Ok(dir) => Ok(dir),
-        Err(e) => err!(e, "Failed to determine current directory"),
-    }
+pub(crate) fn current_dir() -> Result<PathBuf> { unreachable!() 
+
+
+
+
 }
 
 pub(crate) fn exists(path: impl AsRef<Path>) -> bool {
@@ -91,20 +91,20 @@ pub(crate) fn read_stdin() -> Result<Vec<u8>> {
     }
 }
 
-pub(crate) fn remove_file(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    match std::fs::remove_file(path) {
-        Ok(()) => Ok(()),
-        Err(e) => err!(e, "Failed to remove file `{}`", path),
-    }
+pub(crate) fn remove_file(path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+
+
+
+
 }
 
-pub(crate) fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    match std::fs::remove_dir(path) {
-        Ok(()) => Ok(()),
-        Err(e) => err!(e, "Failed to remove directory `{}`", path),
-    }
+pub(crate) fn remove_dir(path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 fn symlink<'a>(
@@ -123,13 +123,13 @@ fn symlink<'a>(
     }
 }
 
-pub(crate) fn symlink_fail(original: impl AsRef<Path>, link: impl AsRef<Path>) -> Result<()> {
-    err!(
-        None,
-        "Failed to create symlink `{}` pointing to `{}`",
-        link.as_ref(),
-        original.as_ref(),
-    )
+pub(crate) fn symlink_fail(original: impl AsRef<Path>, link: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(unix)]

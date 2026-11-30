@@ -260,9 +260,9 @@ impl ArgGroup {
     ///
     /// assert!(group.is_multiple());
     /// ```
-    pub fn is_multiple(&mut self) -> bool {
-        self.multiple
-    }
+    pub fn is_multiple(&mut self) -> bool { unreachable!() 
+
+}
 
     /// Require an argument from the group to be present when parsing.
     ///
@@ -357,14 +357,14 @@ impl ArgGroup {
     /// [required group]: ArgGroup::required()
     /// [argument requirement rules]: crate::Arg::requires()
     #[must_use]
-    pub fn requires(mut self, id: impl IntoResettable<Id>) -> Self {
-        if let Some(id) = id.into_resettable().into_option() {
-            self.requires.push(id);
-        } else {
-            self.requires.clear();
-        }
-        self
-    }
+    pub fn requires(mut self, id: impl IntoResettable<Id>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Specify arguments or groups that must be present when this group is.
     ///
@@ -409,12 +409,12 @@ impl ArgGroup {
     /// [required group]: ArgGroup::required()
     /// [argument requirement rules]: crate::Arg::requires_ifs()
     #[must_use]
-    pub fn requires_all(mut self, ns: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        for n in ns {
-            self = self.requires(n);
-        }
-        self
-    }
+    pub fn requires_all(mut self, ns: impl IntoIterator<Item = impl Into<Id>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Specify an argument or group that must **not** be present when this group is.
     ///
@@ -454,14 +454,14 @@ impl ArgGroup {
     /// ```
     /// [argument exclusion rules]: crate::Arg::conflicts_with()
     #[must_use]
-    pub fn conflicts_with(mut self, id: impl IntoResettable<Id>) -> Self {
-        if let Some(id) = id.into_resettable().into_option() {
-            self.conflicts.push(id);
-        } else {
-            self.conflicts.clear();
-        }
-        self
-    }
+    pub fn conflicts_with(mut self, id: impl IntoResettable<Id>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Specify arguments or groups that must **not** be present when this group is.
     ///
@@ -505,12 +505,12 @@ impl ArgGroup {
     ///
     /// [argument exclusion rules]: crate::Arg::conflicts_with_all()
     #[must_use]
-    pub fn conflicts_with_all(mut self, ns: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        for n in ns {
-            self = self.conflicts_with(n);
-        }
-        self
-    }
+    pub fn conflicts_with_all(mut self, ns: impl IntoIterator<Item = impl Into<Id>>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Reflection
@@ -523,15 +523,15 @@ impl ArgGroup {
 
     /// Reports whether [`ArgGroup::required`] is set
     #[inline]
-    pub fn is_required_set(&self) -> bool {
-        self.required
-    }
+    pub fn is_required_set(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<&'_ ArgGroup> for ArgGroup {
-    fn from(g: &ArgGroup) -> Self {
-        g.clone()
-    }
+    fn from(g: &ArgGroup) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -79,17 +79,17 @@ impl Ord for Name {
 }
 
 impl PartialOrd for Name {
-    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Eq for Name {}
 
 impl PartialEq for Name {
-    fn eq(&self, rhs: &Self) -> bool {
-        Lookup::new(&self.0).eq(Lookup::new(&rhs.0))
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -117,20 +117,20 @@ impl Ord for Lookup {
 }
 
 impl PartialOrd for Lookup {
-    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Eq for Lookup {}
 
 impl PartialEq for Lookup {
-    fn eq(&self, rhs: &Self) -> bool {
-        self.0
-            .bytes()
-            .map(CaseAgnosticByte)
-            .eq(rhs.0.bytes().map(CaseAgnosticByte))
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 struct CaseAgnosticByte(u8);
@@ -142,15 +142,15 @@ impl Ord for CaseAgnosticByte {
 }
 
 impl PartialOrd for CaseAgnosticByte {
-    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Eq for CaseAgnosticByte {}
 
 impl PartialEq for CaseAgnosticByte {
-    fn eq(&self, rhs: &Self) -> bool {
-        self.cmp(rhs) == Ordering::Equal
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }

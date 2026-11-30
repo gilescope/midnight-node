@@ -196,9 +196,9 @@ impl<'a, F: Field, CS: Assignment<F> + 'a + SyncDeps> Layouter<F>
         )
     }
 
-    fn get_challenge(&self, challenge: Challenge) -> Value<F> {
-        self.cs.get_challenge(challenge)
-    }
+    fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
+
+}
 
     fn get_root(&mut self) -> &mut Self::Root {
         self
@@ -212,9 +212,9 @@ impl<'a, F: Field, CS: Assignment<F> + 'a + SyncDeps> Layouter<F>
         self.cs.push_namespace(name_fn)
     }
 
-    fn pop_namespace(&mut self, gadget_name: Option<String>) {
-        self.cs.pop_namespace(gadget_name)
-    }
+    fn pop_namespace(&mut self, gadget_name: Option<String>) { unreachable!() 
+
+}
 }
 
 struct SingleChipLayouterRegion<'r, 'a, F: Field, CS: Assignment<F> + 'a> {

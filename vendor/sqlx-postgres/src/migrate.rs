@@ -16,98 +16,98 @@ use crate::query_as::query_as;
 use crate::query_scalar::query_scalar;
 use crate::{PgConnectOptions, PgConnection, Postgres};
 
-fn parse_for_maintenance(url: &str) -> Result<(PgConnectOptions, String), Error> {
-    let mut options = PgConnectOptions::from_str(url)?;
+fn parse_for_maintenance(url: &str) -> Result<(PgConnectOptions, String), Error> { unreachable!() 
 
-    // pull out the name of the database to create
-    let database = options
-        .database
-        .as_deref()
-        .unwrap_or(&options.username)
-        .to_owned();
 
-    // switch us to the maintenance database
-    // use `postgres` _unless_ the database is postgres, in which case, use `template1`
-    // this matches the behavior of the `createdb` util
-    options.database = if database == "postgres" {
-        Some("template1".into())
-    } else {
-        Some("postgres".into())
-    };
 
-    Ok((options, database))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl MigrateDatabase for Postgres {
-    fn create_database(url: &str) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move {
-            let (options, database) = parse_for_maintenance(url)?;
-            let mut conn = options.connect().await?;
+    fn create_database(url: &str) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
 
-            let _ = conn
-                .execute(&*format!(
-                    "CREATE DATABASE \"{}\"",
-                    database.replace('"', "\"\"")
-                ))
-                .await?;
 
-            Ok(())
-        })
-    }
 
-    fn database_exists(url: &str) -> BoxFuture<'_, Result<bool, Error>> {
-        Box::pin(async move {
-            let (options, database) = parse_for_maintenance(url)?;
-            let mut conn = options.connect().await?;
 
-            let exists: bool =
-                query_scalar("select exists(SELECT 1 from pg_database WHERE datname = $1)")
-                    .bind(database)
-                    .fetch_one(&mut conn)
-                    .await?;
 
-            Ok(exists)
-        })
-    }
 
-    fn drop_database(url: &str) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move {
-            let (options, database) = parse_for_maintenance(url)?;
-            let mut conn = options.connect().await?;
 
-            let _ = conn
-                .execute(&*format!(
-                    "DROP DATABASE IF EXISTS \"{}\"",
-                    database.replace('"', "\"\"")
-                ))
-                .await?;
 
-            Ok(())
-        })
-    }
 
-    fn force_drop_database(url: &str) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move {
-            let (options, database) = parse_for_maintenance(url)?;
-            let mut conn = options.connect().await?;
 
-            let row: (String,) = query_as("SELECT current_setting('server_version_num')")
-                .fetch_one(&mut conn)
-                .await?;
 
-            let version = row.0.parse::<i32>().unwrap();
 
-            let pid_type = if version >= 90200 { "pid" } else { "procpid" };
 
-            conn.execute(&*format!(
-                "SELECT pg_terminate_backend(pg_stat_activity.{pid_type}) FROM pg_stat_activity \
-                 WHERE pg_stat_activity.datname = '{database}' AND {pid_type} <> pg_backend_pid()"
-            ))
-            .await?;
+}
 
-            Self::drop_database(url).await
-        })
-    }
+    fn database_exists(url: &str) -> BoxFuture<'_, Result<bool, Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn drop_database(url: &str) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn force_drop_database(url: &str) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Migrate for PgConnection {
@@ -250,26 +250,26 @@ CREATE TABLE IF NOT EXISTS _sqlx_migrations (
     fn revert<'e: 'm, 'm>(
         &'e mut self,
         migration: &'m Migration,
-    ) -> BoxFuture<'m, Result<Duration, MigrateError>> {
-        Box::pin(async move {
-            let start = Instant::now();
+    ) -> BoxFuture<'m, Result<Duration, MigrateError>> { unreachable!() 
 
-            // execute migration queries
-            if migration.no_tx {
-                revert_migration(self, migration).await?;
-            } else {
-                // Use a single transaction for the actual migration script and the essential bookeeping so we never
-                // execute migrations twice. See https://github.com/launchbadge/sqlx/issues/1966.
-                let mut tx = self.begin().await?;
-                revert_migration(&mut tx, migration).await?;
-                tx.commit().await?;
-            }
 
-            let elapsed = start.elapsed();
 
-            Ok(elapsed)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 async fn execute_migration(

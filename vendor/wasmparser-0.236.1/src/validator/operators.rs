@@ -265,20 +265,20 @@ fn assert_maybe_type_small() {
 }
 
 impl core::fmt::Display for MaybeType {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            MaybeType::Bottom => write!(f, "bot"),
-            MaybeType::UnknownRef(ty) => {
-                write!(f, "(ref shared? ")?;
-                match ty {
-                    Some(ty) => write!(f, "{}bot", ty.as_str(true))?,
-                    None => write!(f, "bot")?,
-                }
-                write!(f, ")")
-            }
-            MaybeType::Known(ty) => core::fmt::Display::fmt(ty, f),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ValType> for MaybeType {
@@ -447,9 +447,9 @@ impl OperatorValidator {
     }
 
     /// Returns the current operands stack height.
-    pub fn operand_stack_height(&self) -> usize {
-        self.operands.len()
-    }
+    pub fn operand_stack_height(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the optional value type of the value operand at the given
     /// `depth` from the top of the operand stack.
@@ -1791,9 +1791,9 @@ where
     type Output = Result<()>;
 
     #[cfg(feature = "simd")]
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> {
-        Some(self)
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> { unreachable!() 
+
+}
 
     fn visit_nop(&mut self) -> Self::Output {
         Ok(())
@@ -4310,9 +4310,9 @@ impl Locals {
     }
 
     /// Returns the number of defined local variables.
-    pub(super) fn len_locals(&self) -> u32 {
-        self.num_locals
-    }
+    pub(super) fn len_locals(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the type of the local variable at the given index if any.
     #[inline]
@@ -4343,44 +4343,44 @@ impl<R> ModuleArity for WasmProposalValidator<'_, '_, R>
 where
     R: WasmModuleResources,
 {
-    fn tag_type_arity(&self, at: u32) -> Option<(u32, u32)> {
-        self.0
-            .resources
-            .tag_at(at)
-            .map(|x| (x.params().len() as u32, x.results().len() as u32))
-    }
+    fn tag_type_arity(&self, at: u32) -> Option<(u32, u32)> { unreachable!() 
 
-    fn type_index_of_function(&self, function_idx: u32) -> Option<u32> {
-        self.0.resources.type_index_of_function(function_idx)
-    }
 
-    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> {
-        Some(self.0.sub_type_at(type_idx).ok()?)
-    }
 
-    fn func_type_of_cont_type(&self, c: &ContType) -> Option<&FuncType> {
-        Some(self.0.func_type_of_cont_type(c))
-    }
 
-    fn sub_type_of_ref_type(&self, rt: &RefType) -> Option<&SubType> {
-        let id = rt.type_index()?.as_core_type_id()?;
-        Some(self.0.resources.sub_type_at_id(id))
-    }
+}
 
-    fn control_stack_height(&self) -> u32 {
-        self.0.control.len() as u32
-    }
+    fn type_index_of_function(&self, function_idx: u32) -> Option<u32> { unreachable!() 
 
-    fn label_block(&self, depth: u32) -> Option<(BlockType, FrameKind)> {
-        self.0.jump(depth).ok()
-    }
+}
+
+    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> { unreachable!() 
+
+}
+
+    fn func_type_of_cont_type(&self, c: &ContType) -> Option<&FuncType> { unreachable!() 
+
+}
+
+    fn sub_type_of_ref_type(&self, rt: &RefType) -> Option<&SubType> { unreachable!() 
+
+
+}
+
+    fn control_stack_height(&self) -> u32 { unreachable!() 
+
+}
+
+    fn label_block(&self, depth: u32) -> Option<(BlockType, FrameKind)> { unreachable!() 
+
+}
 }
 
 impl<R> FrameStack for WasmProposalValidator<'_, '_, R>
 where
     R: WasmModuleResources,
 {
-    fn current_frame(&self) -> Option<FrameKind> {
-        Some(self.0.control.last()?.kind)
-    }
+    fn current_frame(&self) -> Option<FrameKind> { unreachable!() 
+
+}
 }

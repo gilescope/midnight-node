@@ -86,18 +86,18 @@ use tower_service::Service;
 /// ```
 ///
 /// [`Bytes`]: bytes::Bytes
-pub fn from_extractor<E>() -> FromExtractorLayer<E, ()> {
-    from_extractor_with_state(())
+pub fn from_extractor<E>() -> FromExtractorLayer<E, ()> { unreachable!() 
+
 }
 
 /// Create a middleware from an extractor with the given state.
 ///
 /// See [`State`](crate::extract::State) for more details about accessing state.
-pub fn from_extractor_with_state<E, S>(state: S) -> FromExtractorLayer<E, S> {
-    FromExtractorLayer {
-        state,
-        _marker: PhantomData,
-    }
+pub fn from_extractor_with_state<E, S>(state: S) -> FromExtractorLayer<E, S> { unreachable!() 
+
+
+
+
 }
 
 /// [`Layer`] that applies [`FromExtractor`] that runs an extractor and
@@ -116,24 +116,24 @@ impl<E, S> Clone for FromExtractorLayer<E, S>
 where
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            state: self.state.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E, S> fmt::Debug for FromExtractorLayer<E, S>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FromExtractorLayer")
-            .field("state", &self.state)
-            .field("extractor", &format_args!("{}", std::any::type_name::<E>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E, T, S> Layer<T> for FromExtractorLayer<E, S>
@@ -142,13 +142,13 @@ where
 {
     type Service = FromExtractor<T, E, S>;
 
-    fn layer(&self, inner: T) -> Self::Service {
-        FromExtractor {
-            inner,
-            state: self.state.clone(),
-            _extractor: PhantomData,
-        }
-    }
+    fn layer(&self, inner: T) -> Self::Service { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Middleware that runs an extractor and discards the value.
@@ -172,13 +172,13 @@ where
     T: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-            state: self.state.clone(),
-            _extractor: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, E, S> fmt::Debug for FromExtractor<T, E, S>
@@ -186,13 +186,13 @@ where
     T: fmt::Debug,
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FromExtractor")
-            .field("inner", &self.inner)
-            .field("state", &self.state)
-            .field("extractor", &format_args!("{}", std::any::type_name::<E>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, E, B, S> Service<Request<B>> for FromExtractor<T, E, S>
@@ -208,27 +208,27 @@ where
     type Future = ResponseFuture<B, T, E, S>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        let state = self.state.clone();
-        let (mut parts, body) = req.into_parts();
+}
 
-        let extract_future = Box::pin(async move {
-            let extracted = E::from_request_parts(&mut parts, &state).await;
-            let req = Request::from_parts(parts, body);
-            (req, extracted)
-        });
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
 
-        ResponseFuture {
-            state: State::Extracting {
-                future: extract_future,
-            },
-            svc: Some(self.inner.clone()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -267,36 +267,36 @@ where
 {
     type Output = Result<Response, T::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        loop {
-            let mut this = self.as_mut().project();
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            let new_state = match this.state.as_mut().project() {
-                StateProj::Extracting { future } => {
-                    let (req, extracted) = ready!(future.as_mut().poll(cx));
 
-                    match extracted {
-                        Ok(_) => {
-                            let mut svc = this.svc.take().expect("future polled after completion");
-                            let future = svc.call(req);
-                            State::Call { future }
-                        }
-                        Err(err) => {
-                            let res = err.into_response();
-                            return Poll::Ready(Ok(res));
-                        }
-                    }
-                }
-                StateProj::Call { future } => {
-                    return future
-                        .poll(cx)
-                        .map(|result| result.map(IntoResponse::into_response));
-                }
-            };
 
-            this.state.set(new_state);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

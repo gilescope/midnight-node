@@ -111,9 +111,9 @@ impl<I, S> fmt::Debug for Connection<I, S>
 where
     S: HttpService<IncomingBody>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Connection").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, B, S> Connection<I, S>
@@ -147,14 +147,14 @@ where
     ///
     /// # Panics
     /// This method will panic if this connection is using an h2 protocol.
-    pub fn into_parts(self) -> Parts<I, S> {
-        let (io, read_buf, dispatch) = self.conn.into_inner();
-        Parts {
-            io,
-            read_buf,
-            service: dispatch.into_service(),
-        }
-    }
+    pub fn into_parts(self) -> Parts<I, S> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Poll the connection for completion, but without calling `shutdown`
     /// on the underlying IO.
@@ -167,9 +167,9 @@ where
     where
         S: Unpin,
         S::Future: Unpin,
-    {
-        self.conn.poll_without_shutdown(cx)
-    }
+    { unreachable!() 
+
+}
 
     /// Prevent shutdown of the underlying IO object at the end of service the request,
     /// instead run `into_parts`. This is a convenience wrapper over `poll_without_shutdown`.
@@ -206,24 +206,24 @@ where
 {
     type Output = crate::Result<()>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match ready!(Pin::new(&mut self.conn).poll(cx)) {
-            Ok(done) => {
-                match done {
-                    proto::Dispatched::Shutdown => {}
-                    proto::Dispatched::Upgrade(pending) => {
-                        // With no `Send` bound on `I`, we can't try to do
-                        // upgrades here. In case a user was trying to use
-                        // `Body::on_upgrade` with this API, send a special
-                        // error letting them know about that.
-                        pending.manual();
-                    }
-                };
-                Poll::Ready(Ok(()))
-            }
-            Err(e) => Poll::Ready(Err(e)),
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Builder =====
@@ -254,36 +254,36 @@ impl Builder {
     /// detects an EOF in the middle of a request.
     ///
     /// Default is `false`.
-    pub fn half_close(&mut self, val: bool) -> &mut Self {
-        self.h1_half_close = val;
-        self
-    }
+    pub fn half_close(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Enables or disables HTTP/1 keep-alive.
     ///
     /// Default is `true`.
-    pub fn keep_alive(&mut self, val: bool) -> &mut Self {
-        self.h1_keep_alive = val;
-        self
-    }
+    pub fn keep_alive(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/1 connections will write header names as title case at
     /// the socket level.
     ///
     /// Default is `false`.
-    pub fn title_case_headers(&mut self, enabled: bool) -> &mut Self {
-        self.h1_title_case_headers = enabled;
-        self
-    }
+    pub fn title_case_headers(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether multiple spaces are allowed as delimiters in request lines.
     ///
     /// Default is `false`.
-    pub fn allow_multiple_spaces_in_request_line_delimiters(&mut self, enabled: bool) -> &mut Self {
-        self.h1_parser_config
-            .allow_multiple_spaces_in_request_line_delimiters(enabled);
-        self
-    }
+    pub fn allow_multiple_spaces_in_request_line_delimiters(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Set whether HTTP/1 connections will silently ignored malformed header lines.
     ///
@@ -292,11 +292,11 @@ impl Builder {
     /// and no error will be reported.
     ///
     /// Default is `false`.
-    pub fn ignore_invalid_headers(&mut self, enabled: bool) -> &mut Builder {
-        self.h1_parser_config
-            .ignore_invalid_headers_in_requests(enabled);
-        self
-    }
+    pub fn ignore_invalid_headers(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
+
+
+
+}
 
     /// Set whether to support preserving original header cases.
     ///
@@ -309,10 +309,10 @@ impl Builder {
     /// to forward the cases in a proxy-like fashion.
     ///
     /// Default is `false`.
-    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Self {
-        self.h1_preserve_header_case = enabled;
-        self
-    }
+    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum number of headers.
     ///
@@ -327,10 +327,10 @@ impl Builder {
     /// allocation will occur for each request, and there will be a performance drop of about 5%.
     ///
     /// Default is 100.
-    pub fn max_headers(&mut self, val: usize) -> &mut Self {
-        self.h1_max_headers = Some(val);
-        self
-    }
+    pub fn max_headers(&mut self, val: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set a timeout for reading client request headers. If a client does not
     /// transmit the entire header within this time, the connection is closed.
@@ -341,10 +341,10 @@ impl Builder {
     /// Pass `None` to disable.
     ///
     /// Default is 30 seconds.
-    pub fn header_read_timeout(&mut self, read_timeout: impl Into<Option<Duration>>) -> &mut Self {
-        self.h1_header_read_timeout = Dur::Configured(read_timeout.into());
-        self
-    }
+    pub fn header_read_timeout(&mut self, read_timeout: impl Into<Option<Duration>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/1 connections should try to use vectored writes,
     /// or always flatten into a single buffer.
@@ -358,10 +358,10 @@ impl Builder {
     ///
     /// Default is `auto`. In this mode hyper will try to guess which
     /// mode to use
-    pub fn writev(&mut self, val: bool) -> &mut Self {
-        self.h1_writev = Some(val);
-        self
-    }
+    pub fn writev(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum buffer size for the connection.
     ///
@@ -370,43 +370,43 @@ impl Builder {
     /// # Panics
     ///
     /// The minimum value allowed is 8192. This method panics if the passed `max` is less than the minimum.
-    pub fn max_buf_size(&mut self, max: usize) -> &mut Self {
-        assert!(
-            max >= proto::h1::MINIMUM_MAX_BUFFER_SIZE,
-            "the max_buf_size cannot be smaller than the minimum that h1 specifies."
-        );
-        self.max_buf_size = Some(max);
-        self
-    }
+    pub fn max_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set whether the `date` header should be included in HTTP responses.
     ///
     /// Note that including the `date` header is recommended by RFC 7231.
     ///
     /// Default is `true`.
-    pub fn auto_date_header(&mut self, enabled: bool) -> &mut Self {
-        self.date_header = enabled;
-        self
-    }
+    pub fn auto_date_header(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Aggregates flushes to better support pipelined responses.
     ///
     /// Experimental, may have bugs.
     ///
     /// Default is `false`.
-    pub fn pipeline_flush(&mut self, enabled: bool) -> &mut Self {
-        self.pipeline_flush = enabled;
-        self
-    }
+    pub fn pipeline_flush(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the timer used in background tasks.
     pub fn timer<M>(&mut self, timer: M) -> &mut Self
     where
         M: Timer + Send + Sync + 'static,
-    {
-        self.timer = Time::Timer(Arc::new(timer));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Bind a connection together with a [`Service`](crate::service::Service).
     ///
@@ -525,9 +525,9 @@ where
 
     /// Return the inner IO object, and additional information provided the connection
     /// has not yet been upgraded.
-    pub fn into_parts(self) -> Option<Parts<I, S>> {
-        self.inner.map(|conn| conn.into_parts())
-    }
+    pub fn into_parts(self) -> Option<Parts<I, S>> { unreachable!() 
+
+}
 }
 
 impl<I, B, S> Future for UpgradeableConnection<I, S>

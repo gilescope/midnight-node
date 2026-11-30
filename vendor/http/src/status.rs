@@ -185,9 +185,9 @@ impl StatusCode {
 
     /// Check if status is within 300-399.
     #[inline]
-    pub fn is_redirection(&self) -> bool {
-        (300..400).contains(&self.0.get())
-    }
+    pub fn is_redirection(&self) -> bool { unreachable!() 
+
+}
 
     /// Check if status is within 400-499.
     #[inline]
@@ -243,9 +243,9 @@ impl PartialEq<u16> for StatusCode {
 
 impl PartialEq<StatusCode> for u16 {
     #[inline]
-    fn eq(&self, other: &StatusCode) -> bool {
-        *self == other.as_u16()
-    }
+    fn eq(&self, other: &StatusCode) -> bool { unreachable!() 
+
+}
 }
 
 impl From<StatusCode> for u16 {
@@ -258,43 +258,43 @@ impl From<StatusCode> for u16 {
 impl FromStr for StatusCode {
     type Err = InvalidStatusCode;
 
-    fn from_str(s: &str) -> Result<StatusCode, InvalidStatusCode> {
-        StatusCode::from_bytes(s.as_ref())
-    }
+    fn from_str(s: &str) -> Result<StatusCode, InvalidStatusCode> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a StatusCode> for StatusCode {
     #[inline]
-    fn from(t: &'a StatusCode) -> Self {
-        t.to_owned()
-    }
+    fn from(t: &'a StatusCode) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for StatusCode {
     type Error = InvalidStatusCode;
 
     #[inline]
-    fn try_from(t: &'a [u8]) -> Result<Self, Self::Error> {
-        StatusCode::from_bytes(t)
-    }
+    fn try_from(t: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for StatusCode {
     type Error = InvalidStatusCode;
 
     #[inline]
-    fn try_from(t: &'a str) -> Result<Self, Self::Error> {
-        t.parse()
-    }
+    fn try_from(t: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<u16> for StatusCode {
     type Error = InvalidStatusCode;
 
     #[inline]
-    fn try_from(t: u16) -> Result<Self, Self::Error> {
-        StatusCode::from_u16(t)
-    }
+    fn try_from(t: u16) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 macro_rules! status_codes {

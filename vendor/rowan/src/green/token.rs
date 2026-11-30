@@ -27,9 +27,9 @@ pub struct GreenTokenData {
 }
 
 impl PartialEq for GreenTokenData {
-    fn eq(&self, other: &Self) -> bool {
-        self.kind() == other.kind() && self.text() == other.text()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Leaf node in the immutable tree.
@@ -52,9 +52,9 @@ impl ToOwned for GreenTokenData {
 
 impl Borrow<GreenTokenData> for GreenToken {
     #[inline]
-    fn borrow(&self) -> &GreenTokenData {
-        &*self
-    }
+    fn borrow(&self) -> &GreenTokenData { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for GreenTokenData {
@@ -74,10 +74,10 @@ impl fmt::Debug for GreenToken {
 }
 
 impl fmt::Display for GreenToken {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let data: &GreenTokenData = &*self;
-        fmt::Display::fmt(data, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for GreenTokenData {
@@ -115,11 +115,11 @@ impl GreenToken {
         GreenToken { ptr }
     }
     #[inline]
-    pub(crate) fn into_raw(this: GreenToken) -> ptr::NonNull<GreenTokenData> {
-        let green = ManuallyDrop::new(this);
-        let green: &GreenTokenData = &*green;
-        ptr::NonNull::from(&*green)
-    }
+    pub(crate) fn into_raw(this: GreenToken) -> ptr::NonNull<GreenTokenData> { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) unsafe fn from_raw(ptr: ptr::NonNull<GreenTokenData>) -> GreenToken {

@@ -78,27 +78,27 @@ impl Type {
 
     /// Get the (minimum, maximum) values represented by each lane in the type.
     /// Note that these are returned as unsigned 'bit patterns'.
-    pub fn bounds(self, signed: bool) -> (u128, u128) {
-        if signed {
-            match self.lane_type() {
-                I8 => (i8::MIN as u128, i8::MAX as u128),
-                I16 => (i16::MIN as u128, i16::MAX as u128),
-                I32 => (i32::MIN as u128, i32::MAX as u128),
-                I64 => (i64::MIN as u128, i64::MAX as u128),
-                I128 => (i128::MIN as u128, i128::MAX as u128),
-                _ => unimplemented!(),
-            }
-        } else {
-            match self.lane_type() {
-                I8 => (u8::MIN as u128, u8::MAX as u128),
-                I16 => (u16::MIN as u128, u16::MAX as u128),
-                I32 => (u32::MIN as u128, u32::MAX as u128),
-                I64 => (u64::MIN as u128, u64::MAX as u128),
-                I128 => (u128::MIN, u128::MAX),
-                _ => unimplemented!(),
-            }
-        }
-    }
+    pub fn bounds(self, signed: bool) -> (u128, u128) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get an integer type with the requested number of bits.
     ///
@@ -157,16 +157,16 @@ impl Type {
 
     /// Get a type with the same number of lanes as this type, but with the lanes replaced by
     /// integers of the same size.
-    pub fn as_int(self) -> Self {
-        self.replace_lanes(match self.lane_type() {
-            I8 => I8,
-            I16 | F16 => I16,
-            I32 | F32 => I32,
-            I64 | F64 => I64,
-            I128 | F128 => I128,
-            _ => unimplemented!(),
-        })
-    }
+    pub fn as_int(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get a type with the same number of lanes as this type, but with lanes that are half the
     /// number of bits.
@@ -300,13 +300,13 @@ impl Type {
     }
 
     /// Get the minimum number of bits used to represent this type.
-    pub fn min_bits(self) -> u32 {
-        if self.is_dynamic_vector() {
-            self.lane_bits() * self.min_lane_count()
-        } else {
-            self.bits()
-        }
-    }
+    pub fn min_bits(self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the number of bytes used to store this type in memory.
     pub fn bytes(self) -> u32 {
@@ -383,27 +383,27 @@ impl Type {
     }
 
     /// Index of this type, for use with hash tables etc.
-    pub fn index(self) -> usize {
-        usize::from(self.0)
-    }
+    pub fn index(self) -> usize { unreachable!() 
+
+}
 
     /// True iff:
     ///
     /// 1. `self.lane_count() == other.lane_count()` and
     /// 2. `self.lane_bits() >= other.lane_bits()`
-    pub fn wider_or_equal(self, other: Self) -> bool {
-        self.lane_count() == other.lane_count() && self.lane_bits() >= other.lane_bits()
-    }
+    pub fn wider_or_equal(self, other: Self) -> bool { unreachable!() 
+
+}
 
     /// Return the pointer type for the given target triple.
-    pub fn triple_pointer_type(triple: &Triple) -> Self {
-        match triple.pointer_width() {
-            Ok(PointerWidth::U16) => I16,
-            Ok(PointerWidth::U32) => I32,
-            Ok(PointerWidth::U64) => I64,
-            Err(()) => panic!("unable to determine architecture pointer width"),
-        }
-    }
+    pub fn triple_pointer_type(triple: &Triple) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Gets a bit-level representation of the type. Used only
     /// internally for efficiently storing types.
@@ -457,9 +457,9 @@ impl Debug for Type {
 }
 
 impl Default for Type {
-    fn default() -> Self {
-        INVALID
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

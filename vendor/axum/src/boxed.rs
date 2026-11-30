@@ -19,12 +19,12 @@ where
     where
         H: Handler<T, S>,
         T: 'static,
-    {
-        Self(Box::new(MakeErasedHandler {
-            handler,
-            into_route: |handler, state| Route::new(Handler::with_state(handler, state)),
-        }))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, E> BoxedIntoRoute<S, E> {
@@ -34,28 +34,28 @@ impl<S, E> BoxedIntoRoute<S, E> {
         E: 'static,
         F: FnOnce(Route<E>) -> Route<E2> + Clone + Send + Sync + 'static,
         E2: 'static,
-    {
-        BoxedIntoRoute(Box::new(Map {
-            inner: self.0,
-            layer: Box::new(f),
-        }))
-    }
+    { unreachable!() 
 
-    pub(crate) fn into_route(self, state: S) -> Route<E> {
-        self.0.into_route(state)
-    }
+
+
+
+}
+
+    pub(crate) fn into_route(self, state: S) -> Route<E> { unreachable!() 
+
+}
 }
 
 impl<S, E> Clone for BoxedIntoRoute<S, E> {
-    fn clone(&self) -> Self {
-        Self(self.0.clone_box())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, E> fmt::Debug for BoxedIntoRoute<S, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("BoxedIntoRoute").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) trait ErasedIntoRoute<S, E>: Send + Sync {
@@ -77,29 +77,29 @@ where
     H: Clone + Send + Sync + 'static,
     S: 'static,
 {
-    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, Infallible>> {
-        Box::new(self.clone())
-    }
+    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, Infallible>> { unreachable!() 
 
-    fn into_route(self: Box<Self>, state: S) -> Route {
-        (self.into_route)(self.handler, state)
-    }
+}
 
-    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<Infallible> {
-        self.into_route(state).call(request)
-    }
+    fn into_route(self: Box<Self>, state: S) -> Route { unreachable!() 
+
+}
+
+    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<Infallible> { unreachable!() 
+
+}
 }
 
 impl<H, S> Clone for MakeErasedHandler<H, S>
 where
     H: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            handler: self.handler.clone(),
-            into_route: self.into_route,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[allow(dead_code)]
@@ -112,29 +112,29 @@ impl<S> ErasedIntoRoute<S, Infallible> for MakeErasedRouter<S>
 where
     S: Clone + Send + Sync + 'static,
 {
-    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, Infallible>> {
-        Box::new(self.clone())
-    }
+    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, Infallible>> { unreachable!() 
 
-    fn into_route(self: Box<Self>, state: S) -> Route {
-        (self.into_route)(self.router, state)
-    }
+}
 
-    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<Infallible> {
-        self.router.call_with_state(request, state)
-    }
+    fn into_route(self: Box<Self>, state: S) -> Route { unreachable!() 
+
+}
+
+    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<Infallible> { unreachable!() 
+
+}
 }
 
 impl<S> Clone for MakeErasedRouter<S>
 where
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            router: self.router.clone(),
-            into_route: self.into_route,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct Map<S, E, E2> {
@@ -148,20 +148,20 @@ where
     E: 'static,
     E2: 'static,
 {
-    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, E2>> {
-        Box::new(Self {
-            inner: self.inner.clone_box(),
-            layer: self.layer.clone_box(),
-        })
-    }
+    fn clone_box(&self) -> Box<dyn ErasedIntoRoute<S, E2>> { unreachable!() 
 
-    fn into_route(self: Box<Self>, state: S) -> Route<E2> {
-        (self.layer)(self.inner.into_route(state))
-    }
 
-    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<E2> {
-        (self.layer)(self.inner.into_route(state)).call(request)
-    }
+
+
+}
+
+    fn into_route(self: Box<Self>, state: S) -> Route<E2> { unreachable!() 
+
+}
+
+    fn call_with_state(self: Box<Self>, request: Request, state: S) -> RouteFuture<E2> { unreachable!() 
+
+}
 }
 
 pub(crate) trait LayerFn<E, E2>: FnOnce(Route<E>) -> Route<E2> + Send + Sync {
@@ -172,7 +172,7 @@ impl<F, E, E2> LayerFn<E, E2> for F
 where
     F: FnOnce(Route<E>) -> Route<E2> + Clone + Send + Sync + 'static,
 {
-    fn clone_box(&self) -> Box<dyn LayerFn<E, E2>> {
-        Box::new(self.clone())
-    }
+    fn clone_box(&self) -> Box<dyn LayerFn<E, E2>> { unreachable!() 
+
+}
 }

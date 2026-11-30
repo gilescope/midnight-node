@@ -15,21 +15,21 @@ pub struct BranchHintFunction<'a> {
 }
 
 impl<'a> FromReader<'a> for BranchHintFunction<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let func = reader.read_var_u32()?;
-        // FIXME(#188) ideally wouldn't have to do skips here
-        let hints = reader.skip(|reader| {
-            let items_count = reader.read_var_u32()?;
-            for _ in 0..items_count {
-                reader.read::<BranchHint>()?;
-            }
-            Ok(())
-        })?;
-        Ok(BranchHintFunction {
-            func,
-            hints: SectionLimited::new(hints)?,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A hint for a single branch.
@@ -43,17 +43,17 @@ pub struct BranchHint {
 }
 
 impl<'a> FromReader<'a> for BranchHint {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let func_offset = reader.read_var_u32()?;
-        match reader.read_u8()? {
-            1 => {}
-            n => reader.invalid_leading_byte(n, "invalid branch hint byte")?,
-        }
-        let taken = match reader.read_u8()? {
-            0 => false,
-            1 => true,
-            n => reader.invalid_leading_byte(n, "invalid branch hint taken byte")?,
-        };
-        Ok(BranchHint { func_offset, taken })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

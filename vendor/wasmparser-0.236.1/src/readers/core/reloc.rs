@@ -27,19 +27,19 @@ impl<'a> RelocSectionReader<'a> {
     }
 
     /// Index of section to which the relocations apply.
-    pub fn section_index(&self) -> u32 {
-        self.section
-    }
+    pub fn section_index(&self) -> u32 { unreachable!() 
+
+}
 
     /// The byte range of the entire section.
-    pub fn range(&self) -> Range<usize> {
-        self.range.clone()
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// The relocation entries.
-    pub fn entries(&self) -> SectionLimited<'a, RelocationEntry> {
-        self.entries.clone()
-    }
+    pub fn entries(&self) -> SectionLimited<'a, RelocationEntry> { unreachable!() 
+
+}
 }
 
 macro_rules! back_to_enum {
@@ -199,16 +199,16 @@ back_to_enum! {
 }
 
 impl<'a> FromReader<'a> for RelocationType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let num = reader.read_u8()?;
-        num.try_into().or_else(|_| {
-            Err(BinaryReader::invalid_leading_byte_error(
-                num,
-                "RelocEntryType",
-                reader.original_position() - 1,
-            ))
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Indicates the kind of addend that applies to a relocation entry.
@@ -242,9 +242,9 @@ pub struct RelocationEntry {
 impl RelocationEntry {
     /// Byte range relative to the start of the section indicated by
     /// `RelocSectionReader::section` targeted by this relocation.
-    pub fn relocation_range(&self) -> Range<usize> {
-        (self.offset as usize)..(self.offset as usize + self.ty.extent())
-    }
+    pub fn relocation_range(&self) -> Range<usize> { unreachable!() 
+
+}
 }
 
 impl RelocationType {
@@ -281,20 +281,20 @@ impl RelocationType {
 }
 
 impl<'a> FromReader<'a> for RelocationEntry {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let ty = RelocationType::from_reader(reader)?;
-        let offset = reader.read_var_u32()?;
-        let index = reader.read_var_u32()?;
-        let addend = match ty.addend_kind() {
-            RelocAddendKind::None => 0,
-            RelocAddendKind::Addend32 => reader.read_var_i32()? as i64,
-            RelocAddendKind::Addend64 => reader.read_var_i64()?,
-        };
-        Ok(RelocationEntry {
-            ty,
-            offset,
-            index,
-            addend,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

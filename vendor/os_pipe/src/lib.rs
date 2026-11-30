@@ -155,15 +155,15 @@ impl io::Read for PipeReader {
 }
 
 impl io::Read for &PipeReader {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        (&self.0).read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl From<PipeReader> for Stdio {
-    fn from(p: PipeReader) -> Stdio {
-        p.0.into()
-    }
+    fn from(p: PipeReader) -> Stdio { unreachable!() 
+
+}
 }
 
 /// The writing end of a pipe, returned by [`pipe`](fn.pipe.html).
@@ -181,23 +181,23 @@ impl PipeWriter {
 }
 
 impl io::Write for PipeWriter {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.0.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.0.flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl io::Write for &PipeWriter {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        (&self.0).write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        (&self.0).flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl From<PipeWriter> for Stdio {
@@ -234,8 +234,8 @@ pub fn pipe() -> io::Result<(PipeReader, PipeWriter)> {
 /// [`Into<Stdio>`]: https://doc.rust-lang.org/std/process/struct.Stdio.html
 /// [`Command::stdin`]: https://doc.rust-lang.org/std/process/struct.Command.html#method.stdin
 /// [`Stdio::inherit`]: https://doc.rust-lang.org/std/process/struct.Stdio.html#method.inherit
-pub fn dup_stdin() -> io::Result<PipeReader> {
-    sys::dup(io::stdin()).map(PipeReader::from)
+pub fn dup_stdin() -> io::Result<PipeReader> { unreachable!() 
+
 }
 
 /// Get a duplicated copy of the current process's standard output, as a
@@ -253,8 +253,8 @@ pub fn dup_stdin() -> io::Result<PipeReader> {
 /// [`Command::stdout`]: https://doc.rust-lang.org/std/process/struct.Command.html#method.stdout
 /// [`Command::stderr`]: https://doc.rust-lang.org/std/process/struct.Command.html#method.stderr
 /// [`Stdio::inherit`]: https://doc.rust-lang.org/std/process/struct.Stdio.html#method.inherit
-pub fn dup_stdout() -> io::Result<PipeWriter> {
-    sys::dup(io::stdout()).map(PipeWriter::from)
+pub fn dup_stdout() -> io::Result<PipeWriter> { unreachable!() 
+
 }
 
 /// Get a duplicated copy of the current process's standard error, as a
@@ -272,8 +272,8 @@ pub fn dup_stdout() -> io::Result<PipeWriter> {
 /// [`Command::stdout`]: https://doc.rust-lang.org/std/process/struct.Command.html#method.stdout
 /// [`Command::stderr`]: https://doc.rust-lang.org/std/process/struct.Command.html#method.stderr
 /// [`Stdio::inherit`]: https://doc.rust-lang.org/std/process/struct.Stdio.html#method.inherit
-pub fn dup_stderr() -> io::Result<PipeWriter> {
-    sys::dup(io::stderr()).map(PipeWriter::from)
+pub fn dup_stderr() -> io::Result<PipeWriter> { unreachable!() 
+
 }
 
 #[cfg(test)]

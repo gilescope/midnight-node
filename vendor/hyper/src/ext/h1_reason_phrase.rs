@@ -62,61 +62,61 @@ impl ReasonPhrase {
 impl TryFrom<&[u8]> for ReasonPhrase {
     type Error = InvalidReasonPhrase;
 
-    fn try_from(reason: &[u8]) -> Result<Self, Self::Error> {
-        if let Some(bad_byte) = find_invalid_byte(reason) {
-            Err(InvalidReasonPhrase { bad_byte })
-        } else {
-            Ok(Self(Bytes::copy_from_slice(reason)))
-        }
-    }
+    fn try_from(reason: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<Vec<u8>> for ReasonPhrase {
     type Error = InvalidReasonPhrase;
 
-    fn try_from(reason: Vec<u8>) -> Result<Self, Self::Error> {
-        if let Some(bad_byte) = find_invalid_byte(&reason) {
-            Err(InvalidReasonPhrase { bad_byte })
-        } else {
-            Ok(Self(Bytes::from(reason)))
-        }
-    }
+    fn try_from(reason: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<String> for ReasonPhrase {
     type Error = InvalidReasonPhrase;
 
-    fn try_from(reason: String) -> Result<Self, Self::Error> {
-        if let Some(bad_byte) = find_invalid_byte(reason.as_bytes()) {
-            Err(InvalidReasonPhrase { bad_byte })
-        } else {
-            Ok(Self(Bytes::from(reason)))
-        }
-    }
+    fn try_from(reason: String) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<Bytes> for ReasonPhrase {
     type Error = InvalidReasonPhrase;
 
-    fn try_from(reason: Bytes) -> Result<Self, Self::Error> {
-        if let Some(bad_byte) = find_invalid_byte(&reason) {
-            Err(InvalidReasonPhrase { bad_byte })
-        } else {
-            Ok(Self(reason))
-        }
-    }
+    fn try_from(reason: Bytes) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<ReasonPhrase> for Bytes {
-    fn from(reason: ReasonPhrase) -> Self {
-        reason.0
-    }
+    fn from(reason: ReasonPhrase) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for ReasonPhrase {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// Error indicating an invalid byte when constructing a `ReasonPhrase`.
@@ -130,9 +130,9 @@ pub struct InvalidReasonPhrase {
 }
 
 impl std::fmt::Display for InvalidReasonPhrase {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "Invalid byte in reason phrase: {}", self.bad_byte)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for InvalidReasonPhrase {}

@@ -26,56 +26,56 @@ where
 {
     /// Make a new Stream using the Connection `conn` and socket-like object
     /// `sock`.  This does not fail and does no IO.
-    pub fn new(conn: &'a mut C, sock: &'a mut T) -> Self {
-        Self { conn, sock }
-    }
+    pub fn new(conn: &'a mut C, sock: &'a mut T) -> Self { unreachable!() 
+
+}
 
     /// If we're handshaking, complete all the IO for that.
     /// If we have data to write, write it all.
-    fn complete_prior_io(&mut self) -> Result<()> {
-        if self.conn.is_handshaking() {
-            self.conn.complete_io(self.sock)?;
-        }
+    fn complete_prior_io(&mut self) -> Result<()> { unreachable!() 
 
-        if self.conn.wants_write() {
-            self.conn.complete_io(self.sock)?;
-        }
 
-        Ok(())
-    }
 
-    fn prepare_read(&mut self) -> Result<()> {
-        // Return buffered plaintext without doing any IO: `complete_io()` does not read
-        // while plaintext is buffered, so blocked writes would otherwise hide it.
-        if !self.conn.received_plaintext.is_empty() {
-            return Ok(());
-        }
 
-        self.complete_prior_io()?;
 
-        // We call complete_io() in a loop since a single call may read only
-        // a partial packet from the underlying transport, or may only write
-        // pending TLS data (like an alert queued while processing received
-        // records). A full packet is needed to get more plaintext, which we
-        // must do if EOF has not been hit.
-        while self.conn.wants_read() {
-            let (read, written) = self.conn.complete_io(self.sock)?;
-            if read == 0 && written == 0 {
-                break;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+}
+
+    fn prepare_read(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Implements `BufRead::fill_buf` but with more flexible lifetimes, so StreamOwned can reuse it
     fn fill_buf(mut self) -> Result<&'a [u8]>
     where
         S: 'a,
-    {
-        self.prepare_read()?;
-        self.conn.reader().into_first_chunk()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'a, C, T, S> Read for Stream<'a, C, T>
@@ -84,16 +84,16 @@ where
     T: 'a + Read + Write,
     S: SideData,
 {
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.prepare_read()?;
-        self.conn.reader().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize> { unreachable!() 
+
+
+}
 
     #[cfg(read_buf)]
-    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> Result<()> {
-        self.prepare_read()?;
-        self.conn.reader().read_buf(cursor)
-    }
+    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl<'a, C, T, S> BufRead for Stream<'a, C, T>
@@ -102,18 +102,18 @@ where
     T: 'a + Read + Write,
     S: 'a + SideData,
 {
-    fn fill_buf(&mut self) -> Result<&[u8]> {
-        // reborrow to get an owned `Stream`
-        Stream {
-            conn: self.conn,
-            sock: self.sock,
-        }
-        .fill_buf()
-    }
+    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
 
-    fn consume(&mut self, amt: usize) {
-        self.conn.reader().consume(amt)
-    }
+
+
+
+
+
+}
+
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 }
 
 impl<'a, C, T, S> Write for Stream<'a, C, T>
@@ -122,57 +122,57 @@ where
     T: 'a + Read + Write,
     S: SideData,
 {
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        self.complete_prior_io()?;
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
 
-        let len = self.conn.writer().write(buf)?;
 
-        // Try to write the underlying transport here, but don't let
-        // any errors mask the fact we've consumed `len` bytes.
-        // Callers will learn of permanent errors on the next call.
-        let _ = self.conn.complete_io(self.sock);
 
-        Ok(len)
-    }
 
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> Result<usize> {
-        self.complete_prior_io()?;
 
-        let len = self
-            .conn
-            .writer()
-            .write_vectored(bufs)?;
 
-        // Try to write the underlying transport here, but don't let
-        // any errors mask the fact we've consumed `len` bytes.
-        // Callers will learn of permanent errors on the next call.
-        let _ = self.conn.complete_io(self.sock);
 
-        Ok(len)
-    }
 
-    fn flush(&mut self) -> Result<()> {
-        self.complete_prior_io()?;
 
-        // `complete_prior_io()` may return after making only partial progress, so
-        // keep writing until all TLS output has been handed to the transport.
-        while self.conn.wants_write() {
-            match self.conn.write_tls(self.sock) {
-                Ok(0) => return Err(ErrorKind::WriteZero.into()),
-                Ok(_) => {}
-                Err(err) if err.kind() == ErrorKind::Interrupted => {}
-                Err(err) => return Err(err),
-            }
-        }
 
-        // Always flush the transport, even if we had no TLS output: an earlier
-        // flush (for example, from within `write()`) may have failed.
-        self.sock.flush()?;
+}
 
-        // Report any fatal error the connection encountered after an earlier `write()`
-        // had already accepted its plaintext (for example, while processing received data).
-        self.conn.writer().flush()
-    }
+    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This type implements `io::Read` and `io::Write`, encapsulating
@@ -201,24 +201,24 @@ where
     ///
     /// This is the same as `Stream::new` except `conn` and `sock` are
     /// moved into the StreamOwned.
-    pub fn new(conn: C, sock: T) -> Self {
-        Self { conn, sock }
-    }
+    pub fn new(conn: C, sock: T) -> Self { unreachable!() 
+
+}
 
     /// Get a reference to the underlying socket
-    pub fn get_ref(&self) -> &T {
-        &self.sock
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the underlying socket
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.sock
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Extract the `conn` and `sock` parts from the `StreamOwned`
-    pub fn into_parts(self) -> (C, T) {
-        (self.conn, self.sock)
-    }
+    pub fn into_parts(self) -> (C, T) { unreachable!() 
+
+}
 }
 
 impl<'a, C, T, S> StreamOwned<C, T>
@@ -227,12 +227,12 @@ where
     T: Read + Write,
     S: SideData,
 {
-    fn as_stream(&'a mut self) -> Stream<'a, C, T> {
-        Stream {
-            conn: &mut self.conn,
-            sock: &mut self.sock,
-        }
-    }
+    fn as_stream(&'a mut self) -> Stream<'a, C, T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, T, S> Read for StreamOwned<C, T>
@@ -241,14 +241,14 @@ where
     T: Read + Write,
     S: SideData,
 {
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.as_stream().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize> { unreachable!() 
+
+}
 
     #[cfg(read_buf)]
-    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> Result<()> {
-        self.as_stream().read_buf(cursor)
-    }
+    fn read_buf(&mut self, cursor: core::io::BorrowedCursor<'_, u8>) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<C, T, S> BufRead for StreamOwned<C, T>
@@ -257,13 +257,13 @@ where
     T: Read + Write,
     S: 'static + SideData,
 {
-    fn fill_buf(&mut self) -> Result<&[u8]> {
-        self.as_stream().fill_buf()
-    }
+    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
 
-    fn consume(&mut self, amt: usize) {
-        self.as_stream().consume(amt)
-    }
+}
+
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 }
 
 impl<C, T, S> Write for StreamOwned<C, T>
@@ -272,13 +272,13 @@ where
     T: Read + Write,
     S: SideData,
 {
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        self.as_stream().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> Result<()> {
-        self.as_stream().flush()
-    }
+}
+
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -23,13 +23,13 @@ impl fmt::Display for KnownSymbol {
 impl FromStr for KnownSymbol {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "ElfGlobalOffsetTable" => Ok(Self::ElfGlobalOffsetTable),
-            "CoffTlsIndex" => Ok(Self::CoffTlsIndex),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -100,14 +100,14 @@ impl<P: FloorPlanner> FloorPlanner for TracingFloorPlanner<P> {
         circuit: &C,
         config: C::Config,
         constants: Vec<Column<Fixed>>,
-    ) -> Result<(), Error> {
-        P::synthesize(
-            &mut TracingAssignment::new(cs),
-            &TracingCircuit::borrowed(circuit),
-            config,
-            constants,
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A helper type that augments a [`Circuit`] with [`tracing`] spans and events.
@@ -117,20 +117,20 @@ enum TracingCircuit<'c, F: Field, C: Circuit<F>> {
 }
 
 impl<'c, F: Field, C: Circuit<F>> TracingCircuit<'c, F, C> {
-    fn borrowed(circuit: &'c C) -> Self {
-        Self::Borrowed(circuit, PhantomData)
-    }
+    fn borrowed(circuit: &'c C) -> Self { unreachable!() 
 
-    fn owned(circuit: C) -> Self {
-        Self::Owned(circuit, PhantomData)
-    }
+}
 
-    fn inner_ref(&self) -> &C {
-        match self {
-            TracingCircuit::Borrowed(circuit, ..) => circuit,
-            TracingCircuit::Owned(circuit, ..) => circuit,
-        }
-    }
+    fn owned(circuit: C) -> Self { unreachable!() 
+
+}
+
+    fn inner_ref(&self) -> &C { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: Field, C: Circuit<F>> Circuit<F> for TracingCircuit<'_, F, C> {
@@ -139,19 +139,19 @@ impl<F: Field, C: Circuit<F>> Circuit<F> for TracingCircuit<'_, F, C> {
     #[cfg(feature = "circuit-params")]
     type Params = ();
 
-    fn without_witnesses(&self) -> Self {
-        Self::owned(self.inner_ref().without_witnesses())
-    }
+    fn without_witnesses(&self) -> Self { unreachable!() 
 
-    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config {
-        let _span = debug_span!("configure").entered();
-        C::configure(meta)
-    }
+}
 
-    fn synthesize(&self, config: Self::Config, layouter: impl Layouter<F>) -> Result<(), Error> {
-        let _span = debug_span!("synthesize").entered();
-        self.inner_ref().synthesize(config, TracingLayouter::new(layouter))
-    }
+    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config { unreachable!() 
+
+
+}
+
+    fn synthesize(&self, config: Self::Config, layouter: impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 /// A helper type that augments a [`Layouter`] with [`tracing`] spans and
@@ -163,13 +163,13 @@ struct TracingLayouter<F: Field, L: Layouter<F>> {
 }
 
 impl<F: Field, L: Layouter<F>> TracingLayouter<F, L> {
-    fn new(layouter: L) -> Self {
-        Self {
-            layouter,
-            namespace_spans: vec![],
-            _phantom: PhantomData,
-        }
-    }
+    fn new(layouter: L) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F: Field, L: Layouter<F>> Layouter<F> for TracingLayouter<F, L> {
@@ -180,63 +180,63 @@ impl<F: Field, L: Layouter<F>> Layouter<F> for TracingLayouter<F, L> {
         A: FnMut(Region<'_, F>) -> Result<AR, Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        let _span = debug_span!("region", name = name().into()).entered();
-        self.layouter.assign_region(name, |region| {
-            let mut region = TracingRegion(region);
-            let region: &mut dyn RegionLayouter<F> = &mut region;
-            assignment(region.into())
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn assign_table<A, N, NR>(&mut self, name: N, assignment: A) -> Result<(), Error>
     where
         A: FnMut(Table<'_, F>) -> Result<(), Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        let _span = debug_span!("table", name = name().into()).entered();
-        self.layouter.assign_table(name, assignment)
-    }
+    { unreachable!() 
+
+
+}
 
     fn constrain_instance(
         &mut self,
         cell: Cell,
         column: Column<Instance>,
         row: usize,
-    ) -> Result<(), Error> {
-        self.layouter.constrain_instance(cell, column, row)
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn get_challenge(&self, _: Challenge) -> Value<F> {
-        Value::unknown()
-    }
+}
 
-    fn get_root(&mut self) -> &mut Self::Root {
-        self
-    }
+    fn get_challenge(&self, _: Challenge) -> Value<F> { unreachable!() 
+
+}
+
+    fn get_root(&mut self) -> &mut Self::Root { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, name_fn: N)
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        let name = name_fn().into();
-        self.namespace_spans.push(debug_span!("ns", name).entered());
-        self.layouter.push_namespace(|| name);
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, gadget_name: Option<String>) {
-        self.layouter.pop_namespace(gadget_name);
-        self.namespace_spans.pop();
-    }
+
+
 }
 
-fn debug_value_and_return_cell<F: Field, V: fmt::Debug>(value: AssignedCell<V, F>) -> Cell {
-    if let Some(v) = value.value().into_option() {
-        debug!(target: "assigned", value = ?v);
-    }
-    value.cell()
+    fn pop_namespace(&mut self, gadget_name: Option<String>) { unreachable!() 
+
+
+}
+}
+
+fn debug_value_and_return_cell<F: Field, V: fmt::Debug>(value: AssignedCell<V, F>) -> Cell { unreachable!() 
+
+
+
+
 }
 
 /// A helper type that augments a [`Region`] with [`tracing`] spans and events.
@@ -249,11 +249,11 @@ impl<F: Field> RegionLayouter<F> for TracingRegion<'_, F> {
         annotation: &'v (dyn Fn() -> String + 'v),
         selector: &Selector,
         offset: usize,
-    ) -> Result<(), Error> {
-        let _guard = debug_span!("enable_selector", name = annotation(), offset = offset).entered();
-        debug!(target: "layouter", "Entered");
-        self.0.enable_selector(annotation, selector, offset)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn name_column<'v>(
         &'v mut self,
@@ -268,15 +268,15 @@ impl<F: Field> RegionLayouter<F> for TracingRegion<'_, F> {
         column: Column<Advice>,
         offset: usize,
         to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        let _guard =
-            debug_span!("assign_advice", name = annotation(), column = ?column, offset = offset)
-                .entered();
-        debug!(target: "layouter", "Entered");
-        self.0
-            .assign_advice(annotation, column, offset, to)
-            .map(debug_value_and_return_cell)
-    }
+    ) -> Result<Cell, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn assign_advice_from_constant<'v>(
         &'v mut self,
@@ -284,19 +284,19 @@ impl<F: Field> RegionLayouter<F> for TracingRegion<'_, F> {
         column: Column<Advice>,
         offset: usize,
         constant: Rational<F>,
-    ) -> Result<Cell, Error> {
-        let _guard = debug_span!("assign_advice_from_constant",
-            name = annotation(),
-            column = ?column,
-            offset = offset,
-            constant = ?constant,
-        )
-        .entered();
-        debug!(target: "layouter", "Entered");
-        self.0
-            .assign_advice_from_constant(annotation, column, offset, constant)
-            .map(debug_value_and_return_cell)
-    }
+    ) -> Result<Cell, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_advice_from_instance<'v>(
         &mut self,
@@ -305,33 +305,33 @@ impl<F: Field> RegionLayouter<F> for TracingRegion<'_, F> {
         row: usize,
         advice: Column<Advice>,
         offset: usize,
-    ) -> Result<(Cell, Value<F>), Error> {
-        let _guard = debug_span!("assign_advice_from_instance",
-            name = annotation(),
-            instance = ?instance,
-            row = row,
-            advice = ?advice,
-            offset = offset,
-        )
-        .entered();
-        debug!(target: "layouter", "Entered");
-        self.0
-            .assign_advice_from_instance(annotation, instance, row, advice, offset)
-            .map(|value| {
-                if let Some(v) = value.value().into_option() {
-                    debug!(target: "assigned", value = ?v);
-                }
-                (value.cell(), value.value().cloned())
-            })
-    }
+    ) -> Result<(Cell, Value<F>), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn instance_value(
         &mut self,
         instance: Column<Instance>,
         row: usize,
-    ) -> Result<Value<F>, Error> {
-        self.0.instance_value(instance, row)
-    }
+    ) -> Result<Value<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed<'v>(
         &'v mut self,
@@ -339,25 +339,25 @@ impl<F: Field> RegionLayouter<F> for TracingRegion<'_, F> {
         column: Column<Fixed>,
         offset: usize,
         to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        let _guard =
-            debug_span!("assign_fixed", name = annotation(), column = ?column, offset = offset)
-                .entered();
-        debug!(target: "layouter", "Entered");
-        self.0
-            .assign_fixed(annotation, column, offset, to)
-            .map(debug_value_and_return_cell)
-    }
+    ) -> Result<Cell, Error> { unreachable!() 
 
-    fn constrain_constant(&mut self, cell: Cell, constant: Rational<F>) -> Result<(), Error> {
-        debug!(target: "constrain_constant", cell = ?cell, constant = ?constant);
-        self.0.constrain_constant(cell, constant)
-    }
 
-    fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> {
-        debug!(target: "constrain_equal", left = ?left, right = ?right);
-        self.0.constrain_equal(left, right)
-    }
+
+
+
+
+
+}
+
+    fn constrain_constant(&mut self, cell: Cell, constant: Rational<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
+
+    fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 /// A helper type that augments an [`Assignment`] with [`tracing`] spans and
@@ -369,13 +369,13 @@ struct TracingAssignment<'cs, F: Field, CS: Assignment<F>> {
 }
 
 impl<'cs, F: Field, CS: Assignment<F>> TracingAssignment<'cs, F, CS> {
-    fn new(cs: &'cs mut CS) -> Self {
-        Self {
-            cs,
-            in_region: false,
-            _phantom: PhantomData,
-        }
-    }
+    fn new(cs: &'cs mut CS) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS> {
@@ -383,10 +383,10 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        self.in_region = true;
-        self.cs.enter_region(name_fn);
-    }
+    { unreachable!() 
+
+
+}
 
     fn annotate_column<A, AR>(&mut self, _: A, _: Column<Any>)
     where
@@ -395,10 +395,10 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
     {
     }
 
-    fn exit_region(&mut self) {
-        self.cs.exit_region();
-        self.in_region = false;
-    }
+    fn exit_region(&mut self) { unreachable!() 
+
+
+}
 
     fn enable_selector<A, AR>(
         &mut self,
@@ -409,21 +409,21 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        let annotation = annotation().into();
-        if self.in_region {
-            debug!(target: "position", row = row);
-        } else {
-            debug!(target: "enable_selector", name = annotation, row = row);
-        }
-        self.cs.enable_selector(|| annotation, selector, row)
-    }
+    { unreachable!() 
 
-    fn query_instance(&self, column: Column<Instance>, row: usize) -> Result<Value<F>, Error> {
-        let _guard = debug_span!("positioned").entered();
-        debug!(target: "query_instance", column = ?column, row = row);
-        self.cs.query_instance(column, row)
-    }
+
+
+
+
+
+
+}
+
+    fn query_instance(&self, column: Column<Instance>, row: usize) -> Result<Value<F>, Error> { unreachable!() 
+
+
+
+}
 
     fn assign_advice<V, VR, A, AR>(
         &mut self,
@@ -437,15 +437,15 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        let annotation = annotation().into();
-        if self.in_region {
-            debug!(target: "position", row = row);
-        } else {
-            debug!(target: "assign_advice", name = annotation, column = ?column, row = row);
-        }
-        self.cs.assign_advice(|| annotation, column, row, to)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn assign_fixed<V, VR, A, AR>(
         &mut self,
@@ -459,15 +459,15 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        let annotation = annotation().into();
-        if self.in_region {
-            debug!(target: "position", row = row);
-        } else {
-            debug!(target: "assign_fixed", name = annotation, column = ?column, row = row);
-        }
-        self.cs.assign_fixed(|| annotation, column, row, to)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn copy(
         &mut self,
@@ -475,44 +475,44 @@ impl<F: Field, CS: Assignment<F>> Assignment<F> for TracingAssignment<'_, F, CS>
         left_row: usize,
         right_column: Column<Any>,
         right_row: usize,
-    ) -> Result<(), Error> {
-        let _guard = debug_span!("positioned").entered();
-        debug!(
-            target: "copy",
-            left_column = ?left_column,
-            left_row = left_row,
-            right_column = ?right_column,
-            right_row = right_row,
-        );
-        self.cs.copy(left_column, left_row, right_column, right_row)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn fill_from_row(
         &mut self,
         column: Column<Fixed>,
         row: usize,
         to: Value<Rational<F>>,
-    ) -> Result<(), Error> {
-        let _guard = debug_span!("positioned").entered();
-        debug!(target: "fill_from_row", column = ?column, row = row);
-        self.cs.fill_from_row(column, row, to)
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn get_challenge(&self, _: Challenge) -> Value<F> {
-        Value::unknown()
-    }
+
+
+}
+
+    fn get_challenge(&self, _: Challenge) -> Value<F> { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, name_fn: N)
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // We enter namespace spans in TracingLayouter.
-        self.cs.push_namespace(name_fn)
-    }
+    { unreachable!() 
 
-    fn pop_namespace(&mut self, gadget_name: Option<String>) {
-        self.cs.pop_namespace(gadget_name);
-        // We exit namespace spans in TracingLayouter.
-    }
+
+}
+
+    fn pop_namespace(&mut self, gadget_name: Option<String>) { unreachable!() 
+
+
+}
 }

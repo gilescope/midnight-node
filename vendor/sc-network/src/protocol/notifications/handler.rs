@@ -381,22 +381,22 @@ impl NotificationsSink {
 	pub fn new(
 		peer_id: PeerId,
 	) -> (Self, mpsc::Receiver<NotificationsSinkMessage>, mpsc::Receiver<NotificationsSinkMessage>)
-	{
-		let (async_tx, async_rx) = mpsc::channel(ASYNC_NOTIFICATIONS_BUFFER_SIZE);
-		let (sync_tx, sync_rx) = mpsc::channel(SYNC_NOTIFICATIONS_BUFFER_SIZE);
-		(
-			NotificationsSink {
-				inner: Arc::new(NotificationsSinkInner {
-					peer_id,
-					async_channel: FuturesMutex::new(async_tx),
-					sync_channel: Mutex::new(Some(sync_tx)),
-				}),
-				metrics: None,
-			},
-			async_rx,
-			sync_rx,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get reference to metrics.
 	pub fn metrics(&self) -> &Option<Arc<NotificationMetrics>> {
@@ -433,9 +433,9 @@ pub enum NotificationsSinkMessage {
 
 impl NotificationsSink {
 	/// Returns the [`PeerId`] the sink is connected to.
-	pub fn peer_id(&self) -> &PeerId {
-		&self.inner.peer_id
-	}
+	pub fn peer_id(&self) -> &PeerId { unreachable!() 
+
+}
 
 	/// Sends a notification to the peer.
 	///

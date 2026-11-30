@@ -71,11 +71,11 @@ impl Send {
         Ok(stream_id)
     }
 
-    pub fn reserve_local(&mut self) -> Result<StreamId, UserError> {
-        let stream_id = self.ensure_next_stream_id()?;
-        self.next_stream_id = stream_id.next_id();
-        Ok(stream_id)
-    }
+    pub fn reserve_local(&mut self) -> Result<StreamId, UserError> { unreachable!() 
+
+
+
+}
 
     fn check_headers(fields: &http::HeaderMap) -> Result<(), UserError> {
         // 8.1.2.2. Connection-Specific Header Fields
@@ -102,25 +102,25 @@ impl Send {
         buffer: &mut Buffer<Frame<B>>,
         stream: &mut store::Ptr,
         task: &mut Option<Waker>,
-    ) -> Result<(), UserError> {
-        if !self.is_push_enabled {
-            return Err(UserError::PeerDisabledServerPush);
-        }
+    ) -> Result<(), UserError> { unreachable!() 
 
-        tracing::trace!(
-            "send_push_promise; frame={:?}; init_window={:?}",
-            frame,
-            self.init_window_sz
-        );
 
-        Self::check_headers(frame.fields())?;
 
-        // Queue the frame for sending
-        self.prioritize
-            .queue_frame(frame.into(), buffer, stream, task);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn send_headers<B>(
         &mut self,
@@ -176,28 +176,28 @@ impl Send {
         stream: &mut store::Ptr,
         _counts: &mut Counts,
         task: &mut Option<Waker>,
-    ) -> Result<(), UserError> {
-        tracing::trace!(
-            "send_interim_informational_headers; frame={:?}; stream_id={:?}",
-            frame,
-            frame.stream_id()
-        );
+    ) -> Result<(), UserError> { unreachable!() 
 
-        // Validate headers
-        Self::check_headers(frame.fields())?;
 
-        debug_assert!(frame.is_informational(),
-            "Frame must be informational (1xx status code) at this point. Validation should happen at the public API boundary.");
-        debug_assert!(!frame.is_end_stream(),
-            "Informational frames must not have end_stream flag set. Validation should happen at the internal send informational header streams.");
 
-        // Queue the frame for sending WITHOUT changing stream state
-        // This is the key difference from send_headers - we don't call stream.state.send_open()
-        self.prioritize
-            .queue_frame(frame.into(), buffer, stream, task);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Send an explicit RST_STREAM frame
     pub fn send_reset<B>(
@@ -621,7 +621,7 @@ impl Send {
         }
     }
 
-    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool {
-        self.is_extended_connect_protocol_enabled
-    }
+    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
+
+}
 }

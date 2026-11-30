@@ -114,8 +114,8 @@ use tower_service::Service;
 /// ```
 ///
 /// Note that to access state you must use either [`map_request_with_state`].
-pub fn map_request<F, T>(f: F) -> MapRequestLayer<F, (), T> {
-    map_request_with_state((), f)
+pub fn map_request<F, T>(f: F) -> MapRequestLayer<F, (), T> { unreachable!() 
+
 }
 
 /// Create a middleware from an async function that transforms a request, with the given state.
@@ -156,12 +156,12 @@ pub fn map_request<F, T>(f: F) -> MapRequestLayer<F, (), T> {
 ///     .with_state(state);
 /// # let _: axum::Router = app;
 /// ```
-pub fn map_request_with_state<F, S, T>(state: S, f: F) -> MapRequestLayer<F, S, T> {
-    MapRequestLayer {
-        f,
-        state,
-        _extractor: PhantomData,
-    }
+pub fn map_request_with_state<F, S, T>(state: S, f: F) -> MapRequestLayer<F, S, T> { unreachable!() 
+
+
+
+
+
 }
 
 /// A [`tower::Layer`] from an async function that transforms a request.
@@ -179,13 +179,13 @@ where
     F: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, I, F, T> Layer<I> for MapRequestLayer<F, S, T>
@@ -195,27 +195,27 @@ where
 {
     type Service = MapRequest<F, S, I, T>;
 
-    fn layer(&self, inner: I) -> Self::Service {
-        MapRequest {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            inner,
-            _extractor: PhantomData,
-        }
-    }
+    fn layer(&self, inner: I) -> Self::Service { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F, S, T> fmt::Debug for MapRequestLayer<F, S, T>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapRequestLayer")
-            // Write out the type name, without quoting it as `&type_name::<F>()` would
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A middleware created from an async function that transforms a request.
@@ -234,14 +234,14 @@ where
     I: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            inner: self.inner.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_service {
@@ -324,13 +324,13 @@ where
     S: fmt::Debug,
     I: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapRequest")
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("inner", &self.inner)
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Response future for [`MapRequest`].
@@ -341,15 +341,15 @@ pub struct ResponseFuture {
 impl Future for ResponseFuture {
     type Output = Result<Response, Infallible>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.inner.as_mut().poll(cx).map(Ok)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ResponseFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ResponseFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 mod private {
@@ -374,15 +374,15 @@ impl<B, E> IntoMapRequestResult<B> for Result<Request<B>, E>
 where
     E: IntoResponse,
 {
-    fn into_map_request_result(self) -> Result<Request<B>, Response> {
-        self.map_err(IntoResponse::into_response)
-    }
+    fn into_map_request_result(self) -> Result<Request<B>, Response> { unreachable!() 
+
+}
 }
 
 impl<B> IntoMapRequestResult<B> for Request<B> {
-    fn into_map_request_result(self) -> Result<Request<B>, Response> {
-        Ok(self)
-    }
+    fn into_map_request_result(self) -> Result<Request<B>, Response> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

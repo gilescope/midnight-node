@@ -354,9 +354,9 @@ impl Decoder {
 }
 
 impl Default for Decoder {
-    fn default() -> Decoder {
-        Decoder::new(4096)
-    }
+    fn default() -> Decoder { unreachable!() 
+
+}
 }
 
 // ===== impl Representation =====

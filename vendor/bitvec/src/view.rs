@@ -47,14 +47,14 @@ where T: BitStore
 	type Store = Self;
 
 	fn view_bits<O>(&self) -> &BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_element(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	fn try_view_bits<O>(&self) -> Result<&BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		Ok(BitSlice::from_element(self))
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	fn view_bits_mut<O>(&mut self) -> &mut BitSlice<T, O>
 	where O: BitOrder {
@@ -64,9 +64,9 @@ where T: BitStore
 	fn try_view_bits_mut<O>(
 		&mut self,
 	) -> Result<&mut BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		Ok(BitSlice::from_element_mut(self))
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 }
 
 /// Note that overly-large slices may cause the conversions to fail.
@@ -78,29 +78,29 @@ where T: BitStore
 
 	#[inline]
 	fn view_bits<O>(&self) -> &BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_slice(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_view_bits<O>(&self) -> Result<&BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		BitSlice::try_from_slice(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn view_bits_mut<O>(&mut self) -> &mut BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_slice_mut(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_view_bits_mut<O>(
 		&mut self,
 	) -> Result<&mut BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		BitSlice::try_from_slice_mut(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 }
 
 /// Note that overly-large arrays may cause the conversions to fail.
@@ -112,29 +112,29 @@ where T: BitStore
 
 	#[inline]
 	fn view_bits<O>(&self) -> &BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_slice(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_view_bits<O>(&self) -> Result<&BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		BitSlice::try_from_slice(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn view_bits_mut<O>(&mut self) -> &mut BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_slice_mut(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_view_bits_mut<O>(
 		&mut self,
 	) -> Result<&mut BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		BitSlice::try_from_slice_mut(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 }
 
 /// Helper trait for scalars and arrays, but not slices.
@@ -145,9 +145,9 @@ pub trait BitViewSized: BitView + Sized {
 	/// Wraps `self` in a `BitArray`.
 	#[inline]
 	fn into_bitarray<O>(self) -> BitArray<Self, O>
-	where O: BitOrder {
-		BitArray::new(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	/// Views the type as a slice of its elements.
 	fn as_raw_slice(&self) -> &[Self::Store];
@@ -162,14 +162,14 @@ where T: BitStore
 	const ZERO: Self = <T as BitStore>::ZERO;
 
 	#[inline]
-	fn as_raw_slice(&self) -> &[Self::Store] {
-		slice::from_ref(self)
-	}
+	fn as_raw_slice(&self) -> &[Self::Store] { unreachable!() 
+
+}
 
 	#[inline]
-	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store] {
-		slice::from_mut(self)
-	}
+	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store] { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> BitViewSized for [T; N]
@@ -178,14 +178,14 @@ where T: BitStore
 	const ZERO: Self = [T::ZERO; N];
 
 	#[inline]
-	fn as_raw_slice(&self) -> &[Self::Store] {
-		&self[..]
-	}
+	fn as_raw_slice(&self) -> &[Self::Store] { unreachable!() 
+
+}
 
 	#[inline]
-	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store] {
-		&mut self[..]
-	}
+	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store] { unreachable!() 
+
+}
 }
 
 #[doc = include_str!("../doc/view/AsBits.md")]
@@ -230,15 +230,15 @@ where
 {
 	#[inline]
 	fn as_bits<O>(&self) -> &BitSlice<T, O>
-	where O: BitOrder {
-		self.as_ref().view_bits::<O>()
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_as_bits<O>(&self) -> Result<&BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		self.as_ref().try_view_bits::<O>()
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -249,17 +249,17 @@ where
 {
 	#[inline]
 	fn as_mut_bits<O>(&mut self) -> &mut BitSlice<T, O>
-	where O: BitOrder {
-		self.as_mut().view_bits_mut::<O>()
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	#[inline]
 	fn try_as_mut_bits<O>(
 		&mut self,
 	) -> Result<&mut BitSlice<T, O>, BitSpanError<T>>
-	where O: BitOrder {
-		self.as_mut().try_view_bits_mut::<O>()
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

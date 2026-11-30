@@ -87,51 +87,51 @@ where
     G::NodeId: Eq + Hash,
     F: FnMut(G::EdgeRef) -> K,
     K: BoundedMeasure + Copy,
-{
-    let num_of_nodes = graph.node_count();
+{ unreachable!() 
 
-    // |V|x|V| matrix
-    let mut dist = vec![vec![K::max(); num_of_nodes]; num_of_nodes];
 
-    // init distances of paths with no intermediate nodes
-    for edge in graph.edge_references() {
-        dist[graph.to_index(edge.source())][graph.to_index(edge.target())] = edge_cost(edge);
-        if !graph.is_directed() {
-            dist[graph.to_index(edge.target())][graph.to_index(edge.source())] = edge_cost(edge);
-        }
-    }
 
-    // distance of each node to itself is 0(default value)
-    for node in graph.node_identifiers() {
-        dist[graph.to_index(node)][graph.to_index(node)] = K::default();
-    }
 
-    for k in 0..num_of_nodes {
-        for i in 0..num_of_nodes {
-            for j in 0..num_of_nodes {
-                let (result, overflow) = dist[i][k].overflowing_add(dist[k][j]);
-                if !overflow && dist[i][j] > result {
-                    dist[i][j] = result;
-                }
-            }
-        }
-    }
 
-    // value less than 0(default value) indicates a negative cycle
-    for i in 0..num_of_nodes {
-        if dist[i][i] < K::default() {
-            return Err(NegativeCycle(()));
-        }
-    }
 
-    let mut distance_map: HashMap<(G::NodeId, G::NodeId), K> =
-        HashMap::with_capacity(num_of_nodes * num_of_nodes);
 
-    for i in 0..num_of_nodes {
-        for j in 0..num_of_nodes {
-            distance_map.insert((graph.from_index(i), graph.from_index(j)), dist[i][j]);
-        }
-    }
 
-    Ok(distance_map)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

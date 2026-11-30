@@ -598,9 +598,9 @@ impl DominatorTreePreorder {
     }
 
     /// Compare two blocks according to the dominator pre-order.
-    pub fn pre_cmp_block(&self, a: Block, b: Block) -> Ordering {
-        self.nodes[a].pre_number.cmp(&self.nodes[b].pre_number)
-    }
+    pub fn pre_cmp_block(&self, a: Block, b: Block) -> Ordering { unreachable!() 
+
+}
 
     /// Compare two program points according to the dominator tree pre-order.
     ///
@@ -610,12 +610,12 @@ impl DominatorTreePreorder {
     where
         A: Into<ProgramPoint>,
         B: Into<ProgramPoint>,
-    {
-        let a = a.into();
-        let b = b.into();
-        self.pre_cmp_block(layout.pp_block(a), layout.pp_block(b))
-            .then_with(|| layout.pp_cmp(a, b))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -59,10 +59,10 @@ impl Tls13CipherSuite {
     }
 
     /// Returns a `quic::Suite` for the ciphersuite, if supported.
-    pub fn quic_suite(&'static self) -> Option<crate::quic::Suite> {
-        self.quic
-            .map(|quic| crate::quic::Suite { quic, suite: self })
-    }
+    pub fn quic_suite(&'static self) -> Option<crate::quic::Suite> { unreachable!() 
+
+
+}
 }
 
 impl From<&'static Tls13CipherSuite> for SupportedCipherSuite {
@@ -78,11 +78,11 @@ impl PartialEq for Tls13CipherSuite {
 }
 
 impl fmt::Debug for Tls13CipherSuite {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Tls13CipherSuite")
-            .field("suite", &self.common.suite)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Constructs the signature message specified in section 4.4.3 of RFC8446.

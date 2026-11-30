@@ -33,9 +33,9 @@ impl<T: Buf> Buf for BufList<T> {
     }
 
     #[inline]
-    fn chunk(&self) -> &[u8] {
-        self.bufs.front().map(Buf::chunk).unwrap_or_default()
-    }
+    fn chunk(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[inline]
     fn advance(&mut self, mut cnt: usize) {
@@ -71,24 +71,24 @@ impl<T: Buf> Buf for BufList<T> {
     }
 
     #[inline]
-    fn copy_to_bytes(&mut self, len: usize) -> Bytes {
-        // Our inner buffer may have an optimized version of copy_to_bytes, and if the whole
-        // request can be fulfilled by the front buffer, we can take advantage.
-        match self.bufs.front_mut() {
-            Some(front) if front.remaining() == len => {
-                let b = front.copy_to_bytes(len);
-                self.bufs.pop_front();
-                b
-            }
-            Some(front) if front.remaining() > len => front.copy_to_bytes(len),
-            _ => {
-                assert!(len <= self.remaining(), "`len` greater than remaining");
-                let mut bm = BytesMut::with_capacity(len);
-                bm.put(self.take(len));
-                bm.freeze()
-            }
-        }
-    }
+    fn copy_to_bytes(&mut self, len: usize) -> Bytes { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

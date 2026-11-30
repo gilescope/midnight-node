@@ -207,14 +207,14 @@ impl ops::IndexMut<Key> for Store {
 
 impl Store {
     #[cfg(feature = "unstable")]
-    pub fn num_active_streams(&self) -> usize {
-        self.ids.len()
-    }
+    pub fn num_active_streams(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize {
-        self.slab.len()
-    }
+    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 // While running h2 unit/integration tests, enable this debug assertion.
@@ -224,13 +224,13 @@ impl Store {
 // runtime isn't suddenly dropping the task for unknown reasons).
 #[cfg(feature = "unstable")]
 impl Drop for Store {
-    fn drop(&mut self) {
-        use std::thread;
+    fn drop(&mut self) { unreachable!() 
 
-        if !thread::panicking() {
-            debug_assert!(self.slab.is_empty());
-        }
-    }
+
+
+
+
+}
 }
 
 // ===== impl Queue =====

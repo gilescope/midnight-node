@@ -1446,9 +1446,9 @@ impl<I: VCodeInst> VCode<I> {
     }
 
     /// Get the type of a VReg.
-    pub fn vreg_type(&self, vreg: VReg) -> Type {
-        self.vreg_types[vreg.vreg()]
-    }
+    pub fn vreg_type(&self, vreg: VReg) -> Type { unreachable!() 
+
+}
 
     /// Get the fact, if any, for a given VReg.
     pub fn vreg_fact(&self, vreg: VReg) -> Option<&Fact> {
@@ -1462,13 +1462,13 @@ impl<I: VCodeInst> VCode<I> {
     }
 
     /// Does a given instruction define any facts?
-    pub fn inst_defines_facts(&self, inst: InsnIndex) -> bool {
-        self.inst_operands(inst)
-            .iter()
-            .filter(|o| o.kind() == OperandKind::Def)
-            .map(|o| o.vreg())
-            .any(|vreg| self.facts[vreg.vreg()].is_some())
-    }
+    pub fn inst_defines_facts(&self, inst: InsnIndex) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the user stack map associated with the given forward instruction index.
     pub fn get_user_stack_map(&self, inst: InsnIndex) -> Option<&ir::UserStackMap> {
@@ -1895,14 +1895,14 @@ impl VCodeConstants {
     }
 
     /// Return the number of constants inserted.
-    pub fn len(&self) -> usize {
-        self.constants.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Iterate over the `VCodeConstant` keys inserted in this structure.
-    pub fn keys(&self) -> Keys<VCodeConstant> {
-        self.constants.keys()
-    }
+    pub fn keys(&self) -> Keys<VCodeConstant> { unreachable!() 
+
+}
 
     /// Iterate over the `VCodeConstant` keys and the data (as a byte slice) inserted in this
     /// structure.
@@ -1917,12 +1917,12 @@ impl VCodeConstants {
 
     /// Checks if the given [VCodeConstantData] is registered as
     /// used by the pool.
-    pub fn pool_uses(&self, constant: &VCodeConstantData) -> bool {
-        match constant {
-            VCodeConstantData::Pool(c, _) => self.pool_uses.contains_key(c),
-            _ => false,
-        }
-    }
+    pub fn pool_uses(&self, constant: &VCodeConstantData) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// A use of a constant by one or more VCode instructions; see [VCodeConstants].

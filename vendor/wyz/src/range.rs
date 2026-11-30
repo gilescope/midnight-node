@@ -78,44 +78,44 @@ where R: RangeBounds<usize>
 	}
 
 	fn intersection<R2>(self, other: R2) -> Option<Range<usize>>
-	where R2: RangeExt<usize> {
-		let Range { start: a1, end: a2 } = self.normalize(None, None);
-		let Range { start: b1, end: b2 } = other.normalize(None, None);
-		if b1 < a1 {
-			return (b1 .. b2).intersection(a1 .. a2);
-		}
-		if !(a1 .. a2).contains(&b1) {
-			return None;
-		}
-		let start = a1.max(b1);
-		let end = a2.min(b2);
-		if start > end {
-			Some(end .. start)
-		}
-		else {
-			Some(start .. end)
-		}
-	}
+	where R2: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn union<R2>(self, other: R2) -> Option<Range<usize>>
-	where R2: RangeExt<usize> {
-		let Range { start: a1, end: a2 } = self.normalize(None, None);
-		let Range { start: b1, end: b2 } = other.normalize(None, None);
-		if b1 < a1 {
-			return (b1 .. b2).intersection(a1 .. a2);
-		}
-		if !(a1 .. a2).contains(&b1) {
-			return None;
-		}
-		let start = a1.min(b1);
-		let end = a2.max(b2);
-		if start > end {
-			Some(end .. start)
-		}
-		else {
-			Some(start .. end)
-		}
-	}
+	where R2: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

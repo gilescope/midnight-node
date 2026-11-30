@@ -449,18 +449,18 @@ impl<'c> Executor<'c> for &'c mut PgConnection {
     ) -> BoxFuture<'e, Result<PgStatement<'q>, Error>>
     where
         'c: 'e,
-    {
-        Box::pin(async move {
-            self.wait_until_ready().await?;
+    { unreachable!() 
 
-            let (_, metadata) = self.get_or_prepare(sql, parameters, true, None).await?;
 
-            Ok(PgStatement {
-                sql: Cow::Borrowed(sql),
-                metadata,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     fn describe<'e, 'q: 'e>(
         self,

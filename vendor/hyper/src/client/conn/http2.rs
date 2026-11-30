@@ -77,8 +77,8 @@ where
     B::Data: Send,
     B::Error: Into<Box<dyn Error + Send + Sync>>,
     E: Http2ClientConnExec<B, T> + Unpin + Clone,
-{
-    Builder::new(exec).handshake(io).await
+{ unreachable!() 
+
 }
 
 // ===== impl SendRequest
@@ -189,9 +189,9 @@ where
 }
 
 impl<B> fmt::Debug for SendRequest<B> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SendRequest").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl Connection
@@ -213,9 +213,9 @@ where
     ///
     /// [1]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
     /// [2]: https://datatracker.ietf.org/doc/html/rfc8441#section-3
-    pub fn is_extended_connect_protocol_enabled(&self) -> bool {
-        self.inner.1.is_extended_connect_protocol_enabled()
-    }
+    pub fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the current maximum send stream count.
     ///
@@ -223,9 +223,9 @@ where
     /// and may change throughout the connection lifetime.
     ///
     /// [1]: https://datatracker.ietf.org/doc/html/rfc7540#section-5.1.2
-    pub fn current_max_send_streams(&self) -> usize {
-        self.inner.1.current_max_send_streams()
-    }
+    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the current maximum receive stream count.
     ///
@@ -233,9 +233,9 @@ where
     /// and may change throughout the connection lifetime.
     ///
     /// [1]: https://datatracker.ietf.org/doc/html/rfc7540#section-5.1.2
-    pub fn current_max_recv_streams(&self) -> usize {
-        self.inner.1.current_max_recv_streams()
-    }
+    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, B, E> fmt::Debug for Connection<T, B, E>
@@ -245,9 +245,9 @@ where
     E: Http2ClientConnExec<B, T> + Unpin,
     B::Error: Into<Box<dyn Error + Send + Sync>>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Connection").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, B, E> Future for Connection<T, B, E>
@@ -334,12 +334,12 @@ where
     /// If not set, hyper will use a default.
     ///
     /// [connection preface]: https://httpwg.org/specs/rfc9113.html#preface
-    pub fn initial_max_send_streams(&mut self, initial: impl Into<Option<usize>>) -> &mut Self {
-        if let Some(initial) = initial.into() {
-            self.h2_builder.initial_max_send_streams = initial;
-        }
-        self
-    }
+    pub fn initial_max_send_streams(&mut self, initial: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether to use an adaptive flow control.
     ///
@@ -380,10 +380,10 @@ where
     /// equal to or less than the header table size specified by the sender.
     ///
     /// The default value of crate `h2` is 4,096.
-    pub fn header_table_size(&mut self, size: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.header_table_size = size.into();
-        self
-    }
+    pub fn header_table_size(&mut self, size: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum number of concurrent streams.
     ///
@@ -408,10 +408,10 @@ where
     /// See [Section 5.1.2] in the HTTP/2 spec for more details.
     ///
     /// [Section 5.1.2]: https://httpwg.org/specs/rfc7540.html#rfc.section.5.1.2
-    pub fn max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.max_concurrent_streams = max.into();
-        self
-    }
+    pub fn max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets an interval for HTTP2 Ping frames should be sent to keep a
     /// connection alive.
@@ -456,10 +456,10 @@ where
     /// The default value is determined by the `h2` crate.
     ///
     /// [`h2::client::Builder::max_concurrent_reset_streams`]: https://docs.rs/h2/client/struct.Builder.html#method.max_concurrent_reset_streams
-    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self {
-        self.h2_builder.max_concurrent_reset_streams = Some(max);
-        self
-    }
+    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum write buffer size for each HTTP/2 stream.
     ///
@@ -468,11 +468,11 @@ where
     /// # Panics
     ///
     /// The value must be no larger than `u32::MAX`.
-    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self {
-        assert!(max <= u32::MAX as usize);
-        self.h2_builder.max_send_buffer_size = max;
-        self
-    }
+    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Configures the maximum number of pending reset streams allowed before a GOAWAY will be sent.
     ///
@@ -480,10 +480,10 @@ where
     /// As of v0.4.0, it is 20.
     ///
     /// See <https://github.com/hyperium/hyper/issues/2877> for more information.
-    pub fn max_pending_accept_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self {
-        self.h2_builder.max_pending_accept_reset_streams = max.into();
-        self
-    }
+    pub fn max_pending_accept_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the maximum number of local resets due to protocol errors made by the remote end.
     ///
@@ -491,10 +491,10 @@ where
     /// details.
     ///
     /// The default value is 1024.
-    pub fn max_local_error_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self {
-        self.h2_builder.max_local_error_reset_streams = max.into();
-        self
-    }
+    pub fn max_local_error_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Constructs a connection with the configured options and IO.
     /// See [`client::conn`](crate::client::conn) for more.

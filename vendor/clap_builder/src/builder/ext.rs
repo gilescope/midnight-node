@@ -18,20 +18,20 @@ impl Extensions {
     }
 
     #[allow(dead_code)]
-    pub(crate) fn set<T: Extension>(&mut self, tagged: T) -> bool {
-        let value = AnyValue::new(tagged);
-        let id = value.type_id();
-        self.extensions.insert(id, value).is_some()
-    }
+    pub(crate) fn set<T: Extension>(&mut self, tagged: T) -> bool { unreachable!() 
+
+
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn remove<T: Extension>(&mut self) -> Option<T> {
-        let id = AnyValueId::of::<T>();
-        self.extensions.remove(&id).map(|e| {
-            e.downcast_into::<T>()
-                .expect("`Extensions` tracks values by type")
-        })
-    }
+    pub(crate) fn remove<T: Extension>(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn update(&mut self, other: &Self) {
         for (key, value) in other.extensions.iter() {

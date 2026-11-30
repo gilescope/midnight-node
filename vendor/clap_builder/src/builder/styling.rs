@@ -207,9 +207,9 @@ impl Styles {
 impl super::AppExt for Styles {}
 
 impl Default for Styles {
-    fn default() -> Self {
-        Self::styled()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for &'_ Styles {

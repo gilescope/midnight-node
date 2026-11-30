@@ -1597,9 +1597,9 @@ impl Deref for HelloRetryRequest {
 }
 
 impl DerefMut for HelloRetryRequest {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.extensions
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -1674,9 +1674,9 @@ impl Deref for ServerHelloPayload {
 }
 
 impl DerefMut for ServerHelloPayload {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.extensions
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Default, Debug)]
@@ -2241,9 +2241,9 @@ impl DistinguishedName {
     /// use x509_parser::prelude::FromDer;
     /// println!("{}", x509_parser::x509::X509Name::from_der(dn.as_ref())?.1);
     /// ```
-    pub fn in_sequence(bytes: &[u8]) -> Self {
-        Self(PayloadU16::new(wrap_in_sequence(bytes)))
-    }
+    pub fn in_sequence(bytes: &[u8]) -> Self { unreachable!() 
+
+}
 }
 
 /// RFC8446: `DistinguishedName authorities<3..2^16-1>;` however,
@@ -2548,12 +2548,12 @@ impl<'a> Codec<'a> for CompressedCertificatePayload<'a> {
 }
 
 impl CompressedCertificatePayload<'_> {
-    fn into_owned(self) -> CompressedCertificatePayload<'static> {
-        CompressedCertificatePayload {
-            compressed: self.compressed.into_owned(),
-            ..self
-        }
-    }
+    fn into_owned(self) -> CompressedCertificatePayload<'static> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn as_borrowed(&self) -> CompressedCertificatePayload<'_> {
         CompressedCertificatePayload {
@@ -2650,34 +2650,34 @@ impl HandshakePayload<'_> {
         }
     }
 
-    fn into_owned(self) -> HandshakePayload<'static> {
-        use HandshakePayload::*;
+    fn into_owned(self) -> HandshakePayload<'static> { unreachable!() 
 
-        match self {
-            HelloRequest => HelloRequest,
-            ClientHello(x) => ClientHello(x),
-            ServerHello(x) => ServerHello(x),
-            HelloRetryRequest(x) => HelloRetryRequest(x),
-            Certificate(x) => Certificate(x.into_owned()),
-            CertificateTls13(x) => CertificateTls13(x.into_owned()),
-            CompressedCertificate(x) => CompressedCertificate(x.into_owned()),
-            ServerKeyExchange(x) => ServerKeyExchange(x),
-            CertificateRequest(x) => CertificateRequest(x),
-            CertificateRequestTls13(x) => CertificateRequestTls13(x),
-            CertificateVerify(x) => CertificateVerify(x),
-            ServerHelloDone => ServerHelloDone,
-            EndOfEarlyData => EndOfEarlyData,
-            ClientKeyExchange(x) => ClientKeyExchange(x.into_owned()),
-            NewSessionTicket(x) => NewSessionTicket(x),
-            NewSessionTicketTls13(x) => NewSessionTicketTls13(x),
-            EncryptedExtensions(x) => EncryptedExtensions(Box::new(x.into_owned())),
-            KeyUpdate(x) => KeyUpdate(x),
-            Finished(x) => Finished(x.into_owned()),
-            CertificateStatus(x) => CertificateStatus(x.into_owned()),
-            MessageHash(x) => MessageHash(x.into_owned()),
-            Unknown((t, x)) => Unknown((t, x.into_owned())),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -2688,9 +2688,9 @@ impl<'a> Codec<'a> for HandshakeMessagePayload<'a> {
         self.payload_encode(bytes, Encoding::Standard);
     }
 
-    fn read(r: &mut Reader<'a>) -> Result<Self, InvalidMessage> {
-        Self::read_version(r, ProtocolVersion::TLSv1_2)
-    }
+    fn read(r: &mut Reader<'a>) -> Result<Self, InvalidMessage> { unreachable!() 
+
+}
 }
 
 impl<'a> HandshakeMessagePayload<'a> {
@@ -2847,9 +2847,9 @@ impl<'a> HandshakeMessagePayload<'a> {
         Self(HandshakePayload::MessageHash(Payload::new(hash.to_vec())))
     }
 
-    pub(crate) fn into_owned(self) -> HandshakeMessagePayload<'static> {
-        HandshakeMessagePayload(self.0.into_owned())
-    }
+    pub(crate) fn into_owned(self) -> HandshakeMessagePayload<'static> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -2918,24 +2918,24 @@ pub struct EchConfigContents {
 impl EchConfigContents {
     /// Returns true if there is more than one extension of a given
     /// type.
-    pub(crate) fn has_duplicate_extension(&self) -> bool {
-        has_duplicates::<_, _, u16>(
-            self.extensions
-                .iter()
-                .map(|ext| ext.ext_type()),
-        )
-    }
+    pub(crate) fn has_duplicate_extension(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if there is at least one mandatory unsupported extension.
-    pub(crate) fn has_unknown_mandatory_extension(&self) -> bool {
-        self.extensions
-            .iter()
-            // An extension is considered mandatory if the high bit of its type is set.
-            .any(|ext| {
-                matches!(ext.ext_type(), ExtensionType::Unknown(_))
-                    && u16::from(ext.ext_type()) & 0x8000 != 0
-            })
-    }
+    pub(crate) fn has_unknown_mandatory_extension(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Codec<'_> for EchConfigContents {

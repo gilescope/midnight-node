@@ -134,13 +134,13 @@ impl<ChainApi> Debug for Command<ChainApi>
 where
 	ChainApi: graph::ChainApi,
 {
-	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-		match self {
-			Command::AddView(..) => write!(f, "AddView"),
-			Command::RemoveView(..) => write!(f, "RemoveView"),
-			Command::RemoveTransactions(..) => write!(f, "RemoveTransactions"),
-		}
-	}
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Manages the state and logic for handling events related to dropped transactions across multiple
@@ -435,9 +435,9 @@ pub struct MultiViewDroppedWatcherController<ChainApi: graph::ChainApi> {
 }
 
 impl<ChainApi: graph::ChainApi> Clone for MultiViewDroppedWatcherController<ChainApi> {
-	fn clone(&self) -> Self {
-		Self { controller: self.controller.clone() }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<ChainApi> MultiViewDroppedWatcherController<ChainApi>

@@ -147,27 +147,27 @@ impl MultipartVerifier<Signature> for VerifyingKey {
 //
 
 impl From<VerifyingKey> for AffinePoint {
-    fn from(vk: VerifyingKey) -> AffinePoint {
-        *vk.as_affine()
-    }
+    fn from(vk: VerifyingKey) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl From<&VerifyingKey> for AffinePoint {
-    fn from(vk: &VerifyingKey) -> AffinePoint {
-        *vk.as_affine()
-    }
+    fn from(vk: &VerifyingKey) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl From<VerifyingKey> for PublicKey {
-    fn from(vk: VerifyingKey) -> PublicKey {
-        vk.inner
-    }
+    fn from(vk: VerifyingKey) -> PublicKey { unreachable!() 
+
+}
 }
 
 impl From<&VerifyingKey> for PublicKey {
-    fn from(vk: &VerifyingKey) -> PublicKey {
-        vk.inner
-    }
+    fn from(vk: &VerifyingKey) -> PublicKey { unreachable!() 
+
+}
 }
 
 impl TryFrom<AffinePoint> for VerifyingKey {
@@ -199,17 +199,17 @@ impl TryFrom<PublicKey> for VerifyingKey {
 impl TryFrom<&PublicKey> for VerifyingKey {
     type Error = Error;
 
-    fn try_from(public_key: &PublicKey) -> Result<VerifyingKey> {
-        Self::try_from(*public_key)
-    }
+    fn try_from(public_key: &PublicKey) -> Result<VerifyingKey> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for VerifyingKey {
     type Error = Error;
 
-    fn try_from(x_bytes: &[u8]) -> Result<VerifyingKey> {
-        Self::from_slice(x_bytes)
-    }
+    fn try_from(x_bytes: &[u8]) -> Result<VerifyingKey> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -217,9 +217,9 @@ impl Serialize for VerifyingKey {
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.inner.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -227,7 +227,7 @@ impl<'de> Deserialize<'de> for VerifyingKey {
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        VerifyingKey::try_from(PublicKey::deserialize(deserializer)?).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+}
 }

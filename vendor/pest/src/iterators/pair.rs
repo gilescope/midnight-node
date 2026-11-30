@@ -147,9 +147,9 @@ impl<'i, R: RuleType> Pair<'i, R> {
     /// assert_eq!(pair.as_str(), "ab");
     /// assert_eq!(input, pair.get_input());
     /// ```
-    pub fn get_input(&self) -> &'i str {
-        self.input
-    }
+    pub fn get_input(&self) -> &'i str { unreachable!() 
+
+}
 
     /// Returns the `Span` defined by the `Pair`, consuming it.
     ///
@@ -174,9 +174,9 @@ impl<'i, R: RuleType> Pair<'i, R> {
     /// ```
     #[inline]
     #[deprecated(since = "2.0.0", note = "Please use `as_span` instead")]
-    pub fn into_span(self) -> Span<'i> {
-        self.as_span()
-    }
+    pub fn into_span(self) -> Span<'i> { unreachable!() 
+
+}
 
     /// Returns the `Span` defined by the `Pair`, **without** consuming it.
     ///
@@ -209,12 +209,12 @@ impl<'i, R: RuleType> Pair<'i, R> {
 
     /// Get current node tag
     #[inline]
-    pub fn as_node_tag(&self) -> Option<&str> {
-        match &self.queue[self.pair()] {
-            QueueableToken::End { tag, .. } => tag.as_ref().map(|x| x.borrow()),
-            _ => None,
-        }
-    }
+    pub fn as_node_tag(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the inner `Pairs` between the `Pair`, consuming it.
     ///
@@ -273,24 +273,24 @@ impl<'i, R: RuleType> Pair<'i, R> {
     /// assert_eq!(tokens.len(), 2);
     /// ```
     #[inline]
-    pub fn tokens(self) -> Tokens<'i, R> {
-        let end = self.pair();
+    pub fn tokens(self) -> Tokens<'i, R> { unreachable!() 
 
-        tokens::new(self.queue, self.input, self.start, end + 1)
-    }
+
+
+}
 
     /// Generates a string that stores the lexical information of `self` in
     /// a pretty-printed JSON format.
     #[cfg(feature = "pretty-print")]
-    pub fn to_json(&self) -> String {
-        ::serde_json::to_string_pretty(self).expect("Failed to pretty-print Pair to json.")
-    }
+    pub fn to_json(&self) -> String { unreachable!() 
+
+}
 
     /// Returns the `line`, `col` of this pair start.
-    pub fn line_col(&self) -> (usize, usize) {
-        let pos = self.pos(self.start);
-        self.line_index.line_col(self.input, pos)
-    }
+    pub fn line_col(&self) -> (usize, usize) { unreachable!() 
+
+
+}
 
     fn pair(&self) -> usize {
         match self.queue[self.start] {
@@ -312,30 +312,30 @@ impl<'i, R: RuleType> Pair<'i, R> {
 
 impl<'i, R: RuleType> Pairs<'i, R> {
     /// Create a new `Pairs` iterator containing just the single `Pair`.
-    pub fn single(pair: Pair<'i, R>) -> Self {
-        let end = pair.pair();
-        pairs::new(
-            pair.queue,
-            pair.input,
-            Some(pair.line_index),
-            pair.start,
-            end,
-        )
-    }
+    pub fn single(pair: Pair<'i, R>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> fmt::Debug for Pair<'_, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let pair = &mut f.debug_struct("Pair");
-        pair.field("rule", &self.as_rule());
-        // In order not to break compatibility
-        if let Some(s) = self.as_node_tag() {
-            pair.field("node_tag", &s);
-        }
-        pair.field("span", &self.as_span())
-            .field("inner", &self.clone().into_inner().collect::<Vec<_>>())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> fmt::Display for Pair<'_, R> {
@@ -368,21 +368,21 @@ impl<R: RuleType> fmt::Display for Pair<'_, R> {
 }
 
 impl<'i, R: PartialEq> PartialEq for Pair<'i, R> {
-    fn eq(&self, other: &Pair<'i, R>) -> bool {
-        Rc::ptr_eq(&self.queue, &other.queue)
-            && ptr::eq(self.input, other.input)
-            && self.start == other.start
-    }
+    fn eq(&self, other: &Pair<'i, R>) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<R: Eq> Eq for Pair<'_, R> {}
 
 impl<'i, R: Hash> Hash for Pair<'i, R> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (&*self.queue as *const Vec<QueueableToken<'i, R>>).hash(state);
-        (self.input as *const str).hash(state);
-        self.start.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "pretty-print")]
@@ -390,24 +390,24 @@ impl<R: RuleType> ::serde::Serialize for Pair<'_, R> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ::serde::Serializer,
-    {
-        let start = self.pos(self.start);
-        let end = self.pos(self.pair());
-        let rule = format!("{:?}", self.as_rule());
-        let inner = self.clone().into_inner();
+    { unreachable!() 
 
-        let mut ser = serializer.serialize_struct("Pairs", 3)?;
-        ser.serialize_field("pos", &(start, end))?;
-        ser.serialize_field("rule", &rule)?;
 
-        if inner.peek().is_none() {
-            ser.serialize_field("inner", &self.as_str())?;
-        } else {
-            ser.serialize_field("inner", &inner)?;
-        }
 
-        ser.end()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

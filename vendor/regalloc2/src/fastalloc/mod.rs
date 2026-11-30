@@ -197,9 +197,9 @@ impl<T> IndexMut<OperandPos> for PartedByOperandPos<T> {
 use core::fmt;
 
 impl<T: fmt::Display> fmt::Display for PartedByOperandPos<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{{ early: {}, late: {} }}", self.items[0], self.items[1])
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -1148,56 +1148,56 @@ impl<'a, F: Function> Env<'a, F> {
         Ok(())
     }
 
-    fn log_post_reload_at_begin_state(&self, block: Block) {
-        use alloc::format;
-        trace!("");
-        trace!("State after instruction reload_at_begin of {:?}", block);
-        let mut map = FxHashMap::default();
-        for (vreg_idx, alloc) in self.vreg_allocs.iter().enumerate() {
-            if *alloc != Allocation::none() {
-                map.insert(format!("vreg{vreg_idx}"), alloc);
-            }
-        }
-        trace!("vreg_allocs: {:?}", map);
-        let mut map = FxHashMap::default();
-        for i in 0..self.vreg_in_preg.len() {
-            if self.vreg_in_preg[i] != VReg::invalid() {
-                map.insert(PReg::from_index(i), self.vreg_in_preg[i]);
-            }
-        }
-        trace!("vreg_in_preg: {:?}", map);
-        trace!("Int LRU: {:?}", self.lrus[RegClass::Int]);
-        trace!("Float LRU: {:?}", self.lrus[RegClass::Float]);
-        trace!("Vector LRU: {:?}", self.lrus[RegClass::Vector]);
-    }
+    fn log_post_reload_at_begin_state(&self, block: Block) { unreachable!() 
 
-    fn log_post_inst_processing_state(&self, inst: Inst) {
-        use alloc::format;
-        trace!("");
-        trace!("State after instruction {:?}", inst);
-        let mut map = FxHashMap::default();
-        for (vreg_idx, alloc) in self.vreg_allocs.iter().enumerate() {
-            if *alloc != Allocation::none() {
-                map.insert(format!("vreg{vreg_idx}"), alloc);
-            }
-        }
-        trace!("vreg_allocs: {:?}", map);
-        let mut v = Vec::new();
-        for i in 0..self.vreg_in_preg.len() {
-            if self.vreg_in_preg[i] != VReg::invalid() {
-                v.push(format!(
-                    "{}: {}, ",
-                    PReg::from_index(i),
-                    self.vreg_in_preg[i]
-                ));
-            }
-        }
-        trace!("vreg_in_preg: {:?}", v);
-        trace!("Int LRU: {:?}", self.lrus[RegClass::Int]);
-        trace!("Float LRU: {:?}", self.lrus[RegClass::Float]);
-        trace!("Vector LRU: {:?}", self.lrus[RegClass::Vector]);
-        trace!("");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn log_post_inst_processing_state(&self, inst: Inst) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn alloc_block(&mut self, block: Block) -> Result<(), RegAllocError> {
         trace!("{:?} start", block);

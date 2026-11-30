@@ -102,9 +102,9 @@ pub struct CompileError<'a> {
 // By default, have `CompileError` be displayed as the internal error, and let consumers care if
 // they want to use the func field for adding details.
 impl<'a> core::fmt::Debug for CompileError<'a> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A convenient alias for a `Result` that uses `CompileError` as the error type.

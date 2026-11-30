@@ -30,11 +30,11 @@ where
     /// let debug_aranges =
     ///     DebugAranges::new(read_debug_aranges_section(), LittleEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        DebugAranges {
-            section: EndianSlice::new(section, endian),
-        }
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<R: Reader> DebugAranges<R> {
@@ -65,9 +65,9 @@ impl<T> DebugAranges<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAranges<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugAranges<R> {
@@ -119,9 +119,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for ArangeHeaderIter<R> {
     type Item = ArangeHeader<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        ArangeHeaderIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A header for a set of entries in the `.debug_arange` section.
@@ -205,15 +205,15 @@ where
 
     /// Return the length of this set of entries, including the header.
     #[inline]
-    pub fn length(&self) -> Offset {
-        self.length
-    }
+    pub fn length(&self) -> Offset { unreachable!() 
+
+}
 
     /// Return the encoding parameters for this set of entries.
     #[inline]
-    pub fn encoding(&self) -> Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Return the offset into the .debug_info section for this set of arange entries.
     #[inline]
@@ -308,9 +308,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for ArangeEntryIter<R> {
     type Item = ArangeEntry;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        ArangeEntryIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A single parsed arange.
@@ -346,9 +346,9 @@ impl ArangeEntry {
 
     /// Return the beginning address of this arange.
     #[inline]
-    pub fn address(&self) -> u64 {
-        self.range.begin
-    }
+    pub fn address(&self) -> u64 { unreachable!() 
+
+}
 
     /// Return the length of this arange.
     #[inline]

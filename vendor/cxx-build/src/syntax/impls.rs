@@ -6,23 +6,23 @@ use std::mem;
 use std::ops::{Deref, DerefMut};
 
 impl PartialEq for Include {
-    fn eq(&self, other: &Self) -> bool {
-        let Include {
-            cfg: _,
-            path,
-            kind,
-            begin_span: _,
-            end_span: _,
-        } = self;
-        let Include {
-            cfg: _,
-            path: path2,
-            kind: kind2,
-            begin_span: _,
-            end_span: _,
-        } = other;
-        path == path2 && kind == kind2
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for ExternFn {
@@ -34,9 +34,9 @@ impl Deref for ExternFn {
 }
 
 impl DerefMut for ExternFn {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.sig
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl Hash for Type {
@@ -195,23 +195,23 @@ impl Hash for Ref {
 impl Eq for Ptr {}
 
 impl PartialEq for Ptr {
-    fn eq(&self, other: &Ptr) -> bool {
-        let Ptr {
-            star: _,
-            mutable,
-            inner,
-            mutability: _,
-            constness: _,
-        } = self;
-        let Ptr {
-            star: _,
-            mutable: mutable2,
-            inner: inner2,
-            mutability: _,
-            constness: _,
-        } = other;
-        mutable == mutable2 && inner == inner2
-    }
+    fn eq(&self, other: &Ptr) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Hash for Ptr {
@@ -271,23 +271,23 @@ impl Hash for SliceRef {
 impl Eq for Array {}
 
 impl PartialEq for Array {
-    fn eq(&self, other: &Self) -> bool {
-        let Array {
-            bracket: _,
-            inner,
-            semi_token: _,
-            len,
-            len_token: _,
-        } = self;
-        let Array {
-            bracket: _,
-            inner: inner2,
-            semi_token: _,
-            len: len2,
-            len_token: _,
-        } = other;
-        inner == inner2 && len == len2
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Hash for Array {

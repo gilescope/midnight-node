@@ -104,56 +104,56 @@ where
     C: cfg::Config,
 {
     /// Remove an item on the shard's local thread.
-    pub(crate) fn take_local(&self, idx: usize) -> Option<T> {
-        debug_assert_eq_in_drop!(Tid::<C>::from_packed(idx).as_usize(), self.tid);
-        let (addr, page_index) = page::indices::<C>(idx);
+    pub(crate) fn take_local(&self, idx: usize) -> Option<T> { unreachable!() 
 
-        test_println!("-> remove_local {:?}", addr);
 
-        self.shared
-            .get(page_index)?
-            .take(addr, C::unpack_gen(idx), self.local(page_index))
-    }
+
+
+
+
+
+
+}
 
     /// Remove an item, while on a different thread from the shard's local thread.
-    pub(crate) fn take_remote(&self, idx: usize) -> Option<T> {
-        debug_assert_eq_in_drop!(Tid::<C>::from_packed(idx).as_usize(), self.tid);
-        debug_assert!(Tid::<C>::current().as_usize() != self.tid);
+    pub(crate) fn take_remote(&self, idx: usize) -> Option<T> { unreachable!() 
 
-        let (addr, page_index) = page::indices::<C>(idx);
 
-        test_println!("-> take_remote {:?}; page {:?}", addr, page_index);
 
-        let shared = self.shared.get(page_index)?;
-        shared.take(addr, C::unpack_gen(idx), shared.free_list())
-    }
 
-    pub(crate) fn remove_local(&self, idx: usize) -> bool {
-        debug_assert_eq_in_drop!(Tid::<C>::from_packed(idx).as_usize(), self.tid);
-        let (addr, page_index) = page::indices::<C>(idx);
 
-        if page_index >= self.shared.len() {
-            return false;
-        }
 
-        self.shared[page_index].remove(addr, C::unpack_gen(idx), self.local(page_index))
-    }
 
-    pub(crate) fn remove_remote(&self, idx: usize) -> bool {
-        debug_assert_eq_in_drop!(Tid::<C>::from_packed(idx).as_usize(), self.tid);
-        let (addr, page_index) = page::indices::<C>(idx);
 
-        if page_index >= self.shared.len() {
-            return false;
-        }
 
-        let shared = &self.shared[page_index];
-        shared.remove(addr, C::unpack_gen(idx), shared.free_list())
-    }
+}
 
-    pub(crate) fn iter(&self) -> std::slice::Iter<'_, page::Shared<Option<T>, C>> {
-        self.shared.iter()
-    }
+    pub(crate) fn remove_local(&self, idx: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn remove_remote(&self, idx: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn iter(&self) -> std::slice::Iter<'_, page::Shared<Option<T>, C>> { unreachable!() 
+
+}
 }
 
 impl<T, C> Shard<T, C>
@@ -254,13 +254,13 @@ where
 }
 
 impl<T: fmt::Debug, C: cfg::Config> fmt::Debug for Shard<T, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut d = f.debug_struct("Shard");
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(debug_assertions)]
-        d.field("tid", &self.tid);
-        d.field("shared", &self.shared).finish()
-    }
+
+
+
+
+}
 }
 
 // === impl Array ===
@@ -322,12 +322,12 @@ where
         (tid, shard)
     }
 
-    pub(crate) fn iter_mut(&mut self) -> IterMut<'_, T, C> {
-        test_println!("Array::iter_mut");
-        let max = self.max.load(Acquire);
-        test_println!("-> highest index={}", max);
-        IterMut(self.shards[0..=max].iter_mut())
-    }
+    pub(crate) fn iter_mut(&mut self) -> IterMut<'_, T, C> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, C: cfg::Config> Drop for Array<T, C> {
@@ -352,19 +352,19 @@ impl<T, C: cfg::Config> Drop for Array<T, C> {
 }
 
 impl<T: fmt::Debug, C: cfg::Config> fmt::Debug for Array<T, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let max = self.max.load(Acquire);
-        let mut set = f.debug_map();
-        for shard in &self.shards[0..=max] {
-            let ptr = shard.0.load(Acquire);
-            if let Some(shard) = ptr::NonNull::new(ptr) {
-                set.entry(&format_args!("{:p}", ptr), unsafe { shard.as_ref() });
-            } else {
-                set.entry(&format_args!("{:p}", ptr), &());
-            }
-        }
-        set.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl Ptr ===
@@ -414,19 +414,19 @@ where
     C: cfg::Config + 'a,
 {
     type Item = &'a Shard<T, C>;
-    fn next(&mut self) -> Option<Self::Item> {
-        test_println!("IterMut::next");
-        loop {
-            // Skip over empty indices if they are less than the highest
-            // allocated shard. Some threads may have accessed the slab
-            // (generating a thread ID) but never actually inserted data, so
-            // they may have never allocated a shard.
-            let next = self.0.next();
-            test_println!("-> next.is_some={}", next.is_some());
-            if let Some(shard) = next?.load(Acquire) {
-                test_println!("-> done");
-                return Some(shard);
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

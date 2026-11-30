@@ -398,9 +398,9 @@ where
     ///
     /// [`poll_ready`]: #method.poll_ready
     /// [module]: index.html
-    pub fn ready(self) -> ReadySendRequest<B> {
-        ReadySendRequest { inner: Some(self) }
-    }
+    pub fn ready(self) -> ReadySendRequest<B> { unreachable!() 
+
+}
 
     /// Sends a HTTP/2 request to the server.
     ///
@@ -544,40 +544,40 @@ where
     ///
     /// [1]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
     /// [2]: https://datatracker.ietf.org/doc/html/rfc8441#section-3
-    pub fn is_extended_connect_protocol_enabled(&self) -> bool {
-        self.inner.is_extended_connect_protocol_enabled()
-    }
+    pub fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the current max send streams
-    pub fn current_max_send_streams(&self) -> usize {
-        self.inner.current_max_send_streams()
-    }
+    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the current max recv streams
-    pub fn current_max_recv_streams(&self) -> usize {
-        self.inner.current_max_recv_streams()
-    }
+    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<B> fmt::Debug for SendRequest<B>
 where
     B: Buf,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("SendRequest").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<B> Clone for SendRequest<B>
 where
     B: Buf,
 {
-    fn clone(&self) -> Self {
-        SendRequest {
-            inner: self.inner.clone(),
-            pending: None,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "unstable")]
@@ -589,18 +589,18 @@ where
     ///
     /// An active stream is a stream that has not yet transitioned to a closed
     /// state.
-    pub fn num_active_streams(&self) -> usize {
-        self.inner.num_active_streams()
-    }
+    pub fn num_active_streams(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of streams that are held in memory.
     ///
     /// A wired stream is a stream that is either active or is closed but must
     /// stay in memory for some reason. For example, there are still outstanding
     /// userspace handles pointing to the slot.
-    pub fn num_wired_streams(&self) -> usize {
-        self.inner.num_wired_streams()
-    }
+    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 // ===== impl ReadySendRequest =====
@@ -611,16 +611,16 @@ where
 {
     type Output = Result<SendRequest<B>, crate::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match &mut self.inner {
-            Some(send_request) => {
-                ready!(send_request.poll_ready(cx))?;
-            }
-            None => panic!("called `poll` after future completed"),
-        }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        Poll::Ready(Ok(self.inner.take().unwrap()))
-    }
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Builder =====
@@ -991,10 +991,10 @@ impl Builder {
     /// #
     /// # pub fn main() {}
     /// ```
-    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self {
-        self.reset_stream_duration = dur;
-        self
-    }
+    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum number of local resets due to protocol errors made by the remote end.
     ///
@@ -1147,14 +1147,14 @@ impl Builder {
 
     /// Sets the first stream ID to something other than 1.
     #[cfg(feature = "unstable")]
-    pub fn initial_stream_id(&mut self, stream_id: u32) -> &mut Self {
-        self.stream_id = stream_id.into();
-        assert!(
-            self.stream_id.is_client_initiated(),
-            "stream id must be odd"
-        );
-        self
-    }
+    pub fn initial_stream_id(&mut self, stream_id: u32) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a new configured HTTP/2 client backed by `io`.
     ///
@@ -1273,12 +1273,12 @@ impl Default for Builder {
 pub async fn handshake<T>(io: T) -> Result<(SendRequest<Bytes>, Connection<T, Bytes>), crate::Error>
 where
     T: AsyncRead + AsyncWrite + Unpin,
-{
-    let builder = Builder::new();
-    builder
-        .handshake(io)
-        .instrument(tracing::trace_span!("client_handshake"))
-        .await
+{ unreachable!() 
+
+
+
+
+
 }
 
 // ===== impl Connection =====
@@ -1409,9 +1409,9 @@ where
     /// remote.
     ///
     /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    pub fn max_concurrent_send_streams(&self) -> usize {
-        self.inner.max_send_streams()
-    }
+    pub fn max_concurrent_send_streams(&self) -> usize { unreachable!() 
+
+}
     /// Returns the maximum number of concurrent streams that may be initiated
     /// by the server on this connection.
     ///
@@ -1423,9 +1423,9 @@ where
     ///
     /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
     /// [2]: ../struct.Builder.html#method.max_concurrent_streams
-    pub fn max_concurrent_recv_streams(&self) -> usize {
-        self.inner.max_recv_streams()
-    }
+    pub fn max_concurrent_recv_streams(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, B> Future for Connection<T, B>
@@ -1458,9 +1458,9 @@ where
     T: fmt::Debug,
     B: fmt::Debug + Buf,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.inner, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl ResponseFuture =====
@@ -1482,9 +1482,9 @@ impl ResponseFuture {
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId {
-        crate::StreamId::from_internal(self.inner.stream_id())
-    }
+    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
+
+}
 
     /// Polls for informational responses (1xx status codes).
     ///
@@ -1497,9 +1497,9 @@ impl ResponseFuture {
     pub fn poll_informational(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Response<()>, crate::Error>>> {
-        self.inner.poll_informational(cx).map_err(Into::into)
-    }
+    ) -> Poll<Option<Result<Response<()>, crate::Error>>> { unreachable!() 
+
+}
 
     /// Returns a stream of PushPromises
     ///
@@ -1507,74 +1507,74 @@ impl ResponseFuture {
     ///
     /// If this method has been called before
     /// or the stream was itself was pushed
-    pub fn push_promises(&mut self) -> PushPromises {
-        if self.push_promise_consumed {
-            panic!("Reference to push promises stream taken!");
-        }
-        self.push_promise_consumed = true;
-        PushPromises {
-            inner: self.inner.clone(),
-        }
-    }
+    pub fn push_promises(&mut self) -> PushPromises { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl PushPromises =====
 
 impl PushPromises {
     /// Get the next `PushPromise`.
-    pub async fn push_promise(&mut self) -> Option<Result<PushPromise, crate::Error>> {
-        crate::poll_fn(move |cx| self.poll_push_promise(cx)).await
-    }
+    pub async fn push_promise(&mut self) -> Option<Result<PushPromise, crate::Error>> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub fn poll_push_promise(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<PushPromise, crate::Error>>> {
-        match self.inner.poll_pushed(cx) {
-            Poll::Ready(Some(Ok((request, response)))) => {
-                let response = PushedResponseFuture {
-                    inner: ResponseFuture {
-                        inner: response,
-                        push_promise_consumed: false,
-                    },
-                };
-                Poll::Ready(Some(Ok(PushPromise { request, response })))
-            }
-            Poll::Ready(Some(Err(e))) => Poll::Ready(Some(Err(e.into()))),
-            Poll::Ready(None) => Poll::Ready(None),
-            Poll::Pending => Poll::Pending,
-        }
-    }
+    ) -> Poll<Option<Result<PushPromise, crate::Error>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "stream")]
 impl futures_core::Stream for PushPromises {
     type Item = Result<PushPromise, crate::Error>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.poll_push_promise(cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 // ===== impl PushPromise =====
 
 impl PushPromise {
     /// Returns a reference to the push promise's request headers.
-    pub fn request(&self) -> &Request<()> {
-        &self.request
-    }
+    pub fn request(&self) -> &Request<()> { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the push promise's request headers.
-    pub fn request_mut(&mut self) -> &mut Request<()> {
-        &mut self.request
-    }
+    pub fn request_mut(&mut self) -> &mut Request<()> { unreachable!() 
+
+}
 
     /// Consumes `self`, returning the push promise's request headers and
     /// response future.
-    pub fn into_parts(self) -> (Request<()>, PushedResponseFuture) {
-        (self.request, self.response)
-    }
+    pub fn into_parts(self) -> (Request<()>, PushedResponseFuture) { unreachable!() 
+
+}
 }
 
 // ===== impl PushedResponseFuture =====
@@ -1582,9 +1582,9 @@ impl PushPromise {
 impl Future for PushedResponseFuture {
     type Output = Result<Response<RecvStream>, crate::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.inner).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl PushedResponseFuture {
@@ -1593,9 +1593,9 @@ impl PushedResponseFuture {
     /// # Panics
     ///
     /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId {
-        self.inner.stream_id()
-    }
+    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
+
+}
 }
 
 // ===== impl Peer =====

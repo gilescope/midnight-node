@@ -138,24 +138,24 @@ mod feat_zlib_rs {
     struct ZlibRsDecompressor;
 
     impl CertDecompressor for ZlibRsDecompressor {
-        fn decompress(&self, input: &[u8], output: &mut [u8]) -> Result<(), DecompressionFailed> {
-            // `Inflate` rather than `decompress_slice()`, because the latter does not
-            // report how much of `input` the stream used: see `total_in()` below.
-            let mut state = Inflate::new(true, ZLIB_WINDOW_BITS);
-            match state.decompress(input, output, InflateFlush::Finish) {
-                Ok(Status::StreamEnd)
-                    if state.total_in() == input.len() as u64
-                        && state.total_out() == output.len() as u64 =>
-                {
-                    Ok(())
-                }
-                _ => Err(DecompressionFailed),
-            }
-        }
+        fn decompress(&self, input: &[u8], output: &mut [u8]) -> Result<(), DecompressionFailed> { unreachable!() 
 
-        fn algorithm(&self) -> CertificateCompressionAlgorithm {
-            CertificateCompressionAlgorithm::Zlib
-        }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn algorithm(&self) -> CertificateCompressionAlgorithm { unreachable!() 
+
+}
     }
 
     /// A certificate compressor for the Zlib algorithm using the `zlib-rs` crate.
@@ -169,25 +169,25 @@ mod feat_zlib_rs {
             &self,
             input: Vec<u8>,
             level: CompressionLevel,
-        ) -> Result<Vec<u8>, CompressionFailed> {
-            let mut output = alloc::vec![0u8; compress_bound(input.len())];
-            let config = match level {
-                CompressionLevel::Interactive => DeflateConfig::default(),
-                CompressionLevel::Amortized => DeflateConfig::best_compression(),
-            };
-            let (output_filled, rc) = compress_slice(&mut output, &input, config);
-            if rc != ReturnCode::Ok {
-                return Err(CompressionFailed);
-            }
+        ) -> Result<Vec<u8>, CompressionFailed> { unreachable!() 
 
-            let used = output_filled.len();
-            output.truncate(used);
-            Ok(output)
-        }
 
-        fn algorithm(&self) -> CertificateCompressionAlgorithm {
-            CertificateCompressionAlgorithm::Zlib
-        }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn algorithm(&self) -> CertificateCompressionAlgorithm { unreachable!() 
+
+}
     }
 
     /// Largest LZ77 window, matching `InflateConfig::default()`.
@@ -213,33 +213,33 @@ mod feat_brotli {
     struct BrotliDecompressor;
 
     impl CertDecompressor for BrotliDecompressor {
-        fn decompress(&self, input: &[u8], output: &mut [u8]) -> Result<(), DecompressionFailed> {
-            let mut state = BrotliState::new_strict(
-                StandardAlloc::default(),
-                StandardAlloc::default(),
-                StandardAlloc::default(),
-            );
-            let (mut available_in, mut input_offset) = (input.len(), 0);
-            let (mut available_out, mut output_offset, mut total_out) = (output.len(), 0, 0);
+        fn decompress(&self, input: &[u8], output: &mut [u8]) -> Result<(), DecompressionFailed> { unreachable!() 
 
-            match BrotliDecompressStream(
-                &mut available_in,
-                &mut input_offset,
-                input,
-                &mut available_out,
-                &mut output_offset,
-                output,
-                &mut total_out,
-                &mut state,
-            ) {
-                BrotliResult::ResultSuccess if available_out == 0 && available_in == 0 => Ok(()),
-                _ => Err(DecompressionFailed),
-            }
-        }
 
-        fn algorithm(&self) -> CertificateCompressionAlgorithm {
-            CertificateCompressionAlgorithm::Brotli
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn algorithm(&self) -> CertificateCompressionAlgorithm { unreachable!() 
+
+}
     }
 
     /// A certificate compressor for the brotli algorithm using the `brotli` crate.
@@ -253,22 +253,22 @@ mod feat_brotli {
             &self,
             input: Vec<u8>,
             level: CompressionLevel,
-        ) -> Result<Vec<u8>, CompressionFailed> {
-            let quality = match level {
-                CompressionLevel::Interactive => QUALITY_FAST,
-                CompressionLevel::Amortized => QUALITY_SLOW,
-            };
-            let output = Cursor::new(Vec::with_capacity(input.len() / 2));
-            let mut compressor = brotli::CompressorWriter::new(output, BUFFER_SIZE, quality, LGWIN);
-            compressor
-                .write_all(&input)
-                .map_err(|_| CompressionFailed)?;
-            Ok(compressor.into_inner().into_inner())
-        }
+        ) -> Result<Vec<u8>, CompressionFailed> { unreachable!() 
 
-        fn algorithm(&self) -> CertificateCompressionAlgorithm {
-            CertificateCompressionAlgorithm::Brotli
-        }
+
+
+
+
+
+
+
+
+
+}
+
+        fn algorithm(&self) -> CertificateCompressionAlgorithm { unreachable!() 
+
+}
     }
 
     /// Brotli buffer size.

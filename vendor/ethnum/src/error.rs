@@ -29,8 +29,8 @@ const fn i8_parse_error(s: &str) -> ParseIntError {
 }
 
 /// Returns a `TryFromIntError`.
-pub fn tfie() -> TryFromIntError {
-    u8::try_from(-1i8).unwrap_err()
+pub fn tfie() -> TryFromIntError { unreachable!() 
+
 }
 
 #[cfg(test)]

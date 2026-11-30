@@ -192,9 +192,9 @@ where
 	T: ?Sized,
 	T: NetworkSigner,
 {
-	fn sign_with_local_identity(&self, msg: Vec<u8>) -> Result<Signature, SigningError> {
-		T::sign_with_local_identity(self, msg)
-	}
+	fn sign_with_local_identity(&self, msg: Vec<u8>) -> Result<Signature, SigningError> { unreachable!() 
+
+}
 
 	fn verify(
 		&self,
@@ -202,9 +202,9 @@ where
 		public_key: &Vec<u8>,
 		signature: &Vec<u8>,
 		message: &Vec<u8>,
-	) -> Result<bool, String> {
-		T::verify(self, peer_id, public_key, signature, message)
-	}
+	) -> Result<bool, String> { unreachable!() 
+
+}
 }
 
 /// Provides access to the networking DHT.
@@ -247,21 +247,21 @@ where
 	T: ?Sized,
 	T: NetworkDHTProvider,
 {
-	fn find_closest_peers(&self, target: PeerId) {
-		T::find_closest_peers(self, target)
-	}
+	fn find_closest_peers(&self, target: PeerId) { unreachable!() 
 
-	fn get_value(&self, key: &KademliaKey) {
-		T::get_value(self, key)
-	}
+}
 
-	fn put_value(&self, key: KademliaKey, value: Vec<u8>) {
-		T::put_value(self, key, value)
-	}
+	fn get_value(&self, key: &KademliaKey) { unreachable!() 
 
-	fn put_record_to(&self, record: Record, peers: HashSet<PeerId>, update_local_storage: bool) {
-		T::put_record_to(self, record, peers, update_local_storage)
-	}
+}
+
+	fn put_value(&self, key: KademliaKey, value: Vec<u8>) { unreachable!() 
+
+}
+
+	fn put_record_to(&self, record: Record, peers: HashSet<PeerId>, update_local_storage: bool) { unreachable!() 
+
+}
 
 	fn store_record(
 		&self,
@@ -269,21 +269,21 @@ where
 		value: Vec<u8>,
 		publisher: Option<PeerId>,
 		expires: Option<Instant>,
-	) {
-		T::store_record(self, key, value, publisher, expires)
-	}
+	) { unreachable!() 
 
-	fn start_providing(&self, key: KademliaKey) {
-		T::start_providing(self, key)
-	}
+}
 
-	fn stop_providing(&self, key: KademliaKey) {
-		T::stop_providing(self, key)
-	}
+	fn start_providing(&self, key: KademliaKey) { unreachable!() 
 
-	fn get_providers(&self, key: KademliaKey) {
-		T::get_providers(self, key)
-	}
+}
+
+	fn stop_providing(&self, key: KademliaKey) { unreachable!() 
+
+}
+
+	fn get_providers(&self, key: KademliaKey) { unreachable!() 
+
+}
 }
 
 /// Provides an ability to set a fork sync request for a particular block.
@@ -354,9 +354,9 @@ where
 	where
 		'life0: 'async_trait,
 		Self: 'async_trait,
-	{
-		T::network_state(self)
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Provides low-level API for manipulating network peers.

@@ -38,8 +38,8 @@ use alloc::sync::Arc;
 /// be returned.
 ///
 /// [js]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/validate
-pub fn validate(bytes: &[u8]) -> Result<Types> {
-    Validator::new().validate_all(bytes)
+pub fn validate(bytes: &[u8]) -> Result<Types> { unreachable!() 
+
 }
 
 #[test]
@@ -447,39 +447,39 @@ impl Validator {
     /// # }
     /// # foo().unwrap()
     /// ```
-    pub fn reset(&mut self) {
-        let Validator {
-            // Not changing the identifier; users should be able to observe that
-            // they are using the same validation context, even after resetting.
-            id: _,
+    pub fn reset(&mut self) { unreachable!() 
 
-            // Don't mess with `types`, we specifically want to reuse canonicalization.
-            types: _,
 
-            // Also leave features as they are. While this is perhaps not
-            // strictly necessary, it helps us avoid weird bugs where we have
-            // different views of what is or is not a valid type at different
-            // times, despite using the same `TypeList` and hash consing
-            // context, and therefore there could be moments in time where we
-            // have "invalid" types inside our current types list.
-            features: _,
 
-            state,
-            module,
-            #[cfg(feature = "component-model")]
-            components,
-        } = self;
 
-        assert!(
-            matches!(state, State::End) || matches!(state, State::Unparsed(None)),
-            "cannot reset a validator that did not successfully complete validation"
-        );
-        assert!(module.is_none());
-        #[cfg(feature = "component-model")]
-        assert!(components.is_empty());
 
-        *state = State::default();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get this validator's unique identifier.
     ///
@@ -499,35 +499,35 @@ impl Validator {
     ///
     /// Upon success, the type information for the top-level module or component
     /// will be returned.
-    pub fn validate_all(&mut self, bytes: &[u8]) -> Result<Types> {
-        let mut functions_to_validate = Vec::new();
-        let mut last_types = None;
-        let mut parser = Parser::new(0);
-        let _ = &mut parser;
-        #[cfg(feature = "features")]
-        parser.set_features(self.features);
-        for payload in parser.parse_all(bytes) {
-            match self.payload(&payload?)? {
-                ValidPayload::Func(a, b) => {
-                    functions_to_validate.push((a, b));
-                }
-                ValidPayload::End(types) => {
-                    // Only the last (top-level) type information will be returned
-                    last_types = Some(types);
-                }
-                _ => {}
-            }
-        }
+    pub fn validate_all(&mut self, bytes: &[u8]) -> Result<Types> { unreachable!() 
 
-        let mut allocs = FuncValidatorAllocations::default();
-        for (func, body) in functions_to_validate {
-            let mut validator = func.into_validator(allocs);
-            validator.validate(&body)?;
-            allocs = validator.into_allocations();
-        }
 
-        Ok(last_types.unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the types known by the validator so far within the
     /// module/component `level` modules/components up from the

@@ -77,42 +77,42 @@ impl Value for PgValue {
     type Database = Postgres;
 
     #[inline]
-    fn as_ref(&self) -> PgValueRef<'_> {
-        PgValueRef {
-            value: self.value.as_deref(),
-            row: None,
-            type_info: self.type_info.clone(),
-            format: self.format,
-        }
-    }
+    fn as_ref(&self) -> PgValueRef<'_> { unreachable!() 
 
-    fn type_info(&self) -> Cow<'_, PgTypeInfo> {
-        Cow::Borrowed(&self.type_info)
-    }
 
-    fn is_null(&self) -> bool {
-        self.value.is_none()
-    }
+
+
+
+
+}
+
+    fn type_info(&self) -> Cow<'_, PgTypeInfo> { unreachable!() 
+
+}
+
+    fn is_null(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r> ValueRef<'r> for PgValueRef<'r> {
     type Database = Postgres;
 
-    fn to_owned(&self) -> PgValue {
-        let value = match (self.row, self.value) {
-            (Some(row), Some(value)) => Some(row.slice_ref(value)),
+    fn to_owned(&self) -> PgValue { unreachable!() 
 
-            (None, Some(value)) => Some(Bytes::copy_from_slice(value)),
 
-            _ => None,
-        };
 
-        PgValue {
-            value,
-            format: self.format,
-            type_info: self.type_info.clone(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn type_info(&self) -> Cow<'_, PgTypeInfo> {
         Cow::Borrowed(&self.type_info)

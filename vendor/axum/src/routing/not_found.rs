@@ -24,11 +24,11 @@ where
     type Future = std::future::Ready<Result<Response, Self::Error>>;
 
     #[inline]
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, _req: Request<B>) -> Self::Future {
-        ready(Ok(StatusCode::NOT_FOUND.into_response()))
-    }
+}
+
+    fn call(&mut self, _req: Request<B>) -> Self::Future { unreachable!() 
+
+}
 }

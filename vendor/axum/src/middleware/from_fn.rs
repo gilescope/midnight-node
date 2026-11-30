@@ -111,8 +111,8 @@ use crate::{
 ///
 /// [extractors]: crate::extract::FromRequest
 /// [`State`]: crate::extract::State
-pub fn from_fn<F, T>(f: F) -> FromFnLayer<F, (), T> {
-    from_fn_with_state((), f)
+pub fn from_fn<F, T>(f: F) -> FromFnLayer<F, (), T> { unreachable!() 
+
 }
 
 /// Create a middleware from an async function with the given state.
@@ -161,12 +161,12 @@ pub fn from_fn<F, T>(f: F) -> FromFnLayer<F, (), T> {
 ///     .with_state(state);
 /// # let _: axum::Router = app;
 /// ```
-pub fn from_fn_with_state<F, S, T>(state: S, f: F) -> FromFnLayer<F, S, T> {
-    FromFnLayer {
-        f,
-        state,
-        _extractor: PhantomData,
-    }
+pub fn from_fn_with_state<F, S, T>(state: S, f: F) -> FromFnLayer<F, S, T> { unreachable!() 
+
+
+
+
+
 }
 
 /// A [`tower::Layer`] from an async function.
@@ -186,13 +186,13 @@ where
     F: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, I, F, T> Layer<I> for FromFnLayer<F, S, T>
@@ -202,27 +202,27 @@ where
 {
     type Service = FromFn<F, S, I, T>;
 
-    fn layer(&self, inner: I) -> Self::Service {
-        FromFn {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            inner,
-            _extractor: PhantomData,
-        }
-    }
+    fn layer(&self, inner: I) -> Self::Service { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F, S, T> fmt::Debug for FromFnLayer<F, S, T>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FromFnLayer")
-            // Write out the type name, without quoting it as `&type_name::<F>()` would
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A middleware created from an async function.
@@ -241,14 +241,14 @@ where
     I: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            inner: self.inner.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_service {
@@ -324,13 +324,13 @@ where
     S: fmt::Debug,
     I: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FromFnLayer")
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("inner", &self.inner)
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The remainder of a middleware stack, including the handler.
@@ -341,12 +341,12 @@ pub struct Next {
 
 impl Next {
     /// Execute the remaining middleware stack.
-    pub async fn run(mut self, req: Request) -> Response {
-        match self.inner.call(req).await {
-            Ok(res) => res,
-            Err(err) => match err {},
-        }
-    }
+    pub async fn run(mut self, req: Request) -> Response { unreachable!() 
+
+
+
+
+}
 }
 
 impl Service<Request> for Next {
@@ -354,13 +354,13 @@ impl Service<Request> for Next {
     type Error = Infallible;
     type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request) -> Self::Future {
-        self.inner.call(req)
-    }
+}
+
+    fn call(&mut self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// Response future for [`FromFn`].
@@ -371,15 +371,15 @@ pub struct ResponseFuture {
 impl Future for ResponseFuture {
     type Output = Result<Response, Infallible>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.inner.as_mut().poll(cx).map(Ok)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ResponseFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ResponseFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

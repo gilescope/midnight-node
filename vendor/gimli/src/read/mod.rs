@@ -630,9 +630,9 @@ impl error::Error for Error {}
 
 #[cfg(feature = "std")]
 impl From<io::Error> for Error {
-    fn from(_: io::Error) -> Self {
-        Error::Io
-    }
+    fn from(_: io::Error) -> Self { unreachable!() 
+
+}
 }
 
 /// The result of a parse.
@@ -655,21 +655,21 @@ pub trait Section<R>: From<R> {
     fn id() -> SectionId;
 
     /// Returns the ELF section name for this type.
-    fn section_name() -> &'static str {
-        Self::id().name()
-    }
+    fn section_name() -> &'static str { unreachable!() 
+
+}
 
     /// Returns the ELF section name (if any) for this type when used in a dwo
     /// file.
-    fn dwo_section_name() -> Option<&'static str> {
-        Self::id().dwo_name()
-    }
+    fn dwo_section_name() -> Option<&'static str> { unreachable!() 
+
+}
 
     /// Returns the XCOFF section name (if any) for this type when used in a XCOFF
     /// file.
-    fn xcoff_section_name() -> Option<&'static str> {
-        Self::id().xcoff_name()
-    }
+    fn xcoff_section_name() -> Option<&'static str> { unreachable!() 
+
+}
 
     /// Try to load the section using the given loader function.
     fn load<F, E>(f: F) -> core::result::Result<Self, E>
@@ -700,11 +700,11 @@ pub trait Section<R>: From<R> {
     fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)>
     where
         R: Reader,
-    {
-        self.reader()
-            .lookup_offset_id(id)
-            .map(|offset| (Self::id(), offset))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Register {

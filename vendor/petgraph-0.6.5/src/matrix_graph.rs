@@ -57,25 +57,25 @@ pub trait Nullable: Default + Into<Option<<Self as Nullable>::Wrapped>> + privat
     fn as_mut(&mut self) -> Option<&mut Self::Wrapped>;
 
     #[doc(hidden)]
-    fn is_null(&self) -> bool {
-        self.as_ref().is_none()
-    }
+    fn is_null(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Nullable for Option<T> {
     type Wrapped = T;
 
-    fn new(value: T) -> Self {
-        Some(value)
-    }
+    fn new(value: T) -> Self { unreachable!() 
 
-    fn as_ref(&self) -> Option<&Self::Wrapped> {
-        self.as_ref()
-    }
+}
 
-    fn as_mut(&mut self) -> Option<&mut Self::Wrapped> {
-        self.as_mut()
-    }
+    fn as_ref(&self) -> Option<&Self::Wrapped> { unreachable!() 
+
+}
+
+    fn as_mut(&mut self) -> Option<&mut Self::Wrapped> { unreachable!() 
+
+}
 }
 
 /// `NotZero` is used to optimize the memory usage of edge weights `E` in a
@@ -88,9 +88,9 @@ impl<T> Nullable for Option<T> {
 pub struct NotZero<T>(T);
 
 impl<T: Zero> Default for NotZero<T> {
-    fn default() -> Self {
-        NotZero(T::zero())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Zero> Nullable for NotZero<T> {
@@ -98,44 +98,44 @@ impl<T: Zero> Nullable for NotZero<T> {
     type Wrapped = T;
 
     #[doc(hidden)]
-    fn new(value: T) -> Self {
-        assert!(!value.is_zero());
-        NotZero(value)
-    }
+    fn new(value: T) -> Self { unreachable!() 
+
+
+}
 
     // implemented here for optimization purposes
     #[doc(hidden)]
-    fn is_null(&self) -> bool {
-        self.0.is_zero()
-    }
+    fn is_null(&self) -> bool { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    fn as_ref(&self) -> Option<&Self::Wrapped> {
-        if !self.is_null() {
-            Some(&self.0)
-        } else {
-            None
-        }
-    }
+    fn as_ref(&self) -> Option<&Self::Wrapped> { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
-    fn as_mut(&mut self) -> Option<&mut Self::Wrapped> {
-        if !self.is_null() {
-            Some(&mut self.0)
-        } else {
-            None
-        }
-    }
+    fn as_mut(&mut self) -> Option<&mut Self::Wrapped> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Zero> From<NotZero<T>> for Option<T> {
-    fn from(not_zero: NotZero<T>) -> Self {
-        if !not_zero.is_null() {
-            Some(not_zero.0)
-        } else {
-            None
-        }
-    }
+    fn from(not_zero: NotZero<T>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Base trait for types that can be wrapped in a [`NotZero`](struct.NotZero.html).
@@ -181,8 +181,8 @@ not_zero_impls!(f32, f64);
 
 /// Short version of `NodeIndex::new` (with Ix = `DefaultIx`)
 #[inline]
-pub fn node_index(ax: usize) -> NodeIndex {
-    NodeIndex::new(ax)
+pub fn node_index(ax: usize) -> NodeIndex { unreachable!() 
+
 }
 
 /// `MatrixGraph<N, E, Ty, Null>` is a graph datastructure using an adjacency matrix
@@ -225,67 +225,67 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     MatrixGraph<N, E, Ty, Null, Ix>
 {
     /// Create a new `MatrixGraph` with estimated capacity for nodes.
-    pub fn with_capacity(node_capacity: usize) -> Self {
-        let mut m = Self {
-            node_adjacencies: vec![],
-            node_capacity: 0,
-            nodes: IdStorage::with_capacity(node_capacity),
-            nb_edges: 0,
-            ty: PhantomData,
-            ix: PhantomData,
-        };
+    pub fn with_capacity(node_capacity: usize) -> Self { unreachable!() 
 
-        debug_assert!(node_capacity <= <Ix as IndexType>::max().index());
-        if node_capacity > 0 {
-            m.extend_capacity_for_node(NodeIndex::new(node_capacity - 1), true);
-        }
 
-        m
-    }
 
-    #[inline]
-    fn to_edge_position(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Option<usize> {
-        if cmp::max(a.index(), b.index()) >= self.node_capacity {
-            return None;
-        }
-        Some(self.to_edge_position_unchecked(a, b))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn to_edge_position_unchecked(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> usize {
-        to_linearized_matrix_position::<Ty>(a.index(), b.index(), self.node_capacity)
-    }
+    fn to_edge_position(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Option<usize> { unreachable!() 
+
+
+
+
+}
+
+    #[inline]
+    fn to_edge_position_unchecked(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> usize { unreachable!() 
+
+}
 
     /// Remove all nodes and edges.
-    pub fn clear(&mut self) {
-        for edge in self.node_adjacencies.iter_mut() {
-            *edge = Default::default();
-        }
-        self.nodes.clear();
-        self.nb_edges = 0;
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the number of nodes (vertices) in the graph.
     ///
     /// Computes in **O(1)** time.
     #[inline]
-    pub fn node_count(&self) -> usize {
-        self.nodes.len()
-    }
+    pub fn node_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of edges in the graph.
     ///
     /// Computes in **O(1)** time.
     #[inline]
-    pub fn edge_count(&self) -> usize {
-        self.nb_edges
-    }
+    pub fn edge_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return whether the graph has directed edges or not.
     #[inline]
-    pub fn is_directed(&self) -> bool {
-        Ty::is_directed()
-    }
+    pub fn is_directed(&self) -> bool { unreachable!() 
+
+}
 
     /// Add a node (also called vertex) with associated data `weight` to the graph.
     ///
@@ -294,50 +294,50 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     /// Return the index of the new node.
     ///
     /// **Panics** if the MatrixGraph is at the maximum number of nodes for its index type.
-    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> {
-        NodeIndex::new(self.nodes.add(weight))
-    }
+    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> { unreachable!() 
+
+}
 
     /// Remove `a` from the graph.
     ///
     /// Computes in **O(V)** time, due to the removal of edges with other nodes.
     ///
     /// **Panics** if the node `a` does not exist.
-    pub fn remove_node(&mut self, a: NodeIndex<Ix>) -> N {
-        for id in self.nodes.iter_ids() {
-            let position = self.to_edge_position(a, NodeIndex::new(id));
-            if let Some(pos) = position {
-                self.node_adjacencies[pos] = Default::default();
-            }
+    pub fn remove_node(&mut self, a: NodeIndex<Ix>) -> N { unreachable!() 
 
-            if Ty::is_directed() {
-                let position = self.to_edge_position(NodeIndex::new(id), a);
-                if let Some(pos) = position {
-                    self.node_adjacencies[pos] = Default::default();
-                }
-            }
-        }
 
-        self.nodes.remove(a.index())
-    }
 
-    #[inline]
-    fn extend_capacity_for_node(&mut self, min_node: NodeIndex<Ix>, exact: bool) {
-        self.node_capacity = extend_linearized_matrix::<Ty, _>(
-            &mut self.node_adjacencies,
-            self.node_capacity,
-            min_node.index() + 1,
-            exact,
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn extend_capacity_for_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) {
-        let min_node = cmp::max(a, b);
-        if min_node.index() >= self.node_capacity {
-            self.extend_capacity_for_node(min_node, false);
-        }
-    }
+    fn extend_capacity_for_node(&mut self, min_node: NodeIndex<Ix>, exact: bool) { unreachable!() 
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn extend_capacity_for_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) { unreachable!() 
+
+
+
+
+}
 
     /// Update the edge from `a` to `b` to the graph, with its associated data `weight`.
     ///
@@ -347,15 +347,15 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     /// Computes in **O(|V|^2)** time, worst case (matrix needs to be re-allocated).
     ///
     /// **Panics** if any of the nodes don't exist.
-    pub fn update_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> Option<E> {
-        self.extend_capacity_for_edge(a, b);
-        let p = self.to_edge_position_unchecked(a, b);
-        let old_weight = mem::replace(&mut self.node_adjacencies[p], Null::new(weight));
-        if old_weight.is_null() {
-            self.nb_edges += 1;
-        }
-        old_weight.into()
-    }
+    pub fn update_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> Option<E> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add an edge from `a` to `b` to the graph, with its associated
     /// data `weight`.
@@ -368,80 +368,80 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     ///
     /// **Note:** `MatrixGraph` does not allow adding parallel (“duplicate”) edges. If you want to avoid
     /// this, use [`.update_edge(a, b, weight)`](#method.update_edge) instead.
-    pub fn add_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) {
-        let old_edge_id = self.update_edge(a, b, weight);
-        assert!(old_edge_id.is_none());
-    }
+    pub fn add_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) { unreachable!() 
+
+
+}
 
     /// Remove the edge from `a` to `b` to the graph.
     ///
     /// **Panics** if any of the nodes don't exist.
     /// **Panics** if no edge exists between `a` and `b`.
-    pub fn remove_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> E {
-        let p = self
-            .to_edge_position(a, b)
-            .expect("No edge found between the nodes.");
-        let old_weight = mem::take(&mut self.node_adjacencies[p]).into().unwrap();
-        let old_weight: Option<_> = old_weight.into();
-        self.nb_edges -= 1;
-        old_weight.unwrap()
-    }
+    pub fn remove_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> E { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return true if there is an edge between `a` and `b`.
     ///
     /// **Panics** if any of the nodes don't exist.
-    pub fn has_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool {
-        if let Some(p) = self.to_edge_position(a, b) {
-            return !self.node_adjacencies[p].is_null();
-        }
-        false
-    }
+    pub fn has_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Access the weight for node `a`.
     ///
     /// Also available with indexing syntax: `&graph[a]`.
     ///
     /// **Panics** if the node doesn't exist.
-    pub fn node_weight(&self, a: NodeIndex<Ix>) -> &N {
-        &self.nodes[a.index()]
-    }
+    pub fn node_weight(&self, a: NodeIndex<Ix>) -> &N { unreachable!() 
+
+}
 
     /// Access the weight for node `a`, mutably.
     ///
     /// Also available with indexing syntax: `&mut graph[a]`.
     ///
     /// **Panics** if the node doesn't exist.
-    pub fn node_weight_mut(&mut self, a: NodeIndex<Ix>) -> &mut N {
-        &mut self.nodes[a.index()]
-    }
+    pub fn node_weight_mut(&mut self, a: NodeIndex<Ix>) -> &mut N { unreachable!() 
+
+}
 
     /// Access the weight for edge `e`.
     ///
     /// Also available with indexing syntax: `&graph[e]`.
     ///
     /// **Panics** if no edge exists between `a` and `b`.
-    pub fn edge_weight(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> &E {
-        let p = self
-            .to_edge_position(a, b)
-            .expect("No edge found between the nodes.");
-        self.node_adjacencies[p]
-            .as_ref()
-            .expect("No edge found between the nodes.")
-    }
+    pub fn edge_weight(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> &E { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Access the weight for edge `e`, mutably.
     ///
     /// Also available with indexing syntax: `&mut graph[e]`.
     ///
     /// **Panics** if no edge exists between `a` and `b`.
-    pub fn edge_weight_mut(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> &mut E {
-        let p = self
-            .to_edge_position(a, b)
-            .expect("No edge found between the nodes.");
-        self.node_adjacencies[p]
-            .as_mut()
-            .expect("No edge found between the nodes.")
-    }
+    pub fn edge_weight_mut(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> &mut E { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return an iterator of all nodes with an edge starting from `a`.
     ///
@@ -450,13 +450,13 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is [`NodeIndex<Ix>`](../graph/struct.NodeIndex.html).
-    pub fn neighbors(&self, a: NodeIndex<Ix>) -> Neighbors<Ty, Null, Ix> {
-        Neighbors(Edges::on_columns(
-            a.index(),
-            &self.node_adjacencies,
-            self.node_capacity,
-        ))
-    }
+    pub fn neighbors(&self, a: NodeIndex<Ix>) -> Neighbors<Ty, Null, Ix> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return an iterator of all edges of `a`.
     ///
@@ -465,9 +465,9 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `(NodeIndex<Ix>, NodeIndex<Ix>, &E)`.
-    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<Ty, Null, Ix> {
-        Edges::on_columns(a.index(), &self.node_adjacencies, self.node_capacity)
-    }
+    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<Ty, Null, Ix> { unreachable!() 
+
+}
 
     /// Create a new `MatrixGraph` from an iterable of edges.
     ///
@@ -492,11 +492,11 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
         I::Item: IntoWeightedEdge<E>,
         <I::Item as IntoWeightedEdge<E>>::NodeId: Into<NodeIndex<Ix>>,
         N: Default,
-    {
-        let mut g = Self::default();
-        g.extend_with_edges(iterable);
-        g
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Extend the graph from an iterable of edges.
     ///
@@ -511,17 +511,17 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
         I::Item: IntoWeightedEdge<E>,
         <I::Item as IntoWeightedEdge<E>>::NodeId: Into<NodeIndex<Ix>>,
         N: Default,
-    {
-        for elt in iterable {
-            let (source, target, weight) = elt.into_weighted_edge();
-            let (source, target) = (source.into(), target.into());
-            let nx = cmp::max(source, target);
-            while nx.index() >= self.node_count() {
-                self.add_node(N::default());
-            }
-            self.add_edge(source, target, weight);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E, Null: Nullable<Wrapped = E>, Ix: IndexType> MatrixGraph<N, E, Directed, Null, Ix> {
@@ -538,17 +538,17 @@ impl<N, E, Null: Nullable<Wrapped = E>, Ix: IndexType> MatrixGraph<N, E, Directe
         &self,
         a: NodeIndex<Ix>,
         d: Direction,
-    ) -> Neighbors<Directed, Null, Ix> {
-        if d == Outgoing {
-            self.neighbors(a)
-        } else {
-            Neighbors(Edges::on_rows(
-                a.index(),
-                &self.node_adjacencies,
-                self.node_capacity,
-            ))
-        }
-    }
+    ) -> Neighbors<Directed, Null, Ix> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of all edges of `a`, in the specified direction.
     ///
@@ -557,13 +557,13 @@ impl<N, E, Null: Nullable<Wrapped = E>, Ix: IndexType> MatrixGraph<N, E, Directe
     ///
     /// Produces an empty iterator if the node `a` doesn't exist.<br>
     /// Iterator element type is `(NodeIndex<Ix>, NodeIndex<Ix>, &E)`.
-    pub fn edges_directed(&self, a: NodeIndex<Ix>, d: Direction) -> Edges<Directed, Null, Ix> {
-        if d == Outgoing {
-            self.edges(a)
-        } else {
-            Edges::on_rows(a.index(), &self.node_adjacencies, self.node_capacity)
-        }
-    }
+    pub fn edges_directed(&self, a: NodeIndex<Ix>, d: Direction) -> Edges<Directed, Null, Ix> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterator over the node identifiers of a graph.
@@ -579,23 +579,23 @@ pub struct NodeIdentifiers<'a, Ix> {
 }
 
 impl<'a, Ix: IndexType> NodeIdentifiers<'a, Ix> {
-    fn new(iter: IdIterator<'a>) -> Self {
-        Self {
-            iter,
-            ix: PhantomData,
-        }
-    }
+    fn new(iter: IdIterator<'a>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, Ix: IndexType> Iterator for NodeIdentifiers<'a, Ix> {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(NodeIndex::new)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Iterator over all nodes of a graph.
@@ -612,26 +612,26 @@ pub struct NodeReferences<'a, N: 'a, Ix> {
 }
 
 impl<'a, N: 'a, Ix> NodeReferences<'a, N, Ix> {
-    fn new(nodes: &'a IdStorage<N>) -> Self {
-        NodeReferences {
-            nodes,
-            iter: nodes.iter_ids(),
-            ix: PhantomData,
-        }
-    }
+    fn new(nodes: &'a IdStorage<N>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, N: 'a, Ix: IndexType> Iterator for NodeReferences<'a, N, Ix> {
     type Item = (NodeIndex<Ix>, &'a N);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter
-            .next()
-            .map(|i| (NodeIndex::new(i), &self.nodes[i]))
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Iterator over all edges of a graph.
@@ -651,16 +651,16 @@ pub struct EdgeReferences<'a, Ty: EdgeType, Null: 'a + Nullable, Ix> {
 }
 
 impl<'a, Ty: EdgeType, Null: 'a + Nullable, Ix> EdgeReferences<'a, Ty, Null, Ix> {
-    fn new(node_adjacencies: &'a [Null], node_capacity: usize) -> Self {
-        EdgeReferences {
-            row: 0,
-            column: 0,
-            node_adjacencies,
-            node_capacity,
-            ty: PhantomData,
-            ix: PhantomData,
-        }
-    }
+    fn new(node_adjacencies: &'a [Null], node_capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, Ty: EdgeType, Null: Nullable, Ix: IndexType> Iterator
@@ -668,34 +668,34 @@ impl<'a, Ty: EdgeType, Null: Nullable, Ix: IndexType> Iterator
 {
     type Item = (NodeIndex<Ix>, NodeIndex<Ix>, &'a Null::Wrapped);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            let (row, column) = (self.row, self.column);
-            if row >= self.node_capacity {
-                return None;
-            }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            // By default, advance the column. Reset and advance the row if the column overflows.
-            //
-            // Note that for undirected graphs, we don't want to yield the same edge twice,
-            // therefore the maximum column length should be the index new after the row index.
-            self.column += 1;
-            let max_column_len = if !Ty::is_directed() {
-                row + 1
-            } else {
-                self.node_capacity
-            };
-            if self.column >= max_column_len {
-                self.column = 0;
-                self.row += 1;
-            }
 
-            let p = to_linearized_matrix_position::<Ty>(row, column, self.node_capacity);
-            if let Some(e) = self.node_adjacencies[p].as_ref() {
-                return Some((NodeIndex::new(row), NodeIndex::new(column), e));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over the neighbors of a node.
@@ -712,12 +712,12 @@ pub struct Neighbors<'a, Ty: EdgeType, Null: 'a + Nullable, Ix>(Edges<'a, Ty, Nu
 impl<'a, Ty: EdgeType, Null: Nullable, Ix: IndexType> Iterator for Neighbors<'a, Ty, Null, Ix> {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().map(|(_, b, _)| b)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -744,68 +744,68 @@ pub struct Edges<'a, Ty: EdgeType, Null: 'a + Nullable, Ix> {
 }
 
 impl<'a, Ty: EdgeType, Null: 'a + Nullable, Ix> Edges<'a, Ty, Null, Ix> {
-    fn on_columns(row: usize, node_adjacencies: &'a [Null], node_capacity: usize) -> Self {
-        Edges {
-            iter_direction: NeighborIterDirection::Columns,
-            node_adjacencies,
-            node_capacity,
-            row,
-            column: 0,
-            ty: PhantomData,
-            ix: PhantomData,
-        }
-    }
+    fn on_columns(row: usize, node_adjacencies: &'a [Null], node_capacity: usize) -> Self { unreachable!() 
 
-    fn on_rows(column: usize, node_adjacencies: &'a [Null], node_capacity: usize) -> Self {
-        Edges {
-            iter_direction: NeighborIterDirection::Rows,
-            node_adjacencies,
-            node_capacity,
-            row: 0,
-            column,
-            ty: PhantomData,
-            ix: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn on_rows(column: usize, node_adjacencies: &'a [Null], node_capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, Ty: EdgeType, Null: Nullable, Ix: IndexType> Iterator for Edges<'a, Ty, Null, Ix> {
     type Item = (NodeIndex<Ix>, NodeIndex<Ix>, &'a Null::Wrapped);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        use self::NeighborIterDirection::*;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        loop {
-            let (row, column) = (self.row, self.column);
-            if row >= self.node_capacity || column >= self.node_capacity {
-                return None;
-            }
 
-            match self.iter_direction {
-                Rows => self.row += 1,
-                Columns => self.column += 1,
-            }
 
-            let p = to_linearized_matrix_position::<Ty>(row, column, self.node_capacity);
-            if let Some(e) = self.node_adjacencies[p].as_ref() {
-                let (a, b) = match self.iter_direction {
-                    Rows => (column, row),
-                    Columns => (row, column),
-                };
 
-                return Some((NodeIndex::new(a), NodeIndex::new(b), e));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-fn to_linearized_matrix_position<Ty: EdgeType>(row: usize, column: usize, width: usize) -> usize {
-    if Ty::is_directed() {
-        to_flat_square_matrix_position(row, column, width)
-    } else {
-        to_lower_triangular_matrix_position(row, column)
-    }
+fn to_linearized_matrix_position<Ty: EdgeType>(row: usize, column: usize, width: usize) -> usize { unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
@@ -814,20 +814,20 @@ fn extend_linearized_matrix<Ty: EdgeType, T: Default>(
     old_node_capacity: usize,
     new_capacity: usize,
     exact: bool,
-) -> usize {
-    if old_node_capacity >= new_capacity {
-        return old_node_capacity;
-    }
-    if Ty::is_directed() {
-        extend_flat_square_matrix(node_adjacencies, old_node_capacity, new_capacity, exact)
-    } else {
-        extend_lower_triangular_matrix(node_adjacencies, new_capacity)
-    }
+) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn to_flat_square_matrix_position(row: usize, column: usize, width: usize) -> usize {
-    row * width + column
+fn to_flat_square_matrix_position(row: usize, column: usize, width: usize) -> usize { unreachable!() 
+
 }
 
 #[inline]
@@ -836,68 +836,68 @@ fn extend_flat_square_matrix<T: Default>(
     old_node_capacity: usize,
     new_node_capacity: usize,
     exact: bool,
-) -> usize {
-    // Grow the capacity by exponential steps to avoid repeated allocations.
-    // Disabled for the with_capacity constructor.
-    let new_node_capacity = if exact {
-        new_node_capacity
-    } else {
-        const MIN_CAPACITY: usize = 4;
-        cmp::max(new_node_capacity.next_power_of_two(), MIN_CAPACITY)
-    };
+) -> usize { unreachable!() 
 
-    // Optimization: when resizing the matrix this way we skip the first few grows to make
-    // small matrices a bit faster to work with.
 
-    ensure_len(node_adjacencies, new_node_capacity.pow(2));
-    for c in (1..old_node_capacity).rev() {
-        let pos = c * old_node_capacity;
-        let new_pos = c * new_node_capacity;
-        // Move the slices directly if they do not overlap with their new position
-        if pos + old_node_capacity <= new_pos {
-            debug_assert!(pos + old_node_capacity < node_adjacencies.len());
-            debug_assert!(new_pos + old_node_capacity < node_adjacencies.len());
-            let ptr = node_adjacencies.as_mut_ptr();
-            // SAFETY: pos + old_node_capacity <= new_pos, so this won't overlap
-            unsafe {
-                let old = ptr.add(pos);
-                let new = ptr.add(new_pos);
-                core::ptr::swap_nonoverlapping(old, new, old_node_capacity);
-            }
-        } else {
-            for i in (0..old_node_capacity).rev() {
-                node_adjacencies.as_mut_slice().swap(pos + i, new_pos + i);
-            }
-        }
-    }
 
-    new_node_capacity
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn to_lower_triangular_matrix_position(row: usize, column: usize) -> usize {
-    let (row, column) = if row > column {
-        (row, column)
-    } else {
-        (column, row)
-    };
-    (row * (row + 1)) / 2 + column
+fn to_lower_triangular_matrix_position(row: usize, column: usize) -> usize { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
 fn extend_lower_triangular_matrix<T: Default>(
     node_adjacencies: &mut Vec<T>,
     new_capacity: usize,
-) -> usize {
-    let max_node = new_capacity - 1;
-    let max_pos = to_lower_triangular_matrix_position(max_node, max_node);
-    ensure_len(node_adjacencies, max_pos + 1);
-    new_capacity
+) -> usize { unreachable!() 
+
+
+
+
 }
 
 /// Grow a Vec by appending the type's default value until the `size` is reached.
-fn ensure_len<T: Default>(v: &mut Vec<T>, size: usize) {
-    v.resize_with(size, T::default);
+fn ensure_len<T: Default>(v: &mut Vec<T>, size: usize) { unreachable!() 
+
 }
 
 #[derive(Debug, Clone)]
@@ -908,72 +908,72 @@ struct IdStorage<T> {
 }
 
 impl<T> IdStorage<T> {
-    fn with_capacity(capacity: usize) -> Self {
-        IdStorage {
-            elements: Vec::with_capacity(capacity),
-            upper_bound: 0,
-            removed_ids: IndexSet::new(),
-        }
-    }
+    fn with_capacity(capacity: usize) -> Self { unreachable!() 
 
-    fn add(&mut self, element: T) -> usize {
-        let id = if let Some(id) = self.removed_ids.pop() {
-            id
-        } else {
-            let id = self.upper_bound;
-            self.upper_bound += 1;
 
-            ensure_len(&mut self.elements, id + 1);
 
-            id
-        };
 
-        self.elements[id] = Some(element);
 
-        id
-    }
+}
 
-    fn remove(&mut self, id: usize) -> T {
-        let data = self.elements[id].take().unwrap();
-        if self.upper_bound - id == 1 {
-            self.upper_bound -= 1;
-        } else {
-            self.removed_ids.insert(id);
-        }
-        data
-    }
+    fn add(&mut self, element: T) -> usize { unreachable!() 
 
-    fn clear(&mut self) {
-        self.upper_bound = 0;
-        self.elements.clear();
-        self.removed_ids.clear();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remove(&mut self, id: usize) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn clear(&mut self) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn len(&self) -> usize {
-        self.upper_bound - self.removed_ids.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn iter_ids(&self) -> IdIterator {
-        IdIterator {
-            upper_bound: self.upper_bound,
-            removed_ids: &self.removed_ids,
-            current: None,
-        }
-    }
+}
+
+    fn iter_ids(&self) -> IdIterator { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Index<usize> for IdStorage<T> {
     type Output = T;
-    fn index(&self, index: usize) -> &T {
-        self.elements[index].as_ref().unwrap()
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> IndexMut<usize> for IdStorage<T> {
-    fn index_mut(&mut self, index: usize) -> &mut T {
-        self.elements[index].as_mut().unwrap()
-    }
+    fn index_mut(&mut self, index: usize) -> &mut T { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -986,39 +986,39 @@ struct IdIterator<'a> {
 impl<'a> Iterator for IdIterator<'a> {
     type Item = usize;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // initialize / advance
-        let current = {
-            if self.current.is_none() {
-                self.current = Some(0);
-                self.current.as_mut().unwrap()
-            } else {
-                let current = self.current.as_mut().unwrap();
-                *current += 1;
-                current
-            }
-        };
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // skip removed ids
-        while self.removed_ids.contains(current) && *current < self.upper_bound {
-            *current += 1;
-        }
 
-        if *current < self.upper_bound {
-            Some(*current)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a new empty `MatrixGraph`.
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Default
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn default() -> Self {
-        Self::with_capacity(0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<N, E> MatrixGraph<N, E, Directed> {
@@ -1026,9 +1026,9 @@ impl<N, E> MatrixGraph<N, E, Directed> {
     ///
     /// This is a convenience method. Use `MatrixGraph::with_capacity` or `MatrixGraph::default` for
     /// a constructor that is generic in all the type parameters of `MatrixGraph`.
-    pub fn new() -> Self {
-        MatrixGraph::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<N, E> MatrixGraph<N, E, Undirected> {
@@ -1036,9 +1036,9 @@ impl<N, E> MatrixGraph<N, E, Undirected> {
     ///
     /// This is a convenience method. Use `MatrixGraph::with_capacity` or `MatrixGraph::default` for
     /// a constructor that is generic in all the type parameters of `MatrixGraph`.
-    pub fn new_undirected() -> Self {
-        MatrixGraph::default()
-    }
+    pub fn new_undirected() -> Self { unreachable!() 
+
+}
 }
 
 /// Index the `MatrixGraph` by `NodeIndex` to access node weights.
@@ -1049,9 +1049,9 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Index<NodeI
 {
     type Output = N;
 
-    fn index(&self, ax: NodeIndex<Ix>) -> &N {
-        self.node_weight(ax)
-    }
+    fn index(&self, ax: NodeIndex<Ix>) -> &N { unreachable!() 
+
+}
 }
 
 /// Index the `MatrixGraph` by `NodeIndex` to access node weights.
@@ -1060,26 +1060,26 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Index<NodeI
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IndexMut<NodeIndex<Ix>>
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn index_mut(&mut self, ax: NodeIndex<Ix>) -> &mut N {
-        self.node_weight_mut(ax)
-    }
+    fn index_mut(&mut self, ax: NodeIndex<Ix>) -> &mut N { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> NodeCount
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn node_count(&self) -> usize {
-        MatrixGraph::node_count(self)
-    }
+    fn node_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> EdgeCount
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
     #[inline]
-    fn edge_count(&self) -> usize {
-        self.edge_count()
-    }
+    fn edge_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Index the `MatrixGraph` by `NodeIndex` pair to access edge weights.
@@ -1092,9 +1092,9 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
 {
     type Output = E;
 
-    fn index(&self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &E {
-        self.edge_weight(ax, bx)
-    }
+    fn index(&self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &E { unreachable!() 
+
+}
 }
 
 /// Index the `MatrixGraph` by `NodeIndex` pair to access edge weights.
@@ -1105,9 +1105,9 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType>
     IndexMut<(NodeIndex<Ix>, NodeIndex<Ix>)> for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn index_mut(&mut self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &mut E {
-        self.edge_weight_mut(ax, bx)
-    }
+    fn index_mut(&mut self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &mut E { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> GetAdjacencyMatrix
@@ -1117,9 +1117,9 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> GetAdjacenc
 
     fn adjacency_matrix(&self) -> Self::AdjMatrix {}
 
-    fn is_adjacent(&self, _: &Self::AdjMatrix, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool {
-        MatrixGraph::has_edge(self, a, b)
-    }
+    fn is_adjacent(&self, _: &Self::AdjMatrix, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Visitable
@@ -1127,14 +1127,14 @@ impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Visitable
 {
     type Map = FixedBitSet;
 
-    fn visit_map(&self) -> FixedBitSet {
-        FixedBitSet::with_capacity(self.node_bound())
-    }
+    fn visit_map(&self) -> FixedBitSet { unreachable!() 
 
-    fn reset_map(&self, map: &mut Self::Map) {
-        map.clear();
-        map.grow(self.node_bound());
-    }
+}
+
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> GraphBase
@@ -1162,9 +1162,9 @@ impl<'a, N, E: 'a, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Int
 {
     type NodeIdentifiers = NodeIdentifiers<'a, Ix>;
 
-    fn node_identifiers(self) -> Self::NodeIdentifiers {
-        NodeIdentifiers::new(self.nodes.iter_ids())
-    }
+    fn node_identifiers(self) -> Self::NodeIdentifiers { unreachable!() 
+
+}
 }
 
 impl<'a, N, E: 'a, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoNeighbors
@@ -1172,9 +1172,9 @@ impl<'a, N, E: 'a, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Int
 {
     type Neighbors = Neighbors<'a, Ty, Null, Ix>;
 
-    fn neighbors(self, a: NodeIndex<Ix>) -> Self::Neighbors {
-        MatrixGraph::neighbors(self, a)
-    }
+    fn neighbors(self, a: NodeIndex<Ix>) -> Self::Neighbors { unreachable!() 
+
+}
 }
 
 impl<'a, N, E: 'a, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoNeighborsDirected
@@ -1182,9 +1182,9 @@ impl<'a, N, E: 'a, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoNeighborsDire
 {
     type NeighborsDirected = Neighbors<'a, Directed, Null, Ix>;
 
-    fn neighbors_directed(self, a: NodeIndex<Ix>, d: Direction) -> Self::NeighborsDirected {
-        MatrixGraph::neighbors_directed(self, a, d)
-    }
+    fn neighbors_directed(self, a: NodeIndex<Ix>, d: Direction) -> Self::NeighborsDirected { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoNodeReferences
@@ -1192,9 +1192,9 @@ impl<'a, N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoNod
 {
     type NodeRef = (NodeIndex<Ix>, &'a N);
     type NodeReferences = NodeReferences<'a, N, Ix>;
-    fn node_references(self) -> Self::NodeReferences {
-        NodeReferences::new(&self.nodes)
-    }
+    fn node_references(self) -> Self::NodeReferences { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoEdgeReferences
@@ -1202,18 +1202,18 @@ impl<'a, N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoEdg
 {
     type EdgeRef = (NodeIndex<Ix>, NodeIndex<Ix>, &'a E);
     type EdgeReferences = EdgeReferences<'a, Ty, Null, Ix>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        EdgeReferences::new(&self.node_adjacencies, self.node_capacity)
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoEdges
     for &'a MatrixGraph<N, E, Ty, Null, Ix>
 {
     type Edges = Edges<'a, Ty, Null, Ix>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        MatrixGraph::edges(self, a)
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoEdgesDirected
@@ -1221,57 +1221,57 @@ impl<'a, N, E, Null: Nullable<Wrapped = E>, Ix: IndexType> IntoEdgesDirected
 {
     type EdgesDirected = Edges<'a, Directed, Null, Ix>;
 
-    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected {
-        MatrixGraph::edges_directed(self, a, dir)
-    }
+    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> NodeIndexable
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn node_bound(&self) -> usize {
-        self.nodes.upper_bound
-    }
+    fn node_bound(&self) -> usize { unreachable!() 
 
-    fn to_index(&self, ix: NodeIndex<Ix>) -> usize {
-        ix.index()
-    }
+}
 
-    fn from_index(&self, ix: usize) -> Self::NodeId {
-        NodeIndex::new(ix)
-    }
+    fn to_index(&self, ix: NodeIndex<Ix>) -> usize { unreachable!() 
+
+}
+
+    fn from_index(&self, ix: usize) -> Self::NodeId { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty: EdgeType, Null: Nullable<Wrapped = E>, Ix: IndexType> Build
     for MatrixGraph<N, E, Ty, Null, Ix>
 {
-    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId {
-        self.add_node(weight)
-    }
+    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId { unreachable!() 
+
+}
 
     fn add_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        if !self.has_edge(a, b) {
-            MatrixGraph::update_edge(self, a, b, weight);
-            Some((a, b))
-        } else {
-            None
-        }
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn update_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Self::EdgeId {
-        MatrixGraph::update_edge(self, a, b, weight);
-        (a, b)
-    }
+    ) -> Self::EdgeId { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

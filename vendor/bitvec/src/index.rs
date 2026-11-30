@@ -67,12 +67,12 @@ where R: BitRegister
 	/// This returns `idx`, either marked as a valid `BitIdx` or an invalid
 	/// `BitIdxError` by whether it is within the valid range `0 .. R::BITS`.
 	#[inline]
-	pub fn new(idx: u8) -> Result<Self, BitIdxError<R>> {
-		if idx >= bits_of::<R>() as u8 {
-			return Err(BitIdxError::new(idx));
-		}
-		Ok(unsafe { Self::new_unchecked(idx) })
-	}
+	pub fn new(idx: u8) -> Result<Self, BitIdxError<R>> { unreachable!() 
+
+
+
+
+}
 
 	/// Wraps a counter value as an assumed-good index into an `R` register.
 	///
@@ -122,13 +122,13 @@ where R: BitRegister
 	/// - `.0`: The next index after `self`.
 	/// - `.1`: Indicates whether the new index is in the next memory address.
 	#[inline]
-	pub fn next(self) -> (Self, bool) {
-		let next = self.idx + 1;
-		(
-			unsafe { Self::new_unchecked(next & R::MASK) },
-			next == bits_of::<R>() as u8,
-		)
-	}
+	pub fn next(self) -> (Self, bool) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Decrements an index counter, wrapping at the front edge of the register.
 	///
@@ -142,13 +142,13 @@ where R: BitRegister
 	/// - `.1`: Indicates whether the new index is in the previous memory
 	///   address.
 	#[inline]
-	pub fn prev(self) -> (Self, bool) {
-		let prev = self.idx.wrapping_sub(1);
-		(
-			unsafe { Self::new_unchecked(prev & R::MASK) },
-			self.idx == 0,
-		)
-	}
+	pub fn prev(self) -> (Self, bool) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Computes the bit position corresponding to `self` under some ordering.
 	///
@@ -159,9 +159,9 @@ where R: BitRegister
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	pub fn position<O>(self) -> BitPos<R>
-	where O: BitOrder {
-		O::at::<R>(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	/// Computes the bit selector corresponding to `self` under an ordering.
 	///
@@ -184,9 +184,9 @@ where R: BitRegister
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	pub fn mask<O>(self) -> BitMask<R>
-	where O: BitOrder {
-		self.select::<O>().mask()
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	/// Iterates over all indices between an inclusive start and exclusive end
 	/// point.
@@ -301,27 +301,27 @@ impl<R> Binary for BitIdx<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "{:0>1$b}", self.idx, R::INDX as usize)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitIdx<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitIdx<{}>({})", any::type_name::<R>(), self)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Display for BitIdx<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Binary::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -355,34 +355,34 @@ where R: BitRegister
 	/// ## Panics
 	///
 	/// Debug builds panic when `err` is a valid index for `R`.
-	pub(crate) fn new(err: u8) -> Self {
-		debug_assert!(
-			err >= bits_of::<R>() as u8,
-			"Bit index {} is valid for type width {}",
-			err,
-			bits_of::<R>(),
-		);
-		Self {
-			err,
-			_ty: PhantomData,
-		}
-	}
+	pub(crate) fn new(err: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the error wrapper, leaving the internal counter.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> u8 {
-		self.err
-	}
+	pub fn into_inner(self) -> u8 { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitIdxError<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitIdxError<{}>({})", any::type_name::<R>(), self.err)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -390,15 +390,15 @@ impl<R> Display for BitIdxError<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"the value {} is too large to index into {} ({} bits wide)",
-			self.err,
-			any::type_name::<R>(),
-			bits_of::<R>(),
-		)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -443,12 +443,12 @@ where R: BitRegister
 	/// This returns `Some(end)` when it is in the valid range `0 ..= R::BITS`,
 	/// and `None` when it is not.
 	#[inline]
-	pub fn new(end: u8) -> Option<Self> {
-		if end > bits_of::<R>() as u8 {
-			return None;
-		}
-		Some(unsafe { Self::new_unchecked(end) })
-	}
+	pub fn new(end: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Wraps a counter value as an assumed-good tail of an `R` register.
 	///
@@ -570,27 +570,27 @@ impl<R> Binary for BitEnd<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "{:0>1$b}", self.end, R::INDX as usize + 1)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitEnd<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitEnd<{}>({})", any::type_name::<R>(), self)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Display for BitEnd<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Binary::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -633,12 +633,12 @@ where R: BitRegister
 	/// This returns `Some(pos)` when it is in the valid range `0 .. R::BITS`,
 	/// and `None` when it is not.
 	#[inline]
-	pub fn new(pos: u8) -> Option<Self> {
-		if pos >= bits_of::<R>() as u8 {
-			return None;
-		}
-		Some(unsafe { Self::new_unchecked(pos) })
-	}
+	pub fn new(pos: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Wraps a counter value as an assumed-good position within an `R`
 	/// register.
@@ -658,33 +658,33 @@ where R: BitRegister
 	/// incorrect. Debug builds will panic; release builds do not inspect the
 	/// value or specify a behavior.
 	#[inline]
-	pub unsafe fn new_unchecked(pos: u8) -> Self {
-		debug_assert!(
-			pos < bits_of::<R>() as u8,
-			"Bit position {} cannot exceed type width {}",
-			pos,
-			bits_of::<R>(),
-		);
-		Self {
-			pos,
-			_ty: PhantomData,
-		}
-	}
+	pub unsafe fn new_unchecked(pos: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the position wrapper, leaving the internal counter.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> u8 {
-		self.pos
-	}
+	pub fn into_inner(self) -> u8 { unreachable!() 
+
+}
 
 	/// Computes the bit selector corresponding to `self`.
 	///
 	/// This is always `1 << self.pos`.
 	#[inline]
-	pub fn select(self) -> BitSel<R> {
-		unsafe { BitSel::new_unchecked(R::ONE << self.pos) }
-	}
+	pub fn select(self) -> BitSel<R> { unreachable!() 
+
+}
 
 	/// Computes the bit selector for `self` as an accessor mask.
 	///
@@ -693,9 +693,9 @@ where R: BitRegister
 	/// [`Self::select`]: Self::select
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn mask(self) -> BitMask<R> {
-		self.select().mask()
-	}
+	pub fn mask(self) -> BitMask<R> { unreachable!() 
+
+}
 
 	/// Iterates over all possible position values.
 	pub(crate) fn range_all() -> impl Iterator<Item = Self>
@@ -711,27 +711,27 @@ impl<R> Binary for BitPos<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "{:0>1$b}", self.pos, R::INDX as usize)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitPos<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitPos<{}>({})", any::type_name::<R>(), self)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Display for BitPos<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Binary::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -759,12 +759,12 @@ where R: BitRegister
 	/// This returns `Some(sel)` when it is a power of two (exactly one bit set
 	/// and all others cleared), and `None` when it is not.
 	#[inline]
-	pub fn new(sel: R) -> Option<Self> {
-		if sel.count_ones() != 1 {
-			return None;
-		}
-		Some(unsafe { Self::new_unchecked(sel) })
-	}
+	pub fn new(sel: R) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Wraps a selector value as an assumed-good selection in an `R` register.
 	///
@@ -802,9 +802,9 @@ where R: BitRegister
 	/// Computes a bit-mask for `self`. This is a type-cast.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn mask(self) -> BitMask<R> {
-		BitMask::new(self.sel)
-	}
+	pub fn mask(self) -> BitMask<R> { unreachable!() 
+
+}
 
 	/// Iterates over all possible selector values.
 	#[inline]
@@ -820,27 +820,27 @@ impl<R> Binary for BitSel<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "{:0>1$b}", self.sel, bits_of::<R>() as usize)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitSel<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitSel<{}>({})", any::type_name::<R>(), self)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Display for BitSel<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Binary::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -907,9 +907,9 @@ where R: BitRegister
 	///
 	/// Whether `self` has set the bit that `sel` indicates.
 	#[inline]
-	pub fn test(&self, sel: BitSel<R>) -> bool {
-		self.mask & sel.sel != R::ZERO
-	}
+	pub fn test(&self, sel: BitSel<R>) -> bool { unreachable!() 
+
+}
 
 	/// Inserts a selector bit into a mask.
 	///
@@ -922,9 +922,9 @@ where R: BitRegister
 	///
 	/// The `sel` bit is set in the mask.
 	#[inline]
-	pub fn insert(&mut self, sel: BitSel<R>) {
-		self.mask |= sel.sel;
-	}
+	pub fn insert(&mut self, sel: BitSel<R>) { unreachable!() 
+
+}
 
 	/// Creates a new mask with a selector bit activated.
 	///
@@ -937,38 +937,38 @@ where R: BitRegister
 	///
 	/// A new bit-mask with `sel` activated.
 	#[inline]
-	pub fn combine(self, sel: BitSel<R>) -> Self {
-		Self {
-			mask: self.mask | sel.sel,
-		}
-	}
+	pub fn combine(self, sel: BitSel<R>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<R> Binary for BitMask<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "{:0>1$b}", self.mask, bits_of::<R>() as usize)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Debug for BitMask<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitMask<{}>({})", any::type_name::<R>(), self)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Display for BitMask<R>
 where R: BitRegister
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		Binary::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> Sum<BitSel<R>> for BitMask<R>
@@ -976,9 +976,9 @@ where R: BitRegister
 {
 	#[inline]
 	fn sum<I>(iter: I) -> Self
-	where I: Iterator<Item = BitSel<R>> {
-		iter.fold(Self::ZERO, Self::combine)
-	}
+	where I: Iterator<Item = BitSel<R>> { unreachable!() 
+
+}
 }
 
 impl<R> BitAnd<R> for BitMask<R>
@@ -1000,11 +1000,11 @@ where R: BitRegister
 	type Output = Self;
 
 	#[inline]
-	fn bitor(self, rhs: R) -> Self::Output {
-		Self {
-			mask: self.mask | rhs,
-		}
-	}
+	fn bitor(self, rhs: R) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<R> Not for BitMask<R>
@@ -1013,9 +1013,9 @@ where R: BitRegister
 	type Output = Self;
 
 	#[inline]
-	fn not(self) -> Self::Output {
-		Self { mask: !self.mask }
-	}
+	fn not(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

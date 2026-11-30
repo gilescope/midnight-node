@@ -235,9 +235,9 @@ impl LineProgram {
     /// # Panics
     ///
     /// Panics if `id` is invalid.
-    pub fn get_directory(&self, id: DirectoryId) -> &LineString {
-        self.directories.get_index(id.0).unwrap()
-    }
+    pub fn get_directory(&self, id: DirectoryId) -> &LineString { unreachable!() 
+
+}
 
     /// Add a file entry and return its id.
     ///
@@ -295,36 +295,36 @@ impl LineProgram {
     /// # Panics
     ///
     /// Panics if `id` is invalid.
-    pub fn get_file(&self, id: FileId) -> (&LineString, DirectoryId) {
-        self.files
-            .get_index(id.index())
-            .map(|entry| (&(entry.0).0, (entry.0).1))
-            .unwrap()
-    }
+    pub fn get_file(&self, id: FileId) -> (&LineString, DirectoryId) { unreachable!() 
+
+
+
+
+}
 
     /// Get a reference to the info for a file entry.
     ///
     /// # Panics
     ///
     /// Panics if `id` is invalid.
-    pub fn get_file_info(&self, id: FileId) -> &FileInfo {
-        self.files
-            .get_index(id.index())
-            .map(|entry| entry.1)
-            .unwrap()
-    }
+    pub fn get_file_info(&self, id: FileId) -> &FileInfo { unreachable!() 
+
+
+
+
+}
 
     /// Get a mutable reference to the info for a file entry.
     ///
     /// # Panics
     ///
     /// Panics if `id` is invalid.
-    pub fn get_file_info_mut(&mut self, id: FileId) -> &mut FileInfo {
-        self.files
-            .get_index_mut(id.index())
-            .map(|entry| entry.1)
-            .unwrap()
-    }
+    pub fn get_file_info_mut(&mut self, id: FileId) -> &mut FileInfo { unreachable!() 
+
+
+
+
+}
 
     /// Begin a new sequence and set its base address.
     ///
@@ -362,9 +362,9 @@ impl LineProgram {
 
     /// Return true if a sequence has begun.
     #[inline]
-    pub fn in_sequence(&self) -> bool {
-        self.in_sequence
-    }
+    pub fn in_sequence(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a reference to the data for the current row.
     #[inline]
@@ -876,27 +876,27 @@ impl LineString {
     pub fn new<T>(val: T, encoding: Encoding, line_strings: &mut LineStringTable) -> Self
     where
         T: Into<Vec<u8>>,
-    {
-        let val = val.into();
-        if encoding.version <= 4 {
-            LineString::String(val)
-        } else {
-            LineString::LineStringRef(line_strings.add(val))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get a reference to the string data.
     pub fn get<'a>(
         &'a self,
         strings: &'a StringTable,
         line_strings: &'a LineStringTable,
-    ) -> &'a [u8] {
-        match self {
-            LineString::String(val) => val,
-            LineString::StringRef(val) => strings.get(*val),
-            LineString::LineStringRef(val) => line_strings.get(*val),
-        }
-    }
+    ) -> &'a [u8] { unreachable!() 
+
+
+
+
+
+}
 
     fn form(&self) -> constants::DwForm {
         match *self {
@@ -973,9 +973,9 @@ mod id {
         }
 
         /// The 0-based index of the file in `LineProgram::files`.
-        pub(super) fn index(self) -> usize {
-            self.0
-        }
+        pub(super) fn index(self) -> usize { unreachable!() 
+
+}
 
         /// The initial state of the file register.
         pub(super) fn initial_state(version: u16) -> Self {
@@ -1049,169 +1049,169 @@ mod convert {
             line_strings: &mut write::LineStringTable,
             strings: &mut write::StringTable,
             convert_address: &dyn Fn(u64) -> Option<Address>,
-        ) -> ConvertResult<(LineProgram, Vec<FileId>)> {
-            // Create mappings in case the source has duplicate files or directories.
-            let mut dirs = Vec::new();
-            let mut files = Vec::new();
+        ) -> ConvertResult<(LineProgram, Vec<FileId>)> { unreachable!() 
 
-            let mut program = {
-                let from_header = from_program.header();
-                let encoding = from_header.encoding();
 
-                let working_dir = match from_header.directory(0) {
-                    Some(working_dir) => {
-                        LineString::from(working_dir, dwarf, line_strings, strings)?
-                    }
-                    None => LineString::new(&[][..], encoding, line_strings),
-                };
 
-                let (source_dir, source_file) = match from_header.file(0) {
-                    Some(source_file) => {
-                        let source_dir_index = source_file.directory_index();
-                        let source_dir = if source_dir_index != 0 {
-                            match from_header.directory(source_dir_index) {
-                                Some(source_dir) => Some(LineString::from(
-                                    source_dir,
-                                    dwarf,
-                                    line_strings,
-                                    strings,
-                                )?),
-                                None => return Err(ConvertError::InvalidDirectoryIndex),
-                            }
-                        } else {
-                            None
-                        };
-                        let source_file = LineString::from(
-                            source_file.path_name(),
-                            dwarf,
-                            line_strings,
-                            strings,
-                        )?;
-                        (source_dir, source_file)
-                    }
-                    None => (None, LineString::new(&[][..], encoding, line_strings)),
-                };
 
-                if from_header.line_base() > 0 {
-                    return Err(ConvertError::InvalidLineBase);
-                }
-                let mut program = LineProgram::new(
-                    encoding,
-                    from_header.line_encoding(),
-                    working_dir,
-                    source_dir,
-                    source_file,
-                    None, // We'll set this later if needed when we add the file again.
-                );
 
-                if from_header.version() <= 4 {
-                    // The first directory is implicit.
-                    dirs.push(DirectoryId(0));
-                    // A file index of 0 is invalid for version <= 4, but putting
-                    // something there makes the indexing easier.
-                    files.push(FileId::new(0));
-                }
 
-                for from_dir in from_header.include_directories() {
-                    let from_dir =
-                        LineString::from(from_dir.clone(), dwarf, line_strings, strings)?;
-                    dirs.push(program.add_directory(from_dir));
-                }
 
-                program.file_has_timestamp = from_header.file_has_timestamp();
-                program.file_has_size = from_header.file_has_size();
-                program.file_has_md5 = from_header.file_has_md5();
-                program.file_has_source = from_header.file_has_source();
-                for from_file in from_header.file_names().iter() {
-                    let from_name =
-                        LineString::from(from_file.path_name(), dwarf, line_strings, strings)?;
-                    let from_dir = from_file.directory_index();
-                    if from_dir >= dirs.len() as u64 {
-                        return Err(ConvertError::InvalidDirectoryIndex);
-                    }
-                    let from_dir = dirs[from_dir as usize];
-                    let from_info = Some(FileInfo {
-                        timestamp: from_file.timestamp(),
-                        size: from_file.size(),
-                        md5: *from_file.md5(),
-                        source: match from_file.source() {
-                            Some(source) => {
-                                Some(LineString::from(source, dwarf, line_strings, strings)?)
-                            }
-                            None => None,
-                        },
-                    });
-                    files.push(program.add_file(from_name, from_dir, from_info));
-                }
 
-                program
-            };
 
-            // We can't use the `from_program.rows()` because that wouldn't let
-            // us preserve address relocations.
-            let mut from_row = read::LineRow::new(from_program.header());
-            let mut instructions = from_program.header().instructions();
-            let mut address = None;
-            while let Some(instruction) = instructions.next_instruction(from_program.header())? {
-                match instruction {
-                    read::LineInstruction::SetAddress(val) => {
-                        if program.in_sequence() {
-                            return Err(ConvertError::UnsupportedLineInstruction);
-                        }
-                        match convert_address(val) {
-                            Some(val) => address = Some(val),
-                            None => return Err(ConvertError::InvalidAddress),
-                        }
-                        from_row
-                            .execute(read::LineInstruction::SetAddress(0), &mut from_program)?;
-                    }
-                    read::LineInstruction::DefineFile(_) => {
-                        return Err(ConvertError::UnsupportedLineInstruction);
-                    }
-                    _ => {
-                        if from_row.execute(instruction, &mut from_program)? {
-                            if !program.in_sequence() {
-                                program.begin_sequence(address);
-                                address = None;
-                            }
-                            if from_row.end_sequence() {
-                                program.end_sequence(from_row.address());
-                            } else {
-                                program.row().address_offset = from_row.address();
-                                program.row().op_index = from_row.op_index();
-                                program.row().file = {
-                                    let file = from_row.file_index();
-                                    if file >= files.len() as u64 {
-                                        return Err(ConvertError::InvalidFileIndex);
-                                    }
-                                    if file == 0 && program.version() <= 4 {
-                                        return Err(ConvertError::InvalidFileIndex);
-                                    }
-                                    files[file as usize]
-                                };
-                                program.row().line = match from_row.line() {
-                                    Some(line) => line.get(),
-                                    None => 0,
-                                };
-                                program.row().column = match from_row.column() {
-                                    read::ColumnType::LeftEdge => 0,
-                                    read::ColumnType::Column(val) => val.get(),
-                                };
-                                program.row().discriminator = from_row.discriminator();
-                                program.row().is_statement = from_row.is_stmt();
-                                program.row().basic_block = from_row.basic_block();
-                                program.row().prologue_end = from_row.prologue_end();
-                                program.row().epilogue_begin = from_row.epilogue_begin();
-                                program.row().isa = from_row.isa();
-                                program.generate_row();
-                            }
-                            from_row.reset(from_program.header());
-                        }
-                    }
-                };
-            }
-            Ok((program, files))
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl LineString {
@@ -1220,22 +1220,22 @@ mod convert {
             dwarf: &read::Dwarf<R>,
             line_strings: &mut write::LineStringTable,
             strings: &mut write::StringTable,
-        ) -> ConvertResult<LineString> {
-            Ok(match from_attr {
-                read::AttributeValue::String(r) => LineString::String(r.to_slice()?.to_vec()),
-                read::AttributeValue::DebugStrRef(offset) => {
-                    let r = dwarf.debug_str.get_str(offset)?;
-                    let id = strings.add(r.to_slice()?);
-                    LineString::StringRef(id)
-                }
-                read::AttributeValue::DebugLineStrRef(offset) => {
-                    let r = dwarf.debug_line_str.get_str(offset)?;
-                    let id = line_strings.add(r.to_slice()?);
-                    LineString::LineStringRef(id)
-                }
-                _ => return Err(ConvertError::UnsupportedLineStringForm),
-            })
-        }
+        ) -> ConvertResult<LineString> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

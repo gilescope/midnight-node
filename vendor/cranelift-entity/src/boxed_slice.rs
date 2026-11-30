@@ -31,67 +31,67 @@ where
     /// # Safety
     ///
     /// This relies on `raw` pointing to a valid slice of `V`s.
-    pub unsafe fn from_raw(raw: *mut [V]) -> Self {
-        Self {
-            elems: unsafe { Box::from_raw(raw) },
-            unused: PhantomData,
-        }
-    }
+    pub unsafe fn from_raw(raw: *mut [V]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Check if `k` is a valid key in the map.
-    pub fn is_valid(&self, k: K) -> bool {
-        k.index() < self.elems.len()
-    }
+    pub fn is_valid(&self, k: K) -> bool { unreachable!() 
+
+}
 
     /// Get the element at `k` if it exists.
-    pub fn get(&self, k: K) -> Option<&V> {
-        self.elems.get(k.index())
-    }
+    pub fn get(&self, k: K) -> Option<&V> { unreachable!() 
+
+}
 
     /// Get the element at `k` if it exists, mutable version.
-    pub fn get_mut(&mut self, k: K) -> Option<&mut V> {
-        self.elems.get_mut(k.index())
-    }
+    pub fn get_mut(&mut self, k: K) -> Option<&mut V> { unreachable!() 
+
+}
 
     /// Is this map completely empty?
-    pub fn is_empty(&self) -> bool {
-        self.elems.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the total number of entity references created.
-    pub fn len(&self) -> usize {
-        self.elems.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Iterate over all the keys in this map.
-    pub fn keys(&self) -> Keys<K> {
-        Keys::with_len(self.elems.len())
-    }
+    pub fn keys(&self) -> Keys<K> { unreachable!() 
+
+}
 
     /// Iterate over all the values in this map.
-    pub fn values(&self) -> slice::Iter<'_, V> {
-        self.elems.iter()
-    }
+    pub fn values(&self) -> slice::Iter<'_, V> { unreachable!() 
+
+}
 
     /// Iterate over all the values in this map, mutable edition.
-    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> {
-        self.elems.iter_mut()
-    }
+    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> { unreachable!() 
+
+}
 
     /// Iterate over all the keys and values in this map.
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        Iter::new(self.elems.iter())
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+}
 
     /// Iterate over all the keys and values in this map, mutable edition.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut::new(self.elems.iter_mut())
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+
+}
 
     /// Returns the last element that was inserted in the map.
-    pub fn last(&self) -> Option<&V> {
-        self.elems.last()
-    }
+    pub fn last(&self) -> Option<&V> { unreachable!() 
+
+}
 }
 
 /// Immutable indexing into a `BoxedSlice`.
@@ -102,9 +102,9 @@ where
 {
     type Output = V;
 
-    fn index(&self, k: K) -> &V {
-        &self.elems[k.index()]
-    }
+    fn index(&self, k: K) -> &V { unreachable!() 
+
+}
 }
 
 /// Mutable indexing into a `BoxedSlice`.
@@ -112,9 +112,9 @@ impl<K, V> IndexMut<K> for BoxedSlice<K, V>
 where
     K: EntityRef,
 {
-    fn index_mut(&mut self, k: K) -> &mut V {
-        &mut self.elems[k.index()]
-    }
+    fn index_mut(&mut self, k: K) -> &mut V { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> IntoIterator for &'a BoxedSlice<K, V>
@@ -124,9 +124,9 @@ where
     type Item = (K, &'a V);
     type IntoIter = Iter<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Iter::new(self.elems.iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> IntoIterator for &'a mut BoxedSlice<K, V>
@@ -136,9 +136,9 @@ where
     type Item = (K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut::new(self.elems.iter_mut())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -46,38 +46,38 @@ pub(crate) fn pipe() -> io::Result<(PipeReader, PipeWriter)> {
     Ok((read_fd.into(), write_fd.into()))
 }
 
-pub(crate) fn dup(handle: impl AsFd) -> io::Result<OwnedFd> {
-    handle.as_fd().try_clone_to_owned()
+pub(crate) fn dup(handle: impl AsFd) -> io::Result<OwnedFd> { unreachable!() 
+
 }
 
 impl IntoRawFd for PipeReader {
-    fn into_raw_fd(self) -> RawFd {
-        self.0.into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl AsRawFd for PipeReader {
-    fn as_raw_fd(&self) -> RawFd {
-        self.0.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl FromRawFd for PipeReader {
-    unsafe fn from_raw_fd(fd: RawFd) -> PipeReader {
-        unsafe { PipeReader(File::from_raw_fd(fd)) }
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> PipeReader { unreachable!() 
+
+}
 }
 
 impl From<PipeReader> for OwnedFd {
-    fn from(pr: PipeReader) -> Self {
-        pr.0.into()
-    }
+    fn from(pr: PipeReader) -> Self { unreachable!() 
+
+}
 }
 
 impl AsFd for PipeReader {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.0.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl From<OwnedFd> for PipeReader {
@@ -87,33 +87,33 @@ impl From<OwnedFd> for PipeReader {
 }
 
 impl IntoRawFd for PipeWriter {
-    fn into_raw_fd(self) -> RawFd {
-        self.0.into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl AsRawFd for PipeWriter {
-    fn as_raw_fd(&self) -> RawFd {
-        self.0.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl FromRawFd for PipeWriter {
-    unsafe fn from_raw_fd(fd: RawFd) -> PipeWriter {
-        unsafe { PipeWriter(File::from_raw_fd(fd)) }
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> PipeWriter { unreachable!() 
+
+}
 }
 
 impl From<PipeWriter> for OwnedFd {
-    fn from(pw: PipeWriter) -> Self {
-        pw.0.into()
-    }
+    fn from(pw: PipeWriter) -> Self { unreachable!() 
+
+}
 }
 
 impl AsFd for PipeWriter {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.0.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl From<OwnedFd> for PipeWriter {

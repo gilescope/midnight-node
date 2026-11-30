@@ -201,14 +201,14 @@ impl<'a> BinaryReader<'a> {
         data: &[u8],
         original_offset: usize,
         features: WasmFeatures,
-    ) -> BinaryReader<'_> {
-        BinaryReader {
-            buffer: data,
-            position: 0,
-            original_offset,
-            features,
-        }
-    }
+    ) -> BinaryReader<'_> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// "Shrinks" this binary reader to retain only the buffer left-to-parse.
     ///
@@ -241,9 +241,9 @@ impl<'a> BinaryReader<'a> {
     ///
     /// For more information see [`BinaryReader::new`].
     #[cfg(feature = "features")]
-    pub fn features(&self) -> WasmFeatures {
-        self.features
-    }
+    pub fn features(&self) -> WasmFeatures { unreachable!() 
+
+}
 
     /// Sets the wasm features active while parsing to the `features` specified.
     ///
@@ -353,9 +353,9 @@ impl<'a> BinaryReader<'a> {
 
     /// Returns the `BinaryReader`'s current position.
     #[inline]
-    pub fn current_position(&self) -> usize {
-        self.position
-    }
+    pub fn current_position(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of bytes remaining in the `BinaryReader`.
     #[inline]
@@ -778,9 +778,9 @@ impl<'a> BinaryReader<'a> {
 
     /// Returns whether there is an `end` opcode followed by eof remaining in
     /// this reader.
-    pub fn is_end_then_eof(&self) -> bool {
-        self.remaining_buffer() == &[0x0b]
-    }
+    pub fn is_end_then_eof(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn read_header_version(&mut self) -> Result<u32> {
         let magic_number = self.read_bytes(4)?;

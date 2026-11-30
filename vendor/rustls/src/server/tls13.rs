@@ -1066,9 +1066,9 @@ impl State<ServerConnectionData> for ExpectCompressedCertificate {
         .handle(cx, m)
     }
 
-    fn into_owned(self: Box<Self>) -> hs::NextState<'static> {
-        self
-    }
+    fn into_owned(self: Box<Self>) -> hs::NextState<'static> { unreachable!() 
+
+}
 }
 
 struct ExpectCertificate {
@@ -1588,17 +1588,17 @@ impl State<ServerConnectionData> for ExpectQuicTraffic {
 }
 
 impl KernelState for ExpectQuicTraffic {
-    fn update_secrets(&mut self, _: Direction) -> Result<ConnectionTrafficSecrets, Error> {
-        Err(Error::General(
-            "QUIC connections do not support key updates".into(),
-        ))
-    }
+    fn update_secrets(&mut self, _: Direction) -> Result<ConnectionTrafficSecrets, Error> { unreachable!() 
+
+
+
+}
 
     fn handle_new_session_ticket(
         &mut self,
         _cx: &mut KernelContext<'_>,
         _message: &NewSessionTicketPayloadTls13,
-    ) -> Result<(), Error> {
-        unreachable!("handle_new_session_ticket should not be called for server-side connections")
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }

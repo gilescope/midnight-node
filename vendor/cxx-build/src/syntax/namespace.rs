@@ -91,8 +91,8 @@ impl<'a> FromIterator<&'a Ident> for Namespace {
     fn from_iter<I>(idents: I) -> Self
     where
         I: IntoIterator<Item = &'a Ident>,
-    {
-        let segments = idents.into_iter().cloned().collect();
-        Namespace { segments }
-    }
+    { unreachable!() 
+
+
+}
 }

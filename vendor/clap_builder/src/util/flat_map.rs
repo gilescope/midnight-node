@@ -76,9 +76,9 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
         Some((key, value))
     }
 
-    pub(crate) fn is_empty(&self) -> bool {
-        self.keys.is_empty()
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn entry(&mut self, key: K) -> Entry<'_, K, V> {
         for (index, existing) in self.keys.iter().enumerate() {
@@ -119,9 +119,9 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
         self.keys.iter()
     }
 
-    pub(crate) fn values(&self) -> std::slice::Iter<'_, V> {
-        self.values.iter()
-    }
+    pub(crate) fn values(&self) -> std::slice::Iter<'_, V> { unreachable!() 
+
+}
 
     pub(crate) fn iter(&self) -> Iter<'_, K, V> {
         Iter {
@@ -164,16 +164,16 @@ impl<'a, K: 'a, V: 'a> Entry<'a, K, V> {
         }
     }
 
-    pub(crate) fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V {
-        match self {
-            Entry::Occupied(entry) => &mut entry.v.values[entry.index],
-            Entry::Vacant(entry) => {
-                entry.v.keys.push(entry.key);
-                entry.v.values.push(default());
-                entry.v.values.last_mut().unwrap()
-            }
-        }
-    }
+    pub(crate) fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct VacantEntry<'a, K, V> {
@@ -209,15 +209,15 @@ impl<'a, K, V> Iterator for Iter<'a, K, V> {
 }
 
 impl<'a, K, V> DoubleEndedIterator for Iter<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a V)> {
-        match self.keys.next_back() {
-            Some(k) => {
-                let v = self.values.next_back().unwrap();
-                Some((k, v))
-            }
-            None => None,
-        }
-    }
+    fn next_back(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> ExactSizeIterator for Iter<'_, K, V> {}
@@ -239,21 +239,21 @@ impl<'a, K, V> Iterator for IterMut<'a, K, V> {
             None => None,
         }
     }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.keys.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for IterMut<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> {
-        match self.keys.next_back() {
-            Some(k) => {
-                let v = self.values.next_back().unwrap();
-                Some((k, v))
-            }
-            None => None,
-        }
-    }
+    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IterMut<'_, K, V> {}

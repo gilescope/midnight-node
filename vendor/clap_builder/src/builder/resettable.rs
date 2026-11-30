@@ -47,18 +47,18 @@ impl<T> Resettable<T> {
 }
 
 impl<T> From<T> for Resettable<T> {
-    fn from(other: T) -> Self {
-        Self::Value(other)
-    }
+    fn from(other: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Option<T>> for Resettable<T> {
-    fn from(other: Option<T>) -> Self {
-        match other {
-            Some(inner) => Self::Value(inner),
-            None => Self::Reset,
-        }
-    }
+    fn from(other: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Convert to the intended resettable type
@@ -68,48 +68,48 @@ pub trait IntoResettable<T> {
 }
 
 impl IntoResettable<char> for Option<char> {
-    fn into_resettable(self) -> Resettable<char> {
-        match self {
-            Some(s) => Resettable::Value(s),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<char> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<usize> for Option<usize> {
-    fn into_resettable(self) -> Resettable<usize> {
-        match self {
-            Some(s) => Resettable::Value(s),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<ArgAction> for Option<ArgAction> {
-    fn into_resettable(self) -> Resettable<ArgAction> {
-        match self {
-            Some(s) => Resettable::Value(s),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<ArgAction> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<ValueHint> for Option<ValueHint> {
-    fn into_resettable(self) -> Resettable<ValueHint> {
-        match self {
-            Some(s) => Resettable::Value(s),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<ValueHint> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<ValueParser> for Option<ValueParser> {
-    fn into_resettable(self) -> Resettable<ValueParser> {
-        match self {
-            Some(s) => Resettable::Value(s),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<ValueParser> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<StyledStr> for Option<&'static str> {
@@ -131,18 +131,18 @@ impl IntoResettable<OsStr> for Option<&'static str> {
 }
 
 impl IntoResettable<Str> for Option<&'static str> {
-    fn into_resettable(self) -> Resettable<Str> {
-        match self {
-            Some(s) => Resettable::Value(s.into()),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<Str> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> IntoResettable<T> for Resettable<T> {
-    fn into_resettable(self) -> Resettable<T> {
-        self
-    }
+    fn into_resettable(self) -> Resettable<T> { unreachable!() 
+
+}
 }
 
 impl IntoResettable<char> for char {
@@ -164,9 +164,9 @@ impl IntoResettable<ArgAction> for ArgAction {
 }
 
 impl IntoResettable<ValueHint> for ValueHint {
-    fn into_resettable(self) -> Resettable<ValueHint> {
-        Resettable::Value(self)
-    }
+    fn into_resettable(self) -> Resettable<ValueHint> { unreachable!() 
+
+}
 }
 
 impl<I: Into<ValueRange>> IntoResettable<ValueRange> for I {
@@ -182,9 +182,9 @@ impl<I: Into<ValueParser>> IntoResettable<ValueParser> for I {
 }
 
 impl<I: Into<String>> IntoResettable<String> for I {
-    fn into_resettable(self) -> Resettable<String> {
-        Resettable::Value(self.into())
-    }
+    fn into_resettable(self) -> Resettable<String> { unreachable!() 
+
+}
 }
 
 impl<I: Into<StyledStr>> IntoResettable<StyledStr> for I {

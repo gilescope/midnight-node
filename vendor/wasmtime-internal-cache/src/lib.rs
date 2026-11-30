@@ -77,10 +77,10 @@ impl Cache {
     /// pointed to by `path` and attempting to load the cache configuration.
     ///
     /// [docs]: https://bytecodealliance.github.io/wasmtime/cli-cache.html
-    pub fn from_file(path: Option<&Path>) -> Result<Self> {
-        let config = CacheConfig::from_file(path)?;
-        Self::new(config)
-    }
+    pub fn from_file(path: Option<&Path>) -> Result<Self> { unreachable!() 
+
+
+}
 
     generate_config_setting_getter!(worker_event_queue_size: u64);
     generate_config_setting_getter!(baseline_compression_level: i32);
@@ -108,14 +108,14 @@ impl Cache {
     }
 
     /// Returns the number of cache hits seen so far
-    pub fn cache_hits(&self) -> usize {
-        self.state.hits.load(SeqCst)
-    }
+    pub fn cache_hits(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of cache misses seen so far
-    pub fn cache_misses(&self) -> usize {
-        self.state.misses.load(SeqCst)
-    }
+    pub fn cache_misses(&self) -> usize { unreachable!() 
+
+}
 
     pub(crate) fn on_cache_get_async(&self, path: impl AsRef<Path>) {
         self.state.hits.fetch_add(1, SeqCst);
@@ -162,14 +162,14 @@ impl<'cache> ModuleCacheEntry<'cache> {
     where
         T: Hash,
         U: Serialize + for<'a> Deserialize<'a>,
-    {
-        self.get_data_raw(
-            &state,
-            compute,
-            |_state, data| postcard::to_allocvec(data).ok(),
-            |_state, data| postcard::from_bytes(&data).ok(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Gets cached data if state matches, otherwise calls `compute`.
     ///
@@ -317,9 +317,9 @@ impl<'cache> ModuleCacheEntryInner<'cache> {
 }
 
 impl Hasher for Sha256Hasher {
-    fn finish(&self) -> u64 {
-        panic!("Sha256Hasher doesn't support finish!");
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 
     fn write(&mut self, bytes: &[u8]) {
         self.0.update(bytes);

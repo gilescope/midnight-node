@@ -45,12 +45,12 @@ impl<N, VM> Default for Dfs<N, VM>
 where
     VM: Default,
 {
-    fn default() -> Self {
-        Dfs {
-            stack: Vec::new(),
-            discovered: VM::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N, VM> Dfs<N, VM>
@@ -63,11 +63,11 @@ where
     pub fn new<G>(graph: G, start: N) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        let mut dfs = Dfs::empty(graph);
-        dfs.move_to(start);
-        dfs
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a `Dfs` from a vector and a visit map
     pub fn from_parts(stack: Vec<N>, discovered: VM) -> Self {
@@ -87,12 +87,12 @@ where
     pub fn empty<G>(graph: G) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        Dfs {
-            stack: Vec::new(),
-            discovered: graph.visit_map(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Keep the discovered map, but clear the visit stack and restart
     /// the dfs from a particular node.
@@ -141,13 +141,13 @@ impl<N, VM> Default for DfsPostOrder<N, VM>
 where
     VM: Default,
 {
-    fn default() -> Self {
-        DfsPostOrder {
-            stack: Vec::new(),
-            discovered: VM::default(),
-            finished: VM::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<N, VM> DfsPostOrder<N, VM>
@@ -160,11 +160,11 @@ where
     pub fn new<G>(graph: G, start: N) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        let mut dfs = Self::empty(graph);
-        dfs.move_to(start);
-        dfs
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a new `DfsPostOrder` using the graph's visitor map, and no stack.
     pub fn empty<G>(graph: G) -> Self
@@ -182,11 +182,11 @@ where
     pub fn reset<G>(&mut self, graph: G)
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        graph.reset_map(&mut self.discovered);
-        graph.reset_map(&mut self.finished);
-        self.stack.clear();
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Keep the discovered and finished map, but clear the visit stack and restart
     /// the dfs from a particular node.
@@ -261,12 +261,12 @@ impl<N, VM> Default for Bfs<N, VM>
 where
     VM: Default,
 {
-    fn default() -> Self {
-        Bfs {
-            stack: VecDeque::new(),
-            discovered: VM::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N, VM> Bfs<N, VM>
@@ -279,30 +279,30 @@ where
     pub fn new<G>(graph: G, start: N) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        let mut discovered = graph.visit_map();
-        discovered.visit(start);
-        let mut stack = VecDeque::new();
-        stack.push_front(start);
-        Bfs { stack, discovered }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the next node in the bfs, or **None** if the traversal is done.
     pub fn next<G>(&mut self, graph: G) -> Option<N>
     where
         G: IntoNeighbors<NodeId = N>,
-    {
-        if let Some(node) = self.stack.pop_front() {
-            for succ in graph.neighbors(node) {
-                if self.discovered.visit(succ) {
-                    self.stack.push_back(succ);
-                }
-            }
+    { unreachable!() 
 
-            return Some(node);
-        }
-        None
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A topological order traversal for a graph.
@@ -320,12 +320,12 @@ impl<N, VM> Default for Topo<N, VM>
 where
     VM: Default,
 {
-    fn default() -> Self {
-        Topo {
-            tovisit: Vec::new(),
-            ordered: VM::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N, VM> Topo<N, VM>
@@ -338,11 +338,11 @@ where
     pub fn new<G>(graph: G) -> Self
     where
         G: IntoNodeIdentifiers + IntoNeighborsDirected + Visitable<NodeId = N, Map = VM>,
-    {
-        let mut topo = Self::empty(graph);
-        topo.extend_with_initials(graph);
-        topo
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a new `Topo` with initial nodes.
     ///
@@ -351,26 +351,26 @@ where
     where
         G: IntoNeighborsDirected + Visitable<NodeId = N, Map = VM>,
         I: IntoIterator<Item = N>,
-    {
-        Topo {
-            tovisit: initials
-                .into_iter()
-                .filter(|&n| graph.neighbors_directed(n, Incoming).next().is_none())
-                .collect(),
-            ordered: graph.visit_map(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn extend_with_initials<G>(&mut self, g: G)
     where
         G: IntoNodeIdentifiers + IntoNeighborsDirected<NodeId = N>,
-    {
-        // find all initial nodes (nodes without incoming edges)
-        self.tovisit.extend(
-            g.node_identifiers()
-                .filter(move |&a| g.neighbors_directed(a, Incoming).next().is_none()),
-        );
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /* Private until it has a use */
     /// Create a new `Topo`, using the graph's visitor map with *no* starting
@@ -378,22 +378,22 @@ where
     fn empty<G>(graph: G) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        Topo {
-            ordered: graph.visit_map(),
-            tovisit: Vec::new(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Clear visited state, and put all initial nodes in the to visit list.
     pub fn reset<G>(&mut self, graph: G)
     where
         G: IntoNodeIdentifiers + IntoNeighborsDirected + Visitable<NodeId = N, Map = VM>,
-    {
-        graph.reset_map(&mut self.ordered);
-        self.tovisit.clear();
-        self.extend_with_initials(graph);
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the next node in the current topological order traversal, or
     /// `None` if the traversal is at the end.
@@ -403,27 +403,27 @@ where
     pub fn next<G>(&mut self, g: G) -> Option<N>
     where
         G: IntoNeighborsDirected + Visitable<NodeId = N, Map = VM>,
-    {
-        // Take an unvisited element and find which of its neighbors are next
-        while let Some(nix) = self.tovisit.pop() {
-            if self.ordered.is_visited(&nix) {
-                continue;
-            }
-            self.ordered.visit(nix);
-            for neigh in g.neighbors(nix) {
-                // Look at each neighbor, and those that only have incoming edges
-                // from the already ordered list, they are the next to visit.
-                if Reversed(g)
-                    .neighbors(neigh)
-                    .all(|b| self.ordered.is_visited(&b))
-                {
-                    self.tovisit.push(neigh);
-                }
-            }
-            return Some(nix);
-        }
-        None
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A walker is a traversal state, but where part of the traversal
@@ -441,12 +441,12 @@ pub trait Walker<Context> {
     where
         Self: Sized,
         Context: Clone,
-    {
-        WalkerIter {
-            walker: self,
-            context,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// A walker and its context wrapped into an iterator.
@@ -461,17 +461,17 @@ where
     W: Walker<C>,
     C: Clone,
 {
-    pub fn context(&self) -> C {
-        self.context.clone()
-    }
+    pub fn context(&self) -> C { unreachable!() 
 
-    pub fn inner_ref(&self) -> &W {
-        &self.walker
-    }
+}
 
-    pub fn inner_mut(&mut self) -> &mut W {
-        &mut self.walker
-    }
+    pub fn inner_ref(&self) -> &W { unreachable!() 
+
+}
+
+    pub fn inner_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W, C> Iterator for WalkerIter<W, C>
@@ -480,9 +480,9 @@ where
     C: Clone,
 {
     type Item = W::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.walker.walk_next(self.context.clone())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, C, W: ?Sized> Walker<C> for &'a mut W
@@ -490,9 +490,9 @@ where
     W: Walker<C>,
 {
     type Item = W::Item;
-    fn walk_next(&mut self, context: C) -> Option<Self::Item> {
-        (**self).walk_next(context)
-    }
+    fn walk_next(&mut self, context: C) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<G> Walker<G> for Dfs<G::NodeId, G::Map>
@@ -500,9 +500,9 @@ where
     G: IntoNeighbors + Visitable,
 {
     type Item = G::NodeId;
-    fn walk_next(&mut self, context: G) -> Option<Self::Item> {
-        self.next(context)
-    }
+    fn walk_next(&mut self, context: G) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<G> Walker<G> for DfsPostOrder<G::NodeId, G::Map>
@@ -510,9 +510,9 @@ where
     G: IntoNeighbors + Visitable,
 {
     type Item = G::NodeId;
-    fn walk_next(&mut self, context: G) -> Option<Self::Item> {
-        self.next(context)
-    }
+    fn walk_next(&mut self, context: G) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<G> Walker<G> for Bfs<G::NodeId, G::Map>
@@ -520,9 +520,9 @@ where
     G: IntoNeighbors + Visitable,
 {
     type Item = G::NodeId;
-    fn walk_next(&mut self, context: G) -> Option<Self::Item> {
-        self.next(context)
-    }
+    fn walk_next(&mut self, context: G) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<G> Walker<G> for Topo<G::NodeId, G::Map>
@@ -530,7 +530,7 @@ where
     G: IntoNeighborsDirected + Visitable,
 {
     type Item = G::NodeId;
-    fn walk_next(&mut self, context: G) -> Option<Self::Item> {
-        self.next(context)
-    }
+    fn walk_next(&mut self, context: G) -> Option<Self::Item> { unreachable!() 
+
+}
 }

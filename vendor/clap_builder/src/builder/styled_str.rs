@@ -181,18 +181,18 @@ impl From<&'static str> for StyledStr {
 }
 
 impl From<&'_ &'static str> for StyledStr {
-    fn from(name: &'_ &'static str) -> Self {
-        StyledStr::from(*name)
-    }
+    fn from(name: &'_ &'static str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Cow<'static, str>> for StyledStr {
-    fn from(cow: Cow<'static, str>) -> Self {
-        match cow {
-            Cow::Borrowed(s) => StyledStr::from(s),
-            Cow::Owned(s) => StyledStr::from(s),
-        }
-    }
+    fn from(cow: Cow<'static, str>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::fmt::Write for StyledStr {

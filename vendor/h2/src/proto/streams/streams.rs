@@ -312,24 +312,24 @@ where
         ))
     }
 
-    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool {
-        self.inner
-            .lock()
-            .unwrap()
-            .actions
-            .send
-            .is_extended_connect_protocol_enabled()
-    }
+    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
 
-    pub fn current_max_send_streams(&self) -> usize {
-        let me = self.inner.lock().unwrap();
-        me.counts.max_send_streams()
-    }
 
-    pub fn current_max_recv_streams(&self) -> usize {
-        let me = self.inner.lock().unwrap();
-        me.counts.max_recv_streams()
-    }
+
+
+
+
+}
+
+    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
+
+
+}
+
+    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl<B> DynStreams<'_, B> {
@@ -1017,19 +1017,19 @@ where
         self.as_dyn().recv_eof(clear_pending_accept)
     }
 
-    pub(crate) fn max_send_streams(&self) -> usize {
-        self.inner.lock().unwrap().counts.max_send_streams()
-    }
+    pub(crate) fn max_send_streams(&self) -> usize { unreachable!() 
 
-    pub(crate) fn max_recv_streams(&self) -> usize {
-        self.inner.lock().unwrap().counts.max_recv_streams()
-    }
+}
+
+    pub(crate) fn max_recv_streams(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "unstable")]
-    pub fn num_active_streams(&self) -> usize {
-        let me = self.inner.lock().unwrap();
-        me.store.num_active_streams()
-    }
+    pub fn num_active_streams(&self) -> usize { unreachable!() 
+
+
+}
 
     pub fn has_streams(&self) -> bool {
         let me = self.inner.lock().unwrap();
@@ -1042,10 +1042,10 @@ where
     }
 
     #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize {
-        let me = self.inner.lock().unwrap();
-        me.store.num_wired_streams()
-    }
+    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 // no derive because we don't need B and P to be Clone.
@@ -1150,42 +1150,42 @@ impl<B> StreamRef<B> {
         }
     }
 
-    pub fn send_informational_headers(&mut self, frame: frame::Headers) -> Result<(), UserError> {
-        let mut me = self.opaque.inner.lock().unwrap();
-        let me = &mut *me;
+    pub fn send_informational_headers(&mut self, frame: frame::Headers) -> Result<(), UserError> { unreachable!() 
 
-        let stream = me.store.resolve(self.opaque.key);
-        let actions = &mut me.actions;
-        let mut send_buffer = self.send_buffer.inner.lock().unwrap();
-        let send_buffer = &mut *send_buffer;
 
-        me.counts.transition(stream, |counts, stream| {
-            // For informational responses (1xx), we need to send headers without
-            // changing the stream state. This allows multiple informational responses
-            // to be sent before the final response.
 
-            // Validate that this is actually an informational response
-            debug_assert!(
-                frame.is_informational(),
-                "Frame must be informational after conversion from informational response"
-            );
 
-            // Ensure the frame is not marked as end_stream for informational responses
-            if frame.is_end_stream() {
-                return Err(UserError::UnexpectedFrameType);
-            }
 
-            // Send the interim informational headers directly to the buffer without state changes
-            // This bypasses the normal send_headers flow that would transition the stream state
-            actions.send.send_interim_informational_headers(
-                frame,
-                send_buffer,
-                stream,
-                counts,
-                &mut actions.task,
-            )
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn send_response(
         &mut self,
@@ -1214,58 +1214,58 @@ impl<B> StreamRef<B> {
     pub fn send_push_promise(
         &mut self,
         mut request: Request<()>,
-    ) -> Result<StreamRef<B>, UserError> {
-        // Clear before taking lock, incase extensions contain a StreamRef.
-        request.extensions_mut().clear();
-        let mut me = self.opaque.inner.lock().unwrap();
-        let me = &mut *me;
+    ) -> Result<StreamRef<B>, UserError> { unreachable!() 
 
-        let mut send_buffer = self.send_buffer.inner.lock().unwrap();
-        let send_buffer = &mut *send_buffer;
 
-        let actions = &mut me.actions;
-        let promised_id = actions.send.reserve_local()?;
 
-        let child_key = {
-            let mut child_stream = me.store.insert(
-                promised_id,
-                Stream::new(
-                    promised_id,
-                    actions.send.init_window_sz(),
-                    actions.recv.init_window_sz(),
-                ),
-            );
-            child_stream.state.reserve_local()?;
-            child_stream.is_pending_push = true;
-            child_stream.key()
-        };
 
-        let pushed = {
-            let mut stream = me.store.resolve(self.opaque.key);
 
-            let frame = crate::server::Peer::convert_push_message(stream.id, promised_id, request)?;
 
-            actions
-                .send
-                .send_push_promise(frame, send_buffer, &mut stream, &mut actions.task)
-        };
 
-        if let Err(err) = pushed {
-            let mut child_stream = me.store.resolve(child_key);
-            child_stream.unlink();
-            child_stream.remove();
-            return Err(err);
-        }
 
-        me.refs += 1;
-        let opaque =
-            OpaqueStreamRef::new(self.opaque.inner.clone(), &mut me.store.resolve(child_key));
 
-        Ok(StreamRef {
-            opaque,
-            send_buffer: self.send_buffer.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Called by the server after the stream is accepted. Given that clients
     /// initialize streams by sending HEADERS, the request will always be
@@ -1338,9 +1338,9 @@ impl<B> StreamRef<B> {
         self.opaque.clone()
     }
 
-    pub fn stream_id(&self) -> StreamId {
-        self.opaque.stream_id()
-    }
+    pub fn stream_id(&self) -> StreamId { unreachable!() 
+
+}
 }
 
 impl<B> Clone for StreamRef<B> {
@@ -1376,33 +1376,33 @@ impl OpaqueStreamRef {
     pub fn poll_informational(
         &mut self,
         cx: &Context,
-    ) -> Poll<Option<Result<Response<()>, proto::Error>>> {
-        let mut me = self.inner.lock().unwrap();
-        let me = &mut *me;
+    ) -> Poll<Option<Result<Response<()>, proto::Error>>> { unreachable!() 
 
-        let mut stream = me.store.resolve(self.key);
 
-        me.actions.recv.poll_informational(cx, &mut stream)
-    }
+
+
+
+
+}
     /// Called by a client to check for a pushed request.
     pub fn poll_pushed(
         &mut self,
         cx: &Context,
-    ) -> Poll<Option<Result<(Request<()>, OpaqueStreamRef), proto::Error>>> {
-        let mut me = self.inner.lock().unwrap();
-        let me = &mut *me;
+    ) -> Poll<Option<Result<(Request<()>, OpaqueStreamRef), proto::Error>>> { unreachable!() 
 
-        let mut stream = me.store.resolve(self.key);
-        me.actions
-            .recv
-            .poll_pushed(cx, &mut stream)
-            .map_ok(|(h, key)| {
-                me.refs += 1;
-                let opaque_ref =
-                    OpaqueStreamRef::new(self.inner.clone(), &mut me.store.resolve(key));
-                (h, opaque_ref)
-            })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn is_end_stream(&self) -> bool {
         let mut me = self.inner.lock().unwrap();
@@ -1431,21 +1431,21 @@ impl OpaqueStreamRef {
         me.actions.recv.poll_trailers(cx, &mut stream)
     }
 
-    pub(crate) fn available_recv_capacity(&self) -> isize {
-        let me = self.inner.lock().unwrap();
-        let me = &*me;
+    pub(crate) fn available_recv_capacity(&self) -> isize { unreachable!() 
 
-        let stream = &me.store[self.key];
-        stream.recv_flow.available().into()
-    }
 
-    pub(crate) fn used_recv_capacity(&self) -> WindowSize {
-        let me = self.inner.lock().unwrap();
-        let me = &*me;
 
-        let stream = &me.store[self.key];
-        stream.in_flight_recv_data
-    }
+
+
+}
+
+    pub(crate) fn used_recv_capacity(&self) -> WindowSize { unreachable!() 
+
+
+
+
+
+}
 
     /// Releases recv capacity back to the peer. This may result in sending
     /// WINDOW_UPDATE frames on both the stream and connection.
@@ -1470,33 +1470,33 @@ impl OpaqueStreamRef {
         me.actions.recv.clear_recv_buffer(&mut stream);
     }
 
-    pub fn stream_id(&self) -> StreamId {
-        self.inner.lock().unwrap().store[self.key].id
-    }
+    pub fn stream_id(&self) -> StreamId { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for OpaqueStreamRef {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        use std::sync::TryLockError::*;
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match self.inner.try_lock() {
-            Ok(me) => {
-                let stream = &me.store[self.key];
-                fmt.debug_struct("OpaqueStreamRef")
-                    .field("stream_id", &stream.id)
-                    .field("ref_count", &stream.ref_count)
-                    .finish()
-            }
-            Err(Poisoned(_)) => fmt
-                .debug_struct("OpaqueStreamRef")
-                .field("inner", &"<Poisoned>")
-                .finish(),
-            Err(WouldBlock) => fmt
-                .debug_struct("OpaqueStreamRef")
-                .field("inner", &"<Locked>")
-                .finish(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for OpaqueStreamRef {

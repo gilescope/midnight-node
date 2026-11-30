@@ -149,9 +149,9 @@ impl FieldElement {
     /// Returns self * rhs mod p
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn mul(&self, rhs: &Self) -> Self {
-        Self(self.0.mul(&(rhs.0)))
-    }
+    pub fn mul(&self, rhs: &Self) -> Self { unreachable!() 
+
+}
 
     /// Returns self * self.
     ///
@@ -187,13 +187,13 @@ impl FieldElement {
     ///
     /// The result has magnitude 1 and is normalized.
     #[inline]
-    pub fn invert_vartime(&self) -> CtOption<Self> {
-        let inv = self
-            .retrieve()
-            .invert_odd_mod_vartime(const { &Odd::from_be_hex(MODULUS_HEX) });
+    pub fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
 
-        CtOption::from(inv).map(|uint| Self(FieldElementImpl::from_u256_unchecked(uint)))
-    }
+
+
+
+
+}
 
     /// Returns the square root of self mod p, or `None` if no square root exists.
     /// The result has magnitude 1, but is not normalized.
@@ -242,106 +242,106 @@ impl FieldElement {
 }
 
 impl BatchInvert for FieldElement {
-    fn batch_invert_in_place(elements: &mut [Self], scratch_space: &mut [Self]) -> Self {
-        assert_eq!(elements.len(), scratch_space.len());
-        let mut acc = Self::ONE;
+    fn batch_invert_in_place(elements: &mut [Self], scratch_space: &mut [Self]) -> Self { unreachable!() 
 
-        for (p, scratch) in elements.iter().zip(scratch_space.iter_mut()) {
-            *scratch = acc;
-            acc.conditional_assign(&(acc * *p), !p.normalizes_to_zero());
-        }
 
-        acc = acc.invert().unwrap();
-        let allinv = acc;
 
-        for (p, scratch) in elements.iter_mut().zip(scratch_space.iter()).rev() {
-            let tmp = (*scratch * &acc).normalize();
-            let skip = p.normalizes_to_zero();
-            acc.conditional_assign(&(acc * *p), !skip);
-            p.conditional_assign(&tmp, !skip);
-        }
 
-        allinv
-    }
 
-    fn batch_invert_in_place_vartime(elements: &mut [Self], scratch_space: &mut [Self]) -> Self {
-        assert_eq!(elements.len(), scratch_space.len());
-        let mut acc = Self::ONE;
 
-        for (p, scratch) in elements.iter().zip(scratch_space.iter_mut()) {
-            *scratch = acc;
-            if !bool::from(p.normalizes_to_zero()) {
-                acc *= *p;
-            }
-        }
 
-        acc = acc.invert_vartime().unwrap();
-        let allinv = acc;
 
-        for (p, scratch) in elements.iter_mut().zip(scratch_space.iter()).rev() {
-            if !bool::from(p.normalizes_to_zero()) {
-                let tmp = (*scratch * &acc).normalize();
-                acc *= *p;
-                *p = tmp;
-            }
-        }
 
-        allinv
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn batch_invert_in_place_vartime(elements: &mut [Self], scratch_space: &mut [Self]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Invert for FieldElement {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
 
-    fn invert_vartime(&self) -> CtOption<Self> {
-        self.invert_vartime()
-    }
+}
+
+    fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl Field for FieldElement {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut bytes = FieldBytes::default();
+    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
-        loop {
-            rng.try_fill_bytes(&mut bytes)?;
-            if let Some(fe) = Self::from_bytes(&bytes).into() {
-                return Ok(fe);
-            }
-        }
-    }
 
-    fn square(&self) -> Self {
-        self.square()
-    }
 
-    fn double(&self) -> Self {
-        self.double()
-    }
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        self.sqrt()
-    }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+
+
+}
+
+    fn square(&self) -> Self { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl Generate for FieldElement {
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        Self::try_random(rng)
-    }
+    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 impl PrimeField for FieldElement {
@@ -370,17 +370,17 @@ impl PrimeField for FieldElement {
     ]));
     const DELTA: Self = Self::from_u64(9);
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(&repr)
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        self.is_odd()
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Retrieve for FieldElement {
@@ -399,9 +399,9 @@ impl ConditionallySelectable for FieldElement {
 }
 
 impl ConstantTimeEq for FieldElement {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&(other.0))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Default for FieldElement {
@@ -415,9 +415,9 @@ impl DefaultIsZeroes for FieldElement {}
 impl Eq for FieldElement {}
 
 impl From<u64> for FieldElement {
-    fn from(k: u64) -> Self {
-        Self(FieldElementImpl::from_u64(k))
-    }
+    fn from(k: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for FieldElement {
@@ -429,9 +429,9 @@ impl PartialEq for FieldElement {
 impl Add<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn add(self, other: FieldElement) -> FieldElement {
-        FieldElement(self.0.add(&(other.0)))
-    }
+    fn add(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Add<&FieldElement> for FieldElement {
@@ -445,57 +445,57 @@ impl Add<&FieldElement> for FieldElement {
 impl Add<&FieldElement> for &FieldElement {
     type Output = FieldElement;
 
-    fn add(self, other: &FieldElement) -> FieldElement {
-        FieldElement(self.0.add(&(other.0)))
-    }
+    fn add(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl AddAssign<FieldElement> for FieldElement {
-    fn add_assign(&mut self, other: FieldElement) {
-        *self = *self + &other;
-    }
+    fn add_assign(&mut self, other: FieldElement) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&FieldElement> for FieldElement {
-    fn add_assign(&mut self, other: &FieldElement) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Sub<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn sub(self, other: FieldElement) -> FieldElement {
-        self + -other
-    }
+    fn sub(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Sub<&FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn sub(self, other: &FieldElement) -> FieldElement {
-        self + -other
-    }
+    fn sub(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl SubAssign<FieldElement> for FieldElement {
-    fn sub_assign(&mut self, other: FieldElement) {
-        *self = *self + -other;
-    }
+    fn sub_assign(&mut self, other: FieldElement) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&FieldElement> for FieldElement {
-    fn sub_assign(&mut self, other: &FieldElement) {
-        *self = *self + -other;
-    }
+    fn sub_assign(&mut self, other: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Mul<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn mul(self, other: FieldElement) -> FieldElement {
-        FieldElement(self.0.mul(&(other.0)))
-    }
+    fn mul(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Mul<&FieldElement> for FieldElement {
@@ -510,62 +510,62 @@ impl Mul<&FieldElement> for FieldElement {
 impl Mul<&FieldElement> for &FieldElement {
     type Output = FieldElement;
 
-    fn mul(self, other: &FieldElement) -> FieldElement {
-        FieldElement(self.0.mul(&(other.0)))
-    }
+    fn mul(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl MulAssign<FieldElement> for FieldElement {
-    fn mul_assign(&mut self, rhs: FieldElement) {
-        *self = *self * &rhs;
-    }
+    fn mul_assign(&mut self, rhs: FieldElement) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&FieldElement> for FieldElement {
-    fn mul_assign(&mut self, rhs: &FieldElement) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Neg for FieldElement {
     type Output = FieldElement;
 
-    fn neg(self) -> FieldElement {
-        self.negate(1)
-    }
+    fn neg(self) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Neg for &FieldElement {
     type Output = FieldElement;
 
-    fn neg(self) -> FieldElement {
-        self.negate(1)
-    }
+    fn neg(self) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Sum for FieldElement {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Add::add).unwrap_or(Self::ZERO)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a FieldElement> for FieldElement {
     #[inline]
-    fn sum<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self {
-        iter.copied().sum()
-    }
+    fn sum<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Product for FieldElement {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Mul::mul).unwrap_or(Self::ONE)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a FieldElement> for FieldElement {
-    fn product<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self {
-        iter.copied().product()
-    }
+    fn product<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

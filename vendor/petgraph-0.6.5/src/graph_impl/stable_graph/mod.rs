@@ -110,59 +110,59 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let etype = if self.is_directed() {
-            "Directed"
-        } else {
-            "Undirected"
-        };
-        let mut fmt_struct = f.debug_struct("StableGraph");
-        fmt_struct.field("Ty", &etype);
-        fmt_struct.field("node_count", &self.node_count);
-        fmt_struct.field("edge_count", &self.edge_count);
-        if self.g.edges.iter().any(|e| e.weight.is_some()) {
-            fmt_struct.field(
-                "edges",
-                &self
-                    .g
-                    .edges
-                    .iter()
-                    .filter(|e| e.weight.is_some())
-                    .map(|e| NoPretty((e.source().index(), e.target().index())))
-                    .format(", "),
-            );
-        }
-        // skip weights if they are ZST!
-        if size_of::<N>() != 0 {
-            fmt_struct.field(
-                "node weights",
-                &DebugMap(|| {
-                    self.g
-                        .nodes
-                        .iter()
-                        .map(|n| n.weight.as_ref())
-                        .enumerate()
-                        .filter_map(|(i, wo)| wo.map(move |w| (i, w)))
-                }),
-            );
-        }
-        if size_of::<E>() != 0 {
-            fmt_struct.field(
-                "edge weights",
-                &DebugMap(|| {
-                    self.g
-                        .edges
-                        .iter()
-                        .map(|n| n.weight.as_ref())
-                        .enumerate()
-                        .filter_map(|(i, wo)| wo.map(move |w| (i, w)))
-                }),
-            );
-        }
-        fmt_struct.field("free_node", &self.free_node);
-        fmt_struct.field("free_edge", &self.free_edge);
-        fmt_struct.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E> StableGraph<N, E, Directed> {
@@ -171,9 +171,9 @@ impl<N, E> StableGraph<N, E, Directed> {
     /// This is a convenience method. See `StableGraph::with_capacity`
     /// or `StableGraph::default` for a constructor that is generic in all the
     /// type parameters of `StableGraph`.
-    pub fn new() -> Self {
-        Self::with_capacity(0, 0)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> StableGraph<N, E, Ty, Ix>
@@ -182,76 +182,76 @@ where
     Ix: IndexType,
 {
     /// Create a new `StableGraph` with estimated capacity.
-    pub fn with_capacity(nodes: usize, edges: usize) -> Self {
-        StableGraph {
-            g: Graph::with_capacity(nodes, edges),
-            node_count: 0,
-            edge_count: 0,
-            free_node: NodeIndex::end(),
-            free_edge: EdgeIndex::end(),
-        }
-    }
+    pub fn with_capacity(nodes: usize, edges: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the current node and edge capacity of the graph.
-    pub fn capacity(&self) -> (usize, usize) {
-        self.g.capacity()
-    }
+    pub fn capacity(&self) -> (usize, usize) { unreachable!() 
+
+}
 
     /// Reverse the direction of all edges
-    pub fn reverse(&mut self) {
-        // swap edge endpoints,
-        // edge incoming / outgoing lists,
-        // node incoming / outgoing lists
-        for edge in &mut self.g.edges {
-            edge.node.swap(0, 1);
-            edge.next.swap(0, 1);
-        }
-        for node in &mut self.g.nodes {
-            node.next.swap(0, 1);
-        }
-    }
+    pub fn reverse(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove all nodes and edges
-    pub fn clear(&mut self) {
-        self.node_count = 0;
-        self.edge_count = 0;
-        self.free_node = NodeIndex::end();
-        self.free_edge = EdgeIndex::end();
-        self.g.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove all edges
-    pub fn clear_edges(&mut self) {
-        self.edge_count = 0;
-        self.free_edge = EdgeIndex::end();
-        self.g.edges.clear();
-        // clear edges without touching the free list
-        for node in &mut self.g.nodes {
-            if node.weight.is_some() {
-                node.next = [EdgeIndex::end(), EdgeIndex::end()];
-            }
-        }
-    }
+    pub fn clear_edges(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the number of nodes (vertices) in the graph.
     ///
     /// Computes in **O(1)** time.
-    pub fn node_count(&self) -> usize {
-        self.node_count
-    }
+    pub fn node_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of edges in the graph.
     ///
     /// Computes in **O(1)** time.
-    pub fn edge_count(&self) -> usize {
-        self.edge_count
-    }
+    pub fn edge_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Whether the graph has directed edges or not.
     #[inline]
-    pub fn is_directed(&self) -> bool {
-        Ty::is_directed()
-    }
+    pub fn is_directed(&self) -> bool { unreachable!() 
+
+}
 
     /// Add a node (also called vertex) with associated data `weight` to the graph.
     ///
@@ -261,28 +261,28 @@ where
     ///
     /// **Panics** if the `StableGraph` is at the maximum number of nodes for
     /// its index type.
-    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> {
-        if self.free_node != NodeIndex::end() {
-            let node_idx = self.free_node;
-            self.occupy_vacant_node(node_idx, weight);
-            node_idx
-        } else {
-            self.node_count += 1;
-            self.g.add_node(Some(weight))
-        }
-    }
+    pub fn add_node(&mut self, weight: N) -> NodeIndex<Ix> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// free_node: Which free list to update for the vacancy
-    fn add_vacant_node(&mut self, free_node: &mut NodeIndex<Ix>) {
-        let node_idx = self.g.add_node(None);
-        // link the free list
-        let node_slot = &mut self.g.nodes[node_idx.index()];
-        node_slot.next = [free_node._into_edge(), EdgeIndex::end()];
-        if *free_node != NodeIndex::end() {
-            self.g.nodes[free_node.index()].next[1] = node_idx._into_edge();
-        }
-        *free_node = node_idx;
-    }
+    fn add_vacant_node(&mut self, free_node: &mut NodeIndex<Ix>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Remove `a` from the graph if it exists, and return its weight.
     /// If it doesn't exist in the graph, return `None`.
@@ -294,47 +294,47 @@ where
     /// Computes in **O(e')** time, where **e'** is the number of affected
     /// edges, including *n* calls to `.remove_edge()` where *n* is the number
     /// of edges with an endpoint in `a`.
-    pub fn remove_node(&mut self, a: NodeIndex<Ix>) -> Option<N> {
-        let node_weight = self.g.nodes.get_mut(a.index())?.weight.take()?;
-        for d in &DIRECTIONS {
-            let k = d.index();
+    pub fn remove_node(&mut self, a: NodeIndex<Ix>) -> Option<N> { unreachable!() 
 
-            // Remove all edges from and to this node.
-            loop {
-                let next = self.g.nodes[a.index()].next[k];
-                if next == EdgeIndex::end() {
-                    break;
-                }
-                let ret = self.remove_edge(next);
-                debug_assert!(ret.is_some());
-                let _ = ret;
-            }
-        }
 
-        let node_slot = &mut self.g.nodes[a.index()];
-        //let node_weight = replace(&mut self.g.nodes[a.index()].weight, Entry::Empty(self.free_node));
-        //self.g.nodes[a.index()].next = [EdgeIndex::end(), EdgeIndex::end()];
-        node_slot.next = [self.free_node._into_edge(), EdgeIndex::end()];
-        if self.free_node != NodeIndex::end() {
-            self.g.nodes[self.free_node.index()].next[1] = a._into_edge();
-        }
-        self.free_node = a;
-        self.node_count -= 1;
 
-        Some(node_weight)
-    }
 
-    pub fn contains_node(&self, a: NodeIndex<Ix>) -> bool {
-        self.get_node(a).is_some()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn contains_node(&self, a: NodeIndex<Ix>) -> bool { unreachable!() 
+
+}
 
     // Return the Node if it is not vacant (non-None weight)
-    fn get_node(&self, a: NodeIndex<Ix>) -> Option<&Node<Option<N>, Ix>> {
-        self.g
-            .nodes
-            .get(a.index())
-            .and_then(|node| node.weight.as_ref().map(move |_| node))
-    }
+    fn get_node(&self, a: NodeIndex<Ix>) -> Option<&Node<Option<N>, Ix>> { unreachable!() 
+
+
+
+
+}
 
     /// Add an edge from `a` to `b` to the graph, with its associated
     /// data `weight`.
@@ -348,83 +348,83 @@ where
     /// its index type.
     ///
     /// **Note:** `StableGraph` allows adding parallel (“duplicate”) edges.
-    pub fn add_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix> {
-        let edge_idx;
-        let mut new_edge = None::<Edge<_, _>>;
-        {
-            let edge: &mut Edge<_, _>;
+    pub fn add_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix> { unreachable!() 
 
-            if self.free_edge != EdgeIndex::end() {
-                edge_idx = self.free_edge;
-                edge = &mut self.g.edges[edge_idx.index()];
-                let _old = replace(&mut edge.weight, Some(weight));
-                debug_assert!(_old.is_none());
-                self.free_edge = edge.next[0];
-                edge.node = [a, b];
-            } else {
-                edge_idx = EdgeIndex::new(self.g.edges.len());
-                assert!(<Ix as IndexType>::max().index() == !0 || EdgeIndex::end() != edge_idx);
-                new_edge = Some(Edge {
-                    weight: Some(weight),
-                    node: [a, b],
-                    next: [EdgeIndex::end(); 2],
-                });
-                edge = new_edge.as_mut().unwrap();
-            }
 
-            let wrong_index = match index_twice(&mut self.g.nodes, a.index(), b.index()) {
-                Pair::None => Some(cmp::max(a.index(), b.index())),
-                Pair::One(an) => {
-                    if an.weight.is_none() {
-                        Some(a.index())
-                    } else {
-                        edge.next = an.next;
-                        an.next[0] = edge_idx;
-                        an.next[1] = edge_idx;
-                        None
-                    }
-                }
-                Pair::Both(an, bn) => {
-                    // a and b are different indices
-                    if an.weight.is_none() {
-                        Some(a.index())
-                    } else if bn.weight.is_none() {
-                        Some(b.index())
-                    } else {
-                        edge.next = [an.next[0], bn.next[1]];
-                        an.next[0] = edge_idx;
-                        bn.next[1] = edge_idx;
-                        None
-                    }
-                }
-            };
-            if let Some(i) = wrong_index {
-                panic!(
-                    "StableGraph::add_edge: node index {} is not a node in the graph",
-                    i
-                );
-            }
-            self.edge_count += 1;
-        }
-        if let Some(edge) = new_edge {
-            self.g.edges.push(edge);
-        }
-        edge_idx
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// free_edge: Which free list to update for the vacancy
-    fn add_vacant_edge(&mut self, free_edge: &mut EdgeIndex<Ix>) {
-        let edge_idx = EdgeIndex::new(self.g.edges.len());
-        debug_assert!(edge_idx != EdgeIndex::end());
-        let mut edge = Edge {
-            weight: None,
-            node: [NodeIndex::end(); 2],
-            next: [EdgeIndex::end(); 2],
-        };
-        edge.next[0] = *free_edge;
-        *free_edge = edge_idx;
-        self.g.edges.push(edge);
-    }
+    fn add_vacant_edge(&mut self, free_edge: &mut EdgeIndex<Ix>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add or update an edge from `a` to `b`.
     /// If the edge already exists, its weight is updated.
@@ -435,13 +435,13 @@ where
     /// connected to `a` (and `b`, if the graph edges are undirected).
     ///
     /// **Panics** if any of the nodes don't exist.
-    pub fn update_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix> {
-        if let Some(ix) = self.find_edge(a, b) {
-            self[ix] = weight;
-            return ix;
-        }
-        self.add_edge(a, b, weight)
-    }
+    pub fn update_edge(&mut self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix> { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove an edge and return its edge weight, or `None` if it didn't exist.
     ///
@@ -449,50 +449,50 @@ where
     ///
     /// Computes in **O(e')** time, where **e'** is the number of edges
     /// connected to the same endpoints as `e`.
-    pub fn remove_edge(&mut self, e: EdgeIndex<Ix>) -> Option<E> {
-        // every edge is part of two lists,
-        // outgoing and incoming edges.
-        // Remove it from both
-        let (is_edge, edge_node, edge_next) = match self.g.edges.get(e.index()) {
-            None => return None,
-            Some(x) => (x.weight.is_some(), x.node, x.next),
-        };
-        if !is_edge {
-            return None;
-        }
+    pub fn remove_edge(&mut self, e: EdgeIndex<Ix>) -> Option<E> { unreachable!() 
 
-        // Remove the edge from its in and out lists by replacing it with
-        // a link to the next in the list.
-        self.g.change_edge_links(edge_node, e, edge_next);
 
-        // Clear the edge and put it in the free list
-        let edge = &mut self.g.edges[e.index()];
-        edge.next = [self.free_edge, EdgeIndex::end()];
-        edge.node = [NodeIndex::end(), NodeIndex::end()];
-        self.free_edge = e;
-        self.edge_count -= 1;
-        edge.weight.take()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Access the weight for node `a`.
     ///
     /// Also available with indexing syntax: `&graph[a]`.
-    pub fn node_weight(&self, a: NodeIndex<Ix>) -> Option<&N> {
-        match self.g.nodes.get(a.index()) {
-            Some(no) => no.weight.as_ref(),
-            None => None,
-        }
-    }
+    pub fn node_weight(&self, a: NodeIndex<Ix>) -> Option<&N> { unreachable!() 
+
+
+
+
+}
 
     /// Access the weight for node `a`, mutably.
     ///
     /// Also available with indexing syntax: `&mut graph[a]`.
-    pub fn node_weight_mut(&mut self, a: NodeIndex<Ix>) -> Option<&mut N> {
-        match self.g.nodes.get_mut(a.index()) {
-            Some(no) => no.weight.as_mut(),
-            None => None,
-        }
-    }
+    pub fn node_weight_mut(&mut self, a: NodeIndex<Ix>) -> Option<&mut N> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator yielding immutable access to all node weights.
     ///
@@ -514,31 +514,31 @@ where
     }
 
     /// Return an iterator over the node indices of the graph
-    pub fn node_indices(&self) -> NodeIndices<N, Ix> {
-        NodeIndices {
-            iter: enumerate(self.raw_nodes()),
-        }
-    }
+    pub fn node_indices(&self) -> NodeIndices<N, Ix> { unreachable!() 
+
+
+
+}
 
     /// Access the weight for edge `e`.
     ///
     /// Also available with indexing syntax: `&graph[e]`.
-    pub fn edge_weight(&self, e: EdgeIndex<Ix>) -> Option<&E> {
-        match self.g.edges.get(e.index()) {
-            Some(ed) => ed.weight.as_ref(),
-            None => None,
-        }
-    }
+    pub fn edge_weight(&self, e: EdgeIndex<Ix>) -> Option<&E> { unreachable!() 
+
+
+
+
+}
 
     /// Access the weight for edge `e`, mutably
     ///
     /// Also available with indexing syntax: `&mut graph[e]`.
-    pub fn edge_weight_mut(&mut self, e: EdgeIndex<Ix>) -> Option<&mut E> {
-        match self.g.edges.get_mut(e.index()) {
-            Some(ed) => ed.weight.as_mut(),
-            None => None,
-        }
-    }
+    pub fn edge_weight_mut(&mut self, e: EdgeIndex<Ix>) -> Option<&mut E> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator yielding immutable access to all edge weights.
     ///
@@ -560,19 +560,19 @@ where
     }
 
     /// Access the source and target nodes for `e`.
-    pub fn edge_endpoints(&self, e: EdgeIndex<Ix>) -> Option<(NodeIndex<Ix>, NodeIndex<Ix>)> {
-        match self.g.edges.get(e.index()) {
-            Some(ed) if ed.weight.is_some() => Some((ed.source(), ed.target())),
-            _otherwise => None,
-        }
-    }
+    pub fn edge_endpoints(&self, e: EdgeIndex<Ix>) -> Option<(NodeIndex<Ix>, NodeIndex<Ix>)> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator over the edge indices of the graph
-    pub fn edge_indices(&self) -> EdgeIndices<E, Ix> {
-        EdgeIndices {
-            iter: enumerate(self.raw_edges()),
-        }
-    }
+    pub fn edge_indices(&self) -> EdgeIndices<E, Ix> { unreachable!() 
+
+
+
+}
 
     /// Return an iterator over all the edges connecting `a` and `b`.
     ///
@@ -584,36 +584,36 @@ where
         &self,
         a: NodeIndex<Ix>,
         b: NodeIndex<Ix>,
-    ) -> EdgesConnecting<E, Ty, Ix> {
-        EdgesConnecting {
-            target_node: b,
-            edges: self.edges_directed(a, Direction::Outgoing),
-            ty: PhantomData,
-        }
-    }
+    ) -> EdgesConnecting<E, Ty, Ix> { unreachable!() 
+
+
+
+
+
+}
 
     /// Lookup if there is an edge from `a` to `b`.
     ///
     /// Computes in **O(e')** time, where **e'** is the number of edges
     /// connected to `a` (and `b`, if the graph edges are undirected).
-    pub fn contains_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool {
-        self.find_edge(a, b).is_some()
-    }
+    pub fn contains_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool { unreachable!() 
+
+}
 
     /// Lookup an edge from `a` to `b`.
     ///
     /// Computes in **O(e')** time, where **e'** is the number of edges
     /// connected to `a` (and `b`, if the graph edges are undirected).
-    pub fn find_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Option<EdgeIndex<Ix>> {
-        if !self.is_directed() {
-            self.find_edge_undirected(a, b).map(|(ix, _)| ix)
-        } else {
-            match self.get_node(a) {
-                None => None,
-                Some(node) => self.g.find_edge_directed_from_node(node, b),
-            }
-        }
-    }
+    pub fn find_edge(&self, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> Option<EdgeIndex<Ix>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Lookup an edge between `a` and `b`, in either direction.
     ///
@@ -626,12 +626,12 @@ where
         &self,
         a: NodeIndex<Ix>,
         b: NodeIndex<Ix>,
-    ) -> Option<(EdgeIndex<Ix>, Direction)> {
-        match self.get_node(a) {
-            None => None,
-            Some(node) => self.g.find_edge_undirected_from_node(node, b),
-        }
-    }
+    ) -> Option<(EdgeIndex<Ix>, Direction)> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator of all nodes with an edge starting from `a`.
     ///
@@ -645,9 +645,9 @@ where
     /// not borrow from the graph.
     ///
     /// [1]: struct.Neighbors.html#method.detach
-    pub fn neighbors(&self, a: NodeIndex<Ix>) -> Neighbors<E, Ix> {
-        self.neighbors_directed(a, Outgoing)
-    }
+    pub fn neighbors(&self, a: NodeIndex<Ix>) -> Neighbors<E, Ix> { unreachable!() 
+
+}
 
     /// Return an iterator of all neighbors that have an edge between them and `a`,
     /// in the specified direction.
@@ -664,15 +664,15 @@ where
     /// not borrow from the graph.
     ///
     /// [1]: struct.Neighbors.html#method.detach
-    pub fn neighbors_directed(&self, a: NodeIndex<Ix>, dir: Direction) -> Neighbors<E, Ix> {
-        let mut iter = self.neighbors_undirected(a);
-        if self.is_directed() {
-            let k = dir.index();
-            iter.next[1 - k] = EdgeIndex::end();
-            iter.skip_start = NodeIndex::end();
-        }
-        iter
-    }
+    pub fn neighbors_directed(&self, a: NodeIndex<Ix>, dir: Direction) -> Neighbors<E, Ix> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of all neighbors that have an edge between them and `a`,
     /// in either direction.
@@ -687,16 +687,16 @@ where
     /// not borrow from the graph.
     ///
     /// [1]: struct.Neighbors.html#method.detach
-    pub fn neighbors_undirected(&self, a: NodeIndex<Ix>) -> Neighbors<E, Ix> {
-        Neighbors {
-            skip_start: a,
-            edges: &self.g.edges,
-            next: match self.get_node(a) {
-                None => [EdgeIndex::end(), EdgeIndex::end()],
-                Some(n) => n.next,
-            },
-        }
-    }
+    pub fn neighbors_undirected(&self, a: NodeIndex<Ix>) -> Neighbors<E, Ix> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of all edges of `a`.
     ///
@@ -705,9 +705,9 @@ where
     ///
     /// Produces an empty iterator if the node doesn't exist.<br>
     /// Iterator element type is `EdgeReference<E, Ix>`.
-    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<E, Ty, Ix> {
-        self.edges_directed(a, Outgoing)
-    }
+    pub fn edges(&self, a: NodeIndex<Ix>) -> Edges<E, Ty, Ix> { unreachable!() 
+
+}
 
     /// Return an iterator of all edges of `a`, in the specified direction.
     ///
@@ -720,18 +720,18 @@ where
     ///
     /// Produces an empty iterator if the node `a` doesn't exist.<br>
     /// Iterator element type is `EdgeReference<E, Ix>`.
-    pub fn edges_directed(&self, a: NodeIndex<Ix>, dir: Direction) -> Edges<E, Ty, Ix> {
-        Edges {
-            skip_start: a,
-            edges: &self.g.edges,
-            direction: dir,
-            next: match self.get_node(a) {
-                None => [EdgeIndex::end(), EdgeIndex::end()],
-                Some(n) => n.next,
-            },
-            ty: PhantomData,
-        }
-    }
+    pub fn edges_directed(&self, a: NodeIndex<Ix>, dir: Direction) -> Edges<E, Ty, Ix> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator over either the nodes without edges to them
     /// (`Incoming`) or from them (`Outgoing`).
@@ -744,13 +744,13 @@ where
     /// just the nodes without edges.
     ///
     /// The whole iteration computes in **O(|V|)** time.
-    pub fn externals(&self, dir: Direction) -> Externals<N, Ty, Ix> {
-        Externals {
-            iter: self.raw_nodes().iter().enumerate(),
-            dir,
-            ty: PhantomData,
-        }
-    }
+    pub fn externals(&self, dir: Direction) -> Externals<N, Ty, Ix> { unreachable!() 
+
+
+
+
+
+}
 
     /// Index the `StableGraph` by two indices, any combination of
     /// node or edge indices is fine.
@@ -768,18 +768,18 @@ where
         Self: IndexMut<T> + IndexMut<U>,
         T: GraphIndex,
         U: GraphIndex,
-    {
-        assert!(T::is_node_index() != U::is_node_index() || i.index() != j.index());
+    { unreachable!() 
 
-        // Allow two mutable indexes here -- they are nonoverlapping
-        unsafe {
-            let self_mut = self as *mut _;
-            (
-                <Self as IndexMut<T>>::index_mut(&mut *self_mut, i),
-                <Self as IndexMut<U>>::index_mut(&mut *self_mut, j),
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Keep all nodes that return `true` from the `visit` closure,
     /// remove the others.
@@ -799,15 +799,15 @@ where
     pub fn retain_nodes<F>(&mut self, mut visit: F)
     where
         F: FnMut(Frozen<Self>, NodeIndex<Ix>) -> bool,
-    {
-        for i in 0..self.node_bound() {
-            let ix = node_index(i);
-            if self.contains_node(ix) && !visit(Frozen(self), ix) {
-                self.remove_node(ix);
-            }
-        }
-        self.check_free_lists();
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Keep all edges that return `true` from the `visit` closure,
     /// remove the others.
@@ -824,15 +824,15 @@ where
     pub fn retain_edges<F>(&mut self, mut visit: F)
     where
         F: FnMut(Frozen<Self>, EdgeIndex<Ix>) -> bool,
-    {
-        for i in 0..self.edge_bound() {
-            let ix = edge_index(i);
-            if self.edge_weight(ix).is_some() && !visit(Frozen(self), ix) {
-                self.remove_edge(ix);
-            }
-        }
-        self.check_free_lists();
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Create a new `StableGraph` from an iterable of edges.
     ///
@@ -857,11 +857,11 @@ where
         I::Item: IntoWeightedEdge<E>,
         <I::Item as IntoWeightedEdge<E>>::NodeId: Into<NodeIndex<Ix>>,
         N: Default,
-    {
-        let mut g = Self::with_capacity(0, 0);
-        g.extend_with_edges(iterable);
-        g
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a new `StableGraph` by mapping node and
     /// edge weights to new values.
@@ -876,19 +876,19 @@ where
     where
         F: FnMut(NodeIndex<Ix>, &'a N) -> N2,
         G: FnMut(EdgeIndex<Ix>, &'a E) -> E2,
-    {
-        let g = self.g.map(
-            move |i, w| w.as_ref().map(|w| node_map(i, w)),
-            move |i, w| w.as_ref().map(|w| edge_map(i, w)),
-        );
-        StableGraph {
-            g,
-            node_count: self.node_count,
-            edge_count: self.edge_count,
-            free_node: self.free_node,
-            free_edge: self.free_edge,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `StableGraph` by mapping nodes and edges.
     /// A node or edge may be mapped to `None` to exclude it from
@@ -909,50 +909,50 @@ where
     where
         F: FnMut(NodeIndex<Ix>, &'a N) -> Option<N2>,
         G: FnMut(EdgeIndex<Ix>, &'a E) -> Option<E2>,
-    {
-        let node_bound = self.node_bound();
-        let edge_bound = self.edge_bound();
-        let mut result_g = StableGraph::with_capacity(node_bound, edge_bound);
-        // use separate free lists so that
-        // add_node / add_edge below do not reuse the tombstones
-        let mut free_node = NodeIndex::end();
-        let mut free_edge = EdgeIndex::end();
+    { unreachable!() 
 
-        // the stable graph keeps the node map itself
 
-        for (i, node) in enumerate(self.raw_nodes()) {
-            if i >= node_bound {
-                break;
-            }
-            if let Some(node_weight) = node.weight.as_ref() {
-                if let Some(new_weight) = node_map(NodeIndex::new(i), node_weight) {
-                    result_g.add_node(new_weight);
-                    continue;
-                }
-            }
-            result_g.add_vacant_node(&mut free_node);
-        }
-        for (i, edge) in enumerate(self.raw_edges()) {
-            if i >= edge_bound {
-                break;
-            }
-            let source = edge.source();
-            let target = edge.target();
-            if let Some(edge_weight) = edge.weight.as_ref() {
-                if result_g.contains_node(source) && result_g.contains_node(target) {
-                    if let Some(new_weight) = edge_map(EdgeIndex::new(i), edge_weight) {
-                        result_g.add_edge(source, target, new_weight);
-                        continue;
-                    }
-                }
-            }
-            result_g.add_vacant_edge(&mut free_edge);
-        }
-        result_g.free_node = free_node;
-        result_g.free_edge = free_edge;
-        result_g.check_free_lists();
-        result_g
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extend the graph from an iterable of edges.
     ///
@@ -967,119 +967,119 @@ where
         I::Item: IntoWeightedEdge<E>,
         <I::Item as IntoWeightedEdge<E>>::NodeId: Into<NodeIndex<Ix>>,
         N: Default,
-    {
-        let iter = iterable.into_iter();
+    { unreachable!() 
 
-        for elt in iter {
-            let (source, target, weight) = elt.into_weighted_edge();
-            let (source, target) = (source.into(), target.into());
-            self.ensure_node_exists(source);
-            self.ensure_node_exists(target);
-            self.add_edge(source, target, weight);
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     //
     // internal methods
     //
-    fn raw_nodes(&self) -> &[Node<Option<N>, Ix>] {
-        self.g.raw_nodes()
-    }
+    fn raw_nodes(&self) -> &[Node<Option<N>, Ix>] { unreachable!() 
 
-    fn raw_edges(&self) -> &[Edge<Option<E>, Ix>] {
-        self.g.raw_edges()
-    }
+}
+
+    fn raw_edges(&self) -> &[Edge<Option<E>, Ix>] { unreachable!() 
+
+}
 
     /// Create a new node using a vacant position,
     /// updating the free nodes doubly linked list.
-    fn occupy_vacant_node(&mut self, node_idx: NodeIndex<Ix>, weight: N) {
-        let node_slot = &mut self.g.nodes[node_idx.index()];
-        let _old = replace(&mut node_slot.weight, Some(weight));
-        debug_assert!(_old.is_none());
-        let previous_node = node_slot.next[1];
-        let next_node = node_slot.next[0];
-        node_slot.next = [EdgeIndex::end(), EdgeIndex::end()];
-        if previous_node != EdgeIndex::end() {
-            self.g.nodes[previous_node.index()].next[0] = next_node;
-        }
-        if next_node != EdgeIndex::end() {
-            self.g.nodes[next_node.index()].next[1] = previous_node;
-        }
-        if self.free_node == node_idx {
-            self.free_node = next_node._into_node();
-        }
-        self.node_count += 1;
-    }
+    fn occupy_vacant_node(&mut self, node_idx: NodeIndex<Ix>, weight: N) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create the node if it does not exist,
     /// adding vacant nodes for padding if needed.
     fn ensure_node_exists(&mut self, node_ix: NodeIndex<Ix>)
     where
         N: Default,
-    {
-        if let Some(Some(_)) = self.g.node_weight(node_ix) {
-            return;
-        }
-        while node_ix.index() >= self.g.node_count() {
-            let mut free_node = self.free_node;
-            self.add_vacant_node(&mut free_node);
-            self.free_node = free_node;
-        }
-        self.occupy_vacant_node(node_ix, N::default());
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "serde-1")]
     /// Fix up node and edge links after deserialization
-    fn link_edges(&mut self) -> Result<(), NodeIndex<Ix>> {
-        // set up free node list
-        self.node_count = 0;
-        self.edge_count = 0;
-        let mut free_node = NodeIndex::end();
-        for node_index in 0..self.g.node_count() {
-            let node = &mut self.g.nodes[node_index];
-            if node.weight.is_some() {
-                self.node_count += 1;
-            } else {
-                // free node
-                node.next = [free_node._into_edge(), EdgeIndex::end()];
-                if free_node != NodeIndex::end() {
-                    self.g.nodes[free_node.index()].next[1] = EdgeIndex::new(node_index);
-                }
-                free_node = NodeIndex::new(node_index);
-            }
-        }
-        self.free_node = free_node;
+    fn link_edges(&mut self) -> Result<(), NodeIndex<Ix>> { unreachable!() 
 
-        let mut free_edge = EdgeIndex::end();
-        for (edge_index, edge) in enumerate(&mut self.g.edges) {
-            if edge.weight.is_none() {
-                // free edge
-                edge.next = [free_edge, EdgeIndex::end()];
-                free_edge = EdgeIndex::new(edge_index);
-                continue;
-            }
-            let a = edge.source();
-            let b = edge.target();
-            let edge_idx = EdgeIndex::new(edge_index);
-            match index_twice(&mut self.g.nodes, a.index(), b.index()) {
-                Pair::None => return Err(if a > b { a } else { b }),
-                Pair::One(an) => {
-                    edge.next = an.next;
-                    an.next[0] = edge_idx;
-                    an.next[1] = edge_idx;
-                }
-                Pair::Both(an, bn) => {
-                    // a and b are different indices
-                    edge.next = [an.next[0], bn.next[1]];
-                    an.next[0] = edge_idx;
-                    bn.next[1] = edge_idx;
-                }
-            }
-            self.edge_count += 1;
-        }
-        self.free_edge = free_edge;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(debug_assertions))]
     fn check_free_lists(&self) {}
@@ -1136,23 +1136,23 @@ where
     N: Clone,
     E: Clone,
 {
-    fn clone(&self) -> Self {
-        StableGraph {
-            g: self.g.clone(),
-            node_count: self.node_count,
-            edge_count: self.edge_count,
-            free_node: self.free_node,
-            free_edge: self.free_edge,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, rhs: &Self) {
-        self.g.clone_from(&rhs.g);
-        self.node_count = rhs.node_count;
-        self.edge_count = rhs.edge_count;
-        self.free_node = rhs.free_node;
-        self.free_edge = rhs.free_edge;
-    }
+
+
+
+
+
+
+}
+
+    fn clone_from(&mut self, rhs: &Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Index the `StableGraph` by `NodeIndex` to access node weights.
@@ -1164,9 +1164,9 @@ where
     Ix: IndexType,
 {
     type Output = N;
-    fn index(&self, index: NodeIndex<Ix>) -> &N {
-        self.node_weight(index).unwrap()
-    }
+    fn index(&self, index: NodeIndex<Ix>) -> &N { unreachable!() 
+
+}
 }
 
 /// Index the `StableGraph` by `NodeIndex` to access node weights.
@@ -1177,9 +1177,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn index_mut(&mut self, index: NodeIndex<Ix>) -> &mut N {
-        self.node_weight_mut(index).unwrap()
-    }
+    fn index_mut(&mut self, index: NodeIndex<Ix>) -> &mut N { unreachable!() 
+
+}
 }
 
 /// Index the `StableGraph` by `EdgeIndex` to access edge weights.
@@ -1191,9 +1191,9 @@ where
     Ix: IndexType,
 {
     type Output = E;
-    fn index(&self, index: EdgeIndex<Ix>) -> &E {
-        self.edge_weight(index).unwrap()
-    }
+    fn index(&self, index: EdgeIndex<Ix>) -> &E { unreachable!() 
+
+}
 }
 
 /// Index the `StableGraph` by `EdgeIndex` to access edge weights.
@@ -1204,9 +1204,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn index_mut(&mut self, index: EdgeIndex<Ix>) -> &mut E {
-        self.edge_weight_mut(index).unwrap()
-    }
+    fn index_mut(&mut self, index: EdgeIndex<Ix>) -> &mut E { unreachable!() 
+
+}
 }
 
 /// Create a new empty `StableGraph`.
@@ -1215,9 +1215,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn default() -> Self {
-        Self::with_capacity(0, 0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `Graph` into a `StableGraph`
@@ -1231,28 +1231,28 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn from(g: Graph<N, E, Ty, Ix>) -> Self {
-        let nodes = g.nodes.into_iter().map(|e| Node {
-            weight: Some(e.weight),
-            next: e.next,
-        });
-        let edges = g.edges.into_iter().map(|e| Edge {
-            weight: Some(e.weight),
-            node: e.node,
-            next: e.next,
-        });
-        StableGraph {
-            node_count: nodes.len(),
-            edge_count: edges.len(),
-            g: Graph {
-                edges: edges.collect(),
-                nodes: nodes.collect(),
-                ty: g.ty,
-            },
-            free_node: NodeIndex::end(),
-            free_edge: EdgeIndex::end(),
-        }
-    }
+    fn from(g: Graph<N, E, Ty, Ix>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Convert a `StableGraph` into a `Graph`
@@ -1270,29 +1270,29 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn from(graph: StableGraph<N, E, Ty, Ix>) -> Self {
-        let mut result_g = Graph::with_capacity(graph.node_count(), graph.edge_count());
-        // mapping from old node index to new node index
-        let mut node_index_map = vec![NodeIndex::end(); graph.node_bound()];
+    fn from(graph: StableGraph<N, E, Ty, Ix>) -> Self { unreachable!() 
 
-        for (i, node) in enumerate(graph.g.nodes) {
-            if let Some(nw) = node.weight {
-                node_index_map[i] = result_g.add_node(nw);
-            }
-        }
-        for edge in graph.g.edges {
-            let source_index = edge.source().index();
-            let target_index = edge.target().index();
-            if let Some(ew) = edge.weight {
-                let source = node_index_map[source_index];
-                let target = node_index_map[target_index];
-                debug_assert!(source != NodeIndex::end());
-                debug_assert!(target != NodeIndex::end());
-                result_g.add_edge(source, target, ew);
-            }
-        }
-        result_g
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over all nodes of a graph.
@@ -1307,25 +1307,25 @@ where
 {
     type Item = (NodeIndex<Ix>, &'a N);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter
-            .ex_find_map(|(i, node)| node.weight.as_ref().map(move |w| (node_index(i), w)))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, hi) = self.iter.size_hint();
-        (0, hi)
-    }
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, N, Ix> DoubleEndedIterator for NodeReferences<'a, N, Ix>
 where
     Ix: IndexType,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter
-            .ex_rfind_map(|(i, node)| node.weight.as_ref().map(move |w| (node_index(i), w)))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 /// Reference to a `StableGraph` edge.
@@ -1337,9 +1337,9 @@ pub struct EdgeReference<'a, E: 'a, Ix = DefaultIx> {
 }
 
 impl<'a, E, Ix: IndexType> Clone for EdgeReference<'a, E, Ix> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, E, Ix: IndexType> Copy for EdgeReference<'a, E, Ix> {}
@@ -1348,9 +1348,9 @@ impl<'a, E, Ix: IndexType> PartialEq for EdgeReference<'a, E, Ix>
 where
     E: PartialEq,
 {
-    fn eq(&self, rhs: &Self) -> bool {
-        self.index == rhs.index && self.weight == rhs.weight
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, Ix, E> EdgeReference<'a, E, Ix>
@@ -1361,9 +1361,9 @@ where
     ///
     /// **NOTE** that this method offers a longer lifetime
     /// than the trait (unfortunately they don't match yet).
-    pub fn weight(&self) -> &'a E {
-        self.weight
-    }
+    pub fn weight(&self) -> &'a E { unreachable!() 
+
+}
 }
 
 /// Iterator over the edges of from or to a node
@@ -1393,68 +1393,68 @@ where
 {
     type Item = EdgeReference<'a, E, Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        //      type        direction    |    iterate over    reverse
-        //                               |
-        //    Directed      Outgoing     |      outgoing        no
-        //    Directed      Incoming     |      incoming        no
-        //   Undirected     Outgoing     |        both       incoming
-        //   Undirected     Incoming     |        both       outgoing
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // For iterate_over, "both" is represented as None.
-        // For reverse, "no" is represented as None.
-        let (iterate_over, reverse) = if Ty::is_directed() {
-            (Some(self.direction), None)
-        } else {
-            (None, Some(self.direction.opposite()))
-        };
 
-        if iterate_over.unwrap_or(Outgoing) == Outgoing {
-            let i = self.next[0].index();
-            if let Some(Edge {
-                node,
-                weight: Some(weight),
-                next,
-            }) = self.edges.get(i)
-            {
-                self.next[0] = next[0];
-                return Some(EdgeReference {
-                    index: edge_index(i),
-                    node: if reverse == Some(Outgoing) {
-                        swap_pair(*node)
-                    } else {
-                        *node
-                    },
-                    weight,
-                });
-            }
-        }
 
-        if iterate_over.unwrap_or(Incoming) == Incoming {
-            while let Some(Edge { node, weight, next }) = self.edges.get(self.next[1].index()) {
-                debug_assert!(weight.is_some());
-                let edge_index = self.next[1];
-                self.next[1] = next[1];
-                // In any of the "both" situations, self-loops would be iterated over twice.
-                // Skip them here.
-                if iterate_over.is_none() && node[0] == self.skip_start {
-                    continue;
-                }
 
-                return Some(EdgeReference {
-                    index: edge_index,
-                    node: if reverse == Some(Incoming) {
-                        swap_pair(*node)
-                    } else {
-                        *node
-                    },
-                    weight: weight.as_ref().unwrap(),
-                });
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over the multiple directed edges connecting a source node to a target node
@@ -1476,21 +1476,21 @@ where
 {
     type Item = EdgeReference<'a, E, Ix>;
 
-    fn next(&mut self) -> Option<EdgeReference<'a, E, Ix>> {
-        let target_node = self.target_node;
-        self.edges
-            .by_ref()
-            .find(|&edge| edge.node[1] == target_node)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.edges.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<EdgeReference<'a, E, Ix>> { unreachable!() 
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
-fn swap_pair<T>(mut x: [T; 2]) -> [T; 2] {
-    x.swap(0, 1);
-    x
+fn swap_pair<T>(mut x: [T; 2]) -> [T; 2] { unreachable!() 
+
+
 }
 
 /// Iterator over all edges of a graph.
@@ -1505,30 +1505,30 @@ where
 {
     type Item = EdgeReference<'a, E, Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.ex_find_map(|(i, edge)| {
-            edge.weight.as_ref().map(move |weight| EdgeReference {
-                index: edge_index(i),
-                node: edge.node,
-                weight,
-            })
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, E, Ix> DoubleEndedIterator for EdgeReferences<'a, E, Ix>
 where
     Ix: IndexType,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.ex_rfind_map(|(i, edge)| {
-            edge.weight.as_ref().map(move |weight| EdgeReference {
-                index: edge_index(i),
-                node: edge.node,
-                weight,
-            })
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over either the nodes without edges to them or from them.
@@ -1545,28 +1545,28 @@ where
     Ix: IndexType,
 {
     type Item = NodeIndex<Ix>;
-    fn next(&mut self) -> Option<NodeIndex<Ix>> {
-        let k = self.dir.index();
-        loop {
-            match self.iter.next() {
-                None => return None,
-                Some((index, node)) => {
-                    if node.weight.is_some()
-                        && node.next[k] == EdgeIndex::end()
-                        && (Ty::is_directed() || node.next[1 - k] == EdgeIndex::end())
-                    {
-                        return Some(NodeIndex::new(index));
-                    } else {
-                        continue;
-                    }
-                }
-            }
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<NodeIndex<Ix>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 /// Iterator over the neighbors of a node.
@@ -1589,14 +1589,14 @@ where
     ///
     /// Note: The walker does not borrow from the graph, this is to allow mixing
     /// edge walking with mutating the graph's weights.
-    pub fn detach(&self) -> WalkNeighbors<Ix> {
-        WalkNeighbors {
-            inner: super::WalkNeighbors {
-                skip_start: self.skip_start,
-                next: self.next,
-            },
-        }
-    }
+    pub fn detach(&self) -> WalkNeighbors<Ix> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, E, Ix> Iterator for Neighbors<'a, E, Ix>
@@ -1605,29 +1605,29 @@ where
 {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<NodeIndex<Ix>> {
-        // First any outgoing edges
-        match self.edges.get(self.next[0].index()) {
-            None => {}
-            Some(edge) => {
-                debug_assert!(edge.weight.is_some());
-                self.next[0] = edge.next[0];
-                return Some(edge.node[1]);
-            }
-        }
-        // Then incoming edges
-        // For an "undirected" iterator (traverse both incoming
-        // and outgoing edge lists), make sure we don't double
-        // count selfloops by skipping them in the incoming list.
-        while let Some(edge) = self.edges.get(self.next[1].index()) {
-            debug_assert!(edge.weight.is_some());
-            self.next[1] = edge.next[1];
-            if edge.node[0] != self.skip_start {
-                return Some(edge.node[0]);
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<NodeIndex<Ix>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A “walker” object that can be used to step through the edge list of a node.
@@ -1684,23 +1684,23 @@ impl<Ix: IndexType> WalkNeighbors<Ix> {
     pub fn next<N, E, Ty: EdgeType>(
         &mut self,
         g: &StableGraph<N, E, Ty, Ix>,
-    ) -> Option<(EdgeIndex<Ix>, NodeIndex<Ix>)> {
-        self.inner.next(&g.g)
-    }
+    ) -> Option<(EdgeIndex<Ix>, NodeIndex<Ix>)> { unreachable!() 
+
+}
 
     pub fn next_node<N, E, Ty: EdgeType>(
         &mut self,
         g: &StableGraph<N, E, Ty, Ix>,
-    ) -> Option<NodeIndex<Ix>> {
-        self.next(g).map(|t| t.1)
-    }
+    ) -> Option<NodeIndex<Ix>> { unreachable!() 
+
+}
 
     pub fn next_edge<N, E, Ty: EdgeType>(
         &mut self,
         g: &StableGraph<N, E, Ty, Ix>,
-    ) -> Option<EdgeIndex<Ix>> {
-        self.next(g).map(|t| t.0)
-    }
+    ) -> Option<EdgeIndex<Ix>> { unreachable!() 
+
+}
 }
 
 /// Iterator over the node indices of a graph.
@@ -1712,31 +1712,31 @@ pub struct NodeIndices<'a, N: 'a, Ix: 'a = DefaultIx> {
 impl<'a, N, Ix: IndexType> Iterator for NodeIndices<'a, N, Ix> {
     type Item = NodeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.ex_find_map(|(i, node)| {
-            if node.weight.is_some() {
-                Some(node_index(i))
-            } else {
-                None
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, N, Ix: IndexType> DoubleEndedIterator for NodeIndices<'a, N, Ix> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.ex_rfind_map(|(i, node)| {
-            if node.weight.is_some() {
-                Some(node_index(i))
-            } else {
-                None
-            }
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over the edge indices of a graph.
@@ -1748,31 +1748,31 @@ pub struct EdgeIndices<'a, E: 'a, Ix: 'a = DefaultIx> {
 impl<'a, E, Ix: IndexType> Iterator for EdgeIndices<'a, E, Ix> {
     type Item = EdgeIndex<Ix>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.ex_find_map(|(i, node)| {
-            if node.weight.is_some() {
-                Some(edge_index(i))
-            } else {
-                None
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, E, Ix: IndexType> DoubleEndedIterator for EdgeIndices<'a, E, Ix> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.ex_rfind_map(|(i, node)| {
-            if node.weight.is_some() {
-                Some(edge_index(i))
-            } else {
-                None
-            }
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::GraphBase for StableGraph<N, E, Ty, Ix>
@@ -1789,13 +1789,13 @@ where
     Ix: IndexType,
 {
     type Map = FixedBitSet;
-    fn visit_map(&self) -> FixedBitSet {
-        FixedBitSet::with_capacity(self.node_bound())
-    }
-    fn reset_map(&self, map: &mut Self::Map) {
-        map.clear();
-        map.grow(self.node_bound());
-    }
+    fn visit_map(&self) -> FixedBitSet { unreachable!() 
+
+}
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::Data for StableGraph<N, E, Ty, Ix>
@@ -1821,9 +1821,9 @@ where
     Ix: IndexType,
 {
     type NodeIdentifiers = NodeIndices<'a, N, Ix>;
-    fn node_identifiers(self) -> Self::NodeIdentifiers {
-        StableGraph::node_indices(self)
-    }
+    fn node_identifiers(self) -> Self::NodeIdentifiers { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::NodeCount for StableGraph<N, E, Ty, Ix>
@@ -1831,9 +1831,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_count(&self) -> usize {
-        self.node_count()
-    }
+    fn node_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> visit::IntoNodeReferences for &'a StableGraph<N, E, Ty, Ix>
@@ -1843,11 +1843,11 @@ where
 {
     type NodeRef = (NodeIndex<Ix>, &'a N);
     type NodeReferences = NodeReferences<'a, N, Ix>;
-    fn node_references(self) -> Self::NodeReferences {
-        NodeReferences {
-            iter: enumerate(self.raw_nodes()),
-        }
-    }
+    fn node_references(self) -> Self::NodeReferences { unreachable!() 
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::NodeIndexable for StableGraph<N, E, Ty, Ix>
@@ -1856,15 +1856,15 @@ where
     Ix: IndexType,
 {
     /// Return an upper bound of the node indices in the graph
-    fn node_bound(&self) -> usize {
-        self.node_indices().next_back().map_or(0, |i| i.index() + 1)
-    }
-    fn to_index(&self, ix: NodeIndex<Ix>) -> usize {
-        ix.index()
-    }
-    fn from_index(&self, ix: usize) -> Self::NodeId {
-        NodeIndex::new(ix)
-    }
+    fn node_bound(&self) -> usize { unreachable!() 
+
+}
+    fn to_index(&self, ix: NodeIndex<Ix>) -> usize { unreachable!() 
+
+}
+    fn from_index(&self, ix: usize) -> Self::NodeId { unreachable!() 
+
+}
 }
 
 impl<'a, N, E: 'a, Ty, Ix> visit::IntoNeighbors for &'a StableGraph<N, E, Ty, Ix>
@@ -1873,9 +1873,9 @@ where
     Ix: IndexType,
 {
     type Neighbors = Neighbors<'a, E, Ix>;
-    fn neighbors(self, n: Self::NodeId) -> Self::Neighbors {
-        (*self).neighbors(n)
-    }
+    fn neighbors(self, n: Self::NodeId) -> Self::Neighbors { unreachable!() 
+
+}
 }
 
 impl<'a, N, E: 'a, Ty, Ix> visit::IntoNeighborsDirected for &'a StableGraph<N, E, Ty, Ix>
@@ -1884,9 +1884,9 @@ where
     Ix: IndexType,
 {
     type NeighborsDirected = Neighbors<'a, E, Ix>;
-    fn neighbors_directed(self, n: NodeIndex<Ix>, d: Direction) -> Self::NeighborsDirected {
-        StableGraph::neighbors_directed(self, n, d)
-    }
+    fn neighbors_directed(self, n: NodeIndex<Ix>, d: Direction) -> Self::NeighborsDirected { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> visit::IntoEdges for &'a StableGraph<N, E, Ty, Ix>
@@ -1895,9 +1895,9 @@ where
     Ix: IndexType,
 {
     type Edges = Edges<'a, E, Ty, Ix>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        self.edges(a)
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+}
 }
 
 impl<'a, Ix, E> visit::EdgeRef for EdgeReference<'a, E, Ix>
@@ -1908,18 +1908,18 @@ where
     type EdgeId = EdgeIndex<Ix>;
     type Weight = E;
 
-    fn source(&self) -> Self::NodeId {
-        self.node[0]
-    }
-    fn target(&self) -> Self::NodeId {
-        self.node[1]
-    }
-    fn weight(&self) -> &E {
-        self.weight
-    }
-    fn id(&self) -> Self::EdgeId {
-        self.index
-    }
+    fn source(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn target(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn weight(&self) -> &E { unreachable!() 
+
+}
+    fn id(&self) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::EdgeIndexable for StableGraph<N, E, Ty, Ix>
@@ -1927,19 +1927,19 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn edge_bound(&self) -> usize {
-        self.edge_references()
-            .next_back()
-            .map_or(0, |edge| edge.id().index() + 1)
-    }
+    fn edge_bound(&self) -> usize { unreachable!() 
 
-    fn to_index(&self, ix: EdgeIndex<Ix>) -> usize {
-        ix.index()
-    }
 
-    fn from_index(&self, ix: usize) -> Self::EdgeId {
-        EdgeIndex::new(ix)
-    }
+
+}
+
+    fn to_index(&self, ix: EdgeIndex<Ix>) -> usize { unreachable!() 
+
+}
+
+    fn from_index(&self, ix: usize) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<'a, N, E, Ty, Ix> visit::IntoEdgesDirected for &'a StableGraph<N, E, Ty, Ix>
@@ -1948,9 +1948,9 @@ where
     Ix: IndexType,
 {
     type EdgesDirected = Edges<'a, E, Ty, Ix>;
-    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected {
-        self.edges_directed(a, dir)
-    }
+    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::EdgesDirected { unreachable!() 
+
+}
 }
 
 impl<'a, N: 'a, E: 'a, Ty, Ix> visit::IntoEdgeReferences for &'a StableGraph<N, E, Ty, Ix>
@@ -1964,11 +1964,11 @@ where
     /// Create an iterator over all edges in the graph, in indexed order.
     ///
     /// Iterator element type is `EdgeReference<E, Ix>`.
-    fn edge_references(self) -> Self::EdgeReferences {
-        EdgeReferences {
-            iter: self.g.edges.iter().enumerate(),
-        }
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+
+
+}
 }
 
 impl<N, E, Ty, Ix> visit::EdgeCount for StableGraph<N, E, Ty, Ix>
@@ -1977,9 +1977,9 @@ where
     Ix: IndexType,
 {
     #[inline]
-    fn edge_count(&self) -> usize {
-        self.edge_count()
-    }
+    fn edge_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[test]

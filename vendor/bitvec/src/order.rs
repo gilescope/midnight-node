@@ -69,9 +69,9 @@ pub unsafe trait BitOrder: 'static {
 	/// numerically equivalent.
 	#[inline]
 	fn select<R>(index: BitIdx<R>) -> BitSel<R>
-	where R: BitRegister {
-		Self::at::<R>(index).select()
-	}
+	where R: BitRegister { unreachable!() 
+
+}
 
 	/// Produces a multi-bit selection mask from a range of bit-indices.
 	///
@@ -102,15 +102,15 @@ pub unsafe trait BitOrder: 'static {
 	) -> BitMask<R>
 	where
 		R: BitRegister,
-	{
-		let (from, upto) = match (from.into(), upto.into()) {
-			(None, None) => return BitMask::ALL,
-			(Some(from), None) => (from, BitEnd::MAX),
-			(None, Some(upto)) => (BitIdx::MIN, upto),
-			(Some(from), Some(upto)) => (from, upto),
-		};
-		from.range(upto).map(Self::select::<R>).sum()
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[doc = include_str!("../doc/order/Lsb0.md")]
@@ -124,15 +124,15 @@ pub struct Msb0;
 unsafe impl BitOrder for Lsb0 {
 	#[inline]
 	fn at<R>(index: BitIdx<R>) -> BitPos<R>
-	where R: BitRegister {
-		unsafe { BitPos::new_unchecked(index.into_inner()) }
-	}
+	where R: BitRegister { unreachable!() 
+
+}
 
 	#[inline]
 	fn select<R>(index: BitIdx<R>) -> BitSel<R>
-	where R: BitRegister {
-		unsafe { BitSel::new_unchecked(R::ONE << index.into_inner()) }
-	}
+	where R: BitRegister { unreachable!() 
+
+}
 
 	#[inline]
 	fn mask<R>(
@@ -171,9 +171,9 @@ unsafe impl BitOrder for Lsb0 {
 unsafe impl BitOrder for Msb0 {
 	#[inline]
 	fn at<R>(index: BitIdx<R>) -> BitPos<R>
-	where R: BitRegister {
-		unsafe { BitPos::new_unchecked(R::MASK - index.into_inner()) }
-	}
+	where R: BitRegister { unreachable!() 
+
+}
 
 	#[inline]
 	fn select<R>(index: BitIdx<R>) -> BitSel<R>
@@ -237,14 +237,14 @@ compile_fail!(
 #[cfg(not(tarpaulin_include))]
 #[doc = include_str!("../doc/order/verify.md")]
 pub fn verify<O>(verbose: bool)
-where O: BitOrder {
-	verify_for_type::<u8, O>(verbose);
-	verify_for_type::<u16, O>(verbose);
-	verify_for_type::<u32, O>(verbose);
-	verify_for_type::<usize, O>(verbose);
+where O: BitOrder { unreachable!() 
 
-	#[cfg(target_pointer_width = "64")]
-	verify_for_type::<u64, O>(verbose);
+
+
+
+
+
+
 }
 
 /// Verification does not access memory, and is both useless and slow in Miri.
@@ -262,137 +262,137 @@ pub fn verify_for_type<R, O>(verbose: bool)
 where
 	R: BitRegister,
 	O: BitOrder,
-{
-	use core::any::type_name;
-	let mut accum = BitMask::<R>::ZERO;
+{ unreachable!() 
 
-	let ord_name = type_name::<O>();
-	let reg_name = type_name::<R>();
 
-	for n in 0 .. bits_of::<R>() as u8 {
-		//  Wrap the counter as an index.
-		let idx = unsafe { BitIdx::<R>::new_unchecked(n) };
 
-		//  Compute the bit position for the index.
-		let pos = O::at::<R>(idx);
-		if verbose {
-			#[cfg(feature = "std")]
-			println!(
-				"`<{} as BitOrder>::at::<{}>({})` produces {}",
-				ord_name,
-				reg_name,
-				n,
-				pos.into_inner(),
-			);
-		}
 
-		//  If the computed position exceeds the valid range, fail.
-		assert!(
-			pos.into_inner() < bits_of::<R>() as u8,
-			"Error when verifying the implementation of `BitOrder` for `{}`: \
-			 Index {} produces a bit position ({}) that exceeds the type width \
-			 {}",
-			ord_name,
-			n,
-			pos.into_inner(),
-			bits_of::<R>(),
-		);
 
-		//  Check `O`’s implementation of `select`
-		let sel = O::select::<R>(idx);
-		if verbose {
-			#[cfg(feature = "std")]
-			println!(
-				"`<{} as BitOrder>::select::<{}>({})` produces {:b}",
-				ord_name, reg_name, n, sel,
-			);
-		}
 
-		//  If the selector bit is not one-hot, fail.
-		assert_eq!(
-			sel.into_inner().count_ones(),
-			1,
-			"Error when verifying the implementation of `BitOrder` for `{}`: \
-			 Index {} produces a bit selector ({:b}) that is not a one-hot mask",
-			ord_name,
-			n,
-			sel,
-		);
 
-		//  Check that the selection computed from the index matches the
-		//  selection computed from the position.
-		let shl = pos.select();
-		//  If `O::select(idx)` does not produce `1 << pos`, fail.
-		assert_eq!(
-			sel,
-			shl,
-			"Error when verifying the implementation of `BitOrder` for `{}`: \
-			 Index {} produces a bit selector ({:b}) that is not equal to `1 \
-			 << {}` ({:b})",
-			ord_name,
-			n,
-			sel,
-			pos.into_inner(),
-			shl,
-		);
 
-		//  Check that the produced selector bit has not already been added to
-		//  the accumulator.
-		assert!(
-			!accum.test(sel),
-			"Error when verifying the implementation of `BitOrder` for `{}`: \
-			 Index {} produces a bit position ({}) that has already been \
-			 produced by a prior index",
-			ord_name,
-			n,
-			pos.into_inner(),
-		);
-		accum.insert(sel);
-		if verbose {
-			#[cfg(feature = "std")]
-			println!(
-				"`<{} as BitOrder>::at::<{}>({})` accumulates  {:b}",
-				ord_name, reg_name, n, accum,
-			);
-		}
-	}
 
-	//  Check that all indices produced all positions.
-	assert_eq!(
-		accum,
-		BitMask::ALL,
-		"Error when verifying the implementation of `BitOrder` for `{}`: The \
-		 bit positions marked with a `0` here were never produced from an \
-		 index, despite all possible indices being passed in for translation: \
-		 {:b}",
-		ord_name,
-		accum,
-	);
 
-	//  Check that `O::mask` is correct for all range combinations.
-	for from in BitIdx::<R>::range_all() {
-		for upto in BitEnd::<R>::range_from(from) {
-			let mask = O::mask(from, upto);
-			let check = from
-				.range(upto)
-				.map(O::at)
-				.map(BitPos::select)
-				.sum::<BitMask<R>>();
-			assert_eq!(
-				mask,
-				check,
-				"Error when verifying the implementation of `BitOrder` for \
-				 `{o}`: `{o}::mask::<{m}>({f}, {u})` produced {bad:b}, but \
-				 expected {good:b}",
-				o = ord_name,
-				m = reg_name,
-				f = from,
-				u = upto,
-				bad = mask,
-				good = check,
-			);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An ordering that does not provide a contiguous index map or `BitField`

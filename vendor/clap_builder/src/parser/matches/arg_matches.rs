@@ -145,11 +145,11 @@ impl ArgMatches {
     /// );
     /// ```
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn get_count(&self, id: &str) -> u8 {
-        *self.get_one::<u8>(id).unwrap_or_else(|| {
-            panic!("arg `{id}`'s `ArgAction` should be `Count` which should provide a default")
-        })
-    }
+    pub fn get_count(&self, id: &str) -> u8 { unreachable!() 
+
+
+
+}
 
     /// Gets the value of a specific [`ArgAction::SetTrue`][crate::ArgAction::SetTrue] or [`ArgAction::SetFalse`][crate::ArgAction::SetFalse] flag
     ///
@@ -178,15 +178,15 @@ impl ArgMatches {
     /// );
     /// ```
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn get_flag(&self, id: &str) -> bool {
-        *self
-            .get_one::<bool>(id)
-            .unwrap_or_else(|| {
-                panic!(
-                    "arg `{id}`'s `ArgAction` should be one of `SetTrue`, `SetFalse` which should provide a default"
-                )
-            })
-    }
+    pub fn get_flag(&self, id: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Iterate over values of a specific option or positional argument.
     ///
@@ -225,9 +225,9 @@ impl ArgMatches {
     pub fn get_many<T: Any + Clone + Send + Sync + 'static>(
         &self,
         id: &str,
-    ) -> Option<ValuesRef<'_, T>> {
-        MatchesError::unwrap(id, self.try_get_many(id))
-    }
+    ) -> Option<ValuesRef<'_, T>> { unreachable!() 
+
+}
 
     /// Iterate over the values passed to each occurrence of an option.
     ///
@@ -263,9 +263,9 @@ impl ArgMatches {
     pub fn get_occurrences<T: Any + Clone + Send + Sync + 'static>(
         &self,
         id: &str,
-    ) -> Option<OccurrencesRef<'_, T>> {
-        MatchesError::unwrap(id, self.try_get_occurrences(id))
-    }
+    ) -> Option<OccurrencesRef<'_, T>> { unreachable!() 
+
+}
 
     /// Iterate over the original argument values.
     ///
@@ -310,9 +310,9 @@ impl ArgMatches {
     /// [`OsSt`]: std::ffi::OsStr
     /// [`String`]: std::string::String
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn get_raw(&self, id: &str) -> Option<RawValues<'_>> {
-        MatchesError::unwrap(id, self.try_get_raw(id))
-    }
+    pub fn get_raw(&self, id: &str) -> Option<RawValues<'_>> { unreachable!() 
+
+}
 
     /// Iterate over the original values for each occurrence of an option.
     ///
@@ -364,9 +364,9 @@ impl ArgMatches {
     /// [`OsStr`]: std::ffi::OsStr
     /// [`String`]: std::string::String
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn get_raw_occurrences(&self, id: &str) -> Option<RawOccurrences<'_>> {
-        MatchesError::unwrap(id, self.try_get_raw_occurrences(id))
-    }
+    pub fn get_raw_occurrences(&self, id: &str) -> Option<RawOccurrences<'_>> { unreachable!() 
+
+}
 
     /// Returns the value of a specific option or positional argument.
     ///
@@ -485,9 +485,9 @@ impl ArgMatches {
     pub fn remove_occurrences<T: Any + Clone + Send + Sync + 'static>(
         &mut self,
         id: &str,
-    ) -> Option<Occurrences<T>> {
-        MatchesError::unwrap(id, self.try_remove_occurrences(id))
-    }
+    ) -> Option<Occurrences<T>> { unreachable!() 
+
+}
 
     /// Check if values are present for the argument or group id
     ///
@@ -546,11 +546,11 @@ impl ArgMatches {
     ///     ["config", "color"]
     /// );
     /// ```
-    pub fn ids(&self) -> IdsRef<'_> {
-        IdsRef {
-            iter: self.args.keys(),
-        }
-    }
+    pub fn ids(&self) -> IdsRef<'_> { unreachable!() 
+
+
+
+}
 
     /// Check if any [`Arg`][crate::Arg]s were present on the command line
     ///
@@ -575,11 +575,11 @@ impl ArgMatches {
     ///     .try_get_matches_from_mut(vec!["myapp"])
     ///     .unwrap();
     /// assert!(! m.args_present());
-    pub fn args_present(&self) -> bool {
-        self.args
-            .values()
-            .any(|v| v.source().map(|s| s.is_explicit()).unwrap_or(false))
-    }
+    pub fn args_present(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Report where argument value came from
     ///
@@ -606,11 +606,11 @@ impl ArgMatches {
     ///
     /// [`default_value`]: crate::Arg::default_value()
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn value_source(&self, id: &str) -> Option<ValueSource> {
-        let value = self.get_arg(id);
+    pub fn value_source(&self, id: &str) -> Option<ValueSource> { unreachable!() 
 
-        value.and_then(MatchedArg::source)
-    }
+
+
+}
 
     /// The first index of that an argument showed up.
     ///
@@ -764,11 +764,11 @@ impl ArgMatches {
     /// ```
     /// [delimiter]: crate::Arg::value_delimiter()
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn index_of(&self, id: &str) -> Option<usize> {
-        let arg = some!(self.get_arg(id));
-        let i = some!(arg.get_index(0));
-        Some(i)
-    }
+    pub fn index_of(&self, id: &str) -> Option<usize> { unreachable!() 
+
+
+
+}
 
     /// All indices an argument appeared at when parsing.
     ///
@@ -852,14 +852,14 @@ impl ArgMatches {
     /// ```
     /// [`ArgMatches::index_of`]: ArgMatches::index_of()
     #[cfg_attr(debug_assertions, track_caller)]
-    pub fn indices_of(&self, id: &str) -> Option<Indices<'_>> {
-        let arg = some!(self.get_arg(id));
-        let i = Indices {
-            iter: arg.indices(),
-            len: arg.num_vals(),
-        };
-        Some(i)
-    }
+    pub fn indices_of(&self, id: &str) -> Option<Indices<'_>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// # Subcommands
@@ -1023,9 +1023,9 @@ impl ArgMatches {
     ///
     /// [subcommand]: crate::Command::subcommand
     /// [`Command`]: crate::Command
-    pub fn subcommand_matches(&self, name: &str) -> Option<&ArgMatches> {
-        self.get_subcommand(name).map(|sc| &sc.matches)
-    }
+    pub fn subcommand_matches(&self, name: &str) -> Option<&ArgMatches> { unreachable!() 
+
+}
 
     /// The name of the current [subcommand].
     ///
@@ -1063,16 +1063,16 @@ impl ArgMatches {
     /// before they do a query on `ArgMatches`.
     #[inline]
     #[doc(hidden)]
-    pub fn is_valid_subcommand(&self, _name: &str) -> bool {
-        #[cfg(debug_assertions)]
-        {
-            _name.is_empty() || self.valid_subcommands.iter().any(|s| *s == _name)
-        }
-        #[cfg(not(debug_assertions))]
-        {
-            true
-        }
-    }
+    pub fn is_valid_subcommand(&self, _name: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Advanced
@@ -1099,70 +1099,70 @@ impl ArgMatches {
     pub fn try_get_many<T: Any + Clone + Send + Sync + 'static>(
         &self,
         id: &str,
-    ) -> Result<Option<ValuesRef<'_, T>>, MatchesError> {
-        let arg = match ok!(self.try_get_arg_t::<T>(id)) {
-            Some(arg) => arg,
-            None => return Ok(None),
-        };
-        let len = arg.num_vals();
-        let values = arg.vals_flatten();
-        let values = ValuesRef {
-            // enforced by `try_get_arg_t`
-            iter: values.map(unwrap_downcast_ref),
-            len,
-        };
-        Ok(Some(values))
-    }
+    ) -> Result<Option<ValuesRef<'_, T>>, MatchesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Non-panicking version of [`ArgMatches::get_occurrences`]
     pub fn try_get_occurrences<T: Any + Clone + Send + Sync + 'static>(
         &self,
         id: &str,
-    ) -> Result<Option<OccurrencesRef<'_, T>>, MatchesError> {
-        let arg = match ok!(self.try_get_arg_t::<T>(id)) {
-            Some(arg) => arg,
-            None => return Ok(None),
-        };
-        let values = arg.vals();
-        Ok(Some(OccurrencesRef {
-            iter: values.map(|g| OccurrenceValuesRef {
-                iter: g.iter().map(unwrap_downcast_ref),
-            }),
-        }))
-    }
+    ) -> Result<Option<OccurrencesRef<'_, T>>, MatchesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Non-panicking version of [`ArgMatches::get_raw`]
-    pub fn try_get_raw(&self, id: &str) -> Result<Option<RawValues<'_>>, MatchesError> {
-        let arg = match ok!(self.try_get_arg(id)) {
-            Some(arg) => arg,
-            None => return Ok(None),
-        };
-        let len = arg.num_vals();
-        let values = arg.raw_vals_flatten();
-        let values = RawValues {
-            iter: values.map(OsString::as_os_str),
-            len,
-        };
-        Ok(Some(values))
-    }
+    pub fn try_get_raw(&self, id: &str) -> Result<Option<RawValues<'_>>, MatchesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Non-panicking version of [`ArgMatches::get_raw_occurrences`]
     pub fn try_get_raw_occurrences(
         &self,
         id: &str,
-    ) -> Result<Option<RawOccurrences<'_>>, MatchesError> {
-        let arg = match ok!(self.try_get_arg(id)) {
-            Some(arg) => arg,
-            None => return Ok(None),
-        };
-        let values = arg.raw_vals();
-        let occurrences = RawOccurrences {
-            iter: values.map(|g| RawOccurrenceValues {
-                iter: g.iter().map(OsString::as_os_str),
-            }),
-        };
-        Ok(Some(occurrences))
-    }
+    ) -> Result<Option<RawOccurrences<'_>>, MatchesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Non-panicking version of [`ArgMatches::remove_one`]
     pub fn try_remove_one<T: Any + Clone + Send + Sync + 'static>(
@@ -1202,19 +1202,19 @@ impl ArgMatches {
     pub fn try_remove_occurrences<T: Any + Clone + Send + Sync + 'static>(
         &mut self,
         id: &str,
-    ) -> Result<Option<Occurrences<T>>, MatchesError> {
-        let arg = match ok!(self.try_remove_arg_t::<T>(id)) {
-            Some(arg) => arg,
-            None => return Ok(None),
-        };
-        let values = arg.into_vals();
-        let occurrences = Occurrences {
-            iter: values.into_iter().map(|g| OccurrenceValues {
-                iter: g.into_iter().map(unwrap_downcast_into),
-            }),
-        };
-        Ok(Some(occurrences))
-    }
+    ) -> Result<Option<Occurrences<T>>, MatchesError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Non-panicking version of [`ArgMatches::contains_id`]
     pub fn try_contains_id(&self, id: &str) -> Result<bool, MatchesError> {
@@ -1231,10 +1231,10 @@ impl ArgMatches {
     /// Returns `Err([``MatchesError``])` if the given `id` isn't valid for current `ArgMatches` instance.
     ///
     /// Returns `Ok(true)` if there were any matches with the given `id`, `Ok(false)` otherwise.
-    pub fn try_clear_id(&mut self, id: &str) -> Result<bool, MatchesError> {
-        ok!(self.verify_arg(id));
-        Ok(self.args.remove_entry(id).is_some())
-    }
+    pub fn try_clear_id(&mut self, id: &str) -> Result<bool, MatchesError> { unreachable!() 
+
+
+}
 }
 
 // Private methods
@@ -1316,41 +1316,41 @@ impl ArgMatches {
 
     #[inline]
     #[cfg_attr(debug_assertions, track_caller)]
-    fn get_arg<'s>(&'s self, arg: &str) -> Option<&'s MatchedArg> {
-        #[cfg(debug_assertions)]
-        {
-            if arg == Id::EXTERNAL || self.valid_args.iter().any(|s| *s == arg) {
-            } else {
-                panic!(
-                    "`{arg:?}` is not an id of an argument or a group.\n\
-                     Make sure you're using the name of the argument itself \
-                     and not the name of short or long flags."
-                );
-            }
-        }
+    fn get_arg<'s>(&'s self, arg: &str) -> Option<&'s MatchedArg> { unreachable!() 
 
-        self.args.get(arg)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     #[cfg_attr(debug_assertions, track_caller)]
-    fn get_subcommand(&self, name: &str) -> Option<&SubCommand> {
-        #[cfg(debug_assertions)]
-        {
-            if name.is_empty() || self.valid_subcommands.iter().any(|s| *s == name) {
-            } else {
-                panic!("`{name}` is not a name of a subcommand.");
-            }
-        }
+    fn get_subcommand(&self, name: &str) -> Option<&SubCommand> { unreachable!() 
 
-        if let Some(ref sc) = self.subcommand {
-            if sc.name == name {
-                return Some(sc);
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1388,18 +1388,18 @@ pub struct IdsRef<'a> {
 impl<'a> Iterator for IdsRef<'a> {
     type Item = &'a Id;
 
-    fn next(&mut self) -> Option<&'a Id> {
-        self.iter.next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<&'a Id> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for IdsRef<'a> {
-    fn next_back(&mut self) -> Option<&'a Id> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<&'a Id> { unreachable!() 
+
+}
 }
 
 impl ExactSizeIterator for IdsRef<'_> {}
@@ -1448,27 +1448,27 @@ impl<T> Iterator for Values<T> {
 }
 
 impl<T> DoubleEndedIterator for Values<T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if let Some(next) = self.iter.next_back() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for Values<T> {}
 
 /// Creates an empty iterator.
 impl<T> Default for Values<T> {
-    fn default() -> Self {
-        let empty: Vec<Vec<AnyValue>> = Default::default();
-        Values {
-            iter: empty.into_iter().flatten().map(|_| unreachable!()),
-            len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterate over multiple values for an argument via [`ArgMatches::get_many`].
@@ -1502,41 +1502,41 @@ pub struct ValuesRef<'a, T> {
 impl<'a, T: 'a> Iterator for ValuesRef<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some(next) = self.iter.next() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a> DoubleEndedIterator for ValuesRef<'a, T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if let Some(next) = self.iter.next_back() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: 'a> ExactSizeIterator for ValuesRef<'a, T> {}
 
 /// Creates an empty iterator.
 impl<'a, T: 'a> Default for ValuesRef<'a, T> {
-    fn default() -> Self {
-        static EMPTY: [Vec<AnyValue>; 0] = [];
-        ValuesRef {
-            iter: EMPTY[..].iter().flatten().map(|_| unreachable!()),
-            len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterate over raw argument values via [`ArgMatches::get_raw`].
@@ -1575,41 +1575,41 @@ pub struct RawValues<'a> {
 impl<'a> Iterator for RawValues<'a> {
     type Item = &'a OsStr;
 
-    fn next(&mut self) -> Option<&'a OsStr> {
-        if let Some(next) = self.iter.next() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn next(&mut self) -> Option<&'a OsStr> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for RawValues<'a> {
-    fn next_back(&mut self) -> Option<&'a OsStr> {
-        if let Some(next) = self.iter.next_back() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<&'a OsStr> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for RawValues<'_> {}
 
 /// Creates an empty iterator.
 impl Default for RawValues<'_> {
-    fn default() -> Self {
-        static EMPTY: [Vec<OsString>; 0] = [];
-        RawValues {
-            iter: EMPTY[..].iter().flatten().map(|_| unreachable!()),
-            len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // The following were taken and adapted from vec_map source
@@ -1626,30 +1626,30 @@ pub struct Occurrences<T> {
 impl<T> Iterator for Occurrences<T> {
     type Item = OccurrenceValues<T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for Occurrences<T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for Occurrences<T> {}
 
 impl<T> Default for Occurrences<T> {
-    fn default() -> Self {
-        let empty: Vec<Vec<AnyValue>> = Default::default();
-        Occurrences {
-            iter: empty.into_iter().map(|_| unreachable!()),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -1661,19 +1661,19 @@ pub struct OccurrenceValues<T> {
 impl<T> Iterator for OccurrenceValues<T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for OccurrenceValues<T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for OccurrenceValues<T> {}
@@ -1690,32 +1690,32 @@ where
 {
     type Item = OccurrenceValuesRef<'a, T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> DoubleEndedIterator for OccurrencesRef<'a, T>
 where
     Self: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for OccurrencesRef<'a, T> where Self: 'a {}
 impl<T> Default for OccurrencesRef<'_, T> {
-    fn default() -> Self {
-        static EMPTY: [Vec<AnyValue>; 0] = [];
-        OccurrencesRef {
-            iter: EMPTY[..].iter().map(|_| unreachable!()),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -1730,22 +1730,22 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> DoubleEndedIterator for OccurrenceValuesRef<'a, T>
 where
     Self: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for OccurrenceValuesRef<'a, T> where Self: 'a {}
@@ -1759,30 +1759,30 @@ pub struct RawOccurrences<'a> {
 impl<'a> Iterator for RawOccurrences<'a> {
     type Item = RawOccurrenceValues<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl DoubleEndedIterator for RawOccurrences<'_> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl ExactSizeIterator for RawOccurrences<'_> {}
 
 impl Default for RawOccurrences<'_> {
-    fn default() -> Self {
-        static EMPTY: [Vec<OsString>; 0] = [];
-        RawOccurrences {
-            iter: EMPTY[..].iter().map(|_| unreachable!()),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -1797,22 +1797,22 @@ where
 {
     type Item = &'a OsStr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for RawOccurrenceValues<'a>
 where
     Self: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl ExactSizeIterator for RawOccurrenceValues<'_> {}
@@ -1847,47 +1847,47 @@ pub struct Indices<'a> {
 impl Iterator for Indices<'_> {
     type Item = usize;
 
-    fn next(&mut self) -> Option<usize> {
-        if let Some(next) = self.iter.next() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl DoubleEndedIterator for Indices<'_> {
-    fn next_back(&mut self) -> Option<usize> {
-        if let Some(next) = self.iter.next_back() {
-            self.len -= 1;
-            Some(next)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for Indices<'_> {}
 
 /// Creates an empty iterator.
 impl Default for Indices<'_> {
-    fn default() -> Self {
-        static EMPTY: [usize; 0] = [];
-        // This is never called because the iterator is empty:
-        Indices {
-            iter: EMPTY[..].iter().cloned(),
-            len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[track_caller]
-fn unwrap_downcast_ref<T: Any + Clone + Send + Sync + 'static>(value: &AnyValue) -> &T {
-    value.downcast_ref().expect(INTERNAL_ERROR_MSG)
+fn unwrap_downcast_ref<T: Any + Clone + Send + Sync + 'static>(value: &AnyValue) -> &T { unreachable!() 
+
 }
 
 #[track_caller]

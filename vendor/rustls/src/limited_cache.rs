@@ -71,28 +71,28 @@ where
         }
     }
 
-    pub(crate) fn insert(&mut self, k: K, v: V) {
-        let inserted_new_item = match self.map.entry(k) {
-            Entry::Occupied(mut old) => {
-                // Note: does not freshen entry in `oldest`
-                old.insert(v);
-                false
-            }
+    pub(crate) fn insert(&mut self, k: K, v: V) { unreachable!() 
 
-            entry @ Entry::Vacant(_) => {
-                self.oldest
-                    .push_back(entry.key().clone());
-                entry.or_insert(v);
-                true
-            }
-        };
 
-        if inserted_new_item && self.oldest.len() > self.max {
-            if let Some(oldest_key) = self.oldest.pop_front() {
-                self.map.remove(&oldest_key);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get<Q: Hash + Eq + ?Sized>(&self, k: &Q) -> Option<&V>
     where
@@ -104,20 +104,20 @@ where
     pub(crate) fn remove<Q: Hash + Eq + ?Sized>(&mut self, k: &Q) -> Option<V>
     where
         K: Borrow<Q>,
-    {
-        let value = self.map.remove(k)?;
+    { unreachable!() 
 
-        // O(N) search, followed by O(N) removal
-        if let Some(index) = self
-            .oldest
-            .iter()
-            .position(|item| item.borrow() == k)
-        {
-            self.oldest.remove(index);
-        }
 
-        Some(value)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

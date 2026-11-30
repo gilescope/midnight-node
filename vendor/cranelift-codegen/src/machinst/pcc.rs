@@ -15,12 +15,12 @@ pub(crate) fn get_fact_or_default<I: VCodeInst>(vcode: &VCode<I>, reg: Reg, widt
         .unwrap_or_else(|| Fact::max_range_for_width(width))
 }
 
-pub(crate) fn has_fact<I: VCodeInst>(vcode: &VCode<I>, reg: Reg) -> bool {
-    vcode.vreg_fact(reg.into()).is_some()
+pub(crate) fn has_fact<I: VCodeInst>(vcode: &VCode<I>, reg: Reg) -> bool { unreachable!() 
+
 }
 
-pub(crate) fn fail_if_missing(fact: Option<Fact>) -> PccResult<Fact> {
-    fact.ok_or(PccError::UnsupportedFact)
+pub(crate) fn fail_if_missing(fact: Option<Fact>) -> PccResult<Fact> { unreachable!() 
+
 }
 
 pub(crate) fn clamp_range(
@@ -53,8 +53,8 @@ pub(crate) fn clamp_range(
         }))
 }
 
-pub(crate) fn check_subsumes(ctx: &FactContext, subsumer: &Fact, subsumee: &Fact) -> PccResult<()> {
-    check_subsumes_optionals(ctx, Some(subsumer), Some(subsumee))
+pub(crate) fn check_subsumes(ctx: &FactContext, subsumer: &Fact, subsumee: &Fact) -> PccResult<()> { unreachable!() 
+
 }
 
 pub(crate) fn check_subsumes_optionals(
@@ -107,11 +107,11 @@ pub(crate) fn check_unop<I: VCodeInst, F: FnOnce(&Fact) -> PccResult<Option<Fact
     out: Writable<Reg>,
     ra: Reg,
     f: F,
-) -> PccResult<()> {
-    check_output(ctx, vcode, out, &[ra], |vcode| {
-        let ra = get_fact_or_default(vcode, ra, reg_width);
-        f(&ra)
-    })
+) -> PccResult<()> { unreachable!() 
+
+
+
+
 }
 
 pub(crate) fn check_binop<I: VCodeInst, F: FnOnce(&Fact, &Fact) -> PccResult<Option<Fact>>>(
@@ -122,12 +122,12 @@ pub(crate) fn check_binop<I: VCodeInst, F: FnOnce(&Fact, &Fact) -> PccResult<Opt
     ra: Reg,
     rb: Reg,
     f: F,
-) -> PccResult<()> {
-    check_output(ctx, vcode, out, &[ra, rb], |vcode| {
-        let ra = get_fact_or_default(vcode, ra, reg_width);
-        let rb = get_fact_or_default(vcode, rb, reg_width);
-        f(&ra, &rb)
-    })
+) -> PccResult<()> { unreachable!() 
+
+
+
+
+
 }
 
 pub(crate) fn check_constant<I: VCodeInst>(
@@ -136,15 +136,15 @@ pub(crate) fn check_constant<I: VCodeInst>(
     out: Writable<Reg>,
     bit_width: u16,
     value: u64,
-) -> PccResult<()> {
-    let result = Fact::constant(bit_width, value);
-    if let Some(fact) = vcode.vreg_fact(out.to_reg().into()) {
-        check_subsumes(ctx, &result, fact)
-    } else {
-        trace!("setting vreg {:?} to {:?}", out, result);
-        vcode.set_vreg_fact(out.to_reg().into(), result);
-        Ok(())
-    }
+) -> PccResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// The operation we're checking against an amode: either

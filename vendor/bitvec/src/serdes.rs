@@ -42,28 +42,28 @@ struct FieldVisitor;
 
 impl<'de> Deserialize<'de> for Field {
 	fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
-	where D: Deserializer<'de> {
-		deserializer.deserialize_identifier(FieldVisitor)
-	}
+	where D: Deserializer<'de> { unreachable!() 
+
+}
 }
 
 impl<'de> Visitor<'de> for FieldVisitor {
 	type Value = Field;
 
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.write_str("field_identifier")
-	}
+	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 
 	fn visit_str<E>(self, value: &str) -> core::result::Result<Self::Value, E>
-	where E: serde::de::Error {
-		match value {
-			"order" => Ok(Field::Order),
-			"head" => Ok(Field::Head),
-			"bits" => Ok(Field::Bits),
-			"data" => Ok(Field::Data),
-			_ => Err(serde::de::Error::unknown_field(value, FIELDS)),
-		}
-	}
+	where E: serde::de::Error { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -45,22 +45,22 @@ pub struct Switch {
 
 impl Switch {
     /// Create a new empty switch
-    pub fn new() -> Self {
-        Self {
-            cases: HashMap::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Set a switch entry
-    pub fn set_entry(&mut self, index: EntryIndex, block: Block) {
-        let prev = self.cases.insert(index, block);
-        assert!(prev.is_none(), "Tried to set the same entry {index} twice");
-    }
+    pub fn set_entry(&mut self, index: EntryIndex, block: Block) { unreachable!() 
+
+
+}
 
     /// Get a reference to all existing entries
-    pub fn entries(&self) -> &HashMap<EntryIndex, Block> {
-        &self.cases
-    }
+    pub fn entries(&self) -> &HashMap<EntryIndex, Block> { unreachable!() 
+
+}
 
     /// Turn the `cases` `HashMap` into a list of `ContiguousCaseRange`s.
     ///
@@ -70,34 +70,34 @@ impl Switch {
     /// * The `ContiguousCaseRange`s will not overlap.
     /// * Between two `ContiguousCaseRange`s there will be at least one entry index.
     /// * No `ContiguousCaseRange`s will be empty.
-    fn collect_contiguous_case_ranges(self) -> Vec<ContiguousCaseRange> {
-        log::trace!("build_contiguous_case_ranges before: {:#?}", self.cases);
-        let mut cases = self.cases.into_iter().collect::<Vec<(_, _)>>();
-        cases.sort_by_key(|&(index, _)| index);
+    fn collect_contiguous_case_ranges(self) -> Vec<ContiguousCaseRange> { unreachable!() 
 
-        let mut contiguous_case_ranges: Vec<ContiguousCaseRange> = vec![];
-        let mut last_index = None;
-        for (index, block) in cases {
-            match last_index {
-                None => contiguous_case_ranges.push(ContiguousCaseRange::new(index)),
-                Some(last_index) => {
-                    if index > last_index + 1 {
-                        contiguous_case_ranges.push(ContiguousCaseRange::new(index));
-                    }
-                }
-            }
-            contiguous_case_ranges
-                .last_mut()
-                .unwrap()
-                .blocks
-                .push(block);
-            last_index = Some(index);
-        }
 
-        log::trace!("build_contiguous_case_ranges after: {contiguous_case_ranges:#?}");
 
-        contiguous_case_ranges
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Binary search for the right `ContiguousCaseRange`.
     fn build_search_tree<'a>(
@@ -105,50 +105,50 @@ impl Switch {
         val: Value,
         otherwise: Block,
         contiguous_case_ranges: &'a [ContiguousCaseRange],
-    ) {
-        // If no switch cases were added to begin with, we can just emit `jump otherwise`.
-        if contiguous_case_ranges.is_empty() {
-            bx.ins().jump(otherwise, &[]);
-            return;
-        }
+    ) { unreachable!() 
 
-        // Avoid allocation in the common case
-        if contiguous_case_ranges.len() <= 3 {
-            Self::build_search_branches(bx, val, otherwise, contiguous_case_ranges);
-            return;
-        }
 
-        let mut stack = Vec::new();
-        stack.push((None, contiguous_case_ranges));
 
-        while let Some((block, contiguous_case_ranges)) = stack.pop() {
-            if let Some(block) = block {
-                bx.switch_to_block(block);
-            }
 
-            if contiguous_case_ranges.len() <= 3 {
-                Self::build_search_branches(bx, val, otherwise, contiguous_case_ranges);
-            } else {
-                let split_point = contiguous_case_ranges.len() / 2;
-                let (left, right) = contiguous_case_ranges.split_at(split_point);
 
-                let left_block = bx.create_block();
-                let right_block = bx.create_block();
 
-                let first_index = right[0].first_index;
-                let should_take_right_side =
-                    icmp_imm_u128(bx, IntCC::UnsignedGreaterThanOrEqual, val, first_index);
-                bx.ins()
-                    .brif(should_take_right_side, right_block, &[], left_block, &[]);
 
-                bx.seal_block(left_block);
-                bx.seal_block(right_block);
 
-                stack.push((Some(left_block), left));
-                stack.push((Some(right_block), right));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Linear search for the right `ContiguousCaseRange`.
     fn build_search_branches<'a>(
@@ -156,47 +156,47 @@ impl Switch {
         val: Value,
         otherwise: Block,
         contiguous_case_ranges: &'a [ContiguousCaseRange],
-    ) {
-        for (ix, range) in contiguous_case_ranges.iter().enumerate().rev() {
-            let alternate = if ix == 0 {
-                otherwise
-            } else {
-                bx.create_block()
-            };
+    ) { unreachable!() 
 
-            if range.first_index == 0 {
-                assert_eq!(alternate, otherwise);
 
-                if let Some(block) = range.single_block() {
-                    bx.ins().brif(val, otherwise, &[], block, &[]);
-                } else {
-                    Self::build_jump_table(bx, val, otherwise, 0, &range.blocks);
-                }
-            } else {
-                if let Some(block) = range.single_block() {
-                    let is_good_val = icmp_imm_u128(bx, IntCC::Equal, val, range.first_index);
-                    bx.ins().brif(is_good_val, block, &[], alternate, &[]);
-                } else {
-                    let is_good_val = icmp_imm_u128(
-                        bx,
-                        IntCC::UnsignedGreaterThanOrEqual,
-                        val,
-                        range.first_index,
-                    );
-                    let jt_block = bx.create_block();
-                    bx.ins().brif(is_good_val, jt_block, &[], alternate, &[]);
-                    bx.seal_block(jt_block);
-                    bx.switch_to_block(jt_block);
-                    Self::build_jump_table(bx, val, otherwise, range.first_index, &range.blocks);
-                }
-            }
 
-            if alternate != otherwise {
-                bx.seal_block(alternate);
-                bx.switch_to_block(alternate);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn build_jump_table(
         bx: &mut FunctionBuilder,
@@ -204,58 +204,58 @@ impl Switch {
         otherwise: Block,
         first_index: EntryIndex,
         blocks: &[Block],
-    ) {
-        // There are currently no 128bit systems supported by rustc, but once we do ensure that
-        // we don't silently ignore a part of the jump table for 128bit integers on 128bit systems.
-        assert!(
-            u32::try_from(blocks.len()).is_ok(),
-            "Jump tables bigger than 2^32-1 are not yet supported"
-        );
+    ) { unreachable!() 
 
-        let jt_data = JumpTableData::new(
-            bx.func.dfg.block_call(otherwise, &[]),
-            &blocks
-                .iter()
-                .map(|block| bx.func.dfg.block_call(*block, &[]))
-                .collect::<Vec<_>>(),
-        );
-        let jump_table = bx.create_jump_table(jt_data);
 
-        let discr = if first_index == 0 {
-            val
-        } else {
-            if let Ok(first_index) = u64::try_from(first_index) {
-                bx.ins().iadd_imm(val, (first_index as i64).wrapping_neg())
-            } else {
-                let (lsb, msb) = (first_index as u64, (first_index >> 64) as u64);
-                let lsb = bx.ins().iconst(types::I64, lsb as i64);
-                let msb = bx.ins().iconst(types::I64, msb as i64);
-                let index = bx.ins().iconcat(lsb, msb);
-                bx.ins().isub(val, index)
-            }
-        };
 
-        let discr = match bx.func.dfg.value_type(discr).bits() {
-            bits if bits > 32 => {
-                // Check for overflow of cast to u32. This is the max supported jump table entries.
-                let new_block = bx.create_block();
-                let bigger_than_u32 =
-                    bx.ins()
-                        .icmp_imm(IntCC::UnsignedGreaterThan, discr, u32::MAX as i64);
-                bx.ins()
-                    .brif(bigger_than_u32, otherwise, &[], new_block, &[]);
-                bx.seal_block(new_block);
-                bx.switch_to_block(new_block);
 
-                // Cast to i32, as br_table is not implemented for i64/i128
-                bx.ins().ireduce(types::I32, discr)
-            }
-            bits if bits < 32 => bx.ins().uextend(types::I32, discr),
-            _ => discr,
-        };
 
-        bx.ins().br_table(discr, jump_table);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Build the switch
     ///
@@ -264,33 +264,33 @@ impl Switch {
     /// * The function builder to emit to
     /// * The value to switch on
     /// * The default block
-    pub fn emit(self, bx: &mut FunctionBuilder, val: Value, otherwise: Block) {
-        // Validate that the type of `val` is sufficiently wide to address all cases.
-        let max = self.cases.keys().max().copied().unwrap_or(0);
-        let val_ty = bx.func.dfg.value_type(val);
-        let val_ty_max = val_ty.bounds(false).1;
-        if max > val_ty_max {
-            panic!("The index type {val_ty} does not fit the maximum switch entry of {max}");
-        }
+    pub fn emit(self, bx: &mut FunctionBuilder, val: Value, otherwise: Block) { unreachable!() 
 
-        let contiguous_case_ranges = self.collect_contiguous_case_ranges();
-        Self::build_search_tree(bx, val, otherwise, &contiguous_case_ranges);
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn icmp_imm_u128(bx: &mut FunctionBuilder, cond: IntCC, x: Value, y: u128) -> Value {
-    if bx.func.dfg.value_type(x) != types::I128 {
-        assert!(u64::try_from(y).is_ok());
-        bx.ins().icmp_imm(cond, x, y as i64)
-    } else if let Ok(index) = i64::try_from(y) {
-        bx.ins().icmp_imm(cond, x, index)
-    } else {
-        let (lsb, msb) = (y as u64, (y >> 64) as u64);
-        let lsb = bx.ins().iconst(types::I64, lsb as i64);
-        let msb = bx.ins().iconst(types::I64, msb as i64);
-        let index = bx.ins().iconcat(lsb, msb);
-        bx.ins().icmp(cond, x, index)
-    }
+fn icmp_imm_u128(bx: &mut FunctionBuilder, cond: IntCC, x: Value, y: u128) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This represents a contiguous range of cases to switch on.
@@ -313,21 +313,21 @@ struct ContiguousCaseRange {
 }
 
 impl ContiguousCaseRange {
-    fn new(first_index: EntryIndex) -> Self {
-        Self {
-            first_index,
-            blocks: Vec::new(),
-        }
-    }
+    fn new(first_index: EntryIndex) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns `Some` block when there is only a single block in this range.
-    fn single_block(&self) -> Option<Block> {
-        if self.blocks.len() == 1 {
-            Some(self.blocks[0])
-        } else {
-            None
-        }
-    }
+    fn single_block(&self) -> Option<Block> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

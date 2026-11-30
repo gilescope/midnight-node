@@ -133,23 +133,23 @@ impl<C: CurveAffine> Coordinates<C> {
     /// Returns the u-coordinate.
     ///
     /// Equivalent to `Coordinates::x`.
-    pub fn u(&self) -> &C::Base {
-        &self.x
-    }
+    pub fn u(&self) -> &C::Base { unreachable!() 
+
+}
 
     /// Returns the v-coordinate.
     ///
     /// Equivalent to `Coordinates::y`.
-    pub fn v(&self) -> &C::Base {
-        &self.y
-    }
+    pub fn v(&self) -> &C::Base { unreachable!() 
+
+}
 }
 
 impl<C: CurveAffine> ConditionallySelectable for Coordinates<C> {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Coordinates {
-            x: C::Base::conditional_select(&a.x, &b.x, choice),
-            y: C::Base::conditional_select(&a.y, &b.y, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+}
 }

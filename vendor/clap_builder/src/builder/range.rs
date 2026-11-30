@@ -54,9 +54,9 @@ impl ValueRange {
     /// # use clap::builder::ValueRange;
     /// let range = ValueRange::new(10..5);  // Panics!
     /// ```
-    pub fn new(range: impl Into<Self>) -> Self {
-        range.into()
-    }
+    pub fn new(range: impl Into<Self>) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn raw(start_inclusive: usize, end_inclusive: usize) -> Self {
         debug_assert!(start_inclusive <= end_inclusive);
@@ -115,13 +115,13 @@ impl ValueRange {
 }
 
 impl std::ops::RangeBounds<usize> for ValueRange {
-    fn start_bound(&self) -> std::ops::Bound<&usize> {
-        std::ops::Bound::Included(&self.start_inclusive)
-    }
+    fn start_bound(&self) -> std::ops::Bound<&usize> { unreachable!() 
 
-    fn end_bound(&self) -> std::ops::Bound<&usize> {
-        std::ops::Bound::Included(&self.end_inclusive)
-    }
+}
+
+    fn end_bound(&self) -> std::ops::Bound<&usize> { unreachable!() 
+
+}
 }
 
 impl Default for ValueRange {
@@ -137,11 +137,11 @@ impl From<usize> for ValueRange {
 }
 
 impl From<std::ops::Range<usize>> for ValueRange {
-    fn from(range: std::ops::Range<usize>) -> Self {
-        let start_inclusive = range.start;
-        let end_inclusive = range.end.saturating_sub(1);
-        Self::raw(start_inclusive, end_inclusive)
-    }
+    fn from(range: std::ops::Range<usize>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<std::ops::RangeFull> for ValueRange {
@@ -159,11 +159,11 @@ impl From<std::ops::RangeFrom<usize>> for ValueRange {
 }
 
 impl From<std::ops::RangeTo<usize>> for ValueRange {
-    fn from(range: std::ops::RangeTo<usize>) -> Self {
-        let start_inclusive = 0;
-        let end_inclusive = range.end.saturating_sub(1);
-        Self::raw(start_inclusive, end_inclusive)
-    }
+    fn from(range: std::ops::RangeTo<usize>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<std::ops::RangeInclusive<usize>> for ValueRange {
@@ -175,11 +175,11 @@ impl From<std::ops::RangeInclusive<usize>> for ValueRange {
 }
 
 impl From<std::ops::RangeToInclusive<usize>> for ValueRange {
-    fn from(range: std::ops::RangeToInclusive<usize>) -> Self {
-        let start_inclusive = 0;
-        let end_inclusive = range.end;
-        Self::raw(start_inclusive, end_inclusive)
-    }
+    fn from(range: std::ops::RangeToInclusive<usize>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl std::fmt::Display for ValueRange {

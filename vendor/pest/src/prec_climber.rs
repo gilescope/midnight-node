@@ -137,30 +137,30 @@ impl<R: RuleType> Operator<R> {
     /// # }
     /// Operator::new(Rule::plus, Assoc::Left) | Operator::new(Rule::minus, Assoc::Right);
     /// ```
-    pub fn new(rule: R, assoc: Assoc) -> Operator<R> {
-        Operator {
-            rule,
-            assoc,
-            next: None,
-        }
-    }
+    pub fn new(rule: R, assoc: Assoc) -> Operator<R> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> BitOr for Operator<R> {
     type Output = Self;
 
-    fn bitor(mut self, rhs: Self) -> Self {
-        fn assign_next<R: RuleType>(op: &mut Operator<R>, next: Operator<R>) {
-            if let Some(ref mut child) = op.next {
-                assign_next(child, next);
-            } else {
-                op.next = Some(Box::new(next));
-            }
-        }
+    fn bitor(mut self, rhs: Self) -> Self { unreachable!() 
 
-        assign_next(&mut self, rhs);
-        self
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// List of operators and precedences, which can perform [precedence climbing][1] on infix
@@ -211,12 +211,12 @@ impl<R: Clone + 'static> PrecClimber<R> {
 
 impl<R: RuleType> PrecClimber<R> {
     // find matching operator by `rule`
-    fn get(&self, rule: &R) -> Option<(u32, Assoc)> {
-        self.ops
-            .iter()
-            .find(|(r, _, _)| r == rule)
-            .map(|(_, precedence, assoc)| (*precedence, *assoc))
-    }
+    fn get(&self, rule: &R) -> Option<(u32, Assoc)> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new `PrecClimber` from the `Operator`s contained in `ops`. Every entry in the
     /// `Vec` has precedence *index + 1*. In order to have operators with same precedence, they need
@@ -242,31 +242,31 @@ impl<R: RuleType> PrecClimber<R> {
     ///     Operator::new(Rule::power, Assoc::Right)
     /// ]);
     /// ```
-    pub fn new(ops: Vec<Operator<R>>) -> PrecClimber<R> {
-        let ops = ops
-            .into_iter()
-            .zip(1..)
-            .fold(Vec::new(), |mut vec, (op, prec)| {
-                let mut next = Some(op);
+    pub fn new(ops: Vec<Operator<R>>) -> PrecClimber<R> { unreachable!() 
 
-                while let Some(op) = next.take() {
-                    let Operator {
-                        rule,
-                        assoc,
-                        next: op_next,
-                    } = op;
 
-                    vec.push((rule, prec, assoc));
-                    next = op_next.map(|op| *op);
-                }
 
-                vec
-            });
 
-        PrecClimber {
-            ops: Cow::Owned(ops),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs the precedence climbing algorithm on the `pairs` in a similar manner to map-reduce.
     /// *Primary* pairs are mapped with `primary` and then reduced to one single result with
@@ -301,14 +301,14 @@ impl<R: RuleType> PrecClimber<R> {
         P: Iterator<Item = Pair<'i, R>>,
         F: FnMut(Pair<'i, R>) -> T,
         G: FnMut(T, Pair<'i, R>, T) -> T,
-    {
-        let lhs = primary(
-            pairs
-                .next()
-                .expect("precedence climbing requires a non-empty Pairs"),
-        );
-        self.climb_rec(lhs, 0, &mut pairs.peekable(), &mut primary, &mut infix)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn climb_rec<'i, P, F, G, T>(
         &self,
@@ -322,39 +322,39 @@ impl<R: RuleType> PrecClimber<R> {
         P: Iterator<Item = Pair<'i, R>>,
         F: FnMut(Pair<'i, R>) -> T,
         G: FnMut(T, Pair<'i, R>, T) -> T,
-    {
-        while pairs.peek().is_some() {
-            let rule = pairs.peek().unwrap().as_rule();
-            if let Some((prec, _)) = self.get(&rule) {
-                if prec >= min_prec {
-                    let op = pairs.next().unwrap();
-                    let mut rhs = primary(pairs.next().expect(
-                        "infix operator must be followed by \
-                         a primary expression",
-                    ));
+    { unreachable!() 
 
-                    while pairs.peek().is_some() {
-                        let rule = pairs.peek().unwrap().as_rule();
-                        if let Some((new_prec, assoc)) = self.get(&rule) {
-                            if new_prec > prec || assoc == Assoc::Right && new_prec == prec {
-                                rhs = self.climb_rec(rhs, new_prec, pairs, primary, infix);
-                            } else {
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
 
-                    lhs = infix(lhs, op, rhs);
-                } else {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
 
-        lhs
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

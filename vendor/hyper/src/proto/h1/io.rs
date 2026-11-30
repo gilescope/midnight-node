@@ -43,12 +43,12 @@ impl<T, B> fmt::Debug for Buffered<T, B>
 where
     B: Buf,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Buffered")
-            .field("read_buf", &self.read_buf)
-            .field("write_buf", &self.write_buf)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, B> Buffered<T, B>
@@ -480,12 +480,12 @@ impl Cursor<Vec<u8>> {
 }
 
 impl<T: AsRef<[u8]>> fmt::Debug for Cursor<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Cursor")
-            .field("pos", &self.pos)
-            .field("len", &self.bytes.as_ref().len())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: AsRef<[u8]>> Buf for Cursor<T> {
@@ -588,12 +588,12 @@ where
 }
 
 impl<B: Buf> fmt::Debug for WriteBuf<B> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("WriteBuf")
-            .field("remaining", &self.remaining())
-            .field("strategy", &self.strategy)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B: Buf> Buf for WriteBuf<B> {
@@ -603,14 +603,14 @@ impl<B: Buf> Buf for WriteBuf<B> {
     }
 
     #[inline]
-    fn chunk(&self) -> &[u8] {
-        let headers = self.headers.chunk();
-        if !headers.is_empty() {
-            headers
-        } else {
-            self.queue.chunk()
-        }
-    }
+    fn chunk(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     fn advance(&mut self, cnt: usize) {

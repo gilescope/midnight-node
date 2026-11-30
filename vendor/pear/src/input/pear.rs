@@ -13,12 +13,12 @@ pub struct Options<I> {
 }
 
 impl<I> fmt::Debug for Options<I> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Options")
-            .field("stacked_context", &self.stacked_context)
-            .field("debugger", &self.debugger.is_some())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I: Input> Default for Options<I> {
@@ -49,9 +49,9 @@ pub struct Pear<I: Input> {
 }
 
 impl<I: Input> Pear<I> {
-    pub fn new<A>(input: A) -> Pear<I> where I: From<A> {
-        Pear::from(I::from(input))
-    }
+    pub fn new<A>(input: A) -> Pear<I> where I: From<A> { unreachable!() 
+
+}
 }
 
 impl<I: Input> From<I> for Pear<I> {
@@ -62,15 +62,15 @@ impl<I: Input> From<I> for Pear<I> {
 
 impl<I: Input> std::ops::Deref for Pear<I> {
     type Target = I;
-    fn deref(&self) -> &Self::Target {
-        &self.input
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<I: Input> std::ops::DerefMut for Pear<I> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.input
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<I: Input> Input for Pear<I> {
@@ -150,7 +150,7 @@ impl<I: Input> Input for Pear<I> {
 }
 
 impl<I: Input + Rewind> Rewind for Pear<I> {
-    fn rewind_to(&mut self, marker: Self::Marker) {
-        self.input.rewind_to(marker)
-    }
+    fn rewind_to(&mut self, marker: Self::Marker) { unreachable!() 
+
+}
 }

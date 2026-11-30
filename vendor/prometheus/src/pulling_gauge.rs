@@ -32,12 +32,12 @@ pub struct PullingGauge {
 }
 
 impl fmt::Debug for PullingGauge {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PullingGauge")
-            .field("desc", &self.desc)
-            .field("value", &"<opaque>")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl PullingGauge {
@@ -46,38 +46,38 @@ impl PullingGauge {
         name: S1,
         help: S2,
         value: Box<dyn Fn() -> f64 + Send + Sync>,
-    ) -> crate::Result<Self> {
-        Ok(PullingGauge {
-            value: Arc::new(value),
-            desc: crate::core::Desc::new(name.into(), help.into(), Vec::new(), HashMap::new())?,
-        })
-    }
+    ) -> crate::Result<Self> { unreachable!() 
 
-    fn metric(&self) -> Metric {
-        let mut gauge = Gauge::default();
-        let getter = &self.value;
-        gauge.set_value(getter());
 
-        let mut metric = Metric::default();
-        metric.set_gauge(gauge);
 
-        metric
-    }
+
+}
+
+    fn metric(&self) -> Metric { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Collector for PullingGauge {
-    fn desc(&self) -> Vec<&crate::core::Desc> {
-        vec![&self.desc]
-    }
+    fn desc(&self) -> Vec<&crate::core::Desc> { unreachable!() 
 
-    fn collect(&self) -> Vec<crate::proto::MetricFamily> {
-        let mut m = MetricFamily::default();
-        m.set_name(self.desc.fq_name.clone());
-        m.set_help(self.desc.help.clone());
-        m.set_field_type(MetricType::GAUGE);
-        m.set_metric(from_vec!(vec![self.metric()]));
-        vec![m]
-    }
+}
+
+    fn collect(&self) -> Vec<crate::proto::MetricFamily> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

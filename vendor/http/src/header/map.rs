@@ -623,9 +623,9 @@ impl<T> HeaderMap<T> {
     ///
     /// assert_eq!(2, map.keys_len());
     /// ```
-    pub fn keys_len(&self) -> usize {
-        self.entries.len()
-    }
+    pub fn keys_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the map contains no elements.
     ///
@@ -834,15 +834,15 @@ impl<T> HeaderMap<T> {
     pub fn get_mut<K>(&mut self, key: K) -> Option<&mut T>
     where
         K: AsHeaderName,
-    {
-        match key.find(self) {
-            Some((_, found)) => {
-                let entry = &mut self.entries[found];
-                Some(&mut entry.value)
-            }
-            None => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a view of all values associated with a key.
     ///
@@ -1005,9 +1005,9 @@ impl<T> HeaderMap<T> {
     ///     println!("{:?}", value);
     /// }
     /// ```
-    pub fn values(&self) -> Values<'_, T> {
-        Values { inner: self.iter() }
-    }
+    pub fn values(&self) -> Values<'_, T> { unreachable!() 
+
+}
 
     /// An iterator visiting all values mutably.
     ///
@@ -1029,11 +1029,11 @@ impl<T> HeaderMap<T> {
     ///     value.push_str("-boop");
     /// }
     /// ```
-    pub fn values_mut(&mut self) -> ValuesMut<'_, T> {
-        ValuesMut {
-            inner: self.iter_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Clears the map, returning all entries as an iterator.
     ///
@@ -1189,17 +1189,17 @@ impl<T> HeaderMap<T> {
     pub fn try_entry<K>(&mut self, key: K) -> Result<Entry<'_, T>, InvalidHeaderName>
     where
         K: AsHeaderName,
-    {
-        key.try_entry(self).map_err(|err| match err {
-            as_header_name::TryEntryError::InvalidHeaderName(e) => e,
-            as_header_name::TryEntryError::MaxSizeReached(_e) => {
-                // Unfortunately, we cannot change the return type of this
-                // method, so the max size reached error needs to be converted
-                // into an InvalidHeaderName. Yay.
-                InvalidHeaderName::new()
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn try_entry2<K>(&mut self, key: K) -> Result<Entry<'_, T>, MaxSizeReached>
     where
@@ -1358,29 +1358,29 @@ impl<T> HeaderMap<T> {
         mem::replace(&mut entry.value, value)
     }
 
-    fn insert_occupied_mult(&mut self, index: usize, value: T) -> ValueDrain<'_, T> {
-        let old;
-        let links;
+    fn insert_occupied_mult(&mut self, index: usize, value: T) -> ValueDrain<'_, T> { unreachable!() 
 
-        {
-            let entry = &mut self.entries[index];
 
-            old = mem::replace(&mut entry.value, value);
-            links = entry.links.take();
-        }
 
-        let raw_links = self.raw_links();
-        let extra_values = &mut self.extra_values;
 
-        let next =
-            links.map(|l| drain_all_extra_values(raw_links, extra_values, l.next).into_iter());
 
-        ValueDrain {
-            first: Some(old),
-            next,
-            lt: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -1945,19 +1945,19 @@ fn drain_all_extra_values<T>(
     raw_links: RawLinks<T>,
     extra_values: &mut Vec<ExtraValue<T>>,
     mut head: usize,
-) -> Vec<T> {
-    let mut vec = Vec::new();
-    loop {
-        let extra = remove_extra_value(raw_links, extra_values, head);
-        vec.push(extra.value);
+) -> Vec<T> { unreachable!() 
 
-        if let Link::Extra(idx) = extra.next {
-            head = idx;
-        } else {
-            break;
-        }
-    }
-    vec
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, T> IntoIterator for &'a HeaderMap<T> {
@@ -2044,11 +2044,11 @@ impl<T> FromIterator<(HeaderName, T)> for HeaderMap<T> {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (HeaderName, T)>,
-    {
-        let mut map = HeaderMap::default();
-        map.extend(iter);
-        map
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// Try to convert a `HashMap` into a `HeaderMap`.
@@ -2076,15 +2076,15 @@ where
 {
     type Error = Error;
 
-    fn try_from(c: &'a HashMap<K, V, S>) -> Result<Self, Self::Error> {
-        c.iter()
-            .map(|(k, v)| -> crate::Result<(HeaderName, T)> {
-                let name = TryFrom::try_from(k).map_err(Into::into)?;
-                let value = TryFrom::try_from(v).map_err(Into::into)?;
-                Ok((name, value))
-            })
-            .collect()
-    }
+    fn try_from(c: &'a HashMap<K, V, S>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Extend<(Option<HeaderName>, T)> for HeaderMap<T> {
@@ -2203,14 +2203,14 @@ impl<T> Extend<(HeaderName, T)> for HeaderMap<T> {
 }
 
 impl<T: PartialEq> PartialEq for HeaderMap<T> {
-    fn eq(&self, other: &HeaderMap<T>) -> bool {
-        if self.len() != other.len() {
-            return false;
-        }
+    fn eq(&self, other: &HeaderMap<T>) -> bool { unreachable!() 
 
-        self.keys()
-            .all(|key| self.get_all(key) == other.get_all(key))
-    }
+
+
+
+
+
+}
 }
 
 impl<T: Eq> Eq for HeaderMap<T> {}
@@ -2230,12 +2230,12 @@ where
     /// # Panics
     /// Using the index operator will cause a panic if the header you're querying isn't set.
     #[inline]
-    fn index(&self, index: K) -> &T {
-        match self.get2(&index) {
-            Some(val) => val,
-            None => panic!("no entry found for key {:?}", index.as_str()),
-        }
-    }
+    fn index(&self, index: K) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 /// phase 2 is post-insert where we forward-shift `Pos` in the indices.
@@ -2395,17 +2395,17 @@ impl<'a, T> Iterator for IterMut<'a, T> {
             .map(|(key, ptr)| (key, unsafe { &mut *ptr }))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let map = unsafe { &*self.map };
-        debug_assert!(map.entries.len() >= self.entry);
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let lower = map.entries.len() - self.entry;
-        // We could pessimistically guess at the upper bound, saying
-        // that its lower + map.extra_values.len(). That could be
-        // way over though, such as if we're near the end, and have
-        // already gone through several extra values...
-        (lower, None)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> FusedIterator for IterMut<'a, T> {}
@@ -2422,21 +2422,21 @@ impl<'a, T> Iterator for Keys<'a, T> {
         self.inner.next().map(|b| &b.key)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        self.inner.nth(n).map(|b| &b.key)
-    }
+}
 
-    fn count(self) -> usize {
-        self.inner.count()
-    }
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
 
-    fn last(self) -> Option<Self::Item> {
-        self.inner.last().map(|b| &b.key)
-    }
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for Keys<'a, T> {}
@@ -2447,13 +2447,13 @@ impl<'a, T> FusedIterator for Keys<'a, T> {}
 impl<'a, T> Iterator for Values<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(_, v)| v)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Values<'a, T> {}
@@ -2463,13 +2463,13 @@ impl<'a, T> FusedIterator for Values<'a, T> {}
 impl<'a, T> Iterator for ValuesMut<'a, T> {
     type Item = &'a mut T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(_, v)| v)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for ValuesMut<'a, T> {}
@@ -2714,14 +2714,14 @@ impl<'a, T> Entry<'a, T> {
     ///
     /// assert_eq!(map.entry("x-hello").key(), "x-hello");
     /// ```
-    pub fn key(&self) -> &HeaderName {
-        use self::Entry::*;
+    pub fn key(&self) -> &HeaderName { unreachable!() 
 
-        match *self {
-            Vacant(ref e) => e.key(),
-            Occupied(ref e) => e.key(),
-        }
-    }
+
+
+
+
+
+}
 }
 
 // ===== impl VacantEntry =====
@@ -2737,9 +2737,9 @@ impl<'a, T> VacantEntry<'a, T> {
     ///
     /// assert_eq!(map.entry("x-hello").key().as_str(), "x-hello");
     /// ```
-    pub fn key(&self) -> &HeaderName {
-        &self.key
-    }
+    pub fn key(&self) -> &HeaderName { unreachable!() 
+
+}
 
     /// Take ownership of the key
     ///
@@ -2753,9 +2753,9 @@ impl<'a, T> VacantEntry<'a, T> {
     ///     assert_eq!(v.into_key().as_str(), "x-hello");
     /// }
     /// ```
-    pub fn into_key(self) -> HeaderName {
-        self.key
-    }
+    pub fn into_key(self) -> HeaderName { unreachable!() 
+
+}
 
     /// Insert the value into the entry.
     ///
@@ -2893,9 +2893,9 @@ impl<'a, T: 'a> GetAll<'a, T> {
 }
 
 impl<'a, T: PartialEq> PartialEq for GetAll<'a, T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.iter().eq(other.iter())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for GetAll<'a, T> {
@@ -2911,9 +2911,9 @@ impl<'a, 'b: 'a, T> IntoIterator for &'b GetAll<'a, T> {
     type Item = &'a T;
     type IntoIter = ValueIter<'a, T>;
 
-    fn into_iter(self) -> ValueIter<'a, T> {
-        self.map.value_iter(self.index)
-    }
+    fn into_iter(self) -> ValueIter<'a, T> { unreachable!() 
+
+}
 }
 
 // ===== impl ValueIter =====
@@ -3011,46 +3011,46 @@ impl<'a, T> FusedIterator for ValueIter<'a, T> {}
 impl<'a, T: 'a> Iterator for ValueIterMut<'a, T> {
     type Item = &'a mut T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        use self::Cursor::*;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        let entry = &mut unsafe { &mut *self.map }.entries[self.index];
 
-        match self.front {
-            Some(Head) => {
-                if self.back == Some(Head) {
-                    self.front = None;
-                    self.back = None;
-                } else {
-                    // Update the iterator state
-                    match entry.links {
-                        Some(links) => {
-                            self.front = Some(Values(links.next));
-                        }
-                        None => unreachable!(),
-                    }
-                }
 
-                Some(&mut entry.value)
-            }
-            Some(Values(idx)) => {
-                let extra = &mut unsafe { &mut *self.map }.extra_values[idx];
 
-                if self.front == self.back {
-                    self.front = None;
-                    self.back = None;
-                } else {
-                    match extra.next {
-                        Link::Entry(_) => self.front = None,
-                        Link::Extra(i) => self.front = Some(Values(i)),
-                    }
-                }
 
-                Some(&mut extra.value)
-            }
-            None => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: 'a> DoubleEndedIterator for ValueIterMut<'a, T> {
@@ -3157,9 +3157,9 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///     assert_eq!("host", e.key());
     /// }
     /// ```
-    pub fn key(&self) -> &HeaderName {
-        &self.map.entries[self.index].key
-    }
+    pub fn key(&self) -> &HeaderName { unreachable!() 
+
+}
 
     /// Get a reference to the first value in the entry.
     ///
@@ -3184,9 +3184,9 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///     assert_eq!(e.get(), &"hello.world");
     /// }
     /// ```
-    pub fn get(&self) -> &T {
-        &self.map.entries[self.index].value
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the first value in the entry.
     ///
@@ -3208,9 +3208,9 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///     assert_eq!(e.get(), &"hello.world-2");
     /// }
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.map.entries[self.index].value
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the **first**
     /// value.
@@ -3284,9 +3284,9 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///
     /// assert_eq!("earth", map["host"]);
     /// ```
-    pub fn insert_mult(&mut self, value: T) -> ValueDrain<'_, T> {
-        self.map.insert_occupied_mult(self.index, value)
-    }
+    pub fn insert_mult(&mut self, value: T) -> ValueDrain<'_, T> { unreachable!() 
+
+}
 
     /// Insert the value into the entry.
     ///
@@ -3334,9 +3334,9 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///
     /// assert!(!map.contains_key("host"));
     /// ```
-    pub fn remove(self) -> T {
-        self.remove_entry().1
-    }
+    pub fn remove(self) -> T { unreachable!() 
+
+}
 
     /// Remove the entry from the map.
     ///
@@ -3359,37 +3359,37 @@ impl<'a, T> OccupiedEntry<'a, T> {
     ///
     /// assert!(!map.contains_key("host"));
     /// ```
-    pub fn remove_entry(self) -> (HeaderName, T) {
-        if let Some(links) = self.map.entries[self.index].links {
-            self.map.remove_all_extra_values(links.next);
-        }
+    pub fn remove_entry(self) -> (HeaderName, T) { unreachable!() 
 
-        let entry = self.map.remove_found(self.probe, self.index);
 
-        (entry.key, entry.value)
-    }
+
+
+
+
+
+}
 
     /// Remove the entry from the map.
     ///
     /// The key and all values associated with the entry are removed and
     /// returned.
-    pub fn remove_entry_mult(self) -> (HeaderName, ValueDrain<'a, T>) {
-        let raw_links = self.map.raw_links();
-        let extra_values = &mut self.map.extra_values;
+    pub fn remove_entry_mult(self) -> (HeaderName, ValueDrain<'a, T>) { unreachable!() 
 
-        let next = self.map.entries[self.index]
-            .links
-            .map(|l| drain_all_extra_values(raw_links, extra_values, l.next).into_iter());
 
-        let entry = self.map.remove_found(self.probe, self.index);
 
-        let drain = ValueDrain {
-            first: Some(entry.value),
-            next,
-            lt: PhantomData,
-        };
-        (entry.key, drain)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator visiting all values associated with the entry.
     ///
@@ -3447,27 +3447,27 @@ impl<'a, T> IntoIterator for OccupiedEntry<'a, T> {
     type Item = &'a mut T;
     type IntoIter = ValueIterMut<'a, T>;
 
-    fn into_iter(self) -> ValueIterMut<'a, T> {
-        self.map.value_iter_mut(self.index)
-    }
+    fn into_iter(self) -> ValueIterMut<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, T> IntoIterator for &'b OccupiedEntry<'a, T> {
     type Item = &'a T;
     type IntoIter = ValueIter<'a, T>;
 
-    fn into_iter(self) -> ValueIter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> ValueIter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, T> IntoIterator for &'b mut OccupiedEntry<'a, T> {
     type Item = &'a mut T;
     type IntoIter = ValueIterMut<'a, T>;
 
-    fn into_iter(self) -> ValueIterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> ValueIterMut<'a, T> { unreachable!() 
+
+}
 }
 
 // ===== impl ValueDrain =====
@@ -3475,39 +3475,39 @@ impl<'a, 'b: 'a, T> IntoIterator for &'b mut OccupiedEntry<'a, T> {
 impl<'a, T> Iterator for ValueDrain<'a, T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<T> {
-        if self.first.is_some() {
-            self.first.take()
-        } else if let Some(ref mut extras) = self.next {
-            extras.next()
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match (&self.first, &self.next) {
-            // Exactly 1
-            (&Some(_), &None) => (1, Some(1)),
-            // 1 + extras
-            (&Some(_), Some(extras)) => {
-                let (l, u) = extras.size_hint();
-                (l + 1, u.map(|u| u + 1))
-            }
-            // Extras only
-            (&None, Some(extras)) => extras.size_hint(),
-            // No more
-            (&None, &None) => (0, Some(0)),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> FusedIterator for ValueDrain<'a, T> {}
 
 impl<'a, T> Drop for ValueDrain<'a, T> {
-    fn drop(&mut self) {
-        for _ in self.by_ref() {}
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, T: Sync> Sync for ValueDrain<'a, T> {}
@@ -3516,9 +3516,9 @@ unsafe impl<'a, T: Send> Send for ValueDrain<'a, T> {}
 // ===== impl RawLinks =====
 
 impl<T> Clone for RawLinks<T> {
-    fn clone(&self) -> RawLinks<T> {
-        *self
-    }
+    fn clone(&self) -> RawLinks<T> { unreachable!() 
+
+}
 }
 
 impl<T> Copy for RawLinks<T> {}
@@ -3790,14 +3790,14 @@ mod into_header_name {
             HdrName::from_static(self, move |hdr| map.try_insert2(hdr, val))
         }
         #[inline]
-        fn try_append<T>(self, map: &mut HeaderMap<T>, val: T) -> Result<bool, MaxSizeReached> {
-            HdrName::from_static(self, move |hdr| map.try_append2(hdr, val))
-        }
+        fn try_append<T>(self, map: &mut HeaderMap<T>, val: T) -> Result<bool, MaxSizeReached> { unreachable!() 
+
+}
 
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, MaxSizeReached> {
-            HdrName::from_static(self, move |hdr| map.try_entry2(hdr))
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, MaxSizeReached> { unreachable!() 
+
+}
     }
 
     impl IntoHeaderName for &'static str {}
@@ -3818,15 +3818,15 @@ mod as_header_name {
     }
 
     impl From<InvalidHeaderName> for TryEntryError {
-        fn from(e: InvalidHeaderName) -> TryEntryError {
-            TryEntryError::InvalidHeaderName(e)
-        }
+        fn from(e: InvalidHeaderName) -> TryEntryError { unreachable!() 
+
+}
     }
 
     impl From<MaxSizeReached> for TryEntryError {
-        fn from(e: MaxSizeReached) -> TryEntryError {
-            TryEntryError::MaxSizeReached(e)
-        }
+        fn from(e: MaxSizeReached) -> TryEntryError { unreachable!() 
+
+}
     }
 
     // All methods are on this pub(super) trait, instead of `AsHeaderName`,
@@ -3852,9 +3852,9 @@ mod as_header_name {
 
     impl Sealed for HeaderName {
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> {
-            Ok(map.try_entry2(self)?)
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> { unreachable!() 
+
+}
 
         #[inline]
         fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> {
@@ -3870,74 +3870,74 @@ mod as_header_name {
 
     impl<'a> Sealed for &'a HeaderName {
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> {
-            Ok(map.try_entry2(self)?)
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> { unreachable!() 
+
+}
 
         #[inline]
         fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> {
             map.find(*self)
         }
 
-        fn as_str(&self) -> &str {
-            <HeaderName>::as_str(self)
-        }
+        fn as_str(&self) -> &str { unreachable!() 
+
+}
     }
 
     impl<'a> AsHeaderName for &'a HeaderName {}
 
     impl<'a> Sealed for &'a str {
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> {
-            Ok(HdrName::from_bytes(self.as_bytes(), move |hdr| {
-                map.try_entry2(hdr)
-            })??)
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> { unreachable!() 
+
+
+
+}
 
         #[inline]
         fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> {
             HdrName::from_bytes(self.as_bytes(), move |hdr| map.find(&hdr)).unwrap_or(None)
         }
 
-        fn as_str(&self) -> &str {
-            self
-        }
+        fn as_str(&self) -> &str { unreachable!() 
+
+}
     }
 
     impl<'a> AsHeaderName for &'a str {}
 
     impl Sealed for String {
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> {
-            self.as_str().try_entry(map)
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> { unreachable!() 
+
+}
 
         #[inline]
-        fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> {
-            Sealed::find(&self.as_str(), map)
-        }
+        fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> { unreachable!() 
 
-        fn as_str(&self) -> &str {
-            self
-        }
+}
+
+        fn as_str(&self) -> &str { unreachable!() 
+
+}
     }
 
     impl AsHeaderName for String {}
 
     impl<'a> Sealed for &'a String {
         #[inline]
-        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> {
-            self.as_str().try_entry(map)
-        }
+        fn try_entry<T>(self, map: &mut HeaderMap<T>) -> Result<Entry<'_, T>, TryEntryError> { unreachable!() 
+
+}
 
         #[inline]
-        fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> {
-            Sealed::find(*self, map)
-        }
+        fn find<T>(&self, map: &HeaderMap<T>) -> Option<(usize, usize)> { unreachable!() 
 
-        fn as_str(&self) -> &str {
-            self
-        }
+}
+
+        fn as_str(&self) -> &str { unreachable!() 
+
+}
     }
 
     impl<'a> AsHeaderName for &'a String {}

@@ -25,9 +25,9 @@ pub struct WnafScalar<F: PrimeField + WnafSize, W: WindowSize> {
 impl<F: PrimeField + WnafSize, W: WindowSize> WnafScalar<F, W> {
     /// Computes the wNAF representation of the given scalar with window size `W`.
     #[inline]
-    pub fn new(scalar: &F) -> Self {
-        Self::from_le_bytes(le_repr(scalar).as_ref())
-    }
+    pub fn new(scalar: &F) -> Self { unreachable!() 
+
+}
 
     /// Computes the wNAF representation directly from raw little-endian bytes.
     ///
@@ -42,11 +42,11 @@ impl<F: PrimeField + WnafSize, W: WindowSize> WnafScalar<F, W> {
     /// If `bytes*8+1 > S::USIZE`.
     #[inline]
     #[must_use]
-    pub fn from_le_bytes(bytes: &[u8]) -> Self {
-        let mut wnaf = Self::default();
-        wnaf.init_from_le_bytes(bytes);
-        wnaf
-    }
+    pub fn from_le_bytes(bytes: &[u8]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Initialize wNAF representation directly from raw little-endian bytes, for an already
     /// allocated [`WnafScalar`].

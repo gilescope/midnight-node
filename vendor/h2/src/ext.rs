@@ -35,11 +35,11 @@ impl Protocol {
 }
 
 impl<'a> From<&'a str> for Protocol {
-    fn from(value: &'a str) -> Self {
-        Self {
-            value: BytesStr::from(value),
-        }
-    }
+    fn from(value: &'a str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<[u8]> for Protocol {

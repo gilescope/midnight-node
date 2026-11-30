@@ -128,9 +128,9 @@ where
     }
 
     #[cfg(feature = "ffi")]
-    pub(crate) fn set_preserve_header_order(&mut self) {
-        self.state.preserve_header_order = true;
-    }
+    pub(crate) fn set_preserve_header_order(&mut self) { unreachable!() 
+
+}
 
     #[cfg(feature = "client")]
     pub(crate) fn set_h09_responses(&mut self) {
@@ -898,12 +898,12 @@ where
 }
 
 impl<I, B: Buf, T> fmt::Debug for Conn<I, B, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Conn")
-            .field("state", &self.state)
-            .field("io", &self.io)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // B and T are never pinned
@@ -977,26 +977,26 @@ enum Writing {
 }
 
 impl fmt::Debug for State {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut builder = f.debug_struct("State");
-        builder
-            .field("reading", &self.reading)
-            .field("writing", &self.writing)
-            .field("keep_alive", &self.keep_alive);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        // Only show error field if it's interesting...
-        if let Some(ref error) = self.error {
-            builder.field("error", error);
-        }
 
-        if self.allow_half_close {
-            builder.field("allow_half_close", &true);
-        }
 
-        // Purposefully leaving off other fields..
 
-        builder.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Writing {

@@ -182,9 +182,9 @@ impl Targets {
     /// [`with_target`]: Targets::with_target
     /// [`with_targets`]: Targets::with_targets
     /// [`with_default`]: Targets::with_default
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Enables spans and events with [target]s starting with the provided target
     /// prefix if they are at or below the provided [`LevelFilter`].
@@ -216,14 +216,14 @@ impl Targets {
     /// ```
     ///
     /// [target]: tracing_core::Metadata::target
-    pub fn with_target(mut self, target: impl Into<String>, level: impl Into<LevelFilter>) -> Self {
-        self.0.add(StaticDirective::new(
-            Some(target.into()),
-            Default::default(),
-            level.into(),
-        ));
-        self
-    }
+    pub fn with_target(mut self, target: impl Into<String>, level: impl Into<LevelFilter>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     /// Adds [target]s from an iterator of [target]-[`LevelFilter`] pairs to this filter.
     ///
     /// # Examples
@@ -259,10 +259,10 @@ impl Targets {
     where
         String: From<T>,
         LevelFilter: From<L>,
-    {
-        self.extend(targets);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sets the default level to enable for spans and events whose targets did
     /// not match any of the configured prefixes.
@@ -272,11 +272,11 @@ impl Targets {
     /// prefixes. If this is changed to a different [`LevelFilter`], spans and
     /// events with targets that did not match any of the configured prefixes
     /// will be enabled if their level is at or below the provided level.
-    pub fn with_default(mut self, level: impl Into<LevelFilter>) -> Self {
-        self.0
-            .add(StaticDirective::new(None, Default::default(), level.into()));
-        self
-    }
+    pub fn with_default(mut self, level: impl Into<LevelFilter>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the default level for this filter, if one is set.
     ///
@@ -324,15 +324,15 @@ impl Targets {
     /// let filter: Targets = "off".parse().unwrap();
     /// assert_eq!(filter.default_level(), Some(LevelFilter::OFF));
     /// ```
-    pub fn default_level(&self) -> Option<LevelFilter> {
-        self.0.directives().find_map(|d| {
-            if d.target.is_none() {
-                Some(d.level)
-            } else {
-                None
-            }
-        })
-    }
+    pub fn default_level(&self) -> Option<LevelFilter> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator over the [target]-[`LevelFilter`] pairs in this filter.
     ///
@@ -358,18 +358,18 @@ impl Targets {
     /// ```
     ///
     /// [target]: tracing_core::Metadata::target
-    pub fn iter(&self) -> Iter<'_> {
-        self.into_iter()
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn interested(&self, metadata: &'static Metadata<'static>) -> Interest {
-        if self.0.enabled(metadata) {
-            Interest::always()
-        } else {
-            Interest::never()
-        }
-    }
+    fn interested(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns whether a [target]-[`Level`] pair would be enabled
     /// by this `Targets`.
@@ -394,11 +394,11 @@ impl Targets {
     ///
     /// [target]: tracing_core::Metadata::target
     /// [`module_path!`]: std::module_path!
-    pub fn would_enable(&self, target: &str, level: &Level) -> bool {
-        // "Correct" to call because `Targets` only produces `StaticDirective`'s with NO
-        // fields
-        self.0.target_enabled(target, level)
-    }
+    pub fn would_enable(&self, target: &str, level: &Level) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T, L> Extend<(T, L)> for Targets
@@ -406,12 +406,12 @@ where
     T: Into<String>,
     L: Into<LevelFilter>,
 {
-    fn extend<I: IntoIterator<Item = (T, L)>>(&mut self, iter: I) {
-        let iter = iter.into_iter().map(|(target, level)| {
-            StaticDirective::new(Some(target.into()), Default::default(), level.into())
-        });
-        self.0.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = (T, L)>>(&mut self, iter: I) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, L> FromIterator<(T, L)> for Targets
@@ -419,54 +419,54 @@ where
     T: Into<String>,
     L: Into<LevelFilter>,
 {
-    fn from_iter<I: IntoIterator<Item = (T, L)>>(iter: I) -> Self {
-        let mut this = Self::default();
-        this.extend(iter);
-        this
-    }
+    fn from_iter<I: IntoIterator<Item = (T, L)>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl FromStr for Targets {
     type Err = ParseError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        s.split(',')
-            .map(StaticDirective::from_str)
-            .collect::<Result<_, _>>()
-            .map(Self)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S> layer::Layer<S> for Targets
 where
     S: Subscriber,
 {
-    fn enabled(&self, metadata: &Metadata<'_>, _: layer::Context<'_, S>) -> bool {
-        self.0.enabled(metadata)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, _: layer::Context<'_, S>) -> bool { unreachable!() 
 
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.interested(metadata)
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        Some(self.0.max_level)
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "registry")]
 #[cfg_attr(docsrs, doc(cfg(feature = "registry")))]
 impl<S> layer::Filter<S> for Targets {
-    fn enabled(&self, metadata: &Metadata<'_>, _: &layer::Context<'_, S>) -> bool {
-        self.0.enabled(metadata)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>, _: &layer::Context<'_, S>) -> bool { unreachable!() 
 
-    fn callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.interested(metadata)
-    }
+}
 
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        Some(self.0.max_level)
-    }
+    fn callsite_enabled(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
+
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 }
 
 impl IntoIterator for Targets {
@@ -474,9 +474,9 @@ impl IntoIterator for Targets {
 
     type IntoIter = IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter::new(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a Targets {
@@ -484,23 +484,23 @@ impl<'a> IntoIterator for &'a Targets {
 
     type IntoIter = Iter<'a>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Iter::new(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Targets {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut directives = self.0.directives();
-        if let Some(directive) = directives.next() {
-            write!(f, "{}", directive)?;
-            for directive in directives {
-                write!(f, ",{}", directive)?;
-            }
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// An owning iterator over the [target]-[level] pairs of a `Targets` filter.
@@ -534,24 +534,24 @@ pub struct IntoIter(
 );
 
 impl IntoIter {
-    fn new(targets: Targets) -> Self {
-        Self(targets.0.into_iter().filter_map(|directive| {
-            let level = directive.level;
-            directive.target.map(|target| (target, level))
-        }))
-    }
+    fn new(targets: Targets) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Iterator for IntoIter {
     type Item = (String, LevelFilter);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// A borrowing iterator over the [target]-[level] pairs of a `Targets` filter.
@@ -571,26 +571,26 @@ pub struct Iter<'a>(
 );
 
 impl<'a> Iter<'a> {
-    fn new(targets: &'a Targets) -> Self {
-        Self(targets.0.iter().filter_map(|directive| {
-            directive
-                .target
-                .as_deref()
-                .map(|target| (target, directive.level))
-        }))
-    }
+    fn new(targets: &'a Targets) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for Iter<'a> {
     type Item = (&'a str, LevelFilter);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

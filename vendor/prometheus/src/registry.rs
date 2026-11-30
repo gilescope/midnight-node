@@ -27,13 +27,13 @@ struct RegistryCore {
 }
 
 impl std::fmt::Debug for RegistryCore {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "RegistryCore ({} collectors)",
-            self.collectors_by_id.keys().len()
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl RegistryCore {
@@ -90,31 +90,31 @@ impl RegistryCore {
         }
     }
 
-    fn unregister(&mut self, c: Box<dyn Collector>) -> Result<()> {
-        let mut id_set = Vec::new();
-        let mut collector_id: u64 = 0;
-        for desc in c.desc() {
-            if !id_set.iter().any(|id| *id == desc.id) {
-                id_set.push(desc.id);
-                collector_id = collector_id.wrapping_add(desc.id);
-            }
-        }
+    fn unregister(&mut self, c: Box<dyn Collector>) -> Result<()> { unreachable!() 
 
-        if self.collectors_by_id.remove(&collector_id).is_none() {
-            return Err(Error::Msg(format!(
-                "collector {:?} is not registered",
-                c.desc()
-            )));
-        }
 
-        for id in id_set {
-            self.desc_ids.remove(&id);
-        }
 
-        // dim_hashes_by_name is left untouched as those must be consistent
-        // throughout the lifetime of a program.
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn gather(&self) -> Vec<proto::MetricFamily> {
         let mut mf_by_name = BTreeMap::new();
@@ -265,9 +265,9 @@ impl Registry {
     /// in as an argument.  (Two Collectors are considered equal if their
     /// Describe method yields the same set of descriptors.) The function
     /// returns error when the [`Collector`] is not registered.
-    pub fn unregister(&self, c: Box<dyn Collector>) -> Result<()> {
-        self.r.write().unregister(c)
-    }
+    pub fn unregister(&self, c: Box<dyn Collector>) -> Result<()> { unreachable!() 
+
+}
 
     /// `gather` calls the Collect method of the registered Collectors and then
     /// gathers the collected metrics into a lexicographically sorted slice
@@ -305,9 +305,9 @@ lazy_static! {
 }
 
 /// Default registry (global static).
-pub fn default_registry() -> &'static Registry {
-    lazy_static::initialize(&DEFAULT_REGISTRY);
-    &DEFAULT_REGISTRY
+pub fn default_registry() -> &'static Registry { unreachable!() 
+
+
 }
 
 /// Registers a new [`Collector`] to be included in metrics collection. It
@@ -315,21 +315,21 @@ pub fn default_registry() -> &'static Registry {
 /// if they - in combination with descriptors of already registered Collectors -
 /// do not fulfill the consistency and uniqueness criteria described in the
 /// [`Desc`](crate::core::Desc) documentation.
-pub fn register(c: Box<dyn Collector>) -> Result<()> {
-    DEFAULT_REGISTRY.register(c)
+pub fn register(c: Box<dyn Collector>) -> Result<()> { unreachable!() 
+
 }
 
 /// Unregisters the [`Collector`] that equals the [`Collector`] passed in as
 /// an argument. (Two Collectors are considered equal if their Describe method
 /// yields the same set of descriptors.) The function returns an error if a
 /// [`Collector`] was not registered.
-pub fn unregister(c: Box<dyn Collector>) -> Result<()> {
-    DEFAULT_REGISTRY.unregister(c)
+pub fn unregister(c: Box<dyn Collector>) -> Result<()> { unreachable!() 
+
 }
 
 /// Return all `MetricFamily` of `DEFAULT_REGISTRY`.
-pub fn gather() -> Vec<proto::MetricFamily> {
-    DEFAULT_REGISTRY.gather()
+pub fn gather() -> Vec<proto::MetricFamily> { unreachable!() 
+
 }
 
 #[cfg(test)]

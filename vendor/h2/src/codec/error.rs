@@ -59,18 +59,18 @@ pub enum UserError {
 impl error::Error for SendError {}
 
 impl fmt::Display for SendError {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Connection(ref e) => e.fmt(fmt),
-            Self::User(ref e) => e.fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<io::Error> for SendError {
-    fn from(src: io::Error) -> Self {
-        Self::Connection(src.into())
-    }
+    fn from(src: io::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UserError> for SendError {

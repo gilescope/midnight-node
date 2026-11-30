@@ -27,9 +27,9 @@ pub struct HandlerService<H, T, S> {
 
 impl<H, T, S> HandlerService<H, T, S> {
     /// Get a reference to the state.
-    pub fn state(&self) -> &S {
-        &self.state
-    }
+    pub fn state(&self) -> &S { unreachable!() 
+
+}
 
     /// Convert the handler into a [`MakeService`].
     ///
@@ -60,9 +60,9 @@ impl<H, T, S> HandlerService<H, T, S> {
     /// ```
     ///
     /// [`MakeService`]: tower::make::MakeService
-    pub fn into_make_service(self) -> IntoMakeService<HandlerService<H, T, S>> {
-        IntoMakeService::new(self)
-    }
+    pub fn into_make_service(self) -> IntoMakeService<HandlerService<H, T, S>> { unreachable!() 
+
+}
 
     /// Convert the handler into a [`MakeService`] which stores information
     /// about the incoming connection.
@@ -103,9 +103,9 @@ impl<H, T, S> HandlerService<H, T, S> {
     #[cfg(feature = "tokio")]
     pub fn into_make_service_with_connect_info<C>(
         self,
-    ) -> IntoMakeServiceWithConnectInfo<HandlerService<H, T, S>, C> {
-        IntoMakeServiceWithConnectInfo::new(self)
-    }
+    ) -> IntoMakeServiceWithConnectInfo<HandlerService<H, T, S>, C> { unreachable!() 
+
+}
 }
 
 #[test]
@@ -116,19 +116,19 @@ fn traits() {
 }
 
 impl<H, T, S> HandlerService<H, T, S> {
-    pub(super) fn new(handler: H, state: S) -> Self {
-        Self {
-            handler,
-            state,
-            _marker: PhantomData,
-        }
-    }
+    pub(super) fn new(handler: H, state: S) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H, T, S> fmt::Debug for HandlerService<H, T, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("IntoService").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<H, T, S> Clone for HandlerService<H, T, S>
@@ -136,13 +136,13 @@ where
     H: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            handler: self.handler.clone(),
-            state: self.state.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H, T, S, B> Service<Request<B>> for HandlerService<H, T, S>
@@ -157,24 +157,24 @@ where
     type Future = super::future::IntoServiceFuture<H::Future>;
 
     #[inline]
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        // `IntoService` can only be constructed from async functions which are always ready, or
-        // from `Layered` which buffers in `<Layered as Handler>::call` and is therefore
-        // also always ready.
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        use futures_util::future::FutureExt;
 
-        let req = req.map(Body::new);
 
-        let handler = self.handler.clone();
-        let future = Handler::call(handler, req, self.state.clone());
-        let future = future.map(Ok as _);
 
-        super::future::IntoServiceFuture::new(future)
-    }
+}
+
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // for `axum::serve(listener, handler)`
@@ -192,12 +192,12 @@ const _: () = {
         type Error = Infallible;
         type Future = std::future::Ready<Result<Self::Response, Self::Error>>;
 
-        fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        fn call(&mut self, _req: serve::IncomingStream<'_, L>) -> Self::Future {
-            std::future::ready(Ok(self.clone()))
-        }
+}
+
+        fn call(&mut self, _req: serve::IncomingStream<'_, L>) -> Self::Future { unreachable!() 
+
+}
     }
 };

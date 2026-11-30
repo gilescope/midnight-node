@@ -93,9 +93,9 @@ impl PartialEq for KebabStr {
 }
 
 impl PartialEq<KebabString> for KebabStr {
-    fn eq(&self, other: &KebabString) -> bool {
-        self.eq(other.as_kebab_str())
-    }
+    fn eq(&self, other: &KebabString) -> bool { unreachable!() 
+
+}
 }
 
 impl Ord for KebabStr {
@@ -107,19 +107,19 @@ impl Ord for KebabStr {
 }
 
 impl PartialOrd for KebabStr {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Hash for KebabStr {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.len().hash(state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        for b in self.chars() {
-            b.to_ascii_lowercase().hash(state);
-        }
-    }
+
+
+
+
+}
 }
 
 impl fmt::Display for KebabStr {
@@ -175,9 +175,9 @@ impl KebabString {
 impl Deref for KebabString {
     type Target = KebabStr;
 
-    fn deref(&self) -> &Self::Target {
-        self.as_kebab_str()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl Borrow<KebabStr> for KebabString {
@@ -193,9 +193,9 @@ impl Ord for KebabString {
 }
 
 impl PartialOrd for KebabString {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.as_kebab_str().partial_cmp(other.as_kebab_str())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq for KebabString {
@@ -205,15 +205,15 @@ impl PartialEq for KebabString {
 }
 
 impl PartialEq<KebabStr> for KebabString {
-    fn eq(&self, other: &KebabStr) -> bool {
-        self.as_kebab_str().eq(other)
-    }
+    fn eq(&self, other: &KebabStr) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for KebabString {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.as_kebab_str().hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl fmt::Display for KebabString {
@@ -223,9 +223,9 @@ impl fmt::Display for KebabString {
 }
 
 impl From<KebabString> for String {
-    fn from(s: KebabString) -> String {
-        s.0
-    }
+    fn from(s: KebabString) -> String { unreachable!() 
+
+}
 }
 
 /// An import or export name in the component model which is backed by `T`,
@@ -316,9 +316,9 @@ const ASYNC_STATIC: &str = "[async static]";
 impl ComponentName {
     /// Attempts to parse `name` as a valid component name, returning `Err` if
     /// it's not valid.
-    pub fn new(name: &str, offset: usize) -> Result<ComponentName> {
-        Self::new_with_features(name, offset, WasmFeatures::default())
-    }
+    pub fn new(name: &str, offset: usize) -> Result<ComponentName> { unreachable!() 
+
+}
 
     /// Attempts to parse `name` as a valid component name, returning `Err` if
     /// it's not valid.
@@ -361,27 +361,27 @@ impl ComponentName {
     }
 
     /// Returns the raw underlying name as a string.
-    pub fn as_str(&self) -> &str {
-        &self.raw
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl From<ComponentName> for String {
-    fn from(name: ComponentName) -> String {
-        name.raw
-    }
+    fn from(name: ComponentName) -> String { unreachable!() 
+
+}
 }
 
 impl Hash for ComponentName {
-    fn hash<H: Hasher>(&self, hasher: &mut H) {
-        self.kind().hash(hasher)
-    }
+    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialEq for ComponentName {
-    fn eq(&self, other: &ComponentName) -> bool {
-        self.kind().eq(&other.kind())
-    }
+    fn eq(&self, other: &ComponentName) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for ComponentName {}
@@ -393,9 +393,9 @@ impl Ord for ComponentName {
 }
 
 impl PartialOrd for ComponentName {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.kind.partial_cmp(&other.kind)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ComponentName {
@@ -405,9 +405,9 @@ impl fmt::Display for ComponentName {
 }
 
 impl fmt::Debug for ComponentName {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.raw.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ComponentNameKind<'_> {
@@ -472,41 +472,41 @@ impl Ord for ComponentNameKind<'_> {
 }
 
 impl PartialOrd for ComponentNameKind<'_> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Hash for ComponentNameKind<'_> {
-    fn hash<H: Hasher>(&self, hasher: &mut H) {
-        use ComponentNameKind::*;
-        match self {
-            Label(name) | AsyncLabel(name) => (0u8, name).hash(hasher),
-            Constructor(name) => (1u8, name).hash(hasher),
+    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
 
-            Method(name) | Static(name) | AsyncMethod(name) | AsyncStatic(name) => {
-                // `l.l` hashes the same as `l` since they're equal above,
-                // otherwise everything is hashed as `a.b` with a unique
-                // prefix.
-                if name.resource() == name.method() {
-                    (0u8, name.resource()).hash(hasher)
-                } else {
-                    (2u8, name).hash(hasher)
-                }
-            }
 
-            Interface(name) => (3u8, name).hash(hasher),
-            Dependency(name) => (4u8, name).hash(hasher),
-            Url(name) => (5u8, name).hash(hasher),
-            Hash(name) => (6u8, name).hash(hasher),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for ComponentNameKind<'_> {
-    fn eq(&self, other: &ComponentNameKind<'_>) -> bool {
-        self.cmp(other) == Ordering::Equal
-    }
+    fn eq(&self, other: &ComponentNameKind<'_>) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for ComponentNameKind<'_> {}
@@ -517,9 +517,9 @@ pub struct ResourceFunc<'a>(&'a str);
 
 impl<'a> ResourceFunc<'a> {
     /// Returns the underlying string as `a.b`
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 
     /// Returns the resource name or the `a` in `a.b`
     pub fn resource(&self) -> &'a KebabStr {
@@ -540,42 +540,42 @@ pub struct InterfaceName<'a>(&'a str);
 
 impl<'a> InterfaceName<'a> {
     /// Returns the entire underlying string.
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 
     /// Returns the `a:b` in `a:b:c/d/e`
-    pub fn namespace(&self) -> &'a KebabStr {
-        let colon = self.0.rfind(':').unwrap();
-        KebabStr::new_unchecked(&self.0[..colon])
-    }
+    pub fn namespace(&self) -> &'a KebabStr { unreachable!() 
+
+
+}
 
     /// Returns the `c` in `a:b:c/d/e`
-    pub fn package(&self) -> &'a KebabStr {
-        let colon = self.0.rfind(':').unwrap();
-        let slash = self.0.find('/').unwrap();
-        KebabStr::new_unchecked(&self.0[colon + 1..slash])
-    }
+    pub fn package(&self) -> &'a KebabStr { unreachable!() 
+
+
+
+}
 
     /// Returns the `d` in `a:b:c/d/e`.
-    pub fn interface(&self) -> &'a KebabStr {
-        let projection = self.projection();
-        let slash = projection.find('/').unwrap_or(projection.len());
-        KebabStr::new_unchecked(&projection[..slash])
-    }
+    pub fn interface(&self) -> &'a KebabStr { unreachable!() 
+
+
+
+}
 
     /// Returns the `d/e` in `a:b:c/d/e`
-    pub fn projection(&self) -> &'a KebabStr {
-        let slash = self.0.find('/').unwrap();
-        let at = self.0.find('@').unwrap_or(self.0.len());
-        KebabStr::new_unchecked(&self.0[slash + 1..at])
-    }
+    pub fn projection(&self) -> &'a KebabStr { unreachable!() 
+
+
+
+}
 
     /// Returns the `1.2.3` in `a:b:c/d/e@1.2.3`
-    pub fn version(&self) -> Option<Version> {
-        let at = self.0.find('@')?;
-        Some(Version::parse(&self.0[at + 1..]).unwrap())
-    }
+    pub fn version(&self) -> Option<Version> { unreachable!() 
+
+
+}
 }
 
 /// A dependency on an implementation either as `locked-dep=...` or
@@ -585,9 +585,9 @@ pub struct DependencyName<'a>(&'a str);
 
 impl<'a> DependencyName<'a> {
     /// Returns entire underlying import string
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 /// A dependency on an implementation either as `url=...`
@@ -596,9 +596,9 @@ pub struct UrlName<'a>(&'a str);
 
 impl<'a> UrlName<'a> {
     /// Returns entire underlying import string
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 /// A dependency on an implementation either as `integrity=...`.
@@ -607,9 +607,9 @@ pub struct HashName<'a>(&'a str);
 
 impl<'a> HashName<'a> {
     /// Returns entire underlying import string.
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 // A small helper structure to parse `self.next` which is an import or export

@@ -114,9 +114,9 @@ impl asm::AsReg for PairedGpr {
         }
     }
 
-    fn new(_: u8) -> Self {
-        panic!("disallow creation of new assembler registers")
-    }
+    fn new(_: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// A pair of XMM registers, one for reading and one for writing.
@@ -189,9 +189,9 @@ impl asm::AsReg for PairedXmm {
         }
     }
 
-    fn new(_: u8) -> Self {
-        panic!("disallow creation of new assembler registers")
-    }
+    fn new(_: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// This bridges the gap between codegen and assembler for general purpose register types.
@@ -208,9 +208,9 @@ impl asm::AsReg for Gpr {
         }
     }
 
-    fn new(_: u8) -> Self {
-        panic!("disallow creation of new assembler registers")
-    }
+    fn new(_: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// This bridges the gap between codegen and assembler for xmm register types.
@@ -228,9 +228,9 @@ impl asm::AsReg for Xmm {
         }
     }
 
-    fn new(_: u8) -> Self {
-        panic!("disallow creation of new assembler registers")
-    }
+    fn new(_: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// A helper method for extracting the hardware encoding of a general purpose register.
@@ -315,18 +315,18 @@ impl<'a, T: OperandVisitor> asm::RegisterVisitor<CraneliftRegisters> for Regallo
             .reg_fixed_use(reg, fixed_reg(enc, RegClass::Float));
     }
 
-    fn fixed_read_write_xmm(&mut self, reg: &mut PairedXmm, enc: u8) {
-        let PairedXmm { read, write } = reg;
-        self.collector
-            .reg_fixed_use(read, fixed_reg(enc, RegClass::Float));
-        self.collector
-            .reg_fixed_def(write, fixed_reg(enc, RegClass::Float));
-    }
+    fn fixed_read_write_xmm(&mut self, reg: &mut PairedXmm, enc: u8) { unreachable!() 
 
-    fn fixed_write_xmm(&mut self, reg: &mut WritableXmm, enc: u8) {
-        self.collector
-            .reg_fixed_def(reg, fixed_reg(enc, RegClass::Float));
-    }
+
+
+
+
+}
+
+    fn fixed_write_xmm(&mut self, reg: &mut WritableXmm, enc: u8) { unreachable!() 
+
+
+}
 }
 
 /// A helper for building a fixed register from its hardware encoding.
@@ -410,9 +410,9 @@ impl<R: asm::AsReg> From<SyntheticAmode> for asm::GprMem<R, Gpr> {
 }
 
 impl<R: asm::AsReg> From<Amode> for asm::XmmMem<R, Gpr> {
-    fn from(amode: Amode) -> Self {
-        asm::XmmMem::Mem(amode.into())
-    }
+    fn from(amode: Amode) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: asm::AsReg> From<Amode> for asm::GprMem<R, Gpr> {
@@ -504,9 +504,9 @@ impl From<asm::Label> for MachLabel {
 }
 
 impl From<MachLabel> for asm::Label {
-    fn from(value: MachLabel) -> Self {
-        Self(value.as_u32())
-    }
+    fn from(value: MachLabel) -> Self { unreachable!() 
+
+}
 }
 
 impl From<asm::Constant> for VCodeConstant {

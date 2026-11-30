@@ -33,9 +33,9 @@ impl<T> DebugCuIndex<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugCuIndex<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugCuIndex<R> {
@@ -89,9 +89,9 @@ impl<T> DebugTuIndex<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugTuIndex<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugTuIndex<R> {
@@ -282,24 +282,24 @@ impl<R: Reader> UnitIndex<R> {
     /// Return the version.
     ///
     /// Defaults to 0 for empty sections.
-    pub fn version(&self) -> u16 {
-        self.version
-    }
+    pub fn version(&self) -> u16 { unreachable!() 
+
+}
 
     /// Return the number of sections.
-    pub fn section_count(&self) -> u32 {
-        self.section_count
-    }
+    pub fn section_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the number of units.
-    pub fn unit_count(&self) -> u32 {
-        self.unit_count
-    }
+    pub fn unit_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the number of slots.
-    pub fn slot_count(&self) -> u32 {
-        self.slot_count
-    }
+    pub fn slot_count(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// An iterator over the section offsets and sizes for a row in a `UnitIndex`.
@@ -364,25 +364,25 @@ pub enum IndexSectionId {
 
 impl IndexSectionId {
     /// Returns the corresponding `SectionId`.
-    pub fn section_id(self) -> SectionId {
-        match self {
-            IndexSectionId::DebugAbbrev => SectionId::DebugAbbrev,
-            IndexSectionId::DebugInfo => SectionId::DebugInfo,
-            IndexSectionId::DebugLine => SectionId::DebugLine,
-            IndexSectionId::DebugLoc => SectionId::DebugLoc,
-            IndexSectionId::DebugLocLists => SectionId::DebugLocLists,
-            IndexSectionId::DebugMacro => SectionId::DebugMacro,
-            IndexSectionId::DebugMacinfo => SectionId::DebugMacinfo,
-            IndexSectionId::DebugRngLists => SectionId::DebugRngLists,
-            IndexSectionId::DebugStrOffsets => SectionId::DebugStrOffsets,
-            IndexSectionId::DebugTypes => SectionId::DebugTypes,
-        }
-    }
+    pub fn section_id(self) -> SectionId { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the ELF section name for this kind, when found in a .dwo or .dwp file.
-    pub fn dwo_name(self) -> &'static str {
-        self.section_id().dwo_name().unwrap()
-    }
+    pub fn dwo_name(self) -> &'static str { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

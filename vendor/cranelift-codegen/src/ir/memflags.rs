@@ -169,51 +169,51 @@ impl MemFlags {
     ///
     /// Returns an error message if the `name` is known but couldn't be applied
     /// due to it being a semantic error.
-    pub fn set_by_name(&mut self, name: &str) -> Result<bool, &'static str> {
-        *self = match name {
-            "notrap" => self.with_trap_code(None),
-            "aligned" => self.with_aligned(),
-            "readonly" => self.with_readonly(),
-            "little" => {
-                if self.read_bit(BIT_BIG_ENDIAN) {
-                    return Err("cannot set both big and little endian bits");
-                }
-                self.with_endianness(Endianness::Little)
-            }
-            "big" => {
-                if self.read_bit(BIT_LITTLE_ENDIAN) {
-                    return Err("cannot set both big and little endian bits");
-                }
-                self.with_endianness(Endianness::Big)
-            }
-            "heap" => {
-                if self.alias_region().is_some() {
-                    return Err("cannot set more than one alias region");
-                }
-                self.with_alias_region(Some(AliasRegion::Heap))
-            }
-            "table" => {
-                if self.alias_region().is_some() {
-                    return Err("cannot set more than one alias region");
-                }
-                self.with_alias_region(Some(AliasRegion::Table))
-            }
-            "vmctx" => {
-                if self.alias_region().is_some() {
-                    return Err("cannot set more than one alias region");
-                }
-                self.with_alias_region(Some(AliasRegion::Vmctx))
-            }
-            "checked" => self.with_checked(),
-            "can_move" => self.with_can_move(),
+    pub fn set_by_name(&mut self, name: &str) -> Result<bool, &'static str> { unreachable!() 
 
-            other => match TrapCode::from_str(other) {
-                Ok(code) => self.with_trap_code(Some(code)),
-                Err(()) => return Ok(false),
-            },
-        };
-        Ok(true)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return endianness of the memory access.  This will return the endianness
     /// explicitly specified by the flags if any, and will default to the native

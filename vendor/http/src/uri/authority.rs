@@ -209,9 +209,9 @@ impl Authority {
 // impl TryFrom<Bytes> for Authority
 
 impl AsRef<str> for Authority {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq for Authority {
@@ -233,39 +233,39 @@ impl Eq for Authority {}
 /// assert_eq!("hello.com", authority);
 /// ```
 impl PartialEq<str> for Authority {
-    fn eq(&self, other: &str) -> bool {
-        self.data.eq_ignore_ascii_case(other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Authority> for str {
-    fn eq(&self, other: &Authority) -> bool {
-        self.eq_ignore_ascii_case(other.as_str())
-    }
+    fn eq(&self, other: &Authority) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<Authority> for &'a str {
-    fn eq(&self, other: &Authority) -> bool {
-        self.eq_ignore_ascii_case(other.as_str())
-    }
+    fn eq(&self, other: &Authority) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for Authority {
-    fn eq(&self, other: &&'a str) -> bool {
-        self.data.eq_ignore_ascii_case(other)
-    }
+    fn eq(&self, other: &&'a str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Authority {
-    fn eq(&self, other: &String) -> bool {
-        self.data.eq_ignore_ascii_case(other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Authority> for String {
-    fn eq(&self, other: &Authority) -> bool {
-        self.as_str().eq_ignore_ascii_case(other.as_str())
-    }
+    fn eq(&self, other: &Authority) -> bool { unreachable!() 
+
+}
 }
 
 /// Case-insensitive ordering
@@ -279,59 +279,59 @@ impl PartialEq<Authority> for String {
 /// assert!(authority > "abc.com");
 /// ```
 impl PartialOrd for Authority {
-    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> {
-        let left = self.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd<str> for Authority {
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        let left = self.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd<Authority> for str {
-    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> {
-        let left = self.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> PartialOrd<Authority> for &'a str {
-    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> {
-        let left = self.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> PartialOrd<&'a str> for Authority {
-    fn partial_cmp(&self, other: &&'a str) -> Option<cmp::Ordering> {
-        let left = self.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &&'a str) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd<String> for Authority {
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        let left = self.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd<Authority> for String {
-    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> {
-        let left = self.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        let right = other.data.as_bytes().iter().map(|b| b.to_ascii_lowercase());
-        left.partial_cmp(right)
-    }
+    fn partial_cmp(&self, other: &Authority) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+}
 }
 
 /// Case-insensitive hashing
@@ -392,26 +392,26 @@ impl TryFrom<Vec<u8>> for Authority {
     type Error = InvalidUri;
 
     #[inline]
-    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> {
-        Authority::from_shared(vec.into())
-    }
+    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<String> for Authority {
     type Error = InvalidUri;
 
     #[inline]
-    fn try_from(t: String) -> Result<Self, Self::Error> {
-        Authority::from_shared(t.into())
-    }
+    fn try_from(t: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl FromStr for Authority {
     type Err = InvalidUri;
 
-    fn from_str(s: &str) -> Result<Self, InvalidUri> {
-        TryFrom::try_from(s)
-    }
+    fn from_str(s: &str) -> Result<Self, InvalidUri> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Authority {

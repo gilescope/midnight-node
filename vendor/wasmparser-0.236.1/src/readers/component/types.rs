@@ -216,15 +216,15 @@ impl PrimitiveValType {
     }
 
     /// Determines if primitive value type `a` is a subtype of `b`.
-    pub fn is_subtype_of(a: Self, b: Self) -> bool {
-        // Note that this intentionally diverges from the upstream specification
-        // at this time and only considers exact equality for subtyping
-        // relationships.
-        //
-        // More information can be found in the subtyping implementation for
-        // component functions.
-        a == b
-    }
+    pub fn is_subtype_of(a: Self, b: Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for PrimitiveValType {

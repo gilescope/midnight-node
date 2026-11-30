@@ -16,18 +16,18 @@ pub struct Str {
 
 impl Str {
     #[cfg(feature = "string")]
-    pub(crate) fn from_string(name: String) -> Self {
-        Self {
-            name: Inner::from_string(name),
-        }
-    }
+    pub(crate) fn from_string(name: String) -> Self { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "string")]
-    pub(crate) fn from_ref(name: &str) -> Self {
-        Self {
-            name: Inner::from_ref(name),
-        }
-    }
+    pub(crate) fn from_ref(name: &str) -> Self { unreachable!() 
+
+
+
+}
 
     pub(crate) fn from_static_ref(name: &'static str) -> Self {
         Self {
@@ -46,23 +46,23 @@ impl Str {
 }
 
 impl From<&'_ Str> for Str {
-    fn from(id: &'_ Str) -> Self {
-        id.clone()
-    }
+    fn from(id: &'_ Str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
 impl From<String> for Str {
-    fn from(name: String) -> Self {
-        Self::from_string(name)
-    }
+    fn from(name: String) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
 impl From<&'_ String> for Str {
-    fn from(name: &'_ String) -> Self {
-        Self::from_ref(name.as_str())
-    }
+    fn from(name: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for Str {
@@ -79,36 +79,36 @@ impl From<&'_ &'static str> for Str {
 
 #[cfg(feature = "string")]
 impl From<Cow<'static, str>> for Str {
-    fn from(cow: Cow<'static, str>) -> Self {
-        match cow {
-            Cow::Borrowed(s) => Self::from(s),
-            Cow::Owned(s) => Self::from(s),
-        }
-    }
+    fn from(cow: Cow<'static, str>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Str> for String {
-    fn from(name: Str) -> Self {
-        name.name.into_string()
-    }
+    fn from(name: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Str> for Vec<u8> {
-    fn from(name: Str) -> Self {
-        String::from(name).into()
-    }
+    fn from(name: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Str> for std::ffi::OsString {
-    fn from(name: Str) -> Self {
-        String::from(name).into()
-    }
+    fn from(name: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Str> for std::path::PathBuf {
-    fn from(name: Str) -> Self {
-        String::from(name).into()
-    }
+    fn from(name: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Str {
@@ -120,9 +120,9 @@ impl std::fmt::Display for Str {
 
 impl std::fmt::Debug for Str {
     #[inline]
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        std::fmt::Debug::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for Str {
@@ -136,37 +136,37 @@ impl std::ops::Deref for Str {
 
 impl AsRef<str> for Str {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Str {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<std::ffi::OsStr> for Str {
     #[inline]
-    fn as_ref(&self) -> &std::ffi::OsStr {
-        (**self).as_ref()
-    }
+    fn as_ref(&self) -> &std::ffi::OsStr { unreachable!() 
+
+}
 }
 
 impl AsRef<std::path::Path> for Str {
     #[inline]
-    fn as_ref(&self) -> &std::path::Path {
-        std::path::Path::new(self)
-    }
+    fn as_ref(&self) -> &std::path::Path { unreachable!() 
+
+}
 }
 
 impl std::borrow::Borrow<str> for Str {
     #[inline]
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for Str {
@@ -177,9 +177,9 @@ impl PartialEq<str> for Str {
 }
 impl PartialEq<Str> for str {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(self, other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&'_ str> for Str {
@@ -190,48 +190,48 @@ impl PartialEq<&'_ str> for Str {
 }
 impl PartialEq<Str> for &'_ str {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(*self, other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<std::ffi::OsStr> for Str {
     #[inline]
-    fn eq(&self, other: &std::ffi::OsStr) -> bool {
-        PartialEq::eq(self.as_str(), other)
-    }
+    fn eq(&self, other: &std::ffi::OsStr) -> bool { unreachable!() 
+
+}
 }
 impl PartialEq<Str> for std::ffi::OsStr {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(self, other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&'_ std::ffi::OsStr> for Str {
     #[inline]
-    fn eq(&self, other: &&std::ffi::OsStr) -> bool {
-        PartialEq::eq(self.as_str(), *other)
-    }
+    fn eq(&self, other: &&std::ffi::OsStr) -> bool { unreachable!() 
+
+}
 }
 impl PartialEq<Str> for &'_ std::ffi::OsStr {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(*self, other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Str {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        PartialEq::eq(self.as_str(), other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 impl PartialEq<Str> for String {
     #[inline]
-    fn eq(&self, other: &Str) -> bool {
-        PartialEq::eq(self.as_str(), other.as_str())
-    }
+    fn eq(&self, other: &Str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "string")]
@@ -243,13 +243,13 @@ pub(crate) mod inner {
     }
 
     impl Inner {
-        pub(crate) fn from_string(name: String) -> Self {
-            Self::Owned(name.into_boxed_str())
-        }
+        pub(crate) fn from_string(name: String) -> Self { unreachable!() 
 
-        pub(crate) fn from_ref(name: &str) -> Self {
-            Self::Owned(Box::from(name))
-        }
+}
+
+        pub(crate) fn from_ref(name: &str) -> Self { unreachable!() 
+
+}
 
         pub(crate) fn from_static_ref(name: &'static str) -> Self {
             Self::Static(name)
@@ -262,12 +262,12 @@ pub(crate) mod inner {
             }
         }
 
-        pub(crate) fn into_string(self) -> String {
-            match self {
-                Self::Static(s) => s.to_owned(),
-                Self::Owned(s) => s.into(),
-            }
-        }
+        pub(crate) fn into_string(self) -> String { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -285,9 +285,9 @@ pub(crate) mod inner {
             self.0
         }
 
-        pub(crate) fn into_string(self) -> String {
-            self.as_str().to_owned()
-        }
+        pub(crate) fn into_string(self) -> String { unreachable!() 
+
+}
     }
 }
 
@@ -306,24 +306,24 @@ impl PartialEq for Inner {
 }
 
 impl PartialOrd for Inner {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Inner {
-    fn cmp(&self, other: &Inner) -> std::cmp::Ordering {
-        self.as_str().cmp(other.as_str())
-    }
+    fn cmp(&self, other: &Inner) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl Eq for Inner {}
 
 impl std::hash::Hash for Inner {
     #[inline]
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.as_str().hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

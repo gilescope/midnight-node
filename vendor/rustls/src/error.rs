@@ -519,104 +519,104 @@ pub enum CertificateError {
 }
 
 impl PartialEq<Self> for CertificateError {
-    fn eq(&self, other: &Self) -> bool {
-        use CertificateError::*;
-        #[allow(clippy::match_like_matches_macro)]
-        match (self, other) {
-            (BadEncoding, BadEncoding) => true,
-            (Expired, Expired) => true,
-            (
-                ExpiredContext {
-                    time: left_time,
-                    not_after: left_not_after,
-                },
-                ExpiredContext {
-                    time: right_time,
-                    not_after: right_not_after,
-                },
-            ) => (left_time, left_not_after) == (right_time, right_not_after),
-            (NotValidYet, NotValidYet) => true,
-            (
-                NotValidYetContext {
-                    time: left_time,
-                    not_before: left_not_before,
-                },
-                NotValidYetContext {
-                    time: right_time,
-                    not_before: right_not_before,
-                },
-            ) => (left_time, left_not_before) == (right_time, right_not_before),
-            (Revoked, Revoked) => true,
-            (UnhandledCriticalExtension, UnhandledCriticalExtension) => true,
-            (UnknownIssuer, UnknownIssuer) => true,
-            (BadSignature, BadSignature) => true,
-            #[allow(deprecated)]
-            (UnsupportedSignatureAlgorithm, UnsupportedSignatureAlgorithm) => true,
-            (
-                UnsupportedSignatureAlgorithmContext {
-                    signature_algorithm_id: left_signature_algorithm_id,
-                    supported_algorithms: left_supported_algorithms,
-                },
-                UnsupportedSignatureAlgorithmContext {
-                    signature_algorithm_id: right_signature_algorithm_id,
-                    supported_algorithms: right_supported_algorithms,
-                },
-            ) => {
-                (left_signature_algorithm_id, left_supported_algorithms)
-                    == (right_signature_algorithm_id, right_supported_algorithms)
-            }
-            (
-                UnsupportedSignatureAlgorithmForPublicKeyContext {
-                    signature_algorithm_id: left_signature_algorithm_id,
-                    public_key_algorithm_id: left_public_key_algorithm_id,
-                },
-                UnsupportedSignatureAlgorithmForPublicKeyContext {
-                    signature_algorithm_id: right_signature_algorithm_id,
-                    public_key_algorithm_id: right_public_key_algorithm_id,
-                },
-            ) => {
-                (left_signature_algorithm_id, left_public_key_algorithm_id)
-                    == (right_signature_algorithm_id, right_public_key_algorithm_id)
-            }
-            (NotValidForName, NotValidForName) => true,
-            (
-                NotValidForNameContext {
-                    expected: left_expected,
-                    presented: left_presented,
-                },
-                NotValidForNameContext {
-                    expected: right_expected,
-                    presented: right_presented,
-                },
-            ) => (left_expected, left_presented) == (right_expected, right_presented),
-            (InvalidPurpose, InvalidPurpose) => true,
-            (
-                InvalidPurposeContext {
-                    required: left_required,
-                    presented: left_presented,
-                },
-                InvalidPurposeContext {
-                    required: right_required,
-                    presented: right_presented,
-                },
-            ) => (left_required, left_presented) == (right_required, right_presented),
-            (InvalidOcspResponse, InvalidOcspResponse) => true,
-            (ApplicationVerificationFailure, ApplicationVerificationFailure) => true,
-            (UnknownRevocationStatus, UnknownRevocationStatus) => true,
-            (ExpiredRevocationList, ExpiredRevocationList) => true,
-            (
-                ExpiredRevocationListContext {
-                    time: left_time,
-                    next_update: left_next_update,
-                },
-                ExpiredRevocationListContext {
-                    time: right_time,
-                    next_update: right_next_update,
-                },
-            ) => (left_time, left_next_update) == (right_time, right_next_update),
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // The following mapping are heavily referenced in:
@@ -875,51 +875,51 @@ pub enum CertRevocationListError {
 }
 
 impl PartialEq<Self> for CertRevocationListError {
-    fn eq(&self, other: &Self) -> bool {
-        use CertRevocationListError::*;
-        #[allow(clippy::match_like_matches_macro)]
-        match (self, other) {
-            (BadSignature, BadSignature) => true,
-            #[allow(deprecated)]
-            (UnsupportedSignatureAlgorithm, UnsupportedSignatureAlgorithm) => true,
-            (
-                UnsupportedSignatureAlgorithmContext {
-                    signature_algorithm_id: left_signature_algorithm_id,
-                    supported_algorithms: left_supported_algorithms,
-                },
-                UnsupportedSignatureAlgorithmContext {
-                    signature_algorithm_id: right_signature_algorithm_id,
-                    supported_algorithms: right_supported_algorithms,
-                },
-            ) => {
-                (left_signature_algorithm_id, left_supported_algorithms)
-                    == (right_signature_algorithm_id, right_supported_algorithms)
-            }
-            (
-                UnsupportedSignatureAlgorithmForPublicKeyContext {
-                    signature_algorithm_id: left_signature_algorithm_id,
-                    public_key_algorithm_id: left_public_key_algorithm_id,
-                },
-                UnsupportedSignatureAlgorithmForPublicKeyContext {
-                    signature_algorithm_id: right_signature_algorithm_id,
-                    public_key_algorithm_id: right_public_key_algorithm_id,
-                },
-            ) => {
-                (left_signature_algorithm_id, left_public_key_algorithm_id)
-                    == (right_signature_algorithm_id, right_public_key_algorithm_id)
-            }
-            (InvalidCrlNumber, InvalidCrlNumber) => true,
-            (InvalidRevokedCertSerialNumber, InvalidRevokedCertSerialNumber) => true,
-            (IssuerInvalidForCrl, IssuerInvalidForCrl) => true,
-            (ParseError, ParseError) => true,
-            (UnsupportedCrlVersion, UnsupportedCrlVersion) => true,
-            (UnsupportedCriticalExtension, UnsupportedCriticalExtension) => true,
-            (UnsupportedDeltaCrl, UnsupportedDeltaCrl) => true,
-            (UnsupportedIndirectCrl, UnsupportedIndirectCrl) => true,
-            (UnsupportedRevocationReason, UnsupportedRevocationReason) => true,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<CertRevocationListError> for Error {
@@ -943,9 +943,9 @@ pub enum EncryptedClientHelloError {
 
 impl From<EncryptedClientHelloError> for Error {
     #[inline]
-    fn from(e: EncryptedClientHelloError) -> Self {
-        Self::InvalidEncryptedClientHello(e)
-    }
+    fn from(e: EncryptedClientHelloError) -> Self { unreachable!() 
+
+}
 }
 
 fn join<T: fmt::Debug>(items: &[T]) -> String {
@@ -1016,9 +1016,9 @@ impl fmt::Display for Error {
 #[cfg(feature = "std")]
 impl From<SystemTimeError> for Error {
     #[inline]
-    fn from(_: SystemTimeError) -> Self {
-        Self::FailedToGetCurrentTime
-    }
+    fn from(_: SystemTimeError) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1049,15 +1049,15 @@ mod other_error {
     pub struct OtherError(#[cfg(feature = "std")] pub Arc<dyn StdError + Send + Sync>);
 
     impl PartialEq<Self> for OtherError {
-        fn eq(&self, _other: &Self) -> bool {
-            false
-        }
+        fn eq(&self, _other: &Self) -> bool { unreachable!() 
+
+}
     }
 
     impl From<OtherError> for Error {
-        fn from(value: OtherError) -> Self {
-            Self::Other(value)
-        }
+        fn from(value: OtherError) -> Self { unreachable!() 
+
+}
     }
 
     impl fmt::Display for OtherError {
@@ -1075,9 +1075,9 @@ mod other_error {
 
     #[cfg(feature = "std")]
     impl StdError for OtherError {
-        fn source(&self) -> Option<&(dyn StdError + 'static)> {
-            Some(self.0.as_ref())
-        }
+        fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
     }
 }
 

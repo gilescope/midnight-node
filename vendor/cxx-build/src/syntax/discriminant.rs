@@ -190,12 +190,12 @@ impl Display for Discriminant {
 }
 
 impl ToTokens for Discriminant {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        if self.sign == Sign::Negative {
-            Token![-](Span::call_site()).to_tokens(tokens);
-        }
-        Literal::u64_unsuffixed(self.magnitude).to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for Discriminant {

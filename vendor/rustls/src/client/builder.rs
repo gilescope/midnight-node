@@ -27,11 +27,11 @@ impl ConfigBuilder<ClientConfig, WantsVersions> {
     pub fn with_ech(
         self,
         mode: EchMode,
-    ) -> Result<ConfigBuilder<ClientConfig, WantsVerifier>, Error> {
-        let mut res = self.with_protocol_versions(&[&TLS13][..])?;
-        res.state.client_ech_mode = Some(mode);
-        Ok(res)
-    }
+    ) -> Result<ConfigBuilder<ClientConfig, WantsVerifier>, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl ConfigBuilder<ClientConfig, WantsVerifier> {

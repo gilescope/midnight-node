@@ -119,17 +119,17 @@ impl fmt::Display for CallConv {
 
 impl str::FromStr for CallConv {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "fast" => Ok(Self::Fast),
-            "cold" => Ok(Self::Cold),
-            "tail" => Ok(Self::Tail),
-            "system_v" => Ok(Self::SystemV),
-            "windows_fastcall" => Ok(Self::WindowsFastcall),
-            "apple_aarch64" => Ok(Self::AppleAarch64),
-            "probestack" => Ok(Self::Probestack),
-            "winch" => Ok(Self::Winch),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

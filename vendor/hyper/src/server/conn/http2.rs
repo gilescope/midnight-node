@@ -51,9 +51,9 @@ impl<I, S, E> fmt::Debug for Connection<I, S, E>
 where
     S: HttpService<IncomingBody>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Connection").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, B, S, E> Connection<I, S, E>
@@ -126,10 +126,10 @@ impl<E> Builder<E> {
     /// As of v0.4.0, it is 20.
     ///
     /// See <https://github.com/hyperium/hyper/issues/2877> for more information.
-    pub fn max_pending_accept_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self {
-        self.h2_builder.max_pending_accept_reset_streams = max.into();
-        self
-    }
+    pub fn max_pending_accept_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the maximum number of local reset streams allowed before a GOAWAY will be sent.
     ///
@@ -141,10 +141,10 @@ impl<E> Builder<E> {
     /// See <https://rustsec.org/advisories/RUSTSEC-2024-0003.html> for more information.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn max_local_error_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self {
-        self.h2_builder.max_local_error_reset_streams = max.into();
-        self
-    }
+    pub fn max_local_error_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the [`SETTINGS_INITIAL_WINDOW_SIZE`][spec] option for HTTP2
     /// stream-level flow control.
@@ -154,54 +154,54 @@ impl<E> Builder<E> {
     /// If not set, hyper will use a default.
     ///
     /// [spec]: https://httpwg.org/specs/rfc9113.html#SETTINGS_INITIAL_WINDOW_SIZE
-    pub fn initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        if let Some(sz) = sz.into() {
-            self.h2_builder.adaptive_window = false;
-            self.h2_builder.initial_stream_window_size = sz;
-        }
-        self
-    }
+    pub fn initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the max connection-level flow control for HTTP2.
     ///
     /// Passing `None` will do nothing.
     ///
     /// If not set, hyper will use a default.
-    pub fn initial_connection_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        if let Some(sz) = sz.into() {
-            self.h2_builder.adaptive_window = false;
-            self.h2_builder.initial_conn_window_size = sz;
-        }
-        self
-    }
+    pub fn initial_connection_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets whether to use an adaptive flow control.
     ///
     /// Enabling this will override the limits set in
     /// `initial_stream_window_size` and
     /// `initial_connection_window_size`.
-    pub fn adaptive_window(&mut self, enabled: bool) -> &mut Self {
-        use proto::h2::SPEC_WINDOW_SIZE;
+    pub fn adaptive_window(&mut self, enabled: bool) -> &mut Self { unreachable!() 
 
-        self.h2_builder.adaptive_window = enabled;
-        if enabled {
-            self.h2_builder.initial_conn_window_size = SPEC_WINDOW_SIZE;
-            self.h2_builder.initial_stream_window_size = SPEC_WINDOW_SIZE;
-        }
-        self
-    }
+
+
+
+
+
+
+
+}
 
     /// Sets the maximum frame size to use for HTTP2.
     ///
     /// Passing `None` will do nothing.
     ///
     /// If not set, hyper will use a default.
-    pub fn max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        if let Some(sz) = sz.into() {
-            self.h2_builder.max_frame_size = sz;
-        }
-        self
-    }
+    pub fn max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the [`SETTINGS_MAX_CONCURRENT_STREAMS`][spec] option for HTTP2
     /// connections.
@@ -212,10 +212,10 @@ impl<E> Builder<E> {
     /// Passing `None` will remove any limit.
     ///
     /// [spec]: https://httpwg.org/specs/rfc9113.html#SETTINGS_MAX_CONCURRENT_STREAMS
-    pub fn max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.max_concurrent_streams = max.into();
-        self
-    }
+    pub fn max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets an interval for HTTP2 Ping frames should be sent to keep a
     /// connection alive.
@@ -223,10 +223,10 @@ impl<E> Builder<E> {
     /// Pass `None` to disable HTTP2 keep-alive.
     ///
     /// Default is currently disabled.
-    pub fn keep_alive_interval(&mut self, interval: impl Into<Option<Duration>>) -> &mut Self {
-        self.h2_builder.keep_alive_interval = interval.into();
-        self
-    }
+    pub fn keep_alive_interval(&mut self, interval: impl Into<Option<Duration>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a timeout for receiving an acknowledgement of the keep-alive ping.
     ///
@@ -234,10 +234,10 @@ impl<E> Builder<E> {
     /// be closed. Does nothing if `keep_alive_interval` is disabled.
     ///
     /// Default is 20 seconds.
-    pub fn keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.h2_builder.keep_alive_timeout = timeout;
-        self
-    }
+    pub fn keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum write buffer size for each HTTP/2 stream.
     ///
@@ -246,46 +246,46 @@ impl<E> Builder<E> {
     /// # Panics
     ///
     /// The value must be no larger than `u32::MAX`.
-    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self {
-        assert!(max <= u32::MAX as usize);
-        self.h2_builder.max_send_buffer_size = max;
-        self
-    }
+    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Enables the [extended CONNECT protocol].
     ///
     /// [extended CONNECT protocol]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
-    pub fn enable_connect_protocol(&mut self) -> &mut Self {
-        self.h2_builder.enable_connect_protocol = true;
-        self
-    }
+    pub fn enable_connect_protocol(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the max size of received header frames.
     ///
     /// Default is currently 16KB, but can change.
-    pub fn max_header_list_size(&mut self, max: u32) -> &mut Self {
-        self.h2_builder.max_header_list_size = max;
-        self
-    }
+    pub fn max_header_list_size(&mut self, max: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the timer used in background tasks.
     pub fn timer<M>(&mut self, timer: M) -> &mut Self
     where
         M: Timer + Send + Sync + 'static,
-    {
-        self.timer = Time::Timer(Arc::new(timer));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set whether the `date` header should be included in HTTP responses.
     ///
     /// Note that including the `date` header is recommended by RFC 7231.
     ///
     /// Default is true.
-    pub fn auto_date_header(&mut self, enabled: bool) -> &mut Self {
-        self.h2_builder.date_header = enabled;
-        self
-    }
+    pub fn auto_date_header(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Bind a connection together with a [`Service`](crate::service::Service).
     ///

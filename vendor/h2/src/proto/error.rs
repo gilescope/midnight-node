@@ -72,19 +72,19 @@ impl Initiator {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Reset(_, reason, _) | Self::GoAway(_, reason, _) => reason.fmt(fmt),
-            Self::Io(_, Some(ref inner)) => inner.fmt(fmt),
-            Self::Io(kind, None) => io::Error::from(kind).fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<io::ErrorKind> for Error {
-    fn from(src: io::ErrorKind) -> Self {
-        Error::Io(src, None)
-    }
+    fn from(src: io::ErrorKind) -> Self { unreachable!() 
+
+}
 }
 
 impl From<io::Error> for Error {

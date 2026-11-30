@@ -138,9 +138,9 @@ impl fmt::Debug for Fq {
 }
 
 impl fmt::Display for Fq {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Fq {
@@ -202,15 +202,15 @@ impl ConditionallySelectable for Fq {
 }
 
 impl From<Fq> for blst_fr {
-    fn from(val: Fq) -> blst_fr {
-        val.0
-    }
+    fn from(val: Fq) -> blst_fr { unreachable!() 
+
+}
 }
 
 impl From<blst_fr> for Fq {
-    fn from(val: blst_fr) -> Fq {
-        Fq(val)
-    }
+    fn from(val: blst_fr) -> Fq { unreachable!() 
+
+}
 }
 
 impl From<u64> for Fq {
@@ -223,23 +223,23 @@ impl From<u64> for Fq {
 
 #[allow(clippy::from_over_into)]
 impl Into<blst_scalar> for Fq {
-    fn into(self) -> blst_scalar {
-        let mut out = blst_scalar::default();
-        unsafe {
-            blst_scalar_from_fr(&mut out, &self.0);
-        }
+    fn into(self) -> blst_scalar { unreachable!() 
 
-        out
-    }
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
 pub struct NotInFieldError;
 
 impl fmt::Display for NotInFieldError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Not in field")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for NotInFieldError {}
@@ -247,17 +247,17 @@ impl std::error::Error for NotInFieldError {}
 impl TryInto<Fq> for blst_scalar {
     type Error = NotInFieldError;
 
-    fn try_into(self) -> Result<Fq, Self::Error> {
-        if !unsafe { blst_scalar_fr_check(&self) } {
-            return Err(NotInFieldError);
-        }
+    fn try_into(self) -> Result<Fq, Self::Error> { unreachable!() 
 
-        let mut out = blst_fr::default();
 
-        unsafe { blst_fr_from_scalar(&mut out, &self) };
 
-        Ok(Fq(out))
-    }
+
+
+
+
+
+
+}
 }
 
 impl Neg for &Fq {
@@ -341,9 +341,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Fq::ZERO, |sum, x| sum + x.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Product<T> for Fq
@@ -353,9 +353,9 @@ where
     fn product<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Fq::ONE, |product, x| product * x.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl_add_sub!(Fq);
@@ -427,26 +427,26 @@ impl Field for Fq {
         )
     }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 /// Checks if the passed in bytes are less than the MODULUS. (both in
 /// non-Montgomery form and little endian). Assumes that `a` is exactly 4
 /// elements long.
 #[allow(clippy::comparison_chain)]
-fn is_valid(a: &[u64]) -> bool {
-    debug_assert_eq!(a.len(), 4);
-    for (a, b) in a.iter().zip(MODULUS.iter()).rev() {
-        if a > b {
-            return false;
-        } else if a < b {
-            return true;
-        }
-    }
+fn is_valid(a: &[u64]) -> bool { unreachable!() 
 
-    false
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -508,16 +508,16 @@ impl PrimeField for Fq {
         Self::from_bytes_le(&repr)
     }
 
-    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> {
-        let bytes_u64 = u64s_from_bytes(&repr);
+    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> { unreachable!() 
 
-        if !is_valid(&bytes_u64) {
-            return None;
-        }
-        let mut out = blst_fr::default();
-        unsafe { blst_fr_from_uint64(&mut out, bytes_u64.as_ptr()) };
-        Some(Fq(out))
-    }
+
+
+
+
+
+
+
+}
 
     /// Converts a Montgomery form `Fq` into little-endian non-Montgomery from.
     fn to_repr(&self) -> Self::Repr {
@@ -677,15 +677,15 @@ impl PrimeFieldBits for Fq {
         FieldBits::new(limbs)
     }
 
-    fn char_le_bits() -> FieldBits<Self::ReprBits> {
-        #[cfg(not(target_pointer_width = "64"))]
-        {
-            FieldBits::new(MODULUS_LIMBS_32)
-        }
+    fn char_le_bits() -> FieldBits<Self::ReprBits> { unreachable!() 
 
-        #[cfg(target_pointer_width = "64")]
-        FieldBits::new(MODULUS)
-    }
+
+
+
+
+
+
+}
 }
 
 impl WithSmallOrderMulGroup<3> for Fq {
@@ -750,11 +750,11 @@ impl Fq {
 
     /// Attempts to convert a big-endian byte representation of
     /// a scalar into a `Fq`, failing if the input is not canonical.
-    pub fn from_bytes_be(be_bytes: &[u8; 32]) -> CtOption<Fq> {
-        let mut le_bytes = *be_bytes;
-        le_bytes.reverse();
-        Self::from_bytes_le(&le_bytes)
-    }
+    pub fn from_bytes_be(be_bytes: &[u8; 32]) -> CtOption<Fq> { unreachable!() 
+
+
+
+}
 
     /// Converts an element of `Fq` into a byte representation in
     /// little-endian byte order.
@@ -801,49 +801,49 @@ impl Fq {
         crate::ff_ext::jacobi::jacobi::<5>(&res, &MODULUS)
     }
 
-    pub fn char() -> <Self as PrimeField>::Repr {
-        MODULUS_REPR
-    }
+    pub fn char() -> <Self as PrimeField>::Repr { unreachable!() 
 
-    pub fn num_bits(&self) -> u32 {
-        let mut ret = 256;
-        for i in self.to_bytes_be().iter() {
-            let leading = i.leading_zeros();
-            ret -= leading;
-            if leading != 8 {
-                break;
-            }
-        }
+}
 
-        ret
-    }
+    pub fn num_bits(&self) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self {
-        let mut out = blst_fr::default();
+    pub fn mul3(&self) -> Self { unreachable!() 
 
-        unsafe { blst_fr_mul_by_3(&mut out, &self.0) };
 
-        Fq(out)
-    }
+
+
+
+}
 
     /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self {
-        let mut out = blst_fr::default();
+    pub fn shl(&self, count: usize) -> Self { unreachable!() 
 
-        unsafe { blst_fr_lshift(&mut out, &self.0, count) };
 
-        Fq(out)
-    }
+
+
+
+}
 
     /// Right shift `self` by `count`, returning the result.
-    pub fn shr(&self, count: usize) -> Self {
-        let mut out = blst_fr::default();
+    pub fn shr(&self, count: usize) -> Self { unreachable!() 
 
-        unsafe { blst_fr_rshift(&mut out, &self.0, count) };
 
-        Fq(out)
-    }
+
+
+
+}
 
     /// Calculates the `square` of this element.
     #[inline]
@@ -872,13 +872,13 @@ impl SerdeObject for Fq {
         // Montgomery reduction.
     }
 
-    fn to_raw_bytes(&self) -> Vec<u8> {
-        let mut res = Vec::with_capacity(SIZE);
-        for limb in self.0.l.iter() {
-            res.extend_from_slice(&limb.to_le_bytes());
-        }
-        res
-    }
+    fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
 
     fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self {
         let mut bytes = [0u8; SIZE];

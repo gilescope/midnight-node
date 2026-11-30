@@ -87,9 +87,9 @@ pub struct CircuitTranscript<H: TranscriptHash> {
 impl<H: TranscriptHash> CircuitTranscript<H> {
     /// Returns the buffer for non default reading of the buffer (such as for
     /// reading an empty proof)
-    pub fn buffer(&mut self) -> &mut Cursor<Vec<u8>> {
-        &mut self.buffer
-    }
+    pub fn buffer(&mut self) -> &mut Cursor<Vec<u8>> { unreachable!() 
+
+}
 }
 
 impl<H: TranscriptHash> Transcript for CircuitTranscript<H> {

@@ -39,9 +39,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn borrow(&self) -> &BitSlice<A::Store, O> {
-		self.as_bitslice()
-	}
+	fn borrow(&self) -> &BitSlice<A::Store, O> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -51,9 +51,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn borrow_mut(&mut self) -> &mut BitSlice<A::Store, O> {
-		self.as_mut_bitslice()
-	}
+	fn borrow_mut(&mut self) -> &mut BitSlice<A::Store, O> { unreachable!() 
+
+}
 }
 
 impl<A, O> Clone for BitArray<A, O>
@@ -62,15 +62,15 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		let mut out = Self::ZERO;
-		for (dst, src) in
-			out.as_raw_mut_slice().iter_mut().zip(self.as_raw_slice())
-		{
-			dst.store_value(src.load_value());
-		}
-		out
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<A, O> Eq for BitArray<A, O>
@@ -87,9 +87,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn cmp(&self, other: &Self) -> cmp::Ordering {
-		self.as_bitslice().cmp(other.as_bitslice())
-	}
+	fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -101,9 +101,9 @@ where
 	T: BitStore,
 {
 	#[inline]
-	fn eq(&self, other: &BitArray<A, O2>) -> bool {
-		self == other.as_bitslice()
-	}
+	fn eq(&self, other: &BitArray<A, O2>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -115,9 +115,9 @@ where
 	BitSlice<A::Store, O>: PartialEq<Rhs>,
 {
 	#[inline]
-	fn eq(&self, other: &Rhs) -> bool {
-		self.as_bitslice() == other
-	}
+	fn eq(&self, other: &Rhs) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -128,9 +128,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn partial_cmp(&self, other: &BitArray<A, O>) -> Option<cmp::Ordering> {
-		self.partial_cmp(other.as_bitslice())
-	}
+	fn partial_cmp(&self, other: &BitArray<A, O>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -142,9 +142,9 @@ where
 	BitSlice<A::Store, O>: PartialOrd<Rhs>,
 {
 	#[inline]
-	fn partial_cmp(&self, other: &Rhs) -> Option<cmp::Ordering> {
-		self.as_bitslice().partial_cmp(other)
-	}
+	fn partial_cmp(&self, other: &Rhs) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -154,9 +154,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_ref(&self) -> &BitSlice<A::Store, O> {
-		self.as_bitslice()
-	}
+	fn as_ref(&self) -> &BitSlice<A::Store, O> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -166,9 +166,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn as_mut(&mut self) -> &mut BitSlice<A::Store, O> {
-		self.as_mut_bitslice()
-	}
+	fn as_mut(&mut self) -> &mut BitSlice<A::Store, O> { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -178,9 +178,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(data: A) -> Self {
-		Self::new(data)
-	}
+	fn from(data: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<A, O> TryFrom<&BitSlice<A::Store, O>> for BitArray<A, O>
@@ -191,9 +191,9 @@ where
 	type Error = TryFromBitSliceError;
 
 	#[inline]
-	fn try_from(src: &BitSlice<A::Store, O>) -> Result<Self, Self::Error> {
-		src.try_conv::<&Self>().map(|this| this.clone())
-	}
+	fn try_from(src: &BitSlice<A::Store, O>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<A, O> TryFrom<&BitSlice<A::Store, O>> for &BitArray<A, O>
@@ -204,15 +204,15 @@ where
 	type Error = TryFromBitSliceError;
 
 	#[inline]
-	fn try_from(src: &BitSlice<A::Store, O>) -> Result<Self, Self::Error> {
-		TryFromBitSliceError::new::<A, O>(src).map(|()| unsafe {
-			&*src
-				.as_bitspan()
-				.address()
-				.to_const()
-				.cast::<BitArray<A, O>>()
-		})
-	}
+	fn try_from(src: &BitSlice<A::Store, O>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<A, O> TryFrom<&mut BitSlice<A::Store, O>> for &mut BitArray<A, O>
@@ -223,15 +223,15 @@ where
 	type Error = TryFromBitSliceError;
 
 	#[inline]
-	fn try_from(src: &mut BitSlice<A::Store, O>) -> Result<Self, Self::Error> {
-		TryFromBitSliceError::new::<A, O>(src).map(|()| unsafe {
-			&mut *src
-				.as_mut_bitspan()
-				.address()
-				.to_mut()
-				.cast::<BitArray<A, O>>()
-		})
-	}
+	fn try_from(src: &mut BitSlice<A::Store, O>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<A, O> Default for BitArray<A, O>
@@ -240,9 +240,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		Self::ZERO
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<A, O> Debug for BitArray<A, O>
@@ -251,11 +251,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		self.as_bitspan().render(fmt, "Array", None)?;
-		fmt.write_str(" ")?;
-		Display::fmt(self, fmt)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 easy_fmt! {
@@ -275,9 +275,9 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, hasher: &mut H)
-	where H: Hasher {
-		self.as_bitslice().hash(hasher);
-	}
+	where H: Hasher { unreachable!() 
+
+}
 }
 
 impl<A, O> Copy for BitArray<A, O>
@@ -306,41 +306,41 @@ impl TryFromBitSliceError {
 	where
 		O: BitOrder,
 		A: BitViewSized,
-	{
-		InnerError::new::<A, O>(bits).map_err(Self)
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl Debug for TryFromBitSliceError {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.write_str("TryFromBitSliceError::")?;
-		match self.0 {
-			InnerError::UnequalLen { actual, expected } => {
-				write!(fmt, "UnequalLen({} != {})", actual, expected)
-			},
-			InnerError::Misaligned => fmt.write_str("Misaligned"),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
 impl Display for TryFromBitSliceError {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		match self.0 {
-			InnerError::UnequalLen { actual, expected } => write!(
-				fmt,
-				"bit-slice with length {} cannot be viewed as bit-array with \
-				 length {}",
-				actual, expected,
-			),
-			InnerError::Misaligned => fmt.write_str(
-				"a bit-slice must begin at the front edge of a storage element \
-				 in order to be viewed as a bit-array",
-			),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -367,16 +367,16 @@ impl InnerError {
 	where
 		O: BitOrder,
 		A: BitViewSized,
-	{
-		let bitspan = bits.as_bitspan();
-		let actual = bitspan.len();
-		let expected = mem::bits_of::<A>();
-		if actual != expected {
-			return Err(Self::UnequalLen { actual, expected });
-		}
-		if bitspan.head() != BitIdx::<<A::Store as BitStore>::Mem>::MIN {
-			return Err(Self::Misaligned);
-		}
-		Ok(())
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

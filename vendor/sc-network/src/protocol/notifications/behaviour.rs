@@ -1216,9 +1216,9 @@ impl NetworkBehaviour for Notifications {
 		_connection_id: ConnectionId,
 		_local_addr: &Multiaddr,
 		_remote_addr: &Multiaddr,
-	) -> Result<(), ConnectionDenied> {
-		Ok(())
-	}
+	) -> Result<(), ConnectionDenied> { unreachable!() 
+
+}
 
 	fn handle_pending_outbound_connection(
 		&mut self,
@@ -1226,9 +1226,9 @@ impl NetworkBehaviour for Notifications {
 		_maybe_peer: Option<PeerId>,
 		_addresses: &[Multiaddr],
 		_effective_role: Endpoint,
-	) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-		Ok(Vec::new())
-	}
+	) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
+
+}
 
 	fn handle_established_inbound_connection(
 		&mut self,

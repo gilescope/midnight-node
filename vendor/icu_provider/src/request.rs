@@ -57,64 +57,64 @@ pub struct DataIdentifierBorrowed<'a> {
 }
 
 impl fmt::Display for DataIdentifierBorrowed<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.locale, f)?;
-        if !self.marker_attributes.is_empty() {
-            write!(f, "/{}", self.marker_attributes.as_str())?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> DataIdentifierBorrowed<'a> {
     /// Creates a [`DataIdentifierBorrowed`] for a borrowed [`DataLocale`].
-    pub fn for_locale(locale: &'a DataLocale) -> Self {
-        Self {
-            locale,
-            ..Default::default()
-        }
-    }
+    pub fn for_locale(locale: &'a DataLocale) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierBorrowed`] for a borrowed [`DataMarkerAttributes`].
-    pub fn for_marker_attributes(marker_attributes: &'a DataMarkerAttributes) -> Self {
-        Self {
-            marker_attributes,
-            ..Default::default()
-        }
-    }
+    pub fn for_marker_attributes(marker_attributes: &'a DataMarkerAttributes) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierBorrowed`] for a borrowed [`DataMarkerAttributes`] and [`DataLocale`].
     pub fn for_marker_attributes_and_locale(
         marker_attributes: &'a DataMarkerAttributes,
         locale: &'a DataLocale,
-    ) -> Self {
-        Self {
-            marker_attributes,
-            locale,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Converts this [`DataIdentifierBorrowed`] into a [`DataIdentifierCow<'static>`].
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn into_owned(self) -> DataIdentifierCow<'static> {
-        DataIdentifierCow {
-            marker_attributes: Cow::Owned(self.marker_attributes.to_owned()),
-            locale: *self.locale,
-        }
-    }
+    pub fn into_owned(self) -> DataIdentifierCow<'static> { unreachable!() 
+
+
+
+
+}
 
     /// Borrows this [`DataIdentifierBorrowed`] as a [`DataIdentifierCow<'a>`].
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn as_cow(self) -> DataIdentifierCow<'a> {
-        DataIdentifierCow {
-            marker_attributes: Cow::Borrowed(self.marker_attributes),
-            locale: *self.locale,
-        }
-    }
+    pub fn as_cow(self) -> DataIdentifierCow<'a> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A data identifier identifies a particular version of data, such as "English".
@@ -134,98 +134,98 @@ pub struct DataIdentifierCow<'a> {
 
 #[cfg(feature = "alloc")]
 impl PartialOrd for DataIdentifierCow<'_> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Ord for DataIdentifierCow<'_> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.marker_attributes
-            .cmp(&other.marker_attributes)
-            .then_with(|| self.locale.total_cmp(&other.locale))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for DataIdentifierCow<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&self.locale, f)?;
-        if !self.marker_attributes.is_empty() {
-            write!(f, "/{}", self.marker_attributes.as_str())?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> DataIdentifierCow<'a> {
     /// Borrows this [`DataIdentifierCow`] as a [`DataIdentifierBorrowed<'a>`].
-    pub fn as_borrowed(&'a self) -> DataIdentifierBorrowed<'a> {
-        DataIdentifierBorrowed {
-            marker_attributes: &self.marker_attributes,
-            locale: &self.locale,
-        }
-    }
+    pub fn as_borrowed(&'a self) -> DataIdentifierBorrowed<'a> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierCow`] from an owned [`DataLocale`].
-    pub fn from_locale(locale: DataLocale) -> Self {
-        Self {
-            marker_attributes: Cow::Borrowed(DataMarkerAttributes::empty()),
-            locale,
-        }
-    }
+    pub fn from_locale(locale: DataLocale) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierCow`] from a borrowed [`DataMarkerAttributes`].
-    pub fn from_marker_attributes(marker_attributes: &'a DataMarkerAttributes) -> Self {
-        Self {
-            marker_attributes: Cow::Borrowed(marker_attributes),
-            locale: Default::default(),
-        }
-    }
+    pub fn from_marker_attributes(marker_attributes: &'a DataMarkerAttributes) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierCow`] from an owned [`DataMarkerAttributes`].
-    pub fn from_marker_attributes_owned(marker_attributes: Box<DataMarkerAttributes>) -> Self {
-        Self {
-            marker_attributes: Cow::Owned(marker_attributes),
-            locale: Default::default(),
-        }
-    }
+    pub fn from_marker_attributes_owned(marker_attributes: Box<DataMarkerAttributes>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierCow`] from an owned [`DataMarkerAttributes`] and an owned [`DataLocale`].
-    pub fn from_owned(marker_attributes: Box<DataMarkerAttributes>, locale: DataLocale) -> Self {
-        Self {
-            marker_attributes: Cow::Owned(marker_attributes),
-            locale,
-        }
-    }
+    pub fn from_owned(marker_attributes: Box<DataMarkerAttributes>, locale: DataLocale) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a [`DataIdentifierCow`] from a borrowed [`DataMarkerAttributes`] and an owned [`DataLocale`].
     pub fn from_borrowed_and_owned(
         marker_attributes: &'a DataMarkerAttributes,
         locale: DataLocale,
-    ) -> Self {
-        Self {
-            marker_attributes: Cow::Borrowed(marker_attributes),
-            locale,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether this id is equal to the default.
-    pub fn is_unknown(&self) -> bool {
-        self.marker_attributes.is_empty() && self.locale.is_unknown()
-    }
+    pub fn is_unknown(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Default for DataIdentifierCow<'_> {
-    fn default() -> Self {
-        Self {
-            marker_attributes: Cow::Borrowed(Default::default()),
-            locale: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// An additional key to identify data beyond a [`DataLocale`].
@@ -239,24 +239,24 @@ pub struct DataMarkerAttributes {
 }
 
 impl Default for &DataMarkerAttributes {
-    fn default() -> Self {
-        DataMarkerAttributes::empty()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for DataMarkerAttributes {
     type Target = str;
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl Debug for DataMarkerAttributes {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.value.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Invalid character
@@ -318,14 +318,14 @@ impl DataMarkerAttributes {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_string(s: String) -> Result<Box<Self>, AttributeParseError> {
-        let Ok(()) = Self::validate(s.as_bytes()) else {
-            return Err(AttributeParseError);
-        };
+    pub fn try_from_string(s: String) -> Result<Box<Self>, AttributeParseError> { unreachable!() 
 
-        // SAFETY: `Self` has the same layout as `str`
-        Ok(unsafe { core::mem::transmute::<Box<str>, Box<Self>>(s.into_boxed_str()) })
-    }
+
+
+
+
+
+}
 
     /// Creates a borrowed [`DataMarkerAttributes`] from a borrowed string.
     ///
@@ -354,10 +354,10 @@ impl DataMarkerAttributes {
 #[cfg(feature = "alloc")]
 impl ToOwned for DataMarkerAttributes {
     type Owned = Box<Self>;
-    fn to_owned(&self) -> Self::Owned {
-        // SAFETY: `Self` has the same layout as `str`
-        unsafe { core::mem::transmute::<Box<str>, Box<Self>>(self.as_str().to_boxed()) }
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+}
 }
 
 #[test]

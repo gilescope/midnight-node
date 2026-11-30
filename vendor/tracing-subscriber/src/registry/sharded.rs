@@ -374,11 +374,11 @@ impl<'a> LookupSpan<'a> for Registry {
         Some(Data { inner })
     }
 
-    fn register_filter(&mut self) -> FilterId {
-        let id = FilterId::new(self.next_filter_id);
-        self.next_filter_id += 1;
-        id
-    }
+    fn register_filter(&mut self) -> FilterId { unreachable!() 
+
+
+
+}
 }
 
 // === impl CloseGuard ===

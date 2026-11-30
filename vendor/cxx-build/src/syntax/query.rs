@@ -19,9 +19,9 @@ pub(crate) enum TypeQuery<'a> {
 }
 
 impl<'a> From<&'a NamedType> for TypeQuery<'a> {
-    fn from(query: &'a NamedType) -> Self {
-        TypeQuery::Ident(query)
-    }
+    fn from(query: &'a NamedType) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Type> for TypeQuery<'a> {

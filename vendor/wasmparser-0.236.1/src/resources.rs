@@ -135,121 +135,121 @@ impl<T> WasmModuleResources for &'_ T
 where
     T: ?Sized + WasmModuleResources,
 {
-    fn table_at(&self, at: u32) -> Option<TableType> {
-        T::table_at(self, at)
-    }
-    fn memory_at(&self, at: u32) -> Option<MemoryType> {
-        T::memory_at(self, at)
-    }
-    fn tag_at(&self, at: u32) -> Option<&FuncType> {
-        T::tag_at(self, at)
-    }
-    fn global_at(&self, at: u32) -> Option<GlobalType> {
-        T::global_at(self, at)
-    }
-    fn sub_type_at(&self, at: u32) -> Option<&SubType> {
-        T::sub_type_at(self, at)
-    }
-    fn sub_type_at_id(&self, at: CoreTypeId) -> &SubType {
-        T::sub_type_at_id(self, at)
-    }
-    fn type_id_of_function(&self, func_idx: u32) -> Option<CoreTypeId> {
-        T::type_id_of_function(self, func_idx)
-    }
-    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> {
-        T::type_index_of_function(self, func_idx)
-    }
-    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<(), BinaryReaderError> {
-        T::check_heap_type(self, t, offset)
-    }
-    fn top_type(&self, heap_type: &HeapType) -> HeapType {
-        T::top_type(self, heap_type)
-    }
-    fn element_type_at(&self, at: u32) -> Option<RefType> {
-        T::element_type_at(self, at)
-    }
-    fn is_subtype(&self, a: ValType, b: ValType) -> bool {
-        T::is_subtype(self, a, b)
-    }
+    fn table_at(&self, at: u32) -> Option<TableType> { unreachable!() 
+
+}
+    fn memory_at(&self, at: u32) -> Option<MemoryType> { unreachable!() 
+
+}
+    fn tag_at(&self, at: u32) -> Option<&FuncType> { unreachable!() 
+
+}
+    fn global_at(&self, at: u32) -> Option<GlobalType> { unreachable!() 
+
+}
+    fn sub_type_at(&self, at: u32) -> Option<&SubType> { unreachable!() 
+
+}
+    fn sub_type_at_id(&self, at: CoreTypeId) -> &SubType { unreachable!() 
+
+}
+    fn type_id_of_function(&self, func_idx: u32) -> Option<CoreTypeId> { unreachable!() 
+
+}
+    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> { unreachable!() 
+
+}
+    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<(), BinaryReaderError> { unreachable!() 
+
+}
+    fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
+
+}
+    fn element_type_at(&self, at: u32) -> Option<RefType> { unreachable!() 
+
+}
+    fn is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
+
+}
     fn is_shared(&self, ty: RefType) -> bool {
         T::is_shared(self, ty)
     }
-    fn element_count(&self) -> u32 {
-        T::element_count(self)
-    }
-    fn data_count(&self) -> Option<u32> {
-        T::data_count(self)
-    }
-    fn is_function_referenced(&self, idx: u32) -> bool {
-        T::is_function_referenced(self, idx)
-    }
+    fn element_count(&self) -> u32 { unreachable!() 
+
+}
+    fn data_count(&self) -> Option<u32> { unreachable!() 
+
+}
+    fn is_function_referenced(&self, idx: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> WasmModuleResources for alloc::sync::Arc<T>
 where
     T: WasmModuleResources,
 {
-    fn table_at(&self, at: u32) -> Option<TableType> {
-        T::table_at(self, at)
-    }
+    fn table_at(&self, at: u32) -> Option<TableType> { unreachable!() 
 
-    fn memory_at(&self, at: u32) -> Option<MemoryType> {
-        T::memory_at(self, at)
-    }
+}
 
-    fn tag_at(&self, at: u32) -> Option<&FuncType> {
-        T::tag_at(self, at)
-    }
+    fn memory_at(&self, at: u32) -> Option<MemoryType> { unreachable!() 
 
-    fn global_at(&self, at: u32) -> Option<GlobalType> {
-        T::global_at(self, at)
-    }
+}
 
-    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> {
-        T::sub_type_at(self, type_idx)
-    }
+    fn tag_at(&self, at: u32) -> Option<&FuncType> { unreachable!() 
 
-    fn sub_type_at_id(&self, id: CoreTypeId) -> &SubType {
-        T::sub_type_at_id(self, id)
-    }
+}
 
-    fn type_id_of_function(&self, func_idx: u32) -> Option<CoreTypeId> {
-        T::type_id_of_function(self, func_idx)
-    }
+    fn global_at(&self, at: u32) -> Option<GlobalType> { unreachable!() 
 
-    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> {
-        T::type_index_of_function(self, func_idx)
-    }
+}
 
-    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<(), BinaryReaderError> {
-        T::check_heap_type(self, t, offset)
-    }
+    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> { unreachable!() 
 
-    fn top_type(&self, heap_type: &HeapType) -> HeapType {
-        T::top_type(self, heap_type)
-    }
+}
 
-    fn element_type_at(&self, at: u32) -> Option<RefType> {
-        T::element_type_at(self, at)
-    }
+    fn sub_type_at_id(&self, id: CoreTypeId) -> &SubType { unreachable!() 
 
-    fn is_subtype(&self, a: ValType, b: ValType) -> bool {
-        T::is_subtype(self, a, b)
-    }
+}
 
-    fn is_shared(&self, ty: RefType) -> bool {
-        T::is_shared(self, ty)
-    }
+    fn type_id_of_function(&self, func_idx: u32) -> Option<CoreTypeId> { unreachable!() 
 
-    fn element_count(&self) -> u32 {
-        T::element_count(self)
-    }
+}
 
-    fn data_count(&self) -> Option<u32> {
-        T::data_count(self)
-    }
+    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> { unreachable!() 
 
-    fn is_function_referenced(&self, idx: u32) -> bool {
-        T::is_function_referenced(self, idx)
-    }
+}
+
+    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<(), BinaryReaderError> { unreachable!() 
+
+}
+
+    fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
+
+}
+
+    fn element_type_at(&self, at: u32) -> Option<RefType> { unreachable!() 
+
+}
+
+    fn is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
+
+}
+
+    fn is_shared(&self, ty: RefType) -> bool { unreachable!() 
+
+}
+
+    fn element_count(&self) -> u32 { unreachable!() 
+
+}
+
+    fn data_count(&self) -> Option<u32> { unreachable!() 
+
+}
+
+    fn is_function_referenced(&self, idx: u32) -> bool { unreachable!() 
+
+}
 }

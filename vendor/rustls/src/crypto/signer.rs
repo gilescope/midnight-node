@@ -64,10 +64,10 @@ pub trait SigningKey: Debug + Send + Sync {
     fn choose_scheme(&self, offered: &[SignatureScheme]) -> Option<Box<dyn Signer>>;
 
     /// Get the RFC 5280-compliant SubjectPublicKeyInfo (SPKI) of this [`SigningKey`] if available.
-    fn public_key(&self) -> Option<SubjectPublicKeyInfoDer<'_>> {
-        // Opt-out by default
-        None
-    }
+    fn public_key(&self) -> Option<SubjectPublicKeyInfoDer<'_>> { unreachable!() 
+
+
+}
 
     /// What kind of key we have.
     fn algorithm(&self) -> SignatureAlgorithm;
@@ -102,9 +102,9 @@ impl From<CertifiedKey> for SingleCertAndKey {
 }
 
 impl From<Arc<CertifiedKey>> for SingleCertAndKey {
-    fn from(certified_key: Arc<CertifiedKey>) -> Self {
-        Self(certified_key)
-    }
+    fn from(certified_key: Arc<CertifiedKey>) -> Self { unreachable!() 
+
+}
 }
 
 impl ResolvesClientCert for SingleCertAndKey {
@@ -122,9 +122,9 @@ impl ResolvesClientCert for SingleCertAndKey {
 }
 
 impl ResolvesServerCert for SingleCertAndKey {
-    fn resolve(&self, _client_hello: ClientHello<'_>) -> Option<Arc<CertifiedKey>> {
-        Some(self.0.clone())
-    }
+    fn resolve(&self, _client_hello: ClientHello<'_>) -> Option<Arc<CertifiedKey>> { unreachable!() 
+
+}
 }
 
 /// A packaged-together certificate chain, matching `SigningKey` and

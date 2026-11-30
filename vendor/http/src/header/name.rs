@@ -1278,9 +1278,9 @@ impl HeaderName {
 impl FromStr for HeaderName {
     type Err = InvalidHeaderName;
 
-    fn from_str(s: &str) -> Result<HeaderName, InvalidHeaderName> {
-        HeaderName::from_bytes(s.as_bytes()).map_err(|_| InvalidHeaderName { _priv: () })
-    }
+    fn from_str(s: &str) -> Result<HeaderName, InvalidHeaderName> { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for HeaderName {
@@ -1296,9 +1296,9 @@ impl AsRef<[u8]> for HeaderName {
 }
 
 impl Borrow<str> for HeaderName {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for HeaderName {
@@ -1356,35 +1356,35 @@ impl<'a> TryFrom<&'a str> for HeaderName {
 impl<'a> TryFrom<&'a String> for HeaderName {
     type Error = InvalidHeaderName;
     #[inline]
-    fn try_from(s: &'a String) -> Result<Self, Self::Error> {
-        Self::from_bytes(s.as_bytes())
-    }
+    fn try_from(s: &'a String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for HeaderName {
     type Error = InvalidHeaderName;
     #[inline]
-    fn try_from(s: &'a [u8]) -> Result<Self, Self::Error> {
-        Self::from_bytes(s)
-    }
+    fn try_from(s: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<String> for HeaderName {
     type Error = InvalidHeaderName;
 
     #[inline]
-    fn try_from(s: String) -> Result<Self, Self::Error> {
-        Self::from_bytes(s.as_bytes())
-    }
+    fn try_from(s: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Vec<u8>> for HeaderName {
     type Error = InvalidHeaderName;
 
     #[inline]
-    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> {
-        Self::from_bytes(&vec)
-    }
+    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -1414,9 +1414,9 @@ impl<'a> PartialEq<&'a HeaderName> for HeaderName {
 
 impl<'a> PartialEq<HeaderName> for &'a HeaderName {
     #[inline]
-    fn eq(&self, other: &HeaderName) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderName) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for HeaderName {
@@ -1452,9 +1452,9 @@ impl PartialEq<HeaderName> for str {
     /// assert_ne!(CONTENT_LENGTH, "content length");
     /// ```
     #[inline]
-    fn eq(&self, other: &HeaderName) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderName) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for HeaderName {
@@ -1470,9 +1470,9 @@ impl<'a> PartialEq<HeaderName> for &'a str {
     /// Performs a case-insensitive comparison of the string against the header
     /// name
     #[inline]
-    fn eq(&self, other: &HeaderName) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &HeaderName) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for InvalidHeaderName {

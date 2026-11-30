@@ -31,22 +31,22 @@ where
 }
 
 /// Convert coefficient bases group elements to lagrange basis by inverse FFT.
-pub fn g_to_lagrange<C: PrimeCurve>(g_projective: &[C], k: u32) -> Vec<C> {
-    let n_inv = C::Scalar::TWO_INV.pow_vartime([k as u64, 0, 0, 0]);
-    let mut omega_inv = C::Scalar::ROOT_OF_UNITY_INV;
-    for _ in k..C::Scalar::S {
-        omega_inv = omega_inv.square();
-    }
+pub fn g_to_lagrange<C: PrimeCurve>(g_projective: &[C], k: u32) -> Vec<C> { unreachable!() 
 
-    let mut g_lagrange = g_projective.to_vec();
-    best_fft(&mut g_lagrange, omega_inv, k);
-    parallelize(&mut g_lagrange, |g, _| {
-        for g in g.iter_mut() {
-            *g *= n_inv;
-        }
-    });
 
-    g_lagrange.to_vec()
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This evaluates a provided polynomial (in coefficient form) at `point`.
@@ -244,11 +244,11 @@ use num_bigint::BigUint;
 /// example, it makes a collision attack feasible with 2^64 memory and ~2^64
 /// operations.
 #[cfg(feature = "truncated-challenges")]
-pub(crate) fn truncate<F: PrimeField>(scalar: F) -> F {
-    let nb_bytes = F::NUM_BITS.div_ceil(8).div_ceil(2) as usize;
-    let bytes = scalar.to_repr().as_ref()[..nb_bytes].to_vec();
-    let bi = BigUint::from_bytes_le(&bytes);
-    F::from_str_vartime(&BigUint::to_string(&bi)).unwrap()
+pub(crate) fn truncate<F: PrimeField>(scalar: F) -> F { unreachable!() 
+
+
+
+
 }
 
 #[cfg(feature = "truncated-challenges")]

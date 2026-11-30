@@ -58,15 +58,15 @@ impl EchMode {
 }
 
 impl From<EchConfig> for EchMode {
-    fn from(config: EchConfig) -> Self {
-        Self::Enable(config)
-    }
+    fn from(config: EchConfig) -> Self { unreachable!() 
+
+}
 }
 
 impl From<EchGreaseConfig> for EchMode {
-    fn from(config: EchGreaseConfig) -> Self {
-        Self::Grease(config)
-    }
+    fn from(config: EchGreaseConfig) -> Self { unreachable!() 
+
+}
 }
 
 /// Configuration for performing encrypted client hello.
@@ -100,63 +100,63 @@ impl EchConfig {
     pub fn new(
         ech_config_list: EchConfigListBytes<'_>,
         hpke_suites: &[&'static dyn Hpke],
-    ) -> Result<Self, Error> {
-        let ech_configs = Vec::<EchConfigPayload>::read(&mut Reader::init(&ech_config_list))
-            .map_err(|_| {
-                Error::InvalidEncryptedClientHello(EncryptedClientHelloError::InvalidConfigList)
-            })?;
+    ) -> Result<Self, Error> { unreachable!() 
 
-        // Note: we name the index var _i because if the log feature is disabled
-        //       it is unused.
-        #[cfg_attr(not(feature = "logging"), allow(clippy::unused_enumerate_index))]
-        for (_i, config) in ech_configs.iter().enumerate() {
-            let contents = match config {
-                EchConfigPayload::V18(contents) => contents,
-                EchConfigPayload::Unknown {
-                    version: _version, ..
-                } => {
-                    warn!(
-                        "ECH config {} has unsupported version {:?}",
-                        _i + 1,
-                        _version
-                    );
-                    continue; // Unsupported version.
-                }
-            };
 
-            if contents.has_unknown_mandatory_extension() || contents.has_duplicate_extension() {
-                warn!("ECH config has duplicate, or unknown mandatory extensions: {contents:?}",);
-                continue; // Unsupported, or malformed extensions.
-            }
 
-            let key_config = &contents.key_config;
-            for cipher_suite in &key_config.symmetric_cipher_suites {
-                if cipher_suite.aead_id.tag_len().is_none() {
-                    continue; // Unsupported EXPORT_ONLY AEAD cipher suite.
-                }
 
-                let suite = HpkeSuite {
-                    kem: key_config.kem_id,
-                    sym: *cipher_suite,
-                };
-                if let Some(hpke) = hpke_suites
-                    .iter()
-                    .find(|hpke| hpke.suite() == suite)
-                {
-                    debug!(
-                        "selected ECH config ID {:?} suite {:?} public_name {:?}",
-                        key_config.config_id, suite, contents.public_name
-                    );
-                    return Ok(Self {
-                        config: config.clone(),
-                        suite: *hpke,
-                    });
-                }
-            }
-        }
 
-        Err(EncryptedClientHelloError::NoCompatibleConfig.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn state(
         &self,
@@ -203,12 +203,12 @@ impl EchGreaseConfig {
     /// Returns an error if the HPKE provider does not support the given suite.
     ///
     /// [^0]: <https://www.rfc-editor.org/rfc/rfc8701>
-    pub fn new(suite: &'static dyn Hpke, placeholder_key: HpkePublicKey) -> Self {
-        Self {
-            suite,
-            placeholder_key,
-        }
-    }
+    pub fn new(suite: &'static dyn Hpke, placeholder_key: HpkePublicKey) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Build a GREASE ECH extension based on the placeholder configuration.
     ///

@@ -36,26 +36,26 @@ impl<E> Route<E> {
         T: Service<Request, Error = E> + Clone + Send + Sync + 'static,
         T::Response: IntoResponse + 'static,
         T::Future: Send + 'static,
-    {
-        Self(BoxCloneSyncService::new(MapIntoResponse::new(svc)))
-    }
+    { unreachable!() 
+
+}
 
     /// Variant of [`Route::call`] that takes ownership of the route to avoid cloning.
-    pub(crate) fn call_owned(self, req: Request<Body>) -> RouteFuture<E> {
-        let req = req.map(Body::new);
-        self.oneshot_inner_owned(req).not_top_level()
-    }
+    pub(crate) fn call_owned(self, req: Request<Body>) -> RouteFuture<E> { unreachable!() 
 
-    pub(crate) fn oneshot_inner(&mut self, req: Request) -> RouteFuture<E> {
-        let method = req.method().clone();
-        RouteFuture::new(method, self.0.clone().oneshot(req))
-    }
+
+}
+
+    pub(crate) fn oneshot_inner(&mut self, req: Request) -> RouteFuture<E> { unreachable!() 
+
+
+}
 
     /// Variant of [`Route::oneshot_inner`] that takes ownership of the route to avoid cloning.
-    pub(crate) fn oneshot_inner_owned(self, req: Request) -> RouteFuture<E> {
-        let method = req.method().clone();
-        RouteFuture::new(method, self.0.oneshot(req))
-    }
+    pub(crate) fn oneshot_inner_owned(self, req: Request) -> RouteFuture<E> { unreachable!() 
+
+
+}
 
     pub(crate) fn layer<L, NewError>(self, layer: L) -> Route<NewError>
     where
@@ -65,24 +65,24 @@ impl<E> Route<E> {
         <L::Service as Service<Request>>::Error: Into<NewError> + 'static,
         <L::Service as Service<Request>>::Future: Send + 'static,
         NewError: 'static,
-    {
-        let layer = (MapErrLayer::new(Into::into), layer);
+    { unreachable!() 
 
-        Route::new(layer.layer(self))
-    }
+
+
+}
 }
 
 impl<E> Clone for Route<E> {
     #[track_caller]
-    fn clone(&self) -> Self {
-        Self(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<E> fmt::Debug for Route<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Route").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<B, E> Service<Request<B>> for Route<E>
@@ -95,14 +95,14 @@ where
     type Future = RouteFuture<E>;
 
     #[inline]
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        self.oneshot_inner(req.map(Body::new)).not_top_level()
-    }
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -120,91 +120,91 @@ impl<E> RouteFuture<E> {
     fn new(
         method: Method,
         inner: Oneshot<BoxCloneSyncService<Request, Response, E>, Request>,
-    ) -> Self {
-        Self {
-            inner,
-            method,
-            allow_header: None,
-            top_level: true,
-        }
-    }
+    ) -> Self { unreachable!() 
 
-    pub(crate) fn allow_header(mut self, allow_header: Bytes) -> Self {
-        self.allow_header = Some(allow_header);
-        self
-    }
 
-    pub(crate) fn not_top_level(mut self) -> Self {
-        self.top_level = false;
-        self
-    }
+
+
+
+
+}
+
+    pub(crate) fn allow_header(mut self, allow_header: Bytes) -> Self { unreachable!() 
+
+
+}
+
+    pub(crate) fn not_top_level(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<E> Future for RouteFuture<E> {
     type Output = Result<Response, E>;
 
     #[inline]
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        let mut res = ready!(this.inner.poll(cx))?;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        if *this.method == Method::CONNECT && res.status().is_success() {
-            // From https://httpwg.org/specs/rfc9110.html#CONNECT:
-            // > A server MUST NOT send any Transfer-Encoding or
-            // > Content-Length header fields in a 2xx (Successful)
-            // > response to CONNECT.
-            if res.headers().contains_key(&CONTENT_LENGTH)
-                || res.headers().contains_key(&header::TRANSFER_ENCODING)
-                || res.size_hint().lower() != 0
-            {
-                error!("response to CONNECT with nonempty body");
-                res = res.map(|_| Body::empty());
-            }
-        } else if *this.top_level {
-            set_allow_header(res.headers_mut(), this.allow_header);
 
-            // make sure to set content-length before removing the body
-            set_content_length(res.size_hint(), res.headers_mut());
 
-            if *this.method == Method::HEAD {
-                *res.body_mut() = Body::empty();
-            }
-        }
 
-        Poll::Ready(Ok(res))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn set_allow_header(headers: &mut HeaderMap, allow_header: &mut Option<Bytes>) {
-    match allow_header.take() {
-        Some(allow_header) if !headers.contains_key(header::ALLOW) => {
-            headers.insert(
-                header::ALLOW,
-                HeaderValue::from_maybe_shared(allow_header).expect("invalid `Allow` header"),
-            );
-        }
-        _ => {}
-    }
+fn set_allow_header(headers: &mut HeaderMap, allow_header: &mut Option<Bytes>) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn set_content_length(size_hint: http_body::SizeHint, headers: &mut HeaderMap) {
-    if headers.contains_key(CONTENT_LENGTH) {
-        return;
-    }
+fn set_content_length(size_hint: http_body::SizeHint, headers: &mut HeaderMap) { unreachable!() 
 
-    if let Some(size) = size_hint.exact() {
-        let header_value = if size == 0 {
-            #[allow(clippy::declare_interior_mutable_const)]
-            const ZERO: HeaderValue = HeaderValue::from_static("0");
 
-            ZERO
-        } else {
-            let mut buffer = itoa::Buffer::new();
-            HeaderValue::from_str(buffer.format(size)).unwrap()
-        };
 
-        headers.insert(CONTENT_LENGTH, header_value);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pin_project! {
@@ -216,20 +216,20 @@ pin_project! {
 }
 
 impl InfallibleRouteFuture {
-    pub(crate) fn new(future: RouteFuture<Infallible>) -> Self {
-        Self { future }
-    }
+    pub(crate) fn new(future: RouteFuture<Infallible>) -> Self { unreachable!() 
+
+}
 }
 
 impl Future for InfallibleRouteFuture {
     type Output = Response;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match ready!(self.project().future.poll(cx)) {
-            Ok(response) => Poll::Ready(response),
-            Err(err) => match err {},
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

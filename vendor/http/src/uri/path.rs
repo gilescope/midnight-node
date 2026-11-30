@@ -323,25 +323,25 @@ impl<'a> TryFrom<&'a str> for PathAndQuery {
 impl TryFrom<Vec<u8>> for PathAndQuery {
     type Error = InvalidUri;
     #[inline]
-    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> {
-        PathAndQuery::from_shared(vec.into())
-    }
+    fn try_from(vec: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<String> for PathAndQuery {
     type Error = InvalidUri;
     #[inline]
-    fn try_from(s: String) -> Result<Self, Self::Error> {
-        PathAndQuery::from_shared(s.into())
-    }
+    fn try_from(s: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&String> for PathAndQuery {
     type Error = InvalidUri;
     #[inline]
-    fn try_from(s: &String) -> Result<Self, Self::Error> {
-        TryFrom::try_from(s.as_bytes())
-    }
+    fn try_from(s: &String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl FromStr for PathAndQuery {
@@ -372,18 +372,18 @@ impl fmt::Display for PathAndQuery {
 }
 
 impl hash::Hash for PathAndQuery {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.data.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 // ===== PartialEq / PartialOrd =====
 
 impl PartialEq for PathAndQuery {
     #[inline]
-    fn eq(&self, other: &PathAndQuery) -> bool {
-        self.data == other.data
-    }
+    fn eq(&self, other: &PathAndQuery) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for PathAndQuery {}
@@ -397,86 +397,86 @@ impl PartialEq<str> for PathAndQuery {
 
 impl<'a> PartialEq<PathAndQuery> for &'a str {
     #[inline]
-    fn eq(&self, other: &PathAndQuery) -> bool {
-        self == &other.as_str()
-    }
+    fn eq(&self, other: &PathAndQuery) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for PathAndQuery {
     #[inline]
-    fn eq(&self, other: &&'a str) -> bool {
-        self.as_str() == *other
-    }
+    fn eq(&self, other: &&'a str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<PathAndQuery> for str {
     #[inline]
-    fn eq(&self, other: &PathAndQuery) -> bool {
-        self == other.as_str()
-    }
+    fn eq(&self, other: &PathAndQuery) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for PathAndQuery {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<PathAndQuery> for String {
     #[inline]
-    fn eq(&self, other: &PathAndQuery) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &PathAndQuery) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for PathAndQuery {
     #[inline]
-    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> {
-        self.as_str().partial_cmp(other.as_str())
-    }
+    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<str> for PathAndQuery {
     #[inline]
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        self.as_str().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<PathAndQuery> for str {
     #[inline]
-    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> {
-        self.partial_cmp(other.as_str())
-    }
+    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> PartialOrd<&'a str> for PathAndQuery {
     #[inline]
-    fn partial_cmp(&self, other: &&'a str) -> Option<cmp::Ordering> {
-        self.as_str().partial_cmp(*other)
-    }
+    fn partial_cmp(&self, other: &&'a str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> PartialOrd<PathAndQuery> for &'a str {
     #[inline]
-    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> {
-        self.partial_cmp(&other.as_str())
-    }
+    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<String> for PathAndQuery {
     #[inline]
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        self.as_str().partial_cmp(other.as_str())
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<PathAndQuery> for String {
     #[inline]
-    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> {
-        self.as_str().partial_cmp(other.as_str())
-    }
+    fn partial_cmp(&self, other: &PathAndQuery) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /// Shared validation logic for path and query bytes.

@@ -57,145 +57,145 @@ impl Type<Postgres> for PgCube {
 }
 
 impl PgHasArrayType for PgCube {
-    fn array_type_info() -> PgTypeInfo {
-        PgTypeInfo::with_name("_cube")
-    }
+    fn array_type_info() -> PgTypeInfo { unreachable!() 
+
+}
 }
 
 impl<'r> Decode<'r, Postgres> for PgCube {
-    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        match value.format() {
-            PgValueFormat::Text => Ok(PgCube::from_str(value.as_str()?)?),
-            PgValueFormat::Binary => Ok(PgCube::from_bytes(value.as_bytes()?)?),
-        }
-    }
+    fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'q> Encode<'q, Postgres> for PgCube {
-    fn produces(&self) -> Option<PgTypeInfo> {
-        Some(PgTypeInfo::with_name("cube"))
-    }
+    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
 
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.serialize(buf)?;
-        Ok(IsNull::No)
-    }
+}
 
-    fn size_hint(&self) -> usize {
-        self.header().encoded_size()
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+
+}
+
+    fn size_hint(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl FromStr for PgCube {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let content = s
-            .trim_start_matches('(')
-            .trim_start_matches('[')
-            .trim_end_matches(')')
-            .trim_end_matches(']')
-            .replace(' ', "");
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        if !content.contains('(') && !content.contains(',') {
-            return parse_point(&content);
-        }
 
-        if !content.contains("),(") {
-            return parse_zero_volume(&content);
-        }
 
-        let point_vecs = content.split("),(").collect::<Vec<&str>>();
-        if point_vecs.len() == 2 && !point_vecs.iter().any(|pv| pv.contains(',')) {
-            return parse_one_dimensional_interval(point_vecs);
-        }
 
-        parse_multidimensional_interval(point_vecs)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PgCube {
-    fn header(&self) -> Header {
-        match self {
-            PgCube::Point(..) => Header {
-                is_point: true,
-                dimensions: 1,
-            },
-            PgCube::ZeroVolume(values) => Header {
-                is_point: true,
-                dimensions: values.len(),
-            },
-            PgCube::OneDimensionInterval(..) => Header {
-                is_point: false,
-                dimensions: 1,
-            },
-            PgCube::MultiDimension(multi_values) => Header {
-                is_point: false,
-                dimensions: multi_values.first().map(|arr| arr.len()).unwrap_or(0),
-            },
-        }
-    }
+    fn header(&self) -> Header { unreachable!() 
 
-    fn from_bytes(mut bytes: &[u8]) -> Result<Self, BoxDynError> {
-        let header = Header::try_read(&mut bytes)?;
 
-        if bytes.len() != header.data_size() {
-            return Err(DecodeError::new(
-                &header,
-                format!(
-                    "expected {} bytes after header, got {}",
-                    header.data_size(),
-                    bytes.len()
-                ),
-            )
-            .into());
-        }
 
-        match (header.is_point, header.dimensions) {
-            (true, 1) => Ok(PgCube::Point(bytes.get_f64())),
-            (true, _) => Ok(PgCube::ZeroVolume(
-                read_vec(&mut bytes).map_err(|e| DecodeError::new(&header, e))?,
-            )),
-            (false, 1) => Ok(PgCube::OneDimensionInterval(
-                bytes.get_f64(),
-                bytes.get_f64(),
-            )),
-            (false, _) => Ok(PgCube::MultiDimension(read_cube(&header, bytes)?)),
-        }
-    }
 
-    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> {
-        let header = self.header();
 
-        buff.reserve(header.data_size());
 
-        header.try_write(buff)?;
 
-        match self {
-            PgCube::Point(value) => {
-                buff.extend_from_slice(&value.to_be_bytes());
-            }
-            PgCube::ZeroVolume(values) => {
-                buff.extend(values.iter().flat_map(|v| v.to_be_bytes()));
-            }
-            PgCube::OneDimensionInterval(x, y) => {
-                buff.extend_from_slice(&x.to_be_bytes());
-                buff.extend_from_slice(&y.to_be_bytes());
-            }
-            PgCube::MultiDimension(multi_values) => {
-                if multi_values.len() != 2 {
-                    return Err(format!("invalid CUBE value: {self:?}"));
-                }
 
-                buff.extend(
-                    multi_values
-                        .iter()
-                        .flat_map(|point| point.iter().flat_map(|scalar| scalar.to_be_bytes())),
-                );
-            }
-        };
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn from_bytes(mut bytes: &[u8]) -> Result<Self, BoxDynError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     fn serialize_to_vec(&self) -> Vec<u8> {
@@ -205,177 +205,177 @@ impl PgCube {
     }
 }
 
-fn read_vec(bytes: &mut &[u8]) -> Result<Vec<f64>, String> {
-    if bytes.len() % BYTE_WIDTH != 0 {
-        return Err(format!(
-            "data length not divisible by {BYTE_WIDTH}: {}",
-            bytes.len()
-        ));
-    }
+fn read_vec(bytes: &mut &[u8]) -> Result<Vec<f64>, String> { unreachable!() 
 
-    let mut out = Vec::with_capacity(bytes.len() / BYTE_WIDTH);
 
-    while bytes.has_remaining() {
-        out.push(bytes.get_f64());
-    }
 
-    Ok(out)
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn read_cube(header: &Header, mut bytes: &[u8]) -> Result<Vec<Vec<f64>>, String> {
-    if bytes.len() != header.data_size() {
-        return Err(format!(
-            "expected {} bytes, got {}",
-            header.data_size(),
-            bytes.len()
-        ));
-    }
+fn read_cube(header: &Header, mut bytes: &[u8]) -> Result<Vec<Vec<f64>>, String> { unreachable!() 
 
-    let mut out = Vec::with_capacity(2);
 
-    // Expecting exactly 2 N-dimensional points
-    for _ in 0..2 {
-        let mut point = Vec::new();
 
-        for _ in 0..header.dimensions {
-            point.push(bytes.get_f64());
-        }
 
-        out.push(point);
-    }
 
-    Ok(out)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> {
-    s.parse().map_err(|_| Error::Decode(error_msg.into()))
+fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
+
 }
 
-fn parse_point(str: &str) -> Result<PgCube, Error> {
-    Ok(PgCube::Point(parse_float_from_str(
-        str,
-        "Failed to parse point",
-    )?))
+fn parse_point(str: &str) -> Result<PgCube, Error> { unreachable!() 
+
+
+
+
 }
 
-fn parse_zero_volume(content: &str) -> Result<PgCube, Error> {
-    content
-        .split(',')
-        .map(|p| parse_float_from_str(p, "Failed to parse into zero-volume cube"))
-        .collect::<Result<Vec<_>, _>>()
-        .map(PgCube::ZeroVolume)
+fn parse_zero_volume(content: &str) -> Result<PgCube, Error> { unreachable!() 
+
+
+
+
+
 }
 
-fn parse_one_dimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> {
-    let x = parse_float_from_str(
-        &remove_parentheses(point_vecs.first().ok_or(Error::Decode(
-            format!("Could not decode cube interval x: {:?}", point_vecs).into(),
-        ))?),
-        "Failed to parse X in one-dimensional interval",
-    )?;
-    let y = parse_float_from_str(
-        &remove_parentheses(point_vecs.get(1).ok_or(Error::Decode(
-            format!("Could not decode cube interval y: {:?}", point_vecs).into(),
-        ))?),
-        "Failed to parse Y in one-dimensional interval",
-    )?;
-    Ok(PgCube::OneDimensionInterval(x, y))
+fn parse_one_dimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_multidimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> {
-    point_vecs
-        .iter()
-        .map(|&point_vec| {
-            point_vec
-                .split(',')
-                .map(|point| {
-                    parse_float_from_str(
-                        &remove_parentheses(point),
-                        "Failed to parse into multi-dimension cube",
-                    )
-                })
-                .collect::<Result<Vec<_>, _>>()
-        })
-        .collect::<Result<Vec<_>, _>>()
-        .map(PgCube::MultiDimension)
+fn parse_multidimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn remove_parentheses(s: &str) -> String {
-    s.trim_matches(|c| c == '(' || c == ')').to_string()
+fn remove_parentheses(s: &str) -> String { unreachable!() 
+
 }
 
 impl Header {
     const PACKED_WIDTH: usize = mem::size_of::<u32>();
 
-    fn encoded_size(&self) -> usize {
-        Self::PACKED_WIDTH + self.data_size()
-    }
+    fn encoded_size(&self) -> usize { unreachable!() 
 
-    fn data_size(&self) -> usize {
-        if self.is_point {
-            self.dimensions * BYTE_WIDTH
-        } else {
-            self.dimensions * BYTE_WIDTH * 2
-        }
-    }
+}
 
-    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> {
-        if self.dimensions > MAX_DIMENSIONS {
-            return Err(format!(
-                "CUBE dimensionality exceeds allowed maximum ({} > {MAX_DIMENSIONS})",
-                self.dimensions
-            ));
-        }
+    fn data_size(&self) -> usize { unreachable!() 
 
-        // Cannot overflow thanks to the above check.
-        #[allow(clippy::cast_possible_truncation)]
-        let mut packed = self.dimensions as u32;
 
-        // https://github.com/postgres/postgres/blob/e3ec9dc1bf4983fcedb6f43c71ea12ee26aefc7a/contrib/cube/cubedata.h#L18-L24
-        if self.is_point {
-            packed |= IS_POINT_FLAG;
-        }
 
-        buff.extend(packed.to_be_bytes());
 
-        Ok(())
-    }
 
-    fn try_read(buf: &mut &[u8]) -> Result<Self, String> {
-        if buf.len() < Self::PACKED_WIDTH {
-            return Err(format!(
-                "expected CUBE data to contain at least {} bytes, got {}",
-                Self::PACKED_WIDTH,
-                buf.len()
-            ));
-        }
+}
 
-        let packed = buf.get_u32();
+    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
 
-        let is_point = packed & IS_POINT_FLAG != 0;
-        let dimensions = packed & !IS_POINT_FLAG;
 
-        // can only overflow on 16-bit platforms
-        let dimensions = usize::try_from(dimensions)
-            .ok()
-            .filter(|&it| it <= MAX_DIMENSIONS)
-            .ok_or_else(|| format!("received CUBE data with higher than expected dimensionality: {dimensions} (is_point: {is_point})"))?;
 
-        Ok(Self {
-            is_point,
-            dimensions,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_read(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DecodeError {
-    fn new(header: &Header, message: String) -> Self {
-        DecodeError {
-            is_point: header.is_point,
-            dimensions: header.dimensions,
-            message,
-        }
-    }
+    fn new(header: &Header, message: String) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

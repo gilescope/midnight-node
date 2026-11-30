@@ -38,9 +38,9 @@ pub struct GreenNodeData {
 }
 
 impl PartialEq for GreenNodeData {
-    fn eq(&self, other: &Self) -> bool {
-        self.header() == other.header() && self.slice() == other.slice()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Internal node in the immutable tree.
@@ -71,9 +71,9 @@ impl Borrow<GreenNodeData> for GreenNode {
 
 impl From<Cow<'_, GreenNodeData>> for GreenNode {
     #[inline]
-    fn from(cow: Cow<'_, GreenNodeData>) -> Self {
-        cow.into_owned()
-    }
+    fn from(cow: Cow<'_, GreenNodeData>) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for GreenNodeData {
@@ -94,10 +94,10 @@ impl fmt::Debug for GreenNode {
 }
 
 impl fmt::Display for GreenNode {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let data: &GreenNodeData = &*self;
-        fmt::Display::fmt(data, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for GreenNodeData {
@@ -141,50 +141,50 @@ impl GreenNodeData {
     pub(crate) fn child_at_range(
         &self,
         rel_range: TextRange,
-    ) -> Option<(usize, TextSize, GreenElementRef<'_>)> {
-        let idx = self
-            .slice()
-            .binary_search_by(|it| {
-                let child_range = it.rel_range();
-                TextRange::ordering(child_range, rel_range)
-            })
-            // XXX: this handles empty ranges
-            .unwrap_or_else(|it| it.saturating_sub(1));
-        let child = &self.slice().get(idx).filter(|it| it.rel_range().contains_range(rel_range))?;
-        Some((idx, child.rel_offset(), child.as_ref()))
-    }
+    ) -> Option<(usize, TextSize, GreenElementRef<'_>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn replace_child(&self, index: usize, new_child: GreenElement) -> GreenNode {
-        let mut replacement = Some(new_child);
-        let children = self.children().enumerate().map(|(i, child)| {
-            if i == index {
-                replacement.take().unwrap()
-            } else {
-                child.to_owned()
-            }
-        });
-        GreenNode::new(self.kind(), children)
-    }
+    pub fn replace_child(&self, index: usize, new_child: GreenElement) -> GreenNode { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     #[must_use]
-    pub fn insert_child(&self, index: usize, new_child: GreenElement) -> GreenNode {
-        // https://github.com/rust-lang/rust/issues/34433
-        self.splice_children(index..index, iter::once(new_child))
-    }
+    pub fn insert_child(&self, index: usize, new_child: GreenElement) -> GreenNode { unreachable!() 
+
+
+}
     #[must_use]
-    pub fn remove_child(&self, index: usize) -> GreenNode {
-        self.splice_children(index..=index, iter::empty())
-    }
+    pub fn remove_child(&self, index: usize) -> GreenNode { unreachable!() 
+
+}
     #[must_use]
     pub fn splice_children<R, I>(&self, range: R, replace_with: I) -> GreenNode
     where
         R: ops::RangeBounds<usize>,
         I: IntoIterator<Item = GreenElement>,
-    {
-        let mut children: Vec<_> = self.children().map(|it| it.to_owned()).collect();
-        children.splice(range, replace_with);
-        GreenNode::new(self.kind(), children)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl ops::Deref for GreenNode {
@@ -266,10 +266,10 @@ impl GreenChild {
         }
     }
     #[inline]
-    fn rel_range(&self) -> TextRange {
-        let len = self.as_ref().text_len();
-        TextRange::at(self.rel_offset(), len)
-    }
+    fn rel_range(&self) -> TextRange { unreachable!() 
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -294,66 +294,66 @@ impl<'a> Iterator for Children<'a> {
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.raw.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
     fn count(self) -> usize
     where
         Self: Sized,
-    {
-        self.raw.count()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        self.raw.nth(n).map(GreenChild::as_ref)
-    }
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
     fn last(mut self) -> Option<Self::Item>
     where
         Self: Sized,
-    {
-        self.next_back()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn fold<Acc, Fold>(mut self, init: Acc, mut f: Fold) -> Acc
     where
         Fold: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut accum = init;
-        while let Some(x) = self.next() {
-            accum = f(accum, x);
-        }
-        accum
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Children<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.raw.next_back().map(GreenChild::as_ref)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-        self.raw.nth_back(n).map(GreenChild::as_ref)
-    }
+    fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
     fn rfold<Acc, Fold>(mut self, init: Acc, mut f: Fold) -> Acc
     where
         Fold: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut accum = init;
-        while let Some(x) = self.next_back() {
-            accum = f(accum, x);
-        }
-        accum
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FusedIterator for Children<'_> {}

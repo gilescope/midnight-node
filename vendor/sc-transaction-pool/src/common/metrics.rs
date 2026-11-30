@@ -33,9 +33,9 @@ pub(crate) trait MetricsRegistrant {
 pub(crate) struct GenericMetricsLink<M: MetricsRegistrant>(Arc<Option<Box<M>>>);
 
 impl<M: MetricsRegistrant> Default for GenericMetricsLink<M> {
-	fn default() -> Self {
-		Self(Arc::from(None))
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<M: MetricsRegistrant> Clone for GenericMetricsLink<M> {

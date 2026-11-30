@@ -130,8 +130,8 @@ pub const ALL_ARCHITECTURES: &[&str] = &["x86_64", "aarch64", "s390x", "riscv64"
 
 /// Look for a supported ISA with the given `name`.
 /// Return a builder that can create a corresponding `TargetIsa`.
-pub fn lookup_by_name(name: &str) -> Result<Builder, LookupError> {
-    lookup(triple!(name))
+pub fn lookup_by_name(name: &str) -> Result<Builder, LookupError> { unreachable!() 
+
 }
 
 /// Describes reason for target lookup failure
@@ -182,29 +182,29 @@ impl<T> IsaBuilder<T> {
         triple: Triple,
         setup: settings::Builder,
         constructor: fn(Triple, settings::Flags, &settings::Builder) -> T,
-    ) -> Self {
-        IsaBuilder {
-            triple,
-            setup,
-            constructor,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a new [Builder] from a [TargetIsa], copying all flags in the
     /// process.
-    pub fn from_target_isa(target_isa: &dyn TargetIsa) -> Builder {
-        // We should always be able to find the builder for the TargetISA, since presumably we
-        // also generated the previous TargetISA at some point
-        let triple = target_isa.triple().clone();
-        let mut builder = self::lookup(triple).expect("Could not find triple for target ISA");
+    pub fn from_target_isa(target_isa: &dyn TargetIsa) -> Builder { unreachable!() 
 
-        // Copy ISA Flags
-        for flag in target_isa.isa_flags() {
-            builder.set(&flag.name, &flag.value_string()).unwrap();
-        }
 
-        builder
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the triple for the builder.
     pub fn triple(&self) -> &Triple {
@@ -263,19 +263,19 @@ pub struct TargetFrontendConfig {
 
 impl TargetFrontendConfig {
     /// Get the pointer type of this target.
-    pub fn pointer_type(self) -> ir::Type {
-        ir::Type::int(self.pointer_bits() as u16).unwrap()
-    }
+    pub fn pointer_type(self) -> ir::Type { unreachable!() 
+
+}
 
     /// Get the width of pointers on this target, in units of bits.
-    pub fn pointer_bits(self) -> u8 {
-        self.pointer_width.bits()
-    }
+    pub fn pointer_bits(self) -> u8 { unreachable!() 
+
+}
 
     /// Get the width of pointers on this target, in units of bytes.
-    pub fn pointer_bytes(self) -> u8 {
-        self.pointer_width.bytes()
-    }
+    pub fn pointer_bytes(self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Methods that are specialized to a target ISA.
@@ -373,9 +373,9 @@ pub trait TargetIsa: fmt::Display + Send + Sync {
 
     /// Generate a `Capstone` context for disassembling bytecode for this architecture.
     #[cfg(feature = "disas")]
-    fn to_capstone(&self) -> Result<capstone::Capstone, capstone::Error> {
-        Err(capstone::Error::UnsupportedArch)
-    }
+    fn to_capstone(&self) -> Result<capstone::Capstone, capstone::Error> { unreachable!() 
+
+}
 
     /// Return the string representation of "reg" accessed as "size" bytes.
     /// The returned string will match the usual disassemly view of "reg".
@@ -451,13 +451,13 @@ impl<'a> dyn TargetIsa + 'a {
     }
 
     /// Returns the minimum symbol alignment for this ISA.
-    pub fn symbol_alignment(&self) -> u64 {
-        match self.triple().architecture {
-            // All symbols need to be aligned to at least 2 on s390x.
-            Architecture::S390x => 2,
-            _ => 1,
-        }
-    }
+    pub fn symbol_alignment(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the pointer type of this ISA.
     pub fn pointer_type(&self) -> ir::Type {
@@ -490,12 +490,12 @@ impl<'a> dyn TargetIsa + 'a {
 }
 
 impl Debug for &dyn TargetIsa {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "TargetIsa {{ triple: {:?}, pointer_width: {:?}}}",
-            self.triple(),
-            self.pointer_width()
-        )
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

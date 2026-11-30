@@ -331,10 +331,10 @@ impl From<_AnonymousValueParser> for ValueParser {
 /// assert_eq!(port, 3001);
 /// ```
 impl From<std::ops::Range<i64>> for ValueParser {
-    fn from(value: std::ops::Range<i64>) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(value.start..value.end);
-        Self::from(inner)
-    }
+    fn from(value: std::ops::Range<i64>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create an `i64` [`ValueParser`] from a `N..=M` range
@@ -362,10 +362,10 @@ impl From<std::ops::Range<i64>> for ValueParser {
 /// assert_eq!(port, 3001);
 /// ```
 impl From<std::ops::RangeInclusive<i64>> for ValueParser {
-    fn from(value: std::ops::RangeInclusive<i64>) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(value.start()..=value.end());
-        Self::from(inner)
-    }
+    fn from(value: std::ops::RangeInclusive<i64>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create an `i64` [`ValueParser`] from a `N..` range
@@ -393,10 +393,10 @@ impl From<std::ops::RangeInclusive<i64>> for ValueParser {
 /// assert_eq!(port, 3001);
 /// ```
 impl From<std::ops::RangeFrom<i64>> for ValueParser {
-    fn from(value: std::ops::RangeFrom<i64>) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(value.start..);
-        Self::from(inner)
-    }
+    fn from(value: std::ops::RangeFrom<i64>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create an `i64` [`ValueParser`] from a `..M` range
@@ -424,10 +424,10 @@ impl From<std::ops::RangeFrom<i64>> for ValueParser {
 /// assert_eq!(port, 80);
 /// ```
 impl From<std::ops::RangeTo<i64>> for ValueParser {
-    fn from(value: std::ops::RangeTo<i64>) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(..value.end);
-        Self::from(inner)
-    }
+    fn from(value: std::ops::RangeTo<i64>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create an `i64` [`ValueParser`] from a `..=M` range
@@ -455,10 +455,10 @@ impl From<std::ops::RangeTo<i64>> for ValueParser {
 /// assert_eq!(port, 80);
 /// ```
 impl From<std::ops::RangeToInclusive<i64>> for ValueParser {
-    fn from(value: std::ops::RangeToInclusive<i64>) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(..=value.end);
-        Self::from(inner)
-    }
+    fn from(value: std::ops::RangeToInclusive<i64>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create an `i64` [`ValueParser`] from a `..` range
@@ -486,10 +486,10 @@ impl From<std::ops::RangeToInclusive<i64>> for ValueParser {
 /// assert_eq!(port, 3001);
 /// ```
 impl From<std::ops::RangeFull> for ValueParser {
-    fn from(value: std::ops::RangeFull) -> Self {
-        let inner = RangedI64ValueParser::<i64>::new().range(value);
-        Self::from(inner)
-    }
+    fn from(value: std::ops::RangeFull) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create a [`ValueParser`] with [`PossibleValuesParser`]
@@ -521,10 +521,10 @@ impl<P, const C: usize> From<[P; C]> for ValueParser
 where
     P: Into<super::PossibleValue>,
 {
-    fn from(values: [P; C]) -> Self {
-        let inner = PossibleValuesParser::from(values);
-        Self::from(inner)
-    }
+    fn from(values: [P; C]) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Create a [`ValueParser`] with [`PossibleValuesParser`]
@@ -557,10 +557,10 @@ impl<P> From<Vec<P>> for ValueParser
 where
     P: Into<super::PossibleValue>,
 {
-    fn from(values: Vec<P>) -> Self {
-        let inner = PossibleValuesParser::from(values);
-        Self::from(inner)
-    }
+    fn from(values: Vec<P>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl std::fmt::Debug for ValueParser {
@@ -602,9 +602,9 @@ trait AnyValueParser: Send + Sync + 'static {
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
         _source: ValueSource,
-    ) -> Result<AnyValue, crate::Error> {
-        self.parse_ref(cmd, arg, value)
-    }
+    ) -> Result<AnyValue, crate::Error> { unreachable!() 
+
+}
 
     /// Describes the content of `AnyValue`
     fn type_id(&self) -> AnyValueId;
@@ -743,9 +743,9 @@ pub trait TypedValueParser: Clone + Send + Sync + 'static {
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: std::ffi::OsString,
-    ) -> Result<Self::Value, crate::Error> {
-        self.parse_ref(cmd, arg, &value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+}
 
     /// Parse the argument value
     ///
@@ -756,9 +756,9 @@ pub trait TypedValueParser: Clone + Send + Sync + 'static {
         arg: Option<&crate::Arg>,
         value: std::ffi::OsString,
         _source: ValueSource,
-    ) -> Result<Self::Value, crate::Error> {
-        self.parse(cmd, arg, value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+}
 
     /// Reflect on enumerated value properties
     ///
@@ -862,9 +862,9 @@ pub trait TypedValueParser: Clone + Send + Sync + 'static {
         F: Fn(Self::Value) -> Result<T, E> + Clone + Send + Sync + 'static,
         T: Send + Sync + Clone,
         E: Into<Box<dyn std::error::Error + Send + Sync + 'static>>,
-    {
-        TryMapValueParser::new(self, func)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<F, T, E> TypedValueParser for F
@@ -906,9 +906,9 @@ pub struct StringValueParser {}
 
 impl StringValueParser {
     /// Implementation for [`ValueParser::string`]
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl TypedValueParser for StringValueParser {
@@ -940,9 +940,9 @@ impl TypedValueParser for StringValueParser {
 }
 
 impl Default for StringValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Implementation for [`ValueParser::os_string`]
@@ -954,9 +954,9 @@ pub struct OsStringValueParser {}
 
 impl OsStringValueParser {
     /// Implementation for [`ValueParser::os_string`]
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl TypedValueParser for OsStringValueParser {
@@ -982,9 +982,9 @@ impl TypedValueParser for OsStringValueParser {
 }
 
 impl Default for OsStringValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Implementation for [`ValueParser::path_buf`]
@@ -1032,9 +1032,9 @@ impl TypedValueParser for PathBufValueParser {
 }
 
 impl Default for PathBufValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Parse an [`ValueEnum`][crate::ValueEnum] value.
@@ -1148,9 +1148,9 @@ impl<E: crate::ValueEnum + Clone + Send + Sync + 'static> TypedValueParser for E
 }
 
 impl<E: crate::ValueEnum + Clone + Send + Sync + 'static> Default for EnumValueParser<E> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Verify the value is from an enumerated set of [`PossibleValue`][crate::builder::PossibleValue].
@@ -1197,9 +1197,9 @@ pub struct PossibleValuesParser(Vec<super::PossibleValue>);
 
 impl PossibleValuesParser {
     /// Verify the value is from an enumerated set of [`PossibleValue`][crate::builder::PossibleValue].
-    pub fn new(values: impl Into<PossibleValuesParser>) -> Self {
-        values.into()
-    }
+    pub fn new(values: impl Into<PossibleValuesParser>) -> Self { unreachable!() 
+
+}
 }
 
 impl TypedValueParser for PossibleValuesParser {
@@ -1210,49 +1210,49 @@ impl TypedValueParser for PossibleValuesParser {
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        TypedValueParser::parse(self, cmd, arg, value.to_owned())
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+}
 
     fn parse(
         &self,
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: std::ffi::OsString,
-    ) -> Result<String, crate::Error> {
-        let value = ok!(value.into_string().map_err(|_| {
-            crate::Error::invalid_utf8(
-                cmd,
-                crate::output::Usage::new(cmd).create_usage_with_title(&[]),
-            )
-        }));
+    ) -> Result<String, crate::Error> { unreachable!() 
 
-        let ignore_case = arg.map(|a| a.is_ignore_case_set()).unwrap_or(false);
-        if self.0.iter().any(|v| v.matches(&value, ignore_case)) {
-            Ok(value)
-        } else {
-            let possible_vals = self
-                .0
-                .iter()
-                .filter(|v| !v.is_hide_set())
-                .map(|v| v.get_name().to_owned())
-                .collect::<Vec<_>>();
 
-            Err(crate::Error::invalid_value(
-                cmd,
-                value,
-                &possible_vals,
-                arg.map(ToString::to_string)
-                    .unwrap_or_else(|| "...".to_owned()),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn possible_values(
         &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> {
-        Some(Box::new(self.0.iter().cloned()))
-    }
+    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
+
+}
 }
 
 impl<I, T> From<I> for PossibleValuesParser
@@ -1260,9 +1260,9 @@ where
     I: IntoIterator<Item = T>,
     T: Into<super::PossibleValue>,
 {
-    fn from(values: I) -> Self {
-        Self(values.into_iter().map(|t| t.into()).collect())
-    }
+    fn from(values: I) -> Self { unreachable!() 
+
+}
 }
 
 /// Parse number that fall within a range of values
@@ -1467,9 +1467,9 @@ impl<T: TryFrom<i64> + Clone + Send + Sync, B: RangeBounds<i64>> From<B>
 }
 
 impl<T: TryFrom<i64> + Clone + Send + Sync> Default for RangedI64ValueParser<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Parse number that fall within a range of values
@@ -1523,55 +1523,55 @@ impl<T: TryFrom<u64>> RangedU64ValueParser<T> {
     }
 
     /// Narrow the supported range
-    pub fn range<B: RangeBounds<u64>>(mut self, range: B) -> Self {
-        // Consideration: when the user does `value_parser!(u8).range()`
-        // - Avoid programming mistakes by accidentally expanding the range
-        // - Make it convenient to limit the range like with `..10`
-        let start = match range.start_bound() {
-            l @ std::ops::Bound::Included(i) => {
-                debug_assert!(
-                    self.bounds.contains(i),
-                    "{} must be in {:?}",
-                    i,
-                    self.bounds
-                );
-                l.cloned()
-            }
-            l @ std::ops::Bound::Excluded(i) => {
-                debug_assert!(
-                    self.bounds.contains(&i.saturating_add(1)),
-                    "{} must be in {:?}",
-                    i,
-                    self.bounds
-                );
-                l.cloned()
-            }
-            std::ops::Bound::Unbounded => self.bounds.start_bound().cloned(),
-        };
-        let end = match range.end_bound() {
-            l @ std::ops::Bound::Included(i) => {
-                debug_assert!(
-                    self.bounds.contains(i),
-                    "{} must be in {:?}",
-                    i,
-                    self.bounds
-                );
-                l.cloned()
-            }
-            l @ std::ops::Bound::Excluded(i) => {
-                debug_assert!(
-                    self.bounds.contains(&i.saturating_sub(1)),
-                    "{} must be in {:?}",
-                    i,
-                    self.bounds
-                );
-                l.cloned()
-            }
-            std::ops::Bound::Unbounded => self.bounds.end_bound().cloned(),
-        };
-        self.bounds = (start, end);
-        self
-    }
+    pub fn range<B: RangeBounds<u64>>(mut self, range: B) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn format_bounds(&self) -> String {
         let mut result = match self.bounds.0 {
@@ -1664,9 +1664,9 @@ impl<T: TryFrom<u64>, B: RangeBounds<u64>> From<B> for RangedU64ValueParser<T> {
 }
 
 impl<T: TryFrom<u64>> Default for RangedU64ValueParser<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Implementation for [`ValueParser::bool`]
@@ -1678,9 +1678,9 @@ pub struct BoolValueParser {}
 
 impl BoolValueParser {
     /// Implementation for [`ValueParser::bool`]
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     fn possible_values() -> impl Iterator<Item = crate::builder::PossibleValue> {
         ["true", "false"]
@@ -1728,9 +1728,9 @@ impl TypedValueParser for BoolValueParser {
 }
 
 impl Default for BoolValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Parse false-like string values, everything else is `true`
@@ -1779,9 +1779,9 @@ pub struct FalseyValueParser {}
 
 impl FalseyValueParser {
     /// Parse false-like string values, everything else is `true`
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     fn possible_values() -> impl Iterator<Item = crate::builder::PossibleValue> {
         crate::util::TRUE_LITERALS
@@ -1800,32 +1800,32 @@ impl TypedValueParser for FalseyValueParser {
         cmd: &crate::Command,
         _arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        let value = ok!(value.to_str().ok_or_else(|| {
-            crate::Error::invalid_utf8(
-                cmd,
-                crate::output::Usage::new(cmd).create_usage_with_title(&[]),
-            )
-        }));
-        let value = if value.is_empty() {
-            false
-        } else {
-            crate::util::str_to_bool(value).unwrap_or(true)
-        };
-        Ok(value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn possible_values(
         &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> {
-        Some(Box::new(Self::possible_values()))
-    }
+    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
+
+}
 }
 
 impl Default for FalseyValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Parse bool-like string values
@@ -1878,9 +1878,9 @@ pub struct BoolishValueParser {}
 
 impl BoolishValueParser {
     /// Parse bool-like string values
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     fn possible_values() -> impl Iterator<Item = crate::builder::PossibleValue> {
         crate::util::TRUE_LITERALS
@@ -1899,34 +1899,34 @@ impl TypedValueParser for BoolishValueParser {
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        let value = ok!(value.to_str().ok_or_else(|| {
-            crate::Error::invalid_utf8(
-                cmd,
-                crate::output::Usage::new(cmd).create_usage_with_title(&[]),
-            )
-        }));
-        let value = ok!(crate::util::str_to_bool(value).ok_or_else(|| {
-            let arg = arg
-                .map(|a| a.to_string())
-                .unwrap_or_else(|| "...".to_owned());
-            crate::Error::value_validation(arg, value.to_owned(), "value was not a boolean".into())
-                .with_cmd(cmd)
-        }));
-        Ok(value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn possible_values(
         &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> {
-        Some(Box::new(Self::possible_values()))
-    }
+    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
+
+}
 }
 
 impl Default for BoolishValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Parse non-empty string values
@@ -1969,9 +1969,9 @@ pub struct NonEmptyStringValueParser {}
 
 impl NonEmptyStringValueParser {
     /// Parse non-empty string values
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl TypedValueParser for NonEmptyStringValueParser {
@@ -1982,29 +1982,29 @@ impl TypedValueParser for NonEmptyStringValueParser {
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        if value.is_empty() {
-            return Err(crate::Error::empty_value(
-                cmd,
-                &[],
-                arg.map(ToString::to_string)
-                    .unwrap_or_else(|| "...".to_owned()),
-            ));
-        }
-        let value = ok!(value.to_str().ok_or_else(|| {
-            crate::Error::invalid_utf8(
-                cmd,
-                crate::output::Usage::new(cmd).create_usage_with_title(&[]),
-            )
-        }));
-        Ok(value.to_owned())
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for NonEmptyStringValueParser {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Adapt a `TypedValueParser` from one value to another
@@ -2053,11 +2053,11 @@ where
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: std::ffi::OsString,
-    ) -> Result<Self::Value, crate::Error> {
-        let value = ok!(self.parser.parse(cmd, arg, value));
-        let value = (self.func)(value);
-        Ok(value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+}
 
     fn possible_values(
         &self,
@@ -2083,9 +2083,9 @@ where
     T: Send + Sync + Clone,
     E: Into<Box<dyn std::error::Error + Send + Sync + 'static>>,
 {
-    fn new(parser: P, func: F) -> Self {
-        Self { parser, func }
-    }
+    fn new(parser: P, func: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<P, F, T, E> TypedValueParser for TryMapValueParser<P, F>
@@ -2103,23 +2103,23 @@ where
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        let mid_value = ok!(self.parser.parse_ref(cmd, arg, value));
-        let value = ok!((self.func)(mid_value).map_err(|e| {
-            let arg = arg
-                .map(|a| a.to_string())
-                .unwrap_or_else(|| "...".to_owned());
-            crate::Error::value_validation(arg, value.to_string_lossy().into_owned(), e.into())
-                .with_cmd(cmd)
-        }));
-        Ok(value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn possible_values(
         &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> {
-        self.parser.possible_values()
-    }
+    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
+
+}
 }
 
 /// When encountered, report [`ErrorKind::UnknownArgument`][crate::error::ErrorKind::UnknownArgument]
@@ -2163,26 +2163,26 @@ pub struct UnknownArgumentValueParser {
 
 impl UnknownArgumentValueParser {
     /// Suggest an alternative argument
-    pub fn suggest_arg(arg: impl Into<Str>) -> Self {
-        Self {
-            arg: Some(arg.into()),
-            suggestions: Default::default(),
-        }
-    }
+    pub fn suggest_arg(arg: impl Into<Str>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Provide a general suggestion
-    pub fn suggest(text: impl Into<StyledStr>) -> Self {
-        Self {
-            arg: Default::default(),
-            suggestions: vec![text.into()],
-        }
-    }
+    pub fn suggest(text: impl Into<StyledStr>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Extend the suggestions
-    pub fn and_suggest(mut self, text: impl Into<StyledStr>) -> Self {
-        self.suggestions.push(text.into());
-        self
-    }
+    pub fn and_suggest(mut self, text: impl Into<StyledStr>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl TypedValueParser for UnknownArgumentValueParser {
@@ -2193,9 +2193,9 @@ impl TypedValueParser for UnknownArgumentValueParser {
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        TypedValueParser::parse_ref_(self, cmd, arg, value, ValueSource::CommandLine)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+}
 
     fn parse_ref_(
         &self,
@@ -2203,39 +2203,39 @@ impl TypedValueParser for UnknownArgumentValueParser {
         arg: Option<&crate::Arg>,
         _value: &std::ffi::OsStr,
         source: ValueSource,
-    ) -> Result<Self::Value, crate::Error> {
-        match source {
-            ValueSource::DefaultValue => {
-                TypedValueParser::parse_ref_(&StringValueParser::new(), cmd, arg, _value, source)
-            }
-            ValueSource::EnvVariable | ValueSource::CommandLine => {
-                let arg = match arg {
-                    Some(arg) => arg.to_string(),
-                    None => "..".to_owned(),
-                };
-                let err = crate::Error::unknown_argument(
-                    cmd,
-                    arg,
-                    self.arg.as_ref().map(|s| (s.as_str().to_owned(), None)),
-                    false,
-                    crate::output::Usage::new(cmd).create_usage_with_title(&[]),
-                );
-                #[cfg(feature = "error-context")]
-                let err = {
-                    debug_assert_eq!(
-                        err.get(crate::error::ContextKind::Suggested),
-                        None,
-                        "Assuming `Error::unknown_argument` doesn't apply any `Suggested` so we can without caution"
-                    );
-                    err.insert_context_unchecked(
-                        crate::error::ContextKind::Suggested,
-                        crate::error::ContextValue::StyledStrs(self.suggestions.clone()),
-                    )
-                };
-                Err(err)
-            }
-        }
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Register a type with [`value_parser!`][crate::value_parser!]
@@ -2291,22 +2291,22 @@ impl ValueParserFactory for String {
 }
 impl ValueParserFactory for Box<str> {
     type Parser = MapValueParser<StringValueParser, fn(String) -> Box<str>>;
-    fn value_parser() -> Self::Parser {
-        StringValueParser::new().map(String::into_boxed_str)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl ValueParserFactory for std::ffi::OsString {
     type Parser = ValueParser;
-    fn value_parser() -> Self::Parser {
-        ValueParser::os_string() // Default `clap_derive` to optimized implementation
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl ValueParserFactory for Box<std::ffi::OsStr> {
     type Parser =
         MapValueParser<OsStringValueParser, fn(std::ffi::OsString) -> Box<std::ffi::OsStr>>;
-    fn value_parser() -> Self::Parser {
-        OsStringValueParser::new().map(std::ffi::OsString::into_boxed_os_str)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl ValueParserFactory for std::path::PathBuf {
     type Parser = ValueParser;
@@ -2317,9 +2317,9 @@ impl ValueParserFactory for std::path::PathBuf {
 impl ValueParserFactory for Box<std::path::Path> {
     type Parser =
         MapValueParser<PathBufValueParser, fn(std::path::PathBuf) -> Box<std::path::Path>>;
-    fn value_parser() -> Self::Parser {
-        PathBufValueParser::new().map(std::path::PathBuf::into_boxed_path)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl ValueParserFactory for bool {
     type Parser = ValueParser;
@@ -2337,11 +2337,11 @@ impl ValueParserFactory for u8 {
 }
 impl ValueParserFactory for i8 {
     type Parser = RangedI64ValueParser<i8>;
-    fn value_parser() -> Self::Parser {
-        let start: i64 = i8::MIN.into();
-        let end: i64 = i8::MAX.into();
-        RangedI64ValueParser::new().range(start..=end)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+
+
+}
 }
 impl ValueParserFactory for u16 {
     type Parser = RangedI64ValueParser<u16>;
@@ -2353,11 +2353,11 @@ impl ValueParserFactory for u16 {
 }
 impl ValueParserFactory for i16 {
     type Parser = RangedI64ValueParser<i16>;
-    fn value_parser() -> Self::Parser {
-        let start: i64 = i16::MIN.into();
-        let end: i64 = i16::MAX.into();
-        RangedI64ValueParser::new().range(start..=end)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+
+
+}
 }
 impl ValueParserFactory for u32 {
     type Parser = RangedI64ValueParser<u32>;
@@ -2369,11 +2369,11 @@ impl ValueParserFactory for u32 {
 }
 impl ValueParserFactory for i32 {
     type Parser = RangedI64ValueParser<i32>;
-    fn value_parser() -> Self::Parser {
-        let start: i64 = i32::MIN.into();
-        let end: i64 = i32::MAX.into();
-        RangedI64ValueParser::new().range(start..=end)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+
+
+}
 }
 impl ValueParserFactory for u64 {
     type Parser = RangedU64ValueParser<u64>;
@@ -2383,9 +2383,9 @@ impl ValueParserFactory for u64 {
 }
 impl ValueParserFactory for i64 {
     type Parser = RangedI64ValueParser<i64>;
-    fn value_parser() -> Self::Parser {
-        RangedI64ValueParser::new()
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl<T> ValueParserFactory for std::num::Saturating<T>
 where
@@ -2395,9 +2395,9 @@ where
 {
     type Parser =
         MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::num::Saturating<T>>;
-    fn value_parser() -> Self::Parser {
-        T::value_parser().map(std::num::Saturating)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl<T> ValueParserFactory for std::num::Wrapping<T>
 where
@@ -2406,9 +2406,9 @@ where
     T: Send + Sync + Clone,
 {
     type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::num::Wrapping<T>>;
-    fn value_parser() -> Self::Parser {
-        T::value_parser().map(std::num::Wrapping)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl<T> ValueParserFactory for Box<T>
 where
@@ -2417,9 +2417,9 @@ where
     T: Send + Sync + Clone,
 {
     type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> Box<T>>;
-    fn value_parser() -> Self::Parser {
-        T::value_parser().map(Box::new)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 impl<T> ValueParserFactory for std::sync::Arc<T>
 where
@@ -2428,9 +2428,9 @@ where
     T: Send + Sync + Clone,
 {
     type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::sync::Arc<T>>;
-    fn value_parser() -> Self::Parser {
-        T::value_parser().map(std::sync::Arc::new)
-    }
+    fn value_parser() -> Self::Parser { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -2496,13 +2496,13 @@ pub mod impl_prelude {
     where
         FromOsString: From<std::ffi::OsString> + std::any::Any + Clone + Send + Sync + 'static,
     {
-        fn value_parser(&self) -> _AnonymousValueParser {
-            _AnonymousValueParser(
-                OsStringValueParser::new()
-                    .map(|s| FromOsString::from(s))
-                    .into(),
-            )
-        }
+        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[doc(hidden)]
@@ -2515,13 +2515,13 @@ pub mod impl_prelude {
         FromOsStr:
             for<'s> From<&'s std::ffi::OsStr> + std::any::Any + Clone + Send + Sync + 'static,
     {
-        fn value_parser(&self) -> _AnonymousValueParser {
-            _AnonymousValueParser(
-                OsStringValueParser::new()
-                    .map(|s| FromOsStr::from(&s))
-                    .into(),
-            )
-        }
+        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[doc(hidden)]
@@ -2533,9 +2533,9 @@ pub mod impl_prelude {
     where
         FromString: From<String> + std::any::Any + Clone + Send + Sync + 'static,
     {
-        fn value_parser(&self) -> _AnonymousValueParser {
-            _AnonymousValueParser(StringValueParser::new().map(|s| FromString::from(s)).into())
-        }
+        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
+
+}
     }
 
     #[doc(hidden)]
@@ -2547,9 +2547,9 @@ pub mod impl_prelude {
     where
         FromStr: for<'s> From<&'s str> + std::any::Any + Clone + Send + Sync + 'static,
     {
-        fn value_parser(&self) -> _AnonymousValueParser {
-            _AnonymousValueParser(StringValueParser::new().map(|s| FromStr::from(&s)).into())
-        }
+        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
+
+}
     }
 
     #[doc(hidden)]

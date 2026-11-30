@@ -28,22 +28,22 @@ impl TextEncoder {
     /// Appends metrics to a given `String` buffer.
     ///
     /// This is a convenience wrapper around `<TextEncoder as Encoder>::encode`.
-    pub fn encode_utf8(&self, metric_families: &[MetricFamily], buf: &mut String) -> Result<()> {
-        // Note: it's important to *not* re-validate UTF8-validity for the
-        // entirety of `buf`. Otherwise, repeatedly appending metrics to the
-        // same `buf` will lead to quadratic behavior. That's why we use
-        // `WriteUtf8` abstraction to skip the validation.
-        self.encode_impl(metric_families, &mut StringBuf(buf))?;
-        Ok(())
-    }
+    pub fn encode_utf8(&self, metric_families: &[MetricFamily], buf: &mut String) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
     /// Converts metrics to `String`.
     ///
     /// This is a convenience wrapper around `<TextEncoder as Encoder>::encode`.
-    pub fn encode_to_string(&self, metric_families: &[MetricFamily]) -> Result<String> {
-        let mut buf = String::new();
-        self.encode_utf8(metric_families, &mut buf)?;
-        Ok(buf)
-    }
+    pub fn encode_to_string(&self, metric_families: &[MetricFamily]) -> Result<String> { unreachable!() 
+
+
+
+}
 
     fn encode_impl(
         &self,
@@ -301,10 +301,10 @@ impl<W: Write> WriteUtf8 for W {
 struct StringBuf<'a>(&'a mut String);
 
 impl WriteUtf8 for StringBuf<'_> {
-    fn write_all(&mut self, text: &str) -> io::Result<()> {
-        self.0.push_str(text);
-        Ok(())
-    }
+    fn write_all(&mut self, text: &str) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

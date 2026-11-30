@@ -94,24 +94,24 @@ impl TransactionPoolOptions {
 	}
 
 	/// Creates predefined options for benchmarking
-	pub fn new_for_benchmarks() -> TransactionPoolOptions {
-		TransactionPoolOptions {
-			options: Options {
-				ready: crate::graph::base_pool::Limit {
-					count: 100_000,
-					total_bytes: 100 * 1024 * 1024,
-				},
-				future: crate::graph::base_pool::Limit {
-					count: 100_000,
-					total_bytes: 100 * 1024 * 1024,
-				},
-				reject_future_transactions: false,
-				ban_time: Duration::from_secs(30 * 60),
-			},
-			txpool_type: TransactionPoolType::SingleState,
-			best_blocks_only: false,
-		}
-	}
+	pub fn new_for_benchmarks() -> TransactionPoolOptions { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns whether the transaction pool should be notified about *every* imported block.
 	pub fn use_all_block_notifications(&self) -> bool {

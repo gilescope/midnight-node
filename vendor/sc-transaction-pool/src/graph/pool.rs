@@ -208,9 +208,9 @@ impl<B: ChainApi, L: EventHandler<B>> Pool<B, L> {
 	}
 
 	/// Create a new transaction pool.
-	pub fn new(options: Options, is_validator: IsValidator, api: Arc<B>) -> Self {
-		Self { validated_pool: Arc::new(ValidatedPool::new(options, is_validator, api)) }
-	}
+	pub fn new(options: Options, is_validator: IsValidator, api: Arc<B>) -> Self { unreachable!() 
+
+}
 
 	/// Create a new transaction pool.
 	pub fn new_with_event_handler(
@@ -310,17 +310,17 @@ impl<B: ChainApi, L: EventHandler<B>> Pool<B, L> {
 	/// Used to clear the pool from transactions that were part of recently imported block.
 	/// The main difference from the `prune` is that we do not revalidate any transactions
 	/// and ignore unknown passed hashes.
-	pub fn prune_known(&self, at: &HashAndNumber<B::Block>, hashes: &[ExtrinsicHash<B>]) {
-		// Get details of all extrinsics that are already in the pool
-		let in_pool_tags =
-			self.validated_pool.extrinsics_tags(hashes).into_iter().flatten().flatten();
+	pub fn prune_known(&self, at: &HashAndNumber<B::Block>, hashes: &[ExtrinsicHash<B>]) { unreachable!() 
 
-		// Prune all transactions that provide given tags
-		let prune_status = self.validated_pool.prune_tags(in_pool_tags);
-		let pruned_transactions =
-			hashes.iter().cloned().chain(prune_status.pruned.iter().map(|tx| tx.hash));
-		self.validated_pool.fire_pruned(at, pruned_transactions);
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Prunes ready transactions.
 	///

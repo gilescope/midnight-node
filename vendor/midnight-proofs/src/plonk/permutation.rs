@@ -129,9 +129,9 @@ impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
     pub(crate) fn bytes_length(&self, format: SerdeFormat) -> usize
     where
         CS::Commitment: ProcessedSerdeObject,
-    {
-        self.commitments.len() * byte_length::<CS::Commitment>(format)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The proving key for a single permutation argument.
@@ -170,11 +170,11 @@ impl<F: WithSmallOrderMulGroup<3> + SerdeObject> ProvingKey<F> {
 
 impl<F: PrimeField> ProvingKey<F> {
     /// Gets the total number of bytes in the serialization of `self`
-    pub(super) fn bytes_length(&self) -> usize {
-        polynomial_slice_byte_length(&self.permutations)
-            + polynomial_slice_byte_length(&self.polys)
-            + polynomial_slice_byte_length(&self.cosets)
-    }
+    pub(super) fn bytes_length(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 #[derive(Debug)]
 pub(crate) struct Evaluated<F: PrimeField> {

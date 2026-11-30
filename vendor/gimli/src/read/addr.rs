@@ -39,12 +39,12 @@ impl<R: Reader> DebugAddr<R> {
     /// Iterate the sets of entries in the `.debug_addr` section.
     ///
     /// Each set of entries belongs to a single unit.
-    pub fn headers(&self) -> AddrHeaderIter<R> {
-        AddrHeaderIter {
-            input: self.section.clone(),
-            offset: DebugAddrOffset(R::Offset::from_u8(0)),
-        }
-    }
+    pub fn headers(&self) -> AddrHeaderIter<R> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> DebugAddr<T> {
@@ -56,9 +56,9 @@ impl<T> DebugAddr<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAddr<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugAddr<R> {
@@ -86,23 +86,23 @@ pub struct AddrHeaderIter<R: Reader> {
 
 impl<R: Reader> AddrHeaderIter<R> {
     /// Advance the iterator to the next header.
-    pub fn next(&mut self) -> Result<Option<AddrHeader<R>>> {
-        if self.input.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<AddrHeader<R>>> { unreachable!() 
 
-        let len = self.input.len();
-        match AddrHeader::parse(&mut self.input, self.offset) {
-            Ok(header) => {
-                self.offset.0 += len - self.input.len();
-                Ok(Some(header))
-            }
-            Err(e) => {
-                self.input.empty();
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -110,9 +110,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for AddrHeaderIter<R> {
     type Item = AddrHeader<R>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        AddrHeaderIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A header for a set of entries in the `.debug_addr` section.
@@ -135,78 +135,78 @@ where
     R: Reader<Offset = Offset>,
     Offset: ReaderOffset,
 {
-    fn parse(input: &mut R, offset: DebugAddrOffset<Offset>) -> Result<Self> {
-        let (length, format) = input.read_initial_length()?;
-        let mut rest = input.split(length)?;
+    fn parse(input: &mut R, offset: DebugAddrOffset<Offset>) -> Result<Self> { unreachable!() 
 
-        // Check the version. The DWARF 5 spec says that this is always 5.
-        let version = rest.read_u16()?;
-        if version != 5 {
-            return Err(Error::UnknownVersion(u64::from(version)));
-        }
 
-        let address_size = rest.read_address_size()?;
-        let segment_size = rest.read_u8()?;
-        if segment_size != 0 {
-            return Err(Error::UnsupportedSegmentSize);
-        }
 
-        // unit_length + version + address_size + segment_size
-        let header_length = format.initial_length_size() + 2 + 1 + 1;
 
-        // The first tuple following the header in each set begins at an offset that is
-        // a multiple of the size of a single tuple (that is, the size of a segment,
-        // which must be zero, and an address).
-        let tuple_length = address_size;
-        if tuple_length == 0 {
-            return Err(Error::UnsupportedAddressSize(address_size));
-        }
-        let padding = if header_length % tuple_length == 0 {
-            0
-        } else {
-            tuple_length - header_length % tuple_length
-        };
-        rest.skip(R::Offset::from_u8(padding))?;
 
-        let encoding = Encoding {
-            format,
-            version,
-            address_size,
-        };
-        Ok(AddrHeader {
-            offset,
-            encoding,
-            length,
-            entries: rest,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the offset of this header within the `.debug_addr` section.
     #[inline]
-    pub fn offset(&self) -> DebugAddrOffset<Offset> {
-        self.offset
-    }
+    pub fn offset(&self) -> DebugAddrOffset<Offset> { unreachable!() 
+
+}
 
     /// Return the length of this set of entries, including the header.
     #[inline]
-    pub fn length(&self) -> Offset {
-        self.length
-    }
+    pub fn length(&self) -> Offset { unreachable!() 
+
+}
 
     /// Return the encoding parameters for this set of entries.
     #[inline]
-    pub fn encoding(&self) -> Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Return the address entries in this set.
     #[inline]
-    pub fn entries(&self) -> AddrEntryIter<R> {
-        AddrEntryIter {
-            input: self.entries.clone(),
-            encoding: self.encoding,
-        }
-    }
+    pub fn entries(&self) -> AddrEntryIter<R> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over the addresses from a `.debug_addr` section.
@@ -226,19 +226,19 @@ impl<R: Reader> AddrEntryIter<R> {
     /// when iteration is complete and all addresses have already been parsed and
     /// yielded. If an error occurs while parsing the next address, then this error
     /// is returned as `Err(e)`, and all subsequent calls return `Ok(None)`.
-    pub fn next(&mut self) -> Result<Option<u64>> {
-        if self.input.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<u64>> { unreachable!() 
 
-        match self.input.read_address(self.encoding.address_size) {
-            Ok(entry) => Ok(Some(entry)),
-            Err(e) => {
-                self.input.empty();
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -246,9 +246,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for AddrEntryIter<R> {
     type Item = u64;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        AddrEntryIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

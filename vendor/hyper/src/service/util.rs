@@ -62,21 +62,21 @@ where
 }
 
 impl<F, R> fmt::Debug for ServiceFn<F, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("impl Service").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F, R> Clone for ServiceFn<F, R>
 where
     F: Clone,
 {
-    fn clone(&self) -> Self {
-        ServiceFn {
-            f: self.f.clone(),
-            _req: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, R> Copy for ServiceFn<F, R> where F: Copy {}

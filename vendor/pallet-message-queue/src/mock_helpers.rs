@@ -31,9 +31,9 @@ pub trait IntoWeight {
 }
 
 impl IntoWeight for u64 {
-	fn into_weight(self) -> Weight {
-		Weight::from_parts(self, self)
-	}
+	fn into_weight(self) -> Weight { unreachable!() 
+
+}
 }
 
 /// Mocked message origin for testing.
@@ -56,9 +56,9 @@ pub enum MessageOrigin {
 }
 
 impl From<u32> for MessageOrigin {
-	fn from(i: u32) -> Self {
-		Self::Everywhere(i)
-	}
+	fn from(i: u32) -> Self { unreachable!() 
+
+}
 }
 
 /// Processes any message and consumes `(REQUIRED_WEIGHT, REQUIRED_WEIGHT)` weight.
@@ -77,67 +77,67 @@ where
 		_origin: Self::Origin,
 		meter: &mut WeightMeter,
 		_id: &mut [u8; 32],
-	) -> Result<bool, ProcessMessageError> {
-		let required = Weight::from_parts(REQUIRED_WEIGHT, REQUIRED_WEIGHT);
+	) -> Result<bool, ProcessMessageError> { unreachable!() 
 
-		if meter.try_consume(required).is_ok() {
-			Ok(true)
-		} else {
-			Err(ProcessMessageError::Overweight(required))
-		}
-	}
+
+
+
+
+
+
+}
 }
 
 /// Create a message from the given data.
-pub fn msg<N: Get<u32>>(x: &str) -> BoundedSlice<'_, u8, N> {
-	BoundedSlice::defensive_truncate_from(x.as_bytes())
+pub fn msg<N: Get<u32>>(x: &str) -> BoundedSlice<'_, u8, N> { unreachable!() 
+
 }
 
-pub fn vmsg(x: &str) -> Vec<u8> {
-	x.as_bytes().to_vec()
+pub fn vmsg(x: &str) -> Vec<u8> { unreachable!() 
+
 }
 
 /// Create a page from a single message.
-pub fn page<T: Config>(msg: &[u8]) -> PageOf<T> {
-	PageOf::<T>::from_message::<T>(msg.try_into().unwrap())
+pub fn page<T: Config>(msg: &[u8]) -> PageOf<T> { unreachable!() 
+
 }
 
 /// Create a book with a single message of one byte.
-pub fn single_page_book<T: Config>() -> BookStateOf<T> {
-	BookState { begin: 0, end: 1, count: 1, message_count: 1, size: 1, ..Default::default() }
+pub fn single_page_book<T: Config>() -> BookStateOf<T> { unreachable!() 
+
 }
 
 /// Create an empty book.
-pub fn empty_book<T: Config>() -> BookStateOf<T> {
-	BookState { begin: 0, end: 1, count: 1, ..Default::default() }
+pub fn empty_book<T: Config>() -> BookStateOf<T> { unreachable!() 
+
 }
 
 /// Returns a full page of messages with their index as payload and the number of messages.
-pub fn full_page<T: Config>() -> (PageOf<T>, usize) {
-	let mut msgs = 0;
-	let mut page = PageOf::<T>::default();
-	for i in 0..u32::MAX {
-		let r = i.using_encoded(|d| page.try_append_message::<T>(d.try_into().unwrap()));
-		if r.is_err() {
-			break;
-		} else {
-			msgs += 1;
-		}
-	}
-	assert!(msgs > 0, "page must hold at least one message");
-	(page, msgs)
+pub fn full_page<T: Config>() -> (PageOf<T>, usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns a page filled with empty messages and the number of messages.
-pub fn book_for<T: Config>(page: &PageOf<T>) -> BookStateOf<T> {
-	BookState {
-		count: 1,
-		begin: 0,
-		end: 1,
-		message_count: page.remaining.into() as u64,
-		size: page.remaining_size.into() as u64,
-		..Default::default()
-	}
+pub fn book_for<T: Config>(page: &PageOf<T>) -> BookStateOf<T> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Assert the last event that was emitted.
@@ -154,34 +154,34 @@ pub fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) 
 pub fn setup_bump_service_head<T: Config>(
 	current: <<T as Config>::MessageProcessor as ProcessMessage>::Origin,
 	next: <<T as Config>::MessageProcessor as ProcessMessage>::Origin,
-) {
-	crate::Pallet::<T>::enqueue_message(msg("1"), current);
-	crate::Pallet::<T>::enqueue_message(msg("1"), next);
+) { unreachable!() 
+
+
 }
 
 /// Knit a queue into the ready-ring and write it back to storage.
-pub fn knit<T: Config>(o: &<<T as Config>::MessageProcessor as ProcessMessage>::Origin) {
-	let mut b = BookStateFor::<T>::get(o);
-	b.ready_neighbours = crate::Pallet::<T>::ready_ring_knit(o).ok().defensive();
-	BookStateFor::<T>::insert(o, b);
+pub fn knit<T: Config>(o: &<<T as Config>::MessageProcessor as ProcessMessage>::Origin) { unreachable!() 
+
+
+
 }
 
 /// Unknit a queue into the ready-ring and write it back to storage.
-pub fn unknit<T: Config>(o: &<<T as Config>::MessageProcessor as ProcessMessage>::Origin) {
-	let mut b = BookStateFor::<T>::get(o);
-	crate::Pallet::<T>::ready_ring_unknit(o, b.ready_neighbours.unwrap());
-	b.ready_neighbours = None;
-	BookStateFor::<T>::insert(o, b);
+pub fn unknit<T: Config>(o: &<<T as Config>::MessageProcessor as ProcessMessage>::Origin) { unreachable!() 
+
+
+
+
 }
 
 /// Build a ring with three queues: `Here`, `There` and `Everywhere(0)`.
 pub fn build_ring<T: Config>(
 	queues: &[<<T as Config>::MessageProcessor as ProcessMessage>::Origin],
-) {
-	for queue in queues.iter() {
-		crate::Pallet::<T>::enqueue_message(msg("1"), queue.clone());
-	}
-	assert_ring::<T>(queues);
+) { unreachable!() 
+
+
+
+
 }
 
 /// Check that the Ready Ring consists of `queues` in that exact order.
@@ -189,16 +189,16 @@ pub fn build_ring<T: Config>(
 /// Also check that all backlinks are valid and that the first element is the service head.
 pub fn assert_ring<T: Config>(
 	queues: &[<<T as Config>::MessageProcessor as ProcessMessage>::Origin],
-) {
-	for (i, origin) in queues.iter().enumerate() {
-		let book = BookStateFor::<T>::get(origin);
-		assert_eq!(
-			book.ready_neighbours,
-			Some(Neighbours {
-				prev: queues[(i + queues.len() - 1) % queues.len()].clone(),
-				next: queues[(i + 1) % queues.len()].clone(),
-			})
-		);
-	}
-	assert_eq!(ServiceHead::<T>::get(), queues.first().cloned());
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }

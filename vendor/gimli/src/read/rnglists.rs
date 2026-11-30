@@ -47,9 +47,9 @@ impl<T> DebugRanges<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugRanges<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugRanges<R> {
@@ -108,9 +108,9 @@ impl<T> DebugRngLists<T> {
     pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugRngLists<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        borrow(&self.section).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R> Section<R> for DebugRngLists<R> {
@@ -183,9 +183,9 @@ impl<R> RangeLists<R> {
     }
 
     /// Return the `.debug_rnglists` section.
-    pub fn debug_rnglists(&self) -> &DebugRngLists<R> {
-        &self.debug_rnglists
-    }
+    pub fn debug_rnglists(&self) -> &DebugRngLists<R> { unreachable!() 
+
+}
 }
 
 impl<T> RangeLists<T> {
@@ -197,12 +197,12 @@ impl<T> RangeLists<T> {
     pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> RangeLists<R>
     where
         F: FnMut(&'a T) -> R,
-    {
-        RangeLists {
-            debug_ranges: borrow(&self.debug_ranges.section).into(),
-            debug_rnglists: borrow(&self.debug_rnglists.section).into(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: Reader> RangeLists<R> {
@@ -283,11 +283,11 @@ impl<R: Reader> RangeLists<R> {
     }
 
     /// Call `Reader::lookup_offset_id` for each section, and return the first match.
-    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> {
-        self.debug_ranges
-            .lookup_offset_id(id)
-            .or_else(|| self.debug_rnglists.lookup_offset_id(id))
-    }
+    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -459,9 +459,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for RawRngListIter<R> {
     type Item = RawRngListEntry<R::Offset>;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        RawRngListIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// An iterator over an address range list.
@@ -518,9 +518,9 @@ impl<R: Reader> RngListIter<R> {
     ///
     /// The raw range should be passed to `convert_range`.
     #[doc(hidden)]
-    pub fn next_raw(&mut self) -> Result<Option<RawRngListEntry<R::Offset>>> {
-        self.raw.next()
-    }
+    pub fn next_raw(&mut self) -> Result<Option<RawRngListEntry<R::Offset>>> { unreachable!() 
+
+}
 
     /// Convert a raw range into a range, and update the state of the iterator.
     ///
@@ -588,9 +588,9 @@ impl<R: Reader> fallible_iterator::FallibleIterator for RngListIter<R> {
     type Item = Range;
     type Error = Error;
 
-    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> {
-        RngListIter::next(self)
-    }
+    fn next(&mut self) -> ::core::result::Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A raw address range from the `.debug_ranges` section.

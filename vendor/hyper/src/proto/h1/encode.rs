@@ -376,12 +376,12 @@ impl Buf for ChunkSize {
 }
 
 impl fmt::Debug for ChunkSize {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ChunkSize")
-            .field("bytes", &&self.bytes[..self.len.into()])
-            .field("pos", &self.pos)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Write for ChunkSize {

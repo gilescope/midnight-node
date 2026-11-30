@@ -1089,9 +1089,9 @@ impl WasmModuleResources for OperatorValidatorResources<'_> {
         self.types.reftype_is_shared(ty)
     }
 
-    fn element_count(&self) -> u32 {
-        self.module.element_types.len() as u32
-    }
+    fn element_count(&self) -> u32 { unreachable!() 
+
+}
 
     fn data_count(&self) -> Option<u32> {
         self.module.data_count
@@ -1169,9 +1169,9 @@ impl WasmModuleResources for ValidatorResources {
         self.0.snapshot.as_ref().unwrap().reftype_is_shared(ty)
     }
 
-    fn element_count(&self) -> u32 {
-        self.0.element_types.len() as u32
-    }
+    fn element_count(&self) -> u32 { unreachable!() 
+
+}
 
     fn data_count(&self) -> Option<u32> {
         self.0.data_count
@@ -1257,9 +1257,9 @@ mod arc {
     }
 
     impl<T: Default> Default for MaybeOwned<T> {
-        fn default() -> MaybeOwned<T> {
-            MaybeOwned::new(T::default())
-        }
+        fn default() -> MaybeOwned<T> { unreachable!() 
+
+}
     }
 
     impl<T> Deref for MaybeOwned<T> {

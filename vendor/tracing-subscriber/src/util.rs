@@ -35,12 +35,12 @@ where
     /// [`log`]: https://crates.io/log
     #[cfg(feature = "std")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
-    fn set_default(self) -> dispatcher::DefaultGuard {
-        #[cfg(feature = "tracing-log")]
-        let _ = tracing_log::LogTracer::init();
+    fn set_default(self) -> dispatcher::DefaultGuard { unreachable!() 
 
-        dispatcher::set_default(&self.into())
-    }
+
+
+
+}
 
     /// Attempts to set `self` as the [global default subscriber] in the current
     /// scope, returning an error if one is already set.
@@ -86,10 +86,10 @@ where
     ///
     /// [global default subscriber]: https://docs.rs/tracing/0.1.21/tracing/dispatcher/index.html#setting-the-default-subscriber
     /// [`log`]: https://crates.io/log
-    fn init(self) {
-        self.try_init()
-            .expect("failed to set global default subscriber")
-    }
+    fn init(self) { unreachable!() 
+
+
+}
 }
 
 impl<T> SubscriberInitExt for T where T: Into<Dispatch> {}
@@ -112,9 +112,9 @@ impl TryInitError {
     }
 
     #[cfg(not(feature = "std"))]
-    fn new<T>(_: T) -> Self {
-        Self { _p: () }
-    }
+    fn new<T>(_: T) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for TryInitError {

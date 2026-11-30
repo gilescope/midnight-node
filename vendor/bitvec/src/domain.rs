@@ -124,12 +124,12 @@ where
 	///
 	/// [`Enclave`]: Self::Enclave
 	#[inline]
-	pub fn enclave(self) -> Option<Reference<'a, M, BitSlice<T, O>>> {
-		match self {
-			Self::Enclave(bits) => Some(bits),
-			_ => None,
-		}
-	}
+	pub fn enclave(self) -> Option<Reference<'a, M, BitSlice<T, O>>> { unreachable!() 
+
+
+
+
+}
 
 	/// Attempts to unpack the bit-domain as a [`Region`] variant. This is just
 	/// a shorthand for explicit destructuring.
@@ -142,12 +142,12 @@ where
 		Reference<'a, M, BitSlice<T, O>>,
 		Reference<'a, M, BitSlice<T::Unalias, O>>,
 		Reference<'a, M, BitSlice<T, O>>,
-	)> {
-		match self {
-			Self::Region { head, body, tail } => Some((head, body, tail)),
-			_ => None,
-		}
-	}
+	)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, M, T, O> Default for BitDomain<'a, M, T, O>
@@ -161,13 +161,13 @@ where
 	Reference<'a, M, BitSlice<T::Unalias, O>>: Default,
 {
 	#[inline]
-	fn default() -> Self {
-		Self::Region {
-			head: Default::default(),
-			body: Default::default(),
-			tail: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, M, T, O> Debug for BitDomain<'a, M, T, O>
@@ -181,26 +181,26 @@ where
 	Reference<'a, M, BitSlice<T::Unalias, O>>: Debug,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"BitDomain::<{} {}, {}>::",
-			M::RENDER,
-			any::type_name::<T::Mem>(),
-			any::type_name::<O>(),
-		)?;
-		match self {
-			Self::Enclave(elem) => {
-				fmt.debug_tuple("Enclave").field(elem).finish()
-			},
-			Self::Region { head, body, tail } => fmt
-				.debug_struct("Region")
-				.field("head", head)
-				.field("body", body)
-				.field("tail", tail)
-				.finish(),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -210,9 +210,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		*self
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, O> Copy for BitDomain<'_, Const, T, O>
@@ -275,12 +275,12 @@ where
 	///
 	/// [`Enclave`]: Self::Enclave
 	#[inline]
-	pub fn enclave(self) -> Option<PartialElement<'a, M, T, O>> {
-		match self {
-			Self::Enclave(elem) => Some(elem),
-			_ => None,
-		}
-	}
+	pub fn enclave(self) -> Option<PartialElement<'a, M, T, O>> { unreachable!() 
+
+
+
+
+}
 
 	/// Attempts to unpack the bit-domain as a [`Region`] variant. This is just
 	/// a shorthand for explicit destructuring.
@@ -293,12 +293,12 @@ where
 		Option<PartialElement<'a, M, T, O>>,
 		Reference<'a, M, [T::Unalias]>,
 		Option<PartialElement<'a, M, T, O>>,
-	)> {
-		match self {
-			Self::Region { head, body, tail } => Some((head, body, tail)),
-			_ => None,
-		}
-	}
+	)> { unreachable!() 
+
+
+
+
+}
 
 	/// Converts the element-wise `Domain` into the equivalent `BitDomain`.
 	///
@@ -312,38 +312,38 @@ where
 		Reference<'a, M, BitSlice<T, O>>: Default,
 		Reference<'a, M, BitSlice<T::Unalias, O>>:
 			TryFrom<Reference<'a, M, [T::Unalias]>>,
-	{
-		match self {
-			Self::Enclave(elem) => BitDomain::Enclave(elem.into_bitslice()),
-			Self::Region { head, body, tail } => BitDomain::Region {
-				head: head.map_or_else(
-					Default::default,
-					PartialElement::into_bitslice,
-				),
-				body: body.try_into().unwrap_or_else(|_| {
-					match option_env!("CARGO_PKG_REPOSITORY") {
-						Some(env) => unreachable!(
-							"Construction of a slice with length {} should not \
-							 be possible. If this assumption is outdated, \
-							 please file an issue at {}",
-							(isize::MIN as usize) >> 3,
-							env,
-						),
-						None => unreachable!(
-							"Construction of a slice with length {} should not \
-							 be possible. If this assumption is outdated, \
-							 please consider filing an issue",
-							(isize::MIN as usize) >> 3
-						),
-					}
-				}),
-				tail: tail.map_or_else(
-					Default::default,
-					PartialElement::into_bitslice,
-				),
-			},
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /** Domain constructors.
@@ -536,26 +536,26 @@ where
 	Reference<'a, M, [T::Unalias]>: Debug,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"Domain::<{} {}, {}>::",
-			M::RENDER,
-			any::type_name::<T>(),
-			any::type_name::<O>(),
-		)?;
-		match self {
-			Self::Enclave(elem) => {
-				fmt.debug_tuple("Enclave").field(elem).finish()
-			},
-			Self::Region { head, body, tail } => fmt
-				.debug_struct("Region")
-				.field("head", head)
-				.field("body", body)
-				.field("tail", tail)
-				.finish(),
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -565,9 +565,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		*self
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, O> Iterator for Domain<'_, Const, T, O>
@@ -578,26 +578,26 @@ where
 	type Item = T::Mem;
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		match self {
-			Self::Enclave(elem) => {
-				elem.load_value().tap(|_| *self = Default::default()).into()
-			},
-			Self::Region { head, body, tail } => {
-				if let Some(elem) = head.take() {
-					return elem.load_value().into();
-				}
-				if let Some((elem, rest)) = body.split_first() {
-					*body = rest;
-					return elem.load_value().into();
-				}
-				if let Some(elem) = tail.take() {
-					return elem.load_value().into();
-				}
-				None
-			},
-		}
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> DoubleEndedIterator for Domain<'_, Const, T, O>
@@ -606,26 +606,26 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		match self {
-			Self::Enclave(elem) => {
-				elem.load_value().tap(|_| *self = Default::default()).into()
-			},
-			Self::Region { head, body, tail } => {
-				if let Some(elem) = tail.take() {
-					return elem.load_value().into();
-				}
-				if let Some((elem, rest)) = body.split_last() {
-					*body = rest;
-					return elem.load_value().into();
-				}
-				if let Some(elem) = head.take() {
-					return elem.load_value().into();
-				}
-				None
-			},
-		}
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, O> ExactSizeIterator for Domain<'_, Const, T, O>
@@ -634,14 +634,14 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		match self {
-			Self::Enclave(_) => 1,
-			Self::Region { head, body, tail } => {
-				head.is_some() as usize + body.len() + tail.is_some() as usize
-			},
-		}
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, O> FusedIterator for Domain<'_, Const, T, O>
@@ -778,30 +778,30 @@ where
 	/// referent element may be accessed.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn bounds(&self) -> (BitIdx<T::Mem>, BitEnd<T::Mem>) {
-		(self.head, self.tail)
-	}
+	pub fn bounds(&self) -> (BitIdx<T::Mem>, BitEnd<T::Mem>) { unreachable!() 
+
+}
 
 	/// Gets the bit-mask over all accessible bits.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn mask(&self) -> BitMask<T::Mem> {
-		self.mask
-	}
+	pub fn mask(&self) -> BitMask<T::Mem> { unreachable!() 
+
+}
 
 	/// Converts the partial element into a bit-slice over its governed bits.
 	#[inline]
 	pub fn into_bitslice(self) -> Reference<'a, M, BitSlice<T, O>>
-	where Address<M, BitSlice<T, O>>: Referential<'a> {
-		unsafe {
-			BitSpan::new_unchecked(
-				self.elem,
-				self.head,
-				(self.tail.into_inner() - self.head.into_inner()) as usize,
-			)
-		}
-		.to_bitslice()
-	}
+	where Address<M, BitSlice<T, O>>: Referential<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, O> PartialElement<'a, Mut, T, O>
@@ -838,9 +838,9 @@ where
 	/// The previous value of the governed bits.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn invert(&mut self) -> T::Mem {
-		self.access().invert_bits(self.mask) & self.mask.into_inner()
-	}
+	pub fn invert(&mut self) -> T::Mem { unreachable!() 
+
+}
 
 	/// Clears all bits governed by the partial-element to `0`.
 	///
@@ -849,9 +849,9 @@ where
 	/// The previous value of the governed bits.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn clear(&mut self) -> T::Mem {
-		self.access().clear_bits(self.mask) & self.mask.into_inner()
-	}
+	pub fn clear(&mut self) -> T::Mem { unreachable!() 
+
+}
 
 	/// Sets all bits governed by the partial-element to `1`.
 	///
@@ -860,9 +860,9 @@ where
 	/// The previous value of the governed bits.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn set(&mut self) -> T::Mem {
-		self.access().set_bits(self.mask) & self.mask.into_inner()
-	}
+	pub fn set(&mut self) -> T::Mem { unreachable!() 
+
+}
 
 	/// Produces a reference capable of tolerating other handles viewing the
 	/// same *memory element*.
@@ -881,12 +881,12 @@ where
 	/// Performs a store operation on a partial-element whose bits might be
 	/// observed by another handle.
 	#[inline]
-	pub fn store_value_aliased(&self, value: T::Mem) -> T::Mem {
-		let this = unsafe { &*self.elem.to_const().cast::<T::Access>() };
-		let prev = this.clear_bits(self.mask);
-		this.set_bits(self.mask & value);
-		prev & self.mask.into_inner()
-	}
+	pub fn store_value_aliased(&self, value: T::Mem) -> T::Mem { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -897,9 +897,9 @@ where
 	Address<Const, T>: Referential<'a>,
 {
 	#[inline]
-	fn clone(&self) -> Self {
-		*self
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, M, T, O> Debug for PartialElement<'a, M, T, O>
@@ -909,21 +909,21 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"PartialElement<{} {}, {}>",
-			M::RENDER,
-			any::type_name::<T>(),
-			any::type_name::<O>(),
-		)?;
-		fmt.debug_struct("")
-			.field("elem", &self.load_value())
-			.field("mask", &self.mask.fmt_display())
-			.field("head", &self.head.fmt_display())
-			.field("tail", &self.tail.fmt_display())
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -935,12 +935,12 @@ where
 {
 	#[inline]
 	fn hash<H>(&self, hasher: &mut H)
-	where H: Hasher {
-		self.load_value().hash(hasher);
-		self.mask.hash(hasher);
-		self.head.hash(hasher);
-		self.tail.hash(hasher);
-	}
+	where H: Hasher { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, O> Copy for PartialElement<'_, Const, T, O>

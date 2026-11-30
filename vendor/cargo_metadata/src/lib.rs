@@ -129,14 +129,14 @@ pub struct PackageId {
 }
 
 impl std::fmt::Display for PackageId {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&self.repr, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Helpers for default metadata fields
-fn is_null(value: &serde_json::Value) -> bool {
-    matches!(value, serde_json::Value::Null)
+fn is_null(value: &serde_json::Value) -> bool { unreachable!() 
+
 }
 
 /// Helper to ensure that hashmaps serialize in sorted order, to make
@@ -144,11 +144,11 @@ fn is_null(value: &serde_json::Value) -> bool {
 fn sorted_map<S: Serializer, K: Serialize + Ord, V: Serialize>(
     value: &HashMap<K, V>,
     serializer: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    value
-        .iter()
-        .collect::<BTreeMap<_, _>>()
-        .serialize(serializer)
+) -> std::result::Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
 }
 
 #[derive(Clone, Serialize, Deserialize, Debug)]
@@ -176,30 +176,30 @@ pub struct Metadata {
 
 impl Metadata {
     /// Get the workspace's root package of this metadata instance.
-    pub fn root_package(&self) -> Option<&Package> {
-        match &self.resolve {
-            Some(resolve) => {
-                // if dependencies are resolved, use Cargo's answer
-                let root = resolve.root.as_ref()?;
-                self.packages.iter().find(|pkg| &pkg.id == root)
-            }
-            None => {
-                // if dependencies aren't resolved, check for a root package manually
-                let root_manifest_path = self.workspace_root.join("Cargo.toml");
-                self.packages
-                    .iter()
-                    .find(|pkg| pkg.manifest_path == root_manifest_path)
-            }
-        }
-    }
+    pub fn root_package(&self) -> Option<&Package> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the workspace packages.
-    pub fn workspace_packages(&self) -> Vec<&Package> {
-        self.packages
-            .iter()
-            .filter(|&p| self.workspace_members.contains(&p.id))
-            .collect()
-    }
+    pub fn workspace_packages(&self) -> Vec<&Package> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> std::ops::Index<&'a PackageId> for Metadata {
@@ -397,24 +397,24 @@ pub struct Package {
 
 impl Package {
     /// Full path to the license file if one is present in the manifest
-    pub fn license_file(&self) -> Option<Utf8PathBuf> {
-        self.license_file.as_ref().map(|file| {
-            self.manifest_path
-                .parent()
-                .unwrap_or(&self.manifest_path)
-                .join(file)
-        })
-    }
+    pub fn license_file(&self) -> Option<Utf8PathBuf> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Full path to the readme file if one is present in the manifest
-    pub fn readme(&self) -> Option<Utf8PathBuf> {
-        self.readme.as_ref().map(|file| {
-            self.manifest_path
-                .parent()
-                .unwrap_or(&self.manifest_path)
-                .join(file)
-        })
-    }
+    pub fn readme(&self) -> Option<Utf8PathBuf> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The source of a package such as crates.io.
@@ -427,15 +427,15 @@ pub struct Source {
 
 impl Source {
     /// Returns true if the source is crates.io.
-    pub fn is_crates_io(&self) -> bool {
-        self.repr == "registry+https://github.com/rust-lang/crates.io-index"
-    }
+    pub fn is_crates_io(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Source {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&self.repr, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Serialize, Deserialize, Debug, PartialEq, Eq, Hash)]
@@ -488,39 +488,39 @@ pub struct Target {
 }
 
 impl Target {
-    fn is_kind(&self, name: &str) -> bool {
-        self.kind.iter().any(|kind| kind == name)
-    }
+    fn is_kind(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "lib".
-    pub fn is_lib(&self) -> bool {
-        self.is_kind("lib")
-    }
+    pub fn is_lib(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "bin".
-    pub fn is_bin(&self) -> bool {
-        self.is_kind("bin")
-    }
+    pub fn is_bin(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "example".
-    pub fn is_example(&self) -> bool {
-        self.is_kind("example")
-    }
+    pub fn is_example(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "test".
-    pub fn is_test(&self) -> bool {
-        self.is_kind("test")
-    }
+    pub fn is_test(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "bench".
-    pub fn is_bench(&self) -> bool {
-        self.is_kind("bench")
-    }
+    pub fn is_bench(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if this target is of kind "custom-build".
-    pub fn is_custom_build(&self) -> bool {
-        self.is_kind("custom-build")
-    }
+    pub fn is_custom_build(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The Rust edition
@@ -551,23 +551,23 @@ pub enum Edition {
 
 impl Edition {
     /// Return the string representation of the edition
-    pub fn as_str(&self) -> &'static str {
-        use Edition::*;
-        match self {
-            E2015 => "2015",
-            E2018 => "2018",
-            E2021 => "2021",
-            _E2024 => "2024",
-            _E2027 => "2027",
-            _E2030 => "2030",
-        }
-    }
+    pub fn as_str(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Edition {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Default for Edition {
@@ -629,25 +629,25 @@ impl MetadataCommand {
     /// Path to `cargo` executable.  If not set, this will use the
     /// the `$CARGO` environment variable, and if that is not set, will
     /// simply be `cargo`.
-    pub fn cargo_path(&mut self, path: impl Into<PathBuf>) -> &mut MetadataCommand {
-        self.cargo_path = Some(path.into());
-        self
-    }
+    pub fn cargo_path(&mut self, path: impl Into<PathBuf>) -> &mut MetadataCommand { unreachable!() 
+
+
+}
     /// Path to `Cargo.toml`
     pub fn manifest_path(&mut self, path: impl Into<PathBuf>) -> &mut MetadataCommand {
         self.manifest_path = Some(path.into());
         self
     }
     /// Current directory of the `cargo metadata` process.
-    pub fn current_dir(&mut self, path: impl Into<PathBuf>) -> &mut MetadataCommand {
-        self.current_dir = Some(path.into());
-        self
-    }
+    pub fn current_dir(&mut self, path: impl Into<PathBuf>) -> &mut MetadataCommand { unreachable!() 
+
+
+}
     /// Output information only about workspace members and don't fetch dependencies.
-    pub fn no_deps(&mut self) -> &mut MetadataCommand {
-        self.no_deps = true;
-        self
-    }
+    pub fn no_deps(&mut self) -> &mut MetadataCommand { unreachable!() 
+
+
+}
     /// Which features to include.
     ///
     /// Call this multiple times to specify advanced feature configurations:
@@ -686,26 +686,26 @@ impl MetadataCommand {
     ///     // ...
     ///     # ;
     /// ```
-    pub fn features(&mut self, features: CargoOpt) -> &mut MetadataCommand {
-        match features {
-            CargoOpt::SomeFeatures(features) => self.features.extend(features),
-            CargoOpt::NoDefaultFeatures => {
-                assert!(
-                    !self.no_default_features,
-                    "Do not supply CargoOpt::NoDefaultFeatures more than once!"
-                );
-                self.no_default_features = true;
-            }
-            CargoOpt::AllFeatures => {
-                assert!(
-                    !self.all_features,
-                    "Do not supply CargoOpt::AllFeatures more than once!"
-                );
-                self.all_features = true;
-            }
-        }
-        self
-    }
+    pub fn features(&mut self, features: CargoOpt) -> &mut MetadataCommand { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Arbitrary command line flags to pass to `cargo`.  These will be added
     /// to the end of the command line invocation.
     pub fn other_options(&mut self, options: impl Into<Vec<String>>) -> &mut MetadataCommand {
@@ -734,16 +734,16 @@ impl MetadataCommand {
         &mut self,
         key: K,
         val: V,
-    ) -> &mut MetadataCommand {
-        self.env.insert(key.into(), val.into());
-        self
-    }
+    ) -> &mut MetadataCommand { unreachable!() 
+
+
+}
 
     /// Set whether to show stderr
-    pub fn verbose(&mut self, verbose: bool) -> &mut MetadataCommand {
-        self.verbose = verbose;
-        self
-    }
+    pub fn verbose(&mut self, verbose: bool) -> &mut MetadataCommand { unreachable!() 
+
+
+}
 
     /// Builds a command for `cargo metadata`.  This is the first
     /// part of the work of `exec`.

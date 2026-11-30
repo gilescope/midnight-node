@@ -16,22 +16,22 @@ impl ConfigBuilder<ServerConfig, WantsVerifier> {
     pub fn with_client_cert_verifier(
         self,
         client_cert_verifier: Arc<dyn ClientCertVerifier>,
-    ) -> ConfigBuilder<ServerConfig, WantsServerCert> {
-        ConfigBuilder {
-            state: WantsServerCert {
-                versions: self.state.versions,
-                verifier: client_cert_verifier,
-            },
-            provider: self.provider,
-            time_provider: self.time_provider,
-            side: PhantomData,
-        }
-    }
+    ) -> ConfigBuilder<ServerConfig, WantsServerCert> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Disable client authentication.
-    pub fn with_no_client_auth(self) -> ConfigBuilder<ServerConfig, WantsServerCert> {
-        self.with_client_cert_verifier(Arc::new(NoClientAuth))
-    }
+    pub fn with_no_client_auth(self) -> ConfigBuilder<ServerConfig, WantsServerCert> { unreachable!() 
+
+}
 }
 
 /// A config builder state where the caller must supply how to provide a server certificate to
@@ -66,10 +66,10 @@ impl ConfigBuilder<ServerConfig, WantsServerCert> {
         self,
         cert_chain: Vec<CertificateDer<'static>>,
         key_der: PrivateKeyDer<'static>,
-    ) -> Result<ServerConfig, Error> {
-        let certified_key = CertifiedKey::from_der(cert_chain, key_der, self.crypto_provider())?;
-        Ok(self.with_cert_resolver(Arc::new(SingleCertAndKey::from(certified_key))))
-    }
+    ) -> Result<ServerConfig, Error> { unreachable!() 
+
+
+}
 
     /// Sets a single certificate chain, matching private key and optional OCSP
     /// response.  This certificate and key is used for all
@@ -89,45 +89,45 @@ impl ConfigBuilder<ServerConfig, WantsServerCert> {
         cert_chain: Vec<CertificateDer<'static>>,
         key_der: PrivateKeyDer<'static>,
         ocsp: Vec<u8>,
-    ) -> Result<ServerConfig, Error> {
-        let mut certified_key =
-            CertifiedKey::from_der(cert_chain, key_der, self.crypto_provider())?;
-        if !ocsp.is_empty() {
-            certified_key.ocsp = Some(ocsp);
-        }
-        Ok(self.with_cert_resolver(Arc::new(SingleCertAndKey::from(certified_key))))
-    }
+    ) -> Result<ServerConfig, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets a custom [`ResolvesServerCert`].
-    pub fn with_cert_resolver(self, cert_resolver: Arc<dyn ResolvesServerCert>) -> ServerConfig {
-        #[cfg(feature = "tls12")]
-        let require_ems = self.provider.fips();
+    pub fn with_cert_resolver(self, cert_resolver: Arc<dyn ResolvesServerCert>) -> ServerConfig { unreachable!() 
 
-        ServerConfig {
-            provider: self.provider,
-            verifier: self.state.verifier,
-            cert_resolver,
-            ignore_client_order: false,
-            max_fragment_size: None,
-            #[cfg(feature = "std")]
-            session_storage: handy::ServerSessionMemoryCache::new(256),
-            #[cfg(not(feature = "std"))]
-            session_storage: Arc::new(handy::NoServerSessionStorage {}),
-            ticketer: Arc::new(handy::NeverProducesTickets {}),
-            alpn_protocols: Vec::new(),
-            versions: self.state.versions,
-            key_log: Arc::new(NoKeyLog {}),
-            enable_secret_extraction: false,
-            max_early_data_size: 0,
-            send_half_rtt_data: false,
-            send_tls13_tickets: 2,
-            max_tls13_tickets: 0,
-            #[cfg(feature = "tls12")]
-            require_ems,
-            time_provider: self.time_provider,
-            cert_compressors: compress::default_cert_compressors().to_vec(),
-            cert_compression_cache: Arc::new(compress::CompressionCache::default()),
-            cert_decompressors: compress::default_cert_decompressors().to_vec(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

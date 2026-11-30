@@ -148,18 +148,18 @@ impl Upgraded {
     ///
     /// On success, returns the downcasted parts. On error, returns the
     /// `Upgraded` back.
-    pub fn downcast<T: Read + Write + Unpin + 'static>(self) -> Result<Parts<T>, Self> {
-        let (io, buf) = self.io.into_inner();
-        match io.__hyper_downcast() {
-            Ok(t) => Ok(Parts {
-                io: *t,
-                read_buf: buf,
-            }),
-            Err(io) => Err(Upgraded {
-                io: Rewind::new_buffered(io, buf),
-            }),
-        }
-    }
+    pub fn downcast<T: Read + Write + Unpin + 'static>(self) -> Result<Parts<T>, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Read for Upgraded {
@@ -185,9 +185,9 @@ impl Write for Upgraded {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        Pin::new(&mut self.io).poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         Pin::new(&mut self.io).poll_flush(cx)
@@ -197,15 +197,15 @@ impl Write for Upgraded {
         Pin::new(&mut self.io).poll_shutdown(cx)
     }
 
-    fn is_write_vectored(&self) -> bool {
-        self.io.is_write_vectored()
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Upgraded {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Upgraded").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl OnUpgrade =====
@@ -241,9 +241,9 @@ impl Future for OnUpgrade {
 }
 
 impl fmt::Debug for OnUpgrade {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OnUpgrade").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl Pending =====
@@ -261,11 +261,11 @@ impl Pending {
     #[cfg(feature = "http1")]
     /// Don't fulfill the pending Upgrade, but instead signal that
     /// upgrades are handled manually.
-    pub(super) fn manual(self) {
-        #[cfg(any(feature = "http1", feature = "http2"))]
-        trace!("pending upgrade handled manually");
-        let _ = self.tx.send(Err(crate::Error::new_user_manual_upgrade()));
-    }
+    pub(super) fn manual(self) { unreachable!() 
+
+
+
+}
 }
 
 // ===== impl UpgradeExpected =====
@@ -296,22 +296,22 @@ pub(super) trait Io: Read + Write + Unpin + 'static {
 impl<T: Read + Write + Unpin + 'static> Io for T {}
 
 impl dyn Io + Send {
-    fn __hyper_is<T: Io>(&self) -> bool {
-        let t = TypeId::of::<T>();
-        self.__hyper_type_id() == t
-    }
+    fn __hyper_is<T: Io>(&self) -> bool { unreachable!() 
 
-    fn __hyper_downcast<T: Io>(self: Box<Self>) -> Result<Box<T>, Box<Self>> {
-        if self.__hyper_is::<T>() {
-            // Taken from `std::error::Error::downcast()`.
-            unsafe {
-                let raw: *mut dyn Io = Box::into_raw(self);
-                Ok(Box::from_raw(raw as *mut T))
-            }
-        } else {
-            Err(self)
-        }
-    }
+
+}
+
+    fn __hyper_downcast<T: Io>(self: Box<Self>) -> Result<Box<T>, Box<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod sealed {
@@ -330,11 +330,11 @@ mod sealed {
     }
 
     impl<B> CanUpgrade for &'_ mut http::Request<B> {
-        fn on_upgrade(self) -> OnUpgrade {
-            self.extensions_mut()
-                .remove::<OnUpgrade>()
-                .unwrap_or_else(OnUpgrade::none)
-        }
+        fn on_upgrade(self) -> OnUpgrade { unreachable!() 
+
+
+
+}
     }
 
     impl<B> CanUpgrade for http::Response<B> {
@@ -346,11 +346,11 @@ mod sealed {
     }
 
     impl<B> CanUpgrade for &'_ mut http::Response<B> {
-        fn on_upgrade(self) -> OnUpgrade {
-            self.extensions_mut()
-                .remove::<OnUpgrade>()
-                .unwrap_or_else(OnUpgrade::none)
-        }
+        fn on_upgrade(self) -> OnUpgrade { unreachable!() 
+
+
+
+}
     }
 }
 

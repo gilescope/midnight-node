@@ -96,9 +96,9 @@ impl Reg {
 }
 
 impl core::fmt::Display for Reg {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        fmt.write_str(self.name())
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 macro_rules! impl_regs {
@@ -180,9 +180,9 @@ pub enum RegIndex {
 
 impl From<RegIndex> for Reg {
     #[inline]
-    fn from(reg: RegIndex) -> Reg {
-        reg.into_reg()
-    }
+    fn from(reg: RegIndex) -> Reg { unreachable!() 
+
+}
 }
 
 impl RegIndex {
@@ -236,10 +236,10 @@ impl RegIndex {
 }
 
 impl core::fmt::Display for RegIndex {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let reg: Reg = (*self).into();
-        reg.fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -249,13 +249,13 @@ pub enum SegReg {
 }
 
 impl core::fmt::Display for SegReg {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let name = match *self {
-            Self::fs => "fs",
-            Self::gs => "gs",
-        };
-        fmt.write_str(name)
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -318,81 +318,81 @@ impl MemOp {
 }
 
 impl core::fmt::Display for MemOp {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let (segment, base, index, offset_reg_size, offset) = match self.simplify() {
-            MemOp::BaseOffset(segment, reg_size, base, offset) => (segment, Some((reg_size, base)), None, reg_size, offset),
-            MemOp::BaseIndexScaleOffset(segment, reg_size, base, index, scale, offset) => {
-                (segment, Some((reg_size, base)), Some((reg_size, index, scale)), reg_size, offset)
-            }
-            MemOp::IndexScaleOffset(segment, reg_size, index, scale, offset) => {
-                (segment, None, Some((reg_size, index, scale)), reg_size, offset)
-            }
-            MemOp::Offset(segment, reg_size, offset) => (segment, None, None, reg_size, offset),
-            MemOp::RipRelative(segment, offset) => {
-                fmt.write_str("[")?;
-                if let Some(segment) = segment {
-                    fmt.write_fmt(core::format_args!("{}:", segment))?;
-                }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-                fmt.write_str("rip")?;
-                if offset != 0 {
-                    if offset > 0 {
-                        fmt.write_fmt(core::format_args!("+0x{:x}", offset))?;
-                    } else {
-                        fmt.write_fmt(core::format_args!("-0x{:x}", -i64::from(offset)))?;
-                    }
-                }
 
-                return fmt.write_str("]");
-            }
-        };
 
-        fmt.write_str("[")?;
-        if let Some(segment) = segment {
-            fmt.write_fmt(core::format_args!("{}:", segment))?;
-        }
 
-        if let Some((reg_size, base)) = base {
-            base.name_from(reg_size).fmt(fmt)?;
-        }
 
-        if let Some((reg_size, index, scale)) = index {
-            if base.is_some() {
-                fmt.write_str("+")?;
-            }
 
-            index.name_from(reg_size).fmt(fmt)?;
-            match scale {
-                Scale::x1 if base.is_some() => {}
-                Scale::x1 => fmt.write_str("*1")?,
-                Scale::x2 => fmt.write_str("*2")?,
-                Scale::x4 => fmt.write_str("*4")?,
-                Scale::x8 => fmt.write_str("*8")?,
-            }
-        }
 
-        if offset != 0 || (base.is_none() && index.is_none()) {
-            if base.is_some() || index.is_some() {
-                if offset > 0 {
-                    fmt.write_fmt(core::format_args!("+0x{:x}", offset))?;
-                } else if offset_reg_size == RegSize::R32 {
-                    if let Some(offset) = offset.checked_neg() {
-                        fmt.write_fmt(core::format_args!("-0x{:x}", offset))?;
-                    } else {
-                        fmt.write_fmt(core::format_args!("-0x{:x}", offset as u32))?;
-                    }
-                } else {
-                    fmt.write_fmt(core::format_args!("-0x{:x}", -i64::from(offset)))?;
-                }
-            } else if offset_reg_size == RegSize::R32 {
-                fmt.write_fmt(core::format_args!("0x{:x}", offset))?;
-            } else {
-                fmt.write_fmt(core::format_args!("0x{:x}", i64::from(offset)))?;
-            }
-        }
 
-        fmt.write_str("]")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RegMem {
@@ -429,23 +429,23 @@ impl RegMem {
 
 impl From<Reg> for RegMem {
     #[inline]
-    fn from(reg: Reg) -> Self {
-        RegMem::Reg(reg)
-    }
+    fn from(reg: Reg) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RegIndex> for RegMem {
     #[inline]
-    fn from(reg: RegIndex) -> Self {
-        RegMem::Reg(reg.into())
-    }
+    fn from(reg: RegIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MemOp> for RegMem {
     #[inline]
-    fn from(mem: MemOp) -> Self {
-        RegMem::Mem(mem)
-    }
+    fn from(mem: MemOp) -> Self { unreachable!() 
+
+}
 }
 
 struct Inst {
@@ -719,15 +719,15 @@ impl Inst {
     }
 
     #[inline]
-    fn encode(mut self, flags: EncodeFlags) -> InstBuf {
-        if flags.force_rex {
-            self.rex |= REX;
-        }
+    fn encode(mut self, flags: EncodeFlags) -> InstBuf { unreachable!() 
 
-        let mut enc = InstBuf::new();
-        self.encode_into(&mut enc);
-        enc
-    }
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn encode_into(self, buf: &mut InstBuf) {
@@ -956,36 +956,36 @@ pub mod addr {
         type Output = (Reg, i32);
 
         #[inline]
-        fn add(self, offset: i32) -> Self::Output {
-            (self, offset)
-        }
+        fn add(self, offset: i32) -> Self::Output { unreachable!() 
+
+}
     }
 
     impl core::ops::Add<i32> for RegIndex {
         type Output = (RegIndex, i32);
 
         #[inline]
-        fn add(self, offset: i32) -> Self::Output {
-            (self, offset)
-        }
+        fn add(self, offset: i32) -> Self::Output { unreachable!() 
+
+}
     }
 
     impl core::ops::Sub<i32> for Reg {
         type Output = (Reg, i32);
 
         #[inline]
-        fn sub(self, offset: i32) -> Self::Output {
-            (self, -offset)
-        }
+        fn sub(self, offset: i32) -> Self::Output { unreachable!() 
+
+}
     }
 
     impl core::ops::Sub<i32> for RegIndex {
         type Output = (RegIndex, i32);
 
         #[inline]
-        fn sub(self, offset: i32) -> Self::Output {
-            (self, -offset)
-        }
+        fn sub(self, offset: i32) -> Self::Output { unreachable!() 
+
+}
     }
 
     pub trait IntoMemOp {
@@ -996,125 +996,125 @@ pub mod addr {
     impl IntoMemOp for Reg {
         #[doc(hidden)]
         #[inline]
-        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp {
-            MemOp::BaseOffset(segment, reg_size, self, 0)
-        }
+        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp { unreachable!() 
+
+}
     }
 
     impl IntoMemOp for RegIndex {
         #[doc(hidden)]
         #[inline]
-        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp {
-            MemOp::BaseOffset(segment, reg_size, self.into(), 0)
-        }
+        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp { unreachable!() 
+
+}
     }
 
     impl IntoMemOp for (Reg, i32) {
         #[doc(hidden)]
         #[inline]
-        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp {
-            MemOp::BaseOffset(segment, reg_size, self.0, self.1)
-        }
+        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp { unreachable!() 
+
+}
     }
 
     impl IntoMemOp for (RegIndex, i32) {
         #[doc(hidden)]
         #[inline]
-        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp {
-            MemOp::BaseOffset(segment, reg_size, self.0.into(), self.1)
-        }
+        fn into_mem_op(self, segment: Option<SegReg>, reg_size: RegSize) -> MemOp { unreachable!() 
+
+}
     }
 
     #[inline]
-    pub fn reg_indirect(reg_size: RegSize, op: impl IntoMemOp) -> MemOp {
-        op.into_mem_op(None, reg_size)
-    }
+    pub fn reg_indirect(reg_size: RegSize, op: impl IntoMemOp) -> MemOp { unreachable!() 
+
+}
 
     #[inline]
-    pub fn abs(reg_size: RegSize, offset: i32) -> MemOp {
-        MemOp::Offset(None, reg_size, offset)
-    }
+    pub fn abs(reg_size: RegSize, offset: i32) -> MemOp { unreachable!() 
+
+}
 
     #[inline]
-    pub fn base_index(reg_size: RegSize, base: impl Into<Reg>, index: RegIndex) -> MemOp {
-        MemOp::BaseIndexScaleOffset(None, reg_size, base.into(), index, Scale::x1, 0)
-    }
+    pub fn base_index(reg_size: RegSize, base: impl Into<Reg>, index: RegIndex) -> MemOp { unreachable!() 
+
+}
 
     impl From<(RegSize, Reg, Reg)> for Operands {
         #[inline]
-        fn from((reg_size, dst, src): (RegSize, Reg, Reg)) -> Self {
-            Self::RegMem_Reg(reg_size.into(), RegMem::Reg(dst), src)
-        }
+        fn from((reg_size, dst, src): (RegSize, Reg, Reg)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(RegSize, RegIndex, RegIndex)> for Operands {
         #[inline]
-        fn from((reg_size, dst, src): (RegSize, RegIndex, RegIndex)) -> Self {
-            Self::RegMem_Reg(reg_size.into(), RegMem::Reg(dst.into()), src.into())
-        }
+        fn from((reg_size, dst, src): (RegSize, RegIndex, RegIndex)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(RegSize, MemOp, RegIndex)> for Operands {
         #[inline]
-        fn from((reg_size, dst, src): (RegSize, MemOp, RegIndex)) -> Self {
-            Self::RegMem_Reg(reg_size.into(), RegMem::Mem(dst), src.into())
-        }
+        fn from((reg_size, dst, src): (RegSize, MemOp, RegIndex)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(RegSize, Reg, MemOp)> for Operands {
         #[inline]
-        fn from((reg_size, dst, src): (RegSize, Reg, MemOp)) -> Self {
-            Self::Reg_RegMem(reg_size.into(), dst, src.into())
-        }
+        fn from((reg_size, dst, src): (RegSize, Reg, MemOp)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(RegSize, RegIndex, MemOp)> for Operands {
         #[inline]
-        fn from((reg_size, dst, src): (RegSize, RegIndex, MemOp)) -> Self {
-            Self::Reg_RegMem(reg_size.into(), dst.into(), src.into())
-        }
+        fn from((reg_size, dst, src): (RegSize, RegIndex, MemOp)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(Reg, ImmKind)> for Operands {
         #[inline]
-        fn from((dst, imm): (Reg, ImmKind)) -> Self {
-            Self::RegMem_Imm(RegMem::Reg(dst), imm)
-        }
+        fn from((dst, imm): (Reg, ImmKind)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(RegIndex, ImmKind)> for Operands {
         #[inline]
-        fn from((dst, imm): (RegIndex, ImmKind)) -> Self {
-            Self::RegMem_Imm(RegMem::Reg(dst.into()), imm)
-        }
+        fn from((dst, imm): (RegIndex, ImmKind)) -> Self { unreachable!() 
+
+}
     }
 
     impl From<(MemOp, ImmKind)> for Operands {
         #[inline]
-        fn from((dst, imm): (MemOp, ImmKind)) -> Self {
-            Self::RegMem_Imm(RegMem::Mem(dst), imm)
-        }
+        fn from((dst, imm): (MemOp, ImmKind)) -> Self { unreachable!() 
+
+}
     }
 
     #[inline]
-    pub fn imm8(value: u8) -> ImmKind {
-        ImmKind::I8(value)
-    }
+    pub fn imm8(value: u8) -> ImmKind { unreachable!() 
+
+}
 
     #[inline]
-    pub fn imm16(value: u16) -> ImmKind {
-        ImmKind::I16(value)
-    }
+    pub fn imm16(value: u16) -> ImmKind { unreachable!() 
+
+}
 
     #[inline]
-    pub fn imm32(value: u32) -> ImmKind {
-        ImmKind::I32(value)
-    }
+    pub fn imm32(value: u32) -> ImmKind { unreachable!() 
+
+}
 
     #[inline]
-    pub fn imm64(value: i32) -> ImmKind {
-        ImmKind::I64(value)
-    }
+    pub fn imm64(value: i32) -> ImmKind { unreachable!() 
+
+}
 }
 
 pub mod inst {
@@ -1147,9 +1147,9 @@ pub mod inst {
     where
         T: InstructionT,
     {
-        fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-            self.0.fmt(fmt)
-        }
+        fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
     }
 
     #[inline(always)]
@@ -1229,37 +1229,37 @@ pub mod inst {
         }
     }
 
-    fn display_with_operands(fmt: &mut core::fmt::Formatter, inst_name: &str, operands: Operands) -> core::fmt::Result {
-        fmt.write_str(inst_name)?;
-        fmt.write_str(" ")?;
+    fn display_with_operands(fmt: &mut core::fmt::Formatter, inst_name: &str, operands: Operands) -> core::fmt::Result { unreachable!() 
 
-        match operands {
-            Operands::RegMem_Reg(reg_size, dst, src) => match dst {
-                RegMem::Mem(mem) => fmt.write_fmt(core::format_args!("{}, {}", mem, src.name_from_size(reg_size))),
-                RegMem::Reg(reg) => fmt.write_fmt(core::format_args!(
-                    "{}, {}",
-                    reg.name_from_size(reg_size),
-                    src.name_from_size(reg_size)
-                )),
-            },
-            Operands::Reg_RegMem(reg_size, dst, src) => match src {
-                RegMem::Mem(mem) => fmt.write_fmt(core::format_args!("{}, {}", dst.name_from_size(reg_size), mem)),
-                RegMem::Reg(reg) => fmt.write_fmt(core::format_args!(
-                    "{}, {}",
-                    dst.name_from_size(reg_size),
-                    reg.name_from_size(reg_size)
-                )),
-            },
-            Operands::RegMem_Imm(dst, imm) => {
-                if matches!(dst, RegMem::Mem(..)) {
-                    fmt.write_str(imm.size().name())?;
-                    fmt.write_str(" ")?;
-                }
 
-                fmt.write_fmt(core::format_args!("{}, {imm}", dst.display_without_prefix(imm.size())))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     impl_inst! { |self, fmt|
         ud2() =>
@@ -2107,24 +2107,24 @@ pub enum Size {
 }
 
 impl Size {
-    fn name(self) -> &'static str {
-        match self {
-            Size::U8 => "byte",
-            Size::U16 => "word",
-            Size::U32 => "dword",
-            Size::U64 => "qword",
-        }
-    }
+    fn name(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<RegSize> for Size {
     #[inline]
-    fn from(reg_size: RegSize) -> Size {
-        match reg_size {
-            RegSize::R32 => Size::U32,
-            RegSize::R64 => Size::U64,
-        }
-    }
+    fn from(reg_size: RegSize) -> Size { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -2145,14 +2145,14 @@ pub enum ImmKind {
 }
 
 impl core::fmt::Display for ImmKind {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        match *self {
-            ImmKind::I64(value) => fmt.write_fmt(core::format_args!("0x{:x}", i64::from(value))),
-            ImmKind::I32(value) => fmt.write_fmt(core::format_args!("0x{:x}", value)),
-            ImmKind::I16(value) => fmt.write_fmt(core::format_args!("0x{:x}", value)),
-            ImmKind::I8(value) => fmt.write_fmt(core::format_args!("0x{:x}", value)),
-        }
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ImmKind {

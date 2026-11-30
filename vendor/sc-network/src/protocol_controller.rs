@@ -136,9 +136,9 @@ pub enum Message {
 pub struct IncomingIndex(pub u64);
 
 impl From<u64> for IncomingIndex {
-	fn from(val: u64) -> Self {
-		Self(val)
-	}
+	fn from(val: u64) -> Self { unreachable!() 
+
+}
 }
 
 /// External API actions.
@@ -209,9 +209,9 @@ impl ProtocolHandle {
 
 	/// Disconnect peer. You should remove the `PeerId` from the `PeerStore` first
 	/// to not connect to the peer again during the next slot allocation.
-	pub fn disconnect_peer(&self, peer_id: PeerId) {
-		let _ = self.actions_tx.unbounded_send(Action::DisconnectPeer(peer_id));
-	}
+	pub fn disconnect_peer(&self, peer_id: PeerId) { unreachable!() 
+
+}
 
 	/// Get the list of reserved peers.
 	pub fn reserved_peers(&self, pending_response: oneshot::Sender<Vec<PeerId>>) {
@@ -261,9 +261,9 @@ impl PeerState {
 }
 
 impl Default for PeerState {
-	fn default() -> PeerState {
-		PeerState::NotConnected
-	}
+	fn default() -> PeerState { unreachable!() 
+
+}
 }
 
 /// Worker side of [`ProtocolHandle`] responsible for all the logic.

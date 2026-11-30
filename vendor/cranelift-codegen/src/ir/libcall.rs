@@ -71,58 +71,58 @@ impl fmt::Display for LibCall {
 impl FromStr for LibCall {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "Probestack" => Ok(Self::Probestack),
-            "CeilF32" => Ok(Self::CeilF32),
-            "CeilF64" => Ok(Self::CeilF64),
-            "FloorF32" => Ok(Self::FloorF32),
-            "FloorF64" => Ok(Self::FloorF64),
-            "TruncF32" => Ok(Self::TruncF32),
-            "TruncF64" => Ok(Self::TruncF64),
-            "NearestF32" => Ok(Self::NearestF32),
-            "NearestF64" => Ok(Self::NearestF64),
-            "FmaF32" => Ok(Self::FmaF32),
-            "FmaF64" => Ok(Self::FmaF64),
-            "Memcpy" => Ok(Self::Memcpy),
-            "Memset" => Ok(Self::Memset),
-            "Memmove" => Ok(Self::Memmove),
-            "Memcmp" => Ok(Self::Memcmp),
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-            "ElfTlsGetAddr" => Ok(Self::ElfTlsGetAddr),
-            "ElfTlsGetOffset" => Ok(Self::ElfTlsGetOffset),
 
-            "X86Pshufb" => Ok(Self::X86Pshufb),
-            _ => Err(()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl LibCall {
     /// Get a list of all known `LibCall`'s.
-    pub fn all_libcalls() -> &'static [LibCall] {
-        use LibCall::*;
-        &[
-            Probestack,
-            CeilF32,
-            CeilF64,
-            FloorF32,
-            FloorF64,
-            TruncF32,
-            TruncF64,
-            NearestF32,
-            NearestF64,
-            FmaF32,
-            FmaF64,
-            Memcpy,
-            Memset,
-            Memmove,
-            Memcmp,
-            ElfTlsGetAddr,
-            ElfTlsGetOffset,
-            X86Pshufb,
-        ]
-    }
+    pub fn all_libcalls() -> &'static [LibCall] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a [Signature] for the function targeted by this [LibCall].
     pub fn signature(&self, call_conv: CallConv, pointer_type: Type) -> Signature {
@@ -186,25 +186,25 @@ impl LibCall {
 /// Get a function reference for the probestack function in `func`.
 ///
 /// If there is an existing reference, use it, otherwise make a new one.
-pub fn get_probestack_funcref(func: &mut Function) -> Option<FuncRef> {
-    find_funcref(LibCall::Probestack, func)
+pub fn get_probestack_funcref(func: &mut Function) -> Option<FuncRef> { unreachable!() 
+
 }
 
 /// Get the existing function reference for `libcall` in `func` if it exists.
-fn find_funcref(libcall: LibCall, func: &Function) -> Option<FuncRef> {
-    // We're assuming that all libcall function decls are at the end.
-    // If we get this wrong, worst case we'll have duplicate libcall decls which is harmless.
-    for (fref, func_data) in func.dfg.ext_funcs.iter().rev() {
-        match func_data.name {
-            ExternalName::LibCall(lc) => {
-                if lc == libcall {
-                    return Some(fref);
-                }
-            }
-            _ => break,
-        }
-    }
-    None
+fn find_funcref(libcall: LibCall, func: &Function) -> Option<FuncRef> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

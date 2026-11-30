@@ -69,9 +69,9 @@ impl<'i, R: RuleType> FlatPairs<'i, R> {
     /// assert_eq!(tokens.len(), 2);
     /// ```
     #[inline]
-    pub fn tokens(self) -> Tokens<'i, R> {
-        tokens::new(self.queue, self.input, self.start, self.end)
-    }
+    pub fn tokens(self) -> Tokens<'i, R> { unreachable!() 
+
+}
 
     fn next_start(&mut self) {
         self.start += 1;
@@ -81,13 +81,13 @@ impl<'i, R: RuleType> FlatPairs<'i, R> {
         }
     }
 
-    fn next_start_from_end(&mut self) {
-        self.end -= 1;
+    fn next_start_from_end(&mut self) { unreachable!() 
 
-        while self.end >= self.start && !self.is_start(self.end) {
-            self.end -= 1;
-        }
-    }
+
+
+
+
+}
 
     fn is_start(&self, index: usize) -> bool {
         match self.queue[index] {
@@ -130,42 +130,42 @@ impl<'i, R: RuleType> Iterator for FlatPairs<'i, R> {
 }
 
 impl<R: RuleType> DoubleEndedIterator for FlatPairs<'_, R> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if self.end <= self.start {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        self.next_start_from_end();
 
-        let pair = pair::new(
-            Rc::clone(&self.queue),
-            self.input,
-            Rc::clone(&self.line_index),
-            self.end,
-        );
 
-        Some(pair)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: RuleType> fmt::Debug for FlatPairs<'_, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FlatPairs")
-            .field("pairs", &self.clone().collect::<Vec<_>>())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'i, R: Clone> Clone for FlatPairs<'i, R> {
-    fn clone(&self) -> FlatPairs<'i, R> {
-        FlatPairs {
-            queue: Rc::clone(&self.queue),
-            input: self.input,
-            line_index: Rc::clone(&self.line_index),
-            start: self.start,
-            end: self.end,
-        }
-    }
+    fn clone(&self) -> FlatPairs<'i, R> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

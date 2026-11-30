@@ -178,11 +178,11 @@ mod benchmarks {
         bench_any(b, super::SECP384R1);
     }
 
-    fn bench_any(b: &mut test::Bencher, kxg: &dyn super::SupportedKxGroup) {
-        b.iter(|| {
-            let akx = kxg.start().unwrap();
-            let pub_key = akx.pub_key().to_vec();
-            test::black_box(akx.complete(&pub_key).unwrap());
-        });
-    }
+    fn bench_any(b: &mut test::Bencher, kxg: &dyn super::SupportedKxGroup) { unreachable!() 
+
+
+
+
+
+}
 }

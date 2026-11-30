@@ -32,9 +32,9 @@ use std::{
 pub struct UpgradeCollec<T>(pub Vec<T>);
 
 impl<T> From<Vec<T>> for UpgradeCollec<T> {
-	fn from(list: Vec<T>) -> Self {
-		Self(list)
-	}
+	fn from(list: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> FromIterator<T> for UpgradeCollec<T> {

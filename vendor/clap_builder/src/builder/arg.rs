@@ -281,15 +281,15 @@ impl Arg {
     /// assert_eq!(m.get_one::<String>("test").unwrap(), "cool");
     /// ```
     #[must_use]
-    pub fn short_alias(mut self, name: impl IntoResettable<char>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            debug_assert!(name != '-', "short alias name cannot be `-`");
-            self.short_aliases.push((name, false));
-        } else {
-            self.short_aliases.clear();
-        }
-        self
-    }
+    pub fn short_alias(mut self, name: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add aliases, which function as hidden long flags.
     ///
@@ -314,11 +314,11 @@ impl Arg {
     /// assert_eq!(m.get_flag("test"), true);
     /// ```
     #[must_use]
-    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        self.aliases
-            .extend(names.into_iter().map(|x| (x.into(), false)));
-        self
-    }
+    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Add aliases, which functions as a hidden short flag.
     ///
@@ -343,13 +343,13 @@ impl Arg {
     /// assert_eq!(m.get_flag("test"), true);
     /// ```
     #[must_use]
-    pub fn short_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self {
-        for s in names {
-            debug_assert!(s != '-', "short alias name cannot be `-`");
-            self.short_aliases.push((s, false));
-        }
-        self
-    }
+    pub fn short_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add an alias, which functions as a visible long flag.
     ///
@@ -372,14 +372,14 @@ impl Arg {
     /// ```
     /// [`Command::alias`]: Arg::alias()
     #[must_use]
-    pub fn visible_alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.aliases.push((name, true));
-        } else {
-            self.aliases.clear();
-        }
-        self
-    }
+    pub fn visible_alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add an alias, which functions as a visible short flag.
     ///
@@ -401,15 +401,15 @@ impl Arg {
     /// assert_eq!(m.get_one::<String>("test").unwrap(), "coffee");
     /// ```
     #[must_use]
-    pub fn visible_short_alias(mut self, name: impl IntoResettable<char>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            debug_assert!(name != '-', "short alias name cannot be `-`");
-            self.short_aliases.push((name, true));
-        } else {
-            self.short_aliases.clear();
-        }
-        self
-    }
+    pub fn visible_short_alias(mut self, name: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add aliases, which function as visible long flags.
     ///
@@ -432,11 +432,11 @@ impl Arg {
     /// ```
     /// [`Command::aliases`]: Arg::aliases()
     #[must_use]
-    pub fn visible_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self {
-        self.aliases
-            .extend(names.into_iter().map(|n| (n.into(), true)));
-        self
-    }
+    pub fn visible_aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Add aliases, which function as visible short flags.
     ///
@@ -458,13 +458,13 @@ impl Arg {
     /// assert_eq!(m.get_flag("test"), true);
     /// ```
     #[must_use]
-    pub fn visible_short_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self {
-        for n in names {
-            debug_assert!(n != '-', "short alias name cannot be `-`");
-            self.short_aliases.push((n, true));
-        }
-        self
-    }
+    pub fn visible_short_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Specifies the index of a positional argument **starting at** 1.
     ///
@@ -577,13 +577,13 @@ impl Arg {
     /// assert_eq!(trail, ["arg1", "-r", "val1"]);
     /// ```
     /// [`Arg::num_args(..)`]: crate::Arg::num_args()
-    pub fn trailing_var_arg(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::TrailingVarArg)
-        } else {
-            self.unset_setting(ArgSettings::TrailingVarArg)
-        }
-    }
+    pub fn trailing_var_arg(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// This arg is the last, or final, positional argument (i.e. has the highest
     /// index) and is *only* able to be accessed via the `--` syntax (i.e. `$ prog args --
@@ -686,13 +686,13 @@ impl Arg {
     /// [`UnknownArgument`]: crate::error::ErrorKind::UnknownArgument
     #[inline]
     #[must_use]
-    pub fn last(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::Last)
-        } else {
-            self.unset_setting(ArgSettings::Last)
-        }
-    }
+    pub fn last(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Specifies that the argument must be present.
     ///
@@ -866,13 +866,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn exclusive(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::Exclusive)
-        } else {
-            self.unset_setting(ArgSettings::Exclusive)
-        }
-    }
+    pub fn exclusive(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Specifies that an argument can be matched to all child [`Subcommand`]s.
     ///
@@ -944,10 +944,10 @@ impl Arg {
     /// Extend [`Arg`] with [`ArgExt`] data
     #[cfg(feature = "unstable-ext")]
     #[allow(clippy::should_implement_trait)]
-    pub fn add<T: ArgExt + Extension>(mut self, tagged: T) -> Self {
-        self.ext.set(tagged);
-        self
-    }
+    pub fn add<T: ArgExt + Extension>(mut self, tagged: T) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Value Handling
@@ -1216,9 +1216,9 @@ impl Arg {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::num_args`")
     )]
-    pub fn number_of_values(self, qty: usize) -> Self {
-        self.num_args(qty)
-    }
+    pub fn number_of_values(self, qty: usize) -> Self { unreachable!() 
+
+}
 
     /// Placeholder for the argument's value in the help message / usage.
     ///
@@ -1389,18 +1389,18 @@ impl Arg {
     ///     );
     /// ```
     #[must_use]
-    pub fn value_hint(mut self, value_hint: impl IntoResettable<ValueHint>) -> Self {
-        // HACK: we should use `Self::add` and `Self::remove` to type-check that `ArgExt` is used
-        match value_hint.into_resettable().into_option() {
-            Some(value_hint) => {
-                self.ext.set(value_hint);
-            }
-            None => {
-                self.ext.remove::<ValueHint>();
-            }
-        }
-        self
-    }
+    pub fn value_hint(mut self, value_hint: impl IntoResettable<ValueHint>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Match values against [`PossibleValuesParser`][crate::builder::PossibleValuesParser] without matching case.
     ///
@@ -1538,13 +1538,13 @@ impl Arg {
     /// [`Arg::num_args(1)`]: Arg::num_args()
     #[inline]
     #[must_use]
-    pub fn allow_hyphen_values(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::AllowHyphenValues)
-        } else {
-            self.unset_setting(ArgSettings::AllowHyphenValues)
-        }
-    }
+    pub fn allow_hyphen_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Allows negative numbers to pass as values.
     ///
@@ -1572,13 +1572,13 @@ impl Arg {
     /// assert_eq!(m.get_one::<String>("num").unwrap(), "-20");
     /// ```
     #[inline]
-    pub fn allow_negative_numbers(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::AllowNegativeNumbers)
-        } else {
-            self.unset_setting(ArgSettings::AllowNegativeNumbers)
-        }
-    }
+    pub fn allow_negative_numbers(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Requires that options use the `--option=val` syntax
     ///
@@ -1643,14 +1643,14 @@ impl Arg {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::value_delimiter`")
     )]
-    pub fn use_value_delimiter(mut self, yes: bool) -> Self {
-        if yes {
-            self.val_delim.get_or_insert(',');
-        } else {
-            self.val_delim = None;
-        }
-        self
-    }
+    pub fn use_value_delimiter(mut self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Allow grouping of multiple values via a delimiter.
     ///
@@ -1742,10 +1742,10 @@ impl Arg {
     /// [`num_args`]: Arg::num_args()
     #[inline]
     #[must_use]
-    pub fn value_terminator(mut self, term: impl IntoResettable<Str>) -> Self {
-        self.terminator = term.into_resettable().into_option();
-        self
-    }
+    pub fn value_terminator(mut self, term: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Consume all following arguments.
     ///
@@ -1775,12 +1775,12 @@ impl Arg {
     /// [`Arg::last(true)`]: Arg::last()
     #[inline]
     #[must_use]
-    pub fn raw(mut self, yes: bool) -> Self {
-        if yes {
-            self.num_vals.get_or_insert_with(|| (1..).into());
-        }
-        self.allow_hyphen_values(yes).last(yes)
-    }
+    pub fn raw(mut self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Value for the argument when not present.
     ///
@@ -1864,9 +1864,9 @@ impl Arg {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::default_value`")
     )]
-    pub fn default_value_os(self, val: impl Into<OsStr>) -> Self {
-        self.default_values([val])
-    }
+    pub fn default_value_os(self, val: impl Into<OsStr>) -> Self { unreachable!() 
+
+}
 
     /// Value for the argument when not present.
     ///
@@ -1887,9 +1887,9 @@ impl Arg {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::default_values`")
     )]
-    pub fn default_values_os(self, vals: impl IntoIterator<Item = impl Into<OsStr>>) -> Self {
-        self.default_values(vals)
-    }
+    pub fn default_values_os(self, vals: impl IntoIterator<Item = impl Into<OsStr>>) -> Self { unreachable!() 
+
+}
 
     /// Value for the argument when the flag is present but no value is specified.
     ///
@@ -2007,9 +2007,9 @@ impl Arg {
     /// [`OsStr`]: std::ffi::OsStr
     #[inline]
     #[must_use]
-    pub fn default_missing_value_os(self, val: impl Into<OsStr>) -> Self {
-        self.default_missing_values_os([val])
-    }
+    pub fn default_missing_value_os(self, val: impl Into<OsStr>) -> Self { unreachable!() 
+
+}
 
     /// Value for the argument when the flag is present but no value is specified.
     ///
@@ -2018,9 +2018,9 @@ impl Arg {
     /// [`Arg::default_missing_value`]: Arg::default_missing_value()
     #[inline]
     #[must_use]
-    pub fn default_missing_values(self, vals: impl IntoIterator<Item = impl Into<OsStr>>) -> Self {
-        self.default_missing_values_os(vals)
-    }
+    pub fn default_missing_values(self, vals: impl IntoIterator<Item = impl Into<OsStr>>) -> Self { unreachable!() 
+
+}
 
     /// Value for the argument when the flag is present but no value is specified.
     ///
@@ -2218,9 +2218,9 @@ impl Arg {
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::env`")
     )]
-    pub fn env_os(self, name: impl Into<OsStr>) -> Self {
-        self.env(name)
-    }
+    pub fn env_os(self, name: impl Into<OsStr>) -> Self { unreachable!() 
+
+}
 }
 
 /// # Help
@@ -2414,10 +2414,10 @@ impl Arg {
     /// [index]: Arg::index()
     #[inline]
     #[must_use]
-    pub fn display_order(mut self, ord: impl IntoResettable<usize>) -> Self {
-        self.disp_ord = ord.into_resettable().into_option();
-        self
-    }
+    pub fn display_order(mut self, ord: impl IntoResettable<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// Override the `--help` section this appears in.
     ///
@@ -2425,10 +2425,10 @@ impl Arg {
     /// [`Command::next_help_heading`][crate::Command::next_help_heading].
     #[inline]
     #[must_use]
-    pub fn help_heading(mut self, heading: impl IntoResettable<Str>) -> Self {
-        self.help_heading = Some(heading.into_resettable().into_option());
-        self
-    }
+    pub fn help_heading(mut self, heading: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+}
 
     /// Render the [help][Arg::help] on the line after the argument.
     ///
@@ -2481,13 +2481,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn next_line_help(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::NextLineHelp)
-        } else {
-            self.unset_setting(ArgSettings::NextLineHelp)
-        }
-    }
+    pub fn next_line_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not display the argument in help message.
     ///
@@ -2567,13 +2567,13 @@ impl Arg {
     /// the help text would be omitted.
     #[inline]
     #[must_use]
-    pub fn hide_possible_values(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HidePossibleValues)
-        } else {
-            self.unset_setting(ArgSettings::HidePossibleValues)
-        }
-    }
+    pub fn hide_possible_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not display the default value of the argument in the help message.
     ///
@@ -2603,13 +2603,13 @@ impl Arg {
     /// the help text would be omitted.
     #[inline]
     #[must_use]
-    pub fn hide_default_value(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HideDefaultValue)
-        } else {
-            self.unset_setting(ArgSettings::HideDefaultValue)
-        }
-    }
+    pub fn hide_default_value(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not display in help the environment variable name.
     ///
@@ -2633,13 +2633,13 @@ impl Arg {
     #[cfg(feature = "env")]
     #[inline]
     #[must_use]
-    pub fn hide_env(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HideEnv)
-        } else {
-            self.unset_setting(ArgSettings::HideEnv)
-        }
-    }
+    pub fn hide_env(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not display in help any values inside the associated ENV variables for the argument.
     ///
@@ -2756,13 +2756,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn hide_short_help(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HiddenShortHelp)
-        } else {
-            self.unset_setting(ArgSettings::HiddenShortHelp)
-        }
-    }
+    pub fn hide_short_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Hides an argument from long help (`--help`).
     ///
@@ -2841,13 +2841,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn hide_long_help(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HiddenLongHelp)
-        } else {
-            self.unset_setting(ArgSettings::HiddenLongHelp)
-        }
-    }
+    pub fn hide_long_help(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// # Advanced Argument Relations
@@ -2936,10 +2936,10 @@ impl Arg {
     ///
     /// [`ArgGroup`]: crate::ArgGroup
     #[must_use]
-    pub fn groups(mut self, group_ids: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        self.groups.extend(group_ids.into_iter().map(Into::into));
-        self
-    }
+    pub fn groups(mut self, group_ids: impl IntoIterator<Item = impl Into<Id>>) -> Self { unreachable!() 
+
+
+}
 
     /// Specifies the value of the argument if `arg` has been used at runtime.
     ///
@@ -3112,14 +3112,14 @@ impl Arg {
         arg_id: impl Into<Id>,
         predicate: impl Into<ArgPredicate>,
         defaults: impl IntoIterator<Item = impl Into<OsStr>>,
-    ) -> Self {
-        self.default_vals_ifs.push((
-            arg_id.into(),
-            predicate.into(),
-            Some(defaults.into_iter().map(|item| item.into()).collect()),
-        ));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[must_use]
     #[doc(hidden)]
@@ -3132,9 +3132,9 @@ impl Arg {
         arg_id: impl Into<Id>,
         predicate: impl Into<ArgPredicate>,
         default: impl IntoResettable<OsStr>,
-    ) -> Self {
-        self.default_value_if(arg_id, predicate, default)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Specifies multiple values and conditions in the same manner as [`Arg::default_value_if`].
     ///
@@ -3236,12 +3236,12 @@ impl Arg {
                 impl IntoResettable<OsStr>,
             ),
         >,
-    ) -> Self {
-        for (arg, predicate, default) in ifs {
-            self = self.default_value_if(arg, predicate, default);
-        }
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Specifies multiple values and conditions in the same manner as [`Arg::default_values_if`].
     ///
@@ -3258,12 +3258,12 @@ impl Arg {
                 impl IntoIterator<Item = impl Into<OsStr>>,
             ),
         >,
-    ) -> Self {
-        for (arg, predicate, default) in ifs {
-            self = self.default_values_if(arg, predicate, default);
-        }
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[must_use]
     #[doc(hidden)]
@@ -3280,9 +3280,9 @@ impl Arg {
                 impl IntoResettable<OsStr>,
             ),
         >,
-    ) -> Self {
-        self.default_value_ifs(ifs)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Set this arg as [required] as long as the specified argument is not present at runtime.
     ///
@@ -3432,10 +3432,10 @@ impl Arg {
     pub fn required_unless_present_all(
         mut self,
         names: impl IntoIterator<Item = impl Into<Id>>,
-    ) -> Self {
-        self.r_unless_all.extend(names.into_iter().map(Into::into));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Sets this arg as [required] unless *any* of the specified arguments are present at runtime.
     ///
@@ -3689,11 +3689,11 @@ impl Arg {
     pub fn required_if_eq_any(
         mut self,
         ifs: impl IntoIterator<Item = (impl Into<Id>, impl Into<OsStr>)>,
-    ) -> Self {
-        self.r_ifs
-            .extend(ifs.into_iter().map(|(id, val)| (id.into(), val.into())));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Specify this argument is [required] based on multiple conditions.
     ///
@@ -3773,11 +3773,11 @@ impl Arg {
     pub fn required_if_eq_all(
         mut self,
         ifs: impl IntoIterator<Item = (impl Into<Id>, impl Into<OsStr>)>,
-    ) -> Self {
-        self.r_ifs_all
-            .extend(ifs.into_iter().map(|(id, val)| (id.into(), val.into())));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Require another argument if this arg matches the [`ArgPredicate`]
     ///
@@ -3838,10 +3838,10 @@ impl Arg {
     /// [Conflicting]: Arg::conflicts_with()
     /// [override]: Arg::overrides_with()
     #[must_use]
-    pub fn requires_if(mut self, val: impl Into<ArgPredicate>, arg_id: impl Into<Id>) -> Self {
-        self.requires.push((val.into(), arg_id.into()));
-        self
-    }
+    pub fn requires_if(mut self, val: impl Into<ArgPredicate>, arg_id: impl Into<Id>) -> Self { unreachable!() 
+
+
+}
 
     /// Allows multiple conditional requirements.
     ///
@@ -3920,20 +3920,20 @@ impl Arg {
     pub fn requires_ifs(
         mut self,
         ifs: impl IntoIterator<Item = (impl Into<ArgPredicate>, impl Into<Id>)>,
-    ) -> Self {
-        self.requires
-            .extend(ifs.into_iter().map(|(val, arg)| (val.into(), arg.into())));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
         feature = "deprecated",
         deprecated(since = "4.0.0", note = "Replaced with `Arg::requires_ifs`")
     )]
-    pub fn requires_all(self, ids: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        self.requires_ifs(ids.into_iter().map(|id| (ArgPredicate::IsPresent, id)))
-    }
+    pub fn requires_all(self, ids: impl IntoIterator<Item = impl Into<Id>>) -> Self { unreachable!() 
+
+}
 
     /// This argument is mutually exclusive with the specified argument.
     ///
@@ -4117,14 +4117,14 @@ impl Arg {
     /// assert!(!m.get_flag("flag"));
     /// ```
     #[must_use]
-    pub fn overrides_with(mut self, arg_id: impl IntoResettable<Id>) -> Self {
-        if let Some(arg_id) = arg_id.into_resettable().into_option() {
-            self.overrides.push(arg_id);
-        } else {
-            self.overrides.clear();
-        }
-        self
-    }
+    pub fn overrides_with(mut self, arg_id: impl IntoResettable<Id>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets multiple mutually overridable arguments by name.
     ///
@@ -4166,10 +4166,10 @@ impl Arg {
     /// assert!(!m.get_flag("flag"));
     /// ```
     #[must_use]
-    pub fn overrides_with_all(mut self, names: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        self.overrides.extend(names.into_iter().map(Into::into));
-        self
-    }
+    pub fn overrides_with_all(mut self, names: impl IntoIterator<Item = impl Into<Id>>) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Reflection
@@ -4225,42 +4225,42 @@ impl Arg {
 
     /// Get visible short aliases for this argument, if any
     #[inline]
-    pub fn get_visible_short_aliases(&self) -> Option<Vec<char>> {
-        if self.short_aliases.is_empty() {
-            None
-        } else {
-            Some(
-                self.short_aliases
-                    .iter()
-                    .filter_map(|(c, v)| if *v { Some(c) } else { None })
-                    .copied()
-                    .collect(),
-            )
-        }
-    }
+    pub fn get_visible_short_aliases(&self) -> Option<Vec<char>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get *all* short aliases for this argument, if any, both visible and hidden.
     #[inline]
-    pub fn get_all_short_aliases(&self) -> Option<Vec<char>> {
-        if self.short_aliases.is_empty() {
-            None
-        } else {
-            Some(self.short_aliases.iter().map(|(s, _)| s).copied().collect())
-        }
-    }
+    pub fn get_all_short_aliases(&self) -> Option<Vec<char>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the short option name and its visible aliases, if any
     #[inline]
-    pub fn get_short_and_visible_aliases(&self) -> Option<Vec<char>> {
-        let mut shorts = match self.short {
-            Some(short) => vec![short],
-            None => return None,
-        };
-        if let Some(aliases) = self.get_visible_short_aliases() {
-            shorts.extend(aliases);
-        }
-        Some(shorts)
-    }
+    pub fn get_short_and_visible_aliases(&self) -> Option<Vec<char>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the long option name for this argument, if any
     #[inline]
@@ -4270,56 +4270,56 @@ impl Arg {
 
     /// Get visible aliases for this argument, if any
     #[inline]
-    pub fn get_visible_aliases(&self) -> Option<Vec<&str>> {
-        if self.aliases.is_empty() {
-            None
-        } else {
-            Some(
-                self.aliases
-                    .iter()
-                    .filter_map(|(s, v)| if *v { Some(s.as_str()) } else { None })
-                    .collect(),
-            )
-        }
-    }
+    pub fn get_visible_aliases(&self) -> Option<Vec<&str>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get *all* aliases for this argument, if any, both visible and hidden.
     #[inline]
-    pub fn get_all_aliases(&self) -> Option<Vec<&str>> {
-        if self.aliases.is_empty() {
-            None
-        } else {
-            Some(self.aliases.iter().map(|(s, _)| s.as_str()).collect())
-        }
-    }
+    pub fn get_all_aliases(&self) -> Option<Vec<&str>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the long option name and its visible aliases, if any
     #[inline]
-    pub fn get_long_and_visible_aliases(&self) -> Option<Vec<&str>> {
-        let mut longs = match self.get_long() {
-            Some(long) => vec![long],
-            None => return None,
-        };
-        if let Some(aliases) = self.get_visible_aliases() {
-            longs.extend(aliases);
-        }
-        Some(longs)
-    }
+    pub fn get_long_and_visible_aliases(&self) -> Option<Vec<&str>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get hidden aliases for this argument, if any
     #[inline]
-    pub fn get_aliases(&self) -> Option<Vec<&str>> {
-        if self.aliases.is_empty() {
-            None
-        } else {
-            Some(
-                self.aliases
-                    .iter()
-                    .filter_map(|(s, v)| if !*v { Some(s.as_str()) } else { None })
-                    .collect(),
-            )
-        }
-    }
+    pub fn get_aliases(&self) -> Option<Vec<&str>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the names of possible values for this argument. Only useful for user
     /// facing applications, such as building help messages or man files
@@ -4403,9 +4403,9 @@ impl Arg {
     /// assert_eq!(arg.get_env(), Some(OsStr::new("ENVIRONMENT")));
     /// ```
     #[cfg(feature = "env")]
-    pub fn get_env(&self) -> Option<&std::ffi::OsStr> {
-        self.env.as_ref().map(|x| x.0.as_os_str())
-    }
+    pub fn get_env(&self) -> Option<&std::ffi::OsStr> { unreachable!() 
+
+}
 
     /// Get the default values specified for this argument, if any
     ///
@@ -4417,9 +4417,9 @@ impl Arg {
     /// let arg = Arg::new("foo").default_value("default value");
     /// assert_eq!(arg.get_default_values(), &["default value"]);
     /// ```
-    pub fn get_default_values(&self) -> &[OsStr] {
-        &self.default_vals
-    }
+    pub fn get_default_values(&self) -> &[OsStr] { unreachable!() 
+
+}
 
     /// Checks whether this argument is a positional or not.
     ///
@@ -4568,15 +4568,15 @@ impl Arg {
 
     /// Access an [`ArgExt`]
     #[cfg(feature = "unstable-ext")]
-    pub fn get<T: ArgExt + Extension>(&self) -> Option<&T> {
-        self.ext.get::<T>()
-    }
+    pub fn get<T: ArgExt + Extension>(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Remove an [`ArgExt`]
     #[cfg(feature = "unstable-ext")]
-    pub fn remove<T: ArgExt + Extension>(mut self) -> Option<T> {
-        self.ext.remove::<T>()
-    }
+    pub fn remove<T: ArgExt + Extension>(mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 /// # Internally used only
@@ -4759,27 +4759,27 @@ impl Arg {
 }
 
 impl From<&'_ Arg> for Arg {
-    fn from(a: &Arg) -> Self {
-        a.clone()
-    }
+    fn from(a: &Arg) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for Arg {
-    fn eq(&self, other: &Arg) -> bool {
-        self.get_id() == other.get_id()
-    }
+    fn eq(&self, other: &Arg) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Arg {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Arg {
-    fn cmp(&self, other: &Arg) -> Ordering {
-        self.get_id().cmp(other.get_id())
-    }
+    fn cmp(&self, other: &Arg) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Eq for Arg {}
@@ -4792,46 +4792,46 @@ impl Display for Arg {
 }
 
 impl fmt::Debug for Arg {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> {
-        let mut ds = f.debug_struct("Arg");
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
 
-        #[allow(unused_mut)]
-        let mut ds = ds
-            .field("id", &self.id)
-            .field("help", &self.help)
-            .field("long_help", &self.long_help)
-            .field("action", &self.action)
-            .field("value_parser", &self.value_parser)
-            .field("blacklist", &self.blacklist)
-            .field("settings", &self.settings)
-            .field("overrides", &self.overrides)
-            .field("groups", &self.groups)
-            .field("requires", &self.requires)
-            .field("r_ifs", &self.r_ifs)
-            .field("r_unless", &self.r_unless)
-            .field("short", &self.short)
-            .field("long", &self.long)
-            .field("aliases", &self.aliases)
-            .field("short_aliases", &self.short_aliases)
-            .field("disp_ord", &self.disp_ord)
-            .field("val_names", &self.val_names)
-            .field("num_vals", &self.num_vals)
-            .field("val_delim", &self.val_delim)
-            .field("default_vals", &self.default_vals)
-            .field("default_vals_ifs", &self.default_vals_ifs)
-            .field("terminator", &self.terminator)
-            .field("index", &self.index)
-            .field("help_heading", &self.help_heading)
-            .field("default_missing_vals", &self.default_missing_vals)
-            .field("ext", &self.ext);
 
-        #[cfg(feature = "env")]
-        {
-            ds = ds.field("env", &self.env);
-        }
 
-        ds.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// User-provided data that can be attached to an [`Arg`]

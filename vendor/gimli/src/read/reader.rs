@@ -53,91 +53,91 @@ pub trait ReaderOffset:
 
 impl ReaderOffset for u64 {
     #[inline]
-    fn from_u8(offset: u8) -> Self {
-        u64::from(offset)
-    }
+    fn from_u8(offset: u8) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u16(offset: u16) -> Self {
-        u64::from(offset)
-    }
+    fn from_u16(offset: u16) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_i16(offset: i16) -> Self {
-        offset as u64
-    }
+    fn from_i16(offset: i16) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u32(offset: u32) -> Self {
-        u64::from(offset)
-    }
+    fn from_u32(offset: u32) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u64(offset: u64) -> Result<Self> {
-        Ok(offset)
-    }
+    fn from_u64(offset: u64) -> Result<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn into_u64(self) -> u64 {
-        self
-    }
+    fn into_u64(self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn wrapping_add(self, other: Self) -> Self {
-        self.wrapping_add(other)
-    }
+    fn wrapping_add(self, other: Self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn checked_sub(self, other: Self) -> Option<Self> {
-        self.checked_sub(other)
-    }
+    fn checked_sub(self, other: Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl ReaderOffset for u32 {
     #[inline]
-    fn from_u8(offset: u8) -> Self {
-        u32::from(offset)
-    }
+    fn from_u8(offset: u8) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u16(offset: u16) -> Self {
-        u32::from(offset)
-    }
+    fn from_u16(offset: u16) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_i16(offset: i16) -> Self {
-        offset as u32
-    }
+    fn from_i16(offset: i16) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u32(offset: u32) -> Self {
-        offset
-    }
+    fn from_u32(offset: u32) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u64(offset64: u64) -> Result<Self> {
-        let offset = offset64 as u32;
-        if u64::from(offset) == offset64 {
-            Ok(offset)
-        } else {
-            Err(Error::UnsupportedOffset)
-        }
-    }
+    fn from_u64(offset64: u64) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn into_u64(self) -> u64 {
-        u64::from(self)
-    }
+    fn into_u64(self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn wrapping_add(self, other: Self) -> Self {
-        self.wrapping_add(other)
-    }
+    fn wrapping_add(self, other: Self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn checked_sub(self, other: Self) -> Option<Self> {
-        self.checked_sub(other)
-    }
+    fn checked_sub(self, other: Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl ReaderOffset for usize {
@@ -152,9 +152,9 @@ impl ReaderOffset for usize {
     }
 
     #[inline]
-    fn from_i16(offset: i16) -> Self {
-        offset as usize
-    }
+    fn from_i16(offset: i16) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn from_u32(offset: u32) -> Self {
@@ -382,9 +382,9 @@ pub trait Reader: Debug + Clone {
 
     /// Return true if the number of bytes remaining is zero.
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.len() == Self::Offset::from_u8(0)
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Read a u8.
     #[inline]
@@ -444,17 +444,17 @@ pub trait Reader: Debug + Clone {
 
     /// Read a f32.
     #[inline]
-    fn read_f32(&mut self) -> Result<f32> {
-        let a: [u8; 4] = self.read_u8_array()?;
-        Ok(self.endian().read_f32(&a))
-    }
+    fn read_f32(&mut self) -> Result<f32> { unreachable!() 
+
+
+}
 
     /// Read a f64.
     #[inline]
-    fn read_f64(&mut self) -> Result<f64> {
-        let a: [u8; 8] = self.read_u8_array()?;
-        Ok(self.endian().read_f64(&a))
-    }
+    fn read_f64(&mut self) -> Result<f64> { unreachable!() 
+
+
+}
 
     /// Read an unsigned n-bytes integer u64.
     ///

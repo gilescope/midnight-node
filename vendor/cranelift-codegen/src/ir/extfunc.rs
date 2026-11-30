@@ -73,35 +73,35 @@ impl Signature {
     }
 
     /// How many special parameters does this function have?
-    pub fn num_special_params(&self) -> usize {
-        self.params
-            .iter()
-            .filter(|p| p.purpose != ArgumentPurpose::Normal)
-            .count()
-    }
+    pub fn num_special_params(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// How many special returns does this function have?
-    pub fn num_special_returns(&self) -> usize {
-        self.returns
-            .iter()
-            .filter(|r| r.purpose != ArgumentPurpose::Normal)
-            .count()
-    }
+    pub fn num_special_returns(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Does this signature take an struct return pointer parameter?
-    pub fn uses_struct_return_param(&self) -> bool {
-        self.uses_special_param(ArgumentPurpose::StructReturn)
-    }
+    pub fn uses_struct_return_param(&self) -> bool { unreachable!() 
+
+}
 
     /// Does this return more than one normal value? (Pre-struct return
     /// legalization)
-    pub fn is_multi_return(&self) -> bool {
-        self.returns
-            .iter()
-            .filter(|r| r.purpose == ArgumentPurpose::Normal)
-            .count()
-            > 1
-    }
+    pub fn is_multi_return(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn write_list(f: &mut fmt::Formatter, args: &[AbiParam]) -> fmt::Result {
@@ -165,22 +165,22 @@ impl AbiParam {
     }
 
     /// Convert `self` to a parameter with the `uext` flag set.
-    pub fn uext(self) -> Self {
-        debug_assert!(self.value_type.is_int(), "uext on {} arg", self.value_type);
-        Self {
-            extension: ArgumentExtension::Uext,
-            ..self
-        }
-    }
+    pub fn uext(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert `self` to a parameter type with the `sext` flag set.
-    pub fn sext(self) -> Self {
-        debug_assert!(self.value_type.is_int(), "sext on {} arg", self.value_type);
-        Self {
-            extension: ArgumentExtension::Sext,
-            ..self
-        }
-    }
+    pub fn sext(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for AbiParam {
@@ -271,22 +271,22 @@ impl fmt::Display for ArgumentPurpose {
 
 impl FromStr for ArgumentPurpose {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, ()> {
-        match s {
-            "normal" => Ok(Self::Normal),
-            "sret" => Ok(Self::StructReturn),
-            "vmctx" => Ok(Self::VMContext),
-            _ if s.starts_with("sarg(") => {
-                if !s.ends_with(")") {
-                    return Err(());
-                }
-                // Parse 'sarg(size)'
-                let size: u32 = s["sarg(".len()..s.len() - 1].parse().map_err(|_| ())?;
-                Ok(Self::StructArgument(size))
-            }
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An external function.

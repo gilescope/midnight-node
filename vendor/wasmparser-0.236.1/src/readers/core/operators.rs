@@ -103,11 +103,11 @@ pub struct BrTable<'a> {
 }
 
 impl PartialEq<Self> for BrTable<'_> {
-    fn eq(&self, other: &Self) -> bool {
-        self.cnt == other.cnt
-            && self.default == other.default
-            && self.reader.remaining_buffer() == other.reader.remaining_buffer()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl Eq for BrTable<'_> {}
@@ -120,9 +120,9 @@ impl<'a> BrTable<'a> {
     }
 
     /// Returns whether `BrTable` doesn't have any labels apart from the default one.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the default target of this `br_table` instruction.
     pub fn default(&self) -> u32 {
@@ -226,17 +226,17 @@ impl Ieee32 {
 }
 
 impl From<f32> for Ieee32 {
-    fn from(value: f32) -> Self {
-        Ieee32 {
-            0: u32::from_le_bytes(value.to_le_bytes()),
-        }
-    }
+    fn from(value: f32) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<Ieee32> for f32 {
-    fn from(bits: Ieee32) -> f32 {
-        f32::from_bits(bits.bits())
-    }
+    fn from(bits: Ieee32) -> f32 { unreachable!() 
+
+}
 }
 
 /// An IEEE binary64 immediate floating point value, represented as a u64
@@ -254,17 +254,17 @@ impl Ieee64 {
 }
 
 impl From<f64> for Ieee64 {
-    fn from(value: f64) -> Self {
-        Ieee64 {
-            0: u64::from_le_bytes(value.to_le_bytes()),
-        }
-    }
+    fn from(value: f64) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<Ieee64> for f64 {
-    fn from(bits: Ieee64) -> f64 {
-        f64::from_bits(bits.bits())
-    }
+    fn from(bits: Ieee64) -> f64 { unreachable!() 
+
+}
 }
 
 /// Represents a 128-bit vector value.
@@ -278,21 +278,21 @@ impl V128 {
     }
 
     /// Gets a signed 128-bit integer value from the vector's bytes.
-    pub fn i128(&self) -> i128 {
-        i128::from_le_bytes(self.0)
-    }
+    pub fn i128(&self) -> i128 { unreachable!() 
+
+}
 }
 
 impl From<V128> for i128 {
-    fn from(bits: V128) -> i128 {
-        bits.i128()
-    }
+    fn from(bits: V128) -> i128 { unreachable!() 
+
+}
 }
 
 impl From<V128> for u128 {
-    fn from(bits: V128) -> u128 {
-        u128::from_le_bytes(bits.0)
-    }
+    fn from(bits: V128) -> u128 { unreachable!() 
+
+}
 }
 
 /// Represents the memory ordering for atomic instructions.
@@ -359,9 +359,9 @@ impl ControlStack {
 
     /// Returns `true` if `self` is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.top.is_none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Pushes the `frame` to `self`.
     #[inline]
@@ -401,9 +401,9 @@ struct SingleFrameAdapter<'a, T> {
 }
 
 impl<T> FrameStack for SingleFrameAdapter<'_, T> {
-    fn current_frame(&self) -> Option<FrameKind> {
-        Some(self.current_frame)
-    }
+    fn current_frame(&self) -> Option<FrameKind> { unreachable!() 
+
+}
 }
 
 /// A reader for a core WebAssembly function's operators. The [`OperatorsReader`] internally
@@ -469,9 +469,9 @@ impl<'a> OperatorsReader<'a> {
 
     /// Returns whether there is an `end` opcode followed by eof remaining in
     /// this reader.
-    pub fn is_end_then_eof(&self) -> bool {
-        self.reader.is_end_then_eof()
-    }
+    pub fn is_end_then_eof(&self) -> bool { unreachable!() 
+
+}
 
     /// Consumes this reader and returns the underlying allocations that
     /// were used to store the frame stack.
@@ -618,12 +618,12 @@ impl<'a> IntoIterator for OperatorsReader<'a> {
     ///     );
     /// }
     /// ```
-    fn into_iter(self) -> Self::IntoIter {
-        OperatorsIterator {
-            reader: self,
-            err: false,
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over a function's operators.
@@ -635,22 +635,22 @@ pub struct OperatorsIterator<'a> {
 impl<'a> OperatorsIterator<'a> {
     /// Consumes this iterator and returns the underlying allocations.
     /// See [`OperatorsReader::into_allocations`].
-    pub fn into_allocations(self) -> OperatorsReaderAllocations {
-        self.reader.into_allocations()
-    }
+    pub fn into_allocations(self) -> OperatorsReaderAllocations { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for OperatorsIterator<'a> {
     type Item = Result<Operator<'a>>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.err || self.reader.eof() {
-            return None;
-        }
-        let result = self.reader.read();
-        self.err = result.is_err();
-        Some(result)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator over a function's operators with offsets.
@@ -662,9 +662,9 @@ pub struct OperatorsIteratorWithOffsets<'a> {
 impl<'a> OperatorsIteratorWithOffsets<'a> {
     /// Consumes this iterator and returns the underlying allocations.
     /// See [`OperatorsReader::into_allocations`].
-    pub fn into_allocations(self) -> OperatorsReaderAllocations {
-        self.reader.into_allocations()
-    }
+    pub fn into_allocations(self) -> OperatorsReaderAllocations { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for OperatorsIteratorWithOffsets<'a> {
@@ -771,9 +771,9 @@ pub trait VisitOperator<'a> {
     /// }
     /// ```
     #[cfg(feature = "simd")]
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> {
-        None
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> { unreachable!() 
+
+}
 
     crate::for_each_visit_operator!(define_visit_operator);
 }
@@ -817,13 +817,13 @@ macro_rules! define_visit_operator_delegate {
 
 impl<'a, 'b, V: VisitOperator<'a> + ?Sized> VisitOperator<'a> for &'b mut V {
     type Output = V::Output;
-    fn visit_operator(&mut self, op: &Operator<'a>) -> Self::Output {
-        V::visit_operator(*self, op)
-    }
+    fn visit_operator(&mut self, op: &Operator<'a>) -> Self::Output { unreachable!() 
+
+}
     #[cfg(feature = "simd")]
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = V::Output>> {
-        V::simd_visitor(*self)
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = V::Output>> { unreachable!() 
+
+}
     crate::for_each_visit_operator!(define_visit_operator_delegate);
 }
 
@@ -834,13 +834,13 @@ impl<'a, 'b, V: VisitSimdOperator<'a> + ?Sized> VisitSimdOperator<'a> for &'b mu
 
 impl<'a, V: VisitOperator<'a> + ?Sized> VisitOperator<'a> for Box<V> {
     type Output = V::Output;
-    fn visit_operator(&mut self, op: &Operator<'a>) -> Self::Output {
-        V::visit_operator(&mut *self, op)
-    }
+    fn visit_operator(&mut self, op: &Operator<'a>) -> Self::Output { unreachable!() 
+
+}
     #[cfg(feature = "simd")]
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = V::Output>> {
-        V::simd_visitor(&mut *self)
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = V::Output>> { unreachable!() 
+
+}
     crate::for_each_visit_operator!(define_visit_operator_delegate);
 }
 
@@ -926,9 +926,9 @@ pub enum Handle {
 
 impl ResumeTable {
     /// Returns the number of entries in the table.
-    pub fn len(&self) -> usize {
-        self.handlers.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> FromReader<'a> for ResumeTable {
@@ -1077,9 +1077,9 @@ impl<'a, T: VisitOperator<'a>> VisitOperator<'a> for SingleFrameAdapter<'_, T> {
     type Output = T::Output;
 
     #[cfg(feature = "simd")]
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> {
-        self.visitor.simd_visitor()
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> { unreachable!() 
+
+}
 
     crate::for_each_visit_operator!(define_passthrough_visit_operator);
 }
@@ -1091,15 +1091,15 @@ impl<'a> BinaryReader<'a> {
     ///
     /// If `BinaryReader` has less bytes remaining than required to parse
     /// the `Operator`, or if the input is malformed.
-    pub fn peek_operator<T: FrameStack>(&self, stack: &T) -> Result<Operator<'a>> {
-        self.clone().visit_operator(&mut SingleFrameAdapter {
-            current_frame: stack.current_frame().ok_or_else(|| {
-                format_err!(
-                    self.original_position(),
-                    "operators remaining after end of function body or expression"
-                )
-            })?,
-            visitor: &mut OperatorFactory,
-        })
-    }
+    pub fn peek_operator<T: FrameStack>(&self, stack: &T) -> Result<Operator<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

@@ -96,8 +96,8 @@ use tower_service::Service;
 ///     .layer(map_response(set_header));
 /// # let _: Router = app;
 /// ```
-pub fn map_response<F, T>(f: F) -> MapResponseLayer<F, (), T> {
-    map_response_with_state((), f)
+pub fn map_response<F, T>(f: F) -> MapResponseLayer<F, (), T> { unreachable!() 
+
 }
 
 /// Create a middleware from an async function that transforms a response, with the given state.
@@ -138,12 +138,12 @@ pub fn map_response<F, T>(f: F) -> MapResponseLayer<F, (), T> {
 ///     .with_state(state);
 /// # let _: axum::Router = app;
 /// ```
-pub fn map_response_with_state<F, S, T>(state: S, f: F) -> MapResponseLayer<F, S, T> {
-    MapResponseLayer {
-        f,
-        state,
-        _extractor: PhantomData,
-    }
+pub fn map_response_with_state<F, S, T>(state: S, f: F) -> MapResponseLayer<F, S, T> { unreachable!() 
+
+
+
+
+
 }
 
 /// A [`tower::Layer`] from an async function that transforms a response.
@@ -161,13 +161,13 @@ where
     F: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, I, F, T> Layer<I> for MapResponseLayer<F, S, T>
@@ -177,27 +177,27 @@ where
 {
     type Service = MapResponse<F, S, I, T>;
 
-    fn layer(&self, inner: I) -> Self::Service {
-        MapResponse {
-            f: self.f.clone(),
-            state: self.state.clone(),
-            inner,
-            _extractor: PhantomData,
-        }
-    }
+    fn layer(&self, inner: I) -> Self::Service { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F, S, T> fmt::Debug for MapResponseLayer<F, S, T>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapResponseLayer")
-            // Write out the type name, without quoting it as `&type_name::<F>()` would
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A middleware created from an async function that transforms a response.
@@ -216,14 +216,14 @@ where
     I: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            f: self.f.clone(),
-            inner: self.inner.clone(),
-            state: self.state.clone(),
-            _extractor: self._extractor,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_service {
@@ -312,13 +312,13 @@ where
     S: fmt::Debug,
     I: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapResponse")
-            .field("f", &format_args!("{}", type_name::<F>()))
-            .field("inner", &self.inner)
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Response future for [`MapResponse`].
@@ -329,15 +329,15 @@ pub struct ResponseFuture {
 impl Future for ResponseFuture {
     type Output = Result<Response, Infallible>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.inner.as_mut().poll(cx).map(Ok)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ResponseFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ResponseFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

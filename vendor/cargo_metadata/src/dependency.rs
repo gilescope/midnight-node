@@ -32,11 +32,11 @@ impl Default for DependencyKind {
 }
 
 impl fmt::Display for DependencyKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let s = serde_json::to_string(self).unwrap();
-        // skip opening and closing quotes
-        f.write_str(&s[1..s.len() - 1])
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// The `kind` can be `null`, which is interpreted as the default - `Normal`.

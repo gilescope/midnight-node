@@ -14,25 +14,25 @@ use alloc::format;
 use alloc::string::String;
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-pub fn url_origin(url: &Url) -> Origin {
-    let scheme = url.scheme();
-    match scheme {
-        "blob" => {
-            let result = Url::parse(url.path());
-            match result {
-                Ok(ref url) => url_origin(url),
-                Err(_) => Origin::new_opaque(),
-            }
-        }
-        "ftp" | "http" | "https" | "ws" | "wss" => Origin::Tuple(
-            scheme.to_owned(),
-            url.host().unwrap().to_owned(),
-            url.port_or_known_default().unwrap(),
-        ),
-        // TODO: Figure out what to do if the scheme is a file
-        "file" => Origin::new_opaque(),
-        _ => Origin::new_opaque(),
-    }
+pub fn url_origin(url: &Url) -> Origin { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The origin of an URL
@@ -63,51 +63,51 @@ pub enum Origin {
 
 impl Origin {
     /// Creates a new opaque origin that is only equal to itself.
-    pub fn new_opaque() -> Self {
-        static COUNTER: AtomicUsize = AtomicUsize::new(0);
-        Self::Opaque(OpaqueOrigin(COUNTER.fetch_add(1, Ordering::SeqCst)))
-    }
+    pub fn new_opaque() -> Self { unreachable!() 
+
+
+}
 
     /// Return whether this origin is a (scheme, host, port) tuple
     /// (as opposed to an opaque origin).
-    pub fn is_tuple(&self) -> bool {
-        matches!(*self, Self::Tuple(..))
-    }
+    pub fn is_tuple(&self) -> bool { unreachable!() 
+
+}
 
     /// <https://html.spec.whatwg.org/multipage/#ascii-serialisation-of-an-origin>
-    pub fn ascii_serialization(&self) -> String {
-        match *self {
-            Self::Opaque(_) => "null".to_owned(),
-            Self::Tuple(ref scheme, ref host, port) => {
-                if default_port(scheme) == Some(port) {
-                    format!("{scheme}://{host}")
-                } else {
-                    format!("{scheme}://{host}:{port}")
-                }
-            }
-        }
-    }
+    pub fn ascii_serialization(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// <https://html.spec.whatwg.org/multipage/#unicode-serialisation-of-an-origin>
-    pub fn unicode_serialization(&self) -> String {
-        match *self {
-            Self::Opaque(_) => "null".to_owned(),
-            Self::Tuple(ref scheme, ref host, port) => {
-                let host = match *host {
-                    Host::Domain(ref domain) => {
-                        let (domain, _errors) = idna::domain_to_unicode(domain);
-                        Host::Domain(domain)
-                    }
-                    _ => host.clone(),
-                };
-                if default_port(scheme) == Some(port) {
-                    format!("{scheme}://{host}")
-                } else {
-                    format!("{scheme}://{host}:{port}")
-                }
-            }
-        }
-    }
+    pub fn unicode_serialization(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Opaque identifier for URLs that have file or other schemes

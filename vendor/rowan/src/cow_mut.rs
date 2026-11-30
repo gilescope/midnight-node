@@ -6,12 +6,12 @@ pub(crate) enum CowMut<'a, T> {
 
 impl<T> std::ops::Deref for CowMut<'_, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        match self {
-            CowMut::Owned(it) => it,
-            CowMut::Borrowed(it) => *it,
-        }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> std::ops::DerefMut for CowMut<'_, T> {

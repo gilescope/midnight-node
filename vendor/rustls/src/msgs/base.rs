@@ -55,9 +55,9 @@ impl Payload<'static> {
         Self::Owned(bytes.into())
     }
 
-    pub fn empty() -> Self {
-        Self::Borrowed(&[])
-    }
+    pub fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Codec<'a> for CertificateDer<'a> {
@@ -119,9 +119,9 @@ impl<'a, C: Cardinality> From<Payload<'a>> for PayloadU24<'a, C> {
 }
 
 impl<C: Cardinality> AsRef<[u8]> for PayloadU24<'_, C> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<C: Cardinality> fmt::Debug for PayloadU24<'_, C> {

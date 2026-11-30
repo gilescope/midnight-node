@@ -104,39 +104,39 @@ pub mod generic {
 	}
 
 	impl<Hash: Decode, Number: Decode> Decode for Status<Hash, Number> {
-		fn decode<I: Input>(value: &mut I) -> Result<Self, codec::Error> {
-			const LAST_CHAIN_STATUS_VERSION: u32 = 5;
-			let compact = CompactStatus::decode(value)?;
-			let chain_status = match <Vec<u8>>::decode(value) {
-				Ok(v) => v,
-				Err(e) => {
-					if compact.version <= LAST_CHAIN_STATUS_VERSION {
-						return Err(e);
-					} else {
-						Vec::new()
-					}
-				},
-			};
+		fn decode<I: Input>(value: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-			let CompactStatus {
-				version,
-				min_supported_version,
-				roles,
-				best_number,
-				best_hash,
-				genesis_hash,
-			} = compact;
 
-			Ok(Self {
-				version,
-				min_supported_version,
-				roles,
-				best_number,
-				best_hash,
-				genesis_hash,
-				chain_status,
-			})
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	#[derive(Debug, PartialEq, Eq, Clone, Encode, Decode)]
