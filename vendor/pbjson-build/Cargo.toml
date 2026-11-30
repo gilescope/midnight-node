@@ -32,7 +32,7 @@ repository = "https://github.com/influxdata/pbjson"
 version = "0.5"
 
 [dependencies.itertools]
-version = "0.14"
+version = "0.13"
 
 [dependencies.prost]
 version = "0.13"
